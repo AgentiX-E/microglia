@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 64 | 15,152 | **0** |
+| `core` | 65 | 15,506 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 199 | 60,133 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.89 / 100 / 100** over **6,923 tests**; the branch arms that remain uncovered are
+**100 / 99.89 / 100 / 100** over **6,949 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1426,3 +1426,31 @@ ids on admit, only in-scope ones on quarantine, and none on withhold; `ablations
 to name the gate that actually decided. All quantities are integers; the published rates are registered as
 constants for reader binding, never imported as a microglia score. This helper costs nothing (¥0), changes no
 store and calls no network — a general injection answer, not a vertical-task technique.
+
+
+## Critical-fact routing (R260) — keep decisive facts visible
+
+A retrieval memory system relies on an assumption it rarely states: a memory that is needed will resemble the
+query that needs it. InMind (Li, Du, Xu, Mao; USTC / Metastone; arXiv 2607.24368, 2026-07-27) shows world
+knowledge breaks that assumption. A tree-nut allergy must change the answer to a macaron request through almond
+flour, yet the two texts share no cue a retriever can see. On 125 expert-verified indirect queries, with the
+decisive memory placed in context the backbone answers 84.0%; when the same memory must be retrieved, six
+vector / graph / agentic systems reach at most 14.4%, despite up to 100% on-demand naive recall. An embedding
+with 8x the dimensions barely moves the gap; a diagnostic always-in-state probe recovers most of it, locating
+the failure in the query-conditioned interface and pointing to **routing — deciding which facts must stay
+visible — as the open problem**. `criticalFactRouting(input)` is the free, pure write/routing-time answer.
+
+Give it `residentBudget`, the `candidates` (each `{ id, necessary, semanticDistanceMilli, needsBridge, risk }`)
+and an inert `probeInContext` flag. A candidate is an implicit-association blind spot when it is necessary,
+semantically far (`semanticDistanceMilli >= 500`) and needs a knowledge bridge — query-conditioned retrieval
+will never surface it, so it must be promoted to the resident (always-visible) state. The gate returns a verdict
+from a strict severity ladder: blind spots over budget -> `overflow`; a blind spot within budget -> `stay-resident`;
+necessary but reachable by relevance -> `stay-retrievable`; not necessary -> `drop`; empty -> `drop`. Three
+falsifiable boundaries are pinned: distance exactly at the floor counts as far, overflow uses strict `>`, and a
+far fact without a bridge is not a blind spot. When the budget is tight, high-risk blind spots win the resident
+slots before low-risk ones. The always-in-state probe is recorded but never changes the verdict — the paper
+explicitly calls it a diagnostic, not a deployable design. Firing rungs are collected and the strictest wins by
+a severity table, not check order; `residentIds` / `retrievableIds` / `droppedIds` partition the candidates;
+`ablations` neutralise one signal at a time to name the gate that actually decided. The published rates are
+registered as constants for reader binding, never imported as a microglia score. This helper costs nothing (¥0),
+changes no store and calls no network — a general routing answer, not a vertical-task technique.

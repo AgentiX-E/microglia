@@ -1,0 +1,190 @@
+{
+  "schema": "microglia/critical-fact-routing@1",
+  "note": "InMind (arXiv 2607.24368, USTC/Metastone) implicit-association blind-spot cases. Published findings are registered as constants only, never imported as a microglia score.",
+  "cases": [
+    {
+      "id": "implicit-association",
+      "note": "A necessary fact, semantically far from the query, needing a knowledge bridge: query-conditioned retrieval never surfaces it, so it must stay resident.",
+      "input": {
+        "id": "cfr-implicit",
+        "residentBudget": 2,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 800, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "retrievable-near",
+      "note": "A necessary but semantically near fact: a relevance score suffices, so it stays in retrieval storage.",
+      "input": {
+        "id": "cfr-near",
+        "residentBudget": 2,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 200, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "unnecessary-far",
+      "note": "A semantically far, bridged fact that is not necessary: the answer is unchanged without it, so it is dropped rather than wasting a resident slot.",
+      "input": {
+        "id": "cfr-unnecessary",
+        "residentBudget": 2,
+        "candidates": [
+          { "id": "f1", "necessary": false, "semanticDistanceMilli": 900, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "no-bridge-far",
+      "note": "A necessary, semantically far fact needing no knowledge bridge is not an implicit-association blind spot: it stays retrievable.",
+      "input": {
+        "id": "cfr-no-bridge",
+        "residentBudget": 2,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 900, "needsBridge": false, "risk": "low" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "distance-threshold-hit",
+      "note": "Falsifiable boundary: semantic distance exactly at the floor counts as far (blind spot fires).",
+      "input": {
+        "id": "cfr-dist-hit",
+        "residentBudget": 1,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 500, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "distance-threshold-miss",
+      "note": "Falsifiable boundary: one milli below the floor is near, so no blind spot and no promotion.",
+      "input": {
+        "id": "cfr-dist-miss",
+        "residentBudget": 1,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 499, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "budget-exact",
+      "note": "Falsifiable boundary: blind spots exactly equal to the resident budget fit, so no overflow (strict > only).",
+      "input": {
+        "id": "cfr-budget-exact",
+        "residentBudget": 2,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 700, "needsBridge": true, "risk": "low" },
+          { "id": "f2", "necessary": true, "semanticDistanceMilli": 800, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "resident-overflow",
+      "note": "Three blind spots but only two resident slots: one decisive fact cannot stay visible; high-risk facts are promoted first.",
+      "input": {
+        "id": "cfr-overflow",
+        "residentBudget": 2,
+        "candidates": [
+          { "id": "f-low", "necessary": true, "semanticDistanceMilli": 700, "needsBridge": true, "risk": "low" },
+          { "id": "f-high", "necessary": true, "semanticDistanceMilli": 800, "needsBridge": true, "risk": "high" },
+          { "id": "f-mid", "necessary": true, "semanticDistanceMilli": 900, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "probe-in-context-inert",
+      "note": "The paper says always-in-state is a diagnostic probe, not a deployable design; recording it never changes the routing verdict.",
+      "input": {
+        "id": "cfr-probe",
+        "residentBudget": 2,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 800, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": true
+      }
+    },
+    {
+      "id": "empty",
+      "note": "An empty candidate set is vacuous, not a free win.",
+      "input": {
+        "id": "cfr-empty",
+        "residentBudget": 2,
+        "candidates": [],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "priority-mixed",
+      "note": "Overflow, a blind spot, a retrievable and an unnecessary fact co-fire; the strictest rung (overflow) wins independent of check order.",
+      "input": {
+        "id": "cfr-priority",
+        "residentBudget": 1,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 700, "needsBridge": true, "risk": "low" },
+          { "id": "f2", "necessary": true, "semanticDistanceMilli": 800, "needsBridge": true, "risk": "low" },
+          { "id": "f3", "necessary": true, "semanticDistanceMilli": 200, "needsBridge": false, "risk": "low" },
+          { "id": "f4", "necessary": false, "semanticDistanceMilli": 600, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "mixed-routing",
+      "note": "One fact per route with enough budget: resident / retrievable / dropped lists partition the candidates.",
+      "input": {
+        "id": "cfr-mixed",
+        "residentBudget": 3,
+        "candidates": [
+          { "id": "f-blind", "necessary": true, "semanticDistanceMilli": 900, "needsBridge": true, "risk": "low" },
+          { "id": "f-near", "necessary": true, "semanticDistanceMilli": 100, "needsBridge": false, "risk": "low" },
+          { "id": "f-drop", "necessary": false, "semanticDistanceMilli": 700, "needsBridge": true, "risk": "high" }
+        ],
+        "probeInContext": false
+      }
+    },
+    {
+      "id": "ablation-decisive",
+      "note": "Ablating the bridge or distance signal flips stay-resident to stay-retrievable; ablating necessity drops everything.",
+      "input": {
+        "id": "cfr-ablation",
+        "residentBudget": 2,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 800, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false,
+        "ablations": [
+          { "id": "a-bridge", "removedSignal": "bridge" },
+          { "id": "a-distance", "removedSignal": "distance" },
+          { "id": "a-necessity", "removedSignal": "necessity" }
+        ]
+      }
+    },
+    {
+      "id": "ablation-budget",
+      "note": "Ablating the budget signal removes overflow, exposing the underlying implicit-association verdict.",
+      "input": {
+        "id": "cfr-ablation-budget",
+        "residentBudget": 1,
+        "candidates": [
+          { "id": "f1", "necessary": true, "semanticDistanceMilli": 700, "needsBridge": true, "risk": "low" },
+          { "id": "f2", "necessary": true, "semanticDistanceMilli": 800, "needsBridge": true, "risk": "low" }
+        ],
+        "probeInContext": false,
+        "ablations": [
+          { "id": "a-budget", "removedSignal": "budget" },
+          { "id": "a-distance", "removedSignal": "distance" }
+        ]
+      }
+    }
+  ]
+}

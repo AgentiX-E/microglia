@@ -8842,3 +8842,29 @@ The result also reports `memoryCount`, `authorityCount`, `verificationCount`, `t
 on withhold) and an `ablations` array naming which single signal flipped the verdict. This is a library helper,
 not a model call: it costs nothing (¥0), changes no store, calls no network, and the independent Python verifier
 re-derives the same integers from the same fixture.
+
+
+### Routing a critical fact so it stays visible
+
+A fact can be stored, true, and recalled on demand — and still be absent exactly when it decides the answer.
+If a user's tree-nut allergy must change a macaron recommendation, the query "a macaron recipe" shares no
+lexical or embedding cue with "nut allergy"; a retriever keyed on query similarity never surfaces it.
+`criticalFactRouting(input)` is a free helper that decides at write time which facts must be promoted to the
+resident (always-visible) state. Give it `residentBudget` (how many facts can stay resident), `candidates`
+(each `{ id, necessary, semanticDistanceMilli (0-1000), needsBridge, risk: low|high }`), and an optional
+`probeInContext` flag and `ablations`.
+
+A candidate is a blind spot — and must be promoted — only when all three hold: `necessary` is true,
+`semanticDistanceMilli >= 500` (semantically far), and `needsBridge` is true (only connectable through world
+knowledge). The gate returns `overflow` when blind spots exceed the budget, `stay-resident` for a blind spot
+within budget, `stay-retrievable` for a necessary but reachable fact, and `drop` for an unnecessary fact or an
+empty set. When the budget is tight, high-risk facts win the resident slots. Boundaries deliberately kept
+falsifiable: distance exactly 500 counts as far, exceeding the budget uses strict `>`, and a far fact with no
+knowledge bridge is not a blind spot. `probeInContext` is reported but never changes the verdict.
+
+The result reports `verdict`, `reason`, `decidingSignal`, `candidateCount`, `blindSpotCount`,
+`retrievableCount`, `unnecessaryCount`, `overflowCount`, `residentBudget`, `probeInContext`,
+`inmindRatesMilli`, the `residentIds` / `retrievableIds` / `droppedIds` partition and an `ablations` array naming
+which single signal flipped the verdict. This is a library helper, not a model call: it costs nothing (¥0),
+changes no store, calls no network, and the independent Python verifier re-derives the same integers from the
+same fixture.

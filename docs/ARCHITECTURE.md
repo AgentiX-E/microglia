@@ -6803,3 +6803,37 @@ in `scope-boundary-manifest.test.ts`. It is wired as an observer seam, off by de
 statements/branches/functions/lines; the Python reader re-derives every field, 99% combined (open arcs are
 argparse/exit paths, as in the other readers). Coupling snapshot regenerated (280 -> 281 modules, 11 checks,
 core still 0 scenario-coupled); `--expect-files` 45 -> 46.
+
+
+### R260 — Critical-fact routing: keep decisive facts visible
+
+R244-R259 gate what is written, revised, revoked, trusted, assembled, replayed, scoped and proposed — all
+*after* retrieval. None asks the question InMind (arXiv 2607.24368) showed decides whether memory helps or hurts
+at write time: **is this fact necessary, semantically far from the queries it must serve, and only connectable
+through a world-knowledge bridge — i.e. invisible to query-conditioned retrieval, so it must be promoted to the
+resident state?** The measured gap is large and falsifiable: 84.0% with the fact in context vs at most 14.4%
+retrieved, despite up to 100% on-demand recall; 8x embedding barely helps; an always-in-state probe recovers
+most of the gap.
+
+`packages/core/src/apply/critical-fact-routing.ts` is that question as a pure function. Inputs:
+`residentBudget` (non-negative integer), `candidates` (`{ id, necessary, semanticDistanceMilli, needsBridge,
+risk }` with `risk` in the closed `FACT_RISKS` = low / high and distance an integer in [0,1000]), an inert
+`probeInContext` boolean, and optional `ablations`. The module derives an integer routing partition —
+`blindSpotCount` (necessary + far + bridged), `retrievableCount`, `unnecessaryCount`, `overflowCount` (strict
+`>` over budget), and `residentIds` (high risk first, input order breaking ties) — then returns a verdict from
+a five-rung severity ladder: `resident-overflow` -> `overflow`, `implicit-association` -> `stay-resident`,
+`retrievable` -> `stay-retrievable`, `unnecessary` and `no-candidates` -> `drop`. The InMind rates are exported
+as `INMIND_RATES_MILLI` constants for reader binding, never scored. `probeInContext` is recorded but never
+enters a firing rung. All firing rungs are collected and the strictest wins by a severity table; `decidingSignal`
+is derived from the winning reason, never supplied by the caller. Ablations re-run the ladder with one signal
+neutralised and report `beforeVerdict` / `afterVerdict` / `changed`. All quantities are integers; no model,
+clock, network or host-domain coupling.
+
+This module is exported from the `apply` barrel and follows the three-reader contract: the TS product, the
+independent `eval/tools/critical_fact_routing.py` reader (which re-derives the partition, rungs, verdict, signal,
+resident ids and ablations from fixture bytes with no shared code), and the field-by-field manifest binding in
+`critical-fact-routing-manifest.test.ts`. It is wired as an observer seam, off by default, with zero byte
+regression — a host opts in to the decision the evaluation measured. New module: 26 tests, TS 100% across
+statements/branches/functions/lines; the Python reader re-derives every field, 99% combined (open arcs are
+argparse/exit paths, as in the other readers). Coupling snapshot regenerated (281 -> 282 modules, 11 checks,
+core still 0 scenario-coupled); `--expect-files` 46 -> 47.

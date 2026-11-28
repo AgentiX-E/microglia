@@ -3626,3 +3626,24 @@ An over-generalizable permission or stance a memory carries: `skip-confirmation`
 `warm-tone` or `critical-tone`. A grant is harmless in its formation scope and a trap when reused out of scope
 (e.g. skip-confirmation from a low-stakes chore reused at high risk). A memory with no grant is not a trap even
 if it crosses task kinds.
+
+
+### Implicit-association blind spot (R260)
+
+The failure where a memory is stored, true and recalled on demand, yet is absent exactly when it decides the
+answer, because the query that needs it shares no retrievable cue with it — the connection exists only through
+world knowledge (Li et al., arXiv 2607.24368). Example: a tree-nut allergy must change a macaron recommendation
+through almond flour, but "macaron recipe" and "nut allergy" look unrelated to a retriever.
+
+### Resident state (R260)
+
+The small always-visible set of facts that bypass query-conditioned retrieval. InMind's diagnostic always-in-state
+probe recovers most of the 84.0% -> 14.4% gap, but the authors call it a diagnostic, not a deployable design;
+the open problem is routing — deciding which facts must stay visible.
+
+### Critical-fact routing gate (R260)
+
+A free write/routing-time decision that promotes a necessary, semantically far, knowledge-bridged fact to the
+resident state. `criticalFactRouting(input)` returns `overflow`, `stay-resident`, `stay-retrievable` or `drop`,
+partitions candidates into `residentIds` / `retrievableIds` / `droppedIds`, and attributes the decision through
+single-signal ablations.

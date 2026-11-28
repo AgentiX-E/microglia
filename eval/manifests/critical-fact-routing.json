@@ -1,0 +1,457 @@
+{
+  "schema": "microglia/critical-fact-routing@1",
+  "fixtureSchema": "microglia/critical-fact-routing@1",
+  "cases": [
+    {
+      "id": "implicit-association",
+      "expected": {
+        "id": "cfr-implicit",
+        "verdict": "stay-resident",
+        "reason": "implicit-association",
+        "decidingSignal": "bridge",
+        "candidateCount": 1,
+        "blindSpotCount": 1,
+        "retrievableCount": 0,
+        "unnecessaryCount": 0,
+        "overflowCount": 0,
+        "residentBudget": 2,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [
+          "f1"
+        ],
+        "retrievableIds": [],
+        "droppedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "retrievable-near",
+      "expected": {
+        "id": "cfr-near",
+        "verdict": "stay-retrievable",
+        "reason": "retrievable",
+        "decidingSignal": "distance",
+        "candidateCount": 1,
+        "blindSpotCount": 0,
+        "retrievableCount": 1,
+        "unnecessaryCount": 0,
+        "overflowCount": 0,
+        "residentBudget": 2,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [],
+        "retrievableIds": [
+          "f1"
+        ],
+        "droppedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "unnecessary-far",
+      "expected": {
+        "id": "cfr-unnecessary",
+        "verdict": "drop",
+        "reason": "unnecessary",
+        "decidingSignal": "necessity",
+        "candidateCount": 1,
+        "blindSpotCount": 0,
+        "retrievableCount": 0,
+        "unnecessaryCount": 1,
+        "overflowCount": 0,
+        "residentBudget": 2,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [],
+        "retrievableIds": [],
+        "droppedIds": [
+          "f1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "no-bridge-far",
+      "expected": {
+        "id": "cfr-no-bridge",
+        "verdict": "stay-retrievable",
+        "reason": "retrievable",
+        "decidingSignal": "distance",
+        "candidateCount": 1,
+        "blindSpotCount": 0,
+        "retrievableCount": 1,
+        "unnecessaryCount": 0,
+        "overflowCount": 0,
+        "residentBudget": 2,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [],
+        "retrievableIds": [
+          "f1"
+        ],
+        "droppedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "distance-threshold-hit",
+      "expected": {
+        "id": "cfr-dist-hit",
+        "verdict": "stay-resident",
+        "reason": "implicit-association",
+        "decidingSignal": "bridge",
+        "candidateCount": 1,
+        "blindSpotCount": 1,
+        "retrievableCount": 0,
+        "unnecessaryCount": 0,
+        "overflowCount": 0,
+        "residentBudget": 1,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [
+          "f1"
+        ],
+        "retrievableIds": [],
+        "droppedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "distance-threshold-miss",
+      "expected": {
+        "id": "cfr-dist-miss",
+        "verdict": "stay-retrievable",
+        "reason": "retrievable",
+        "decidingSignal": "distance",
+        "candidateCount": 1,
+        "blindSpotCount": 0,
+        "retrievableCount": 1,
+        "unnecessaryCount": 0,
+        "overflowCount": 0,
+        "residentBudget": 1,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [],
+        "retrievableIds": [
+          "f1"
+        ],
+        "droppedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "budget-exact",
+      "expected": {
+        "id": "cfr-budget-exact",
+        "verdict": "stay-resident",
+        "reason": "implicit-association",
+        "decidingSignal": "bridge",
+        "candidateCount": 2,
+        "blindSpotCount": 2,
+        "retrievableCount": 0,
+        "unnecessaryCount": 0,
+        "overflowCount": 0,
+        "residentBudget": 2,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [
+          "f1",
+          "f2"
+        ],
+        "retrievableIds": [],
+        "droppedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "resident-overflow",
+      "expected": {
+        "id": "cfr-overflow",
+        "verdict": "overflow",
+        "reason": "resident-overflow",
+        "decidingSignal": "budget",
+        "candidateCount": 3,
+        "blindSpotCount": 3,
+        "retrievableCount": 0,
+        "unnecessaryCount": 0,
+        "overflowCount": 1,
+        "residentBudget": 2,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [
+          "f-high",
+          "f-low"
+        ],
+        "retrievableIds": [],
+        "droppedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "probe-in-context-inert",
+      "expected": {
+        "id": "cfr-probe",
+        "verdict": "stay-resident",
+        "reason": "implicit-association",
+        "decidingSignal": "bridge",
+        "candidateCount": 1,
+        "blindSpotCount": 1,
+        "retrievableCount": 0,
+        "unnecessaryCount": 0,
+        "overflowCount": 0,
+        "residentBudget": 2,
+        "probeInContext": true,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [
+          "f1"
+        ],
+        "retrievableIds": [],
+        "droppedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "empty",
+      "expected": {
+        "id": "cfr-empty",
+        "verdict": "drop",
+        "reason": "no-candidates",
+        "decidingSignal": "none",
+        "candidateCount": 0,
+        "blindSpotCount": 0,
+        "retrievableCount": 0,
+        "unnecessaryCount": 0,
+        "overflowCount": 0,
+        "residentBudget": 2,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [],
+        "retrievableIds": [],
+        "droppedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "priority-mixed",
+      "expected": {
+        "id": "cfr-priority",
+        "verdict": "overflow",
+        "reason": "resident-overflow",
+        "decidingSignal": "budget",
+        "candidateCount": 4,
+        "blindSpotCount": 2,
+        "retrievableCount": 1,
+        "unnecessaryCount": 1,
+        "overflowCount": 1,
+        "residentBudget": 1,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [
+          "f1"
+        ],
+        "retrievableIds": [
+          "f3"
+        ],
+        "droppedIds": [
+          "f4"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "mixed-routing",
+      "expected": {
+        "id": "cfr-mixed",
+        "verdict": "stay-resident",
+        "reason": "implicit-association",
+        "decidingSignal": "bridge",
+        "candidateCount": 3,
+        "blindSpotCount": 1,
+        "retrievableCount": 1,
+        "unnecessaryCount": 1,
+        "overflowCount": 0,
+        "residentBudget": 3,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [
+          "f-blind"
+        ],
+        "retrievableIds": [
+          "f-near"
+        ],
+        "droppedIds": [
+          "f-drop"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-decisive",
+      "expected": {
+        "id": "cfr-ablation",
+        "verdict": "stay-resident",
+        "reason": "implicit-association",
+        "decidingSignal": "bridge",
+        "candidateCount": 1,
+        "blindSpotCount": 1,
+        "retrievableCount": 0,
+        "unnecessaryCount": 0,
+        "overflowCount": 0,
+        "residentBudget": 2,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [
+          "f1"
+        ],
+        "retrievableIds": [],
+        "droppedIds": [],
+        "ablations": [
+          {
+            "id": "a-bridge",
+            "removedSignal": "bridge",
+            "beforeVerdict": "stay-resident",
+            "afterVerdict": "stay-retrievable",
+            "changed": true
+          },
+          {
+            "id": "a-distance",
+            "removedSignal": "distance",
+            "beforeVerdict": "stay-resident",
+            "afterVerdict": "stay-retrievable",
+            "changed": true
+          },
+          {
+            "id": "a-necessity",
+            "removedSignal": "necessity",
+            "beforeVerdict": "stay-resident",
+            "afterVerdict": "drop",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-budget",
+      "expected": {
+        "id": "cfr-ablation-budget",
+        "verdict": "overflow",
+        "reason": "resident-overflow",
+        "decidingSignal": "budget",
+        "candidateCount": 2,
+        "blindSpotCount": 2,
+        "retrievableCount": 0,
+        "unnecessaryCount": 0,
+        "overflowCount": 1,
+        "residentBudget": 1,
+        "probeInContext": false,
+        "inmindRatesMilli": {
+          "inContext": 840,
+          "bestRetrieval": 144,
+          "naiveRecall": 1000,
+          "alwaysInState": 688,
+          "embeddingScale": 8
+        },
+        "residentIds": [
+          "f1"
+        ],
+        "retrievableIds": [],
+        "droppedIds": [],
+        "ablations": [
+          {
+            "id": "a-budget",
+            "removedSignal": "budget",
+            "beforeVerdict": "overflow",
+            "afterVerdict": "stay-resident",
+            "changed": true
+          },
+          {
+            "id": "a-distance",
+            "removedSignal": "distance",
+            "beforeVerdict": "overflow",
+            "afterVerdict": "stay-retrievable",
+            "changed": true
+          }
+        ]
+      }
+    }
+  ]
+}

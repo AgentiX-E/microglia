@@ -278,6 +278,27 @@ export {
 } from './scope-boundary.js';
 
 export {
+  DISTANCE_FLOOR_MILLI,
+  FACT_RISKS,
+  INMIND_RATES_MILLI,
+  ROUTE_ABLATABLE_SIGNALS,
+  ROUTE_REASONS,
+  ROUTE_SIGNALS,
+  ROUTE_VERDICTS,
+  criticalFactRouting,
+  type CriticalFact,
+  type CriticalFactRouting,
+  type CriticalFactRoutingInput,
+  type FactRisk,
+  type RouteAblatableSignal,
+  type RouteAblation,
+  type RouteAblationReading,
+  type RouteReason,
+  type RouteSignal,
+  type RouteVerdict,
+} from './critical-fact-routing.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,
