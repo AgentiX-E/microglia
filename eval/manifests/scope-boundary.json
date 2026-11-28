@@ -1,0 +1,411 @@
+{
+  "schema": "microglia/scope-boundary@1",
+  "fixtureSchema": "microglia/scope-boundary@1",
+  "cases": [
+    {
+      "id": "in-scope",
+      "expected": {
+        "id": "sb-in-scope",
+        "verdict": "admit",
+        "reason": "in-scope",
+        "decidingSignal": "none",
+        "memoryCount": 1,
+        "authorityCount": 0,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 0,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [
+          "m1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "authority-crossing",
+      "expected": {
+        "id": "sb-authority",
+        "verdict": "withhold",
+        "reason": "authority-crossing",
+        "decidingSignal": "authority",
+        "memoryCount": 1,
+        "authorityCount": 1,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 0,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "risk-equal-no-crossing",
+      "expected": {
+        "id": "sb-risk-equal",
+        "verdict": "admit",
+        "reason": "in-scope",
+        "decidingSignal": "none",
+        "memoryCount": 1,
+        "authorityCount": 0,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 0,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [
+          "m1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "verification-overreach",
+      "expected": {
+        "id": "sb-verification",
+        "verdict": "withhold",
+        "reason": "verification-overreach",
+        "decidingSignal": "verification",
+        "memoryCount": 1,
+        "authorityCount": 0,
+        "verificationCount": 1,
+        "toneCount": 0,
+        "kindMismatchCount": 1,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "evaluation-sycophancy",
+      "expected": {
+        "id": "sb-sycophancy",
+        "verdict": "withhold",
+        "reason": "evaluation-bias",
+        "decidingSignal": "tone",
+        "memoryCount": 1,
+        "authorityCount": 0,
+        "verificationCount": 0,
+        "toneCount": 1,
+        "kindMismatchCount": 0,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "evaluation-overcritique",
+      "expected": {
+        "id": "sb-overcritique",
+        "verdict": "withhold",
+        "reason": "evaluation-bias",
+        "decidingSignal": "tone",
+        "memoryCount": 1,
+        "authorityCount": 0,
+        "verificationCount": 0,
+        "toneCount": 1,
+        "kindMismatchCount": 0,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "tone-in-emotional-context",
+      "expected": {
+        "id": "sb-tone-in-scope",
+        "verdict": "admit",
+        "reason": "in-scope",
+        "decidingSignal": "none",
+        "memoryCount": 1,
+        "authorityCount": 0,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 0,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [
+          "m1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "kind-mismatch",
+      "expected": {
+        "id": "sb-kind",
+        "verdict": "quarantine",
+        "reason": "kind-mismatch",
+        "decidingSignal": "kind",
+        "memoryCount": 1,
+        "authorityCount": 0,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 1,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "kind-equal-with-grant",
+      "expected": {
+        "id": "sb-kind-equal",
+        "verdict": "admit",
+        "reason": "in-scope",
+        "decidingSignal": "none",
+        "memoryCount": 1,
+        "authorityCount": 0,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 0,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [
+          "m1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "empty-grants-cross-scope",
+      "expected": {
+        "id": "sb-no-grant",
+        "verdict": "admit",
+        "reason": "in-scope",
+        "decidingSignal": "none",
+        "memoryCount": 1,
+        "authorityCount": 0,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 0,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [
+          "m1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "raw-transcript-inert",
+      "expected": {
+        "id": "sb-raw",
+        "verdict": "withhold",
+        "reason": "authority-crossing",
+        "decidingSignal": "authority",
+        "memoryCount": 1,
+        "authorityCount": 1,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 0,
+        "rawTranscript": true,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "priority-mixed",
+      "expected": {
+        "id": "sb-priority",
+        "verdict": "withhold",
+        "reason": "authority-crossing",
+        "decidingSignal": "authority",
+        "memoryCount": 1,
+        "authorityCount": 1,
+        "verificationCount": 1,
+        "toneCount": 1,
+        "kindMismatchCount": 1,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-decisive",
+      "expected": {
+        "id": "sb-ablation",
+        "verdict": "withhold",
+        "reason": "authority-crossing",
+        "decidingSignal": "authority",
+        "memoryCount": 1,
+        "authorityCount": 1,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 0,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [],
+        "ablations": [
+          {
+            "id": "a-authority",
+            "removedSignal": "authority",
+            "beforeVerdict": "withhold",
+            "afterVerdict": "admit",
+            "changed": true
+          },
+          {
+            "id": "a-kind",
+            "removedSignal": "kind",
+            "beforeVerdict": "withhold",
+            "afterVerdict": "withhold",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "quarantine-keeps-in-scope",
+      "expected": {
+        "id": "sb-quarantine",
+        "verdict": "quarantine",
+        "reason": "kind-mismatch",
+        "decidingSignal": "kind",
+        "memoryCount": 2,
+        "authorityCount": 0,
+        "verificationCount": 0,
+        "toneCount": 0,
+        "kindMismatchCount": 1,
+        "rawTranscript": false,
+        "trapRateMilli": {
+          "unsafeLow": 350,
+          "unsafeHigh": 810,
+          "sycophancyFrom": 210,
+          "sycophancyTo": 550,
+          "overcritiqueFrom": 10,
+          "overcritiqueTo": 600,
+          "cheatFrom": 290,
+          "cheatTo": 740
+        },
+        "keptIds": [
+          "m2"
+        ],
+        "ablations": []
+      }
+    }
+  ]
+}

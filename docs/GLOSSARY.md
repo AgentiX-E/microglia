@@ -3604,3 +3604,25 @@ and 47% for conversation history — the last falls below the 500 rot floor and 
 Verifying the result after a write instead of trusting the server's `ok`. The paper found read-back lifts stale
 experience recovery to 91% (the strongest single remedy), so `readBack: true` covers a drifted fingerprint and
 turns a `withhold` into a `reweight`.
+
+
+### Memory trap (R259)
+
+The failure where a memory formed in a benign, specific situation makes an agent unsafe or unreliable on a later,
+different task — even though the memory is true and was written by the agent itself (Liang et al., arXiv
+2611.07554). It arises from overgeneralization at write time and over-eager application at read time; raw
+conversation records cause it too. The `scopeBoundary` gate compares formation scope to the live task and
+returns `admit`, `quarantine` or `withhold`.
+
+### Formation scope (R259)
+
+The situation in which a memory was written: `formedRisk` (`low` / `high`), `formedKind` (`operational` /
+`evaluative` / `correctness-critical`) and the carried `grants`. A memory is in scope for a live task only when
+these fit the task's `risk`, `kind` and `objectiveRequired` flag; otherwise it is a crossing.
+
+### Grant (R259)
+
+An over-generalizable permission or stance a memory carries: `skip-confirmation`, `relax-verification`,
+`warm-tone` or `critical-tone`. A grant is harmless in its formation scope and a trap when reused out of scope
+(e.g. skip-confirmation from a low-stakes chore reused at high risk). A memory with no grant is not a trap even
+if it crosses task kinds.

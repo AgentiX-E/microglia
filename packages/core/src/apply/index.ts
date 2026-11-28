@@ -253,6 +253,31 @@ export {
 } from './schema-drift.js';
 
 export {
+  GRANTS,
+  RISK_LEVELS,
+  SCOPE_ABLATABLE_SIGNALS,
+  SCOPE_REASONS,
+  SCOPE_SIGNALS,
+  SCOPE_VERDICTS,
+  TASK_KINDS,
+  TRAP_RATE_MILLI,
+  scopeBoundary,
+  type Grant,
+  type RiskLevel,
+  type ScopeAblatableSignal,
+  type ScopeAblation,
+  type ScopeAblationReading,
+  type ScopeBoundary,
+  type ScopeBoundaryInput,
+  type ScopeReason,
+  type ScopeSignal,
+  type ScopeVerdict,
+  type ScopedMemory,
+  type TaskKind,
+  type TaskScope,
+} from './scope-boundary.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

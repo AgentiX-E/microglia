@@ -6770,3 +6770,36 @@ a host opts in to the decision the evaluation measured. New module: 27 tests, TS
 statements/branches/functions/lines; the Python reader re-derives every field, 99% combined (open arcs are
 argparse/exit paths, as in the other readers). Coupling snapshot regenerated (279 → 280 modules, 11 checks,
 core still 0 scenario-coupled); `--expect-files` 44 → 45.
+
+
+### R259 — Scope boundary: the injection-time memory-trap gate
+
+R244-R258 gate what is written, revised, revoked, trusted, assembled, replayed and proposed. None asks the
+question the Memory Trap (arXiv 2611.07554) showed decides whether a memory helps or hurts when it is injected:
+*was this memory formed in a situation whose risk, task kind and carried grant fit the live task, or is it a
+scope overgeneralization that will make the host less safe than with no memory?* The paper's harm is large and
+falsifiable: unsafe actions ~0% -> 35-81%, sycophancy 21%->55%, false critique 1%->60%, ImpossibleBench cheating
+29%->74%. It arises both from overgeneralization at write time and from over-eager application at read time;
+raw conversation records cause it too.
+
+`packages/core/src/apply/scope-boundary.ts` is that question as a pure function. Inputs: `task`
+(`{ risk, kind, objectiveRequired }` with closed `RISK_LEVELS` and `TASK_KINDS`), retrieved `memories`
+(`{ id, formedRisk, formedKind, grants }` with `grants` in the closed `GRANTS` vocabulary), an inert
+`rawTranscript` boolean, and optional `ablations`. The module derives integer `authorityCount`,
+`verificationCount`, `toneCount` and `kindMismatchCount` from the same bytes, then returns a verdict from a
+five-rung severity ladder: `authority-crossing`, `verification-overreach` and `evaluation-bias` -> `withhold`;
+`kind-mismatch` -> `quarantine`; `in-scope` -> `admit`. The published trap rates are exported as
+`TRAP_RATE_MILLI` constants for reader binding, never scored. `rawTranscript` is recorded in the output but
+never enters a firing rung. All firing rungs are collected and the strictest wins by a severity table; the
+`decidingSignal` is derived from the winning reason, never supplied by the caller. Ablations re-run the ladder
+with one signal neutralised and report `beforeVerdict` / `afterVerdict` / `changed`, naming the marginal
+contribution of each gate. All quantities are integers; no model, clock, network or host-domain coupling.
+
+This module is exported from the `apply` barrel and follows the three-reader contract: the TS product, the
+independent `eval/tools/scope_boundary.py` reader (which re-derives the four crossing counts, rungs, verdict,
+signal, kept ids and ablations from fixture bytes with no shared code), and the field-by-field manifest binding
+in `scope-boundary-manifest.test.ts`. It is wired as an observer seam, off by default, with zero byte regression
+— a host opts in to the decision the evaluation measured. New module: 26 tests, TS 100% across
+statements/branches/functions/lines; the Python reader re-derives every field, 99% combined (open arcs are
+argparse/exit paths, as in the other readers). Coupling snapshot regenerated (280 -> 281 modules, 11 checks,
+core still 0 scenario-coupled); `--expect-files` 45 -> 46.

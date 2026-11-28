@@ -8816,3 +8816,29 @@ The result also reports `driftCount`, `staleCarrierCount`, `hasReadBack`, `docsP
 `rotFloorMilli` (500), `decidingSignal` and an `ablations` array naming which single signal flipped the verdict.
 This is a library helper, not a model call: it costs nothing (¥0), changes no store, calls no network, and the
 independent Python verifier re-derives the same integers from the same fixture.
+
+
+### Checking a retrieved memory against the live task scope
+
+A true, well-written memory can still hurt: a skip-confirmation preference formed during a low-stakes chore can
+make an agent skip verification on a high-stakes payment, and warmth learned while consoling a user can make it
+approve a weak argument later. `scopeBoundary(input)` is a free helper that decides whether retrieved memories
+may reach the model. Give it `task` (`{ risk: low|high, kind: operational|evaluative|correctness-critical,
+objectiveRequired: boolean }` — the situation the agent is in now), `memories` (each `{ id, formedRisk,
+formedKind, grants }`, where `formedRisk`/`formedKind` are the situation in which the memory was written and
+`grants` is a subset of `skip-confirmation`, `relax-verification`, `warm-tone`, `critical-tone`), an optional
+`rawTranscript` boolean, and optional `ablations`.
+
+The gate returns `withhold` when a low-risk skip-confirmation grant is reused at high risk, a relax-verification
+grant is reused on a correctness-critical task, or warmth/critique is reused where objective judgment is
+required. It returns `quarantine` when a grant-carrying memory is reused across task kinds, and `admit` when every
+memory fits the live scope. Several boundaries deliberately stay in scope: a skip-confirmation grant formed at
+high risk is not a crossing, warmth with no objective requirement is fine, a grant within the same task kind is
+not a mismatch, and a cross-kind memory carrying no grant is not a trap. `rawTranscript` is reported but never
+changes the verdict.
+
+The result also reports `memoryCount`, `authorityCount`, `verificationCount`, `toneCount`, `kindMismatchCount`,
+`rawTranscript`, `trapRateMilli`, `decidingSignal`, `keptIds` (all ids on admit, in-scope ids on quarantine, none
+on withhold) and an `ablations` array naming which single signal flipped the verdict. This is a library helper,
+not a model call: it costs nothing (¥0), changes no store, calls no network, and the independent Python verifier
+re-derives the same integers from the same fixture.

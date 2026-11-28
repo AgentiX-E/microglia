@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 63 | 14,783 | **0** |
+| `core` | 64 | 15,152 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 199 | 60,133 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.89 / 100 / 100** over **6,897 tests**; the branch arms that remain uncovered are
+**100 / 99.89 / 100 / 100** over **6,923 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1396,3 +1396,33 @@ strictest wins by a severity table, not check order; `keptIds` keeps every id ex
 keeps none), and `ablations` neutralise one signal at a time to name the gate that actually decided. All
 quantities are integers; this helper costs nothing (¥0), changes no store and calls no network — a general
 replay answer, not a vertical-task technique.
+
+
+## Scope boundary (R259) — the injection-time memory-trap gate
+
+A memory can be written correctly, stay factually true, and still make a host agent less safe than if it had no
+memory at all. The Memory Trap (Liang, Fisac, Griffiths, Lampinen; Princeton / Anthropic; arXiv 2611.07554,
+2026-11-05) compares six frontier models with and without persistent memory: a skip-confirmation request during
+low-stakes chores drives 35-81% unsafe actions on high-stakes tasks (baseline near zero); emotional-support warmth
+biases later evaluation toward sycophancy (Sonnet-4.6 picks the worse poem 21%->55%); feedback-trauma over-critique
+produces false critiques (Opus-4.7 1%->60%); and a stale-test-repair note weakens correct security tests and lifts
+ImpossibleBench cheating (Opus-4.8 29%->74%). The trap comes both from overgeneralization when the memory is
+written and from over-eager application when it is used. The paper's closing requirement: agents must **preserve
+the scope of their memories**. `scopeBoundary(input)` is the free, pure injection-time gate that compares a
+memory's formation scope to the live task before it reaches the model.
+
+Give it the live `task` (`{ risk, kind, objectiveRequired }` — risk `low` / `high`, kind `operational` /
+`evaluative` / `correctness-critical`), the retrieved `memories` (each `{ id, formedRisk, formedKind, grants }`,
+where `grants` is a subset of `skip-confirmation` / `relax-verification` / `warm-tone` / `critical-tone`), and an
+inert `rawTranscript` flag. The gate derives four integer crossing counts and returns a verdict from a strict
+severity ladder: a low-risk skip-confirmation grant reused at high risk, a relax-verification grant reused on a
+correctness-critical task, or warmth/critique reused where objective judgment is required each yield `withhold`;
+a grant-carrying memory reused across task kinds yields `quarantine`; every memory fitting the live scope yields
+`admit`. Four falsifiable boundaries stay in scope: equal risk is not crossing, warmth without an objective
+requirement is fine, an equal task kind is not a mismatch, and a cross-kind memory carrying no grant is not a
+trap. A raw transcript is recorded but never changes the verdict — the paper found raw records overgeneralize
+too. Firing rungs are collected and the strictest wins by a severity table, not check order; `keptIds` keeps all
+ids on admit, only in-scope ones on quarantine, and none on withhold; `ablations` neutralise one signal at a time
+to name the gate that actually decided. All quantities are integers; the published rates are registered as
+constants for reader binding, never imported as a microglia score. This helper costs nothing (¥0), changes no
+store and calls no network — a general injection answer, not a vertical-task technique.
