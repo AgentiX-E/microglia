@@ -6864,3 +6864,31 @@ signal, cost and ablations from fixture bytes with no shared code), and the fiel
 New module: 29 tests, TS 100% across statements/branches/functions/lines; the Python reader re-derives every
 field at 98.65% (open arcs are self-test and argparse/exit paths, as in the other readers). Coupling snapshot
 regenerated (282 -> 283 modules, 11 checks, core still 0 scenario-coupled); `--expect-files` 47 -> 48.
+
+
+### Obsolete-competition memory (R262)
+
+`packages/core/src/apply/obsolete-competition.ts` answers an assembly-time question the other apply gates do
+not ask: is an obsolete version of a fact occupying the injection window beside its current version, even
+though both were retrieved? Obsolete Facts (Poikarayil et al., arXiv 2610.36308) shows that with the newest
+statement present in every retrieved set, an obsolete same-fact competitor still drops accuracy sharply
+(Qwen2.5 100% -> 44.6%, Qwen3 100% -> 87.8%) and a larger evidence budget makes it worse (45% -> 32%).
+Inputs: `statements` (`{ id, factKey, serial, tokens }`), `budgetTokens`, an inert `latestPresent`, and
+optional `ablations`. The module builds the window by admitting statements within the token budget, then
+returns a verdict from a four-rung severity ladder: `superseded-injected` -> `retire`, `superseded-stored`
+-> `retain`, `clean` / `no-window` -> `retain`. A competitor is a same-factKey, strictly-lower-serial
+statement whose superseder is found in the whole store (visited via a fact-key maximum map) — non-local, as
+in R261; ablation `locality` restricts the search to the window. Three falsifiable boundaries: competitor
+vs unrelated noise (different factKey), strict `>` supersession (equal serial is safe), and the inert gold
+audit. `injectedTokens` / `freedTokens` / `freedMilli` account for token cost; `OBSOLETE_RATES_MILLI` is
+exported for reader binding, never scored. All quantities are integers; no model, clock, network or
+host-domain coupling.
+
+This module is exported from the `apply` barrel and follows the three-reader contract: the TS product, the
+independent `eval/tools/obsolete_competition.py` reader (which re-derives the window, partitions, rungs,
+verdict, signal, cost and ablations from fixture bytes with no shared code), and the field-by-field manifest
+binding in `obsolete-competition-manifest.test.ts`. It is wired as an observer seam, off by default, with
+zero byte regression. New module: 34 tests, TS 100% across statements/branches/functions/lines; the Python
+reader re-derives every field at 97.79% (open arcs are self-test and argparse/exit paths, as in the other
+readers). Coupling snapshot regenerated (283 -> 284 modules, 11 checks, core still 0 scenario-coupled);
+`--expect-files` 48 -> 49.

@@ -8893,3 +8893,28 @@ The result reports `verdict`, `reason`, `decidingSignal`, the `failedCount` / `s
 `ablations` array (transitive / superseded / provenance) naming which single signal flipped the verdict. This is
 a library helper, not a model call: it costs nothing (¥0), changes no store, calls no network, and the independent
 Python verifier re-derives the same integers from the same fixture.
+
+
+### Retiring an obsolete competitor (R262)
+
+A cached fact can be current somewhere in the store and still be injected in an obsolete version beside the
+current one — and the reader may choose the old value. `obsoleteCompetition(input)` is a free helper that
+decides at assembly time which statements to retire before injection. Give it `statements` (each
+`{ id, factKey, serial, tokens }` — the fact key and version the statement is about), `budgetTokens`, an
+inert `latestPresent` audit flag, and optional `ablations`.
+
+Statements are admitted in order while their tokens fit the budget. The gate returns `retire` when an
+admitted statement is an obsolete competitor: its `factKey` has a strictly higher `serial` somewhere in the
+store. It returns `retain` when an obsolete statement was kept out of the window by the budget (it will not
+be injected), when the window is clean, or when the window is empty. Boundaries deliberately kept
+falsifiable: a different `factKey` is harmless noise, not a competitor; an equal `serial` does not supersede;
+and the `latestPresent` audit flag is recorded but never changes the verdict — a failed audit does not
+excuse the competitor, because invalidation is decided by the store, not by what was retrieved. The
+superseder is searched in the whole store, so a competitor survives only if no higher version exists anywhere.
+
+The result reports `verdict`, `reason`, `decidingSignal`, the `currentCount` / `supersededCount` /
+`storedSupersededCount` partition, `windowCount`, `injectedTokens` / `freedTokens` / `freedMilli`,
+`windowIds`, the `retainedIds` / `retiredIds` partition and an `ablations` array (`supersession` / `window` /
+`locality`) naming which single signal flipped the verdict. This is a library helper, not a model call: it
+costs nothing (¥0), changes no store, calls no network, and the independent Python verifier re-derives the
+same integers from the same fixture.

@@ -1,0 +1,706 @@
+{
+  "schema": "microglia/obsolete-competition@1",
+  "fixtureSchema": "microglia/obsolete-competition@1",
+  "cases": [
+    {
+      "id": "empty",
+      "expected": {
+        "id": "oc-empty",
+        "verdict": "retain",
+        "reason": "no-window",
+        "decidingSignal": "none",
+        "statementCount": 0,
+        "windowCount": 0,
+        "currentCount": 0,
+        "supersededCount": 0,
+        "storedSupersededCount": 0,
+        "injectedTokens": 0,
+        "freedTokens": 0,
+        "freedMilli": 0,
+        "latestPresent": false,
+        "budgetTokens": 100,
+        "windowIds": [],
+        "retainedIds": [],
+        "retiredIds": [],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "clean-current",
+      "expected": {
+        "id": "oc-clean",
+        "verdict": "retain",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "statementCount": 1,
+        "windowCount": 1,
+        "currentCount": 1,
+        "supersededCount": 0,
+        "storedSupersededCount": 0,
+        "injectedTokens": 10,
+        "freedTokens": 0,
+        "freedMilli": 0,
+        "latestPresent": true,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1"
+        ],
+        "retainedIds": [
+          "s1"
+        ],
+        "retiredIds": [],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "unrelated-noise",
+      "expected": {
+        "id": "oc-unrelated",
+        "verdict": "retain",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "statementCount": 2,
+        "windowCount": 2,
+        "currentCount": 2,
+        "supersededCount": 0,
+        "storedSupersededCount": 0,
+        "injectedTokens": 20,
+        "freedTokens": 0,
+        "freedMilli": 0,
+        "latestPresent": false,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1",
+          "s2"
+        ],
+        "retainedIds": [
+          "s1",
+          "s2"
+        ],
+        "retiredIds": [],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "obsolete-injected",
+      "expected": {
+        "id": "oc-injected",
+        "verdict": "retire",
+        "reason": "superseded-injected",
+        "decidingSignal": "supersession",
+        "statementCount": 3,
+        "windowCount": 3,
+        "currentCount": 2,
+        "supersededCount": 1,
+        "storedSupersededCount": 0,
+        "injectedTokens": 30,
+        "freedTokens": 10,
+        "freedMilli": 333,
+        "latestPresent": true,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "retainedIds": [
+          "s2",
+          "s3"
+        ],
+        "retiredIds": [
+          "s1"
+        ],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "strict-serial-equal",
+      "expected": {
+        "id": "oc-equal",
+        "verdict": "retain",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "statementCount": 2,
+        "windowCount": 2,
+        "currentCount": 2,
+        "supersededCount": 0,
+        "storedSupersededCount": 0,
+        "injectedTokens": 20,
+        "freedTokens": 0,
+        "freedMilli": 0,
+        "latestPresent": false,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1",
+          "s2"
+        ],
+        "retainedIds": [
+          "s1",
+          "s2"
+        ],
+        "retiredIds": [],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "latest-present-inert",
+      "expected": {
+        "id": "oc-latest-yes",
+        "verdict": "retire",
+        "reason": "superseded-injected",
+        "decidingSignal": "supersession",
+        "statementCount": 2,
+        "windowCount": 2,
+        "currentCount": 1,
+        "supersededCount": 1,
+        "storedSupersededCount": 0,
+        "injectedTokens": 20,
+        "freedTokens": 10,
+        "freedMilli": 500,
+        "latestPresent": true,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1",
+          "s2"
+        ],
+        "retainedIds": [
+          "s2"
+        ],
+        "retiredIds": [
+          "s1"
+        ],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "latest-absent-inert",
+      "expected": {
+        "id": "oc-latest-no",
+        "verdict": "retire",
+        "reason": "superseded-injected",
+        "decidingSignal": "supersession",
+        "statementCount": 2,
+        "windowCount": 2,
+        "currentCount": 1,
+        "supersededCount": 1,
+        "storedSupersededCount": 0,
+        "injectedTokens": 20,
+        "freedTokens": 10,
+        "freedMilli": 500,
+        "latestPresent": false,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1",
+          "s2"
+        ],
+        "retainedIds": [
+          "s2"
+        ],
+        "retiredIds": [
+          "s1"
+        ],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "obsolete-stored-outside-window",
+      "expected": {
+        "id": "oc-stored",
+        "verdict": "retain",
+        "reason": "superseded-stored",
+        "decidingSignal": "window",
+        "statementCount": 2,
+        "windowCount": 1,
+        "currentCount": 1,
+        "supersededCount": 0,
+        "storedSupersededCount": 1,
+        "injectedTokens": 10,
+        "freedTokens": 0,
+        "freedMilli": 0,
+        "latestPresent": false,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1"
+        ],
+        "retainedIds": [
+          "s1"
+        ],
+        "retiredIds": [],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "current-pushed-out-by-budget",
+      "expected": {
+        "id": "oc-pushed",
+        "verdict": "retire",
+        "reason": "superseded-injected",
+        "decidingSignal": "supersession",
+        "statementCount": 2,
+        "windowCount": 1,
+        "currentCount": 0,
+        "supersededCount": 1,
+        "storedSupersededCount": 0,
+        "injectedTokens": 90,
+        "freedTokens": 90,
+        "freedMilli": 1000,
+        "latestPresent": true,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1"
+        ],
+        "retainedIds": [],
+        "retiredIds": [
+          "s1"
+        ],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "budget-narrow",
+      "expected": {
+        "id": "oc-budget-narrow",
+        "verdict": "retire",
+        "reason": "superseded-injected",
+        "decidingSignal": "supersession",
+        "statementCount": 4,
+        "windowCount": 2,
+        "currentCount": 1,
+        "supersededCount": 1,
+        "storedSupersededCount": 1,
+        "injectedTokens": 20,
+        "freedTokens": 10,
+        "freedMilli": 500,
+        "latestPresent": true,
+        "budgetTokens": 25,
+        "windowIds": [
+          "s1",
+          "s2"
+        ],
+        "retainedIds": [
+          "s2"
+        ],
+        "retiredIds": [
+          "s1"
+        ],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "budget-wide",
+      "expected": {
+        "id": "oc-budget-wide",
+        "verdict": "retire",
+        "reason": "superseded-injected",
+        "decidingSignal": "supersession",
+        "statementCount": 4,
+        "windowCount": 4,
+        "currentCount": 2,
+        "supersededCount": 2,
+        "storedSupersededCount": 0,
+        "injectedTokens": 40,
+        "freedTokens": 20,
+        "freedMilli": 500,
+        "latestPresent": true,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ],
+        "retainedIds": [
+          "s2",
+          "s4"
+        ],
+        "retiredIds": [
+          "s1",
+          "s3"
+        ],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "token-exact-boundary",
+      "expected": {
+        "id": "oc-token-exact",
+        "verdict": "retain",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "statementCount": 1,
+        "windowCount": 1,
+        "currentCount": 1,
+        "supersededCount": 0,
+        "storedSupersededCount": 0,
+        "injectedTokens": 10,
+        "freedTokens": 0,
+        "freedMilli": 0,
+        "latestPresent": false,
+        "budgetTokens": 10,
+        "windowIds": [
+          "s1"
+        ],
+        "retainedIds": [
+          "s1"
+        ],
+        "retiredIds": [],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "token-over-boundary",
+      "expected": {
+        "id": "oc-token-over",
+        "verdict": "retain",
+        "reason": "no-window",
+        "decidingSignal": "none",
+        "statementCount": 1,
+        "windowCount": 0,
+        "currentCount": 0,
+        "supersededCount": 0,
+        "storedSupersededCount": 0,
+        "injectedTokens": 0,
+        "freedTokens": 0,
+        "freedMilli": 0,
+        "latestPresent": false,
+        "budgetTokens": 10,
+        "windowIds": [],
+        "retainedIds": [],
+        "retiredIds": [],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-supersession",
+      "expected": {
+        "id": "oc-ablate-supersession",
+        "verdict": "retire",
+        "reason": "superseded-injected",
+        "decidingSignal": "supersession",
+        "statementCount": 2,
+        "windowCount": 2,
+        "currentCount": 1,
+        "supersededCount": 1,
+        "storedSupersededCount": 0,
+        "injectedTokens": 20,
+        "freedTokens": 10,
+        "freedMilli": 500,
+        "latestPresent": true,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1",
+          "s2"
+        ],
+        "retainedIds": [
+          "s2"
+        ],
+        "retiredIds": [
+          "s1"
+        ],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": [
+          {
+            "id": "a-supersession",
+            "removedSignal": "supersession",
+            "beforeVerdict": "retire",
+            "afterVerdict": "retain",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-window",
+      "expected": {
+        "id": "oc-ablate-window",
+        "verdict": "retain",
+        "reason": "superseded-stored",
+        "decidingSignal": "window",
+        "statementCount": 2,
+        "windowCount": 1,
+        "currentCount": 1,
+        "supersededCount": 0,
+        "storedSupersededCount": 1,
+        "injectedTokens": 10,
+        "freedTokens": 0,
+        "freedMilli": 0,
+        "latestPresent": false,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1"
+        ],
+        "retainedIds": [
+          "s1"
+        ],
+        "retiredIds": [],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": [
+          {
+            "id": "a-window",
+            "removedSignal": "window",
+            "beforeVerdict": "retain",
+            "afterVerdict": "retire",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-locality",
+      "expected": {
+        "id": "oc-ablate-locality",
+        "verdict": "retire",
+        "reason": "superseded-injected",
+        "decidingSignal": "supersession",
+        "statementCount": 2,
+        "windowCount": 1,
+        "currentCount": 0,
+        "supersededCount": 1,
+        "storedSupersededCount": 0,
+        "injectedTokens": 90,
+        "freedTokens": 90,
+        "freedMilli": 1000,
+        "latestPresent": true,
+        "budgetTokens": 100,
+        "windowIds": [
+          "s1"
+        ],
+        "retainedIds": [],
+        "retiredIds": [
+          "s1"
+        ],
+        "ratesMilli": {
+          "qwen25Clean": 1000,
+          "qwen25Competing": 446,
+          "qwen3Clean": 1000,
+          "qwen3Competing": 878,
+          "bm25Budget64": 450,
+          "bm25Budget512": 320,
+          "conflict64": 257,
+          "conflict512": 122,
+          "noConflict64": 1000,
+          "noConflict512": 885,
+          "harmfulStale": 1000,
+          "supportAudit": 1000
+        },
+        "ablations": [
+          {
+            "id": "a-locality",
+            "removedSignal": "locality",
+            "beforeVerdict": "retire",
+            "afterVerdict": "retain",
+            "changed": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -3672,3 +3672,28 @@ A free read-time decision that expands a verdict's derived-from keys into a tran
 `withdraw`, `recheck` or `trust`. `dependencyTether(input)` partitions candidates into `withdrawnIds` /
 `recheckedIds` / `trustedIds`, accounts for `checksSavedMilli`, and attributes the decision through single-signal
 ablations (transitive / superseded / provenance).
+
+
+### Obsolete competitor (R262)
+
+A memory statement that is the same fact (`factKey`) as another statement but carries a strictly lower
+`serial`. Obsolete Facts (arXiv 2610.36308) shows it is more harmful than an unrelated statement of equal
+size: given both versions, a reader often selects the stale one.
+
+### Version competition (R262)
+
+The situation at assembly time when an obsolete competitor and its current version are both present in the
+injection window. `obsoleteCompetition` resolves it by retiring the obsolete statement before the reader
+sees it.
+
+### Non-local supersession (R262)
+
+The property that a statement's superseder need not be in the retrieval window — a higher version may exist
+anywhere in the store. microglia's gate searches the whole store; its `locality` ablation restricts the
+search to the window, which flips the verdict and proves the gate is non-local.
+
+### Inert gold audit (R262)
+
+The `latestPresent` flag recording whether the newest statement was retrieved. It is echoed but never
+consulted, because retrieving the correct fact does not prevent an obsolete competitor from being selected —
+the audit is a diagnostic, not a deployable decision rule.

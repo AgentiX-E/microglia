@@ -319,6 +319,24 @@ export {
 } from './dependency-tether.js';
 
 export {
+  obsoleteCompetition,
+  OBSOLETE_ABLATABLE_SIGNALS,
+  OBSOLETE_REASONS,
+  OBSOLETE_RATES_MILLI,
+  OBSOLETE_SIGNALS,
+  OBSOLETE_VERDICTS,
+  type ObsoleteAblatableSignal,
+  type ObsoleteAblation,
+  type ObsoleteAblationReading,
+  type ObsoleteCompetition,
+  type ObsoleteCompetitionInput,
+  type ObsoleteReason,
+  type ObsoleteSignal,
+  type ObsoleteStatement,
+  type ObsoleteVerdict,
+} from './obsolete-competition.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

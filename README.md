@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 66 | 15,964 | **0** |
+| `core` | 67 | 16,341 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 199 | 60,133 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.89 / 100 / 100** over **6,978 tests**; the branch arms that remain uncovered are
+**100 / 99.89 / 100 / 100** over **7,012 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1487,3 +1487,34 @@ over verifying everything, and `ablations` (transitive / superseded / provenance
 to name the gate that actually decided. The published rates are registered as constants for reader binding,
 never imported as a microglia score. This helper costs nothing (¥0), changes no store and calls no network — a
 general read-time answer, not a vertical-task technique.
+
+
+## Obsolete-competition memory (R262) — retire a stale competitor before assembly
+
+Retrieving the correct fact is not enough. "When Retrieval Is Not Enough: Obsolete Facts in Agent Memory"
+(Poikarayil et al., NeurIPS 2026 PALM workshop; arXiv 2610.36308) separates retrieval from selection on the
+single-hop FactConsolidation task. Under a frozen prompt and a fixed four-statement evidence set, replacing
+one unrelated statement with an obsolete competitor (the same fact's older version) drops Qwen2.5-7B from
+100% to 44.6% and Qwen3-14B from 100% to 87.8%, with all 50 harmful paired flips selecting the stale value.
+On a 6K history, BM25 accuracy falls monotonically from 45% at a 64-token evidence budget to 32% at 512
+tokens, even though a gold-assisted audit finds the newest statement in every retrieved set. The authors
+stop short of a complete algorithm and recommend retiring, down-weighting, or marking superseded facts
+inactive. `obsoleteCompetition(input)` is the free, pure assembly-time answer.
+
+Give it `statements` (each `{ id, factKey, serial, tokens }` — the exact facts about to be injected), a
+`budgetTokens` injection budget, an inert `latestPresent` audit flag, and optional `ablations`. Statements
+are admitted in input order while their running token total stays within budget. A competitor is only a
+statement on the same `factKey` with a strictly lower `serial` whose superseder exists anywhere in the
+store — a different `factKey` is harmless noise, and an equal `serial` is safe. An admitted obsolete
+competitor yields `retire` (`superseded-injected`); an obsolete statement kept out of the window by the
+budget yields `retain` (`superseded-stored`, reported but not injected); a clean window yields `retain`,
+and an empty window is vacuously retained. A four-rung severity table picks the strictest firing reason
+regardless of check order. Three falsifiable boundaries are pinned: competitor vs unrelated noise, strict
+serial supersession (`>` only), and the inert gold audit — `latestPresent` is echoed but never consulted,
+because retrieving the latest does not excuse the competitor. Supersession is non-local: a superseder pushed
+out of the window by the budget still retires the injected old statement; the `locality` ablation neutralises
+this and flips the verdict. `retainedIds` / `retiredIds` partition the window, `freedMilli` reports the share
+of injected tokens freed by retirement, and the `supersession` / `window` / `locality` ablations name the gate
+that actually decided. The published rates are registered as constants for reader binding, never imported
+as a microglia score. This helper costs nothing (¥0), changes no store and calls no network — a general
+assembly-time answer, not a vertical-task technique.

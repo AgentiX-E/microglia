@@ -1,0 +1,210 @@
+{
+  "schema": "microglia/obsolete-competition@1",
+  "note": "Obsolete-Facts (arXiv 2610.36308, Poikarayil et al., NeurIPS 2026 PALM) assembly-time competition cases. Published findings are registered as constants only, never imported as a microglia score.",
+  "cases": [
+    {
+      "id": "empty",
+      "note": "No statements at all: vacuously retain, nothing to inject.",
+      "input": {
+        "id": "oc-empty",
+        "statements": [],
+        "budgetTokens": 100,
+        "latestPresent": false
+      }
+    },
+    {
+      "id": "clean-current",
+      "note": "One statement, no higher version of its fact on record: clean, retain.",
+      "input": {
+        "id": "oc-clean",
+        "statements": [{ "id": "s1", "factKey": "f1", "serial": 2, "tokens": 10 }],
+        "budgetTokens": 100,
+        "latestPresent": true
+      }
+    },
+    {
+      "id": "unrelated-noise",
+      "note": "Falsifiable boundary: statements on different factKeys are unrelated noise, not competitors — neither is retired.",
+      "input": {
+        "id": "oc-unrelated",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 2, "tokens": 10 },
+          { "id": "s2", "factKey": "f2", "serial": 1, "tokens": 10 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": false
+      }
+    },
+    {
+      "id": "obsolete-injected",
+      "note": "The A/B contrast: an obsolete competing statement (same factKey, lower serial) sits beside the latest in the injection window. Retire the obsolete one.",
+      "input": {
+        "id": "oc-injected",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 1, "tokens": 10 },
+          { "id": "s2", "factKey": "f1", "serial": 2, "tokens": 10 },
+          { "id": "s3", "factKey": "f2", "serial": 1, "tokens": 10 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": true
+      }
+    },
+    {
+      "id": "strict-serial-equal",
+      "note": "Falsifiable boundary: two statements on the same factKey at equal serial do not supersede each other (only strict > retires).",
+      "input": {
+        "id": "oc-equal",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 2, "tokens": 10 },
+          { "id": "s2", "factKey": "f1", "serial": 2, "tokens": 10 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": false
+      }
+    },
+    {
+      "id": "latest-present-inert",
+      "note": "The gold-assisted audit says the latest statement IS present (100/100 in the paper). That fact is inert: the obsolete competitor still must be retired — retrieving the correct fact is not enough.",
+      "input": {
+        "id": "oc-latest-yes",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 1, "tokens": 10 },
+          { "id": "s2", "factKey": "f1", "serial": 2, "tokens": 10 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": true
+      }
+    },
+    {
+      "id": "latest-absent-inert",
+      "note": "Same window, audit says the latest is absent. The verdict must be identical — proving latestPresent never enters the decision.",
+      "input": {
+        "id": "oc-latest-no",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 1, "tokens": 10 },
+          { "id": "s2", "factKey": "f1", "serial": 2, "tokens": 10 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": false
+      }
+    },
+    {
+      "id": "obsolete-stored-outside-window",
+      "note": "An obsolete statement exists in the store but the budget keeps it out of the window: no injection harm, retain, but count it as stored-superseded.",
+      "input": {
+        "id": "oc-stored",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 2, "tokens": 10 },
+          { "id": "s2", "factKey": "f1", "serial": 1, "tokens": 500 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": false
+      }
+    },
+    {
+      "id": "current-pushed-out-by-budget",
+      "note": "The budget admits the obsolete version but pushes the latest version out. The superseder is found in the whole store, not the window: retire the injected obsolete one.",
+      "input": {
+        "id": "oc-pushed",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 1, "tokens": 90 },
+          { "id": "s2", "factKey": "f1", "serial": 2, "tokens": 90 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": true
+      }
+    },
+    {
+      "id": "budget-narrow",
+      "note": "Narrow budget: only one of two obsolete competitors enters the window.",
+      "input": {
+        "id": "oc-budget-narrow",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 1, "tokens": 10 },
+          { "id": "s2", "factKey": "f1", "serial": 2, "tokens": 10 },
+          { "id": "s3", "factKey": "f2", "serial": 1, "tokens": 10 },
+          { "id": "s4", "factKey": "f2", "serial": 2, "tokens": 10 }
+        ],
+        "budgetTokens": 25,
+        "latestPresent": true
+      }
+    },
+    {
+      "id": "budget-wide",
+      "note": "Same store, larger budget: both obsolete competitors enter the window — the evidence-budget paradox (more evidence, more injected competition).",
+      "input": {
+        "id": "oc-budget-wide",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 1, "tokens": 10 },
+          { "id": "s2", "factKey": "f1", "serial": 2, "tokens": 10 },
+          { "id": "s3", "factKey": "f2", "serial": 1, "tokens": 10 },
+          { "id": "s4", "factKey": "f2", "serial": 2, "tokens": 10 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": true
+      }
+    },
+    {
+      "id": "token-exact-boundary",
+      "note": "Falsifiable boundary: a statement whose tokens exactly fill the remaining budget is admitted (<=).",
+      "input": {
+        "id": "oc-token-exact",
+        "statements": [{ "id": "s1", "factKey": "f1", "serial": 1, "tokens": 10 }],
+        "budgetTokens": 10,
+        "latestPresent": false
+      }
+    },
+    {
+      "id": "token-over-boundary",
+      "note": "A statement that would exceed the budget is not admitted; the window is empty so the verdict is vacuous.",
+      "input": {
+        "id": "oc-token-over",
+        "statements": [{ "id": "s1", "factKey": "f1", "serial": 1, "tokens": 11 }],
+        "budgetTokens": 10,
+        "latestPresent": false
+      }
+    },
+    {
+      "id": "ablation-supersession",
+      "note": "Ablating supersession recognition: no statement can be obsolete, so the window is clean and the verdict flips retire -> retain.",
+      "input": {
+        "id": "oc-ablate-supersession",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 1, "tokens": 10 },
+          { "id": "s2", "factKey": "f1", "serial": 2, "tokens": 10 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": true,
+        "ablations": [{ "id": "a-supersession", "removedSignal": "supersession" }]
+      }
+    },
+    {
+      "id": "ablation-window",
+      "note": "Ablating the budget window: the previously out-of-window obsolete statement now enters and forces a retire.",
+      "input": {
+        "id": "oc-ablate-window",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 2, "tokens": 10 },
+          { "id": "s2", "factKey": "f1", "serial": 1, "tokens": 500 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": false,
+        "ablations": [{ "id": "a-window", "removedSignal": "window" }]
+      }
+    },
+    {
+      "id": "ablation-locality",
+      "note": "Ablating non-locality: the superseder must be inside the window. Pushed out by budget, the injected obsolete statement then looks current — proving the gate is non-local.",
+      "input": {
+        "id": "oc-ablate-locality",
+        "statements": [
+          { "id": "s1", "factKey": "f1", "serial": 1, "tokens": 90 },
+          { "id": "s2", "factKey": "f1", "serial": 2, "tokens": 90 }
+        ],
+        "budgetTokens": 100,
+        "latestPresent": true,
+        "ablations": [{ "id": "a-locality", "removedSignal": "locality" }]
+      }
+    }
+  ]
+}
