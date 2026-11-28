@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 62 | 14,417 | **0** |
+| `core` | 63 | 14,783 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 199 | 60,133 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.89 / 100 / 100** over **6,870 tests**; the branch arms that remain uncovered are
+**100 / 99.89 / 100 / 100** over **6,897 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1369,3 +1369,30 @@ and the strictest wins by a severity table rather than check order; `ablations` 
 and report whether the verdict flips, naming the gate that actually decided. Everything is integer arithmetic,
 so the product and the independent Python verifier compare identical numbers. This helper costs nothing (¥0),
 changes no store and calls no network: it is the general assembly answer, not a vertical-task technique.
+
+
+## Schema drift (R258) — the replay-time interface-fingerprint gate
+
+A memory layer can write a correct lesson, keep it, and still harm the task when the tool interface changes
+silently underneath it. Experience Rot (Xu et al., University of Chicago / eBay, arXiv 2611.20922, 2026-11-16)
+ran 12,624 episodes over six models and seven silent changes: a call that was correct when written is copied
+verbatim after a field is renamed, a value set replaced, or a number's meaning reversed — and because the server
+silently ignores unknown fields, the agent reports success. Stale experience scored 23% versus 63% with no
+experience at all, and 99.7% of failed runs still claimed the task was done. `schemaDrift(input)` is the free,
+pure replay-time gate that asks what the write-time criteria could not: does the interface fingerprint this
+experience was written against still match the live interface, and is there a verified recovery path before we
+hand it to the model?
+
+Give it the live `liveSchema` (`{ fields, values }`), the retrieved `experience` items (each an
+`{ id, carrier, fields, values }` where `carrier` is `conversation` / `memory-file` / `retrieval` / `skill`),
+and the `remedies` in place (`announcedUpdate`, `readBack`, `docsPlacement` in `none` / `system` / `task`).
+The gate measures integer field/value fingerprint drift and flags carriers below a rot floor of 500 (the paper's
+stale-success rates: conversation 47%, skill 61%, memory file 72%, retrieval 76%). A strict severity ladder
+returns `withhold` for a silent rot or docs-placed-only-in-system (both verified-harmful in the paper),
+`reweight` for drift with read-back or docs-in-task (91% / 99% recovery) or for a rot-prone carrier, and `admit`
+for a current fingerprint on a rot-resistant carrier. An announcement is recorded but deliberately inert — the
+paper measured 50%, barely above baseline — so it can never flip a verdict. Firing rungs are collected and the
+strictest wins by a severity table, not check order; `keptIds` keeps every id except drifted ones (a withhold
+keeps none), and `ablations` neutralise one signal at a time to name the gate that actually decided. All
+quantities are integers; this helper costs nothing (¥0), changes no store and calls no network — a general
+replay answer, not a vertical-task technique.

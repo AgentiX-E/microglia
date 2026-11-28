@@ -227,6 +227,32 @@ export {
 } from './context-pollution.js';
 
 export {
+  CARRIER_COST_MICROS,
+  CARRIER_ROT_MILLI,
+  CARRIERS,
+  DOCS_PLACEMENTS,
+  ROT_FLOOR_MILLI,
+  SCHEMA_ABLATABLE_SIGNALS,
+  SCHEMA_REASONS,
+  SCHEMA_SIGNALS,
+  SCHEMA_VERDICTS,
+  schemaDrift,
+  type Carrier,
+  type DocsPlacement,
+  type ExperienceItem,
+  type LiveSchema,
+  type SchemaAblatableSignal,
+  type SchemaAblation,
+  type SchemaAblationReading,
+  type SchemaDrift,
+  type SchemaDriftInput,
+  type SchemaReason,
+  type SchemaRemedies,
+  type SchemaSignal,
+  type SchemaVerdict,
+} from './schema-drift.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

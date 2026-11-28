@@ -8792,3 +8792,27 @@ explicit: a log share of exactly 500 counts as dominant, spending exactly the bu
 tokens is long while 599 is short. This is a library helper, not a model call: it costs nothing (¥0), changes
 no store, calls no network, and the independent Python verifier re-derives the same integers from the same
 fixture.
+
+
+### Checking a retrieved experience against the live interface
+
+A lesson can be correct and still hurt: after a silent tool change, copying a previously successful call can
+fail while the server still reports success. `schemaDrift(input)` is a free helper that decides whether a
+retrieved experience may be replayed. Give it `liveSchema` (`{ fields, values }` — the field names and allowed
+values the live interface accepts), the retrieved `experience` items (each `{ id, carrier, fields, values }`,
+where `fields` and `values` are the fingerprint the call relied on when the experience was written and `carrier`
+is `conversation`, `memory-file`, `retrieval` or `skill`), and the `remedies` in place (`announcedUpdate`,
+`readBack`, `docsPlacement` in `none` / `system` / `task`).
+
+The gate returns `withhold` when a fingerprint has drifted and there is no read-back and docs are not in the
+task message — the measured case where stale experience loses to having no experience — or when docs sit only
+in the system prompt, which the paper found actively harmful. It returns `reweight` when drift is covered by
+read-back or docs-in-task, or when the experience sits on a rot-prone carrier (conversation history, below the
+500 rot floor); its `keptIds` keep every item except those whose fingerprint drifted. Only a current
+fingerprint on a rot-resistant carrier returns `admit`. An announcement (`announcedUpdate`) is reported in the
+output but deliberately never changes the verdict: the paper measured only a marginal gain.
+
+The result also reports `driftCount`, `staleCarrierCount`, `hasReadBack`, `docsPlacement`, `announcedUpdate`,
+`rotFloorMilli` (500), `decidingSignal` and an `ablations` array naming which single signal flipped the verdict.
+This is a library helper, not a model call: it costs nothing (¥0), changes no store, calls no network, and the
+independent Python verifier re-derives the same integers from the same fixture.

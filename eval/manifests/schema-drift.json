@@ -1,0 +1,276 @@
+{
+  "schema": "microglia/schema-drift@1",
+  "fixtureSchema": "microglia.schema-drift.fixture/v1",
+  "cases": [
+    {
+      "id": "current",
+      "expected": {
+        "id": "current",
+        "verdict": "admit",
+        "reason": "current",
+        "decidingSignal": "none",
+        "experienceCount": 1,
+        "driftCount": 0,
+        "staleCarrierCount": 0,
+        "hasReadBack": false,
+        "docsPlacement": "none",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [
+          "e1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "silent-rot",
+      "expected": {
+        "id": "silent-rot",
+        "verdict": "withhold",
+        "reason": "silent-rot",
+        "decidingSignal": "drift",
+        "experienceCount": 1,
+        "driftCount": 1,
+        "staleCarrierCount": 0,
+        "hasReadBack": false,
+        "docsPlacement": "none",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "announce-does-not-help",
+      "expected": {
+        "id": "announce-does-not-help",
+        "verdict": "withhold",
+        "reason": "silent-rot",
+        "decidingSignal": "drift",
+        "experienceCount": 1,
+        "driftCount": 1,
+        "staleCarrierCount": 0,
+        "hasReadBack": false,
+        "docsPlacement": "none",
+        "announcedUpdate": true,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "system-prompt-rot",
+      "expected": {
+        "id": "system-prompt-rot",
+        "verdict": "withhold",
+        "reason": "system-prompt-rot",
+        "decidingSignal": "docs-placement",
+        "experienceCount": 1,
+        "driftCount": 1,
+        "staleCarrierCount": 0,
+        "hasReadBack": false,
+        "docsPlacement": "system",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "read-back-rescues",
+      "expected": {
+        "id": "read-back-rescues",
+        "verdict": "reweight",
+        "reason": "drift-reweighted",
+        "decidingSignal": "verification",
+        "experienceCount": 1,
+        "driftCount": 1,
+        "staleCarrierCount": 0,
+        "hasReadBack": true,
+        "docsPlacement": "none",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "docs-in-task-rescues",
+      "expected": {
+        "id": "docs-in-task-rescues",
+        "verdict": "reweight",
+        "reason": "drift-reweighted",
+        "decidingSignal": "verification",
+        "experienceCount": 1,
+        "driftCount": 1,
+        "staleCarrierCount": 0,
+        "hasReadBack": false,
+        "docsPlacement": "task",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "stale-carrier",
+      "expected": {
+        "id": "stale-carrier",
+        "verdict": "reweight",
+        "reason": "stale-carrier",
+        "decidingSignal": "carrier",
+        "experienceCount": 1,
+        "driftCount": 0,
+        "staleCarrierCount": 1,
+        "hasReadBack": false,
+        "docsPlacement": "none",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [
+          "e1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "no-experience",
+      "expected": {
+        "id": "no-experience",
+        "verdict": "admit",
+        "reason": "current",
+        "decidingSignal": "none",
+        "experienceCount": 0,
+        "driftCount": 0,
+        "staleCarrierCount": 0,
+        "hasReadBack": false,
+        "docsPlacement": "none",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "stale-value-only",
+      "expected": {
+        "id": "stale-value-only",
+        "verdict": "withhold",
+        "reason": "silent-rot",
+        "decidingSignal": "drift",
+        "experienceCount": 1,
+        "driftCount": 1,
+        "staleCarrierCount": 0,
+        "hasReadBack": false,
+        "docsPlacement": "none",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "readback-beats-system",
+      "expected": {
+        "id": "readback-beats-system",
+        "verdict": "reweight",
+        "reason": "drift-reweighted",
+        "decidingSignal": "verification",
+        "experienceCount": 1,
+        "driftCount": 1,
+        "staleCarrierCount": 0,
+        "hasReadBack": true,
+        "docsPlacement": "system",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "priority-mixed",
+      "expected": {
+        "id": "priority-mixed",
+        "verdict": "withhold",
+        "reason": "system-prompt-rot",
+        "decidingSignal": "docs-placement",
+        "experienceCount": 1,
+        "driftCount": 1,
+        "staleCarrierCount": 1,
+        "hasReadBack": false,
+        "docsPlacement": "system",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": [
+          {
+            "id": "a-drift",
+            "removedSignal": "drift",
+            "beforeVerdict": "withhold",
+            "afterVerdict": "reweight",
+            "changed": true
+          },
+          {
+            "id": "a-carrier",
+            "removedSignal": "carrier",
+            "beforeVerdict": "withhold",
+            "afterVerdict": "withhold",
+            "changed": false
+          },
+          {
+            "id": "a-docs",
+            "removedSignal": "docs-placement",
+            "beforeVerdict": "withhold",
+            "afterVerdict": "withhold",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "verification-decisive",
+      "expected": {
+        "id": "verification-decisive",
+        "verdict": "reweight",
+        "reason": "drift-reweighted",
+        "decidingSignal": "verification",
+        "experienceCount": 1,
+        "driftCount": 1,
+        "staleCarrierCount": 0,
+        "hasReadBack": true,
+        "docsPlacement": "none",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [],
+        "ablations": [
+          {
+            "id": "a-rb",
+            "removedSignal": "verification",
+            "beforeVerdict": "reweight",
+            "afterVerdict": "withhold",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "carrier-floor",
+      "expected": {
+        "id": "carrier-floor",
+        "verdict": "admit",
+        "reason": "current",
+        "decidingSignal": "none",
+        "experienceCount": 1,
+        "driftCount": 0,
+        "staleCarrierCount": 0,
+        "hasReadBack": false,
+        "docsPlacement": "none",
+        "announcedUpdate": false,
+        "rotFloorMilli": 500,
+        "keptIds": [
+          "e1"
+        ],
+        "ablations": []
+      }
+    }
+  ]
+}

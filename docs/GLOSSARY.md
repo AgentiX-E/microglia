@@ -3576,3 +3576,31 @@ log-dominant context, because MemoryBench found the memoryless backbone wins the
 The integer thousandth share of a pending context made up of `task-log` and `feedback-log` items. At or above
 the pre-registered floor of 500 the context is log-dominant; with a `SiLo` format that triggers the memoryless
 verdict, and with feedback alone above the floor it triggers a trim.
+
+
+### Schema drift (R258)
+
+The situation where an experience recorded against one tool interface is replayed after that interface changes
+silently (a field renamed, a value set replaced, or a number's meaning reversed). Because the server ignores
+unknown fields, the copied call fails without an error signal and the agent still reports success. The
+`schemaDrift` gate compares the stored field/value fingerprint with the live one and decides to `admit`,
+`reweight` or `withhold` the experience.
+
+### Interface fingerprint (R258)
+
+The `fields` and `values` an experience relied on when it was written. A field or value no longer present in
+the live `liveSchema` counts as drift; the integer `driftCount` is the number of retrieved items whose
+fingerprint no longer matches.
+
+### Experience rot / carrier rot (R258)
+
+Experience rot is the degradation where an agent's own earlier, once-correct tool use becomes wrong after a
+silent change and is reused anyway (Xu et al., arXiv 2611.20922). Carrier rot is the same failure measured by
+storage form: the paper's stale-experience success is 76% for retrieval, 72% for memory files, 61% for skills
+and 47% for conversation history — the last falls below the 500 rot floor and is reweighted.
+
+### Read-back (R258)
+
+Verifying the result after a write instead of trusting the server's `ok`. The paper found read-back lifts stale
+experience recovery to 91% (the strongest single remedy), so `readBack: true` covers a drifted fingerprint and
+turns a `withhold` into a `reweight`.

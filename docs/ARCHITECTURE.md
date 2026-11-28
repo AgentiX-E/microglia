@@ -6735,3 +6735,38 @@ regression — a host opts in to the decision the evaluation measured. New modul
 statements/branches/functions/lines; the Python reader re-derives every field, 99% combined (open arcs are
 argparse/exit paths, as in the other readers). Coupling snapshot regenerated (278 → 279 modules, 11 checks,
 core still 0 scenario-coupled); `--expect-files` 43 → 44.
+
+
+### R258 — Schema drift: the replay-time interface-fingerprint gate
+
+R244-R257 gate what is written, revised, revoked, trusted, assembled and proposed. None of them asks the
+question Experience Rot (arXiv 2611.20922) showed decides whether reused experience helps or hurts at replay
+time: *is the interface this experience was written against still the interface in front of the agent, and if
+not, is there a verified recovery path?* The paper's silent changes are invisible to retrieval-based trust —
+a successful call becomes wrong without any error signal, and the agent copies it because the server ignores
+unknown fields. Stale experience (23%) loses to no experience (63%); read-back (91%) and docs-in-task (99%)
+recover it, while announcing the update (50%) barely helps and docs-in-system (29%) is actively harmful.
+
+`packages/core/src/apply/schema-drift.ts` is that question as a pure function. Inputs: `liveSchema`
+(`{ fields, values }`), retrieved `experience` items (`{ id, carrier, fields, values }`, with `carrier` in the
+closed `CARRIERS` vocabulary of `conversation` / `memory-file` / `retrieval` / `skill`), `remedies`
+(`announcedUpdate`, `readBack`, `docsPlacement` in `none` / `system` / `task`) and optional `ablations`. The
+module derives integer `driftCount` (items whose field or value fingerprint no longer matches) and
+`staleCarrierCount` (carriers with a stale-success rate below `ROT_FLOOR = 500`), then returns a verdict from a
+five-rung severity ladder: `silent-rot` and `system-prompt-rot` → `withhold`; `drift-reweighted` and
+`stale-carrier` → `reweight`; `current` → `admit`. The two rot-related tables (`CARRIER_ROT_MILLI` and
+`CARRIER_COST_MICROS`) are pre-registered constants, exported so the independent reader binds them.
+`announcedUpdate` is recorded in the output but never enters a firing rung. All firing rungs are collected and
+the strictest wins by a severity table; the `decidingSignal` is derived from the winning reason, never supplied
+by the caller. Ablations re-run the ladder with one signal neutralised and report `beforeVerdict` /
+`afterVerdict` / `changed`, naming the marginal contribution of each gate. All quantities are integers; no
+model, clock or network is involved.
+
+This module is exported from the `apply` barrel and follows the three-reader contract: the TS product, the
+independent `eval/tools/schema_drift.py` reader (which re-derives drift, carrier risk, rungs, verdict, signal,
+kept ids and ablations from fixture bytes with no shared code), and the field-by-field manifest binding in
+`schema-drift-manifest.test.ts`. It is wired as an observer seam, off by default, with zero byte regression —
+a host opts in to the decision the evaluation measured. New module: 27 tests, TS 100% across
+statements/branches/functions/lines; the Python reader re-derives every field, 99% combined (open arcs are
+argparse/exit paths, as in the other readers). Coupling snapshot regenerated (279 → 280 modules, 11 checks,
+core still 0 scenario-coupled); `--expect-files` 44 → 45.
