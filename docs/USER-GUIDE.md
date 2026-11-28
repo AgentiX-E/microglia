@@ -8868,3 +8868,28 @@ The result reports `verdict`, `reason`, `decidingSignal`, `candidateCount`, `bli
 which single signal flipped the verdict. This is a library helper, not a model call: it costs nothing (¥0),
 changes no store, calls no network, and the independent Python verifier re-derives the same integers from the
 same fixture.
+
+
+### Withdrawing a cached verdict (R261)
+
+A cached conclusion can be correct when written and wrong later, when a premise it depends on fails somewhere
+far away. `dependencyTether(input)` is a free helper that decides at read time which cached verdicts must be
+withdrawn. Give it `candidates` (each `{ id, derivedFrom: [{ object, version }] }` — the exact versions the
+verdict derives from), `derivations` (`{ id, produces: { object, version }, derivedFrom }` edges stating what
+each version was concluded from), `failures` (the failed version keys), `latest` (highest version per object),
+an inert `retrievalWindow`, and optional `ablations`.
+
+Each candidate's derived-from keys are expanded through the derivations into a transitive closure. The gate
+returns `withdraw` when the closure reaches a failed key or a key with a higher version on record (in either
+case the host should re-check instead of trusting), `recheck` when no dependencies were captured at all, and
+`trust` otherwise. Boundaries deliberately kept falsifiable: a failure two or more hops away still withdraws
+(transitive reach); an equal version does not supersede (strict `>`); a verdict with empty `derivedFrom` is
+rechecked rather than trusted. The `retrievalWindow` is recorded but never changes the verdict — a failed root
+need not be in the window to invalidate a verdict, because invalidation is non-local.
+
+The result reports `verdict`, `reason`, `decidingSignal`, the `failedCount` / `supersededCount` / `missingCount` /
+`currentCount` partition, `closureSize`, `checks` (verdicts the host must re-verify), `verifyAll`, `checksSavedMilli`,
+`retrievalWindow`, `tetherRatesMilli`, the `withdrawnIds` / `recheckedIds` / `trustedIds` partition and an
+`ablations` array (transitive / superseded / provenance) naming which single signal flipped the verdict. This is
+a library helper, not a model call: it costs nothing (¥0), changes no store, calls no network, and the independent
+Python verifier re-derives the same integers from the same fixture.

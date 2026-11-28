@@ -3647,3 +3647,28 @@ A free write/routing-time decision that promotes a necessary, semantically far, 
 resident state. `criticalFactRouting(input)` returns `overflow`, `stay-resident`, `stay-retrievable` or `drop`,
 partitions candidates into `residentIds` / `retrievableIds` / `droppedIds`, and attributes the decision through
 single-signal ablations.
+
+
+### Derived-from edge (R261)
+
+A write-time record that a produced object version was concluded from a set of exact object versions. Tether
+stores these edges when derivation is local and consults them at read time when invalidation is not.
+
+### Non-locality of invalidation (R261)
+
+The property that a failure is announced where it happens (the root) but matters where it is felt (a downstream
+verdict), and the two rarely share a retrieval window. microglia's `dependencyTether` closes it by checking the
+whole store, not just the window.
+
+### Unsettled verdict (R261)
+
+The null-like status a cached verdict is served as when its dependency closure reaches a failed or superseded
+version. The host re-checks it instead of acting on a stale conclusion — the read-time counterpart of Tether's
+withdrawal.
+
+### Dependency-tether withdrawal gate (R261)
+
+A free read-time decision that expands a verdict's derived-from keys into a transitive closure and returns
+`withdraw`, `recheck` or `trust`. `dependencyTether(input)` partitions candidates into `withdrawnIds` /
+`recheckedIds` / `trustedIds`, accounts for `checksSavedMilli`, and attributes the decision through single-signal
+ablations (transitive / superseded / provenance).

@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 65 | 15,506 | **0** |
+| `core` | 66 | 15,964 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 199 | 60,133 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.89 / 100 / 100** over **6,949 tests**; the branch arms that remain uncovered are
+**100 / 99.89 / 100 / 100** over **6,978 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1454,3 +1454,36 @@ a severity table, not check order; `residentIds` / `retrievableIds` / `droppedId
 `ablations` neutralise one signal at a time to name the gate that actually decided. The published rates are
 registered as constants for reader binding, never imported as a microglia score. This helper costs nothing (¥0),
 changes no store and calls no network — a general routing answer, not a vertical-task technique.
+
+
+## Dependency-tethered memory (R261) — withdraw a verdict whose premises died
+
+A memory system can write the right lesson and trust it by the right amount, yet still act on a conclusion
+whose premises quietly stopped holding. Tether (Wang et al., University of Southern Queensland / SUSTech;
+arXiv 2610.25123, 2026-10-18, v2 10-22) formalises this as **the non-locality of invalidation**: a cached
+"library passed verification" verdict rests on a model verdict that rests on a signing key; a security advisory
+names only the revoked key, a later publish request names only the library, and the two never appear in the same
+retrieval window. On the Fallout benchmark an agent reading a fact memory publishes 62% of upstream-failing
+objects, Mem0 42%, A-Mem 8.9%, Graphiti 8.7%; Tether records the exact object versions each verdict derives
+from at write time and, at read time, serves a verdict as unsettled when anything it derives from — transitively,
+and anywhere in the store — has failed or has a higher version on record. It publishes 0.3% with 37% fewer
+verification calls than checking everything; flush-everything is equally safe but 32% costlier. The gain depends
+on capturing dependencies: when the relations arrive in sessions apart from their verdicts, the unsafe rate
+rises to 9.4-22.1%. `dependencyTether(input)` is the free, pure read-time answer.
+
+Give it `candidates` (each `{ id, derivedFrom: [{ object, version }] }`), `derivations` (derived_from edges of
+the form `{ id, produces, derivedFrom }`), `failures` (failed version keys), `latest` (highest version on record
+per object), an inert `retrievalWindow`, and optional `ablations`. Each candidate's derived-from keys are expanded
+through the derivations into a transitive closure (a visited set guards cycles and diamond graphs). A closure key
+recorded failed -> `withdraw`; a key with a higher version on record -> `withdraw`; a verdict with no captured
+dependencies -> `recheck` (it cannot be proven current); otherwise -> `trust`. A five-rung severity table picks
+the strictest firing reason: `dependency-failed` > `dependency-superseded` > `provenance-missing` > `all-current`
+> `no-candidates`. Three falsifiable boundaries are pinned: transitive reach (a failure two or more hops away
+still withdraws), strict version `>` (an equal version is safe), and the provenance guard (an uncaptured verdict is
+rechecked, not trusted). The retrieval window is deliberately inert — recorded and echoed but never consulted —
+because invalidation is non-local: the failed root need not be in the window for the verdict to be withdrawn.
+`withdrawnIds` / `recheckedIds` / `trustedIds` partition the candidates, `checksSavedMilli` reports the saving
+over verifying everything, and `ablations` (transitive / superseded / provenance) neutralise one signal at a time
+to name the gate that actually decided. The published rates are registered as constants for reader binding,
+never imported as a microglia score. This helper costs nothing (¥0), changes no store and calls no network — a
+general read-time answer, not a vertical-task technique.

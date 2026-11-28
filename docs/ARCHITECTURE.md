@@ -6837,3 +6837,30 @@ regression — a host opts in to the decision the evaluation measured. New modul
 statements/branches/functions/lines; the Python reader re-derives every field, 99% combined (open arcs are
 argparse/exit paths, as in the other readers). Coupling snapshot regenerated (281 -> 282 modules, 11 checks,
 core still 0 scenario-coupled); `--expect-files` 46 -> 47.
+
+
+### Dependency-tethered memory (R261)
+
+`packages/core/src/apply/dependency-tether.ts` answers a read-time question the other apply gates do not ask: is
+the premise chain behind a cached verdict still valid everywhere in the store, even where the retrieval window
+cannot see it? Tether (Wang et al., arXiv 2610.25123) shows that invalidation is non-local — a revocation notice
+names the root, a publish request names the leaf, and the two never share a window, so a fact memory keeps acting
+on a verdict whose support failed elsewhere (62% of upstream-failing objects published; Tether 0.3% with 37%
+fewer checks). Inputs: `candidates` (`{ id, derivedFrom: [{ object, version }] }`), `derivations`
+(`{ id, produces, derivedFrom }`), `failures`, `latest`, an inert `retrievalWindow`, and optional `ablations`.
+The module expands each derived-from set into a transitive closure (visited-set guarded against cycles and shared
+producers), then returns a verdict from a five-rung severity ladder: `dependency-failed` / `dependency-superseded`
+-> `withdraw`, `provenance-missing` -> `recheck`, `all-current` / `no-candidates` -> `trust`. Three falsifiable
+boundaries: transitive reach, strict `>` version supersession, and an empty-provenance guard. The window is
+recorded but never enters a firing rung. `checks` / `verifyAll` / `checksSavedMilli` account for verification
+cost; `TETHER_RATES_MILLI` is exported for reader binding, never scored. Ablations re-run the ladder with one of
+transitive / superseded / provenance neutralised. All quantities are integers; no model, clock, network or
+host-domain coupling.
+
+This module is exported from the `apply` barrel and follows the three-reader contract: the TS product, the
+independent `eval/tools/dependency_tether.py` reader (which re-derives the closure, partitions, rungs, verdict,
+signal, cost and ablations from fixture bytes with no shared code), and the field-by-field manifest binding in
+`dependency-tether-manifest.test.ts`. It is wired as an observer seam, off by default, with zero byte regression.
+New module: 29 tests, TS 100% across statements/branches/functions/lines; the Python reader re-derives every
+field at 98.65% (open arcs are self-test and argparse/exit paths, as in the other readers). Coupling snapshot
+regenerated (282 -> 283 modules, 11 checks, core still 0 scenario-coupled); `--expect-files` 47 -> 48.

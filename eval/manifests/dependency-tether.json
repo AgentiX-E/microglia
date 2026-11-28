@@ -1,0 +1,696 @@
+{
+  "schema": "microglia/dependency-tether@1",
+  "fixtureSchema": "microglia/dependency-tether@1",
+  "cases": [
+    {
+      "id": "all-current",
+      "expected": {
+        "id": "dt-current",
+        "verdict": "trust",
+        "reason": "all-current",
+        "decidingSignal": "none",
+        "candidateCount": 1,
+        "failedCount": 0,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 1,
+        "closureSize": 1,
+        "checks": 0,
+        "verifyAll": 1,
+        "checksSavedMilli": 1000,
+        "retrievalWindow": [
+          "lib"
+        ],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [],
+        "recheckedIds": [],
+        "trustedIds": [
+          "c1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "dependency-failed",
+      "expected": {
+        "id": "dt-failed",
+        "verdict": "withdraw",
+        "reason": "dependency-failed",
+        "decidingSignal": "failure",
+        "candidateCount": 1,
+        "failedCount": 1,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 0,
+        "closureSize": 1,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "c1"
+        ],
+        "recheckedIds": [],
+        "trustedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "transitive-failure",
+      "expected": {
+        "id": "dt-transitive",
+        "verdict": "withdraw",
+        "reason": "dependency-failed",
+        "decidingSignal": "failure",
+        "candidateCount": 1,
+        "failedCount": 1,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 0,
+        "closureSize": 2,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [
+          "grouse"
+        ],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "c1"
+        ],
+        "recheckedIds": [],
+        "trustedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "dependency-superseded",
+      "expected": {
+        "id": "dt-superseded",
+        "verdict": "withdraw",
+        "reason": "dependency-superseded",
+        "decidingSignal": "superseded",
+        "candidateCount": 1,
+        "failedCount": 0,
+        "supersededCount": 1,
+        "missingCount": 0,
+        "currentCount": 0,
+        "closureSize": 1,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "c1"
+        ],
+        "recheckedIds": [],
+        "trustedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "version-equal-current",
+      "expected": {
+        "id": "dt-version-equal",
+        "verdict": "trust",
+        "reason": "all-current",
+        "decidingSignal": "none",
+        "candidateCount": 1,
+        "failedCount": 0,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 1,
+        "closureSize": 1,
+        "checks": 0,
+        "verifyAll": 1,
+        "checksSavedMilli": 1000,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [],
+        "recheckedIds": [],
+        "trustedIds": [
+          "c1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "version-mismatch-failure",
+      "expected": {
+        "id": "dt-version-mismatch",
+        "verdict": "trust",
+        "reason": "all-current",
+        "decidingSignal": "none",
+        "candidateCount": 1,
+        "failedCount": 0,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 1,
+        "closureSize": 1,
+        "checks": 0,
+        "verifyAll": 1,
+        "checksSavedMilli": 1000,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [],
+        "recheckedIds": [],
+        "trustedIds": [
+          "c1"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "provenance-missing",
+      "expected": {
+        "id": "dt-no-provenance",
+        "verdict": "recheck",
+        "reason": "provenance-missing",
+        "decidingSignal": "provenance",
+        "candidateCount": 1,
+        "failedCount": 0,
+        "supersededCount": 0,
+        "missingCount": 1,
+        "currentCount": 0,
+        "closureSize": 0,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [],
+        "recheckedIds": [
+          "c1"
+        ],
+        "trustedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "non-local-withdrawal",
+      "expected": {
+        "id": "dt-non-local",
+        "verdict": "withdraw",
+        "reason": "dependency-failed",
+        "decidingSignal": "failure",
+        "candidateCount": 1,
+        "failedCount": 1,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 0,
+        "closureSize": 3,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [
+          "grouse",
+          "aspen"
+        ],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "c1"
+        ],
+        "recheckedIds": [],
+        "trustedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "window-inert",
+      "expected": {
+        "id": "dt-window",
+        "verdict": "withdraw",
+        "reason": "dependency-failed",
+        "decidingSignal": "failure",
+        "candidateCount": 1,
+        "failedCount": 1,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 0,
+        "closureSize": 3,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [
+          "grouse",
+          "aspen",
+          "onyx"
+        ],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "c1"
+        ],
+        "recheckedIds": [],
+        "trustedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "empty",
+      "expected": {
+        "id": "dt-empty",
+        "verdict": "trust",
+        "reason": "no-candidates",
+        "decidingSignal": "none",
+        "candidateCount": 0,
+        "failedCount": 0,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 0,
+        "closureSize": 0,
+        "checks": 0,
+        "verifyAll": 0,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [],
+        "recheckedIds": [],
+        "trustedIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "priority-mixed",
+      "expected": {
+        "id": "dt-priority",
+        "verdict": "withdraw",
+        "reason": "dependency-failed",
+        "decidingSignal": "failure",
+        "candidateCount": 4,
+        "failedCount": 1,
+        "supersededCount": 1,
+        "missingCount": 1,
+        "currentCount": 1,
+        "closureSize": 3,
+        "checks": 3,
+        "verifyAll": 4,
+        "checksSavedMilli": 250,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "old",
+          "bad"
+        ],
+        "recheckedIds": [
+          "missing"
+        ],
+        "trustedIds": [
+          "ok"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "mixed-partition",
+      "expected": {
+        "id": "dt-mixed",
+        "verdict": "withdraw",
+        "reason": "dependency-failed",
+        "decidingSignal": "failure",
+        "candidateCount": 6,
+        "failedCount": 2,
+        "supersededCount": 1,
+        "missingCount": 1,
+        "currentCount": 2,
+        "closureSize": 5,
+        "checks": 4,
+        "verifyAll": 6,
+        "checksSavedMilli": 333,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "d",
+          "e",
+          "f"
+        ],
+        "recheckedIds": [
+          "c"
+        ],
+        "trustedIds": [
+          "a",
+          "b"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-transitive",
+      "expected": {
+        "id": "dt-ablation-transitive",
+        "verdict": "withdraw",
+        "reason": "dependency-failed",
+        "decidingSignal": "failure",
+        "candidateCount": 1,
+        "failedCount": 1,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 0,
+        "closureSize": 2,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "c1"
+        ],
+        "recheckedIds": [],
+        "trustedIds": [],
+        "ablations": [
+          {
+            "id": "a-transitive",
+            "removedSignal": "transitive",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "trust",
+            "changed": true
+          },
+          {
+            "id": "a-superseded",
+            "removedSignal": "superseded",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "withdraw",
+            "changed": false
+          },
+          {
+            "id": "a-provenance",
+            "removedSignal": "provenance",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "withdraw",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-superseded",
+      "expected": {
+        "id": "dt-ablation-superseded",
+        "verdict": "withdraw",
+        "reason": "dependency-superseded",
+        "decidingSignal": "superseded",
+        "candidateCount": 1,
+        "failedCount": 0,
+        "supersededCount": 1,
+        "missingCount": 0,
+        "currentCount": 0,
+        "closureSize": 1,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "c1"
+        ],
+        "recheckedIds": [],
+        "trustedIds": [],
+        "ablations": [
+          {
+            "id": "a-superseded",
+            "removedSignal": "superseded",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "trust",
+            "changed": true
+          },
+          {
+            "id": "a-transitive",
+            "removedSignal": "transitive",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "withdraw",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-provenance",
+      "expected": {
+        "id": "dt-ablation-provenance",
+        "verdict": "recheck",
+        "reason": "provenance-missing",
+        "decidingSignal": "provenance",
+        "candidateCount": 1,
+        "failedCount": 0,
+        "supersededCount": 0,
+        "missingCount": 1,
+        "currentCount": 0,
+        "closureSize": 0,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [],
+        "recheckedIds": [
+          "c1"
+        ],
+        "trustedIds": [],
+        "ablations": [
+          {
+            "id": "a-provenance",
+            "removedSignal": "provenance",
+            "beforeVerdict": "recheck",
+            "afterVerdict": "trust",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "shared-producer-diamond",
+      "expected": {
+        "id": "dt-diamond",
+        "verdict": "withdraw",
+        "reason": "dependency-failed",
+        "decidingSignal": "failure",
+        "candidateCount": 1,
+        "failedCount": 1,
+        "supersededCount": 0,
+        "missingCount": 0,
+        "currentCount": 0,
+        "closureSize": 4,
+        "checks": 1,
+        "verifyAll": 1,
+        "checksSavedMilli": 0,
+        "retrievalWindow": [],
+        "tetherRatesMilli": {
+          "factMemory": 620,
+          "mem0": 420,
+          "aMem": 89,
+          "graphiti": 87,
+          "tether": 3,
+          "checksSaved": 370,
+          "flushOverhead": 320,
+          "splitLow": 94,
+          "splitHigh": 221,
+          "aMemChecks": 860,
+          "graphitiChecks": 830,
+          "mem0Checks": 500
+        },
+        "withdrawnIds": [
+          "c1"
+        ],
+        "recheckedIds": [],
+        "trustedIds": [],
+        "ablations": []
+      }
+    }
+  ]
+}

@@ -299,6 +299,26 @@ export {
 } from './critical-fact-routing.js';
 
 export {
+  DEPENDENCY_ABLATABLE_SIGNALS,
+  DEPENDENCY_REASONS,
+  DEPENDENCY_SIGNALS,
+  DEPENDENCY_VERDICTS,
+  TETHER_RATES_MILLI,
+  dependencyTether,
+  type DependencyAblatableSignal,
+  type DependencyAblation,
+  type DependencyAblationReading,
+  type DependencyCandidate,
+  type DependencyDerivation,
+  type DependencyReason,
+  type DependencySignal,
+  type DependencyTether,
+  type DependencyTetherInput,
+  type DependencyVerdict,
+  type TetherVersionKey,
+} from './dependency-tether.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

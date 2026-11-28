@@ -448,9 +448,15 @@ jobs:
             eval/tools/critical_fact_routing.py --check --manifest eval/manifests/critical-fact-routing.json
           python3 -m coverage run --append --branch --include="*/critical_fact_routing.py" \
             eval/tools/critical_fact_routing.py --verify --manifest eval/manifests/critical-fact-routing.json --fixture eval/fixtures/critical-fact-routing.json
+          python3 -m coverage run --append --branch --include="*/dependency_tether.py" \
+            eval/tools/dependency_tether.py --self-test
+          python3 -m coverage run --append --branch --include="*/dependency_tether.py" \
+            eval/tools/dependency_tether.py --check --manifest eval/manifests/dependency-tether.json
+          python3 -m coverage run --append --branch --include="*/dependency_tether.py" \
+            eval/tools/dependency_tether.py --verify --manifest eval/manifests/dependency-tether.json --fixture eval/fixtures/dependency-tether.json
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 47
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 48
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

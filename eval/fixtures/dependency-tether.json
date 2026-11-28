@@ -1,0 +1,237 @@
+{
+  "schema": "microglia/dependency-tether@1",
+  "note": "Tether (arXiv 2610.25123, Wang et al., USQ/SUSTech) dependency-tethered memory cases. Published findings are registered as constants only, never imported as a microglia score.",
+  "cases": [
+    {
+      "id": "all-current",
+      "note": "Every derived-from version is still the latest and none failed: the cached verdict is trusted.",
+      "input": {
+        "id": "dt-current",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "lib", "version": 2 }] }],
+        "derivations": [],
+        "failures": [],
+        "latest": [{ "object": "lib", "version": 2 }],
+        "retrievalWindow": ["lib"]
+      }
+    },
+    {
+      "id": "dependency-failed",
+      "note": "A direct derived-from version is recorded as failed: withdraw the verdict.",
+      "input": {
+        "id": "dt-failed",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "key", "version": 4 }] }],
+        "derivations": [],
+        "failures": [{ "object": "key", "version": 4 }],
+        "latest": [],
+        "retrievalWindow": []
+      }
+    },
+    {
+      "id": "transitive-failure",
+      "note": "The failure is two hops away: grouse derives from onyx, the advisory names only onyx, and the request window holds only grouse. The transitive closure reaches it.",
+      "input": {
+        "id": "dt-transitive",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "grouse", "version": 2 }] }],
+        "derivations": [
+          { "id": "d1", "produces": { "object": "grouse", "version": 2 }, "derivedFrom": [{ "object": "onyx", "version": 4 }] }
+        ],
+        "failures": [{ "object": "onyx", "version": 4 }],
+        "latest": [],
+        "retrievalWindow": ["grouse"]
+      }
+    },
+    {
+      "id": "dependency-superseded",
+      "note": "No failure, but a higher version of a derived-from object is on record: the old verdict is superseded.",
+      "input": {
+        "id": "dt-superseded",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "lib", "version": 1 }] }],
+        "derivations": [],
+        "failures": [],
+        "latest": [{ "object": "lib", "version": 2 }],
+        "retrievalWindow": []
+      }
+    },
+    {
+      "id": "version-equal-current",
+      "note": "Falsifiable boundary: a latest version equal to the derived-from version is not a supersession (strict > only).",
+      "input": {
+        "id": "dt-version-equal",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "lib", "version": 2 }] }],
+        "derivations": [],
+        "failures": [],
+        "latest": [{ "object": "lib", "version": 2 }],
+        "retrievalWindow": []
+      }
+    },
+    {
+      "id": "version-mismatch-failure",
+      "note": "Falsifiable boundary: a failure on version 4 does not taint a verdict derived from version 3 (exact version match).",
+      "input": {
+        "id": "dt-version-mismatch",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "lib", "version": 3 }] }],
+        "derivations": [],
+        "failures": [{ "object": "lib", "version": 4 }],
+        "latest": [],
+        "retrievalWindow": []
+      }
+    },
+    {
+      "id": "provenance-missing",
+      "note": "Falsifiable boundary: a verdict with no captured derived-from edges cannot be proven current, so it is rechecked rather than trusted.",
+      "input": {
+        "id": "dt-no-provenance",
+        "candidates": [{ "id": "c1", "derivedFrom": [] }],
+        "derivations": [],
+        "failures": [],
+        "latest": [],
+        "retrievalWindow": []
+      }
+    },
+    {
+      "id": "non-local-withdrawal",
+      "note": "Three hops; the failed root onyx is absent from the request window, which holds grouse and aspen. The verdict is still withdrawn — invalidation is non-local.",
+      "input": {
+        "id": "dt-non-local",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "grouse", "version": 2 }] }],
+        "derivations": [
+          { "id": "d1", "produces": { "object": "grouse", "version": 2 }, "derivedFrom": [{ "object": "aspen", "version": 3 }] },
+          { "id": "d2", "produces": { "object": "aspen", "version": 3 }, "derivedFrom": [{ "object": "onyx", "version": 4 }] }
+        ],
+        "failures": [{ "object": "onyx", "version": 4 }],
+        "latest": [],
+        "retrievalWindow": ["grouse", "aspen"]
+      }
+    },
+    {
+      "id": "window-inert",
+      "note": "Same chain as non-local-withdrawal but the failed root is named in the window. The verdict is identical — the window is inert, withdrawal depends on the whole store.",
+      "input": {
+        "id": "dt-window",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "grouse", "version": 2 }] }],
+        "derivations": [
+          { "id": "d1", "produces": { "object": "grouse", "version": 2 }, "derivedFrom": [{ "object": "aspen", "version": 3 }] },
+          { "id": "d2", "produces": { "object": "aspen", "version": 3 }, "derivedFrom": [{ "object": "onyx", "version": 4 }] }
+        ],
+        "failures": [{ "object": "onyx", "version": 4 }],
+        "latest": [],
+        "retrievalWindow": ["grouse", "aspen", "onyx"]
+      }
+    },
+    {
+      "id": "empty",
+      "note": "An empty candidate set is vacuous: there is no verdict to withdraw.",
+      "input": {
+        "id": "dt-empty",
+        "candidates": [],
+        "derivations": [],
+        "failures": [],
+        "latest": [],
+        "retrievalWindow": []
+      }
+    },
+    {
+      "id": "priority-mixed",
+      "note": "Four candidates fire four reasons; the strictest rung (dependency-failed) wins independent of check order.",
+      "input": {
+        "id": "dt-priority",
+        "candidates": [
+          { "id": "ok", "derivedFrom": [{ "object": "ok", "version": 1 }] },
+          { "id": "missing", "derivedFrom": [] },
+          { "id": "old", "derivedFrom": [{ "object": "old", "version": 1 }] },
+          { "id": "bad", "derivedFrom": [{ "object": "bad", "version": 1 }] }
+        ],
+        "derivations": [],
+        "failures": [{ "object": "bad", "version": 1 }],
+        "latest": [{ "object": "old", "version": 2 }],
+        "retrievalWindow": []
+      }
+    },
+    {
+      "id": "mixed-partition",
+      "note": "Cost accounting over a mixed set: two trusted, one rechecked, three withdrawn.",
+      "input": {
+        "id": "dt-mixed",
+        "candidates": [
+          { "id": "a", "derivedFrom": [{ "object": "ok1", "version": 1 }] },
+          { "id": "b", "derivedFrom": [{ "object": "ok2", "version": 3 }] },
+          { "id": "c", "derivedFrom": [] },
+          { "id": "d", "derivedFrom": [{ "object": "old", "version": 1 }] },
+          { "id": "e", "derivedFrom": [{ "object": "bad1", "version": 1 }] },
+          { "id": "f", "derivedFrom": [{ "object": "bad2", "version": 2 }] }
+        ],
+        "derivations": [],
+        "failures": [{ "object": "bad1", "version": 1 }, { "object": "bad2", "version": 2 }],
+        "latest": [{ "object": "old", "version": 2 }],
+        "retrievalWindow": []
+      }
+    },
+    {
+      "id": "ablation-transitive",
+      "note": "Ablating transitive reach collapses a two-hop withdrawal to trust; superseded/provenance ablations are inert here.",
+      "input": {
+        "id": "dt-ablation-transitive",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "grouse", "version": 2 }] }],
+        "derivations": [
+          { "id": "d1", "produces": { "object": "grouse", "version": 2 }, "derivedFrom": [{ "object": "onyx", "version": 4 }] }
+        ],
+        "failures": [{ "object": "onyx", "version": 4 }],
+        "latest": [],
+        "retrievalWindow": [],
+        "ablations": [
+          { "id": "a-transitive", "removedSignal": "transitive" },
+          { "id": "a-superseded", "removedSignal": "superseded" },
+          { "id": "a-provenance", "removedSignal": "provenance" }
+        ]
+      }
+    },
+    {
+      "id": "ablation-superseded",
+      "note": "Ablating superseded detection restores trust; transitive ablation is inert on a direct dependency.",
+      "input": {
+        "id": "dt-ablation-superseded",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "lib", "version": 1 }] }],
+        "derivations": [],
+        "failures": [],
+        "latest": [{ "object": "lib", "version": 2 }],
+        "retrievalWindow": [],
+        "ablations": [
+          { "id": "a-superseded", "removedSignal": "superseded" },
+          { "id": "a-transitive", "removedSignal": "transitive" }
+        ]
+      }
+    },
+    {
+      "id": "ablation-provenance",
+      "note": "Ablating provenance guard trusts an uncaptured verdict.",
+      "input": {
+        "id": "dt-ablation-provenance",
+        "candidates": [{ "id": "c1", "derivedFrom": [] }],
+        "derivations": [],
+        "failures": [],
+        "latest": [],
+        "retrievalWindow": [],
+        "ablations": [
+          { "id": "a-provenance", "removedSignal": "provenance" }
+        ]
+      }
+    },
+    {
+      "id": "shared-producer-diamond",
+      "note": "A real dependency graph: two edges produce root@1, and leafX is reached via three paths. The closure stays complete and the failure is still found.",
+      "input": {
+        "id": "dt-diamond",
+        "candidates": [{ "id": "c1", "derivedFrom": [{ "object": "root", "version": 1 }] }],
+        "derivations": [
+          { "id": "e1", "produces": { "object": "root", "version": 1 }, "derivedFrom": [{ "object": "midA", "version": 1 }, { "object": "midB", "version": 1 }] },
+          { "id": "e2", "produces": { "object": "root", "version": 1 }, "derivedFrom": [{ "object": "leafX", "version": 2 }] },
+          { "id": "e3", "produces": { "object": "midA", "version": 1 }, "derivedFrom": [{ "object": "leafX", "version": 2 }] },
+          { "id": "e4", "produces": { "object": "midB", "version": 1 }, "derivedFrom": [{ "object": "leafX", "version": 2 }] }
+        ],
+        "failures": [{ "object": "leafX", "version": 2 }],
+        "latest": [],
+        "retrievalWindow": []
+      }
+    }
+  ]
+}
