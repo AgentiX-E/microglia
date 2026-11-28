@@ -418,9 +418,21 @@ jobs:
             eval/tools/proposer_value.py --check --manifest eval/manifests/proposer-value.json
           python3 -m coverage run --append --branch --include="*/proposer_value.py" \
             eval/tools/proposer_value.py --verify --manifest eval/manifests/proposer-value.json --fixture eval/fixtures/proposer-value.json
+          # R257. Context pollution: the read-time assembly gate that stops accumulated task/feedback logs from
+          # diluting the live task (MemoryBench, ICML 2025, arXiv 2510.17281 — on short-input/long-output tasks the
+          # memoryless backbone beats every memory system). The gate measures the log share of the pending context,
+          # classifies the task format at the 600-token threshold, and decides inject-all / trim / memoryless. The
+          # independent reader re-derives format, shares, every firing rung, verdict, deciding signal, kept ids and
+          # each ablation from fixture bytes; context-pollution-manifest.test.ts binds the TS product to it.
+          python3 -m coverage run --append --branch --include="*/context_pollution.py" \
+            eval/tools/context_pollution.py --self-test
+          python3 -m coverage run --append --branch --include="*/context_pollution.py" \
+            eval/tools/context_pollution.py --check --manifest eval/manifests/context-pollution.json
+          python3 -m coverage run --append --branch --include="*/context_pollution.py" \
+            eval/tools/context_pollution.py --verify --manifest eval/manifests/context-pollution.json --fixture eval/fixtures/context-pollution.json
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 43
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 44
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

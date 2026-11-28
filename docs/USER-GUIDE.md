@@ -8770,3 +8770,25 @@ The result gives you the exact cost, how far over budget you are if at all, the 
 array naming which single signal actually flipped the decision. Costs are injected rather than hard-coded, so the
 same gate works with any provider. This is a library helper, not a model call: it costs nothing (¥0), changes no
 store and calls no network, and the independent Python verifier re-derives the same integers from the same fixture.
+
+
+### Checking what reaches the prompt before it reaches the model
+
+Retrieval can be correct and still hurt: a lesson that is semantically related to the query may anchor the
+model on an obsolete strategy. `contextPollution(input)` is a free helper that decides how much of a retrieved
+set should reach the prompt. Give it the live `inputTokens` and `outputTokens`, an integer `budgetTokens`, and
+the retrieved `items` — each `{ id, kind, tokens }` where `kind` is `current-context` (the live turn),
+`lesson`, `task-log` or `feedback-log` (accumulated history). The gate labels the task format at 600 tokens
+and measures the share of the pending context that is history. On a short-input / long-output task whose log
+share reaches the floor, it returns `memoryless` — inject nothing, because the memoryless backbone wins there.
+If the context exceeds the budget, feedback alone dominates, or any log is present below the floor, it returns
+`trim` and its `keptIds` keep only current turns and lessons. Only a `clean-context` of live turns and lessons
+returns `admit` with every id kept.
+
+The result also reports `format`, `totalTokens`, `logTokens`, `feedbackTokens`, `logShareMilli`,
+`feedbackShareMilli`, `overBudgetByTokens`, `decidingSignal`, the pre-registered `logShareFloorMilli` (500) and
+`tokenThreshold` (600), and an `ablations` array naming which single rung flipped the verdict. Boundaries are
+explicit: a log share of exactly 500 counts as dominant, spending exactly the budget is allowed, and 600 input
+tokens is long while 599 is short. This is a library helper, not a model call: it costs nothing (¥0), changes
+no store, calls no network, and the independent Python verifier re-derives the same integers from the same
+fixture.

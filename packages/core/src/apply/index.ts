@@ -205,6 +205,28 @@ export {
 } from './proposer-value.js';
 
 export {
+  ABLATABLE_SIGNALS as POLLUTION_ABLATABLE_SIGNALS,
+  FORMATS,
+  ITEM_KINDS,
+  LOG_SHARE_FLOOR_MILLI,
+  POLLUTION_REASONS,
+  POLLUTION_SIGNALS,
+  POLLUTION_VERDICTS,
+  TOKEN_THRESHOLD,
+  contextPollution,
+  type AblatableSignal as PollutionAblatableSignal,
+  type ContextItem,
+  type ContextPollution,
+  type ContextPollutionInput,
+  type PollutionAblation,
+  type PollutionAblationReading,
+  type PollutionReason,
+  type PollutionSignal,
+  type PollutionVerdict,
+  type TaskFormat,
+} from './context-pollution.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

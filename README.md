@@ -799,14 +799,14 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 61 | 14,073 | **0** |
+| `core` | 62 | 14,417 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 199 | 60,133 | 25, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,308 | 0 |
 
-**The scenario is 2.5% of the production tree and none of it is in the library.** `core` names no
+**The scenario is 2.4% of the production tree and none of it is in the library.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 25 modules that keep a scenario word outside the adapter each carry a reason in the
@@ -1337,10 +1337,35 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.91 / 100 / 100** over **6,211 tests**; the branch arms that remain uncovered are
+**100 / 99.89 / 100 / 100** over **6,870 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
 ## Licence
 
 MIT.
+
+
+## Context pollution (R257) — the read-time assembly gate
+
+A memory layer can write the right lesson, trust it by the right amount and still harm the task by injecting
+accumulated history where the live task needed only its own context. MemoryBench (Tsinghua, ICML 2025,
+arXiv 2510.17281) measured this directly: state-of-the-art memory systems (A-Mem, Mem0, MemoryOS) do not
+consistently beat naive BM25/embedding RAG over the same context-plus-feedback corpus, and on short-input /
+long-output tasks the memoryless backbone beats every memory system. The cause is an assembly mistake — the
+systems do not distinguish historical task/feedback logs from the current task context, so the logs become
+noise. `contextPollution(input)` is the free, pure read-time gate that answers the question the write-time
+criteria could not ask: of the context about to be injected, how much is history, in this task format?
+
+Give it the live input and expected output token counts, an injection budget, and the retrieved `items` — each
+an `{ id, kind, tokens }` with `kind` in `current-context`, `task-log`, `feedback-log`, `lesson`. The gate
+classifies the task format at a 600-token threshold (`LiSo`, `SiLo`, `LiLo`, `SiSo`) and computes integer
+thousandth shares for log and feedback content. It then applies a strict, severity-ranked ladder: `no-items`
+and `siLo-log-dominant` return `memoryless` (inject nothing); `over-budget`, `feedback-dominant` and
+`log-present` return `trim` (keep only current turns and lessons); `clean-context` returns `admit` (inject
+all). Boundaries are falsifiable and pre-registered: the log-share floor uses `>=` (500), the budget uses
+strict `>`, and the format threshold uses `>=` (600 tokens is long, 599 is short). Firing rungs are collected
+and the strictest wins by a severity table rather than check order; `ablations` neutralise one signal at a time
+and report whether the verdict flips, naming the gate that actually decided. Everything is integer arithmetic,
+so the product and the independent Python verifier compare identical numbers. This helper costs nothing (¥0),
+changes no store and calls no network: it is the general assembly answer, not a vertical-task technique.

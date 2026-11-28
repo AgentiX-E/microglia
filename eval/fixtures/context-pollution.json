@@ -1,0 +1,174 @@
+{
+  "schema": "microglia/context-pollution-inputs@1",
+  "cases": [
+    {
+      "id": "clean-context",
+      "input": {
+        "id": "cp-clean",
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "budgetTokens": 2000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 900 },
+          { "id": "lesson", "kind": "lesson", "tokens": 200 }
+        ]
+      },
+      "note": "Only live context and a lesson, no historical logs: inject everything -> admit/clean-context."
+    },
+    {
+      "id": "log-present",
+      "input": {
+        "id": "cp-light",
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "budgetTokens": 2000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 900 },
+          { "id": "old", "kind": "task-log", "tokens": 100 }
+        ]
+      },
+      "note": "A task log is present but only 10% of the context, below the 500 floor -> trim/log-present."
+    },
+    {
+      "id": "feedback-dominant",
+      "input": {
+        "id": "cp-fb",
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "budgetTokens": 2000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 400 },
+          { "id": "fb", "kind": "feedback-log", "tokens": 600 }
+        ]
+      },
+      "note": "On a LiSo task, feedback logs are 60% of the context and outweigh task logs -> trim/feedback-dominant."
+    },
+    {
+      "id": "si-lo-log-dominant",
+      "input": {
+        "id": "cp-silo",
+        "inputTokens": 300,
+        "outputTokens": 900,
+        "budgetTokens": 2000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 300 },
+          { "id": "old", "kind": "task-log", "tokens": 700 }
+        ]
+      },
+      "note": "Short input, long output (SiLo): historical logs are 70% of the context. MemoryBench finds the memoryless backbone wins here -> memoryless/siLo-log-dominant."
+    },
+    {
+      "id": "over-budget",
+      "input": {
+        "id": "cp-over",
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "budgetTokens": 1000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 900 },
+          { "id": "old", "kind": "task-log", "tokens": 600 }
+        ]
+      },
+      "note": "1500 tokens against a 1000 budget, over by 500 -> trim/over-budget even though the log share is below the floor."
+    },
+    {
+      "id": "no-items",
+      "input": {
+        "id": "cp-empty",
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "budgetTokens": 2000,
+        "items": []
+      },
+      "note": "Empty retrieval set: there is nothing to inject, not a free success -> memoryless/no-items."
+    },
+    {
+      "id": "boundary-log-share",
+      "input": {
+        "id": "cp-bound-share",
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "budgetTokens": 2000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 500 },
+          { "id": "fb", "kind": "feedback-log", "tokens": 500 }
+        ]
+      },
+      "note": "Log share exactly at floor 500 with feedback dominant: the gate is >=, so feedback-dominant fires."
+    },
+    {
+      "id": "boundary-budget",
+      "input": {
+        "id": "cp-bound-budget",
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "budgetTokens": 1000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 900 },
+          { "id": "old", "kind": "task-log", "tokens": 100 }
+        ]
+      },
+      "note": "Total tokens exactly equal the budget: over-budget is a strict >, so it does not fire -> trim/log-present."
+    },
+    {
+      "id": "boundary-silo",
+      "input": {
+        "id": "cp-bound-silo",
+        "inputTokens": 599,
+        "outputTokens": 700,
+        "budgetTokens": 2000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 300 },
+          { "id": "old", "kind": "task-log", "tokens": 700 }
+        ]
+      },
+      "note": "Input 599 < 600 (short) and output 700 >= 600 (long): SiLo, so the format rung fires at log share 700."
+    },
+    {
+      "id": "boundary-lilo",
+      "input": {
+        "id": "cp-bound-lilo",
+        "inputTokens": 600,
+        "outputTokens": 700,
+        "budgetTokens": 2000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 300 },
+          { "id": "old", "kind": "task-log", "tokens": 700 }
+        ]
+      },
+      "note": "Input 600 >= 600 (long) and output 700 >= 600 (long): LiLo, not SiLo, so the format rung does not fire -> trim/log-present."
+    },
+    {
+      "id": "priority-format",
+      "input": {
+        "id": "cp-priority",
+        "inputTokens": 300,
+        "outputTokens": 900,
+        "budgetTokens": 1000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 100 },
+          { "id": "old", "kind": "task-log", "tokens": 1900 }
+        ]
+      },
+      "note": "SiLo log-dominant and over-budget fire together; the format rung is strictly more severe -> memoryless/siLo-log-dominant."
+    },
+    {
+      "id": "ablation-decisive-format",
+      "input": {
+        "id": "cp-abl",
+        "inputTokens": 300,
+        "outputTokens": 900,
+        "budgetTokens": 2000,
+        "items": [
+          { "id": "cur", "kind": "current-context", "tokens": 200 },
+          { "id": "fb", "kind": "feedback-log", "tokens": 800 }
+        ],
+        "ablations": [
+          { "id": "a-format", "removedSignal": "format" },
+          { "id": "a-budget", "removedSignal": "budget" }
+        ]
+      },
+      "note": "Baseline is memoryless on SiLo. Neutralising format drops it to trim (changed); neutralising budget (not firing) leaves memoryless (unchanged)."
+    }
+  ]
+}

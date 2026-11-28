@@ -3555,3 +3555,24 @@ deciding signal.
 The per-candidate price (`unitCostMicros`, integer micro-USD) is supplied by the caller instead of being hard-coded
 to one provider. The gate computes `candidateCount * unitCostMicros` and compares it with a caller-supplied budget,
 so the same decision is valid for any model provider and any price change.
+
+
+### Context pollution (R257)
+
+The degradation that occurs when accumulated task/feedback logs are injected as if they were live context,
+diluting the current task. On short-input / long-output tasks the memoryless backbone beats every memory system
+that does this (MemoryBench, ICML 2025). The `contextPollution` gate measures the historical-log share of a
+pending context and decides whether to inject all of it (`admit`), keep only current turns and lessons
+(`trim`), or inject nothing (`memoryless`).
+
+### Task format (R257)
+
+The input/output length class of a task at the 600-token threshold: `LiSo` (long input, short output), `SiLo`
+(short input, long output), `LiLo` and `SiSo`. `SiLo` is the format where the gate goes memoryless on a
+log-dominant context, because MemoryBench found the memoryless backbone wins there.
+
+### Log share (R257)
+
+The integer thousandth share of a pending context made up of `task-log` and `feedback-log` items. At or above
+the pre-registered floor of 500 the context is log-dominant; with a `SiLo` format that triggers the memoryless
+verdict, and with feedback alone above the floor it triggers a trim.

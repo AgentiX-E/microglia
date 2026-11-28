@@ -6704,3 +6704,34 @@ vertical coupling. New module: 31 tests, TS 100% across statements/branches (52/
 from fixture bytes, 98% combined statements+branches (open arcs are argparse/exit paths, as in the other readers).
 Full `pnpm check` exits 0; README core layer updated (60 → 61 modules, 13,768 → 14,073 lines); coupling snapshot
 regenerated (277 → 278 modules, 11 checks, core still 0 scenario-coupled); `--expect-files` 42 → 43.
+
+
+### R257 — Context pollution: the read-time assembly gate
+
+R244-R256 gate which memory is written, revised, trusted, gainful and worth proposing. None of them asks the
+question that MemoryBench (ICML 2025, arXiv 2510.17281) showed decides whether memory helps or hurts at read
+time: *how much of the context about to be injected is accumulated history, and is this a task format where
+history is known to hurt?* The paper reports that A-Mem, Mem0 and MemoryOS do not consistently beat naive RAG
+on the same corpus and that on short-input / long-output (SiLo) tasks the memoryless backbone wins — because
+historical task/feedback logs are injected as if they were live context.
+
+`packages/core/src/apply/context-pollution.ts` is that question as a pure function. Inputs: live `inputTokens`
+and `outputTokens`, an integer `budgetTokens`, and retrieved `items` (`{ id, kind, tokens }`, with `kind` in the
+closed `ITEM_KINDS` vocabulary of `current-context` / `task-log` / `feedback-log` / `lesson`), plus optional
+`ablations`. The module classifies `format` at `TOKEN_THRESHOLD = 600` (`>=` is long), derives total, log and
+feedback tokens and their integer thousandth shares, and returns a verdict from a six-rung severity ladder:
+`no-items` and `siLo-log-dominant` → `memoryless`; `over-budget`, `feedback-dominant`, `log-present` → `trim`;
+`clean-context` → `admit`. A trim keeps only live turns and lessons; memoryless keeps nothing. The three
+boundaries are falsifiable (share `>= 500`, budget strict `>`, threshold `>= 600`). The `decidingSignal` is
+derived from the winning reason, never supplied by the caller. Ablations re-run the ladder with one rung
+neutralised and report `beforeVerdict` / `afterVerdict` / `changed`, naming the marginal contribution of each
+gate. All quantities are integers; no model, clock or network is involved.
+
+This module is exported from the `apply` barrel and follows the three-reader contract: the TS product, the
+independent `eval/tools/context_pollution.py` reader (which re-derives format, shares, rungs, verdict, signal,
+kept ids and ablations from fixture bytes with no shared code), and the field-by-field manifest binding in
+`context-pollution-manifest.test.ts`. It is wired as an observer seam, off by default, with zero byte
+regression — a host opts in to the decision the evaluation measured. New module: 23 tests, TS 100% across
+statements/branches/functions/lines; the Python reader re-derives every field, 99% combined (open arcs are
+argparse/exit paths, as in the other readers). Coupling snapshot regenerated (278 → 279 modules, 11 checks,
+core still 0 scenario-coupled); `--expect-files` 43 → 44.

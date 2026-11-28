@@ -1,0 +1,288 @@
+{
+  "schema": "microglia/context-pollution@1",
+  "fixtureSchema": "microglia/context-pollution-inputs@1",
+  "cases": [
+    {
+      "id": "clean-context",
+      "expected": {
+        "id": "cp-clean",
+        "verdict": "admit",
+        "reason": "clean-context",
+        "decidingSignal": "none",
+        "format": "LiSo",
+        "totalTokens": 1100,
+        "logTokens": 0,
+        "feedbackTokens": 0,
+        "logShareMilli": 0,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 0,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [
+          "cur",
+          "lesson"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "log-present",
+      "expected": {
+        "id": "cp-light",
+        "verdict": "trim",
+        "reason": "log-present",
+        "decidingSignal": "log-share",
+        "format": "LiSo",
+        "totalTokens": 1000,
+        "logTokens": 100,
+        "feedbackTokens": 0,
+        "logShareMilli": 100,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 0,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [
+          "cur"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "feedback-dominant",
+      "expected": {
+        "id": "cp-fb",
+        "verdict": "trim",
+        "reason": "feedback-dominant",
+        "decidingSignal": "feedback-mix",
+        "format": "LiSo",
+        "totalTokens": 1000,
+        "logTokens": 600,
+        "feedbackTokens": 600,
+        "logShareMilli": 600,
+        "feedbackShareMilli": 600,
+        "overBudgetByTokens": 0,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [
+          "cur"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "si-lo-log-dominant",
+      "expected": {
+        "id": "cp-silo",
+        "verdict": "memoryless",
+        "reason": "siLo-log-dominant",
+        "decidingSignal": "format",
+        "format": "SiLo",
+        "totalTokens": 1000,
+        "logTokens": 700,
+        "feedbackTokens": 0,
+        "logShareMilli": 700,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 0,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "over-budget",
+      "expected": {
+        "id": "cp-over",
+        "verdict": "trim",
+        "reason": "over-budget",
+        "decidingSignal": "budget",
+        "format": "LiSo",
+        "totalTokens": 1500,
+        "logTokens": 600,
+        "feedbackTokens": 0,
+        "logShareMilli": 400,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 500,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [
+          "cur"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "no-items",
+      "expected": {
+        "id": "cp-empty",
+        "verdict": "memoryless",
+        "reason": "no-items",
+        "decidingSignal": "item-count",
+        "format": "LiSo",
+        "totalTokens": 0,
+        "logTokens": 0,
+        "feedbackTokens": 0,
+        "logShareMilli": 0,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 0,
+        "itemCount": 0,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "boundary-log-share",
+      "expected": {
+        "id": "cp-bound-share",
+        "verdict": "trim",
+        "reason": "feedback-dominant",
+        "decidingSignal": "feedback-mix",
+        "format": "LiSo",
+        "totalTokens": 1000,
+        "logTokens": 500,
+        "feedbackTokens": 500,
+        "logShareMilli": 500,
+        "feedbackShareMilli": 500,
+        "overBudgetByTokens": 0,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [
+          "cur"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "boundary-budget",
+      "expected": {
+        "id": "cp-bound-budget",
+        "verdict": "trim",
+        "reason": "log-present",
+        "decidingSignal": "log-share",
+        "format": "LiSo",
+        "totalTokens": 1000,
+        "logTokens": 100,
+        "feedbackTokens": 0,
+        "logShareMilli": 100,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 0,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [
+          "cur"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "boundary-silo",
+      "expected": {
+        "id": "cp-bound-silo",
+        "verdict": "memoryless",
+        "reason": "siLo-log-dominant",
+        "decidingSignal": "format",
+        "format": "SiLo",
+        "totalTokens": 1000,
+        "logTokens": 700,
+        "feedbackTokens": 0,
+        "logShareMilli": 700,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 0,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "boundary-lilo",
+      "expected": {
+        "id": "cp-bound-lilo",
+        "verdict": "trim",
+        "reason": "log-present",
+        "decidingSignal": "log-share",
+        "format": "LiLo",
+        "totalTokens": 1000,
+        "logTokens": 700,
+        "feedbackTokens": 0,
+        "logShareMilli": 700,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 0,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [
+          "cur"
+        ],
+        "ablations": []
+      }
+    },
+    {
+      "id": "priority-format",
+      "expected": {
+        "id": "cp-priority",
+        "verdict": "memoryless",
+        "reason": "siLo-log-dominant",
+        "decidingSignal": "format",
+        "format": "SiLo",
+        "totalTokens": 2000,
+        "logTokens": 1900,
+        "feedbackTokens": 0,
+        "logShareMilli": 950,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 1000,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [],
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-decisive-format",
+      "expected": {
+        "id": "cp-abl",
+        "verdict": "memoryless",
+        "reason": "siLo-log-dominant",
+        "decidingSignal": "format",
+        "format": "SiLo",
+        "totalTokens": 1000,
+        "logTokens": 800,
+        "feedbackTokens": 800,
+        "logShareMilli": 800,
+        "feedbackShareMilli": 800,
+        "overBudgetByTokens": 0,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [],
+        "ablations": [
+          {
+            "id": "a-format",
+            "removedSignal": "format",
+            "beforeVerdict": "memoryless",
+            "afterVerdict": "trim",
+            "changed": true
+          },
+          {
+            "id": "a-budget",
+            "removedSignal": "budget",
+            "beforeVerdict": "memoryless",
+            "afterVerdict": "memoryless",
+            "changed": false
+          }
+        ]
+      }
+    }
+  ]
+}
