@@ -428,7 +428,7 @@ export type KnowledgePack = {
    * express it, and why the margin is measured over the candidates rather than over the
    * lines the budget happened to carry.
    */
-  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld';
+  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved';
   /**
    * What the pack's units carry, when the host can name a shape.
    *
@@ -469,6 +469,11 @@ export type KnowledgePack = {
    * host declared `sbGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly sbGate?: SbGateReading;
+  /**
+   * What the retrieval-admissibility gate (R270) read, when a host injected one. Absent unless the
+   * host declared `raGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly raGate?: RaGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -571,6 +576,36 @@ export type SbGateReading = SbGateResult & {
 };
 /** Host-injected scope gate. `undefined` at every call site means no gate at all. */
 export type SbGate = (input: SbGateInput) => SbGateResult;
+
+/**
+ * What a host's retrieval-admissibility gate receives (R270, arXiv 2610.07309).
+ *
+ * A memory can be relevant yet inadmissible for the current request — another principal, a policy
+ * violation, or an incompatible lifecycle state. The gate reads the surviving retrieved set the moment
+ * it is about to be injected and decides admissible / inadmissible / unresolved from released metadata.
+ * It is deliberately domain-free and never infers a decision from item text.
+ */
+export type RaGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type RaGateInput = {
+  readonly items: readonly RaGateItem[];
+  readonly context: string;
+};
+export type RaGateVerdict = 'admit' | 'quarantine' | 'unresolved';
+/** The reading a host's admissibility gate returns, recorded on the pack as an observer. */
+export type RaGateResult = {
+  readonly verdict: RaGateVerdict;
+  readonly reason: string;
+  readonly flaggedIds: readonly string[];
+};
+export type RaGateReading = RaGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected retrieval-admissibility gate. `undefined` at every call site means no gate at all. */
+export type RaGate = (input: RaGateInput) => RaGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

@@ -437,6 +437,26 @@ export {
 } from './adoption-arbitration.js';
 
 export {
+  RA_ABLATABLE,
+  RA_REASONS,
+  RA_STATUSES,
+  RA_TRI_STATES,
+  RA_VERDICTS,
+  retrievalAdmissibility,
+  type RaAblation,
+  type RaAblationReading,
+  type RaDimension,
+  type RaItem,
+  type RaItemStatus,
+  type RaReason,
+  type RaStatus,
+  type RaTri,
+  type RaVerdict,
+  type RetrievalAdmissibility,
+  type RetrievalAdmissibilityInput,
+} from './retrieval-admissibility.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

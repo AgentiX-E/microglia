@@ -1,4 +1,4 @@
-import type { AdGate, CcGate, KnowledgeItem, KnowledgePack, RecallQuery, SbGate } from '../kernel/index.js';
+import type { AdGate, CcGate, KnowledgeItem, KnowledgePack, RaGate, RecallQuery, SbGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -129,6 +129,16 @@ export type BuildPackOptions = {
      * function — so the core bundle is unchanged.
      */
     readonly sbGate?: SbGate;
+    /**
+     * Host-injected retrieval-admissibility gate (R270, arXiv 2610.07309). Absent means the exact
+     * pre-R270 pack. Runs after the scope gate, over the set that survived all three earlier gates, and
+     * asks whether a relevant memory may be used at all — another principal, a policy violation or an
+     * incompatible lifecycle state makes it inadmissible. `admit` leaves the set alone, `quarantine`
+     * withholds the flagged ids, `unresolved` yields an empty pack suppressed by
+     * `admissibility-unresolved` (fail-closed: an unverifiable memory is never admitted by default).
+     * The runtime never imports the gate module — the host closes over that pure function.
+     */
+    readonly raGate?: RaGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map

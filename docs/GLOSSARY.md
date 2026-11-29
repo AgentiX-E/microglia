@@ -3840,3 +3840,21 @@ with the named silence `scope-withheld`). Its reading is recorded on `pack.sbGat
 the three gates form a chainable recall seam whose strictest refusal names the silence; they are distinct
 questions over a shrinking set, not assumed-independent layers, so their combination is not a multiplicative
 safety guarantee.
+
+
+**admissibility gate (`raGate`)** — a host-injected, domain-independent recall callback (R270,
+arXiv 2610.07309) that asks whether a relevant memory may be used under the current request, given
+its scope, policy and lifecycle verification states from released metadata. It runs after the other
+three gates, sees only their survivors, and returns `admit` (byte-identical), `quarantine` (withhold
+flagged ids) or `unresolved` (fail-closed empty pack with the named silence `admissibility-unresolved`).
+Memory text is echoed but never consulted. Its reading is recorded on `pack.raGate` with integer-
+thousandth risk bounds (admissible lower / admissible+unresolved upper) and per-dimension ablations.
+Together the four gates form a chainable recall seam whose strictest refusal names the silence; they
+are distinct questions over a shrinking set, not assumed-independent layers, so their combination is
+not a multiplicative safety guarantee.
+
+**unresolved (admissibility)** — the third admissibility state, distinct from admissible and
+inadmissible: the released metadata needed to verify a memory could not be resolved. It is fail-closed
+— the memory is flagged and withheld, never admitted by default — and bounded, not guessed: the
+risk bounds report the resolved-admissible lower and the admissible+unresolved upper in integer
+thousandths, so the cost of uncertainty is measured rather than hidden.

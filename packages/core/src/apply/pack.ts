@@ -13,6 +13,8 @@ import type {
   CcGateReading,
   KnowledgeItem,
   KnowledgePack,
+  RaGate,
+  RaGateReading,
   RecallQuery,
   SbGate,
   SbGateReading,
@@ -148,6 +150,16 @@ export type BuildPackOptions = {
    * function — so the core bundle is unchanged.
    */
   readonly sbGate?: SbGate;
+  /**
+   * Host-injected retrieval-admissibility gate (R270, arXiv 2610.07309). Absent means the exact
+   * pre-R270 pack. Runs after the scope gate, over the set that survived all three earlier gates, and
+   * asks whether a relevant memory may be used at all — another principal, a policy violation or an
+   * incompatible lifecycle state makes it inadmissible. `admit` leaves the set alone, `quarantine`
+   * withholds the flagged ids, `unresolved` yields an empty pack suppressed by
+   * `admissibility-unresolved` (fail-closed: an unverifiable memory is never admitted by default).
+   * The runtime never imports the gate module — the host closes over that pure function.
+   */
+  readonly raGate?: RaGate;
 };
 
 export async function buildPack(
@@ -240,6 +252,25 @@ export async function buildPack(
     withheld: kept.length - finalKept.length,
   };
 
+  // R270 — the retrieval-admissibility gate runs after the scope gate, over the set that survived all
+  // three earlier gates. It asks whether a relevant memory may be used at all: a memory formed under
+  // another principal, against policy, or in an incompatible lifecycle state is inadmissible even if
+  // retrieval ranked it first. Absent means no call, no field, byte-identical. `admit` leaves the set
+  // alone, `quarantine` withholds the flagged ids, `unresolved` forces an empty, suppressed pack —
+  // fail-closed, because an unverifiable memory is never admitted by default.
+  const ra = options.raGate?.({
+    items: finalKept.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const raFlagged = ra && ra.verdict !== 'admit' ? new Set(ra.flaggedIds) : undefined;
+  const afterRa = !raFlagged ? finalKept : finalKept.filter((item) => !raFlagged.has(item.id));
+  const raUnresolved = ra?.verdict === 'unresolved';
+  const raReading: RaGateReading | undefined = ra && {
+    ...ra,
+    candidates: finalKept.length,
+    withheld: finalKept.length - afterRa.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -248,22 +279,25 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: finalKept.length,
+    selected: afterRa.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
-  if (!decision.spoke || ccBlocked || adRejected || sbWithheld) {
+  if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved) {
     // Each gate refusal is a named silence, not a retrieval failure: a host that cannot tell "a gate
     // refused this set" from "nothing matched" will lower thresholds until the attack returns. The
-    // strictest gate wins the label — scope withholding over adoption rejection over compositional
-    // block — because each later gate saw the survivors of the earlier ones.
-    const suppression = sbWithheld
-      ? 'scope-withheld'
-      : adRejected
-        ? 'adoption-rejected'
-        : ccBlocked
-          ? 'compositional-block'
-          : suppressionOf(decision.silentBecause);
+    // strictest gate wins the label — admissibility unresolved over scope withholding over adoption
+    // rejection over compositional block — because each later gate saw the survivors of the earlier
+    // ones. `unresolved` is strictest: an unverifiable set is withheld, not served.
+    const suppression = raUnresolved
+      ? 'admissibility-unresolved'
+      : sbWithheld
+        ? 'scope-withheld'
+        : adRejected
+          ? 'adoption-rejected'
+          : ccBlocked
+            ? 'compositional-block'
+            : suppressionOf(decision.silentBecause);
     return {
       ...emptyPack(budget),
       ...(suppression === undefined ? {} : { suppressed: suppression }),
@@ -271,6 +305,7 @@ export async function buildPack(
       ...(ccReading === undefined ? {} : { ccGate: ccReading }),
       ...(adReading === undefined ? {} : { adGate: adReading }),
       ...(sbReading === undefined ? {} : { sbGate: sbReading }),
+      ...(raReading === undefined ? {} : { raGate: raReading }),
     };
   }
 
@@ -278,8 +313,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = finalKept.filter((item) => item.kind !== 'abstention');
-  const absence = finalKept.filter((item) => item.kind === 'abstention');
+  const positive = afterRa.filter((item) => item.kind !== 'abstention');
+  const absence = afterRa.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -303,7 +338,8 @@ export async function buildPack(
   const result = options.decision === true ? { ...pack, decision } : pack;
   const withCc = ccReading === undefined ? result : { ...result, ccGate: ccReading };
   const withAd = adReading === undefined ? withCc : { ...withCc, adGate: adReading };
-  return sbReading === undefined ? withAd : { ...withAd, sbGate: sbReading };
+  const withSb = sbReading === undefined ? withAd : { ...withAd, sbGate: sbReading };
+  return raReading === undefined ? withSb : { ...withSb, raGate: raReading };
 }
 
 /**

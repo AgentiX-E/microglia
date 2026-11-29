@@ -9143,3 +9143,49 @@ the strictest label wins (`scope-withheld` > `adoption-rejected` > `compositiona
 injects no `sbGate` sees exactly the prompts it saw before the gate existed. These gates ask distinct
 questions over a shrinking set; they are not claimed to be independent layers, so stacking them is not a
 multiplicative safety guarantee.
+
+
+## Gating admissibility, not just relevance
+
+A fourth host-injected gate can join the recall seam, alongside `ccGate`, `adGate` and `sbGate`. It
+asks whether a relevant memory may be used at all here — a memory formed under another principal,
+against current policy, or in an incompatible lifecycle state is inadmissible even if retrieval
+ranked it first. Following arXiv 2610.07309, admissibility is `scope ∧ policy ∧ lifecycle`, each
+dimension verified from released metadata; memory text is carried for traceability but never used to
+decide admissibility (a text-only verifier cannot detect these violations).
+
+```ts
+import { openMicroglia, retrievalAdmissibility } from '@agentix-e/microglia';
+
+const mg = openMicroglia({
+  app: 'my-app', namespace: 'team-a', store,
+  raGate: (input) => {
+    const reading = retrievalAdmissibility({
+      id: 'recall',
+      retrieved: input.items.map((i) => ({
+        id: i.id, text: i.text,
+        scope: myScopeState(i.id, input.context),      // 'pass' | 'fail' | 'unresolved'
+        policy: myPolicyState(i.id, input.context),
+        lifecycle: myLifecycleState(i.id),
+      })),
+    });
+    return {
+      verdict: reading.verdict === 'admit' ? 'admit'
+             : reading.verdict === 'quarantine' ? 'quarantine' : 'unresolved',
+      reason: reading.reason,
+      flaggedIds: reading.flaggedIds,
+    };
+  },
+});
+```
+
+`admit` leaves the pack byte-identical. `quarantine` withholds the flagged ids. `unresolved` is
+fail-closed: an unverifiable set yields an empty pack whose `suppressed` field is
+`admissibility-unresolved` — a named silence, never a silent default-to-safe. The reading is recorded
+on `pack.raGate`, including integer-thousandth risk bounds (`admissibleLowerPermille`,
+`admissibleUpperPermille`) and per-dimension ablations. Gates run compositional → adoption → scope →
+admissibility, each seeing only the survivors of the previous one; if several refuse, the strictest
+label wins (`admissibility-unresolved` > `scope-withheld` > `adoption-rejected` >
+`compositional-block`). A host that injects no `raGate` sees exactly the prompts it saw before the
+gate existed. These gates ask distinct questions over a shrinking set; they are not assumed-independent
+layers, so stacking them is not a multiplicative safety guarantee.

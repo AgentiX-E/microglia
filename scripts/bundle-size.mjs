@@ -164,10 +164,20 @@ import { build } from 'esbuild';
  * byte when absent or admitting. Three gates in one seam still compose as one decision, each named, so a
  * host can tell which gate refused. Measured 56,306 raw and 19,340 gzip at this commit, so the raise is
  * 294 raw and 160 gzip of headroom: a mechanism by this file's own rule, not padding.
+ *
+ * Raised again on 2026-11-30, 56,600 -> 56,900 raw and 19,500 -> 19,600 gzip, for a fourth mechanism:
+ * the retrieval-admissibility gate hook (R270, arXiv 2610.07309). A relevant memory can still be
+ * inadmissible — another principal, a policy violation or an incompatible lifecycle state — and text-only
+ * verification cannot detect it (the paper's decisive finding). The runtime carries only the host-injected
+ * `raGate` call, the flagged-id filter, the named `admissibility-unresolved` fail-closed silence and its
+ * observer reading; the pure gate module stays with the host. It runs after the scope gate over the
+ * survivors, is absent by default, and changes no byte when absent or admitting. Measured 56,739 raw and
+ * 19,464 gzip at this commit, so the raise is 161 raw and 136 gzip of headroom: a mechanism by this file's
+ * own rule, not padding.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 56600, gzip: 19500 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 56900, gzip: 19600 },
 ];
 
 const probe = process.argv.includes('--probe');

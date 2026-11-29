@@ -502,9 +502,19 @@ jobs:
             eval/tools/adoption_arbitration.py --self-test
           python3 -m coverage run --append --branch --include="*/r268_adoption_replay.py" \
             eval/tools/r268_adoption_replay.py --self-test
+          # R270. The retrieval-admissibility reader (arXiv 2610.07309) re-derives three released-metadata
+          # dimensions, the fail-closed unresolved verdict and integer-thousandth bounds from fixture bytes.
+          # self-test drives the falsifiable assertions; check and verify drive the CLI guard/drift branches
+          # under the same instrumented command CI runs, closing the local-pass/CI-fail gap.
+          python3 -m coverage run --append --branch --include="*/retrieval_admissibility.py" \
+            eval/tools/retrieval_admissibility.py --self-test
+          python3 -m coverage run --append --branch --include="*/retrieval_admissibility.py" \
+            eval/tools/retrieval_admissibility.py --check --manifest eval/manifests/retrieval-admissibility.json
+          python3 -m coverage run --append --branch --include="*/retrieval_admissibility.py" \
+            eval/tools/retrieval_admissibility.py --verify --fixture eval/fixtures/retrieval-admissibility.json --manifest eval/manifests/retrieval-admissibility.json
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 56
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 57
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

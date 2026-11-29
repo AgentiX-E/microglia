@@ -56,6 +56,11 @@ export class Microglia {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     sbGate;
+    /**
+     * See `MicrogliaOptions.raGate`; `undefined` means this host injects no admissibility gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    raGate;
     creditEnabled;
     corroborationFloor;
     /**
@@ -97,6 +102,7 @@ export class Microglia {
         this.ccGate = options.ccGate;
         this.adGate = options.adGate;
         this.sbGate = options.sbGate;
+        this.raGate = options.raGate;
         this.creditEnabled = options.credit ?? true;
         this.editSemantics = options.editSemantics;
         this.corroborationFloor = options.corroborationFloor;
@@ -174,6 +180,8 @@ export class Microglia {
             ...(this.adGate === undefined ? {} : { adGate: this.adGate }),
             // R259: absent on every host that injected no scope gate, so the pack is byte-identical.
             ...(this.sbGate === undefined ? {} : { sbGate: this.sbGate }),
+            // R270: absent on every host that injected no admissibility gate, so the pack is byte-identical.
+            ...(this.raGate === undefined ? {} : { raGate: this.raGate }),
         });
         // An empty pack for a reason is not the same as an empty pack for no reason, and a
         // host that cannot tell them apart will read this silence as a retrieval failure.

@@ -7078,3 +7078,26 @@ The seam deliberately does not claim that three gates are three independent laye
 errors buy less than a multiplicative model predicts (see arXiv 2610.07359). Each gate is a distinct
 deterministic question with its own falsifiable boundary; independence is left as an open, measurable
 question rather than an assumed property.
+
+
+## The fourth gate: retrieval admissibility
+
+`buildPack` composes up to four host-injected callbacks after MMR and before the speak decision:
+`ccGate` (R267), `adGate` (R268), `sbGate` (R259) and `raGate` (R270). `RaGate` mirrors the others: it
+receives the surviving `{ id, text }` set plus the live request context and returns
+`{ verdict, reason, flaggedIds }` with verdict in `admit | quarantine | unresolved`. The runtime
+imports no gate module — those bytes do not fit the core bundle — so the host closes over the pure
+`retrievalAdmissibility` function and passes only the callback.
+
+The admissibility gate implements arXiv 2610.07309: `admissible = scope ∧ policy ∧ lifecycle`, each
+dimension a tri-state from released metadata, combined with a Kleene strong AND. A `fail` dimension
+yields `inadmissible`; else an `unresolved` dimension yields `unresolved`; else `admissible`. Memory
+text is echoed into the reading but read by no decision — the product form of the paper's finding
+that text-only verifiers cannot detect inadmissibility under a 1% required-anchor false-denial limit.
+`unresolved` is fail-closed: the item is flagged and withheld, and an all-unresolved set yields the
+named `admissibility-unresolved` silence, the strictest label in the chain. Risk bounds are integer
+thousandths (floor lower, ceil upper, empty set 1000/1000); per-dimension ablations remove one
+dimension and name the verdict change, so each dimension's contribution is measurable. The seam still
+makes no multiplicative-safety claim: correlated gate errors buy fewer effective layers than
+independence assumes (arXiv 2610.07359). With no gate injected, no call is made, no field is written
+and the pack is byte-identical — pinned by RED-first wiring tests over a real embedded store.

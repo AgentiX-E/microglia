@@ -10,6 +10,7 @@ import type {
   Actor,
   AdGate,
   CcGate,
+  RaGate,
   SbGate,
   Clock,
   Json,
@@ -138,6 +139,17 @@ export type MicrogliaOptions = {
    * by `scope-withheld`. The reading is recorded on `pack.sbGate` as an observer.
    */
   readonly sbGate?: SbGate;
+  /**
+   * Host-injected retrieval-admissibility gate (R270, arXiv 2610.07309). Absent means the exact
+   * historical pack. The runtime must not import `apply/retrieval-admissibility.ts` — its bytes do not
+   * fit the core bundle — so the host closes over that pure function and passes the callback here. It
+   * receives the set that survived the earlier gates plus the live request text, and asks whether a
+   * relevant memory may be used at all (another principal, a policy violation, or an incompatible
+   * lifecycle state). `admit` leaves the pack untouched, `quarantine` withholds the flagged ids,
+   * `unresolved` yields an empty pack suppressed by `admissibility-unresolved` — fail-closed. The
+   * reading is recorded on `pack.raGate` as an observer.
+   */
+  readonly raGate?: RaGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**
