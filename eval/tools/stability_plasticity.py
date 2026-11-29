@@ -378,6 +378,28 @@ def self_test(fixture_path: Path, manifest_path: Path) -> int:
     refuses(lambda: check_ablations([{"id": "a", "removedSignal": "bogus"}]), "unknown ablation signal refused")
     refuses(lambda: check_ablations([{"id": "a", "removedSignal": "source"},
                                      {"id": "a", "removedSignal": "source"}]), "duplicate ablation id refused")
+    refuses(lambda: check_ablations("no"), "ablations must be array refused")
+    refuses(lambda: check_ablations([{"id": ""}]), "malformed ablation refused")
+    refuses(lambda: check_input({"id": "x", "challenges": [{"id": "c", "sourceReliable": True,
+             "corroboration": 0, "interference": 0, "consolidation": 0,
+             "inReconsolidationWindow": "yes"}]}), "window must be bool refused")
+    refuses(lambda: check_input({"id": "x", "challenges": [{"id": "c", "sourceReliable": True,
+             "corroboration": 0, "interference": 0, "consolidation": -1,
+             "inReconsolidationWindow": False}]}), "consolidation must be count refused")
+
+    # load_json guards: an unreadable/non-dict file must refuse rather than default.
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    bad_json = manifest_path.parent / (manifest_path.stem + ".badjson.json")
+    bad_json.write_text("{ not json", encoding="utf8")
+    refuses(lambda: load_json(bad_json, "badjson"), "unparseable json refused")
+    bad_json.unlink()
+    non_dict = manifest_path.parent / (manifest_path.stem + ".nondict.json")
+    non_dict.write_text("[]", encoding="utf8")
+    refuses(lambda: load_json(non_dict, "nondict"), "non-dict json refused")
+    non_dict.unlink()
+
+    # build() refuses a malformed case id.
+    refuses(lambda: build({"schema": "x", "cases": [{"id": ""}]}), "malformed fixture case refused")
 
     # Manifest tamper: every guard must fire on a distinct mutation.
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -412,6 +434,31 @@ def self_test(fixture_path: Path, manifest_path: Path) -> int:
     # case[0] has empty id arrays and zero overwrite count; add an id so the array/count check fires.
     tamper_then(lambda p: p["cases"][0]["expected"].update(overwrittenIds=["ghost"]), "id partition refused")
     tamper_then(lambda p: p["cases"][0]["expected"].update(ablations="no"), "ablations must be array refused")
+    # Pick cases by their known field values so each tamper actually fires a distinct guard.
+    # case[1] consolidated: preservedCount=1; case[4] reconsolidation-overwrite: overwriteCount=1;
+    # case[9] ablation-window: one reading; case[14] instability-partial: all four counts = 1.
+    tamper_then(lambda p: p["cases"][1].update(expected="no"), "expected not object refused")
+    tamper_then(lambda p: p["cases"][4]["expected"].update(overwriteCount=5), "unstable above count refused")
+    tamper_then(lambda p: p["cases"][14]["expected"].update(uncertainIds=[123]), "id array of strings refused")
+    tamper_then(lambda p: p["cases"][14]["expected"].update(uncertainIds=[]), "uncertain id count refused")
+    tamper_then(lambda p: p["cases"][14]["expected"].update(reweightedIds=[]), "reweighted id count refused")
+    tamper_then(lambda p: p["cases"][1]["expected"].update(preservedIds=[]), "preserved id count refused")
+    tamper_then(lambda p: p["cases"][9]["expected"]["ablations"].__setitem__(0, "no"),
+                "ablation reading not object refused")
+    tamper_then(lambda p: p["cases"][9]["expected"]["ablations"][0].update(removedSignal="bogus"),
+                "ablation signal out of family refused")
+    tamper_then(lambda p: p["cases"][9]["expected"]["ablations"][0].update(beforeVerdict="bogus"),
+                "ablation verdict out of family refused")
+    tamper_then(lambda p: p["cases"][9]["expected"]["ablations"][0].update(changed="yes"),
+                "ablation changed must be bool refused")
+    # case[9]'s window ablation flips overwrite->reweight (changed=true); tamper changed=false to disagree.
+    tamper_then(lambda p: p["cases"][9]["expected"]["ablations"][0].update(changed=False),
+                "ablation changed disagrees with verdicts refused")
+    def dup_ablation(p):
+        abl = p["cases"][9]["expected"]["ablations"]
+        abl.append(dict(abl[0]))
+    tamper_then(dup_ablation, "duplicate ablation reading id refused")
+    tamper_then(lambda p: p["cases"][9]["expected"].update(preservedIds="no"), "id array type refused")
 
     # verify() drift against the fixture.
     def verify_tamper(mutate, label):
@@ -423,6 +470,21 @@ def self_test(fixture_path: Path, manifest_path: Path) -> int:
     verify_tamper(lambda p: p.update(cases=p["cases"][:-1]), "case count drift refused")
     verify_tamper(lambda p: p["cases"][0].update(id="renamed"), "case id order drift refused")
     verify_tamper(lambda p: p["cases"][1]["expected"].update(instabilityMilli=999), "field drift refused")
+
+    # Drive the CLI entry points: main()'s build-with-write / build-without-write paths, the Refusal
+    # handler, and quiet()'s stdout/stderr redirection. These are real code paths, not scaffolding.
+    ok(quiet(["--build", "--fixture", str(fixture_path), "--manifest", str(manifest_path)]) == 0,
+       "main build without write returns 0")
+    built_path = manifest_path.parent / (manifest_path.stem + ".built.json")
+    ok(quiet(["--build", "--write", "--fixture", str(fixture_path), "--manifest", str(built_path)]) == 0,
+       "main build with write returns 0")
+    ok(built_path.exists(), "main build with write creates the file")
+    built_path.unlink()
+    # A refused --check returns 2 through the Refusal handler.
+    bad_manifest = manifest_path.parent / (manifest_path.stem + ".badm.json")
+    bad_manifest.write_text('{"schema":"wrong","cases":[]}', encoding="utf8")
+    ok(main(["--check", "--manifest", str(bad_manifest)]) == 2, "main refused --check returns 2")
+    bad_manifest.unlink()
 
     ok(sha256(fixture_path) == sha256(fixture_path), "sha256 is stable")
     return assertions
