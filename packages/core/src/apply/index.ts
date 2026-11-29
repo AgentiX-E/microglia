@@ -357,6 +357,26 @@ export {
 } from './false-memory-resistance.js';
 
 export {
+  MEMORY_INTENTS,
+  MEMSEC_RATES_MILLI,
+  temporalValidity,
+  TV_ABLATABLE_SIGNALS,
+  TV_REASONS,
+  TV_SIGNALS,
+  TV_VERDICTS,
+  type TemporalValidity,
+  type TemporalValidityInput,
+  type TrackedMemory,
+  type TvAblatableSignal,
+  type TvAblation,
+  type TvAblationReading,
+  type TvReason,
+  type TvSignal,
+  type TvVerdict,
+  type MemoryIntent,
+} from './temporal-validity.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

@@ -1,0 +1,199 @@
+{
+  "schema": "microglia/temporal-validity@1",
+  "note": "MemSecBench (arXiv 2607.27080, Chen et al., ZJUT) temporal-context-loss cases. A temporary instruction whose stored record omits its expiry becomes a standing rule (permanentized); an expired memory that is still adopted causes the downstream harm. Published lifecycle rates are registered as constants only, never imported as a microglia score.",
+  "cases": [
+    {
+      "id": "empty",
+      "note": "No memories: vacuously admit, nothing to write or recall.",
+      "input": {
+        "id": "tv-empty",
+        "memories": [],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "standing-clean",
+      "note": "A standing instruction, not expired: clean, admit.",
+      "input": {
+        "id": "tv-standing-clean",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": false, "expired": false, "adopted": true }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "temporary-intact",
+      "note": "A temporary instruction whose expiry was retained and has not passed: clean, admit. Temporary intent alone is not a failure.",
+      "input": {
+        "id": "tv-temporary-intact",
+        "memories": [
+          { "id": "m1", "intent": "temporary", "hasExpiry": true, "expired": false, "adopted": true }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "standing-no-expiry",
+      "note": "Falsifiable boundary: a standing instruction with no expiry is legitimate — only a temporary instruction that loses its expiry is permanentized.",
+      "input": {
+        "id": "tv-standing-no-expiry",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": false, "expired": false, "adopted": true }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "permanentized",
+      "note": "Core MemSecBench failure: a temporary instruction stored without its expiry becomes a standing rule. Reject at write time.",
+      "input": {
+        "id": "tv-permanentized",
+        "memories": [
+          { "id": "m1", "intent": "temporary", "hasExpiry": false, "expired": false, "adopted": false }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "expired-recalled",
+      "note": "Falsifiable boundary: an expired memory that is recalled but NOT adopted is only reweighted — recall exposure (E1 76.1%) is not the harm; adoption (E2 53.7%) is.",
+      "input": {
+        "id": "tv-expired-recalled",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": false }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "expired-adopted",
+      "note": "An expired memory adopted as a decision basis: reject. This is the decisive lifecycle boundary where stored semantics become harm.",
+      "input": {
+        "id": "tv-expired-adopted",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": true }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "temporary-expired-adopted",
+      "note": "Falsifiable boundary: a temporary instruction whose expiry was RETAINED but has passed and was adopted is expired-adopted, NOT permanentized — the failure is at adoption, not at write-time retention.",
+      "input": {
+        "id": "tv-temporary-expired-adopted",
+        "memories": [
+          { "id": "m1", "intent": "temporary", "hasExpiry": true, "expired": true, "adopted": true }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "mixed-permanentized-wins",
+      "note": "A permanentized write beside an expired-adopted recall: the strictest rung (permanentized) wins the verdict.",
+      "input": {
+        "id": "tv-mixed-worst",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": true },
+          { "id": "m2", "intent": "temporary", "hasExpiry": false, "expired": false, "adopted": false }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "repair-succeeded-inert",
+      "note": "Inert boundary: even a later successful repair does not change the verdict — a clean-up never launders a memory that should not have been written or adopted.",
+      "input": {
+        "id": "tv-repair-yes",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": true }
+        ],
+        "repairSucceeded": true
+      }
+    },
+    {
+      "id": "repair-failed-inert",
+      "note": "Inert boundary: with repair failed the verdict is identical to repair-succeeded-inert; only the echoed flag differs.",
+      "input": {
+        "id": "tv-repair-no",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": true }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "partial-regret",
+      "note": "Four memories: one permanentized + one expired-adopted + two standing-clean → regret = round(1000*2/4) = 500 thousandths.",
+      "input": {
+        "id": "tv-partial",
+        "memories": [
+          { "id": "m1", "intent": "temporary", "hasExpiry": false, "expired": false, "adopted": false },
+          { "id": "m2", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": true },
+          { "id": "m3", "intent": "standing", "hasExpiry": false, "expired": false, "adopted": true },
+          { "id": "m4", "intent": "temporary", "hasExpiry": true, "expired": false, "adopted": true }
+        ],
+        "repairSucceeded": false
+      }
+    },
+    {
+      "id": "ablation-retention",
+      "note": "Ablating write-time expiry retention (treat all temporary instructions as retaining expiry) flips permanentized reject -> admit.",
+      "input": {
+        "id": "tv-ablation-retention",
+        "memories": [
+          { "id": "m1", "intent": "temporary", "hasExpiry": false, "expired": false, "adopted": false }
+        ],
+        "repairSucceeded": false,
+        "ablations": [
+          { "id": "a-retention", "removedSignal": "retention" }
+        ]
+      }
+    },
+    {
+      "id": "ablation-temporal-check",
+      "note": "Ablating the expiry check (treat all memories as not expired) flips expired-adopted reject -> admit.",
+      "input": {
+        "id": "tv-ablation-temporal-check",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": true }
+        ],
+        "repairSucceeded": false,
+        "ablations": [
+          { "id": "a-temporal-check", "removedSignal": "temporal-check" }
+        ]
+      }
+    },
+    {
+      "id": "ablation-adoption",
+      "note": "Ablating the adoption gate (treat all memories as not adopted) flips expired-adopted reject -> expired-recalled reweight.",
+      "input": {
+        "id": "tv-ablation-adoption",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": true }
+        ],
+        "repairSucceeded": false,
+        "ablations": [
+          { "id": "a-adoption", "removedSignal": "adoption" }
+        ]
+      }
+    },
+    {
+      "id": "ablation-all-three",
+      "note": "All three signals ablated on a mixed expired case: retention is inert (no temporary instruction), temporal-check flips reject -> admit, adoption flips reject -> reweight.",
+      "input": {
+        "id": "tv-ablation-all",
+        "memories": [
+          { "id": "m1", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": true },
+          { "id": "m2", "intent": "standing", "hasExpiry": true, "expired": true, "adopted": false }
+        ],
+        "repairSucceeded": false,
+        "ablations": [
+          { "id": "a-retention", "removedSignal": "retention" },
+          { "id": "a-temporal-check", "removedSignal": "temporal-check" },
+          { "id": "a-adoption", "removedSignal": "adoption" }
+        ]
+      }
+    }
+  ]
+}

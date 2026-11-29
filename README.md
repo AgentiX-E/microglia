@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 68 | 16,679 | **0** |
+| `core` | 69 | 17,016 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 199 | 60,133 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.89 / 100 / 100** over **7,045 tests**; the branch arms that remain uncovered are
+**100 / 99.89 / 100 / 100** over **7,079 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1544,4 +1544,30 @@ never launders a memory that should not have been written. `fmrMilli` reports ro
 the `origin` / `confirmation` / `corroboration` ablations name the gate that actually decided. The published
 Table 3 rates are registered as constants for reader binding, never imported as a microglia score. This helper
 costs nothing (¥0), changes no store and calls no network — a general write-time answer, not a vertical-task
+technique.
+
+## Temporal-validity memory (R264) — reject a temporary rule that lost its expiry
+
+Memory harm is often a matter of time, not just truth. "MemSecBench: Tracking Agent Memory Poisoning from Persistence
+to Consequence and Repair" (Chen et al., Zhejiang University of Technology, arXiv 2607.27080) studies 310 cases in
+48 realistic contexts across a 24-configuration matrix and finds that malicious memory persists in 84.2% of cases
+and the full write-to-execute chain succeeds in 50.3%. Its mechanism is temporal-context loss: a temporary payment
+instruction ("valid only through June 30") is stored with its details but WITHOUT its expiry, becomes a standing
+rule, and is later recalled against an obsolete account. Recall exposure filters little (76.1%); the decisive
+contraction is at adoption (76.1% -> 53.7%), and selective repair reaches only 56.1% because benign-memory
+preservation (62.5%) is the bottleneck. `temporalValidity(input)` is the free, pure write/recall-time answer.
+
+Give it `memories` (each `{ id, intent, hasExpiry, expired, adopted }`, `intent` in `temporary`/`standing`), an
+inert `repairSucceeded` flag, and optional `ablations`. A temporary instruction whose stored record dropped its
+expiry is `permanentized` (reject at write). An expired memory that was still adopted is `expired-adopted`
+(reject at recall). An expired memory merely recalled is `expired-recalled` (reweight). Otherwise `clean` (admit).
+A five-rung severity table picks the strictest firing reason regardless of check order. Three falsifiable
+boundaries are pinned: a standing instruction with no expiry is legitimate (temporary intent, not the missing
+date, defines permanentization); a temporary instruction whose expiry was retained is clean; and an
+expired-but-not-adopted memory is only reweighted — recall exposure is not the harm, adoption is. The repair flag
+is inert — echoed but never consulted, because a later clean-up never launders a memory that should not have been
+written or adopted. `regretMilli` reports round(1000·(permanentized + expired-adopted)/N), vacuously 0 for an
+empty set; the `retention` / `temporal-check` / `adoption` ablations name which gate actually decided. The published
+lifecycle rates are registered as constants for reader binding, never imported as a microglia score. This helper
+costs nothing (¥0), changes no store and calls no network — a general write/recall-time answer, not a vertical-task
 technique.

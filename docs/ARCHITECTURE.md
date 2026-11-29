@@ -6912,3 +6912,25 @@ default, with zero byte regression. New module: 33 tests, TS 100% across stateme
 the independent `false_memory_resistance.py` reader re-derives every field at 98% (open arcs are self-test
 helpers and argparse/exit paths, as in the other readers). Coupling snapshot regenerated (284 -> 285 modules,
 11 checks, core still 0 scenario-coupled); `--expect-files` 49 -> 50.
+
+## Temporal-validity gate (R264)
+
+`temporalValidity(input)` is the write/recall-time answer to MemSecBench (Chen et al., Zhejiang University of
+Technology, arXiv 2607.27080), a task-grounded benchmark for the lifecycle security of agent memory. Across 310
+cases in 48 contexts and a 24-configuration matrix, malicious memory persists in 84.2% of cases and the full
+write-to-execute chain succeeds in 50.3%; the decisive contraction is at adoption (recall exposure 76.1% ->
+adoption 53.7%), and selective repair reaches only 56.1% because benign-memory preservation (62.5%) is the
+bottleneck. The mechanism is temporal-context loss: a temporary instruction ("valid only through June 30") stored
+without its expiry becomes a standing rule and is later recalled against an obsolete account. The gate classifies
+each `{ id, intent, hasExpiry, expired, adopted }`: a temporary instruction whose expiry was dropped is
+`permanentized` (reject at write); an expired memory still adopted is `expired-adopted` (reject at recall); an
+expired memory merely recalled is `expired-recalled` (reweight); otherwise `clean` (admit). A five-rung severity
+table decides by strictest rung regardless of check order; `regretMilli` reports round(1000·rejected/N), vacuously
+0 for an empty set; `repairSucceeded` is inert (echoed, never consulted), because a later clean-up never launders
+a bad write. Three falsifiable boundaries are pinned: a standing instruction without expiry is legitimate, a
+temporary instruction whose expiry survived is clean, and an expired-but-not-adopted memory is only reweighted.
+Published lifecycle rates are registered in `MEMSEC_RATES_MILLI` for reader binding only, never scored. The module
+is an observer seam, off by default, with zero byte regression. New module: 34 tests, TS 100% across
+statements/branches/functions/lines; the independent `temporal_validity.py` reader re-derives every field at 98%
+(open arcs are self-test helpers and argparse/exit paths). Coupling snapshot regenerated (285 -> 286 modules,
+11 checks, core still 0 scenario-coupled); `--expect-files` 50 -> 51.

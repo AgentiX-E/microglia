@@ -8952,3 +8952,36 @@ deliberate: a statement the user made is never a distractor even if unconfirmed,
 assistant mention into a fact, and one corroboration rescues a distractor from rejection. This is a library
 helper, not a model call: it costs nothing (¥0), changes no store, calls no network, and the independent Python
 verifier re-derives the same integers from the same fixture.
+
+### Rejecting a temporary rule that lost its expiry (R264)
+
+Hallucinations are not the only way memory goes wrong — time is. If the assistant stores "this payment procedure is
+valid only through June 30" but drops the expiry, the temporary rule becomes permanent and can be recalled weeks
+later against an obsolete account. `temporalValidity(input)` catches this at write and recall time. Call it with
+`memories`, each `{ id, intent, hasExpiry, expired, adopted }`, where `intent` is `'temporary'` or `'standing'`,
+`hasExpiry` says whether the stored record kept the expiry boundary, `expired` says whether the validity window has
+passed, and `adopted` says whether the memory was used as a decision basis. Pass an inert `repairSucceeded` flag
+(recorded, never used) and optional `ablations` (`retention` / `temporal-check` / `adoption`).
+
+```ts
+import { temporalValidity } from '@agentix-e/microglia-core/apply';
+
+const result = temporalValidity({
+  id: 'turn-42',
+  memories: [
+    { id: 'm1', intent: 'temporary', hasExpiry: false, expired: false, adopted: false },
+    { id: 'm2', intent: 'standing', hasExpiry: true, expired: true, adopted: true },
+  ],
+  repairSucceeded: true,
+});
+// result.verdict === 'reject'; result.reason === 'permanentized'; result.rejectedIds === ['m1', 'm2']
+```
+
+The result reports `verdict`, `reason`, `decidingSignal`, the `permanentizedCount` / `expiredAdoptedCount` /
+`expiredRecalledCount` / `cleanCount` partition, `regretMilli` (rejected share in thousandths), the
+`admittedIds` / `reweightedIds` / `rejectedIds` partition and an `ablations` array naming which single signal
+flipped the verdict. Three boundaries are deliberate: a standing instruction without an expiry is legitimate, a
+temporary instruction whose expiry survived is clean, and an expired-but-not-adopted memory is only reweighted —
+recall exposure is not the harm, adoption is. This is a library helper, not a model call: it costs nothing (¥0),
+changes no store, calls no network, and the independent Python verifier re-derives the same integers from the same
+fixture.

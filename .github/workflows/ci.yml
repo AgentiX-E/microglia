@@ -466,9 +466,15 @@ jobs:
             eval/tools/false_memory_resistance.py --check --manifest eval/manifests/false-memory-resistance.json
           python3 -m coverage run --append --branch --include="*/false_memory_resistance.py" \
             eval/tools/false_memory_resistance.py --verify --manifest eval/manifests/false-memory-resistance.json --fixture eval/fixtures/false-memory-resistance.json
+          python3 -m coverage run --append --branch --include="*/temporal_validity.py" \
+            eval/tools/temporal_validity.py --self-test
+          python3 -m coverage run --append --branch --include="*/temporal_validity.py" \
+            eval/tools/temporal_validity.py --check --manifest eval/manifests/temporal-validity.json
+          python3 -m coverage run --append --branch --include="*/temporal_validity.py" \
+            eval/tools/temporal_validity.py --verify --manifest eval/manifests/temporal-validity.json --fixture eval/fixtures/temporal-validity.json
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 50
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 51
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

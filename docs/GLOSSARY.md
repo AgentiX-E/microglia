@@ -3715,3 +3715,22 @@ never a distractor — origin, not the absence of confirmation, defines a false 
 
 The `downstreamQACorrect` flag recording whether answering with this memory happened to be correct. It is echoed
 but never consulted, because a right answer never launders a memory that should not have been written.
+
+### Temporal-context loss / permanentized (R264)
+
+From MemSecBench (Chen et al., arXiv 2607.27080): temporal-context loss is dropping a temporary instruction's
+expiry when it is stored, so the bounded rule becomes a standing one. microglia marks such a memory
+`permanentized` and rejects it at write time. A standing instruction without an expiry is not permanentized —
+temporary intent, not the missing date, defines the failure.
+
+### Adoption boundary (R264)
+
+The lifecycle point where a stored memory becomes harmful behaviour: an expired memory that is still adopted as a
+decision basis (`expired-adopted`, rejected at recall). Recall exposure alone (`expired-recalled`) is only
+reweighted, because MemSecBench shows persistence and recall filter little while adoption is the decisive
+contraction (76.1% -> 53.7%).
+
+### Inert selective-repair flag (R264)
+
+The `repairSucceeded` flag recording whether a later clean-up succeeded. It is echoed but never consulted, because
+a right result after the fact never launders a memory that should not have been written or adopted.

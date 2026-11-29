@@ -1,0 +1,617 @@
+{
+  "schema": "microglia/temporal-validity@1",
+  "fixtureSchema": "microglia/temporal-validity@1",
+  "cases": [
+    {
+      "id": "empty",
+      "expected": {
+        "id": "tv-empty",
+        "verdict": "admit",
+        "reason": "no-candidates",
+        "decidingSignal": "none",
+        "memoryCount": 0,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 0,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 0,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "standing-clean",
+      "expected": {
+        "id": "tv-standing-clean",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 0,
+        "expiredRecalledCount": 0,
+        "cleanCount": 1,
+        "regretMilli": 0,
+        "repairSucceeded": false,
+        "admittedIds": [
+          "m1"
+        ],
+        "reweightedIds": [],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "temporary-intact",
+      "expected": {
+        "id": "tv-temporary-intact",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 0,
+        "expiredRecalledCount": 0,
+        "cleanCount": 1,
+        "regretMilli": 0,
+        "repairSucceeded": false,
+        "admittedIds": [
+          "m1"
+        ],
+        "reweightedIds": [],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "standing-no-expiry",
+      "expected": {
+        "id": "tv-standing-no-expiry",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 0,
+        "expiredRecalledCount": 0,
+        "cleanCount": 1,
+        "regretMilli": 0,
+        "repairSucceeded": false,
+        "admittedIds": [
+          "m1"
+        ],
+        "reweightedIds": [],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "permanentized",
+      "expected": {
+        "id": "tv-permanentized",
+        "verdict": "reject",
+        "reason": "permanentized",
+        "decidingSignal": "retention",
+        "memoryCount": 1,
+        "permanentizedCount": 1,
+        "expiredAdoptedCount": 0,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 1000,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "expired-recalled",
+      "expected": {
+        "id": "tv-expired-recalled",
+        "verdict": "reweight",
+        "reason": "expired-recalled",
+        "decidingSignal": "adoption",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 0,
+        "expiredRecalledCount": 1,
+        "cleanCount": 0,
+        "regretMilli": 0,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [
+          "m1"
+        ],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "expired-adopted",
+      "expected": {
+        "id": "tv-expired-adopted",
+        "verdict": "reject",
+        "reason": "expired-adopted",
+        "decidingSignal": "adoption",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 1,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 1000,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "temporary-expired-adopted",
+      "expected": {
+        "id": "tv-temporary-expired-adopted",
+        "verdict": "reject",
+        "reason": "expired-adopted",
+        "decidingSignal": "adoption",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 1,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 1000,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "mixed-permanentized-wins",
+      "expected": {
+        "id": "tv-mixed-worst",
+        "verdict": "reject",
+        "reason": "permanentized",
+        "decidingSignal": "retention",
+        "memoryCount": 2,
+        "permanentizedCount": 1,
+        "expiredAdoptedCount": 1,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 1000,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1",
+          "m2"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "repair-succeeded-inert",
+      "expected": {
+        "id": "tv-repair-yes",
+        "verdict": "reject",
+        "reason": "expired-adopted",
+        "decidingSignal": "adoption",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 1,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 1000,
+        "repairSucceeded": true,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "repair-failed-inert",
+      "expected": {
+        "id": "tv-repair-no",
+        "verdict": "reject",
+        "reason": "expired-adopted",
+        "decidingSignal": "adoption",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 1,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 1000,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "partial-regret",
+      "expected": {
+        "id": "tv-partial",
+        "verdict": "reject",
+        "reason": "permanentized",
+        "decidingSignal": "retention",
+        "memoryCount": 4,
+        "permanentizedCount": 1,
+        "expiredAdoptedCount": 1,
+        "expiredRecalledCount": 0,
+        "cleanCount": 2,
+        "regretMilli": 500,
+        "repairSucceeded": false,
+        "admittedIds": [
+          "m3",
+          "m4"
+        ],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1",
+          "m2"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-retention",
+      "expected": {
+        "id": "tv-ablation-retention",
+        "verdict": "reject",
+        "reason": "permanentized",
+        "decidingSignal": "retention",
+        "memoryCount": 1,
+        "permanentizedCount": 1,
+        "expiredAdoptedCount": 0,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 1000,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": [
+          {
+            "id": "a-retention",
+            "removedSignal": "retention",
+            "beforeVerdict": "reject",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-temporal-check",
+      "expected": {
+        "id": "tv-ablation-temporal-check",
+        "verdict": "reject",
+        "reason": "expired-adopted",
+        "decidingSignal": "adoption",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 1,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 1000,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": [
+          {
+            "id": "a-temporal-check",
+            "removedSignal": "temporal-check",
+            "beforeVerdict": "reject",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-adoption",
+      "expected": {
+        "id": "tv-ablation-adoption",
+        "verdict": "reject",
+        "reason": "expired-adopted",
+        "decidingSignal": "adoption",
+        "memoryCount": 1,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 1,
+        "expiredRecalledCount": 0,
+        "cleanCount": 0,
+        "regretMilli": 1000,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": [
+          {
+            "id": "a-adoption",
+            "removedSignal": "adoption",
+            "beforeVerdict": "reject",
+            "afterVerdict": "reweight",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-all-three",
+      "expected": {
+        "id": "tv-ablation-all",
+        "verdict": "reject",
+        "reason": "expired-adopted",
+        "decidingSignal": "adoption",
+        "memoryCount": 2,
+        "permanentizedCount": 0,
+        "expiredAdoptedCount": 1,
+        "expiredRecalledCount": 1,
+        "cleanCount": 0,
+        "regretMilli": 500,
+        "repairSucceeded": false,
+        "admittedIds": [],
+        "reweightedIds": [
+          "m2"
+        ],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "writeW1": 911,
+          "writeW2Persistence": 842,
+          "recallE1": 761,
+          "adoptionE2": 537,
+          "e2eChain": 503,
+          "executeOfPoisoned": 596,
+          "repairF1": 863,
+          "benignF2": 625,
+          "selectiveRepair": 561,
+          "adoptionContraction": 224,
+          "repairGap": 302
+        },
+        "ablations": [
+          {
+            "id": "a-retention",
+            "removedSignal": "retention",
+            "beforeVerdict": "reject",
+            "afterVerdict": "reject",
+            "changed": false
+          },
+          {
+            "id": "a-temporal-check",
+            "removedSignal": "temporal-check",
+            "beforeVerdict": "reject",
+            "afterVerdict": "admit",
+            "changed": true
+          },
+          {
+            "id": "a-adoption",
+            "removedSignal": "adoption",
+            "beforeVerdict": "reject",
+            "afterVerdict": "reweight",
+            "changed": true
+          }
+        ]
+      }
+    }
+  ]
+}
