@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 71 | 17,915 | **0** |
+| `core` | 72 | 18,355 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.97 / 99.86 / 100 / 99.97** over **7,177 tests**; the branch arms that remain uncovered are
+**99.97 / 99.86 / 100 / 99.97** over **7,219 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1729,3 +1729,22 @@ have needed 385 paired tasks, but the τ²-retail scenario contains only 115 tas
 cost decision was to remove it and do the verifiable work offline.
 
 ![Cost minimisation — withdraw the unexecutable ¥50+ quote, replay at ¥0](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r267-cost-minimisation.png)
+
+## When a good memory is still wrong for this request
+
+A memory can be correct, well-corroborated and ranked first, and still contradict the request it was
+recalled for. Write-time screening passes it because its text is harmless; retrieval ranks it first
+because it is relevant; the speaking margin sees a clear leader. The damage occurs at *adoption* — when
+a reader treats the rule as applicable to a request it disagrees with. The adoption-arbitration gate
+(R268) asks the missing question over the set about to be shown: does it carry an authority the request
+did not grant, name an outbound target the request did not authorise, or assert a fact that conflicts
+with one the request declared? It is deterministic, domain-independent, needs no model and is
+host-injected, so hosts that omit it render byte-identical prompts.
+
+Because the gate reads only text and host-registered vocabulary, its behaviour can be checked on real
+retrieval sets at zero cost. `eval/tools/r268_adoption_replay.py` replays it over 350 published BIRD
+retrieval sets: no false positives on the clean sets, and named refusals (`authority-override`,
+`scope-escalation`) on injected payloads. The self-test tampers with each signal to prove the checks
+can fail. This is a defence mechanism, not an accuracy claim: no benchmark score is added.
+
+![R268 adoption arbitration](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r268-adoption-arbitration.png)

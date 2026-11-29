@@ -146,10 +146,18 @@ import { build } from 'esbuild';
  * is the product/evaluation split standing question 6 keeps probing; the default stays absent so every pack
  * written before the hook is byte-identical. Measured 55,477 raw and 19,054 gzip at this commit, so the raise is
  * 46 gzip of headroom: the smallest this gate has taken, and a mechanism by this file's own rule.
+ *
+ * Raised again on 2026-11-29, 19,100 -> 19,300 gzip (raw 55,890 against the 56,000 ceiling), for a second
+ * mechanism: the adoption-arbitration gate hook (R268). MemSecBench (2026) locates the attack chain's largest
+ * decay between retrieval and adoption, where `decideSpeak` asked only about ranking shape. The runtime carries
+ * the host-injected `adGate` call, the flagged-id filter, the named `adoption-rejected` silence and its observer
+ * reading — not the pure gate module, which the host closes over. It runs after the compositional gate over the
+ * same set, is absent by default, and changes no byte when absent or when it admits. This is a mechanism by this
+ * file's own rule, not padding; the measured 19,206 gzip leaves 94 bytes of headroom.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 56000, gzip: 19100 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 56000, gzip: 19300 },
 ];
 
 const probe = process.argv.includes('--probe');

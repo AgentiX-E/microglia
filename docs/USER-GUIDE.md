@@ -9091,3 +9091,19 @@ kinds it exists for. Both checks are falsifiable — the self-test deliberately 
 the assertions would catch a regression. For the report itself run the tool without `--self-test` (add
 `--write eval/results/r267-bird-replay.json` to save it). It uses no API key, makes no network request, and
 costs nothing.
+
+## Checking that a recalled rule fits the current request
+
+If a host injects an adoption gate (`adGate` in `MicrogliaOptions`), the pack records an `adGate` reading
+and withholds rules that conflict with the request's authority, scope or declared facts. To see the gate's
+behaviour without any model call, run:
+
+```bash
+python3 eval/tools/r268_adoption_replay.py --self-test
+python3 eval/tools/r268_adoption_replay.py --run
+```
+
+The first command verifies the gate is falsifiable (each signal can be broken and the assertions then fail);
+the second replays it over 350 real retrieval sets already published in the repository and prints the
+outcome. Both are free and offline. A host that does not inject `adGate` sees exactly the prompts it saw
+before the gate existed.

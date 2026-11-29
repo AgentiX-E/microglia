@@ -7044,3 +7044,14 @@ positives on the real un-poisoned sets and reachability on injected L2/L3 payloa
 each assertion can fail. The verifier sits at the tool layer only: no package edge, no artefact field, no
 model call. It is wired into `eval:verifiers` and CI coverage, and it is the reason the previously quoted
 paid 5pp readback was withdrawn as unexecutable.
+
+**Adoption-layer arbitration (R268).** `decideSpeak` decides whether the ranking has a leader but not
+whether the leader agrees with the request. `adoption-arbitration.ts` is a domain-independent,
+deterministic gate at that seam: it reads item text, host-registered authority phrases and outbound
+markers, and request-declared slots, and fires `authority-override`, `scope-escalation` or
+`grounding-conflict` under a strict severity ladder. The runtime cannot import the gate (the core bundle
+is at its gzip ceiling), so a host closes over the pure function and injects `adGate`; `buildPack` calls
+it after the compositional gate and records an observer reading. `admit` is byte-identical, `quarantine`
+withholds flagged ids, `reject` yields an empty pack with the named silence `adoption-rejected`. The gate
+is bound by a three-reader contract (TS product, independent Python reader, 16-case fixture) and replayed
+over 350 real published retrieval sets at zero cost.

@@ -498,9 +498,13 @@ jobs:
           # No model, no network, no cost. The self-test is falsifiable (tamper assertions built in).
           python3 -m coverage run --append --branch --include="*/r267_bird_replay.py" \
             eval/tools/r267_bird_replay.py --self-test
+          python3 -m coverage run --append --branch --include="*/adoption_arbitration.py" \
+            eval/tools/adoption_arbitration.py --self-test
+          python3 -m coverage run --append --branch --include="*/r268_adoption_replay.py" \
+            eval/tools/r268_adoption_replay.py --self-test
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 54
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 56
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

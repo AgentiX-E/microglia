@@ -419,6 +419,24 @@ export {
 } from './compositional-corruption.js';
 
 export {
+  AD_ABLATABLE_SIGNALS,
+  AD_REASONS,
+  AD_SIGNALS,
+  AD_VERDICTS,
+  adoptionArbitration,
+  type AdAblatableSignal,
+  type AdAblation,
+  type AdAblationReading,
+  type AdItem,
+  type AdReason,
+  type AdSignal,
+  type AdSlot,
+  type AdVerdict,
+  type AdoptionArbitration,
+  type AdoptionArbitrationInput,
+} from './adoption-arbitration.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

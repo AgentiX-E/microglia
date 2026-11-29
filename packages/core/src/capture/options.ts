@@ -8,6 +8,7 @@
  */
 import type {
   Actor,
+  AdGate,
   CcGate,
   Clock,
   Json,
@@ -113,6 +114,18 @@ export type MicrogliaOptions = {
    * pack suppressed by `compositional-block`. The reading is recorded on `pack.ccGate` as an observer.
    */
   readonly ccGate?: CcGate;
+  /**
+   * Host-injected adoption-arbitration gate (R268). Absent means the exact historical pack.
+   *
+   * The runtime must not import `apply/adoption-arbitration.ts` — its bytes do not fit the core bundle —
+   * so the host closes over that pure function and passes the callback here. It receives the retrieved
+   * set after MMR plus the live request text and any declared authority vocabulary, outbound markers and
+   * ground-truth slots. `admit` leaves the pack untouched, `quarantine` withholds the flagged ids,
+   * `reject` yields an empty pack suppressed by `adoption-rejected`. The reading is recorded on
+   * `pack.adGate` as an observer. This is the seam MemSecBench (2026) identifies as the attack chain's
+   * largest natural decay: between retrieval and adoption.
+   */
+  readonly adGate?: AdGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

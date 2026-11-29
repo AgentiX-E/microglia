@@ -3821,3 +3821,12 @@ synthetic fixtures. Because the compositional gate reads only text, trust, slots
 a question plus its recalled pack items from a different benchmark are a valid input. The replay checks two
 falsifiable properties — no false positives on un-poisoned data, and reachability on injected poison — at zero
 model cost.
+
+### Adoption gate
+
+The check applied at the moment a retrieved set is about to be adopted into a prompt, asking whether the
+set agrees with the live request rather than whether it is relevant or well-ranked. It fires on an
+authority the request did not grant, an outbound target the request did not authorise, or a fact that
+contradicts a slot the request declared. Distinct from a retrieval gate (which asks what to show) and from
+a write gate (which asks what to store). Domain-independent and host-injected, so it applies to any task
+without importing task-specific code into the core bundle.

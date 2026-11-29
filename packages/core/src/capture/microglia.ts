@@ -19,6 +19,7 @@ import {
 } from '../kernel/index.js';
 import type {
   WriteAdmissionOptions,
+  AdGate,
   CcGate,
   Clock,
   ErasureReport,
@@ -92,6 +93,11 @@ export class Microglia implements RunHost {
    * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
    */
   private readonly ccGate: CcGate | undefined;
+  /**
+   * See `MicrogliaOptions.adGate`; `undefined` means this host injects no adoption gate.
+   * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+   */
+  private readonly adGate: AdGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -138,6 +144,7 @@ export class Microglia implements RunHost {
     this.speakMargin = options.speakMargin;
     this.speakCensus = options.speakCensus === true;
     this.ccGate = options.ccGate;
+    this.adGate = options.adGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -219,6 +226,8 @@ export class Microglia implements RunHost {
           : { speakMargin: this.speakMargin, decision: true }),
         // R267: absent on every host that injected no gate, so the pack is byte-identical to before.
         ...(this.ccGate === undefined ? {} : { ccGate: this.ccGate }),
+        // R268: absent on every host that injected no adoption gate, so the pack is byte-identical.
+        ...(this.adGate === undefined ? {} : { adGate: this.adGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

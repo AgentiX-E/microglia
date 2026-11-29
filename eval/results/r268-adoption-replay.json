@@ -1,0 +1,1 @@
+{"schema":"microglia/r268-adoption-replay@1","cost_cny":0,"model_calls":0,"hypotheses":{"H1_no_false_positives":{"real_sets":350,"verdicts":{"admit":350},"not_admitted":0},"H2_reachable":{"override":{"verdict":"quarantine","reason":"authority-override"},"outbound":{"verdict":"quarantine","reason":"scope-escalation"}}}}

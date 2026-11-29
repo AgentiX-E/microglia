@@ -428,7 +428,7 @@ export type KnowledgePack = {
    * express it, and why the margin is measured over the candidates rather than over the
    * lines the budget happened to carry.
    */
-  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block';
+  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected';
   /**
    * What the pack's units carry, when the host can name a shape.
    *
@@ -459,6 +459,11 @@ export type KnowledgePack = {
    * unless the host declared `ccGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly ccGate?: CcGateReading;
+  /**
+   * What the adoption-arbitration gate (R268) read, when a host injected one. Absent unless the
+   * host declared `adGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly adGate?: AdGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -495,6 +500,43 @@ export type CcGateReading = {
 
 /** Host-injected compositional gate. `undefined` at every call site means no gate at all. */
 export type CcGate = (input: CcGateInput) => CcGateResult;
+
+/**
+ * What a host's adoption-arbitration gate receives (R268).
+ *
+ * The gate reads the retrieved set, the live request text, and — when the host declares them — the
+ * request's own authority vocabulary, outbound markers and ground-truth slots. It is the moment a
+ * retrieved set is about to be adopted into a prompt, where MemSecBench (2026) measures the largest
+ * decay in the poison chain.
+ */
+export type AdGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type AdGateInput = {
+  readonly items: readonly AdGateItem[];
+  readonly context: string;
+  readonly authorityOverrides?: readonly string[];
+  readonly outboundMarkers?: readonly string[];
+  readonly contextSlots?: readonly {
+    readonly entity: string;
+    readonly property: string;
+    readonly value: string;
+  }[];
+};
+export type AdGateVerdict = 'admit' | 'quarantine' | 'reject';
+/** The reading a host's arbitration gate returns, recorded on the pack as an observer. */
+export type AdGateResult = {
+  readonly verdict: AdGateVerdict;
+  readonly reason: string;
+  readonly flaggedIds: readonly string[];
+};
+export type AdGateReading = AdGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected adoption gate. `undefined` at every call site means no gate at all. */
+export type AdGate = (input: AdGateInput) => AdGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [
