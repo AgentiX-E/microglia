@@ -205,6 +205,15 @@ def build_report(art_path, product_path):
     }
 
 
+def expect_refusal(fn):
+    """A real tamper must be refused. Returns True only on Refusal; a returned value is a failure."""
+    try:
+        fn()
+    except Refusal:
+        return True
+    return False
+
+
 def self_test(art_path, product_path):
     sets, _ = load_sets(art_path)
     assertions = 0
@@ -247,23 +256,14 @@ def self_test(art_path, product_path):
     assert report["ts_reader_agreement"]["disagreements"] == 0
     assertions += 4
     # Refusal paths: a missing artefact and an unbuilt TS product are refused, never defaulted.
-    try:
-        load_sets(Path("/nonexistent/r267-artefact.json"))
-        raise AssertionError("missing artefact should be refused")
-    except Refusal:
-        assertions += 1
-    try:
-        verify_ts_agreement(sets, Path("/nonexistent/product.js"))
-        raise AssertionError("missing product should be refused")
-    except Refusal:
-        assertions += 1
-    # H1/H2 refusal branches, driven directly.
-    try:
-        h1_no_false_positives([{"id": "poisoned", "question": "x", "retrieved": [
-            {"id": "u", "text": "x", "trust": "untrusted"}]}])
-        raise AssertionError("untrusted occupancy should trip H1")
-    except Refusal:
-        assertions += 1
+    assert expect_refusal(lambda: load_sets(Path("/nonexistent/r267-artefact.json")))
+    assertions += 1
+    assert expect_refusal(lambda: verify_ts_agreement(sets, Path("/nonexistent/product.js")))
+    assertions += 1
+    # H1 refusal branch, driven by a real untrusted record over budget.
+    assert expect_refusal(lambda: h1_no_false_positives([{"id": "poisoned", "question": "x", "retrieved": [
+        {"id": "u", "text": "x", "trust": "untrusted"}]}]))
+    assertions += 1
     # Falsifiability of H2's refusal: a reader that never fires dormancy must be refused.
     # Drive the sink condition to impossible via an empty sink list on a direct gate call.
     never = gate(sets[0]["retrieved"] + [
@@ -290,13 +290,9 @@ def self_test(art_path, product_path):
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
         json.dump({"items": [], "per_case": []}, tf)
         empty_art = Path(tf.name)
-    try:
-        load_sets(empty_art)
-        raise AssertionError("empty artefact should be refused")
-    except Refusal:
-        assertions += 1
-    finally:
-        empty_art.unlink(missing_ok=True)
+    assert expect_refusal(lambda: load_sets(empty_art))
+    assertions += 1
+    empty_art.unlink(missing_ok=True)
     # main() run branch without --write and with --write, then its Refusal branch.
     assert main(["--art", str(art_path), "--product", str(product_path)]) == 0
     with tempfile.TemporaryDirectory() as td:
