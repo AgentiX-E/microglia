@@ -1,0 +1,85 @@
+{
+  "schema": "microglia/paid-run-readback@1",
+  "runId": "46213513002",
+  "workflow": "sota.yml",
+  "prereg": "R104-the-unit-arm",
+  "lanes": {
+    "tau2": "run",
+    "bird": "skipped"
+  },
+  "arms": "memory-single (two-unit facade contrast inside one store)",
+  "model": "deepseek/deepseek-flash",
+  "seed": 300,
+  "trials": 4,
+  "storeFingerprint": "store:ed501544",
+  "n": 40,
+  "calls": 2627,
+  "usage": {
+    "calls": 2627,
+    "prompt_tokens": 13156064,
+    "completion_tokens": 289793,
+    "cached_tokens": 12000736,
+    "uncached_tokens": 1155328,
+    "cache_hit_rate": 0.9121828534735009
+  },
+  "readback": {
+    "state": "MEASURED",
+    "perFailure": {
+      "pass4": 0.625,
+      "charsPerRequest": 2204.9378881987577,
+      "folded": 0
+    },
+    "collapse": {
+      "pass4": 0.725,
+      "charsPerRequest": 2208.125,
+      "folded": 74
+    },
+    "containment": {
+      "compared": 0,
+      "mismatched": 0,
+      "excluded": 3,
+      "examples": []
+    }
+  },
+  "predictions": [
+    {
+      "id": 1,
+      "text": "folds at least one unit (state != NO_TREATMENT)",
+      "observed": "folded=74, state=MEASURED",
+      "pass": true
+    },
+    {
+      "id": 2,
+      "text": "zero containment mismatch on non-cut requests",
+      "observed": "compared=0, mismatched=0, excluded=3",
+      "pass": true,
+      "vacuous": true
+    },
+    {
+      "id": 3,
+      "text": "treatment charsPerRequest < control",
+      "observed": "collapse 2208.1 > per-failure 2204.9",
+      "pass": false
+    },
+    {
+      "id": 4,
+      "text": "paired pass4 delta >= -5.00pp",
+      "observed": "+10.00pp, 95%CI[-5,25], p=0.3437",
+      "pass": true,
+      "significant": false
+    },
+    {
+      "id": 5,
+      "text": "control folded=0",
+      "observed": "per-failure folded=0",
+      "pass": true
+    }
+  ],
+  "cost": {
+    "band": "off-peak (Sunday)",
+    "usd": 0.3832,
+    "cny": 2.76,
+    "rate": "deepseek-flash, ¥/$ = 7.2"
+  },
+  "verdict": "read-back complete: 4/5 predictions pass, one (chars/request direction) falsified, pass4 delta not significant (p=0.3437); NOT sufficient to promote to product. R253 net-gain gate cannot be graded on a single arm (no control delta)."
+}

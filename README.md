@@ -1571,3 +1571,18 @@ empty set; the `retention` / `temporal-check` / `adoption` ablations name which 
 lifecycle rates are registered as constants for reader binding, never imported as a microglia score. This helper
 costs nothing (¥0), changes no store and calls no network — a general write/recall-time answer, not a vertical-task
 technique.
+
+## First paid readback (R265) — a +10pp point estimate that was not a result
+
+After the user confirmed the bid, microglia ran its first paid workflow dispatch: `sota.yml` run `46213513002`,
+registration `R104-the-unit-arm`, a single tau2-retail arm whose two-unit facade contrast runs inside one store.
+The BIRD/text-to-SQL lane was skipped by the lane-scope rule, so the spend bought only the general experience-memory
+measurement (the criterion this repository competes on), never a vertical-task leaderboard. The read-back is honest:
+the collapse unit scored 72.50% pass^4 against 62.50% for per-failure, but the paired delta of +10.00pp carried a
+95% interval of [-5.00, 25.00] and p=0.3437 — not significant — and the registered claim that folding a unit would
+serve fewer characters was falsified (2208.1 vs 2204.9 chars/request). Four of five pre-registered predictions
+passed, one was refuted, and a single arm has no reference baseline against which to grade R253 net gain. The
+collapse unit was therefore **not** promoted to the default configuration. The full read-back, with the cost ledger
+(2627 calls, 91.2% prefix-cache hits, ¥2.76 at Sunday off-peak — 50% below the weekday peak rate), is committed as
+`eval/results/poc-r104-paid-readback.json`. A paid arm is a measurement whose job includes telling us when an
+attractive number is noise; nothing in this round changes the ¥0 deterministic gate stack.

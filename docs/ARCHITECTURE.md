@@ -6934,3 +6934,18 @@ is an observer seam, off by default, with zero byte regression. New module: 34 t
 statements/branches/functions/lines; the independent `temporal_validity.py` reader re-derives every field at 98%
 (open arcs are self-test helpers and argparse/exit paths). Coupling snapshot regenerated (285 -> 286 modules,
 11 checks, core still 0 scenario-coupled); `--expect-files` 50 -> 51.
+
+## First paid arm, read back (R265)
+
+The user's confirmed bid drove one real `sota.yml` `workflow_dispatch` (run `46213513002`): inputs
+`{l4:true, prereg:R104-the-unit-arm, l4_arms:memory, deadline_min:130}`. lane-scope reads the prereg's
+`recallFloor:0` as a tau2 registration and sets `bird=false`, skipping the BIRD/text-to-SQL lane (the vertical
+domain this repository must not touch). With `l4_arms=memory` the reference and pair steps are skipped, but the
+facade-shapes / note-levels / pack-units / nothing-measured readbacks all run `if:always()` on the memory arm's
+results, so a single arm still yields a valid two-unit contrast. Readback: state `MEASURED`; collapse pass^4 72.50%
+vs per-failure 62.50%, delta +10.00pp CI[-5,25] p=0.3437; chars/request 2208.1 vs 2204.9 (the saving prediction
+falsified); containment vacuous (0 compared). Four of five predictions pass, one is refuted, delta is not
+significant, and a single arm cannot be graded on R253 net gain (no baseline). The unit was not promoted. One
+engineering correction is recorded: `deadline_min` / `SOTA_DEADLINE_MIN` governs only the BIRD lane; the L4 arm's
+ceiling is a 240-minute step timeout, so the run took its full 2.5 hours. The read-back artefact
+`eval/results/poc-r104-paid-readback.json` holds only measured integers and the cost ledger, no credentials.

@@ -3734,3 +3734,17 @@ contraction (76.1% -> 53.7%).
 
 The `repairSucceeded` flag recording whether a later clean-up succeeded. It is echoed but never consulted, because
 a right result after the fact never launders a memory that should not have been written or adopted.
+
+### Paid-arm readback (R265)
+
+A paid workflow dispatch whose artefacts are downloaded and read field-by-field back into pre-registered
+predictions before any result is used. microglia's first one (run `46213513002`) turned a +10pp point estimate
+into a "not significant, not promoted" verdict because the paired interval crossed zero and a registered
+prediction was falsified. A readback is not a score: it is the discipline that keeps a paid measurement from
+becoming an unearned product claim.
+
+### Vacuous containment (R265)
+
+A containment check that passed because there was nothing to compare (`compared=0`), not because mismatches were
+actively ruled out. Recorded as a weak/vacuous pass rather than strong evidence — the same honesty that marks a
+non-significant delta as non-significant.
