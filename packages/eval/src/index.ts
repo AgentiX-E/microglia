@@ -199,8 +199,11 @@ export {
   DEEPSEEK_CHAT_MODEL,
   DEEPSEEK_CHAT_URL,
   resolveChatConfig,
+  resolveProbeConfig,
   type ChatConfig,
   type ChatConfigInput,
+  type ProbeConfig,
+  type ProbeConfigInput,
 } from './model-config.js';
 export {
   consolidatedMemoryOf,

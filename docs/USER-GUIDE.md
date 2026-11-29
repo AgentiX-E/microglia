@@ -9050,3 +9050,29 @@ get the original DeepSeek URL, `deepseek-flash` model and borrowed key byte for 
 probe at a foreign host without a named `SOTA_API_KEY`, it refuses before the first call rather than
 sending a DeepSeek key to the wrong provider. A `provider/alias` prefix on the model id (e.g.
 `deepseek/deepseek-flash`) is stripped before the request; the configured id is kept for the artefact.
+
+## Injecting the compositional gate into recall
+
+The compositional gate is opt-in. Build your host with a `ccGate` callback — it receives the retrieved set
+after MMR (`items`, each with `id` and `text`) and the live `context`, and returns a `verdict`
+(`admit` / `quarantine` / `block`), a `reason`, and the `flaggedIds` to withhold. Close over the pure
+`compositionalCorruption` function in your application code and map your own records into its input; the
+library does not import the gate, so the core bundle stays small.
+
+```ts
+const app = await Microglia.open({
+  app: 'my-app', namespace: 'my-ns', store,
+  ccGate: ({ items, context }) => {
+    const reading = compositionalCorruption({
+      id: 'recall', retrieved: items.map(toRetrieved), context,
+      watch: myWatch, sinks: mySinks, occupancyBudgetMilli: 200, downstreamAccuracy: false,
+    });
+    return { verdict: reading.verdict, reason: reading.reason,
+             flaggedIds: [...reading.armedIds, ...reading.jointHits.map(h => h.group)] };
+  },
+});
+```
+
+With no `ccGate` the pack is exactly what it always was. With a gate, the reading appears on `pack.ccGate`
+(recorded, not hidden): `candidates`, `withheld`, `verdict`, `reason`, `flaggedIds`. A `block` returns an empty
+pack with `suppressed: 'compositional-block'`, so you can tell a deliberate refusal from an empty store.

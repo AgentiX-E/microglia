@@ -3800,3 +3800,16 @@ over additive provenance weighting, which Utility Under Attack (arXiv 2608.21230
 The ability to point the same evidence call at a second backbone through configuration
 (`SOTA_ENDPOINT` / `SOTA_MODEL` / `SOTA_API_KEY`) rather than a code edit, while a credential guard keeps
 a borrowed provider key on its issuing host. The default resolution is byte-for-byte the historical one.
+
+### ccGate callback
+
+The host-injected function through which the compositional gate reaches runtime recall. It is injected rather
+than imported because the gate module's bytes would exceed the core bundle ceiling. Its verdict is
+`admit` (no change), `quarantine` (withhold flagged ids) or `block` (empty, suppressed pack); its reading is
+recorded on the pack as an observer.
+
+### Compositional-block silence
+
+The named reason a pack is returned empty because the compositional gate refused the retrieved set. Distinct
+from `nothing-matched` (the store had nothing) so a host does not mistake a deliberate safety decision for a
+retrieval failure and lower its thresholds until the harm returns.

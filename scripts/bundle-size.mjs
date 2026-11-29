@@ -137,10 +137,19 @@ import { build } from 'esbuild';
  * reads it: `renderPack` prints `state` when a caller passes `stateRole`, and the switch composes with the existing
  * knobs without changing their bytes. Measured 55,071 raw and 18,865 gzip at this commit, so the raise is 929 raw
  * and 135 gzip of headroom. A mechanism rather than a correction, by this file's own rule.
+ *
+ * Raised on 2026-11-29, 19,000 -> 19,100 gzip (raw untouched: 55,477 measured against the 56,000
+ * ceiling), for one mechanism: the compositional-corruption gate hook in `buildPack`. It is a host-injected
+ * callback, not the gate module — the module's 6.6 KB cannot fit this bundle, so the host closes over it and
+ * the runtime only carries the call, the flagged-id filter, the named `compositional-block` silence and the
+ * observer reading on the pack. It ships because a criterion no product call can reach prevents nothing, which
+ * is the product/evaluation split standing question 6 keeps probing; the default stays absent so every pack
+ * written before the hook is byte-identical. Measured 55,477 raw and 19,054 gzip at this commit, so the raise is
+ * 46 gzip of headroom: the smallest this gate has taken, and a mechanism by this file's own rule.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 56000, gzip: 19000 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 56000, gzip: 19100 },
 ];
 
 const probe = process.argv.includes('--probe');

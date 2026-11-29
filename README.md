@@ -799,10 +799,10 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 71 | 17,815 | **0** |
+| `core` | 71 | 17,915 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 200 | 60,216 | 25, each with a written reason |
+| `eval` | 200 | 60,281 | 25, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,308 | 0 |
 
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.97 / 99.86 / 100 / 99.97** over **7,164 tests**; the branch arms that remain uncovered are
+**99.97 / 99.86 / 100 / 99.97** over **7,177 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1671,3 +1671,33 @@ and key, and the request body is unchanged (`max_tokens` 200, temperature 0, `re
 must be re-run. 13 tests at 100% on all four TypeScript dimensions; no fetch, no clock, no mutation.
 
 ![R267b provider fallback](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r267b-provider-fallback.png)
+
+## Closing the product/evaluation split (P0-A) — the gate reaches runtime recall
+
+A criterion no product call can reach prevents nothing. R244–R267 added twenty-three gates, each pinned by a
+three-reader contract, yet all of them were exported from `apply/index.ts` and called only by tests and
+evaluation fixtures — the runtime `recall` → `buildPack` path never touched them. P0-A closes that split for
+the compositional gate without importing the gate into the runtime: the module's 6.6 KB does not fit the core
+bundle (which had 929 B of headroom), so a host closes over the pure function and injects a `ccGate` callback
+through `MicrogliaOptions`. `buildPack` calls it over the MMR-selected set with the live context, and acts on
+the verdict — `admit` leaves the pack untouched, `quarantine` withholds the flagged ids, `block` yields an
+empty pack suppressed by `compositional-block`. The reading is recorded on `pack.ccGate` as an observer, so the
+product and the evaluation agree on what happened. Absent means no call, no field, and a byte-identical pack:
+`compositional-corruption-recall.test.ts` pins that the rendered bytes, ids and hash are unchanged between no
+gate and an admit-everything gate. 7 wiring tests; the core bundle ceiling was raised by 46 B of gzip with the
+decision written beside the number in `scripts/bundle-size.mjs`.
+
+![P0-A recall wiring](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/p0a-recall-wiring.png)
+
+## One resolver for the probes (P0-B) — byte-for-byte default
+
+`cache-probe.ts` and `backbone-probe.ts` each repeated the same literal parsing: `SOTA_MODEL`, then
+`SOTA_ENDPOINT ?? DEEPSEEK_ENDPOINT`, trim, keep `''` as a sentinel for the credential guard, and call
+`planCredential`. `resolveProbeConfig` now performs that resolution once, and both probes use it. The default
+is byte-for-byte the old behaviour, and the `''` sentinel, the `DEEPSEEK_ENDPOINT` fallback and each probe's
+own missing-key handling are preserved. Crucially, the benchmark main lane (`sota-bird.ts`), the judge lanes
+(`deepseek-chat` is deliberate — a chat model does not think, and a flash model does) and the published
+`llm-*` artefact labels are **unchanged**: their model ids and cache keys are published bytes and must not
+move. 19 tests at 100% on all four TypeScript dimensions; no credential misrouting rule was weakened.
+
+![P0-B probe resolver](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/p0b-probe-resolver.png)

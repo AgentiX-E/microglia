@@ -7013,3 +7013,24 @@ DeepSeek host or a loopback stand-in; a foreign host needs a named `SOTA_API_KEY
 through it; with no `SOTA_*` overrides the endpoint, model id, key and request body are byte-identical
 to the previous hardcoded behaviour, so published evidence artefacts remain reproducible. This removes
 the single-provider lock-in from the probes without touching the benchmark lanes' own resolution.
+
+## P0 — runtime wiring and one probe resolver
+
+**Runtime recall wiring.** Twenty-three apply criteria were exported but never called by the product's
+`recall` → `buildPack` path — the product/evaluation split standing question 6 keeps probing. P0-A closes it
+for the compositional gate by *injection*, not import: `apply/compositional-corruption.ts` is 6.6 KB and the
+core bundle had 929 B of headroom, so importing it would break the size gate. A host supplies a `CcGate`
+callback through `MicrogliaOptions.ccGate`; `Microglia.recall()` forwards it into `BuildPackOptions`; `buildPack`
+runs it over the MMR-selected set with the live query text, before the speak decision. `admit` leaves selection
+untouched, `quarantine` withholds `flaggedIds`, `block` returns an empty pack suppressed by
+`compositional-block` — a named silence a host can distinguish from "nothing matched". The reading is recorded
+on `KnowledgePack.ccGate` as an observer. Every field is optional and absent by default, so packs written
+before this hook are byte-identical; `compositional-corruption-recall.test.ts` pins rendered/ids/hash equality
+between no gate and an admit-everything gate. The dependency direction is injection-only: core/capture passes a
+callback, core/apply holds the pure function, and no core module imports eval or the Python reader.
+
+**Probe resolver.** `resolveProbeConfig` in `eval/src/model-config.ts` performs the exact parsing both evidence
+probes had duplicated (`SOTA_MODEL`, then `SOTA_ENDPOINT ?? DEEPSEEK_ENDPOINT`, trim, `''` sentinel,
+`planCredential`). `cache-probe.ts` and `backbone-probe.ts` now call it. `resolveChatConfig` (R267b) remains the
+separate `chat()` contract; the benchmark main lane, judge lanes and published artefact model labels are
+unchanged because their ids and cache keys are published bytes.

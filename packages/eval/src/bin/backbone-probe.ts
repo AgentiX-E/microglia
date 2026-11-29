@@ -18,8 +18,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 import { catalogueLine, probeBackbone } from '../backbone.js';
-import { planCredential, hostOf } from '../credential.js';
-import { DEFAULT_CHAT_ENDPOINT, restModelOf } from '../model-client.js';
+import { hostOf } from '../credential.js';
+import { DEFAULT_CHAT_ENDPOINT } from '../model-client.js';
+import { resolveProbeConfig } from '../model-config.js';
 
 function outArgOf(argv: readonly string[]): string {
   const at = argv.indexOf('--out');
@@ -35,18 +36,22 @@ function outArgOf(argv: readonly string[]): string {
 
 async function main(): Promise<void> {
   const out = outArgOf(process.argv.slice(2));
-  const configured = (process.env['SOTA_MODEL'] ?? 'deepseek-flash').trim();
-  const endpoint = (process.env['SOTA_ENDPOINT'] ?? process.env['DEEPSEEK_ENDPOINT'] ?? '').trim();
-  const credential = planCredential({
+  // R267b: one resolver for the two probes. `endpoint` keeps the '' sentinel, so an absent host
+  // still produces the historical `unlistable` reading rather than querying a default URL.
+  const probe = resolveProbeConfig({
+    model: process.env['SOTA_MODEL'],
+    endpoint: process.env['SOTA_ENDPOINT'],
+    endpointFallback: process.env['DEEPSEEK_ENDPOINT'],
     sotaKey: process.env['SOTA_API_KEY'],
     deepseekKey: process.env['DEEPSEEK_API_KEY'],
-    endpointHost: endpoint === '' ? '' : hostOf(endpoint),
   });
+  const { configured, endpoint, modelSent } = probe;
+  const credential = { key: probe.key, source: probe.keySource };
 
   const reading =
     credential.key === ''
       ? {
-          model: restModelOf(configured).sent,
+          model: modelSent,
           configured,
           verdict: 'unlistable' as const,
           url: '',

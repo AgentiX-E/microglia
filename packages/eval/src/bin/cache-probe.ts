@@ -41,8 +41,8 @@ import {
   type PackPlacement,
   type PlacementPromptInput,
 } from '../cache-placement.js';
-import { hostOf, planCredential } from '../credential.js';
-import { DEFAULT_CHAT_ENDPOINT, restModelOf } from '../model-client.js';
+import { hostOf } from '../credential.js';
+import { resolveProbeConfig } from '../model-config.js';
 
 type Flags = {
   readonly out: string;
@@ -143,18 +143,19 @@ async function send(
 
 async function main(): Promise<void> {
   const flags = flagsOf(process.argv.slice(2));
-  const configured = (process.env['SOTA_MODEL'] ?? 'deepseek-flash').trim();
-  const endpoint = (process.env['SOTA_ENDPOINT'] ?? process.env['DEEPSEEK_ENDPOINT'] ?? '').trim();
-  const url = endpoint === '' ? DEFAULT_CHAT_ENDPOINT : endpoint;
-  const credential = planCredential({
+  // R267b: one resolver for the two probes, byte-for-byte the literals this file used before.
+  const probe = resolveProbeConfig({
+    model: process.env['SOTA_MODEL'],
+    endpoint: process.env['SOTA_ENDPOINT'],
+    endpointFallback: process.env['DEEPSEEK_ENDPOINT'],
     sotaKey: process.env['SOTA_API_KEY'],
     deepseekKey: process.env['DEEPSEEK_API_KEY'],
-    endpointHost: endpoint === '' ? '' : hostOf(endpoint),
   });
+  const { url, modelSent: model } = probe;
+  const credential = { key: probe.key, source: probe.keySource };
   if (credential.key === '') {
     throw new Error('no credential: set SOTA_API_KEY, or DEEPSEEK_API_KEY with the DeepSeek endpoint');
   }
-  const model = restModelOf(configured).sent;
 
   const block = blockOf(flags.blockTokens);
   const turns = episodeOf(flags.turns);

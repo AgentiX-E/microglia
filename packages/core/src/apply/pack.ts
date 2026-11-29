@@ -6,7 +6,13 @@
  * needed — the same failure mode as a top-k retrieval with no diversity.
  */
 import { defaultPolicy, mmrSelect, queryCoverage, recallText } from '../kernel/index.js';
-import type { KnowledgeItem, KnowledgePack, RecallQuery } from '../kernel/index.js';
+import type {
+  CcGate,
+  CcGateReading,
+  KnowledgeItem,
+  KnowledgePack,
+  RecallQuery,
+} from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
 import { emptyPack, makePack, type NoteMode } from './render.js';
@@ -109,6 +115,15 @@ export type BuildPackOptions = {
    * pre-R244 pack; the `now` clock is injected so a replay is deterministic. See `RenderOptions.stateRole`.
    */
   readonly stateRole?: { readonly now: number };
+  /**
+   * Host-injected compositional-corruption gate (R267). Absent means the exact pre-R267 pack.
+   *
+   * The runtime does not import the gate module — its bytes do not fit the core bundle — so the host
+   * closes over that pure function and hands us only the callback. The callback runs over the retrieved
+   * candidates after MMR: `admit` changes nothing, `quarantine` withholds the flagged ids, `block` yields
+   * an empty pack suppressed by `compositional-block`. The reading is recorded on the pack as an observer.
+   */
+  readonly ccGate?: CcGate;
 };
 
 export async function buildPack(
@@ -148,6 +163,23 @@ export async function buildPack(
     1 - Math.min(1, Math.max(0, options.diversity ?? 0.25)),
   );
 
+  // R267 — the compositional gate is a host-injected callback over the retrieved set. It runs after
+  // MMR (the set the model would actually see) and records an observer reading on the pack. Absent
+  // means no call, no field, byte-identical to the pre-R267 pack. `admit` leaves the selected set
+  // untouched; `quarantine` withholds the flagged ids; `block` forces an empty, suppressed pack.
+  const cc = options.ccGate?.({
+    items: selected.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const flagged = cc && cc.verdict !== 'admit' ? new Set(cc.flaggedIds) : undefined;
+  const kept = !flagged ? selected : selected.filter((item) => !flagged.has(item.id));
+  const ccBlocked = cc?.verdict === 'block';
+  const ccReading: CcGateReading | undefined = cc && {
+    ...cc,
+    candidates: selected.length,
+    withheld: selected.length - kept.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -156,16 +188,19 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: selected.length,
+    selected: kept.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
-  if (!decision.spoke) {
-    const suppression = suppressionOf(decision.silentBecause);
+  if (!decision.spoke || ccBlocked) {
+    // A compositional block is a named silence, not a retrieval failure: a host that cannot tell
+    // "the gate refused this set" from "nothing matched" will lower thresholds until the attack returns.
+    const suppression = ccBlocked ? 'compositional-block' : suppressionOf(decision.silentBecause);
     return {
       ...emptyPack(budget),
       ...(suppression === undefined ? {} : { suppressed: suppression }),
       ...(options.decision === true ? { decision } : {}),
+      ...(ccReading === undefined ? {} : { ccGate: ccReading }),
     };
   }
 
@@ -173,8 +208,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = selected.filter((item) => item.kind !== 'abstention');
-  const absence = selected.filter((item) => item.kind === 'abstention');
+  const positive = kept.filter((item) => item.kind !== 'abstention');
+  const absence = kept.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -195,7 +230,8 @@ export async function buildPack(
     },
     fold,
   );
-  return options.decision === true ? { ...pack, decision } : pack;
+  const result = options.decision === true ? { ...pack, decision } : pack;
+  return ccReading === undefined ? result : { ...result, ccGate: ccReading };
 }
 
 /**

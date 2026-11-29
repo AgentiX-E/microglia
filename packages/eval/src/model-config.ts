@@ -80,3 +80,68 @@ export function resolveChatConfig(input: ChatConfigInput): ChatConfig {
     keySource: plan.source,
   };
 }
+
+export type ProbeConfigInput = {
+  /** `SOTA_MODEL`. */
+  readonly model: string | undefined;
+  /** `SOTA_ENDPOINT`. */
+  readonly endpoint: string | undefined;
+  /** `DEEPSEEK_ENDPOINT`, used only when `SOTA_ENDPOINT` is absent. */
+  readonly endpointFallback: string | undefined;
+  readonly sotaKey: string | undefined;
+  readonly deepseekKey: string | undefined;
+};
+
+export type ProbeConfig = {
+  /** The configured model id, trimmed; equals the old `(SOTA_MODEL ?? 'deepseek-flash').trim()`. */
+  readonly configured: string;
+  /** The raw resolved endpoint, possibly `''` — the sentinel both probes pass to their guards. */
+  readonly endpoint: string;
+  /** The URL actually fetched: `endpoint` or the historical DeepSeek default. */
+  readonly url: string;
+  /** The model id sent, after `restModelOf`/`splitProvider` alias stripping. */
+  readonly modelSent: string;
+  readonly key: string;
+  readonly keySource: 'lane' | 'deepseek' | 'none';
+  /** The host passed to the credential guard: `''` when the endpoint was the sentinel. */
+  readonly credentialHost: string;
+};
+
+/**
+ * Reproduce the two evidence probes' resolution byte for byte, in one place.
+ *
+ * `cache-probe.ts` and `backbone-probe.ts` each read `SOTA_MODEL`, then
+ * `SOTA_ENDPOINT ?? DEEPSEEK_ENDPOINT`, trim both, keep `''` as a sentinel for the credential guard, and
+ * call `planCredential`. Their differences are only in what they do with a missing key (throw vs an
+ * `unlistable` reading) and with `''` (fall back to the default URL vs pass `''` to the catalogue probe) —
+ * both preserved here as returned fields so each probe keeps its own control flow. This is deliberately a
+ * *separate* resolver from `resolveChatConfig`: the probes' `''` sentinel and `DEEPSEEK_ENDPOINT` fallback
+ * are not the `chat()` contract, and conflating them would change published bytes.
+ */
+export function resolveProbeConfig(input: ProbeConfigInput): ProbeConfig {
+  // Exact probe semantics: `(SOTA_MODEL ?? 'deepseek-flash').trim()`. A whitespace-only override
+  // trims to '' and is rejected by restModelOf rather than silently becoming the default — the
+  // `trimmed` helper would conflate that with "absent" and change the probe's behaviour.
+  const configured = (input.model ?? DEEPSEEK_CHAT_MODEL).trim();
+  const endpoint = (input.endpoint ?? input.endpointFallback ?? '').trim();
+  const url = endpoint === '' ? DEEPSEEK_CHAT_URL : endpoint;
+  const credentialHost = endpoint === '' ? '' : hostOf(endpoint);
+  const plan = planCredential({
+    sotaKey: input.sotaKey,
+    deepseekKey: input.deepseekKey,
+    endpointHost: credentialHost,
+  });
+  const sent = splitProvider(configured).sent;
+  if (sent === '') {
+    throw new Error('A model id is required for the model endpoint');
+  }
+  return {
+    configured,
+    endpoint,
+    url,
+    modelSent: sent,
+    key: plan.key,
+    keySource: plan.source,
+    credentialHost,
+  };
+}

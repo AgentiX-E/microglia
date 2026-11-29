@@ -19,6 +19,7 @@ import {
 } from '../kernel/index.js';
 import type {
   WriteAdmissionOptions,
+  CcGate,
   Clock,
   ErasureReport,
   ErasureSelector,
@@ -86,6 +87,11 @@ export class Microglia implements RunHost {
    * measures the margin distribution must be able to do so while gating nothing.
    */
   private readonly speakCensus: boolean;
+  /**
+   * See `MicrogliaOptions.ccGate`; `undefined` means this host injects no compositional gate.
+   * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+   */
+  private readonly ccGate: CcGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -131,6 +137,7 @@ export class Microglia implements RunHost {
     this.shapeOf = options.shapeOf;
     this.speakMargin = options.speakMargin;
     this.speakCensus = options.speakCensus === true;
+    this.ccGate = options.ccGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -210,6 +217,8 @@ export class Microglia implements RunHost {
             ? { decision: true }
             : {}
           : { speakMargin: this.speakMargin, decision: true }),
+        // R267: absent on every host that injected no gate, so the pack is byte-identical to before.
+        ...(this.ccGate === undefined ? {} : { ccGate: this.ccGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

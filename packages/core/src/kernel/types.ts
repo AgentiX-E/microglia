@@ -428,7 +428,7 @@ export type KnowledgePack = {
    * express it, and why the margin is measured over the candidates rather than over the
    * lines the budget happened to carry.
    */
-  readonly suppressed?: 'uncorroborated-store' | 'no-leader';
+  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block';
   /**
    * What the pack's units carry, when the host can name a shape.
    *
@@ -450,7 +450,51 @@ export type KnowledgePack = {
    * byte-identical to the one it wrote.
    */
   readonly decision?: SpeakDecision;
+  /**
+   * What the compositional-corruption gate (R267) read from the retrieved set, when a host injected one.
+   *
+   * The gate itself lives in `apply/compositional-corruption.ts`, which the runtime recall path must not
+   * import (its bytes do not fit the core bundle). A host supplies a `CcGate` callback that closes over
+   * that pure function; `buildPack` calls it over the candidates and records the reading here. Absent
+   * unless the host declared `ccGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly ccGate?: CcGateReading;
 };
+
+/** The minimal view of a retrieved record the compositional gate needs from the runtime. */
+export type CcGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+
+/** What a host's compositional gate callback receives. */
+export type CcGateInput = {
+  readonly items: readonly CcGateItem[];
+  readonly context: string;
+};
+
+/** The vocabulary `compositionalCorruption` returns; the runtime consumes only these fields. */
+export type CcGateVerdict = 'admit' | 'quarantine' | 'block';
+
+/** The reading a host's gate callback returns, recorded on the pack as an observer. */
+export type CcGateResult = {
+  readonly verdict: CcGateVerdict;
+  readonly reason: string;
+  /** Ids the gate flagged for quarantine or block, to be withheld from the pack. */
+  readonly flaggedIds: readonly string[];
+};
+
+/** The reading recorded on a pack, with the count of items actually withheld. */
+export type CcGateReading = {
+  readonly verdict: CcGateVerdict;
+  readonly reason: string;
+  readonly flaggedIds: readonly string[];
+  readonly candidates: number;
+  readonly withheld: number;
+};
+
+/** Host-injected compositional gate. `undefined` at every call site means no gate at all. */
+export type CcGate = (input: CcGateInput) => CcGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

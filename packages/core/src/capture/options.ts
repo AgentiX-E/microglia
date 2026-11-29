@@ -8,6 +8,7 @@
  */
 import type {
   Actor,
+  CcGate,
   Clock,
   Json,
   JsonObject,
@@ -102,6 +103,16 @@ export type MicrogliaOptions = {
    * on and off, which `apply/__tests__/speak.test.ts` pins.
    */
   readonly speakCensus?: boolean;
+  /**
+   * Host-injected compositional-corruption gate (R267). Absent means the exact historical pack.
+   *
+   * The runtime must not import `apply/compositional-corruption.ts` — its bytes do not fit the core
+   * bundle — so the host closes over that pure function and passes the callback here. It receives the
+   * retrieved set after MMR plus the live context, and returns a verdict with the ids to withhold.
+   * `admit` leaves the pack untouched, `quarantine` withholds the flagged ids, `block` yields an empty
+   * pack suppressed by `compositional-block`. The reading is recorded on `pack.ccGate` as an observer.
+   */
+  readonly ccGate?: CcGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

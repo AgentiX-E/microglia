@@ -20,6 +20,7 @@ import {
   DEEPSEEK_CHAT_URL,
   DEEPSEEK_CHAT_MODEL,
   resolveChatConfig,
+  resolveProbeConfig,
   type ChatConfigInput,
 } from '../model-config.js';
 
@@ -121,5 +122,60 @@ describe('R267b the borrowed key never crosses to a foreign host', () => {
 
   it('still refuses a borrowed key against an unparseable host', () => {
     expect(() => resolveChatConfig(input({ endpoint: '::::' }))).toThrow();
+  });
+});
+
+
+describe('R267b probe config reproduces the two probes byte for byte', () => {
+  it('default resolution matches cache-probe/backbone-probe literals', () => {
+    const c = resolveProbeConfig({ model: undefined, endpoint: undefined, endpointFallback: undefined,
+      sotaKey: undefined, deepseekKey: 'ds-key' });
+    expect(c.configured).toBe('deepseek-flash');
+    expect(c.endpoint).toBe('');
+    expect(c.url).toBe('https://api.deepseek.com/chat/completions');
+    expect(c.modelSent).toBe('deepseek-flash');
+    expect(c.key).toBe('ds-key');
+    expect(c.keySource).toBe('deepseek');
+    expect(c.credentialHost).toBe('');
+  });
+
+  it('DEEPSEEK_ENDPOINT fallback is used when SOTA_ENDPOINT is absent', () => {
+    const c = resolveProbeConfig({ model: undefined, endpoint: undefined,
+      endpointFallback: 'https://api.deepseek.com/chat/completions',
+      sotaKey: undefined, deepseekKey: 'ds-key' });
+    expect(c.endpoint).toBe('https://api.deepseek.com/chat/completions');
+    expect(c.url).toBe('https://api.deepseek.com/chat/completions');
+    expect(c.credentialHost).toBe('api.deepseek.com');
+  });
+
+  it('SOTA_ENDPOINT wins over the fallback and a lane key may go anywhere', () => {
+    const c = resolveProbeConfig({ model: 'glm-4.6', endpoint: 'https://vendor.example/v1',
+      endpointFallback: 'https://api.deepseek.com/chat/completions',
+      sotaKey: 'lane-key', deepseekKey: 'ds-key' });
+    expect(c.endpoint).toBe('https://vendor.example/v1');
+    expect(c.url).toBe('https://vendor.example/v1');
+    expect(c.modelSent).toBe('glm-4.6');
+    expect(c.configured).toBe('glm-4.6');
+    expect(c.key).toBe('lane-key');
+    expect(c.keySource).toBe('lane');
+  });
+
+  it('a borrowed key to a foreign host is refused by the same credential guard', () => {
+    expect(() => resolveProbeConfig({ model: undefined, endpoint: 'https://vendor.example/v1',
+      endpointFallback: undefined, sotaKey: undefined, deepseekKey: 'ds-key' })).toThrow();
+  });
+
+  it('reproduces restModelOf alias stripping and rejects an empty model', () => {
+    expect(resolveProbeConfig({ model: 'deepseek/deepseek-flash', endpoint: undefined,
+      endpointFallback: undefined, sotaKey: 'lane', deepseekKey: undefined }).modelSent).toBe('deepseek-flash');
+    expect(() => resolveProbeConfig({ model: '   ', endpoint: undefined, endpointFallback: undefined,
+      sotaKey: 'lane', deepseekKey: undefined })).toThrow();
+  });
+
+  it('reports no credential as an empty key, letting each probe keep its own error text', () => {
+    const c = resolveProbeConfig({ model: undefined, endpoint: undefined, endpointFallback: undefined,
+      sotaKey: undefined, deepseekKey: undefined });
+    expect(c.key).toBe('');
+    expect(c.keySource).toBe('none');
   });
 });
