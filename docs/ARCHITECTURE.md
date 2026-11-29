@@ -6970,3 +6970,15 @@ verdict, the four-way id partition, the instability ratio and each ablation from
 code; `--check` and `--verify` refuse a drifted manifest and the manifest test binds the TS product to the same
 reading. The gate calls no model, reads no clock and touches no host domain, so it belongs to `core` with zero
 scenario coupling.
+
+
+## Both-arm readback, and the run-gold distinction (R266b)
+
+Run `46227908766` dispatched `{l4:true, prereg:R104-the-unit-arm, l4_arms:both, deadline_min:130}`. The memory
+step (240-minute ceiling) and reference step (120-minute ceiling) each wrote an arm artefact; `Pair the arms`
+ran `eval:l4-pair` (L4_FIRST=reference, L4_SECOND=memory) to produce `eval/results/poc-l4-pair.json`. A subtlety
+the readback had to respect: the uploaded bundle also carries pre-registered historical gold files named
+`poc-l4-pair-official.json` with `/tmp/official` paths (delta +2.5pp, p=1.0) — study controls, not this run.
+The run's own file has `/home/runner/work/microglia/...` paths and was cross-checked against the job log
+(`[poc-l4] pass4=0.675` memory, `0.625` reference; `[l4-pair] delta=5.00pp p=0.7539`) before quoting. Measured:
+reference 0.625 / memory 0.675, paired delta +5.00pp CI[-10,20] p=0.7539, verdict UNRESOLVED at a 22.15pp MDE.

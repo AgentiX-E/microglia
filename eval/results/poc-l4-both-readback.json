@@ -1,0 +1,79 @@
+{
+  "schema": "microglia/paid-run-readback@2",
+  "runId": "46227908766",
+  "workflow": "sota.yml",
+  "prereg": "R104-the-unit-arm",
+  "lanes": {
+    "tau2": "run",
+    "bird": "skipped"
+  },
+  "arms": "both (memory then reference, paired per task)",
+  "conclusion": "success",
+  "model": "deepseek/deepseek-flash",
+  "seed": 300,
+  "trials": 4,
+  "n": 40,
+  "source": "eval/results/poc-l4-pair.json (this run); NOT poc-l4-pair-official.json, which is a pre-registered historical gold under /tmp/official used only as a study control",
+  "arms_summary": {
+    "reference": {
+      "pass4": 0.625,
+      "calls": 2666,
+      "promptTokens": 12431415,
+      "uncachedTokens": 1113431,
+      "path": "eval/results/arms/reference/poc-l4.json"
+    },
+    "memory": {
+      "pass4": 0.675,
+      "calls": 2627,
+      "promptTokens": 13206163,
+      "uncachedTokens": 1158451,
+      "path": "eval/results/arms/memory/poc-l4.json"
+    }
+  },
+  "pairing": {
+    "paired": 40,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "deltaPp": 5.0,
+    "ciLowPp": -10.0,
+    "ciHighPp": 20.0,
+    "p": 0.7539062500000008,
+    "lost": 4,
+    "gained": 6,
+    "servedPacks": 160
+  },
+  "verdict": {
+    "state": "UNRESOLVED",
+    "claim": null,
+    "reason": "5.00pp at p=0.7539 with n=40 pairs does not clear the 22.15pp the sample can resolve; no effect larger than 22.15pp in either direction was shown",
+    "excludedAbovePp": 22.151755009479498,
+    "tasksForFivePp": 385,
+    "tasksForThreePp": 1068,
+    "detectableAtFivePp": false
+  },
+  "usage": {
+    "calls": 5293,
+    "prompt_tokens": 25637578,
+    "completion_tokens": 596645,
+    "uncached_tokens": 2271882,
+    "cached_tokens": 23365696,
+    "cache_hit_rate": 0.9114
+  },
+  "cost": {
+    "band": "off-peak (Sunday)",
+    "usd": 0.7689,
+    "cny": 5.54,
+    "peak_cny_if_weekday": 11.07,
+    "rate": "deepseek-flash, ¥/$ = 7.2"
+  },
+  "gates": {
+    "V0-instrument-ready": true,
+    "V1-pack-not-empty": true,
+    "V2-fold-partition": true,
+    "V3-parse-rate": true,
+    "V5-resolution": true,
+    "V8-call-reliability": true
+  },
+  "verdict_on_promotion": "NOT promoted: the paired delta is positive (+5.00pp, memory 0.675 vs reference 0.625) but not significant (p=0.7539, 95% CI [-10,20] crosses zero) and far below the 22.15pp this 40-pair design can resolve. Direction is consistent with a small memory benefit (6 repaired vs 4 broken) but the sample cannot establish it. R253 net gain is UNRESOLVED, not GAIN and not HARM. No product default changed.",
+  "cost_scan": "clean: no PAT, no API key; only measured integers, strings and the cost ledger"
+}

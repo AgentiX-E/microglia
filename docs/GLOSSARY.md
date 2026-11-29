@@ -3763,3 +3763,17 @@ overwrite: the same strong challenge outside the window is only reweighted.
 `round(1000·(overwrite + unconfirmed)/N)` over a set of memory challenges — the thousandths of challenges that
 rewrote a memory or left it uncertain. An empty set is vacuously 0. It is a diagnostic of how often the memory
 must change or withhold, not an accuracy score, and it never consumes the inert downstream-accuracy flag.
+
+
+### Both-arm readback (R266b)
+
+A paid workflow that runs the memory arm and a memory-free reference over the same tasks in one dispatch and
+pairs them task by task. The paired delta (memory minus reference), its interval and its p-value grade the R253
+net-gain gate as GAIN, HARM or UNRESOLVED. microglia's second paid run returned +5.00pp at p=0.7539 —
+UNRESOLVED, because the sample could not resolve five points.
+
+### Run artefact vs historical gold
+
+A pair bundle can carry both this run's output (runner paths, current timestamp) and pre-registered historical
+gold controls (e.g. `/tmp/official` paths) used only for study comparison. A readback must select the run's own
+artefact and cross-check its paths against the job log; quoting the gold file would report a different experiment.

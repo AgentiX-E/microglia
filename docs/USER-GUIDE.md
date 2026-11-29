@@ -9013,3 +9013,14 @@ The result reports `verdict`, `reason`, `decidingSignal`, the `unconfirmedCount`
 partitions and an `ablations` array naming which single signal flipped the verdict. All quantities are integers.
 This is a library helper, not a model call: it costs nothing (¥0), changes no store, calls no network, and the
 independent Python verifier re-derives the same integers from the same fixture.
+
+
+### What a both-arm result means (R266b)
+
+A both-arm dispatch runs the memory arm and a memory-free reference over the same held-out tasks in one workflow,
+then pairs them task by task. The delta is memory minus reference; its interval and p-value decide whether the
+R253 net-gain gate says GAIN, HARM or UNRESOLVED. In run `46227908766` the delta was +5.00pp
+(CI [-10, 20], p=0.7539) — positive, but the 40-pair sample resolves only 22.15pp, so the gate returned
+UNRESOLVED and no default changed. A positive point estimate is not a result until the interval clears zero and
+the design can resolve the effect. The read-back artefact records which file was read (the run's own pair, not a
+historical gold control) so the number can be reproduced.

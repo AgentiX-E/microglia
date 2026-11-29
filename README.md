@@ -1614,3 +1614,17 @@ consulted, because MemProbe shows equal scores can hide different behaviour. The
 `interference` / `reconsolidation-window` ablations name which signal actually decided. Published scores are
 registered as constants for reader binding only, never imported as a microglia score. This helper costs nothing
 (¥0), changes no store and calls no network — a general write/recall-time answer, not a vertical-task technique.
+
+
+## Second paid readback (R266b) — a positive delta that is still UNRESOLVED
+
+The user confirmed the bid for a both-arm dispatch. `sota.yml` run `46227908766` ran memory and reference arms
+over the same forty tau2-retail tasks (`{l4:true, prereg:R104-the-unit-arm, l4_arms:both, deadline_min:130}`);
+the BIRD/text-to-SQL lane was skipped by the lane-scope rule. Reading this run's own `poc-l4-pair.json` (not the
+historical `/tmp/official` gold that the bundle also carries): memory pass^4 0.675 against reference 0.625,
+paired delta +5.00pp, 95% CI [-10, 20], p=0.7539, six tasks repaired and four broken. The verdict is
+**UNRESOLVED** — the delta is positive in direction but not significant, and this 40-pair design resolves only
+22.15pp (detecting five points would need 385 tasks). R253 net gain is therefore neither GAIN nor HARM; nothing
+was promoted and no product default changed. Cost was ¥5.54 at Sunday off-peak (5293 calls, 91.1% prefix-cache
+hits), half the ¥11.07 weekday rate. The read-back artefact `eval/results/poc-l4-both-readback.json` holds only
+measured integers, strings and the cost ledger — no credentials.
