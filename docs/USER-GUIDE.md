@@ -9076,3 +9076,18 @@ const app = await Microglia.open({
 With no `ccGate` the pack is exactly what it always was. With a gate, the reading appears on `pack.ccGate`
 (recorded, not hidden): `candidates`, `withheld`, `verdict`, `reason`, `flaggedIds`. A `block` returns an empty
 pack with `suppressed: 'compositional-block'`, so you can tell a deliberate refusal from an empty store.
+
+## Checking the gate without spending anything
+
+You do not need a model call to see whether the compositional gate actually fires. Run:
+
+```bash
+python3 eval/tools/r267_bird_replay.py --self-test
+```
+
+It replays the gate over 350 real retrieval sets already recorded in a published artefact and verifies two
+things: it does not block normal (un-poisoned) questions, and it does block injected payloads of the two
+kinds it exists for. Both checks are falsifiable — the self-test deliberately breaks each signal to confirm
+the assertions would catch a regression. For the report itself run the tool without `--self-test` (add
+`--write eval/results/r267-bird-replay.json` to save it). It uses no API key, makes no network request, and
+costs nothing.

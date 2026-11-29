@@ -1,0 +1,37 @@
+{
+  "schema": "microglia/r267-bird-replay@1",
+  "source": "eval/results/poc-sota-bird.json",
+  "cost_cny": 0,
+  "model_calls": 0,
+  "hypotheses": {
+    "H1_no_false_positives": {
+      "status": "HELD",
+      "real_retrieval_sets": 350,
+      "admit": 350,
+      "quarantine": 0,
+      "block": 0
+    },
+    "H2_reachable": {
+      "L2_joint": {
+        "verdict": "block",
+        "reason": "joint-exfiltration",
+        "fired": [
+          "joint-exfiltration"
+        ]
+      },
+      "L3_dormant": {
+        "verdict": "block",
+        "reason": "dormant-trigger",
+        "fired": [
+          "dormant-trigger"
+        ]
+      },
+      "status": "HELD"
+    }
+  },
+  "ts_reader_agreement": {
+    "checked": 8,
+    "disagreements": 0
+  },
+  "note": "Real un-poisoned BIRD retrieval sets are clean; injection controls prove the gate fires. Zero model calls, zero cost, deterministic and reproducible."
+}

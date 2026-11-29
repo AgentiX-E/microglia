@@ -7034,3 +7034,13 @@ probes had duplicated (`SOTA_MODEL`, then `SOTA_ENDPOINT ?? DEEPSEEK_ENDPOINT`, 
 `planCredential`). `cache-probe.ts` and `backbone-probe.ts` now call it. `resolveChatConfig` (R267b) remains the
 separate `chat()` contract; the benchmark main lane, judge lanes and published artefact model labels are
 unchanged because their ids and cache keys are published bytes.
+
+**Zero-cost retrieval-set replay.** The compositional gate's semantics are domain-independent, so its behaviour
+can be validated on any real retrieval set. `eval/tools/r267_bird_replay.py` reads the per-case `question` and
+`packIdList` plus item `statement`/`trust` from an already-published BIRD artefact and applies the same
+semantics as the TS product and the independent reader (fragment groups joined with no separator and complete
+only over `0..count-1`; dormancy = armed topic in context AND sink in the record's text). It asserts no false
+positives on the real un-poisoned sets and reachability on injected L2/L3 payloads, with tamper cases proving
+each assertion can fail. The verifier sits at the tool layer only: no package edge, no artefact field, no
+model call. It is wired into `eval:verifiers` and CI coverage, and it is the reason the previously quoted
+paid 5pp readback was withdrawn as unexecutable.

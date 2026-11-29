@@ -1701,3 +1701,33 @@ own missing-key handling are preserved. Crucially, the benchmark main lane (`sot
 move. 19 tests at 100% on all four TypeScript dimensions; no credential misrouting rule was weakened.
 
 ![P0-B probe resolver](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/p0b-probe-resolver.png)
+
+## Reading the compositional gate on real data, for ¥0
+
+Gates are only useful if they can be checked against data the project did not invent. The
+compositional-corruption gate (R267) reads only memory text, trust, slots, fragments and armed topics —
+it is domain-independent. A previously published BIRD artefact already records, for each of 350 real
+questions, the exact pack items that were recalled and each item's text. `eval/tools/r267_bird_replay.py`
+replays the gate over those real retrieval sets with **no model call and no cost**, and checks two
+falsifiable claims:
+
+- **No false positives** — all 350 real, un-poisoned retrieval sets are admitted as `clean`. A gate that
+  blocked a normal question would be a bug.
+- **Reachable on real shapes** — injecting a split payload whose watched literal appears only when the
+  complete fragment set is joined yields `block / joint-exfiltration`; injecting a memory whose armed topic
+  matches the question and which carries an outbound sink yields `block / dormant-trigger`. A gate that
+  never fires would be dead code.
+
+Either claim alone is weak (always-admit and always-block each satisfy one). Together they are strict, and
+the verifier's self-test tampers with each signal to prove the checks can fail. The TypeScript product and
+the independent Python reader agree byte-for-byte on the sampled real sets. The replay is a permanent
+verifier in `eval:verifiers` and CI coverage; it adds no score and changes no published artefact.
+
+This replaced a previously quoted paid run. That quotation was withdrawn: deciding a 5-point net gain would
+have needed 385 paired tasks, but the τ²-retail scenario contains only 115 tasks and cannot resolve below
+11 points at any sample size. Spending there would have bought a second inconclusive result, so the correct
+cost decision was to remove it and do the verifiable work offline.
+
+![P0-A recall wiring](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/p0a-recall-wiring.png)
+
+![Cost minimisation — withdraw the unexecutable ¥50+ quote, replay at ¥0](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r267-cost-minimisation.png)

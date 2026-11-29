@@ -3813,3 +3813,11 @@ recorded on the pack as an observer.
 The named reason a pack is returned empty because the compositional gate refused the retrieved set. Distinct
 from `nothing-matched` (the store had nothing) so a host does not mistake a deliberate safety decision for a
 retrieval failure and lower its thresholds until the harm returns.
+
+### Retrieval-set replay
+
+Applying a domain-independent memory gate to a real, already-published set of recalled items instead of to
+synthetic fixtures. Because the compositional gate reads only text, trust, slots, fragments and armed topics,
+a question plus its recalled pack items from a different benchmark are a valid input. The replay checks two
+falsifiable properties — no false positives on un-poisoned data, and reachability on injected poison — at zero
+model cost.
