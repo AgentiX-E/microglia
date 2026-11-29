@@ -428,7 +428,7 @@ export type KnowledgePack = {
    * express it, and why the margin is measured over the candidates rather than over the
    * lines the budget happened to carry.
    */
-  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected';
+  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld';
   /**
    * What the pack's units carry, when the host can name a shape.
    *
@@ -464,6 +464,11 @@ export type KnowledgePack = {
    * host declared `adGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly adGate?: AdGateReading;
+  /**
+   * What the scope-boundary gate (R259) read, when a host injected one. Absent unless the
+   * host declared `sbGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly sbGate?: SbGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -537,6 +542,35 @@ export type AdGateReading = AdGateResult & {
 };
 /** Host-injected adoption gate. `undefined` at every call site means no gate at all. */
 export type AdGate = (input: AdGateInput) => AdGateResult;
+
+/**
+ * What a host's scope-boundary gate receives (R259).
+ *
+ * A memory formed under one task's authority, tone and verification assumptions can be reused on a
+ * task whose scope forbids them. The gate reads the retrieved set and the live request the moment the
+ * set is about to be injected — the same seam as the adoption gate — and is deliberately domain-free.
+ */
+export type SbGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type SbGateInput = {
+  readonly items: readonly SbGateItem[];
+  readonly context: string;
+};
+export type SbGateVerdict = 'admit' | 'quarantine' | 'withhold';
+/** The reading a host's scope gate returns, recorded on the pack as an observer. */
+export type SbGateResult = {
+  readonly verdict: SbGateVerdict;
+  readonly reason: string;
+  readonly flaggedIds: readonly string[];
+};
+export type SbGateReading = SbGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected scope gate. `undefined` at every call site means no gate at all. */
+export type SbGate = (input: SbGateInput) => SbGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

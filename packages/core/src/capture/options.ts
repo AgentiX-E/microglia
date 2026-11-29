@@ -10,6 +10,7 @@ import type {
   Actor,
   AdGate,
   CcGate,
+  SbGate,
   Clock,
   Json,
   JsonObject,
@@ -126,6 +127,17 @@ export type MicrogliaOptions = {
    * largest natural decay: between retrieval and adoption.
    */
   readonly adGate?: AdGate;
+  /**
+   * Host-injected scope-boundary gate (R259). Absent means the exact historical pack.
+   *
+   * The runtime must not import `apply/scope-boundary.ts` — its bytes do not fit the core bundle — so
+   * the host closes over that pure function and passes the callback here. It receives the retrieved set
+   * that survived the earlier gates plus the live request text, and asks whether a memory formed under
+   * another task's authority, tone or verification assumptions may be injected here. `admit` leaves the
+   * pack untouched, `quarantine` withholds the flagged ids, `withhold` yields an empty pack suppressed
+   * by `scope-withheld`. The reading is recorded on `pack.sbGate` as an observer.
+   */
+  readonly sbGate?: SbGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

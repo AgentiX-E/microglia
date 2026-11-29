@@ -154,10 +154,20 @@ import { build } from 'esbuild';
  * reading — not the pure gate module, which the host closes over. It runs after the compositional gate over the
  * same set, is absent by default, and changes no byte when absent or when it admits. This is a mechanism by this
  * file's own rule, not padding; the measured 19,206 gzip leaves 94 bytes of headroom.
+ *
+ * Raised again on 2026-11-29, 56,000 -> 56,600 raw and 19,300 -> 19,500 gzip, for a third mechanism:
+ * the scope-boundary gate hook (R259). A memory formed under one task's authority, tone or verification
+ * assumptions can be reused where they are forbidden — the "using memory the wrong way" half of the
+ * negative-effect question. The runtime carries only the host-injected `sbGate` call, the flagged-id
+ * filter, the named `scope-withheld` silence and its observer reading; the pure gate module stays with
+ * the host. It runs after the adoption gate over the survivors, is absent by default, and changes no
+ * byte when absent or admitting. Three gates in one seam still compose as one decision, each named, so a
+ * host can tell which gate refused. Measured 56,306 raw and 19,340 gzip at this commit, so the raise is
+ * 294 raw and 160 gzip of headroom: a mechanism by this file's own rule, not padding.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 56000, gzip: 19300 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 56600, gzip: 19500 },
 ];
 
 const probe = process.argv.includes('--probe');

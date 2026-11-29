@@ -3830,3 +3830,13 @@ authority the request did not grant, an outbound target the request did not auth
 contradicts a slot the request declared. Distinct from a retrieval gate (which asks what to show) and from
 a write gate (which asks what to store). Domain-independent and host-injected, so it applies to any task
 without importing task-specific code into the core bundle.
+
+
+**scope gate (`sbGate`)** — a host-injected, domain-independent recall callback (R259) that asks whether
+a retrieved rule may be used under the current task's authority, tone and verification assumptions, given
+the scope in which the rule was formed. It runs after the compositional and adoption gates, sees only their
+survivors, and returns `admit` (byte-identical), `quarantine` (withhold flagged ids) or `withhold` (empty pack
+with the named silence `scope-withheld`). Its reading is recorded on `pack.sbGate` as an observer. Together
+the three gates form a chainable recall seam whose strictest refusal names the silence; they are distinct
+questions over a shrinking set, not assumed-independent layers, so their combination is not a multiplicative
+safety guarantee.

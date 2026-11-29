@@ -9107,3 +9107,39 @@ The first command verifies the gate is falsifiable (each signal can be broken an
 the second replays it over 350 real retrieval sets already published in the repository and prints the
 outcome. Both are free and offline. A host that does not inject `adGate` sees exactly the prompts it saw
 before the gate existed.
+
+
+## Chaining a scope gate into recall
+
+A third host-injected gate can now join the recall seam, alongside `ccGate` and `adGate`. It asks whether
+a rule formed under another task's authority, tone or verification assumptions may be injected into this
+request — the "using the right memory the wrong way" case. Inject it exactly as the other two:
+
+```ts
+import { openMicroglia, scopeBoundary } from '@agentix-e/microglia';
+
+const mg = openMicroglia({
+  app: 'my-app', namespace: 'team-a', store,
+  sbGate: (input) => {
+    const reading = scopeBoundary({
+      id: 'recall',
+      task: { risk: input.risk, kind: input.kind, objectiveRequired: input.objectiveRequired },
+      memories: input.items.map((i) => myScopeOf(i.id)),
+      rawTranscript: false,
+    });
+    return { verdict: reading.verdict === 'retain' ? 'admit'
+                    : reading.verdict === 'retire' ? 'quarantine' : 'withhold',
+             reason: reading.reason,
+             flaggedIds: reading.retiredIds };
+  },
+});
+```
+
+`admit` leaves the pack byte-identical, `quarantine` withholds the flagged ids, and `withhold` returns an
+empty pack whose `suppressed` field is `scope-withheld` — a named silence a host can distinguish from a
+plain retrieval miss. The reading is recorded on `pack.sbGate` as an observer. Gates run in order
+compositional → adoption → scope, each seeing only the survivors of the previous one; if several refuse,
+the strictest label wins (`scope-withheld` > `adoption-rejected` > `compositional-block`). A host that
+injects no `sbGate` sees exactly the prompts it saw before the gate existed. These gates ask distinct
+questions over a shrinking set; they are not claimed to be independent layers, so stacking them is not a
+multiplicative safety guarantee.

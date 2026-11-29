@@ -14,6 +14,8 @@ import type {
   KnowledgeItem,
   KnowledgePack,
   RecallQuery,
+  SbGate,
+  SbGateReading,
 } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -135,6 +137,17 @@ export type BuildPackOptions = {
    * the gate module — the host closes over that pure function — so the core bundle is unchanged.
    */
   readonly adGate?: AdGate;
+  /**
+   * Host-injected scope-boundary gate (R259). Absent means the exact pre-R259 pack.
+   *
+   * Runs after the adoption gate, over the set that survived both earlier gates. It asks whether a
+   * memory formed under another task's authority, tone or verification assumptions may be injected
+   * into this request — a question retrieval and relevance cannot answer. `admit` changes nothing,
+   * `quarantine` withholds the flagged ids, `withhold` yields an empty pack suppressed by
+   * `scope-withheld`. The runtime never imports the gate module — the host closes over that pure
+   * function — so the core bundle is unchanged.
+   */
+  readonly sbGate?: SbGate;
 };
 
 export async function buildPack(
@@ -210,6 +223,23 @@ export async function buildPack(
     withheld: afterCc.length - kept.length,
   };
 
+  // R259 — the scope gate runs after the adoption gate, over the set that survived both earlier gates.
+  // It asks whether a memory formed under another task's authority, tone or verification assumptions
+  // may be injected here. Absent means no call, no field, byte-identical. `admit` leaves the set alone,
+  // `quarantine` withholds the flagged ids, `withhold` forces an empty, suppressed pack.
+  const sb = options.sbGate?.({
+    items: kept.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const sbFlagged = sb && sb.verdict !== 'admit' ? new Set(sb.flaggedIds) : undefined;
+  const finalKept = !sbFlagged ? kept : kept.filter((item) => !sbFlagged.has(item.id));
+  const sbWithheld = sb?.verdict === 'withhold';
+  const sbReading: SbGateReading | undefined = sb && {
+    ...sb,
+    candidates: kept.length,
+    withheld: kept.length - finalKept.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -218,25 +248,29 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: kept.length,
+    selected: finalKept.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
-  if (!decision.spoke || ccBlocked || adRejected) {
-    // A compositional block and an adoption rejection are named silences, not retrieval failures: a
-    // host that cannot tell "a gate refused this set" from "nothing matched" will lower thresholds
-    // until the attack returns. Adoption rejection is the stricter of the two, so it wins the label.
-    const suppression = adRejected
-      ? 'adoption-rejected'
-      : ccBlocked
-        ? 'compositional-block'
-        : suppressionOf(decision.silentBecause);
+  if (!decision.spoke || ccBlocked || adRejected || sbWithheld) {
+    // Each gate refusal is a named silence, not a retrieval failure: a host that cannot tell "a gate
+    // refused this set" from "nothing matched" will lower thresholds until the attack returns. The
+    // strictest gate wins the label — scope withholding over adoption rejection over compositional
+    // block — because each later gate saw the survivors of the earlier ones.
+    const suppression = sbWithheld
+      ? 'scope-withheld'
+      : adRejected
+        ? 'adoption-rejected'
+        : ccBlocked
+          ? 'compositional-block'
+          : suppressionOf(decision.silentBecause);
     return {
       ...emptyPack(budget),
       ...(suppression === undefined ? {} : { suppressed: suppression }),
       ...(options.decision === true ? { decision } : {}),
       ...(ccReading === undefined ? {} : { ccGate: ccReading }),
       ...(adReading === undefined ? {} : { adGate: adReading }),
+      ...(sbReading === undefined ? {} : { sbGate: sbReading }),
     };
   }
 
@@ -244,8 +278,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = kept.filter((item) => item.kind !== 'abstention');
-  const absence = kept.filter((item) => item.kind === 'abstention');
+  const positive = finalKept.filter((item) => item.kind !== 'abstention');
+  const absence = finalKept.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -268,7 +302,8 @@ export async function buildPack(
   );
   const result = options.decision === true ? { ...pack, decision } : pack;
   const withCc = ccReading === undefined ? result : { ...result, ccGate: ccReading };
-  return adReading === undefined ? withCc : { ...withCc, adGate: adReading };
+  const withAd = adReading === undefined ? withCc : { ...withCc, adGate: adReading };
+  return sbReading === undefined ? withAd : { ...withAd, sbGate: sbReading };
 }
 
 /**

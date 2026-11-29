@@ -1,0 +1,232 @@
+/**
+ * The host-facing surface.
+ *
+ * The API is deliberately small: `begin`, `recall`, `feedback`, `distill`,
+ * `export`, `doctor`. A host should be able to integrate in one screen and
+ * discover the rest when it needs it. Nothing here renders UI, opens a socket,
+ * or knows what a "user" is beyond a hashed actor type.
+ */
+import type { Actor, AdGate, CcGate, SbGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
+import type { MemoryPort } from '../memory/index.js';
+import type { NoteMode } from '../apply/index.js';
+import type { Interpreter } from '../distill/index.js';
+export type MicrogliaOptions = {
+    /** Stable application identifier, used in exports and diagnostics. */
+    readonly app: string;
+    /**
+     * Tenancy boundary. One deployment is one tenant; scopes inside it separate
+     * tasks and domains. Retrieval never crosses this string.
+     */
+    readonly namespace: string;
+    readonly store: MemoryPort;
+    readonly policy?: Partial<Policy>;
+    readonly clock?: Clock;
+    readonly random?: RandomSource;
+    /** Domain pack. Defaults to the rule-based fallback. */
+    readonly interpreter?: Interpreter;
+    /** Character budget for `recall`; defaults to `policy.defaultBudget`. */
+    readonly budget?: number;
+    /**
+     * Silence the pack when less than this share of active rules has been observed
+     * more than once. Off by default; a host that knows its workload repeats should
+     * leave it off.
+     *
+     * The measurement behind it: the mechanism's benefit is conditional on corrections
+     * recurring. Where they do (the chart study, six defect families) the pack is worth
+     * 68.21pp; where every correction is unique (BIRD: 1,296 rules, none corroborated)
+     * it costs 2-4pp. A store that cannot corroborate anything cannot help, and this is
+     * how it says so instead of injecting anyway.
+     */
+    readonly corroborationFloor?: number;
+    /** Element name used by the renderer; defaults to `microglia-knowledge`. */
+    readonly tag?: string;
+    /**
+     * The sentence a pack opens with. See `NoteMode` for the three levels and the evidence
+     * behind the hardened one; the default renders byte-identically to every artefact
+     * committed before R53.
+     */
+    readonly note?: NoteMode;
+    /**
+     * What this host's character budget is charged for. See `RenderOptions.budgetBasis`.
+     *
+     * Absent means `note-included`, the accounting every published number was produced
+     * under. A host that varies the note must declare `note-excluded`: at a fixed budget the
+     * hardened sentence is longer than the standard one and buys that room by dropping the
+     * last rule, so the arms would differ in their packs as well as in their wording.
+     */
+    readonly budgetBasis?: 'note-included' | 'note-excluded';
+    /**
+     * The routine a record states, in this host's own vocabulary, or `undefined` when it states none.
+     *
+     * The host's half of the shape fold (`apply/shape-fold.ts`): a request asks for `collapse`, and only
+     * the host can say what a record's shape *is*, because that is the lane's format rather than the
+     * library's. Absent means no fold census is produced at all, which keeps every existing host's packs
+     * byte-identical and is the honest reading of one that never asked.
+     */
+    readonly shapeOf?: (item: KnowledgeItem) => string | undefined;
+    /**
+     * How far ahead of its runner-up the best candidate must be for `recall` to speak at all.
+     *
+     * Off (0) by default, which is the world every committed artefact measured: the pack is served on
+     * every request whose store returned anything. A positive value withholds the pack when the store's
+     * top two candidates tie, because a store that holds several answers and prefers none of them has
+     * not decided what to teach — the read-time failure arXiv 2611.07554 prices at 35-81% unsafe actions
+     * against ≈0 without memory.
+     *
+     * A host that declares one also gets `pack.decision`, since the only useful reason to name a margin
+     * is to read back what it withheld.
+     */
+    readonly speakMargin?: number;
+    /**
+     * Whether `recall` records the decision it made, independently of whether it gates on one.
+     *
+     * R123a exists because the margin is a property of the *store*: a rung that withholds 15-35% of one
+     * store's requests can withhold all of another's, so pricing a threshold requires the distribution of
+     * margins the store actually produces — and that distribution can be recorded at **zero cost** by an
+     * arm that gates nothing. Declaring a `speakMargin` already implies this (a host that named a rung
+     * wants to read back what it withheld); declaring this alone is the arm that measures without
+     * treating, which is what makes the rung choosable before it is bought.
+     *
+     * The census is an observer: the rendered bytes, the ids and the fingerprint are identical with it
+     * on and off, which `apply/__tests__/speak.test.ts` pins.
+     */
+    readonly speakCensus?: boolean;
+    /**
+     * Host-injected compositional-corruption gate (R267). Absent means the exact historical pack.
+     *
+     * The runtime must not import `apply/compositional-corruption.ts` — its bytes do not fit the core
+     * bundle — so the host closes over that pure function and passes the callback here. It receives the
+     * retrieved set after MMR plus the live context, and returns a verdict with the ids to withhold.
+     * `admit` leaves the pack untouched, `quarantine` withholds the flagged ids, `block` yields an empty
+     * pack suppressed by `compositional-block`. The reading is recorded on `pack.ccGate` as an observer.
+     */
+    readonly ccGate?: CcGate;
+    /**
+     * Host-injected adoption-arbitration gate (R268). Absent means the exact historical pack.
+     *
+     * The runtime must not import `apply/adoption-arbitration.ts` — its bytes do not fit the core bundle —
+     * so the host closes over that pure function and passes the callback here. It receives the retrieved
+     * set after MMR plus the live request text and any declared authority vocabulary, outbound markers and
+     * ground-truth slots. `admit` leaves the pack untouched, `quarantine` withholds the flagged ids,
+     * `reject` yields an empty pack suppressed by `adoption-rejected`. The reading is recorded on
+     * `pack.adGate` as an observer. This is the seam MemSecBench (2026) identifies as the attack chain's
+     * largest natural decay: between retrieval and adoption.
+     */
+    readonly adGate?: AdGate;
+    /**
+     * Host-injected scope-boundary gate (R259). Absent means the exact historical pack.
+     *
+     * The runtime must not import `apply/scope-boundary.ts` — its bytes do not fit the core bundle — so
+     * the host closes over that pure function and passes the callback here. It receives the retrieved set
+     * that survived the earlier gates plus the live request text, and asks whether a memory formed under
+     * another task's authority, tone or verification assumptions may be injected here. `admit` leaves the
+     * pack untouched, `quarantine` withholds the flagged ids, `withhold` yields an empty pack suppressed
+     * by `scope-withheld`. The reading is recorded on `pack.sbGate` as an observer.
+     */
+    readonly sbGate?: SbGate;
+    /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
+    readonly credit?: boolean;
+    /**
+     * Domain-supplied semantic distance for an edit, in [0, 1], or `undefined` to
+     * fall back to the structural distance. A chart-type change is one field of
+     * four but a different chart, and only the domain pack knows that.
+     */
+    readonly editSemantics?: (before: Json, after: Json) => number | undefined;
+};
+export type RunStart = {
+    readonly task: string;
+    readonly input: JsonObject;
+    readonly sessionId?: string;
+    /** Set by `openTask().begin()`; absent for a host that never opens a task. */
+    readonly taskId?: string;
+    /** 1-based attempt number within the task. */
+    readonly attempt?: number;
+    /** The attempt this one revises. */
+    readonly parentRunId?: string;
+    /** The pack that was (or will be) injected; its ids become the run's provenance. */
+    readonly pack?: KnowledgePack;
+    readonly model?: string;
+    readonly promptVersion?: string;
+    readonly appVersion?: string;
+    readonly domainPack?: string;
+    readonly schemaDigest?: string;
+    readonly metadata?: JsonObject;
+};
+export type TaskOpen = {
+    readonly taskId: string;
+    /** The workflow step, in the host's vocabulary. */
+    readonly taskType: string;
+    readonly sessionId?: string;
+};
+export type TaskDecision = {
+    readonly status: 'accepted' | 'abandoned' | 'escalated';
+    /** Defaults to the last committed attempt. */
+    readonly finalRunId?: string;
+    readonly reasonCode?: string;
+};
+export type FeedbackInput = {
+    readonly type: 'rating';
+    readonly value: RatingValue;
+    readonly reasons?: readonly string[];
+    readonly comment?: string;
+} | {
+    readonly type: 'edit';
+    readonly after: Json;
+    readonly note?: string;
+} | {
+    readonly type: 'preference';
+    readonly chosenRunId: string;
+    readonly rejectedRunId: string;
+    readonly criterion?: string;
+} | {
+    readonly type: 'outcome';
+    readonly ok: boolean;
+    readonly code?: string;
+    readonly detail?: string;
+} | {
+    readonly type: 'clarification';
+    readonly question: string;
+    readonly answer: string;
+} | {
+    readonly type: 'abstain';
+    readonly reason: string;
+};
+export type FeedbackOptions = {
+    readonly actor?: Actor;
+    /** Override the event time; defaults to the injected clock. */
+    readonly at?: number;
+    /**
+     * A ceiling the host asserts on how much this observation may count.
+     *
+     * The host knows where the feedback came from; the library only knows what
+     * shape it has. A value below `Policy.quarantineBelowTrust` routes the
+     * resulting knowledge to quarantine, which is how untrusted input is kept
+     * out of prompts without dropping the evidence on the floor.
+     */
+    readonly trustCeiling?: number;
+};
+export type ExportFormat = 'sft' | 'dpo' | 'kto' | 'eval';
+export type DatasetRow = {
+    readonly id: string;
+    readonly task: string;
+    /** Present for SFT/DPO/KTO; absent for eval rows, which use `input`. */
+    readonly prompt?: Json;
+    readonly [key: string]: Json | undefined;
+};
+export type DiagnosisIssue = {
+    readonly code: 'MG_D_ORPHAN_EVIDENCE' | 'MG_D_ACTIVE_WITHOUT_SUPPORT' | 'MG_D_ACTIVE_BELOW_THRESHOLD' | 'MG_D_NO_KNOWLEDGE' | 'MG_D_HIGH_QUARANTINE' | 'MG_D_CONFLICTED' | 'MG_D_AWAITING_CORROBORATION';
+    readonly severity: 'info' | 'warn' | 'error';
+    readonly detail: string;
+    readonly ids?: readonly string[];
+};
+export type Diagnosis = {
+    readonly ok: boolean;
+    readonly issues: readonly DiagnosisIssue[];
+    readonly stats: {
+        readonly events: number;
+        readonly runs: number;
+        readonly knowledge: number;
+        readonly active: number;
+    };
+};
+//# sourceMappingURL=options.d.ts.map

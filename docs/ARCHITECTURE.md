@@ -7055,3 +7055,26 @@ it after the compositional gate and records an observer reading. `admit` is byte
 withholds flagged ids, `reject` yields an empty pack with the named silence `adoption-rejected`. The gate
 is bound by a three-reader contract (TS product, independent Python reader, 16-case fixture) and replayed
 over 350 real published retrieval sets at zero cost.
+
+
+## The three-gate recall seam
+
+`buildPack` composes up to three host-injected callbacks after MMR and before the speak decision:
+`ccGate` (compositional corruption, R267), `adGate` (adoption arbitration, R268) and `sbGate` (scope
+boundary, R259). Each callback is a closure over a pure function held by the host; the runtime imports
+no gate module because those bytes do not fit the core bundle. `SbGate` mirrors `CcGate`/`AdGate`: it
+receives the surviving `{ id, text }` set plus the live request context, and returns
+`{ verdict, reason, flaggedIds }` with verdict in `admit | quarantine | withhold`.
+
+Each gate narrows the set the next one sees: `admit` keeps it, `quarantine` removes the flagged ids,
+and `withhold`/`block`/`reject` return an empty pack with a named silence. The strictest refusal wins
+the `suppressed` label (`scope-withheld` > `adoption-rejected` > `compositional-block`), so a host never
+has to infer a deliberate refusal from an empty result. Every reading lands on the pack as an observer
+(`ccGate`, `adGate`, `sbGate`), keeping product and evaluation in agreement about what happened. With no
+gate injected, no call is made, no field is written and the pack is byte-identical — pinned by RED-first
+wiring tests over a real embedded store.
+
+The seam deliberately does not claim that three gates are three independent layers: correlated gate
+errors buy less than a multiplicative model predicts (see arXiv 2610.07359). Each gate is a distinct
+deterministic question with its own falsifiable boundary; independence is left as an open, measurable
+question rather than an assumed property.

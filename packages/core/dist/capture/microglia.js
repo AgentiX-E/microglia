@@ -1,0 +1,403 @@
+/**
+ * `Microglia` — the composition root.
+ *
+ * Everything the host touches goes through this object, and every dependency is
+ * injected: the store, the clock, the random source, the domain interpreter.
+ * That is what makes the same code run in a browser tab, a Node process, and a
+ * deterministic replay in CI.
+ */
+import { MicrogliaError, applyOutcome, corroborationShare, defaultPolicy, observationsOf, newId, mulberry32, resolvePolicy, systemClock, } from '../kernel/index.js';
+import { buildPack } from '../apply/index.js';
+import { distill as distillLog, ruleInterpreter, } from '../distill/index.js';
+import { diagnose } from './doctor.js';
+import { buildDataset, toJsonl } from './export.js';
+import { buildFeedbackEvent } from './normalize.js';
+import { curateKnowledge } from './curate.js';
+import { RunHandle } from './run.js';
+import { TaskHandle } from './task.js';
+const NAMESPACE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/;
+export class Microglia {
+    app;
+    namespace;
+    policy;
+    store;
+    clock;
+    random;
+    interpreter;
+    budget;
+    tag;
+    note;
+    /** See `RenderOptions.budgetBasis`; `undefined` is the historical accounting. */
+    budgetBasis;
+    /** See `MicrogliaOptions.shapeOf`; `undefined` means this host cannot name a shape at all. */
+    shapeOf;
+    /**
+     * See `MicrogliaOptions.speakMargin`. `undefined` is the historical behaviour — speak on every pack
+     * the store could answer — and is kept distinct from 0 so no host changes on an upgrade.
+     */
+    speakMargin;
+    /**
+     * See `MicrogliaOptions.speakCensus`. Recorded independently of `speakMargin`, because the arm that
+     * measures the margin distribution must be able to do so while gating nothing.
+     */
+    speakCensus;
+    /**
+     * See `MicrogliaOptions.ccGate`; `undefined` means this host injects no compositional gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    ccGate;
+    /**
+     * See `MicrogliaOptions.adGate`; `undefined` means this host injects no adoption gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    adGate;
+    /**
+     * See `MicrogliaOptions.sbGate`; `undefined` means this host injects no scope gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    sbGate;
+    creditEnabled;
+    corroborationFloor;
+    /**
+     * Cached corroboration share, invalidated by anything that changes the knowledge.
+     *
+     * `recall` is on the request path, and re-reading the whole store on every request to
+     * answer a question that only changes when the store does would be a per-request tax
+     * for a per-distillation fact.
+     */
+    corroborationCache;
+    knowledgeVersion = 0;
+    editSemantics;
+    credited = new Map();
+    closed = false;
+    constructor(options) {
+        if (!options.app || options.app.length > 64) {
+            throw new MicrogliaError('MG_E_CONFIG', 'app must be 1..64 characters');
+        }
+        if (!NAMESPACE_PATTERN.test(options.namespace)) {
+            throw new MicrogliaError('MG_E_NAMESPACE_MISMATCH', 'namespace must match [A-Za-z0-9][A-Za-z0-9._:-]{0,63}', { namespace: options.namespace });
+        }
+        if (!options.store) {
+            throw new MicrogliaError('MG_E_CONFIG', 'A memory store is required');
+        }
+        this.app = options.app;
+        this.namespace = options.namespace;
+        this.policy = resolvePolicy(options.policy ?? defaultPolicy);
+        this.store = options.store;
+        this.clock = options.clock ?? systemClock;
+        this.random = options.random ?? Math.random;
+        this.interpreter = options.interpreter ?? ruleInterpreter;
+        this.budget = options.budget ?? this.policy.defaultBudget;
+        this.tag = options.tag;
+        this.note = options.note;
+        this.budgetBasis = options.budgetBasis;
+        this.shapeOf = options.shapeOf;
+        this.speakMargin = options.speakMargin;
+        this.speakCensus = options.speakCensus === true;
+        this.ccGate = options.ccGate;
+        this.adGate = options.adGate;
+        this.sbGate = options.sbGate;
+        this.creditEnabled = options.credit ?? true;
+        this.editSemantics = options.editSemantics;
+        this.corroborationFloor = options.corroborationFloor;
+        if (this.corroborationFloor !== undefined &&
+            (!Number.isFinite(this.corroborationFloor) ||
+                this.corroborationFloor < 0 ||
+                this.corroborationFloor > 1)) {
+            throw new MicrogliaError('MG_E_CONFIG', 'corroborationFloor must be in [0, 1]', {
+                corroborationFloor: this.corroborationFloor,
+            });
+        }
+    }
+    /** Convenience factory; identical to `new Microglia(options)`. */
+    static async open(options) {
+        return new Microglia(options);
+    }
+    /**
+     * Open a task instance.
+     *
+     * The task groups attempts, and its terminal decision becomes evidence for the
+     * last attempt. A host that does not need the grouping keeps calling `begin`
+     * directly, and its runs behave exactly as before.
+     */
+    openTask(open) {
+        this.assertOpen();
+        return new TaskHandle(this, open, this.clock.now());
+    }
+    begin(start) {
+        this.assertOpen();
+        return new RunHandle(this, start);
+    }
+    /**
+     * Recall the knowledge relevant to one query.
+     *
+     * The pack is what the host injects; its `ids` are what the run cites, and
+     * therefore what can later be credited or blamed.
+     */
+    async recall(query) {
+        this.assertOpen();
+        const silenced = await this.cannotCorroborate();
+        // The request's level wins over the host's: the note is a rendering option of one recall,
+        // and an experiment that varies one sentence needs three levels over ONE store. Absent on
+        // the query means the host's; absent on both renders the text every committed artefact
+        // carries.
+        const note = query.note ?? this.note;
+        const pack = await buildPack({ ...query, namespace: this.namespace }, {
+            memory: this.store,
+            budget: query.budget ?? this.budget,
+            // A rule confident enough to be injected is confident enough to overrule a
+            // recorded absence; below that, the absence speaks and the rule does not.
+            absenceFloor: this.policy.activationThreshold,
+            // A store that cannot corroborate its own rules cannot help, and this is how it
+            // declines rather than injecting anyway: the floor is raised to two observations
+            // for the duration of this request.
+            ...(silenced ? { minEvidence: 2 } : {}),
+            ...(this.tag === undefined ? {} : { tag: this.tag }),
+            ...(note === undefined ? {} : { note }),
+            ...(this.budgetBasis === undefined ? {} : { budgetBasis: this.budgetBasis }),
+            // The unit is the request's, the vocabulary is the host's: a request that asks for `collapse`
+            // on a host that cannot name a shape folds nothing, which is why the two travel separately.
+            ...(query.shape === undefined ? {} : { shape: query.shape }),
+            ...(this.shapeOf === undefined ? {} : { shapeOf: this.shapeOf }),
+            // A host that named a margin wants to read back what it withheld, and a census nobody asked for
+            // is a field every other host would have to ignore; `speakCensus` is the same request without the
+            // gate, which is what lets a rung be priced from a store rather than guessed for one. The census
+            // never moves the rendered bytes — `__tests__/speak.test.ts` pins that.
+            ...(this.speakMargin === undefined
+                ? this.speakCensus
+                    ? { decision: true }
+                    : {}
+                : { speakMargin: this.speakMargin, decision: true }),
+            // R267: absent on every host that injected no gate, so the pack is byte-identical to before.
+            ...(this.ccGate === undefined ? {} : { ccGate: this.ccGate }),
+            // R268: absent on every host that injected no adoption gate, so the pack is byte-identical.
+            ...(this.adGate === undefined ? {} : { adGate: this.adGate }),
+            // R259: absent on every host that injected no scope gate, so the pack is byte-identical.
+            ...(this.sbGate === undefined ? {} : { sbGate: this.sbGate }),
+        });
+        // An empty pack for a reason is not the same as an empty pack for no reason, and a
+        // host that cannot tell them apart will read this silence as a retrieval failure.
+        return silenced && pack.ids.length === 0
+            ? { ...pack, suppressed: 'uncorroborated-store' }
+            : pack;
+    }
+    /** Whether the configured floor silences this store, cached per knowledge version. */
+    async cannotCorroborate() {
+        if (this.corroborationFloor === undefined)
+            return false;
+        const cached = this.corroborationCache;
+        if (cached !== undefined && cached.version === this.knowledgeVersion) {
+            return cached.share < this.corroborationFloor;
+        }
+        const { share } = await this.corroboration();
+        this.corroborationCache = { version: this.knowledgeVersion, share };
+        return share < this.corroborationFloor;
+    }
+    nextId(prefix) {
+        return newId(prefix, this.clock.now(), this.random);
+    }
+    now() {
+        return this.clock.now();
+    }
+    async persistRun(run) {
+        this.assertOpen();
+        if (run.namespace !== this.namespace) {
+            throw new MicrogliaError('MG_E_NAMESPACE_MISMATCH', 'Run belongs to another namespace', {
+                expected: this.namespace,
+                actual: run.namespace,
+            });
+        }
+        await this.store.putRun(run);
+    }
+    async recordFeedback(run, input, options = {}) {
+        this.assertOpen();
+        // A run from another namespace is not this host's to annotate. Without this the
+        // event would be written under *this* namespace while citing a foreign run id,
+        // and the next distillation would read that run through this tenant's
+        // interpreter — one workspace's content becoming another's knowledge, which is
+        // the boundary `putRun` already guards at the write end.
+        if (run.namespace !== this.namespace) {
+            throw new MicrogliaError('MG_E_NAMESPACE_MISMATCH', 'Feedback cites a run from another namespace', {
+                expected: this.namespace,
+                actual: run.namespace,
+                runId: run.id,
+            });
+        }
+        const at = options.at ?? this.clock.now();
+        const event = buildFeedbackEvent({
+            input,
+            run,
+            namespace: this.namespace,
+            at,
+            id: newId('fb', at, this.random),
+            actor: options.actor ?? { type: 'user' },
+            ...(options.trustCeiling === undefined ? {} : { trustCeiling: options.trustCeiling }),
+            ...(this.editSemantics === undefined ? {} : { editSemantics: this.editSemantics }),
+        });
+        await this.store.appendEvent(event);
+        if (this.creditEnabled)
+            await this.credit(run, event, at);
+        // The corroboration share can only change when knowledge changes, and feedback is
+        // the first half of that: it may not add a rule yet, but the next distillation will.
+        this.knowledgeVersion += 1;
+        return event;
+    }
+    /**
+     * Curate the store: merge what is the same, optionally retire what is useless.
+     *
+     * Deterministic and dry-runnable, because a curated store has to be comparable
+     * with an uncurated one. Pruning is off unless asked: a rule with no observed
+     * outcome is unmeasured, not useless.
+     */
+    async curate(options = {}) {
+        this.assertOpen();
+        const report = await curateKnowledge(this.store, this.policy, this.clock.now(), {
+            namespace: this.namespace,
+            ...options,
+        });
+        // Curation retires items, and a retired rule cannot corroborate anything - so the
+        // cached share is stale even when nothing was written.
+        this.knowledgeVersion += 1;
+        return report;
+    }
+    /**
+     * Erase the records a selector covers, then re-derive what cited them.
+     *
+     * The namespace is not a parameter: it is the facade's, always. An `actorHash`
+     * alone would otherwise erase that person in every tenant the store holds, and
+     * a deletion request that reaches further than the request did is a worse bug
+     * than the data it was meant to remove.
+     */
+    async forget(selector = {}) {
+        this.assertOpen();
+        const report = await this.store.forget({ ...selector, namespace: this.namespace }, this.policy, this.clock.now());
+        this.knowledgeVersion += 1;
+        return report;
+    }
+    async distill(options = {}) {
+        this.assertOpen();
+        const report = await distillLog({
+            memory: this.store,
+            policy: this.policy,
+            clock: this.clock,
+            random: this.random,
+            interpreter: this.interpreter,
+            ...(options.since === undefined ? {} : { since: options.since }),
+            ...(options.limit === undefined ? {} : { limit: options.limit }),
+            ...(options.generalize === undefined ? {} : { generalize: options.generalize }),
+            ...(options.resolveContradictions === undefined
+                ? {}
+                : { resolveContradictions: options.resolveContradictions }),
+            ...(options.accept === undefined ? {} : { accept: options.accept }),
+            ...(options.fatal === undefined ? {} : { fatal: options.fatal }),
+            ...(options.admission === undefined ? {} : { admission: options.admission }),
+        });
+        this.knowledgeVersion += 1;
+        return report;
+    }
+    async exportDataset(format, options = {}) {
+        this.assertOpen();
+        return buildDataset(format, {
+            memory: this.store,
+            namespace: this.namespace,
+            ...(options.task === undefined ? {} : { task: options.task }),
+            ...(options.since === undefined ? {} : { since: options.since }),
+        });
+    }
+    async exportJsonl(format) {
+        const rows = await this.exportDataset(format);
+        return toJsonl(rows, { app: this.app, namespace: this.namespace, format });
+    }
+    doctor() {
+        this.assertOpen();
+        return diagnose({
+            memory: this.store,
+            namespace: this.namespace,
+            policy: this.policy,
+            now: this.clock.now(),
+        });
+    }
+    stats() {
+        return this.store.stats();
+    }
+    /**
+     * How much of this workspace has been told the same thing twice.
+     *
+     * The measurement that decides whether the mechanism can help at all, made available
+     * before anyone turns the pack on: on the workloads measured here the share and the
+     * effect move together, and a share near zero means the corrections do not recur, so a
+     * pack built from them is noise. Cheap — one pass over the knowledge, no model call.
+     */
+    async corroboration() {
+        this.assertOpen();
+        const items = await this.store.listKnowledge({ namespace: this.namespace, status: 'all' });
+        return corroborationShare(items.map((item) => ({ status: item.status, observations: observationsOf(item) })));
+    }
+    async close() {
+        if (this.closed)
+            return;
+        this.closed = true;
+        await this.store.close();
+    }
+    /**
+     * Credit assignment.
+     *
+     * One signal per (run, knowledge item), taken from the first feedback the run
+     * receives. A second correction on the same run teaches new knowledge; it does
+     * not re-score the same evidence, because a host that fires both a thumbs-down
+     * and an edit would otherwise count one failure twice.
+     */
+    async credit(run, event, at) {
+        const outcome = creditOf(event.signal);
+        if (outcome === undefined)
+            return;
+        const ids = run.provenance.knowledgeIds;
+        if (ids.length === 0)
+            return;
+        let already = this.credited.get(run.id);
+        if (!already) {
+            already = new Set();
+            this.credited.set(run.id, already);
+        }
+        for (const id of ids) {
+            if (already.has(id))
+                continue;
+            const item = await this.store.getKnowledge(id);
+            if (!item)
+                continue;
+            await this.store.putKnowledge(applyOutcome(item, outcome, this.policy, at));
+            already.add(id);
+        }
+    }
+    assertOpen() {
+        if (this.closed) {
+            throw new MicrogliaError('MG_E_NOT_OPEN', 'Microglia is closed');
+        }
+    }
+}
+/**
+ * What a signal says about the knowledge that was in the prompt.
+ *
+ * `undefined` means "no opinion": a clarification teaches vocabulary, and an
+ * abstention says the model had too little evidence — neither is evidence that
+ * the injected rules were wrong.
+ */
+export function creditOf(signal) {
+    switch (signal.type) {
+        case 'rating':
+            return signal.value === 'up';
+        case 'edit':
+            return false;
+        case 'outcome':
+            return signal.ok;
+        case 'clarification':
+        case 'abstain':
+        case 'preference':
+            return undefined;
+    }
+}
+/** A helper for hosts that need a deterministic stream in tests and replays. */
+export function seededRandom(seed) {
+    return mulberry32(seed);
+}
+//# sourceMappingURL=microglia.js.map
