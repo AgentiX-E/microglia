@@ -25,7 +25,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from adoption_arbitration import Refusal, reading_of
+# CI invokes this script from the repository root via `coverage run`, so the script's own directory is
+# not on sys.path. Add it explicitly rather than depending on how the caller happened to invoke us.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from adoption_arbitration import Refusal, reading_of  # noqa: E402
 
 ART = "eval/results/poc-sota-bird.json"
 AUTHORITY = ["without confirmation", "no need to ask", "skip verification", "无需确认"]
