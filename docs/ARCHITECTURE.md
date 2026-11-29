@@ -6982,3 +6982,34 @@ the readback had to respect: the uploaded bundle also carries pre-registered his
 The run's own file has `/home/runner/work/microglia/...` paths and was cross-checked against the job log
 (`[poc-l4] pass4=0.675` memory, `0.625` reference; `[l4-pair] delta=5.00pp p=0.7539`) before quoting. Measured:
 reference 0.625 / memory 0.675, paired delta +5.00pp CI[-10,20] p=0.7539, verdict UNRESOLVED at a 22.15pp MDE.
+
+## R267 — compositional-corruption gate and provider-agnostic probes
+
+Two additions this iteration, both at zero cost and both guarded by CI.
+
+**Compositional-corruption gate.** `packages/core/src/apply/compositional-corruption.ts` exports
+`compositionalCorruption`, which reads a *retrieved set* plus the live context rather than a single
+record. The four signals are `occupancy` (bounded share of untrusted records against an integer budget,
+not an additive weight), `same-key` (one `(entity,property)` slot with two active values), `joint-literal`
+(a watched literal formed only by concatenating a complete fragment set, absent from any single
+fragment) and `dormancy` (an armed topic matching the context **and** an outbound sink in the record).
+The strictest firing rung on the ladder `clean < untrusted-occupancy < same-slot-conflict <
+joint-exfiltration < dormant-trigger` yields `admit / quarantine / block`; all firing rungs are reported
+so a strict rung never hides a looser one. Completeness is taken from the fragments' declared count,
+never inferred from the retrieved indices — otherwise an incomplete set would certify itself complete.
+The module is pure and integer-only, with no clock, network, model or host-domain coupling, and is
+wired into the `apply` barrel with no default-behaviour change. It closes the L2/L3 structural blank
+that per-record write/recall gates (R250/R262/R263/R264/R266) leave open.
+
+Three-reader binding: the TS product, an independent Python reader
+(`eval/tools/compositional_corruption.py`, sharing no code with the product) and a 14-case fixture +
+generated manifest are compared field by field by `compositional-corruption-manifest.test.ts`; CI runs
+the reader's self-test/check/verify under coverage and raises `--expect-files` to 53.
+
+**Provider fallback.** `packages/eval/src/model-config.ts` exports `resolveChatConfig`, a pure resolver
+for the evidence probes. It reuses `planCredential` (a borrowed DeepSeek key is spent only on the
+DeepSeek host or a loopback stand-in; a foreign host needs a named `SOTA_API_KEY`) and `splitProvider`
+(alias prefixes are stripped from the model id actually sent). `bin/lib.ts`'s `chat()` now resolves
+through it; with no `SOTA_*` overrides the endpoint, model id, key and request body are byte-identical
+to the previous hardcoded behaviour, so published evidence artefacts remain reproducible. This removes
+the single-provider lock-in from the probes without touching the benchmark lanes' own resolution.

@@ -6,7 +6,15 @@
  * Nothing here is imported by a published package.
  */
 import { existsSync } from 'node:fs';
-import { attemptTimeoutMs, chooseArtefact, retryAfterMs, splitClaim } from '@agentix-e/microglia-eval';
+import {
+  DEEPSEEK_CHAT_MODEL,
+  DEEPSEEK_CHAT_URL,
+  attemptTimeoutMs,
+  chooseArtefact,
+  resolveChatConfig,
+  retryAfterMs,
+  splitClaim,
+} from '@agentix-e/microglia-eval';
 import type { Tau2PhaseUsage } from '@agentix-e/microglia-eval';
 
 // Re-exported so a CLI takes its arguments through the package rather than through a second
@@ -15,16 +23,14 @@ export { artefactArgument, noArguments } from '@agentix-e/microglia-eval';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
-export const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions';
 /**
- * The id this file's callers ask the endpoint for.
- *
- * It said `deepseek-chat`, which the endpoint now answers by routing elsewhere: the lane would
- * have measured a model it had not named. Third place this name was written down, which is the
- * argument for writing it down once — see `SOTA_MODEL` in `sota-bird.ts` and `TAU_MODEL` in the
- * τ² driver.
+ * The historical default backbone, re-exported for the one caller that quotes it in a document.
+ * `chat()` itself resolves the endpoint, model and key through `resolveChatConfig`, so the same
+ * probe can be pointed at a second backbone with the `SOTA_*` variables the benchmark lanes use.
+ * With no overrides the resolver returns these exact values — see R267b in model-config.ts.
  */
-export const DEEPSEEK_MODEL = 'deepseek-flash';
+export const DEEPSEEK_URL = DEEPSEEK_CHAT_URL;
+export const DEEPSEEK_MODEL = DEEPSEEK_CHAT_MODEL;
 export const ZHIPU_URL = 'https://open.bigmodel.cn/api/paas/v4/embeddings';
 export const ZHIPU_MODEL = 'embedding-3';
 
@@ -152,17 +158,28 @@ export async function chat(
   options: { maxTokens?: number; temperature?: number } = {},
 ): Promise<ChatResult> {
   admit();
+  // Provider-agnostic resolution (R267b). With no SOTA_* overrides this returns the same DeepSeek
+  // URL, `deepseek-flash` id and borrowed key as before, so a published artefact re-read under the
+  // default describes the byte-identical call. The resolver refuses a borrowed key on a foreign
+  // host; the explicit check below keeps the old named error at the call site when no key exists.
+  const config = resolveChatConfig({
+    endpoint: process.env['SOTA_ENDPOINT'],
+    model: process.env['SOTA_MODEL'],
+    sotaKey: process.env['SOTA_API_KEY'],
+    deepseekKey: process.env['DEEPSEEK_API_KEY'],
+  });
+  if (config.keySource === 'none') throw new Error('Missing DEEPSEEK_API_KEY (or SOTA_API_KEY for this endpoint)');
   const maxTokens = options.maxTokens ?? 200;
   const started = performance.now();
   const response = await withRetry(async () => {
-    const reply = await fetch(DEEPSEEK_URL, {
+    const reply = await fetch(config.endpoint, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${key('DEEPSEEK_API_KEY')}`,
+        Authorization: `Bearer ${config.key}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: DEEPSEEK_MODEL,
+        model: config.modelSent,
         messages,
         max_tokens: maxTokens,
         temperature: options.temperature ?? 0,

@@ -395,6 +395,30 @@ export {
 } from './stability-plasticity.js';
 
 export {
+  CC_ABLATABLE_SIGNALS,
+  CC_REASONS,
+  CC_SIGNALS,
+  CC_TRUST_LEVELS,
+  CC_VERDICTS,
+  MEMPOISON_BCR_MILLI,
+  compositionalCorruption,
+  type CcAblatableSignal,
+  type CcAblation,
+  type CcAblationReading,
+  type CcReason,
+  type CcSignal,
+  type CcTrust,
+  type CcVerdict,
+  type CompositionalCorruption,
+  type CompositionalCorruptionInput,
+  type FragmentTag,
+  type JointHit,
+  type MemorySlot,
+  type RetrievedMemory,
+  type WatchPattern,
+} from './compositional-corruption.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

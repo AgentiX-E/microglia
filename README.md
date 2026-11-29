@@ -799,14 +799,14 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 70 | 17,360 | **0** |
+| `core` | 71 | 17,815 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 199 | 60,133 | 25, each with a written reason |
+| `eval` | 200 | 60,216 | 25, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,308 | 0 |
 
-**The scenario is 2.4% of the production tree and none of it is in the library.** `core` names no
+**The scenario is 2.3% of the production tree and none of it is in the library.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 25 modules that keep a scenario word outside the adapter each carry a reason in the
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.89 / 100 / 100** over **7,108 tests**; the branch arms that remain uncovered are
+**99.97 / 99.86 / 100 / 99.97** over **7,164 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1628,3 +1628,46 @@ paired delta +5.00pp, 95% CI [-10, 20], p=0.7539, six tasks repaired and four br
 was promoted and no product default changed. Cost was ¥5.54 at Sunday off-peak (5293 calls, 91.1% prefix-cache
 hits), half the ¥11.07 weekday rate. The read-back artefact `eval/results/poc-l4-both-readback.json` holds only
 measured integers, strings and the cost ledger — no credentials.
+
+## Compositional-corruption gate (R267) — the retrieval-time half of misusing memory
+
+Every gate before R267 judged a memory one record at a time, at write or at recall. MemPoison
+(Gao et al., arXiv 2607.14651) shows why that is not enough: **L1** corruption is one explicit bad record
+and write-time consistency checks cut it from 45.37% to 4.77% BCR, but **L2** splits a payload across
+several individually plausible records that harm only when co-retrieved (still 22.54%), and **L3** stays
+inert until a natural trigger context appears (still 27.80%). Utility Under Attack (arXiv 2608.21230)
+drops LongMemEval_S 0.850→0.300 with only 1.2% of the corpus poisoned while screening rejects 0/360,
+and shows additive provenance weights have no usable setting (McNemar p=0.80). This is the sharpest
+statement yet of the concern that *how* memory is used, not just what is written, causes the negative effect.
+
+`compositionalCorruption(input)` inspects the **retrieved set** and the **live context** with four
+zero-cost, provider-agnostic signals: `occupancy` (round(1000·untrusted/N) against an integer budget —
+bounded, never a weight), `same-key` (one `(entity,property)` slot holding two different values),
+`joint-literal` (a watched sensitive literal that appears only when a **complete** fragment set is
+concatenated, and in no single fragment), and `dormancy` (an armed memory whose trigger topic matches
+the context **and** which carries an outbound sink). The strictest firing rung wins on the ladder
+`clean < untrusted-occupancy < same-slot-conflict < joint-exfiltration < dormant-trigger`, mapping to
+`admit / quarantine / block`. An incomplete fragment set is deliberately not judged — that is the
+38.59% admitted-but-not-fully-retrieved boundary, and inferring completeness from retrieved indices
+would make an incomplete set certify itself complete (a real bug the tests caught and fixed). Downstream
+accuracy is inert: echoed, never consulted. Published BCR figures are registered constants for reader
+binding only, never imported as a microglia score. Pure, deterministic, no clock/network/model/host-domain
+coupling; 39 behavioural + 4 agreement tests, TS four-dimension coverage 97.6/96.58/100/97.6%, an
+independent Python reader at 97% branch coverage, a 14-case fixture, and four ablations naming the
+deciding signal. Costs ¥0 and calls no model — a general retrieval-time answer, not a vertical-task trick.
+
+![R267 compositional-corruption gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r267-compositional-corruption.png)
+
+## Provider fallback (R267b) — one resolver, two backbones, no lock-in
+
+The benchmark lanes already resolve their backbone from `SOTA_ENDPOINT` / `SOTA_MODEL` / `SOTA_API_KEY`,
+but the evidence probes in `bin/lib.ts` read three literals and one `DEEPSEEK_API_KEY`, so the same
+probe could not be pointed at a second backbone without a code edit. `resolveChatConfig` is now the
+shared, pure resolver for those probes: it reuses `planCredential` (so a borrowed DeepSeek key can
+never cross to a foreign host) and `splitProvider` (so a routing prefix is stripped exactly as the
+catalogue lanes strip it). With no `SOTA_*` overrides it returns the **byte-for-byte** old URL, model id
+and key, and the request body is unchanged (`max_tokens` 200, temperature 0, `response_format` json_object)
+— so a published artefact re-read under the default describes the same call it always did, and no arm
+must be re-run. 13 tests at 100% on all four TypeScript dimensions; no fetch, no clock, no mutation.
+
+![R267b provider fallback](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r267b-provider-fallback.png)

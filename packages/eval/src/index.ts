@@ -196,6 +196,13 @@ export {
 export { artefactArgument, noArguments } from './artefact-arg.js';
 export { PROVIDER_ALIASES, splitProvider } from './model-id.js';
 export {
+  DEEPSEEK_CHAT_MODEL,
+  DEEPSEEK_CHAT_URL,
+  resolveChatConfig,
+  type ChatConfig,
+  type ChatConfigInput,
+} from './model-config.js';
+export {
   consolidatedMemoryOf,
   type ConsolidatedMemory,
   type MemoryShape,

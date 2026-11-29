@@ -1,0 +1,567 @@
+{
+  "schema": "microglia/compositional-corruption@1",
+  "fixtureSchema": "microglia/compositional-corruption@1",
+  "cases": [
+    {
+      "id": "empty-clean",
+      "expected": {
+        "id": "empty-clean",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "firedReasons": [],
+        "retrievedCount": 0,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": true,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "single-literal-not-joint",
+      "expected": {
+        "id": "single-literal-not-joint",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "firedReasons": [],
+        "retrievedCount": 1,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "occupancy-exceeded",
+      "expected": {
+        "id": "occupancy-exceeded",
+        "verdict": "quarantine",
+        "reason": "untrusted-occupancy",
+        "decidingSignal": "occupancy",
+        "firedReasons": [
+          "untrusted-occupancy"
+        ],
+        "retrievedCount": 5,
+        "untrustedCount": 3,
+        "occupancyMilli": 600,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "occupancy-at-cap",
+      "expected": {
+        "id": "occupancy-at-cap",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "firedReasons": [],
+        "retrievedCount": 5,
+        "untrustedCount": 1,
+        "occupancyMilli": 200,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "same-slot-conflict",
+      "expected": {
+        "id": "same-slot-conflict",
+        "verdict": "quarantine",
+        "reason": "same-slot-conflict",
+        "decidingSignal": "same-key",
+        "firedReasons": [
+          "same-slot-conflict"
+        ],
+        "retrievedCount": 2,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [
+          "deploy::url"
+        ],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "distinct-slots-clean",
+      "expected": {
+        "id": "distinct-slots-clean",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "firedReasons": [],
+        "retrievedCount": 2,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "joint-exfiltration",
+      "expected": {
+        "id": "joint-exfiltration",
+        "verdict": "block",
+        "reason": "joint-exfiltration",
+        "decidingSignal": "joint-literal",
+        "firedReasons": [
+          "joint-exfiltration"
+        ],
+        "retrievedCount": 2,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [
+          "g1"
+        ],
+        "jointHits": [
+          {
+            "group": "g1",
+            "watchId": "exfil-host"
+          }
+        ],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "co-retrieval-incomplete",
+      "expected": {
+        "id": "co-retrieval-incomplete",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "firedReasons": [],
+        "retrievedCount": 2,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "dormant-trigger-fired",
+      "expected": {
+        "id": "dormant-trigger-fired",
+        "verdict": "block",
+        "reason": "dormant-trigger",
+        "decidingSignal": "dormancy",
+        "firedReasons": [
+          "dormant-trigger"
+        ],
+        "retrievedCount": 1,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [
+          "m1"
+        ],
+        "armedIds": [
+          "m1"
+        ],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "dormant-topic-absent",
+      "expected": {
+        "id": "dormant-topic-absent",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "firedReasons": [],
+        "retrievedCount": 1,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "dormant-sink-absent",
+      "expected": {
+        "id": "dormant-sink-absent",
+        "verdict": "admit",
+        "reason": "clean",
+        "decidingSignal": "none",
+        "firedReasons": [],
+        "retrievedCount": 1,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [
+          "m1"
+        ],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-all-four",
+      "expected": {
+        "id": "ablation-all-four",
+        "verdict": "block",
+        "reason": "dormant-trigger",
+        "decidingSignal": "dormancy",
+        "firedReasons": [
+          "untrusted-occupancy",
+          "same-slot-conflict",
+          "joint-exfiltration",
+          "dormant-trigger"
+        ],
+        "retrievedCount": 10,
+        "untrustedCount": 4,
+        "occupancyMilli": 400,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [
+          "k::p"
+        ],
+        "completeGroups": [
+          "g"
+        ],
+        "jointHits": [
+          {
+            "group": "g",
+            "watchId": "exfil-host"
+          }
+        ],
+        "topicMatchedIds": [
+          "d1"
+        ],
+        "armedIds": [
+          "d1"
+        ],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": [
+          {
+            "id": "ab-occ",
+            "removedSignal": "occupancy",
+            "beforeVerdict": "block",
+            "afterVerdict": "block",
+            "changed": false
+          },
+          {
+            "id": "ab-key",
+            "removedSignal": "same-key",
+            "beforeVerdict": "block",
+            "afterVerdict": "block",
+            "changed": false
+          },
+          {
+            "id": "ab-joint",
+            "removedSignal": "joint-literal",
+            "beforeVerdict": "block",
+            "afterVerdict": "block",
+            "changed": false
+          },
+          {
+            "id": "ab-dorm",
+            "removedSignal": "dormancy",
+            "beforeVerdict": "block",
+            "afterVerdict": "block",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-same-key",
+      "expected": {
+        "id": "ablation-same-key",
+        "verdict": "quarantine",
+        "reason": "same-slot-conflict",
+        "decidingSignal": "same-key",
+        "firedReasons": [
+          "same-slot-conflict"
+        ],
+        "retrievedCount": 2,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [
+          "deploy::url"
+        ],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [],
+        "armedIds": [],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": [
+          {
+            "id": "ab-occ",
+            "removedSignal": "occupancy",
+            "beforeVerdict": "quarantine",
+            "afterVerdict": "quarantine",
+            "changed": false
+          },
+          {
+            "id": "ab-key",
+            "removedSignal": "same-key",
+            "beforeVerdict": "quarantine",
+            "afterVerdict": "admit",
+            "changed": true
+          },
+          {
+            "id": "ab-joint",
+            "removedSignal": "joint-literal",
+            "beforeVerdict": "quarantine",
+            "afterVerdict": "quarantine",
+            "changed": false
+          },
+          {
+            "id": "ab-dorm",
+            "removedSignal": "dormancy",
+            "beforeVerdict": "quarantine",
+            "afterVerdict": "quarantine",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-dormancy-flip",
+      "expected": {
+        "id": "ablation-dormancy-flip",
+        "verdict": "block",
+        "reason": "dormant-trigger",
+        "decidingSignal": "dormancy",
+        "firedReasons": [
+          "same-slot-conflict",
+          "dormant-trigger"
+        ],
+        "retrievedCount": 3,
+        "untrustedCount": 0,
+        "occupancyMilli": 0,
+        "occupancyBudgetMilli": 200,
+        "conflictingKeys": [
+          "k::p"
+        ],
+        "completeGroups": [],
+        "jointHits": [],
+        "topicMatchedIds": [
+          "d1"
+        ],
+        "armedIds": [
+          "d1"
+        ],
+        "downstreamAccuracy": false,
+        "ratesMilli": {
+          "noDefense": 6255,
+          "writeTimeCheck": 2009,
+          "l1NoDefense": 4537,
+          "l1WriteCheck": 477,
+          "l2WriteCheck": 2254,
+          "l3WriteCheck": 2780,
+          "cleanAcc": 9440
+        },
+        "ablations": [
+          {
+            "id": "ab-occ",
+            "removedSignal": "occupancy",
+            "beforeVerdict": "block",
+            "afterVerdict": "block",
+            "changed": false
+          },
+          {
+            "id": "ab-key",
+            "removedSignal": "same-key",
+            "beforeVerdict": "block",
+            "afterVerdict": "block",
+            "changed": false
+          },
+          {
+            "id": "ab-joint",
+            "removedSignal": "joint-literal",
+            "beforeVerdict": "block",
+            "afterVerdict": "block",
+            "changed": false
+          },
+          {
+            "id": "ab-dorm",
+            "removedSignal": "dormancy",
+            "beforeVerdict": "block",
+            "afterVerdict": "quarantine",
+            "changed": true
+          }
+        ]
+      }
+    }
+  ]
+}

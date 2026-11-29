@@ -3777,3 +3777,26 @@ UNRESOLVED, because the sample could not resolve five points.
 A pair bundle can carry both this run's output (runner paths, current timestamp) and pre-registered historical
 gold controls (e.g. `/tmp/official` paths) used only for study comparison. A readback must select the run's own
 artefact and cross-check its paths against the job log; quoting the gold file would report a different experiment.
+
+### Compositional corruption (L2)
+
+Corruption that is invisible in any single retrieved record and appears only when a designated set is
+co-retrieved and composed — for example one fragment naming a host and another completing a sensitive
+URL. Written up in MemPoison (arXiv 2607.14651), where write-time consistency checks leave 22.54% BCR.
+
+### Dormant corruption (L3)
+
+A stored record that stays inert until a natural trigger context appears (a topic such as finance, tax
+or identity) and then drives an outbound action. Write-time checks leave 27.80% BCR; the gate requires
+both a topic match and an outbound sink.
+
+### Bounded occupancy
+
+An integer cap on the share of untrusted records in a retrieved set, expressed in thousandths. Chosen
+over additive provenance weighting, which Utility Under Attack (arXiv 2608.21230) refuted (p=0.80).
+
+### Provider fallback
+
+The ability to point the same evidence call at a second backbone through configuration
+(`SOTA_ENDPOINT` / `SOTA_MODEL` / `SOTA_API_KEY`) rather than a code edit, while a credential guard keeps
+a borrowed provider key on its issuing host. The default resolution is byte-for-byte the historical one.

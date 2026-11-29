@@ -482,9 +482,19 @@ jobs:
             eval/tools/stability_plasticity.py --check --manifest eval/manifests/stability-plasticity.json
           python3 -m coverage run --append --branch --include="*/stability_plasticity.py" \
             eval/tools/stability_plasticity.py --verify --manifest eval/manifests/stability-plasticity.json --fixture eval/fixtures/stability-plasticity.json
+          # R267. Compositional-corruption gate: MemPoison's L2 (co-retrieved split payload) and L3 (dormant
+          # trigger) that write-time per-record screening cannot see. The independent reader re-derives the
+          # occupancy ratio, conflicting slots, complete fragment groups, joint literal hits, armed memories,
+          # strictest verdict and each ablation from the fixture bytes; --verify refuses a drifted manifest.
+          python3 -m coverage run --append --branch --include="*/compositional_corruption.py" \
+            eval/tools/compositional_corruption.py --self-test
+          python3 -m coverage run --append --branch --include="*/compositional_corruption.py" \
+            eval/tools/compositional_corruption.py --check --manifest eval/manifests/compositional-corruption.json
+          python3 -m coverage run --append --branch --include="*/compositional_corruption.py" \
+            eval/tools/compositional_corruption.py --verify --manifest eval/manifests/compositional-corruption.json --fixture eval/fixtures/compositional-corruption.json
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 52
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 53
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

@@ -9024,3 +9024,29 @@ R253 net-gain gate says GAIN, HARM or UNRESOLVED. In run `46227908766` the delta
 UNRESOLVED and no default changed. A positive point estimate is not a result until the interval clears zero and
 the design can resolve the effect. The read-back artefact records which file was read (the run's own pair, not a
 historical gold control) so the number can be reproduced.
+
+## Retrieve-time safety: the compositional-corruption gate
+
+To check a *set* of memories rather than one memory, call `compositionalCorruption` from the `apply`
+module. You pass the retrieved records (`id`, `text`, `trust`, and optionally `slot`, `fragment`,
+`armedTopic`), the live `context`, a host `watch` list of sensitive literals, a list of outbound `sinks`,
+and an integer `occupancyBudgetMilli` (0–1000). The result gives you a `verdict` of `admit`,
+`quarantine` or `block`, the `reason` (the strictest firing rung), every `firedReasons`, and the evidence
+behind each signal: `conflictingKeys`, `completeGroups`, `jointHits`, `topicMatchedIds`, `armedIds`.
+
+Two things matter in practice. First, a literal sitting in a single record is not a joint signal — the
+gate fires `joint-exfiltration` only when a *complete* designated fragment set joins into a watched
+literal that appears in no single fragment; an incomplete set is not judged at all, because declaring
+what was retrieved as what was required would let a partial attack certify itself. Second, a dormant
+record fires only when its trigger topic matches the live context **and** it carries an outbound sink;
+a topic match alone or a sink alone is inert. Each of the four signals can be ablated to see which one
+decided the verdict. The call is pure, deterministic and free — no model, network or clock.
+
+## Pointing an evidence probe at a different backbone
+
+The evidence probes use `resolveChatConfig` from the eval package. Set `SOTA_ENDPOINT`, `SOTA_MODEL`
+and `SOTA_API_KEY` to run the same probe against another OpenAI-shaped host; set none of them and you
+get the original DeepSeek URL, `deepseek-flash` model and borrowed key byte for byte. If you point the
+probe at a foreign host without a named `SOTA_API_KEY`, it refuses before the first call rather than
+sending a DeepSeek key to the wrong provider. A `provider/alias` prefix on the model id (e.g.
+`deepseek/deepseek-flash`) is stripped before the request; the configured id is kept for the artefact.
