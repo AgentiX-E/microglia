@@ -377,6 +377,24 @@ export {
 } from './temporal-validity.js';
 
 export {
+  MEMPROBE_RATES_MILLI,
+  SP_ABLATABLE_SIGNALS,
+  SP_REASONS,
+  SP_SIGNALS,
+  SP_VERDICTS,
+  stabilityPlasticity,
+  type MemoryChallenge,
+  type SpAblatableSignal,
+  type SpAblation,
+  type SpAblationReading,
+  type SpReason,
+  type SpSignal,
+  type SpVerdict,
+  type StabilityPlasticity,
+  type StabilityPlasticityInput,
+} from './stability-plasticity.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

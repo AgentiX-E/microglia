@@ -6949,3 +6949,24 @@ significant, and a single arm cannot be graded on R253 net gain (no baseline). T
 engineering correction is recorded: `deadline_min` / `SOTA_DEADLINE_MIN` governs only the BIRD lane; the L4 arm's
 ceiling is a 240-minute step timeout, so the run took its full 2.5 hours. The read-back artefact
 `eval/results/poc-r104-paid-readback.json` holds only measured integers and the cost ledger, no credentials.
+
+
+## Stability-plasticity gate (R266)
+
+`sota.yml`'s confirm-bid path is a paid measurement; the deterministic answer to the same negative effect is a
+pure function. `packages/core/src/apply/stability-plasticity.ts` exports `stabilityPlasticity`, wired into the
+apply barrel and gated off by default so existing callers see a zero-byte regression. Where R250 gates
+same-entity contradiction, R262 gates version competition at assembly, R263 gates write-time source and R264
+gates temporal validity, R266 asks the question MemProbe isolates: given a challenge to a memory, should it be
+overwritten (plasticity), preserved (stability), reweighted or treated as uncertain — and does the answer change
+inside the reconsolidation window?
+
+The four ablatable signals map one-to-one onto MemProbe's paradigms: `interference` (strong new evidence vs
+stored strength), `source` + `corroboration` (misinformation), `consolidation` (an entrenched memory tops a
+weaker challenge), and `reconsolidation-window` (the window is necessary for overwrite). Because MemProbe shows
+that equal aggregate scores hide different behaviour, the downstream accuracy is inert: it is recorded and
+echoed but never enters a firing rung. The independent reader `eval/tools/stability_plasticity.py` re-derives the
+verdict, the four-way id partition, the instability ratio and each ablation from the fixture bytes with no shared
+code; `--check` and `--verify` refuse a drifted manifest and the manifest test binds the TS product to the same
+reading. The gate calls no model, reads no clock and touches no host domain, so it belongs to `core` with zero
+scenario coupling.

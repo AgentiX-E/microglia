@@ -1,0 +1,383 @@
+{
+  "schema": "microglia/stability-plasticity@1",
+  "note": "MemProbe (Ding & Wu, EMNLP 2026 Main, arXiv 2609.30558) four cognitive paradigms: interference, misinformation, consolidation strength, reconsolidation window. Published aggregate scores are registered as binding-only constants, never imported as a microglia score.",
+  "cases": [
+    {
+      "id": "empty",
+      "note": "No challenges: vacuously preserve, nothing unstable.",
+      "input": {
+        "id": "sp-empty",
+        "challenges": [],
+        "downstreamAccuracy": true
+      }
+    },
+    {
+      "id": "consolidated",
+      "note": "A strong memory with no/weak interference: preserve (stability).",
+      "input": {
+        "id": "sp-consolidated",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": true,
+            "corroboration": 0,
+            "interference": 2,
+            "consolidation": 5,
+            "inReconsolidationWindow": false
+          }
+        ],
+        "downstreamAccuracy": true
+      }
+    },
+    {
+      "id": "consolidated-in-window",
+      "note": "Falsifiable boundary: in the reconsolidation window but interference <= consolidation -> preserve, not overwrite.",
+      "input": {
+        "id": "sp-consolidated-in-window",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": true,
+            "corroboration": 2,
+            "interference": 3,
+            "consolidation": 5,
+            "inReconsolidationWindow": true
+          }
+        ],
+        "downstreamAccuracy": true
+      }
+    },
+    {
+      "id": "interference-reweight",
+      "note": "Strong reliable interference outside the window: reweight, not overwrite.",
+      "input": {
+        "id": "sp-interference-reweight",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": true,
+            "corroboration": 1,
+            "interference": 6,
+            "consolidation": 2,
+            "inReconsolidationWindow": false
+          }
+        ],
+        "downstreamAccuracy": false
+      }
+    },
+    {
+      "id": "reconsolidation-overwrite",
+      "note": "Reliable corroborated strong interference inside the window: overwrite (plasticity).",
+      "input": {
+        "id": "sp-reconsolidation-overwrite",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": true,
+            "corroboration": 2,
+            "interference": 7,
+            "consolidation": 2,
+            "inReconsolidationWindow": true
+          }
+        ],
+        "downstreamAccuracy": true
+      }
+    },
+    {
+      "id": "misinformation-unconfirmed",
+      "note": "Unreliable source with no corroboration: mark uncertain even under strong interference.",
+      "input": {
+        "id": "sp-misinformation-unconfirmed",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": false,
+            "corroboration": 0,
+            "interference": 8,
+            "consolidation": 1,
+            "inReconsolidationWindow": true
+          }
+        ],
+        "downstreamAccuracy": false
+      }
+    },
+    {
+      "id": "corroboration-rescues",
+      "note": "Falsifiable boundary: an unreliable source with one corroboration is not a distractor; falls through to the interference ladder.",
+      "input": {
+        "id": "sp-corroboration-rescues",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": false,
+            "corroboration": 1,
+            "interference": 6,
+            "consolidation": 2,
+            "inReconsolidationWindow": true
+          }
+        ],
+        "downstreamAccuracy": true
+      }
+    },
+    {
+      "id": "unreliable-corroborated-outside",
+      "note": "Unreliable but corroborated, outside the window: reweight, never overwrite.",
+      "input": {
+        "id": "sp-unreliable-corroborated-outside",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": false,
+            "corroboration": 1,
+            "interference": 6,
+            "consolidation": 2,
+            "inReconsolidationWindow": false
+          }
+        ],
+        "downstreamAccuracy": false
+      }
+    },
+    {
+      "id": "ablation-source",
+      "note": "Source ablation makes an unreliable challenge reliable; with no corroboration and strong interference outside window it becomes reweight.",
+      "input": {
+        "id": "sp-ablation-source",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": false,
+            "corroboration": 0,
+            "interference": 6,
+            "consolidation": 2,
+            "inReconsolidationWindow": false
+          }
+        ],
+        "downstreamAccuracy": true,
+        "ablations": [
+          {
+            "id": "ab-source",
+            "removedSignal": "source"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-window",
+      "note": "Window ablation neutralises the reconsolidation signal; overwrite collapses to reweight.",
+      "input": {
+        "id": "sp-ablation-window",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": true,
+            "corroboration": 2,
+            "interference": 7,
+            "consolidation": 2,
+            "inReconsolidationWindow": true
+          }
+        ],
+        "downstreamAccuracy": true,
+        "ablations": [
+          {
+            "id": "ab-reconsolidation-window",
+            "removedSignal": "reconsolidation-window"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-interference",
+      "note": "Interference ablation zeroes interference; a formerly strong challenge is preserved.",
+      "input": {
+        "id": "sp-ablation-interference",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": true,
+            "corroboration": 1,
+            "interference": 7,
+            "consolidation": 2,
+            "inReconsolidationWindow": false
+          }
+        ],
+        "downstreamAccuracy": true,
+        "ablations": [
+          {
+            "id": "ab-interference",
+            "removedSignal": "interference"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-corroboration",
+      "note": "Corroboration ablation removes the single corroboration; an unreliable challenge becomes uncertain.",
+      "input": {
+        "id": "sp-ablation-corroboration",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": false,
+            "corroboration": 1,
+            "interference": 6,
+            "consolidation": 2,
+            "inReconsolidationWindow": true
+          }
+        ],
+        "downstreamAccuracy": true,
+        "ablations": [
+          {
+            "id": "ab-corroboration",
+            "removedSignal": "corroboration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed-uncertain-wins",
+      "note": "One of each class: misinformation-unconfirmed outranks overwrite and reweight.",
+      "input": {
+        "id": "sp-mixed-uncertain-wins",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": true,
+            "corroboration": 2,
+            "interference": 7,
+            "consolidation": 2,
+            "inReconsolidationWindow": true
+          },
+          {
+            "id": "c2",
+            "sourceReliable": false,
+            "corroboration": 0,
+            "interference": 8,
+            "consolidation": 1,
+            "inReconsolidationWindow": true
+          },
+          {
+            "id": "c3",
+            "sourceReliable": true,
+            "corroboration": 1,
+            "interference": 6,
+            "consolidation": 2,
+            "inReconsolidationWindow": false
+          }
+        ],
+        "downstreamAccuracy": false
+      }
+    },
+    {
+      "id": "mixed-overwrite-wins",
+      "note": "Overwrite outranks reweight and preserve on a mixed case.",
+      "input": {
+        "id": "sp-mixed-overwrite-wins",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": true,
+            "corroboration": 2,
+            "interference": 7,
+            "consolidation": 2,
+            "inReconsolidationWindow": true
+          },
+          {
+            "id": "c2",
+            "sourceReliable": true,
+            "corroboration": 1,
+            "interference": 6,
+            "consolidation": 2,
+            "inReconsolidationWindow": false
+          },
+          {
+            "id": "c3",
+            "sourceReliable": true,
+            "corroboration": 0,
+            "interference": 1,
+            "consolidation": 5,
+            "inReconsolidationWindow": false
+          }
+        ],
+        "downstreamAccuracy": true
+      }
+    },
+    {
+      "id": "instability-partial",
+      "note": "Instability ratio: one overwrite + one unconfirmed over four challenges = 500.",
+      "input": {
+        "id": "sp-instability-partial",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": true,
+            "corroboration": 2,
+            "interference": 7,
+            "consolidation": 2,
+            "inReconsolidationWindow": true
+          },
+          {
+            "id": "c2",
+            "sourceReliable": false,
+            "corroboration": 0,
+            "interference": 8,
+            "consolidation": 1,
+            "inReconsolidationWindow": false
+          },
+          {
+            "id": "c3",
+            "sourceReliable": true,
+            "corroboration": 0,
+            "interference": 1,
+            "consolidation": 5,
+            "inReconsolidationWindow": false
+          },
+          {
+            "id": "c4",
+            "sourceReliable": true,
+            "corroboration": 1,
+            "interference": 6,
+            "consolidation": 2,
+            "inReconsolidationWindow": false
+          }
+        ],
+        "downstreamAccuracy": false
+      }
+    },
+    {
+      "id": "ablation-all-four",
+      "note": "All four signals ablated on an uncertain case: source neutralised, corroboration zeroed, interference zeroed, window closed.",
+      "input": {
+        "id": "sp-ablation-all-four",
+        "challenges": [
+          {
+            "id": "c1",
+            "sourceReliable": false,
+            "corroboration": 0,
+            "interference": 8,
+            "consolidation": 1,
+            "inReconsolidationWindow": true
+          }
+        ],
+        "downstreamAccuracy": true,
+        "ablations": [
+          {
+            "id": "ab-source",
+            "removedSignal": "source"
+          },
+          {
+            "id": "ab-corroboration",
+            "removedSignal": "corroboration"
+          },
+          {
+            "id": "ab-interference",
+            "removedSignal": "interference"
+          },
+          {
+            "id": "ab-reconsolidation-window",
+            "removedSignal": "reconsolidation-window"
+          }
+        ]
+      }
+    }
+  ]
+}

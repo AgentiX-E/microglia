@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 69 | 17,016 | **0** |
+| `core` | 70 | 17,360 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 199 | 60,133 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.89 / 100 / 100** over **7,079 tests**; the branch arms that remain uncovered are
+**100 / 99.89 / 100 / 100** over **7,108 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1586,3 +1586,31 @@ collapse unit was therefore **not** promoted to the default configuration. The f
 (2627 calls, 91.2% prefix-cache hits, ¥2.76 at Sunday off-peak — 50% below the weekday peak rate), is committed as
 `eval/results/poc-r104-paid-readback.json`. A paid arm is a measurement whose job includes telling us when an
 attractive number is noise; nothing in this round changes the ¥0 deterministic gate stack.
+
+
+## Stability-plasticity gate (R266) — when to overwrite, preserve, or mark uncertain
+
+The user's standing question is why memory can hurt even when it is stored correctly: memory is used wrongly.
+`Probing Stability-Plasticity Tradeoffs in Agent Memory through Cognitive Experimental Paradigms` (Ding & Wu,
+EMNLP 2026 Main, arXiv 2609.30558) makes that a measurement. Memory is reconstructive — shaped by interference,
+source reliability, reinforcement and reactivation — and its four paradigms (interference, misinformation,
+consolidation strength, reconsolidation window) decide when a memory should be updated, preserved or treated as
+uncertain. Its sharpest finding is that systems with a similar aggregate score exhibit distinct behavioural
+profiles: under one protocol Full-context scores 88.8, A-MEM 88.4, LangMem 65.2, Graphiti 62.5, MemoryOS 60.3 and
+Mem0 41.5, while Mem0's own vendor figure is 93.4 — so a single QA number hides wrong updates, confusions and
+failures to forget. microglia imports none of those scores; it reproduces the mechanism as a zero-cost,
+provider-agnostic gate.
+
+`stabilityPlasticity` reads a set of challenges to memory. Each challenge carries `sourceReliable`,
+`corroboration`, `interference`, `consolidation` and `inReconsolidationWindow`. An unreliable source with no
+corroboration is marked `uncertain` (misinformation-unconfirmed); a corroborated strong interference inside the
+reconsolidation window overwrites (`overwrite`, plasticity); a strong interference outside the window is only
+reweighted; otherwise the memory is preserved (`preserve`, stability). A five-rung severity table picks the
+strictest firing reason regardless of check order. Three falsifiable boundaries are pinned: a single corroboration
+rescues an unreliable source, the reconsolidation window is necessary for overwrite, and consolidation tops
+interference even inside the window. `instabilityMilli` reports round(1000·(overwrite + unconfirmed)/N),
+vacuously 0 for an empty set. The downstream accuracy is deliberately inert — recorded and echoed, never
+consulted, because MemProbe shows equal scores can hide different behaviour. The `source` / `corroboration` /
+`interference` / `reconsolidation-window` ablations name which signal actually decided. Published scores are
+registered as constants for reader binding only, never imported as a microglia score. This helper costs nothing
+(¥0), changes no store and calls no network — a general write/recall-time answer, not a vertical-task technique.

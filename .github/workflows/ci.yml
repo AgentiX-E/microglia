@@ -472,9 +472,19 @@ jobs:
             eval/tools/temporal_validity.py --check --manifest eval/manifests/temporal-validity.json
           python3 -m coverage run --append --branch --include="*/temporal_validity.py" \
             eval/tools/temporal_validity.py --verify --manifest eval/manifests/temporal-validity.json --fixture eval/fixtures/temporal-validity.json
+          # R266. Stability-plasticity gate: MemProbe's four cognitive paradigms decide when a memory is
+          # overwritten, preserved, reweighted or uncertain. The independent reader re-derives the verdict,
+          # the four id partitions, the instability ratio and each ablation from the fixture bytes; --verify
+          # refuses a drifted manifest, and the manifest test binds the TS product to the same reading.
+          python3 -m coverage run --append --branch --include="*/stability_plasticity.py" \
+            eval/tools/stability_plasticity.py --self-test
+          python3 -m coverage run --append --branch --include="*/stability_plasticity.py" \
+            eval/tools/stability_plasticity.py --check --manifest eval/manifests/stability-plasticity.json
+          python3 -m coverage run --append --branch --include="*/stability_plasticity.py" \
+            eval/tools/stability_plasticity.py --verify --manifest eval/manifests/stability-plasticity.json --fixture eval/fixtures/stability-plasticity.json
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 51
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 52
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

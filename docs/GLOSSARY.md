@@ -3748,3 +3748,18 @@ becoming an unearned product claim.
 A containment check that passed because there was nothing to compare (`compared=0`), not because mismatches were
 actively ruled out. Recorded as a weak/vacuous pass rather than strong evidence — the same honesty that marks a
 non-significant delta as non-significant.
+
+
+### Stability-plasticity gate (R266)
+
+A write/recall-time decision, borrowed from cognitive memory science (MemProbe, EMNLP 2026 Main), that answers
+when a challenge should overwrite a memory (plasticity), preserve it (stability), reweight it, or leave it
+`uncertain`. Four signals decide: interference strength, source reliability with corroboration, the stored
+memory's consolidation strength, and whether it sits in its reconsolidation window. The last is necessary for
+overwrite: the same strong challenge outside the window is only reweighted.
+
+### Instability ratio (R266)
+
+`round(1000·(overwrite + unconfirmed)/N)` over a set of memory challenges — the thousandths of challenges that
+rewrote a memory or left it uncertain. An empty set is vacuously 0. It is a diagnostic of how often the memory
+must change or withhold, not an accuracy score, and it never consumes the inert downstream-accuracy flag.

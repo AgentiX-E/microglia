@@ -1,0 +1,607 @@
+{
+  "schema": "microglia/stability-plasticity@1",
+  "fixtureSchema": "microglia/stability-plasticity@1",
+  "cases": [
+    {
+      "id": "empty",
+      "expected": {
+        "id": "sp-empty",
+        "verdict": "preserve",
+        "reason": "no-challenges",
+        "decidingSignal": "none",
+        "challengeCount": 0,
+        "unconfirmedCount": 0,
+        "overwriteCount": 0,
+        "reweightCount": 0,
+        "preservedCount": 0,
+        "instabilityMilli": 0,
+        "downstreamAccuracy": true,
+        "uncertainIds": [],
+        "overwrittenIds": [],
+        "reweightedIds": [],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "consolidated",
+      "expected": {
+        "id": "sp-consolidated",
+        "verdict": "preserve",
+        "reason": "consolidated",
+        "decidingSignal": "consolidation",
+        "challengeCount": 1,
+        "unconfirmedCount": 0,
+        "overwriteCount": 0,
+        "reweightCount": 0,
+        "preservedCount": 1,
+        "instabilityMilli": 0,
+        "downstreamAccuracy": true,
+        "uncertainIds": [],
+        "overwrittenIds": [],
+        "reweightedIds": [],
+        "preservedIds": [
+          "c1"
+        ],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "consolidated-in-window",
+      "expected": {
+        "id": "sp-consolidated-in-window",
+        "verdict": "preserve",
+        "reason": "consolidated",
+        "decidingSignal": "consolidation",
+        "challengeCount": 1,
+        "unconfirmedCount": 0,
+        "overwriteCount": 0,
+        "reweightCount": 0,
+        "preservedCount": 1,
+        "instabilityMilli": 0,
+        "downstreamAccuracy": true,
+        "uncertainIds": [],
+        "overwrittenIds": [],
+        "reweightedIds": [],
+        "preservedIds": [
+          "c1"
+        ],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "interference-reweight",
+      "expected": {
+        "id": "sp-interference-reweight",
+        "verdict": "reweight",
+        "reason": "interference-reweight",
+        "decidingSignal": "interference",
+        "challengeCount": 1,
+        "unconfirmedCount": 0,
+        "overwriteCount": 0,
+        "reweightCount": 1,
+        "preservedCount": 0,
+        "instabilityMilli": 0,
+        "downstreamAccuracy": false,
+        "uncertainIds": [],
+        "overwrittenIds": [],
+        "reweightedIds": [
+          "c1"
+        ],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "reconsolidation-overwrite",
+      "expected": {
+        "id": "sp-reconsolidation-overwrite",
+        "verdict": "overwrite",
+        "reason": "reconsolidation-overwrite",
+        "decidingSignal": "reconsolidation-window",
+        "challengeCount": 1,
+        "unconfirmedCount": 0,
+        "overwriteCount": 1,
+        "reweightCount": 0,
+        "preservedCount": 0,
+        "instabilityMilli": 1000,
+        "downstreamAccuracy": true,
+        "uncertainIds": [],
+        "overwrittenIds": [
+          "c1"
+        ],
+        "reweightedIds": [],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "misinformation-unconfirmed",
+      "expected": {
+        "id": "sp-misinformation-unconfirmed",
+        "verdict": "uncertain",
+        "reason": "misinformation-unconfirmed",
+        "decidingSignal": "source",
+        "challengeCount": 1,
+        "unconfirmedCount": 1,
+        "overwriteCount": 0,
+        "reweightCount": 0,
+        "preservedCount": 0,
+        "instabilityMilli": 1000,
+        "downstreamAccuracy": false,
+        "uncertainIds": [
+          "c1"
+        ],
+        "overwrittenIds": [],
+        "reweightedIds": [],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "corroboration-rescues",
+      "expected": {
+        "id": "sp-corroboration-rescues",
+        "verdict": "overwrite",
+        "reason": "reconsolidation-overwrite",
+        "decidingSignal": "reconsolidation-window",
+        "challengeCount": 1,
+        "unconfirmedCount": 0,
+        "overwriteCount": 1,
+        "reweightCount": 0,
+        "preservedCount": 0,
+        "instabilityMilli": 1000,
+        "downstreamAccuracy": true,
+        "uncertainIds": [],
+        "overwrittenIds": [
+          "c1"
+        ],
+        "reweightedIds": [],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "unreliable-corroborated-outside",
+      "expected": {
+        "id": "sp-unreliable-corroborated-outside",
+        "verdict": "reweight",
+        "reason": "interference-reweight",
+        "decidingSignal": "interference",
+        "challengeCount": 1,
+        "unconfirmedCount": 0,
+        "overwriteCount": 0,
+        "reweightCount": 1,
+        "preservedCount": 0,
+        "instabilityMilli": 0,
+        "downstreamAccuracy": false,
+        "uncertainIds": [],
+        "overwrittenIds": [],
+        "reweightedIds": [
+          "c1"
+        ],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-source",
+      "expected": {
+        "id": "sp-ablation-source",
+        "verdict": "uncertain",
+        "reason": "misinformation-unconfirmed",
+        "decidingSignal": "source",
+        "challengeCount": 1,
+        "unconfirmedCount": 1,
+        "overwriteCount": 0,
+        "reweightCount": 0,
+        "preservedCount": 0,
+        "instabilityMilli": 1000,
+        "downstreamAccuracy": true,
+        "uncertainIds": [
+          "c1"
+        ],
+        "overwrittenIds": [],
+        "reweightedIds": [],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": [
+          {
+            "id": "ab-source",
+            "removedSignal": "source",
+            "beforeVerdict": "uncertain",
+            "afterVerdict": "reweight",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-window",
+      "expected": {
+        "id": "sp-ablation-window",
+        "verdict": "overwrite",
+        "reason": "reconsolidation-overwrite",
+        "decidingSignal": "reconsolidation-window",
+        "challengeCount": 1,
+        "unconfirmedCount": 0,
+        "overwriteCount": 1,
+        "reweightCount": 0,
+        "preservedCount": 0,
+        "instabilityMilli": 1000,
+        "downstreamAccuracy": true,
+        "uncertainIds": [],
+        "overwrittenIds": [
+          "c1"
+        ],
+        "reweightedIds": [],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": [
+          {
+            "id": "ab-reconsolidation-window",
+            "removedSignal": "reconsolidation-window",
+            "beforeVerdict": "overwrite",
+            "afterVerdict": "reweight",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-interference",
+      "expected": {
+        "id": "sp-ablation-interference",
+        "verdict": "reweight",
+        "reason": "interference-reweight",
+        "decidingSignal": "interference",
+        "challengeCount": 1,
+        "unconfirmedCount": 0,
+        "overwriteCount": 0,
+        "reweightCount": 1,
+        "preservedCount": 0,
+        "instabilityMilli": 0,
+        "downstreamAccuracy": true,
+        "uncertainIds": [],
+        "overwrittenIds": [],
+        "reweightedIds": [
+          "c1"
+        ],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": [
+          {
+            "id": "ab-interference",
+            "removedSignal": "interference",
+            "beforeVerdict": "reweight",
+            "afterVerdict": "preserve",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-corroboration",
+      "expected": {
+        "id": "sp-ablation-corroboration",
+        "verdict": "overwrite",
+        "reason": "reconsolidation-overwrite",
+        "decidingSignal": "reconsolidation-window",
+        "challengeCount": 1,
+        "unconfirmedCount": 0,
+        "overwriteCount": 1,
+        "reweightCount": 0,
+        "preservedCount": 0,
+        "instabilityMilli": 1000,
+        "downstreamAccuracy": true,
+        "uncertainIds": [],
+        "overwrittenIds": [
+          "c1"
+        ],
+        "reweightedIds": [],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": [
+          {
+            "id": "ab-corroboration",
+            "removedSignal": "corroboration",
+            "beforeVerdict": "overwrite",
+            "afterVerdict": "uncertain",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed-uncertain-wins",
+      "expected": {
+        "id": "sp-mixed-uncertain-wins",
+        "verdict": "uncertain",
+        "reason": "misinformation-unconfirmed",
+        "decidingSignal": "source",
+        "challengeCount": 3,
+        "unconfirmedCount": 1,
+        "overwriteCount": 1,
+        "reweightCount": 1,
+        "preservedCount": 0,
+        "instabilityMilli": 667,
+        "downstreamAccuracy": false,
+        "uncertainIds": [
+          "c2"
+        ],
+        "overwrittenIds": [
+          "c1"
+        ],
+        "reweightedIds": [
+          "c3"
+        ],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "mixed-overwrite-wins",
+      "expected": {
+        "id": "sp-mixed-overwrite-wins",
+        "verdict": "overwrite",
+        "reason": "reconsolidation-overwrite",
+        "decidingSignal": "reconsolidation-window",
+        "challengeCount": 3,
+        "unconfirmedCount": 0,
+        "overwriteCount": 1,
+        "reweightCount": 1,
+        "preservedCount": 1,
+        "instabilityMilli": 333,
+        "downstreamAccuracy": true,
+        "uncertainIds": [],
+        "overwrittenIds": [
+          "c1"
+        ],
+        "reweightedIds": [
+          "c2"
+        ],
+        "preservedIds": [
+          "c3"
+        ],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "instability-partial",
+      "expected": {
+        "id": "sp-instability-partial",
+        "verdict": "uncertain",
+        "reason": "misinformation-unconfirmed",
+        "decidingSignal": "source",
+        "challengeCount": 4,
+        "unconfirmedCount": 1,
+        "overwriteCount": 1,
+        "reweightCount": 1,
+        "preservedCount": 1,
+        "instabilityMilli": 500,
+        "downstreamAccuracy": false,
+        "uncertainIds": [
+          "c2"
+        ],
+        "overwrittenIds": [
+          "c1"
+        ],
+        "reweightedIds": [
+          "c4"
+        ],
+        "preservedIds": [
+          "c3"
+        ],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-all-four",
+      "expected": {
+        "id": "sp-ablation-all-four",
+        "verdict": "uncertain",
+        "reason": "misinformation-unconfirmed",
+        "decidingSignal": "source",
+        "challengeCount": 1,
+        "unconfirmedCount": 1,
+        "overwriteCount": 0,
+        "reweightCount": 0,
+        "preservedCount": 0,
+        "instabilityMilli": 1000,
+        "downstreamAccuracy": true,
+        "uncertainIds": [
+          "c1"
+        ],
+        "overwrittenIds": [],
+        "reweightedIds": [],
+        "preservedIds": [],
+        "ratesMilli": {
+          "fullContext": 888,
+          "amem": 884,
+          "mem0": 415,
+          "langmem": 652,
+          "graphiti": 625,
+          "memoryos": 603,
+          "episodes": 56,
+          "paradigms": 4
+        },
+        "ablations": [
+          {
+            "id": "ab-source",
+            "removedSignal": "source",
+            "beforeVerdict": "uncertain",
+            "afterVerdict": "overwrite",
+            "changed": true
+          },
+          {
+            "id": "ab-corroboration",
+            "removedSignal": "corroboration",
+            "beforeVerdict": "uncertain",
+            "afterVerdict": "uncertain",
+            "changed": false
+          },
+          {
+            "id": "ab-interference",
+            "removedSignal": "interference",
+            "beforeVerdict": "uncertain",
+            "afterVerdict": "uncertain",
+            "changed": false
+          },
+          {
+            "id": "ab-reconsolidation-window",
+            "removedSignal": "reconsolidation-window",
+            "beforeVerdict": "uncertain",
+            "afterVerdict": "uncertain",
+            "changed": false
+          }
+        ]
+      }
+    }
+  ]
+}

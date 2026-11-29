@@ -8985,3 +8985,31 @@ temporary instruction whose expiry survived is clean, and an expired-but-not-ado
 recall exposure is not the harm, adoption is. This is a library helper, not a model call: it costs nothing (¥0),
 changes no store, calls no network, and the independent Python verifier re-derives the same integers from the same
 fixture.
+
+
+### Deciding when memory should change (R266)
+
+```ts
+import { stabilityPlasticity } from '@agentix-e/microglia-core/apply';
+
+const result = stabilityPlasticity({
+  id: 'sp-1',
+  challenges: [
+    // a corroborated strong challenge inside the reconsolidation window -> overwrite
+    { id: 'c1', sourceReliable: true, corroboration: 2, interference: 7,
+      consolidation: 2, inReconsolidationWindow: true },
+  ],
+  downstreamAccuracy: true, // inert: recorded, never consulted
+});
+// result.verdict === 'overwrite'; result.reason === 'reconsolidation-overwrite'
+// result.decidingSignal === 'reconsolidation-window'; result.instabilityMilli === 1000
+```
+
+Set `inReconsolidationWindow: false` on the same challenge and it becomes `reweight` — the window is what
+licenses overwrite. Set `sourceReliable: false, corroboration: 0` and it becomes `uncertain` — an unconfirmed
+unreliable source is not written as fact; add one corroboration and it falls through to the interference ladder.
+The result reports `verdict`, `reason`, `decidingSignal`, the `unconfirmedCount` / `overwriteCount` /
+`reweightCount` / `preservedCount` partition, `instabilityMilli` (unstable share in thousandths), the four id
+partitions and an `ablations` array naming which single signal flipped the verdict. All quantities are integers.
+This is a library helper, not a model call: it costs nothing (¥0), changes no store, calls no network, and the
+independent Python verifier re-derives the same integers from the same fixture.
