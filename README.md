@@ -1728,6 +1728,4 @@ have needed 385 paired tasks, but the τ²-retail scenario contains only 115 tas
 11 points at any sample size. Spending there would have bought a second inconclusive result, so the correct
 cost decision was to remove it and do the verifiable work offline.
 
-![P0-A recall wiring](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/p0a-recall-wiring.png)
-
 ![Cost minimisation — withdraw the unexecutable ¥50+ quote, replay at ¥0](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r267-cost-minimisation.png)
