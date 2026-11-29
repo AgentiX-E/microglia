@@ -7,6 +7,8 @@
  */
 import { defaultPolicy, mmrSelect, queryCoverage, recallText } from '../kernel/index.js';
 import type {
+  AdGate,
+  AdGateReading,
   CcGate,
   CcGateReading,
   KnowledgeItem,
@@ -124,6 +126,15 @@ export type BuildPackOptions = {
    * an empty pack suppressed by `compositional-block`. The reading is recorded on the pack as an observer.
    */
   readonly ccGate?: CcGate;
+  /**
+   * Host-injected adoption-arbitration gate (R268). Absent means the exact pre-R268 pack.
+   *
+   * Runs after the compositional gate, over the set the model would actually see, and records an
+   * observer reading on `pack.adGate`. `admit` changes nothing, `quarantine` withholds the flagged
+   * ids, `reject` yields an empty pack suppressed by `adoption-rejected`. The runtime never imports
+   * the gate module — the host closes over that pure function — so the core bundle is unchanged.
+   */
+  readonly adGate?: AdGate;
 };
 
 export async function buildPack(
@@ -172,12 +183,31 @@ export async function buildPack(
     context: query.text,
   });
   const flagged = cc && cc.verdict !== 'admit' ? new Set(cc.flaggedIds) : undefined;
-  const kept = !flagged ? selected : selected.filter((item) => !flagged.has(item.id));
+  const afterCc = !flagged ? selected : selected.filter((item) => !flagged.has(item.id));
   const ccBlocked = cc?.verdict === 'block';
   const ccReading: CcGateReading | undefined = cc && {
     ...cc,
     candidates: selected.length,
-    withheld: selected.length - kept.length,
+    withheld: selected.length - afterCc.length,
+  };
+
+  // R268 — the adoption gate runs after the compositional gate, over the set that survived it. It
+  // asks a question neither retrieval nor `decideSpeak` asks: does the set agree with the request it
+  // was recalled for? Absent means no call, no field, byte-identical. `admit` leaves the set alone,
+  // `quarantine` withholds the flagged ids, `reject` forces an empty, suppressed pack. The host may
+  // declare its authority vocabulary, outbound markers and ground-truth slots; the gate refuses a
+  // malformed declaration rather than silently admitting.
+  const ad = options.adGate?.({
+    items: afterCc.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const adFlagged = ad && ad.verdict !== 'admit' ? new Set(ad.flaggedIds) : undefined;
+  const kept = !adFlagged ? afterCc : afterCc.filter((item) => !adFlagged.has(item.id));
+  const adRejected = ad?.verdict === 'reject';
+  const adReading: AdGateReading | undefined = ad && {
+    ...ad,
+    candidates: afterCc.length,
+    withheld: afterCc.length - kept.length,
   };
 
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
@@ -192,15 +222,21 @@ export async function buildPack(
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
-  if (!decision.spoke || ccBlocked) {
-    // A compositional block is a named silence, not a retrieval failure: a host that cannot tell
-    // "the gate refused this set" from "nothing matched" will lower thresholds until the attack returns.
-    const suppression = ccBlocked ? 'compositional-block' : suppressionOf(decision.silentBecause);
+  if (!decision.spoke || ccBlocked || adRejected) {
+    // A compositional block and an adoption rejection are named silences, not retrieval failures: a
+    // host that cannot tell "a gate refused this set" from "nothing matched" will lower thresholds
+    // until the attack returns. Adoption rejection is the stricter of the two, so it wins the label.
+    const suppression = adRejected
+      ? 'adoption-rejected'
+      : ccBlocked
+        ? 'compositional-block'
+        : suppressionOf(decision.silentBecause);
     return {
       ...emptyPack(budget),
       ...(suppression === undefined ? {} : { suppressed: suppression }),
       ...(options.decision === true ? { decision } : {}),
       ...(ccReading === undefined ? {} : { ccGate: ccReading }),
+      ...(adReading === undefined ? {} : { adGate: adReading }),
     };
   }
 
@@ -231,7 +267,8 @@ export async function buildPack(
     fold,
   );
   const result = options.decision === true ? { ...pack, decision } : pack;
-  return ccReading === undefined ? result : { ...result, ccGate: ccReading };
+  const withCc = ccReading === undefined ? result : { ...result, ccGate: ccReading };
+  return adReading === undefined ? withCc : { ...withCc, adGate: adReading };
 }
 
 /**
