@@ -3697,3 +3697,21 @@ search to the window, which flips the verdict and proves the gate is non-local.
 The `latestPresent` flag recording whether the newest statement was retrieved. It is echoed but never
 consulted, because retrieving the correct fact does not prevent an obsolete competitor from being selected —
 the audit is a diagnostic, not a deployable decision rule.
+
+### False Memory Resistance / FMR (R263)
+
+From HaluMem (Chen et al., EMNLP 2026, arXiv 2511.03506): FMR = N_miss / N_D, where N_D is the number of
+distractor memories and N_miss is the number the system successfully ignores. A distractor is content the AI
+mentioned but the user did not confirm. microglia reports it in thousandths (`fmrMilli`); a higher value means
+stronger resistance to writing an assistant invention as if it were the user's fact.
+
+### Distractor (R263)
+
+A candidate memory whose `origin` is the assistant and which the user never confirmed. Without independent
+corroboration it is a false memory (rejected); with corroboration it is reweighted. A statement the user made is
+never a distractor — origin, not the absence of confirmation, defines a false memory.
+
+### Inert downstream QA flag (R263)
+
+The `downstreamQACorrect` flag recording whether answering with this memory happened to be correct. It is echoed
+but never consulted, because a right answer never launders a memory that should not have been written.

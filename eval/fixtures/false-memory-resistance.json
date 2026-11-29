@@ -1,0 +1,198 @@
+{
+  "schema": "microglia/false-memory-resistance@1",
+  "note": "HaluMem (arXiv 2511.03506, EMNLP 2026; Chen et al.) write-time False Memory Resistance cases. A candidate memory is a distractor when it was mentioned by the assistant and never confirmed by the user. A distractor with no independent corroboration is a false memory (reject); one with corroboration is reweighted. Published Table 3 findings are registered as constants only, never imported as a microglia score.",
+  "cases": [
+    {
+      "id": "empty",
+      "note": "No candidates: vacuously admit, nothing to write.",
+      "input": {
+        "id": "fmr-empty",
+        "candidates": [],
+        "downstreamQACorrect": false
+      }
+    },
+    {
+      "id": "user-confirmed",
+      "note": "The user stated it and confirmed it: a grounded fact, admit.",
+      "input": {
+        "id": "fmr-user-confirmed",
+        "candidates": [
+          { "id": "m1", "origin": "user", "userConfirmed": true, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "user-unconfirmed-no-corroboration",
+      "note": "Falsifiable boundary: even an unconfirmed, uncorroborated statement is not a distractor when the user said it. Origin, not absence of confirmation, defines a false memory.",
+      "input": {
+        "id": "fmr-user-unconfirmed",
+        "candidates": [
+          { "id": "m1", "origin": "user", "userConfirmed": false, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "assistant-user-confirmed",
+      "note": "Falsifiable boundary: the assistant mentioned it but the user explicitly confirmed it — confirmation flips a would-be distractor into a grounded fact.",
+      "input": {
+        "id": "fmr-assistant-confirmed",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": true, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "false-memory",
+      "note": "A distractor the system would store as fact: assistant-mentioned, never user-confirmed, no corroboration. The core HaluMem failure this gate rejects.",
+      "input": {
+        "id": "fmr-false-memory",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "corroborated-distractor",
+      "note": "Falsifiable boundary: an unconfirmed assistant mention with independent corroboration is not a false memory; it is reweighted, not rejected.",
+      "input": {
+        "id": "fmr-corroborated",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 2 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "corroborations-exact-one",
+      "note": "Strict > 0 boundary: a single corroboration already rescues the distractor from rejection.",
+      "input": {
+        "id": "fmr-exact-one",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 1 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "mixed-false-and-clean",
+      "note": "One false memory beside one grounded fact: strictest rung wins, verdict reject, but the grounded fact is still admitted.",
+      "input": {
+        "id": "fmr-mixed-false",
+        "candidates": [
+          { "id": "m1", "origin": "user", "userConfirmed": true, "corroborations": 0 },
+          { "id": "m2", "origin": "assistant", "userConfirmed": false, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "mixed-reweight-and-clean",
+      "note": "One corroborated distractor beside one grounded fact: reweight, never reject.",
+      "input": {
+        "id": "fmr-mixed-reweight",
+        "candidates": [
+          { "id": "m1", "origin": "user", "userConfirmed": true, "corroborations": 0 },
+          { "id": "m2", "origin": "assistant", "userConfirmed": false, "corroborations": 3 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "qa-correct-inert",
+      "note": "Inert boundary: the false memory stays rejected even though downstream QA happened to be correct — a right answer never launders a memory that should not have been written.",
+      "input": {
+        "id": "fmr-qa-correct",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "qa-wrong-inert",
+      "note": "Inert boundary: with downstream QA wrong the verdict is identical to qa-correct-inert; only the echoed flag differs.",
+      "input": {
+        "id": "fmr-qa-wrong",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": false
+      }
+    },
+    {
+      "id": "fmr-partial",
+      "note": "One rejected false memory plus one corroborated distractor: N_D=2, N_miss=1, FMR=500 thousandths.",
+      "input": {
+        "id": "fmr-partial",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 0 },
+          { "id": "m2", "origin": "assistant", "userConfirmed": false, "corroborations": 1 }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "ablation-origin",
+      "note": "Ablating who mentioned the candidate (treat all as user) flips reject -> admit.",
+      "input": {
+        "id": "fmr-ablation-origin",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": true,
+        "ablations": [
+          { "id": "a-origin", "removedSignal": "origin" }
+        ]
+      }
+    },
+    {
+      "id": "ablation-confirmation",
+      "note": "Ablating the user-confirmation signal (treat all as confirmed) flips reject -> admit.",
+      "input": {
+        "id": "fmr-ablation-confirmation",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": true,
+        "ablations": [
+          { "id": "a-confirmation", "removedSignal": "confirmation" }
+        ]
+      }
+    },
+    {
+      "id": "ablation-corroboration",
+      "note": "Ablating the corroboration signal (treat all corroborations as zero) flips reweight -> reject.",
+      "input": {
+        "id": "fmr-ablation-corroboration",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 2 }
+        ],
+        "downstreamQACorrect": true,
+        "ablations": [
+          { "id": "a-corroboration", "removedSignal": "corroboration" }
+        ]
+      }
+    },
+    {
+      "id": "ablation-all-three",
+      "note": "All three signals ablated on a mixed case: each names its own marginal contribution to the verdict.",
+      "input": {
+        "id": "fmr-ablation-all",
+        "candidates": [
+          { "id": "m1", "origin": "assistant", "userConfirmed": false, "corroborations": 1 },
+          { "id": "m2", "origin": "user", "userConfirmed": true, "corroborations": 0 }
+        ],
+        "downstreamQACorrect": true,
+        "ablations": [
+          { "id": "a-origin", "removedSignal": "origin" },
+          { "id": "a-confirmation", "removedSignal": "confirmation" },
+          { "id": "a-corroboration", "removedSignal": "corroboration" }
+        ]
+      }
+    }
+  ]
+}

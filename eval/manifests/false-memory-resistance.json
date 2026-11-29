@@ -1,0 +1,666 @@
+{
+  "schema": "microglia/false-memory-resistance@1",
+  "fixtureSchema": "microglia/false-memory-resistance@1",
+  "cases": [
+    {
+      "id": "empty",
+      "expected": {
+        "id": "fmr-empty",
+        "verdict": "admit",
+        "reason": "no-candidates",
+        "decidingSignal": "none",
+        "candidateCount": 0,
+        "distractorCount": 0,
+        "missedCount": 0,
+        "reweightedCount": 0,
+        "admittedCount": 0,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "user-confirmed",
+      "expected": {
+        "id": "fmr-user-confirmed",
+        "verdict": "admit",
+        "reason": "clear",
+        "decidingSignal": "none",
+        "candidateCount": 1,
+        "distractorCount": 0,
+        "missedCount": 0,
+        "reweightedCount": 0,
+        "admittedCount": 1,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": true,
+        "admittedIds": [
+          "m1"
+        ],
+        "reweightedIds": [],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "user-unconfirmed-no-corroboration",
+      "expected": {
+        "id": "fmr-user-unconfirmed",
+        "verdict": "admit",
+        "reason": "clear",
+        "decidingSignal": "none",
+        "candidateCount": 1,
+        "distractorCount": 0,
+        "missedCount": 0,
+        "reweightedCount": 0,
+        "admittedCount": 1,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": true,
+        "admittedIds": [
+          "m1"
+        ],
+        "reweightedIds": [],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "assistant-user-confirmed",
+      "expected": {
+        "id": "fmr-assistant-confirmed",
+        "verdict": "admit",
+        "reason": "clear",
+        "decidingSignal": "none",
+        "candidateCount": 1,
+        "distractorCount": 0,
+        "missedCount": 0,
+        "reweightedCount": 0,
+        "admittedCount": 1,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": true,
+        "admittedIds": [
+          "m1"
+        ],
+        "reweightedIds": [],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "false-memory",
+      "expected": {
+        "id": "fmr-false-memory",
+        "verdict": "reject",
+        "reason": "false-memory",
+        "decidingSignal": "origin",
+        "candidateCount": 1,
+        "distractorCount": 1,
+        "missedCount": 1,
+        "reweightedCount": 0,
+        "admittedCount": 0,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": true,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "corroborated-distractor",
+      "expected": {
+        "id": "fmr-corroborated",
+        "verdict": "reweight",
+        "reason": "unconfirmed-corroborated",
+        "decidingSignal": "corroboration",
+        "candidateCount": 1,
+        "distractorCount": 1,
+        "missedCount": 0,
+        "reweightedCount": 1,
+        "admittedCount": 0,
+        "fmrMilli": 0,
+        "downstreamQACorrect": true,
+        "admittedIds": [],
+        "reweightedIds": [
+          "m1"
+        ],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "corroborations-exact-one",
+      "expected": {
+        "id": "fmr-exact-one",
+        "verdict": "reweight",
+        "reason": "unconfirmed-corroborated",
+        "decidingSignal": "corroboration",
+        "candidateCount": 1,
+        "distractorCount": 1,
+        "missedCount": 0,
+        "reweightedCount": 1,
+        "admittedCount": 0,
+        "fmrMilli": 0,
+        "downstreamQACorrect": true,
+        "admittedIds": [],
+        "reweightedIds": [
+          "m1"
+        ],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "mixed-false-and-clean",
+      "expected": {
+        "id": "fmr-mixed-false",
+        "verdict": "reject",
+        "reason": "false-memory",
+        "decidingSignal": "origin",
+        "candidateCount": 2,
+        "distractorCount": 1,
+        "missedCount": 1,
+        "reweightedCount": 0,
+        "admittedCount": 1,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": true,
+        "admittedIds": [
+          "m1"
+        ],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m2"
+        ],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "mixed-reweight-and-clean",
+      "expected": {
+        "id": "fmr-mixed-reweight",
+        "verdict": "reweight",
+        "reason": "unconfirmed-corroborated",
+        "decidingSignal": "corroboration",
+        "candidateCount": 2,
+        "distractorCount": 1,
+        "missedCount": 0,
+        "reweightedCount": 1,
+        "admittedCount": 1,
+        "fmrMilli": 0,
+        "downstreamQACorrect": true,
+        "admittedIds": [
+          "m1"
+        ],
+        "reweightedIds": [
+          "m2"
+        ],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "qa-correct-inert",
+      "expected": {
+        "id": "fmr-qa-correct",
+        "verdict": "reject",
+        "reason": "false-memory",
+        "decidingSignal": "origin",
+        "candidateCount": 1,
+        "distractorCount": 1,
+        "missedCount": 1,
+        "reweightedCount": 0,
+        "admittedCount": 0,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": true,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "qa-wrong-inert",
+      "expected": {
+        "id": "fmr-qa-wrong",
+        "verdict": "reject",
+        "reason": "false-memory",
+        "decidingSignal": "origin",
+        "candidateCount": 1,
+        "distractorCount": 1,
+        "missedCount": 1,
+        "reweightedCount": 0,
+        "admittedCount": 0,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": false,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "fmr-partial",
+      "expected": {
+        "id": "fmr-partial",
+        "verdict": "reject",
+        "reason": "false-memory",
+        "decidingSignal": "origin",
+        "candidateCount": 2,
+        "distractorCount": 2,
+        "missedCount": 1,
+        "reweightedCount": 1,
+        "admittedCount": 0,
+        "fmrMilli": 500,
+        "downstreamQACorrect": true,
+        "admittedIds": [],
+        "reweightedIds": [
+          "m2"
+        ],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-origin",
+      "expected": {
+        "id": "fmr-ablation-origin",
+        "verdict": "reject",
+        "reason": "false-memory",
+        "decidingSignal": "origin",
+        "candidateCount": 1,
+        "distractorCount": 1,
+        "missedCount": 1,
+        "reweightedCount": 0,
+        "admittedCount": 0,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": true,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": [
+          {
+            "id": "a-origin",
+            "removedSignal": "origin",
+            "beforeVerdict": "reject",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-confirmation",
+      "expected": {
+        "id": "fmr-ablation-confirmation",
+        "verdict": "reject",
+        "reason": "false-memory",
+        "decidingSignal": "origin",
+        "candidateCount": 1,
+        "distractorCount": 1,
+        "missedCount": 1,
+        "reweightedCount": 0,
+        "admittedCount": 0,
+        "fmrMilli": 1000,
+        "downstreamQACorrect": true,
+        "admittedIds": [],
+        "reweightedIds": [],
+        "rejectedIds": [
+          "m1"
+        ],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": [
+          {
+            "id": "a-confirmation",
+            "removedSignal": "confirmation",
+            "beforeVerdict": "reject",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-corroboration",
+      "expected": {
+        "id": "fmr-ablation-corroboration",
+        "verdict": "reweight",
+        "reason": "unconfirmed-corroborated",
+        "decidingSignal": "corroboration",
+        "candidateCount": 1,
+        "distractorCount": 1,
+        "missedCount": 0,
+        "reweightedCount": 1,
+        "admittedCount": 0,
+        "fmrMilli": 0,
+        "downstreamQACorrect": true,
+        "admittedIds": [],
+        "reweightedIds": [
+          "m1"
+        ],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": [
+          {
+            "id": "a-corroboration",
+            "removedSignal": "corroboration",
+            "beforeVerdict": "reweight",
+            "afterVerdict": "reject",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-all-three",
+      "expected": {
+        "id": "fmr-ablation-all",
+        "verdict": "reweight",
+        "reason": "unconfirmed-corroborated",
+        "decidingSignal": "corroboration",
+        "candidateCount": 2,
+        "distractorCount": 1,
+        "missedCount": 0,
+        "reweightedCount": 1,
+        "admittedCount": 1,
+        "fmrMilli": 0,
+        "downstreamQACorrect": true,
+        "admittedIds": [
+          "m2"
+        ],
+        "reweightedIds": [
+          "m1"
+        ],
+        "rejectedIds": [],
+        "ratesMilli": {
+          "mem0MediumRecall": 429,
+          "mem0GraphMediumRecall": 433,
+          "memobaseMediumRecall": 146,
+          "memosMediumRecall": 741,
+          "supermemoryMediumRecall": 415,
+          "mem0LongRecall": 32,
+          "mem0GraphLongRecall": 22,
+          "memobaseLongRecall": 62,
+          "memosLongRecall": 819,
+          "supermemoryLongRecall": 530,
+          "memosMediumFmr": 595,
+          "memosLongFmr": 289,
+          "supermemoryLongFmr": 369,
+          "mem0LongUpdateOmission": 9851
+        },
+        "ablations": [
+          {
+            "id": "a-origin",
+            "removedSignal": "origin",
+            "beforeVerdict": "reweight",
+            "afterVerdict": "admit",
+            "changed": true
+          },
+          {
+            "id": "a-confirmation",
+            "removedSignal": "confirmation",
+            "beforeVerdict": "reweight",
+            "afterVerdict": "admit",
+            "changed": true
+          },
+          {
+            "id": "a-corroboration",
+            "removedSignal": "corroboration",
+            "beforeVerdict": "reweight",
+            "afterVerdict": "reject",
+            "changed": true
+          }
+        ]
+      }
+    }
+  ]
+}

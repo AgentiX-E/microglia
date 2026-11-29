@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 67 | 16,341 | **0** |
+| `core` | 68 | 16,679 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 199 | 60,133 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**100 / 99.89 / 100 / 100** over **7,012 tests**; the branch arms that remain uncovered are
+**100 / 99.89 / 100 / 100** over **7,045 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1518,3 +1518,30 @@ of injected tokens freed by retirement, and the `supersession` / `window` / `loc
 that actually decided. The published rates are registered as constants for reader binding, never imported
 as a microglia score. This helper costs nothing (¥0), changes no store and calls no network — a general
 assembly-time answer, not a vertical-task technique.
+
+## False-memory-resistance memory (R263) — reject assistant-only claims before writing
+
+A wrong answer often begins long before answering. "HaluMem: Evaluating Hallucinations in Memory Systems of
+Agents" (Chen et al., EMNLP 2026 main conference; arXiv 2511.03506) is the first operation-level hallucination
+benchmark for memory systems: it decomposes a wrong answer into extraction, updating and answering errors and
+shows that systems fabricate during extraction and updating, then propagate those hallucinations into the
+answer. Its False Memory Resistance metric (FMR = N_miss / N_D) measures whether a system ignores "distracting
+content that the AI mentions but the user does not confirm". On HaluMem-Long, MemOS extracts 81.90% recall yet
+only 28.85% FMR, and Supermemory 53.02% recall / 36.86% FMR — coverage does not imply that the system can tell
+a user's fact from an assistant-invented claim. `falseMemoryResistance(input)` is the free, pure write-time answer.
+
+Give it `candidates` (each `{ id, origin, userConfirmed, corroborations }`), an inert `downstreamQACorrect`
+flag, and optional `ablations`. A candidate is a distractor iff its `origin` is `assistant` and the user never
+confirmed it. A distractor with no corroboration yields `reject` (`false-memory`): it is a false memory and must
+not be written. A distractor with at least one corroboration yields `reweight` (`unconfirmed-corroborated`):
+kept, but marked. A user-stated or user-confirmed candidate yields `admit`. A four-rung severity table picks the
+strictest firing reason regardless of check order. Three falsifiable boundaries are pinned: a statement the USER
+made is never a distractor even if unconfirmed (origin, not the absence of confirmation, defines a false memory);
+user confirmation flips an assistant mention into a fact; and a single corroboration rescues a distractor from
+rejection (strict `> 0`). The downstream QA flag is inert — echoed but never consulted, because a correct answer
+never launders a memory that should not have been written. `fmrMilli` reports round(1000·N_miss/N_D), vacuously
+1000 when there is no distractor. `admittedIds` / `reweightedIds` / `rejectedIds` partition the candidates, and
+the `origin` / `confirmation` / `corroboration` ablations name the gate that actually decided. The published
+Table 3 rates are registered as constants for reader binding, never imported as a microglia score. This helper
+costs nothing (¥0), changes no store and calls no network — a general write-time answer, not a vertical-task
+technique.

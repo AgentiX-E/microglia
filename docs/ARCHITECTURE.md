@@ -6892,3 +6892,23 @@ zero byte regression. New module: 34 tests, TS 100% across statements/branches/f
 reader re-derives every field at 97.79% (open arcs are self-test and argparse/exit paths, as in the other
 readers). Coupling snapshot regenerated (283 -> 284 modules, 11 checks, core still 0 scenario-coupled);
 `--expect-files` 48 -> 49.
+
+## False-memory-resistance gate (R263)
+
+`falseMemoryResistance(input)` is the write-time answer to HaluMem (Chen et al., EMNLP 2026, arXiv 2511.03506),
+the first operation-level hallucination benchmark for memory systems. HaluMem decomposes a wrong answer into
+extraction, updating and answering errors and shows that systems fabricate upstream and propagate the error
+downstream; its False Memory Resistance (FMR = N_miss / N_D) reveals that extraction recall is not truth
+discrimination (MemOS: 81.90% recall yet 28.85% FMR on HaluMem-Long). The gate classifies each candidate
+`{ id, origin, userConfirmed, corroborations }`: a distractor is an assistant mention the user never confirmed;
+a distractor with no corroboration is rejected (`false-memory`), one with corroboration is reweighted
+(`unconfirmed-corroborated`), and a user-stated or confirmed candidate is admitted. A four-rung severity table
+decides by strictest rung regardless of check order; `fmrMilli` reports round(1000·N_miss/N_D), vacuously 1000
+for an empty distractor set; `downstreamQACorrect` is inert (echoed, never consulted). Three falsifiable
+boundaries are pinned: a user statement is never a distractor, user confirmation flips an assistant mention to a
+fact, and a single corroboration (`> 0`) rescues a distractor. Published Table 3 rates are registered in
+`HALUMEM_RATES_MILLI` for reader binding only, never scored. The module is wired as an observer seam, off by
+default, with zero byte regression. New module: 33 tests, TS 100% across statements/branches/functions/lines;
+the independent `false_memory_resistance.py` reader re-derives every field at 98% (open arcs are self-test
+helpers and argparse/exit paths, as in the other readers). Coupling snapshot regenerated (284 -> 285 modules,
+11 checks, core still 0 scenario-coupled); `--expect-files` 49 -> 50.

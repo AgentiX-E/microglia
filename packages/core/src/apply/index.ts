@@ -337,6 +337,26 @@ export {
 } from './obsolete-competition.js';
 
 export {
+  falseMemoryResistance,
+  FMR_ABLATABLE_SIGNALS,
+  FMR_REASONS,
+  FMR_SIGNALS,
+  FMR_VERDICTS,
+  HALUMEM_RATES_MILLI,
+  MEMORY_ORIGINS,
+  type FalseMemoryResistance,
+  type FalseMemoryResistanceInput,
+  type FmrAblatableSignal,
+  type FmrAblation,
+  type FmrAblationReading,
+  type FmrReason,
+  type FmrSignal,
+  type FmrVerdict,
+  type MemoryCandidate,
+  type MemoryOrigin,
+} from './false-memory-resistance.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

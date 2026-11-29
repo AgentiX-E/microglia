@@ -8918,3 +8918,37 @@ The result reports `verdict`, `reason`, `decidingSignal`, the `currentCount` / `
 `locality`) naming which single signal flipped the verdict. This is a library helper, not a model call: it
 costs nothing (¥0), changes no store, calls no network, and the independent Python verifier re-derives the
 same integers from the same fixture.
+
+### Rejecting a memory the user never made (R263)
+
+Hallucinations can begin when a memory is written: the assistant mentions a detail, the user never confirms it,
+and a naive system stores it as if the user had said it. `falseMemoryResistance(input)` catches this at write
+time. Call it with `candidates`, each `{ id, origin, userConfirmed, corroborations }`, where `origin` is
+`'user'` or `'assistant'`, `userConfirmed` says whether the user explicitly confirmed an assistant mention, and
+`corroborations` is a non-negative count of independent support. A candidate is a distractor iff the assistant
+mentioned it and the user never confirmed it; a distractor with no corroboration is rejected as a false memory,
+one with corroboration is kept but reweighted, and a user-stated or user-confirmed candidate is admitted. Pass an
+inert `downstreamQACorrect` flag (recorded, never used) and optional `ablations` (`origin` / `confirmation` /
+`corroboration`).
+
+```ts
+import { falseMemoryResistance } from '@agentix-e/microglia-core/apply';
+
+const result = falseMemoryResistance({
+  id: 'turn-42',
+  candidates: [
+    { id: 'm1', origin: 'user', userConfirmed: true, corroborations: 0 },
+    { id: 'm2', origin: 'assistant', userConfirmed: false, corroborations: 0 },
+  ],
+  downstreamQACorrect: true,
+});
+// result.verdict === 'reject'; result.rejectedIds === ['m2']; result.admittedIds === ['m1']
+```
+
+The result reports `verdict`, `reason`, `decidingSignal`, the `admittedCount` / `reweightedCount` /
+`missedCount` partition, `distractorCount`, `fmrMilli`, the `admittedIds` / `reweightedIds` / `rejectedIds`
+partition and an `ablations` array naming which single signal flipped the verdict. Three boundaries are
+deliberate: a statement the user made is never a distractor even if unconfirmed, user confirmation flips an
+assistant mention into a fact, and one corroboration rescues a distractor from rejection. This is a library
+helper, not a model call: it costs nothing (¥0), changes no store, calls no network, and the independent Python
+verifier re-derives the same integers from the same fixture.
