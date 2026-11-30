@@ -504,6 +504,25 @@ export {
 } from './counterfactual-utility.js';
 
 export {
+  BS_ABLATABLE,
+  BS_QUALITY_MAX,
+  BS_REASONS,
+  BS_TRI_STATES,
+  BS_VERDICTS,
+  budgetedSelection,
+  type BudgetedSelectionGate,
+  type BudgetedSelectionInput,
+  type BsAblatable,
+  type BsAblation,
+  type BsAblationReading,
+  type BsItem,
+  type BsReason,
+  type BsSelection,
+  type BsTri,
+  type BsVerdict,
+} from './budgeted-selection.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

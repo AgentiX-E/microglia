@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 75 | 19,649 | **0** |
+| `core` | 76 | 20,078 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.96 / 99.79 / 100 / 99.96** over **7,332 tests**; the branch arms that remain uncovered are
+**99.95 / 99.76 / 100 / 99.95** over **7,375 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1833,3 +1833,13 @@ An independent Python reader re-derives every field from fixture bytes with 50 f
 assertions and 97% branch coverage. Injecting no `cuGate` leaves every pack byte-identical.
 
 ![R272 counterfactual utility](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r272-counterfactual-utility.png)
+
+## R273 - Budgeted selection reaches the runtime (MemCredit 2611.15600)
+
+The sixth gate asked whether a memory helps at all. A seventh question remains: even useful memories compete for a scarce token budget, and the smallest high-credit set often beats a larger one. arXiv 2611.15600 (MemCredit) defines runtime selection as a greedy packing - pick the candidate with the highest credit per marginal token, rescore after every insertion so related information already selected lowers a candidate's credit, and treat the budget as a ceiling rather than a requirement to fill it. Relevance only limits the candidate pool; it is never interpolated into the score (relevance-only Spearman -0.031 vs the full estimator +0.220; a 50/50 relevance blend drops 84.33% to 78.36%). The lead over BM25 shrinks from 20.90 points at a 500-token budget to 8.96 at 750, so explicit arbitration matters most when space is scarce.
+
+We productize this as a seventh host-injected gate, `bsGate`, called by `buildPack` after the counterfactual utility gate over its survivors. The host closes over the pure `budgetedSelection` function: the runtime imports no gate module. Each candidate carries an integer counterfactual credit, a marginal token cost, a relevance reading (echoed, never scored in the primary run), an overlap permille for deterministic redundancy rescoring, a group id, and a released credit validity. Selection uses integer cross multiplication for credit-per-token (no floating point), a strict threshold, and a deterministic id tie-break; it never exceeds the budget. A `fail` credit isolates that item; an `unresolved` credit fails closed to a named `budget-unresolved` silence. Three ablations - removing the rescore, blending relevance, and treating the ceiling as a quota - each rerun the selection and report the delta, so every MemCredit decision's net contribution is measurable. With no gate injected the pack is byte-identical.
+
+The gate is covered by 32 pure-function tests plus a 12-case fixture/manifest bound field by field to an independent Python reader (44 falsifiable self-test assertions, 99% branch-aware coverage), and 8 RED-first wiring tests over a real embedded store. The full `pnpm check` passes with 7,375 tests at 99.95/99.76/100/99.95 coverage. No model was called and no cost was incurred. This is a general memory-injection criterion: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
+
+![R273 budgeted selection](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r273-budgeted-selection.png)

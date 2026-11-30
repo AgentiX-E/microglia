@@ -195,10 +195,20 @@ import { build } from 'esbuild';
  * gate over the survivors, is absent by default, and changes no byte when absent or admitting.
  * Measured 57,607 raw and 19,730 gzip at this commit, so the raise is 293 raw and 170 gzip of headroom:
  * a mechanism by this file's own rule, not padding.
+ *
+ * Raised again on 2026-11-30, 57,900 -> 58,500 raw and 19,900 -> 20,100 gzip, for a seventh mechanism:
+ * the budgeted selection gate hook (R273, arXiv 2611.15600 MemCredit). A memory can pass every earlier
+ * gate yet still consume a token budget better spent on a smaller, higher-credit set; MemCredit's greedy
+ * credit-per-token selection with post-insertion rescoring and a budget-as-ceiling beats relevance
+ * retrieval most under tight budgets. The runtime carries only the host-injected `bsGate` call, the
+ * flagged-id filter, the named `budget-unresolved` fail-closed silence and its observer reading; the pure
+ * gate module stays with the host. It runs after the utility gate over the survivors, is absent by
+ * default, and changes no byte when absent or admitting. Measured 58,014 raw and 19,849 gzip at this
+ * commit, so the raise is 486 raw and 251 gzip of headroom: a mechanism by this file's own rule, not padding.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 57900, gzip: 19900 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 58500, gzip: 20100 },
 ];
 
 const probe = process.argv.includes('--probe');

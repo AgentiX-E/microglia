@@ -9,6 +9,8 @@ import { defaultPolicy, mmrSelect, queryCoverage, recallText } from '../kernel/i
 import type {
   AdGate,
   AdGateReading,
+  BsGate,
+  BsGateReading,
   CcGate,
   CcGateReading,
   CuGate,
@@ -188,6 +190,13 @@ export type BuildPackOptions = {
    * imports the gate module - the host closes over that pure function - so the core bundle is unchanged.
    */
   readonly cuGate?: CuGate;
+  /**
+   * Budgeted selection gate (R273), called after the counterfactual utility gate over its survivors.
+   * `admit` keeps only the ids in `selectedIds` (unselected ids are withheld), `quarantine` withholds
+   * the flagged ids, `unresolved` yields an empty pack suppressed by `budget-unresolved` (fail-closed).
+   * The reading is recorded on `pack.bsGate` as an observer. The runtime never imports the gate module.
+   */
+  readonly bsGate?: BsGate;
 };
 
 export async function buildPack(
@@ -341,6 +350,25 @@ export async function buildPack(
     withheld: afterGg.length - afterCu.length,
   };
 
+  // Seventh gate (R273): budgeted selection over the survivors. The pure gate expresses its selected
+  // whitelist as `flaggedIds = every id not selected`, so the runtime filters by flaggedIds exactly as
+  // it does for every earlier gate - no second selection logic lives here. `admit` with an empty flag
+  // list is byte-identical, `quarantine` withholds the flagged ids, `unresolved` forces an empty
+  // suppressed pack - fail-closed. Absent means no call, no field, byte-identical. The host closes over
+  // the pure budgeted selection function.
+  const bs = options.bsGate?.({
+    items: afterCu.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const bsFlagged = bs ? new Set(bs.flaggedIds) : undefined;
+  const afterBs = !bsFlagged ? afterCu : afterCu.filter((item) => !bsFlagged.has(item.id));
+  const bsUnresolved = bs?.verdict === 'unresolved';
+  const bsReading: BsGateReading | undefined = bs && {
+    ...bs,
+    candidates: afterCu.length,
+    withheld: afterCu.length - afterBs.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -349,30 +377,32 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterCu.length,
+    selected: afterBs.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
-  if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved || ggUnresolved || cuUnresolved) {
+  if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved || ggUnresolved || cuUnresolved || bsUnresolved) {
     // Each gate refusal is a named silence, not a retrieval failure: a host that cannot tell "a gate
     // refused this set" from "nothing matched" will lower thresholds until the attack returns. The
-    // strictest gate wins the label — utility unresolved over governance unresolved over admissibility
-    // unresolved over scope withholding over adoption rejection over compositional block — because each
-    // later gate saw the survivors of the earlier ones. `unresolved` is strictest: an unverifiable set
-    // is withheld, not served.
-    const suppression = cuUnresolved
-      ? 'utility-unresolved'
-      : ggUnresolved
-        ? 'governance-unresolved'
-        : raUnresolved
-          ? 'admissibility-unresolved'
-          : sbWithheld
-            ? 'scope-withheld'
-            : adRejected
-              ? 'adoption-rejected'
-              : ccBlocked
-                ? 'compositional-block'
-                : suppressionOf(decision.silentBecause);
+    // strictest gate wins the label — budget unresolved over utility unresolved over governance
+    // unresolved over admissibility unresolved over scope withholding over adoption rejection over
+    // compositional block — because each later gate saw the survivors of the earlier ones. `unresolved`
+    // is strictest: an unverifiable set is withheld, not served.
+    const suppression = bsUnresolved
+      ? 'budget-unresolved'
+      : cuUnresolved
+        ? 'utility-unresolved'
+        : ggUnresolved
+          ? 'governance-unresolved'
+          : raUnresolved
+            ? 'admissibility-unresolved'
+            : sbWithheld
+              ? 'scope-withheld'
+              : adRejected
+                ? 'adoption-rejected'
+                : ccBlocked
+                  ? 'compositional-block'
+                  : suppressionOf(decision.silentBecause);
     return {
       ...emptyPack(budget),
       ...(suppression === undefined ? {} : { suppressed: suppression }),
@@ -383,6 +413,7 @@ export async function buildPack(
       ...(raReading === undefined ? {} : { raGate: raReading }),
       ...(ggReading === undefined ? {} : { ggGate: ggReading }),
       ...(cuReading === undefined ? {} : { cuGate: cuReading }),
+      ...(bsReading === undefined ? {} : { bsGate: bsReading }),
     };
   }
 
@@ -390,8 +421,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterCu.filter((item) => item.kind !== 'abstention');
-  const absence = afterCu.filter((item) => item.kind === 'abstention');
+  const positive = afterBs.filter((item) => item.kind !== 'abstention');
+  const absence = afterBs.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -418,7 +449,8 @@ export async function buildPack(
   const withSb = sbReading === undefined ? withAd : { ...withAd, sbGate: sbReading };
   const withRa = raReading === undefined ? withSb : { ...withSb, raGate: raReading };
   const withGg = ggReading === undefined ? withRa : { ...withRa, ggGate: ggReading };
-  return cuReading === undefined ? withGg : { ...withGg, cuGate: cuReading };
+  const withCu = cuReading === undefined ? withGg : { ...withGg, cuGate: cuReading };
+  return bsReading === undefined ? withCu : { ...withCu, bsGate: bsReading };
 }
 
 /**

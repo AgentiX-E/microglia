@@ -7146,3 +7146,11 @@ and `unresolved` fails closed; neutral ids pass through because utility is spars
 one guard at a time and report newly-detrimental ids, so each guard's contribution is measurable. With
 no gate injected there is no call, no field and a byte-identical pack, pinned by RED-first wiring tests
 over a real embedded store. As before, no multiplicative-safety claim is made for correlated gates.
+
+## Budgeted selection gate (R273)
+
+The seventh host-injected gate addresses a question the first six do not ask: among memories that are all admissible, governed and individually useful, which subset deserves a scarce token budget? arXiv 2611.15600 (MemCredit) shows that greedy credit-per-token selection with post-insertion rescoring, under a budget treated as a ceiling, beats relevance retrieval - most strongly under tight budgets. We expose this as an observer-style gate on the same recall seam.
+
+`kernel/types.ts` adds the `BsGate` type family (`BsGateItem`, `BsGateInput`, `BsGateResult`, `BsGateReading`, `BsGateVerdict`) and a `KnowledgePack.bsGate` observer field, with a new `budget-unresolved` suppressed literal. `apply/pack.ts` calls `bsGate` after the utility gate over its survivors, filters by the returned `flaggedIds`, updates the speak decision and the positive/absence split to use the seventh gate's survivors, and gives `budget-unresolved` the highest silence priority. Because the pure gate expresses its selected whitelist as `flaggedIds = every id not selected`, the runtime carries no second selection logic - it filters exactly as it does for every earlier gate. `capture/options.ts` and `microglia.ts` pass `bsGate` through the full chain. The runtime does not import the pure module (bundle limit); the host closes over it. With no gate injected there is no call, no field and a byte-identical pack.
+
+The pure `budgetedSelection` function performs integer-exact selection: credit-per-token is compared by cross multiplication, the threshold is strict, ties break by id, and rescoring deterministically reduces the credit of a candidate whose group is already represented. Three ablations rerun the selection (no rescore, relevance blend, budget as quota) to make each decision's contribution measurable. As before, no multiplicative-safety claim is made for correlated gates.

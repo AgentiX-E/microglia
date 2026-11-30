@@ -20,6 +20,7 @@ import {
 import type {
   WriteAdmissionOptions,
   AdGate,
+  BsGate,
   CcGate,
   CuGate,
   GgGate,
@@ -122,6 +123,7 @@ export class Microglia implements RunHost {
    * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
    */
   private readonly cuGate: CuGate | undefined;
+  private readonly bsGate: BsGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -173,6 +175,7 @@ export class Microglia implements RunHost {
     this.raGate = options.raGate;
     this.ggGate = options.ggGate;
     this.cuGate = options.cuGate;
+    this.bsGate = options.bsGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -264,6 +267,8 @@ export class Microglia implements RunHost {
         ...(this.ggGate === undefined ? {} : { ggGate: this.ggGate }),
         // R272: absent on every host that injected no counterfactual utility gate, so the pack is byte-identical.
         ...(this.cuGate === undefined ? {} : { cuGate: this.cuGate }),
+        // R273: absent on every host that injected no budgeted selection gate, so the pack is byte-identical.
+        ...(this.bsGate === undefined ? {} : { bsGate: this.bsGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

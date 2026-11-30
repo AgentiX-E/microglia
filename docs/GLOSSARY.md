@@ -3889,3 +3889,7 @@ positive delta and is retained. *Neutral* has a zero delta and is retained becau
 `state` guard is failing or unresolved has an untrustworthy credit and is marked *unresolved*, which is
 fail-closed: the set is withheld and suppressed by `utility-unresolved`. The set verdict is quarantine
 if any memory is detrimental, else unresolved if any is unresolved, else admit.
+
+## Budgeted selection gate (R273)
+
+The *budgeted selection gate* is the seventh optional, host-injected decision on the recall seam. It answers a question the earlier gates leave open: among memories that are admissible, governed and even individually useful, which subset is worth a scarce token budget? It is based on arXiv 2611.15600 (MemCredit): choose greedily by *credit per marginal token*, rescore after every insertion so a memory whose group is already represented loses credit, and treat the budget as a *ceiling*, not a quota to fill. Semantic relevance only narrows the candidate pool; it never enters the score. A credit reading that is `fail` isolates that one memory; one that is `unresolved` makes the whole set fail closed and suppressed by `budget-unresolved`. The host returns the selected whitelist and the flagged ids, and the runtime keeps only the selected ones. When no gate is injected, the pack is byte-identical.

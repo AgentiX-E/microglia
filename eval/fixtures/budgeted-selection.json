@@ -1,0 +1,133 @@
+{
+  "schema": "microglia/budgeted-selection@1",
+  "cases": [
+    {
+      "id": "greedy-credit-per-token",
+      "input": {
+        "id": "greedy", "budgetTokens": 100, "minCreditPermille": 0,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 10, "creditMilli": 500, "relevanceMilli": 0, "overlapMilli": 0, "group": "a", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 3, "creditMilli": 300, "relevanceMilli": 0, "overlapMilli": 0, "group": "b", "creditValid": "pass"},
+          {"id": "C", "text": "c", "tokenCost": 4, "creditMilli": 400, "relevanceMilli": 0, "overlapMilli": 0, "group": "c", "creditValid": "pass"}
+        ]
+      }
+    },
+    {
+      "id": "cross-multiply-integer",
+      "input": {
+        "id": "cross", "budgetTokens": 100, "minCreditPermille": 0,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 7, "creditMilli": 700, "relevanceMilli": 0, "overlapMilli": 0, "group": "a", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 6, "creditMilli": 690, "relevanceMilli": 0, "overlapMilli": 0, "group": "b", "creditValid": "pass"}
+        ]
+      }
+    },
+    {
+      "id": "tie-break-by-id",
+      "input": {
+        "id": "tie", "budgetTokens": 100, "minCreditPermille": 0,
+        "items": [
+          {"id": "Z", "text": "z", "tokenCost": 5, "creditMilli": 500, "relevanceMilli": 0, "overlapMilli": 0, "group": "z", "creditValid": "pass"},
+          {"id": "A", "text": "a", "tokenCost": 5, "creditMilli": 500, "relevanceMilli": 0, "overlapMilli": 0, "group": "a", "creditValid": "pass"}
+        ]
+      }
+    },
+    {
+      "id": "budget-is-ceiling",
+      "input": {
+        "id": "ceiling", "budgetTokens": 6, "minCreditPermille": 0,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 6, "creditMilli": 900, "relevanceMilli": 0, "overlapMilli": 0, "group": "a", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 5, "creditMilli": 800, "relevanceMilli": 0, "overlapMilli": 0, "group": "b", "creditValid": "pass"},
+          {"id": "C", "text": "c", "tokenCost": 1, "creditMilli": 100, "relevanceMilli": 0, "overlapMilli": 0, "group": "c", "creditValid": "pass"}
+        ]
+      }
+    },
+    {
+      "id": "threshold-excludes",
+      "input": {
+        "id": "thresh", "budgetTokens": 100, "minCreditPermille": 500,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 1, "creditMilli": 600, "relevanceMilli": 0, "overlapMilli": 0, "group": "a", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 1, "creditMilli": 400, "relevanceMilli": 0, "overlapMilli": 0, "group": "b", "creditValid": "pass"}
+        ]
+      }
+    },
+    {
+      "id": "rescore-same-group",
+      "input": {
+        "id": "rescore", "budgetTokens": 100, "minCreditPermille": 0,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 1, "creditMilli": 800, "relevanceMilli": 0, "overlapMilli": 500, "group": "g", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 1, "creditMilli": 700, "relevanceMilli": 0, "overlapMilli": 500, "group": "g", "creditValid": "pass"}
+        ]
+      }
+    },
+    {
+      "id": "rescore-below-threshold",
+      "input": {
+        "id": "rescore-thresh", "budgetTokens": 100, "minCreditPermille": 300,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 1, "creditMilli": 800, "relevanceMilli": 0, "overlapMilli": 500, "group": "g", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 1, "creditMilli": 700, "relevanceMilli": 0, "overlapMilli": 500, "group": "g", "creditValid": "pass"}
+        ]
+      }
+    },
+    {
+      "id": "quarantine-all-below",
+      "input": {
+        "id": "quar", "budgetTokens": 100, "minCreditPermille": 500,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 1, "creditMilli": 100, "relevanceMilli": 0, "overlapMilli": 0, "group": "a", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 1, "creditMilli": 200, "relevanceMilli": 0, "overlapMilli": 0, "group": "b", "creditValid": "pass"}
+        ]
+      }
+    },
+    {
+      "id": "unresolved-fails-closed",
+      "input": {
+        "id": "unres", "budgetTokens": 100, "minCreditPermille": 0,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 1, "creditMilli": 900, "relevanceMilli": 0, "overlapMilli": 0, "group": "a", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 1, "creditMilli": 900, "relevanceMilli": 0, "overlapMilli": 0, "group": "b", "creditValid": "unresolved"}
+        ]
+      }
+    },
+    {
+      "id": "fail-isolates-one",
+      "input": {
+        "id": "fail", "budgetTokens": 100, "minCreditPermille": 0,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 1, "creditMilli": 900, "relevanceMilli": 0, "overlapMilli": 0, "group": "a", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 1, "creditMilli": 900, "relevanceMilli": 0, "overlapMilli": 0, "group": "b", "creditValid": "fail"}
+        ]
+      }
+    },
+    {
+      "id": "relevance-not-scored",
+      "input": {
+        "id": "rel", "budgetTokens": 100, "minCreditPermille": 0,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 1, "creditMilli": 100, "relevanceMilli": 1000, "overlapMilli": 0, "group": "a", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 1, "creditMilli": 800, "relevanceMilli": 0, "overlapMilli": 0, "group": "b", "creditValid": "pass"}
+        ]
+      }
+    },
+    {
+      "id": "ablations-all-three",
+      "input": {
+        "id": "abl", "budgetTokens": 6, "minCreditPermille": 500,
+        "items": [
+          {"id": "A", "text": "a", "tokenCost": 1, "creditMilli": 800, "relevanceMilli": 0, "overlapMilli": 500, "group": "g", "creditValid": "pass"},
+          {"id": "B", "text": "b", "tokenCost": 1, "creditMilli": 700, "relevanceMilli": 0, "overlapMilli": 500, "group": "g", "creditValid": "pass"},
+          {"id": "C", "text": "c", "tokenCost": 1, "creditMilli": 100, "relevanceMilli": 1000, "overlapMilli": 0, "group": "c", "creditValid": "pass"}
+        ],
+        "ablations": [
+          {"id": "no-rescore", "remove": "no-rescore"},
+          {"id": "blend-relevance", "remove": "blend-relevance"},
+          {"id": "fill-budget", "remove": "fill-budget"}
+        ]
+      }
+    }
+  ]
+}

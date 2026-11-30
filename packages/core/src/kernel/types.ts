@@ -428,7 +428,7 @@ export type KnowledgePack = {
    * express it, and why the margin is measured over the candidates rather than over the
    * lines the budget happened to carry.
    */
-  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved' | 'utility-unresolved';
+  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved' | 'utility-unresolved' | 'budget-unresolved';
   /**
    * What the pack's units carry, when the host can name a shape.
    *
@@ -484,6 +484,7 @@ export type KnowledgePack = {
    * host declared `cuGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly cuGate?: CuGateReading;
+  readonly bsGate?: BsGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -680,6 +681,40 @@ export type CuGateReading = CuGateResult & {
 };
 /** Host-injected counterfactual utility gate. `undefined` at every call site means no gate at all. */
 export type CuGate = (input: CuGateInput) => CuGateResult;
+
+/**
+ * Budgeted selection gate (R273).
+ *
+ * A memory can be admissible, governed and carry positive utility yet still consume a token budget
+ * better spent on a smaller, higher-credit set. arXiv 2611.15600 (MemCredit) selects greedily by
+ * credit per marginal token, rescoring after each insertion, under a ceiling rather than a quota.
+ * The gate reads the survivors the moment they are about to be injected and returns the selected
+ * whitelist; the runtime keeps only those ids and records the verdict as an observer.
+ * Deliberately domain-free; the item text is echoed but never consulted.
+ */
+export type BsGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type BsGateInput = {
+  readonly items: readonly BsGateItem[];
+  readonly context: string;
+};
+export type BsGateVerdict = 'admit' | 'quarantine' | 'unresolved';
+/** The reading a host's budgeted selection gate returns, recorded on the pack as an observer. */
+export type BsGateResult = {
+  readonly verdict: BsGateVerdict;
+  readonly reason: string;
+  /** The whitelist that reaches the prompt; ids outside it are withheld. */
+  readonly selectedIds: readonly string[];
+  readonly flaggedIds: readonly string[];
+};
+export type BsGateReading = BsGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected budgeted selection gate. `undefined` at every call site means no gate at all. */
+export type BsGate = (input: BsGateInput) => BsGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

@@ -9261,3 +9261,13 @@ injected, nothing is called, no field appears, and every pack is byte-identical 
 strictest silence wins the label: `utility-unresolved` > `governance-unresolved` >
 `admissibility-unresolved` > `scope-withheld` > `adoption-rejected` > `compositional-block`. Do not read
 six chained gates as six times the protection: the errors may correlate (arXiv 2610.07359).
+
+## Using the budgeted selection gate
+
+When memory tokens are scarce, injecting every admissible memory wastes budget and dilutes attention (the "lost in the middle" effect). The optional `bsGate` option lets the host choose a smaller, higher-credit subset. It runs after all six earlier gates, over their survivors, and only when the host supplies it.
+
+Supply `bsGate` as a callback of type `(input) => ({ verdict, reason, selectedIds, flaggedIds })`. The runtime calls it once per recall with the surviving items and the query text. Return `admit` with `selectedIds` listing the memories to keep; every surviving id not in `selectedIds` must appear in `flaggedIds` and is withheld. Return `quarantine` with the ids to withhold, or `unresolved` when a credit reading cannot be trusted - the pack then comes back empty and suppressed by `budget-unresolved`. If you inject no `bsGate`, nothing is called and the pack is byte-identical to before this feature.
+
+The reference implementation is the pure `budgetedSelection` function. Give each candidate a `creditMilli` (counterfactual decision credit, permille), a positive integer `tokenCost`, an optional `relevanceMilli` (never scored in the primary run), an `overlapMilli` and `group` for redundancy rescoring, and a `creditValid` of `pass`, `fail` or `unresolved`. Set `budgetTokens` to your token ceiling and `minCreditPermille` to the minimum credit worth spending on. The selector greedily takes the highest credit-per-token candidate, lowers the credit of same-group candidates already represented, and stops when the ceiling or the threshold is reached - it never fills the budget just to fill it.
+
+Read `pack.bsGate` to observe the verdict, the selected ids, the candidates seen and the number withheld. The strictest silence wins the label: `budget-unresolved` > `utility-unresolved` > `governance-unresolved` > `admissibility-unresolved` > `scope-withheld` > `adoption-rejected` > `compositional-block`. Do not read seven chained gates as seven times the protection: the errors may correlate (arXiv 2610.07359).

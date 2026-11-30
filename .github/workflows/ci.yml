@@ -531,9 +531,17 @@ jobs:
             eval/tools/counterfactual_utility.py --check --manifest eval/manifests/counterfactual-utility.json
           python3 -m coverage run --append --branch --include="*/counterfactual_utility.py" \
             eval/tools/counterfactual_utility.py --verify --fixture eval/fixtures/counterfactual-utility.json --manifest eval/manifests/counterfactual-utility.json
+          # R273 budgeted selection reader: an independent Python re-derivation of the greedy
+          # credit-per-token selection, integer rescoring, budget-as-ceiling and three ablations.
+          python3 -m coverage run --append --branch --include="*/budgeted_selection.py" \
+            eval/tools/budgeted_selection.py --self-test
+          python3 -m coverage run --append --branch --include="*/budgeted_selection.py" \
+            eval/tools/budgeted_selection.py --check --manifest eval/manifests/budgeted-selection.json
+          python3 -m coverage run --append --branch --include="*/budgeted_selection.py" \
+            eval/tools/budgeted_selection.py --verify --fixture eval/fixtures/budgeted-selection.json --manifest eval/manifests/budgeted-selection.json
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 59
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 60
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

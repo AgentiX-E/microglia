@@ -9,6 +9,7 @@
 import type {
   Actor,
   AdGate,
+  BsGate,
   CcGate,
   CuGate,
   GgGate,
@@ -174,6 +175,12 @@ export type MicrogliaOptions = {
    * suppressed by `utility-unresolved` — fail-closed. The reading is recorded on `pack.cuGate`.
    */
   readonly cuGate?: CuGate;
+  /**
+   * Budgeted selection gate (R273), called after the utility gate over its survivors. `admit` keeps
+   * the selected whitelist, `unresolved` fails closed with `budget-unresolved`. The reading is on
+   * `pack.bsGate`. Absent is byte-identical.
+   */
+  readonly bsGate?: BsGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**
