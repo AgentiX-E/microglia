@@ -7132,3 +7132,17 @@ the survivors, applies `quarantine` by withholding `flaggedIds`, and turns `unre
 `pack.ggGate`. With no gate injected there is no call, no field and a byte-identical pack, pinned by
 RED-first wiring tests over a real embedded store. The seam makes no multiplicative-safety claim:
 correlated gate errors buy fewer effective layers than independence assumes (arXiv 2610.07359).
+
+### R272 - counterfactual utility seam
+
+The sixth host-injected gate, `cuGate`, runs in `buildPack` after the governance gate and over the set
+that survived every earlier gate. The runtime carries only the callback, the flagged-detrimental-id
+filter, the named `utility-unresolved` fail-closed silence and an observer reading on `pack.cuGate`; the
+pure verifier stays with the host so the core bundle does not carry its bytes. The semantics follow
+MemCredit's policy-conditional marginal decision utility `U_pi(m_i) = E[Q|S+{m_i}] - E[Q|S]` measured by
+paired replay, combined with STALE's implicit-conflict invalidation. Two released-metadata guards
+(`paired`, `state`) gate trust; the signed permille delta gates harm. Only `detrimental` ids are withheld
+and `unresolved` fails closed; neutral ids pass through because utility is sparse. Two ablations remove
+one guard at a time and report newly-detrimental ids, so each guard's contribution is measurable. With
+no gate injected there is no call, no field and a byte-identical pack, pinned by RED-first wiring tests
+over a real embedded store. As before, no multiplicative-safety claim is made for correlated gates.

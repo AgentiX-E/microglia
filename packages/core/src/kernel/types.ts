@@ -428,7 +428,7 @@ export type KnowledgePack = {
    * express it, and why the margin is measured over the candidates rather than over the
    * lines the budget happened to carry.
    */
-  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved';
+  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved' | 'utility-unresolved';
   /**
    * What the pack's units carry, when the host can name a shape.
    *
@@ -479,6 +479,11 @@ export type KnowledgePack = {
    * host declared `ggGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly ggGate?: GgGateReading;
+  /**
+   * What the counterfactual utility gate (R272) read, when a host injected one. Absent unless the
+   * host declared `cuGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly cuGate?: CuGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -644,6 +649,37 @@ export type GgGateReading = GgGateResult & {
 };
 /** Host-injected governance gate. `undefined` at every call site means no gate at all. */
 export type GgGate = (input: GgGateInput) => GgGateResult;
+
+/**
+ * What a host's counterfactual utility gate receives (R272, arXiv 2611.15600 / 2605.06527).
+ *
+ * A memory can be admissible and governed yet still carry negative marginal decision utility -
+ * a stale or replayed experience that makes the present decision worse. The gate reads the surviving
+ * retrieved set the moment it is about to be injected and decides admit / quarantine / unresolved from
+ * released counterfactual credits (paired, state, with/without quality). The runtime records the verdict
+ * as an observer. Deliberately domain-free; the item text is echoed but never consulted.
+ */
+export type CuGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type CuGateInput = {
+  readonly items: readonly CuGateItem[];
+  readonly context: string;
+};
+export type CuGateVerdict = 'admit' | 'quarantine' | 'unresolved';
+/** The reading a host's counterfactual utility gate returns, recorded on the pack as an observer. */
+export type CuGateResult = {
+  readonly verdict: CuGateVerdict;
+  readonly reason: string;
+  readonly flaggedIds: readonly string[];
+};
+export type CuGateReading = CuGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected counterfactual utility gate. `undefined` at every call site means no gate at all. */
+export type CuGate = (input: CuGateInput) => CuGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

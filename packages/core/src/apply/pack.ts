@@ -11,6 +11,8 @@ import type {
   AdGateReading,
   CcGate,
   CcGateReading,
+  CuGate,
+  CuGateReading,
   GgGate,
   GgGateReading,
   KnowledgeItem,
@@ -174,6 +176,18 @@ export type BuildPackOptions = {
    * module — the host closes over that pure function — so the core bundle is unchanged.
    */
   readonly ggGate?: GgGate;
+  /**
+   * Host-injected counterfactual utility gate (R272, arXiv 2611.15600 / 2605.06527). Absent means the
+   * exact pre-R272 pack. Runs after the governance gate, over the set that survived all five earlier
+   * gates, and asks whether a memory has positive marginal decision utility in the present state: a
+   * stale or verbatim-replayed experience can carry negative utility (negative transfer) even when
+   * admissible and governed. `admit` leaves the set alone, `quarantine` withholds the flagged
+   * detrimental ids (neutral memories are retained - utility is sparse), `unresolved` yields an empty
+   * pack suppressed by `utility-unresolved` (fail-closed: an unmeasured or stale credit is never
+   * trusted by default). The reading is recorded on `pack.cuGate` as an observer. The runtime never
+   * imports the gate module - the host closes over that pure function - so the core bundle is unchanged.
+   */
+  readonly cuGate?: CuGate;
 };
 
 export async function buildPack(
@@ -306,6 +320,27 @@ export async function buildPack(
     withheld: afterRa.length - afterGg.length,
   };
 
+  // R272 — the counterfactual utility gate runs after the governance gate, over the set that survived
+  // all five earlier gates. It asks whether a memory still has positive marginal decision utility in
+  // the present state: a stale (STALE implicit conflict) or verbatim-replayed (MemHarness) experience
+  // can hurt even when admissible and governed. Absent means no call, no field, byte-identical. `admit`
+  // leaves the set alone, `quarantine` withholds the flagged detrimental ids (neutral is retained,
+  // because utility is sparse and most memories have no measurable effect), `unresolved` forces an
+  // empty, suppressed pack - fail-closed, because an unmeasured or stale credit is never trusted. The
+  // host closes over the pure counterfactual utility function.
+  const cu = options.cuGate?.({
+    items: afterGg.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const cuFlagged = cu && cu.verdict !== 'admit' ? new Set(cu.flaggedIds) : undefined;
+  const afterCu = !cuFlagged ? afterGg : afterGg.filter((item) => !cuFlagged.has(item.id));
+  const cuUnresolved = cu?.verdict === 'unresolved';
+  const cuReading: CuGateReading | undefined = cu && {
+    ...cu,
+    candidates: afterGg.length,
+    withheld: afterGg.length - afterCu.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -314,28 +349,30 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterGg.length,
+    selected: afterCu.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
-  if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved || ggUnresolved) {
+  if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved || ggUnresolved || cuUnresolved) {
     // Each gate refusal is a named silence, not a retrieval failure: a host that cannot tell "a gate
     // refused this set" from "nothing matched" will lower thresholds until the attack returns. The
-    // strictest gate wins the label — governance unresolved over admissibility unresolved over scope
-    // withholding over adoption rejection over compositional block — because each later gate saw the
-    // survivors of the earlier ones. `unresolved` is strictest: an unverifiable set is withheld, not
-    // served.
-    const suppression = ggUnresolved
-      ? 'governance-unresolved'
-      : raUnresolved
-        ? 'admissibility-unresolved'
-        : sbWithheld
-          ? 'scope-withheld'
-          : adRejected
-            ? 'adoption-rejected'
-            : ccBlocked
-              ? 'compositional-block'
-              : suppressionOf(decision.silentBecause);
+    // strictest gate wins the label — utility unresolved over governance unresolved over admissibility
+    // unresolved over scope withholding over adoption rejection over compositional block — because each
+    // later gate saw the survivors of the earlier ones. `unresolved` is strictest: an unverifiable set
+    // is withheld, not served.
+    const suppression = cuUnresolved
+      ? 'utility-unresolved'
+      : ggUnresolved
+        ? 'governance-unresolved'
+        : raUnresolved
+          ? 'admissibility-unresolved'
+          : sbWithheld
+            ? 'scope-withheld'
+            : adRejected
+              ? 'adoption-rejected'
+              : ccBlocked
+                ? 'compositional-block'
+                : suppressionOf(decision.silentBecause);
     return {
       ...emptyPack(budget),
       ...(suppression === undefined ? {} : { suppressed: suppression }),
@@ -345,6 +382,7 @@ export async function buildPack(
       ...(sbReading === undefined ? {} : { sbGate: sbReading }),
       ...(raReading === undefined ? {} : { raGate: raReading }),
       ...(ggReading === undefined ? {} : { ggGate: ggReading }),
+      ...(cuReading === undefined ? {} : { cuGate: cuReading }),
     };
   }
 
@@ -352,8 +390,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterGg.filter((item) => item.kind !== 'abstention');
-  const absence = afterGg.filter((item) => item.kind === 'abstention');
+  const positive = afterCu.filter((item) => item.kind !== 'abstention');
+  const absence = afterCu.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -379,7 +417,8 @@ export async function buildPack(
   const withAd = adReading === undefined ? withCc : { ...withCc, adGate: adReading };
   const withSb = sbReading === undefined ? withAd : { ...withAd, sbGate: sbReading };
   const withRa = raReading === undefined ? withSb : { ...withSb, raGate: raReading };
-  return ggReading === undefined ? withRa : { ...withRa, ggGate: ggReading };
+  const withGg = ggReading === undefined ? withRa : { ...withRa, ggGate: ggReading };
+  return cuReading === undefined ? withGg : { ...withGg, cuGate: cuReading };
 }
 
 /**

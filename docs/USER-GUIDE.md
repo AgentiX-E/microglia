@@ -9239,3 +9239,25 @@ the strictest named silence wins (`governance-unresolved` > `admissibility-unres
 `scope-withheld` > `adoption-rejected` > `compositional-block`). Injecting no `ggGate` leaves every
 pack byte-identical. The gates are not assumed independent, so do not read five gates as five times the
 protection.
+
+### R272 - the counterfactual utility gate (`cuGate`)
+
+Add a host-injected counterfactual utility gate when you want a memory to be used only if it still helps
+the current decision. Each candidate you score carries two integer decision-quality readings (with and
+without the memory, on a 0-1000 scale), a `paired` guard (were both readings measured from the same
+verified snapshot?), and a `state` guard (is the recorded situation still the current one?). The gate
+computes `delta = with - without`:
+
+- `delta > 0` - beneficial, retained;
+- `delta = 0` - neutral, retained (most memories have no measurable effect; arXiv 2611.15600 reports
+  86.9% sparse);
+- `delta < 0` - detrimental (negative transfer), quarantined - its id is withheld from the prompt;
+- either guard failing or `unresolved` - the credit is untrustworthy, so the whole pack comes back empty
+  and suppressed by `utility-unresolved`.
+
+Inject it as `new Microglia({ ..., cuGate: yourHostFunction })`. The function receives the surviving
+candidates and the live query text and returns `{ verdict, reason, flaggedIds }`. With no `cuGate`
+injected, nothing is called, no field appears, and every pack is byte-identical to before R272. The
+strictest silence wins the label: `utility-unresolved` > `governance-unresolved` >
+`admissibility-unresolved` > `scope-withheld` > `adoption-rejected` > `compositional-block`. Do not read
+six chained gates as six times the protection: the errors may correlate (arXiv 2610.07359).

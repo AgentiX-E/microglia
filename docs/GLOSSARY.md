@@ -3879,3 +3879,13 @@ unresolved fails closed; else granted). Text and the requester label are echoed 
 *Unresolved* has no failure but at least one unverifiable dimension, and is fail-closed (withheld, never
 granted by default). The set verdict is quarantine if any memory is denied, else unresolved if any is
 unresolved, else admit.
+
+### R272 terms
+
+*Counterfactual marginal utility* is the change in decision quality from rendering a memory, measured as
+a paired replay from the same verified snapshot (`with - without`, integer permille). *Beneficial* has a
+positive delta and is retained. *Neutral* has a zero delta and is retained because utility is sparse.
+*Detrimental* has a negative delta (negative transfer) and is quarantined. A memory whose `paired` or
+`state` guard is failing or unresolved has an untrustworthy credit and is marked *unresolved*, which is
+fail-closed: the set is withheld and suppressed by `utility-unresolved`. The set verdict is quarantine
+if any memory is detrimental, else unresolved if any is unresolved, else admit.

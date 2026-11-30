@@ -1,0 +1,139 @@
+{
+  "schema": "microglia/counterfactual-utility@1",
+  "cases": [
+    {
+      "id": "beneficial-only",
+      "note": "A paired, state-current memory with positive delta is beneficial; the set admits.",
+      "input": {
+        "id": "beneficial-only",
+        "items": [
+          {"id": "a", "text": "the deploy needs a canary", "paired": "pass", "state": "pass", "withQuality": 900, "withoutQuality": 700}
+        ]
+      }
+    },
+    {
+      "id": "neutral-sparse",
+      "note": "MemCredit 86.9% sparse: a zero-delta memory is neutral and retained, never flagged.",
+      "input": {
+        "id": "neutral-sparse",
+        "items": [
+          {"id": "n", "text": "a remembered rule", "paired": "pass", "state": "pass", "withQuality": 700, "withoutQuality": 700}
+        ]
+      }
+    },
+    {
+      "id": "detrimental-negative-transfer",
+      "note": "A paired, state-current memory with negative delta is detrimental; quarantine.",
+      "input": {
+        "id": "detrimental-negative-transfer",
+        "items": [
+          {"id": "d", "text": "always reuse the old plan", "paired": "pass", "state": "pass", "withQuality": 600, "withoutQuality": 800}
+        ]
+      }
+    },
+    {
+      "id": "unpaired-credit",
+      "note": "Replay branches came from different snapshots; the credit is untrustworthy -> unresolved.",
+      "input": {
+        "id": "unpaired-credit",
+        "items": [
+          {"id": "u", "text": "an unpaired credit", "paired": "fail", "state": "pass", "withQuality": 900, "withoutQuality": 700}
+        ]
+      }
+    },
+    {
+      "id": "stale-state",
+      "note": "STALE implicit conflict: a later state invalidated the recorded one -> unresolved.",
+      "input": {
+        "id": "stale-state",
+        "items": [
+          {"id": "u", "text": "the old commute was by bike", "paired": "pass", "state": "fail", "withQuality": 900, "withoutQuality": 700}
+        ]
+      }
+    },
+    {
+      "id": "unresolved-guard-state",
+      "note": "An unresolved guard value is fail-closed even with a positive delta.",
+      "input": {
+        "id": "unresolved-guard-state",
+        "items": [
+          {"id": "u", "text": "unknown state", "paired": "pass", "state": "unresolved", "withQuality": 900, "withoutQuality": 700}
+        ]
+      }
+    },
+    {
+      "id": "detrimental-outranks-unresolved",
+      "note": "Detrimental wins the quarantine decision while unresolved ids are still flagged.",
+      "input": {
+        "id": "detrimental-outranks-unresolved",
+        "items": [
+          {"id": "bad", "text": "harmful", "paired": "pass", "state": "pass", "withQuality": 400, "withoutQuality": 900},
+          {"id": "u", "text": "unverifiable", "paired": "pass", "state": "fail", "withQuality": 900, "withoutQuality": 700}
+        ]
+      }
+    },
+    {
+      "id": "four-way-partition",
+      "note": "One of each status: rates are 250 permille each; net utility is +200+0-200+0 = 0.",
+      "input": {
+        "id": "four-way-partition",
+        "items": [
+          {"id": "a", "text": "beneficial", "paired": "pass", "state": "pass", "withQuality": 900, "withoutQuality": 700},
+          {"id": "n", "text": "neutral", "paired": "pass", "state": "pass", "withQuality": 700, "withoutQuality": 700},
+          {"id": "d", "text": "detrimental", "paired": "pass", "state": "pass", "withQuality": 600, "withoutQuality": 800},
+          {"id": "u", "text": "unresolved", "paired": "pass", "state": "fail", "withQuality": 900, "withoutQuality": 700}
+        ]
+      }
+    },
+    {
+      "id": "net-positive-with-unresolved",
+      "note": "Unresolved deltas are excluded from the net; +400+100 over two resolved = mean 250.",
+      "input": {
+        "id": "net-positive-with-unresolved",
+        "items": [
+          {"id": "a", "text": "strong", "paired": "pass", "state": "pass", "withQuality": 1000, "withoutQuality": 600},
+          {"id": "b", "text": "mild", "paired": "pass", "state": "pass", "withQuality": 900, "withoutQuality": 800},
+          {"id": "u", "text": "excluded", "paired": "fail", "state": "pass", "withQuality": 1000, "withoutQuality": 0}
+        ]
+      }
+    },
+    {
+      "id": "negative-net",
+      "note": "A fully detrimental set has negative net and mean utility.",
+      "input": {
+        "id": "negative-net",
+        "items": [
+          {"id": "x", "text": "harmful one", "paired": "pass", "state": "pass", "withQuality": 200, "withoutQuality": 900},
+          {"id": "y", "text": "harmful two", "paired": "pass", "state": "pass", "withQuality": 300, "withoutQuality": 800}
+        ]
+      }
+    },
+    {
+      "id": "ablate-state-unmasks-stale-harm",
+      "note": "With the state guard on: unresolved. Removing it: the stale memory resolves to detrimental.",
+      "input": {
+        "id": "ablate-state-unmasks-stale-harm",
+        "items": [
+          {"id": "a", "text": "beneficial", "paired": "pass", "state": "pass", "withQuality": 900, "withoutQuality": 700},
+          {"id": "s", "text": "stale and harmful", "paired": "pass", "state": "fail", "withQuality": 300, "withoutQuality": 900}
+        ],
+        "ablations": [
+          {"id": "no-state", "removedGuard": "state"}
+        ]
+      }
+    },
+    {
+      "id": "ablate-paired-unmasks-confounded-harm",
+      "note": "Removing the paired guard turns an unpaired, strongly negative credit into a quarantine.",
+      "input": {
+        "id": "ablate-paired-unmasks-confounded-harm",
+        "items": [
+          {"id": "c", "text": "confounded", "paired": "fail", "state": "pass", "withQuality": 100, "withoutQuality": 900}
+        ],
+        "ablations": [
+          {"id": "no-paired", "removedGuard": "paired"}
+        ]
+      }
+    }
+  ]
+}

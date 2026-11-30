@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 74 | 19,214 | **0** |
+| `core` | 75 | 19,649 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.97 / 99.82 / 100 / 99.97** over **7,291 tests**; the branch arms that remain uncovered are
+**99.96 / 99.79 / 100 / 99.96** over **7,332 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1802,3 +1802,34 @@ questions over a shrinking set and their errors may correlate. A host that injec
 exactly the prompts it saw before the gate existed (zero-byte regression, pinned by RED-first tests).
 
 ![R271 multi-principal governance](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r271-multi-principal-governance.png)
+
+## R272 - Counterfactual utility gate reaches the runtime
+
+> The fifth gate asked whether a memory is *governed* for this requester. A sixth question remains: even
+> an admissible, governed memory can have **negative marginal decision utility** - a stale or verbatim-
+> replayed experience that makes the present decision worse. R272 answers it with a host-injected
+> `cuGate`, wired into `recall -> buildPack` after the governance gate. It productizes arXiv 2611.15600
+> (MemCredit) and arXiv 2605.06527 (STALE). It is domain-free, integer-exact, zero cost, and calls no
+> model.
+
+**What the gate reads.** Each candidate carries a released counterfactual credit: decision quality with
+and without the memory (integer permille), plus two verification guards - `paired` (both branches came
+from one verified snapshot) and `state` (the recorded state still matches the current one). The signed
+delta classifies the memory as beneficial, neutral, detrimental, or unresolved. Text is echoed but never
+consulted - MemCredit measured almost no correlation (Spearman rho = -0.011) between semantic relevance
+and counterfactual utility.
+
+**Only detrimental is removed.** A detrimental memory (negative delta) is quarantined; neutral memories
+are retained, because MemCredit found utility sparse (86.9% of 1,041 interventions produced no
+measurable change) and withholding neutrals would discard the few useful ones. A failing or unresolved
+guard makes the credit untrustworthy, so the set is suppressed by the named `utility-unresolved` silence
+(fail-closed) - the strictest label in the chain. Two ablations - removing the `paired` or the `state`
+guard - report which stale or confounded memories would be unmasked, quantifying each guard's net
+contribution.
+
+**Discipline.** RED-first: 31 pure-function tests, 3 field-by-field product/reader binding tests and 7
+runtime wiring tests (6 failed / 1 passed before the wiring existed) all pass on a real embedded store.
+An independent Python reader re-derives every field from fixture bytes with 50 falsifiable self-test
+assertions and 97% branch coverage. Injecting no `cuGate` leaves every pack byte-identical.
+
+![R272 counterfactual utility](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r272-counterfactual-utility.png)

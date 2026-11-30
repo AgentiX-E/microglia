@@ -481,6 +481,29 @@ export {
 } from './governance-gate.js';
 
 export {
+  CU_ABLATABLE,
+  CU_GUARDS,
+  CU_QUALITY_MAX,
+  CU_REASONS,
+  CU_STATUSES,
+  CU_TRI_STATES,
+  CU_VERDICTS,
+  counterfactualUtility,
+  type CounterfactualUtilityGate,
+  type CounterfactualUtilityInput,
+  type CuAblation,
+  type CuAblationReading,
+  type CuGuard,
+  type CuItem,
+  type CuItemStatus,
+  type CuReason,
+  type CuStatus,
+  type CuTri,
+  type CuVerdict,
+  type UtilityRates,
+} from './counterfactual-utility.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

@@ -184,10 +184,21 @@ import { build } from 'esbuild';
  * host. It runs after the admissibility gate over the survivors, is absent by default, and changes no byte
  * when absent or admitting. Measured 57,184 raw and 19,605 gzip at this commit, so the raise is 116 raw
  * and 195 gzip of headroom: a mechanism by this file's own rule, not padding.
+ *
+ * Raised again on 2026-11-30, 57,300 -> 57,900 raw and 19,800 -> 19,900 gzip, for a sixth mechanism:
+ * the counterfactual utility gate hook (R272, arXiv 2611.15600 MemCredit / 2605.06527 STALE). A memory
+ * can be admissible and governed yet still carry negative marginal decision utility — a stale or
+ * verbatim-replayed experience that makes the present decision worse (negative transfer). The runtime
+ * carries only the host-injected `cuGate` call, the flagged-detrimental-id filter, the named
+ * `utility-unresolved` fail-closed silence and its observer reading; neutral memories are retained
+ * because utility is sparse; the pure gate module stays with the host. It runs after the governance
+ * gate over the survivors, is absent by default, and changes no byte when absent or admitting.
+ * Measured 57,607 raw and 19,730 gzip at this commit, so the raise is 293 raw and 170 gzip of headroom:
+ * a mechanism by this file's own rule, not padding.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 57300, gzip: 19800 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 57900, gzip: 19900 },
 ];
 
 const probe = process.argv.includes('--probe');

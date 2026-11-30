@@ -10,6 +10,7 @@ import type {
   Actor,
   AdGate,
   CcGate,
+  CuGate,
   GgGate,
   RaGate,
   SbGate,
@@ -163,6 +164,16 @@ export type MicrogliaOptions = {
    * `pack.ggGate` as an observer.
    */
   readonly ggGate?: GgGate;
+  /**
+   * Optional counterfactual utility gate (R272, arXiv 2611.15600 / 2605.06527). The pure verifier is
+   * deliberately not bundled into core — the host closes over it and passes the callback here. It
+   * receives the set that survived the earlier gates plus the live request, and asks whether a memory
+   * still has positive marginal decision utility in the present state (a stale or replayed experience
+   * can carry negative utility). `admit` leaves the pack untouched, `quarantine` withholds the flagged
+   * detrimental ids (neutral is retained — utility is sparse), `unresolved` yields an empty pack
+   * suppressed by `utility-unresolved` — fail-closed. The reading is recorded on `pack.cuGate`.
+   */
+  readonly cuGate?: CuGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**
