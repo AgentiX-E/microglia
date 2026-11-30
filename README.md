@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 79 | 21,880 | **0** |
+| `core` | 79 | 21,969 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1997,3 +1997,17 @@ The gate exposes two real, falsifiable ablation axes. Neutralising `claim-drift`
 `pnpm check` passes with the full suite green. The reader is at 98% branch coverage and the replay tool at 97%, both above the 95% floor; the README layer census moved from 21,479 to 21,880 core lines (one new module). Bundle ceilings were raised deliberately only after measurement: raw 60,592 (292 over the old 60,300) and gzip 20,586 (14 under the old 20,600), both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
 ![R283 consolidation-fidelity replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r283-consolidation-fidelity-replay.png)
+
+## R284 - Dependency-tether gate: non-local invalidation at injection time
+
+A cached verdict can outlive every reason that licensed it. The Tether study (arXiv 2610.25123) formalises this: a "library passed" verdict rests on a model that passed, which rests on a signing key that was valid; when the key is revoked the advisory names only the key, and the cached verdict never shares a retrieval window with the revocation. An agent reading a fact memory publishes **62%** of objects whose failure lies upstream (Mem0 42%, A-Mem 8.9%, Graphiti 8.7%); recording the exact object versions a verdict derives from and withdrawing it when any of them is, transitively, failed or superseded anywhere in the store cuts that to **0.3% with 37% fewer verification calls**. The failure is non-local, so a gate that only checks the version pairs handed to it for in-window items cannot see it.
+
+R284 closes this with `dependencyTether`, a deterministic, pure, zero-cost gate that was already certified under the three-reader contract (manifest / independent Python reader / shipped TypeScript product, 16 cases, zero drift) but was never called by the product's real `recall` path. It is now the **fifteenth** host-injected gate, `dtGate`, in `buildPack`, after `cfGate`. The strict ladder (by severity, not check order) is `dependency-failed` and `dependency-superseded` to `withdraw`, `provenance-missing` to `recheck`, `all-current` and `no-candidates` to `trust`. The retrieval window is inert - recorded and echoed, never consulted - because invalidation is non-local.
+
+`dtGate` has no `unresolved` rung and introduces no named silence: `trust`/`recheck` keep the ids (`recheck` is recorded for the host to narrow a verdict whose provenance was not captured), `withdraw` withholds the flagged stale ids, and an emptied pack is left to `decideSpeak`. The runtime imports no gate module - the host closes over the pure function and its per-item derivation ledger - so a host that injects no gate renders byte-identically. Its three real ablation axes (transitive, superseded, provenance) make its contribution falsifiable; its native verdict vocabulary is bound to the replay through an explicit disposition map (`withdraw` to neutralised, `recheck` to reweighted, `trust` to clean), never flattened. The negative-effect replay grows from **eleven gates / 141 cases to twelve gates / 157 cases** (schema `@6`). All five hypotheses hold with zero drift: H1 three-reader agreement (157 cases), H2 reachability (78 neutralised, 12 fail-closed), H3 ablation measurability (35 flips), H4 strictest silence order, and H5 no new silence - now guarding six deterministic filter gates (`ocGate`/`fmrGate`/`tvGate`/`riGate`/`cfGate`/`dtGate`).
+
+`dtGate` is orthogonal to `evGate`: the latter checks the local version pairs the caller supplies for in-window items, while `dtGate` walks derivation edges across the whole store and withdraws a verdict whose premise failed beyond the retrieval window. Both are deterministic and model-free; the 62%/0.3% figures are reader-binding constants only, never a microglia score. Microglia has no submission on these benchmarks, claims no cortex link, and stays a general memory-injection readback - not tied to nl2sql, text2charts or data2charts.
+
+`pnpm check` passes with the full suite green. The reader and replay tools remain above the 95% branch-coverage floor; the README layer census moved from 21,880 to 21,969 core lines (no new runtime module, only passthrough bytes). The bundle ceiling was raised deliberately only after measurement: raw 60,942 (192 over the old 60,750) moved to 61,250, gzip stayed inside its ceiling. Zero model calls, CNY 0.
+
+![R284 dependency-tether replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r284-dependency-tether-replay.png)

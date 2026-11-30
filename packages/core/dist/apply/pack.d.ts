@@ -1,4 +1,4 @@
-import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate } from '../kernel/index.js';
+import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -234,6 +234,17 @@ export type BuildPackOptions = {
      * source-episode ledger; absent means no call, no field and a byte-identical pack.
      */
     readonly cfGate?: CfGate;
+    /**
+     * Fifteenth gate (R284): dependency tether over the survivors. A cached verdict can outlive every reason that
+     * licensed it — the revocation of an upstream object version is non-local and never shares the retrieval
+     * window with the verdict (arXiv 2610.25123: 62% unsafe on a fact memory, 0.3% with tethering). This gate
+     * withdraws a verdict whose derivation chain is failed or superseded anywhere in the store (`withdraw`),
+     * keeps a verdict whose provenance was not captured for the host to narrow (`recheck`), and keeps a fully
+     * current verdict (`trust`). Deterministic and total, so no `unresolved` rung and no named silence. The
+     * reading is recorded on `pack.dtGate` as an observer; the host closes over the pure `dependencyTether`
+     * function and its per-item derivation ledger; absent means no call, no field and a byte-identical pack.
+     */
+    readonly dtGate?: DtGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map

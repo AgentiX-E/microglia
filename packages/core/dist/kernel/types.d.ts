@@ -485,6 +485,11 @@ export type KnowledgePack = {
      * host declared `cfGate`, so every pack written before the hook existed is byte-identical.
      */
     readonly cfGate?: CfGateReading;
+    /**
+     * What the dependency-tether gate (R284) read, when a host injected one. Absent unless the
+     * host declared `dtGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly dtGate?: DtGateReading;
 };
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
 export type CcGateItem = {
@@ -932,6 +937,36 @@ export type CfGateReading = CfGateResult & {
 };
 /** Host-injected consolidation-fidelity gate. `undefined` at every call site means no gate at all. */
 export type CfGate = (input: CfGateInput) => CfGateResult;
+/**
+ * A candidate the host checks for dependency tether. pack.ts carries only `id`/`text`; the host closes over
+ * the per-item derivation ledger (edges, failures, latest versions) and calls the pure `dependencyTether`
+ * function itself — the same seam cfGate uses, so the runtime imports no gate module. Invalidation is
+ * non-local: a revocation the retrieval window cannot see still withdraws a cached verdict (arXiv 2610.25123).
+ */
+export type DtItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type DtGateInput = {
+    readonly items: readonly DtItem[];
+    /** Inert host context, echoed to the reader; never consulted — invalidation is non-local. */
+    readonly context: string;
+};
+export type DtGateVerdict = 'trust' | 'recheck' | 'withdraw';
+export type DtGateResult = {
+    readonly verdict: DtGateVerdict;
+    readonly reason: string;
+    /** Ids withheld from the pack (a derivation is failed or superseded somewhere in the store). */
+    readonly flaggedIds: readonly string[];
+    /** Ids kept but down-weighted by the host (provenance was not captured, so currency is unproven). */
+    readonly reweightedIds: readonly string[];
+};
+export type DtGateReading = DtGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected dependency-tether gate. `undefined` at every call site means no gate at all. */
+export type DtGate = (input: DtGateInput) => DtGateResult;
 /** The five ways a pack comes back empty. */
 export declare const SPEAK_SILENCES: readonly ["nothing-matched", "nothing-covered", "nothing-corroborated", "nothing-selected", "no-leader"];
 export type SpeakSilence = (typeof SPEAK_SILENCES)[number];

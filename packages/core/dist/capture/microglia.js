@@ -107,6 +107,11 @@ export class Microglia {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     cfGate;
+    /**
+     * See `MicrogliaOptions.dtGate`; `undefined` means this host injects no dependency-tether gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    dtGate;
     creditEnabled;
     corroborationFloor;
     /**
@@ -159,6 +164,7 @@ export class Microglia {
         this.tvGate = options.tvGate;
         this.riGate = options.riGate;
         this.cfGate = options.cfGate;
+        this.dtGate = options.dtGate;
         this.creditEnabled = options.credit ?? true;
         this.editSemantics = options.editSemantics;
         this.corroborationFloor = options.corroborationFloor;
@@ -258,6 +264,8 @@ export class Microglia {
             ...(this.riGate === undefined ? {} : { riGate: this.riGate }),
             // R283: absent on every host that injected no consolidation-fidelity gate, so the pack is byte-identical.
             ...(this.cfGate === undefined ? {} : { cfGate: this.cfGate }),
+            // R284: absent on every host that injected no dependency-tether gate, so the pack is byte-identical.
+            ...(this.dtGate === undefined ? {} : { dtGate: this.dtGate }),
         });
         // An empty pack for a reason is not the same as an empty pack for no reason, and a
         // host that cannot tell them apart will read this silence as a retrieval failure.

@@ -261,10 +261,15 @@ import { build } from 'esbuild';
  * to 60,750 (158 headroom). Gzip did not cross but sits 14 B from the ceiling, which is inside normal
  * build variance, so it is raised to 20,750 as well rather than leaving CI on a knife edge. Both moves
  * are recorded beside the measurement that forced them.
+ *
+ * R284 wired the fifteenth gate (dependency tether). The DtGate type family, the pack.ts call site and
+ * the capture-layer passthrough add real bytes: measured 60,942 raw (192 over the 60,750 ceiling) and
+ * 20,691 gzip (59 under the 20,750 ceiling). Raw crossed, so raw is raised deliberately to 61,250
+ * (308 headroom). Gzip did not cross, so it stays put. Only the dimension that crossed moves.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 60750, gzip: 20750 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 61250, gzip: 20750 },
 ];
 
 const probe = process.argv.includes('--probe');

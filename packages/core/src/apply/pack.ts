@@ -38,6 +38,8 @@ import type {
   RiGateReading,
   CfGate,
   CfGateReading,
+  DtGate,
+  DtGateReading,
 } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -276,6 +278,18 @@ export type BuildPackOptions = {
    * source-episode ledger; absent means no call, no field and a byte-identical pack.
    */
   readonly cfGate?: CfGate;
+
+  /**
+   * Fifteenth gate (R284): dependency tether over the survivors. A cached verdict can outlive every reason that
+   * licensed it — the revocation of an upstream object version is non-local and never shares the retrieval
+   * window with the verdict (arXiv 2610.25123: 62% unsafe on a fact memory, 0.3% with tethering). This gate
+   * withdraws a verdict whose derivation chain is failed or superseded anywhere in the store (`withdraw`),
+   * keeps a verdict whose provenance was not captured for the host to narrow (`recheck`), and keeps a fully
+   * current verdict (`trust`). Deterministic and total, so no `unresolved` rung and no named silence. The
+   * reading is recorded on `pack.dtGate` as an observer; the host closes over the pure `dependencyTether`
+   * function and its per-item derivation ledger; absent means no call, no field and a byte-identical pack.
+   */
+  readonly dtGate?: DtGate;
 };
 
 export async function buildPack(
@@ -586,6 +600,25 @@ export async function buildPack(
     withheld: afterRi.length - afterCf.length,
   };
 
+  // Fifteenth gate (R284): dependency tether over the survivors. A verdict can outlive every reason that
+  // licensed it, because the revocation of an upstream object version is non-local — it never shares the
+  // retrieval window with the cached verdict (arXiv 2610.25123: 62% unsafe on a fact memory, Mem0 42%,
+  // A-Mem 8.9%, Graphiti 8.7%; tethering cuts that to 0.3% with 37% fewer checks). `withdraw` withholds the
+  // stale ids, `recheck` is observer-only for the host to narrow a verdict whose provenance was not captured,
+  // `trust` keeps them. Deterministic and total, so no `unresolved` rung and no named silence: an empty pack
+  // is left to `decideSpeak`. The host closes over the per-item derivation ledger.
+  const dt = options.dtGate?.({
+    items: afterCf.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const dtFlagged = dt ? new Set(dt.flaggedIds) : undefined;
+  const afterDt = !dtFlagged ? afterCf : afterCf.filter((item) => !dtFlagged.has(item.id));
+  const dtReading: DtGateReading | undefined = dt && {
+    ...dt,
+    candidates: afterCf.length,
+    withheld: afterCf.length - afterDt.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -594,7 +627,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterCf.length,
+    selected: afterDt.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -642,6 +675,7 @@ export async function buildPack(
       ...(tvReading === undefined ? {} : { tvGate: tvReading }),
       ...(riReading === undefined ? {} : { riGate: riReading }),
       ...(cfReading === undefined ? {} : { cfGate: cfReading }),
+      ...(dtReading === undefined ? {} : { dtGate: dtReading }),
     };
   }
 
@@ -649,8 +683,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterCf.filter((item) => item.kind !== 'abstention');
-  const absence = afterCf.filter((item) => item.kind === 'abstention');
+  const positive = afterDt.filter((item) => item.kind !== 'abstention');
+  const absence = afterDt.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -685,7 +719,8 @@ export async function buildPack(
   const withFmr = fmrReading === undefined ? withOc : { ...withOc, fmrGate: fmrReading };
   const withTv = tvReading === undefined ? withFmr : { ...withFmr, tvGate: tvReading };
   const withRi = riReading === undefined ? withTv : { ...withTv, riGate: riReading };
-  return cfReading === undefined ? withRi : { ...withRi, cfGate: cfReading };
+  const withCf = cfReading === undefined ? withRi : { ...withRi, cfGate: cfReading };
+  return dtReading === undefined ? withCf : { ...withCf, dtGate: dtReading };
 }
 
 /**

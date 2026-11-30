@@ -33,6 +33,7 @@ import type {
   TvGate,
   RiGate,
   CfGate,
+  DtGate,
   Clock,
   ErasureReport,
   ErasureSelector,
@@ -166,6 +167,11 @@ export class Microglia implements RunHost {
    * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
    */
   private readonly cfGate: CfGate | undefined;
+  /**
+   * See `MicrogliaOptions.dtGate`; `undefined` means this host injects no dependency-tether gate.
+   * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+   */
+  private readonly dtGate: DtGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -225,6 +231,7 @@ export class Microglia implements RunHost {
     this.tvGate = options.tvGate;
     this.riGate = options.riGate;
     this.cfGate = options.cfGate;
+    this.dtGate = options.dtGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -332,6 +339,8 @@ export class Microglia implements RunHost {
         ...(this.riGate === undefined ? {} : { riGate: this.riGate }),
         // R283: absent on every host that injected no consolidation-fidelity gate, so the pack is byte-identical.
         ...(this.cfGate === undefined ? {} : { cfGate: this.cfGate }),
+        // R284: absent on every host that injected no dependency-tether gate, so the pack is byte-identical.
+        ...(this.dtGate === undefined ? {} : { dtGate: this.dtGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

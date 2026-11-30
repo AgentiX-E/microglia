@@ -6,7 +6,7 @@
  * discover the rest when it needs it. Nothing here renders UI, opens a socket,
  * or knows what a "user" is beyond a hashed actor type.
  */
-import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
+import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';
@@ -226,6 +226,14 @@ export type MicrogliaOptions = {
      * recorded on `pack.cfGate`. Absent is byte-identical.
      */
     readonly cfGate?: CfGate;
+    /**
+     * Fifteenth gate (R284): a host-injected dependency-tether gate. The host closes over the pure
+     * `dependencyTether` function and each item's derivation ledger, withdrawing a cached verdict whose
+     * upstream versions are failed or superseded anywhere in the store (non-local invalidation, arXiv
+     * 2610.25123), and recording `recheck` items for the host to narrow. Deterministic and total: no
+     * `unresolved` rung, no named silence. The reading is recorded on `pack.dtGate`. Absent is byte-identical.
+     */
+    readonly dtGate?: DtGate;
     /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
     readonly credit?: boolean;
     /**

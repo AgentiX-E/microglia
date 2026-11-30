@@ -22,6 +22,7 @@ import type {
   TvGate,
   RiGate,
   CfGate,
+  DtGate,
   Clock,
   Json,
   JsonObject,
@@ -251,6 +252,14 @@ export type MicrogliaOptions = {
    * recorded on `pack.cfGate`. Absent is byte-identical.
    */
   readonly cfGate?: CfGate;
+  /**
+   * Fifteenth gate (R284): a host-injected dependency-tether gate. The host closes over the pure
+   * `dependencyTether` function and each item's derivation ledger, withdrawing a cached verdict whose
+   * upstream versions are failed or superseded anywhere in the store (non-local invalidation, arXiv
+   * 2610.25123), and recording `recheck` items for the host to narrow. Deterministic and total: no
+   * `unresolved` rung, no named silence. The reading is recorded on `pack.dtGate`. Absent is byte-identical.
+   */
+  readonly dtGate?: DtGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

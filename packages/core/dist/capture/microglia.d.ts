@@ -98,6 +98,11 @@ export declare class Microglia implements RunHost {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     private readonly cfGate;
+    /**
+     * See `MicrogliaOptions.dtGate`; `undefined` means this host injects no dependency-tether gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly dtGate;
     private readonly creditEnabled;
     private readonly corroborationFloor;
     /**
