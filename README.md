@@ -799,14 +799,14 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 78 | 21,109 | **0** |
+| `core` | 78 | 21,205 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,308 | 0 |
 
-**The scenario is 2.3% of the production tree and none of it is in the library.** `core` names no
+**The scenario is 2.2% of the production tree and none of it is in the library.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 25 modules that keep a scenario word outside the adapter each carry a reason in the
@@ -1885,3 +1885,13 @@ Ten wiring tests pin the two falsifiable properties: zero-byte regression when n
 `pnpm check` passes with 7,502 tests at 99.95/99.74/100/99.95 coverage (375 files), with 10 new tests in `obsolete-competition-wiring.test.ts`; no mocks, every guard exercised. The bundle budget's gzip ceiling was raised deliberately from 20,100 to 20,300 (measured 20,184; raw stayed inside 59,400), and the README core line census moved from 21,023 to 21,109. Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no leaderboard submission. This is a general memory-injection gate, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
 
 ![R277 obsolete-competition gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r277-obsolete-competition-gate.png)
+
+## R278 - False-memory-resistance gate (the eleventh runtime gate, at zero cost)
+
+Ten gates decide whether a memory may enter the pack, but all of them assumed that if a statement was retrieved it was genuinely stated by the user. HaluMem (arXiv 2511.03506, EMNLP 2026) — the first operation-level hallucination benchmark for memory systems — shows that systems fabricate during extraction and updating and then propagate those fabrications into answering: on HaluMem-Long MemOS reaches 81.90% extraction recall yet only 28.85% false-memory resistance, and a sleep-consolidation study finds that plausible false details are stored as facts (40%-corruption QA 40% vs clean 75%) while obvious noise such as Moby-Dick text is recognised and dropped. A memory the assistant invented and the user never confirmed is otherwise stored as if the user had said it, then retrieved as evidence for a claim the user never made. R278 wires the deterministic `falseMemoryResistance` function (R263, already validated on its own fixture, reader and manifest) into `buildPack` as the eleventh host-injected gate, `fmrGate`, after `ocGate`.
+
+The gate is a three-way decision mapped faithfully from the pure function: `admit` (a user-stated or user-confirmed fact) is byte-identical; `reweight` (an assistant mention the user never confirmed but that has corroboration) keeps the ids and records `reweightedIds` for the host to down-weight; `reject` (an unconfirmed, uncorroborated assistant-only claim) withholds `flaggedIds = rejectedIds`. The pure function is deterministic and total — malformed input is refused before the gate is called — so there is no `unresolved` rung and no new named silence: a pack emptied by rejection is decided by `decideSpeak`, leaving the strictest-silence priority chain unchanged. The host closes over the origin/confirmation/corroboration metadata, keeping `fmrGate` orthogonal to `ocGate` (version supersession), `evGate` (evidence descent and dependency revocation) and `apGate` (post-retrieval applicability): each reads different metadata and fires on a different failure.
+
+Eleven wiring tests pin the falsifiable properties: zero-byte regression when no gate is injected, each of the three verdicts' product effect (admit/reweight keep, reject withholds), census-and-render agreement on the post-gate set (the R277 last-centimetre defect), ordering after `ocGate`, and three end-to-end tests running the *real* pure function through a host closure into the real pack — an assistant-only false memory is rejected end-to-end, a user-stated fact is byte-identical, a corroborated mention is reweighted and kept. `pnpm check` passes with 7,513 tests at 99.95/99.73/100/99.95 coverage (376 files); no mocks, every guard exercised. The bundle budget's raw ceiling was raised deliberately from 59,400 to 59,650 (measured 59,543; gzip stayed inside 20,300), and the README core line census moved from 21,109 to 21,205. Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no leaderboard submission. This is a general memory-injection gate, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
+
+![R278 false-memory-resistance gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r278-false-memory-resistance-gate.png)

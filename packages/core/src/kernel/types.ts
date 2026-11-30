@@ -500,6 +500,11 @@ export type KnowledgePack = {
    * host declared `ocGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly ocGate?: OcGateReading;
+  /**
+   * What the false-memory-resistance gate (R278) read, when a host injected one. Absent unless the
+   * host declared `fmrGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly fmrGate?: FmrGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -827,6 +832,42 @@ export type OcGateReading = OcGateResult & {
 };
 /** Host-injected obsolete-competition gate. `undefined` at every call site means no gate at all. */
 export type OcGate = (input: OcGateInput) => OcGateResult;
+
+/**
+ * R278 false-memory-resistance gate, eleventh in the chain. The host closes over the deterministic
+ * `falseMemoryResistance` function, which asks whether a candidate was stated by the user or merely
+ * mentioned by the assistant without confirmation or corroboration — an assistant-invented memory
+ * the user never confirmed is stored as if it were a fact (HaluMem, arXiv 2511.03506, EMNLP 2026).
+ * The pure function is deterministic and total, so there is no `unresolved` rung: malformed candidates
+ * are refused before this gate is called. Three verdicts map faithfully: `admit`/`reweight` keep the
+ * ids (`reweight` is recorded for the host to down-weight), `reject` withholds the flagged ids. It is
+ * a pure withdrawal on `reject` and introduces no named silence — a set emptied by rejection is decided
+ * by `decideSpeak`. The host closes over the per-candidate origin/confirmation/corroboration metadata,
+ * which the runtime never imports; the reading is recorded on `pack.fmrGate` as an observer.
+ */
+export type FmrGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type FmrGateInput = {
+  readonly items: readonly FmrGateItem[];
+  readonly context: string;
+};
+export type FmrGateVerdict = 'admit' | 'reweight' | 'reject';
+export type FmrGateResult = {
+  readonly verdict: FmrGateVerdict;
+  readonly reason: string;
+  /** Ids the gate withheld from the set (assistant-invented false memories). */
+  readonly flaggedIds: readonly string[];
+  /** Ids kept but down-weighted by the host (unconfirmed yet corroborated mentions). */
+  readonly reweightedIds: readonly string[];
+};
+export type FmrGateReading = FmrGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected false-memory-resistance gate. `undefined` at every call site means no gate at all. */
+export type FmrGate = (input: FmrGateInput) => FmrGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

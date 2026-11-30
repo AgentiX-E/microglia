@@ -227,10 +227,17 @@ import { build } from 'esbuild';
  * retire that empties the pack is left to `decideSpeak`. Measured 59,184 raw and 20,184 gzip at this
  * commit — raw stayed inside 59,400, gzip crossed 20,100 by 84, so the gzip ceiling is raised
  * deliberately to 20,300 (116 headroom on the measured value, and only the dimension that crossed).
+ *
+ * R278 added an eleventh hook, the false-memory-resistance gate (`fmrGate`, arXiv 2511.03506 HaluMem,
+ * EMNLP 2026): the runtime carries only the injected call, the flagged-id filter and its observer
+ * reading. Like ocGate it has no named silence — the pure function is deterministic and total, so a
+ * pack emptied by rejection is left to `decideSpeak`. Measured 59,543 raw and 20,275 gzip at this
+ * commit — raw crossed 59,400 by 143, so the raw ceiling is raised deliberately to 59,650 (107 headroom).
+ * Gzip stayed inside 20,300 and is left unchanged: this file raises only the dimension that crossed.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 59400, gzip: 20300 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 59650, gzip: 20300 },
 ];
 
 const probe = process.argv.includes('--probe');

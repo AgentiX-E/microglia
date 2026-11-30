@@ -14,6 +14,7 @@ import type {
   CcGate,
   CuGate,
   EvGate,
+  FmrGate,
   GgGate,
   OcGate,
   RaGate,
@@ -208,6 +209,16 @@ export type MicrogliaOptions = {
    * and no named silence. The reading is recorded on `pack.ocGate`. Absent is byte-identical.
    */
   readonly ocGate?: OcGate;
+  /**
+   * False-memory-resistance gate (R278), called after the obsolete-competition gate. The host closes
+   * over the deterministic `falseMemoryResistance` function, which rejects a memory the assistant
+   * invented and the user never confirmed and had no corroboration (HaluMem 2511.03506, EMNLP 2026).
+   * `admit`/`reweight` are inert on the ids (`reweight` is recorded for the host to down-weight),
+   * `reject` withholds the flagged ids. The pure function is deterministic and total, so there is no
+   * `unresolved` rung and no named silence. The reading is recorded on `pack.fmrGate`. Absent is
+   * byte-identical.
+   */
+  readonly fmrGate?: FmrGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

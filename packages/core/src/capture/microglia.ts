@@ -25,6 +25,7 @@ import type {
   CcGate,
   CuGate,
   EvGate,
+  FmrGate,
   GgGate,
   OcGate,
   RaGate,
@@ -142,6 +143,11 @@ export class Microglia implements RunHost {
    * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
    */
   private readonly ocGate: OcGate | undefined;
+  /**
+   * See `MicrogliaOptions.fmrGate`; `undefined` means this host injects no false-memory-resistance gate.
+   * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+   */
+  private readonly fmrGate: FmrGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -197,6 +203,7 @@ export class Microglia implements RunHost {
     this.evGate = options.evGate;
     this.apGate = options.apGate;
     this.ocGate = options.ocGate;
+    this.fmrGate = options.fmrGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -296,6 +303,8 @@ export class Microglia implements RunHost {
         ...(this.apGate === undefined ? {} : { apGate: this.apGate }),
         // R277: absent on every host that injected no obsolete-competition gate, so the pack is byte-identical.
         ...(this.ocGate === undefined ? {} : { ocGate: this.ocGate }),
+        // R278: absent on every host that injected no false-memory-resistance gate, so the pack is byte-identical.
+        ...(this.fmrGate === undefined ? {} : { fmrGate: this.fmrGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

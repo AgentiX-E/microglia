@@ -19,6 +19,8 @@ import type {
   CuGateReading,
   EvGate,
   EvGateReading,
+  FmrGate,
+  FmrGateReading,
   GgGate,
   GgGateReading,
   KnowledgeItem,
@@ -226,6 +228,16 @@ export type BuildPackOptions = {
    * module; the host closes over the pure `obsoleteCompetition` function.
    */
   readonly ocGate?: OcGate;
+  /**
+   * False-memory-resistance gate (R278), called after the obsolete-competition gate over its survivors.
+   * `admit`/`reweight` leave the ids alone (`reweight` is recorded for the host to down-weight),
+   * `reject` withholds the flagged (assistant-invented, unconfirmed) ids. The pure function is
+   * deterministic and total, so there is no `unresolved` rung and no named silence: a pack emptied
+   * by rejection is decided by `decideSpeak`. The reading is recorded on `pack.fmrGate` as an observer.
+   * The runtime never imports the gate module; the host closes over the pure `falseMemoryResistance`
+   * function and its per-candidate origin/confirmation/corroboration metadata.
+   */
+  readonly fmrGate?: FmrGate;
 };
 
 export async function buildPack(
@@ -457,6 +469,27 @@ export async function buildPack(
     withheld: afterAp.length - afterOc.length,
   };
 
+  // Eleventh gate (R278): false-memory resistance over the survivors. A candidate can pass every
+  // earlier gate and still be something the assistant invented and the user never confirmed — stored
+  // as if the user had stated it, then retrieved as evidence for a claim the user never made
+  // (HaluMem 2511.03506, EMNLP 2026: systems fabricate during extraction/update then propagate to QA;
+  // MemOS Long 81.9% recall yet only 28.85% false-memory resistance). `admit`/`reweight` keep the ids
+  // (`reweight` is observer-only for the host to down-weight), `reject` withholds the flagged ids.
+  // The pure function is deterministic and total, so unlike the fail-closed gates it has no `unresolved`
+  // rung: a pack emptied by rejection is left to `decideSpeak`, no new suppression label introduced.
+  // The host closes over the per-candidate origin/confirmation/corroboration metadata.
+  const fmr = options.fmrGate?.({
+    items: afterOc.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const fmrFlagged = fmr ? new Set(fmr.flaggedIds) : undefined;
+  const afterFmr = !fmrFlagged ? afterOc : afterOc.filter((item) => !fmrFlagged.has(item.id));
+  const fmrReading: FmrGateReading | undefined = fmr && {
+    ...fmr,
+    candidates: afterOc.length,
+    withheld: afterOc.length - afterFmr.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -465,7 +498,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterOc.length,
+    selected: afterFmr.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -509,6 +542,7 @@ export async function buildPack(
       ...(evReading === undefined ? {} : { evGate: evReading }),
       ...(apReading === undefined ? {} : { apGate: apReading }),
       ...(ocReading === undefined ? {} : { ocGate: ocReading }),
+      ...(fmrReading === undefined ? {} : { fmrGate: fmrReading }),
     };
   }
 
@@ -516,8 +550,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterOc.filter((item) => item.kind !== 'abstention');
-  const absence = afterOc.filter((item) => item.kind === 'abstention');
+  const positive = afterFmr.filter((item) => item.kind !== 'abstention');
+  const absence = afterFmr.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -548,7 +582,8 @@ export async function buildPack(
   const withBs = bsReading === undefined ? withCu : { ...withCu, bsGate: bsReading };
   const withEv = evReading === undefined ? withBs : { ...withBs, evGate: evReading };
   const withAp = apReading === undefined ? withEv : { ...withEv, apGate: apReading };
-  return ocReading === undefined ? withAp : { ...withAp, ocGate: ocReading };
+  const withOc = ocReading === undefined ? withAp : { ...withAp, ocGate: ocReading };
+  return fmrReading === undefined ? withOc : { ...withOc, fmrGate: fmrReading };
 }
 
 /**
