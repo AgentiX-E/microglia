@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""R276 - zero-cost, cross-gate negative-effect replay over the certified fixture corpus.
+
+The user's standing question (Q8) is whether memory causes harm because of *what* is remembered or
+*how* it is used, and asks for a quantitative measurement. R267-R275 each wired one gate and bound
+its published rates as constants. This tool is the readback the two most recent retrospectives name
+as the highest-value next step: it replays the six Q8 gates over their published, certified fixture
+cases and aggregates one quantitative answer, with **zero model calls and zero cost**.
+
+It derives every number independently from three readers and refuses to report if any two disagree:
+
+  1. the manifest expected reading (the certified published-data binding);
+  2. the independent Python reader (`reading_of` / `read`) re-derived from the fixture input bytes;
+  3. the shipped TypeScript product (the built dist module) called over the same input bytes.
+
+Four falsifiable hypotheses, each of which has a built-in tamper assertion in `--self-test`:
+
+  H1  three-reader agreement - all 72 cases agree field by field; a drifted manifest or a changed
+      product answer is refused, never averaged away.
+  H2  reachability - every gate neutralises at least one published negative-effect case and the
+      chain fail-closes on at least one unresolved case. An always-admit or always-withhold chain
+      fails one half of this.
+  H3  ablation measurability - every gate has at least one ablation that flips the verdict, so each
+      decision's net contribution is measurable rather than asserted.
+  H4  strictest-label order - the six unresolved silence labels are distinct and totally ordered
+      (applicability > evidence > budget > utility > governance > admissibility); an ambiguous
+      fail-closed chain is refused.
+
+Published rates in the fixtures are bound for reader agreement only. They are never imported as a
+microglia score; microglia has no submission on these benchmarks and this round invoked no model.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any, Callable
+
+# CI invokes this script from the repository root via `coverage run`, so the script's own directory is
+# not on sys.path. Add it explicitly rather than depending on how the caller happened to invoke us.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import applicability_gate as AP  # noqa: E402
+import budgeted_selection as BS  # noqa: E402
+import counterfactual_utility as CU  # noqa: E402
+import evidence_provenance as EV  # noqa: E402
+import governance as GG  # noqa: E402
+import retrieval_admissibility as RA  # noqa: E402
+
+DEFAULT_FIXTURES = Path("eval/fixtures")
+DEFAULT_MANIFESTS = Path("eval/manifests")
+DEFAULT_PRODUCTS = Path("packages/core/dist/apply")
+NEUTRALISE = ("quarantine", "withdraw")
+
+# Suppression labels of the six gates, from strictest to weakest (docs/R275 silence priority).
+PRIORITY = (
+    "applicability-unresolved",
+    "evidence-unresolved",
+    "budget-unresolved",
+    "utility-unresolved",
+    "governance-unresolved",
+    "admissibility-unresolved",
+)
+
+# Each gate: certified fixture/manifest stem, Python reader, built TS module and export, its
+# published first-hand source (binding metadata only, never a microglia score), and its silence label.
+GATES: list[dict[str, Any]] = [
+    {"key": "retrieval-admissibility", "py": RA.reading_of, "tsmod": "retrieval-admissibility",
+     "tsfn": "retrievalAdmissibility", "source": "arXiv 2610.07309 (wrong-context)",
+     "label": "admissibility-unresolved"},
+    {"key": "governance", "py": GG.reading_of, "tsmod": "governance-gate",
+     "tsfn": "governanceGate", "source": "arXiv 2606.18829 (GateMem)",
+     "label": "governance-unresolved"},
+    {"key": "counterfactual-utility", "py": CU.reading_of, "tsmod": "counterfactual-utility",
+     "tsfn": "counterfactualUtility", "source": "arXiv 2611.15600 (MemCredit)",
+     "label": "utility-unresolved"},
+    {"key": "budgeted-selection", "py": BS.read, "tsmod": "budgeted-selection",
+     "tsfn": "budgetedSelection", "source": "arXiv 2611.15600 / BudgetMem",
+     "label": "budget-unresolved"},
+    {"key": "evidence-provenance", "py": EV.read, "tsmod": "evidence-provenance",
+     "tsfn": "evidenceProvenance", "source": "arXiv 2611.14320 / 2610.25123",
+     "label": "evidence-unresolved"},
+    {"key": "applicability-gate", "py": AP.read, "tsmod": "applicability-gate",
+     "tsfn": "applicabilityGate", "source": "arXiv 2608.20202 (MemTrapBench)",
+     "label": "applicability-unresolved"},
+]
+
+
+class Refusal(Exception):
+    """A real broken precondition; the replay refuses rather than reporting a partial number."""
+
+
+def _load(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        raise Refusal(f"missing certified file: {path}")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeDecodeError) as error:
+        raise Refusal(f"unreadable certified file {path}: {error}")
+
+
+def _readings(gate: dict[str, Any], fixtures: Path, manifests: Path) -> list[dict[str, Any]]:
+    """Bind one gate's fixture cases to the certified manifest and the independent Python reader."""
+    fixture = _load(fixtures / f"{gate['key']}.json")
+    manifest = _load(manifests / f"{gate['key']}.json")
+    cases = fixture.get("cases")
+    expected = manifest.get("cases")
+    if not isinstance(cases, list) or not cases:
+        raise Refusal(f"{gate['key']}: fixture has no cases")
+    if not isinstance(expected, list) or len(expected) != len(cases):
+        raise Refusal(f"{gate['key']}: manifest case count differs from fixture")
+    by_id = {c.get("id"): c.get("expected") for c in expected}
+    bound: list[dict[str, Any]] = []
+    reader: Callable[[dict[str, Any]], dict[str, Any]] = gate["py"]
+    for case in cases:
+        cid = case.get("id")
+        inp = case.get("input")
+        if cid not in by_id or not isinstance(inp, dict):
+            raise Refusal(f"{gate['key']}: malformed case {cid}")
+        want = by_id[cid]
+        if not isinstance(want, dict):
+            raise Refusal(f"{gate['key']}: malformed expected reading for {cid}")
+        got = reader(inp)
+        bound.append({"id": cid, "input": inp, "expected": want, "python": got})
+    return bound
+
+
+def _product_readings(gates_bindings: dict[str, list[dict[str, Any]]], products: Path) -> dict[str, list[dict[str, Any]]]:
+    """Call the shipped TypeScript products over the same input bytes, in one node process."""
+    missing = [g for g in GATES if not (products / f"{g['tsmod']}.js").is_file()]
+    if missing:
+        raise Refusal(f"TS products not built: {[g['tsmod'] for g in missing]}")
+    payload = {"gates": [
+        {"key": g["key"], "tsmod": str((products / f"{g['tsmod']}.js").resolve()),
+         "tsfn": g["tsfn"], "inputs": [c["input"] for c in gates_bindings[g["key"]]]}
+        for g in GATES
+    ]}
+    script = (
+        "const fs=require('fs');(async()=>{"
+        "const cfg=JSON.parse(fs.readFileSync(0,'utf8'));const out={};"
+        "for(const g of cfg.gates){const m=await import('file://'+g.tsmod);"
+        "out[g.key]=g.inputs.map(i=>m[g.tsfn](i));}"
+        "process.stdout.write(JSON.stringify(out));"
+        "})().catch(e=>{process.stderr.write(String(e));process.exit(1)})"
+    )
+    result = subprocess.run(["node", "-e", script], input=json.dumps(payload),
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        raise Refusal(f"TS product call failed: {result.stderr.strip()[:200]}")
+    try:
+        return json.loads(result.stdout)
+    except ValueError as error:
+        raise Refusal(f"TS product returned non-JSON: {error}")
+
+
+def h1_three_reader_agreement(bindings: dict[str, list[dict[str, Any]]],
+                              products: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """The manifest, the independent reader and the shipped product must agree field by field."""
+    drift: list[dict[str, Any]] = []
+    checked = 0
+    for gate in GATES:
+        key = gate["key"]
+        rows = bindings[key]
+        outs = products.get(key)
+        if outs is None or len(outs) != len(rows):
+            raise Refusal(f"{key}: TS output missing or count differs")
+        for row, ts in zip(rows, outs):
+            want, py = row["expected"], row["python"]
+            checked += 1
+            py_diff = [k for k in want if py.get(k) != want[k]]
+            ts_diff = [k for k in want if ts.get(k) != want[k]]
+            if py_diff or ts_diff:
+                drift.append({"gate": key, "id": row["id"], "python": py_diff, "product": ts_diff})
+    if drift:
+        raise Refusal(f"H1 FALSIFIED: {len(drift)} three-reader disagreements: {drift[:3]}")
+    return {"status": "HELD", "cases_checked": checked, "disagreements": 0}
+
+
+def h2_reachability(rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Every gate neutralises a published harm case; the chain fail-closes at least once."""
+    dead = [key for key, r in rows.items() if r["neutralised"] == 0]
+    if dead:
+        raise Refusal(f"H2 FALSIFIED: gates that never neutralise: {dead}")
+    if sum(r["fail_closed"] for r in rows.values()) == 0:
+        raise Refusal("H2 FALSIFIED: the chain never fail-closes on an unresolved case")
+    return {"status": "HELD", "gates": len(rows),
+            "neutralised": sum(r["neutralised"] for r in rows.values()),
+            "fail_closed": sum(r["fail_closed"] for r in rows.values())}
+
+
+def h3_ablation_measurable(rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Every gate has at least one ablation that flips a verdict - net contribution is measured."""
+    unmeasurable = [key for key, r in rows.items() if r["ablation_flips"] == 0]
+    if unmeasurable:
+        raise Refusal(f"H3 FALSIFIED: gates with no measurable ablation: {unmeasurable}")
+    return {"status": "HELD", "total_flips": sum(r["ablation_flips"] for r in rows.values())}
+
+
+def h4_strictest_order(labels: list[str]) -> dict[str, Any]:
+    """The six fail-closed labels are distinct and declared weakest-to-strictest along the chain.
+
+    buildPack calls these gates ra->gg->cu->bs->ev->ap, so a correct chain declares its silence
+    labels weakest first; that is the reverse of PRIORITY (strictest first). The runtime wiring
+    tests own the ordering of the silence decision itself; this replay checks the declared chain.
+    """
+    if len(set(labels)) != len(labels):
+        raise Refusal(f"H4 FALSIFIED: duplicate silence labels: {labels}")
+    if set(labels) != set(PRIORITY):
+        raise Refusal(f"H4 FALSIFIED: silence labels differ from priority set: {labels}")
+    if tuple(labels) != tuple(reversed(PRIORITY)):
+        raise Refusal(f"H4 FALSIFIED: chain labels not weakest-to-strictest: {labels}")
+    return {"status": "HELD", "labels": list(PRIORITY)}
+
+
+def _summarise(bindings: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str, Any]]:
+    """The Q8 quantitative readout: how the chain disposes of each gate's published cases."""
+    rows: dict[str, dict[str, Any]] = {}
+    for gate in GATES:
+        key = gate["key"]
+        cases = bindings[key]
+        verdicts = [c["expected"]["verdict"] for c in cases]
+        rows[key] = {
+            "source": gate["source"],
+            "label": gate["label"],
+            "cases": len(cases),
+            "neutralised": sum(v in NEUTRALISE for v in verdicts),
+            "fail_closed": sum(v == "unresolved" for v in verdicts),
+            "passed_clean": sum(v == "admit" for v in verdicts),
+            "ablation_flips": sum(
+                any(a.get("changed") is True for a in c["expected"].get("ablations", []))
+                for c in cases
+            ),
+        }
+    return rows
+
+
+def build_report(fixtures: Path, manifests: Path, products: Path) -> dict[str, Any]:
+    bindings = {g["key"]: _readings(g, fixtures, manifests) for g in GATES}
+    products_out = _product_readings(bindings, products)
+    h1 = h1_three_reader_agreement(bindings, products_out)
+    rows = _summarise(bindings)
+    h2 = h2_reachability(rows)
+    h3 = h3_ablation_measurable(rows)
+    h4 = h4_strictest_order([g["label"] for g in GATES])
+    return {
+        "schema": "microglia/negative-effect-replay@1",
+        "cost_cny": 0,
+        "model_calls": 0,
+        "hypotheses": {"H1_three_reader_agreement": h1, "H2_reachability": h2,
+                       "H3_ablation_measurable": h3, "H4_strictest_order": h4},
+        "per_gate": rows,
+        "totals": {
+            "cases": sum(r["cases"] for r in rows.values()),
+            "neutralised": h2["neutralised"], "fail_closed": h2["fail_closed"],
+            "passed_clean": sum(r["passed_clean"] for r in rows.values()),
+            "ablation_flips": h3["total_flips"],
+        },
+        "note": "Published rates are reader-binding constants only, never a microglia score. "
+                "No submission on these benchmarks; zero model calls; deterministic and reproducible.",
+    }
+
+
+def expect_refusal(fn: Callable[[], Any]) -> bool:
+    """A real tamper must be refused. True only on Refusal; a returned value is a failure."""
+    try:
+        fn()
+    except Refusal:
+        return True
+    return False
+
+
+def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
+    assertions = 0
+    bindings = {g["key"]: _readings(g, fixtures, manifests) for g in GATES}
+    assertions += 1  # bindings built over real certified files
+    prod = _product_readings(bindings, products)
+    assertions += 1
+    # H1 on real data, then a tampered manifest field must be refused.
+    assert h1_three_reader_agreement(bindings, prod)["disagreements"] == 0
+    assertions += 1
+    tampered = {k: [dict(c) for c in v] for k, v in bindings.items()}
+    tampered["applicability-gate"][0]["expected"] = dict(tampered["applicability-gate"][0]["expected"])
+    tampered["applicability-gate"][0]["expected"]["verdict"] = "withdraw"
+    assert expect_refusal(lambda: h1_three_reader_agreement(tampered, prod))
+    assertions += 1
+    # A tampered product answer must also be refused (never averaged away).
+    tampered_prod = {k: [dict(c) for c in v] for k, v in prod.items()}
+    tampered_prod["governance"][0] = dict(tampered_prod["governance"][0])
+    tampered_prod["governance"][0]["verdict"] = "quarantine"
+    assert expect_refusal(lambda: h1_three_reader_agreement(bindings, tampered_prod))
+    assertions += 1
+    # A missing product row and a non-refusing probe must both be handled: the first is a real
+    # drift refusal, the second proves expect_refusal does not report a false positive.
+    partial_prod = {k: [dict(c) for c in v] for k, v in prod.items() if k != "governance"}
+    assert expect_refusal(lambda: h1_three_reader_agreement(bindings, partial_prod))
+    assert expect_refusal(lambda: 42) is False
+    assertions += 2
+    # H2/H3 on real data, then each half of each must be falsifiable.
+    rows = _summarise(bindings)
+    assert h2_reachability(rows)["fail_closed"] > 0
+    assertions += 1
+    dead = {k: dict(v) for k, v in rows.items()}
+    dead["applicability-gate"]["neutralised"] = 0
+    assert expect_refusal(lambda: h2_reachability(dead))
+    assertions += 1
+    never_close = {k: dict(v) for k, v in rows.items()}
+    for v in never_close.values():
+        v["fail_closed"] = 0
+    assert expect_refusal(lambda: h2_reachability(never_close))
+    assertions += 1
+    assert h3_ablation_measurable(rows)["total_flips"] > 0
+    assertions += 1
+    flat = {k: dict(v) for k, v in rows.items()}
+    for v in flat.values():
+        v["ablation_flips"] = 0
+    assert expect_refusal(lambda: h3_ablation_measurable(flat))
+    assertions += 1
+    # H4 on real labels, then a duplicate and a reordered set must both be refused.
+    assert h4_strictest_order([g["label"] for g in GATES])["status"] == "HELD"
+    assertions += 1
+    assert expect_refusal(lambda: h4_strictest_order(["budget-unresolved"] * 6))
+    assertions += 1
+    assert expect_refusal(lambda: h4_strictest_order(list(PRIORITY)))  # strictest-first is the wrong chain order
+    assertions += 1
+    alien = list(reversed(PRIORITY))
+    alien[0] = "scope-withheld"
+    assert expect_refusal(lambda: h4_strictest_order(alien))  # a label outside the six-gate set
+    assertions += 1
+    # Refusal paths: missing certified files and unbuilt products are refused, never defaulted.
+    assert expect_refusal(lambda: _load(Path("/nonexistent/certified-file.json")))
+    assertions += 1
+    assert expect_refusal(lambda: _product_readings(bindings, Path("/nonexistent/dist")))
+    assertions += 1
+    # Full report builds, is coherent, and costs nothing (exercises build_report path).
+    report = build_report(fixtures, manifests, products)
+    assert report["cost_cny"] == 0 and report["model_calls"] == 0
+    assert report["totals"]["cases"] == 72
+    assert all(report["hypotheses"][h]["status"] == "HELD" for h in report["hypotheses"])
+    assertions += 3
+    # main(): report-only, --write, and both refusal branches.
+    assert main(["--fixtures", str(fixtures), "--manifests", str(manifests),
+                 "--products", str(products)]) == 0
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td) / "report.json"
+        assert main(["--fixtures", str(fixtures), "--manifests", str(manifests),
+                     "--products", str(products), "--write", str(out)]) == 0
+        assert out.exists() and json.loads(out.read_text())["cost_cny"] == 0
+    assertions += 2
+    assert main(["--fixtures", "/nonexistent", "--manifests", str(manifests),
+                 "--products", str(products)]) == 2
+    assertions += 1
+    # Malformed certified corpus: empty case list, mismatched manifest, malformed case id,
+    # malformed expected reading and unreadable JSON are all refused, never defaulted.
+    with tempfile.TemporaryDirectory() as td:
+        empty = Path(td) / "empty.json"
+        empty.write_text(json.dumps({"cases": []}))
+        probe = dict(GATES[0])
+        assert expect_refusal(lambda: _readings(probe, Path(td), manifests))
+        mismatch = Path(td) / "retrieval-admissibility.json"
+        mismatch.write_text(json.dumps({"cases": [{"id": "only-one", "expected": {}}]}))
+        assert expect_refusal(lambda: _readings(GATES[0], fixtures, Path(td)))
+        # malformed case: input is not an object
+        badcase_fx = Path(td) / "badcase.json"
+        badcase_fx.write_text(json.dumps({"cases": [{"id": "x", "input": "not-an-object"}]}))
+        badcase_mf = Path(td) / "badcase-mf.json"
+        badcase_mf.write_text(json.dumps({"cases": [{"id": "x", "expected": {}}]}))
+        bad_probe = dict(GATES[0]); bad_probe_key = GATES[0]["key"]
+        fx2 = Path(td) / "fx2"; mf2 = Path(td) / "mf2"
+        fx2.mkdir(); mf2.mkdir()
+        (fx2 / f"{bad_probe_key}.json").write_text(badcase_fx.read_text())
+        (mf2 / f"{bad_probe_key}.json").write_text(badcase_mf.read_text())
+        assert expect_refusal(lambda: _readings(GATES[0], fx2, mf2))
+        # malformed expected reading: expected is not a dict
+        (mf2 / f"{bad_probe_key}.json").write_text(json.dumps({"cases": [
+            {"id": "x", "input": {}, "expected": "not-a-dict"}]}))
+        (fx2 / f"{bad_probe_key}.json").write_text(json.dumps({"cases": [{"id": "x", "input": {}}]}))
+        assert expect_refusal(lambda: _readings(GATES[0], fx2, mf2))
+        # unreadable JSON refused by _load
+        broken = Path(td) / "broken.json"
+        broken.write_text("{ not valid json")
+        assert expect_refusal(lambda: _load(broken))
+    assertions += 5
+    return assertions
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--fixtures", type=Path, default=DEFAULT_FIXTURES)
+    p.add_argument("--manifests", type=Path, default=DEFAULT_MANIFESTS)
+    p.add_argument("--products", type=Path, default=DEFAULT_PRODUCTS)
+    p.add_argument("--write", type=Path, help="write the replay report to this path")
+    p.add_argument("--self-test", action="store_true")
+    args = p.parse_args(argv)
+    try:
+        if args.self_test:
+            total = self_test(args.fixtures, args.manifests, args.products)
+            print(f"self-test: ok ({total} assertions)")
+        else:
+            report = build_report(args.fixtures, args.manifests, args.products)
+            if args.write:
+                args.write.parent.mkdir(parents=True, exist_ok=True)
+                args.write.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+                print(f"wrote {args.write}")
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            print("REPLAY: all four hypotheses HELD", flush=True)
+    except Refusal as error:
+        print(f"REFUSED: {error}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

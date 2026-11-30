@@ -555,9 +555,15 @@ jobs:
             eval/tools/applicability_gate.py --check --manifest eval/manifests/applicability-gate.json
           python3 -m coverage run --append --branch --include="*/applicability_gate.py" \
             eval/tools/applicability_gate.py --verify --fixture eval/fixtures/applicability-gate.json --manifest eval/manifests/applicability-gate.json
+          # R276 negative-effect replay: a zero-cost readback that binds the three readers (TS product,
+          # independent Python reader, certified manifest) over all six Q8 gates' published cases, and
+          # quantifies neutralisation / fail-closed / ablation across 72 cases. H1-H4 are falsifiable.
+          # The self-test drives every guard and CLI branch under the same instrumented command CI runs.
+          python3 -m coverage run --append --branch --include="*/negative_effect_replay.py" \
+            eval/tools/negative_effect_replay.py --self-test
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 62
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 63
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

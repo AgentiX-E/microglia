@@ -1,0 +1,97 @@
+{
+  "schema": "microglia/negative-effect-replay@1",
+  "cost_cny": 0,
+  "model_calls": 0,
+  "hypotheses": {
+    "H1_three_reader_agreement": {
+      "status": "HELD",
+      "cases_checked": 72,
+      "disagreements": 0
+    },
+    "H2_reachability": {
+      "status": "HELD",
+      "gates": 6,
+      "neutralised": 33,
+      "fail_closed": 12
+    },
+    "H3_ablation_measurable": {
+      "status": "HELD",
+      "total_flips": 9
+    },
+    "H4_strictest_order": {
+      "status": "HELD",
+      "labels": [
+        "applicability-unresolved",
+        "evidence-unresolved",
+        "budget-unresolved",
+        "utility-unresolved",
+        "governance-unresolved",
+        "admissibility-unresolved"
+      ]
+    }
+  },
+  "per_gate": {
+    "retrieval-admissibility": {
+      "source": "arXiv 2610.07309 (wrong-context)",
+      "label": "admissibility-unresolved",
+      "cases": 12,
+      "neutralised": 7,
+      "fail_closed": 2,
+      "passed_clean": 3,
+      "ablation_flips": 2
+    },
+    "governance": {
+      "source": "arXiv 2606.18829 (GateMem)",
+      "label": "governance-unresolved",
+      "cases": 12,
+      "neutralised": 8,
+      "fail_closed": 1,
+      "passed_clean": 3,
+      "ablation_flips": 2
+    },
+    "counterfactual-utility": {
+      "source": "arXiv 2611.15600 (MemCredit)",
+      "label": "utility-unresolved",
+      "cases": 12,
+      "neutralised": 4,
+      "fail_closed": 6,
+      "passed_clean": 2,
+      "ablation_flips": 2
+    },
+    "budgeted-selection": {
+      "source": "arXiv 2611.15600 / BudgetMem",
+      "label": "budget-unresolved",
+      "cases": 12,
+      "neutralised": 1,
+      "fail_closed": 1,
+      "passed_clean": 10,
+      "ablation_flips": 1
+    },
+    "evidence-provenance": {
+      "source": "arXiv 2611.14320 / 2610.25123",
+      "label": "evidence-unresolved",
+      "cases": 12,
+      "neutralised": 5,
+      "fail_closed": 1,
+      "passed_clean": 6,
+      "ablation_flips": 1
+    },
+    "applicability-gate": {
+      "source": "arXiv 2608.20202 (MemTrapBench)",
+      "label": "applicability-unresolved",
+      "cases": 12,
+      "neutralised": 8,
+      "fail_closed": 1,
+      "passed_clean": 3,
+      "ablation_flips": 1
+    }
+  },
+  "totals": {
+    "cases": 72,
+    "neutralised": 33,
+    "fail_closed": 12,
+    "passed_clean": 27,
+    "ablation_flips": 9
+  },
+  "note": "Published rates are reader-binding constants only, never a microglia score. No submission on these benchmarks; zero model calls; deterministic and reproducible."
+}
