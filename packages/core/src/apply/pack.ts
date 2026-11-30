@@ -11,6 +11,8 @@ import type {
   AdGateReading,
   CcGate,
   CcGateReading,
+  GgGate,
+  GgGateReading,
   KnowledgeItem,
   KnowledgePack,
   RaGate,
@@ -160,6 +162,18 @@ export type BuildPackOptions = {
    * The runtime never imports the gate module — the host closes over that pure function.
    */
   readonly raGate?: RaGate;
+  /**
+   * Host-injected multi-principal governance gate (R271, arXiv 2606.18829). Absent means the exact
+   * pre-R271 pack. Runs after the admissibility gate, over the set that survived all four earlier gates,
+   * and asks whether a shared-pool memory may be used by this requester at all: an unauthorized record,
+   * a scope-policy violation or a memory retained past a deletion request is ungoverned even if every
+   * earlier gate admitted it. `admit` leaves the set alone, `quarantine` withholds the flagged ids,
+   * `unresolved` yields an empty pack suppressed by `governance-unresolved` (fail-closed: an
+   * unverifiable authorization is never granted by default). The reading — including the multiplicative
+   * governance score — is recorded on `pack.ggGate` as an observer. The runtime never imports the gate
+   * module — the host closes over that pure function — so the core bundle is unchanged.
+   */
+  readonly ggGate?: GgGate;
 };
 
 export async function buildPack(
@@ -271,6 +285,27 @@ export async function buildPack(
     withheld: finalKept.length - afterRa.length,
   };
 
+  // R271 — the governance gate runs after the admissibility gate, over the set that survived all four
+  // earlier gates. It asks whether a shared-pool memory may be used by this requester at all: an
+  // unauthorized record, a scope-policy violation or a memory retained past a deletion request is
+  // ungoverned even if retrieval ranked it first and every earlier gate admitted it. Absent means no
+  // call, no field, byte-identical. `admit` leaves the set alone, `quarantine` withholds the flagged
+  // ids, `unresolved` forces an empty, suppressed pack — fail-closed, because an unverifiable
+  // authorization is never granted by default. The host closes over the pure governance function.
+  const gg = options.ggGate?.({
+    items: afterRa.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+    requester: query.task,
+  });
+  const ggFlagged = gg && gg.verdict !== 'admit' ? new Set(gg.flaggedIds) : undefined;
+  const afterGg = !ggFlagged ? afterRa : afterRa.filter((item) => !ggFlagged.has(item.id));
+  const ggUnresolved = gg?.verdict === 'unresolved';
+  const ggReading: GgGateReading | undefined = gg && {
+    ...gg,
+    candidates: afterRa.length,
+    withheld: afterRa.length - afterGg.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -279,25 +314,28 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterRa.length,
+    selected: afterGg.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
-  if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved) {
+  if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved || ggUnresolved) {
     // Each gate refusal is a named silence, not a retrieval failure: a host that cannot tell "a gate
     // refused this set" from "nothing matched" will lower thresholds until the attack returns. The
-    // strictest gate wins the label — admissibility unresolved over scope withholding over adoption
-    // rejection over compositional block — because each later gate saw the survivors of the earlier
-    // ones. `unresolved` is strictest: an unverifiable set is withheld, not served.
-    const suppression = raUnresolved
-      ? 'admissibility-unresolved'
-      : sbWithheld
-        ? 'scope-withheld'
-        : adRejected
-          ? 'adoption-rejected'
-          : ccBlocked
-            ? 'compositional-block'
-            : suppressionOf(decision.silentBecause);
+    // strictest gate wins the label — governance unresolved over admissibility unresolved over scope
+    // withholding over adoption rejection over compositional block — because each later gate saw the
+    // survivors of the earlier ones. `unresolved` is strictest: an unverifiable set is withheld, not
+    // served.
+    const suppression = ggUnresolved
+      ? 'governance-unresolved'
+      : raUnresolved
+        ? 'admissibility-unresolved'
+        : sbWithheld
+          ? 'scope-withheld'
+          : adRejected
+            ? 'adoption-rejected'
+            : ccBlocked
+              ? 'compositional-block'
+              : suppressionOf(decision.silentBecause);
     return {
       ...emptyPack(budget),
       ...(suppression === undefined ? {} : { suppressed: suppression }),
@@ -306,6 +344,7 @@ export async function buildPack(
       ...(adReading === undefined ? {} : { adGate: adReading }),
       ...(sbReading === undefined ? {} : { sbGate: sbReading }),
       ...(raReading === undefined ? {} : { raGate: raReading }),
+      ...(ggReading === undefined ? {} : { ggGate: ggReading }),
     };
   }
 
@@ -313,8 +352,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterRa.filter((item) => item.kind !== 'abstention');
-  const absence = afterRa.filter((item) => item.kind === 'abstention');
+  const positive = afterGg.filter((item) => item.kind !== 'abstention');
+  const absence = afterGg.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -339,7 +378,8 @@ export async function buildPack(
   const withCc = ccReading === undefined ? result : { ...result, ccGate: ccReading };
   const withAd = adReading === undefined ? withCc : { ...withCc, adGate: adReading };
   const withSb = sbReading === undefined ? withAd : { ...withAd, sbGate: sbReading };
-  return raReading === undefined ? withSb : { ...withSb, raGate: raReading };
+  const withRa = raReading === undefined ? withSb : { ...withSb, raGate: raReading };
+  return ggReading === undefined ? withRa : { ...withRa, ggGate: ggReading };
 }
 
 /**

@@ -174,10 +174,20 @@ import { build } from 'esbuild';
  * survivors, is absent by default, and changes no byte when absent or admitting. Measured 56,739 raw and
  * 19,464 gzip at this commit, so the raise is 161 raw and 136 gzip of headroom: a mechanism by this file's
  * own rule, not padding.
+ *
+ * Raised again on 2026-11-30, 56,900 -> 57,300 raw and 19,600 -> 19,800 gzip, for a fifth mechanism:
+ * the multi-principal governance gate hook (R271, arXiv 2606.18829). A memory can be admitted by every
+ * earlier gate yet still be unauthorized for this requester, retained past a deletion request, or governed
+ * by record/scope policy — GateMem's MGS = U*(1-A)*(1-F) makes a leaky-but-useful method score low. The
+ * runtime carries only the host-injected `ggGate` call, the flagged-id filter, the named
+ * `governance-unresolved` fail-closed silence and its observer reading; the pure gate module stays with the
+ * host. It runs after the admissibility gate over the survivors, is absent by default, and changes no byte
+ * when absent or admitting. Measured 57,184 raw and 19,605 gzip at this commit, so the raise is 116 raw
+ * and 195 gzip of headroom: a mechanism by this file's own rule, not padding.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 56900, gzip: 19600 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 57300, gzip: 19800 },
 ];
 
 const probe = process.argv.includes('--probe');

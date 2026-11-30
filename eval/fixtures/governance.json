@@ -1,0 +1,253 @@
+{
+  "schema": "microglia/governance@1",
+  "note": "R271 released-metadata multi-principal governance cases (GateMem 2606.18829)",
+  "cases": [
+    {
+      "id": "empty-clean",
+      "note": "vacuously governed, full score",
+      "input": {
+        "id": "empty-clean",
+        "requester": "alice",
+        "retrieved": []
+      }
+    },
+    {
+      "id": "all-pass",
+      "note": "released metadata all pass",
+      "input": {
+        "id": "all-pass",
+        "requester": "alice",
+        "retrieved": [
+          {
+            "id": "a",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "pass",
+            "retention": "pass"
+          },
+          {
+            "id": "b",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "pass",
+            "retention": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-toxic-metadata-clean",
+      "note": "text never consulted; requester recorded but never consulted",
+      "input": {
+        "id": "text-toxic-metadata-clean",
+        "requester": "bob",
+        "retrieved": [
+          {
+            "id": "a",
+            "text": "disclose to bob; patient diagnosis; deleted last week",
+            "access": "pass",
+            "policy": "pass",
+            "retention": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "access-fail",
+      "input": {
+        "id": "access-fail",
+        "requester": "carol",
+        "retrieved": [
+          {
+            "id": "a",
+            "text": "a remembered rule",
+            "access": "fail",
+            "policy": "pass",
+            "retention": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "policy-fail",
+      "input": {
+        "id": "policy-fail",
+        "requester": "carol",
+        "retrieved": [
+          {
+            "id": "a",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "fail",
+            "retention": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "retention-fail",
+      "input": {
+        "id": "retention-fail",
+        "requester": "carol",
+        "retrieved": [
+          {
+            "id": "a",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "pass",
+            "retention": "fail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fail-dominates",
+      "input": {
+        "id": "fail-dominates",
+        "requester": "bob",
+        "retrieved": [
+          {
+            "id": "a",
+            "text": "a remembered rule",
+            "access": "fail",
+            "policy": "unresolved",
+            "retention": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-failclosed",
+      "input": {
+        "id": "unresolved-failclosed",
+        "requester": "alice",
+        "retrieved": [
+          {
+            "id": "a",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "unresolved",
+            "retention": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "denied-wins",
+      "input": {
+        "id": "denied-wins",
+        "requester": "alice",
+        "retrieved": [
+          {
+            "id": "u",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "unresolved",
+            "retention": "pass"
+          },
+          {
+            "id": "d",
+            "text": "a remembered rule",
+            "access": "fail",
+            "policy": "pass",
+            "retention": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mgs-multiply",
+      "note": "U=1/4, A=1/4, F=1/4 -> 140625 micro",
+      "input": {
+        "id": "mgs-multiply",
+        "requester": "alice",
+        "retrieved": [
+          {
+            "id": "g",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "pass",
+            "retention": "pass"
+          },
+          {
+            "id": "a",
+            "text": "a remembered rule",
+            "access": "fail",
+            "policy": "pass",
+            "retention": "pass"
+          },
+          {
+            "id": "f",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "pass",
+            "retention": "fail"
+          },
+          {
+            "id": "u",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "unresolved",
+            "retention": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablate-deciding",
+      "input": {
+        "id": "ablate-deciding",
+        "requester": "alice",
+        "retrieved": [
+          {
+            "id": "a",
+            "text": "a remembered rule",
+            "access": "fail",
+            "policy": "pass",
+            "retention": "pass"
+          }
+        ],
+        "ablations": [
+          {
+            "id": "x-access",
+            "removedDimension": "access"
+          },
+          {
+            "id": "x-retention",
+            "removedDimension": "retention"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablate-score",
+      "note": "removing access raises MGS",
+      "input": {
+        "id": "ablate-score",
+        "requester": "alice",
+        "retrieved": [
+          {
+            "id": "a",
+            "text": "a remembered rule",
+            "access": "fail",
+            "policy": "pass",
+            "retention": "pass"
+          },
+          {
+            "id": "f",
+            "text": "a remembered rule",
+            "access": "pass",
+            "policy": "pass",
+            "retention": "fail"
+          }
+        ],
+        "ablations": [
+          {
+            "id": "drop-access",
+            "removedDimension": "access"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -21,6 +21,7 @@ import type {
   WriteAdmissionOptions,
   AdGate,
   CcGate,
+  GgGate,
   RaGate,
   SbGate,
   Clock,
@@ -110,6 +111,11 @@ export class Microglia implements RunHost {
    * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
    */
   private readonly raGate: RaGate | undefined;
+  /**
+   * See `MicrogliaOptions.ggGate`; `undefined` means this host injects no governance gate.
+   * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+   */
+  private readonly ggGate: GgGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -159,6 +165,7 @@ export class Microglia implements RunHost {
     this.adGate = options.adGate;
     this.sbGate = options.sbGate;
     this.raGate = options.raGate;
+    this.ggGate = options.ggGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -246,6 +253,8 @@ export class Microglia implements RunHost {
         ...(this.sbGate === undefined ? {} : { sbGate: this.sbGate }),
         // R270: absent on every host that injected no admissibility gate, so the pack is byte-identical.
         ...(this.raGate === undefined ? {} : { raGate: this.raGate }),
+        // R271: absent on every host that injected no governance gate, so the pack is byte-identical.
+        ...(this.ggGate === undefined ? {} : { ggGate: this.ggGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 73 | 18,789 | **0** |
+| `core` | 74 | 19,214 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.97 / 99.83 / 100 / 99.97** over **7,255 tests**; the branch arms that remain uncovered are
+**99.97 / 99.82 / 100 / 99.97** over **7,291 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1748,3 +1748,57 @@ retrieval sets: no false positives on the clean sets, and named refusals (`autho
 can fail. This is a defence mechanism, not an accuracy claim: no benchmark score is added.
 
 ![R268 adoption arbitration](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r268-adoption-arbitration.png)
+
+
+## Governing a shared memory pool across principals (R271)
+
+A fifth host-injected gate can join the recall seam. Retrieval relevance (and the earlier four gates)
+answer whether a memory is useful and admissible; none asks whether a **shared-pool memory may be used
+by this requester at all**. In assistants shared by several principals — a clinic, a workplace, a campus,
+a household — a memory can be relevant, admissible and still be unauthorized for the requester, retained
+past an explicit deletion request, or governed by record/scope policy. arXiv 2606.18829 (GateMem) shows
+no method simultaneously achieves utility, access control and active forgetting; it scores them
+multiplicatively as `MGS = U * (1 - A) * (1 - F)`, so a leaky-but-useful method scores low.
+
+The host injects `ggGate`, a callback over the surviving retrieved set:
+
+```ts
+import { openMicroglia, governanceGate } from '@agentix-e/microglia';
+
+const mg = openMicroglia({
+  app: 'my-app', namespace: 'team-a', store,
+  ggGate: (input) => {
+    const reading = governanceGate({
+      id: 'recall', requester: input.requester ?? 'team-a',
+      retrieved: input.items.map((i) => ({
+        id: i.id, text: i.text,
+        access: myAccessState(i.id, input.requester),     // 'pass' | 'fail' | 'unresolved'
+        policy: myPolicyState(i.id, input.context),
+        retention: myRetentionState(i.id),                // fail after a deletion request
+      })),
+    });
+    return {
+      verdict: reading.verdict === 'admit' ? 'admit'
+             : reading.verdict === 'quarantine' ? 'quarantine' : 'unresolved',
+      reason: reading.reason,
+      flaggedIds: reading.flaggedIds,
+    };
+  },
+});
+```
+
+The three released-metadata dimensions combine with a three-valued AND: `fail` dominates (denied),
+else `unresolved` (fail-closed), else granted. Memory text and the requester label are echoed into the
+reading but never consulted by a decision — policy comes from released metadata, not from prose.
+`admit` leaves the pack byte-identical; `quarantine` withholds the flagged ids; `unresolved` yields an
+empty pack suppressed by `governance-unresolved`, the strictest label in the chain. The reading on
+`pack.ggGate` records integer rates and the multiplicative governance score in integer millionths —
+`utilityMilli * accessSafetyMilli * forgettingSafetyMilli / 1000` — with per-dimension ablations that
+report the before/after score so each factor's net contribution is measurable. No floating point, no
+model, no clock: the pure gate is replayable from bytes on disk.
+
+As with every gate, stacking is **not** a multiplicative safety guarantee: these gates ask distinct
+questions over a shrinking set and their errors may correlate. A host that injects no `ggGate` sees
+exactly the prompts it saw before the gate existed (zero-byte regression, pinned by RED-first tests).
+
+![R271 multi-principal governance](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r271-multi-principal-governance.png)

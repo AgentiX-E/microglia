@@ -3858,3 +3858,24 @@ inadmissible: the released metadata needed to verify a memory could not be resol
 — the memory is flagged and withheld, never admitted by default — and bounded, not guessed: the
 risk bounds report the resolved-admissible lower and the admissible+unresolved upper in integer
 thousandths, so the cost of uncertainty is measured rather than hidden.
+
+
+**Memory governance score (MGS)** — From arXiv 2606.18829 (GateMem), the multiplicative score
+`MGS = U * (1 - A) * (1 - F)`: effective utility times access-control safety times active-forgetting
+safety. A method strong on utility but leaking unauthorized or deleted information scores low, which a
+symmetric AND cannot express. R271's `governanceGate` computes an integer-millionth analogue from
+released metadata (`utilityMilli * accessSafetyMilli * forgettingSafetyMilli / 1000`), records it on
+`pack.ggGate`, and ablates each factor to measure its net contribution.
+
+**Multi-principal governance gate (`ggGate`)** — The fifth host-injected recall gate (R271). In a shared
+memory pool it asks whether a recalled memory is governed for the requester: `access`, `policy` and
+`retention` are three released-metadata states combined by a three-valued AND (fail dominates; else
+unresolved fails closed; else granted). Text and the requester label are echoed but never consulted.
+`admit` is byte-identical, `quarantine` withholds flagged ids, `unresolved` yields the named silence
+`governance-unresolved`. Absent means no call and no field.
+
+**Governed / denied / unresolved (R271)** — The three per-memory statuses of the governance gate.
+*Granted* passes all three released-metadata dimensions. *Denied* has at least one failing dimension.
+*Unresolved* has no failure but at least one unverifiable dimension, and is fail-closed (withheld, never
+granted by default). The set verdict is quarantine if any memory is denied, else unresolved if any is
+unresolved, else admit.

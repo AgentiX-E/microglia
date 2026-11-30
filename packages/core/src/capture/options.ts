@@ -10,6 +10,7 @@ import type {
   Actor,
   AdGate,
   CcGate,
+  GgGate,
   RaGate,
   SbGate,
   Clock,
@@ -150,6 +151,18 @@ export type MicrogliaOptions = {
    * reading is recorded on `pack.raGate` as an observer.
    */
   readonly raGate?: RaGate;
+  /**
+   * Host-injected multi-principal governance gate (R271, arXiv 2606.18829). Absent means the exact
+   * historical pack. The runtime must not import `apply/governance-gate.ts` — its bytes do not fit the
+   * core bundle — so the host closes over that pure function and passes the callback here. It receives
+   * the set that survived the earlier gates plus the live request, and asks whether a shared-pool
+   * memory may be used by this requester at all (unauthorized record, scope-policy violation, or a
+   * memory retained past a deletion request). `admit` leaves the pack untouched, `quarantine` withholds
+   * the flagged ids, `unresolved` yields an empty pack suppressed by `governance-unresolved` —
+   * fail-closed. The reading — including the multiplicative governance score — is recorded on
+   * `pack.ggGate` as an observer.
+   */
+  readonly ggGate?: GgGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

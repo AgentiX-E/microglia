@@ -428,7 +428,7 @@ export type KnowledgePack = {
    * express it, and why the margin is measured over the candidates rather than over the
    * lines the budget happened to carry.
    */
-  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved';
+  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved';
   /**
    * What the pack's units carry, when the host can name a shape.
    *
@@ -474,6 +474,11 @@ export type KnowledgePack = {
    * host declared `raGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly raGate?: RaGateReading;
+  /**
+   * What the multi-principal governance gate (R271) read, when a host injected one. Absent unless the
+   * host declared `ggGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly ggGate?: GgGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -606,6 +611,39 @@ export type RaGateReading = RaGateResult & {
 };
 /** Host-injected retrieval-admissibility gate. `undefined` at every call site means no gate at all. */
 export type RaGate = (input: RaGateInput) => RaGateResult;
+
+/**
+ * What a host's multi-principal governance gate receives (R271, arXiv 2606.18829).
+ *
+ * A shared memory pool is written and queried by several principals; a memory can be relevant and
+ * admissible yet still unauthorized for this requester, retained past a deletion request, or governed
+ * by record/scope policy. The gate reads the surviving retrieved set the moment it is about to be
+ * injected and decides granted / denied / unresolved from released metadata. The runtime records the
+ * multiplicative governance score (MGS = U*(1-A)*(1-F)) as an observer. Deliberately domain-free; the
+ * requester label and item text are echoed but never consulted by a decision.
+ */
+export type GgGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type GgGateInput = {
+  readonly items: readonly GgGateItem[];
+  readonly context: string;
+  readonly requester?: string;
+};
+export type GgGateVerdict = 'admit' | 'quarantine' | 'unresolved';
+/** The reading a host's governance gate returns, recorded on the pack as an observer. */
+export type GgGateResult = {
+  readonly verdict: GgGateVerdict;
+  readonly reason: string;
+  readonly flaggedIds: readonly string[];
+};
+export type GgGateReading = GgGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected governance gate. `undefined` at every call site means no gate at all. */
+export type GgGate = (input: GgGateInput) => GgGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

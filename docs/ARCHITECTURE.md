@@ -7101,3 +7101,34 @@ dimension and name the verdict change, so each dimension's contribution is measu
 makes no multiplicative-safety claim: correlated gate errors buy fewer effective layers than
 independence assumes (arXiv 2610.07359). With no gate injected, no call is made, no field is written
 and the pack is byte-identical — pinned by RED-first wiring tests over a real embedded store.
+
+
+## The fifth gate: multi-principal governance
+
+`ggGate` (R271, arXiv 2606.18829 GateMem) is the fifth host-injected callback in the recall seam,
+after `ccGate` (R267), `adGate` (R268), `sbGate` (R259) and `raGate` (R270). It answers a question the
+earlier four do not: in a pool shared by several principals, is a recalled memory governed for this
+requester — authorized by the requester's role/scope, permitted by record/scope policy, and not retained
+past an explicit deletion request? GateMem measures utility (U), access-control violation (A) and
+active-forgetting failure (F) jointly and combines them multiplicatively, `MGS = U*(1-A)*(1-F)`,
+because high utility with heavy leakage is still a poor governance outcome — a symmetric AND cannot
+express that asymmetry.
+
+`governanceGate` is a pure, domain-free function. Each candidate carries three released-metadata
+states (`access`, `policy`, `retention`), combined by a Kleene strong AND with fail dominance into
+`granted / denied / unresolved`. An `unresolved` verdict is fail-closed. Text and the requester label
+are echoed but never consulted: the paper's metadata-filtered retrieval governs where text-only
+verifiers leak. Utility is the granted share, A is the access-or-policy fail share, F is the
+retention-fail share; all rates are integer permille and the score is integer millionths computed as
+`utilityMilli * accessSafetyMilli * forgettingSafetyMilli / 1000` — no floating point crosses the
+product/reader boundary. Per-dimension ablations re-run the AND and the score with one dimension
+treated as pass, reporting before/after verdict and score for each, so a contribution is measured
+rather than assumed.
+
+The runtime imports no gate module (its bytes do not fit the core bundle): the host closes over the
+pure function and passes only the callback. `buildPack` invokes it after the admissibility gate over
+the survivors, applies `quarantine` by withholding `flaggedIds`, and turns `unresolved` into a named
+`governance-unresolved` silence — strictest in the chain. The reading is an observer on
+`pack.ggGate`. With no gate injected there is no call, no field and a byte-identical pack, pinned by
+RED-first wiring tests over a real embedded store. The seam makes no multiplicative-safety claim:
+correlated gate errors buy fewer effective layers than independence assumes (arXiv 2610.07359).

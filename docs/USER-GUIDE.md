@@ -9189,3 +9189,53 @@ label wins (`admissibility-unresolved` > `scope-withheld` > `adoption-rejected` 
 `compositional-block`). A host that injects no `raGate` sees exactly the prompts it saw before the
 gate existed. These gates ask distinct questions over a shrinking set; they are not assumed-independent
 layers, so stacking them is not a multiplicative safety guarantee.
+
+
+## Governing shared memory across principals
+
+A fifth host-injected gate, `ggGate`, can join the recall seam after `ccGate`, `adGate`, `sbGate` and
+`raGate`. The earlier gates ask whether a memory is relevant and admissible; this one asks whether a
+shared memory may be used **by this requester**. Across a clinic, workplace, campus or household one
+pool is written by many principals, and a memory that is relevant and admissible can still be
+unauthorized, retained past a deletion request, or governed by a record/scope policy. Following
+arXiv 2606.18829 (GateMem), governance is three coupled dimensions measured together and combined
+multiplicatively: `MGS = U * (1 - A) * (1 - F)` — utility, access-control violations and
+active-forgetting failures. A method strong on utility but leaking unauthorized or deleted information
+still scores low.
+
+```ts
+import { openMicroglia, governanceGate } from '@agentix-e/microglia';
+
+const mg = openMicroglia({
+  app: 'clinic-assistant', namespace: 'ward-a', store,
+  ggGate: (input) => {
+    const r = governanceGate({
+      id: 'recall', requester: input.requester ?? 'nurse',
+      retrieved: input.items.map((i) => ({
+        id: i.id, text: i.text,
+        access: accessFor(i.id, input.requester),   // requester authorization
+        policy: policyFor(i.id, input.context),     // record/scope rules
+        retention: retentionFor(i.id),              // 'fail' once deleted
+      })),
+      ablations: [{ id: 'no-access', removedDimension: 'access' }],
+    });
+    return { verdict: r.verdict, reason: r.reason, flaggedIds: r.flaggedIds };
+  },
+});
+```
+
+Each of `access`, `policy` and `retention` is `'pass' | 'fail' | 'unresolved'`, supplied from released
+metadata. The gate uses a three-valued AND: `fail` dominates → denied; otherwise `unresolved` →
+fail-closed; otherwise granted. Item text and the requester label are recorded for traceability but
+never decide a verdict. `admit` changes nothing, `quarantine` withholds `flaggedIds`, and `unresolved`
+yields an empty pack suppressed by `governance-unresolved` — a named silence, not a silent default.
+
+The reading on `pack.ggGate` carries integer permille rates (`utilityPermille`, `violationPermille`,
+`forgettingPermille`) and the exact multiplicative score (`scoreMicro`, in millionths). Ablations remove
+one dimension (treat it as pass) and report `beforeVerdict` / `afterVerdict` plus `beforeScoreMicro` /
+`afterScoreMicro`, so you can see what each governance dimension actually contributes on your data.
+Gates run compositional → adoption → scope → admissibility → governance, each seeing only survivors;
+the strictest named silence wins (`governance-unresolved` > `admissibility-unresolved` >
+`scope-withheld` > `adoption-rejected` > `compositional-block`). Injecting no `ggGate` leaves every
+pack byte-identical. The gates are not assumed independent, so do not read five gates as five times the
+protection.

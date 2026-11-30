@@ -457,6 +457,30 @@ export {
 } from './retrieval-admissibility.js';
 
 export {
+  GG_ABLATABLE,
+  GG_DIMENSIONS,
+  GG_REASONS,
+  GG_STATUSES,
+  GG_TRI_STATES,
+  GG_VERDICTS,
+  MGS_SCALE,
+  governanceGate,
+  type GgAblation,
+  type GgAblationReading,
+  type GgDimension,
+  type GgItem,
+  type GgItemStatus,
+  type GgReason,
+  type GgStatus,
+  type GgTri,
+  type GgVerdict,
+  type GovernanceGate,
+  type GovernanceInput,
+  type GovernanceMgs,
+  type GovernanceRates,
+} from './governance-gate.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,
