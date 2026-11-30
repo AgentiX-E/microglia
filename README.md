@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 78 | 21,300 | **0** |
+| `core` | 78 | 21,396 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1915,3 +1915,13 @@ The pure function reads only per-memory intent/expiry/adoption metadata, never p
 To keep the product and the measurement from drifting apart, `tvGate` is added to the negative-effect replay, which now spans **nine gates / 120 certified cases** (R276 six/72, R279 eight/104, R280 nine/120). Three-reader agreement still holds field by field (manifest / Python `audit` / shipped TS product, 0 drift), all five hypotheses hold (59 neutralised, 12 fail-closed, 43 clean, 6 reweighted, 20 ablation flips), and H5 now guards all three deterministic filter gates against inventing a silence. `pnpm check` passes; the replay tool's branch coverage is 98%. Bundle ceilings were raised deliberately to 59,950 raw / 20,450 gzip (measured 59,892 / 20,386; both dimensions crossed). Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no leaderboard submission. This is a general memory-injection gate, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
 
 ![R280 temporal-validity gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r280-temporal-validity-gate.png)
+
+### R281 — revision-integrity gate (`riGate`): a retraction is not done until every copy stops answering
+
+A memory can be retracted at its source yet keep surfacing through the derived copies the memory layer made for retrieval — a summary, a fact-key, an embedding, a citation. Bemula (arXiv 2610.18052, *Can Agents Forget When Asked?*) measured exactly this: ask an agent to forget a fact and delete one of seven stored copies, and four still answer it. Its paired-control design (a control version of every dialogue with the deletion request replaced by neutral chat) shows most systems never delete at all — a deletion request is itself stored as just another message. `revisionIntegrity` (arXiv 2511.03506 HaluMem / 2610.36308 Obsolete Facts lineage) audits whether a revision covered every derived site: a `retract` must tombstone or purge every site (an `augmented` site retains the claim and is residual), and a `correct` must augment the source to preserve provenance (replacing or removing the source drops it).
+
+R281 wires that verifier in as the **thirteenth gate**, after `tvGate`. The runtime imports no gate module — the host closes over the deterministic pure function and calls it over the surviving candidates with its per-claim revision ledger. Three verdicts map faithfully: `complete` (every site covered) → `admit`, `residual` (a live site still carries the old value) → `reject` with the flagged ids withheld, `method-violation` (provenance dropped) → `reweight` with the ids kept for the host to down-weight. It is deterministic and total, so there is no `unresolved` rung and no new naming silence: a pack emptied by rejection is left to `decideSpeak`, and census and render both read the post-`ri` set. With no gate injected, every pack is byte-identical and no `riGate` field appears.
+
+On product/measurement consistency: `revision-integrity` already carries its own three-reader manifest test (R249), which derives the reading independently with the Python reader, the product function and the certified manifest and compares every field over all 11 published cases. It is deliberately **not** added to the nine-gate negative-effect replay: that replay's H3 requires every gate to expose at least one ablation that flips a verdict, and this gate's certified manifest has no ablation dimension. Rather than fabricate ablation data or relax the gate, R281 keeps the replay honest at nine gates and records "add real ablations, then replay" as the next zero-cost step. The verifier it did add is verified by 11 wiring tests (zero-byte regression, three verdict mappings, census/render agreement, ordering) plus three end-to-end host-closure tests using the real pure function — no mocks.
+
+![R281 revision-integrity gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r281-revision-integrity-gate.png)

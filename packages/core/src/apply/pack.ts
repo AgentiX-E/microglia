@@ -34,6 +34,8 @@ import type {
   SbGateReading,
   TvGate,
   TvGateReading,
+  RiGate,
+  RiGateReading,
 } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -250,6 +252,16 @@ export type BuildPackOptions = {
    * per-memory intent/expiry/adoption metadata.
    */
   readonly tvGate?: TvGate;
+  /**
+   * Thirteenth gate (R281): revision integrity over the survivors. A claim can be retracted or
+   * corrected at its source yet still surface through a derived site that was never tombstoned
+   * (Bemula 2610.18052: delete one of seven copies, four still answer). `admit`/`reweight` keep the
+   * ids (`reweight` lets the host down-weight a correction that dropped provenance), `reject` withholds
+   * the flagged residual ids. Deterministic and total, so there is no `unresolved` rung and no named
+   * silence. The reading is recorded on `pack.riGate` as an observer. The host closes over the pure
+   * `revisionIntegrity` function and its per-claim revision ledger.
+   */
+  readonly riGate?: RiGate;
 };
 
 export async function buildPack(
@@ -522,6 +534,25 @@ export async function buildPack(
     withheld: afterFmr.length - afterTv.length,
   };
 
+  // Thirteenth gate (R281): revision integrity over the survivors. A retraction/correction that left a
+  // live derived site still carries the pre-revision value and must not be injected as if the change had
+  // propagated. `admit`/`reweight` keep the ids (`reweight` is observer-only for the host to down-weight
+  // a claim whose source provenance was dropped), `reject` withholds the flagged residual ids. The pure
+  // function is deterministic and total, so unlike the fail-closed gates it has no `unresolved` rung: a
+  // pack emptied by rejection is left to `decideSpeak`, no new suppression label introduced. The host
+  // closes over the per-claim intent/site-state ledger.
+  const ri = options.riGate?.({
+    items: afterTv.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const riFlagged = ri ? new Set(ri.flaggedIds) : undefined;
+  const afterRi = !riFlagged ? afterTv : afterTv.filter((item) => !riFlagged.has(item.id));
+  const riReading: RiGateReading | undefined = ri && {
+    ...ri,
+    candidates: afterTv.length,
+    withheld: afterTv.length - afterRi.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -530,7 +561,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterTv.length,
+    selected: afterRi.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -576,6 +607,7 @@ export async function buildPack(
       ...(ocReading === undefined ? {} : { ocGate: ocReading }),
       ...(fmrReading === undefined ? {} : { fmrGate: fmrReading }),
       ...(tvReading === undefined ? {} : { tvGate: tvReading }),
+      ...(riReading === undefined ? {} : { riGate: riReading }),
     };
   }
 
@@ -583,8 +615,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterTv.filter((item) => item.kind !== 'abstention');
-  const absence = afterTv.filter((item) => item.kind === 'abstention');
+  const positive = afterRi.filter((item) => item.kind !== 'abstention');
+  const absence = afterRi.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -617,7 +649,8 @@ export async function buildPack(
   const withAp = apReading === undefined ? withEv : { ...withEv, apGate: apReading };
   const withOc = ocReading === undefined ? withAp : { ...withAp, ocGate: ocReading };
   const withFmr = fmrReading === undefined ? withOc : { ...withOc, fmrGate: fmrReading };
-  return tvReading === undefined ? withFmr : { ...withFmr, tvGate: tvReading };
+  const withTv = tvReading === undefined ? withFmr : { ...withFmr, tvGate: tvReading };
+  return riReading === undefined ? withTv : { ...withTv, riGate: riReading };
 }
 
 /**

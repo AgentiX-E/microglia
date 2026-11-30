@@ -241,10 +241,17 @@ import { build } from 'esbuild';
  * named silence. Measured 59,892 raw and 20,386 gzip at this commit — raw crossed 59,650 by 242 and
  * gzip crossed 20,300 by 86, so both dimensions are raised deliberately to 59,950 (58 headroom) and
  * 20,450 (64 headroom). Both crossed, so both ceilings move; this file raises only what crossed.
+ *
+ * R281 added a thirteenth hook, the revision-integrity gate (`riGate`, arXiv 2610.18052 Bemula): the
+ * runtime carries only the injected call, the flagged-id filter and its observer reading, plus the shared
+ * census/render set moving from the tv to the ri survivors. Like fmrGate/tvGate it has no named silence.
+ * Measured 60,241 raw and 20,487 gzip at this commit — raw crossed 59,950 by 291 and gzip crossed 20,450
+ * by 37, so both dimensions are raised deliberately to 60,300 (59 headroom) and 20,600 (113 headroom).
+ * Both crossed, so both ceilings move; this file raises only what crossed.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 59950, gzip: 20450 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 60300, gzip: 20600 },
 ];
 
 const probe = process.argv.includes('--probe');

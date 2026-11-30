@@ -510,6 +510,11 @@ export type KnowledgePack = {
    * host declared `tvGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly tvGate?: TvGateReading;
+  /**
+   * What the revision-integrity gate (R281) read, when a host injected one. Absent unless the
+   * host declared `riGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly riGate?: RiGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -909,6 +914,43 @@ export type TvGateReading = TvGateResult & {
 };
 /** Host-injected temporal-validity gate. `undefined` at every call site means no gate at all. */
 export type TvGate = (input: TvGateInput) => TvGateResult;
+
+/**
+ * R281 host-injected revision-integrity gate. A claim can be correctly retracted or corrected at its
+ * source yet still surface through a derived site (a summary, fact-key, embedding or citation that
+ * was never tombstoned) - "delete one of seven copies and four still answer" (Bemula 2610.18052).
+ * The host closes over the deterministic `revisionIntegrity` function over its per-claim revision
+ * ledger; the runtime imports no gate module because those bytes do not fit the core bundle.
+ *
+ * `admit`/`reweight` keep the ids (`reweight` is observer-only for the host to down-weight a claim
+ * whose provenance was dropped), `reject` withholds the flagged (residual) ids. The pure function is
+ * deterministic and total, so there is no `unresolved` rung: malformed revisions are refused before
+ * the host ever calls this gate. A set emptied by rejection is decided by `decideSpeak`; no new
+ * suppression label is introduced. `undefined` at every call site means no gate at all.
+ */
+export type RiGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type RiGateInput = {
+  readonly items: readonly RiGateItem[];
+  readonly context: string;
+};
+export type RiGateVerdict = 'admit' | 'reweight' | 'reject';
+export type RiGateResult = {
+  readonly verdict: RiGateVerdict;
+  readonly reason: string;
+  /** Ids the gate withheld from the set (a revision left a live site carrying the old value). */
+  readonly flaggedIds: readonly string[];
+  /** Ids kept but down-weighted by the host (a correction dropped source provenance). */
+  readonly reweightedIds: readonly string[];
+};
+export type RiGateReading = RiGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected revision-integrity gate. `undefined` at every call site means no gate at all. */
+export type RiGate = (input: RiGateInput) => RiGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

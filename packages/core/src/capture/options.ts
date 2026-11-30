@@ -20,6 +20,7 @@ import type {
   RaGate,
   SbGate,
   TvGate,
+  RiGate,
   Clock,
   Json,
   JsonObject,
@@ -230,6 +231,17 @@ export type MicrogliaOptions = {
    * recorded on `pack.tvGate`. Absent is byte-identical.
    */
   readonly tvGate?: TvGate;
+  /**
+   * Revision-integrity gate (R281), called after the temporal-validity gate. The host closes over the
+   * deterministic `revisionIntegrity` function, which detects a retraction/correction whose source was
+   * handled but whose derived sites (summary, fact-key, embedding, citation) still carry the old value
+   * (Bemula 2610.18052: delete one of seven copies, four still answer). `admit`/`reweight` are inert on
+   * the ids (`reweight` is recorded for the host to down-weight a correction that dropped provenance),
+   * `reject` withholds the flagged residual ids. The pure function is deterministic and total, so there
+   * is no `unresolved` rung and no named silence. The reading is recorded on `pack.riGate`. Absent is
+   * byte-identical.
+   */
+  readonly riGate?: RiGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**
