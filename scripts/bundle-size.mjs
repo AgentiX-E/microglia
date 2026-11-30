@@ -220,10 +220,17 @@ import { build } from 'esbuild';
  * raw and 20,085 gzip at this commit — raw crossed the 58,500 ceiling by 334, so the raw ceiling is
  * raised deliberately to 59,400 (566 headroom). Gzip stayed inside 20,100 and is left unchanged:
  * this file raises only the dimension that measurement crossed, never the other on anticipation.
+ *
+ * R277 added a tenth hook, the obsolete-competition gate (`ocGate`, arXiv 2610.36308 Obsolete Facts):
+ * the runtime carries only the injected call, the flagged-id filter and its observer reading. Unlike
+ * the fail-closed gates it has no named silence — the pure function is binary and always decides, so
+ * retire that empties the pack is left to `decideSpeak`. Measured 59,184 raw and 20,184 gzip at this
+ * commit — raw stayed inside 59,400, gzip crossed 20,100 by 84, so the gzip ceiling is raised
+ * deliberately to 20,300 (116 headroom on the measured value, and only the dimension that crossed).
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 59400, gzip: 20100 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 59400, gzip: 20300 },
 ];
 
 const probe = process.argv.includes('--probe');

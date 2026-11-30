@@ -23,6 +23,8 @@ import type {
   GgGateReading,
   KnowledgeItem,
   KnowledgePack,
+  OcGate,
+  OcGateReading,
   RaGate,
   RaGateReading,
   RecallQuery,
@@ -215,6 +217,15 @@ export type BuildPackOptions = {
    * reading is recorded on `pack.apGate` as an observer. The runtime never imports the gate module.
    */
   readonly apGate?: ApGate;
+  /**
+   * Obsolete-competition gate (R277), called after the applicability gate over its survivors.
+   * `admit` leaves the set alone, `retire` withholds the flagged (superseded competitor) ids.
+   * The pure function is deterministic and binary, so there is no `unresolved` rung and no named
+   * silence: a retired set that empties the pack is decided by `decideSpeak`, never by this gate.
+   * The reading is recorded on `pack.ocGate` as an observer. The runtime never imports the gate
+   * module; the host closes over the pure `obsoleteCompetition` function.
+   */
+  readonly ocGate?: OcGate;
 };
 
 export async function buildPack(
@@ -426,6 +437,26 @@ export async function buildPack(
     withheld: afterEv.length - afterAp.length,
   };
 
+  // Tenth gate (R277): obsolete competition over the survivors. A fact can pass every earlier gate and
+  // still be the *old* version of a fact the store has since revised — retrieving the newest statement
+  // is not enough when a superseded competitor shares the same factKey (Obsolete Facts 2610.36308:
+  // Qwen2.5 100%->44.6%, Qwen3-14B 100%->87.8%, all 50 harmful flips stale). `admit` is byte-identical,
+  // `retire` withholds the flagged (superseded) ids. The host closes over the deterministic pure
+  // function, which reads version metadata and never prose. Unlike the fail-closed gates it has no
+  // `unresolved` rung: the pure function always decides, so a retired set that empties the pack is left
+  // to `decideSpeak` and no new suppression label is introduced.
+  const oc = options.ocGate?.({
+    items: afterAp.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const ocFlagged = oc ? new Set(oc.flaggedIds) : undefined;
+  const afterOc = !ocFlagged ? afterAp : afterAp.filter((item) => !ocFlagged.has(item.id));
+  const ocReading: OcGateReading | undefined = oc && {
+    ...oc,
+    candidates: afterAp.length,
+    withheld: afterAp.length - afterOc.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -434,7 +465,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterAp.length,
+    selected: afterOc.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -477,6 +508,7 @@ export async function buildPack(
       ...(bsReading === undefined ? {} : { bsGate: bsReading }),
       ...(evReading === undefined ? {} : { evGate: evReading }),
       ...(apReading === undefined ? {} : { apGate: apReading }),
+      ...(ocReading === undefined ? {} : { ocGate: ocReading }),
     };
   }
 
@@ -484,8 +516,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterAp.filter((item) => item.kind !== 'abstention');
-  const absence = afterAp.filter((item) => item.kind === 'abstention');
+  const positive = afterOc.filter((item) => item.kind !== 'abstention');
+  const absence = afterOc.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -515,7 +547,8 @@ export async function buildPack(
   const withCu = cuReading === undefined ? withGg : { ...withGg, cuGate: cuReading };
   const withBs = bsReading === undefined ? withCu : { ...withCu, bsGate: bsReading };
   const withEv = evReading === undefined ? withBs : { ...withBs, evGate: evReading };
-  return apReading === undefined ? withEv : { ...withEv, apGate: apReading };
+  const withAp = apReading === undefined ? withEv : { ...withEv, apGate: apReading };
+  return ocReading === undefined ? withAp : { ...withAp, ocGate: ocReading };
 }
 
 /**

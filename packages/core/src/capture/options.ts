@@ -15,6 +15,7 @@ import type {
   CuGate,
   EvGate,
   GgGate,
+  OcGate,
   RaGate,
   SbGate,
   Clock,
@@ -199,6 +200,14 @@ export type MicrogliaOptions = {
    * reading is recorded on `pack.apGate`. Absent is byte-identical.
    */
   readonly apGate?: ApGate;
+  /**
+   * Obsolete-competition gate (R277), called after the applicability gate. The host closes over the
+   * deterministic `obsoleteCompetition` function, which retires a stale same-factKey competitor before
+   * the reader sees it (Obsolete Facts 2610.36308). `admit` is inert, `retire` withholds the flagged
+   * (superseded) ids. The pure function is binary and always decides, so there is no `unresolved` rung
+   * and no named silence. The reading is recorded on `pack.ocGate`. Absent is byte-identical.
+   */
+  readonly ocGate?: OcGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

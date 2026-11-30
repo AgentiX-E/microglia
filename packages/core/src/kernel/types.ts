@@ -495,6 +495,11 @@ export type KnowledgePack = {
    * host declared `apGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly apGate?: ApGateReading;
+  /**
+   * What the obsolete-competition gate (R277) read, when a host injected one. Absent unless the
+   * host declared `ocGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly ocGate?: OcGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -792,6 +797,36 @@ export type ApGateReading = ApGateResult & {
 };
 /** Host-injected applicability gate. `undefined` at every call site means no gate at all. */
 export type ApGate = (input: ApGateInput) => ApGateResult;
+
+/**
+ * R277 obsolete-competition gate, tenth in the chain. The host closes over the deterministic
+ * `obsoleteCompetition` function, which reads version metadata (never prose) and retires a stale
+ * competitor occupying the injection window (Obsolete Facts, arXiv 2610.36308). Because the pure
+ * function is binary and always decides — a malformed statement is refused before this gate is
+ * called — the gate has no `unresolved` rung and never yields a named silence: `admit` is inert,
+ * `retire` withholds the flagged (superseded) ids. `retain` maps to `admit`.
+ */
+export type OcGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type OcGateInput = {
+  readonly items: readonly OcGateItem[];
+  readonly context: string;
+};
+export type OcGateVerdict = 'admit' | 'retire';
+export type OcGateResult = {
+  readonly verdict: OcGateVerdict;
+  readonly reason: string;
+  /** Ids the gate retired from the set (superseded competitors). */
+  readonly flaggedIds: readonly string[];
+};
+export type OcGateReading = OcGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected obsolete-competition gate. `undefined` at every call site means no gate at all. */
+export type OcGate = (input: OcGateInput) => OcGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

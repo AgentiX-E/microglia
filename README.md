@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 78 | 21,023 | **0** |
+| `core` | 78 | 21,109 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1873,3 +1873,15 @@ The replay is a three-reader agreement, not a self-report. For every case it com
 No product code changed, so the coverage census is unchanged: `pnpm check` passes with 7,492 tests at 99.95/99.74/100/99.95 coverage; the new Python tool is at 98% branch-aware coverage under the same instrumented command CI runs. No model was called and no cost was incurred (CNY 0). Published rates in the fixtures are reader-binding constants only, never imported as a microglia score; microglia has no submission on these benchmarks. This is a general memory-injection readback: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
 
 ![R276 negative-effect replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r276-negative-effect-replay.png)
+
+## R277 - Obsolete-competition gate (the tenth runtime gate, at zero cost)
+
+Nine gates decide whether a memory may enter the pack, but all of them assumed a retrieved statement is the *current* one. Obsolete Facts (arXiv 2610.36308, NeurIPS 2026 PALM workshop) breaks that assumption: with the prompt and evidence size frozen, swapping one unrelated statement for the stale version of the same fact drops Qwen2.5-7B from 100% to 44.6% and Qwen3-14B from 100% to 87.8%, and all 50 harmful paired flips selected the old value. Retrieving the newest statement is not enough when a superseded competitor shares the same factKey. R277 wires the deterministic `obsoleteCompetition` function (R262, already validated on its own fixture, reader and manifest) into `buildPack` as the tenth host-injected gate, `ocGate`, after `apGate`.
+
+The gate is a pure binary filter: `retain` maps to `admit` (byte-identical), and `retire` withholds the flagged superseded ids (`flaggedIds = retiredIds`). Because the pure function reads version metadata only, never statement prose, and refuses malformed input before the gate is ever called, there is no `unresolved` rung and no new named silence — a retired set that empties the pack is decided by `decideSpeak`, leaving the strictest-silence priority chain unchanged. This keeps `ocGate` strictly orthogonal to `evGate` (evidence descent and dependency revocation), `cuGate` (marginal utility) and `apGate` (post-retrieval applicability): each reads different metadata and fires on a different failure.
+
+Ten wiring tests pin the two falsifiable properties: zero-byte regression when no gate is injected, and a real product decision when one is (`admit` inert, `retire` withholds the flagged ids, observer reading recorded, only the survivors of earlier gates seen). Two end-to-end tests run the *real* pure function through a host closure into the real pack, proving the product uses exactly the mapping the measurement binds: a stale same-factKey competitor is retired end-to-end, a clean store is byte-identical. A RED-first defect was caught and fixed here: `decision.selected` had been switched to the post-ocGate set while the positive/absence split still read the pre-ocGate set — the census would have reported the withdrawal while the rendered pack kept the stale id. Both now read the same post-ocGate set.
+
+`pnpm check` passes with 7,502 tests at 99.95/99.74/100/99.95 coverage (375 files), with 10 new tests in `obsolete-competition-wiring.test.ts`; no mocks, every guard exercised. The bundle budget's gzip ceiling was raised deliberately from 20,100 to 20,300 (measured 20,184; raw stayed inside 59,400), and the README core line census moved from 21,023 to 21,109. Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no leaderboard submission. This is a general memory-injection gate, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
+
+![R277 obsolete-competition gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r277-obsolete-competition-gate.png)
