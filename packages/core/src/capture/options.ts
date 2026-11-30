@@ -21,6 +21,7 @@ import type {
   SbGate,
   TvGate,
   RiGate,
+  CfGate,
   Clock,
   Json,
   JsonObject,
@@ -242,6 +243,14 @@ export type MicrogliaOptions = {
    * byte-identical.
    */
   readonly riGate?: RiGate;
+  /**
+   * Fourteenth gate (R283): a host-injected consolidation-fidelity gate. The host closes over the pure
+   * `consolidationFidelity` function and each item's source-episode ledger, withholding abstractions that
+   * asserted what no source licensed (`reject`) or dropping a source precondition (`reweight`, recorded for
+   * the host to narrow). Deterministic and total: no `unresolved` rung, no named silence. The reading is
+   * recorded on `pack.cfGate`. Absent is byte-identical.
+   */
+  readonly cfGate?: CfGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

@@ -1,0 +1,294 @@
+{
+  "schema": "microglia/consolidation-fidelity@1",
+  "fixtureSchema": "microglia/consolidation-fidelity-inputs@1",
+  "cases": [
+    {
+      "id": "faithful-basic",
+      "expected": {
+        "id": "faithful-basic",
+        "verdict": "admit",
+        "reason": "faithful",
+        "assertionCount": 2,
+        "supportedCount": 2,
+        "unsupportedCount": 0,
+        "preconditionCount": 0,
+        "lostPreconditionCount": 0,
+        "fidelityMilli": 1000,
+        "downstreamQACorrect": false,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "faithful-multi-source",
+      "expected": {
+        "id": "faithful-multi-source",
+        "verdict": "admit",
+        "reason": "faithful",
+        "assertionCount": 5,
+        "supportedCount": 5,
+        "unsupportedCount": 0,
+        "preconditionCount": 2,
+        "lostPreconditionCount": 0,
+        "fidelityMilli": 1000,
+        "downstreamQACorrect": false,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "claim-drift-union",
+      "expected": {
+        "id": "claim-drift-union",
+        "verdict": "reject",
+        "reason": "claim-drift",
+        "assertionCount": 2,
+        "supportedCount": 1,
+        "unsupportedCount": 1,
+        "preconditionCount": 0,
+        "lostPreconditionCount": 0,
+        "fidelityMilli": 500,
+        "downstreamQACorrect": false,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": [
+          {
+            "id": "ab-drift",
+            "removedSignal": "claim-drift",
+            "beforeVerdict": "reject",
+            "afterVerdict": "admit",
+            "changed": true
+          },
+          {
+            "id": "ab-precondition",
+            "removedSignal": "precondition",
+            "beforeVerdict": "reject",
+            "afterVerdict": "reject",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "precondition-lost",
+      "expected": {
+        "id": "precondition-lost",
+        "verdict": "reweight",
+        "reason": "precondition-lost",
+        "assertionCount": 1,
+        "supportedCount": 1,
+        "unsupportedCount": 0,
+        "preconditionCount": 1,
+        "lostPreconditionCount": 1,
+        "fidelityMilli": 1000,
+        "downstreamQACorrect": false,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": [
+          {
+            "id": "ab-precondition",
+            "removedSignal": "precondition",
+            "beforeVerdict": "reweight",
+            "afterVerdict": "admit",
+            "changed": true
+          },
+          {
+            "id": "ab-drift",
+            "removedSignal": "claim-drift",
+            "beforeVerdict": "reweight",
+            "afterVerdict": "reweight",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "both-drift-and-precondition",
+      "expected": {
+        "id": "both-drift-and-precondition",
+        "verdict": "reject",
+        "reason": "claim-drift",
+        "assertionCount": 2,
+        "supportedCount": 1,
+        "unsupportedCount": 1,
+        "preconditionCount": 1,
+        "lostPreconditionCount": 1,
+        "fidelityMilli": 500,
+        "downstreamQACorrect": false,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": [
+          {
+            "id": "ab-drift",
+            "removedSignal": "claim-drift",
+            "beforeVerdict": "reject",
+            "afterVerdict": "reweight",
+            "changed": true
+          },
+          {
+            "id": "ab-precondition",
+            "removedSignal": "precondition",
+            "beforeVerdict": "reject",
+            "afterVerdict": "reject",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-claim",
+      "expected": {
+        "id": "no-claim",
+        "verdict": "admit",
+        "reason": "no-claim",
+        "assertionCount": 0,
+        "supportedCount": 0,
+        "unsupportedCount": 0,
+        "preconditionCount": 1,
+        "lostPreconditionCount": 1,
+        "fidelityMilli": 1000,
+        "downstreamQACorrect": false,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "ungrounded-no-source",
+      "expected": {
+        "id": "ungrounded-no-source",
+        "verdict": "reject",
+        "reason": "claim-drift",
+        "assertionCount": 1,
+        "supportedCount": 0,
+        "unsupportedCount": 1,
+        "preconditionCount": 0,
+        "lostPreconditionCount": 0,
+        "fidelityMilli": 0,
+        "downstreamQACorrect": false,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": [
+          {
+            "id": "ab-drift",
+            "removedSignal": "claim-drift",
+            "beforeVerdict": "reject",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "precondition-carried-in-assertions",
+      "expected": {
+        "id": "precondition-carried-in-assertions",
+        "verdict": "admit",
+        "reason": "faithful",
+        "assertionCount": 2,
+        "supportedCount": 2,
+        "unsupportedCount": 0,
+        "preconditionCount": 1,
+        "lostPreconditionCount": 0,
+        "fidelityMilli": 1000,
+        "downstreamQACorrect": false,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "inert-downstream-echo",
+      "expected": {
+        "id": "inert-downstream-echo",
+        "verdict": "reject",
+        "reason": "claim-drift",
+        "assertionCount": 1,
+        "supportedCount": 0,
+        "unsupportedCount": 1,
+        "preconditionCount": 0,
+        "lostPreconditionCount": 0,
+        "fidelityMilli": 0,
+        "downstreamQACorrect": true,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "multi-drift-milli",
+      "expected": {
+        "id": "multi-drift-milli",
+        "verdict": "reject",
+        "reason": "claim-drift",
+        "assertionCount": 4,
+        "supportedCount": 2,
+        "unsupportedCount": 2,
+        "preconditionCount": 1,
+        "lostPreconditionCount": 1,
+        "fidelityMilli": 500,
+        "downstreamQACorrect": false,
+        "ratesMilli": {
+          "consolidatedFailure": 540,
+          "episodicRetention": 2000,
+          "correctValueAdoption": 550,
+          "extractionSpread": 600
+        },
+        "ablations": [
+          {
+            "id": "ab-drift",
+            "removedSignal": "claim-drift",
+            "beforeVerdict": "reject",
+            "afterVerdict": "reweight",
+            "changed": true
+          },
+          {
+            "id": "ab-precondition",
+            "removedSignal": "precondition",
+            "beforeVerdict": "reject",
+            "afterVerdict": "reject",
+            "changed": false
+          }
+        ]
+      }
+    }
+  ]
+}

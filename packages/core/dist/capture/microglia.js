@@ -61,6 +61,52 @@ export class Microglia {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     raGate;
+    /**
+     * See `MicrogliaOptions.ggGate`; `undefined` means this host injects no governance gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    ggGate;
+    /**
+     * See `MicrogliaOptions.cuGate`; `undefined` means this host injects no counterfactual utility gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    cuGate;
+    bsGate;
+    /**
+     * See `MicrogliaOptions.evGate`; `undefined` means this host injects no evidence-provenance gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    evGate;
+    /**
+     * See `MicrogliaOptions.apGate`; `undefined` means this host injects no applicability gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    apGate;
+    /**
+     * See `MicrogliaOptions.ocGate`; `undefined` means this host injects no obsolete-competition gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    ocGate;
+    /**
+     * See `MicrogliaOptions.fmrGate`; `undefined` means this host injects no false-memory-resistance gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    fmrGate;
+    /**
+     * See `MicrogliaOptions.tvGate`; `undefined` means this host injects no temporal-validity gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    tvGate;
+    /**
+     * See `MicrogliaOptions.riGate`; `undefined` means this host injects no revision-integrity gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    riGate;
+    /**
+     * See `MicrogliaOptions.cfGate`; `undefined` means this host injects no consolidation-fidelity gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    cfGate;
     creditEnabled;
     corroborationFloor;
     /**
@@ -103,6 +149,16 @@ export class Microglia {
         this.adGate = options.adGate;
         this.sbGate = options.sbGate;
         this.raGate = options.raGate;
+        this.ggGate = options.ggGate;
+        this.cuGate = options.cuGate;
+        this.bsGate = options.bsGate;
+        this.evGate = options.evGate;
+        this.apGate = options.apGate;
+        this.ocGate = options.ocGate;
+        this.fmrGate = options.fmrGate;
+        this.tvGate = options.tvGate;
+        this.riGate = options.riGate;
+        this.cfGate = options.cfGate;
         this.creditEnabled = options.credit ?? true;
         this.editSemantics = options.editSemantics;
         this.corroborationFloor = options.corroborationFloor;
@@ -182,6 +238,26 @@ export class Microglia {
             ...(this.sbGate === undefined ? {} : { sbGate: this.sbGate }),
             // R270: absent on every host that injected no admissibility gate, so the pack is byte-identical.
             ...(this.raGate === undefined ? {} : { raGate: this.raGate }),
+            // R271: absent on every host that injected no governance gate, so the pack is byte-identical.
+            ...(this.ggGate === undefined ? {} : { ggGate: this.ggGate }),
+            // R272: absent on every host that injected no counterfactual utility gate, so the pack is byte-identical.
+            ...(this.cuGate === undefined ? {} : { cuGate: this.cuGate }),
+            // R273: absent on every host that injected no budgeted selection gate, so the pack is byte-identical.
+            ...(this.bsGate === undefined ? {} : { bsGate: this.bsGate }),
+            // R274: absent on every host that injected no evidence-provenance gate, so the pack is byte-identical.
+            ...(this.evGate === undefined ? {} : { evGate: this.evGate }),
+            // R275: absent on every host that injected no applicability gate, so the pack is byte-identical.
+            ...(this.apGate === undefined ? {} : { apGate: this.apGate }),
+            // R277: absent on every host that injected no obsolete-competition gate, so the pack is byte-identical.
+            ...(this.ocGate === undefined ? {} : { ocGate: this.ocGate }),
+            // R278: absent on every host that injected no false-memory-resistance gate, so the pack is byte-identical.
+            ...(this.fmrGate === undefined ? {} : { fmrGate: this.fmrGate }),
+            // R280: absent on every host that injected no temporal-validity gate, so the pack is byte-identical.
+            ...(this.tvGate === undefined ? {} : { tvGate: this.tvGate }),
+            // R281: absent on every host that injected no revision-integrity gate, so the pack is byte-identical.
+            ...(this.riGate === undefined ? {} : { riGate: this.riGate }),
+            // R283: absent on every host that injected no consolidation-fidelity gate, so the pack is byte-identical.
+            ...(this.cfGate === undefined ? {} : { cfGate: this.cfGate }),
         });
         // An empty pack for a reason is not the same as an empty pack for no reason, and a
         // host that cannot tell them apart will read this silence as a retrieval failure.

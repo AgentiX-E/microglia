@@ -6,7 +6,7 @@
  * discover the rest when it needs it. Nothing here renders UI, opens a socket,
  * or knows what a "user" is beyond a hashed actor type.
  */
-import type { Actor, AdGate, CcGate, RaGate, SbGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
+import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';
@@ -135,6 +135,97 @@ export type MicrogliaOptions = {
      * reading is recorded on `pack.raGate` as an observer.
      */
     readonly raGate?: RaGate;
+    /**
+     * Host-injected multi-principal governance gate (R271, arXiv 2606.18829). Absent means the exact
+     * historical pack. The runtime must not import `apply/governance-gate.ts` — its bytes do not fit the
+     * core bundle — so the host closes over that pure function and passes the callback here. It receives
+     * the set that survived the earlier gates plus the live request, and asks whether a shared-pool
+     * memory may be used by this requester at all (unauthorized record, scope-policy violation, or a
+     * memory retained past a deletion request). `admit` leaves the pack untouched, `quarantine` withholds
+     * the flagged ids, `unresolved` yields an empty pack suppressed by `governance-unresolved` —
+     * fail-closed. The reading — including the multiplicative governance score — is recorded on
+     * `pack.ggGate` as an observer.
+     */
+    readonly ggGate?: GgGate;
+    /**
+     * Optional counterfactual utility gate (R272, arXiv 2611.15600 / 2605.06527). The pure verifier is
+     * deliberately not bundled into core — the host closes over it and passes the callback here. It
+     * receives the set that survived the earlier gates plus the live request, and asks whether a memory
+     * still has positive marginal decision utility in the present state (a stale or replayed experience
+     * can carry negative utility). `admit` leaves the pack untouched, `quarantine` withholds the flagged
+     * detrimental ids (neutral is retained — utility is sparse), `unresolved` yields an empty pack
+     * suppressed by `utility-unresolved` — fail-closed. The reading is recorded on `pack.cuGate`.
+     */
+    readonly cuGate?: CuGate;
+    /**
+     * Budgeted selection gate (R273), called after the utility gate over its survivors. `admit` keeps
+     * the selected whitelist, `unresolved` fails closed with `budget-unresolved`. The reading is on
+     * `pack.bsGate`. Absent is byte-identical.
+     */
+    readonly bsGate?: BsGate;
+    /**
+     * Evidence-provenance gate (R274), called after budgeted selection over its survivors. The pure
+     * verifier is deliberately not bundled into core - the host closes over it. `admit` is inert,
+     * `withdraw` withholds contradicted/revoked ids, `unresolved` yields an empty pack suppressed by
+     * `evidence-unresolved` - fail-closed. The reading is recorded on `pack.evGate`. Absent is byte-identical.
+     */
+    readonly evGate?: EvGate;
+    /**
+     * Post-retrieval applicability gate (R275), called after the evidence-provenance gate. Guards against
+     * cognitive traps (MemTrapBench 2608.20202): a memory with no grant and correct provenance can still
+     * anchor reasoning to a previous pattern once task conditions shift. Deliberately not bundled into
+     * core - the host closes over it. `admit` is inert, `withdraw` withholds inapplicable/trapped ids,
+     * `unresolved` yields an empty pack suppressed by `applicability-unresolved` - fail-closed. The
+     * reading is recorded on `pack.apGate`. Absent is byte-identical.
+     */
+    readonly apGate?: ApGate;
+    /**
+     * Obsolete-competition gate (R277), called after the applicability gate. The host closes over the
+     * deterministic `obsoleteCompetition` function, which retires a stale same-factKey competitor before
+     * the reader sees it (Obsolete Facts 2610.36308). `admit` is inert, `retire` withholds the flagged
+     * (superseded) ids. The pure function is binary and always decides, so there is no `unresolved` rung
+     * and no named silence. The reading is recorded on `pack.ocGate`. Absent is byte-identical.
+     */
+    readonly ocGate?: OcGate;
+    /**
+     * False-memory-resistance gate (R278), called after the obsolete-competition gate. The host closes
+     * over the deterministic `falseMemoryResistance` function, which rejects a memory the assistant
+     * invented and the user never confirmed and had no corroboration (HaluMem 2511.03506, EMNLP 2026).
+     * `admit`/`reweight` are inert on the ids (`reweight` is recorded for the host to down-weight),
+     * `reject` withholds the flagged ids. The pure function is deterministic and total, so there is no
+     * `unresolved` rung and no named silence. The reading is recorded on `pack.fmrGate`. Absent is
+     * byte-identical.
+     */
+    readonly fmrGate?: FmrGate;
+    /**
+     * Temporal-validity gate (R280), called after the false-memory-resistance gate. The host closes
+     * over the deterministic `temporalValidity` function, which rejects an instruction expressed as
+     * temporary that outlived its window and was adopted as standing (STALE 2605.06527, best model
+     * 55.2% overall; TRACE 2609.33517). `admit`/`reweight` are inert on the ids (`reweight` is recorded
+     * for the host to down-weight), `reject` withholds the flagged ids. The pure function is
+     * deterministic and total, so there is no `unresolved` rung and no named silence. The reading is
+     * recorded on `pack.tvGate`. Absent is byte-identical.
+     */
+    readonly tvGate?: TvGate;
+    /**
+     * Revision-integrity gate (R281), called after the temporal-validity gate. The host closes over the
+     * deterministic `revisionIntegrity` function, which detects a retraction/correction whose source was
+     * handled but whose derived sites (summary, fact-key, embedding, citation) still carry the old value
+     * (Bemula 2610.18052: delete one of seven copies, four still answer). `admit`/`reweight` are inert on
+     * the ids (`reweight` is recorded for the host to down-weight a correction that dropped provenance),
+     * `reject` withholds the flagged residual ids. The pure function is deterministic and total, so there
+     * is no `unresolved` rung and no named silence. The reading is recorded on `pack.riGate`. Absent is
+     * byte-identical.
+     */
+    readonly riGate?: RiGate;
+    /**
+     * Fourteenth gate (R283): a host-injected consolidation-fidelity gate. The host closes over the pure
+     * `consolidationFidelity` function and each item's source-episode ledger, withholding abstractions that
+     * asserted what no source licensed (`reject`) or dropping a source precondition (`reweight`, recorded for
+     * the host to narrow). Deterministic and total: no `unresolved` rung, no named silence. The reading is
+     * recorded on `pack.cfGate`. Absent is byte-identical.
+     */
+    readonly cfGate?: CfGate;
     /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
     readonly credit?: boolean;
     /**

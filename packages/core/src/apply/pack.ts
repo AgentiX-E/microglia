@@ -36,6 +36,8 @@ import type {
   TvGateReading,
   RiGate,
   RiGateReading,
+  CfGate,
+  CfGateReading,
 } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -262,6 +264,18 @@ export type BuildPackOptions = {
    * `revisionIntegrity` function and its per-claim revision ledger.
    */
   readonly riGate?: RiGate;
+
+  /**
+   * Fourteenth gate (R283): consolidation fidelity over the survivors. An abstraction can be built from a useful
+   * episode yet drift from it — asserting what no source licensed, or dropping a source precondition so the rule
+   * over-generalises (arXiv 2605.12978: consolidating ground-truth for ten rounds makes GPT-5.4 fail 54% of
+   * already-solved ARC-AGI; arXiv 2609.05441: a correct value is acted on only 55% of the time). `admit` keeps the
+   * ids, `reweight` lets the host narrow a rule that lost a precondition, `reject` withholds the drifted ids.
+   * Deterministic and total, so there is no `unresolved` rung and no named silence. The reading is recorded on
+   * `pack.cfGate` as an observer. The host closes over the pure `consolidationFidelity` function and each item's
+   * source-episode ledger; absent means no call, no field and a byte-identical pack.
+   */
+  readonly cfGate?: CfGate;
 };
 
 export async function buildPack(
@@ -553,6 +567,25 @@ export async function buildPack(
     withheld: afterTv.length - afterRi.length,
   };
 
+  // Fourteenth gate (R283): consolidation fidelity over the survivors. An abstraction built from a useful
+  // episode can still drift from it — asserting what no source licensed, or dropping a source precondition so
+  // the rule over-generalises (arXiv 2605.12978: ten consolidation rounds make GPT-5.4 fail 54% of already-solved
+  // ARC-AGI; arXiv 2609.05441: a correct value is acted on only 55% of the time). `admit`/`reweight` keep the ids
+  // (`reweight` is observer-only for the host to narrow a rule that lost a precondition), `reject` withholds the
+  // drifted ids. Deterministic and total, so no `unresolved` rung and no named silence: a pack emptied by rejection
+  // is left to `decideSpeak`. The host closes over the per-item source-episode ledger.
+  const cf = options.cfGate?.({
+    items: afterRi.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const cfFlagged = cf ? new Set(cf.flaggedIds) : undefined;
+  const afterCf = !cfFlagged ? afterRi : afterRi.filter((item) => !cfFlagged.has(item.id));
+  const cfReading: CfGateReading | undefined = cf && {
+    ...cf,
+    candidates: afterRi.length,
+    withheld: afterRi.length - afterCf.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -561,7 +594,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterRi.length,
+    selected: afterCf.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -608,6 +641,7 @@ export async function buildPack(
       ...(fmrReading === undefined ? {} : { fmrGate: fmrReading }),
       ...(tvReading === undefined ? {} : { tvGate: tvReading }),
       ...(riReading === undefined ? {} : { riGate: riReading }),
+      ...(cfReading === undefined ? {} : { cfGate: cfReading }),
     };
   }
 
@@ -615,8 +649,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterRi.filter((item) => item.kind !== 'abstention');
-  const absence = afterRi.filter((item) => item.kind === 'abstention');
+  const positive = afterCf.filter((item) => item.kind !== 'abstention');
+  const absence = afterCf.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -650,7 +684,8 @@ export async function buildPack(
   const withOc = ocReading === undefined ? withAp : { ...withAp, ocGate: ocReading };
   const withFmr = fmrReading === undefined ? withOc : { ...withOc, fmrGate: fmrReading };
   const withTv = tvReading === undefined ? withFmr : { ...withFmr, tvGate: tvReading };
-  return riReading === undefined ? withTv : { ...withTv, riGate: riReading };
+  const withRi = riReading === undefined ? withTv : { ...withTv, riGate: riReading };
+  return cfReading === undefined ? withRi : { ...withRi, cfGate: cfReading };
 }
 
 /**

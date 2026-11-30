@@ -515,6 +515,11 @@ export type KnowledgePack = {
    * host declared `riGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly riGate?: RiGateReading;
+  /**
+   * What the consolidation-fidelity gate (R283) read, when a host injected one. Absent unless the
+   * host declared `cfGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly cfGate?: CfGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -951,6 +956,36 @@ export type RiGateReading = RiGateResult & {
 };
 /** Host-injected revision-integrity gate. `undefined` at every call site means no gate at all. */
 export type RiGate = (input: RiGateInput) => RiGateResult;
+
+/**
+ * A candidate the host checks for consolidation fidelity. pack.ts carries only `id`/`text`; the host closes over
+ * the per-item source-episode ledger (assertions and preconditions) and calls the pure `consolidationFidelity`
+ * function itself — the same seam riGate uses, so the runtime imports no gate module.
+ */
+export type CfItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type CfGateInput = {
+  readonly items: readonly CfItem[];
+  /** Inert host context, echoed to the reader; never consulted by the decision. */
+  readonly context: string;
+};
+export type CfGateVerdict = 'admit' | 'reweight' | 'reject';
+export type CfGateResult = {
+  readonly verdict: CfGateVerdict;
+  readonly reason: string;
+  /** Ids withheld from the pack (the abstraction asserted something no source licensed). */
+  readonly flaggedIds: readonly string[];
+  /** Ids kept but down-weighted by the host (a source precondition was dropped). */
+  readonly reweightedIds: readonly string[];
+};
+export type CfGateReading = CfGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected consolidation-fidelity gate. `undefined` at every call site means no gate at all. */
+export type CfGate = (input: CfGateInput) => CfGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

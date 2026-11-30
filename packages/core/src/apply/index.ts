@@ -582,3 +582,20 @@ export {
   type ShapeFoldOptions,
   type ShapeMode,
 } from './shape-fold.js';
+
+export {
+  consolidationFidelity,
+  CONSOLIDATION_ABLATABLE,
+  CONSOLIDATION_RATES_MILLI,
+  CONSOLIDATION_REASONS,
+  CONSOLIDATION_VERDICTS,
+  type ConsolidationAblatable,
+  type ConsolidationAblation,
+  type ConsolidationAblationReading,
+  type ConsolidationClaim,
+  type ConsolidationFidelity,
+  type ConsolidationFidelityInput,
+  type ConsolidationReason,
+  type ConsolidationSource,
+  type ConsolidationVerdict,
+} from './consolidation-fidelity.js';

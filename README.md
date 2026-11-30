@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 78 | 21,479 | **0** |
+| `core` | 79 | 21,880 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1940,3 +1940,58 @@ With real ablations present, `riGate` now satisfies H3 and joins the replay, whi
 `pnpm check` passes with the full suite green at 99.95/99.72/100/99.95 coverage (the README layer census moved from 21,396 to 21,479 core lines to account for the shared ablation reader); the replay tool is at 97% branch coverage and the revision-integrity reader at 97%, both above the 95% floor. Bundle size is unchanged (the refactor exchanged a single function body for a shared reader rather than adding weight), so the ceilings stay put. Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no submission on these benchmarks. This is a general memory-injection readback, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
 
 ![R282 revision-integrity ablation replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r282-ri-ablation-replay.png)
+
+
+## Responsibility boundary: what microglia owns, and what belongs to the memory layer
+
+A recurring question is whether memory accuracy, memory hallucination, temporal validity, and evidence chain /
+applicability / governance belong to microglia or to the memory substrate (`@agentix-e/cortex`). The honest answer is
+that the boundary is **not drawn by topic but by layer**. Drawing it by topic would make microglia claim ownership of
+properties it only guards at injection time, and would turn a net-gain measurement into a self-scoring contest.
+
+| Layer | Owner | Responsibility |
+|---|---|---|
+| L1 — memory substrate | cortex | storage, retrieval, confidence / source-trust model, bitemporal facts, FSRS scheduling, consolidation |
+| L2 — injection decision & maintenance | microglia | admit / reweight / retire / retract at pack time; evidence DAG, credit assignment, feedback ledger |
+| L3 — measurement | external benchmarks | accuracy / hallucination / currency scores |
+
+Applied to the four areas:
+
+1. **Memory accuracy** — cortex owns the confidence and value model (`MemoryValue.confidence`, `sourceTrust`,
+   `decideWrite` / `decideRetrieval`). microglia contributes the `retrieval-admissibility` injection gate and, more
+   importantly, the **net gain** its gates add to the substrate. microglia does not own an accuracy number.
+2. **Memory hallucination** — the trust signal is a substrate property; microglia's `fmrGate` is an injection guard,
+   and the score belongs to an external benchmark (HaluMem). Shared across layers, not microglia-owned.
+3. **Temporal validity** — the underlying model is explicitly cortex's: bitemporal `Fact` (valid time + system time,
+   `cortex-core/src/domain/fact.ts`) is documented for correction validity. microglia only consumes it at injection
+   time via `tvGate`. The data model is **not** microglia's; the gate is.
+4. **Evidence chain / applicability / governance** — these are microglia's genuine exclusive area. The substrate has
+   no derivation edge, so microglia keeps its own evidence DAG; applicability and governance are injection decisions
+   (`apGate`, `ggGate`) scored by MemTrapBench and GateMem respectively.
+
+This boundary is recorded in the project's own source-verified design: cortex is viable as a projection and
+cognitive-maintenance layer but not, as it stands, as the feedback store or the flywheel engine. That gap is exactly
+microglia's injection-decision and maintenance layer. Accordingly, all four areas are **measurement dimensions of the
+gain microglia gives the substrate**, never microglia's private leaderboard.
+
+In December 2026 those three substrate-side gaps were reported upstream as a single issue on the cortex repository
+(feedback ingestion, credit assignment, abstention calibration) together with five verified 2026 papers quantifying
+memory negative effects. The report names no downstream consumer; it is filed so the substrate can decide whether to
+close those gaps itself. Regardless of that decision, microglia keeps its scope: a general, domain-independent
+experience-memory amplifier, not coupled to nl2sql, text2charts or data2charts, and claiming no cortex link until a
+net-gain evaluation (R253) is actually run.
+
+
+## R283 - consolidation fidelity: the fourteenth gate joins the replay (eleven gates, 141 cases, zero cost)
+
+R247's `abstractionLifecycle` decides *whether* an abstraction has earned persistence from observed net flips; R281's `revisionIntegrity` decides whether a revision covered every derived site. Neither asks *whether the abstraction still says what its source episodes said*. That is a real structural blank, and the negative-effect evidence is strong. "Useful Memories Become Faulty When Continuously Updated by LLMs" (arXiv 2605.12978) finds that consolidating ground-truth solutions over ten rounds makes GPT-5.4 fail **54%** of ARC-AGI problems it had previously solved without memory: utility rises then degrades below the no-memory baseline, and an episodic-only control retaining the raw trajectories stays competitive. MERIT (arXiv 2609.05441) adds that across 23,440 scored episodes ($42.57) a correctly retrieved value is acted on only **55%** of the time, and swapping the extraction implementation shifts success by up to 60 points. A third 2026 source (arXiv 2609.33013) reports that a memory-quality score has Spearman rho = -0.24 with real downstream transfer, so a plausible-looking abstraction is not a faithful one.
+
+R283 closes this with a deterministic, pure, zero-cost gate `consolidationFidelity`. It reads canonical string keys, never prose, and never calls a model. The registered ladder is strict by severity: an assertion licensed by no source episode is `claim-drift` (reject, the rule asserts what no experience supported); a source applicability condition absent from the abstraction is `precondition-lost` (reweight, the rule over-generalises until the host narrows it); every assertion supported and every condition carried is `faithful` (admit); an assertion-free abstraction is `no-claim` (admit, vacuous). Support is a union over all source episodes, and a source licenses both its assertions and the conditions it carried, so carrying a precondition forward as an assertion key counts as faithful rather than drift.
+
+The gate exposes two real, falsifiable ablation axes. Neutralising `claim-drift` pretends every assertion was licensed; neutralising `precondition` pretends every source condition was carried. Over 10 certified cases this yields **5 genuine flips (3 claim-drift, 2 precondition) and 4 negative-control holds** - the holds keep H3 honest, since a gate that flipped every case would be unfalsifiable. The manifest, the independent Python reader and the shipped TypeScript product re-derive every field from the same fixture bytes and agree with zero drift; a tampered verdict, count, rate or flip flag is refused.
+
+`cfGate` is the **fourteenth** host-injected gate in `buildPack`, after `riGate`. Like the other filter gates it has no `unresolved` rung and introduces no named silence: `admit`/`reweight` keep the ids (`reweight` is recorded for the host to narrow a rule), `reject` withholds the drifted ids, and an emptied pack is left to `decideSpeak`. The runtime imports no gate module - the host closes over the pure function and its per-item source ledger - so a host that injects no gate renders byte-identically. With real ablations present, `cfGate` joins the negative-effect replay, which grows from **ten gates / 131 cases to eleven gates / 141 cases** (schema `@5`). Its verdict vocabulary is already native to the replay (`admit`/`reweight`/`reject`), so no disposition map is needed. All five hypotheses hold over 141 cases with zero drift: H1 three-reader agreement, H2 reachability (68 neutralised, 12 fail-closed), H3 ablation measurability (32 flips), H4 strictest silence order, and H5 no new silence - now guarding five deterministic filter gates (`ocGate`/`fmrGate`/`tvGate`/`riGate`/`cfGate`).
+
+**Competitor distinction.** Hindsight (64k stars, Python) already keeps `source_memory_ids`/`proof_count`/`history` on a consolidated memory and asks a dedup prompt to preserve every detail, with a validator extension - but that fidelity check is LLM-driven and non-deterministic. Graphiti keeps episode ids on edges but its node summaries have no provenance or verifier; Mem0 is extract-and-dedupe write with no fidelity check. `cfGate` is the deterministic, model-free, three-reader-pinned alternative: the same fidelity question, answered by a pure function that costs CNY 0 and can be bound field-for-field to an independent measurement. Published rates remain reader-binding constants only, never a microglia score; microglia has no submission on these benchmarks. This is a general memory-injection readback, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
+
+`pnpm check` passes with the full suite green. The reader is at 98% branch coverage and the replay tool at 97%, both above the 95% floor; the README layer census moved from 21,479 to 21,880 core lines (one new module). Bundle ceilings were raised deliberately only after measurement: raw 60,592 (292 over the old 60,300) and gzip 20,586 (14 under the old 20,600), both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.

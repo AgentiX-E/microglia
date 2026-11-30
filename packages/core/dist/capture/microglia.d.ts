@@ -52,6 +52,52 @@ export declare class Microglia implements RunHost {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     private readonly raGate;
+    /**
+     * See `MicrogliaOptions.ggGate`; `undefined` means this host injects no governance gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly ggGate;
+    /**
+     * See `MicrogliaOptions.cuGate`; `undefined` means this host injects no counterfactual utility gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly cuGate;
+    private readonly bsGate;
+    /**
+     * See `MicrogliaOptions.evGate`; `undefined` means this host injects no evidence-provenance gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly evGate;
+    /**
+     * See `MicrogliaOptions.apGate`; `undefined` means this host injects no applicability gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly apGate;
+    /**
+     * See `MicrogliaOptions.ocGate`; `undefined` means this host injects no obsolete-competition gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly ocGate;
+    /**
+     * See `MicrogliaOptions.fmrGate`; `undefined` means this host injects no false-memory-resistance gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly fmrGate;
+    /**
+     * See `MicrogliaOptions.tvGate`; `undefined` means this host injects no temporal-validity gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly tvGate;
+    /**
+     * See `MicrogliaOptions.riGate`; `undefined` means this host injects no revision-integrity gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly riGate;
+    /**
+     * See `MicrogliaOptions.cfGate`; `undefined` means this host injects no consolidation-fidelity gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly cfGate;
     private readonly creditEnabled;
     private readonly corroborationFloor;
     /**

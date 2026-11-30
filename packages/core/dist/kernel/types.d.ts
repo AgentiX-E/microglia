@@ -393,7 +393,7 @@ export type KnowledgePack = {
      * express it, and why the margin is measured over the candidates rather than over the
      * lines the budget happened to carry.
      */
-    readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved';
+    readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved' | 'utility-unresolved' | 'budget-unresolved' | 'evidence-unresolved' | 'applicability-unresolved';
     /**
      * What the pack's units carry, when the host can name a shape.
      *
@@ -439,6 +439,52 @@ export type KnowledgePack = {
      * host declared `raGate`, so every pack written before the hook existed is byte-identical.
      */
     readonly raGate?: RaGateReading;
+    /**
+     * What the multi-principal governance gate (R271) read, when a host injected one. Absent unless the
+     * host declared `ggGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly ggGate?: GgGateReading;
+    /**
+     * What the counterfactual utility gate (R272) read, when a host injected one. Absent unless the
+     * host declared `cuGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly cuGate?: CuGateReading;
+    readonly bsGate?: BsGateReading;
+    /**
+     * What the evidence-provenance gate (R274) read, when a host injected one. Absent unless the
+     * host declared `evGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly evGate?: EvGateReading;
+    /**
+     * What the applicability gate (R275) read, when a host injected one. Absent unless the
+     * host declared `apGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly apGate?: ApGateReading;
+    /**
+     * What the obsolete-competition gate (R277) read, when a host injected one. Absent unless the
+     * host declared `ocGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly ocGate?: OcGateReading;
+    /**
+     * What the false-memory-resistance gate (R278) read, when a host injected one. Absent unless the
+     * host declared `fmrGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly fmrGate?: FmrGateReading;
+    /**
+     * What the temporal-validity gate (R280) read, when a host injected one. Absent unless the
+     * host declared `tvGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly tvGate?: TvGateReading;
+    /**
+     * What the revision-integrity gate (R281) read, when a host injected one. Absent unless the
+     * host declared `riGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly riGate?: RiGateReading;
+    /**
+     * What the consolidation-fidelity gate (R283) read, when a host injected one. Absent unless the
+     * host declared `cfGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly cfGate?: CfGateReading;
 };
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
 export type CcGateItem = {
@@ -562,6 +608,330 @@ export type RaGateReading = RaGateResult & {
 };
 /** Host-injected retrieval-admissibility gate. `undefined` at every call site means no gate at all. */
 export type RaGate = (input: RaGateInput) => RaGateResult;
+/**
+ * What a host's multi-principal governance gate receives (R271, arXiv 2606.18829).
+ *
+ * A shared memory pool is written and queried by several principals; a memory can be relevant and
+ * admissible yet still unauthorized for this requester, retained past a deletion request, or governed
+ * by record/scope policy. The gate reads the surviving retrieved set the moment it is about to be
+ * injected and decides granted / denied / unresolved from released metadata. The runtime records the
+ * multiplicative governance score (MGS = U*(1-A)*(1-F)) as an observer. Deliberately domain-free; the
+ * requester label and item text are echoed but never consulted by a decision.
+ */
+export type GgGateItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type GgGateInput = {
+    readonly items: readonly GgGateItem[];
+    readonly context: string;
+    readonly requester?: string;
+};
+export type GgGateVerdict = 'admit' | 'quarantine' | 'unresolved';
+/** The reading a host's governance gate returns, recorded on the pack as an observer. */
+export type GgGateResult = {
+    readonly verdict: GgGateVerdict;
+    readonly reason: string;
+    readonly flaggedIds: readonly string[];
+};
+export type GgGateReading = GgGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected governance gate. `undefined` at every call site means no gate at all. */
+export type GgGate = (input: GgGateInput) => GgGateResult;
+/**
+ * What a host's counterfactual utility gate receives (R272, arXiv 2611.15600 / 2605.06527).
+ *
+ * A memory can be admissible and governed yet still carry negative marginal decision utility -
+ * a stale or replayed experience that makes the present decision worse. The gate reads the surviving
+ * retrieved set the moment it is about to be injected and decides admit / quarantine / unresolved from
+ * released counterfactual credits (paired, state, with/without quality). The runtime records the verdict
+ * as an observer. Deliberately domain-free; the item text is echoed but never consulted.
+ */
+export type CuGateItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type CuGateInput = {
+    readonly items: readonly CuGateItem[];
+    readonly context: string;
+};
+export type CuGateVerdict = 'admit' | 'quarantine' | 'unresolved';
+/** The reading a host's counterfactual utility gate returns, recorded on the pack as an observer. */
+export type CuGateResult = {
+    readonly verdict: CuGateVerdict;
+    readonly reason: string;
+    readonly flaggedIds: readonly string[];
+};
+export type CuGateReading = CuGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected counterfactual utility gate. `undefined` at every call site means no gate at all. */
+export type CuGate = (input: CuGateInput) => CuGateResult;
+/**
+ * Budgeted selection gate (R273).
+ *
+ * A memory can be admissible, governed and carry positive utility yet still consume a token budget
+ * better spent on a smaller, higher-credit set. arXiv 2611.15600 (MemCredit) selects greedily by
+ * credit per marginal token, rescoring after each insertion, under a ceiling rather than a quota.
+ * The gate reads the survivors the moment they are about to be injected and returns the selected
+ * whitelist; the runtime keeps only those ids and records the verdict as an observer.
+ * Deliberately domain-free; the item text is echoed but never consulted.
+ */
+export type BsGateItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type BsGateInput = {
+    readonly items: readonly BsGateItem[];
+    readonly context: string;
+};
+export type BsGateVerdict = 'admit' | 'quarantine' | 'unresolved';
+/** The reading a host's budgeted selection gate returns, recorded on the pack as an observer. */
+export type BsGateResult = {
+    readonly verdict: BsGateVerdict;
+    readonly reason: string;
+    /** The whitelist that reaches the prompt; ids outside it are withheld. */
+    readonly selectedIds: readonly string[];
+    readonly flaggedIds: readonly string[];
+};
+export type BsGateReading = BsGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected budgeted selection gate. `undefined` at every call site means no gate at all. */
+export type BsGate = (input: BsGateInput) => BsGateResult;
+/**
+ * Evidence-provenance gate (R274).
+ *
+ * A lesson can be admissible, governed, useful and within budget yet still be wrong: it was distilled
+ * from a trajectory the model never sees, so it cannot check it (WikiTrace, arXiv 2611.14320), or a
+ * version its verdict derives from has since been revoked (Tether, arXiv 2610.25123). The gate reads
+ * the survivors the moment they are about to be injected, withdraws contradicted or revoked ids and
+ * fails closed when a required evidence check is unresolved. Deliberately domain-free; item text is
+ * echoed but never consulted.
+ */
+export type EvGateItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type EvGateInput = {
+    readonly items: readonly EvGateItem[];
+    readonly context: string;
+};
+export type EvGateVerdict = 'admit' | 'withdraw' | 'unresolved';
+/** The reading a host's evidence-provenance gate returns, recorded on the pack as an observer. */
+export type EvGateResult = {
+    readonly verdict: EvGateVerdict;
+    readonly reason: string;
+    /** Ids the gate withheld from the set. */
+    readonly flaggedIds: readonly string[];
+};
+export type EvGateReading = EvGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected evidence-provenance gate. `undefined` at every call site means no gate at all. */
+export type EvGate = (input: EvGateInput) => EvGateResult;
+/**
+ * Applicability gate (R275).
+ *
+ * A memory can be admissible, governed, useful, affordable and internally consistent yet still be a
+ * cognitive trap on the live task: faithfully recorded and semantically relevant history anchors the
+ * model to a previous reasoning pattern (Reasoning Fixation) or changes what it treats as true
+ * (Belief Distortion) once the task conditions shift (MemTrapBench, arXiv 2608.20202). The gate reads
+ * the survivors the moment they are about to be injected, withdraws inapplicable or trapped ids and
+ * fails closed when an applicability cannot be resolved. Deliberately domain-free; item text is
+ * echoed but never consulted. This is the post-retrieval check that scope-boundary (R259) cannot see.
+ */
+export type ApGateItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type ApGateInput = {
+    readonly items: readonly ApGateItem[];
+    readonly context: string;
+};
+export type ApGateVerdict = 'admit' | 'withdraw' | 'unresolved';
+/** The reading a host's applicability gate returns, recorded on the pack as an observer. */
+export type ApGateResult = {
+    readonly verdict: ApGateVerdict;
+    readonly reason: string;
+    /** Ids the gate withheld from the set. */
+    readonly flaggedIds: readonly string[];
+};
+export type ApGateReading = ApGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected applicability gate. `undefined` at every call site means no gate at all. */
+export type ApGate = (input: ApGateInput) => ApGateResult;
+/**
+ * R277 obsolete-competition gate, tenth in the chain. The host closes over the deterministic
+ * `obsoleteCompetition` function, which reads version metadata (never prose) and retires a stale
+ * competitor occupying the injection window (Obsolete Facts, arXiv 2610.36308). Because the pure
+ * function is binary and always decides — a malformed statement is refused before this gate is
+ * called — the gate has no `unresolved` rung and never yields a named silence: `admit` is inert,
+ * `retire` withholds the flagged (superseded) ids. `retain` maps to `admit`.
+ */
+export type OcGateItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type OcGateInput = {
+    readonly items: readonly OcGateItem[];
+    readonly context: string;
+};
+export type OcGateVerdict = 'admit' | 'retire';
+export type OcGateResult = {
+    readonly verdict: OcGateVerdict;
+    readonly reason: string;
+    /** Ids the gate retired from the set (superseded competitors). */
+    readonly flaggedIds: readonly string[];
+};
+export type OcGateReading = OcGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected obsolete-competition gate. `undefined` at every call site means no gate at all. */
+export type OcGate = (input: OcGateInput) => OcGateResult;
+/**
+ * R278 false-memory-resistance gate, eleventh in the chain. The host closes over the deterministic
+ * `falseMemoryResistance` function, which asks whether a candidate was stated by the user or merely
+ * mentioned by the assistant without confirmation or corroboration — an assistant-invented memory
+ * the user never confirmed is stored as if it were a fact (HaluMem, arXiv 2511.03506, EMNLP 2026).
+ * The pure function is deterministic and total, so there is no `unresolved` rung: malformed candidates
+ * are refused before this gate is called. Three verdicts map faithfully: `admit`/`reweight` keep the
+ * ids (`reweight` is recorded for the host to down-weight), `reject` withholds the flagged ids. It is
+ * a pure withdrawal on `reject` and introduces no named silence — a set emptied by rejection is decided
+ * by `decideSpeak`. The host closes over the per-candidate origin/confirmation/corroboration metadata,
+ * which the runtime never imports; the reading is recorded on `pack.fmrGate` as an observer.
+ */
+export type FmrGateItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type FmrGateInput = {
+    readonly items: readonly FmrGateItem[];
+    readonly context: string;
+};
+export type FmrGateVerdict = 'admit' | 'reweight' | 'reject';
+export type FmrGateResult = {
+    readonly verdict: FmrGateVerdict;
+    readonly reason: string;
+    /** Ids the gate withheld from the set (assistant-invented false memories). */
+    readonly flaggedIds: readonly string[];
+    /** Ids kept but down-weighted by the host (unconfirmed yet corroborated mentions). */
+    readonly reweightedIds: readonly string[];
+};
+export type FmrGateReading = FmrGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected false-memory-resistance gate. `undefined` at every call site means no gate at all. */
+export type FmrGate = (input: FmrGateInput) => FmrGateResult;
+/**
+ * Temporal-validity gate (R280), called after the false-memory-resistance gate over its survivors.
+ * An instruction expressed as temporary can outlive its window, be mistaken for standing, and be
+ * adopted as a decision basis (STALE 2605.06527: best model 55.2% overall, premise resistance 30%;
+ * TRACE 2609.33517: a recalled memory can be true and relevant yet no longer safe to act on). The
+ * host closes over the deterministic `temporalValidity` function, which reads only per-memory
+ * intent/expiry/adoption metadata — never prose. Like fmrGate it is total with no `unresolved` rung:
+ * `admit`/`reweight` keep the ids (`reweight` is observer-only for the host to down-weight), `reject`
+ * withholds the flagged (expired-and-adopted) ids. It is a pure withdrawal on `reject`, introduces no
+ * named silence — a set emptied by rejection is decided by `decideSpeak` — and records its reading on
+ * `pack.tvGate` as an observer. `undefined` at every call site means no gate at all.
+ */
+export type TvGateItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type TvGateInput = {
+    readonly items: readonly TvGateItem[];
+    readonly context: string;
+};
+export type TvGateVerdict = 'admit' | 'reweight' | 'reject';
+export type TvGateResult = {
+    readonly verdict: TvGateVerdict;
+    readonly reason: string;
+    /** Ids the gate withheld from the set (expired instructions adopted as standing). */
+    readonly flaggedIds: readonly string[];
+    /** Ids kept but down-weighted by the host (expired yet only recalled, not adopted). */
+    readonly reweightedIds: readonly string[];
+};
+export type TvGateReading = TvGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected temporal-validity gate. `undefined` at every call site means no gate at all. */
+export type TvGate = (input: TvGateInput) => TvGateResult;
+/**
+ * R281 host-injected revision-integrity gate. A claim can be correctly retracted or corrected at its
+ * source yet still surface through a derived site (a summary, fact-key, embedding or citation that
+ * was never tombstoned) - "delete one of seven copies and four still answer" (Bemula 2610.18052).
+ * The host closes over the deterministic `revisionIntegrity` function over its per-claim revision
+ * ledger; the runtime imports no gate module because those bytes do not fit the core bundle.
+ *
+ * `admit`/`reweight` keep the ids (`reweight` is observer-only for the host to down-weight a claim
+ * whose provenance was dropped), `reject` withholds the flagged (residual) ids. The pure function is
+ * deterministic and total, so there is no `unresolved` rung: malformed revisions are refused before
+ * the host ever calls this gate. A set emptied by rejection is decided by `decideSpeak`; no new
+ * suppression label is introduced. `undefined` at every call site means no gate at all.
+ */
+export type RiGateItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type RiGateInput = {
+    readonly items: readonly RiGateItem[];
+    readonly context: string;
+};
+export type RiGateVerdict = 'admit' | 'reweight' | 'reject';
+export type RiGateResult = {
+    readonly verdict: RiGateVerdict;
+    readonly reason: string;
+    /** Ids the gate withheld from the set (a revision left a live site carrying the old value). */
+    readonly flaggedIds: readonly string[];
+    /** Ids kept but down-weighted by the host (a correction dropped source provenance). */
+    readonly reweightedIds: readonly string[];
+};
+export type RiGateReading = RiGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected revision-integrity gate. `undefined` at every call site means no gate at all. */
+export type RiGate = (input: RiGateInput) => RiGateResult;
+/**
+ * A candidate the host checks for consolidation fidelity. pack.ts carries only `id`/`text`; the host closes over
+ * the per-item source-episode ledger (assertions and preconditions) and calls the pure `consolidationFidelity`
+ * function itself — the same seam riGate uses, so the runtime imports no gate module.
+ */
+export type CfItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type CfGateInput = {
+    readonly items: readonly CfItem[];
+    /** Inert host context, echoed to the reader; never consulted by the decision. */
+    readonly context: string;
+};
+export type CfGateVerdict = 'admit' | 'reweight' | 'reject';
+export type CfGateResult = {
+    readonly verdict: CfGateVerdict;
+    readonly reason: string;
+    /** Ids withheld from the pack (the abstraction asserted something no source licensed). */
+    readonly flaggedIds: readonly string[];
+    /** Ids kept but down-weighted by the host (a source precondition was dropped). */
+    readonly reweightedIds: readonly string[];
+};
+export type CfGateReading = CfGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected consolidation-fidelity gate. `undefined` at every call site means no gate at all. */
+export type CfGate = (input: CfGateInput) => CfGateResult;
 /** The five ways a pack comes back empty. */
 export declare const SPEAK_SILENCES: readonly ["nothing-matched", "nothing-covered", "nothing-corroborated", "nothing-selected", "no-leader"];
 export type SpeakSilence = (typeof SPEAK_SILENCES)[number];

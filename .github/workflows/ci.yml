@@ -336,6 +336,18 @@ jobs:
             eval/tools/revision_integrity.py --check --manifest eval/manifests/revision-integrity.json
           python3 -m coverage run --append --branch --include="*/revision_integrity.py" \
             eval/tools/revision_integrity.py --verify --manifest eval/manifests/revision-integrity.json --fixture eval/fixtures/revision-integrity.json
+          # R283. Consolidation fidelity: an abstraction built from a useful episode can still drift from its
+          # sources (asserting what no episode licensed, or dropping a source precondition so it over-generalises).
+          # arXiv 2605.12978 measures a 54% regression after ten consolidation rounds; arXiv 2609.05441 finds a
+          # correct value is acted on only 55% of the time. The independent Python reader re-derives every verdict
+          # and count from the input bytes; --verify refuses a drifted manifest and the TS product is bound by
+          # consolidation-fidelity-manifest.test.ts. All three run under coverage including argparse branches.
+          python3 -m coverage run --append --branch --include="*/consolidation_fidelity.py" \
+            eval/tools/consolidation_fidelity.py --self-test
+          python3 -m coverage run --append --branch --include="*/consolidation_fidelity.py" \
+            eval/tools/consolidation_fidelity.py --check --manifest eval/manifests/consolidation-fidelity.json
+          python3 -m coverage run --append --branch --include="*/consolidation_fidelity.py" \
+            eval/tools/consolidation_fidelity.py --verify --manifest eval/manifests/consolidation-fidelity.json --fixture eval/fixtures/consolidation-fidelity.json
           # R250. Stale revocation: new evidence must displace the old memories it invalidates before they reach
           # retrieval. TEPA (arXiv 2608.07429) bounds append-only excess risk by q*eta and shows stale exposure falls
           # below the no-memory baseline; STALE (arXiv 2605.06527) classifies co-reference and propagation conflicts.
@@ -555,18 +567,20 @@ jobs:
             eval/tools/applicability_gate.py --check --manifest eval/manifests/applicability-gate.json
           python3 -m coverage run --append --branch --include="*/applicability_gate.py" \
             eval/tools/applicability_gate.py --verify --fixture eval/fixtures/applicability-gate.json --manifest eval/manifests/applicability-gate.json
-          # R276/R279/R280/R282 negative-effect replay: a zero-cost readback binding the three readers
+          # R276/R279/R280/R282/R283 negative-effect replay: a zero-cost readback binding the three readers
           # (TS product, independent Python reader, certified manifest) over the Q8 gates' published cases.
           # R276: six silent gates / 72 cases / H1-H4; R279 adds ocGate+fmrGate for eight gates / 104
           # cases; R280 adds tvGate for nine gates / 120 cases / H1-H5; R282 adds riGate with its real
-          # coverage/method ablations for ten gates / 131 cases / H1-H5. reweight is reported separately
-          # from admit and neutralised, and riGate's native verdicts bind through an explicit disposition
-          # map. The self-test drives every guard and CLI branch under the same instrumented command CI runs.
+          # coverage/method ablations for ten gates / 131 cases; R283 adds cfGate (consolidation fidelity)
+          # with claim-drift/precondition ablations for eleven gates / 141 cases / H1-H5. reweight is reported
+          # separately from admit and neutralised, riGate's native verdicts bind through an explicit disposition
+          # map, and cfGate uses the replay's native admit/reweight/reject vocabulary. The self-test drives every
+          # guard and CLI branch under the same instrumented command CI runs.
           python3 -m coverage run --append --branch --include="*/negative_effect_replay.py" \
             eval/tools/negative_effect_replay.py --self-test
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 63
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 64
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's

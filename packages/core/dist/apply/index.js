@@ -31,6 +31,12 @@ export { MEMPROBE_RATES_MILLI, SP_ABLATABLE_SIGNALS, SP_REASONS, SP_SIGNALS, SP_
 export { CC_ABLATABLE_SIGNALS, CC_REASONS, CC_SIGNALS, CC_TRUST_LEVELS, CC_VERDICTS, MEMPOISON_BCR_MILLI, compositionalCorruption, } from './compositional-corruption.js';
 export { AD_ABLATABLE_SIGNALS, AD_REASONS, AD_SIGNALS, AD_VERDICTS, adoptionArbitration, } from './adoption-arbitration.js';
 export { RA_ABLATABLE, RA_REASONS, RA_STATUSES, RA_TRI_STATES, RA_VERDICTS, retrievalAdmissibility, } from './retrieval-admissibility.js';
+export { GG_ABLATABLE, GG_DIMENSIONS, GG_REASONS, GG_STATUSES, GG_TRI_STATES, GG_VERDICTS, MGS_SCALE, governanceGate, } from './governance-gate.js';
+export { CU_ABLATABLE, CU_GUARDS, CU_QUALITY_MAX, CU_REASONS, CU_STATUSES, CU_TRI_STATES, CU_VERDICTS, counterfactualUtility, } from './counterfactual-utility.js';
+export { BS_ABLATABLE, BS_QUALITY_MAX, BS_REASONS, BS_TRI_STATES, BS_VERDICTS, budgetedSelection, } from './budgeted-selection.js';
+export { EV_ABLATABLE, EV_DESCENT_TRIGGERS, EV_EVIDENCE_STATES, EV_ORIGIN_OUTCOMES, EV_PUBLISHED_MILLI, EV_REASONS, EV_VERDICTS, evidenceProvenance, } from './evidence-provenance.js';
+export { AP_ABLATABLE, AP_ADAPTIVE_GAINS_MILLI, AP_APPLICABILITIES, AP_KIND_FAMILY, AP_PUBLISHED_MILLI, AP_REASONS, AP_TRAP_FAMILIES, AP_TRAP_KINDS, AP_VERDICTS, applicabilityGate, } from './applicability-gate.js';
 export { decideSpeak, suppressionOf, } from './speak.js';
 export { DEFAULT_FOLD_SUPPORT, foldByShape, } from './shape-fold.js';
+export { consolidationFidelity, CONSOLIDATION_ABLATABLE, CONSOLIDATION_RATES_MILLI, CONSOLIDATION_REASONS, CONSOLIDATION_VERDICTS, } from './consolidation-fidelity.js';
 //# sourceMappingURL=index.js.map

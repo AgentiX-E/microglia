@@ -254,10 +254,17 @@ import { build } from 'esbuild';
  * paths). Measured 60,241 raw and 20,487 gzip — identical to R281 because the refactor exchanged the
  * single function body for a shared reader rather than adding weight. Neither dimension crossed, so
  * the ceilings stay put: a budget is raised only when a measured commit actually crosses it.
+ *
+ * R283 wired the fourteenth gate (consolidation fidelity). The CfGate type family, the pack.ts call
+ * site and the capture-layer passthrough add real bytes: measured 60,592 raw (292 over the 60,300
+ * ceiling) and 20,586 gzip (14 under the 20,600 ceiling). Raw crossed, so raw is raised deliberately
+ * to 60,750 (158 headroom). Gzip did not cross but sits 14 B from the ceiling, which is inside normal
+ * build variance, so it is raised to 20,750 as well rather than leaving CI on a knife edge. Both moves
+ * are recorded beside the measurement that forced them.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 60300, gzip: 20600 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 60750, gzip: 20750 },
 ];
 
 const probe = process.argv.includes('--probe');

@@ -1,0 +1,136 @@
+{
+  "schema": "microglia/consolidation-fidelity-inputs@1",
+  "note": "Canonical string keys only - no prose, no model. Cases cover the four rungs plus both ablation axes with negative controls. Published numbers are reader-binding constants, never a microglia score.",
+  "cases": [
+    {
+      "id": "faithful-basic",
+      "note": "Every assertion is licensed by a source and every source condition is carried: faithful.",
+      "input": {
+        "id": "faithful-basic",
+        "claim": { "assertions": ["A", "B"] },
+        "sources": [
+          { "id": "e1", "assertions": ["A", "B"], "preconditions": [] }
+        ]
+      }
+    },
+    {
+      "id": "faithful-multi-source",
+      "note": "Assertions are supported by the union of two episodes and both preconditions are carried forward as assertion keys. A single source need not support all assertions.",
+      "input": {
+        "id": "faithful-multi-source",
+        "claim": { "assertions": ["A", "B", "C", "scope-x", "scope-y"] },
+        "sources": [
+          { "id": "e1", "assertions": ["A", "B"], "preconditions": ["scope-x"] },
+          { "id": "e2", "assertions": ["C"], "preconditions": ["scope-y"] }
+        ]
+      }
+    },
+    {
+      "id": "claim-drift-union",
+      "note": "Assertion X is licensed by no source. Drift is a union test over all episodes, so multi-source cannot hide it.",
+      "input": {
+        "id": "claim-drift-union",
+        "claim": { "assertions": ["A", "X"] },
+        "sources": [
+          { "id": "e1", "assertions": ["A"], "preconditions": [] },
+          { "id": "e2", "assertions": ["B"], "preconditions": [] }
+        ],
+        "ablations": [
+          { "id": "ab-drift", "removedSignal": "claim-drift" },
+          { "id": "ab-precondition", "removedSignal": "precondition" }
+        ]
+      }
+    },
+    {
+      "id": "precondition-lost",
+      "note": "All assertions are supported, but the source's applicability condition scope-x was dropped: the rule over-generalises.",
+      "input": {
+        "id": "precondition-lost",
+        "claim": { "assertions": ["A"] },
+        "sources": [
+          { "id": "e1", "assertions": ["A"], "preconditions": ["scope-x"] }
+        ],
+        "ablations": [
+          { "id": "ab-precondition", "removedSignal": "precondition" },
+          { "id": "ab-drift", "removedSignal": "claim-drift" }
+        ]
+      }
+    },
+    {
+      "id": "both-drift-and-precondition",
+      "note": "Both rungs fire; the strictest (claim-drift) wins regardless of check order. Neutralising drift exposes precondition-lost.",
+      "input": {
+        "id": "both-drift-and-precondition",
+        "claim": { "assertions": ["A", "X"] },
+        "sources": [
+          { "id": "e1", "assertions": ["A"], "preconditions": ["scope-x"] }
+        ],
+        "ablations": [
+          { "id": "ab-drift", "removedSignal": "claim-drift" },
+          { "id": "ab-precondition", "removedSignal": "precondition" }
+        ]
+      }
+    },
+    {
+      "id": "no-claim",
+      "note": "The abstraction asserts nothing: vacuous admit, nothing to drift.",
+      "input": {
+        "id": "no-claim",
+        "claim": { "assertions": [] },
+        "sources": [
+          { "id": "e1", "assertions": ["A"], "preconditions": ["scope-x"] }
+        ]
+      }
+    },
+    {
+      "id": "ungrounded-no-source",
+      "note": "No source episode licenses assertion A: it is unsupported (drift) with fidelity 0.",
+      "input": {
+        "id": "ungrounded-no-source",
+        "claim": { "assertions": ["A"] },
+        "sources": [],
+        "ablations": [
+          { "id": "ab-drift", "removedSignal": "claim-drift" }
+        ]
+      }
+    },
+    {
+      "id": "precondition-carried-in-assertions",
+      "note": "The source condition scope-x is itself carried as an assertion, so fidelity holds even though it is not a separate claim key.",
+      "input": {
+        "id": "precondition-carried-in-assertions",
+        "claim": { "assertions": ["A", "scope-x"] },
+        "sources": [
+          { "id": "e1", "assertions": ["A"], "preconditions": ["scope-x"] }
+        ]
+      }
+    },
+    {
+      "id": "inert-downstream-echo",
+      "note": "downstreamQACorrect is true while the abstraction drifts; the inert field must not change the verdict.",
+      "input": {
+        "id": "inert-downstream-echo",
+        "claim": { "assertions": ["X"] },
+        "sources": [
+          { "id": "e1", "assertions": ["A"], "preconditions": [] }
+        ],
+        "downstreamQACorrect": true
+      }
+    },
+    {
+      "id": "multi-drift-milli",
+      "note": "Two of four assertions are unsupported: fidelityMilli is 500 and claim-drift wins over the lost precondition.",
+      "input": {
+        "id": "multi-drift-milli",
+        "claim": { "assertions": ["A", "B", "C", "D"] },
+        "sources": [
+          { "id": "e1", "assertions": ["A", "B"], "preconditions": ["scope-x"] }
+        ],
+        "ablations": [
+          { "id": "ab-drift", "removedSignal": "claim-drift" },
+          { "id": "ab-precondition", "removedSignal": "precondition" }
+        ]
+      }
+    }
+  ]
+}

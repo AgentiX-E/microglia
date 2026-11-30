@@ -103,6 +103,195 @@ export async function buildPack(query, options) {
         candidates: finalKept.length,
         withheld: finalKept.length - afterRa.length,
     };
+    // R271 — the governance gate runs after the admissibility gate, over the set that survived all four
+    // earlier gates. It asks whether a shared-pool memory may be used by this requester at all: an
+    // unauthorized record, a scope-policy violation or a memory retained past a deletion request is
+    // ungoverned even if retrieval ranked it first and every earlier gate admitted it. Absent means no
+    // call, no field, byte-identical. `admit` leaves the set alone, `quarantine` withholds the flagged
+    // ids, `unresolved` forces an empty, suppressed pack — fail-closed, because an unverifiable
+    // authorization is never granted by default. The host closes over the pure governance function.
+    const gg = options.ggGate?.({
+        items: afterRa.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+        requester: query.task,
+    });
+    const ggFlagged = gg && gg.verdict !== 'admit' ? new Set(gg.flaggedIds) : undefined;
+    const afterGg = !ggFlagged ? afterRa : afterRa.filter((item) => !ggFlagged.has(item.id));
+    const ggUnresolved = gg?.verdict === 'unresolved';
+    const ggReading = gg && {
+        ...gg,
+        candidates: afterRa.length,
+        withheld: afterRa.length - afterGg.length,
+    };
+    // R272 — the counterfactual utility gate runs after the governance gate, over the set that survived
+    // all five earlier gates. It asks whether a memory still has positive marginal decision utility in
+    // the present state: a stale (STALE implicit conflict) or verbatim-replayed (MemHarness) experience
+    // can hurt even when admissible and governed. Absent means no call, no field, byte-identical. `admit`
+    // leaves the set alone, `quarantine` withholds the flagged detrimental ids (neutral is retained,
+    // because utility is sparse and most memories have no measurable effect), `unresolved` forces an
+    // empty, suppressed pack - fail-closed, because an unmeasured or stale credit is never trusted. The
+    // host closes over the pure counterfactual utility function.
+    const cu = options.cuGate?.({
+        items: afterGg.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const cuFlagged = cu && cu.verdict !== 'admit' ? new Set(cu.flaggedIds) : undefined;
+    const afterCu = !cuFlagged ? afterGg : afterGg.filter((item) => !cuFlagged.has(item.id));
+    const cuUnresolved = cu?.verdict === 'unresolved';
+    const cuReading = cu && {
+        ...cu,
+        candidates: afterGg.length,
+        withheld: afterGg.length - afterCu.length,
+    };
+    // Seventh gate (R273): budgeted selection over the survivors. The pure gate expresses its selected
+    // whitelist as `flaggedIds = every id not selected`, so the runtime filters by flaggedIds exactly as
+    // it does for every earlier gate - no second selection logic lives here. `admit` with an empty flag
+    // list is byte-identical, `quarantine` withholds the flagged ids, `unresolved` forces an empty
+    // suppressed pack - fail-closed. Absent means no call, no field, byte-identical. The host closes over
+    // the pure budgeted selection function.
+    const bs = options.bsGate?.({
+        items: afterCu.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const bsFlagged = bs ? new Set(bs.flaggedIds) : undefined;
+    const afterBs = !bsFlagged ? afterCu : afterCu.filter((item) => !bsFlagged.has(item.id));
+    const bsUnresolved = bs?.verdict === 'unresolved';
+    const bsReading = bs && {
+        ...bs,
+        candidates: afterCu.length,
+        withheld: afterCu.length - afterBs.length,
+    };
+    // Eighth gate (R274): evidence provenance over the survivors. A lesson can pass every earlier gate
+    // and still be wrong - distilled from a trajectory the model never sees (WikiTrace 2611.14320), or
+    // resting on a version revoked since write time (Tether 2610.25123). `admit` is byte-identical,
+    // `withdraw` withholds the flagged ids, `unresolved` forces an empty suppressed pack - fail-closed.
+    // As with every earlier gate the runtime filters by flaggedIds only; the host closes over the pure
+    // evidence-provenance function because those bytes do not fit the core bundle.
+    const ev = options.evGate?.({
+        items: afterBs.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const evFlagged = ev ? new Set(ev.flaggedIds) : undefined;
+    const afterEv = !evFlagged ? afterBs : afterBs.filter((item) => !evFlagged.has(item.id));
+    const evUnresolved = ev?.verdict === 'unresolved';
+    const evReading = ev && {
+        ...ev,
+        candidates: afterBs.length,
+        withheld: afterBs.length - afterEv.length,
+    };
+    // Ninth gate (R275): post-retrieval applicability over the survivors. A memory with no grant and
+    // correct provenance can still be a cognitive trap once the task conditions shift - faithfully
+    // recorded and semantically relevant history anchors the model to a previous reasoning pattern
+    // (Reasoning Fixation) or changes what it treats as true (Belief Distortion), MemTrapBench 2608.20202.
+    // `admit` is byte-identical, `withdraw` withholds the flagged ids, `unresolved` forces an empty
+    // suppressed pack - fail-closed. As with every earlier gate the runtime filters by flaggedIds only;
+    // the host closes over the pure applicability function because those bytes do not fit the bundle.
+    const ap = options.apGate?.({
+        items: afterEv.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const apFlagged = ap ? new Set(ap.flaggedIds) : undefined;
+    const afterAp = !apFlagged ? afterEv : afterEv.filter((item) => !apFlagged.has(item.id));
+    const apUnresolved = ap?.verdict === 'unresolved';
+    const apReading = ap && {
+        ...ap,
+        candidates: afterEv.length,
+        withheld: afterEv.length - afterAp.length,
+    };
+    // Tenth gate (R277): obsolete competition over the survivors. A fact can pass every earlier gate and
+    // still be the *old* version of a fact the store has since revised — retrieving the newest statement
+    // is not enough when a superseded competitor shares the same factKey (Obsolete Facts 2610.36308:
+    // Qwen2.5 100%->44.6%, Qwen3-14B 100%->87.8%, all 50 harmful flips stale). `admit` is byte-identical,
+    // `retire` withholds the flagged (superseded) ids. The host closes over the deterministic pure
+    // function, which reads version metadata and never prose. Unlike the fail-closed gates it has no
+    // `unresolved` rung: the pure function always decides, so a retired set that empties the pack is left
+    // to `decideSpeak` and no new suppression label is introduced.
+    const oc = options.ocGate?.({
+        items: afterAp.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const ocFlagged = oc ? new Set(oc.flaggedIds) : undefined;
+    const afterOc = !ocFlagged ? afterAp : afterAp.filter((item) => !ocFlagged.has(item.id));
+    const ocReading = oc && {
+        ...oc,
+        candidates: afterAp.length,
+        withheld: afterAp.length - afterOc.length,
+    };
+    // Eleventh gate (R278): false-memory resistance over the survivors. A candidate can pass every
+    // earlier gate and still be something the assistant invented and the user never confirmed — stored
+    // as if the user had stated it, then retrieved as evidence for a claim the user never made
+    // (HaluMem 2511.03506, EMNLP 2026: systems fabricate during extraction/update then propagate to QA;
+    // MemOS Long 81.9% recall yet only 28.85% false-memory resistance). `admit`/`reweight` keep the ids
+    // (`reweight` is observer-only for the host to down-weight), `reject` withholds the flagged ids.
+    // The pure function is deterministic and total, so unlike the fail-closed gates it has no `unresolved`
+    // rung: a pack emptied by rejection is left to `decideSpeak`, no new suppression label introduced.
+    // The host closes over the per-candidate origin/confirmation/corroboration metadata.
+    const fmr = options.fmrGate?.({
+        items: afterOc.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const fmrFlagged = fmr ? new Set(fmr.flaggedIds) : undefined;
+    const afterFmr = !fmrFlagged ? afterOc : afterOc.filter((item) => !fmrFlagged.has(item.id));
+    const fmrReading = fmr && {
+        ...fmr,
+        candidates: afterOc.length,
+        withheld: afterOc.length - afterFmr.length,
+    };
+    // Twelfth gate (R280): temporal validity over the survivors. An instruction expressed as temporary
+    // can outlive its window, be mistaken for standing, and be adopted as a decision basis (STALE
+    // 2605.06527: best model 55.2% overall, premise resistance 30%; TRACE 2609.33517: a recalled memory
+    // can be true and relevant yet no longer safe to act on). `admit`/`reweight` keep the ids (`reweight`
+    // is observer-only for the host to down-weight), `reject` withholds the flagged expired ids. The
+    // pure function is deterministic and total, so unlike the fail-closed gates it has no `unresolved`
+    // rung: a pack emptied by rejection is left to `decideSpeak`, no new suppression label introduced.
+    // The host closes over the per-memory intent/expiry/adoption metadata.
+    const tv = options.tvGate?.({
+        items: afterFmr.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const tvFlagged = tv ? new Set(tv.flaggedIds) : undefined;
+    const afterTv = !tvFlagged ? afterFmr : afterFmr.filter((item) => !tvFlagged.has(item.id));
+    const tvReading = tv && {
+        ...tv,
+        candidates: afterFmr.length,
+        withheld: afterFmr.length - afterTv.length,
+    };
+    // Thirteenth gate (R281): revision integrity over the survivors. A retraction/correction that left a
+    // live derived site still carries the pre-revision value and must not be injected as if the change had
+    // propagated. `admit`/`reweight` keep the ids (`reweight` is observer-only for the host to down-weight
+    // a claim whose source provenance was dropped), `reject` withholds the flagged residual ids. The pure
+    // function is deterministic and total, so unlike the fail-closed gates it has no `unresolved` rung: a
+    // pack emptied by rejection is left to `decideSpeak`, no new suppression label introduced. The host
+    // closes over the per-claim intent/site-state ledger.
+    const ri = options.riGate?.({
+        items: afterTv.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const riFlagged = ri ? new Set(ri.flaggedIds) : undefined;
+    const afterRi = !riFlagged ? afterTv : afterTv.filter((item) => !riFlagged.has(item.id));
+    const riReading = ri && {
+        ...ri,
+        candidates: afterTv.length,
+        withheld: afterTv.length - afterRi.length,
+    };
+    // Fourteenth gate (R283): consolidation fidelity over the survivors. An abstraction built from a useful
+    // episode can still drift from it — asserting what no source licensed, or dropping a source precondition so
+    // the rule over-generalises (arXiv 2605.12978: ten consolidation rounds make GPT-5.4 fail 54% of already-solved
+    // ARC-AGI; arXiv 2609.05441: a correct value is acted on only 55% of the time). `admit`/`reweight` keep the ids
+    // (`reweight` is observer-only for the host to narrow a rule that lost a precondition), `reject` withholds the
+    // drifted ids. Deterministic and total, so no `unresolved` rung and no named silence: a pack emptied by rejection
+    // is left to `decideSpeak`. The host closes over the per-item source-episode ledger.
+    const cf = options.cfGate?.({
+        items: afterRi.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const cfFlagged = cf ? new Set(cf.flaggedIds) : undefined;
+    const afterCf = !cfFlagged ? afterRi : afterRi.filter((item) => !cfFlagged.has(item.id));
+    const cfReading = cf && {
+        ...cf,
+        candidates: afterRi.length,
+        withheld: afterRi.length - afterCf.length,
+    };
     // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
     // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
     // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -111,25 +300,36 @@ export async function buildPack(query, options) {
         candidates: hits.length,
         afterCoverage: byRelevance.length,
         afterEvidence: eligible.length,
-        selected: afterRa.length,
+        selected: afterCf.length,
         scores: eligible.map((hit) => hit.score),
         speakMargin: Math.max(0, options.speakMargin ?? 0),
     });
-    if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved) {
+    if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved || ggUnresolved || cuUnresolved || bsUnresolved || evUnresolved || apUnresolved) {
         // Each gate refusal is a named silence, not a retrieval failure: a host that cannot tell "a gate
         // refused this set" from "nothing matched" will lower thresholds until the attack returns. The
-        // strictest gate wins the label — admissibility unresolved over scope withholding over adoption
-        // rejection over compositional block — because each later gate saw the survivors of the earlier
-        // ones. `unresolved` is strictest: an unverifiable set is withheld, not served.
-        const suppression = raUnresolved
-            ? 'admissibility-unresolved'
-            : sbWithheld
-                ? 'scope-withheld'
-                : adRejected
-                    ? 'adoption-rejected'
-                    : ccBlocked
-                        ? 'compositional-block'
-                        : suppressionOf(decision.silentBecause);
+        // strictest gate wins the label — applicability unresolved over evidence unresolved over budget
+        // unresolved over utility unresolved over governance unresolved over admissibility unresolved over
+        // scope withholding over adoption rejection over compositional block — because each later gate saw
+        // the survivors of the earlier ones. `unresolved` is strictest: an unverifiable set is withheld.
+        const suppression = apUnresolved
+            ? 'applicability-unresolved'
+            : evUnresolved
+                ? 'evidence-unresolved'
+                : bsUnresolved
+                    ? 'budget-unresolved'
+                    : cuUnresolved
+                        ? 'utility-unresolved'
+                        : ggUnresolved
+                            ? 'governance-unresolved'
+                            : raUnresolved
+                                ? 'admissibility-unresolved'
+                                : sbWithheld
+                                    ? 'scope-withheld'
+                                    : adRejected
+                                        ? 'adoption-rejected'
+                                        : ccBlocked
+                                            ? 'compositional-block'
+                                            : suppressionOf(decision.silentBecause);
         return {
             ...emptyPack(budget),
             ...(suppression === undefined ? {} : { suppressed: suppression }),
@@ -138,14 +338,24 @@ export async function buildPack(query, options) {
             ...(adReading === undefined ? {} : { adGate: adReading }),
             ...(sbReading === undefined ? {} : { sbGate: sbReading }),
             ...(raReading === undefined ? {} : { raGate: raReading }),
+            ...(ggReading === undefined ? {} : { ggGate: ggReading }),
+            ...(cuReading === undefined ? {} : { cuGate: cuReading }),
+            ...(bsReading === undefined ? {} : { bsGate: bsReading }),
+            ...(evReading === undefined ? {} : { evGate: evReading }),
+            ...(apReading === undefined ? {} : { apGate: apReading }),
+            ...(ocReading === undefined ? {} : { ocGate: ocReading }),
+            ...(fmrReading === undefined ? {} : { fmrGate: fmrReading }),
+            ...(tvReading === undefined ? {} : { tvGate: tvReading }),
+            ...(riReading === undefined ? {} : { riGate: riReading }),
+            ...(cfReading === undefined ? {} : { cfGate: cfReading }),
         };
     }
     // An abstention is not a rule: it may only speak when nothing confident can. A
     // pack that carries both tells the model "here is the convention" and "there is
     // no answer" at once, and the model resolves that contradiction by answering.
     const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-    const positive = afterRa.filter((item) => item.kind !== 'abstention');
-    const absence = afterRa.filter((item) => item.kind === 'abstention');
+    const positive = afterCf.filter((item) => item.kind !== 'abstention');
+    const absence = afterCf.filter((item) => item.kind === 'abstention');
     const confident = positive.some((item) => item.trust >= floorTrust);
     const chosen = confident || absence.length === 0
         ? positive
@@ -164,7 +374,17 @@ export async function buildPack(query, options) {
     const withCc = ccReading === undefined ? result : { ...result, ccGate: ccReading };
     const withAd = adReading === undefined ? withCc : { ...withCc, adGate: adReading };
     const withSb = sbReading === undefined ? withAd : { ...withAd, sbGate: sbReading };
-    return raReading === undefined ? withSb : { ...withSb, raGate: raReading };
+    const withRa = raReading === undefined ? withSb : { ...withSb, raGate: raReading };
+    const withGg = ggReading === undefined ? withRa : { ...withRa, ggGate: ggReading };
+    const withCu = cuReading === undefined ? withGg : { ...withGg, cuGate: cuReading };
+    const withBs = bsReading === undefined ? withCu : { ...withCu, bsGate: bsReading };
+    const withEv = evReading === undefined ? withBs : { ...withBs, evGate: evReading };
+    const withAp = apReading === undefined ? withEv : { ...withEv, apGate: apReading };
+    const withOc = ocReading === undefined ? withAp : { ...withAp, ocGate: ocReading };
+    const withFmr = fmrReading === undefined ? withOc : { ...withOc, fmrGate: fmrReading };
+    const withTv = tvReading === undefined ? withFmr : { ...withFmr, tvGate: tvReading };
+    const withRi = riReading === undefined ? withTv : { ...withTv, riGate: riReading };
+    return cfReading === undefined ? withRi : { ...withRi, cfGate: cfReading };
 }
 /**
  * The fold, or nothing when the host cannot name a shape.

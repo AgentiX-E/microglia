@@ -7,8 +7,9 @@ its published rates as constants. This tool is the readback the two most recent 
 as the highest-value next step. R276 replayed the six silent Q8 gates (72 cases); R279 added ocGate
 (superseded-version competition) and fmrGate (false-memory resistance) for eight gates / 104 cases;
 R280 adds tvGate (temporal validity) for **nine gates / 120 cases**; R282 adds riGate (revision
-integrity) with its real two-axis coverage/method ablations for **ten gates / 131 cases**, with zero
-model calls and cost.
+integrity) with its real two-axis coverage/method ablations for **ten gates / 131 cases**; R283 adds
+cfGate (consolidation fidelity) with its two-axis claim-drift/precondition ablations for **eleven
+gates / 141 cases**, with zero model calls and cost.
 
 It derives every number independently from three readers and refuses to report if any two disagree:
 
@@ -29,7 +30,7 @@ Four falsifiable hypotheses, each of which has a built-in tamper assertion in `-
       (applicability > evidence > budget > utility > governance > admissibility); an ambiguous
       fail-closed chain is refused.
   H5  no new silence - only the six labelled gates may fail closed; the deterministic filter gates
-      (ocGate/fmrGate/tvGate/riGate) must not invent an unresolved state and overwrite the chain.
+      (ocGate/fmrGate/tvGate/riGate/cfGate) must not invent an unresolved state and overwrite the chain.
 
 Published rates in the fixtures are bound for reader agreement only. They are never imported as a
 microglia score; microglia has no submission on these benchmarks and this round invoked no model.
@@ -51,6 +52,7 @@ import applicability_gate as AP  # noqa: E402
 import budgeted_selection as BS  # noqa: E402
 import counterfactual_utility as CU  # noqa: E402
 import evidence_provenance as EV  # noqa: E402
+import consolidation_fidelity as CF  # noqa: E402
 import false_memory_resistance as FMR  # noqa: E402
 import governance as GG  # noqa: E402
 import obsolete_competition as OC  # noqa: E402
@@ -122,6 +124,15 @@ GATES: list[dict[str, Any]] = [
      "tsfn": "revisionIntegrity", "source": "arXiv 2606.10062 / 2410.10813 / 2610.18052",
      "no_silence": True,
      "disposition": {"complete": "clean", "residual": "neutralised", "method-violation": "reweighted"}},
+    # R283: an abstraction consolidated from a useful episode that drifts from its sources — asserting what no
+    # episode licensed (reject) or dropping a source precondition so the rule over-generalises (reweight).
+    # Deterministic three-state filter with no unresolved rung. Its verdict vocabulary is already the replay's
+    # native one (admit/reweight/reject), so no disposition map is needed: reject is in NEUTRALISE, reweight
+    # is reported on its own, admit is clean. It has real two-axis ablations (claim-drift/precondition), so it
+    # satisfies H3 and joins the replay.
+    {"key": "consolidation-fidelity", "py": CF.audit, "tsmod": "consolidation-fidelity",
+     "tsfn": "consolidationFidelity", "source": "arXiv 2605.12978 / 2609.05441 / 2609.33013",
+     "no_silence": True},
 ]
 
 
@@ -318,7 +329,7 @@ def build_report(fixtures: Path, manifests: Path, products: Path) -> dict[str, A
     h4 = h4_strictest_order([g["label"] for g in GATES if not g.get("no_silence")])
     h5 = h5_no_new_silence(rows)
     return {
-        "schema": "microglia/negative-effect-replay@4",
+        "schema": "microglia/negative-effect-replay@5",
         "cost_cny": 0,
         "model_calls": 0,
         "hypotheses": {"H1_three_reader_agreement": h1, "H2_reachability": h2,
@@ -412,7 +423,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     # Full report builds, is coherent, and costs nothing (exercises build_report path).
     report = build_report(fixtures, manifests, products)
     assert report["cost_cny"] == 0 and report["model_calls"] == 0
-    assert report["totals"]["cases"] == 131 and report["totals"]["gates"] == 10
+    assert report["totals"]["cases"] == 141 and report["totals"]["gates"] == 11
     assert all(report["hypotheses"][h]["status"] == "HELD" for h in report["hypotheses"])
     assertions += 4
     # R279/R280: the three filter gates join the readback. Their distinct verdict vocabularies must
@@ -430,7 +441,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert report["per_gate"]["false-memory-resistance"]["fail_closed"] == 0
     assert report["per_gate"]["temporal-validity"]["fail_closed"] == 0
     assert report["hypotheses"]["H5_no_new_silence"]["status"] == "HELD"
-    assert report["totals"]["reweighted"] == 9
+    assert report["totals"]["reweighted"] == 10
     assert "H5_no_new_silence" in report["hypotheses"]
     assertions += 13
     # R282: revision-integrity joins with its own native verdict vocabulary, bound through a disposition
@@ -440,7 +451,15 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert ri["cases"] == 11 and ri["neutralised"] == 4 and ri["passed_clean"] == 4
     assert ri["reweighted"] == 3 and ri["fail_closed"] == 0 and ri["ablation_flips"] == 7
     assert "revision-integrity" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
-    assert report["hypotheses"]["H3_ablation_measurable"]["total_flips"] == 27
+    assert report["hypotheses"]["H3_ablation_measurable"]["total_flips"] == 32
+    # R283: consolidation-fidelity joins with the replay's native verdict vocabulary (admit/reweight/reject),
+    # so no disposition map is needed. Its five real claim-drift/precondition flips are measurable without a
+    # silence. reject neutralises, reweight is its own disposition, admit is clean.
+    cf = report["per_gate"]["consolidation-fidelity"]
+    assert cf["cases"] == 10 and cf["neutralised"] == 5 and cf["passed_clean"] == 4
+    assert cf["reweighted"] == 1 and cf["fail_closed"] == 0 and cf["ablation_flips"] == 5
+    assert "consolidation-fidelity" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
+    assertions += 5
     # The disposition map must cover every verdict the certified fixture actually produces: a native
     # verdict left out would be silently dropped by _summarise's explicit guard, so assert full cover.
     ri_gate = next(g for g in GATES if g["key"] == "revision-integrity")
@@ -449,7 +468,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assertions += 1
     assertions += 6
     # H5 must be falsifiable: a silent verdict leaking into any filter gate is refused.
-    for key in ("obsolete-competition", "false-memory-resistance", "temporal-validity", "revision-integrity"):
+    for key in ("obsolete-competition", "false-memory-resistance", "temporal-validity", "revision-integrity", "consolidation-fidelity"):
         silent_leak = {k: dict(v) for k, v in rows.items()}
         silent_leak[key] = dict(silent_leak[key])
         silent_leak[key]["fail_closed"] = 1
