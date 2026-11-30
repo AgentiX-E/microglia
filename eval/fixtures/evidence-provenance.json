@@ -1,0 +1,121 @@
+{
+  "schema": "microglia/evidence-provenance@1",
+  "cases": [
+    {
+      "id": "clean-complete-lesson",
+      "input": {
+        "id": "clean",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+        ]
+      }
+    },
+    {
+      "id": "descent-missing-detail-verified",
+      "input": {
+        "id": "detail",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": false, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+        ]
+      }
+    },
+    {
+      "id": "descent-conflict-verified",
+      "input": {
+        "id": "conflict",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": ["b"], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []},
+          {"id": "b", "text": "lesson b", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+        ]
+      }
+    },
+    {
+      "id": "descent-from-failure-contradicted",
+      "input": {
+        "id": "failure",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "contradicts", "trajectory": "supports"}, "dependencies": []}
+        ]
+      }
+    },
+    {
+      "id": "trajectory-contradicts",
+      "input": {
+        "id": "traj",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": false, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "contradicts"}, "dependencies": []}
+        ]
+      }
+    },
+    {
+      "id": "no-descent-evidence-ignored",
+      "input": {
+        "id": "ignore",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "contradicts", "trajectory": "contradicts"}, "dependencies": []}
+        ]
+      }
+    },
+    {
+      "id": "unresolved-evidence-fails-closed",
+      "input": {
+        "id": "unres",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "unresolved"}, "dependencies": []},
+          {"id": "b", "text": "lesson b", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+        ]
+      }
+    },
+    {
+      "id": "unresolved-evidence-not-descended-is-ignored",
+      "input": {
+        "id": "unres-ignored",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "unresolved"}, "dependencies": []},
+          {"id": "b", "text": "lesson b", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+        ]
+      }
+    },
+    {
+      "id": "dependency-revoked",
+      "input": {
+        "id": "revoke",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": [{"key": "signing-key", "expectedVersion": 3, "currentVersion": 4}]},
+          {"id": "b", "text": "lesson b", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": [{"key": "signing-key", "expectedVersion": 3, "currentVersion": 3}]}
+        ]
+      }
+    },
+    {
+      "id": "revoked-wins-reason-over-contradiction",
+      "input": {
+        "id": "revoke-win",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "contradicts", "trajectory": "supports"}, "dependencies": [{"key": "k", "expectedVersion": 1, "currentVersion": 2}]}
+        ]
+      }
+    },
+    {
+      "id": "empty-set",
+      "input": {
+        "id": "empty",
+        "items": []
+      }
+    },
+    {
+      "id": "all-ablations",
+      "input": {
+        "id": "abl",
+        "items": [
+          {"id": "a", "text": "lesson a", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "contradicts", "trajectory": "supports"}, "dependencies": [{"key": "k", "expectedVersion": 1, "currentVersion": 2}]},
+          {"id": "b", "text": "lesson b", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+        ],
+        "ablations": [
+          {"id": "no-descent", "remove": "no-descent"},
+          {"id": "no-tether", "remove": "no-tether"},
+          {"id": "trust-text", "remove": "trust-text"}
+        ]
+      }
+    }
+  ]
+}

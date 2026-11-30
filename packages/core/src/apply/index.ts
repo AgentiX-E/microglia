@@ -523,6 +523,30 @@ export {
 } from './budgeted-selection.js';
 
 export {
+  EV_ABLATABLE,
+  EV_DESCENT_TRIGGERS,
+  EV_EVIDENCE_STATES,
+  EV_ORIGIN_OUTCOMES,
+  EV_PUBLISHED_MILLI,
+  EV_REASONS,
+  EV_VERDICTS,
+  evidenceProvenance,
+  type EvidenceProvenance,
+  type EvidenceProvenanceInput,
+  type EvAblatable,
+  type EvAblation,
+  type EvAblationReading,
+  type EvDependency,
+  type EvDescentTrigger,
+  type EvEvidence,
+  type EvEvidenceState,
+  type EvItem,
+  type EvOriginOutcome,
+  type EvReason,
+  type EvVerdict,
+} from './evidence-provenance.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

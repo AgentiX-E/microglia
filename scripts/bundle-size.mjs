@@ -205,6 +205,14 @@ import { build } from 'esbuild';
  * gate module stays with the host. It runs after the utility gate over the survivors, is absent by
  * default, and changes no byte when absent or admitting. Measured 58,014 raw and 19,849 gzip at this
  * commit, so the raise is 486 raw and 251 gzip of headroom: a mechanism by this file's own rule, not padding.
+ *
+ * R274 added an eighth hook, the evidence-provenance gate (`evGate`, arXiv 2611.14320 WikiTrace and
+ * 2610.25123 Tether): the runtime carries only the injected call, the flagged-id filter, the named
+ * `evidence-unresolved` fail-closed silence and its observer reading; the pure gate stays with the
+ * host. Measured 58,420 raw and 19,955 gzip at this commit — inside the existing 58,500 / 20,100
+ * ceiling with 80 raw and 145 gzip of headroom — so no raise was needed: an eighth observer hook is
+ * the same mechanism as the seventh, and this file's rule is to raise only on measurement, never on
+ * anticipation. The ceiling stays put until a measured commit crosses it.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },

@@ -12,6 +12,7 @@ import type {
   BsGate,
   CcGate,
   CuGate,
+  EvGate,
   GgGate,
   RaGate,
   SbGate,
@@ -181,6 +182,13 @@ export type MicrogliaOptions = {
    * `pack.bsGate`. Absent is byte-identical.
    */
   readonly bsGate?: BsGate;
+  /**
+   * Evidence-provenance gate (R274), called after budgeted selection over its survivors. The pure
+   * verifier is deliberately not bundled into core - the host closes over it. `admit` is inert,
+   * `withdraw` withholds contradicted/revoked ids, `unresolved` yields an empty pack suppressed by
+   * `evidence-unresolved` - fail-closed. The reading is recorded on `pack.evGate`. Absent is byte-identical.
+   */
+  readonly evGate?: EvGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

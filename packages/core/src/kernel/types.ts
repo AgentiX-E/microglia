@@ -428,7 +428,7 @@ export type KnowledgePack = {
    * express it, and why the margin is measured over the candidates rather than over the
    * lines the budget happened to carry.
    */
-  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved' | 'utility-unresolved' | 'budget-unresolved';
+  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved' | 'utility-unresolved' | 'budget-unresolved' | 'evidence-unresolved';
   /**
    * What the pack's units carry, when the host can name a shape.
    *
@@ -485,6 +485,11 @@ export type KnowledgePack = {
    */
   readonly cuGate?: CuGateReading;
   readonly bsGate?: BsGateReading;
+  /**
+   * What the evidence-provenance gate (R274) read, when a host injected one. Absent unless the
+   * host declared `evGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly evGate?: EvGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -715,6 +720,39 @@ export type BsGateReading = BsGateResult & {
 };
 /** Host-injected budgeted selection gate. `undefined` at every call site means no gate at all. */
 export type BsGate = (input: BsGateInput) => BsGateResult;
+
+/**
+ * Evidence-provenance gate (R274).
+ *
+ * A lesson can be admissible, governed, useful and within budget yet still be wrong: it was distilled
+ * from a trajectory the model never sees, so it cannot check it (WikiTrace, arXiv 2611.14320), or a
+ * version its verdict derives from has since been revoked (Tether, arXiv 2610.25123). The gate reads
+ * the survivors the moment they are about to be injected, withdraws contradicted or revoked ids and
+ * fails closed when a required evidence check is unresolved. Deliberately domain-free; item text is
+ * echoed but never consulted.
+ */
+export type EvGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type EvGateInput = {
+  readonly items: readonly EvGateItem[];
+  readonly context: string;
+};
+export type EvGateVerdict = 'admit' | 'withdraw' | 'unresolved';
+/** The reading a host's evidence-provenance gate returns, recorded on the pack as an observer. */
+export type EvGateResult = {
+  readonly verdict: EvGateVerdict;
+  readonly reason: string;
+  /** Ids the gate withheld from the set. */
+  readonly flaggedIds: readonly string[];
+};
+export type EvGateReading = EvGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected evidence-provenance gate. `undefined` at every call site means no gate at all. */
+export type EvGate = (input: EvGateInput) => EvGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

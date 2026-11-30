@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 76 | 20,078 | **0** |
+| `core` | 77 | 20,568 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.95 / 99.76 / 100 / 99.95** over **7,375 tests**; the branch arms that remain uncovered are
+**99.95 / 99.75 / 100 / 99.95** over **7,439 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1843,3 +1843,13 @@ We productize this as a seventh host-injected gate, `bsGate`, called by `buildPa
 The gate is covered by 32 pure-function tests plus a 12-case fixture/manifest bound field by field to an independent Python reader (44 falsifiable self-test assertions, 99% branch-aware coverage), and 8 RED-first wiring tests over a real embedded store. The full `pnpm check` passes with 7,375 tests at 99.95/99.76/100/99.95 coverage. No model was called and no cost was incurred. This is a general memory-injection criterion: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
 
 ![R273 budgeted selection](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r273-budgeted-selection.png)
+
+## R274 - Evidence provenance reaches the runtime (WikiTrace 2611.14320 / Tether 2610.25123)
+
+The seventh gate asked whether a memory fits the budget. An eighth question remains, and it is the one that matters most for memory-induced degradation: a lesson can be admissible, governed, useful and affordable and still be wrong. arXiv 2611.14320 (WikiTrace, KAIST AI) shows that a lesson is distilled from a trajectory the model never sees, so it cannot be checked; in degradation cases 52% recover a lesson that was followed yet wrong, and descending through the links to a diagnosis and the raw trajectory cuts degradation from 6.5% to 4.5%. The agent descends when an insight lacks detail, conflicts with another, or came from a failed task. arXiv 2610.25123 (Tether) adds the other half: a verdict rests on premises, and when an upstream version is revoked the dependents must be withdrawn at read time even though they never share a retrieval window with the advisory - atomic fact memory publishes 62% of upstream-failing objects, Tether 0.3% with 37% fewer checks.
+
+We productize this as an eighth host-injected gate, `evGate`, called by `buildPack` after the budgeted selection gate over its survivors. The host closes over the pure `evidenceProvenance` function: the runtime imports no gate module. Each lesson carries an origin outcome, a detail flag, conflict ids, a two-state evidence chain (diagnosis and raw trajectory, each supports/contradicts/unresolved) and a set of dependency versions recorded at write time. A lesson is descended into when it lacks detail, conflicts, or came from a failed task; a descended lesson whose evidence contradicts it is withdrawn, one whose evidence is unresolved fails closed to the named `evidence-unresolved` silence, and one whose evidence supports it is retained. Independently, any lesson whose derivation version was revoked is withdrawn even when no descent fired (the non-locality Tether addresses). Item text is echoed but never consulted. Three ablations - disabling descent, disabling tether revocation, and the lesson-only baseline - each rerun the decision and report whether the verdict flips, so every gate decision's net contribution is measurable. With no gate injected the pack is byte-identical.
+
+The gate is covered by 55 pure-function tests plus a 12-case fixture/manifest bound field by field to an independent Python reader (57 falsifiable self-test assertions, 98% branch-aware coverage), and 7 RED-first wiring tests over a real embedded store. The full `pnpm check` passes with 7,439 tests at 99.95/99.75/100/99.95 coverage. No model was called and no cost was incurred. This is a general memory-injection criterion: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
+
+![R274 evidence provenance](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r274-evidence-provenance.png)

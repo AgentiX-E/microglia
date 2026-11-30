@@ -23,6 +23,7 @@ import type {
   BsGate,
   CcGate,
   CuGate,
+  EvGate,
   GgGate,
   RaGate,
   SbGate,
@@ -124,6 +125,11 @@ export class Microglia implements RunHost {
    */
   private readonly cuGate: CuGate | undefined;
   private readonly bsGate: BsGate | undefined;
+  /**
+   * See `MicrogliaOptions.evGate`; `undefined` means this host injects no evidence-provenance gate.
+   * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+   */
+  private readonly evGate: EvGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -176,6 +182,7 @@ export class Microglia implements RunHost {
     this.ggGate = options.ggGate;
     this.cuGate = options.cuGate;
     this.bsGate = options.bsGate;
+    this.evGate = options.evGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -269,6 +276,8 @@ export class Microglia implements RunHost {
         ...(this.cuGate === undefined ? {} : { cuGate: this.cuGate }),
         // R273: absent on every host that injected no budgeted selection gate, so the pack is byte-identical.
         ...(this.bsGate === undefined ? {} : { bsGate: this.bsGate }),
+        // R274: absent on every host that injected no evidence-provenance gate, so the pack is byte-identical.
+        ...(this.evGate === undefined ? {} : { evGate: this.evGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a
