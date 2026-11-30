@@ -19,6 +19,7 @@ import type {
   OcGate,
   RaGate,
   SbGate,
+  TvGate,
   Clock,
   Json,
   JsonObject,
@@ -219,6 +220,16 @@ export type MicrogliaOptions = {
    * byte-identical.
    */
   readonly fmrGate?: FmrGate;
+  /**
+   * Temporal-validity gate (R280), called after the false-memory-resistance gate. The host closes
+   * over the deterministic `temporalValidity` function, which rejects an instruction expressed as
+   * temporary that outlived its window and was adopted as standing (STALE 2605.06527, best model
+   * 55.2% overall; TRACE 2609.33517). `admit`/`reweight` are inert on the ids (`reweight` is recorded
+   * for the host to down-weight), `reject` withholds the flagged ids. The pure function is
+   * deterministic and total, so there is no `unresolved` rung and no named silence. The reading is
+   * recorded on `pack.tvGate`. Absent is byte-identical.
+   */
+  readonly tvGate?: TvGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

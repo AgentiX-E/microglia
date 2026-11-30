@@ -30,6 +30,7 @@ import type {
   OcGate,
   RaGate,
   SbGate,
+  TvGate,
   Clock,
   ErasureReport,
   ErasureSelector,
@@ -148,6 +149,11 @@ export class Microglia implements RunHost {
    * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
    */
   private readonly fmrGate: FmrGate | undefined;
+  /**
+   * See `MicrogliaOptions.tvGate`; `undefined` means this host injects no temporal-validity gate.
+   * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+   */
+  private readonly tvGate: TvGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -204,6 +210,7 @@ export class Microglia implements RunHost {
     this.apGate = options.apGate;
     this.ocGate = options.ocGate;
     this.fmrGate = options.fmrGate;
+    this.tvGate = options.tvGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -305,6 +312,8 @@ export class Microglia implements RunHost {
         ...(this.ocGate === undefined ? {} : { ocGate: this.ocGate }),
         // R278: absent on every host that injected no false-memory-resistance gate, so the pack is byte-identical.
         ...(this.fmrGate === undefined ? {} : { fmrGate: this.fmrGate }),
+        // R280: absent on every host that injected no temporal-validity gate, so the pack is byte-identical.
+        ...(this.tvGate === undefined ? {} : { tvGate: this.tvGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

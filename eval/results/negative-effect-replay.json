@@ -1,22 +1,22 @@
 {
-  "schema": "microglia/negative-effect-replay@2",
+  "schema": "microglia/negative-effect-replay@3",
   "cost_cny": 0,
   "model_calls": 0,
   "hypotheses": {
     "H1_three_reader_agreement": {
       "status": "HELD",
-      "cases_checked": 104,
+      "cases_checked": 120,
       "disagreements": 0
     },
     "H2_reachability": {
       "status": "HELD",
-      "gates": 8,
-      "neutralised": 48,
+      "gates": 9,
+      "neutralised": 59,
       "fail_closed": 12
     },
     "H3_ablation_measurable": {
       "status": "HELD",
-      "total_flips": 16
+      "total_flips": 20
     },
     "H4_strictest_order": {
       "status": "HELD",
@@ -41,7 +41,8 @@
       ],
       "non_silent_gates": [
         "false-memory-resistance",
-        "obsolete-competition"
+        "obsolete-competition",
+        "temporal-validity"
       ]
     }
   },
@@ -133,16 +134,27 @@
       "passed_clean": 4,
       "reweighted": 5,
       "ablation_flips": 4
+    },
+    "temporal-validity": {
+      "source": "arXiv 2605.06527 (STALE) / 2609.33517 (TRACE)",
+      "label": null,
+      "no_silence": true,
+      "cases": 16,
+      "neutralised": 11,
+      "fail_closed": 0,
+      "passed_clean": 4,
+      "reweighted": 1,
+      "ablation_flips": 4
     }
   },
   "totals": {
-    "cases": 104,
-    "gates": 8,
-    "neutralised": 48,
+    "cases": 120,
+    "gates": 9,
+    "neutralised": 59,
     "fail_closed": 12,
-    "passed_clean": 39,
-    "reweighted": 5,
-    "ablation_flips": 16
+    "passed_clean": 43,
+    "reweighted": 6,
+    "ablation_flips": 20
   },
   "note": "Published rates are reader-binding constants only, never a microglia score. No submission on these benchmarks; zero model calls; deterministic and reproducible."
 }

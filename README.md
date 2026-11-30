@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 78 | 21,205 | **0** |
+| `core` | 78 | 21,300 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1905,3 +1905,13 @@ The readback remains a three-reader agreement, never a self-report: certified ma
 First-hand 2026 evidence continues to locate the negative effect in *use* rather than storage: arXiv 2611.34762 measures read-time hallucination even with correct storage and retrieval (ignore 4.9-46.3%, misattribute 5.3-24.3%, stale-version answers 53%); arXiv 2610.36308 (Obsolete Facts) and arXiv 2511.03506 (HaluMem) are now replayed alongside the six earlier gates; PersistBench 2026 and the Writer Mem0/Zep studies report median cross-domain interference of ~53% and sycophancy of ~97.8%. All published rates remain reader-binding constants only, never a microglia score; microglia has no leaderboard submission, invoked no model, and cost CNY 0. This is a general memory-injection readback, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
 
 ![R279 eight-gate negative-effect replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r279-eight-gate-replay.png)
+
+## R280 - Temporal-validity gate (the twelfth runtime gate, nine-gate replay, zero cost)
+
+Eleven gates decided whether a memory may enter the pack, but all of them assumed a stored instruction is still valid when recalled. STALE (arXiv 2605.06527, 400 expert-validated conflict scenarios / 1,200 queries) breaks that assumption: the best model reaches only 55.2% overall, and premise resistance collapses from 92% to 30% (Gemini-3.1-pro) and 76% to 4% (Qwen3.5-27B) when a stale state is smuggled into the question as a premise. TRACE (arXiv 2609.33517) formalises temporal memory admission on re-entry: a recalled memory can be correct, relevant and faithful yet unsafe to act on, and its readmission gate keeps valid information at 92.6-98.3% while rejecting invalid information at 98.4-99.5%. R280 wires the deterministic `temporalValidity` function (already validated on its own fixture, reader and manifest) into `buildPack` as the twelfth host-injected gate, `tvGate`, after `fmrGate`.
+
+The pure function reads only per-memory intent/expiry/adoption metadata, never prose: an instruction expressed as temporary, whose window has passed and which was adopted as a decision basis is `reject`ed (flagged ids withheld); an expired instruction merely recalled is `reweight`ed (kept, with `reweightedIds` recorded for the host to down-weight); a standing clean memory is `admit`ted byte-identically. Like `ocGate`/`fmrGate` it is deterministic and total, so it has no `unresolved` rung and introduces no named silence — a pack emptied by rejection is decided by `decideSpeak`. Twelve wiring tests pin the falsifiable properties: zero-byte regression when no gate is injected, each verdict's product effect, census-and-render agreement on the post-gate set, ordering after `fmrGate`, and three end-to-end tests running the *real* pure function through a host closure into the real pack.
+
+To keep the product and the measurement from drifting apart, `tvGate` is added to the negative-effect replay, which now spans **nine gates / 120 certified cases** (R276 six/72, R279 eight/104, R280 nine/120). Three-reader agreement still holds field by field (manifest / Python `audit` / shipped TS product, 0 drift), all five hypotheses hold (59 neutralised, 12 fail-closed, 43 clean, 6 reweighted, 20 ablation flips), and H5 now guards all three deterministic filter gates against inventing a silence. `pnpm check` passes; the replay tool's branch coverage is 98%. Bundle ceilings were raised deliberately to 59,950 raw / 20,450 gzip (measured 59,892 / 20,386; both dimensions crossed). Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no leaderboard submission. This is a general memory-injection gate, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
+
+![R280 temporal-validity gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r280-temporal-validity-gate.png)

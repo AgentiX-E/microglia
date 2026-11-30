@@ -234,10 +234,17 @@ import { build } from 'esbuild';
  * pack emptied by rejection is left to `decideSpeak`. Measured 59,543 raw and 20,275 gzip at this
  * commit — raw crossed 59,400 by 143, so the raw ceiling is raised deliberately to 59,650 (107 headroom).
  * Gzip stayed inside 20,300 and is left unchanged: this file raises only the dimension that crossed.
+ *
+ * R280 added a twelfth hook, the temporal-validity gate (`tvGate`, arXiv 2605.06527 STALE / 2609.33517
+ * TRACE): the runtime carries only the injected call, the flagged-id filter and its observer reading,
+ * plus the shared census/render set moving from the fmr to the tv survivors. Like fmrGate it has no
+ * named silence. Measured 59,892 raw and 20,386 gzip at this commit — raw crossed 59,650 by 242 and
+ * gzip crossed 20,300 by 86, so both dimensions are raised deliberately to 59,950 (58 headroom) and
+ * 20,450 (64 headroom). Both crossed, so both ceilings move; this file raises only what crossed.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 59650, gzip: 20300 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 59950, gzip: 20450 },
 ];
 
 const probe = process.argv.includes('--probe');

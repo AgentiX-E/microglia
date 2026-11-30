@@ -555,11 +555,12 @@ jobs:
             eval/tools/applicability_gate.py --check --manifest eval/manifests/applicability-gate.json
           python3 -m coverage run --append --branch --include="*/applicability_gate.py" \
             eval/tools/applicability_gate.py --verify --fixture eval/fixtures/applicability-gate.json --manifest eval/manifests/applicability-gate.json
-          # R276/R279 negative-effect replay: a zero-cost readback that binds the three readers (TS
+          # R276/R279/R280 negative-effect replay: a zero-cost readback binding the three readers (TS
           # product, independent Python reader, certified manifest) over the Q8 gates' published cases.
-          # R276 covered six silent gates / 72 cases / H1-H4; R279 adds ocGate and fmrGate for eight
-          # gates / 104 cases / H1-H5, with reweight reported separately from admit and neutralised.
-          # The self-test drives every guard and CLI branch under the same instrumented command CI runs.
+          # R276: six silent gates / 72 cases / H1-H4; R279 adds ocGate+fmrGate for eight gates / 104
+          # cases; R280 adds tvGate for nine gates / 120 cases / H1-H5. reweight is reported separately
+          # from admit and neutralised. The self-test drives every guard and CLI branch under the
+          # same instrumented command CI runs.
           python3 -m coverage run --append --branch --include="*/negative_effect_replay.py" \
             eval/tools/negative_effect_replay.py --self-test
           python3 -m coverage json -o coverage-python.json

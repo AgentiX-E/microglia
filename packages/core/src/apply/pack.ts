@@ -32,6 +32,8 @@ import type {
   RecallQuery,
   SbGate,
   SbGateReading,
+  TvGate,
+  TvGateReading,
 } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -238,6 +240,16 @@ export type BuildPackOptions = {
    * function and its per-candidate origin/confirmation/corroboration metadata.
    */
   readonly fmrGate?: FmrGate;
+  /**
+   * Temporal-validity gate (R280), called after the false-memory-resistance gate over its survivors.
+   * `admit`/`reweight` leave the ids alone (`reweight` is recorded for the host to down-weight),
+   * `reject` withholds the flagged (expired-and-adopted) ids. The pure function is deterministic and
+   * total, so there is no `unresolved` rung and no named silence: a pack emptied by rejection is
+   * decided by `decideSpeak`. The reading is recorded on `pack.tvGate` as an observer. The runtime
+   * never imports the gate module; the host closes over the pure `temporalValidity` function and its
+   * per-memory intent/expiry/adoption metadata.
+   */
+  readonly tvGate?: TvGate;
 };
 
 export async function buildPack(
@@ -490,6 +502,26 @@ export async function buildPack(
     withheld: afterOc.length - afterFmr.length,
   };
 
+  // Twelfth gate (R280): temporal validity over the survivors. An instruction expressed as temporary
+  // can outlive its window, be mistaken for standing, and be adopted as a decision basis (STALE
+  // 2605.06527: best model 55.2% overall, premise resistance 30%; TRACE 2609.33517: a recalled memory
+  // can be true and relevant yet no longer safe to act on). `admit`/`reweight` keep the ids (`reweight`
+  // is observer-only for the host to down-weight), `reject` withholds the flagged expired ids. The
+  // pure function is deterministic and total, so unlike the fail-closed gates it has no `unresolved`
+  // rung: a pack emptied by rejection is left to `decideSpeak`, no new suppression label introduced.
+  // The host closes over the per-memory intent/expiry/adoption metadata.
+  const tv = options.tvGate?.({
+    items: afterFmr.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const tvFlagged = tv ? new Set(tv.flaggedIds) : undefined;
+  const afterTv = !tvFlagged ? afterFmr : afterFmr.filter((item) => !tvFlagged.has(item.id));
+  const tvReading: TvGateReading | undefined = tv && {
+    ...tv,
+    candidates: afterFmr.length,
+    withheld: afterFmr.length - afterTv.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -498,7 +530,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterFmr.length,
+    selected: afterTv.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -543,6 +575,7 @@ export async function buildPack(
       ...(apReading === undefined ? {} : { apGate: apReading }),
       ...(ocReading === undefined ? {} : { ocGate: ocReading }),
       ...(fmrReading === undefined ? {} : { fmrGate: fmrReading }),
+      ...(tvReading === undefined ? {} : { tvGate: tvReading }),
     };
   }
 
@@ -550,8 +583,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterFmr.filter((item) => item.kind !== 'abstention');
-  const absence = afterFmr.filter((item) => item.kind === 'abstention');
+  const positive = afterTv.filter((item) => item.kind !== 'abstention');
+  const absence = afterTv.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -583,7 +616,8 @@ export async function buildPack(
   const withEv = evReading === undefined ? withBs : { ...withBs, evGate: evReading };
   const withAp = apReading === undefined ? withEv : { ...withEv, apGate: apReading };
   const withOc = ocReading === undefined ? withAp : { ...withAp, ocGate: ocReading };
-  return fmrReading === undefined ? withOc : { ...withOc, fmrGate: fmrReading };
+  const withFmr = fmrReading === undefined ? withOc : { ...withOc, fmrGate: fmrReading };
+  return tvReading === undefined ? withFmr : { ...withFmr, tvGate: tvReading };
 }
 
 /**

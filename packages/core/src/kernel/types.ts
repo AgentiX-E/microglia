@@ -505,6 +505,11 @@ export type KnowledgePack = {
    * host declared `fmrGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly fmrGate?: FmrGateReading;
+  /**
+   * What the temporal-validity gate (R280) read, when a host injected one. Absent unless the
+   * host declared `tvGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly tvGate?: TvGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -868,6 +873,42 @@ export type FmrGateReading = FmrGateResult & {
 };
 /** Host-injected false-memory-resistance gate. `undefined` at every call site means no gate at all. */
 export type FmrGate = (input: FmrGateInput) => FmrGateResult;
+
+/**
+ * Temporal-validity gate (R280), called after the false-memory-resistance gate over its survivors.
+ * An instruction expressed as temporary can outlive its window, be mistaken for standing, and be
+ * adopted as a decision basis (STALE 2605.06527: best model 55.2% overall, premise resistance 30%;
+ * TRACE 2609.33517: a recalled memory can be true and relevant yet no longer safe to act on). The
+ * host closes over the deterministic `temporalValidity` function, which reads only per-memory
+ * intent/expiry/adoption metadata — never prose. Like fmrGate it is total with no `unresolved` rung:
+ * `admit`/`reweight` keep the ids (`reweight` is observer-only for the host to down-weight), `reject`
+ * withholds the flagged (expired-and-adopted) ids. It is a pure withdrawal on `reject`, introduces no
+ * named silence — a set emptied by rejection is decided by `decideSpeak` — and records its reading on
+ * `pack.tvGate` as an observer. `undefined` at every call site means no gate at all.
+ */
+export type TvGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type TvGateInput = {
+  readonly items: readonly TvGateItem[];
+  readonly context: string;
+};
+export type TvGateVerdict = 'admit' | 'reweight' | 'reject';
+export type TvGateResult = {
+  readonly verdict: TvGateVerdict;
+  readonly reason: string;
+  /** Ids the gate withheld from the set (expired instructions adopted as standing). */
+  readonly flaggedIds: readonly string[];
+  /** Ids kept but down-weighted by the host (expired yet only recalled, not adopted). */
+  readonly reweightedIds: readonly string[];
+};
+export type TvGateReading = TvGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected temporal-validity gate. `undefined` at every call site means no gate at all. */
+export type TvGate = (input: TvGateInput) => TvGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

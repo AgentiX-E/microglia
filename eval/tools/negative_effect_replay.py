@@ -4,9 +4,9 @@
 The user's standing question (Q8) is whether memory causes harm because of *what* is remembered or
 *how* it is used, and asks for a quantitative measurement. R267-R275 each wired one gate and bound
 its published rates as constants. This tool is the readback the two most recent retrospectives name
-as the highest-value next step. R276 replayed the six silent Q8 gates (72 cases); R279 extends the
-same readback to eight gates (104 cases) by adding ocGate (superseded-version competition) and
-fmrGate (false-memory resistance), with **zero model calls and zero cost**.
+as the highest-value next step. R276 replayed the six silent Q8 gates (72 cases); R279 added ocGate
+(superseded-version competition) and fmrGate (false-memory resistance) for eight gates / 104 cases;
+R280 adds tvGate (temporal validity) for **nine gates / 120 cases**, with zero model calls and cost.
 
 It derives every number independently from three readers and refuses to report if any two disagree:
 
@@ -26,8 +26,8 @@ Four falsifiable hypotheses, each of which has a built-in tamper assertion in `-
   H4  strictest-label order - the six unresolved silence labels are distinct and totally ordered
       (applicability > evidence > budget > utility > governance > admissibility); an ambiguous
       fail-closed chain is refused.
-  H5  no new silence - only the six labelled gates may fail closed; the two deterministic filter
-      gates (ocGate/fmrGate) must not invent an unresolved state and overwrite the certified chain.
+  H5  no new silence - only the six labelled gates may fail closed; the three deterministic filter
+      gates (ocGate/fmrGate/tvGate) must not invent an unresolved state and overwrite the chain.
 
 Published rates in the fixtures are bound for reader agreement only. They are never imported as a
 microglia score; microglia has no submission on these benchmarks and this round invoked no model.
@@ -53,13 +53,15 @@ import false_memory_resistance as FMR  # noqa: E402
 import governance as GG  # noqa: E402
 import obsolete_competition as OC  # noqa: E402
 import retrieval_admissibility as RA  # noqa: E402
+import temporal_validity as TV  # noqa: E402
 
 DEFAULT_FIXTURES = Path("eval/fixtures")
 DEFAULT_MANIFESTS = Path("eval/manifests")
 DEFAULT_PRODUCTS = Path("packages/core/dist/apply")
 # Neutralised = the harmful item stops being injected. The six silent gates withdraw/quarantine;
-# ocGate retires a superseded version; fmrGate rejects a fabricated memory. reweight is deliberately
-# NOT here: it keeps the item with a lowered weight, a distinct disposition with its own count.
+# ocGate retires a superseded version; fmrGate rejects a fabricated memory; tvGate rejects an expired
+# instruction adopted as standing. reweight is deliberately NOT here: it keeps the item with a lowered
+# weight, a distinct disposition with its own count.
 NEUTRALISE = ("quarantine", "withdraw", "retire", "reject")
 
 # Suppression labels of the six gates, from strictest to weakest (docs/R275 silence priority).
@@ -101,6 +103,11 @@ GATES: list[dict[str, Any]] = [
      "no_silence": True},
     {"key": "false-memory-resistance", "py": FMR.audit, "tsmod": "false-memory-resistance",
      "tsfn": "falseMemoryResistance", "source": "arXiv 2511.03506 (HaluMem) / 2611.34762",
+     "no_silence": True},
+    # R280: an instruction expressed as temporary that outlived its window and was adopted as
+    # standing. Also a deterministic three-state filter with no unresolved rung.
+    {"key": "temporal-validity", "py": TV.audit, "tsmod": "temporal-validity",
+     "tsfn": "temporalValidity", "source": "arXiv 2605.06527 (STALE) / 2609.33517 (TRACE)",
      "no_silence": True},
 ]
 
@@ -232,11 +239,11 @@ def h4_strictest_order(labels: list[str]) -> dict[str, Any]:
 
 
 def h5_no_new_silence(rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Only the six labeled gates may fail closed; ocGate/fmrGate must not invent a naming silence.
+    """Only the six labeled gates may fail closed; the filter gates must not invent a naming silence.
 
-    R277/R278 wired both new gates as deterministic pure filters with no unresolved state. If a
-    later change leaks a fail-closed verdict into either, the silence priority chain is no longer
-    the one H4 certified, so the readback refuses rather than silently tolerating it.
+    R277/R278/R280 wired ocGate/fmrGate/tvGate as deterministic pure filters with no unresolved
+    state. If a later change leaks a fail-closed verdict into any of them, the silence priority
+    chain is no longer the one H4 certified, so the readback refuses rather than tolerating it.
     """
     silent = sorted(key for key, row in rows.items() if row["fail_closed"] > 0)
     expected = sorted(g["key"] for g in GATES if not g.get("no_silence"))
@@ -280,7 +287,7 @@ def build_report(fixtures: Path, manifests: Path, products: Path) -> dict[str, A
     h4 = h4_strictest_order([g["label"] for g in GATES if not g.get("no_silence")])
     h5 = h5_no_new_silence(rows)
     return {
-        "schema": "microglia/negative-effect-replay@2",
+        "schema": "microglia/negative-effect-replay@3",
         "cost_cny": 0,
         "model_calls": 0,
         "hypotheses": {"H1_three_reader_agreement": h1, "H2_reachability": h2,
@@ -374,29 +381,34 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     # Full report builds, is coherent, and costs nothing (exercises build_report path).
     report = build_report(fixtures, manifests, products)
     assert report["cost_cny"] == 0 and report["model_calls"] == 0
-    assert report["totals"]["cases"] == 104
+    assert report["totals"]["cases"] == 120
     assert all(report["hypotheses"][h]["status"] == "HELD" for h in report["hypotheses"])
     assertions += 3
-    # R279: the two new gates join the readback. Their distinct verdict vocabularies must not be
-    # folded into the six-gate categories: retire/reject neutralise, reweight is its own disposition,
-    # and neither gate may introduce a naming silence into the priority chain.
+    # R279/R280: the three filter gates join the readback. Their distinct verdict vocabularies must
+    # not be folded into the six-gate categories: retire/reject neutralise, reweight is its own
+    # disposition, and none of the three may introduce a naming silence into the priority chain.
     assert report["per_gate"]["obsolete-competition"]["neutralised"] == 8
     assert report["per_gate"]["obsolete-competition"]["passed_clean"] == 8
     assert report["per_gate"]["false-memory-resistance"]["neutralised"] == 7
     assert report["per_gate"]["false-memory-resistance"]["reweighted"] == 5
     assert report["per_gate"]["false-memory-resistance"]["passed_clean"] == 4
+    assert report["per_gate"]["temporal-validity"]["neutralised"] == 11
+    assert report["per_gate"]["temporal-validity"]["reweighted"] == 1
+    assert report["per_gate"]["temporal-validity"]["passed_clean"] == 4
     assert report["per_gate"]["obsolete-competition"]["fail_closed"] == 0
     assert report["per_gate"]["false-memory-resistance"]["fail_closed"] == 0
+    assert report["per_gate"]["temporal-validity"]["fail_closed"] == 0
     assert report["hypotheses"]["H5_no_new_silence"]["status"] == "HELD"
-    assert report["totals"]["reweighted"] == 5
+    assert report["totals"]["reweighted"] == 6
     assert "H5_no_new_silence" in report["hypotheses"]
-    assertions += 10
-    # H5 must be falsifiable: a silent verdict leaking into either new gate is refused.
-    silent_leak = {k: dict(v) for k, v in rows.items()}
-    silent_leak["obsolete-competition"] = dict(silent_leak["obsolete-competition"])
-    silent_leak["obsolete-competition"]["fail_closed"] = 1
-    assert expect_refusal(lambda: h5_no_new_silence(silent_leak))
-    assertions += 1
+    assertions += 13
+    # H5 must be falsifiable: a silent verdict leaking into any filter gate is refused.
+    for key in ("obsolete-competition", "false-memory-resistance", "temporal-validity"):
+        silent_leak = {k: dict(v) for k, v in rows.items()}
+        silent_leak[key] = dict(silent_leak[key])
+        silent_leak[key]["fail_closed"] = 1
+        assert expect_refusal(lambda sl=silent_leak: h5_no_new_silence(sl))
+        assertions += 1
     # main(): report-only, --write, and both refusal branches.
     assert main(["--fixtures", str(fixtures), "--manifests", str(manifests),
                  "--products", str(products)]) == 0
