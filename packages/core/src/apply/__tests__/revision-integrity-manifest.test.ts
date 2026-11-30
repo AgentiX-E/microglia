@@ -37,6 +37,13 @@ const manifest = JSON.parse(readFileSync(`${ROOT}eval/manifests/revision-integri
       purgedSites: number;
       residualSites: number;
       hasSource: boolean;
+      ablations?: {
+        id: string;
+        removedSignal: string;
+        beforeVerdict: string;
+        afterVerdict: string;
+        changed: boolean;
+      }[];
     };
   }[];
 };
@@ -90,6 +97,22 @@ describe('R249 product-reader agreement', () => {
       expect(derived.purgedSites).toBe(expected.purgedSites);
       expect(derived.residualSites).toBe(expected.residualSites);
       expect(derived.hasSource).toBe(expected.hasSource);
+      // R282: every declared ablation's before/after verdict and flip flag is bound field by field,
+      // so the product, the independent reader and the manifest cannot drift about a gate's net effect.
+      const derivedAblations = derived.ablations;
+      const declaredAblations = expected.ablations ?? [];
+      expect(derivedAblations).toHaveLength(declaredAblations.length);
+      for (let index = 0; index < declaredAblations.length; index += 1) {
+        const derivedAblation = derivedAblations[index];
+        const declaredAblation = declaredAblations[index] as {
+          id: string; removedSignal: string; beforeVerdict: string; afterVerdict: string; changed: boolean;
+        };
+        expect(derivedAblation.id).toBe(declaredAblation.id);
+        expect(derivedAblation.removedSignal).toBe(declaredAblation.removedSignal);
+        expect(derivedAblation.beforeVerdict).toBe(declaredAblation.beforeVerdict);
+        expect(derivedAblation.afterVerdict).toBe(declaredAblation.afterVerdict);
+        expect(derivedAblation.changed).toBe(declaredAblation.changed);
+      }
     });
   }
 });

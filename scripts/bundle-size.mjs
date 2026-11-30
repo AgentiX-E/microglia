@@ -248,6 +248,12 @@ import { build } from 'esbuild';
  * Measured 60,241 raw and 20,487 gzip at this commit — raw crossed 59,950 by 291 and gzip crossed 20,450
  * by 37, so both dimensions are raised deliberately to 60,300 (59 headroom) and 20,600 (113 headroom).
  * Both crossed, so both ceilings move; this file raises only what crossed.
+ *
+ * R282 added the real two-axis ablations to the revision-integrity product (the `REVISION_ABLATABLE`
+ * vocabulary, a `checkAblations` guard and a shared `readingOf` used by both the base and ablated
+ * paths). Measured 60,241 raw and 20,487 gzip — identical to R281 because the refactor exchanged the
+ * single function body for a shared reader rather than adding weight. Neither dimension crossed, so
+ * the ceilings stay put: a budget is raised only when a measured commit actually crosses it.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },

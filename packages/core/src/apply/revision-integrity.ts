@@ -63,16 +63,40 @@ export const REVISION_REASONS = [
 ] as const;
 export type RevisionReason = (typeof REVISION_REASONS)[number];
 
+/**
+ * R282: the two real axes of this gate's decision tree, declared ablatable so each decision's
+ * marginal contribution is measurable. `coverage` removes the derived-site residual check;
+ * `method` removes the correct-source provenance check. Verified by the Python reader.
+ */
+export const REVISION_ABLATABLE = ['coverage', 'method'] as const;
+export type RevisionAblatable = (typeof REVISION_ABLATABLE)[number];
+
 export type RevisionSite = {
   readonly id: string;
   readonly kind: SiteKind;
   readonly state: SiteState;
 };
 
+/** A single requested ablation: re-run the ladder with one axis neutralised. */
+export type RevisionAblation = {
+  readonly id: string;
+  readonly removedSignal: RevisionAblatable;
+};
+
+/** The bound reading of one ablation, compared field by field with the Python reader and manifest. */
+export type RevisionAblationReading = {
+  readonly id: string;
+  readonly removedSignal: RevisionAblatable;
+  readonly beforeVerdict: RevisionVerdict;
+  readonly afterVerdict: RevisionVerdict;
+  readonly changed: boolean;
+};
+
 export type RevisionInput = {
   readonly id: string;
   readonly intent: RevisionIntent;
   readonly sites: readonly RevisionSite[];
+  readonly ablations?: readonly RevisionAblation[];
 };
 
 export type RevisionIntegrity = {
@@ -88,20 +112,49 @@ export type RevisionIntegrity = {
   /** Sites that still carry the pre-revision value: live for both intents, augmented for a retract. */
   readonly residualSites: number;
   readonly hasSource: boolean;
+  /** R282: each declared ablation's before/after verdict and whether it flipped. */
+  readonly ablations: readonly RevisionAblationReading[];
 };
 
 const INTENT_SET = new Set<string>(REVISION_INTENTS);
 const KIND_SET = new Set<string>(SITE_KINDS);
 const STATE_SET = new Set<string>(SITE_STATES);
+const ABLATABLE_SET = new Set<string>(REVISION_ABLATABLE);
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function checkAblations(ablations: readonly RevisionAblation[] | undefined): void {
+  if (ablations === undefined) return;
+  if (!Array.isArray(ablations)) {
+    throw new MicrogliaError('MG_E_CONFIG', 'revision integrity: ablations must be an array', { field: 'ablations' });
+  }
+  const seen = new Set<string>();
+  for (const ablation of ablations) {
+    if (!isObject(ablation) || typeof ablation.id !== 'string' || ablation.id.trim() === '') {
+      throw new MicrogliaError('MG_E_CONFIG', 'revision integrity: malformed ablation', { field: 'ablations' });
+    }
+    if (typeof ablation.removedSignal !== 'string' || !ABLATABLE_SET.has(ablation.removedSignal)) {
+      throw new MicrogliaError('MG_E_CONFIG', 'revision integrity: unknown removed signal', { field: 'ablations' });
+    }
+    if (seen.has(ablation.id)) {
+      throw new MicrogliaError('MG_E_CONFIG', 'revision integrity: duplicate ablation id', { field: 'ablations' });
+    }
+    seen.add(ablation.id);
+  }
+}
+
+type Reading = Omit<RevisionIntegrity, 'id' | 'ablations'>;
 
 /**
- * Audit a revision's integrity across every derived site.
- *
- * Priority order: residual (an old value still surfaces) beats method, method beats completion. A full purge is a
- * complete retract; a tombstone-covered retract is complete; a correct is complete only when the source was augmented
- * and no derived site is still live.
+ * Re-derive one revision reading with one axis optionally neutralised. Counts are always the real observed
+ * counts; only the deciding axis is skipped. Shared by the base reading and every ablation so the two paths
+ * cannot drift.
  */
-export function revisionIntegrity(input: RevisionInput): RevisionIntegrity {
+function readingOf(input: RevisionInput, neutral: RevisionAblatable | undefined): Reading {
+  const coverageOk = neutral === 'coverage';
+  const methodOk = neutral === 'method';
   if (typeof input.id !== 'string' || input.id.trim() === '') {
     throw new MicrogliaError('MG_E_CONFIG', 'revision id must be a non-blank string', { id: input.id });
   }
@@ -170,21 +223,21 @@ export function revisionIntegrity(input: RevisionInput): RevisionIntegrity {
   let reason: RevisionReason;
   let residualSites: number;
 
-  if (input.intent === 'retract' && augmentedSites > 0) {
+  if (!coverageOk && input.intent === 'retract' && augmentedSites > 0) {
     // Augmenting keeps the original value, so a retracted claim still surfaces through that site.
     verdict = 'residual';
     reason = 'augment-retains-claim';
     residualSites = liveSites + augmentedSites;
-  } else if (liveSites > 0) {
+  } else if (!coverageOk && liveSites > 0) {
     // Coverage first: an untouched site still carries the pre-revision value for either intent.
     verdict = 'residual';
     reason = 'live-site';
     residualSites = liveSites;
-  } else if (input.intent === 'correct' && !hasSource) {
+  } else if (!methodOk && input.intent === 'correct' && !hasSource) {
     verdict = 'method-violation';
     reason = 'no-source-to-augment';
     residualSites = 0;
-  } else if (input.intent === 'correct' && !sourceAugmented) {
+  } else if (!methodOk && input.intent === 'correct' && !sourceAugmented) {
     // LongMemEval: replacing (or removing) the source drops the provenance that makes the fact trustworthy.
     verdict = 'method-violation';
     reason = 'replace-drops-provenance';
@@ -202,7 +255,6 @@ export function revisionIntegrity(input: RevisionInput): RevisionIntegrity {
   }
 
   return {
-    id: input.id,
     intent: input.intent,
     verdict,
     reason,
@@ -213,5 +265,36 @@ export function revisionIntegrity(input: RevisionInput): RevisionIntegrity {
     purgedSites,
     residualSites,
     hasSource,
+  };
+}
+
+/**
+ * Audit a revision's integrity across every derived site.
+ *
+ * Priority order: residual (an old value still surfaces) beats method, method beats completion. A full purge is a
+ * complete retract; a tombstone-covered retract is complete; a correct is complete only when the source was augmented
+ * and no derived site is still live. Declared ablations re-run the same ladder with one axis neutralised and report
+ * whether the verdict flipped — that is each axis's measurable contribution.
+ */
+export function revisionIntegrity(input: RevisionInput): RevisionIntegrity {
+  checkAblations(input.ablations);
+  const base = readingOf(input, undefined);
+  const ablations: RevisionAblationReading[] = [];
+  for (const ablation of input.ablations ?? []) {
+    const after = readingOf(input, ablation.removedSignal);
+    const beforeVerdict = base.verdict;
+    const afterVerdict = after.verdict;
+    ablations.push({
+      id: ablation.id,
+      removedSignal: ablation.removedSignal,
+      beforeVerdict,
+      afterVerdict,
+      changed: beforeVerdict !== afterVerdict,
+    });
+  }
+  return {
+    id: input.id,
+    ...base,
+    ablations,
   };
 }

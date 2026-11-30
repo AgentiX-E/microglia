@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MicrogliaError } from '../../kernel/index.js';
 import {
+  REVISION_ABLATABLE,
   REVISION_INTENTS,
   REVISION_REASONS,
   REVISION_VERDICTS,
@@ -29,6 +30,7 @@ describe('revisionIntegrity — a revision is only as good as its worst derived 
     expect(SITE_KINDS).toEqual(['source', 'summary', 'fact-key', 'embedding', 'citation']);
     expect(SITE_STATES).toEqual(['live', 'augmented', 'tombstoned', 'purged']);
     expect(REVISION_VERDICTS).toEqual(['complete', 'residual', 'method-violation']);
+    expect(REVISION_ABLATABLE).toEqual(['coverage', 'method']);
     expect(REVISION_REASONS).toEqual([
       'full-purge',
       'tombstone-coverage',
@@ -167,6 +169,91 @@ describe('revisionIntegrity — a revision is only as good as its worst derived 
         input({ intent: 'correct', sites: [site('s0', 'source', 'tombstoned')] }),
       );
       expect(r.reason).toBe('replace-drops-provenance');
+    });
+  });
+
+  describe('R282 ablations: each axis\'s marginal contribution is measurable', () => {
+    it('a declared ablation on a clean input is an empty reading by default', () => {
+      const r = revisionIntegrity(input());
+      expect(r.ablations).toEqual([]);
+    });
+
+    it('coverage ablation flips a derived-site residual to complete', () => {
+      const r = revisionIntegrity(input({
+        sites: [site('s0', 'source', 'purged'), site('digest', 'summary', 'live')],
+        ablations: [{ id: 'a-coverage', removedSignal: 'coverage' }],
+      }));
+      expect(r.verdict).toBe('residual');
+      expect(r.ablations).toEqual([{
+        id: 'a-coverage',
+        removedSignal: 'coverage',
+        beforeVerdict: 'residual',
+        afterVerdict: 'complete',
+        changed: true,
+      }]);
+      // Counts stay the real observed counts even when the deciding axis is neutralised.
+      expect(r.liveSites).toBe(1);
+    });
+
+    it('method ablation flips a provenance violation to complete', () => {
+      const r = revisionIntegrity(input({
+        intent: 'correct',
+        sites: [site('digest', 'summary', 'tombstoned')],
+        ablations: [{ id: 'a-method', removedSignal: 'method' }],
+      }));
+      expect(r.verdict).toBe('method-violation');
+      expect(r.ablations[0]).toEqual({
+        id: 'a-method',
+        removedSignal: 'method',
+        beforeVerdict: 'method-violation',
+        afterVerdict: 'complete',
+        changed: true,
+      });
+    });
+
+    it('a negative control does not flip: full-purge stays complete under coverage ablation', () => {
+      const r = revisionIntegrity(input({
+        sites: [site('s0', 'source', 'purged'), site('d', 'summary', 'purged')],
+        ablations: [{ id: 'a-coverage', removedSignal: 'coverage' }],
+      }));
+      expect(r.ablations[0]?.changed).toBe(false);
+      expect(r.ablations[0]?.beforeVerdict).toBe('complete');
+      expect(r.ablations[0]?.afterVerdict).toBe('complete');
+    });
+
+    it('refuses an unknown removed signal', () => {
+      expect(() => revisionIntegrity(input({
+        ablations: [{ id: 'x', removedSignal: 'bogus' as never }],
+      }))).toThrow(MicrogliaError);
+    });
+
+    it('refuses a duplicate ablation id', () => {
+      expect(() => revisionIntegrity(input({
+        ablations: [
+          { id: 'x', removedSignal: 'coverage' },
+          { id: 'x', removedSignal: 'method' },
+        ],
+      }))).toThrow(MicrogliaError);
+    });
+
+    it('multiple axes are reported independently', () => {
+      const r = revisionIntegrity(input({
+        intent: 'correct',
+        sites: [site('s0', 'source', 'purged'), site('d', 'summary', 'live')],
+        ablations: [
+          { id: 'a-coverage', removedSignal: 'coverage' },
+          { id: 'a-method', removedSignal: 'method' },
+        ],
+      }));
+      // base: live site -> residual (coverage decides). coverage ablation -> the purged source now
+      // decides -> method-violation (flip). method ablation -> coverage still decides -> residual (hold).
+      // The two axes are independent: an ablation only flips when its axis was the deciding one.
+      expect(r.verdict).toBe('residual');
+      expect(r.ablations).toHaveLength(2);
+      expect(r.ablations[0]?.changed).toBe(true);
+      expect(r.ablations[0]?.afterVerdict).toBe('method-violation');
+      expect(r.ablations[1]?.changed).toBe(false);
+      expect(r.ablations[1]?.afterVerdict).toBe('residual');
     });
   });
 

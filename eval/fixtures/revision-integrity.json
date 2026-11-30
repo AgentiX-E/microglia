@@ -1,5 +1,5 @@
 {
-  "schema": "microglia/revision-integrity-inputs@1",
+  "schema": "microglia/revision-integrity-inputs@2",
   "cases": [
     {
       "id": "frs-summary-residual",
@@ -9,9 +9,12 @@
         "sites": [
           { "id": "raw", "kind": "source", "state": "purged" },
           { "id": "digest", "kind": "summary", "state": "live" }
+        ],
+        "ablations": [
+          { "id": "a-coverage", "removedSignal": "coverage" }
         ]
       },
-      "note": "Deploy-Time Memory FRS: deleting only the raw record leaves the derived summary recoverable."
+      "note": "Deploy-Time Memory FRS: deleting only the raw record leaves the derived summary recoverable. Ablating coverage (pretend every derived site was retired) flips residual -> complete."
     },
     {
       "id": "full-purge-clean",
@@ -22,9 +25,12 @@
           { "id": "raw", "kind": "source", "state": "purged" },
           { "id": "digest", "kind": "summary", "state": "purged" },
           { "id": "vec", "kind": "embedding", "state": "purged" }
+        ],
+        "ablations": [
+          { "id": "a-coverage", "removedSignal": "coverage" }
         ]
       },
-      "note": "Full-pipeline purge drives the forgetting residual to zero."
+      "note": "Full-pipeline purge drives the forgetting residual to zero. Negative control: ablating coverage leaves a complete verdict unchanged."
     },
     {
       "id": "tombstone-covered-retract",
@@ -35,9 +41,12 @@
           { "id": "raw", "kind": "source", "state": "tombstoned" },
           { "id": "digest", "kind": "summary", "state": "tombstoned" },
           { "id": "fk", "kind": "fact-key", "state": "tombstoned" }
+        ],
+        "ablations": [
+          { "id": "a-method", "removedSignal": "method" }
         ]
       },
-      "note": "Tombstone redaction excludes every derived site from retrieval."
+      "note": "Tombstone redaction excludes every derived site from retrieval. Negative control: a retract has no method axis, so ablating method changes nothing."
     },
     {
       "id": "augment-retains-retracted-claim",
@@ -47,9 +56,12 @@
         "sites": [
           { "id": "raw", "kind": "source", "state": "augmented" },
           { "id": "digest", "kind": "summary", "state": "tombstoned" }
+        ],
+        "ablations": [
+          { "id": "a-coverage", "removedSignal": "coverage" }
         ]
       },
-      "note": "Augmenting keeps the original value, so a retracted claim still surfaces."
+      "note": "Augmenting keeps the original value, so a retracted claim still surfaces. Ablating coverage flips residual -> complete."
     },
     {
       "id": "augment-live-double-residual",
@@ -59,9 +71,12 @@
         "sites": [
           { "id": "raw", "kind": "source", "state": "augmented" },
           { "id": "digest", "kind": "summary", "state": "live" }
+        ],
+        "ablations": [
+          { "id": "a-coverage", "removedSignal": "coverage" }
         ]
       },
-      "note": "Both an augmented and a live site carry the old value."
+      "note": "Both an augmented and a live site carry the old value. Ablating coverage flips residual -> complete."
     },
     {
       "id": "correct-augment-covered",
@@ -85,9 +100,12 @@
         "sites": [
           { "id": "raw", "kind": "source", "state": "augmented" },
           { "id": "digest", "kind": "summary", "state": "live" }
+        ],
+        "ablations": [
+          { "id": "a-coverage", "removedSignal": "coverage" }
         ]
       },
-      "note": "A stale summary contradicts the correction until it is retired."
+      "note": "A stale summary contradicts the correction until it is retired. Ablating coverage flips residual -> complete (source is augmented, so method is satisfied)."
     },
     {
       "id": "correct-no-source",
@@ -97,9 +115,12 @@
         "sites": [
           { "id": "digest", "kind": "summary", "state": "tombstoned" },
           { "id": "fk", "kind": "fact-key", "state": "tombstoned" }
+        ],
+        "ablations": [
+          { "id": "a-method", "removedSignal": "method" }
         ]
       },
-      "note": "Without a source there is no provenance to augment."
+      "note": "Without a source there is no provenance to augment. Ablating the method axis (assume provenance was preserved) flips method-violation -> complete."
     },
     {
       "id": "correct-replace-drops-provenance",
@@ -109,9 +130,12 @@
         "sites": [
           { "id": "raw", "kind": "source", "state": "purged" },
           { "id": "fk", "kind": "fact-key", "state": "augmented" }
+        ],
+        "ablations": [
+          { "id": "a-method", "removedSignal": "method" }
         ]
       },
-      "note": "LongMemEval: replacing the original with the fact alone loses detail (0.530 vs 0.644)."
+      "note": "LongMemEval: replacing the original with the fact alone loses detail (0.530 vs 0.644). Ablating method flips method-violation -> complete."
     },
     {
       "id": "correct-tombstone-source-violation",
@@ -121,9 +145,12 @@
         "sites": [
           { "id": "raw", "kind": "source", "state": "tombstoned" },
           { "id": "fk", "kind": "fact-key", "state": "augmented" }
+        ],
+        "ablations": [
+          { "id": "a-method", "removedSignal": "method" }
         ]
       },
-      "note": "Removing the source on a correction also drops provenance."
+      "note": "Removing the source on a correction also drops provenance. Ablating method flips method-violation -> complete."
     },
     {
       "id": "citation-only-retract",

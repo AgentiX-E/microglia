@@ -33,12 +33,17 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "eval" / "fixtures" / "revision-integrity.json"
 MANIFEST = ROOT / "eval" / "manifests" / "revision-integrity.json"
 
-SCHEMA = "microglia/revision-integrity@1"
-FIXTURE_SCHEMA = "microglia/revision-integrity-inputs@1"
+SCHEMA = "microglia/revision-integrity@2"
+FIXTURE_SCHEMA = "microglia/revision-integrity-inputs@2"
 INTENTS = ("retract", "correct")
 KINDS = ("source", "summary", "fact-key", "embedding", "citation")
 STATES = ("live", "augmented", "tombstoned", "purged")
 VERDICTS = ("complete", "residual", "method-violation")
+# R282: the two real axes of the revision-integrity decision tree. `coverage` is the derived-site
+# residual check (an untouched live/augmented site still carries the old value); `method` is the
+# provenance check (a correction must augment its source). Neutralising one axis re-runs the same
+# ladder without it, so each gate's marginal contribution is measurable rather than asserted.
+ABLATABLE = ("coverage", "method")
 REASONS = (
     "full-purge", "tombstone-coverage", "augmented-and-covered",
     "live-site", "augment-retains-claim", "no-source-to-augment", "replace-drops-provenance",
@@ -63,8 +68,34 @@ def load_json(path: Path, label: str) -> dict:
     return value
 
 
-def audit(inp: dict) -> dict:
-    """Re-derive one revision audit from an input's bytes. No shared code with the product."""
+def check_ablations(ablations) -> None:
+    """Refuse malformed ablation requests: a defect must never silently read as a clean gate."""
+    if ablations is None:
+        return
+    if not isinstance(ablations, list):
+        raise Refusal("ablations must be an array")
+    seen: set[str] = set()
+    for ablation in ablations:
+        if not isinstance(ablation, dict) or isinstance(ablation, list) or not ablation.get("id"):
+            raise Refusal("every ablation needs a non-blank id")
+        if not isinstance(ablation["id"], str) or ablation["id"].strip() == "":
+            raise Refusal("ablation id must be a non-blank string")
+        removed = ablation.get("removedSignal")
+        if not isinstance(removed, str) or removed not in ABLATABLE:
+            raise Refusal("unknown removed signal")
+        if ablation["id"] in seen:
+            raise Refusal("duplicate ablation id")
+        seen.add(ablation["id"])
+
+
+def reading_of(inp: dict, neutral: str | None) -> dict:
+    """Re-derive one revision audit from an input's bytes, optionally neutralising one axis.
+
+    `neutral == 'coverage'` treats every derived site as if it had been retired (no live/augmented
+    residual), so the coverage check is removed. `neutral == 'method'` assumes provenance was
+    preserved, so the correct-source check is removed. Nothing else changes: counts, ids and reasons
+    are re-derived identically, and the verdict flips only when the removed axis was the deciding one.
+    """
     ident = inp.get("id")
     if not isinstance(ident, str) or ident.strip() == "":
         raise Refusal(f"revision id must be a non-blank string: {ident!r}")
@@ -111,15 +142,20 @@ def audit(inp: dict) -> dict:
         if state != "purged":
             all_purged = False
 
-    if intent == "retract" and aug > 0:
+    # A neutralised axis is treated as if its check had passed. The counts below are always the
+    # real observed counts — only the deciding axis is skipped, never the arithmetic.
+    coverage_ok = neutral == "coverage"
+    method_ok = neutral == "method"
+
+    if not coverage_ok and intent == "retract" and aug > 0:
         verdict, reason = "residual", "augment-retains-claim"
         residual = live + aug
-    elif live > 0:
+    elif not coverage_ok and live > 0:
         verdict, reason = "residual", "live-site"
         residual = live
-    elif intent == "correct" and not has_source:
+    elif not method_ok and intent == "correct" and not has_source:
         verdict, reason, residual = "method-violation", "no-source-to-augment", 0
-    elif intent == "correct" and not source_augmented:
+    elif not method_ok and intent == "correct" and not source_augmented:
         verdict, reason, residual = "method-violation", "replace-drops-provenance", 0
     else:
         verdict, residual = "complete", 0
@@ -143,6 +179,26 @@ def audit(inp: dict) -> dict:
         "residualSites": residual,
         "hasSource": has_source,
     }
+
+
+def audit(inp: dict) -> dict:
+    """Re-derive one revision audit, including each declared ablation's verdict flip."""
+    check_ablations(inp.get("ablations"))
+    base = reading_of(inp, None)
+    ablations: list[dict] = []
+    for ablation in inp.get("ablations") or []:
+        after = reading_of(inp, ablation["removedSignal"])
+        after_verdict = after["verdict"]
+        ablations.append({
+            "id": ablation["id"],
+            "removedSignal": ablation["removedSignal"],
+            "beforeVerdict": base["verdict"],
+            "afterVerdict": after_verdict,
+            "changed": after_verdict != base["verdict"],
+        })
+    result = dict(base)
+    result["ablations"] = ablations
+    return result
 
 
 def build(fixture: dict) -> dict:
@@ -207,6 +263,26 @@ def check(manifest: dict) -> None:
             raise Refusal(f"case {case_id}: residual count on a non-residual verdict")
         if exp["verdict"] == "complete" and exp["reason"] not in ("full-purge", "tombstone-coverage", "augmented-and-covered"):
             raise Refusal(f"case {case_id}: complete with a non-complete reason")
+        # R282: a declared ablation is bound field by field, including the changed boolean agreeing
+        # with its own verdict pair. A malformed or inconsistent ablation must be refused, not defaulted.
+        ablations = exp.get("ablations", [])
+        if not isinstance(ablations, list):
+            raise Refusal(f"case {case_id}: ablations must be an array")
+        seen_ablations: set[str] = set()
+        for ablation in ablations:
+            if not isinstance(ablation, dict) or not isinstance(ablation.get("id"), str) or not ablation["id"]:
+                raise Refusal(f"case {case_id}: ablation id invalid")
+            if ablation["id"] in seen_ablations:
+                raise Refusal(f"case {case_id}: duplicate ablation id")
+            seen_ablations.add(ablation["id"])
+            if ablation.get("removedSignal") not in ABLATABLE:
+                raise Refusal(f"case {case_id}: ablation signal out of family")
+            if ablation.get("beforeVerdict") not in VERDICTS or ablation.get("afterVerdict") not in VERDICTS:
+                raise Refusal(f"case {case_id}: ablation verdict out of family")
+            if not isinstance(ablation.get("changed"), bool):
+                raise Refusal(f"case {case_id}: ablation changed must be boolean")
+            if ablation["changed"] != (ablation["beforeVerdict"] != ablation["afterVerdict"]):
+                raise Refusal(f"case {case_id}: ablation changed disagrees with verdict pair")
 
 
 def verify(fixture: dict, manifest: dict) -> None:
@@ -271,6 +347,29 @@ def self_test(fixture_path: Path, manifest_path: Path) -> int:
                     "sites": [{"id": "s", "kind": "source", "state": "augmented"}, {"id": "d", "kind": "summary", "state": "live"}]})
     ok(double["residualSites"] == 2, "two residual sites counted")
 
+    # R282: ablations re-run the real ladder with one axis neutralised. A coverage ablation flips a
+    # derived-site residual; a method ablation flips a provenance violation; a clean control holds.
+    cov = audit({"id": "x", "intent": "retract",
+                 "sites": [{"id": "s", "kind": "source", "state": "purged"}, {"id": "d", "kind": "summary", "state": "live"}],
+                 "ablations": [{"id": "a", "removedSignal": "coverage"}]})
+    ok(cov["verdict"] == "residual" and cov["ablations"][0]["changed"] is True
+       and cov["ablations"][0]["afterVerdict"] == "complete", "coverage ablation flips residual")
+    ok(cov["liveSites"] == 1, "ablation keeps the real observed counts")
+    met = audit({"id": "x", "intent": "correct",
+                 "sites": [{"id": "d", "kind": "summary", "state": "tombstoned"}],
+                 "ablations": [{"id": "a", "removedSignal": "method"}]})
+    ok(met["verdict"] == "method-violation" and met["ablations"][0]["changed"] is True
+       and met["ablations"][0]["afterVerdict"] == "complete", "method ablation flips violation")
+    hold = audit({"id": "x", "intent": "retract",
+                  "sites": [{"id": "s", "kind": "source", "state": "purged"}, {"id": "d", "kind": "summary", "state": "purged"}],
+                  "ablations": [{"id": "a", "removedSignal": "coverage"}]})
+    ok(hold["ablations"][0]["changed"] is False, "clean control holds under ablation")
+    dual = audit({"id": "x", "intent": "correct",
+                  "sites": [{"id": "s", "kind": "source", "state": "purged"}, {"id": "d", "kind": "summary", "state": "live"}],
+                  "ablations": [{"id": "c", "removedSignal": "coverage"}, {"id": "m", "removedSignal": "method"}]})
+    ok(dual["ablations"][0]["afterVerdict"] == "method-violation"
+       and dual["ablations"][1]["afterVerdict"] == "residual", "two axes re-derived independently")
+
     def refuse(function, label: str) -> None:
         try:
             function()
@@ -287,6 +386,13 @@ def self_test(fixture_path: Path, manifest_path: Path) -> int:
     refuse(lambda: audit({"id": "x", "intent": "retract", "sites": [{"id": "s", "kind": "vector", "state": "live"}]}), "unknown kind")
     refuse(lambda: audit({"id": "x", "intent": "retract", "sites": [{"id": "s", "kind": "source", "state": "archived"}]}), "unknown state")
     refuse(lambda: audit({"id": "x", "intent": "retract", "sites": [{"id": "s", "kind": "source", "state": "live"}, {"id": "s", "kind": "summary", "state": "purged"}]}), "duplicate site id")
+    # R282: malformed ablations must be refused, never silently read as a clean gate.
+    base_sites = [{"id": "s", "kind": "source", "state": "purged"}]
+    refuse(lambda: audit({"id": "x", "intent": "retract", "sites": base_sites, "ablations": "no"}), "ablations not array")
+    refuse(lambda: audit({"id": "x", "intent": "retract", "sites": base_sites, "ablations": [None]}), "malformed ablation")
+    refuse(lambda: audit({"id": "x", "intent": "retract", "sites": base_sites, "ablations": [{"id": "a", "removedSignal": "bogus"}]}), "unknown ablation signal")
+    refuse(lambda: audit({"id": "x", "intent": "retract", "sites": base_sites,
+                          "ablations": [{"id": "a", "removedSignal": "coverage"}, {"id": "a", "removedSignal": "method"}]}), "duplicate ablation id")
 
     with tempfile.TemporaryDirectory() as directory:
         temp = Path(directory)
@@ -358,6 +464,19 @@ def self_test(fixture_path: Path, manifest_path: Path) -> int:
     drift = json.loads(json.dumps(built))
     drift["fixtureSchema"] = "other"
     refuse(lambda: verify(fixture, drift), "verify fixture schema field drift")
+    # A manifest whose ablation field is tampered must be refused by both check and verify.
+    ab_case = next((e for e in built["cases"] if e["expected"].get("ablations")), None)
+    ok(ab_case is not None, "a certified case carries a real ablation")
+    if ab_case is not None:
+        bad_changed = json.loads(json.dumps(built))
+        target = next(e for e in bad_changed["cases"] if e["id"] == ab_case["id"])
+        target["expected"]["ablations"][0]["changed"] = not target["expected"]["ablations"][0]["changed"]
+        refuse(lambda: check(bad_changed), "check refuses tampered ablation changed flag")
+        refuse(lambda: verify(fixture, bad_changed), "verify refuses tampered ablation reading")
+        bad_signal = json.loads(json.dumps(built))
+        target = next(e for e in bad_signal["cases"] if e["id"] == ab_case["id"])
+        target["expected"]["ablations"][0]["removedSignal"] = "bogus"
+        refuse(lambda: check(bad_signal), "check refuses ablation signal out of family")
 
     def quiet(argv: list[str]) -> int:
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
