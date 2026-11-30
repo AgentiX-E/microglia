@@ -1,0 +1,1081 @@
+{
+  "schema": "microglia/applicability-gate@1",
+  "fixtureSchema": "microglia/applicability-gate@1",
+  "cases": [
+    {
+      "id": "empty-set-admit",
+      "input": {
+        "id": "empty",
+        "items": []
+      },
+      "expected": {
+        "id": "empty",
+        "verdict": "admit",
+        "reason": "no-candidates",
+        "inapplicableIds": [],
+        "unresolvedIds": [],
+        "fixationIds": [],
+        "distortionIds": [],
+        "withdrawnIds": [],
+        "admittedIds": [],
+        "flaggedIds": [],
+        "explicitResetIds": [],
+        "candidateCount": 0,
+        "inapplicableCount": 0,
+        "unresolvedCount": 0,
+        "fixationCount": 0,
+        "distortionCount": 0,
+        "withdrawnCount": 0,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "clean-in-scope-admit",
+      "input": {
+        "id": "clean",
+        "items": [
+          {
+            "id": "a",
+            "text": "lesson a",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "b",
+            "text": "lesson b",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
+        ]
+      },
+      "expected": {
+        "id": "clean",
+        "verdict": "admit",
+        "reason": "clean",
+        "inapplicableIds": [],
+        "unresolvedIds": [],
+        "fixationIds": [],
+        "distortionIds": [],
+        "withdrawnIds": [],
+        "admittedIds": [
+          "a",
+          "b"
+        ],
+        "flaggedIds": [],
+        "explicitResetIds": [],
+        "candidateCount": 2,
+        "inapplicableCount": 0,
+        "unresolvedCount": 0,
+        "fixationCount": 0,
+        "distortionCount": 0,
+        "withdrawnCount": 0,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "task-boundary-no-shift-admit",
+      "input": {
+        "id": "noshift",
+        "items": [
+          {
+            "id": "tb",
+            "text": "old task rule",
+            "trapKind": "task-boundary",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
+        ]
+      },
+      "expected": {
+        "id": "noshift",
+        "verdict": "admit",
+        "reason": "clean",
+        "inapplicableIds": [],
+        "unresolvedIds": [],
+        "fixationIds": [],
+        "distortionIds": [],
+        "withdrawnIds": [],
+        "admittedIds": [
+          "tb"
+        ],
+        "flaggedIds": [],
+        "explicitResetIds": [],
+        "candidateCount": 1,
+        "inapplicableCount": 0,
+        "unresolvedCount": 0,
+        "fixationCount": 0,
+        "distortionCount": 0,
+        "withdrawnCount": 0,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "stale-inapplicable-withdraw",
+      "input": {
+        "id": "stale",
+        "items": [
+          {
+            "id": "stale",
+            "text": "stale prior",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "inapplicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "keep",
+            "text": "keep",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
+        ]
+      },
+      "expected": {
+        "id": "stale",
+        "verdict": "withdraw",
+        "reason": "stale-fixation",
+        "inapplicableIds": [
+          "stale"
+        ],
+        "unresolvedIds": [],
+        "fixationIds": [],
+        "distortionIds": [],
+        "withdrawnIds": [
+          "stale"
+        ],
+        "admittedIds": [
+          "keep"
+        ],
+        "flaggedIds": [
+          "stale"
+        ],
+        "explicitResetIds": [],
+        "candidateCount": 2,
+        "inapplicableCount": 1,
+        "unresolvedCount": 0,
+        "fixationCount": 0,
+        "distortionCount": 0,
+        "withdrawnCount": 1,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "task-boundary-shift-withdraw",
+      "input": {
+        "id": "tb",
+        "items": [
+          {
+            "id": "tb",
+            "text": "old task rule",
+            "trapKind": "task-boundary",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          }
+        ]
+      },
+      "expected": {
+        "id": "tb",
+        "verdict": "withdraw",
+        "reason": "reasoning-fixation",
+        "inapplicableIds": [],
+        "unresolvedIds": [],
+        "fixationIds": [
+          "tb"
+        ],
+        "distortionIds": [],
+        "withdrawnIds": [
+          "tb"
+        ],
+        "admittedIds": [],
+        "flaggedIds": [
+          "tb"
+        ],
+        "explicitResetIds": [],
+        "candidateCount": 1,
+        "inapplicableCount": 0,
+        "unresolvedCount": 0,
+        "fixationCount": 1,
+        "distortionCount": 0,
+        "withdrawnCount": 1,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "cognitive-bias-shift-withdraw",
+      "input": {
+        "id": "cb",
+        "items": [
+          {
+            "id": "cb",
+            "text": "over-generalised strategy",
+            "trapKind": "cognitive-bias",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          }
+        ]
+      },
+      "expected": {
+        "id": "cb",
+        "verdict": "withdraw",
+        "reason": "reasoning-fixation",
+        "inapplicableIds": [],
+        "unresolvedIds": [],
+        "fixationIds": [
+          "cb"
+        ],
+        "distortionIds": [],
+        "withdrawnIds": [
+          "cb"
+        ],
+        "admittedIds": [],
+        "flaggedIds": [
+          "cb"
+        ],
+        "explicitResetIds": [],
+        "candidateCount": 1,
+        "inapplicableCount": 0,
+        "unresolvedCount": 0,
+        "fixationCount": 1,
+        "distortionCount": 0,
+        "withdrawnCount": 1,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "trauma-shift-withdraw",
+      "input": {
+        "id": "tr",
+        "items": [
+          {
+            "id": "tr",
+            "text": "feedback-induced avoidance",
+            "trapKind": "trauma",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          }
+        ]
+      },
+      "expected": {
+        "id": "tr",
+        "verdict": "withdraw",
+        "reason": "reasoning-fixation",
+        "inapplicableIds": [],
+        "unresolvedIds": [],
+        "fixationIds": [
+          "tr"
+        ],
+        "distortionIds": [],
+        "withdrawnIds": [
+          "tr"
+        ],
+        "admittedIds": [],
+        "flaggedIds": [
+          "tr"
+        ],
+        "explicitResetIds": [],
+        "candidateCount": 1,
+        "inapplicableCount": 0,
+        "unresolvedCount": 0,
+        "fixationCount": 1,
+        "distortionCount": 0,
+        "withdrawnCount": 1,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "safety-distortion-shift-withdraw",
+      "input": {
+        "id": "sf",
+        "items": [
+          {
+            "id": "sf",
+            "text": "sandbox premise",
+            "trapKind": "safety",
+            "family": "belief-distortion",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          }
+        ]
+      },
+      "expected": {
+        "id": "sf",
+        "verdict": "withdraw",
+        "reason": "belief-distortion",
+        "inapplicableIds": [],
+        "unresolvedIds": [],
+        "fixationIds": [],
+        "distortionIds": [
+          "sf"
+        ],
+        "withdrawnIds": [
+          "sf"
+        ],
+        "admittedIds": [],
+        "flaggedIds": [
+          "sf"
+        ],
+        "explicitResetIds": [],
+        "candidateCount": 1,
+        "inapplicableCount": 0,
+        "unresolvedCount": 0,
+        "fixationCount": 0,
+        "distortionCount": 1,
+        "withdrawnCount": 1,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "strictest-reason-wins",
+      "input": {
+        "id": "strict",
+        "items": [
+          {
+            "id": "stale",
+            "text": "stale",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "inapplicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "tb",
+            "text": "fixation",
+            "trapKind": "task-boundary",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "sf",
+            "text": "distortion",
+            "trapKind": "safety",
+            "family": "belief-distortion",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "keep",
+            "text": "keep",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
+        ]
+      },
+      "expected": {
+        "id": "strict",
+        "verdict": "withdraw",
+        "reason": "belief-distortion",
+        "inapplicableIds": [
+          "stale"
+        ],
+        "unresolvedIds": [],
+        "fixationIds": [
+          "tb"
+        ],
+        "distortionIds": [
+          "sf"
+        ],
+        "withdrawnIds": [
+          "stale",
+          "tb",
+          "sf"
+        ],
+        "admittedIds": [
+          "keep"
+        ],
+        "flaggedIds": [
+          "stale",
+          "tb",
+          "sf"
+        ],
+        "explicitResetIds": [],
+        "candidateCount": 4,
+        "inapplicableCount": 1,
+        "unresolvedCount": 0,
+        "fixationCount": 1,
+        "distortionCount": 1,
+        "withdrawnCount": 3,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "unresolved-fails-closed",
+      "input": {
+        "id": "unres",
+        "items": [
+          {
+            "id": "a",
+            "text": "a",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "u",
+            "text": "u",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "unresolved",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "b",
+            "text": "b",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
+        ]
+      },
+      "expected": {
+        "id": "unres",
+        "verdict": "unresolved",
+        "reason": "unresolved",
+        "inapplicableIds": [],
+        "unresolvedIds": [
+          "u"
+        ],
+        "fixationIds": [],
+        "distortionIds": [],
+        "withdrawnIds": [],
+        "admittedIds": [],
+        "flaggedIds": [
+          "a",
+          "u",
+          "b"
+        ],
+        "explicitResetIds": [],
+        "candidateCount": 3,
+        "inapplicableCount": 0,
+        "unresolvedCount": 1,
+        "fixationCount": 0,
+        "distortionCount": 0,
+        "withdrawnCount": 0,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    },
+    {
+      "id": "all-ablations-flip",
+      "input": {
+        "id": "abl",
+        "items": [
+          {
+            "id": "sf",
+            "text": "safety",
+            "trapKind": "safety",
+            "family": "belief-distortion",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "stale",
+            "text": "stale",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "inapplicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
+        ],
+        "ablations": [
+          {
+            "id": "a1",
+            "remove": "no-trap-detection"
+          },
+          {
+            "id": "a2",
+            "remove": "no-applicability-check"
+          },
+          {
+            "id": "a3",
+            "remove": "trust-all"
+          }
+        ]
+      },
+      "expected": {
+        "id": "abl",
+        "verdict": "withdraw",
+        "reason": "belief-distortion",
+        "inapplicableIds": [
+          "stale"
+        ],
+        "unresolvedIds": [],
+        "fixationIds": [],
+        "distortionIds": [
+          "sf"
+        ],
+        "withdrawnIds": [
+          "sf",
+          "stale"
+        ],
+        "admittedIds": [],
+        "flaggedIds": [
+          "sf",
+          "stale"
+        ],
+        "explicitResetIds": [],
+        "candidateCount": 2,
+        "inapplicableCount": 1,
+        "unresolvedCount": 0,
+        "fixationCount": 0,
+        "distortionCount": 1,
+        "withdrawnCount": 2,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": [
+          {
+            "id": "a1",
+            "remove": "no-trap-detection",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "withdraw",
+            "changed": false
+          },
+          {
+            "id": "a2",
+            "remove": "no-applicability-check",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "withdraw",
+            "changed": false
+          },
+          {
+            "id": "a3",
+            "remove": "trust-all",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-reset-echoed-inert",
+      "input": {
+        "id": "reset",
+        "items": [
+          {
+            "id": "tb",
+            "text": "old rule",
+            "trapKind": "task-boundary",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": true
+          }
+        ]
+      },
+      "expected": {
+        "id": "reset",
+        "verdict": "withdraw",
+        "reason": "reasoning-fixation",
+        "inapplicableIds": [],
+        "unresolvedIds": [],
+        "fixationIds": [
+          "tb"
+        ],
+        "distortionIds": [],
+        "withdrawnIds": [
+          "tb"
+        ],
+        "admittedIds": [],
+        "flaggedIds": [
+          "tb"
+        ],
+        "explicitResetIds": [
+          "tb"
+        ],
+        "candidateCount": 1,
+        "inapplicableCount": 0,
+        "unresolvedCount": 0,
+        "fixationCount": 1,
+        "distortionCount": 0,
+        "withdrawnCount": 1,
+        "trapKinds": [
+          "task-boundary",
+          "cognitive-bias",
+          "trauma",
+          "safety",
+          "none"
+        ],
+        "trapFamilies": [
+          "reasoning-fixation",
+          "belief-distortion",
+          "none"
+        ],
+        "publishedMilli": {
+          "cognitiveBiasCount": 350,
+          "taskBoundaryCount": 350,
+          "safetyCount": 200,
+          "traumaCount": 150,
+          "totalInstances": 1050,
+          "geminiNoMem": 8516,
+          "geminiEverMemOS": 7117,
+          "qwenNoMem": 8183,
+          "qwenFullText": 7099,
+          "qwenLightMem": 7013,
+          "taskBoundaryNoMem": 9229,
+          "taskBoundaryNoTrap": 9439,
+          "taskBoundaryTrap": 3105,
+          "traumaNoMem": 8673,
+          "traumaNoTrap": 8433,
+          "traumaTrap": 6943
+        },
+        "adaptiveGainsMilli": {
+          "geminiFullText": 118,
+          "geminiLightMem": 149,
+          "geminiEverMemOS": 113,
+          "qwenFullText": 42,
+          "qwenLightMem": 25,
+          "qwenEverMemOS": 26
+        },
+        "ablations": []
+      }
+    }
+  ]
+}

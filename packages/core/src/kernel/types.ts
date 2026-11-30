@@ -428,7 +428,7 @@ export type KnowledgePack = {
    * express it, and why the margin is measured over the candidates rather than over the
    * lines the budget happened to carry.
    */
-  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved' | 'utility-unresolved' | 'budget-unresolved' | 'evidence-unresolved';
+  readonly suppressed?: 'uncorroborated-store' | 'no-leader' | 'compositional-block' | 'adoption-rejected' | 'scope-withheld' | 'admissibility-unresolved' | 'governance-unresolved' | 'utility-unresolved' | 'budget-unresolved' | 'evidence-unresolved' | 'applicability-unresolved';
   /**
    * What the pack's units carry, when the host can name a shape.
    *
@@ -490,6 +490,11 @@ export type KnowledgePack = {
    * host declared `evGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly evGate?: EvGateReading;
+  /**
+   * What the applicability gate (R275) read, when a host injected one. Absent unless the
+   * host declared `apGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly apGate?: ApGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -753,6 +758,40 @@ export type EvGateReading = EvGateResult & {
 };
 /** Host-injected evidence-provenance gate. `undefined` at every call site means no gate at all. */
 export type EvGate = (input: EvGateInput) => EvGateResult;
+
+/**
+ * Applicability gate (R275).
+ *
+ * A memory can be admissible, governed, useful, affordable and internally consistent yet still be a
+ * cognitive trap on the live task: faithfully recorded and semantically relevant history anchors the
+ * model to a previous reasoning pattern (Reasoning Fixation) or changes what it treats as true
+ * (Belief Distortion) once the task conditions shift (MemTrapBench, arXiv 2608.20202). The gate reads
+ * the survivors the moment they are about to be injected, withdraws inapplicable or trapped ids and
+ * fails closed when an applicability cannot be resolved. Deliberately domain-free; item text is
+ * echoed but never consulted. This is the post-retrieval check that scope-boundary (R259) cannot see.
+ */
+export type ApGateItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type ApGateInput = {
+  readonly items: readonly ApGateItem[];
+  readonly context: string;
+};
+export type ApGateVerdict = 'admit' | 'withdraw' | 'unresolved';
+/** The reading a host's applicability gate returns, recorded on the pack as an observer. */
+export type ApGateResult = {
+  readonly verdict: ApGateVerdict;
+  readonly reason: string;
+  /** Ids the gate withheld from the set. */
+  readonly flaggedIds: readonly string[];
+};
+export type ApGateReading = ApGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected applicability gate. `undefined` at every call site means no gate at all. */
+export type ApGate = (input: ApGateInput) => ApGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

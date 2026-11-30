@@ -213,10 +213,17 @@ import { build } from 'esbuild';
  * ceiling with 80 raw and 145 gzip of headroom — so no raise was needed: an eighth observer hook is
  * the same mechanism as the seventh, and this file's rule is to raise only on measurement, never on
  * anticipation. The ceiling stays put until a measured commit crosses it.
+ *
+ * R275 added a ninth hook, the applicability gate (`apGate`, arXiv 2608.20202 MemTrapBench): the
+ * runtime carries only the injected call, the flagged-id filter, the named `applicability-unresolved`
+ * fail-closed silence and its observer reading; the pure gate stays with the host. Measured 58,834
+ * raw and 20,085 gzip at this commit — raw crossed the 58,500 ceiling by 334, so the raw ceiling is
+ * raised deliberately to 59,400 (566 headroom). Gzip stayed inside 20,100 and is left unchanged:
+ * this file raises only the dimension that measurement crossed, never the other on anticipation.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 58500, gzip: 20100 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 59400, gzip: 20100 },
 ];
 
 const probe = process.argv.includes('--probe');

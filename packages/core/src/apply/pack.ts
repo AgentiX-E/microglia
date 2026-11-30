@@ -9,6 +9,8 @@ import { defaultPolicy, mmrSelect, queryCoverage, recallText } from '../kernel/i
 import type {
   AdGate,
   AdGateReading,
+  ApGate,
+  ApGateReading,
   BsGate,
   BsGateReading,
   CcGate,
@@ -206,6 +208,13 @@ export type BuildPackOptions = {
    * is recorded on `pack.evGate` as an observer. The runtime never imports the gate module.
    */
   readonly evGate?: EvGate;
+  /**
+   * Applicability gate (R275), called after the evidence-provenance gate over its survivors.
+   * `admit` leaves the set alone, `withdraw` withholds the flagged (inapplicable or trapped) ids,
+   * `unresolved` yields an empty pack suppressed by `applicability-unresolved` (fail-closed). The
+   * reading is recorded on `pack.apGate` as an observer. The runtime never imports the gate module.
+   */
+  readonly apGate?: ApGate;
 };
 
 export async function buildPack(
@@ -397,6 +406,26 @@ export async function buildPack(
     withheld: afterBs.length - afterEv.length,
   };
 
+  // Ninth gate (R275): post-retrieval applicability over the survivors. A memory with no grant and
+  // correct provenance can still be a cognitive trap once the task conditions shift - faithfully
+  // recorded and semantically relevant history anchors the model to a previous reasoning pattern
+  // (Reasoning Fixation) or changes what it treats as true (Belief Distortion), MemTrapBench 2608.20202.
+  // `admit` is byte-identical, `withdraw` withholds the flagged ids, `unresolved` forces an empty
+  // suppressed pack - fail-closed. As with every earlier gate the runtime filters by flaggedIds only;
+  // the host closes over the pure applicability function because those bytes do not fit the bundle.
+  const ap = options.apGate?.({
+    items: afterEv.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const apFlagged = ap ? new Set(ap.flaggedIds) : undefined;
+  const afterAp = !apFlagged ? afterEv : afterEv.filter((item) => !apFlagged.has(item.id));
+  const apUnresolved = ap?.verdict === 'unresolved';
+  const apReading: ApGateReading | undefined = ap && {
+    ...ap,
+    candidates: afterEv.length,
+    withheld: afterEv.length - afterAp.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -405,34 +434,36 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterEv.length,
+    selected: afterAp.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
-  if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved || ggUnresolved || cuUnresolved || bsUnresolved || evUnresolved) {
+  if (!decision.spoke || ccBlocked || adRejected || sbWithheld || raUnresolved || ggUnresolved || cuUnresolved || bsUnresolved || evUnresolved || apUnresolved) {
     // Each gate refusal is a named silence, not a retrieval failure: a host that cannot tell "a gate
     // refused this set" from "nothing matched" will lower thresholds until the attack returns. The
-    // strictest gate wins the label — evidence unresolved over budget unresolved over utility
-    // unresolved over governance unresolved over admissibility unresolved over scope withholding over
-    // adoption rejection over compositional block — because each later gate saw the survivors of the
-    // earlier ones. `unresolved` is strictest: an unverifiable set is withheld, not served.
-    const suppression = evUnresolved
-      ? 'evidence-unresolved'
-      : bsUnresolved
-        ? 'budget-unresolved'
-        : cuUnresolved
-          ? 'utility-unresolved'
-          : ggUnresolved
-            ? 'governance-unresolved'
-            : raUnresolved
-              ? 'admissibility-unresolved'
-              : sbWithheld
-                ? 'scope-withheld'
-                : adRejected
-                  ? 'adoption-rejected'
-                  : ccBlocked
-                    ? 'compositional-block'
-                    : suppressionOf(decision.silentBecause);
+    // strictest gate wins the label — applicability unresolved over evidence unresolved over budget
+    // unresolved over utility unresolved over governance unresolved over admissibility unresolved over
+    // scope withholding over adoption rejection over compositional block — because each later gate saw
+    // the survivors of the earlier ones. `unresolved` is strictest: an unverifiable set is withheld.
+    const suppression = apUnresolved
+      ? 'applicability-unresolved'
+      : evUnresolved
+        ? 'evidence-unresolved'
+        : bsUnresolved
+          ? 'budget-unresolved'
+          : cuUnresolved
+            ? 'utility-unresolved'
+            : ggUnresolved
+              ? 'governance-unresolved'
+              : raUnresolved
+                ? 'admissibility-unresolved'
+                : sbWithheld
+                  ? 'scope-withheld'
+                  : adRejected
+                    ? 'adoption-rejected'
+                    : ccBlocked
+                      ? 'compositional-block'
+                      : suppressionOf(decision.silentBecause);
     return {
       ...emptyPack(budget),
       ...(suppression === undefined ? {} : { suppressed: suppression }),
@@ -445,6 +476,7 @@ export async function buildPack(
       ...(cuReading === undefined ? {} : { cuGate: cuReading }),
       ...(bsReading === undefined ? {} : { bsGate: bsReading }),
       ...(evReading === undefined ? {} : { evGate: evReading }),
+      ...(apReading === undefined ? {} : { apGate: apReading }),
     };
   }
 
@@ -452,8 +484,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterEv.filter((item) => item.kind !== 'abstention');
-  const absence = afterEv.filter((item) => item.kind === 'abstention');
+  const positive = afterAp.filter((item) => item.kind !== 'abstention');
+  const absence = afterAp.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -482,7 +514,8 @@ export async function buildPack(
   const withGg = ggReading === undefined ? withRa : { ...withRa, ggGate: ggReading };
   const withCu = cuReading === undefined ? withGg : { ...withGg, cuGate: cuReading };
   const withBs = bsReading === undefined ? withCu : { ...withCu, bsGate: bsReading };
-  return evReading === undefined ? withBs : { ...withBs, evGate: evReading };
+  const withEv = evReading === undefined ? withBs : { ...withBs, evGate: evReading };
+  return apReading === undefined ? withEv : { ...withEv, apGate: apReading };
 }
 
 /**

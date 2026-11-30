@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 77 | 20,568 | **0** |
+| `core` | 78 | 21,023 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -1337,7 +1337,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.95 / 99.75 / 100 / 99.95** over **7,439 tests**; the branch arms that remain uncovered are
+**99.95 / 99.74 / 100 / 99.95** over **7,492 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -1853,3 +1853,13 @@ We productize this as an eighth host-injected gate, `evGate`, called by `buildPa
 The gate is covered by 55 pure-function tests plus a 12-case fixture/manifest bound field by field to an independent Python reader (57 falsifiable self-test assertions, 98% branch-aware coverage), and 7 RED-first wiring tests over a real embedded store. The full `pnpm check` passes with 7,439 tests at 99.95/99.75/100/99.95 coverage. No model was called and no cost was incurred. This is a general memory-injection criterion: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
 
 ![R274 evidence provenance](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r274-evidence-provenance.png)
+
+## R275 - Applicability reaches the runtime (MemTrapBench 2608.20202)
+
+The eighth gate asked whether a lesson is still true and still rests on live premises. A ninth question remains, and it is the one most responsible for memory making an agent worse: a memory can be correct, well-governed, useful, affordable and internally consistent and still be applied in the wrong situation. arXiv 2608.20202 (MemTrapBench, Zhejiang University / zjunlp) calls these *memory traps*: faithfully recorded and semantically relevant history distorts reasoning on the current task. It splits them into Reasoning Fixation (an earlier pattern anchors the model - Task Boundary, Cognitive Bias, Trauma) and Belief Distortion (a counterfactual or sandbox premise changes what the model treats as true - Safety). Across two model families every memory strategy underperforms no-memory: Gemini 85.16 to 71.17 (EverMemOS); Qwen 81.83 to 70.99 / 70.13 (FullText / LightMem). Matched controls isolate the trap itself: Task Boundary 92.29 / 94.39 / 31.05 and Trauma 86.73 / 84.33 / 69.43 (no-memory / no-trap / trap). AdaptiveMem, an inference-time applicability check with no change to storage, retrieval or weights, recovers +11.8 / +14.9 / +11.3 on Gemini and +4.2 / +2.5 / +2.6 on Qwen.
+
+We productize this as a ninth host-injected gate, `apGate`, called by `buildPack` after the evidence-provenance gate over its survivors. The host closes over the pure `applicabilityGate` function: the runtime imports no gate module. Each candidate carries a closed trap kind (task-boundary / cognitive-bias / trauma / safety / none), its family (checked consistent with the kind), an applicability state (applicable / inapplicable / unresolved), a condition-shifted flag and an explicit-reset flag. A memory is withdrawn when its applicability is `inapplicable`, or when it carries a trap family and the task condition has shifted - the transition the paper requires the agent to recognise without an explicit reset cue. An `unresolved` applicability fails the whole set closed to the named `applicability-unresolved` silence; the explicit-reset flag is echoed but never consulted. Item text is echoed but never read. Three ablations - disabling trap detection, disabling the applicability check, and the pure-relevance trust-all baseline - each rerun the decision and report whether the verdict flips. This is the post-retrieval check that scope-boundary (which stops grant over-reach at write time) cannot see: a memory with no grant and correct provenance can still be a fixation or distortion once conditions shift. With no gate injected the pack is byte-identical.
+
+The gate is covered by 43 pure-function tests plus a 12-case fixture/manifest bound field by field to an independent Python reader (branch-aware coverage 98.5%), and 7 RED-first wiring tests over a real embedded store. The full `pnpm check` passes with 7,492 tests at 99.95/99.74/100/99.95 coverage. No model was called and no cost was incurred. This is a general memory-injection criterion: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
+
+![R275 applicability gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r275-applicability-gate.png)

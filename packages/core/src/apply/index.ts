@@ -547,6 +547,30 @@ export {
 } from './evidence-provenance.js';
 
 export {
+  AP_ABLATABLE,
+  AP_ADAPTIVE_GAINS_MILLI,
+  AP_APPLICABILITIES,
+  AP_KIND_FAMILY,
+  AP_PUBLISHED_MILLI,
+  AP_REASONS,
+  AP_TRAP_FAMILIES,
+  AP_TRAP_KINDS,
+  AP_VERDICTS,
+  applicabilityGate,
+  type ApAblatable,
+  type ApAblation,
+  type ApAblationReading,
+  type ApApplicability,
+  type ApplicabilityGate,
+  type ApplicabilityGateInput,
+  type ApItem,
+  type ApReason,
+  type ApTrapFamily,
+  type ApTrapKind,
+  type ApVerdict,
+} from './applicability-gate.js';
+
+export {
   decideSpeak,
   suppressionOf,
   type SpeakInput,

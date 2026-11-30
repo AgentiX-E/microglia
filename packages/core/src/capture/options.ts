@@ -9,6 +9,7 @@
 import type {
   Actor,
   AdGate,
+  ApGate,
   BsGate,
   CcGate,
   CuGate,
@@ -189,6 +190,15 @@ export type MicrogliaOptions = {
    * `evidence-unresolved` - fail-closed. The reading is recorded on `pack.evGate`. Absent is byte-identical.
    */
   readonly evGate?: EvGate;
+  /**
+   * Post-retrieval applicability gate (R275), called after the evidence-provenance gate. Guards against
+   * cognitive traps (MemTrapBench 2608.20202): a memory with no grant and correct provenance can still
+   * anchor reasoning to a previous pattern once task conditions shift. Deliberately not bundled into
+   * core - the host closes over it. `admit` is inert, `withdraw` withholds inapplicable/trapped ids,
+   * `unresolved` yields an empty pack suppressed by `applicability-unresolved` - fail-closed. The
+   * reading is recorded on `pack.apGate`. Absent is byte-identical.
+   */
+  readonly apGate?: ApGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

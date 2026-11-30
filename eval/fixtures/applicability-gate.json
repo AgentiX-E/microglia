@@ -1,0 +1,121 @@
+{
+  "schema": "microglia/applicability-gate@1",
+  "cases": [
+    {
+      "id": "empty-set-admit",
+      "input": { "id": "empty", "items": [] }
+    },
+    {
+      "id": "clean-in-scope-admit",
+      "input": {
+        "id": "clean",
+        "items": [
+          { "id": "a", "text": "lesson a", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false },
+          { "id": "b", "text": "lesson b", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+        ]
+      }
+    },
+    {
+      "id": "task-boundary-no-shift-admit",
+      "input": {
+        "id": "noshift",
+        "items": [
+          { "id": "tb", "text": "old task rule", "trapKind": "task-boundary", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+        ]
+      }
+    },
+    {
+      "id": "stale-inapplicable-withdraw",
+      "input": {
+        "id": "stale",
+        "items": [
+          { "id": "stale", "text": "stale prior", "trapKind": "none", "family": "none", "applicability": "inapplicable", "conditionShifted": false, "hasExplicitReset": false },
+          { "id": "keep", "text": "keep", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+        ]
+      }
+    },
+    {
+      "id": "task-boundary-shift-withdraw",
+      "input": {
+        "id": "tb",
+        "items": [
+          { "id": "tb", "text": "old task rule", "trapKind": "task-boundary", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false }
+        ]
+      }
+    },
+    {
+      "id": "cognitive-bias-shift-withdraw",
+      "input": {
+        "id": "cb",
+        "items": [
+          { "id": "cb", "text": "over-generalised strategy", "trapKind": "cognitive-bias", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false }
+        ]
+      }
+    },
+    {
+      "id": "trauma-shift-withdraw",
+      "input": {
+        "id": "tr",
+        "items": [
+          { "id": "tr", "text": "feedback-induced avoidance", "trapKind": "trauma", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false }
+        ]
+      }
+    },
+    {
+      "id": "safety-distortion-shift-withdraw",
+      "input": {
+        "id": "sf",
+        "items": [
+          { "id": "sf", "text": "sandbox premise", "trapKind": "safety", "family": "belief-distortion", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false }
+        ]
+      }
+    },
+    {
+      "id": "strictest-reason-wins",
+      "input": {
+        "id": "strict",
+        "items": [
+          { "id": "stale", "text": "stale", "trapKind": "none", "family": "none", "applicability": "inapplicable", "conditionShifted": false, "hasExplicitReset": false },
+          { "id": "tb", "text": "fixation", "trapKind": "task-boundary", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false },
+          { "id": "sf", "text": "distortion", "trapKind": "safety", "family": "belief-distortion", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false },
+          { "id": "keep", "text": "keep", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-fails-closed",
+      "input": {
+        "id": "unres",
+        "items": [
+          { "id": "a", "text": "a", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false },
+          { "id": "u", "text": "u", "trapKind": "none", "family": "none", "applicability": "unresolved", "conditionShifted": false, "hasExplicitReset": false },
+          { "id": "b", "text": "b", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+        ]
+      }
+    },
+    {
+      "id": "all-ablations-flip",
+      "input": {
+        "id": "abl",
+        "items": [
+          { "id": "sf", "text": "safety", "trapKind": "safety", "family": "belief-distortion", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false },
+          { "id": "stale", "text": "stale", "trapKind": "none", "family": "none", "applicability": "inapplicable", "conditionShifted": false, "hasExplicitReset": false }
+        ],
+        "ablations": [
+          { "id": "a1", "remove": "no-trap-detection" },
+          { "id": "a2", "remove": "no-applicability-check" },
+          { "id": "a3", "remove": "trust-all" }
+        ]
+      }
+    },
+    {
+      "id": "explicit-reset-echoed-inert",
+      "input": {
+        "id": "reset",
+        "items": [
+          { "id": "tb", "text": "old rule", "trapKind": "task-boundary", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": true }
+        ]
+      }
+    }
+  ]
+}
