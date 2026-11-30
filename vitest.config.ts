@@ -29,13 +29,14 @@ export default defineConfig({
     include: ['packages/*/src/**/*.test.ts'],
     environment: 'node',
     testTimeout: 20_000,
-    // A cap, not a tuning knob. Vitest defaults to one worker per core, and on a many-core machine (32 here) the
-    // suite now runs enough workers that the pool's own `onTaskUpdate` RPC times out — 5,830 tests pass and the
-    // run still exits 1 with "Unhandled Errors". A gate that fails for a scheduling reason is a gate people
-    // re-run until it passes, which is a gate nobody reads, so the count is capped at a number that keeps the
-    // workers fed without starving the RPC. It costs nothing on CI: those runners have four cores, and a cap
-    // above the core count is never reached.
-    maxWorkers: 8,
+    // A cap, not a tuning knob. Vitest defaults to one worker per core, and the pool's `onTaskUpdate`
+    // heartbeat RPC times out when too many workers report progress at once — every test still passes,
+    // but the run exits 1 with "Unhandled Errors". A gate that fails for a scheduling reason is a gate
+    // people re-run until it passes, which is a gate nobody reads. First capped at 8 when 5,830 tests
+    // tripped it on a 32-core host; R280 (7,524 tests) tripped it again on a four-core CI runner, so the
+    // cap is now 2 — the concurrency at which the historical note records it never reproducing. The
+    // trade is wall-clock time, never coverage: two workers still run the full suite and every gate.
+    maxWorkers: 2,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],
