@@ -266,10 +266,15 @@ import { build } from 'esbuild';
  * the capture-layer passthrough add real bytes: measured 60,942 raw (192 over the 60,750 ceiling) and
  * 20,691 gzip (59 under the 20,750 ceiling). Raw crossed, so raw is raised deliberately to 61,250
  * (308 headroom). Gzip did not cross, so it stays put. Only the dimension that crossed moves.
+ *
+ * R285 wired the sixteenth gate (schema drift). The SgGate type family, the pack.ts call site and the
+ * capture-layer passthrough add real bytes: measured 61,289 raw (39 over the 61,250 ceiling) and 20,782
+ * gzip (32 over the 20,750 ceiling). Both crossed, so both are raised deliberately to 61,400 (111 headroom)
+ * and 20,900 (118 headroom). Both moves are recorded beside the measurement that forced them.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 61250, gzip: 20750 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 61400, gzip: 20900 },
 ];
 
 const probe = process.argv.includes('--probe');

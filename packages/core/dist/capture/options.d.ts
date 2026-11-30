@@ -6,7 +6,7 @@
  * discover the rest when it needs it. Nothing here renders UI, opens a socket,
  * or knows what a "user" is beyond a hashed actor type.
  */
-import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
+import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';
@@ -234,6 +234,13 @@ export type MicrogliaOptions = {
      * `unresolved` rung, no named silence. The reading is recorded on `pack.dtGate`. Absent is byte-identical.
      */
     readonly dtGate?: DtGate;
+    /**
+     * R285 schema-drift gate, injected after dtGate. Withholds every id when retrieved experience was
+     * written against a silently changed interface with no recovery (stale experience is worse than none),
+     * reweights the read-back-verified survivors, or admits all. Deterministic and total: no `unresolved`
+     * rung, no named silence. The reading is recorded on `pack.sgGate`. Absent is byte-identical.
+     */
+    readonly sgGate?: SgGate;
     /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
     readonly credit?: boolean;
     /**

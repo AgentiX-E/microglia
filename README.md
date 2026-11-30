@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 79 | 21,969 | **0** |
+| `core` | 79 | 22,060 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -2011,3 +2011,17 @@ R284 closes this with `dependencyTether`, a deterministic, pure, zero-cost gate 
 `pnpm check` passes with the full suite green. The reader and replay tools remain above the 95% branch-coverage floor; the README layer census moved from 21,880 to 21,969 core lines (no new runtime module, only passthrough bytes). The bundle ceiling was raised deliberately only after measurement: raw 60,942 (192 over the old 60,750) moved to 61,250, gzip stayed inside its ceiling. Zero model calls, CNY 0.
 
 ![R284 dependency-tether replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r284-dependency-tether-replay.png)
+
+## R285 - Schema-drift gate: experience rot at injection time
+
+Experience can be correct when written and wrong after the tool it describes changes silently. Experience Rot (Xu et al., arXiv 2611.20922) runs 12,624 episodes over six models and seven silent interface changes (a field renamed, a value set replaced, a number's meaning reversed). An agent that reuses its earlier successful call fails **more** than an agent with no experience at all: stale experience 23% versus no experience 63%, with **99.7% of failed runs still reporting success**. The cause is not retrieval - the agent copies the old call without checking the live interface, and the server accepts it because unknown fields are silently ignored. Read-back verification lifts recovery to 91% and docs placed in the task message to 99%; docs in the system prompt alone drop it to 29% (a withhold signal), and a bare announcement reaches only 50% (recorded, never changes the verdict).
+
+R285 closes this with `schemaDrift`, a deterministic, pure, zero-cost gate already certified under the three-reader contract (13 cases, zero drift) but never called by the product's real `recall` path. It is now the **sixteenth** host-injected gate, `sgGate`, in `buildPack`, after `dtGate`. The strict ladder (by severity, not check order): an interface fingerprint that no longer matches with neither read-back nor docs-in-task is `silent-rot` (withhold), docs only in the system prompt is `system-prompt-rot` (withhold), drift with read-back or docs-in-task is `drift-reweighted` (reweight), a rot-prone carrier is `stale-carrier` (reweight), and a matching fingerprint on a resistant carrier is `current` (admit). The host closes over the live schema, the per-item field/value fingerprints the experience was written against, and the run-level remedies; the runtime sees only candidate ids and text and imports no gate module.
+
+`sgGate` has no `unresolved` rung and introduces no named silence: `withhold` withholds every id (stale experience is worse than none), `reweight` keeps only the read-back-verified survivors and records them for host down-weighting, `admit` keeps all ids, and an emptied pack is left to `decideSpeak`. A host that injects no gate renders byte-identically. Its two real ablation axes (drift, verification) make its contribution falsifiable; its native verdict vocabulary is bound to the replay through an explicit disposition map (`withhold` to neutralised, `reweight` to reweighted, `admit` to clean), never flattened. The negative-effect replay grows from **twelve gates / 157 cases to thirteen gates / 170 cases** (schema `@7`). All five hypotheses hold with zero drift: H1 three-reader agreement (170 cases), H2 reachability (83 neutralised, 12 fail-closed), H3 ablation measurability (37 flips), H4 strictest silence order, and H5 no new silence - now guarding seven deterministic filter gates (`ocGate`/`fmrGate`/`tvGate`/`riGate`/`cfGate`/`dtGate`/`sgGate`).
+
+`sgGate` is orthogonal to `dtGate`: the latter withdraws a cached verdict whose derivation premise failed (non-local invalidation, Tether), while `sgGate` questions whether the experience was written against an interface that still exists at all (silent rot, Experience Rot). Both are deterministic and model-free; the 23%/63%/99.7% figures are reader-binding constants only, never a microglia score. Microglia has no submission on these benchmarks, claims no cortex link, and stays a general memory-injection readback - not tied to nl2sql, text2charts or data2charts.
+
+`pnpm check` passes with the full suite green. The reader and replay tools remain above the 95% branch-coverage floor; the README layer census moved from 21,969 to 22,060 core lines (passthrough bytes only, no new runtime module). Bundle ceilings were raised deliberately only after measurement: raw 61,289 (39 over the old 61,250) and gzip 20,782 (32 over the old 20,750), both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
+
+![R285 schema-drift replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r285-schema-drift-replay.png)

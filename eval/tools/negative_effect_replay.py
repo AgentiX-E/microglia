@@ -10,7 +10,8 @@ R280 adds tvGate (temporal validity) for **nine gates / 120 cases**; R282 adds r
 integrity) with its real two-axis coverage/method ablations for **ten gates / 131 cases**; R283 adds
 cfGate (consolidation fidelity) with its two-axis claim-drift/precondition ablations for **eleven
 gates / 141 cases**; R284 adds dtGate (dependency tether) with its three-axis transitive/superseded/
-provenance ablations for **twelve gates / 157 cases**, with zero model calls and cost.
+provenance ablations for **twelve gates / 157 cases**; R285 adds sgGate (schema drift) with its two-axis
+drift/verification ablations for **thirteen gates / 170 cases**, with zero model calls and cost.
 
 It derives every number independently from three readers and refuses to report if any two disagree:
 
@@ -31,7 +32,7 @@ Four falsifiable hypotheses, each of which has a built-in tamper assertion in `-
       (applicability > evidence > budget > utility > governance > admissibility); an ambiguous
       fail-closed chain is refused.
   H5  no new silence - only the six labelled gates may fail closed; the deterministic filter gates
-      (ocGate/fmrGate/tvGate/riGate/cfGate/dtGate) must not invent an unresolved state and overwrite the chain.
+      (ocGate/fmrGate/tvGate/riGate/cfGate/dtGate/sgGate) must not invent an unresolved state and overwrite the chain.
 
 Published rates in the fixtures are bound for reader agreement only. They are never imported as a
 microglia score; microglia has no submission on these benchmarks and this round invoked no model.
@@ -60,6 +61,7 @@ import governance as GG  # noqa: E402
 import obsolete_competition as OC  # noqa: E402
 import retrieval_admissibility as RA  # noqa: E402
 import revision_integrity as RI  # noqa: E402
+import schema_drift as SD  # noqa: E402
 import temporal_validity as TV  # noqa: E402
 
 DEFAULT_FIXTURES = Path("eval/fixtures")
@@ -146,6 +148,16 @@ GATES: list[dict[str, Any]] = [
      "tsfn": "dependencyTether", "source": "arXiv 2610.25123 (Tether, non-local invalidation)",
      "no_silence": True,
      "disposition": {"trust": "clean", "recheck": "reweighted", "withdraw": "neutralised"}},
+    # R285: experience written against a silently changed tool interface is worse than no experience
+    # (Experience Rot, arXiv 2611.20922: 23% vs 63%, 99.7% of failures self-report success). Deterministic
+    # three-state filter with no unresolved rung. Its native verdict vocab is admit/reweight/withhold, so it
+    # carries an explicit disposition map: withhold -> neutralised (stale experience is withheld), reweight
+    # -> reweighted (read-back-verified survivors kept but down-weighted), admit -> clean. It has real
+    # two-axis ablations (drift/verification), so it satisfies H3 and joins the replay.
+    {"key": "schema-drift", "py": SD.audit, "tsmod": "schema-drift",
+     "tsfn": "schemaDrift", "source": "arXiv 2611.20922 (Experience Rot, silent tool change)",
+     "no_silence": True,
+     "disposition": {"admit": "clean", "reweight": "reweighted", "withhold": "neutralised"}},
 ]
 
 
@@ -278,7 +290,7 @@ def h4_strictest_order(labels: list[str]) -> dict[str, Any]:
 def h5_no_new_silence(rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Only the six labeled gates may fail closed; the filter gates must not invent a naming silence.
 
-    R277/R278/R280/R282/R283/R284 wired ocGate/fmrGate/tvGate/riGate/cfGate/dtGate as deterministic pure
+    R277/R278/R280/R282/R283/R284/R285 wired ocGate/fmrGate/tvGate/riGate/cfGate/dtGate/sgGate as deterministic pure
     filters with no unresolved state. If a later change leaks a fail-closed verdict into any of them, the
     silence priority chain is no longer the one H4 certified, so the readback refuses rather than tolerating it.
     """
@@ -342,7 +354,7 @@ def build_report(fixtures: Path, manifests: Path, products: Path) -> dict[str, A
     h4 = h4_strictest_order([g["label"] for g in GATES if not g.get("no_silence")])
     h5 = h5_no_new_silence(rows)
     return {
-        "schema": "microglia/negative-effect-replay@6",
+        "schema": "microglia/negative-effect-replay@7",
         "cost_cny": 0,
         "model_calls": 0,
         "hypotheses": {"H1_three_reader_agreement": h1, "H2_reachability": h2,
@@ -436,7 +448,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     # Full report builds, is coherent, and costs nothing (exercises build_report path).
     report = build_report(fixtures, manifests, products)
     assert report["cost_cny"] == 0 and report["model_calls"] == 0
-    assert report["totals"]["cases"] == 157 and report["totals"]["gates"] == 12
+    assert report["totals"]["cases"] == 170 and report["totals"]["gates"] == 13
     assert all(report["hypotheses"][h]["status"] == "HELD" for h in report["hypotheses"])
     assertions += 4
     # R279/R280: the three filter gates join the readback. Their distinct verdict vocabularies must
@@ -454,7 +466,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert report["per_gate"]["false-memory-resistance"]["fail_closed"] == 0
     assert report["per_gate"]["temporal-validity"]["fail_closed"] == 0
     assert report["hypotheses"]["H5_no_new_silence"]["status"] == "HELD"
-    assert report["totals"]["reweighted"] == 12
+    assert report["totals"]["reweighted"] == 17
     assert "H5_no_new_silence" in report["hypotheses"]
     assertions += 13
     # R282: revision-integrity joins with its own native verdict vocabulary, bound through a disposition
@@ -464,7 +476,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert ri["cases"] == 11 and ri["neutralised"] == 4 and ri["passed_clean"] == 4
     assert ri["reweighted"] == 3 and ri["fail_closed"] == 0 and ri["ablation_flips"] == 7
     assert "revision-integrity" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
-    assert report["hypotheses"]["H3_ablation_measurable"]["total_flips"] == 35
+    assert report["hypotheses"]["H3_ablation_measurable"]["total_flips"] == 37
     # R283: consolidation-fidelity joins with the replay's native verdict vocabulary (admit/reweight/reject),
     # so no disposition map is needed. Its five real claim-drift/precondition flips are measurable without a
     # silence. reject neutralises, reweight is its own disposition, admit is clean.
@@ -481,6 +493,14 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert dt["reweighted"] == 2 and dt["fail_closed"] == 0 and dt["ablation_flips"] == 3
     assert "dependency-tether" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
     assertions += 4
+    # R285: schema-drift joins with its native verdict vocabulary (admit/reweight/withhold), bound through
+    # a disposition map: withhold -> neutralised (silent rot with no recovery), reweight -> reweighted
+    # (read-back-verified survivors), admit -> clean. Its two real drift/verification flips are measurable.
+    sg = report["per_gate"]["schema-drift"]
+    assert sg["cases"] == 13 and sg["neutralised"] == 5 and sg["passed_clean"] == 3
+    assert sg["reweighted"] == 5 and sg["fail_closed"] == 0 and sg["ablation_flips"] == 2
+    assert "schema-drift" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
+    assertions += 4
     # The disposition map must cover every verdict the certified fixture actually produces: a native
     # verdict left out would be silently dropped by _summarise's explicit guard, so assert full cover.
     ri_gate = next(g for g in GATES if g["key"] == "revision-integrity")
@@ -489,10 +509,13 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     dt_gate = next(g for g in GATES if g["key"] == "dependency-tether")
     dt_verdicts = {c["expected"]["verdict"] for c in bindings["dependency-tether"]}
     assert dt_verdicts == set(dt_gate["disposition"]), "dtGate disposition must cover every native verdict"
-    assertions += 2
+    sg_gate = next(g for g in GATES if g["key"] == "schema-drift")
+    sg_verdicts = {c["expected"]["verdict"] for c in bindings["schema-drift"]}
+    assert sg_verdicts == set(sg_gate["disposition"]), "sgGate disposition must cover every native verdict"
+    assertions += 3
     assertions += 6
     # H5 must be falsifiable: a silent verdict leaking into any filter gate is refused.
-    for key in ("obsolete-competition", "false-memory-resistance", "temporal-validity", "revision-integrity", "consolidation-fidelity", "dependency-tether"):
+    for key in ("obsolete-competition", "false-memory-resistance", "temporal-validity", "revision-integrity", "consolidation-fidelity", "dependency-tether", "schema-drift"):
         silent_leak = {k: dict(v) for k, v in rows.items()}
         silent_leak[key] = dict(silent_leak[key])
         silent_leak[key]["fail_closed"] = 1

@@ -310,6 +310,23 @@ export async function buildPack(query, options) {
         candidates: afterCf.length,
         withheld: afterCf.length - afterDt.length,
     };
+    // Sixteenth gate (R285): schema drift over the survivors. A silent tool change invalidates experience
+    // written against the old interface; copying it is worse than no experience (Experience Rot, arXiv
+    // 2611.20922). The host closes over the live schema, the per-item fingerprints and the run remedies;
+    // the runtime sees only candidate ids/text. `withhold` drops every id, `reweight` drops the unverified
+    // drifted ids and keeps the rest, `admit` keeps all. This is a filter, not a fail-closed gate: a set
+    // emptied by withholding is decided by `decideSpeak`, no new named silence is introduced.
+    const sg = options.sgGate?.({
+        items: afterDt.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const sgKept = sg ? new Set(sg.keptIds) : undefined;
+    const afterSg = !sgKept ? afterDt : afterDt.filter((item) => sgKept.has(item.id));
+    const sgReading = sg && {
+        ...sg,
+        candidates: afterDt.length,
+        withheld: afterDt.length - afterSg.length,
+    };
     // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
     // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
     // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -318,7 +335,7 @@ export async function buildPack(query, options) {
         candidates: hits.length,
         afterCoverage: byRelevance.length,
         afterEvidence: eligible.length,
-        selected: afterDt.length,
+        selected: afterSg.length,
         scores: eligible.map((hit) => hit.score),
         speakMargin: Math.max(0, options.speakMargin ?? 0),
     });
@@ -367,14 +384,15 @@ export async function buildPack(query, options) {
             ...(riReading === undefined ? {} : { riGate: riReading }),
             ...(cfReading === undefined ? {} : { cfGate: cfReading }),
             ...(dtReading === undefined ? {} : { dtGate: dtReading }),
+            ...(sgReading === undefined ? {} : { sgGate: sgReading }),
         };
     }
     // An abstention is not a rule: it may only speak when nothing confident can. A
     // pack that carries both tells the model "here is the convention" and "there is
     // no answer" at once, and the model resolves that contradiction by answering.
     const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-    const positive = afterDt.filter((item) => item.kind !== 'abstention');
-    const absence = afterDt.filter((item) => item.kind === 'abstention');
+    const positive = afterSg.filter((item) => item.kind !== 'abstention');
+    const absence = afterSg.filter((item) => item.kind === 'abstention');
     const confident = positive.some((item) => item.trust >= floorTrust);
     const chosen = confident || absence.length === 0
         ? positive
@@ -404,7 +422,8 @@ export async function buildPack(query, options) {
     const withTv = tvReading === undefined ? withFmr : { ...withFmr, tvGate: tvReading };
     const withRi = riReading === undefined ? withTv : { ...withTv, riGate: riReading };
     const withCf = cfReading === undefined ? withRi : { ...withRi, cfGate: cfReading };
-    return dtReading === undefined ? withCf : { ...withCf, dtGate: dtReading };
+    const withDt = dtReading === undefined ? withCf : { ...withCf, dtGate: dtReading };
+    return sgReading === undefined ? withDt : { ...withDt, sgGate: sgReading };
 }
 /**
  * The fold, or nothing when the host cannot name a shape.

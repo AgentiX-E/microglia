@@ -23,6 +23,7 @@ import type {
   RiGate,
   CfGate,
   DtGate,
+  SgGate,
   Clock,
   Json,
   JsonObject,
@@ -260,6 +261,13 @@ export type MicrogliaOptions = {
    * `unresolved` rung, no named silence. The reading is recorded on `pack.dtGate`. Absent is byte-identical.
    */
   readonly dtGate?: DtGate;
+  /**
+   * R285 schema-drift gate, injected after dtGate. Withholds every id when retrieved experience was
+   * written against a silently changed interface with no recovery (stale experience is worse than none),
+   * reweights the read-back-verified survivors, or admits all. Deterministic and total: no `unresolved`
+   * rung, no named silence. The reading is recorded on `pack.sgGate`. Absent is byte-identical.
+   */
+  readonly sgGate?: SgGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

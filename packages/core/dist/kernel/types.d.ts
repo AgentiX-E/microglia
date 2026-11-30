@@ -490,6 +490,11 @@ export type KnowledgePack = {
      * host declared `dtGate`, so every pack written before the hook existed is byte-identical.
      */
     readonly dtGate?: DtGateReading;
+    /**
+     * What the schema-drift gate (R285) read, when a host injected one. Absent unless the
+     * host declared `sgGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly sgGate?: SgGateReading;
 };
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
 export type CcGateItem = {
@@ -967,6 +972,43 @@ export type DtGateReading = DtGateResult & {
 };
 /** Host-injected dependency-tether gate. `undefined` at every call site means no gate at all. */
 export type DtGate = (input: DtGateInput) => DtGateResult;
+/**
+ * R285 schema-drift gate, sixteenth in the chain. The host closes over the deterministic `schemaDrift`
+ * function plus its own per-item experience ledger (the field/value fingerprints each rule was written
+ * against, its carrier) and the run-level remedies (read-back, docs placement, announcement). The runtime
+ * imports no gate module and never sees the fingerprints — it hands the gate only the candidate ids/text.
+ *
+ * Experience Rot (Xu et al., arXiv 2611.20922) shows that reusing an experience written against a silently
+ * changed tool interface is worse than using no experience (23% vs 63%, 99.7% of failures self-report success).
+ * Three verdicts map faithfully: `admit` keeps every id; `reweight` keeps the read-back-verified survivors
+ * (`keptIds`, drifted ids dropped) and records them for the host to down-weight; `withhold` withholds every
+ * id, because stale experience under silent rot is worse than none. A set emptied by withholding is decided
+ * by `decideSpeak`, so no new named silence is introduced. The pure function is total and refuses malformed
+ * inputs, so the runtime never has to fail-closed on an unmeasurable fingerprint.
+ */
+export type SgItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type SgGateInput = {
+    readonly items: readonly SgItem[];
+    readonly context: string;
+};
+export type SgGateVerdict = 'admit' | 'reweight' | 'withhold';
+export type SgGateResult = {
+    readonly verdict: SgGateVerdict;
+    readonly reason: string;
+    /** Ids safe to inject (verified survivors); every other id is withheld from the pack. */
+    readonly keptIds: readonly string[];
+    /** Ids kept but down-weighted by the host (reweight verdict only). */
+    readonly reweightedIds: readonly string[];
+};
+export type SgGateReading = SgGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected schema-drift gate. `undefined` at every call site means no gate at all. */
+export type SgGate = (input: SgGateInput) => SgGateResult;
 /** The five ways a pack comes back empty. */
 export declare const SPEAK_SILENCES: readonly ["nothing-matched", "nothing-covered", "nothing-corroborated", "nothing-selected", "no-leader"];
 export type SpeakSilence = (typeof SPEAK_SILENCES)[number];

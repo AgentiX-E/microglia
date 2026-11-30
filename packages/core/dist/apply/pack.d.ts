@@ -1,4 +1,4 @@
-import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate } from '../kernel/index.js';
+import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -245,6 +245,15 @@ export type BuildPackOptions = {
      * function and its per-item derivation ledger; absent means no call, no field and a byte-identical pack.
      */
     readonly dtGate?: DtGate;
+    /**
+     * R285 schema-drift gate, injected after dtGate. Answers whether the retrieved experience was written
+     * against the still-live interface; `withhold` drops every id (stale experience is worse than none),
+     * `reweight` keeps only the read-back-verified survivors and records them for host down-weighting,
+     * `admit` keeps every id. Deterministic and total, so no `unresolved` rung and no named silence. The
+     * reading is recorded on `pack.sgGate`; the host closes over the pure `schemaDrift` function and its
+     * experience ledger/remedies; absent means no call, no field and a byte-identical pack.
+     */
+    readonly sgGate?: SgGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map
