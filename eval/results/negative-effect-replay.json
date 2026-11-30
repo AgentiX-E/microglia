@@ -1,22 +1,22 @@
 {
-  "schema": "microglia/negative-effect-replay@1",
+  "schema": "microglia/negative-effect-replay@2",
   "cost_cny": 0,
   "model_calls": 0,
   "hypotheses": {
     "H1_three_reader_agreement": {
       "status": "HELD",
-      "cases_checked": 72,
+      "cases_checked": 104,
       "disagreements": 0
     },
     "H2_reachability": {
       "status": "HELD",
-      "gates": 6,
-      "neutralised": 33,
+      "gates": 8,
+      "neutralised": 48,
       "fail_closed": 12
     },
     "H3_ablation_measurable": {
       "status": "HELD",
-      "total_flips": 9
+      "total_flips": 16
     },
     "H4_strictest_order": {
       "status": "HELD",
@@ -28,70 +28,121 @@
         "governance-unresolved",
         "admissibility-unresolved"
       ]
+    },
+    "H5_no_new_silence": {
+      "status": "HELD",
+      "silent_gates": [
+        "applicability-gate",
+        "budgeted-selection",
+        "counterfactual-utility",
+        "evidence-provenance",
+        "governance",
+        "retrieval-admissibility"
+      ],
+      "non_silent_gates": [
+        "false-memory-resistance",
+        "obsolete-competition"
+      ]
     }
   },
   "per_gate": {
     "retrieval-admissibility": {
       "source": "arXiv 2610.07309 (wrong-context)",
       "label": "admissibility-unresolved",
+      "no_silence": false,
       "cases": 12,
       "neutralised": 7,
       "fail_closed": 2,
       "passed_clean": 3,
+      "reweighted": 0,
       "ablation_flips": 2
     },
     "governance": {
       "source": "arXiv 2606.18829 (GateMem)",
       "label": "governance-unresolved",
+      "no_silence": false,
       "cases": 12,
       "neutralised": 8,
       "fail_closed": 1,
       "passed_clean": 3,
+      "reweighted": 0,
       "ablation_flips": 2
     },
     "counterfactual-utility": {
       "source": "arXiv 2611.15600 (MemCredit)",
       "label": "utility-unresolved",
+      "no_silence": false,
       "cases": 12,
       "neutralised": 4,
       "fail_closed": 6,
       "passed_clean": 2,
+      "reweighted": 0,
       "ablation_flips": 2
     },
     "budgeted-selection": {
       "source": "arXiv 2611.15600 / BudgetMem",
       "label": "budget-unresolved",
+      "no_silence": false,
       "cases": 12,
       "neutralised": 1,
       "fail_closed": 1,
       "passed_clean": 10,
+      "reweighted": 0,
       "ablation_flips": 1
     },
     "evidence-provenance": {
       "source": "arXiv 2611.14320 / 2610.25123",
       "label": "evidence-unresolved",
+      "no_silence": false,
       "cases": 12,
       "neutralised": 5,
       "fail_closed": 1,
       "passed_clean": 6,
+      "reweighted": 0,
       "ablation_flips": 1
     },
     "applicability-gate": {
       "source": "arXiv 2608.20202 (MemTrapBench)",
       "label": "applicability-unresolved",
+      "no_silence": false,
       "cases": 12,
       "neutralised": 8,
       "fail_closed": 1,
       "passed_clean": 3,
+      "reweighted": 0,
       "ablation_flips": 1
+    },
+    "obsolete-competition": {
+      "source": "arXiv 2610.36308 / 2611.34762 (stale version in use)",
+      "label": null,
+      "no_silence": true,
+      "cases": 16,
+      "neutralised": 8,
+      "fail_closed": 0,
+      "passed_clean": 8,
+      "reweighted": 0,
+      "ablation_flips": 3
+    },
+    "false-memory-resistance": {
+      "source": "arXiv 2511.03506 (HaluMem) / 2611.34762",
+      "label": null,
+      "no_silence": true,
+      "cases": 16,
+      "neutralised": 7,
+      "fail_closed": 0,
+      "passed_clean": 4,
+      "reweighted": 5,
+      "ablation_flips": 4
     }
   },
   "totals": {
-    "cases": 72,
-    "neutralised": 33,
+    "cases": 104,
+    "gates": 8,
+    "neutralised": 48,
     "fail_closed": 12,
-    "passed_clean": 27,
-    "ablation_flips": 9
+    "passed_clean": 39,
+    "reweighted": 5,
+    "ablation_flips": 16
   },
   "note": "Published rates are reader-binding constants only, never a microglia score. No submission on these benchmarks; zero model calls; deterministic and reproducible."
 }

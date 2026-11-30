@@ -4,8 +4,9 @@
 The user's standing question (Q8) is whether memory causes harm because of *what* is remembered or
 *how* it is used, and asks for a quantitative measurement. R267-R275 each wired one gate and bound
 its published rates as constants. This tool is the readback the two most recent retrospectives name
-as the highest-value next step: it replays the six Q8 gates over their published, certified fixture
-cases and aggregates one quantitative answer, with **zero model calls and zero cost**.
+as the highest-value next step. R276 replayed the six silent Q8 gates (72 cases); R279 extends the
+same readback to eight gates (104 cases) by adding ocGate (superseded-version competition) and
+fmrGate (false-memory resistance), with **zero model calls and zero cost**.
 
 It derives every number independently from three readers and refuses to report if any two disagree:
 
@@ -25,6 +26,8 @@ Four falsifiable hypotheses, each of which has a built-in tamper assertion in `-
   H4  strictest-label order - the six unresolved silence labels are distinct and totally ordered
       (applicability > evidence > budget > utility > governance > admissibility); an ambiguous
       fail-closed chain is refused.
+  H5  no new silence - only the six labelled gates may fail closed; the two deterministic filter
+      gates (ocGate/fmrGate) must not invent an unresolved state and overwrite the certified chain.
 
 Published rates in the fixtures are bound for reader agreement only. They are never imported as a
 microglia score; microglia has no submission on these benchmarks and this round invoked no model.
@@ -46,13 +49,18 @@ import applicability_gate as AP  # noqa: E402
 import budgeted_selection as BS  # noqa: E402
 import counterfactual_utility as CU  # noqa: E402
 import evidence_provenance as EV  # noqa: E402
+import false_memory_resistance as FMR  # noqa: E402
 import governance as GG  # noqa: E402
+import obsolete_competition as OC  # noqa: E402
 import retrieval_admissibility as RA  # noqa: E402
 
 DEFAULT_FIXTURES = Path("eval/fixtures")
 DEFAULT_MANIFESTS = Path("eval/manifests")
 DEFAULT_PRODUCTS = Path("packages/core/dist/apply")
-NEUTRALISE = ("quarantine", "withdraw")
+# Neutralised = the harmful item stops being injected. The six silent gates withdraw/quarantine;
+# ocGate retires a superseded version; fmrGate rejects a fabricated memory. reweight is deliberately
+# NOT here: it keeps the item with a lowered weight, a distinct disposition with its own count.
+NEUTRALISE = ("quarantine", "withdraw", "retire", "reject")
 
 # Suppression labels of the six gates, from strictest to weakest (docs/R275 silence priority).
 PRIORITY = (
@@ -85,6 +93,15 @@ GATES: list[dict[str, Any]] = [
     {"key": "applicability-gate", "py": AP.read, "tsmod": "applicability-gate",
      "tsfn": "applicabilityGate", "source": "arXiv 2608.20202 (MemTrapBench)",
      "label": "applicability-unresolved"},
+    # R279: the two gates wired after the silent chain. They are pure filtering/reweighting gates
+    # with no unresolved state, so they carry no silence label and cannot enter H4's priority set.
+    # The `reweight` vocabulary is FMR-specific and is reported on its own, never as a clean pass.
+    {"key": "obsolete-competition", "py": OC.audit, "tsmod": "obsolete-competition",
+     "tsfn": "obsoleteCompetition", "source": "arXiv 2610.36308 / 2611.34762 (stale version in use)",
+     "no_silence": True},
+    {"key": "false-memory-resistance", "py": FMR.audit, "tsmod": "false-memory-resistance",
+     "tsfn": "falseMemoryResistance", "source": "arXiv 2511.03506 (HaluMem) / 2611.34762",
+     "no_silence": True},
 ]
 
 
@@ -214,6 +231,21 @@ def h4_strictest_order(labels: list[str]) -> dict[str, Any]:
     return {"status": "HELD", "labels": list(PRIORITY)}
 
 
+def h5_no_new_silence(rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Only the six labeled gates may fail closed; ocGate/fmrGate must not invent a naming silence.
+
+    R277/R278 wired both new gates as deterministic pure filters with no unresolved state. If a
+    later change leaks a fail-closed verdict into either, the silence priority chain is no longer
+    the one H4 certified, so the readback refuses rather than silently tolerating it.
+    """
+    silent = sorted(key for key, row in rows.items() if row["fail_closed"] > 0)
+    expected = sorted(g["key"] for g in GATES if not g.get("no_silence"))
+    if silent != expected:
+        raise Refusal(f"H5 FALSIFIED: fail-closed gates {silent} != the six silent gates {expected}")
+    return {"status": "HELD", "silent_gates": silent,
+            "non_silent_gates": sorted(g["key"] for g in GATES if g.get("no_silence"))}
+
+
 def _summarise(bindings: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str, Any]]:
     """The Q8 quantitative readout: how the chain disposes of each gate's published cases."""
     rows: dict[str, dict[str, Any]] = {}
@@ -223,11 +255,13 @@ def _summarise(bindings: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str,
         verdicts = [c["expected"]["verdict"] for c in cases]
         rows[key] = {
             "source": gate["source"],
-            "label": gate["label"],
+            "label": gate.get("label"),
+            "no_silence": gate.get("no_silence", False),
             "cases": len(cases),
             "neutralised": sum(v in NEUTRALISE for v in verdicts),
             "fail_closed": sum(v == "unresolved" for v in verdicts),
-            "passed_clean": sum(v == "admit" for v in verdicts),
+            "passed_clean": sum(v == "admit" or v == "retain" for v in verdicts),
+            "reweighted": sum(v == "reweight" for v in verdicts),
             "ablation_flips": sum(
                 any(a.get("changed") is True for a in c["expected"].get("ablations", []))
                 for c in cases
@@ -243,18 +277,22 @@ def build_report(fixtures: Path, manifests: Path, products: Path) -> dict[str, A
     rows = _summarise(bindings)
     h2 = h2_reachability(rows)
     h3 = h3_ablation_measurable(rows)
-    h4 = h4_strictest_order([g["label"] for g in GATES])
+    h4 = h4_strictest_order([g["label"] for g in GATES if not g.get("no_silence")])
+    h5 = h5_no_new_silence(rows)
     return {
-        "schema": "microglia/negative-effect-replay@1",
+        "schema": "microglia/negative-effect-replay@2",
         "cost_cny": 0,
         "model_calls": 0,
         "hypotheses": {"H1_three_reader_agreement": h1, "H2_reachability": h2,
-                       "H3_ablation_measurable": h3, "H4_strictest_order": h4},
+                       "H3_ablation_measurable": h3, "H4_strictest_order": h4,
+                       "H5_no_new_silence": h5},
         "per_gate": rows,
         "totals": {
             "cases": sum(r["cases"] for r in rows.values()),
+            "gates": len(rows),
             "neutralised": h2["neutralised"], "fail_closed": h2["fail_closed"],
             "passed_clean": sum(r["passed_clean"] for r in rows.values()),
+            "reweighted": sum(r["reweighted"] for r in rows.values()),
             "ablation_flips": h3["total_flips"],
         },
         "note": "Published rates are reader-binding constants only, never a microglia score. "
@@ -317,8 +355,8 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
         v["ablation_flips"] = 0
     assert expect_refusal(lambda: h3_ablation_measurable(flat))
     assertions += 1
-    # H4 on real labels, then a duplicate and a reordered set must both be refused.
-    assert h4_strictest_order([g["label"] for g in GATES])["status"] == "HELD"
+    # H4 on real labels (silent gates only), then a duplicate and a reordered set must both be refused.
+    assert h4_strictest_order([g["label"] for g in GATES if not g.get("no_silence")])["status"] == "HELD"
     assertions += 1
     assert expect_refusal(lambda: h4_strictest_order(["budget-unresolved"] * 6))
     assertions += 1
@@ -336,9 +374,29 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     # Full report builds, is coherent, and costs nothing (exercises build_report path).
     report = build_report(fixtures, manifests, products)
     assert report["cost_cny"] == 0 and report["model_calls"] == 0
-    assert report["totals"]["cases"] == 72
+    assert report["totals"]["cases"] == 104
     assert all(report["hypotheses"][h]["status"] == "HELD" for h in report["hypotheses"])
     assertions += 3
+    # R279: the two new gates join the readback. Their distinct verdict vocabularies must not be
+    # folded into the six-gate categories: retire/reject neutralise, reweight is its own disposition,
+    # and neither gate may introduce a naming silence into the priority chain.
+    assert report["per_gate"]["obsolete-competition"]["neutralised"] == 8
+    assert report["per_gate"]["obsolete-competition"]["passed_clean"] == 8
+    assert report["per_gate"]["false-memory-resistance"]["neutralised"] == 7
+    assert report["per_gate"]["false-memory-resistance"]["reweighted"] == 5
+    assert report["per_gate"]["false-memory-resistance"]["passed_clean"] == 4
+    assert report["per_gate"]["obsolete-competition"]["fail_closed"] == 0
+    assert report["per_gate"]["false-memory-resistance"]["fail_closed"] == 0
+    assert report["hypotheses"]["H5_no_new_silence"]["status"] == "HELD"
+    assert report["totals"]["reweighted"] == 5
+    assert "H5_no_new_silence" in report["hypotheses"]
+    assertions += 10
+    # H5 must be falsifiable: a silent verdict leaking into either new gate is refused.
+    silent_leak = {k: dict(v) for k, v in rows.items()}
+    silent_leak["obsolete-competition"] = dict(silent_leak["obsolete-competition"])
+    silent_leak["obsolete-competition"]["fail_closed"] = 1
+    assert expect_refusal(lambda: h5_no_new_silence(silent_leak))
+    assertions += 1
     # main(): report-only, --write, and both refusal branches.
     assert main(["--fixtures", str(fixtures), "--manifests", str(manifests),
                  "--products", str(products)]) == 0
@@ -404,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.write.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
                 print(f"wrote {args.write}")
             print(json.dumps(report, ensure_ascii=False, indent=2))
-            print("REPLAY: all four hypotheses HELD", flush=True)
+            print("REPLAY: all five hypotheses HELD", flush=True)
     except Refusal as error:
         print(f"REFUSED: {error}", file=sys.stderr)
         return 2
