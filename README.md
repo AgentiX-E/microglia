@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 79 | 22,060 | **0** |
+| `core` | 79 | 22,155 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -2025,3 +2025,19 @@ R285 closes this with `schemaDrift`, a deterministic, pure, zero-cost gate alrea
 `pnpm check` passes with the full suite green. The reader and replay tools remain above the 95% branch-coverage floor; the README layer census moved from 21,969 to 22,060 core lines (passthrough bytes only, no new runtime module). Bundle ceilings were raised deliberately only after measurement: raw 61,289 (39 over the old 61,250) and gzip 20,782 (32 over the old 20,750), both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
 ![R285 schema-drift replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r285-schema-drift-replay.png)
+
+## R286 — stability-plasticity gate at injection time (seventeenth gate, ¥0)
+
+`stabilityPlasticity` has been a certified pure function since R266 (certified manifest / independent Python reader / shipped TS product, 16 cases field by field) but, like R254's experience-gate, was never called by the product. "Probing Stability-Plasticity Tradeoffs in Agent Memory through Cognitive Experimental Paradigms" (Ding & Wu, EMNLP 2026 Main, arXiv 2609.30558) shows agent memory is reconstructive: a single QA score hides wrong updates, confusions and failures to forget. Four paradigms — interference, misinformation, consolidation strength and reconsolidation window — decide when a memory should be overwritten, preserved, reweighted or treated as uncertain. Published scores (full-context 88.8, A-MEM 88.4, LangMem 65.2, Graphiti 62.5, MemoryOS 60.3, Mem0 41.5) are registered as reader-binding constants only and never imported as a microglia score.
+
+R286 wires it as `spGate`, the seventeenth host-injected gate in `buildPack`, after `sgGate`. The host closes over the deterministic `stabilityPlasticity` function and each item's challenge ledger (source reliability, corroboration, interference, consolidation, reconsolidation-window membership); the runtime sees only candidate ids/text and imports no gate module. The strictest firing rung decides, independent of check order: unreliable source with no corroboration → `uncertain`; corroborated strong interference inside the reconsolidation window → `overwrite`; strong interference outside the window → `reweight`; otherwise → `preserve`. Downstream accuracy is inert — echoed, never consulted — because MemProbe shows equal aggregate scores can hide different behaviour.
+
+`spGate` has no `unresolved` rung and introduces no named silence: `overwrite` withholds ids a strong in-window challenge rewrote, `uncertain` withholds ids from an unreliable uncorroborated source, `reweight` keeps every id and records down-weights for the host, `preserve` keeps all ids, and a pack emptied by withdrawal is left to `decideSpeak`. A host that injects no gate renders byte-identically. Ten RED-first wiring tests (8 failed before the wiring, 10 pass after) pin zero-byte regression, each verdict's product effect, census-and-render agreement, survivors-only ordering after `sgGate`, and end-to-end runs of the real pure function through a host closure — real EmbeddedMemory, no mocks.
+
+The native verdict vocabulary is bound to the replay through an explicit disposition map (`overwrite` and `uncertain` to neutralised, `reweight` to reweighted, `preserve` to clean), never flattened; a native verdict missing from the map is refused. The negative-effect replay grows from **thirteen gates / 170 cases to fourteen gates / 186 cases** (schema `@8`). All five hypotheses hold with zero drift: H1 three-reader agreement (186 cases), H2 reachability (93 neutralised, 12 fail-closed), H3 ablation measurability (42 flips; spGate contributes 5 real source/corroboration/interference/reconsolidation-window flips with 3 falsifiable holds), H4 strictest silence order, and H5 no new silence — now guarding eight deterministic filter gates (`ocGate`/`fmrGate`/`tvGate`/`riGate`/`cfGate`/`dtGate`/`sgGate`/`spGate`).
+
+`spGate` is orthogonal to every earlier gate: it is the only one reading challenge-paradigm signals (reliability / corroboration / interference / consolidation / reconsolidation window), distinct from the trust/slot/version/origin/intent/ledger fields the other sixteen gates read. It is deterministic and model-free; the MemProbe figures are reader-binding constants only. Microglia has no submission on these benchmarks, claims no cortex link, and stays a general memory-injection readback — not tied to nl2sql, text2charts or data2charts.
+
+`pnpm check` passes with the full suite green. The reader and replay tools remain above the 95% branch-coverage floor; the README layer census moved from 22,060 to 22,155 core lines (new type family, gate call site and passthrough bytes). Bundle ceilings were raised deliberately only after measurement: raw 61,640 (240 over the old 61,400) and gzip 20,879 (21 under the old 20,900, a knife edge) → 61,800 raw / 20,950 gzip, both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
+
+![R286 stability-plasticity replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r286-stability-plasticity-replay.png)

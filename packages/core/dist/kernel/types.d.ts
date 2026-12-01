@@ -495,6 +495,11 @@ export type KnowledgePack = {
      * host declared `sgGate`, so every pack written before the hook existed is byte-identical.
      */
     readonly sgGate?: SgGateReading;
+    /**
+     * What the stability-plasticity gate (R286) read, when a host injected one. Absent unless the
+     * host declared `spGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly spGate?: SpGateReading;
 };
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
 export type CcGateItem = {
@@ -1009,6 +1014,44 @@ export type SgGateReading = SgGateResult & {
 };
 /** Host-injected schema-drift gate. `undefined` at every call site means no gate at all. */
 export type SgGate = (input: SgGateInput) => SgGateResult;
+/**
+ * R286 stability-plasticity gate, seventeenth in the chain. The host closes over the deterministic
+ * `stabilityPlasticity` function plus its own per-item challenge ledger (source reliability,
+ * corroboration, interference strength, consolidation strength and reconsolidation-window membership).
+ * The runtime imports no gate module and never sees the ledger — it hands the gate only candidate ids/text.
+ *
+ * MemProbe (Ding & Wu, EMNLP 2026, arXiv 2609.30558) shows a single QA score hides wrong updates,
+ * confusions and failures to forget. Four verdicts map faithfully: `preserve` keeps every id;
+ * `reweight` keeps every id and records down-weights for a strong out-of-window challenge; `overwrite`
+ * withholds ids a strong in-window challenge rewrote; `uncertain` withholds ids from an unreliable,
+ * uncorroborated source. A set emptied by withdrawal is decided by `decideSpeak`, so no new named
+ * silence is introduced. The pure function is total and refuses malformed inputs, so the runtime never
+ * has to fail-closed on an unmeasurable challenge.
+ */
+export type SpItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type SpGateInput = {
+    readonly items: readonly SpItem[];
+    /** Inert host context, echoed to the reader; never consulted by the decision. */
+    readonly context: string;
+};
+export type SpGateVerdict = 'preserve' | 'reweight' | 'overwrite' | 'uncertain';
+export type SpGateResult = {
+    readonly verdict: SpGateVerdict;
+    readonly reason: string;
+    /** Ids withheld from the pack (a strong in-window challenge rewrote them, or the source was unconfirmed). */
+    readonly flaggedIds: readonly string[];
+    /** Ids kept but down-weighted by the host (a strong out-of-window challenge). */
+    readonly reweightedIds: readonly string[];
+};
+export type SpGateReading = SpGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected stability-plasticity gate. `undefined` at every call site means no gate at all. */
+export type SpGate = (input: SpGateInput) => SpGateResult;
 /** The five ways a pack comes back empty. */
 export declare const SPEAK_SILENCES: readonly ["nothing-matched", "nothing-covered", "nothing-corroborated", "nothing-selected", "no-leader"];
 export type SpeakSilence = (typeof SPEAK_SILENCES)[number];

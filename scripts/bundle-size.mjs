@@ -271,10 +271,17 @@ import { build } from 'esbuild';
  * capture-layer passthrough add real bytes: measured 61,289 raw (39 over the 61,250 ceiling) and 20,782
  * gzip (32 over the 20,750 ceiling). Both crossed, so both are raised deliberately to 61,400 (111 headroom)
  * and 20,900 (118 headroom). Both moves are recorded beside the measurement that forced them.
+ *
+ * R286 wired the seventeenth gate (stability plasticity). The SpGate type family, the pack.ts call site
+ * and the capture-layer passthrough add real bytes: measured 61,640 raw (240 over the 61,400 ceiling) and
+ * 20,879 gzip (21 under the 20,900 ceiling). Raw crossed, so raw is raised deliberately to 61,800 (160
+ * headroom). Gzip did not cross but sits 21 B from the ceiling — a knife edge inside normal build variance
+ * (cf. R283), so it is raised to 20,950 (71 headroom) rather than leaving CI on the edge. Both moves are
+ * recorded beside the measurement that forced them.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 61400, gzip: 20900 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 61800, gzip: 20950 },
 ];
 
 const probe = process.argv.includes('--probe');

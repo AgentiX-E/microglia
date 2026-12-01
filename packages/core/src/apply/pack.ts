@@ -42,6 +42,8 @@ import type {
   DtGateReading,
   SgGate,
   SgGateReading,
+  SpGate,
+  SpGateReading,
 } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -301,6 +303,16 @@ export type BuildPackOptions = {
    * experience ledger/remedies; absent means no call, no field and a byte-identical pack.
    */
   readonly sgGate?: SgGate;
+  /**
+   * R286 stability-plasticity gate, injected after sgGate. Answers how a challenged memory should be
+   * treated: `preserve` keeps every id; `reweight` keeps every id and records down-weights for a strong
+   * out-of-window challenge; `overwrite` withholds ids a strong in-window challenge rewrote; `uncertain`
+   * withholds ids from an unreliable, uncorroborated source. Deterministic and total, so no `unresolved`
+   * rung and no named silence. The reading is recorded on `pack.spGate`; the host closes over the pure
+   * `stabilityPlasticity` function and its challenge ledger; absent means no call, no field and a
+   * byte-identical pack.
+   */
+  readonly spGate?: SpGate;
 };
 
 export async function buildPack(
@@ -648,6 +660,25 @@ export async function buildPack(
     withheld: afterDt.length - afterSg.length,
   };
 
+  // Seventeenth gate (R286): stability plasticity over the survivors. A single QA score hides wrong
+  // updates, confusions and failures to forget (MemProbe, arXiv 2609.30558). The host closes over the
+  // per-item challenge ledger; the runtime sees only candidate ids/text. `preserve` keeps all ids;
+  // `reweight` keeps all ids and records down-weights for a strong out-of-window challenge; `overwrite`
+  // withholds ids a strong in-window challenge rewrote; `uncertain` withholds ids from an unreliable,
+  // uncorroborated source. This is a filter, not a fail-closed gate: a set emptied by withdrawal is
+  // decided by `decideSpeak`, no new named silence is introduced.
+  const sp = options.spGate?.({
+    items: afterSg.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const spFlagged = sp ? new Set(sp.flaggedIds) : undefined;
+  const afterSp = !spFlagged ? afterSg : afterSg.filter((item) => !spFlagged.has(item.id));
+  const spReading: SpGateReading | undefined = sp && {
+    ...sp,
+    candidates: afterSg.length,
+    withheld: afterSg.length - afterSp.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -656,7 +687,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterSg.length,
+    selected: afterSp.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -706,6 +737,7 @@ export async function buildPack(
       ...(cfReading === undefined ? {} : { cfGate: cfReading }),
       ...(dtReading === undefined ? {} : { dtGate: dtReading }),
       ...(sgReading === undefined ? {} : { sgGate: sgReading }),
+      ...(spReading === undefined ? {} : { spGate: spReading }),
     };
   }
 
@@ -713,8 +745,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterSg.filter((item) => item.kind !== 'abstention');
-  const absence = afterSg.filter((item) => item.kind === 'abstention');
+  const positive = afterSp.filter((item) => item.kind !== 'abstention');
+  const absence = afterSp.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -751,7 +783,8 @@ export async function buildPack(
   const withRi = riReading === undefined ? withTv : { ...withTv, riGate: riReading };
   const withCf = cfReading === undefined ? withRi : { ...withRi, cfGate: cfReading };
   const withDt = dtReading === undefined ? withCf : { ...withCf, dtGate: dtReading };
-  return sgReading === undefined ? withDt : { ...withDt, sgGate: sgReading };
+  const withSg = sgReading === undefined ? withDt : { ...withDt, sgGate: sgReading };
+  return spReading === undefined ? withSg : { ...withSg, spGate: spReading };
 }
 
 /**

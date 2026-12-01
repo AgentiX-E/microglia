@@ -1,4 +1,4 @@
-import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate } from '../kernel/index.js';
+import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -254,6 +254,16 @@ export type BuildPackOptions = {
      * experience ledger/remedies; absent means no call, no field and a byte-identical pack.
      */
     readonly sgGate?: SgGate;
+    /**
+     * R286 stability-plasticity gate, injected after sgGate. Answers how a challenged memory should be
+     * treated: `preserve` keeps every id; `reweight` keeps every id and records down-weights for a strong
+     * out-of-window challenge; `overwrite` withholds ids a strong in-window challenge rewrote; `uncertain`
+     * withholds ids from an unreliable, uncorroborated source. Deterministic and total, so no `unresolved`
+     * rung and no named silence. The reading is recorded on `pack.spGate`; the host closes over the pure
+     * `stabilityPlasticity` function and its challenge ledger; absent means no call, no field and a
+     * byte-identical pack.
+     */
+    readonly spGate?: SpGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map
