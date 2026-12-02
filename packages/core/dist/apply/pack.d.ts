@@ -1,4 +1,4 @@
-import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate } from '../kernel/index.js';
+import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -264,6 +264,16 @@ export type BuildPackOptions = {
      * byte-identical pack.
      */
     readonly spGate?: SpGate;
+    /**
+     * R287 context-pollution gate, injected after spGate. Answers how much of the context about to be
+     * injected is live task versus accumulated history: `admit` keeps every id; `trim` keeps only live
+     * turns and lessons (the host's `keptIds`); `memoryless` withholds everything on a short-input/
+     * long-output task whose logs dominate (MemoryBench, arXiv 2510.17281). Deterministic and total, so
+     * no `unresolved` rung and no named silence. The reading is recorded on `pack.cpGate`; the host
+     * closes over the pure `contextPollution` function and its provenance ledger; absent means no call,
+     * no field and a byte-identical pack.
+     */
+    readonly cpGate?: CpGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map

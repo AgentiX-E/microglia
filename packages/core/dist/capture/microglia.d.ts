@@ -113,6 +113,11 @@ export declare class Microglia implements RunHost {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     private readonly spGate;
+    /**
+     * See `MicrogliaOptions.cpGate`; `undefined` means this host injects no context-pollution gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    private readonly cpGate;
     private readonly creditEnabled;
     private readonly corroborationFloor;
     /**

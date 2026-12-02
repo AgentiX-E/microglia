@@ -36,6 +36,7 @@ import type {
   DtGate,
   SgGate,
   SpGate,
+  CpGate,
   Clock,
   ErasureReport,
   ErasureSelector,
@@ -184,6 +185,11 @@ export class Microglia implements RunHost {
    * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
    */
   private readonly spGate: SpGate | undefined;
+  /**
+   * See `MicrogliaOptions.cpGate`; `undefined` means this host injects no context-pollution gate.
+   * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+   */
+  private readonly cpGate: CpGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -246,6 +252,7 @@ export class Microglia implements RunHost {
     this.dtGate = options.dtGate;
     this.sgGate = options.sgGate;
     this.spGate = options.spGate;
+    this.cpGate = options.cpGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -359,6 +366,8 @@ export class Microglia implements RunHost {
         ...(this.sgGate === undefined ? {} : { sgGate: this.sgGate }),
         // R286: absent on every host that injected no stability-plasticity gate, so the pack is byte-identical.
         ...(this.spGate === undefined ? {} : { spGate: this.spGate }),
+        // R287: absent on every host that injected no context-pollution gate, so the pack is byte-identical.
+        ...(this.cpGate === undefined ? {} : { cpGate: this.cpGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

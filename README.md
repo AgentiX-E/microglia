@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 79 | 22,155 | **0** |
+| `core` | 79 | 22,236 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -2041,3 +2041,15 @@ The native verdict vocabulary is bound to the replay through an explicit disposi
 `pnpm check` passes with the full suite green. The reader and replay tools remain above the 95% branch-coverage floor; the README layer census moved from 22,060 to 22,155 core lines (new type family, gate call site and passthrough bytes). Bundle ceilings were raised deliberately only after measurement: raw 61,640 (240 over the old 61,400) and gzip 20,879 (21 under the old 20,900, a knife edge) → 61,800 raw / 20,950 gzip, both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
 ![R286 stability-plasticity replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r286-stability-plasticity-replay.png)
+
+### R287 — context-pollution gate (eighteenth runtime gate)
+
+`contextPollution` (R257) was a certified pure function — manifest, independent Python reader and shipped TypeScript product agreeing field by field over 12 cases — but, like experience-gate before it, was never called by the product. It closes the assembly question none of R244–R286 asked: of the context about to be injected, how much is live task and how much is accumulated task/feedback history, in a format where history is known to hurt. MemoryBench (Tsinghua, ICML 2025, arXiv 2510.17281) measured that A-Mem, Mem0 and MemoryOS do not consistently beat naive BM25/embedding RAG over the same corpus, and that on short-input/long-output (SiLo) tasks the memoryless backbone beats every memory system: accumulated logs become noise, not learning signal.
+
+The host-injected `cpGate` runs in `buildPack` after `spGate`, over the survivors of the earlier gates. Its three verdicts map to real product behaviour: `admit` keeps every id, `trim` keeps only the host's `keptIds` (live turns and lessons, dropping task/feedback logs), and `memoryless` withholds everything on a SiLo task whose logs dominate. It is a deterministic filter with no `unresolved` rung and no named silence — a set emptied by withdrawal is decided by `decideSpeak`.
+
+The native verdict vocabulary is bound to the replay through an explicit disposition map (`memoryless` to neutralised, `trim` to reweighted, `admit` to clean), never flattened. `cpGate` is orthogonal to every earlier gate: it is the only one reading provenance kind and live/log token shares against the task input/output format and injection budget, distinct from schema drift, stability-plasticity and all fifteen prior gates.
+
+`pnpm check` passes with the full suite green. The replay grew from fourteen gates / 186 cases to fifteen gates / 198 cases (schema `@9`), with the cpGate five-signal ablation measurable and H1–H5 all HELD. The README layer census moved from 22,155 to 22,236 core lines; bundle ceilings were raised deliberately only after measurement: raw 61,987 (187 over the old 61,800) and gzip 20,978 (28 over the old 20,950) → 62,150 raw / 21,050 gzip, both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
+
+![R287 context-pollution replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r287-context-pollution-replay.png)

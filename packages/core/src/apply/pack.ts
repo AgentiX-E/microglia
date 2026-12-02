@@ -44,6 +44,8 @@ import type {
   SgGateReading,
   SpGate,
   SpGateReading,
+  CpGate,
+  CpGateReading,
 } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -313,6 +315,16 @@ export type BuildPackOptions = {
    * byte-identical pack.
    */
   readonly spGate?: SpGate;
+  /**
+   * R287 context-pollution gate, injected after spGate. Answers how much of the context about to be
+   * injected is live task versus accumulated history: `admit` keeps every id; `trim` keeps only live
+   * turns and lessons (the host's `keptIds`); `memoryless` withholds everything on a short-input/
+   * long-output task whose logs dominate (MemoryBench, arXiv 2510.17281). Deterministic and total, so
+   * no `unresolved` rung and no named silence. The reading is recorded on `pack.cpGate`; the host
+   * closes over the pure `contextPollution` function and its provenance ledger; absent means no call,
+   * no field and a byte-identical pack.
+   */
+  readonly cpGate?: CpGate;
 };
 
 export async function buildPack(
@@ -679,6 +691,25 @@ export async function buildPack(
     withheld: afterSg.length - afterSp.length,
   };
 
+  // Eighteenth gate (R287): context pollution over the survivors. Accumulated task/feedback logs
+  // dilute the live task; on short-input/long-output tasks the memoryless backbone beats every
+  // memory system (MemoryBench, arXiv 2510.17281). The host closes over the per-item provenance ledger
+  // (kind + tokens) and the task's input/output/budget token counts; the runtime sees only candidate
+  // ids/text. `admit` keeps all ids, `trim` keeps the host's `keptIds` (live turns and lessons),
+  // `memoryless` withholds every id. This is a filter, not a fail-closed gate: a set emptied by a
+  // withdrawal is decided by `decideSpeak`, no new named silence is introduced.
+  const cp = options.cpGate?.({
+    items: afterSp.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const cpKept = cp ? new Set(cp.keptIds) : undefined;
+  const afterCp = !cpKept ? afterSp : afterSp.filter((item) => cpKept.has(item.id));
+  const cpReading: CpGateReading | undefined = cp && {
+    ...cp,
+    candidates: afterSp.length,
+    withheld: afterSp.length - afterCp.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -687,7 +718,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterSp.length,
+    selected: afterCp.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -738,6 +769,7 @@ export async function buildPack(
       ...(dtReading === undefined ? {} : { dtGate: dtReading }),
       ...(sgReading === undefined ? {} : { sgGate: sgReading }),
       ...(spReading === undefined ? {} : { spGate: spReading }),
+      ...(cpReading === undefined ? {} : { cpGate: cpReading }),
     };
   }
 
@@ -745,8 +777,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterSp.filter((item) => item.kind !== 'abstention');
-  const absence = afterSp.filter((item) => item.kind === 'abstention');
+  const positive = afterCp.filter((item) => item.kind !== 'abstention');
+  const absence = afterCp.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -784,7 +816,8 @@ export async function buildPack(
   const withCf = cfReading === undefined ? withRi : { ...withRi, cfGate: cfReading };
   const withDt = dtReading === undefined ? withCf : { ...withCf, dtGate: dtReading };
   const withSg = sgReading === undefined ? withDt : { ...withDt, sgGate: sgReading };
-  return spReading === undefined ? withSg : { ...withSg, spGate: spReading };
+  const withSp = spReading === undefined ? withSg : { ...withSg, spGate: spReading };
+  return cpReading === undefined ? withSp : { ...withSp, cpGate: cpReading };
 }
 
 /**

@@ -500,6 +500,11 @@ export type KnowledgePack = {
      * host declared `spGate`, so every pack written before the hook existed is byte-identical.
      */
     readonly spGate?: SpGateReading;
+    /**
+     * What the context-pollution gate (R287) read, when a host injected one. Absent unless the
+     * host declared `cpGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly cpGate?: CpGateReading;
 };
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
 export type CcGateItem = {
@@ -1052,6 +1057,29 @@ export type SpGateReading = SpGateResult & {
 };
 /** Host-injected stability-plasticity gate. `undefined` at every call site means no gate at all. */
 export type SpGate = (input: SpGateInput) => SpGateResult;
+/** Context-pollution gate (R287): distinguish live context from accumulated task/feedback logs. */
+export type CpItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type CpGateInput = {
+    readonly items: readonly CpItem[];
+    /** Inert host context, echoed to the reader; never consulted by the decision. */
+    readonly context: string;
+};
+export type CpGateVerdict = 'admit' | 'trim' | 'memoryless';
+export type CpGateResult = {
+    readonly verdict: CpGateVerdict;
+    readonly reason: string;
+    /** Ids safe to inject (live turns and lessons); every other id is withheld from the pack. */
+    readonly keptIds: readonly string[];
+};
+export type CpGateReading = CpGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected context-pollution gate. `undefined` at every call site means no gate at all. */
+export type CpGate = (input: CpGateInput) => CpGateResult;
 /** The five ways a pack comes back empty. */
 export declare const SPEAK_SILENCES: readonly ["nothing-matched", "nothing-covered", "nothing-corroborated", "nothing-selected", "no-leader"];
 export type SpeakSilence = (typeof SPEAK_SILENCES)[number];

@@ -6,7 +6,7 @@
  * discover the rest when it needs it. Nothing here renders UI, opens a socket,
  * or knows what a "user" is beyond a hashed actor type.
  */
-import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
+import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';
@@ -249,6 +249,15 @@ export type MicrogliaOptions = {
      * named silence. The reading is recorded on `pack.spGate`. Absent is byte-identical.
      */
     readonly spGate?: SpGate;
+    /**
+     * R287 context-pollution gate, injected after spGate. The host closes over the pure `contextPollution`
+     * function and each item's provenance ledger (kind + tokens) plus the task's input/output/budget token
+     * counts, admitting live context, trimming to live turns and lessons, or withholding everything when a
+     * short-input/long-output task is dominated by accumulated logs (MemoryBench, arXiv 2510.17281).
+     * Deterministic and total: no `unresolved` rung, no named silence. The reading is recorded on
+     * `pack.cpGate`. Absent is byte-identical.
+     */
+    readonly cpGate?: CpGate;
     /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
     readonly credit?: boolean;
     /**
