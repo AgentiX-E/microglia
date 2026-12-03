@@ -305,10 +305,15 @@ import { build } from 'esbuild';
  * ceiling) and 21,327 gzip (27 over the 21,300 ceiling). Both crossed, so both are raised deliberately
  * to 63,550 (166 headroom) and 21,550 (223 headroom), each recorded beside the measurement that
  * forced it.
+ *
+ * R292 wired the twenty-third gate (experience gate). The EgGate type family, the set-level filter call
+ * site and the capture-layer passthrough add real bytes: measured 63,733 raw (183 over the 63,550
+ * ceiling) while gzip 21,435 stayed under 21,550. Only raw crossed, so only raw is raised deliberately
+ * to 63,900 (167 headroom), recorded beside the measurement that forced it.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 63550, gzip: 21550 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 63900, gzip: 21550 },
 ];
 
 const probe = process.argv.includes('--probe');

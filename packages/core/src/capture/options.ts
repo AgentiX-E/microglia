@@ -30,6 +30,7 @@ import type {
   SrGate,
   AlGate,
   CaGate,
+  EgGate,
   Clock,
   Json,
   JsonObject,
@@ -323,6 +324,8 @@ export type MicrogliaOptions = {
    * on `pack.caGate`. Absent is byte-identical.
    */
   readonly caGate?: CaGate;
+  /** The experience-gate meta-combiner, composed over each survivor's stage ledger after consistency admission. */
+  readonly egGate?: EgGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

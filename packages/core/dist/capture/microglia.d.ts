@@ -138,6 +138,7 @@ export declare class Microglia implements RunHost {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     private readonly caGate;
+    private readonly egGate;
     private readonly creditEnabled;
     private readonly corroborationFloor;
     /**

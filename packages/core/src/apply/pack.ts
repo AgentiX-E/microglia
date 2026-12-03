@@ -54,6 +54,8 @@ import type {
   AlGateReading,
   CaGate,
   CaGateReading,
+  EgGate,
+  EgGateReading,
 } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -369,6 +371,16 @@ export type BuildPackOptions = {
    * absent means no call and a byte-identical pack.
    */
   readonly caGate?: CaGate;
+  /**
+   * R292: the experience gate runs after consistency admission. The host closes over the deterministic
+   * `experienceGate` meta-combiner and each survivor's stage ledger, composing the dispositions the
+   * certified criteria already reached into one executable decision (admit/reweight keep the set;
+   * abstain/reject withhold it). This activates the composed judgement of sources never wired on their
+   * own — view-consistency, memory-confidence, memory-gain-ledger, state-role, competition-domain.
+   * Deterministic and total: no new named silence; a set emptied by withdrawal is decided by
+   * `decideSpeak`. The reading is on `pack.egGate`; absent means no call and a byte-identical pack.
+   */
+  readonly egGate?: EgGate;
 };
 
 export async function buildPack(
@@ -823,6 +835,23 @@ export async function buildPack(
     withheld: afterAl.length - afterCa.length,
   };
 
+  // R292: the experience gate runs after consistency admission. R254's "product outside evaluation" bridge:
+  // the host closes over the deterministic `experienceGate` meta-combiner and each survivor's stage ledger,
+  // composing the dispositions the certified criteria reached into one executable decision. `admit` and
+  // `reweight` (a soft signal) keep the set; `abstain` and `reject` withhold the whole set. This is a filter,
+  // not a fail-closed gate: a set emptied by withdrawal is decided by `decideSpeak`, never a named silence.
+  const eg = options.egGate?.({
+    items: afterCa.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const egWithheld = eg !== undefined && (eg.verdict === 'abstain' || eg.verdict === 'reject');
+  const afterEg = egWithheld ? [] : afterCa;
+  const egReading: EgGateReading | undefined = eg && {
+    ...eg,
+    candidates: afterCa.length,
+    withheld: egWithheld ? afterCa.length : 0,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -831,7 +860,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterCa.length,
+    selected: afterEg.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -887,6 +916,7 @@ export async function buildPack(
       ...(srReading === undefined ? {} : { srGate: srReading }),
       ...(alReading === undefined ? {} : { alGate: alReading }),
       ...(caReading === undefined ? {} : { caGate: caReading }),
+      ...(egReading === undefined ? {} : { egGate: egReading }),
     };
   }
 
@@ -894,8 +924,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterCa.filter((item) => item.kind !== 'abstention');
-  const absence = afterCa.filter((item) => item.kind === 'abstention');
+  const positive = afterEg.filter((item) => item.kind !== 'abstention');
+  const absence = afterEg.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -938,7 +968,8 @@ export async function buildPack(
   const withCfr = cfrReading === undefined ? withCp : { ...withCp, cfrGate: cfrReading };
   const withSr = srReading === undefined ? withCfr : { ...withCfr, srGate: srReading };
   const withAl = alReading === undefined ? withSr : { ...withSr, alGate: alReading };
-  return caReading === undefined ? withAl : { ...withAl, caGate: caReading };
+  const withCa = caReading === undefined ? withAl : { ...withAl, caGate: caReading };
+  return egReading === undefined ? withCa : { ...withCa, egGate: egReading };
 }
 
 /**

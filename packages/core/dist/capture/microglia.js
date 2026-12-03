@@ -147,6 +147,7 @@ export class Microglia {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     caGate;
+    egGate;
     creditEnabled;
     corroborationFloor;
     /**
@@ -207,6 +208,7 @@ export class Microglia {
         this.srGate = options.srGate;
         this.alGate = options.alGate;
         this.caGate = options.caGate;
+        this.egGate = options.egGate;
         this.creditEnabled = options.credit ?? true;
         this.editSemantics = options.editSemantics;
         this.corroborationFloor = options.corroborationFloor;
@@ -322,6 +324,8 @@ export class Microglia {
             ...(this.alGate === undefined ? {} : { alGate: this.alGate }),
             // R291: absent on every host that injected no consistency-admission gate, so the pack is byte-identical.
             ...(this.caGate === undefined ? {} : { caGate: this.caGate }),
+            // R292: absent on every host that injected no experience gate, so the pack is byte-identical.
+            ...(this.egGate === undefined ? {} : { egGate: this.egGate }),
         });
         // An empty pack for a reason is not the same as an empty pack for no reason, and a
         // host that cannot tell them apart will read this silence as a retrieval failure.

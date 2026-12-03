@@ -560,6 +560,11 @@ export type KnowledgePack = {
    * host declared `caGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly caGate?: CaGateReading;
+  /**
+   * What the experience gate (R292) read, when a host injected one. Absent unless the
+   * host declared `egGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly egGate?: EgGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -1252,6 +1257,29 @@ export type CaGateReading = CaGateResult & {
 };
 /** Host-injected consistency-admission gate. `undefined` at every call site means no gate at all. */
 export type CaGate = (input: CaGateInput) => CaGateResult;
+
+/** The minimal view of a retrieved record the experience gate needs from the runtime. */
+export type EgItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type EgGateInput = {
+  readonly items: readonly EgItem[];
+  /** Inert host context, echoed to the reader; never consulted by the decision. */
+  readonly context: string;
+};
+/** The four ExperienceGate dispositions, reused verbatim as the gate's native vocabulary. */
+export type EgGateVerdict = 'admit' | 'reweight' | 'abstain' | 'reject';
+export type EgGateResult = {
+  readonly verdict: EgGateVerdict;
+  readonly reason: string;
+};
+export type EgGateReading = EgGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected experience gate. `undefined` at every call site means no gate at all. */
+export type EgGate = (input: EgGateInput) => EgGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

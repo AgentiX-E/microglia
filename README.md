@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 79 | 22,719 | **0** |
+| `core` | 79 | 22,786 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -2105,3 +2105,13 @@ R291 gives the reader one real ablation pair — `drop-bad` removes the contradi
 `pnpm check` passes with the full suite green. The replay grew from eighteen gates / 237 cases to nineteen gates / 247 cases (schema `@13`), with the caGate drop-bad/drop-good ablation measurable and H1–H5 all HELD over 247 cases at zero drift; the caGate slice is 10 cases with 6 neutralised, 4 clean, 0 reweighted, 1 ablation flip and 0 fail-closed. The core layer census moved from 22,641 to 22,719 production lines (the CaGate type family, the pack.ts call site and the capture-layer passthrough). Bundle ceilings were raised deliberately only after measurement: raw 63,384 (134 over the old 63,250) → 63,550; gzip 21,327 (27 over the old 21,300) → 21,550. Zero model calls, CNY 0.
 
 ![R291 consistency-admission replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r291-consistency-admission-replay.png)
+
+## R292 — experience gate: the composed decision that stayed outside the product
+
+The twenty-third runtime gate is in. R254 found the first "product outside evaluation" case: `experienceGate` was certified field by field (manifest / independent Python reader / shipped TypeScript product, eight cases) but was never called by the product's real `recall`/`distill` path. It is the bridge the project has referenced ever since — a meta-combiner that takes the dispositions the certified criteria already reached and answers the one question none of them asks alone: given all of their verdicts, what does the product actually DO with this experience? Its eleven sources include criteria never wired on their own (view-consistency, memory-confidence, memory-gain-ledger, state-role, competition-domain), so wiring it activates their composed judgement in a single host-injected seam. R292 wires it as `egGate`, injected after `caGate`.
+
+This is the retrieval-time answer to the standing claim that it is not *what* is remembered but *how it is used* that causes the negative effect. The gate composes stage dispositions under a strict, falsifiable ladder (`admit < reweight < abstain < reject`), with advisory sources downgrading a `reject` to `reweight`. Its four verdicts are real product decisions: `admit` and `reweight` (a soft signal) keep the set; `abstain` and `reject` withhold it. Deterministic and total: no `unresolved` rung and no named silence — a set emptied by withdrawal is decided by `decideSpeak`, and the six-gate silence priority chain is untouched (H5). The host closes over the pure function and each survivor's stage ledger; the runtime imports no gate module and sees only candidate ids and text.
+
+The replay binds the native four-verdict vocabulary through an explicit disposition map (`admit`→clean, `reweight`→reweighted, `abstain`/`reject`→neutralised), never flattening it; a missing mapping is refused. One real decisive-stage ablation flips the verdict while a matched hold keeps it honest (H3). `pnpm check` passes with the full suite green. The replay grew from nineteen gates / 247 cases to twenty gates / 255 cases (schema `@14`), with the egGate decisive-stage ablation measurable and H1–H5 all HELD over 255 cases at zero drift; the egGate slice is 8 cases with 5 neutralised, 2 clean, 1 reweighted, 1 ablation flip and 0 fail-closed. The core layer census moved from 22,719 to 22,786 production lines (the EgGate type family, the pack.ts set-level filter call site and the capture-layer passthrough). Bundle ceilings were raised deliberately only after measurement: raw 63,733 (183 over the old 63,550) → 63,900; gzip 21,435 stayed under 21,550 and was left unchanged. Zero model calls, CNY 0.
+
+![R292 experience-gate replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r292-experience-gate-replay.png)

@@ -6,7 +6,7 @@
  * discover the rest when it needs it. Nothing here renders UI, opens a socket,
  * or knows what a "user" is beyond a hashed actor type.
  */
-import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate, CaGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
+import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate, CaGate, EgGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';
@@ -290,6 +290,8 @@ export type MicrogliaOptions = {
      * on `pack.caGate`. Absent is byte-identical.
      */
     readonly caGate?: CaGate;
+    /** The experience-gate meta-combiner, composed over each survivor's stage ledger after consistency admission. */
+    readonly egGate?: EgGate;
     /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
     readonly credit?: boolean;
     /**

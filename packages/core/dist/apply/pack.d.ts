@@ -1,4 +1,4 @@
-import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate, CaGate } from '../kernel/index.js';
+import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate, CaGate, EgGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -310,6 +310,16 @@ export type BuildPackOptions = {
      * absent means no call and a byte-identical pack.
      */
     readonly caGate?: CaGate;
+    /**
+     * R292: the experience gate runs after consistency admission. The host closes over the deterministic
+     * `experienceGate` meta-combiner and each survivor's stage ledger, composing the dispositions the
+     * certified criteria already reached into one executable decision (admit/reweight keep the set;
+     * abstain/reject withhold it). This activates the composed judgement of sources never wired on their
+     * own — view-consistency, memory-confidence, memory-gain-ledger, state-role, competition-domain.
+     * Deterministic and total: no new named silence; a set emptied by withdrawal is decided by
+     * `decideSpeak`. The reading is on `pack.egGate`; absent means no call and a byte-identical pack.
+     */
+    readonly egGate?: EgGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map
