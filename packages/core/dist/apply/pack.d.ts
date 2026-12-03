@@ -1,4 +1,4 @@
-import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate } from '../kernel/index.js';
+import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -284,6 +284,15 @@ export type BuildPackOptions = {
      * function and its routing ledger; absent means no call, no field and a byte-identical pack.
      */
     readonly cfrGate?: CfrGate;
+    /**
+     * R289 stale-revocation gate, injected after cfrGate. The host closes over the pure
+     * `staleRevocation` function and each item's revocation ledger (key / serial / disposition) plus
+     * one evidence item, withholding a superseded value that was never actually withdrawn and every
+     * candidate when no current value can be trusted (TEPA, arXiv 2608.07429; STALE, arXiv 2605.06527).
+     * Deterministic and total: no `unresolved` rung introduced here, no named silence. The reading is
+     * recorded on `pack.srGate`; absent means no call, no field and a byte-identical pack.
+     */
+    readonly srGate?: SrGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map

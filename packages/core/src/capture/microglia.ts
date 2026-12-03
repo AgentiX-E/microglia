@@ -38,6 +38,7 @@ import type {
   SpGate,
   CpGate,
   CfrGate,
+  SrGate,
   Clock,
   ErasureReport,
   ErasureSelector,
@@ -196,6 +197,11 @@ export class Microglia implements RunHost {
    * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
    */
   private readonly cfrGate: CfrGate | undefined;
+  /**
+   * See `MicrogliaOptions.srGate`; `undefined` means this host injects no stale-revocation gate.
+   * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+   */
+  private readonly srGate: SrGate | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -260,6 +266,7 @@ export class Microglia implements RunHost {
     this.spGate = options.spGate;
     this.cpGate = options.cpGate;
     this.cfrGate = options.cfrGate;
+    this.srGate = options.srGate;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -377,6 +384,8 @@ export class Microglia implements RunHost {
         ...(this.cpGate === undefined ? {} : { cpGate: this.cpGate }),
         // R288: absent on every host that injected no critical-fact routing gate, so the pack is byte-identical.
         ...(this.cfrGate === undefined ? {} : { cfrGate: this.cfrGate }),
+        // R289: absent on every host that injected no stale-revocation gate, so the pack is byte-identical.
+        ...(this.srGate === undefined ? {} : { srGate: this.srGate }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

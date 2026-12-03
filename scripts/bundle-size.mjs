@@ -288,10 +288,16 @@ import { build } from 'esbuild';
  * and the capture-layer passthrough add real bytes: measured 62,343 raw (193 over the 62,150 ceiling) and
  * 21,067 gzip (17 over the 21,050 ceiling). Both crossed, so both are raised deliberately to 62,550
  * (207 headroom) and 21,150 (83 headroom). Both moves are recorded beside the measurement that forced them.
+ *
+ * R289 wired the twentieth gate (stale revocation). The SrGate type family, the pack.ts call site, the
+ * capture-layer passthrough and the ablation-aware staleRevocation reader add real bytes: measured 62,690
+ * raw (140 over the 62,550 ceiling) and 21,157 gzip (7 over the 21,150 ceiling). Both crossed, so both
+ * are raised deliberately to 62,850 (160 headroom) and 21,300 (143 headroom), each recorded beside the
+ * measurement that forced it.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 62550, gzip: 21150 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 62850, gzip: 21300 },
 ];
 
 const probe = process.argv.includes('--probe');

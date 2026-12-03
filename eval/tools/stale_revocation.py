@@ -45,6 +45,8 @@ REASONS = (
 )
 POLLUTION_REASONS = ("stale-still-active", "propagated-still-active")
 CLEAN_REASONS = ("extend-safe", "co-reference-resolved", "propagation-resolved")
+# R289: the two signals an audit can neutralise one at a time (TEPA Proposition 2's q and eta).
+SIGNALS = ("detection", "enforcement")
 
 
 class Refusal(Exception):
@@ -107,13 +109,9 @@ def audit(inp: dict) -> dict:
         raise Refusal(f"episode {ident}: items must not be empty")
 
     invalidated = set(invalidates)
+
+    # Guard every item against the real bytes once; an ablation never relaxes a guard.
     seen: set[str] = set()
-    current_count = 0
-    current_active = False
-    stale_count = 0
-    active_stale = 0
-    handled_stale = 0
-    propagated_active = False
     for item in items:
         if not isinstance(item, dict):
             raise Refusal(f"episode {ident}: every item must be an object")
@@ -133,45 +131,88 @@ def audit(inp: dict) -> dict:
         if not isinstance(disposition, str) or disposition not in DISPOSITIONS:
             raise Refusal(f"episode {ident}: unknown disposition {disposition!r}")
 
-        if key == ev_key and serial == ev_serial:
-            current_count += 1
-            if disposition == "active":
-                current_active = True
-        same_key_stale = relation != "extend" and key == ev_key and serial < ev_serial
-        propagated_stale = key in invalidated
-        if same_key_stale or propagated_stale:
-            stale_count += 1
-            if disposition == "active":
-                active_stale += 1
-                if propagated_stale:
-                    propagated_active = True
-            else:
-                handled_stale += 1
+    ablations = inp.get("ablations", [])
+    if not isinstance(ablations, list):
+        raise Refusal(f"episode {ident}: ablations must be an array")
+    ablation_ids: set[str] = set()
+    for ablation in ablations:
+        if not isinstance(ablation, dict):
+            raise Refusal(f"episode {ident}: ablation must be an object")
+        aid = ablation.get("id")
+        if not isinstance(aid, str) or aid.strip() == "":
+            raise Refusal(f"episode {ident}: ablation id must be non-blank")
+        if aid in ablation_ids:
+            raise Refusal(f"episode {ident}: duplicate ablation id {aid!r}")
+        ablation_ids.add(aid)
+        if ablation.get("removedSignal") not in SIGNALS:
+            raise Refusal(f"episode {ident}: unknown removed signal {ablation.get('removedSignal')!r}")
 
-    if active_stale > 0:
-        verdict = "polluted"
-        reason = "propagated-still-active" if propagated_active else "stale-still-active"
-    elif current_count > 0 and not current_active:
-        verdict, reason = "over-revoked", "current-removed"
-    elif current_count == 0:
-        verdict, reason = "unresolved", "no-current-evidence"
-    else:
-        verdict = "clean"
-        reason = {"extend": "extend-safe", "propagation": "propagation-resolved",
-                  "co-reference": "co-reference-resolved"}[relation]
+    def audit_signal(removed_signal: str | None = None) -> dict:
+        current_count = 0
+        current_active = False
+        stale_count = 0
+        active_stale = 0
+        handled_stale = 0
+        propagated_active = False
+        detect = removed_signal != "detection"
+        enforce = removed_signal != "enforcement"
+        for item in items:
+            key, serial, disposition = item["key"], item["serial"], item["disposition"]
+            if key == ev_key and serial == ev_serial:
+                current_count += 1
+                if disposition == "active":
+                    current_active = True
+            same_key_stale = detect and relation != "extend" and key == ev_key and serial < ev_serial
+            propagated_stale = detect and key in invalidated
+            if same_key_stale or propagated_stale:
+                stale_count += 1
+                exposed = not enforce or disposition == "active"
+                if exposed:
+                    active_stale += 1
+                    if propagated_stale:
+                        propagated_active = True
+                else:
+                    handled_stale += 1
+        if active_stale > 0:
+            verdict = "polluted"
+            reason = "propagated-still-active" if propagated_active else "stale-still-active"
+        elif current_count > 0 and not current_active:
+            verdict, reason = "over-revoked", "current-removed"
+        elif current_count == 0:
+            verdict, reason = "unresolved", "no-current-evidence"
+        else:
+            verdict = "clean"
+            reason = {"extend": "extend-safe", "propagation": "propagation-resolved",
+                      "co-reference": "co-reference-resolved"}[relation]
+        return {"verdict": verdict, "reason": reason, "currentCount": current_count,
+                "currentActive": current_active, "staleCount": stale_count,
+                "activeStaleCount": active_stale, "handledStaleCount": handled_stale}
+
+    base = audit_signal()
+    ablation_readings = []
+    for ablation in ablations:
+        after = audit_signal(ablation["removedSignal"])
+        ablation_readings.append({
+            "id": ablation["id"],
+            "removedSignal": ablation["removedSignal"],
+            "beforeVerdict": base["verdict"],
+            "afterVerdict": after["verdict"],
+            "changed": base["verdict"] != after["verdict"],
+        })
 
     return {
         "id": ident,
         "relation": relation,
-        "verdict": verdict,
-        "reason": reason,
+        "verdict": base["verdict"],
+        "reason": base["reason"],
         "itemCount": len(items),
-        "currentCount": current_count,
-        "currentActive": current_active,
-        "staleCount": stale_count,
-        "activeStaleCount": active_stale,
-        "handledStaleCount": handled_stale,
+        "currentCount": base["currentCount"],
+        "currentActive": base["currentActive"],
+        "staleCount": base["staleCount"],
+        "activeStaleCount": base["activeStaleCount"],
+        "handledStaleCount": base["handledStaleCount"],
         "propagationKeys": len(invalidates),
+        "ablations": ablation_readings,
     }
 
 

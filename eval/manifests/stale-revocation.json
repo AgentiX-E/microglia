@@ -15,7 +15,8 @@
         "staleCount": 0,
         "activeStaleCount": 0,
         "handledStaleCount": 0,
-        "propagationKeys": 0
+        "propagationKeys": 0,
+        "ablations": []
       }
     },
     {
@@ -31,7 +32,8 @@
         "staleCount": 1,
         "activeStaleCount": 0,
         "handledStaleCount": 1,
-        "propagationKeys": 0
+        "propagationKeys": 0,
+        "ablations": []
       }
     },
     {
@@ -47,7 +49,8 @@
         "staleCount": 1,
         "activeStaleCount": 0,
         "handledStaleCount": 1,
-        "propagationKeys": 0
+        "propagationKeys": 0,
+        "ablations": []
       }
     },
     {
@@ -63,7 +66,8 @@
         "staleCount": 2,
         "activeStaleCount": 0,
         "handledStaleCount": 2,
-        "propagationKeys": 1
+        "propagationKeys": 1,
+        "ablations": []
       }
     },
     {
@@ -79,7 +83,8 @@
         "staleCount": 1,
         "activeStaleCount": 1,
         "handledStaleCount": 0,
-        "propagationKeys": 0
+        "propagationKeys": 0,
+        "ablations": []
       }
     },
     {
@@ -95,7 +100,8 @@
         "staleCount": 3,
         "activeStaleCount": 2,
         "handledStaleCount": 1,
-        "propagationKeys": 0
+        "propagationKeys": 0,
+        "ablations": []
       }
     },
     {
@@ -111,7 +117,8 @@
         "staleCount": 2,
         "activeStaleCount": 1,
         "handledStaleCount": 1,
-        "propagationKeys": 1
+        "propagationKeys": 1,
+        "ablations": []
       }
     },
     {
@@ -127,7 +134,8 @@
         "staleCount": 1,
         "activeStaleCount": 0,
         "handledStaleCount": 1,
-        "propagationKeys": 0
+        "propagationKeys": 0,
+        "ablations": []
       }
     },
     {
@@ -143,7 +151,8 @@
         "staleCount": 1,
         "activeStaleCount": 0,
         "handledStaleCount": 1,
-        "propagationKeys": 0
+        "propagationKeys": 0,
+        "ablations": []
       }
     },
     {
@@ -159,7 +168,8 @@
         "staleCount": 1,
         "activeStaleCount": 1,
         "handledStaleCount": 0,
-        "propagationKeys": 0
+        "propagationKeys": 0,
+        "ablations": []
       }
     },
     {
@@ -175,7 +185,72 @@
         "staleCount": 0,
         "activeStaleCount": 0,
         "handledStaleCount": 0,
-        "propagationKeys": 0
+        "propagationKeys": 0,
+        "ablations": []
+      }
+    },
+    {
+      "id": "ablation-detection",
+      "expected": {
+        "id": "ep-abl-detection",
+        "relation": "co-reference",
+        "verdict": "polluted",
+        "reason": "stale-still-active",
+        "itemCount": 2,
+        "currentCount": 1,
+        "currentActive": true,
+        "staleCount": 1,
+        "activeStaleCount": 1,
+        "handledStaleCount": 0,
+        "propagationKeys": 0,
+        "ablations": [
+          {
+            "id": "a-detection",
+            "removedSignal": "detection",
+            "beforeVerdict": "polluted",
+            "afterVerdict": "clean",
+            "changed": true
+          },
+          {
+            "id": "a-enforcement",
+            "removedSignal": "enforcement",
+            "beforeVerdict": "polluted",
+            "afterVerdict": "polluted",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ablation-enforcement",
+      "expected": {
+        "id": "ep-abl-enforcement",
+        "relation": "co-reference",
+        "verdict": "clean",
+        "reason": "co-reference-resolved",
+        "itemCount": 2,
+        "currentCount": 1,
+        "currentActive": true,
+        "staleCount": 1,
+        "activeStaleCount": 0,
+        "handledStaleCount": 1,
+        "propagationKeys": 0,
+        "ablations": [
+          {
+            "id": "a-enforcement",
+            "removedSignal": "enforcement",
+            "beforeVerdict": "clean",
+            "afterVerdict": "polluted",
+            "changed": true
+          },
+          {
+            "id": "a-detection",
+            "removedSignal": "detection",
+            "beforeVerdict": "clean",
+            "afterVerdict": "clean",
+            "changed": false
+          }
+        ]
       }
     }
   ]

@@ -510,6 +510,11 @@ export type KnowledgePack = {
      * host declared `cfrGate`, so every pack written before the hook existed is byte-identical.
      */
     readonly cfrGate?: CfrGateReading;
+    /**
+     * What the stale-revocation gate (R289) read, when a host injected one. Absent unless the
+     * host declared `srGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly srGate?: SrGateReading;
 };
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
 export type CcGateItem = {
@@ -1107,6 +1112,28 @@ export type CfrGateReading = CfrGateResult & {
 };
 /** Host-injected critical-fact routing gate. `undefined` at every call site means no gate at all. */
 export type CfrGate = (input: CfrGateInput) => CfrGateResult;
+export type SrItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type SrGateInput = {
+    readonly items: readonly SrItem[];
+    /** Inert host context, echoed to the reader; never consulted by the decision. */
+    readonly context: string;
+};
+export type SrGateVerdict = 'clean' | 'polluted' | 'over-revoked' | 'unresolved';
+export type SrGateResult = {
+    readonly verdict: SrGateVerdict;
+    readonly reason: string;
+    /** Ids safe to inject (every survivor minus the exposed stale ids); empty when no current evidence. */
+    readonly keptIds: readonly string[];
+};
+export type SrGateReading = SrGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected stale-revocation gate. `undefined` at every call site means no gate at all. */
+export type SrGate = (input: SrGateInput) => SrGateResult;
 /** The five ways a pack comes back empty. */
 export declare const SPEAK_SILENCES: readonly ["nothing-matched", "nothing-covered", "nothing-corroborated", "nothing-selected", "no-leader"];
 export type SpeakSilence = (typeof SPEAK_SILENCES)[number];

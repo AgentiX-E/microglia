@@ -6,7 +6,7 @@
  * discover the rest when it needs it. Nothing here renders UI, opens a socket,
  * or knows what a "user" is beyond a hashed actor type.
  */
-import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
+import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';
@@ -266,6 +266,14 @@ export type MicrogliaOptions = {
      * no named silence. The reading is recorded on `pack.cfrGate`. Absent is byte-identical.
      */
     readonly cfrGate?: CfrGate;
+    /**
+     * R289 stale-revocation gate, injected after cfrGate. The host closes over the pure `staleRevocation`
+     * function and each item's revocation ledger (key / serial / disposition) plus one evidence item,
+     * withholding a superseded value that was never withdrawn and every candidate when no current value
+     * can be trusted (TEPA, arXiv 2608.07429; STALE, arXiv 2605.06527). Deterministic and total: no
+     * `unresolved` rung, no named silence. The reading is recorded on `pack.srGate`. Absent is byte-identical.
+     */
+    readonly srGate?: SrGate;
     /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
     readonly credit?: boolean;
     /**

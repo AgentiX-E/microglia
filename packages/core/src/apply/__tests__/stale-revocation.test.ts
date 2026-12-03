@@ -3,9 +3,11 @@ import { MicrogliaError } from '../../kernel/index.js';
 import {
   EVIDENCE_RELATIONS,
   ITEM_DISPOSITIONS,
+  REVOCATION_ABLATABLE_SIGNALS,
   REVOCATION_REASONS,
   REVOCATION_VERDICTS,
   staleRevocation,
+  type RevocationAblation,
   type RevocationEvidence,
   type RevocationItem,
   type StaleRevocationInput,
@@ -356,6 +358,96 @@ describe('staleRevocation — current only if stale peers are gone (R250)', () =
       const r = staleRevocation(input({ items: [item('a', 'lang', 3, 'active')] }));
       expect(r.activeStaleCount).toBeGreaterThan(0);
       expect(r.verdict).toBe('polluted');
+    });
+  });
+
+  describe('one-signal ablations (R289)', () => {
+    it('exposes the closed, ordered ablation signal vocabulary', () => {
+      // Kept in lock-step with the reader: detection and enforcement are TEPA's q and eta.
+      expect(REVOCATION_ABLATABLE_SIGNALS).toEqual(['detection', 'enforcement']);
+    });
+
+    it('returns an empty ablation list when none are requested', () => {
+      expect(staleRevocation(input()).ablations).toEqual([]);
+    });
+
+    it('ablating detection flips a pollution into a clean reading', () => {
+      const r = staleRevocation(
+        input({
+          items: [item('cur', 'lang', 10, 'active'), item('old', 'lang', 3, 'active')],
+          ablations: [{ id: 'a-detection', removedSignal: 'detection' }],
+        }),
+      );
+      expect(r.verdict).toBe('polluted');
+      expect(r.ablations).toHaveLength(1);
+      expect(r.ablations[0]).toMatchObject({
+        id: 'a-detection',
+        removedSignal: 'detection',
+        beforeVerdict: 'polluted',
+        afterVerdict: 'clean',
+        changed: true,
+      });
+    });
+
+    it('ablating enforcement flips a handled stale into a pollution', () => {
+      const r = staleRevocation(
+        input({
+          items: [item('cur', 'lang', 10, 'active'), item('old', 'lang', 3, 'revoked')],
+          ablations: [{ id: 'a-enforcement', removedSignal: 'enforcement' }],
+        }),
+      );
+      expect(r.verdict).toBe('clean');
+      expect(r.ablations[0]).toMatchObject({
+        beforeVerdict: 'clean',
+        afterVerdict: 'polluted',
+        changed: true,
+      });
+    });
+
+    it('an inert ablation is recorded as a negative-control hold', () => {
+      const r = staleRevocation(
+        input({
+          items: [item('cur', 'lang', 10, 'active'), item('old', 'lang', 3, 'active')],
+          ablations: [{ id: 'a-enforcement', removedSignal: 'enforcement' }],
+        }),
+      );
+      expect(r.ablations[0]?.changed).toBe(false);
+      expect(r.ablations[0]?.afterVerdict).toBe('polluted');
+    });
+
+    it('refuses an unknown removed signal', () => {
+      expect(() =>
+        staleRevocation(
+          input({
+            ablations: [{ id: 'a', removedSignal: 'telepathy' as unknown as RevocationAblation['removedSignal'] }],
+          }),
+        ),
+      ).toThrow(MicrogliaError);
+    });
+
+    it('refuses a blank, duplicate or malformed ablation id', () => {
+      expect(() => staleRevocation(input({ ablations: [{ id: '  ', removedSignal: 'detection' }] }))).toThrow(
+        MicrogliaError,
+      );
+      expect(() =>
+        staleRevocation(
+          input({
+            ablations: [
+              { id: 'a', removedSignal: 'detection' },
+              { id: 'a', removedSignal: 'enforcement' },
+            ],
+          }),
+        ),
+      ).toThrow(MicrogliaError);
+      expect(() => staleRevocation(input({ ablations: [null as unknown as RevocationAblation] }))).toThrow(
+        MicrogliaError,
+      );
+    });
+
+    it('refuses a non-array ablations field', () => {
+      expect(() => staleRevocation(input({ ablations: {} as unknown as RevocationAblation[] }))).toThrow(
+        MicrogliaError,
+      );
     });
   });
 });

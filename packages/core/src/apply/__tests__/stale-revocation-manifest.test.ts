@@ -37,6 +37,13 @@ const manifest = JSON.parse(readFileSync(`${ROOT}eval/manifests/stale-revocation
       activeStaleCount: number;
       handledStaleCount: number;
       propagationKeys: number;
+      ablations: {
+        id: string;
+        removedSignal: string;
+        beforeVerdict: string;
+        afterVerdict: string;
+        changed: boolean;
+      }[];
     };
   }[];
 };
@@ -97,6 +104,27 @@ describe('R250 product-reader agreement', () => {
       expect(derived.activeStaleCount).toBe(expected.activeStaleCount);
       expect(derived.handledStaleCount).toBe(expected.handledStaleCount);
       expect(derived.propagationKeys).toBe(expected.propagationKeys);
+      expect(derived.ablations).toHaveLength(expected.ablations.length);
+      for (let a = 0; a < derived.ablations.length; a += 1) {
+        const got = derived.ablations[a]!;
+        const want = expected.ablations[a]!;
+        expect(got.id).toBe(want.id);
+        expect(got.removedSignal).toBe(want.removedSignal);
+        expect(got.beforeVerdict).toBe(want.beforeVerdict);
+        expect(got.afterVerdict).toBe(want.afterVerdict);
+        expect(got.changed).toBe(want.changed);
+      }
     });
   }
+
+  it('the two ablation cases carry a real flip and a negative-control hold each', () => {
+    const det = manifest.cases.find((c) => c.id === 'ablation-detection')!;
+    const detAblations = det.expected.ablations;
+    expect(detAblations.find((a) => a.id === 'a-detection')?.changed).toBe(true);
+    expect(detAblations.find((a) => a.id === 'a-enforcement')?.changed).toBe(false);
+    const enf = manifest.cases.find((c) => c.id === 'ablation-enforcement')!;
+    const enfAblations = enf.expected.ablations;
+    expect(enfAblations.find((a) => a.id === 'a-enforcement')?.changed).toBe(true);
+    expect(enfAblations.find((a) => a.id === 'a-detection')?.changed).toBe(false);
+  });
 });

@@ -85,10 +85,35 @@ export type RevocationEvidence = {
   readonly invalidates?: readonly string[];
 };
 
+/**
+ * The two signals the reader can neutralise one at a time (R289). `detection` is the act of noticing
+ * that a newer value on the same key (or an invalidated key) supersedes an older one; ablate it and
+ * the reader behaves like naive append-only memory that never sees a conflict. `enforcement` is the
+ * act of withdrawing a detected stale item; ablate it and every stale item stays active even when the
+ * store marked it revoked or superseded. Together they bound q and eta in TEPA's Proposition 2.
+ */
+export const REVOCATION_ABLATABLE_SIGNALS = ['detection', 'enforcement'] as const;
+export type RevocationAblatableSignal = (typeof REVOCATION_ABLATABLE_SIGNALS)[number];
+
+export type RevocationAblation = {
+  readonly id: string;
+  readonly removedSignal: RevocationAblatableSignal;
+};
+
+export type RevocationAblationReading = {
+  readonly id: string;
+  readonly removedSignal: RevocationAblatableSignal;
+  readonly beforeVerdict: RevocationVerdict;
+  readonly afterVerdict: RevocationVerdict;
+  readonly changed: boolean;
+};
+
 export type StaleRevocationInput = {
   readonly id: string;
   readonly evidence: RevocationEvidence;
   readonly items: readonly RevocationItem[];
+  /** Optional one-signal-at-a-time ablations; absent means the plain audit. */
+  readonly ablations?: readonly RevocationAblation[];
 };
 
 export type StaleRevocation = {
@@ -103,6 +128,7 @@ export type StaleRevocation = {
   readonly activeStaleCount: number;
   readonly handledStaleCount: number;
   readonly propagationKeys: number;
+  readonly ablations: readonly RevocationAblationReading[];
 };
 
 const RELATION_SET = new Set<string>(EVIDENCE_RELATIONS);
@@ -184,14 +210,10 @@ export function staleRevocation(input: StaleRevocationInput): StaleRevocation {
   }
 
   const invalidated = new Set<string>(invalidates);
-  const seen = new Set<string>();
-  let currentCount = 0;
-  let currentActive = false;
-  let staleCount = 0;
-  let activeStaleCount = 0;
-  let handledStaleCount = 0;
-  let propagatedActive = false;
+  const signalSet = new Set<string>(REVOCATION_ABLATABLE_SIGNALS);
 
+  // Guard every item against the real bytes once; an ablation never relaxes a guard.
+  const seen = new Set<string>();
   for (const item of input.items) {
     if (typeof item !== 'object' || item === null || Array.isArray(item)) {
       throw new MicrogliaError('MG_E_CONFIG', `episode '${input.id}': every item must be an object`, {
@@ -227,59 +249,129 @@ export function staleRevocation(input: StaleRevocationInput): StaleRevocation {
         { id: input.id, itemId: item.id },
       );
     }
+  }
 
-    if (item.key === evidence.key && item.serial === evidence.serial) {
-      currentCount += 1;
-      if (item.disposition === 'active') currentActive = true;
+  // Validate ablations after the input guards; every ablation is one known signal, ids unique.
+  if (input.ablations !== undefined) {
+    if (!Array.isArray(input.ablations)) {
+      throw new MicrogliaError('MG_E_CONFIG', `episode '${input.id}': ablations must be an array`, {
+        id: input.id,
+      });
     }
-
-    // An extend relation only adds information, so older values on the same key legitimately coexist.
-    const sameKeyStale =
-      evidence.relation !== 'extend' && item.key === evidence.key && item.serial < evidence.serial;
-    const propagatedStale = invalidated.has(item.key);
-    if (sameKeyStale || propagatedStale) {
-      staleCount += 1;
-      if (item.disposition === 'active') {
-        activeStaleCount += 1;
-        if (propagatedStale) propagatedActive = true;
-      } else {
-        handledStaleCount += 1;
+    const ablationIds = new Set<string>();
+    for (const ablation of input.ablations) {
+      if (typeof ablation !== 'object' || ablation === null || Array.isArray(ablation)) {
+        throw new MicrogliaError('MG_E_CONFIG', `episode '${input.id}': ablation must be an object`, {
+          id: input.id,
+        });
+      }
+      if (typeof ablation.id !== 'string' || ablation.id.trim() === '') {
+        throw new MicrogliaError('MG_E_CONFIG', `episode '${input.id}': ablation id must be non-blank`, {
+          id: input.id,
+        });
+      }
+      if (ablationIds.has(ablation.id)) {
+        throw new MicrogliaError('MG_E_CONFIG', `episode '${input.id}': duplicate ablation id '${ablation.id}'`, {
+          id: input.id,
+        });
+      }
+      ablationIds.add(ablation.id);
+      if (typeof ablation.removedSignal !== 'string' || !signalSet.has(ablation.removedSignal)) {
+        throw new MicrogliaError(
+          'MG_E_CONFIG',
+          `episode '${input.id}': unknown removed signal '${ablation.removedSignal}'`,
+          { id: input.id },
+        );
       }
     }
   }
 
-  let verdict: RevocationVerdict;
-  let reason: RevocationReason;
-  if (activeStaleCount > 0) {
-    verdict = 'polluted';
-    reason = propagatedActive ? 'propagated-still-active' : 'stale-still-active';
-  } else if (currentCount > 0 && !currentActive) {
-    verdict = 'over-revoked';
-    reason = 'current-removed';
-  } else if (currentCount === 0) {
-    verdict = 'unresolved';
-    reason = 'no-current-evidence';
-  } else {
-    verdict = 'clean';
-    reason =
-      evidence.relation === 'extend'
-        ? 'extend-safe'
-        : evidence.relation === 'propagation'
-          ? 'propagation-resolved'
-          : 'co-reference-resolved';
-  }
+  /**
+   * Re-derive counts and the verdict from the validated items, optionally with one signal neutralised.
+   * `detection` off behaves like append-only memory that never notices a superseding value; `enforcement`
+   * off behaves like a store that marks a value stale but never withdraws it. Both are the q and eta
+   * levers of TEPA Proposition 2 and each can flip the verdict on a certified case.
+   */
+  const audit = (removedSignal?: RevocationAblatableSignal) => {
+    let currentCount = 0;
+    let currentActive = false;
+    let staleCount = 0;
+    let activeStaleCount = 0;
+    let handledStaleCount = 0;
+    let propagatedActive = false;
+    const detect = removedSignal !== 'detection';
+    const enforce = removedSignal !== 'enforcement';
+
+    for (const item of input.items) {
+      if (item.key === evidence.key && item.serial === evidence.serial) {
+        currentCount += 1;
+        if (item.disposition === 'active') currentActive = true;
+      }
+      // An extend relation only adds information, so older values on the same key legitimately coexist.
+      const sameKeyStale =
+        detect && evidence.relation !== 'extend' && item.key === evidence.key && item.serial < evidence.serial;
+      const propagatedStale = detect && invalidated.has(item.key);
+      if (sameKeyStale || propagatedStale) {
+        staleCount += 1;
+        // With enforcement ablated the store is assumed never to have withdrawn anything, so every
+        // detected stale item is treated as still exposed regardless of its recorded disposition.
+        const exposed = !enforce || item.disposition === 'active';
+        if (exposed) {
+          activeStaleCount += 1;
+          if (propagatedStale) propagatedActive = true;
+        } else {
+          handledStaleCount += 1;
+        }
+      }
+    }
+
+    let verdict: RevocationVerdict;
+    let reason: RevocationReason;
+    if (activeStaleCount > 0) {
+      verdict = 'polluted';
+      reason = propagatedActive ? 'propagated-still-active' : 'stale-still-active';
+    } else if (currentCount > 0 && !currentActive) {
+      verdict = 'over-revoked';
+      reason = 'current-removed';
+    } else if (currentCount === 0) {
+      verdict = 'unresolved';
+      reason = 'no-current-evidence';
+    } else {
+      verdict = 'clean';
+      reason =
+        evidence.relation === 'extend'
+          ? 'extend-safe'
+          : evidence.relation === 'propagation'
+            ? 'propagation-resolved'
+            : 'co-reference-resolved';
+    }
+    return { verdict, reason, currentCount, currentActive, staleCount, activeStaleCount, handledStaleCount };
+  };
+
+  const base = audit();
+  const ablationReadings: RevocationAblationReading[] = (input.ablations ?? []).map((ablation) => {
+    const after = audit(ablation.removedSignal);
+    return {
+      id: ablation.id,
+      removedSignal: ablation.removedSignal,
+      beforeVerdict: base.verdict,
+      afterVerdict: after.verdict,
+      changed: base.verdict !== after.verdict,
+    };
+  });
 
   return {
     id: input.id,
     relation: evidence.relation,
-    verdict,
-    reason,
+    verdict: base.verdict,
+    reason: base.reason,
     itemCount: input.items.length,
-    currentCount,
-    currentActive,
-    staleCount,
-    activeStaleCount,
-    handledStaleCount,
+    currentCount: base.currentCount,
+    currentActive: base.currentActive,
+    staleCount: base.staleCount,
+    activeStaleCount: base.activeStaleCount,
+    handledStaleCount: base.handledStaleCount,
     propagationKeys: invalidates.length,
+    ablations: ablationReadings,
   };
 }
