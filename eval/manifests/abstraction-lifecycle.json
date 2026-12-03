@@ -1,6 +1,6 @@
 {
-  "schema": "microglia/abstraction-lifecycle@1",
-  "fixtureSchema": "microglia/abstraction-lifecycle-readings@1",
+  "schema": "microglia/abstraction-lifecycle@2",
+  "fixtureSchema": "microglia/abstraction-lifecycle-readings@2",
   "cases": [
     {
       "id": "episode-no-utility",
@@ -11,7 +11,8 @@
         "kind": "exemplar",
         "delta": 0,
         "injected": 0,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": []
       }
     },
     {
@@ -23,7 +24,8 @@
         "kind": "exemplar",
         "delta": -7,
         "injected": 10,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": []
       }
     },
     {
@@ -35,7 +37,8 @@
         "kind": "constraint",
         "delta": 0,
         "injected": 0,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": []
       }
     },
     {
@@ -47,7 +50,8 @@
         "kind": "procedure",
         "delta": 0,
         "injected": 12,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": []
       }
     },
     {
@@ -59,7 +63,8 @@
         "kind": "negative",
         "delta": 0,
         "injected": 0,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": []
       }
     },
     {
@@ -71,7 +76,23 @@
         "kind": "lexicon",
         "delta": -5,
         "injected": 10,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": [
+          {
+            "id": "a-harm",
+            "removedSignal": "harm-detection",
+            "beforeDisposition": "discard",
+            "afterDisposition": "ephemeral",
+            "changed": true
+          },
+          {
+            "id": "a-floor-hold",
+            "removedSignal": "retention-floor",
+            "beforeDisposition": "discard",
+            "afterDisposition": "discard",
+            "changed": false
+          }
+        ]
       }
     },
     {
@@ -83,7 +104,8 @@
         "kind": "constraint",
         "delta": -1,
         "injected": 1,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": []
       }
     },
     {
@@ -95,7 +117,8 @@
         "kind": "procedure",
         "delta": 3,
         "injected": 3,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": []
       }
     },
     {
@@ -107,7 +130,8 @@
         "kind": "constraint",
         "delta": 11,
         "injected": 20,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": []
       }
     },
     {
@@ -119,7 +143,23 @@
         "kind": "abstention",
         "delta": 2,
         "injected": 2,
-        "minInjections": 3
+        "minInjections": 3,
+        "ablations": [
+          {
+            "id": "a-floor",
+            "removedSignal": "retention-floor",
+            "beforeDisposition": "ephemeral",
+            "afterDisposition": "retain",
+            "changed": true
+          },
+          {
+            "id": "a-harm-hold",
+            "removedSignal": "harm-detection",
+            "beforeDisposition": "ephemeral",
+            "afterDisposition": "ephemeral",
+            "changed": false
+          }
+        ]
       }
     },
     {
@@ -131,7 +171,8 @@
         "kind": "procedure",
         "delta": 6,
         "injected": 6,
-        "minInjections": 5
+        "minInjections": 5,
+        "ablations": []
       }
     },
     {
@@ -143,7 +184,8 @@
         "kind": "constraint",
         "delta": 4,
         "injected": 4,
-        "minInjections": 8
+        "minInjections": 8,
+        "ablations": []
       }
     }
   ]

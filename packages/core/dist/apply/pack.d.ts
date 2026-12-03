@@ -1,4 +1,4 @@
-import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate } from '../kernel/index.js';
+import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -293,6 +293,14 @@ export type BuildPackOptions = {
      * recorded on `pack.srGate`; absent means no call, no field and a byte-identical pack.
      */
     readonly srGate?: SrGate;
+    /**
+     * R290: the abstraction-lifecycle gate runs after stale revocation. The host closes over the
+     * deterministic `abstractionLifecycle` function and each item's kind/utility ledger, withholding
+     * ephemeral (unproven) and discard (harmful) guidance while keeping event records and proven rules
+     * (Anti-Persistence, arXiv 2610.27406). Deterministic and total: no `unresolved` rung, no named
+     * silence. The reading is on `pack.alGate`; absent means no call and a byte-identical pack.
+     */
+    readonly alGate?: AlGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map

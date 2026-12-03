@@ -20,8 +20,7 @@ const fixture = JSON.parse(readFileSync(`${ROOT}eval/fixtures/abstraction-lifecy
   schema: string;
   cases: {
     id: string;
-    item: AbstractionLifecycleInput;
-    options?: { minInjections?: number };
+    input: AbstractionLifecycleInput;
   }[];
 };
 const manifest = JSON.parse(readFileSync(`${ROOT}eval/manifests/abstraction-lifecycle.json`, 'utf8')) as {
@@ -37,6 +36,13 @@ const manifest = JSON.parse(readFileSync(`${ROOT}eval/manifests/abstraction-life
       delta: number;
       injected: number;
       minInjections: number;
+      ablations: {
+        id: string;
+        removedSignal: string;
+        beforeDisposition: string;
+        afterDisposition: string;
+        changed: boolean;
+      }[];
     };
   }[];
 };
@@ -66,7 +72,7 @@ describe('R247 product-reader agreement', () => {
 
     it(`case ${source.id}: product and evaluation agree field by field`, () => {
       expect(declared.id).toBe(source.id);
-      const derived = abstractionLifecycle(source.item, source.options);
+      const derived = abstractionLifecycle(source.input);
       const expected = declared.expected;
 
       expect(derived.disposition).toBe(expected.disposition);
@@ -76,6 +82,7 @@ describe('R247 product-reader agreement', () => {
       expect(derived.delta).toBe(expected.delta);
       expect(derived.injected).toBe(expected.injected);
       expect(derived.minInjections).toBe(expected.minInjections);
+      expect(derived.ablations).toEqual(expected.ablations);
     });
   }
 });

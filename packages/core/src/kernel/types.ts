@@ -550,6 +550,11 @@ export type KnowledgePack = {
    * host declared `srGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly srGate?: SrGateReading;
+  /**
+   * What the abstraction-lifecycle gate (R290) read, when a host injected one. Absent unless the
+   * host declared `alGate`, so every pack written before the hook existed is byte-identical.
+   */
+  readonly alGate?: AlGateReading;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
@@ -1194,6 +1199,30 @@ export type SrGateReading = SrGateResult & {
 };
 /** Host-injected stale-revocation gate. `undefined` at every call site means no gate at all. */
 export type SrGate = (input: SrGateInput) => SrGateResult;
+
+export type AlItem = {
+  readonly id: string;
+  readonly text: string;
+};
+export type AlGateInput = {
+  readonly items: readonly AlItem[];
+  /** Inert host context, echoed to the reader; never consulted by the decision. */
+  readonly context: string;
+};
+/** The three Anti-Persistence dispositions, reused verbatim as the gate's native vocabulary. */
+export type AlGateVerdict = 'retain' | 'ephemeral' | 'discard';
+export type AlGateResult = {
+  readonly disposition: AlGateVerdict;
+  readonly reason: string;
+  /** Ids safe to inject (event records and proven abstractions); ephemeral/harmful guidance is withheld. */
+  readonly keptIds: readonly string[];
+};
+export type AlGateReading = AlGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/** Host-injected abstraction-lifecycle gate. `undefined` at every call site means no gate at all. */
+export type AlGate = (input: AlGateInput) => AlGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

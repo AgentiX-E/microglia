@@ -50,6 +50,8 @@ import type {
   CfrGateReading,
   SrGate,
   SrGateReading,
+  AlGate,
+  AlGateReading,
 } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -348,6 +350,14 @@ export type BuildPackOptions = {
    * recorded on `pack.srGate`; absent means no call, no field and a byte-identical pack.
    */
   readonly srGate?: SrGate;
+  /**
+   * R290: the abstraction-lifecycle gate runs after stale revocation. The host closes over the
+   * deterministic `abstractionLifecycle` function and each item's kind/utility ledger, withholding
+   * ephemeral (unproven) and discard (harmful) guidance while keeping event records and proven rules
+   * (Anti-Persistence, arXiv 2610.27406). Deterministic and total: no `unresolved` rung, no named
+   * silence. The reading is on `pack.alGate`; absent means no call and a byte-identical pack.
+   */
+  readonly alGate?: AlGate;
 };
 
 export async function buildPack(
@@ -767,6 +777,23 @@ export async function buildPack(
     withheld: afterCfr.length - afterSr.length,
   };
 
+  // R290: the abstraction-lifecycle gate runs after stale revocation. Anti-Persistence (arXiv 2610.27406)
+  // accumulates event records but treats inferred guidance as temporary unless outcomes license it. The
+  // host closes over the pure `abstractionLifecycle` function and its per-item kind/utility ledger; keptIds
+  // are every survivor minus the ephemeral and harmful ids the reader flags. This is a filter, not a
+  // fail-closed gate: a set emptied by withdrawal is decided by `decideSpeak`.
+  const al = options.alGate?.({
+    items: afterSr.map((item) => ({ id: item.id, text: recallText(item) })),
+    context: query.text,
+  });
+  const alKept = al ? new Set(al.keptIds) : undefined;
+  const afterAl = !alKept ? afterSr : afterSr.filter((item) => alKept.has(item.id));
+  const alReading: AlGateReading | undefined = al && {
+    ...al,
+    candidates: afterSr.length,
+    withheld: afterSr.length - afterAl.length,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -775,7 +802,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterSr.length,
+    selected: afterAl.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -829,6 +856,7 @@ export async function buildPack(
       ...(cpReading === undefined ? {} : { cpGate: cpReading }),
       ...(cfrReading === undefined ? {} : { cfrGate: cfrReading }),
       ...(srReading === undefined ? {} : { srGate: srReading }),
+      ...(alReading === undefined ? {} : { alGate: alReading }),
     };
   }
 
@@ -836,8 +864,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterSr.filter((item) => item.kind !== 'abstention');
-  const absence = afterSr.filter((item) => item.kind === 'abstention');
+  const positive = afterAl.filter((item) => item.kind !== 'abstention');
+  const absence = afterAl.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -878,7 +906,8 @@ export async function buildPack(
   const withSp = spReading === undefined ? withSg : { ...withSg, spGate: spReading };
   const withCp = cpReading === undefined ? withSp : { ...withSp, cpGate: cpReading };
   const withCfr = cfrReading === undefined ? withCp : { ...withCp, cfrGate: cfrReading };
-  return srReading === undefined ? withCfr : { ...withCfr, srGate: srReading };
+  const withSr = srReading === undefined ? withCfr : { ...withCfr, srGate: srReading };
+  return alReading === undefined ? withSr : { ...withSr, alGate: alReading };
 }
 
 /**

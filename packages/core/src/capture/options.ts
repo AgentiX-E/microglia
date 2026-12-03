@@ -28,6 +28,7 @@ import type {
   CpGate,
   CfrGate,
   SrGate,
+  AlGate,
   Clock,
   Json,
   JsonObject,
@@ -305,6 +306,14 @@ export type MicrogliaOptions = {
    * `unresolved` rung, no named silence. The reading is recorded on `pack.srGate`. Absent is byte-identical.
    */
   readonly srGate?: SrGate;
+  /**
+   * R290 abstraction-lifecycle gate, injected after srGate. The host closes over the pure
+   * `abstractionLifecycle` function and each item's kind/utility ledger, withholding ephemeral (unproven)
+   * and discard (harmful) guidance while keeping event records and proven rules (Anti-Persistence,
+   * arXiv 2610.27406). Deterministic and total: no `unresolved` rung, no named silence. The reading is on
+   * `pack.alGate`. Absent is byte-identical.
+   */
+  readonly alGate?: AlGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

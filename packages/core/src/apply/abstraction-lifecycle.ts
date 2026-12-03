@@ -55,11 +55,36 @@ export const LIFECYCLE_REASONS = [
 ] as const;
 export type LifecycleReason = (typeof LIFECYCLE_REASONS)[number];
 
+/**
+ * The two signals an ablation may neutralise, each a lever of Anti-Persistence (arXiv 2610.27406):
+ *  - `harm-detection` off behaves like a curator that cannot see a negative net flip, so a harmful
+ *    abstraction is no longer discarded -- the entry point of error reproduction;
+ *  - `retention-floor` off behaves like a curator with no injection floor, so an unproven positive
+ *    hint is persisted as a stable rule instead of being ephemeral -- the other reproduction lever.
+ */
+export const LIFECYCLE_ABLATABLE_SIGNALS = ['harm-detection', 'retention-floor'] as const;
+export type LifecycleAblatableSignal = (typeof LIFECYCLE_ABLATABLE_SIGNALS)[number];
+export type LifecycleAblation = {
+  readonly id: string;
+  readonly removedSignal: LifecycleAblatableSignal;
+};
+export type LifecycleAblationReading = {
+  readonly id: string;
+  readonly removedSignal: LifecycleAblatableSignal;
+  readonly beforeDisposition: LifecycleDisposition;
+  readonly afterDisposition: LifecycleDisposition;
+  readonly changed: boolean;
+};
+
 /** The kinds whose instances are claims (temporary abstractions), mirroring `isEventKind`. */
 const CLAIM_KINDS = new Set(['constraint', 'negative', 'lexicon', 'procedure', 'abstention']);
 const ALL_KINDS = new Set([...CLAIM_KINDS, 'exemplar']);
 
-/** The minimal shape the decision needs; deliberately structural, not the full `KnowledgeItem`. */
+/**
+ * The minimal shape the decision needs; deliberately structural, not the full `KnowledgeItem`.
+ * `minInjections` and `ablations` may be inlined on a single input object (the evaluation calls the
+ * product with one argument) or supplied through the second `options` argument (the product API).
+ */
 export type AbstractionLifecycleInput = {
   readonly id: string;
   readonly kind: string;
@@ -68,11 +93,15 @@ export type AbstractionLifecycleInput = {
     readonly flippedUp: number;
     readonly flippedDown: number;
   };
+  readonly minInjections?: number;
+  readonly ablations?: readonly LifecycleAblation[];
 };
 
 export type AbstractionLifecycleOptions = {
   /** Minimum injected outcomes before a positive abstraction may be persisted. Default 3, integer >= 1. */
   readonly minInjections?: number;
+  /** Ablations to evaluate against the baseline decision. */
+  readonly ablations?: readonly LifecycleAblation[];
 };
 
 export type AbstractionLifecycleDecision = {
@@ -84,6 +113,7 @@ export type AbstractionLifecycleDecision = {
   readonly delta: number;
   readonly injected: number;
   readonly minInjections: number;
+  readonly ablations: readonly LifecycleAblationReading[];
 };
 
 function integerIn(value: number, name: string, id: string): void {
@@ -116,12 +146,17 @@ export function abstractionLifecycle(
     });
   }
 
-  const minInjections = options.minInjections ?? 3;
+  // The floor and ablations may be carried inline on the input (single-argument evaluation calls) or on the
+  // options argument (the product API). Inline values take precedence so both callers read the same bytes.
+  const floor = options.minInjections ?? item.minInjections ?? 3;
+  const minInjections = floor;
   if (!Number.isInteger(minInjections) || minInjections < 1) {
     throw new MicrogliaError('MG_E_CONFIG', 'minInjections must be a positive integer', {
       minInjections,
     });
   }
+  const rawAblations = options.ablations ?? item.ablations ?? [];
+  const signalSet = new Set<string>(LIFECYCLE_ABLATABLE_SIGNALS);
 
   const utility = item.utility;
   let injected = 0;
@@ -146,36 +181,85 @@ export function abstractionLifecycle(
     delta = utility.flippedUp - utility.flippedDown;
   }
 
+  // Guard the real bytes once, before any ablation: an ablation never relaxes a guard.
+  if (!Array.isArray(rawAblations)) {
+    throw new MicrogliaError('MG_E_CONFIG', `item '${item.id}': ablations must be an array`, {
+      id: item.id,
+    });
+  }
+  const ablationIds = new Set<string>();
+  for (const ablation of rawAblations) {
+    if (typeof ablation !== 'object' || ablation === null || Array.isArray(ablation)) {
+      throw new MicrogliaError('MG_E_CONFIG', `item '${item.id}': ablation must be an object`, {
+        id: item.id,
+      });
+    }
+    if (typeof ablation.id !== 'string' || ablation.id.trim() === '') {
+      throw new MicrogliaError('MG_E_CONFIG', `item '${item.id}': ablation id must be non-blank`, {
+        id: item.id,
+      });
+    }
+    if (ablationIds.has(ablation.id)) {
+      throw new MicrogliaError(
+        'MG_E_CONFIG',
+        `item '${item.id}': duplicate ablation id '${ablation.id}'`,
+        { id: item.id },
+      );
+    }
+    ablationIds.add(ablation.id);
+    if (typeof ablation.removedSignal !== 'string' || !signalSet.has(ablation.removedSignal)) {
+      throw new MicrogliaError(
+        'MG_E_CONFIG',
+        `item '${item.id}': unknown removed signal '${ablation.removedSignal}'`,
+        { id: item.id },
+      );
+    }
+  }
+
   // CLAIM_KINDS is the complement of the single event kind; ALL_KINDS was validated above, so membership here
   // is exactly "this is an abstraction". Kept as a named set so a future event kind cannot be misclassified.
   const isEvent = !CLAIM_KINDS.has(item.kind);
 
-  let disposition: LifecycleDisposition;
-  let reason: LifecycleReason;
-  if (isEvent) {
-    disposition = 'retain';
-    reason = 'event-record';
-  } else if (delta < 0) {
-    disposition = 'discard';
-    reason = 'harmful-abstraction';
-  } else if (delta > 0 && injected >= minInjections) {
-    disposition = 'retain';
-    reason = 'stable-help';
-  } else if (delta > 0) {
-    disposition = 'ephemeral';
-    reason = 'insufficient-outcomes';
-  } else {
-    disposition = 'ephemeral';
-    reason = 'no-signal';
-  }
+  /** Re-derive the ladder with one signal neutralised. Guard values are already fixed above. */
+  const decideOf = (removedSignal?: LifecycleAblatableSignal): {
+    disposition: LifecycleDisposition;
+    reason: LifecycleReason;
+  } => {
+    const detectHarm = removedSignal !== 'harm-detection';
+    const appliedFloor = removedSignal === 'retention-floor' ? 1 : minInjections;
+    if (isEvent) {
+      return { disposition: 'retain', reason: 'event-record' };
+    } else if (detectHarm && delta < 0) {
+      return { disposition: 'discard', reason: 'harmful-abstraction' };
+    } else if (delta > 0 && injected >= appliedFloor) {
+      return { disposition: 'retain', reason: 'stable-help' };
+    } else if (delta > 0) {
+      return { disposition: 'ephemeral', reason: 'insufficient-outcomes' };
+    }
+    // With harm detection ablated a negative flip is invisible: it collapses to "no signal".
+    return { disposition: 'ephemeral', reason: 'no-signal' };
+  };
+
+  const base = decideOf();
+  const ablationReadings: LifecycleAblationReading[] = rawAblations.map((ablation) => {
+    const after = decideOf(ablation.removedSignal);
+    return {
+      id: ablation.id,
+      removedSignal: ablation.removedSignal,
+      beforeDisposition: base.disposition,
+      afterDisposition: after.disposition,
+      changed: base.disposition !== after.disposition,
+    };
+  });
 
   return {
-    disposition,
-    reason,
+    disposition: base.disposition,
+    reason: base.reason,
     id: item.id,
     kind: item.kind,
     delta,
     injected,
     minInjections,
+    ablations: ablationReadings,
   };
 }

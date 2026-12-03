@@ -6,7 +6,7 @@
  * discover the rest when it needs it. Nothing here renders UI, opens a socket,
  * or knows what a "user" is beyond a hashed actor type.
  */
-import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
+import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';
@@ -274,6 +274,14 @@ export type MicrogliaOptions = {
      * `unresolved` rung, no named silence. The reading is recorded on `pack.srGate`. Absent is byte-identical.
      */
     readonly srGate?: SrGate;
+    /**
+     * R290 abstraction-lifecycle gate, injected after srGate. The host closes over the pure
+     * `abstractionLifecycle` function and each item's kind/utility ledger, withholding ephemeral (unproven)
+     * and discard (harmful) guidance while keeping event records and proven rules (Anti-Persistence,
+     * arXiv 2610.27406). Deterministic and total: no `unresolved` rung, no named silence. The reading is on
+     * `pack.alGate`. Absent is byte-identical.
+     */
+    readonly alGate?: AlGate;
     /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
     readonly credit?: boolean;
     /**

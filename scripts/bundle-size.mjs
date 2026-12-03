@@ -294,10 +294,15 @@ import { build } from 'esbuild';
  * raw (140 over the 62,550 ceiling) and 21,157 gzip (7 over the 21,150 ceiling). Both crossed, so both
  * are raised deliberately to 62,850 (160 headroom) and 21,300 (143 headroom), each recorded beside the
  * measurement that forced it.
+ *
+ * R290 wired the twenty-first gate (abstraction lifecycle). The AlGate type family, the pack.ts call site,
+ * the capture-layer passthrough and the ablation-aware abstractionLifecycle reader add real bytes: measured
+ * 63,037 raw (187 over the 62,850 ceiling) while gzip 21,234 stayed under 21,300. Only raw crossed, so only
+ * raw is raised deliberately to 63,250 (213 headroom), recorded beside the measurement that forced it.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 62850, gzip: 21300 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 63250, gzip: 21300 },
 ];
 
 const probe = process.argv.includes('--probe');

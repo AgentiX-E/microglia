@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { MicrogliaError } from '../../kernel/index.js';
 import {
   abstractionLifecycle,
+  LIFECYCLE_ABLATABLE_SIGNALS,
   LIFECYCLE_DISPOSITIONS,
   LIFECYCLE_REASONS,
   type AbstractionLifecycleInput,
+  type LifecycleAblation,
 } from '../abstraction-lifecycle.js';
 
 describe('abstractionLifecycle — Anti-Persistence experience/abstraction separation (R247)', () => {
@@ -165,6 +167,77 @@ describe('abstractionLifecycle — Anti-Persistence experience/abstraction separ
       expect(() =>
         abstractionLifecycle(claim({ utility: { injected: 2, flippedUp: 1, flippedDown: 2 } })),
       ).toThrow(MicrogliaError);
+    });
+  });
+
+  describe('one-signal ablations (R290, Anti-Persistence levers)', () => {
+    it('exposes the closed, ordered signal vocabulary', () => {
+      expect(LIFECYCLE_ABLATABLE_SIGNALS).toEqual(['harm-detection', 'retention-floor']);
+    });
+
+    it('harm-detection ablation reclassifies a harmful rule instead of discarding it', () => {
+      const item = claim({
+        utility: { injected: 10, flippedUp: 2, flippedDown: 7 },
+      });
+      const ablations: LifecycleAblation[] = [{ id: 'a-harm', removedSignal: 'harm-detection' }];
+      const d = abstractionLifecycle(item, { ablations });
+      expect(d.disposition).toBe('discard');
+      expect(d.ablations).toHaveLength(1);
+      expect(d.ablations[0]).toMatchObject({
+        id: 'a-harm',
+        removedSignal: 'harm-detection',
+        beforeDisposition: 'discard',
+        afterDisposition: 'ephemeral',
+        changed: true,
+      });
+    });
+
+    it('retention-floor ablation persists an unproven hint', () => {
+      const item = claim({ utility: { injected: 2, flippedUp: 2, flippedDown: 0 } });
+      const ablations: LifecycleAblation[] = [{ id: 'a-floor', removedSignal: 'retention-floor' }];
+      const d = abstractionLifecycle(item, { ablations });
+      expect(d.disposition).toBe('ephemeral');
+      expect(d.ablations[0]).toMatchObject({
+        beforeDisposition: 'ephemeral',
+        afterDisposition: 'retain',
+        changed: true,
+      });
+    });
+
+    it('an inert ablation is recorded as a hold, not a flip', () => {
+      const item = claim({ utility: { injected: 10, flippedUp: 2, flippedDown: 7 } });
+      const ablations: LifecycleAblation[] = [{ id: 'a-floor', removedSignal: 'retention-floor' }];
+      const d = abstractionLifecycle(item, { ablations });
+      expect(d.ablations[0]!.changed).toBe(false);
+      expect(d.ablations[0]!.afterDisposition).toBe('discard');
+    });
+
+    it('accepts ablations inlined on a single input argument', () => {
+      const d = abstractionLifecycle({
+        id: 'k1',
+        kind: 'constraint',
+        utility: { injected: 10, flippedUp: 2, flippedDown: 7 },
+        ablations: [{ id: 'a-harm', removedSignal: 'harm-detection' }],
+      });
+      expect(d.ablations[0]!.changed).toBe(true);
+    });
+
+    it('refuses an unknown removed signal', () => {
+      const item = claim();
+      expect(() =>
+        abstractionLifecycle(item, {
+          ablations: [{ id: 'a', removedSignal: 'telepathy' as never }],
+        }),
+      ).toThrow(MicrogliaError);
+    });
+
+    it('refuses duplicate ablation ids', () => {
+      const item = claim();
+      const ablations: LifecycleAblation[] = [
+        { id: 'a', removedSignal: 'harm-detection' },
+        { id: 'a', removedSignal: 'retention-floor' },
+      ];
+      expect(() => abstractionLifecycle(item, { ablations })).toThrow(MicrogliaError);
     });
   });
 

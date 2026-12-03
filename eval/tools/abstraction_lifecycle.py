@@ -35,10 +35,11 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "eval" / "fixtures" / "abstraction-lifecycle.json"
 MANIFEST = ROOT / "eval" / "manifests" / "abstraction-lifecycle.json"
 
-SCHEMA = "microglia/abstraction-lifecycle@1"
-FIXTURE_SCHEMA = "microglia/abstraction-lifecycle-readings@1"
+SCHEMA = "microglia/abstraction-lifecycle@2"
+FIXTURE_SCHEMA = "microglia/abstraction-lifecycle-readings@2"
 DISPOSITIONS = ("retain", "ephemeral", "discard")
 REASONS = ("event-record", "stable-help", "harmful-abstraction", "insufficient-outcomes", "no-signal")
+SIGNALS = ("harm-detection", "retention-floor")
 CLAIM_KINDS = ("constraint", "negative", "lexicon", "procedure", "abstention")
 EVENT_KIND = "exemplar"
 DEFAULT_MIN_INJECTIONS = 3
@@ -66,10 +67,17 @@ def is_int(value: object) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
-def decide(item: dict, options: dict, min_injections: int) -> dict:
-    """Re-derive one lifecycle decision from an item's bytes. No shared code with the product."""
+def decide(item: dict, options: dict, min_injections: int, removed_signal: str | None = None) -> dict:
+    """Re-derive one lifecycle decision from an item's bytes. No shared code with the product.
+
+    `removed_signal` neutralises one Anti-Persistence lever: `harm-detection` hides a negative net
+    flip (the error-reproduction entry point); `retention-floor` drops the injection floor so an
+    unproven hint is persisted. Guards run on the real bytes regardless of the ablation.
+    """
     if not is_int(min_injections) or min_injections < 1:
         raise Refusal(f"minInjections must be a positive integer: {min_injections!r}")
+    if removed_signal is not None and removed_signal not in SIGNALS:
+        raise Refusal(f"unknown removed signal: {removed_signal!r}")
 
     item_id = item.get("id")
     if not isinstance(item_id, str) or item_id.strip() == "":
@@ -95,11 +103,13 @@ def decide(item: dict, options: dict, min_injections: int) -> dict:
         injected = utility["injected"]
         delta = up - down
 
+    detect_harm = removed_signal != "harm-detection"
+    applied_floor = 1 if removed_signal == "retention-floor" else min_injections
     if kind == EVENT_KIND:
         disposition, reason = "retain", "event-record"
-    elif delta < 0:
+    elif detect_harm and delta < 0:
         disposition, reason = "discard", "harmful-abstraction"
-    elif delta > 0 and injected >= min_injections:
+    elif delta > 0 and injected >= applied_floor:
         disposition, reason = "retain", "stable-help"
     elif delta > 0:
         disposition, reason = "ephemeral", "insufficient-outcomes"
@@ -115,6 +125,40 @@ def decide(item: dict, options: dict, min_injections: int) -> dict:
         "injected": injected,
         "minInjections": min_injections,
     }
+
+
+def audit(inp: dict) -> dict:
+    """The replay's single-argument entry: one input object, baseline plus every ablation reading."""
+    if not isinstance(inp, dict):
+        raise Refusal("audit input must be an object")
+    options = {"minInjections": inp.get("minInjections", DEFAULT_MIN_INJECTIONS)}
+    min_injections = options["minInjections"]
+    raw_ablations = inp.get("ablations", [])
+    if not isinstance(raw_ablations, list):
+        raise Refusal("ablations must be an array")
+    seen: set[str] = set()
+    for ablation in raw_ablations:
+        if not isinstance(ablation, dict):
+            raise Refusal("ablation must be an object")
+        aid = ablation.get("id")
+        if not isinstance(aid, str) or aid.strip() == "" or aid in seen:
+            raise Refusal(f"ablation id missing or duplicated: {aid!r}")
+        seen.add(aid)
+        if ablation.get("removedSignal") not in SIGNALS:
+            raise Refusal(f"unknown removed signal: {ablation.get('removedSignal')!r}")
+    base = decide(inp, options, min_injections)
+    readings: list[dict] = []
+    for ablation in raw_ablations:
+        after = decide(inp, options, min_injections, ablation["removedSignal"])
+        readings.append({
+            "id": ablation["id"],
+            "removedSignal": ablation["removedSignal"],
+            "beforeDisposition": base["disposition"],
+            "afterDisposition": after["disposition"],
+            "changed": base["disposition"] != after["disposition"],
+        })
+    base["ablations"] = readings
+    return base
 
 
 def build(fixture: dict) -> dict:
@@ -134,14 +178,12 @@ def build(fixture: dict) -> dict:
         if case_id in by_id:
             raise Refusal(f"duplicate case id: {case_id}")
         by_id.add(case_id)
-        item = case.get("item")
-        if not isinstance(item, dict):
-            raise Refusal(f"case {case_id}: item must be an object")
-        options = case.get("options", {})
-        if not isinstance(options, dict):
-            raise Refusal(f"case {case_id}: options must be an object")
-        min_injections = options.get("minInjections", DEFAULT_MIN_INJECTIONS)
-        result = decide(item, options, min_injections)
+        single_input = case.get("input")
+        if not isinstance(single_input, dict):
+            raise Refusal(f"case {case_id}: input must be an object")
+        # `audit` reads the floor and ablations inline from the same single input object the replay and
+        # the shipped TypeScript product receive, so all three readers bind identical bytes.
+        result = audit(single_input)
         readings.append({"id": case_id, "expected": result})
 
     return {
@@ -199,6 +241,28 @@ def check(manifest: dict) -> None:
             derived = ("ephemeral", "no-signal")
         if (disposition, reason) != derived:
             raise Refusal(f"case {case_id}: decision disagrees with the ladder")
+        # Every ablation reading must be internally consistent and name a known signal.
+        ablations = expected.get("ablations")
+        if not isinstance(ablations, list):
+            raise Refusal(f"case {case_id}: ablations missing")
+        seen_ablations: set[str] = set()
+        for reading in ablations:
+            if not isinstance(reading, dict):
+                raise Refusal(f"case {case_id}: ablation reading must be an object")
+            aid = reading.get("id")
+            if not isinstance(aid, str) or aid.strip() == "" or aid in seen_ablations:
+                raise Refusal(f"case {case_id}: ablation id missing or duplicated: {aid!r}")
+            seen_ablations.add(aid)
+            if reading.get("removedSignal") not in SIGNALS:
+                raise Refusal(f"case {case_id}: unknown removed signal")
+            before = reading.get("beforeDisposition")
+            after = reading.get("afterDisposition")
+            if before not in DISPOSITIONS or after not in DISPOSITIONS:
+                raise Refusal(f"case {case_id}: ablation disposition unknown")
+            if reading.get("changed") is not (before != after):
+                raise Refusal(f"case {case_id}: ablation changed flag drifted")
+            if before != disposition:
+                raise Refusal(f"case {case_id}: ablation baseline drifted from decision")
 
 
 def verify(fixture: dict, manifest: dict) -> None:
@@ -294,11 +358,29 @@ def self_test(fixture_path: Path, manifest_path: Path) -> int:
         for bad_fixture in (
             {"schema": FIXTURE_SCHEMA, "cases": []},
             {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x"}]},
-            {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x", "item": {}}, {"id": "x", "item": {}}]},
-            {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x", "item": 1}]},
-            {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x", "item": {}, "options": 1}]},
+            {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x", "input": {}}, {"id": "x", "input": {}}]},
+            {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x", "input": 1}]},
+            {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x", "input": {"id": "i", "kind": "constraint", "ablations": 1}}]},
+            {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x", "input": {"id": "i", "kind": "constraint", "ablations": [1]}}]},
+            {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x", "input": {"id": "i", "kind": "constraint", "ablations": [{"id": "a", "removedSignal": "telepathy"}]}}]},
+            {"schema": FIXTURE_SCHEMA, "cases": [{"id": "x", "input": {"id": "i", "kind": "constraint", "ablations": [{"id": "a", "removedSignal": "harm-detection"}, {"id": "a", "removedSignal": "retention-floor"}]}}]},
         ):
             refuse(lambda f=bad_fixture: build(f), f"build refuses malformed fixture {bad_fixture!r}")
+
+        # An ablation reading must be internally consistent: a flipped changed flag, a baseline that
+        # disagrees with the decision, and an unknown disposition are each refused by check.
+        bad_ablation_manifest = json.loads(json.dumps(built))
+        bad_ablation_manifest["cases"][0]["expected"]["ablations"] = [{
+            "id": "a", "removedSignal": "harm-detection", "beforeDisposition": "retain",
+            "afterDisposition": "retain", "changed": True,
+        }]
+        refuse(lambda: check(bad_ablation_manifest), "check refuses ablation changed-flag drift")
+        bad_ablation_manifest = json.loads(json.dumps(built))
+        bad_ablation_manifest["cases"][0]["expected"]["ablations"] = [{
+            "id": "a", "removedSignal": "harm-detection", "beforeDisposition": "discard",
+            "afterDisposition": "ephemeral", "changed": True,
+        }]
+        refuse(lambda: check(bad_ablation_manifest), "check refuses ablation baseline drift")
 
         # Tamper the manifest and let check/verify refuse.
         tampered = json.loads(json.dumps(built))

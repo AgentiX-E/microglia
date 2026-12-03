@@ -137,6 +137,11 @@ export class Microglia {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     srGate;
+    /**
+     * See `MicrogliaOptions.alGate`; `undefined` means this host injects no abstraction-lifecycle gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    alGate;
     creditEnabled;
     corroborationFloor;
     /**
@@ -195,6 +200,7 @@ export class Microglia {
         this.cpGate = options.cpGate;
         this.cfrGate = options.cfrGate;
         this.srGate = options.srGate;
+        this.alGate = options.alGate;
         this.creditEnabled = options.credit ?? true;
         this.editSemantics = options.editSemantics;
         this.corroborationFloor = options.corroborationFloor;
@@ -306,6 +312,8 @@ export class Microglia {
             ...(this.cfrGate === undefined ? {} : { cfrGate: this.cfrGate }),
             // R289: absent on every host that injected no stale-revocation gate, so the pack is byte-identical.
             ...(this.srGate === undefined ? {} : { srGate: this.srGate }),
+            // R290: absent on every host that injected no abstraction-lifecycle gate, so the pack is byte-identical.
+            ...(this.alGate === undefined ? {} : { alGate: this.alGate }),
         });
         // An empty pack for a reason is not the same as an empty pack for no reason, and a
         // host that cannot tell them apart will read this silence as a retrieval failure.
