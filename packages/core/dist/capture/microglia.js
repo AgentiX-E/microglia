@@ -127,6 +127,11 @@ export class Microglia {
      * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
      */
     cpGate;
+    /**
+     * See `MicrogliaOptions.cfrGate`; `undefined` means this host injects no critical-fact routing gate.
+     * Kept as a callback rather than imported so the core bundle does not carry the gate's bytes.
+     */
+    cfrGate;
     creditEnabled;
     corroborationFloor;
     /**
@@ -183,6 +188,7 @@ export class Microglia {
         this.sgGate = options.sgGate;
         this.spGate = options.spGate;
         this.cpGate = options.cpGate;
+        this.cfrGate = options.cfrGate;
         this.creditEnabled = options.credit ?? true;
         this.editSemantics = options.editSemantics;
         this.corroborationFloor = options.corroborationFloor;
@@ -290,6 +296,8 @@ export class Microglia {
             ...(this.spGate === undefined ? {} : { spGate: this.spGate }),
             // R287: absent on every host that injected no context-pollution gate, so the pack is byte-identical.
             ...(this.cpGate === undefined ? {} : { cpGate: this.cpGate }),
+            // R288: absent on every host that injected no critical-fact routing gate, so the pack is byte-identical.
+            ...(this.cfrGate === undefined ? {} : { cfrGate: this.cfrGate }),
         });
         // An empty pack for a reason is not the same as an empty pack for no reason, and a
         // host that cannot tell them apart will read this silence as a retrieval failure.

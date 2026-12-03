@@ -26,6 +26,7 @@ import type {
   SgGate,
   SpGate,
   CpGate,
+  CfrGate,
   Clock,
   Json,
   JsonObject,
@@ -287,6 +288,14 @@ export type MicrogliaOptions = {
    * `pack.cpGate`. Absent is byte-identical.
    */
   readonly cpGate?: CpGate;
+  /**
+   * R288 critical-fact routing gate, injected after cpGate. The host closes over the pure
+   * `criticalFactRouting` function and each item's routing ledger (necessity / semantic distance /
+   * bridge / risk) plus the resident budget, promoting far bridged facts that retrieval cannot surface
+   * to the resident state (InMind, arXiv 2607.24368). Deterministic and total: no `unresolved` rung,
+   * no named silence. The reading is recorded on `pack.cfrGate`. Absent is byte-identical.
+   */
+  readonly cfrGate?: CfrGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

@@ -1,4 +1,4 @@
-import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate } from '../kernel/index.js';
+import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -274,6 +274,16 @@ export type BuildPackOptions = {
      * no field and a byte-identical pack.
      */
     readonly cpGate?: CpGate;
+    /**
+     * R288 critical-fact routing gate, injected after cpGate. Answers which facts must stay visible
+     * because query-conditioned retrieval cannot surface them: `stay-resident` keeps the far bridged
+     * facts promoted to resident state; `stay-retrievable` keeps facts reachable by relevance; `drop`
+     * discards unnecessary facts; `overflow` keeps only the facts that fit the resident budget and
+     * withholds the rest. Deterministic and total, so no `unresolved` rung and no named silence. The
+     * reading is recorded on `pack.cfrGate`; the host closes over the pure `criticalFactRouting`
+     * function and its routing ledger; absent means no call, no field and a byte-identical pack.
+     */
+    readonly cfrGate?: CfrGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map

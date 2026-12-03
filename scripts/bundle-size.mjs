@@ -283,10 +283,15 @@ import { build } from 'esbuild';
  * the capture-layer passthrough add real bytes: measured 61,987 raw (187 over the 61,800 ceiling) and
  * 20,978 gzip (28 over the 20,950 ceiling). Both crossed, so both are raised deliberately to 62,150
  * (163 headroom) and 21,050 (72 headroom). Both moves are recorded beside the measurement that forced them.
+ *
+ * R288 wired the nineteenth gate (critical-fact routing). The CfrGate type family, the pack.ts call site
+ * and the capture-layer passthrough add real bytes: measured 62,343 raw (193 over the 62,150 ceiling) and
+ * 21,067 gzip (17 over the 21,050 ceiling). Both crossed, so both are raised deliberately to 62,550
+ * (207 headroom) and 21,150 (83 headroom). Both moves are recorded beside the measurement that forced them.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 62150, gzip: 21050 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 62550, gzip: 21150 },
 ];
 
 const probe = process.argv.includes('--probe');

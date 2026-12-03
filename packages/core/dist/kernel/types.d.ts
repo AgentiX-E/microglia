@@ -505,6 +505,11 @@ export type KnowledgePack = {
      * host declared `cpGate`, so every pack written before the hook existed is byte-identical.
      */
     readonly cpGate?: CpGateReading;
+    /**
+     * What the critical-fact routing gate (R288) read, when a host injected one. Absent unless the
+     * host declared `cfrGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly cfrGate?: CfrGateReading;
 };
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
 export type CcGateItem = {
@@ -1080,6 +1085,28 @@ export type CpGateReading = CpGateResult & {
 };
 /** Host-injected context-pollution gate. `undefined` at every call site means no gate at all. */
 export type CpGate = (input: CpGateInput) => CpGateResult;
+export type CfrItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type CfrGateInput = {
+    readonly items: readonly CfrItem[];
+    /** Inert host context, echoed to the reader; never consulted by the decision. */
+    readonly context: string;
+};
+export type CfrGateVerdict = 'drop' | 'stay-retrievable' | 'stay-resident' | 'overflow';
+export type CfrGateResult = {
+    readonly verdict: CfrGateVerdict;
+    readonly reason: string;
+    /** Ids safe to inject (resident blind spots plus retrievable facts); every other id is withheld. */
+    readonly keptIds: readonly string[];
+};
+export type CfrGateReading = CfrGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected critical-fact routing gate. `undefined` at every call site means no gate at all. */
+export type CfrGate = (input: CfrGateInput) => CfrGateResult;
 /** The five ways a pack comes back empty. */
 export declare const SPEAK_SILENCES: readonly ["nothing-matched", "nothing-covered", "nothing-corroborated", "nothing-selected", "no-leader"];
 export type SpeakSilence = (typeof SPEAK_SILENCES)[number];

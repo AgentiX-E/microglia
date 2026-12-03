@@ -363,6 +363,21 @@ export async function buildPack(query, options) {
         candidates: afterSp.length,
         withheld: afterSp.length - afterCp.length,
     };
+    // R288: the critical-fact routing gate runs after context pollution. It asks which facts must stay
+    // visible because the query-conditioned retriever cannot surface them. The host closes over the pure
+    // `criticalFactRouting` function and its routing ledger; keptIds are the resident blind spots plus
+    // the retrievable facts, and everything else (unnecessary, over-budget blind spots) is withheld.
+    const cfr = options.cfrGate?.({
+        items: afterCp.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const cfrKept = cfr ? new Set(cfr.keptIds) : undefined;
+    const afterCfr = !cfrKept ? afterCp : afterCp.filter((item) => cfrKept.has(item.id));
+    const cfrReading = cfr && {
+        ...cfr,
+        candidates: afterCp.length,
+        withheld: afterCp.length - afterCfr.length,
+    };
     // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
     // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
     // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -371,7 +386,7 @@ export async function buildPack(query, options) {
         candidates: hits.length,
         afterCoverage: byRelevance.length,
         afterEvidence: eligible.length,
-        selected: afterCp.length,
+        selected: afterCfr.length,
         scores: eligible.map((hit) => hit.score),
         speakMargin: Math.max(0, options.speakMargin ?? 0),
     });
@@ -423,14 +438,15 @@ export async function buildPack(query, options) {
             ...(sgReading === undefined ? {} : { sgGate: sgReading }),
             ...(spReading === undefined ? {} : { spGate: spReading }),
             ...(cpReading === undefined ? {} : { cpGate: cpReading }),
+            ...(cfrReading === undefined ? {} : { cfrGate: cfrReading }),
         };
     }
     // An abstention is not a rule: it may only speak when nothing confident can. A
     // pack that carries both tells the model "here is the convention" and "there is
     // no answer" at once, and the model resolves that contradiction by answering.
     const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-    const positive = afterCp.filter((item) => item.kind !== 'abstention');
-    const absence = afterCp.filter((item) => item.kind === 'abstention');
+    const positive = afterCfr.filter((item) => item.kind !== 'abstention');
+    const absence = afterCfr.filter((item) => item.kind === 'abstention');
     const confident = positive.some((item) => item.trust >= floorTrust);
     const chosen = confident || absence.length === 0
         ? positive
@@ -463,7 +479,8 @@ export async function buildPack(query, options) {
     const withDt = dtReading === undefined ? withCf : { ...withCf, dtGate: dtReading };
     const withSg = sgReading === undefined ? withDt : { ...withDt, sgGate: sgReading };
     const withSp = spReading === undefined ? withSg : { ...withSg, spGate: spReading };
-    return cpReading === undefined ? withSp : { ...withSp, cpGate: cpReading };
+    const withCp = cpReading === undefined ? withSp : { ...withSp, cpGate: cpReading };
+    return cfrReading === undefined ? withCp : { ...withCp, cfrGate: cfrReading };
 }
 /**
  * The fold, or nothing when the host cannot name a shape.

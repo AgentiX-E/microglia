@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 79 | 22,236 | **0** |
+| `core` | 79 | 22,312 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -2053,3 +2053,17 @@ The native verdict vocabulary is bound to the replay through an explicit disposi
 `pnpm check` passes with the full suite green. The replay grew from fourteen gates / 186 cases to fifteen gates / 198 cases (schema `@9`), with the cpGate five-signal ablation measurable and H1–H5 all HELD. The README layer census moved from 22,155 to 22,236 core lines; bundle ceilings were raised deliberately only after measurement: raw 61,987 (187 over the old 61,800) and gzip 20,978 (28 over the old 20,950) → 62,150 raw / 21,050 gzip, both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
 ![R287 context-pollution replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r287-context-pollution-replay.png)
+
+## R288 — critical-fact routing: keeping the decisive fact visible
+
+The nineteenth runtime gate is in. Every gate from R244 to R287 decides *after* retrieval which memory is written, trusted, revoked, assembled, scoped or trimmed. None asks the question that "Keep It InMind" (Li, Du, Xu, Mao; USTC / Metastone; arXiv 2607.24368, 2026-07-27) makes impossible to ignore: **a memory that is needed will resemble the query that needs it** — until it does not. A tree-nut allergy must change a macaron answer through almond flour, yet the two texts share no retrieval cue. With the decisive memory placed in context a backbone answers 84.0%; when it must be retrieved, six vector/graph/agentic systems reach at most 14.4%. An 8×-dimensionality embedding leaves the gap essentially intact; an always-in-state probe recovers most of it, locating the failure in the query-conditioned interface itself. The open problem is **routing**: deciding which facts must stay resident.
+
+`criticalFactRouting` has been a field-by-field certified pure function since R260 (shipped TypeScript product, independent Python reader, manifest fixture) but was never called by the product — the same "product outside evaluation" gap R254 exposed for experience-gate. R288 wires it as `cfrGate`, injected after `cpGate` through the same host-injected seam. The host closes over the pure function and its per-item routing ledger (necessity / semantic distance / bridge / risk) plus the resident budget; the runtime imports no gate module and sees only candidate ids and text.
+
+The severity ladder is strict by severity, not check order: `resident-overflow` > `implicit-association` > `retrievable` > `unnecessary` > `no-candidates`. Its four verdicts are real product decisions: `stay-resident` promotes a necessary, far, bridged blind spot into the always-visible state (`keptIds` = resident + retrievable ids); `stay-retrievable` keeps a fact reachable by relevance; `drop` discards an unnecessary fact; `overflow` keeps only the high-risk facts that fit the resident budget and withholds the rest. Falsifiable boundaries are pinned — distance uses `>=`, budget overflow uses strict `>`, and a far fact with no bridge is not a blind spot. Four real ablations (bridge / distance / necessity / budget) make each signal's marginal contribution measurable.
+
+The native verdict vocabulary is bound to the replay through an explicit disposition map (`drop` to neutralised, `stay-retrievable` and `stay-resident` to clean, `overflow` to reweighted), never flattened. `cfrGate` is orthogonal to every earlier gate: it is the only write/routing-time visibility gate, reading routing metadata rather than post-retrieval content. With no gate injected, the pack stays byte-identical and the reading is absent.
+
+`pnpm check` passes with the full suite green. The replay grew from fifteen gates / 198 cases to sixteen gates / 212 cases (schema `@10`), with the cfrGate four-signal ablation measurable and H1–H5 all HELD. The README layer census moved from 22,236 to 22,312 core lines; bundle ceilings were raised deliberately only after measurement: raw 62,343 (193 over the old 62,150) and gzip 21,067 (17 over the old 21,050) → 62,550 raw / 21,150 gzip, both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
+
+![R288 critical-fact routing replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r288-critical-fact-routing-replay.png)
