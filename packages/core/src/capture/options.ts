@@ -29,6 +29,7 @@ import type {
   CfrGate,
   SrGate,
   AlGate,
+  CaGate,
   Clock,
   Json,
   JsonObject,
@@ -314,6 +315,14 @@ export type MicrogliaOptions = {
    * `pack.alGate`. Absent is byte-identical.
    */
   readonly alGate?: AlGate;
+  /**
+   * R291 consistency-admission gate, injected after alGate. The host closes over the pure
+   * `consistencyAdmission` function and each item's source-support evidence, withholding facts
+   * contradicted by or insufficiently supported by their source context (ConsistencyGate,
+   * arXiv 2607.22962). Deterministic and total: no `unresolved` rung, no named silence. The reading is
+   * on `pack.caGate`. Absent is byte-identical.
+   */
+  readonly caGate?: CaGate;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

@@ -1,4 +1,4 @@
-import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate } from '../kernel/index.js';
+import type { AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, KnowledgeItem, KnowledgePack, OcGate, RaGate, RecallQuery, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate, CaGate } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { type NoteMode } from './render.js';
 import { type ShapeMode } from './shape-fold.js';
@@ -301,6 +301,15 @@ export type BuildPackOptions = {
      * silence. The reading is on `pack.alGate`; absent means no call and a byte-identical pack.
      */
     readonly alGate?: AlGate;
+    /**
+     * R291: the consistency-admission gate runs after abstraction lifecycle. The host closes over the
+     * deterministic `consistencyAdmission` function and each item's source-support evidence, withholding
+     * facts that are contradicted by or insufficiently supported by their source context (ConsistencyGate,
+     * arXiv 2607.22962) — the last of the four question-8 properties (factual support) to be wired.
+     * Deterministic and total: no `unresolved` rung, no named silence. The reading is on `pack.caGate`;
+     * absent means no call and a byte-identical pack.
+     */
+    readonly caGate?: CaGate;
 };
 export declare function buildPack(query: RecallQuery, options: BuildPackOptions): Promise<KnowledgePack>;
 //# sourceMappingURL=pack.d.ts.map

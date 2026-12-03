@@ -6,7 +6,7 @@
  * discover the rest when it needs it. Nothing here renders UI, opens a socket,
  * or knows what a "user" is beyond a hashed actor type.
  */
-import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
+import type { Actor, AdGate, ApGate, BsGate, CcGate, CuGate, EvGate, FmrGate, GgGate, OcGate, RaGate, SbGate, TvGate, RiGate, CfGate, DtGate, SgGate, SpGate, CpGate, CfrGate, SrGate, AlGate, CaGate, Clock, Json, JsonObject, KnowledgeItem, KnowledgePack, Policy, RandomSource, RatingValue } from '../kernel/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';
@@ -282,6 +282,14 @@ export type MicrogliaOptions = {
      * `pack.alGate`. Absent is byte-identical.
      */
     readonly alGate?: AlGate;
+    /**
+     * R291 consistency-admission gate, injected after alGate. The host closes over the pure
+     * `consistencyAdmission` function and each item's source-support evidence, withholding facts
+     * contradicted by or insufficiently supported by their source context (ConsistencyGate,
+     * arXiv 2607.22962). Deterministic and total: no `unresolved` rung, no named silence. The reading is
+     * on `pack.caGate`. Absent is byte-identical.
+     */
+    readonly caGate?: CaGate;
     /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
     readonly credit?: boolean;
     /**

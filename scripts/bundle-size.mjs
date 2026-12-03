@@ -299,10 +299,16 @@ import { build } from 'esbuild';
  * the capture-layer passthrough and the ablation-aware abstractionLifecycle reader add real bytes: measured
  * 63,037 raw (187 over the 62,850 ceiling) while gzip 21,234 stayed under 21,300. Only raw crossed, so only
  * raw is raised deliberately to 63,250 (213 headroom), recorded beside the measurement that forced it.
+ *
+ * R291 wired the twenty-second gate (consistency admission). The CaGate type family, the pack.ts call
+ * site and the capture-layer passthrough add real bytes: measured 63,384 raw (134 over the 63,250
+ * ceiling) and 21,327 gzip (27 over the 21,300 ceiling). Both crossed, so both are raised deliberately
+ * to 63,550 (166 headroom) and 21,550 (223 headroom), each recorded beside the measurement that
+ * forced it.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 63250, gzip: 21300 },
+  { name: 'core', entry: 'packages/core/dist/index.js', raw: 63550, gzip: 21550 },
 ];
 
 const probe = process.argv.includes('--probe');

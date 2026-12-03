@@ -411,6 +411,23 @@ export async function buildPack(query, options) {
         candidates: afterSr.length,
         withheld: afterSr.length - afterAl.length,
     };
+    // R291: the consistency-admission gate runs after abstraction lifecycle. ConsistencyGate (arXiv
+    // 2607.22962) shows novelty/recency/utility admission is blind to contamination: a hallucinated
+    // detail looks as useful as a correct one. The host closes over the pure `consistencyAdmission`
+    // function and each item's source-support ledger; keptIds are every survivor minus the ids whose
+    // facts are contradicted by or insufficiently supported by the source context. This is a filter,
+    // not a fail-closed gate: a set emptied by rejection is decided by `decideSpeak`.
+    const ca = options.caGate?.({
+        items: afterAl.map((item) => ({ id: item.id, text: recallText(item) })),
+        context: query.text,
+    });
+    const caKept = ca ? new Set(ca.keptIds) : undefined;
+    const afterCa = !caKept ? afterAl : afterAl.filter((item) => caKept.has(item.id));
+    const caReading = ca && {
+        ...ca,
+        candidates: afterAl.length,
+        withheld: afterAl.length - afterCa.length,
+    };
     // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
     // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
     // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -419,7 +436,7 @@ export async function buildPack(query, options) {
         candidates: hits.length,
         afterCoverage: byRelevance.length,
         afterEvidence: eligible.length,
-        selected: afterAl.length,
+        selected: afterCa.length,
         scores: eligible.map((hit) => hit.score),
         speakMargin: Math.max(0, options.speakMargin ?? 0),
     });
@@ -474,14 +491,15 @@ export async function buildPack(query, options) {
             ...(cfrReading === undefined ? {} : { cfrGate: cfrReading }),
             ...(srReading === undefined ? {} : { srGate: srReading }),
             ...(alReading === undefined ? {} : { alGate: alReading }),
+            ...(caReading === undefined ? {} : { caGate: caReading }),
         };
     }
     // An abstention is not a rule: it may only speak when nothing confident can. A
     // pack that carries both tells the model "here is the convention" and "there is
     // no answer" at once, and the model resolves that contradiction by answering.
     const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-    const positive = afterAl.filter((item) => item.kind !== 'abstention');
-    const absence = afterAl.filter((item) => item.kind === 'abstention');
+    const positive = afterCa.filter((item) => item.kind !== 'abstention');
+    const absence = afterCa.filter((item) => item.kind === 'abstention');
     const confident = positive.some((item) => item.trust >= floorTrust);
     const chosen = confident || absence.length === 0
         ? positive
@@ -517,7 +535,8 @@ export async function buildPack(query, options) {
     const withCp = cpReading === undefined ? withSp : { ...withSp, cpGate: cpReading };
     const withCfr = cfrReading === undefined ? withCp : { ...withCp, cfrGate: cfrReading };
     const withSr = srReading === undefined ? withCfr : { ...withCfr, srGate: srReading };
-    return alReading === undefined ? withSr : { ...withSr, alGate: alReading };
+    const withAl = alReading === undefined ? withSr : { ...withSr, alGate: alReading };
+    return caReading === undefined ? withAl : { ...withAl, caGate: caReading };
 }
 /**
  * The fold, or nothing when the host cannot name a shape.

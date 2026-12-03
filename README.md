@@ -799,7 +799,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 79 | 22,641 | **0** |
+| `core` | 79 | 22,719 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
@@ -2093,3 +2093,15 @@ R290 gives the reader two real one-signal ablations — `harm-detection` (a cura
 `pnpm check` passes with the full suite green. The replay grew from seventeen gates / 225 cases to eighteen gates / 237 cases (schema `@12`), with the alGate harm-detection/retention-floor ablations measurable and H1–H5 all HELD over 237 cases at zero drift; the alGate slice is 12 cases with 2 neutralised, 5 reweighted, 5 clean, 2 ablation flips and 0 fail-closed. The core layer census moved from 22,481 to 22,641 production lines (the AlGate type family, the pack.ts call site, the capture-layer passthrough and the ablation-aware reader). Bundle ceilings were raised deliberately only after measurement: raw 63,037 (187 over the old 62,850) → 63,250; gzip 21,234 stayed under 21,300 and was left unchanged. Zero model calls, CNY 0.
 
 ![R290 abstraction-lifecycle replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r290-abstraction-lifecycle-replay.png)
+
+## R291 — consistency admission: the fact that was never supported by its source
+
+The twenty-second runtime gate is in. R244–R290 decide what is written, trusted, scoped, routed, trimmed, withdrawn and whether it reproduces its own error, but none of the four question-8 properties the project committed to — accuracy, hallucination, temporal validity and evidence chain — wired the one that asks whether a candidate fact is *actually supported by the source context it was extracted from*. Temporal validity is `tvGate`, the evidence chain is `evGate`, applicability is `apGate`; factual support was the last left outside the product. ConsistencyGate (arXiv 2607.22962) shows why novelty/recency/utility admission is blind to this by construction: a hallucinated detail is as novel, as recent and as seemingly useful as a correct one, so a utility-based policy cannot tell them apart. It argues that correctness must be an explicit, falsifiable admission criterion with no substitute in existing memory machinery.
+
+`consistencyAdmission` has been a field-by-field certified pure function since R255 (shipped TypeScript product, independent Python reader, manifest fixture) but was never called by the product — the same "product outside evaluation" gap R254 found for experience-gate. R291 wires it as `caGate`, injected after `alGate` through the same host-injected seam. The host closes over the pure function and each item's source-support evidence (K soft scores or a stable log-probability read); the runtime imports no gate module and sees only candidate ids and text. Its two verdicts are real product decisions: `admit` keeps the facts whose support clears the threshold (with `>=` at the boundary), `reject` withholds the facts that are contradicted by or insufficiently supported by their source. Three threshold modes are faithful to the paper — `fixed` (mean of K samples against tau), `logprob` (numerically stable softmax of yes/no) and `adaptive` (occupancy-scaled tau*).
+
+R291 gives the reader one real ablation pair — `drop-bad` removes the contradicted candidate and flips reject→admit, `drop-good` removes a supported candidate and holds at reject — so the flip is honest and has a matched negative control. The replay binds the native `verdict` vocabulary through a disposition map (`admit`→clean, `reject`→neutralised), never flattening it; a missing mapping is refused. `caGate` introduces no `unresolved` rung and no named silence: an emptied pack is left to `decideSpeak`, and the six-gate silence priority chain is untouched (H5).
+
+`pnpm check` passes with the full suite green. The replay grew from eighteen gates / 237 cases to nineteen gates / 247 cases (schema `@13`), with the caGate drop-bad/drop-good ablation measurable and H1–H5 all HELD over 247 cases at zero drift; the caGate slice is 10 cases with 6 neutralised, 4 clean, 0 reweighted, 1 ablation flip and 0 fail-closed. The core layer census moved from 22,641 to 22,719 production lines (the CaGate type family, the pack.ts call site and the capture-layer passthrough). Bundle ceilings were raised deliberately only after measurement: raw 63,384 (134 over the old 63,250) → 63,550; gzip 21,327 (27 over the old 21,300) → 21,550. Zero model calls, CNY 0.
+
+![R291 consistency-admission replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r291-consistency-admission-replay.png)

@@ -18,7 +18,8 @@ feedback-mix ablations for **fifteen gates / 198 cases**; R288 adds cfrGate (cri
 four-signal bridge/distance/necessity/budget ablations for **sixteen gates / 212 cases**; R289 adds srGate
 (stale revocation) with its two-signal detection/enforcement ablations for **seventeen gates / 225 cases**; R290
 adds alGate (abstraction lifecycle) with its two-signal harm-detection/retention-floor ablations for **eighteen
-gates / 237 cases**, with zero model calls and cost.
+gates / 237 cases**; R291 adds caGate (consistency admission) with its drop-bad/drop-good ablation for
+**nineteen gates / 247 cases**, with zero model calls and cost.
 
 It derives every number independently from three readers and refuses to report if any two disagree:
 
@@ -60,6 +61,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import abstraction_lifecycle as AL  # noqa: E402
 import applicability_gate as AP  # noqa: E402
 import budgeted_selection as BS  # noqa: E402
+import consistency_admission as CA  # noqa: E402
 import context_pollution as CP  # noqa: E402
 import counterfactual_utility as CU  # noqa: E402
 import critical_fact_routing as CFR  # noqa: E402
@@ -228,6 +230,18 @@ GATES: list[dict[str, Any]] = [
      "source": "arXiv 2610.27406 (Anti-Persistence, error reproduction)",
      "no_silence": True,
      "disposition": {"retain": "clean", "ephemeral": "reweighted", "discard": "neutralised"}},
+    # R291: consistency admission closes the last of the four question-8 properties (factual support;
+    # temporal validity is tvGate, evidence chain is evGate, applicability is apGate). ConsistencyGate
+    # (arXiv 2607.22962) shows novelty/recency/utility admission is blind to contamination, so a
+    # candidate fact must be supported by the source context it was extracted from. Its native verdict
+    # is admit/reject; the map binds admit -> clean (supported fact injected), reject -> neutralised
+    # (contradicted or insufficiently supported fact withheld). One real drop-bad/drop-good ablation
+    # (flip + hold) satisfies H3; no unresolved rung is introduced (H5).
+    {"key": "consistency-admission", "py": CA.audit, "tsmod": "consistency-admission",
+     "tsfn": "consistencyAdmission",
+     "source": "arXiv 2607.22962 (ConsistencyGate, factual support)",
+     "no_silence": True,
+     "disposition": {"admit": "clean", "reject": "neutralised"}},
 ]
 
 
@@ -360,7 +374,7 @@ def h4_strictest_order(labels: list[str]) -> dict[str, Any]:
 def h5_no_new_silence(rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Only the six labeled gates may fail closed; the filter gates must not invent a naming silence.
 
-    R277/R278/R280/R282/R283/R284/R285/R286/R287/R288/R289/R290 wired ocGate/fmrGate/tvGate/riGate/cfGate/dtGate/sgGate/spGate/cpGate/cfrGate/srGate/alGate as
+    R277/R278/R280/R282/R283/R284/R285/R286/R287/R288/R289/R290/R291 wired ocGate/fmrGate/tvGate/riGate/cfGate/dtGate/sgGate/spGate/cpGate/cfrGate/srGate/alGate/caGate as
     deterministic pure filters with no unresolved state. If a later change leaks a fail-closed verdict into any of them, the
     silence priority chain is no longer the one H4 certified, so the readback refuses rather than tolerating it.
     """
@@ -427,7 +441,7 @@ def build_report(fixtures: Path, manifests: Path, products: Path) -> dict[str, A
     h4 = h4_strictest_order([g["label"] for g in GATES if not g.get("no_silence")])
     h5 = h5_no_new_silence(rows)
     return {
-        "schema": "microglia/negative-effect-replay@12",
+        "schema": "microglia/negative-effect-replay@13",
         "cost_cny": 0,
         "model_calls": 0,
         "hypotheses": {"H1_three_reader_agreement": h1, "H2_reachability": h2,
@@ -521,7 +535,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     # Full report builds, is coherent, and costs nothing (exercises build_report path).
     report = build_report(fixtures, manifests, products)
     assert report["cost_cny"] == 0 and report["model_calls"] == 0
-    assert report["totals"]["cases"] == 237 and report["totals"]["gates"] == 18
+    assert report["totals"]["cases"] == 247 and report["totals"]["gates"] == 19
     assert all(report["hypotheses"][h]["status"] == "HELD" for h in report["hypotheses"])
     assertions += 4
     # R279/R280: the three filter gates join the readback. Their distinct verdict vocabularies must
@@ -549,7 +563,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert ri["cases"] == 11 and ri["neutralised"] == 4 and ri["passed_clean"] == 4
     assert ri["reweighted"] == 3 and ri["fail_closed"] == 0 and ri["ablation_flips"] == 7
     assert "revision-integrity" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
-    assert report["hypotheses"]["H3_ablation_measurable"]["total_flips"] == 49
+    assert report["hypotheses"]["H3_ablation_measurable"]["total_flips"] == 50
     # R283: consolidation-fidelity joins with the replay's native verdict vocabulary (admit/reweight/reject),
     # so no disposition map is needed. Its five real claim-drift/precondition flips are measurable without a
     # silence. reject neutralises, reweight is its own disposition, admit is clean.
@@ -620,6 +634,14 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert al["reweighted"] == 5 and al["fail_closed"] == 0 and al["ablation_flips"] == 2
     assert "abstraction-lifecycle" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
     assertions += 4
+    # R291: consistency admission joins with its native verdict vocabulary (admit/reject), bound through
+    # a disposition map: reject -> neutralised (unsupported fact withheld), admit -> clean. Its one real
+    # drop-bad flip is measurable without a silence; the drop-good hold keeps the flip honest.
+    ca = report["per_gate"]["consistency-admission"]
+    assert ca["cases"] == 10 and ca["neutralised"] == 6 and ca["passed_clean"] == 4
+    assert ca["reweighted"] == 0 and ca["fail_closed"] == 0 and ca["ablation_flips"] == 1
+    assert "consistency-admission" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
+    assertions += 4
     # The disposition map must cover every verdict the certified fixture actually produces: a native
     # verdict left out would be silently dropped by _summarise's explicit guard, so assert full cover.
     ri_gate = next(g for g in GATES if g["key"] == "revision-integrity")
@@ -646,10 +668,13 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     al_gate = next(g for g in GATES if g["key"] == "abstraction-lifecycle")
     al_verdicts = {c["expected"][al_gate["verdict_key"]] for c in bindings["abstraction-lifecycle"]}
     assert al_verdicts == set(al_gate["disposition"]), "alGate disposition must cover every native disposition"
-    assertions += 8
+    ca_gate = next(g for g in GATES if g["key"] == "consistency-admission")
+    ca_verdicts = {c["expected"]["verdict"] for c in bindings["consistency-admission"]}
+    assert ca_verdicts == set(ca_gate["disposition"]), "caGate disposition must cover every native verdict"
+    assertions += 9
     assertions += 6
     # H5 must be falsifiable: a silent verdict leaking into any filter gate is refused.
-    for key in ("obsolete-competition", "false-memory-resistance", "temporal-validity", "revision-integrity", "consolidation-fidelity", "dependency-tether", "schema-drift", "stability-plasticity", "context-pollution", "critical-fact-routing", "stale-revocation", "abstraction-lifecycle"):
+    for key in ("obsolete-competition", "false-memory-resistance", "temporal-validity", "revision-integrity", "consolidation-fidelity", "dependency-tether", "schema-drift", "stability-plasticity", "context-pollution", "critical-fact-routing", "stale-revocation", "abstraction-lifecycle", "consistency-admission"):
         silent_leak = {k: dict(v) for k, v in rows.items()}
         silent_leak[key] = dict(silent_leak[key])
         silent_leak[key]["fail_closed"] = 1

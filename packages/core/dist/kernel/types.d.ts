@@ -520,6 +520,11 @@ export type KnowledgePack = {
      * host declared `alGate`, so every pack written before the hook existed is byte-identical.
      */
     readonly alGate?: AlGateReading;
+    /**
+     * What the consistency-admission gate (R291) read, when a host injected one. Absent unless the
+     * host declared `caGate`, so every pack written before the hook existed is byte-identical.
+     */
+    readonly caGate?: CaGateReading;
 };
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
 export type CcGateItem = {
@@ -1162,6 +1167,29 @@ export type AlGateReading = AlGateResult & {
 };
 /** Host-injected abstraction-lifecycle gate. `undefined` at every call site means no gate at all. */
 export type AlGate = (input: AlGateInput) => AlGateResult;
+export type CaItem = {
+    readonly id: string;
+    readonly text: string;
+};
+export type CaGateInput = {
+    readonly items: readonly CaItem[];
+    /** Inert host context, echoed to the reader; never consulted by the decision. */
+    readonly context: string;
+};
+/** The two ConsistencyGate dispositions, reused verbatim as the gate's native vocabulary. */
+export type CaGateVerdict = 'admit' | 'reject';
+export type CaGateResult = {
+    readonly verdict: CaGateVerdict;
+    readonly reason: string;
+    /** Ids whose facts are supported by the source context; unsupported ids are withheld. */
+    readonly keptIds: readonly string[];
+};
+export type CaGateReading = CaGateResult & {
+    readonly candidates: number;
+    readonly withheld: number;
+};
+/** Host-injected consistency-admission gate. `undefined` at every call site means no gate at all. */
+export type CaGate = (input: CaGateInput) => CaGateResult;
 /** The five ways a pack comes back empty. */
 export declare const SPEAK_SILENCES: readonly ["nothing-matched", "nothing-covered", "nothing-corroborated", "nothing-selected", "no-leader"];
 export type SpeakSilence = (typeof SPEAK_SILENCES)[number];
