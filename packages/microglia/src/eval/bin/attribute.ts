@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { attributeRules, type AttributionCase, type AttributionItem } from '@agentix-e/microglia/eval';
-import { birdArtefactPath, noArguments } from './lib.js';
+import { birdArtefactPath, noArguments, repoRoot } from './lib.js';
 
 type CaseRow = {
   readonly fold: number;
@@ -39,7 +39,7 @@ type Artifact = {
   readonly generated_at?: string;
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 
 function main(): void {
   noArguments(process.argv.slice(2), 'this reading');

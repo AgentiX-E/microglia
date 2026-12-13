@@ -17,9 +17,10 @@ import { join } from 'node:path';
 // key was unknown to the very command a dispatch runs first.
 import { OPTIONAL_ARMS } from '../sota.js';
 import { preregGate, readPrereg, unknownSampleArms } from '../prereg.js';
+import { REPO_ROOT } from './lib.js';
 
 function main(): void {
-  const root = process.cwd();
+  const root = REPO_ROOT;
   const directory = join(root, 'prereg');
   const named = process.argv.slice(2).filter((entry) => !entry.startsWith('--'));
   const files =

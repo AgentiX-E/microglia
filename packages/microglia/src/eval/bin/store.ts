@@ -14,7 +14,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { discriminationOf, storeReport, type InjectedCase, type StoreRun } from '@agentix-e/microglia/eval';
-import { birdArtefactPath, noArguments } from './lib.js';
+import { birdArtefactPath, noArguments, repoRoot } from './lib.js';
 
 type AttributionArtifact = {
   readonly id?: string;
@@ -35,7 +35,7 @@ type PoolArtifact = {
   readonly per_case: readonly InjectedCase[];
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 
 /** Every attribution artefact under the results directory, history included. */
 function attributionFiles(directory: string): string[] {

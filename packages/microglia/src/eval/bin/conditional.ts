@@ -17,6 +17,7 @@ import { join } from 'node:path';
 import { conditionalReading, stratifyByK, type ConditionalReading } from '../conditional.js';
 import { tasksForDelta } from '../detectable.js';
 import { certificationLine, certificationOf, changePriceOf, passesToCertify } from '../certify.js';
+import { repoRoot } from './lib.js';
 
 type Rate = { readonly rate: number; readonly lo: number; readonly hi: number };
 
@@ -66,7 +67,7 @@ process.stdout.write('| fold | trials | failed | repaired | passed | broken | re
 process.stdout.write('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n');
 
 for (const path of paths) {
-  const absolute = path.startsWith('/') ? path : join(process.cwd(), path);
+  const absolute = path.startsWith('/') ? path : repoRoot(path);
   let pair: PairShape;
   try {
     pair = JSON.parse(readFileSync(absolute, 'utf8')) as PairShape;

@@ -18,13 +18,14 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { armCoverageOf } from '@agentix-e/microglia/eval';
+import { repoRoot } from './lib.js';
 
 type Artefact = {
   readonly config?: { readonly arms?: readonly string[] } | undefined;
   readonly arms?: readonly { readonly arm: string }[] | undefined;
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 
 export function main(argv: readonly string[]): number {
   const index = argv.indexOf('--bird');

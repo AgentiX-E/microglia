@@ -32,8 +32,9 @@ import {
   type CellComparison,
   type RunArtifact,
 } from '@agentix-e/microglia/eval';
+import { REPO_ROOT } from './lib.js';
 
-const ROOT = process.cwd();
+const ROOT = REPO_ROOT;
 const WRITE = process.argv.includes('--write');
 
 type Failure = { readonly check: string; readonly detail: string };

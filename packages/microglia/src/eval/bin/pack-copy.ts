@@ -16,11 +16,12 @@ import {
   copyLines,
   packCopyCensus,
 } from '../pack-copy.js';
+import { repoRoot } from './lib.js';
 
-const OUT = join(process.cwd(), 'eval/results/poc-pack-copy.json');
+const OUT = repoRoot('eval/results/poc-pack-copy.json');
 
 const argv = process.argv.slice(2);
-const census = packCopyCensus(COPY_SOURCES, (path) => JSON.parse(readFileSync(join(process.cwd(), path), 'utf8')));
+const census = packCopyCensus(COPY_SOURCES, (path) => JSON.parse(readFileSync(repoRoot(path), 'utf8')));
 
 process.stdout.write(`${COMPOSITION_HEADER}\n`);
 for (const source of census.sources) process.stdout.write(`${compositionLine(source)}\n`);

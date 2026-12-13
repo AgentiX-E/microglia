@@ -33,9 +33,9 @@ import {
   type Layer,
   type ModuleSource,
 } from '../coupling.js';
-import { writeJson } from './lib.js';
+import { REPO_ROOT, writeJson } from './lib.js';
 
-const ROOT = process.cwd();
+const ROOT = REPO_ROOT;
 
 function collect(dir: string, pkg: Layer, into: ModuleSource[], skip: ReadonlySet<string>): void {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

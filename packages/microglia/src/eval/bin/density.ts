@@ -26,7 +26,7 @@ import {
   type StratumSummary,
   type TransferRow,
 } from '@agentix-e/microglia/eval';
-import { birdArtefactPath, noArguments } from './lib.js';
+import { birdArtefactPath, noArguments, repoRoot } from './lib.js';
 
 type Artifact = {
   readonly metrics?: {
@@ -41,7 +41,7 @@ type Artifact = {
   };
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 
 const signed = (value: number): string => `${value >= 0 ? '+' : ''}${value.toFixed(2)}pp`;
 

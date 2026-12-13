@@ -41,7 +41,7 @@ import {
   type SchemaNames,
   type TableShape,
 } from '@agentix-e/microglia/eval';
-import { birdArtefactPath, noArguments, writeJson } from './lib.js';
+import { REPO_ROOT, birdArtefactPath, noArguments, writeJson } from './lib.js';
 
 type Artifact = {
   readonly items?: readonly { readonly id: string; readonly statement?: string; readonly domain?: string | null }[];
@@ -56,10 +56,18 @@ type Row = {
   readonly difficulty: string;
 };
 
-const REPO = process.cwd();
+/**
+ * The repository root, from the shared resolver rather than from the process directory.
+ *
+ * `process.cwd()` is the root only when the lane is started from it, which is what `pnpm` does and
+ * the one thing a reader cannot see from here. Run 288 is what a path that assumed its own directory
+ * cost: a paid job that failed before its first call. The resolver is the same fact the manifests
+ * are read through, so the two cannot drift apart.
+ */
+const REPO = REPO_ROOT;
 const SPLIT = splitFrom(process.env['SOTA_SPLIT']);
 const MANIFEST = join(REPO, 'eval', 'manifests', SPLIT === 'dev' ? 'bird-dev.json' : 'bird-minidev.json');
-const DB_DIR = process.env['BIRD_DB_DIR'] ?? join(process.cwd(), 'eval', 'fixtures', 'bird-minidev');
+const DB_DIR = process.env['BIRD_DB_DIR'] ?? join(REPO_ROOT, 'eval', 'fixtures', 'bird-minidev');
 
 /** The share above which a stage issues no verdict, fixed in the pre-registration before this existed. */
 const KILL_SHARE = 0.6;

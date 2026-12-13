@@ -21,8 +21,9 @@ import {
   U3_COST_WEIGHTS,
 } from '../tau2-recall-floor.js';
 import type { CoverageHistogram, UseCensus } from '../tau2-use-census.js';
+import { repoRoot } from './lib.js';
 
-const FIXTURE = join(process.cwd(), 'eval/fixtures/tau2-r47-coverage-histogram.json');
+const FIXTURE = repoRoot('eval/fixtures/tau2-r47-coverage-histogram.json');
 
 type Fixture = {
   readonly source: { readonly run: string; readonly pinnedCommit: string; readonly arm: string };

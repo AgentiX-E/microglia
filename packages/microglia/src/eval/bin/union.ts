@@ -11,7 +11,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { birdArtefactPath, noArguments } from './lib.js';
+import { birdArtefactPath, noArguments, repoRoot } from './lib.js';
 
 /** The bars, as pre-registered in `ROADMAP.md` R7.1. */
 const CEILING_BAR_PP = 2;
@@ -53,7 +53,7 @@ type Artifact = {
   readonly config?: { readonly arms?: readonly string[] };
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 
 function verdict(pass: boolean): string {
   return pass ? 'PASS' : 'REFUTED';

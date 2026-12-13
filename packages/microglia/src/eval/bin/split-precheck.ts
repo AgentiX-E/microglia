@@ -20,6 +20,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { REPO_ROOT } from './lib.js';
 import {
   compareGold,
   dedupeQuestions,
@@ -36,10 +37,16 @@ import {
   type Split,
 } from '../index.js';
 
-/** The repository root: `src/bin` → `src` → `eval` → `packages` → `.`. */
-const REPO = join(import.meta.dirname, '..', '..', '..', '..', '..');
+/**
+ * The repository root, from the shared resolver.
+ *
+ * Five `..` segments happened to land on the root in two successive layouts, which is the shape of
+ * accident that reads as correct until a third layout arrives. The count is gone; the resolver walks
+ * to `pnpm-workspace.yaml`.
+ */
+const REPO = REPO_ROOT;
 /** The extract cache the lane writes, so a precheck with `BIRD_DIR` unset reads what a run would. */
-const CACHE = join(import.meta.dirname, '..', '..', '.cache', 'bird');
+const CACHE = join(REPO_ROOT, '.cache', 'bird');
 
 /** Where the split's extracted root is, if the caller has one. */
 const BIRD_DIR = (process.env['BIRD_DIR'] ?? '').trim();

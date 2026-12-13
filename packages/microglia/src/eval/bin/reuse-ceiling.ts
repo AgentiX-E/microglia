@@ -12,8 +12,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { bandLines, censusOf, reuseLines, reuseRowsOf } from '../reuse-ceiling.js';
+import { repoRoot } from './lib.js';
 
-const OUT = join(process.cwd(), 'eval/results/poc-reuse-ceiling.json');
+const OUT = repoRoot('eval/results/poc-reuse-ceiling.json');
 
 /** The two corpora: one the record has read for twelve rounds, one it has not. */
 const SOURCES = [
@@ -23,7 +24,7 @@ const SOURCES = [
 
 const inputs = SOURCES.map((source) => ({
   source: source.name,
-  rows: reuseRowsOf(JSON.parse(readFileSync(join(process.cwd(), source.path), 'utf8')), source.path),
+  rows: reuseRowsOf(JSON.parse(readFileSync(repoRoot(source.path), 'utf8')), source.path),
 }));
 
 const census = censusOf(inputs);

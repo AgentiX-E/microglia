@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { regradePairText } from '../pair-regrade.js';
+import { repoRoot } from './lib.js';
 
 const args = process.argv.slice(2);
 const write = args.includes('--write');
@@ -24,7 +25,7 @@ if (paths.length === 0) {
 
 let moved = 0;
 for (const path of paths) {
-  const absolute = path.startsWith('/') ? path : join(process.cwd(), path);
+  const absolute = path.startsWith('/') ? path : repoRoot(path);
   const before = readFileSync(absolute, 'utf8');
   const { text, regrade } = regradePairText(before);
   const name = path.replace(`${process.cwd()}/`, '');

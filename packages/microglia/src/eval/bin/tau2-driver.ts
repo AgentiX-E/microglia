@@ -30,7 +30,6 @@ import { createServer, type Server } from "node:http";
 import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { isAbsolute, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import {
   EmbeddedMemory,
@@ -185,6 +184,7 @@ import {
   type PlantedItem,
 } from "../plant.js";
 import { consolidateKnowledge } from "@agentix-e/microglia/distill";
+import { REPO_ROOT } from "./lib.js";
 import { consolidationLineOf, sweepConsolidation, sweepSummary } from "../consolidation-sweep.js";
 import { retireBelowSupport, supportFloorLine, type SupportFloorResult } from "../tau2-support-floor.js";
 import {
@@ -222,8 +222,14 @@ import type { ArmServe } from "@agentix-e/microglia/eval";
 
 const runFile = promisify(execFile);
 
-/** `packages/eval/{src,dist}/bin` → the repository root. */
-const REPO = fileURLToPath(new URL("../../../../../../", import.meta.url));
+/**
+ * The repository root, from the shared resolver.
+ *
+ * This lane counted six `..` segments for a layout it no longer has — `packages/eval/{src,dist}/bin`
+ * — which lands one directory above the root. Nothing caught it because the tau-bench job is skipped
+ * on every dispatch that is not a tau run.
+ */
+const REPO = REPO_ROOT;
 const SCRIPT = join(REPO, "eval", "drivers", "tau2", "run_split.py");
 
 /**

@@ -9,11 +9,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CENSUS_HEADER, CENSUS_SOURCES, censusLine, exchangeCensus } from '../exchange.js';
+import { repoRoot } from './lib.js';
 
-const OUT = join(process.cwd(), 'eval/results/poc-exchange-census.json');
+const OUT = repoRoot('eval/results/poc-exchange-census.json');
 
 const argv = process.argv.slice(2);
-const census = exchangeCensus(CENSUS_SOURCES, (path) => JSON.parse(readFileSync(join(process.cwd(), path), 'utf8')));
+const census = exchangeCensus(CENSUS_SOURCES, (path) => JSON.parse(readFileSync(repoRoot(path), 'utf8')));
 
 process.stdout.write(`${CENSUS_HEADER}\n`);
 for (const source of census.sources) process.stdout.write(`${censusLine(source)}\n`);

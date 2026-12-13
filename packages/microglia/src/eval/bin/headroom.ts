@@ -12,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { foldHeadroom } from '../headroom.js';
+import { repoRoot } from './lib.js';
 
 const paths = process.argv.slice(2);
 if (paths.length === 0) {
@@ -29,7 +30,7 @@ let silent = 0;
 process.stdout.write('| fold | n | control pass^4 | ceiling | minimum detectable | verdict |\n');
 process.stdout.write('| --- | --- | --- | --- | --- | --- |\n');
 for (const path of paths) {
-  const absolute = path.startsWith('/') ? path : join(process.cwd(), path);
+  const absolute = path.startsWith('/') ? path : repoRoot(path);
   const pair = JSON.parse(readFileSync(absolute, 'utf8')) as PairShape;
   const paired = pair.comparison?.paired;
   const controlPass4 = pair.first?.pass4;

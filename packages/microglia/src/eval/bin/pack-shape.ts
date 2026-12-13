@@ -23,6 +23,7 @@ import { foldByShape } from '@agentix-e/microglia/apply';
 import { renderPack } from '@agentix-e/microglia/apply';
 import { actionSentence } from '../tau2.js';
 import { tau2ShapeOf } from '../tau2-shape.js';
+import { repoRoot } from './lib.js';
 
 const AT = 1_700_000_000_000;
 
@@ -51,7 +52,7 @@ type Fixture = {
  * runs its own scripts.
  */
 function fixturePath(): string {
-  return join(process.cwd(), 'eval/fixtures/tau2-retail-learn-actions.json');
+  return repoRoot('eval/fixtures/tau2-retail-learn-actions.json');
 }
 
 /**

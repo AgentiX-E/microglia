@@ -22,6 +22,7 @@ import type { Tau2PhaseUsage } from '@agentix-e/microglia/eval';
 export { artefactArgument, noArguments } from '@agentix-e/microglia/eval';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 /**
  * The historical default backbone, re-exported for the one caller that quotes it in a document.
@@ -336,7 +337,7 @@ export type PocResult = {
  */
 export function birdArtefactPath(): string {
   return chooseArtefact({
-    dir: process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results'),
+    dir: process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results'),
     explicit: process.env['SOTA_ARTEFACT'],
     exists: existsSync,
   });
@@ -374,7 +375,7 @@ export function resultSuffix(): string {
 export async function writeJson(id: string, value: unknown): Promise<void> {
   // The committed artefact lives in the repository; a self-check run redirects it
   // so a CI gate can exercise a lane without overwriting the evidence it ships.
-  const dir = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+  const dir = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
   await mkdir(join(dir, '.volatile'), { recursive: true });
   // What is committed is the claim. The hour and the host go beside it, uncommitted: `pnpm check`
   // runs every lane, so an artefact carrying either one made the gate dirty the tree on every run and
@@ -394,8 +395,31 @@ export async function writeResult(result: PocResult): Promise<void> {
   );
 }
 
+/**
+ * The repository root, found by walking up from this file until the workspace manifest.
+ *
+ * Every lane under `bin/` reads `eval/manifests/` and `.cache/`, and three of them counted `..`
+ * segments from their own file to say where the root was. That count is a statement about the
+ * layout, so the move into `packages/microglia/src/` left it stale in exactly the lanes no test
+ * imports: `sota` run 288 resolved `packages/eval/manifests/bird-dev.json` and died 44 seconds in,
+ * before its first model call, on a path no one had named. Walking up to the file that defines the
+ * workspace survives the next move as well, and `repo-root.test.ts` refuses a lane that counts.
+ */
+function findRepoRoot(from: string): string {
+  let dir = dirname(from);
+  for (;;) {
+    if (existsSync(join(dir, 'pnpm-workspace.yaml'))) return dir;
+    const parent = dirname(dir);
+    if (parent === dir) throw new Error(`no pnpm-workspace.yaml above ${from}`);
+    dir = parent;
+  }
+}
+
+export const REPO_ROOT = findRepoRoot(fileURLToPath(import.meta.url));
+
+/** A path under the repository root, wherever the process was started. */
 export function repoRoot(path: string): string {
-  return join(process.cwd(), path);
+  return join(REPO_ROOT, path);
 }
 
 export async function ensureDir(path: string): Promise<void> {

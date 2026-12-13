@@ -18,12 +18,13 @@ import {
   stratumLines,
 } from '../pack-attribution.js';
 import { packCopyRowsOf } from '../pack-copy.js';
+import { repoRoot } from './lib.js';
 
-const OUT = join(process.cwd(), 'eval/results/poc-pack-attribution.json');
+const OUT = repoRoot('eval/results/poc-pack-attribution.json');
 
 const argv = process.argv.slice(2);
 const census = attributionCensus(ATTRIBUTION_SOURCES, (path) =>
-  packCopyRowsOf(JSON.parse(readFileSync(join(process.cwd(), path), 'utf8')), path),
+  packCopyRowsOf(JSON.parse(readFileSync(repoRoot(path), 'utf8')), path),
 );
 
 const write = (text: string): void => {

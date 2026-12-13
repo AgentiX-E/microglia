@@ -21,8 +21,9 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readShapeArmArtifact } from '@agentix-e/microglia/eval';
+import { repoRoot } from './lib.js';
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 const SUFFIX = (process.env['POC_RESULT_SUFFIX'] ?? '').trim();
 const PATH = join(RESULTS, `poc-l4-facade-shapes${SUFFIX === '' ? '' : `-${SUFFIX}`}.json`);
 

@@ -44,6 +44,7 @@ import {
   type Scorer,
 } from '@agentix-e/microglia/eval';
 import { executeQuery } from '@agentix-e/microglia/eval';
+import { REPO_ROOT } from './lib.js';
 
 type CaseFile = {
   readonly id: string;
@@ -72,7 +73,7 @@ function argument(name: string, fallback?: string): string {
 }
 
 async function main(): Promise<void> {
-  const root = process.cwd();
+  const root = REPO_ROOT;
   const casesPath = argument('cases');
   const pluginPath = argument('plugin');
   const preregId = argument('prereg');

@@ -38,10 +38,10 @@ import {
   type QueryOutcome,
   type RefuterVerdict,
 } from '@agentix-e/microglia/eval';
-import { writeResult } from './lib.js';
+import { repoRoot, writeResult } from './lib.js';
 
-const RESULT_DIR = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
-const DB_DIR = process.env['BIRD_DB_DIR'] ?? join(process.cwd(), 'eval', 'fixtures', 'bird-minidev');
+const RESULT_DIR = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
+const DB_DIR = process.env['BIRD_DB_DIR'] ?? repoRoot('eval/fixtures/bird-minidev');
 const SOURCE = process.env['SOTA_ARTEFACT'] ?? 'poc-sota-bird.json';
 const MODEL = process.env['JUDGE_MODEL'] ?? 'deepseek-chat';
 const ENDPOINT = process.env['JUDGE_ENDPOINT'];

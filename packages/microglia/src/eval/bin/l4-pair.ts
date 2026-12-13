@@ -70,7 +70,7 @@ import {
   type Tau2Evidence,
   type TauTrialRow,
 } from '@agentix-e/microglia/eval';
-import { writeJson } from './lib.js';
+import { repoRoot, writeJson } from './lib.js';
 import { pairedVerdict } from '../paired-verdict.js';
 import { foldHeadroom, headroomLine } from '../headroom.js';
 import { serveSupportCensus, serveSupportLine, supportMapOf } from '../serve-support.js';
@@ -229,7 +229,7 @@ type Artefact = {
   readonly ranAt?: string;
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 const FIRST = process.env['L4_FIRST'] ?? join(RESULTS, 'arms', 'reference', 'poc-l4.json');
 const SECOND = process.env['L4_SECOND'] ?? join(RESULTS, 'arms', 'memory', 'poc-l4.json');
 /** The domain the run was scored in; the protocol's strata never read it, but the artefact names it. */

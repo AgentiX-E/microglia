@@ -70,10 +70,10 @@ import {
   type RaterLabels,
   type RoseVecRow,
 } from '@agentix-e/microglia/eval';
-import { writeResult } from './lib.js';
+import { repoRoot, writeResult } from './lib.js';
 
-const ROSE_DIR = process.env['ROSE_VEC_DIR'] ?? join(process.cwd(), 'eval', 'fixtures', 'rose-vec');
-const DB_DIR = process.env['BIRD_DB_DIR'] ?? join(process.cwd(), 'eval', 'fixtures', 'bird-minidev');
+const ROSE_DIR = process.env['ROSE_VEC_DIR'] ?? repoRoot('eval/fixtures/rose-vec');
+const DB_DIR = process.env['BIRD_DB_DIR'] ?? repoRoot('eval/fixtures/bird-minidev');
 const RATER_FILES = [
   'annotations_1.json',
   'annotations_2.json',

@@ -19,7 +19,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { armPairBetween, parseContrastArgs, type ArmOutcomes } from '@agentix-e/microglia/eval';
-import { birdArtefactPath } from './lib.js';
+import { birdArtefactPath, repoRoot } from './lib.js';
 
 type CaseRow = {
   readonly correct: boolean;
@@ -32,7 +32,7 @@ type Artifact = {
   readonly generated_at?: string;
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 
 /**
  * One question under every arm it answered.

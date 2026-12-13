@@ -22,8 +22,9 @@ import {
   priceLines,
   type LedgerSource,
 } from '../pack-ledgers.js';
+import { repoRoot } from './lib.js';
 
-const RESULTS = join(process.cwd(), 'eval/results');
+const RESULTS = repoRoot('eval/results');
 const RECORD = join(RESULTS, 'pack-ledgers.json');
 const argv = process.argv.slice(2);
 

@@ -17,7 +17,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { contentPopulation, contentReadings } from '@agentix-e/microglia/eval';
 import { artefactArgument, poolFromArtifact, poolReport, type ArtifactPoolCase } from '@agentix-e/microglia/eval';
-import { birdArtefactPath } from './lib.js';
+import { birdArtefactPath, repoRoot } from './lib.js';
 
 type Artifact = {
   readonly per_case: readonly ArtifactPoolCase[];
@@ -25,7 +25,7 @@ type Artifact = {
   readonly generated_at?: string;
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 
 function main(): void {
   // `--bird <path>` names the artefact this reading is of. Before this line the flag was accepted by the

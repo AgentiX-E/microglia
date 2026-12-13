@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { armPairsAgainstFull } from '@agentix-e/microglia/eval';
-import { artefactArgument, birdArtefactPath } from './lib.js';
+import { artefactArgument, birdArtefactPath, repoRoot } from './lib.js';
 
 type CaseRow = {
   readonly correct: boolean;
@@ -28,7 +28,7 @@ type Artifact = {
   readonly n?: { readonly eval?: number };
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 
 function main(): void {
   // `--bird <path>` is honoured rather than ignored: this reader exists to audit a *named* artefact, and

@@ -9,8 +9,9 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { doseFoldOf, dosePointLine, doseResponseOf, driftOfDose, parseRungDose, shippableLine, type DoseFold } from '../rung-dose.js';
+import { repoRoot } from './lib.js';
 
-const RESULTS = join(process.cwd(), 'eval/results');
+const RESULTS = repoRoot('eval/results');
 const RECORD = join(RESULTS, 'rung-dose.json');
 const argv = process.argv.slice(2);
 

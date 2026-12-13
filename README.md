@@ -2343,3 +2343,19 @@ so a question whose pack is shortened is scored as if nothing had changed. It is
 a reader will compute it, and labelled because otherwise it reads as a prediction.
 
 ![R300 aggregate screen](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r300-aggregate-screen.png)
+
+### The dispatch that failed on a path
+
+The first R300 dispatch bought no model calls. Forty-four seconds after checkout it opened
+`packages/eval/manifests/bird-dev.json` — a path that has never existed — and stopped. The move into
+`packages/microglia/src/eval/bin` had left the lane saying where the root was by counting `..`
+segments: three of them, written when the file sat at `src/eval/bin` and read two directories deeper.
+Twenty-five other bindings reached `eval/results` through `process.cwd()`, which is the root in CI and
+nowhere else.
+
+One resolver replaces both forms: `REPO_ROOT` walks up from `lib.ts` to the file that defines the
+workspace, and every lane under `bin/` takes its root from it. `repo-root.test.ts` holds the three
+facts that would have caught this before a dispatch was paid for — the root carries
+`pnpm-workspace.yaml` and the three BIRD manifests, no lane names the root by counting segments, and
+no lane builds a repository path out of the process directory. The pre-registration is untouched: no
+arm ran, so the registered comparison, the ceiling and the predictions are exactly what they were.

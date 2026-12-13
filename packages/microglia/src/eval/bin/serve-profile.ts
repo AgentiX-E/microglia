@@ -19,8 +19,9 @@ import {
   serveProfileLines,
   type ServeProfileAudit,
 } from '../serve-profile-record.js';
+import { repoRoot } from './lib.js';
 
-const RECORD = join(process.cwd(), 'eval/results/serve-profile.json');
+const RECORD = repoRoot('eval/results/serve-profile.json');
 const argv = process.argv.slice(2);
 
 function report(audit: ServeProfileAudit): number {

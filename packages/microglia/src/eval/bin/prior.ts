@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { poolFromArtifact, priorTable, type ArtifactPoolCase } from '@agentix-e/microglia/eval';
-import { birdArtefactPath, noArguments } from './lib.js';
+import { birdArtefactPath, noArguments, repoRoot } from './lib.js';
 
 type Artifact = {
   readonly per_case: readonly ArtifactPoolCase[];
@@ -25,7 +25,7 @@ type Artifact = {
   readonly generated_at?: string;
 };
 
-const RESULTS = process.env['POC_RESULT_DIR'] ?? join(process.cwd(), 'eval', 'results');
+const RESULTS = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 
 /**
  * Exit code for "there is nothing to price", distinct from "the reading is zero".

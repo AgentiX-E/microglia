@@ -64,7 +64,7 @@
  *                      timeout, so a run that cannot finish writes down what it measured
  *  - `SOTA_DISTILL_CONCURRENCY` distillation replies in flight at once; default 8
  */
-import { writeJson } from './lib.js';
+import { REPO_ROOT, writeJson } from './lib.js';
 import {
   armsAgainstRegistration,
   backboneProblem,
@@ -344,11 +344,15 @@ const DATASET_REPO = 'https://huggingface.co/datasets/birdsql/bird_mini_dev';
 const CRITIC_REPO = 'https://huggingface.co/datasets/birdsql/bird-critic-1.0-sqlite/resolve/main';
 const MINIDEV_REPO = `${DATASET_REPO}/resolve/main`;
 
-/** `packages/microglia/src/eval` — the lane's own directory. */
-const ROOT = new URL('..', import.meta.url).pathname;
-/** The repository root, three levels up: `src` → `eval` → `packages` → `.`. */
-const REPO = join(ROOT, '..', '..', '..');
-const CACHE = join(ROOT, '..', '.cache', 'bird');
+/**
+ * The repository root, from the one resolver rather than from a count of `..` segments.
+ *
+ * This lane counted three of them, which was true of `src/eval/bin` and false of the layout that
+ * shipped: run 288 opened `packages/eval/manifests/bird-dev.json`, a path that never existed, and
+ * failed before its first call. The cache hangs off the same root so the two cannot disagree.
+ */
+const REPO = REPO_ROOT;
+const CACHE = join(REPO_ROOT, '.cache', 'bird');
 
 const LIMIT = nonNegative(process.env['SOTA_LIMIT'], 0);
 
