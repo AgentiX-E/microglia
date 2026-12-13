@@ -12,7 +12,8 @@ import {
   type FeedbackEvent,
   type KnowledgeItem,
 } from '../../kernel/index.js';
-import { EmbeddedMemory, JsonlJournal, MemoryJournal } from '../index.js';
+import { EmbeddedMemory, MemoryJournal } from '../index.js';
+import { JsonlJournal } from '../node.js';
 import { openMicroglia } from '../../capture/index.js';
 
 const AT = 1_700_000_000_000;

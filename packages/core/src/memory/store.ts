@@ -31,7 +31,7 @@ import type {
   RunRecord,
 } from '../kernel/index.js';
 import { LexicalIndex } from './lexical-index.js';
-import type { Journal } from './journal.js';
+import type { Journal } from './memory-journal.js';
 import type {
   EventFilter,
   KnowledgeFilter,

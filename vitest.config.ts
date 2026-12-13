@@ -8,6 +8,7 @@ export default defineConfig({
     // The library is one package with module subpaths. Longest key first: Vite
     // rewrites by prefix, so `.../core/memory` has to win over `.../core`.
     alias: [
+      { find: '@agentix-e/microglia-core/memory/node', replacement: here('./packages/core/src/memory/node.ts') },
       { find: '@agentix-e/microglia-core/memory', replacement: here('./packages/core/src/memory/index.ts') },
       { find: '@agentix-e/microglia-core/distill', replacement: here('./packages/core/src/distill/index.ts') },
       { find: '@agentix-e/microglia-core/apply', replacement: here('./packages/core/src/apply/index.ts') },

@@ -1,0 +1,298 @@
+{
+  "schema": "microglia/packaging-lab@1",
+  "node": "v22.13.1",
+  "bundles": {
+    "core barrel (.)": {
+      "entry": "packages/core/src/index.ts",
+      "bytes": 63733,
+      "shareOfBarrel": 1,
+      "savedVsBarrel": 0
+    },
+    "/kernel": {
+      "entry": "packages/core/src/kernel/index.ts",
+      "bytes": 21825,
+      "shareOfBarrel": 0.3424,
+      "savedVsBarrel": 0.6576
+    },
+    "/apply (pack)": {
+      "entry": "packages/core/src/apply/pack.ts",
+      "bytes": 15916,
+      "shareOfBarrel": 0.2497,
+      "savedVsBarrel": 0.7503
+    },
+    "/memory": {
+      "entry": "packages/core/src/memory/index.ts",
+      "bytes": 11576,
+      "shareOfBarrel": 0.1816,
+      "savedVsBarrel": 0.8184
+    },
+    "/delivery": {
+      "entry": "packages/core/src/delivery/index.ts",
+      "bytes": 5003,
+      "shareOfBarrel": 0.0785,
+      "savedVsBarrel": 0.9215
+    }
+  },
+  "closureWalk": {
+    "core barrel (.)": {
+      "files": 75,
+      "forbidden": [],
+      "bare": []
+    },
+    "/kernel": {
+      "files": 17,
+      "forbidden": [],
+      "bare": []
+    },
+    "/apply (pack)": {
+      "files": 28,
+      "forbidden": [],
+      "bare": []
+    },
+    "/memory": {
+      "files": 22,
+      "forbidden": [],
+      "bare": []
+    },
+    "/delivery": {
+      "files": 21,
+      "forbidden": [],
+      "bare": []
+    }
+  },
+  "graph": {
+    "packages": [
+      {
+        "name": "@agentix-e/microglia-browser",
+        "version": "0.2.0",
+        "type": "module",
+        "sideEffects": false,
+        "exports": [
+          "."
+        ],
+        "exportsOrder": [
+          {
+            "subpath": ".",
+            "order": [
+              "types",
+              "default"
+            ]
+          }
+        ],
+        "hardRuntimeDeps": []
+      },
+      {
+        "name": "@agentix-e/microglia-core",
+        "version": "0.1.0",
+        "type": "module",
+        "sideEffects": false,
+        "exports": [
+          ".",
+          "./kernel",
+          "./memory",
+          "./memory/node",
+          "./distill",
+          "./apply",
+          "./capture",
+          "./providers",
+          "./delivery",
+          "./retrospect"
+        ],
+        "exportsOrder": [
+          {
+            "subpath": ".",
+            "order": [
+              "types",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./kernel",
+            "order": [
+              "types",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./memory",
+            "order": [
+              "types",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./memory/node",
+            "order": [
+              "types",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./distill",
+            "order": [
+              "types",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./apply",
+            "order": [
+              "types",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./capture",
+            "order": [
+              "types",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./providers",
+            "order": [
+              "types",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./delivery",
+            "order": [
+              "types",
+              "import",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./retrospect",
+            "order": [
+              "types",
+              "default"
+            ]
+          }
+        ],
+        "hardRuntimeDeps": []
+      },
+      {
+        "name": "@agentix-e/microglia-eval",
+        "version": "0.1.0",
+        "type": "module",
+        "sideEffects": false,
+        "exports": [
+          "."
+        ],
+        "exportsOrder": [
+          {
+            "subpath": ".",
+            "order": [
+              "types",
+              "import",
+              "default"
+            ]
+          }
+        ],
+        "hardRuntimeDeps": []
+      },
+      {
+        "name": "@agentix-e/microglia-node",
+        "version": "0.2.0",
+        "type": "module",
+        "sideEffects": false,
+        "exports": [
+          "."
+        ],
+        "exportsOrder": [
+          {
+            "subpath": ".",
+            "order": [
+              "types",
+              "default"
+            ]
+          }
+        ],
+        "hardRuntimeDeps": [
+          "@hono/node-server",
+          "hono"
+        ]
+      },
+      {
+        "name": "@agentix-e/microglia-protocol",
+        "version": "0.1.0",
+        "type": "module",
+        "sideEffects": false,
+        "exports": [
+          ".",
+          "./adapter"
+        ],
+        "exportsOrder": [
+          {
+            "subpath": ".",
+            "order": [
+              "types",
+              "import",
+              "default"
+            ]
+          },
+          {
+            "subpath": "./adapter",
+            "order": [
+              "types",
+              "import",
+              "default"
+            ]
+          }
+        ],
+        "hardRuntimeDeps": []
+      },
+      {
+        "name": "@agentix-e/microglia-sql",
+        "version": "0.1.0",
+        "type": "module",
+        "sideEffects": false,
+        "exports": [
+          "."
+        ],
+        "exportsOrder": [
+          {
+            "subpath": ".",
+            "order": [
+              "types",
+              "import",
+              "default"
+            ]
+          }
+        ],
+        "hardRuntimeDeps": []
+      }
+    ],
+    "edges": [
+      {
+        "from": "@agentix-e/microglia-browser",
+        "to": "@agentix-e/microglia-core"
+      },
+      {
+        "from": "@agentix-e/microglia-eval",
+        "to": "@agentix-e/microglia-core"
+      },
+      {
+        "from": "@agentix-e/microglia-eval",
+        "to": "@agentix-e/microglia-protocol"
+      },
+      {
+        "from": "@agentix-e/microglia-eval",
+        "to": "@agentix-e/microglia-sql"
+      },
+      {
+        "from": "@agentix-e/microglia-node",
+        "to": "@agentix-e/microglia-core"
+      }
+    ]
+  },
+  "invariants": {
+    "noForbiddenReachable": true,
+    "barrelIsLargest": true,
+    "typesFirstDefaultLast": true,
+    "sideEffectsFalse": true,
+    "sdkHasNoHardRuntimeDeps": true
+  }
+}

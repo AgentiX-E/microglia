@@ -1,0 +1,274 @@
+{
+  "schema": "microglia/harm-gate@1",
+  "preregistration": {
+    "unit": "one question, paired (with_memory_correct, without_memory_correct)",
+    "estimand": "net delta pp, gate minus memory-off, on dev",
+    "families": [
+      "budget (pack_chars > B)",
+      "rules (injected_rules >= K)",
+      "coverage (coverage < C)",
+      "combined (budget or rules)"
+    ],
+    "selection": "argmax net delta on train; tie -> fewer abstentions",
+    "statistics": "paired bootstrap 10000 resamples seed 7; exact McNemar",
+    "controls": [
+      "always-inject",
+      "never-inject",
+      "oracle-abstain (ceiling)"
+    ],
+    "dev_reads": 1
+  },
+  "corpora": {
+    "train": {
+      "n": 7000,
+      "kept_right": 3838,
+      "kept_wrong": 2738,
+      "helped": 187,
+      "harmed": 237,
+      "net_delta_pp": -0.7143,
+      "acc_with": 0.575,
+      "acc_without": 0.582143,
+      "databases": 58
+    },
+    "dev": {
+      "n": 1534,
+      "kept_right": 816,
+      "kept_wrong": 603,
+      "helped": 47,
+      "harmed": 68,
+      "net_delta_pp": -1.369,
+      "acc_with": 0.562581,
+      "acc_without": 0.576271,
+      "databases": 11
+    }
+  },
+  "selected_gate": {
+    "family": "rules",
+    "budget": 1000000000,
+    "cap": 2,
+    "train_delta_pp": 0.1857
+  },
+  "arms_dev": {
+    "always_inject": {
+      "net_delta_pp": -1.369,
+      "ci95": [
+        -2.7379,
+        0.0
+      ],
+      "mcnemar_p": 0.061709,
+      "acc": 0.562581,
+      "abstain_rate": 0.0,
+      "context_chars_saved_share": 0.0
+    },
+    "never_inject": {
+      "net_delta_pp": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_p": 1.0,
+      "acc": 0.576271,
+      "abstain_rate": 1.0,
+      "context_chars_saved_share": 1.0
+    },
+    "oracle_abstain": {
+      "net_delta_pp": 3.0639,
+      "ci95": [
+        2.2164,
+        3.9765
+      ],
+      "mcnemar_p": 0.0,
+      "acc": 0.60691,
+      "abstain_rate": 0.0443,
+      "context_chars_saved_share": 0.045
+    },
+    "selected_gate": {
+      "net_delta_pp": -0.0652,
+      "ci95": [
+        -0.3259,
+        0.1304
+      ],
+      "mcnemar_p": 1.0,
+      "acc": 0.575619,
+      "abstain_rate": 0.9368,
+      "context_chars_saved_share": 0.9519
+    }
+  },
+  "arms_train": {
+    "always_inject": {
+      "net_delta_pp": -0.7143,
+      "ci95": [
+        -1.3,
+        -0.1429
+      ],
+      "mcnemar_p": 0.017226,
+      "acc": 0.575,
+      "abstain_rate": 0.0,
+      "context_chars_saved_share": 0.0
+    },
+    "never_inject": {
+      "net_delta_pp": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_p": 1.0,
+      "acc": 0.582143,
+      "abstain_rate": 1.0,
+      "context_chars_saved_share": 1.0
+    },
+    "selected_gate": {
+      "net_delta_pp": 0.1857,
+      "ci95": [
+        0.0143,
+        0.3571
+      ],
+      "mcnemar_p": 0.047031,
+      "acc": 0.584,
+      "abstain_rate": 0.9396,
+      "context_chars_saved_share": 0.9544
+    }
+  },
+  "separability": {
+    "label": "harmed (memory turned a correct answer wrong)",
+    "base_rate_train": 0.0339,
+    "auc_pack_chars": 0.5023,
+    "auc_injected_rules": 0.505,
+    "auc_coverage": 0.54,
+    "note": "0.5 is chance; a gate built on these features cannot separate harm from help"
+  },
+  "harm_concentration_train": [
+    {
+      "quantile": "0-20",
+      "cases": 1400,
+      "chars_range": [
+        715,
+        1044
+      ],
+      "harmed": 37,
+      "helped": 44,
+      "harm_rate": 0.0264,
+      "help_rate": 0.0314,
+      "p_harm_given_harm_or_help": 0.4568
+    },
+    {
+      "quantile": "20-40",
+      "cases": 1400,
+      "chars_range": [
+        1044,
+        1107
+      ],
+      "harmed": 51,
+      "helped": 30,
+      "harm_rate": 0.0364,
+      "help_rate": 0.0214,
+      "p_harm_given_harm_or_help": 0.6296
+    },
+    {
+      "quantile": "40-60",
+      "cases": 1400,
+      "chars_range": [
+        1107,
+        1142
+      ],
+      "harmed": 56,
+      "helped": 42,
+      "harm_rate": 0.04,
+      "help_rate": 0.03,
+      "p_harm_given_harm_or_help": 0.5714
+    },
+    {
+      "quantile": "60-80",
+      "cases": 1400,
+      "chars_range": [
+        1142,
+        1178
+      ],
+      "harmed": 60,
+      "helped": 44,
+      "harm_rate": 0.0429,
+      "help_rate": 0.0314,
+      "p_harm_given_harm_or_help": 0.5769
+    },
+    {
+      "quantile": "80-100",
+      "cases": 1400,
+      "chars_range": [
+        1178,
+        1196
+      ],
+      "harmed": 33,
+      "helped": 27,
+      "harm_rate": 0.0236,
+      "help_rate": 0.0193,
+      "p_harm_given_harm_or_help": 0.55
+    }
+  ],
+  "harm_concentration_dev": [
+    {
+      "quantile": "0-20",
+      "cases": 306,
+      "chars_range": [
+        771,
+        1091
+      ],
+      "harmed": 7,
+      "helped": 7,
+      "harm_rate": 0.0229,
+      "help_rate": 0.0229,
+      "p_harm_given_harm_or_help": 0.5
+    },
+    {
+      "quantile": "20-40",
+      "cases": 307,
+      "chars_range": [
+        1091,
+        1133
+      ],
+      "harmed": 13,
+      "helped": 11,
+      "harm_rate": 0.0423,
+      "help_rate": 0.0358,
+      "p_harm_given_harm_or_help": 0.5417
+    },
+    {
+      "quantile": "40-60",
+      "cases": 307,
+      "chars_range": [
+        1133,
+        1161
+      ],
+      "harmed": 19,
+      "helped": 5,
+      "harm_rate": 0.0619,
+      "help_rate": 0.0163,
+      "p_harm_given_harm_or_help": 0.7917
+    },
+    {
+      "quantile": "60-80",
+      "cases": 307,
+      "chars_range": [
+        1161,
+        1176
+      ],
+      "harmed": 14,
+      "helped": 14,
+      "harm_rate": 0.0456,
+      "help_rate": 0.0456,
+      "p_harm_given_harm_or_help": 0.5
+    },
+    {
+      "quantile": "80-100",
+      "cases": 307,
+      "chars_range": [
+        1176,
+        1196
+      ],
+      "harmed": 15,
+      "helped": 10,
+      "harm_rate": 0.0489,
+      "help_rate": 0.0326,
+      "p_harm_given_harm_or_help": 0.6
+    }
+  ]
+}

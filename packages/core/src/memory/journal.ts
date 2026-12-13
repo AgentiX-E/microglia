@@ -1,10 +1,9 @@
 /**
- * Append-only journal.
+ * Append-only journal — the filesystem implementation.
  *
- * Two implementations ship: an in-memory one for tests and ephemeral hosts, and
- * a JSONL directory for the embedded case. Neither is a database. The contract
- * is deliberately narrow so a host that already runs Postgres or Cortex can
- * supply its own without changing anything above this layer.
+ * `MemoryJournal` (in memory, portable) is defined in `./memory-journal.ts` and re-exported here so
+ * that a single `./memory/node` import offers both. This module is the only one that touches disk;
+ * `node:` imports here are why the entry is a separate subpath rather than part of `./memory`.
  *
  * Knowledge is written as full snapshots rather than deltas: a snapshot is
  * idempotent, survives a torn append better than a partial patch, and makes
@@ -12,80 +11,13 @@
  */
 import { MicrogliaError } from '../kernel/index.js';
 import type { ErasureTombstone, FeedbackEvent, KnowledgeItem, RunRecord } from '../kernel/index.js';
+import type { Journal, JournalSnapshot } from './memory-journal.js';
 import { mkdir, open, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
-export type JournalSnapshot = {
-  readonly events: readonly FeedbackEvent[];
-  readonly runs: readonly RunRecord[];
-  readonly knowledge: readonly KnowledgeItem[];
-};
+export type { Journal, JournalSnapshot } from './memory-journal.js';
 
-export interface Journal {
-  load(): Promise<JournalSnapshot>;
-  appendEvent(event: FeedbackEvent): Promise<void>;
-  appendRun(run: RunRecord): Promise<void>;
-  writeKnowledge(item: KnowledgeItem): Promise<void>;
-  /**
-   * Replace the stored log with exactly this snapshot.
-   *
-   * Erasure is the one operation a delta cannot express: a deleted row has no
-   * patch. Rewriting is therefore part of the journal contract rather than a
-   * host concern, and `load()` must return the rewritten state afterwards.
-   */
-  rewrite(snapshot: JournalSnapshot): Promise<void>;
-  /** Record that an erasure happened, never what it contained. */
-  appendErasure(tombstone: ErasureTombstone): Promise<void>;
-  close(): Promise<void>;
-}
-
-export class MemoryJournal implements Journal {
-  private events: FeedbackEvent[] = [];
-  private runs: RunRecord[] = [];
-  private knowledge = new Map<string, KnowledgeItem>();
-  private readonly erasures: ErasureTombstone[] = [];
-
-  public load(): Promise<JournalSnapshot> {
-    return Promise.resolve({
-      events: [...this.events],
-      runs: [...this.runs],
-      knowledge: [...this.knowledge.values()],
-    });
-  }
-
-  public appendEvent(event: FeedbackEvent): Promise<void> {
-    this.events.push(event);
-    return Promise.resolve();
-  }
-
-  public appendRun(run: RunRecord): Promise<void> {
-    this.runs.push(run);
-    return Promise.resolve();
-  }
-
-  public writeKnowledge(item: KnowledgeItem): Promise<void> {
-    this.knowledge.set(item.id, item);
-    return Promise.resolve();
-  }
-
-  public rewrite(snapshot: JournalSnapshot): Promise<void> {
-    this.events = [...snapshot.events];
-    this.runs = [...snapshot.runs];
-    this.knowledge = new Map(snapshot.knowledge.map((item) => [item.id, item]));
-    return Promise.resolve();
-  }
-
-  public appendErasure(tombstone: ErasureTombstone): Promise<void> {
-    // Held in memory for the same reason the log is: a test can assert the
-    // tombstone exists without a directory on disk.
-    this.erasures.push(tombstone);
-    return Promise.resolve();
-  }
-
-  public close(): Promise<void> {
-    return Promise.resolve();
-  }
-}
+export { MemoryJournal } from './memory-journal.js';
 
 export type JsonlJournalOptions = {
   /** Directory holding `events.jsonl`, `runs.jsonl`, `knowledge.jsonl`. */

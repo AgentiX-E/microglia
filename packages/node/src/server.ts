@@ -6,7 +6,8 @@
  * the app without a socket and a supervisor can close the store on shutdown.
  */
 import { serve } from '@hono/node-server';
-import { EmbeddedMemory, JsonlJournal } from '@agentix-e/microglia-core/memory';
+import { EmbeddedMemory } from '@agentix-e/microglia-core/memory';
+import { JsonlJournal } from '@agentix-e/microglia-core/memory/node';
 import { openMicroglia, serveOptions } from '@agentix-e/microglia-core';
 import { combineInterpreters, createLlmInterpreter, ruleInterpreter } from '@agentix-e/microglia-core/distill';
 import type { Microglia } from '@agentix-e/microglia-core';

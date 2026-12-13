@@ -4,6 +4,10 @@
  * The default is a directory of JSONL files plus an in-process index. No native
  * dependency, no service, and no migration: a host can inspect the store with
  * `tail`. Larger deployments swap the journal, not the API.
+ *
+ * This entry is portable on purpose: it re-exports the `Journal` *interface* and the in-process
+ * index, never the filesystem implementation. The JSONL journal lives on `./node` so that a browser
+ * bundle, an edge worker, or any bundler that rejects `node:` builtins can import the barrel.
  */
 export type {
   EventFilter,
@@ -13,15 +17,8 @@ export type {
   SearchHit,
 } from './port.js';
 
-export {
-  MemoryJournal,
-  JsonlJournal,
-  ensureParent,
-  journalPath,
-  type Journal,
-  type JournalSnapshot,
-  type JsonlJournalOptions,
-} from './journal.js';
+export type { Journal, JournalSnapshot } from './memory-journal.js';
+export { MemoryJournal } from './memory-journal.js';
 
 export { LexicalIndex } from './lexical-index.js';
 export { EmbeddedMemory, rehydrateKnowledge } from './store.js';

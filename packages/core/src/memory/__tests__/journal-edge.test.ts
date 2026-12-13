@@ -10,7 +10,8 @@ import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { EmbeddedMemory, JsonlJournal, journalPath } from '../index.js';
+import { EmbeddedMemory } from '../index.js';
+import { JsonlJournal, journalPath } from '../node.js';
 import type { FeedbackEvent, KnowledgeItem, RunRecord } from '../../kernel/index.js';
 import { defaultPolicy, createKnowledgeItem } from '../../kernel/index.js';
 

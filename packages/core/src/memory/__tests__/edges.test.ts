@@ -8,13 +8,8 @@ import {
   type DistillCandidate,
   type FeedbackEvent,
 } from '../../kernel/index.js';
-import {
-  EmbeddedMemory,
-  JsonlJournal,
-  MemoryJournal,
-  ensureParent,
-  journalPath,
-} from '../index.js';
+import { EmbeddedMemory, MemoryJournal } from '../index.js';
+import { JsonlJournal, ensureParent, journalPath } from '../node.js';
 
 const at = 1_700_000_000_000;
 

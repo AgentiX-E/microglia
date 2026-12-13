@@ -12,13 +12,8 @@ import {
   type KnowledgeItem,
   type RunRecord,
 } from '../../kernel/index.js';
-import {
-  EmbeddedMemory,
-  JsonlJournal,
-  MemoryJournal,
-  journalPath,
-  type MemoryPort,
-} from '../index.js';
+import { EmbeddedMemory, MemoryJournal, type MemoryPort } from '../index.js';
+import { JsonlJournal, journalPath } from '../node.js';
 
 const now = 1_700_000_000_000;
 

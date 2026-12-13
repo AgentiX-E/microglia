@@ -1,7 +1,7 @@
 {
   "name": "@agentix-e/microglia-sql",
   "version": "0.1.0",
-  "description": "Microglia SQL \u2014 the text-to-SQL adapter: execution, guards, schema linking, M-Schema rendering, value samples, query diffs",
+  "description": "Microglia SQL — the text-to-SQL adapter: execution, guards, schema linking, M-Schema rendering, value samples, query diffs",
   "license": "MIT",
   "author": "Lambertyan",
   "type": "module",
@@ -11,7 +11,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "files": [

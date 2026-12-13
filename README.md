@@ -799,12 +799,12 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 79 | 22,786 | **0** |
+| `core` | 81 | 22,820 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,281 | 25, each with a written reason |
 | `browser` | 2 | 280 | 0 |
-| `node` | 6 | 1,308 | 0 |
+| `node` | 6 | 1,309 | 0 |
 
 **The scenario is 2.2% of the production tree and none of it is in the library.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —

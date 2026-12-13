@@ -21,6 +21,10 @@
       "types": "./dist/memory/index.d.ts",
       "default": "./dist/memory/index.js"
     },
+    "./memory/node": {
+      "types": "./dist/memory/node.d.ts",
+      "default": "./dist/memory/node.js"
+    },
     "./distill": {
       "types": "./dist/distill/index.d.ts",
       "default": "./dist/distill/index.js"

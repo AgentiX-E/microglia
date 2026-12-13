@@ -890,6 +890,20 @@ jobs:
           pnpm bundle:size
           pnpm bundle:size -- --probe
 
+      # The documents' numbers are claims until something recomputes them. Both readings below are
+      # replays over committed inputs — no model, no network, no key — so a drift means the prose moved
+      # away from the tree, which is the defect shape this project has shipped three times. The
+      # packaging read is asserted on its invariants rather than byte-diffed because it records the
+      # interpreter's version; the harm read is byte-stable and is diffed.
+      - name: The evidence the documents quote, recomputed
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check --quiet numpy
+          python3 experiments/r293/harm/harm_gate.py > /dev/null
+          git diff --exit-code -- experiments/r293/harm/harm-gate.json
+          node experiments/r293/packaging/lab.mjs --json > /tmp/r293-packaging.json
+          node -e "const r=require('/tmp/r293-packaging.json');const bad=Object.entries(r.closureWalk).filter(([,w])=>w.forbidden.length>0||w.bare.length>0).map(([k])=>k);if(bad.length>0){console.error('non-portable layer(s): '+bad.join(', '));process.exit(1)}if(!Object.values(r.invariants).every(Boolean)){console.error('invariant failed: '+JSON.stringify(r.invariants));process.exit(1)}console.log('closure clean on '+Object.keys(r.closureWalk).length+' entries; five invariants hold')"
+
       - name: Integrity lane (POC-28 order, determinism, schema drift)
         run: pnpm eval:integrity
 
