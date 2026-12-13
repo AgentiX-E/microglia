@@ -1,0 +1,126 @@
+{
+  "schema": "microglia/proposer-gate-inputs@1",
+  "note": "R301b. One case is a set that reaches the twenty-fifth gate: how many candidates the pack hands over, and the ladder's signals for that set. The candidate count is declared here once and the reader derives the ladder's `candidateCount` from it, so a case cannot certify the gate pricing a count it was not given.",
+  "cases": [
+    {
+      "id": "admit-two",
+      "candidates": 2,
+      "signals": {
+        "fragmentationMilli": 600,
+        "witnessMilli": 700,
+        "chainedShareMilli": 100,
+        "unitCostMicros": 10000,
+        "budgetMicros": 200000
+      },
+      "note": "Two survivors, prose is the problem, the witness is strong, nothing is chained, and the arm fits the budget: the set is proposed and nothing is withheld."
+    },
+    {
+      "id": "reject-prose",
+      "candidates": 5,
+      "signals": {
+        "fragmentationMilli": 100,
+        "witnessMilli": 900,
+        "chainedShareMilli": 100,
+        "unitCostMicros": 10000,
+        "budgetMicros": 200000
+      },
+      "note": "The deterministic fold already reached the repairs, so a paid prose arm buys nothing: withheld in full, and the blind arm admits it — this is the case where the value signals, not the price, decide."
+    },
+    {
+      "id": "reject-budget",
+      "candidates": 30,
+      "signals": {
+        "fragmentationMilli": 900,
+        "witnessMilli": 900,
+        "chainedShareMilli": 100,
+        "unitCostMicros": 10000,
+        "budgetMicros": 200000
+      },
+      "note": "Thirty candidates at a cent each against a twenty-cent ceiling. Cost is the strictest rung (severity 4 over prose 3), and the blind arm still refuses — a budget checkpoint is exactly what blind is."
+    },
+    {
+      "id": "abstain-witness",
+      "candidates": 3,
+      "signals": {
+        "fragmentationMilli": 800,
+        "witnessMilli": 200,
+        "chainedShareMilli": 100,
+        "unitCostMicros": 10000,
+        "budgetMicros": 200000
+      },
+      "note": "The arm cannot be trusted on this corpus, so the gate abstains rather than rejects; the set is withheld all the same, which is why `withheld` is a count and not a synonym for `reject`."
+    },
+    {
+      "id": "reweight-chained",
+      "candidates": 4,
+      "signals": {
+        "fragmentationMilli": 900,
+        "witnessMilli": 900,
+        "chainedShareMilli": 800,
+        "unitCostMicros": 10000,
+        "budgetMicros": 200000
+      },
+      "note": "The defect is a chain, so the cheaper split arm goes first: reweighted, which keeps the set — withheld 0 with a verdict that is neither admit nor reject."
+    },
+    {
+      "id": "reject-empty",
+      "candidates": 0,
+      "signals": {
+        "fragmentationMilli": 1000,
+        "witnessMilli": 1000,
+        "chainedShareMilli": 0,
+        "unitCostMicros": 10000,
+        "budgetMicros": 200000
+      },
+      "note": "An earlier gate emptied the set. There is nothing to price, so the verdict is reject and the withheld count is 0 — the only case where those two disagree, which is what stops a reader from treating them as one boolean."
+    },
+    {
+      "id": "boundary-exact",
+      "candidates": 7,
+      "signals": {
+        "fragmentationMilli": 300,
+        "witnessMilli": 500,
+        "chainedShareMilli": 300,
+        "unitCostMicros": 10000,
+        "budgetMicros": 70000
+      },
+      "note": "Every inequality sits exactly on its boundary: fragmentation at the floor is worth fixing, witness at the floor is trustworthy, chaining at the ceiling is not a chain, and spending exactly the budget is allowed. Admits, so all three directions are pinned."
+    },
+    {
+      "id": "boundary-priority",
+      "candidates": 6,
+      "signals": {
+        "fragmentationMilli": 100,
+        "witnessMilli": 200,
+        "chainedShareMilli": 100,
+        "unitCostMicros": 10000,
+        "budgetMicros": 200000
+      },
+      "note": "Two value rungs fire at once and the strictest wins: prose (severity 3) over weak witness (2). The reason is not a function of check order."
+    },
+    {
+      "id": "boundary-budget-over",
+      "candidates": 21,
+      "signals": {
+        "fragmentationMilli": 900,
+        "witnessMilli": 900,
+        "chainedShareMilli": 100,
+        "unitCostMicros": 10000,
+        "budgetMicros": 200000
+      },
+      "note": "One cent over the ceiling: 210000 > 200000 is a strict `>`, so the gate refuses. Together with `boundary-exact` this pins the comparison in both directions."
+    },
+    {
+      "id": "blind-agrees",
+      "candidates": 12,
+      "signals": {
+        "fragmentationMilli": 100,
+        "witnessMilli": 100,
+        "chainedShareMilli": 0,
+        "unitCostMicros": 30000,
+        "budgetMicros": 100000
+      },
+      "note": "Prose, weakness and price all fire, and cost is strictest: the blind arm reaches the same verdict. Without this case the claim that blind still prices the set would be untested."
+    }
+  ]
+}

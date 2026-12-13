@@ -6714,6 +6714,57 @@ Full `pnpm check` exits 0; README core layer updated (60 → 61 modules, 13,768 
 regenerated (277 → 278 modules, 11 checks, core still 0 scenario-coupled); `--expect-files` 42 → 43.
 
 
+### R301b — The proposer gate in the pack: a reading three readers can check, and two arms
+
+R256's ladder answers a question about a *set*; `buildPack` is where that answer becomes a decision. The seam is
+`MicrogliaOptions.proposer`, a callback like every gate before it, because three of the four signals live in the
+host's evaluation ledger and none is visible from the pack builder. It runs after `egGate` and before
+`decideSpeak`: a set the host does not want proposed must not be able to become a leader in the speak census, and
+its `admit` cannot resurrect a set an earlier gate withheld — in that case it is asked about an empty set and
+records `candidates: 0`, "there was nothing to price".
+
+The pack publishes six fields on `proposerGate`, and they are computed in exactly one place —
+`proposerGateReadingOf(candidates, result)`:
+
+| field | who knows it | invariant |
+|---|---|---|
+| `verdict`, `reason`, `decidingSignal`, `estimatedCostMicros` | the host | verbatim, no re-derivation |
+| `candidates` | the pack | equals the survivors of the experience gate |
+| `withheld` | the pack | `0` or `candidates`, never between |
+
+`withheld` is whole-or-nothing because a set-level gate has no partial disposition: `reweight` down-weights the set
+and still proposes it. And a set emptied this way is not a named silence — `suppressed` stays unset, so "a gate
+withdrew this" remains distinguishable from "nothing matched", the same contract `egGate` has had since R292. The
+reading is built from declared fields rather than spread from the host's result; a spread would have let the pack's
+JSON shape depend on its caller, which is the difference between a contract and a mirror.
+
+Three readers compare those six fields: the shipped TypeScript (`proposerArmValue` + `proposerGateReadingOf`), the
+independent `eval/tools/proposer_gate.py`, and `eval/manifests/proposer-gate.json` derived from
+`eval/fixtures/proposer-gate.json`. A case declares the set size **once** and both readers derive the ladder's
+`candidateCount` from it, so it is impossible to certify a gate that priced a count it was not given — the one
+wiring bug a set-level gate can have and no per-claim gate can.
+
+Two arms make the gate's contribution measurable rather than asserted, because a gate that withholds nothing and a
+gate that withholds everything both look like work:
+
+| arm | mutes | over ten certified cases (90 candidates) |
+|---|---|---|
+| `full` | nothing | withholds 77 |
+| `blind` | the three value signals | withholds 63 |
+| `floor` | the thresholds themselves | withholds 0 |
+
+The 14 candidates between `full` and `blind` are what the value signals buy: two cases where prose is not the
+problem and one where the witness cannot be trusted. Withholding is **nested** — `full >= blind >= floor = 0` —
+because muting a signal can only remove firing rungs, and the reader refuses a manifest where the arms cross. `blind`
+is not a second definition of "muting": it substitutes each value signal's boundary value, which is exactly the
+mutation the ladder's certified single-signal ablation performs, and a product test pins that the two agree on three
+probes. `floor` is not a muted ladder either — an empty set is the one thing a threshold-free gate must still say
+out loud, so `floor` admits unconditionally and prices the set anyway.
+
+The replay joins the gate as its twenty-first entry: **21 gates / 266 cases**, schema `@15`, 11 new cases (6
+neutralised, 4 clean, 1 reweighted, 0 fail-closed, one decisive-fragmentation flip), H1–H5 HELD, self-test 120
+assertions, zero model calls and CNY 0.
+
 ### R257 — Context pollution: the read-time assembly gate
 
 R244-R256 gate which memory is written, revised, trusted, gainful and worth proposing. None of them asks the

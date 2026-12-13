@@ -808,7 +808,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
 | `protocol` | 20 | 5,960 | **0** |
-| `core` | 70 | 20,364 | **0** |
+| `core` | 70 | 20,456 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 202 | 61,092 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
@@ -818,7 +818,7 @@ The order of the table is the order dependencies may point in, and it changed in
 now the base — it imports nothing — and `core` sits above it. Before the fold the base was `kernel`, a
 directory reachable only *around* the contract, because `/protocol` re-exported it.
 
-**The adapter is 2.2% of the production tree and none of it is in the core.** `core` names no
+**The adapter is 2.1% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 34 modules that keep a scenario word outside the adapter each carry a reason in the
@@ -2432,7 +2432,58 @@ asserted nowhere. Ten cases, real `EmbeddedMemory`, no mocks:
    That is the contract `egGate` has had since R292, and the reason the four verdicts add no sixth
    name to the vocabulary.
 
-What this does not yet claim: the three-reader binding (shipped TypeScript, independent Python
+What this did not claim at R301: the three-reader binding (shipped TypeScript, independent Python
 reader, certified manifest), the two registered ablations (`proposer-blind`, `proposer-floor`), and
-the replay's twenty-first gate. The wiring is the precondition for all three — a reader cannot compare
-a field the product never writes.
+the replay's twenty-first gate. The wiring was the precondition for all three — a reader cannot
+compare a field the product never writes. R301b is that readback.
+
+## R301b — the gate gets a certifiable reading, and two arms
+
+**The arithmetic moved out of the call site.** A verdict is not yet something a reader of a pack can
+check: `buildPack` adds two fields the ladder cannot know — how many candidates it was asked about,
+and how many it withheld — and those two are the whole runtime contract, because a set-level gate
+decides on the set. `withheld` is the entire set or nothing. A number between the two would let a
+reader believe in a subset that never existed, and a set emptied this way is not a named silence: the
+pack leaves `suppressed` unset, so "a gate withdrew this" stays distinguishable from "nothing
+matched". `proposerGateReadingOf` is now the only place those fields are computed, and it publishes
+exactly six fields rather than spreading the host's result — the previous spread let the pack's shape
+depend on its caller.
+
+**Three readers, ten certified cases.** `eval/fixtures/proposer-gate.json` declares, per case, the
+set the pack hands over and the ladder's signals; `eval/tools/proposer_gate.py` derives the reading
+from those bytes with a reader that shares the ladder but not the arithmetic; the manifest is the
+output of that reader. `proposer-gate-manifest.test.ts` derives the same reading through the product
+and compares every field. A case declares the set size **once**, so it is impossible to certify a gate
+that priced a count it was not given — the one wiring bug a set-level gate can have and no per-claim
+gate can.
+
+**Two arms, so the gate's contribution is a number.** A gate that withholds nothing and a gate that
+withholds everything both look like work:
+
+| arm | what it can see | what it is |
+|---|---|---|
+| `full` | all five signals | the gate as shipped |
+| `blind` | cost and an empty set only | what a pure budget checkpoint would have done |
+| `floor` | nothing | no threshold at all, but the price is still recorded |
+
+Over the ten certified cases, which hand the gate 90 candidates in total:
+
+| arm | candidates withheld | of | what it says |
+|---|---|---|---|
+| `full` | **77** | 90 | the gate as shipped |
+| `blind` | 63 | 90 | cost alone would have withheld almost as much |
+| `floor` | 0 | 90 | the thresholds are the entire withholding |
+
+The **14** candidates between `full` and `blind` are the value signals' share: two cases where prose
+is not the problem and one where the witness cannot be trusted. And the withholding is **nested** —
+`full ≥ blind ≥ floor = 0` — because muting a signal can only remove firing rungs; the reader refuses
+a manifest where the arms cross, so the three rows cannot be three separate opinions.
+
+`blind` is not a second definition of "muting": it puts each value signal exactly on its boundary,
+which is the substitution the ladder's own certified single-signal ablation performs, and
+`proposer-gate.test.ts` pins that the arm and the ablation reach the same verdict on three probes.
+
+**The replay's twenty-first gate.** `negative_effect_replay.py` now covers **21 gates / 266 cases**
+(schema `@15`): `pvGate` brings 11 certified cases, 6 neutralised (5 reject, 1 abstain), 4 clean, 1
+reweighted, 0 fail-closed, and one real decisive-fragmentation flip. H1–H5 all hold, the self-test
+grew to 120 assertions, and the cost is still zero — no model, no embedding, no network.

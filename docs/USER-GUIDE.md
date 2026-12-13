@@ -8938,6 +8938,36 @@ array naming which single signal actually flipped the decision. Costs are inject
 same gate works with any provider. This is a library helper, not a model call: it costs nothing (¥0), changes no
 store and calls no network, and the independent Python verifier re-derives the same integers from the same fixture.
 
+To have recall apply it for you, pass the ladder as the `proposer` option — the runtime asks it once, on the claims
+the earlier gates left, and publishes what it decided on `pack.proposerGate`:
+
+```ts
+import { proposerValue } from '@agentix-e/microglia/apply';
+import { openMicroglia } from '@agentix-e/microglia';
+
+const microglia = await openMicroglia({
+  store,
+  proposer: ({ candidates, context }) =>
+    proposerValue({
+      id: 'recall',
+      fragmentationMilli: ledger.fragmentationMilli(context),
+      witnessMilli: ledger.witnessMilli(context),
+      chainedShareMilli: ledger.chainedShareMilli(context),
+      candidateCount: candidates,
+      unitCostMicros: 10_000,
+      budgetMicros: 200_000,
+    }),
+});
+
+const pack = await microglia.recall({ task, text, namespace });
+pack.proposerGate; // { verdict, reason, decidingSignal, estimatedCostMicros, candidates, withheld }
+```
+
+`withheld` is the whole set or nothing: `abstain` and `reject` empty it, `admit` and `reweight` keep it. A set
+emptied this way reports `suppressed: undefined` — a gate withdrawing a set is not one of the five reasons
+retrieval could not speak, and the reading says a gate did it. `candidates` equals the survivors of the experience
+gate, so `candidates === withheld + pack.ids.length` holds on every pack where the gate admitted.
+
 
 ### Checking what reaches the prompt before it reaches the model
 

@@ -328,10 +328,17 @@ import { build } from 'esbuild';
  * write-path rule that exists only in a document. It ships with `minFacets: 2` described in the docs as
  * the setting the measurement argues for and NOT as the default, because the check is fail-closed and an
  * upgrade must not empty a host's memory. Raised to 65,600 (240 headroom) and 22,050 (100 headroom).
+ *
+ * R301b made the twenty-fifth gate's reading checkable, and the check is shipped code rather than a note:
+ * `proposerGateReadingOf` is the only place the `withheld` count is computed (the pack calls it), and
+ * `proposerArmValue` with `PROPOSER_ARMS` is the three-arm matrix a host uses to price the gate against a
+ * budget-only gate on its own traffic before switching it on. Measured 67,317 raw (283 under the 67,600
+ * ceiling) and 22,646 gzip (146 over the 22,500 ceiling). Only gzip crossed, so only gzip is raised
+ * deliberately, to 22,800 (154 headroom).
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/microglia/dist/browser/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 67600, gzip: 22500 },
+  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 67600, gzip: 22800 },
 ];
 
 const probe = process.argv.includes('--probe');

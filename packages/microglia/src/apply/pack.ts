@@ -57,11 +57,11 @@ import type {
   EgGate,
   EgGateReading,
   ProposerGate,
-  ProposerGateReading,
 } from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
 import { emptyPack, makePack, type NoteMode } from './render.js';
+import { proposerGateReadingOf } from './proposer-value.js';
 import { foldByShape, type ShapeFold, type ShapeMode } from './shape-fold.js';
 import { decideSpeak, suppressionOf } from './speak.js';
 import { signatureGate, type SignatureGateOptions } from './signature.js';
@@ -912,19 +912,16 @@ export async function buildPack(
   // R301: the proposer gate runs on the survivors of the experience gate. It prices the set rather than
   // filtering claims out of it, so it is asked once, over the count that would be proposed — and it is
   // asked before the decision to speak, because a set the host does not want proposed must not be able
-  // to become a leader in the census below.
+  // to become a leader in the census below. R301b moved the reading's arithmetic into the certified
+  // module: `proposerGateReadingOf` is the only place `withheld` is computed, so the Python reader and
+  // the manifest can compare the same six fields the pack publishes.
   const proposer = options.proposer?.({
     candidates: afterEg.length,
     context: query.text,
   });
-  const proposerWithheld =
-    proposer !== undefined && (proposer.verdict === 'abstain' || proposer.verdict === 'reject');
-  const afterProposer = proposerWithheld ? [] : afterEg;
-  const proposerReading: ProposerGateReading | undefined = proposer && {
-    ...proposer,
-    candidates: afterEg.length,
-    withheld: proposerWithheld ? afterEg.length : 0,
-  };
+  const proposerReading =
+    proposer === undefined ? undefined : proposerGateReadingOf(afterEg.length, proposer);
+  const afterProposer = proposerReading !== undefined && proposerReading.withheld > 0 ? [] : afterEg;
 
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census

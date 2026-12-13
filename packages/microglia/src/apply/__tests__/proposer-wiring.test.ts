@@ -33,6 +33,7 @@ import type {
 } from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { buildPack } from '../pack.js';
+import { proposerGateReadingOf } from '../proposer-value.js';
 
 const AT = 1_700_000_000_000;
 
@@ -174,5 +175,50 @@ describe('R301 the gate is asked in the right place', () => {
     );
     expect(pack.decision?.spoke).toBe(true);
     expect(pack.ids).toHaveLength(2);
+  });
+});
+
+describe('R301b the pack publishes the certified reading, not the host object', () => {
+  it('drops whatever else the host returned', async () => {
+    const store = await storeOf(TWO);
+    // A host is free to carry its own bookkeeping in its result. The pack owns six fields, and a spread
+    // would have made the pack's shape a function of the caller: the JSON would grow a field that no
+    // reader of this repository knows about, and the three-reader comparison below would be undecidable.
+    const loud = ((input) => ({
+      verdict: 'admit',
+      reason: 'worth-proposing',
+      decidingSignal: 'none',
+      estimatedCostMicros: 10_000,
+      overBudgetByMicros: 7,
+      candidates: 99,
+      withheld: 99,
+      note: 'host-only',
+    })) as unknown as ProposerGate;
+    const pack = await buildPack(QUERY, { memory: store, limit: 2, proposer: loud });
+    expect(pack.proposerGate).toEqual({
+      verdict: 'admit',
+      reason: 'worth-proposing',
+      decidingSignal: 'none',
+      estimatedCostMicros: 10_000,
+      candidates: 2,
+      withheld: 0,
+    });
+  });
+
+  it('publishes exactly what the certified reader derives', async () => {
+    const store = await storeOf(TWO);
+    for (const verdict of ['admit', 'reweight', 'abstain', 'reject'] as const) {
+      const g = gate(verdict);
+      const pack = await buildPack(QUERY, { memory: store, limit: 2, proposer: g.fn });
+      const asked = g.seen[0];
+      expect(asked).toBeDefined();
+      const certified = proposerGateReadingOf(asked?.candidates ?? -1, {
+        verdict,
+        reason: 'worth-proposing',
+        decidingSignal: 'fragmentation',
+        estimatedCostMicros: 10_000,
+      });
+      expect(pack.proposerGate).toEqual(certified);
+    }
   });
 });

@@ -3576,6 +3576,27 @@ to one provider. The gate computes `candidateCount * unitCostMicros` and compare
 so the same decision is valid for any model provider and any price change.
 
 
+### Proposer gate reading (R301b)
+
+The six fields `buildPack` publishes on `pack.proposerGate`: the host's `verdict`, `reason`, `decidingSignal` and
+`estimatedCostMicros`, plus the two counts only the pack knows — `candidates` (the survivors of the experience gate
+the gate was asked about) and `withheld`. `withheld` is the whole set or nothing, because a set-level gate has no
+partial disposition; a set emptied this way is not a named silence, so `suppressed` stays unset.
+
+### Proposer arm (R301b)
+
+One of three ways to run the proposer gate over the same certified case, so its contribution is a number rather than
+a claim: `full` (the ladder as shipped), `blind` (the three value signals muted, so only cost and an empty set can
+fire — what a pure budget checkpoint would do) and `floor` (no threshold at all, but the price is still recorded).
+Withholding is nested: `full >= blind >= floor = 0`, because muting can only remove firing rungs.
+
+### Priced count (R301b)
+
+The invariant that the candidate count a proposer gate is asked about equals the count it prices. The fixture
+declares a set's size once and every reader derives the ladder's `candidateCount` from it, so a manifest that
+certified a gate pricing a different count is impossible to write — the one wiring bug unique to a set-level gate.
+
+
 ### Context pollution (R257)
 
 The degradation that occurs when accumulated task/feedback logs are injected as if they were live context,

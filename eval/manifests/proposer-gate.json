@@ -1,0 +1,326 @@
+{
+  "schema": "microglia/proposer-gate@1",
+  "fixtureSchema": "microglia/proposer-gate-inputs@1",
+  "cases": [
+    {
+      "id": "admit-two",
+      "expected": {
+        "id": "admit-two",
+        "candidates": 2,
+        "proposerGate": {
+          "verdict": "admit",
+          "reason": "worth-proposing",
+          "decidingSignal": "none",
+          "estimatedCostMicros": 20000,
+          "candidates": 2,
+          "withheld": 0
+        },
+        "arms": {
+          "full": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          },
+          "blind": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    },
+    {
+      "id": "reject-prose",
+      "expected": {
+        "id": "reject-prose",
+        "candidates": 5,
+        "proposerGate": {
+          "verdict": "reject",
+          "reason": "prose-not-the-problem",
+          "decidingSignal": "fragmentation",
+          "estimatedCostMicros": 50000,
+          "candidates": 5,
+          "withheld": 5
+        },
+        "arms": {
+          "full": {
+            "verdict": "reject",
+            "withheld": 5,
+            "survives": false
+          },
+          "blind": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    },
+    {
+      "id": "reject-budget",
+      "expected": {
+        "id": "reject-budget",
+        "candidates": 30,
+        "proposerGate": {
+          "verdict": "reject",
+          "reason": "over-budget",
+          "decidingSignal": "cost",
+          "estimatedCostMicros": 300000,
+          "candidates": 30,
+          "withheld": 30
+        },
+        "arms": {
+          "full": {
+            "verdict": "reject",
+            "withheld": 30,
+            "survives": false
+          },
+          "blind": {
+            "verdict": "reject",
+            "withheld": 30,
+            "survives": false
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    },
+    {
+      "id": "abstain-witness",
+      "expected": {
+        "id": "abstain-witness",
+        "candidates": 3,
+        "proposerGate": {
+          "verdict": "abstain",
+          "reason": "weak-witness",
+          "decidingSignal": "witness",
+          "estimatedCostMicros": 30000,
+          "candidates": 3,
+          "withheld": 3
+        },
+        "arms": {
+          "full": {
+            "verdict": "abstain",
+            "withheld": 3,
+            "survives": false
+          },
+          "blind": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    },
+    {
+      "id": "reweight-chained",
+      "expected": {
+        "id": "reweight-chained",
+        "candidates": 4,
+        "proposerGate": {
+          "verdict": "reweight",
+          "reason": "grouping-first",
+          "decidingSignal": "chaining",
+          "estimatedCostMicros": 40000,
+          "candidates": 4,
+          "withheld": 0
+        },
+        "arms": {
+          "full": {
+            "verdict": "reweight",
+            "withheld": 0,
+            "survives": true
+          },
+          "blind": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    },
+    {
+      "id": "reject-empty",
+      "expected": {
+        "id": "reject-empty",
+        "candidates": 0,
+        "proposerGate": {
+          "verdict": "reject",
+          "reason": "no-candidates",
+          "decidingSignal": "candidate-count",
+          "estimatedCostMicros": 0,
+          "candidates": 0,
+          "withheld": 0
+        },
+        "arms": {
+          "full": {
+            "verdict": "reject",
+            "withheld": 0,
+            "survives": true
+          },
+          "blind": {
+            "verdict": "reject",
+            "withheld": 0,
+            "survives": true
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    },
+    {
+      "id": "boundary-exact",
+      "expected": {
+        "id": "boundary-exact",
+        "candidates": 7,
+        "proposerGate": {
+          "verdict": "admit",
+          "reason": "worth-proposing",
+          "decidingSignal": "none",
+          "estimatedCostMicros": 70000,
+          "candidates": 7,
+          "withheld": 0
+        },
+        "arms": {
+          "full": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          },
+          "blind": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    },
+    {
+      "id": "boundary-priority",
+      "expected": {
+        "id": "boundary-priority",
+        "candidates": 6,
+        "proposerGate": {
+          "verdict": "reject",
+          "reason": "prose-not-the-problem",
+          "decidingSignal": "fragmentation",
+          "estimatedCostMicros": 60000,
+          "candidates": 6,
+          "withheld": 6
+        },
+        "arms": {
+          "full": {
+            "verdict": "reject",
+            "withheld": 6,
+            "survives": false
+          },
+          "blind": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    },
+    {
+      "id": "boundary-budget-over",
+      "expected": {
+        "id": "boundary-budget-over",
+        "candidates": 21,
+        "proposerGate": {
+          "verdict": "reject",
+          "reason": "over-budget",
+          "decidingSignal": "cost",
+          "estimatedCostMicros": 210000,
+          "candidates": 21,
+          "withheld": 21
+        },
+        "arms": {
+          "full": {
+            "verdict": "reject",
+            "withheld": 21,
+            "survives": false
+          },
+          "blind": {
+            "verdict": "reject",
+            "withheld": 21,
+            "survives": false
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    },
+    {
+      "id": "blind-agrees",
+      "expected": {
+        "id": "blind-agrees",
+        "candidates": 12,
+        "proposerGate": {
+          "verdict": "reject",
+          "reason": "over-budget",
+          "decidingSignal": "cost",
+          "estimatedCostMicros": 360000,
+          "candidates": 12,
+          "withheld": 12
+        },
+        "arms": {
+          "full": {
+            "verdict": "reject",
+            "withheld": 12,
+            "survives": false
+          },
+          "blind": {
+            "verdict": "reject",
+            "withheld": 12,
+            "survives": false
+          },
+          "floor": {
+            "verdict": "admit",
+            "withheld": 0,
+            "survives": true
+          }
+        }
+      }
+    }
+  ]
+}
