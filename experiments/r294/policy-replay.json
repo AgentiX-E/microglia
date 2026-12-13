@@ -1,0 +1,59 @@
+{
+  "folds": {
+    "dev": {
+      "admitted_families": 7,
+      "always_inject": {
+        "harmed": 68,
+        "helped": 47,
+        "n": 1534,
+        "net_pp": -1.369,
+        "p_exact": 0.061709
+      },
+      "families": 66,
+      "note": "in-fold ceiling: the induction reads the outcomes the fold is scored on",
+      "policy": {
+        "abstain_rate": 0.9935,
+        "baseline_net_pp": -1.369,
+        "n": 1534,
+        "questions_dropped": 1524,
+        "questions_kept": 10,
+        "replay_harmed": 0,
+        "replay_helped": 0,
+        "replay_net_pp": 0.0
+      },
+      "refused_by_reason": {
+        "net-nonpositive": 51,
+        "no-premise": 44,
+        "thin-evidence": 1
+      }
+    },
+    "train": {
+      "admitted_families": 13,
+      "always_inject": {
+        "harmed": 237,
+        "helped": 187,
+        "n": 7000,
+        "net_pp": -0.7143,
+        "p_exact": 0.017226
+      },
+      "families": 203,
+      "note": "in-fold ceiling: the induction reads the outcomes the fold is scored on",
+      "policy": {
+        "abstain_rate": 0.9914,
+        "baseline_net_pp": -0.7143,
+        "n": 7000,
+        "questions_dropped": 6940,
+        "questions_kept": 60,
+        "replay_harmed": 2,
+        "replay_helped": 8,
+        "replay_net_pp": 0.0857
+      },
+      "refused_by_reason": {
+        "net-nonpositive": 147,
+        "no-premise": 156,
+        "thin-evidence": 2
+      }
+    }
+  },
+  "schema": "microglia/r294/policy-replay/1"
+}

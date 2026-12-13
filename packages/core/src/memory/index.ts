@@ -33,3 +33,5 @@ export {
   type ServingPlacement,
   type SettlementGrade,
 } from './serving.js';
+export { MIN_EVIDENCE, assessRead, assessWrite, tally } from './admission.js';
+export type { Admission, MemoryCandidate, MemoryKind, Observation, RefusalReason } from './admission.js';

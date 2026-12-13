@@ -51,11 +51,14 @@ const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const harm = read(join(ARTIFACTS, 'harm', 'harm-gate.json'));
 const pack = read(join(ARTIFACTS, 'packaging', 'packaging.json'));
 const conf = read(join(ARTIFACTS, 'conformance', 'conformance.json'));
+const composition = read(join(ARTIFACTS, '..', 'r294', 'memory-composition.json'));
 const benchPath = join(ARTIFACTS, 'validation', 'bench.json');
 const bench = existsSync(benchPath) ? read(benchPath) : null;
 
 const thousands = (value) => value.toLocaleString('en-US');
 const signedPp = (value) => `${value > 0 ? '+' : ''}${value.toFixed(3)}pp`;
+// The composition table quotes two decimals; the dose table quotes three.
+const signedPp2 = (value) => `${value > 0 ? '+' : ''}${value.toFixed(2)}pp`;
 const interval = (pair) => `[${pair[0].toFixed(2)}, ${pair[1].toFixed(2)}]`;
 const percent = (share) => `${(share * 100).toFixed(2)}%`;
 const auc = (value) => value.toFixed(4);
@@ -89,6 +92,16 @@ const kernel = pack.bundles['/kernel'];
 const packBucket = pack.bundles['/apply (pack)'];
 const memory = pack.bundles['/memory'];
 const delivery = pack.bundles['/delivery'];
+// ---- memory composition (experiments/r294/memory_composition.py) ------------------------------
+const cells = composition.q4_cells;
+claim(signedPp2(cells.aggregate_premise.train.net_pp), [WHITEPAPER], 'memory-composition.json aggregate_premise.train');
+claim(signedPp2(cells.aggregate_premise.dev.net_pp), [WHITEPAPER], 'memory-composition.json aggregate_premise.dev');
+claim(signedPp2(composition.q4_kind.aggregate.with.train.net_pp), [WHITEPAPER, PLAN], 'memory-composition.json aggregate.with.train');
+claim(signedPp2(composition.q4_kind.aggregate.with.dev.net_pp), [WHITEPAPER, PLAN], 'memory-composition.json aggregate.with.dev');
+claim(signedPp2(cells.non_aggregate_premise.train.net_pp), [WHITEPAPER, PLAN], 'memory-composition.json non_aggregate_premise.train');
+claim(signedPp2(cells.non_aggregate_premise.dev.net_pp), [WHITEPAPER, PLAN], 'memory-composition.json non_aggregate_premise.dev');
+claim(thousands(cells.non_aggregate_premise.dev.n), [WHITEPAPER], 'memory-composition.json non_aggregate_premise.dev.n');
+
 claim(thousands(barrel.bytes), [WHITEPAPER, PLAN], 'packaging.json bundles[barrel].bytes');
 claim(thousands(kernel.bytes), [WHITEPAPER], 'packaging.json bundles[/kernel].bytes');
 claim(thousands(packBucket.bytes), [WHITEPAPER], 'packaging.json bundles[/apply].bytes');

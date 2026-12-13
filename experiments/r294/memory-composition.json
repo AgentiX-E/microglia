@@ -1,0 +1,270 @@
+{
+  "q1_dosage": {
+    "dev": {
+      "distinct_doses": 2,
+      "distribution": {
+        "1": 97,
+        "2": 1437
+      },
+      "share_at_two": 0.9368
+    },
+    "train": {
+      "distinct_doses": 3,
+      "distribution": {
+        "1": 423,
+        "2": 6576,
+        "3": 1
+      },
+      "share_at_two": 0.9394
+    }
+  },
+  "q2_identity": {
+    "dev": {
+      "families": 66,
+      "median_intra_family_jaccard": 0.1373,
+      "share_multi_text": 0.8788,
+      "variants_per_family": {
+        "1": 8,
+        "2": 11,
+        "3": 8,
+        "4": 13,
+        "5": 26
+      }
+    },
+    "train": {
+      "families": 203,
+      "median_intra_family_jaccard": 0.1364,
+      "share_multi_text": 0.936,
+      "variants_per_family": {
+        "1": 13,
+        "2": 26,
+        "3": 61,
+        "4": 70,
+        "5": 33
+      }
+    }
+  },
+  "q3_reach": {
+    "dev_families": 66,
+    "share_shared_of_dev": 0.0,
+    "shared": 0,
+    "train_families": 203
+  },
+  "q4_cells": {
+    "aggregate_no_premise": {
+      "dev": {
+        "harmed": 40,
+        "helped": 18,
+        "n": 795,
+        "net_pp": -2.7673,
+        "p_exact": 0.005355,
+        "thin": false
+      },
+      "train": {
+        "harmed": 72,
+        "helped": 35,
+        "n": 2001,
+        "net_pp": -1.8491,
+        "p_exact": 0.000445,
+        "thin": false
+      }
+    },
+    "aggregate_premise": {
+      "dev": {
+        "harmed": 6,
+        "helped": 1,
+        "n": 111,
+        "net_pp": -4.5045,
+        "p_exact": 0.125,
+        "thin": true
+      },
+      "train": {
+        "harmed": 12,
+        "helped": 5,
+        "n": 344,
+        "net_pp": -2.0349,
+        "p_exact": 0.143463,
+        "thin": false
+      }
+    },
+    "non_aggregate_no_premise": {
+      "dev": {
+        "harmed": 17,
+        "helped": 16,
+        "n": 438,
+        "net_pp": -0.2283,
+        "p_exact": 1.0,
+        "thin": false
+      },
+      "train": {
+        "harmed": 131,
+        "helped": 118,
+        "n": 3859,
+        "net_pp": -0.3369,
+        "p_exact": 0.447039,
+        "thin": false
+      }
+    },
+    "non_aggregate_premise": {
+      "dev": {
+        "harmed": 5,
+        "helped": 12,
+        "n": 190,
+        "net_pp": 3.6842,
+        "p_exact": 0.143463,
+        "thin": true
+      },
+      "train": {
+        "harmed": 22,
+        "helped": 29,
+        "n": 796,
+        "net_pp": 0.8794,
+        "p_exact": 0.401062,
+        "thin": false
+      }
+    }
+  },
+  "q4_kind": {
+    "aggregate": {
+      "with": {
+        "dev": {
+          "harmed": 46,
+          "helped": 19,
+          "n": 906,
+          "net_pp": -2.9801,
+          "p_exact": 0.00109,
+          "thin": false
+        },
+        "train": {
+          "harmed": 84,
+          "helped": 40,
+          "n": 2345,
+          "net_pp": -1.8763,
+          "p_exact": 9.6e-05,
+          "thin": false
+        }
+      },
+      "without": {
+        "dev": {
+          "harmed": 22,
+          "helped": 28,
+          "n": 628,
+          "net_pp": 0.9554,
+          "p_exact": 0.479888,
+          "thin": false
+        },
+        "train": {
+          "harmed": 153,
+          "helped": 147,
+          "n": 4655,
+          "net_pp": -0.1289,
+          "p_exact": 0.772887,
+          "thin": false
+        }
+      }
+    },
+    "premise_stated": {
+      "with": {
+        "dev": {
+          "harmed": 11,
+          "helped": 13,
+          "n": 301,
+          "net_pp": 0.6645,
+          "p_exact": 0.83882,
+          "thin": false
+        },
+        "train": {
+          "harmed": 34,
+          "helped": 34,
+          "n": 1140,
+          "net_pp": 0.0,
+          "p_exact": 1.0,
+          "thin": false
+        }
+      },
+      "without": {
+        "dev": {
+          "harmed": 57,
+          "helped": 34,
+          "n": 1233,
+          "net_pp": -1.8654,
+          "p_exact": 0.020584,
+          "thin": false
+        },
+        "train": {
+          "harmed": 203,
+          "helped": 153,
+          "n": 5860,
+          "net_pp": -0.8532,
+          "p_exact": 0.009309,
+          "thin": false
+        }
+      }
+    },
+    "restates_question": {
+      "with": {
+        "dev": {
+          "harmed": 59,
+          "helped": 43,
+          "n": 1359,
+          "net_pp": -1.1773,
+          "p_exact": 0.137099,
+          "thin": false
+        },
+        "train": {
+          "harmed": 195,
+          "helped": 160,
+          "n": 5623,
+          "net_pp": -0.6224,
+          "p_exact": 0.070998,
+          "thin": false
+        }
+      },
+      "without": {
+        "dev": {
+          "harmed": 9,
+          "helped": 4,
+          "n": 175,
+          "net_pp": -2.8571,
+          "p_exact": 0.266846,
+          "thin": true
+        },
+        "train": {
+          "harmed": 42,
+          "helped": 27,
+          "n": 1377,
+          "net_pp": -1.0893,
+          "p_exact": 0.091186,
+          "thin": false
+        }
+      }
+    }
+  },
+  "q5_stability": {
+    "note": "A family that never appears on both sides cannot be tested for stability; the count is reported so the absence is visible rather than inferred.",
+    "shared_families": 0
+  },
+  "schema": "microglia/r294/memory-composition/1",
+  "sources": [
+    "poc-sota-bird-train.json",
+    "poc-sota-bird-dev.json"
+  ],
+  "totals": {
+    "dev": {
+      "harmed": 68,
+      "helped": 47,
+      "n": 1534,
+      "net_pp": -1.369,
+      "p_exact": 0.061709,
+      "thin": false
+    },
+    "train": {
+      "harmed": 237,
+      "helped": 187,
+      "n": 7000,
+      "net_pp": -0.7143,
+      "p_exact": 0.017226,
+      "thin": false
+    }
+  }
+}
