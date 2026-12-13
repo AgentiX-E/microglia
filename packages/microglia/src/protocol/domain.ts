@@ -69,6 +69,7 @@ export type {
   AlGate, AlGateInput, AlItem, AlGateReading, AlGateResult, AlGateVerdict,
   CaGate, CaGateInput, CaItem, CaGateReading, CaGateResult, CaGateVerdict,
   EgGate, EgGateInput, EgItem, EgGateReading, EgGateResult, EgGateVerdict,
+  ProposerGate, ProposerGateInput, ProposerGateReading, ProposerGateResult, ProposerGateVerdict,
   SignatureGateReading, SignatureGateReason,
 } from './types.js';
 

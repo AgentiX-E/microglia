@@ -566,6 +566,15 @@ export type KnowledgePack = {
    */
   readonly egGate?: EgGateReading;
   /**
+   * What the proposer gate read, when the host injected one.
+   *
+   * The twenty-fifth runtime gate, and the last of the certified criteria to have no call site. It runs
+   * after the experience gate because it prices the survivors of every earlier refusal: a set emptied by
+   * a gate above has no proposal value to decide about. Absent unless the host declared `proposer`, so
+   * every pack written before the field existed is byte-identical.
+   */
+  readonly proposerGate?: ProposerGateReading;
+  /**
    * What the signature gate (R297) read, when the host declared a premise floor.
    *
    * The twenty-fourth runtime gate and the only one that is not a host callback: a claim's premise is
@@ -1312,6 +1321,40 @@ export type EgGateReading = EgGateResult & {
 };
 /** Host-injected experience gate. `undefined` at every call site means no gate at all. */
 export type EgGate = (input: EgGateInput) => EgGateResult;
+
+/**
+ * The value question a proposer gate answers: is this set worth putting in front of the host at all?
+ *
+ * `candidates` is what survived every earlier gate, not what was retrieved — a set already emptied by
+ * a refusal has no proposal value to price. `context` is inert and echoed to the reader for the same
+ * reason every other gate echoes it: a reading that cannot say what it was asked about cannot be
+ * audited after the fact.
+ */
+export type ProposerGateInput = {
+  readonly candidates: number;
+  readonly context: string;
+};
+/** The four set-level dispositions, the same vocabulary `proposerValue` already returns. */
+export type ProposerGateVerdict = 'admit' | 'reweight' | 'abstain' | 'reject';
+export type ProposerGateResult = {
+  readonly verdict: ProposerGateVerdict;
+  readonly reason: string;
+  /** Which signal decided it. Derived from the reason by the gate, never supplied by the caller. */
+  readonly decidingSignal: string;
+  /** What the paid arm would cost if it were called, in integer micro-USD. Zero means nothing is bought. */
+  readonly estimatedCostMicros: number;
+};
+export type ProposerGateReading = ProposerGateResult & {
+  readonly candidates: number;
+  readonly withheld: number;
+};
+/**
+ * Host-injected proposer gate. `undefined` at every call site means no gate at all.
+ *
+ * A callback rather than an import for the reason every gate above is one: the core bundle carries the
+ * decision surface, not the certified module that fills it.
+ */
+export type ProposerGate = (input: ProposerGateInput) => ProposerGateResult;
 
 /** The five ways a pack comes back empty. */
 export const SPEAK_SILENCES = [

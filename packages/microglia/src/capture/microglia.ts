@@ -42,6 +42,7 @@ import type {
   AlGate,
   CaGate,
   EgGate,
+  ProposerGate,
   Clock,
   ErasureReport,
   ErasureSelector,
@@ -218,6 +219,11 @@ export class Microglia implements RunHost {
   private readonly caGate: CaGate | undefined;
   private readonly egGate: EgGate | undefined;
   /**
+   * See `MicrogliaOptions.proposer`; `undefined` means this host injects no proposer gate.
+   * A callback for the same reason as the gates above: the ladder lives in the module the host closes over.
+   */
+  private readonly proposer: ProposerGate | undefined;
+  /**
    * See `MicrogliaOptions.signature`; `undefined` means this host declared no premise floor.
    *
    * Unlike the twenty-three gates above this is not a callback: the runtime evaluates a claim's premise
@@ -293,6 +299,7 @@ export class Microglia implements RunHost {
     this.alGate = options.alGate;
     this.caGate = options.caGate;
     this.egGate = options.egGate;
+    this.proposer = options.proposer;
     this.signature = options.signature;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
@@ -419,6 +426,7 @@ export class Microglia implements RunHost {
         ...(this.caGate === undefined ? {} : { caGate: this.caGate }),
         // R292: absent on every host that injected no experience gate, so the pack is byte-identical.
         ...(this.egGate === undefined ? {} : { egGate: this.egGate }),
+        ...(this.proposer === undefined ? {} : { proposer: this.proposer }),
         // R297: absent on every host that declared no premise floor, so the pack is byte-identical.
         ...(this.signature === undefined ? {} : { signature: this.signature }),
       },

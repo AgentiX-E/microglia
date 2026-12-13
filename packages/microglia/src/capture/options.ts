@@ -31,6 +31,7 @@ import type {
   AlGate,
   CaGate,
   EgGate,
+  ProposerGate,
   Clock,
   Json,
   JsonObject,
@@ -326,6 +327,15 @@ export type MicrogliaOptions = {
   readonly caGate?: CaGate;
   /** The experience-gate meta-combiner, composed over each survivor's stage ledger after consistency admission. */
   readonly egGate?: EgGate;
+  /**
+   * R301: the proposer gate, asked once over the survivors of the experience gate.
+   *
+   * The host closes over the certified `proposerValue` ladder — fragmentation, witness share, chained
+   * share and the price of the paid arm are all facts the host holds and the runtime does not — and the
+   * runtime records its verdict on `pack.proposerGate`. `abstain` and `reject` empty the set; `admit` and
+   * `reweight` keep it. Absent is byte-identical, which is why the four verdicts do not add a silence.
+   */
+  readonly proposer?: ProposerGate;
   /**
    * R297: how much premise a claim must state before it may be injected.
    *

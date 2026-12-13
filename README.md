@@ -807,8 +807,8 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `protocol` | 20 | 5,916 | **0** |
-| `core` | 70 | 20,278 | **0** |
+| `protocol` | 20 | 5,960 | **0** |
+| `core` | 70 | 20,334 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 202 | 61,087 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
@@ -2359,3 +2359,40 @@ facts that would have caught this before a dispatch was paid for — the root ca
 `pnpm-workspace.yaml` and the three BIRD manifests, no lane names the root by counting segments, and
 no lane builds a repository path out of the process directory. The pre-registration is untouched: no
 arm ran, so the registered comparison, the ceiling and the predictions are exactly what they were.
+
+## R301 — the last certified criterion reaches the product
+
+`proposerValue` (R256) was the one certified function with no call site: a pure ladder that decides
+whether a paid proposer arm is worth calling at all, answered from four signals the runtime cannot
+see — the fragmentation the deterministic fold left, the witness share, the chained share, and the
+price of the candidate pool against its budget. Three of the four live in the host's evaluation
+ledger, which is why the seam is a callback like every gate before it rather than an import.
+
+`MicrogliaOptions.proposer` takes the set the earlier gates left (`candidates`), an inert `context`,
+and returns a verdict, the reason, the signal that decided it and what the arm would cost in integer
+micro-USD. The runtime records the reading on `pack.proposerGate` and withholds on two of the four
+verdicts:
+
+| verdict | what the pack carries | why |
+|---|---|---|
+| `admit` | every id | worth proposing; nothing is withheld |
+| `reweight` | every id | a soft signal, the same reading `experienceGate` gives it |
+| `abstain` | nothing | the set is not worth proposing; the reading says by which signal |
+| `reject` | nothing | as above, and the pack's decision to speak follows it |
+
+`proposer-wiring.test.ts` pins the three properties that make this a product decision rather than a
+field, on a real `EmbeddedMemory` with no mocks:
+
+1. **Zero-byte regression** — absent the option, no field is written and no function is called.
+2. **The gate is asked once, after the experience gate** — it prices the survivors of every earlier
+   refusal, and its `admit` cannot resurrect a set an earlier gate withheld: what it records is
+   `candidates: 0`, the reading that says there was nothing to price.
+3. **A withdrawal is not a silence** — the five names describe why retrieval could not speak, so a
+   set emptied by a gate reports `suppressed: undefined` and the reading is what says a gate did it.
+   That is the contract `egGate` has had since R292, and the reason the four verdicts add no sixth
+   name to the vocabulary.
+
+What this does not yet claim: the three-reader binding (shipped TypeScript, independent Python
+reader, certified manifest), the two registered ablations (`proposer-blind`, `proposer-floor`), and
+the replay's twenty-first gate. The wiring is the precondition for all three — a reader cannot compare
+a field the product never writes.

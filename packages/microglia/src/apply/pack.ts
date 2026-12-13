@@ -56,6 +56,8 @@ import type {
   CaGateReading,
   EgGate,
   EgGateReading,
+  ProposerGate,
+  ProposerGateReading,
 } from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
@@ -382,6 +384,22 @@ export type BuildPackOptions = {
    * `decideSpeak`. The reading is on `pack.egGate`; absent means no call and a byte-identical pack.
    */
   readonly egGate?: EgGate;
+  /**
+   * R301: the proposer gate, asked after the experience gate and before the decision to speak.
+   *
+   * It answers a question no gate above asks: not "should this claim be served" but "is this set worth
+   * proposing at all". `proposerValue` already computes it as a pure ladder over the candidate count, the
+   * fragmentation the deterministic fold left, the witness share, the chained share and the price of the
+   * paid arm — every one of which the host has and the runtime does not. So the host closes over the
+   * certified function and says which of the four verdicts withholds: `abstain` and `reject` empty the
+   * set, `admit` and `reweight` keep it.
+   *
+   * A filter and not a fail-closed gate, for the reason the experience gate is one: a set emptied by a
+   * withdrawal is decided by `decideSpeak`, which already names five silences, and a sixth name for a
+   * decision the reading already records would be vocabulary without a reader. Absent means no call and
+   * a byte-identical pack.
+   */
+  readonly proposer?: ProposerGate;
   /**
    * R297: the signature gate, asked before diversification and therefore before every other gate.
    *
@@ -891,6 +909,23 @@ export async function buildPack(
     withheld: egWithheld ? afterCa.length : 0,
   };
 
+  // R301: the proposer gate runs on the survivors of the experience gate. It prices the set rather than
+  // filtering claims out of it, so it is asked once, over the count that would be proposed — and it is
+  // asked before the decision to speak, because a set the host does not want proposed must not be able
+  // to become a leader in the census below.
+  const proposer = options.proposer?.({
+    candidates: afterEg.length,
+    context: query.text,
+  });
+  const proposerWithheld =
+    proposer !== undefined && (proposer.verdict === 'abstain' || proposer.verdict === 'reject');
+  const afterProposer = proposerWithheld ? [] : afterEg;
+  const proposerReading: ProposerGateReading | undefined = proposer && {
+    ...proposer,
+    candidates: afterEg.length,
+    withheld: proposerWithheld ? afterEg.length : 0,
+  };
+
   // Whether to speak is asked before what to say, and over the candidates rather than over the pack:
   // `limit` is the host's room, so a small budget must not be able to manufacture a leader. The census
   // is computed on both settings of `text` — the reduction is pure and cheap — and recorded only when
@@ -899,7 +934,7 @@ export async function buildPack(
     candidates: hits.length,
     afterCoverage: byRelevance.length,
     afterEvidence: eligible.length,
-    selected: afterEg.length,
+    selected: afterProposer.length,
     scores: eligible.map((hit) => hit.score),
     speakMargin: Math.max(0, options.speakMargin ?? 0),
   });
@@ -956,6 +991,7 @@ export async function buildPack(
       ...(alReading === undefined ? {} : { alGate: alReading }),
       ...(caReading === undefined ? {} : { caGate: caReading }),
       ...(egReading === undefined ? {} : { egGate: egReading }),
+      ...(proposerReading === undefined ? {} : { proposerGate: proposerReading }),
       ...(signed === undefined ? {} : { signatureGate: signed.reading }),
     };
   }
@@ -964,8 +1000,8 @@ export async function buildPack(
   // pack that carries both tells the model "here is the convention" and "there is
   // no answer" at once, and the model resolves that contradiction by answering.
   const floorTrust = options.absenceFloor ?? defaultPolicy.activationThreshold;
-  const positive = afterEg.filter((item) => item.kind !== 'abstention');
-  const absence = afterEg.filter((item) => item.kind === 'abstention');
+  const positive = afterProposer.filter((item) => item.kind !== 'abstention');
+  const absence = afterProposer.filter((item) => item.kind === 'abstention');
   const confident = positive.some((item) => item.trust >= floorTrust);
   const chosen =
     confident || absence.length === 0
@@ -1010,7 +1046,9 @@ export async function buildPack(
   const withAl = alReading === undefined ? withSr : { ...withSr, alGate: alReading };
   const withCa = caReading === undefined ? withAl : { ...withAl, caGate: caReading };
   const withEg = egReading === undefined ? withCa : { ...withCa, egGate: egReading };
-  return signed === undefined ? withEg : { ...withEg, signatureGate: signed.reading };
+  const withProposer =
+    proposerReading === undefined ? withEg : { ...withEg, proposerGate: proposerReading };
+  return signed === undefined ? withProposer : { ...withProposer, signatureGate: signed.reading };
 }
 
 /**
