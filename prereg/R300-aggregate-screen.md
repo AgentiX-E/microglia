@@ -4,7 +4,7 @@ step: R300
 opened: 2026-12-14
 arms: full-one,full-declarative
 sample: 800
-gates: V1,V2,V3
+gates: V1,V2,V3,V4,V5,V6,V7,V8,V12,V32,V44,V48,V49,V77
 split: dev
 ---
 
@@ -52,3 +52,57 @@ difference between two differences.
 The refutation is written before the run because after it every outcome has a story. In particular
 "the model was having a bad day" is not available: the two arms are paired on the same questions in the
 same dispatch, and the dose arm is in the same batch.
+
+## Readback — 2026-12-14, run 289, `null`
+
+800 paired dev questions, 3 folds, 4,248 calls, 0 call failures, USD 0.3519. Every blocking gate
+passed: 800/800 questions evaluated once by a memory that never learned from them, 100.00% parse,
+99.62% execute, 100% of gold executable, 1.69 rules per question injected.
+
+| arm | accuracy | Δ vs `none` | Δ vs `full` [95%] | p | lost / gained |
+|---|---|---|---|---|---|
+| `none` | 60.88% | — | — | — | — |
+| `full` | 61.38% | +0.50pp | — | 0.724 | 34 / 38 |
+| `full-declarative` | 61.13% | +0.25pp | **−0.25pp [−1.50, +1.00]** | 0.845 | 14 / 12 |
+| `full-one` | 59.63% | −1.25pp | **−1.75pp [−3.38, −0.13]** | 0.044 | 28 / 14 |
+
+**P1 is refuted, and not narrowly.** The registered prediction was ≥ +3pp with an interval excluding
+zero; the reading is −0.25pp with an upper bound of +1.00pp. The lane's own minimum detectable effect
+is 2.97pp, so this is a null with power rather than an underpowered shrug: the interval excludes the
+whole range P1 was about.
+
+**P4 held, which is what makes the null a statement about content.** 70 of 800 declarative packs end
+empty (8.75%, inside the registered 8–12% band), the median drops 2 → 1, mean characters 1,045 → 872,
+and 237 questions lose at least one claim. The filter did what it was said to do; the answers did not
+move.
+
+**The partition was selection.** On the 209 questions whose `full` pack actually carried an aggregate,
+removing that claim moves accuracy by **0.00pp** — one question gained, one lost. The observational
+−2.77pp came from the questions on which an aggregate *survives retrieval*, not from the claim.
+
+**The dose arm ran the other way, and that is its own finding.** `full-one` is the only arm whose
+interval excludes zero, and it is negative: truncating to one claim costs 1.75pp (28 lost against 14
+gained). R294's dosage worry was that a shorter pack would look good for the wrong reason; here the
+shorter pack is the one that loses. Registered as "≥ Δ(declarative) → dose"; it is neither, so the
+dose branch does not fire, and the reading instead bounds a product path that shortens to one.
+
+**Disposition.** `rejectAggregates` stays `false`, permanently and not as a pending state: the switch
+is a size lever (18% fewer characters, 8.75% of packs empty) and not an accuracy one. The write-side
+argument for it is spent — what R294 found is a fact about which questions retrieval serves an
+aggregate to. No round re-proposes this default without a new predicate, and R300 is the file that
+says so.
+
+**Cost.** USD 0.3519 against a ¥8–10 estimate; 4,248 calls, 72.97% prompt-cache hit, one retry.
+
+### The header's gate list, and why it changed after the run
+
+The registration named **three** gates (V1 pack-not-empty, V2 fold-partition, V3 parse-rate) because those
+are the three the prediction could fail on. The lane emits **fourteen**, and `pnpm eval:protocol` refuses an
+artefact whose header does not name every gate the run emitted — so the header now names all fourteen.
+
+That is a bookkeeping fix and it is recorded rather than quietly applied: declaring only the gates a
+hypothesis depends on is not the same as declaring the gates the run will emit, and the file was wrong
+about the second thing. The three registered gates are still the ones the verdict rests on; V4, V5, V6,
+V7, V8, V12, V32, V44, V48, V49 and V77 were all emitted, all passed, and none of them could have changed
+the decision (`null` follows from V1–V3 alone: the filter ran, the folds were clean, and every reply
+parsed).

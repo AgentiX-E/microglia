@@ -122,9 +122,11 @@ export type DistillOptions = {
    * was the *easier* half, so the loss is content rather than difficulty. The refusal is a write-side
    * act because R299 showed no read-side gate can separate a harmful claim from a helpful one.
    *
-   * The default is false because that evidence is a partition of an observational corpus. A product
-   * default that changes which claims are stored is not something this project flips on an
-   * observational reading: R300 dispatches the randomised arm, and the default follows that number.
+   * The default is false, and R300 settled it: removing these claims from 800 paired dev packs moves
+   * accuracy by −0.25pp [−1.50, +1.00], and on the 209 questions whose pack held one it moves it by
+   * 0.00pp. The observational partition was selection. What the screen does buy is size — 8.75% of
+   * packs lose their last claim, median 2 → 1, 18% fewer characters — at no measured accuracy cost,
+   * which makes it a lever a host may pull and not a repair. No product default changes on this.
    */
   readonly rejectAggregates?: boolean;
   /**

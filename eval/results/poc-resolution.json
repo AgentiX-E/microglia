@@ -2,15 +2,15 @@
   "id": "poc-resolution",
   "title": "Every published arm, beside the difference its own sample could resolve",
   "source": "eval/results",
-  "artefacts": 21,
+  "artefacts": 22,
   "ledger": {
-    "rows": 103,
+    "rows": 108,
     "decided": 18,
-    "significant95": 27,
-    "reconciled": 103,
-    "undecided": 85,
-    "quiet": 36,
-    "published": 103,
+    "significant95": 28,
+    "reconciled": 108,
+    "undecided": 90,
+    "quiet": 39,
+    "published": 108,
     "skipped": 0,
     "largest": {
       "artefact": "poc-sota-bird.json",
@@ -36,10 +36,10 @@
     }
   },
   "memory": {
-    "runs": 21,
+    "runs": 22,
     "decided": 1,
     "significant95": 6,
-    "positive": 3,
+    "positive": 4,
     "negative": 18,
     "decidedRows": [
       {
@@ -693,6 +693,86 @@
       "decided": false,
       "significant95": false,
       "requiredN": 11474,
+      "reconciles": true
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "dataset": "BIRD dev",
+      "arm": "full",
+      "control": "none",
+      "n": 800,
+      "helped": 38,
+      "harmed": 34,
+      "deltaPp": 0.5,
+      "halfWidthPp": 2.0789,
+      "minDetectablePp": 2.972,
+      "decided": false,
+      "significant95": false,
+      "requiredN": 28265,
+      "reconciles": true
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "dataset": "BIRD dev",
+      "arm": "full-one",
+      "control": "none",
+      "n": 800,
+      "helped": 29,
+      "harmed": 39,
+      "deltaPp": -1.25,
+      "halfWidthPp": 2.0203,
+      "minDetectablePp": 2.8882,
+      "decided": false,
+      "significant95": false,
+      "requiredN": 4272,
+      "reconciles": true
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "dataset": "BIRD dev",
+      "arm": "full-declarative",
+      "control": "none",
+      "n": 800,
+      "helped": 36,
+      "harmed": 34,
+      "deltaPp": 0.25,
+      "halfWidthPp": 2.0498,
+      "minDetectablePp": 2.9304,
+      "decided": false,
+      "significant95": false,
+      "requiredN": 109917,
+      "reconciles": true
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "dataset": "BIRD dev",
+      "arm": "full-declarative",
+      "control": "full",
+      "n": 800,
+      "helped": 12,
+      "harmed": 14,
+      "deltaPp": -0.25,
+      "halfWidthPp": 1.2493,
+      "minDetectablePp": 1.7859,
+      "decided": false,
+      "significant95": false,
+      "requiredN": 40827,
+      "reconciles": true
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "dataset": "BIRD dev",
+      "arm": "full-one",
+      "control": "full",
+      "n": 800,
+      "helped": 14,
+      "harmed": 28,
+      "deltaPp": -1.75,
+      "halfWidthPp": 1.5878,
+      "minDetectablePp": 2.2699,
+      "decided": false,
+      "significant95": true,
+      "requiredN": 1346,
       "reconciles": true
     },
     {
@@ -2013,6 +2093,22 @@
           "reconciles": true
         },
         {
+          "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+          "dataset": "BIRD dev",
+          "arm": "full",
+          "control": "none",
+          "n": 800,
+          "helped": 38,
+          "harmed": 34,
+          "deltaPp": 0.5,
+          "halfWidthPp": 2.0789,
+          "minDetectablePp": 2.972,
+          "decided": false,
+          "significant95": false,
+          "requiredN": 28265,
+          "reconciles": true
+        },
+        {
           "artefact": "poc-sota-bird-dev-R24-dev-split.json",
           "dataset": "BIRD dev",
           "arm": "full",
@@ -2126,10 +2222,126 @@
         }
       ],
       "decided": 1,
-      "positive": 3,
+      "positive": 4,
       "negative": 18,
       "decidedAgree": null,
       "allUndecided": false
+    },
+    {
+      "contrast": "full-one − full",
+      "readings": [
+        {
+          "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+          "dataset": "BIRD dev",
+          "arm": "full-one",
+          "control": "full",
+          "n": 800,
+          "helped": 14,
+          "harmed": 28,
+          "deltaPp": -1.75,
+          "halfWidthPp": 1.5878,
+          "minDetectablePp": 2.2699,
+          "decided": false,
+          "significant95": true,
+          "requiredN": 1346,
+          "reconciles": true
+        },
+        {
+          "artefact": "poc-sota-bird-dev-R25-dose-and-admission.json",
+          "dataset": "BIRD dev",
+          "arm": "full-one",
+          "control": "full",
+          "n": 1534,
+          "helped": 42,
+          "harmed": 47,
+          "deltaPp": -0.3259,
+          "halfWidthPp": 1.2054,
+          "minDetectablePp": 1.7232,
+          "decided": false,
+          "significant95": false,
+          "requiredN": 42876,
+          "reconciles": true
+        },
+        {
+          "artefact": "poc-sota-bird-dev-R36-pack-assignment.json",
+          "dataset": "BIRD dev",
+          "arm": "full-one",
+          "control": "full",
+          "n": 1534,
+          "helped": 38,
+          "harmed": 39,
+          "deltaPp": -0.0652,
+          "halfWidthPp": 1.1212,
+          "minDetectablePp": 1.6028,
+          "decided": false,
+          "significant95": false,
+          "requiredN": 927369,
+          "reconciles": true
+        }
+      ],
+      "decided": 0,
+      "positive": 0,
+      "negative": 3,
+      "decidedAgree": null,
+      "allUndecided": true
+    },
+    {
+      "contrast": "full-one − none",
+      "readings": [
+        {
+          "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+          "dataset": "BIRD dev",
+          "arm": "full-one",
+          "control": "none",
+          "n": 800,
+          "helped": 29,
+          "harmed": 39,
+          "deltaPp": -1.25,
+          "halfWidthPp": 2.0203,
+          "minDetectablePp": 2.8882,
+          "decided": false,
+          "significant95": false,
+          "requiredN": 4272,
+          "reconciles": true
+        },
+        {
+          "artefact": "poc-sota-bird-dev-R25-dose-and-admission.json",
+          "dataset": "BIRD dev",
+          "arm": "full-one",
+          "control": "none",
+          "n": 1534,
+          "helped": 52,
+          "harmed": 58,
+          "deltaPp": -0.3911,
+          "halfWidthPp": 1.3401,
+          "minDetectablePp": 1.9158,
+          "decided": false,
+          "significant95": false,
+          "requiredN": 36801,
+          "reconciles": true
+        },
+        {
+          "artefact": "poc-sota-bird-dev-R36-pack-assignment.json",
+          "dataset": "BIRD dev",
+          "arm": "full-one",
+          "control": "none",
+          "n": 1534,
+          "helped": 60,
+          "harmed": 63,
+          "deltaPp": -0.1956,
+          "halfWidthPp": 1.417,
+          "minDetectablePp": 2.0258,
+          "decided": false,
+          "significant95": false,
+          "requiredN": 164598,
+          "reconciles": true
+        }
+      ],
+      "decided": 0,
+      "positive": 0,
+      "negative": 3,
+      "decidedAgree": null,
+      "allUndecided": true
     },
     {
       "contrast": "full-verified − full",
@@ -2498,90 +2710,6 @@
       "negative": 2,
       "decidedAgree": true,
       "allUndecided": false
-    },
-    {
-      "contrast": "full-one − full",
-      "readings": [
-        {
-          "artefact": "poc-sota-bird-dev-R25-dose-and-admission.json",
-          "dataset": "BIRD dev",
-          "arm": "full-one",
-          "control": "full",
-          "n": 1534,
-          "helped": 42,
-          "harmed": 47,
-          "deltaPp": -0.3259,
-          "halfWidthPp": 1.2054,
-          "minDetectablePp": 1.7232,
-          "decided": false,
-          "significant95": false,
-          "requiredN": 42876,
-          "reconciles": true
-        },
-        {
-          "artefact": "poc-sota-bird-dev-R36-pack-assignment.json",
-          "dataset": "BIRD dev",
-          "arm": "full-one",
-          "control": "full",
-          "n": 1534,
-          "helped": 38,
-          "harmed": 39,
-          "deltaPp": -0.0652,
-          "halfWidthPp": 1.1212,
-          "minDetectablePp": 1.6028,
-          "decided": false,
-          "significant95": false,
-          "requiredN": 927369,
-          "reconciles": true
-        }
-      ],
-      "decided": 0,
-      "positive": 0,
-      "negative": 2,
-      "decidedAgree": null,
-      "allUndecided": true
-    },
-    {
-      "contrast": "full-one − none",
-      "readings": [
-        {
-          "artefact": "poc-sota-bird-dev-R25-dose-and-admission.json",
-          "dataset": "BIRD dev",
-          "arm": "full-one",
-          "control": "none",
-          "n": 1534,
-          "helped": 52,
-          "harmed": 58,
-          "deltaPp": -0.3911,
-          "halfWidthPp": 1.3401,
-          "minDetectablePp": 1.9158,
-          "decided": false,
-          "significant95": false,
-          "requiredN": 36801,
-          "reconciles": true
-        },
-        {
-          "artefact": "poc-sota-bird-dev-R36-pack-assignment.json",
-          "dataset": "BIRD dev",
-          "arm": "full-one",
-          "control": "none",
-          "n": 1534,
-          "helped": 60,
-          "harmed": 63,
-          "deltaPp": -0.1956,
-          "halfWidthPp": 1.417,
-          "minDetectablePp": 2.0258,
-          "decided": false,
-          "significant95": false,
-          "requiredN": 164598,
-          "reconciles": true
-        }
-      ],
-      "decided": 0,
-      "positive": 0,
-      "negative": 2,
-      "decidedAgree": null,
-      "allUndecided": true
     },
     {
       "contrast": "full-transferred − full",
@@ -3388,6 +3516,58 @@
       "allUndecided": true
     },
     {
+      "contrast": "full-declarative − full",
+      "readings": [
+        {
+          "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+          "dataset": "BIRD dev",
+          "arm": "full-declarative",
+          "control": "full",
+          "n": 800,
+          "helped": 12,
+          "harmed": 14,
+          "deltaPp": -0.25,
+          "halfWidthPp": 1.2493,
+          "minDetectablePp": 1.7859,
+          "decided": false,
+          "significant95": false,
+          "requiredN": 40827,
+          "reconciles": true
+        }
+      ],
+      "decided": 0,
+      "positive": 0,
+      "negative": 1,
+      "decidedAgree": null,
+      "allUndecided": true
+    },
+    {
+      "contrast": "full-declarative − none",
+      "readings": [
+        {
+          "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+          "dataset": "BIRD dev",
+          "arm": "full-declarative",
+          "control": "none",
+          "n": 800,
+          "helped": 36,
+          "harmed": 34,
+          "deltaPp": 0.25,
+          "halfWidthPp": 2.0498,
+          "minDetectablePp": 2.9304,
+          "decided": false,
+          "significant95": false,
+          "requiredN": 109917,
+          "reconciles": true
+        }
+      ],
+      "decided": 0,
+      "positive": 1,
+      "negative": 0,
+      "decidedAgree": null,
+      "allUndecided": true
+    },
+    {
       "contrast": "full-grounded − full",
       "readings": [
         {
@@ -4075,6 +4255,12 @@
           "medianPp": -2.8571
         },
         {
+          "n": 800,
+          "rows": 1,
+          "medianAbsPp": 0.5,
+          "medianPp": 0.5
+        },
+        {
           "n": 1534,
           "rows": 6,
           "medianAbsPp": 0.3259,
@@ -4121,6 +4307,42 @@
           "rows": 1,
           "medianAbsPp": 16.884,
           "medianPp": -16.884
+        }
+      ],
+      "direction": "fell"
+    },
+    {
+      "contrast": "full-one − full",
+      "points": [
+        {
+          "n": 800,
+          "rows": 1,
+          "medianAbsPp": 1.75,
+          "medianPp": -1.75
+        },
+        {
+          "n": 1534,
+          "rows": 2,
+          "medianAbsPp": 0.0652,
+          "medianPp": -0.3259
+        }
+      ],
+      "direction": "fell"
+    },
+    {
+      "contrast": "full-one − none",
+      "points": [
+        {
+          "n": 800,
+          "rows": 1,
+          "medianAbsPp": 1.25,
+          "medianPp": -1.25
+        },
+        {
+          "n": 1534,
+          "rows": 2,
+          "medianAbsPp": 0.1956,
+          "medianPp": -0.3911
         }
       ],
       "direction": "fell"
@@ -4241,6 +4463,13 @@
       "bestPp": 1.3866,
       "worstPp": 8.6224,
       "medianPp": 4.3849
+    },
+    {
+      "n": 800,
+      "rows": 5,
+      "bestPp": 1.7859,
+      "worstPp": 2.972,
+      "medianPp": 2.8882
     },
     {
       "n": 1534,
@@ -4502,6 +4731,15 @@
       "requiredN": 1289
     },
     {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "arm": "full-one",
+      "control": "full",
+      "n": 800,
+      "deltaPp": -1.75,
+      "minDetectablePp": 2.2699,
+      "requiredN": 1346
+    },
+    {
       "artefact": "poc-sota-bird-transfer-repair.json",
       "arm": "full-transferred",
       "control": "full",
@@ -4680,6 +4918,15 @@
       "deltaPp": -1.1429,
       "minDetectablePp": 3.922,
       "requiredN": 4122
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "arm": "full-one",
+      "control": "none",
+      "n": 800,
+      "deltaPp": -1.25,
+      "minDetectablePp": 2.8882,
+      "requiredN": 4272
     },
     {
       "artefact": "poc-sota-bird.json",
@@ -4862,6 +5109,15 @@
       "requiredN": 24732
     },
     {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "arm": "full",
+      "control": "none",
+      "n": 800,
+      "deltaPp": 0.5,
+      "minDetectablePp": 2.972,
+      "requiredN": 28265
+    },
+    {
       "artefact": "poc-sota-bird-clearance.json",
       "arm": "full-cleared",
       "control": "full",
@@ -4878,6 +5134,15 @@
       "deltaPp": -0.3911,
       "minDetectablePp": 1.9158,
       "requiredN": 36801
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "arm": "full-declarative",
+      "control": "full",
+      "n": 800,
+      "deltaPp": -0.25,
+      "minDetectablePp": 1.7859,
+      "requiredN": 40827
     },
     {
       "artefact": "poc-sota-bird-substrate.json",
@@ -4932,6 +5197,15 @@
       "deltaPp": 0.1304,
       "minDetectablePp": 1.0333,
       "requiredN": 96350
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "arm": "full-declarative",
+      "control": "none",
+      "n": 800,
+      "deltaPp": 0.25,
+      "minDetectablePp": 2.9304,
+      "requiredN": 109917
     },
     {
       "artefact": "poc-sota-bird-square.json",
@@ -5068,6 +5342,12 @@
       "decided": 2
     },
     {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "dataset": "BIRD dev",
+      "rows": 5,
+      "decided": 0
+    },
+    {
       "artefact": "poc-sota-bird-dev-R36-pack-assignment.json",
       "dataset": "BIRD dev",
       "rows": 3,
@@ -5157,20 +5437,20 @@
       "id": "V69-every-arm-is-a-row",
       "pass": true,
       "blocking": true,
-      "detail": "103 rows over 21 artefacts, none dropped"
+      "detail": "108 rows over 22 artefacts, none dropped"
     },
     {
       "id": "V70-the-ledger-reconciles",
       "pass": true,
       "blocking": true,
-      "detail": "103 rows: every printed delta is its own discordant counts"
+      "detail": "108 rows: every printed delta is its own discordant counts"
     },
     {
       "id": "V71-the-price-is-not-below-its-own-sample",
       "pass": true,
       "blocking": false,
-      "detail": "103 rows: decided ⟺ the price is at or below the sample"
+      "detail": "108 rows: decided ⟺ the price is at or below the sample"
     }
   ],
-  "statement": "103 arm rows over 21 artefacts, 18 decided at 80% power and 27 at a 95% interval, 103 reconciled; the largest claim was oracle − full at +32.5714pp on a design resolving 8.6224pp and the sharpest design resolved 0.8242pp; `full − none` has been measured 21 times, 1 could decide and 6 cleared a 95% interval, 3 of them positive; 36 rows sit under 1pp and were never decided."
+  "statement": "108 arm rows over 22 artefacts, 18 decided at 80% power and 28 at a 95% interval, 108 reconciled; the largest claim was oracle − full at +32.5714pp on a design resolving 8.6224pp and the sharpest design resolved 0.8242pp; `full − none` has been measured 22 times, 1 could decide and 6 cleared a 95% interval, 4 of them positive; 39 rows sit under 1pp and were never decided."
 }

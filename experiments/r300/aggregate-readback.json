@@ -1,0 +1,197 @@
+{
+  "id": "R300b-aggregate-readback",
+  "prereg": "prereg/R300-aggregate-screen.md",
+  "verdict": "null",
+  "source": {
+    "workflow": "sota",
+    "run": 49139024108,
+    "run_url": "https://github.com/AgentiX-E/microglia/actions/runs/49139024108",
+    "head_sha": "bf85177ee2d2ce16db476bd9355fb09e4da1131f",
+    "generated_at": "2026-12-13T17:31:12.797Z",
+    "artefact": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json (committed, so the contrasts re-derive with pnpm eval:arm-contrast)",
+    "derived_by": "pnpm eval:arm-contrast --left full-declarative --right full --left full-one --right full --left full-declarative --right full-one"
+  },
+  "population": {
+    "split": "dev",
+    "n": 800,
+    "folds": 5,
+    "per_fold": 160,
+    "databases": 11,
+    "calls": 4248,
+    "retries": 1,
+    "call_failures": 0,
+    "usd": 0.3519,
+    "cache_hit_rate": 0.7297
+  },
+  "arms": [
+    {
+      "arm": "full",
+      "accuracy": 0.61375,
+      "deltaVsNonePp": 0.5,
+      "lost": 34,
+      "gained": 38,
+      "meanIds": 1.6925,
+      "meanChars": 1045.405
+    },
+    {
+      "arm": "full-declarative",
+      "accuracy": 0.61125,
+      "deltaVsNonePp": 0.25,
+      "lost": 34,
+      "gained": 36,
+      "meanIds": 1.385,
+      "meanChars": 871.7125
+    },
+    {
+      "arm": "full-one",
+      "accuracy": 0.59625,
+      "deltaVsNonePp": -1.25,
+      "lost": 39,
+      "gained": 29,
+      "meanIds": 1.0,
+      "meanChars": 747.1375
+    }
+  ],
+  "contrasts": [
+    {
+      "left": "full-declarative",
+      "right": "full",
+      "n": 800,
+      "lost": 14,
+      "gained": 12,
+      "deltaPp": -0.25,
+      "ciLowPp": -1.5,
+      "ciHighPp": 1.0,
+      "pValue": 0.845,
+      "reading": "the content hypothesis does not survive: the interval excludes the registered +3pp and its upper bound is +1.00pp"
+    },
+    {
+      "left": "full-one",
+      "right": "full",
+      "n": 800,
+      "lost": 28,
+      "gained": 14,
+      "deltaPp": -1.75,
+      "ciLowPp": -3.38,
+      "ciHighPp": -0.13,
+      "pValue": 0.0436,
+      "reading": "truncating the pack to one claim is the only arm whose interval excludes zero, and it is negative"
+    },
+    {
+      "left": "full-declarative",
+      "right": "full-one",
+      "n": 800,
+      "lost": 18,
+      "gained": 30,
+      "deltaPp": 1.5,
+      "ciLowPp": -0.25,
+      "ciHighPp": 3.25,
+      "pValue": 0.1114,
+      "reading": "keeping the declarative claim instead of the most similar one is worth +1.50pp, which is not separable from zero at this size"
+    }
+  ],
+  "subgroup": {
+    "definition": "questions whose `full` pack carried at least one claim matching AGGREGATE_MARKER",
+    "aggregatePacks": {
+      "n": 209,
+      "lost": 1,
+      "gained": 1,
+      "deltaPp": 0.0
+    },
+    "otherPacks": {
+      "n": 591,
+      "lost": 13,
+      "gained": 11,
+      "deltaPp": -0.3384
+    },
+    "reading": "on the questions the observational partition was about, removing the claim moves accuracy by nothing"
+  },
+  "observational": {
+    "devNarrow": {
+      "aggregatePacks": {
+        "cases": 906,
+        "deltaPp": -2.980132
+      },
+      "otherPacks": {
+        "cases": 628,
+        "deltaPp": 0.955414
+      }
+    },
+    "reading": "the -2.98pp the write-side screen was proposed on is selection: which questions retrieval serves an aggregate to, not what the claim says"
+  },
+  "shape": {
+    "sizes": {
+      "full": {
+        "0": 0,
+        "1": 246,
+        "2": 554
+      },
+      "full-declarative": {
+        "0": 70,
+        "1": 352,
+        "2": 378
+      },
+      "full-one": {
+        "0": 0,
+        "1": 800,
+        "2": 0
+      }
+    },
+    "emptyShare": 0.0875,
+    "registeredBand": [
+      0.08,
+      0.12
+    ],
+    "medianSize": {
+      "full": 2,
+      "full-declarative": 1
+    },
+    "questionsLosingAClaim": 237
+  },
+  "perFold": [
+    {
+      "fold": 0,
+      "n": 160,
+      "declarativeDeltaPp": -0.62,
+      "oneDeltaPp": -0.62
+    },
+    {
+      "fold": 1,
+      "n": 160,
+      "declarativeDeltaPp": -0.62,
+      "oneDeltaPp": -5.0
+    },
+    {
+      "fold": 2,
+      "n": 160,
+      "declarativeDeltaPp": -0.62,
+      "oneDeltaPp": -1.25
+    },
+    {
+      "fold": 3,
+      "n": 160,
+      "declarativeDeltaPp": 0.62,
+      "oneDeltaPp": -0.62
+    },
+    {
+      "fold": 4,
+      "n": 160,
+      "declarativeDeltaPp": 0.0,
+      "oneDeltaPp": -1.25
+    }
+  ],
+  "gates": {
+    "V1-pack-not-empty": "1.69 rules/question",
+    "V2-fold-partition": "800/800 questions, 0 duplicates, 0 leaks",
+    "V3-parse-rate": "100.00%",
+    "V4-gold-executable": "100.00%",
+    "V5-resolution": "minimum detectable 2.97pp against a 6.00pp target",
+    "V49-dose-truncated": "full-one: 800 prompts, 0 over one item, 554/800 differ from full",
+    "V77-every-requested-arm-is-a-row": "3/3 bought arms reported, none scored as the baseline"
+  },
+  "disposition": {
+    "rejectAggregates": false,
+    "permanent": true,
+    "why": "the switch is a size lever (18% fewer characters, an eighth of packs emptied) at no measured accuracy cost, not a repair; R300 was registered to decide it and it decided"
+  }
+}

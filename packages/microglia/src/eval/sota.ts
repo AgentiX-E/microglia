@@ -314,6 +314,11 @@ export type SqlArm =
    * causal version filters the pack and asks the same questions again. It must run beside `full-one`,
    * because removing a claim from a two-item pack also shortens the pack, and a one-item pack is its own
    * treatment — the arm that changes both would attribute a dose effect to content.
+   *
+   * R300 ran it on 800 dev questions and it is **null**: −0.25pp [−1.50, +1.00] against `full`, and
+   * 0.00pp on the 209 questions whose pack actually held an aggregate (one gained, one lost). The
+   * observational partition was selection. The arm stays because the number it produced is the reason
+   * the screen's default does not move, and because a later predicate has to be read on the same arm.
    */
   | 'full-declarative'
   /**

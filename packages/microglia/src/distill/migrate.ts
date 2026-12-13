@@ -255,6 +255,11 @@ export async function collapseToFamilies(
  * has nothing to fold into — so the item keeps its evidence and gains a reason that names the screen,
  * which is what makes a withdrawal auditable instead of a disappearance.
  *
+ * R300 priced the pass and the price is zero: withdrawing every aggregate claim from 800 paired dev
+ * packs moves accuracy by −0.25pp [−1.50, +1.00]. So this is offered to an owner who wants the smaller
+ * pack, not as a repair — a caller who runs it expecting recovered accuracy will read the same number
+ * either way, and the docblock says so before the call rather than after.
+ *
  * The predicate is injected because the screen has two markers: R294's narrow one, which the published
  * partition used, and a wide one that catches the aggregates phrased as prose ("an average", "the
  * maximum"). Measuring the second over the same store is a sensitivity analysis, and it must not be a

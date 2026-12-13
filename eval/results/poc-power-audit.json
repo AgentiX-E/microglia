@@ -147,6 +147,17 @@
       "significant95": false
     },
     {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "n": 800,
+      "helped": 38,
+      "harmed": 34,
+      "deltaPp": 0.5,
+      "halfWidthPp": 2.0788939366884494,
+      "minDetectablePp": 2.971969801327059,
+      "resolvable": false,
+      "significant95": false
+    },
+    {
       "artefact": "poc-sota-bird-dev-R36-pack-assignment.json",
       "n": 1534,
       "helped": 65,
@@ -303,8 +314,8 @@
   ],
   "resolvable": 1,
   "significant95": 6,
-  "total": 27,
-  "resolvableShare": 0.037037037037037035,
+  "total": 28,
+  "resolvableShare": 0.03571428571428571,
   "largest": {
     "artefact": "poc-l4-pair-swapped.json",
     "n": 74,

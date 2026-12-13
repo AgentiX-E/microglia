@@ -808,9 +808,9 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
 | `protocol` | 20 | 5,960 | **0** |
-| `core` | 70 | 20,334 | **0** |
+| `core` | 70 | 20,364 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 202 | 61,087 | 34, each with a written reason |
+| `eval` | 202 | 61,092 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,309 | 0 |
 
@@ -2287,7 +2287,11 @@ rather than on which ones to serve.
 R299 closed the question of *which* claim to serve: no read-time gate can separate a harmful claim from
 a helpful one, because the sign of an item's effect does not survive being fitted on half of its own
 record. What was left is the question the user of such a system asks first — **is the content wrong?**
-R294 answered it as a partition, and R300 turns the answer into a rule.
+
+R294 answered it as a partition and R300 turned that partition into a rule. Then R300 ran the causal
+arm, and the answer was no: the partition was selection. The rule stays in the product as a size lever,
+the default does not move, and the sections below are in the order the work happened — the observation,
+the screen, the trap, and then the reading that refuted both.
 
 ### The partition, re-read
 
@@ -2318,8 +2322,9 @@ the injection screen (`report.rejectedAggregate`). `retireAggregateClaims(store,
 ones a store already holds, idempotently and with a reason (`aggregate-screen`) rather than silently.
 
 **The default is off.** The evidence above is a partition of an observational corpus: the two halves are
-different questions. This project does not flip a product default on that, and R300 registers the
-randomised arm instead. What shipping the screen would cost is measured on the same recordings:
+different questions. This project does not flip a product default on that, and R300 ran the randomised
+arm instead — it came back null, and the screen is now documented as a size lever rather than a repair.
+What shipping it costs is measured on the same recordings:
 
 | dev | items | claims refused | questions still served |
 |---|---|---|---|
@@ -2343,6 +2348,39 @@ so a question whose pack is shortened is scored as if nothing had changed. It is
 a reader will compute it, and labelled because otherwise it reads as a prediction.
 
 ![R300 aggregate screen](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r300-aggregate-screen.png)
+
+### The reading: null, and the partition was selection
+
+800 paired dev questions, three packs, one dispatch. 4,248 calls, 0 failures, USD 0.3519 — about ¥2.5
+against a ¥8–10 estimate.
+
+| arm | accuracy | Δ vs `full` [95%] | p | lost / gained |
+|---|---|---|---|---|
+| `full` | 61.38% | — | — | — |
+| `full-declarative` | 61.13% | **−0.25pp [−1.50, +1.00]** | 0.845 | 14 / 12 |
+| `full-one` | 59.63% | **−1.75pp [−3.38, −0.13]** | 0.044 | 28 / 14 |
+
+The registered prediction was ≥ +3pp for the content hypothesis. The reading is −0.25pp with an upper
+bound of +1.00, and the lane's minimum detectable effect is 2.97pp, so the interval excludes everything
+P1 was about: this is a null with power, not an underpowered shrug.
+
+**What makes it a statement about content is that the filter demonstrably ran.** 70 of 800 declarative
+packs end empty (8.75%, inside the registered 8–12% band), the median drops 2 → 1, mean characters
+1,045 → 872, and 237 questions lose at least one claim. On the 209 questions whose `full` pack actually
+carried an aggregate, removing it moves accuracy by **0.00pp** — one question gained, one lost. The
+observational −2.98pp was which questions retrieval serves an aggregate to, not the claim.
+
+**The dose arm is the only one with an interval excluding zero, and it is negative.** `full-one` loses
+1.75pp against `full`: 28 questions break against 14 fixed. The registration anticipated a dose effect
+running the other way, so the branch does not fire — and what it leaves behind is a bound on any product
+path that shortens a pack to a single claim. R298's +2.62pp for a one-claim pack is not in conflict with
+this: that arm selected a pack of one from a pool, this one truncates the pack retrieval produced, and
+the sign difference is the reason the dose arm had to be in the same batch rather than inferred.
+
+**Disposition.** `rejectAggregates` stays `false`, permanently: R300 was registered to decide it and it
+decided. The switch shrinks what a host sends — 18% fewer characters, an eighth of packs emptied — at no
+measured accuracy cost, which is a lever and not a fix. No round re-proposes it as a default without a
+new predicate, and the observational partition is exactly the reading R299 forbade a default to rest on.
 
 ### The dispatch that failed on a path
 

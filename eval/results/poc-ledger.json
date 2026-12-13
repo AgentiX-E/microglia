@@ -83,9 +83,9 @@
     "excludesZero": true
   },
   "family": {
-    "datasets": 19,
+    "datasets": 20,
     "positive": 7,
-    "negative": 12,
+    "negative": 13,
     "flat": 0
   },
   "familyRows": [
@@ -256,6 +256,30 @@
       "lowPp": -1.8119266055045873,
       "highPp": 2.729784690852078,
       "verdict": "positive"
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R300-aggregate-screen.json",
+      "questions": 800,
+      "single": {
+        "questions": 246,
+        "repairable": 93,
+        "repaired": 8,
+        "breakable": 153,
+        "broken": 11,
+        "netPp": -1.2195121951219512
+      },
+      "pair": {
+        "questions": 554,
+        "repairable": 220,
+        "repaired": 30,
+        "breakable": 334,
+        "broken": 23,
+        "netPp": 1.263537906137184
+      },
+      "differencePp": -2.4830501012591353,
+      "lowPp": -6.497519255903664,
+      "highPp": 1.3616449084232847,
+      "verdict": "negative"
     },
     {
       "artefact": "poc-sota-bird-dev-R37-lexicon-grain.json",
@@ -586,7 +610,7 @@
     {
       "id": "P7",
       "claim": "the pack-size lead is corpus-dependent and does not license a decision",
-      "observed": "+4.03pp [+0.76pp, +6.62pp] on this corpus, but 7 of 19 committed artefacts show it positively against 12 negatively",
+      "observed": "+4.03pp [+0.76pp, +6.62pp] on this corpus, but 7 of 20 committed artefacts show it positively against 13 negatively",
       "holds": true
     }
   ],
@@ -607,10 +631,10 @@
       "id": "V61-ledger-family",
       "pass": true,
       "criterion": "the pack-size family was recomputed on at least fifteen committed artefacts and every row has a sign",
-      "actual": "19 artefacts: 7 positive, 12 negative, 0 flat"
+      "actual": "20 artefacts: 7 positive, 13 negative, 0 flat"
     }
   ],
-  "statement": "Across 203 rules and 13578 injections, a rule's record is 293 against a permutation null of 210 (p = 0.0047), so the rules are not interchangeable — but the record does not travel: measured on one set of databases and again on another it correlates -0.13 over 135 rules with sign agreement of 49%. At 66.9 injections per rule the ledger is mostly its own noise, and a rule that looked harmful does not keep looking harmful where it was not measured (-0.06pp [-1.97pp, +1.56pp]). The one structural variable with a signal is how many rules the prompt carries: 423 questions served a single rule return +3.07pp against -0.96pp for the 6576 served two, a difference of +4.03pp [+0.76pp, +6.62pp] — and that contrast reverses on 12 of the 19 committed artefacts, so it is a corpus effect until an arm says otherwise.",
+  "statement": "Across 203 rules and 13578 injections, a rule's record is 293 against a permutation null of 210 (p = 0.0047), so the rules are not interchangeable — but the record does not travel: measured on one set of databases and again on another it correlates -0.13 over 135 rules with sign agreement of 49%. At 66.9 injections per rule the ledger is mostly its own noise, and a rule that looked harmful does not keep looking harmful where it was not measured (-0.06pp [-1.97pp, +1.56pp]). The one structural variable with a signal is how many rules the prompt carries: 423 questions served a single rule return +3.07pp against -0.96pp for the 6576 served two, a difference of +4.03pp [+0.76pp, +6.62pp] — and that contrast reverses on 13 of the 20 committed artefacts, so it is a corpus effect until an arm says otherwise.",
   "notes": [
     "The unit of the ledger is the injection, not the rule: a question with a two-rule pack credits both rules with the same flip, which is why the dispersion null permutes outcomes rather than resampling rules.",
     "The split-half correlation is the reliability of a half-length ledger; Spearman-Brown turns it into the reliability of the full one, and that number is what a prune has to clear.",
