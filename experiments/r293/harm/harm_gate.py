@@ -21,6 +21,7 @@ Pre-registration, fixed before the read:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -276,8 +277,14 @@ def main() -> None:
         "harm_concentration_train": concentration(train),
         "harm_concentration_dev": concentration(dev),
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(report, indent=2) + "\n")
+    destination = OUT
+    parser = argparse.ArgumentParser(description="Replay gate policies over recorded BIRD outcomes.")
+    parser.add_argument("--out", default=None, help="where to write the report (default: beside this script)")
+    arguments = parser.parse_args()
+    if arguments.out is not None:
+        destination = Path(arguments.out)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 
 
