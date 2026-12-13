@@ -4003,3 +4003,34 @@ the twins, re-score the survivor. Idempotent, dry-runnable, and it never un-reti
 120 rules over 20 schemas and queries that declare no scope. It exists because the recorded folds give the
 gate no variance: every rule is asked about under the schema it was learned on, so the gate never has a
 premise to refuse.
+
+## In-fold ceiling
+
+The gap between what a selective-memory rule appears to earn and what it earns when the decision is fitted
+somewhere other than the cases it is scored on. R294's four admission rules read an item's own
+helped/harmed counts, so a replay that scores those same cases is measuring the fit, not the rule. R299's
+`stabilityOf` prices it: +7.95pp per citation in sample against −0.73pp cross-fit on dev.
+
+## Cross-fit (of a rule)
+
+Fitting a decision on one half of an item's citation record and scoring the other half, in both directions.
+Distinct from a benchmark cross-fit, which splits a corpus into task folds: here the unit is one item's own
+evidence, and the point is that no case decides and is scored under the same half.
+
+## Sign stability
+
+Whether an item's net effect keeps its sign across the two halves of its record. A rule that refuses
+net-nonpositive items assumes it does; on the BIRD recordings it does not (20 of 35 signed items agree,
+p = 0.50), which is why the sign rule cannot be shipped as a selector.
+
+## Threshold gate
+
+A keep-or-withhold decision made on a feature that exists before any outcome: pack coverage of the
+question, or the question's length. It is the only kind of gate a product can run at read time, and R299
+measures its ceiling: every threshold in the grid moves the corpus delta toward zero and stops there.
+
+## Corpus-level delta
+
+A paired difference divided by the whole fold rather than by the cases kept, so abstained cases count as no
+change. The only delta comparable with an as-shipped baseline; the kept-population delta answers a different
+question ("does the pack work where it is served").

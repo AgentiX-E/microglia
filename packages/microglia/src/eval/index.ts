@@ -7,6 +7,29 @@
  */
 export { clusterBootstrapCI, comparePaired, type PairedResult } from './stats.js';
 export {
+  chooseThreshold,
+  thresholdGateOf,
+  netOf,
+  refuses,
+  signTestP,
+  splitHalf,
+  signStabilityOf,
+  strataOf,
+  sweepOf,
+  transferThreshold,
+  type Citation,
+  type GateCase,
+  type ThresholdReading,
+  type ItemRecord,
+  type Net,
+  type Pool,
+  type Stability,
+  type SignStabilityOptions,
+  type FeatureStratum,
+  type Transfer,
+  type ThresholdVerdict,
+} from './ceiling.js';
+export {
   forecastBudget,
   type BudgetForecast,
   type BudgetLedger,

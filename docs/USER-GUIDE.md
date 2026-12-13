@@ -9458,3 +9458,28 @@ Supply `apGate` as a callback of type `(input) => ({ verdict, reason, flaggedIds
 The reference implementation is the pure `applicabilityGate` function. Give each candidate a `trapKind` (task-boundary, cognitive-bias, trauma, safety or none), a matching `family` (reasoning-fixation for the first three, belief-distortion for safety, none for none), an `applicability` (applicable, inapplicable, unresolved), a `conditionShifted` flag and a `hasExplicitReset` flag. A memory is withdrawn when applicability is `inapplicable`, or when it carries a trap family and the condition shifted; unresolved applicability fails the whole set closed; the explicit-reset flag and the item text are echoed but never consulted. Three ablations (no trap detection, no applicability check, trust-all) make each decision's contribution measurable.
 
 Read `pack.apGate` to observe the verdict and the reading. The strictest silence wins the label: `applicability-unresolved` > `evidence-unresolved` > `budget-unresolved` > `utility-unresolved` > `governance-unresolved` > `admissibility-unresolved` > `scope-withheld` > `adoption-rejected` > `compositional-block`. Nine chained gates are not nine times the protection: the errors may correlate (arXiv 2610.07359).
+
+## Reading the admission rules honestly
+
+Four rules decide whether a claim may be written, and they are conservative by design: at least three
+independent observations, a stated premise, a record that does not run against the claim, and no schema
+crossing for an aggregate. On a store built from general advice they will refuse almost everything, and
+that is the rules doing their job rather than failing. R299 measured what they are worth, and it is worth
+knowing before you set a threshold:
+
+- **A claim's own record is not evidence about the claim.** An item that net-helped on half its cases
+  net-helped on the other half no more often than a coin (20 of 35 signed items on the BIRD dev fold,
+  p = 0.50). Any rule that admits on `helped > harmed` is reading the cases it will be scored on, so its
+  apparent gain is a ceiling, not a gain.
+- **`minCoverage` buys silence, not value.** Sweeping the floor from 0 to 0.30 moves the corpus delta from
+  −1.37pp to −0.13pp on dev and from −0.71pp to +0.10pp on train: it removes harm and value in equal
+  measure. Set it to protect against a known-bad pack, not because you expect the remainder to be good.
+- **A gate fitted on a small stratum will not transfer.** The one cell that looked like a win on train
+  (weakest-item coverage 0.30, +5.98pp) reads −2.63pp on dev at the same threshold.
+- **Store size is not supply.** 186 dev items were 68 distinct sentences served 2,971 times — 43.7 times
+  each — and 8 of the 68 named a column, table or identifier a question could match. If your store looks
+  large, count the distinct statements first.
+
+Nothing in this section is an accuracy claim about your corpus: it is what the four rules' inputs can and
+cannot predict. Reproduce it with `pnpm eval:ceiling` (zero model calls, ¥0) and read the artefact under
+`experiments/r299/ceiling.json`.

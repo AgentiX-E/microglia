@@ -7313,3 +7313,37 @@ where it acts: 120 rules over 20 schemas, and queries that declare *no scope* �
 `scopeMatches` passes everything, because an undeclared field is a match. With the gate off, 95.0% of what
 those queries receive was learned on another schema; with `minFacets: 2`, 0.0%, while every same-schema
 query keeps its rule (retention 100%) and every scope-less query abstains (100%). Zero model calls.
+
+## Pricing the in-fold ceiling (R299)
+
+Every selective-memory reading this record has published decides which claims to serve with a quantity
+computed from the same cases it then scores: the item's own helped/harmed counts. The caveat has been in
+the prose since R297. `eval/ceiling.ts` makes it an instrument.
+
+**Two halves, one direction each.** `splitHalf` sorts an item's citations by case id and puts even
+positions in the fit half and odd positions in the score half. Sorting first is what makes the split
+reproducible and outcome-blind: a split that balanced helped against harmed would have read the thing it
+is meant to predict, and every item would look stable. The rule is then fitted on one half, scored on the
+other, and the two directions are pooled so neither half is privileged.
+
+**The verdicts are closed.** A threshold is chosen on dev subject to two floors — it must keep at least
+10% of the corpus, and it must earn at least zero — and applied unchanged to train. The transfer is
+`holds`, `reverses` or `undecided`, and `undecided` means the train effect is smaller than that fold can
+resolve. That third value is the whole point: a null read as a failure is a revert on noise, and a null
+read as a success is a claim nobody measured.
+
+**Two deltas per gate, and only one of them is comparable.** `deltaPp` is over the cases the gate keeps —
+"does the pack work where it is served". `deltaOfCorpusPp` counts the abstained cases as no change — "what
+does the gate deliver". A table showing only the first lets a gate that keeps 5% of a corpus outrank the
+corpus.
+
+**What the module is not.** It does not decide admission, and no product path imports it: it reads two
+committed records and reports. The one product-relevant fact it establishes is negative — the sign of an
+item's effect does not survive being fitted on half of its own record (20 of 35 items agree on dev,
+p = 0.50; 8 of 12 on train, p = 0.39) — and a rule that cannot be fitted out of sample cannot be shipped
+as a selector.
+
+**The supply it counts.** `supplyOf` reports the distinct statements behind the injections, because store
+size and supply are different facts: 186 items on dev are 68 sentences repeated across scopes, 2,971
+injections, 43.7 per sentence, and at least 8 of the 68 name a column, table or identifier. A claim reused at that
+rate has to be universal; the next round's work is what the claims say, not which ones to serve.

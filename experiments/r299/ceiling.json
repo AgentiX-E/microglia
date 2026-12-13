@@ -1,0 +1,1068 @@
+{
+  "schema": "microglia/r299/ceiling/1",
+  "note": "the in-fold ceiling of the R294/R297/R298 admission readings, and the ceiling of an outcome-blind read-time gate; both are recomputed from committed records with zero model calls",
+  "generator": "packages/microglia/src/eval/bin/ceiling.ts",
+  "store": "eval/results/r298-identity.json",
+  "sources": [
+    "eval/results/poc-sota-bird-dev.json",
+    "eval/results/poc-sota-bird-train.json"
+  ],
+  "minKeptShare": 0.1,
+  "folds": {
+    "dev": {
+      "cases": 1534,
+      "supply": {
+        "cases": 1534,
+        "injections": 2971,
+        "statements": 68,
+        "injectionsPerStatement": 43.691176,
+        "namingReferent": 8,
+        "namingReferentShare": 0.117647
+      },
+      "baseline": {
+        "helped": 47,
+        "harmed": 68,
+        "deltaPp": -1.3689700130378095,
+        "deltaOfCorpusPp": -1.3689700130378095,
+        "minDetectablePp": 1.9588071992130136
+      },
+      "store": {
+        "cases": 1534
+      },
+      "stability": {
+        "statement": {
+          "items": 187,
+          "strict": {
+            "items": 187,
+            "splittable": 174,
+            "bothSigned": 35,
+            "sameSign": 20,
+            "pSameSign": 0.49955983320251107,
+            "crossFit": {
+              "citations": 548,
+              "helped": 21,
+              "harmed": 25,
+              "net": -4,
+              "netPp": -0.7299270072992701
+            },
+            "inSample": {
+              "citations": 528,
+              "helped": 49,
+              "harmed": 7,
+              "net": 42,
+              "netPp": 7.954545454545454
+            },
+            "admittedInSample": 28,
+            "admittedCrossFit": 41
+          },
+          "loose": {
+            "items": 187,
+            "splittable": 174,
+            "bothSigned": 35,
+            "sameSign": 20,
+            "pSameSign": 0.49955983320251107,
+            "crossFit": {
+              "citations": 1782,
+              "helped": 57,
+              "harmed": 70,
+              "net": -13,
+              "netPp": -0.7295173961840629
+            },
+            "inSample": {
+              "citations": 1681,
+              "helped": 71,
+              "harmed": 29,
+              "net": 42,
+              "netPp": 2.498512790005949
+            },
+            "admittedInSample": 139,
+            "admittedCrossFit": 159
+          }
+        },
+        "family": {
+          "items": 186,
+          "strict": {
+            "items": 186,
+            "splittable": 173,
+            "bothSigned": 35,
+            "sameSign": 20,
+            "pSameSign": 0.49955983320251107,
+            "crossFit": {
+              "citations": 548,
+              "helped": 21,
+              "harmed": 25,
+              "net": -4,
+              "netPp": -0.7299270072992701
+            },
+            "inSample": {
+              "citations": 528,
+              "helped": 49,
+              "harmed": 7,
+              "net": 42,
+              "netPp": 7.954545454545454
+            },
+            "admittedInSample": 28,
+            "admittedCrossFit": 41
+          },
+          "loose": {
+            "items": 186,
+            "splittable": 173,
+            "bothSigned": 35,
+            "sameSign": 20,
+            "pSameSign": 0.49955983320251107,
+            "crossFit": {
+              "citations": 1773,
+              "helped": 57,
+              "harmed": 70,
+              "net": -13,
+              "netPp": -0.7332205301748449
+            },
+            "inSample": {
+              "citations": 1661,
+              "helped": 71,
+              "harmed": 29,
+              "net": 42,
+              "netPp": 2.5285972305839857
+            },
+            "admittedInSample": 138,
+            "admittedCrossFit": 158
+          }
+        },
+        "family_shape_only": {
+          "items": 22,
+          "strict": {
+            "items": 22,
+            "splittable": 22,
+            "bothSigned": 14,
+            "sameSign": 10,
+            "pSameSign": 0.1795654296875,
+            "crossFit": {
+              "citations": 461,
+              "helped": 17,
+              "harmed": 16,
+              "net": 1,
+              "netPp": 0.21691973969631237
+            },
+            "inSample": {
+              "citations": 647,
+              "helped": 27,
+              "harmed": 14,
+              "net": 13,
+              "netPp": 2.009273570324575
+            },
+            "admittedInSample": 7,
+            "admittedCrossFit": 9
+          },
+          "loose": {
+            "items": 22,
+            "splittable": 22,
+            "bothSigned": 14,
+            "sameSign": 10,
+            "pSameSign": 0.1795654296875,
+            "crossFit": {
+              "citations": 840,
+              "helped": 26,
+              "harmed": 30,
+              "net": -4,
+              "netPp": -0.4761904761904762
+            },
+            "inSample": {
+              "citations": 836,
+              "helped": 33,
+              "harmed": 20,
+              "net": 13,
+              "netPp": 1.555023923444976
+            },
+            "admittedInSample": 9,
+            "admittedCrossFit": 13
+          }
+        }
+      }
+    },
+    "train": {
+      "cases": 7000,
+      "supply": {
+        "cases": 7000,
+        "injections": 13578,
+        "statements": 210,
+        "injectionsPerStatement": 64.657143,
+        "namingReferent": 21,
+        "namingReferentShare": 0.1
+      },
+      "baseline": {
+        "helped": 187,
+        "harmed": 237,
+        "deltaPp": -0.7142857142857143,
+        "deltaOfCorpusPp": -0.7142857142857143,
+        "minDetectablePp": 0.8242387330013021
+      },
+      "store": {
+        "cases": 1400
+      },
+      "stability": {
+        "statement": {
+          "items": 939,
+          "strict": {
+            "items": 939,
+            "splittable": 568,
+            "bothSigned": 11,
+            "sameSign": 8,
+            "pSameSign": 0.2265625,
+            "crossFit": {
+              "citations": 187,
+              "helped": 11,
+              "harmed": 4,
+              "net": 7,
+              "netPp": 3.7433155080213902
+            },
+            "inSample": {
+              "citations": 324,
+              "helped": 70,
+              "harmed": 0,
+              "net": 70,
+              "netPp": 21.604938271604937
+            },
+            "admittedInSample": 63,
+            "admittedCrossFit": 54
+          },
+          "loose": {
+            "items": 939,
+            "splittable": 568,
+            "bothSigned": 11,
+            "sameSign": 8,
+            "pSameSign": 0.2265625,
+            "crossFit": {
+              "citations": 2151,
+              "helped": 61,
+              "harmed": 68,
+              "net": -7,
+              "netPp": -0.3254300325430033
+            },
+            "inSample": {
+              "citations": 2343,
+              "helped": 75,
+              "harmed": 5,
+              "net": 70,
+              "netPp": 2.987622705932565
+            },
+            "admittedInSample": 863,
+            "admittedCrossFit": 564
+          }
+        },
+        "family": {
+          "items": 929,
+          "strict": {
+            "items": 929,
+            "splittable": 570,
+            "bothSigned": 12,
+            "sameSign": 8,
+            "pSameSign": 0.3876953125,
+            "crossFit": {
+              "citations": 201,
+              "helped": 11,
+              "harmed": 7,
+              "net": 4,
+              "netPp": 1.9900497512437811
+            },
+            "inSample": {
+              "citations": 323,
+              "helped": 69,
+              "harmed": 0,
+              "net": 69,
+              "netPp": 21.36222910216718
+            },
+            "admittedInSample": 62,
+            "admittedCrossFit": 55
+          },
+          "loose": {
+            "items": 929,
+            "splittable": 570,
+            "bothSigned": 12,
+            "sameSign": 8,
+            "pSameSign": 0.3876953125,
+            "crossFit": {
+              "citations": 2146,
+              "helped": 60,
+              "harmed": 69,
+              "net": -9,
+              "netPp": -0.4193849021435228
+            },
+            "inSample": {
+              "citations": 2318,
+              "helped": 73,
+              "harmed": 4,
+              "net": 69,
+              "netPp": 2.9767040552200172
+            },
+            "admittedInSample": 853,
+            "admittedCrossFit": 566
+          }
+        },
+        "family_shape_only": {
+          "items": 113,
+          "strict": {
+            "items": 113,
+            "splittable": 109,
+            "bothSigned": 15,
+            "sameSign": 7,
+            "pSameSign": 1,
+            "crossFit": {
+              "citations": 327,
+              "helped": 13,
+              "harmed": 14,
+              "net": -1,
+              "netPp": -0.3058103975535168
+            },
+            "inSample": {
+              "citations": 425,
+              "helped": 35,
+              "harmed": 5,
+              "net": 30,
+              "netPp": 7.0588235294117645
+            },
+            "admittedInSample": 20,
+            "admittedCrossFit": 24
+          },
+          "loose": {
+            "items": 113,
+            "splittable": 109,
+            "bothSigned": 15,
+            "sameSign": 7,
+            "pSameSign": 1,
+            "crossFit": {
+              "citations": 1317,
+              "helped": 30,
+              "harmed": 47,
+              "net": -17,
+              "netPp": -1.29081245254366
+            },
+            "inSample": {
+              "citations": 1095,
+              "helped": 37,
+              "harmed": 7,
+              "net": 30,
+              "netPp": 2.73972602739726
+            },
+            "admittedInSample": 79,
+            "admittedCrossFit": 106
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "coverageMax": {
+      "grid": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3
+      ],
+      "minKeptShare": 0.1,
+      "chosenThreshold": null,
+      "dev": null,
+      "train": null,
+      "verdict": "undecided",
+      "reading": "no threshold in the grid kept enough of the dev corpus, or earned a positive paired delta on it, so no gate was proposed and there is nothing to transfer",
+      "bestOnDev": {
+        "threshold": 0.1,
+        "saved": -0.6243496357960457,
+        "kept": 961
+      },
+      "trainAtBestOnDev": {
+        "threshold": 0.1,
+        "cases": 7000,
+        "kept": 4678,
+        "abstainShare": 0.33171428571428574,
+        "helped": 135,
+        "harmed": 169,
+        "deltaPp": -0.7268063274903805,
+        "deltaOfCorpusPp": -0.48571428571428565,
+        "pValue": 0.05822188561942717,
+        "discordance": 0.06498503634031637,
+        "minDetectablePp": 1.0443467156734474
+      }
+    },
+    "coverageMin": {
+      "grid": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3
+      ],
+      "minKeptShare": 0.1,
+      "chosenThreshold": null,
+      "dev": null,
+      "train": null,
+      "verdict": "undecided",
+      "reading": "no threshold in the grid kept enough of the dev corpus, or earned a positive paired delta on it, so no gate was proposed and there is nothing to transfer",
+      "bestOnDev": {
+        "threshold": 0.25,
+        "saved": 0,
+        "kept": 79
+      },
+      "trainAtBestOnDev": {
+        "threshold": 0.25,
+        "cases": 7000,
+        "kept": 356,
+        "abstainShare": 0.9491428571428572,
+        "helped": 17,
+        "harmed": 10,
+        "deltaPp": 1.9662921348314606,
+        "deltaOfCorpusPp": 0.1,
+        "pValue": 0.24778856337070068,
+        "discordance": 0.07584269662921349,
+        "minDetectablePp": 4.089780642815725
+      }
+    },
+    "questionTokens": {
+      "grid": [
+        0,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "minKeptShare": 0.1,
+      "chosenThreshold": null,
+      "dev": null,
+      "train": null,
+      "verdict": "undecided",
+      "reading": "no threshold in the grid kept enough of the dev corpus, or earned a positive paired delta on it, so no gate was proposed and there is nothing to transfer",
+      "bestOnDev": {
+        "threshold": 12,
+        "saved": -0.5847953216374269,
+        "kept": 1026
+      },
+      "trainAtBestOnDev": {
+        "threshold": 12,
+        "cases": 7000,
+        "kept": 4393,
+        "abstainShare": 0.37242857142857144,
+        "helped": 134,
+        "harmed": 156,
+        "deltaPp": -0.5007967220578192,
+        "deltaOfCorpusPp": -0.3142857142857143,
+        "pValue": 0.21744677607659377,
+        "discordance": 0.06601411336216709,
+        "minDetectablePp": 1.0861903163515998
+      }
+    }
+  },
+  "sweeps": {
+    "coverageMax": {
+      "dev": [
+        {
+          "threshold": 0,
+          "cases": 1534,
+          "kept": 1534,
+          "abstainShare": 0,
+          "helped": 47,
+          "harmed": 68,
+          "deltaPp": -1.3689700130378095,
+          "deltaOfCorpusPp": -1.3689700130378095,
+          "pValue": 0.061708608239229155,
+          "discordance": 0.07496740547588006,
+          "minDetectablePp": 1.9588071992130136
+        },
+        {
+          "threshold": 0.05,
+          "cases": 1534,
+          "kept": 1204,
+          "abstainShare": 0.21512385919165578,
+          "helped": 37,
+          "harmed": 52,
+          "deltaPp": -1.2458471760797343,
+          "deltaOfCorpusPp": -0.9778357235984355,
+          "pValue": 0.1373679713556371,
+          "discordance": 0.0739202657807309,
+          "minDetectablePp": 2.1955162069786214
+        },
+        {
+          "threshold": 0.1,
+          "cases": 1534,
+          "kept": 961,
+          "abstainShare": 0.3735332464146024,
+          "helped": 32,
+          "harmed": 38,
+          "deltaPp": -0.6243496357960457,
+          "deltaOfCorpusPp": -0.3911342894393742,
+          "pValue": 0.550412511822443,
+          "discordance": 0.07284079084287201,
+          "minDetectablePp": 2.4394603479172527
+        },
+        {
+          "threshold": 0.15,
+          "cases": 1534,
+          "kept": 512,
+          "abstainShare": 0.666232073011734,
+          "helped": 14,
+          "harmed": 25,
+          "deltaPp": -2.1484375,
+          "deltaOfCorpusPp": -0.7170795306388527,
+          "pValue": 0.10812902140605957,
+          "discordance": 0.076171875,
+          "minDetectablePp": 3.4176727327172483
+        },
+        {
+          "threshold": 0.2,
+          "cases": 1534,
+          "kept": 327,
+          "abstainShare": 0.7868318122555411,
+          "helped": 9,
+          "harmed": 15,
+          "deltaPp": -1.834862385321101,
+          "deltaOfCorpusPp": -0.3911342894393742,
+          "pValue": 0.30745625495910117,
+          "discordance": 0.07339449541284404,
+          "minDetectablePp": 4.1978411371733735
+        },
+        {
+          "threshold": 0.25,
+          "cases": 1534,
+          "kept": 193,
+          "abstainShare": 0.8741851368970013,
+          "helped": 7,
+          "harmed": 9,
+          "deltaPp": -1.0362694300518136,
+          "deltaOfCorpusPp": -0.1303780964797914,
+          "pValue": 0.80361938476562,
+          "discordance": 0.08290155440414508,
+          "minDetectablePp": 5.807253886010363
+        },
+        {
+          "threshold": 0.3,
+          "cases": 1534,
+          "kept": 76,
+          "abstainShare": 0.9504563233376793,
+          "helped": 2,
+          "harmed": 4,
+          "deltaPp": -2.631578947368421,
+          "deltaOfCorpusPp": -0.1303780964797914,
+          "pValue": 0.6875000000000013,
+          "discordance": 0.07894736842105263,
+          "minDetectablePp": 9.030881920103244
+        }
+      ],
+      "train": [
+        {
+          "threshold": 0,
+          "cases": 7000,
+          "kept": 7000,
+          "abstainShare": 0,
+          "helped": 187,
+          "harmed": 237,
+          "deltaPp": -0.7142857142857143,
+          "deltaOfCorpusPp": -0.7142857142857143,
+          "pValue": 0.017226341944081656,
+          "discordance": 0.060571428571428575,
+          "minDetectablePp": 0.8242387330013021
+        },
+        {
+          "threshold": 0.05,
+          "cases": 7000,
+          "kept": 5416,
+          "abstainShare": 0.2262857142857143,
+          "helped": 152,
+          "harmed": 191,
+          "deltaPp": -0.7200886262924667,
+          "deltaOfCorpusPp": -0.5571428571428572,
+          "pValue": 0.040032537463658716,
+          "discordance": 0.06333087149187593,
+          "minDetectablePp": 0.9581566878733546
+        },
+        {
+          "threshold": 0.1,
+          "cases": 7000,
+          "kept": 4678,
+          "abstainShare": 0.33171428571428574,
+          "helped": 135,
+          "harmed": 169,
+          "deltaPp": -0.7268063274903805,
+          "deltaOfCorpusPp": -0.48571428571428565,
+          "pValue": 0.05822188561942717,
+          "discordance": 0.06498503634031637,
+          "minDetectablePp": 1.0443467156734474
+        },
+        {
+          "threshold": 0.15,
+          "cases": 7000,
+          "kept": 2530,
+          "abstainShare": 0.6385714285714286,
+          "helped": 86,
+          "harmed": 105,
+          "deltaPp": -0.7509881422924901,
+          "deltaOfCorpusPp": -0.2714285714285714,
+          "pValue": 0.1926336219742193,
+          "discordance": 0.07549407114624505,
+          "minDetectablePp": 1.5306091083383746
+        },
+        {
+          "threshold": 0.2,
+          "cases": 7000,
+          "kept": 1629,
+          "abstainShare": 0.7672857142857143,
+          "helped": 58,
+          "harmed": 65,
+          "deltaPp": -0.42971147943523635,
+          "deltaOfCorpusPp": -0.1,
+          "pValue": 0.5886880630911807,
+          "discordance": 0.07550644567219153,
+          "minDetectablePp": 1.9076539773455607
+        },
+        {
+          "threshold": 0.25,
+          "cases": 7000,
+          "kept": 853,
+          "abstainShare": 0.8781428571428571,
+          "helped": 34,
+          "harmed": 31,
+          "deltaPp": 0.3516998827667058,
+          "deltaOfCorpusPp": 0.04285714285714286,
+          "pValue": 0.8043170001933649,
+          "discordance": 0.07620164126611957,
+          "minDetectablePp": 2.6483524279874016
+        },
+        {
+          "threshold": 0.3,
+          "cases": 7000,
+          "kept": 318,
+          "abstainShare": 0.9545714285714286,
+          "helped": 8,
+          "harmed": 9,
+          "deltaPp": -0.3144654088050315,
+          "deltaOfCorpusPp": -0.014285714285714287,
+          "pValue": 1,
+          "discordance": 0.05345911949685535,
+          "minDetectablePp": 3.633000617289524
+        }
+      ]
+    },
+    "coverageMin": {
+      "dev": [
+        {
+          "threshold": 0,
+          "cases": 1534,
+          "kept": 1534,
+          "abstainShare": 0,
+          "helped": 47,
+          "harmed": 68,
+          "deltaPp": -1.3689700130378095,
+          "deltaOfCorpusPp": -1.3689700130378095,
+          "pValue": 0.061708608239229155,
+          "discordance": 0.07496740547588006,
+          "minDetectablePp": 1.9588071992130136
+        },
+        {
+          "threshold": 0.05,
+          "cases": 1534,
+          "kept": 711,
+          "abstainShare": 0.5365058670143417,
+          "helped": 22,
+          "harmed": 31,
+          "deltaPp": -1.2658227848101267,
+          "deltaOfCorpusPp": -0.5867014341590613,
+          "pValue": 0.2716791660655053,
+          "discordance": 0.07454289732770746,
+          "minDetectablePp": 2.869039087167934
+        },
+        {
+          "threshold": 0.1,
+          "cases": 1534,
+          "kept": 479,
+          "abstainShare": 0.6877444589308996,
+          "helped": 17,
+          "harmed": 19,
+          "deltaPp": -0.41753653444676403,
+          "deltaOfCorpusPp": -0.1303780964797914,
+          "pValue": 0.8679394004284383,
+          "discordance": 0.07515657620041753,
+          "minDetectablePp": 3.5098121085594984
+        },
+        {
+          "threshold": 0.15,
+          "cases": 1534,
+          "kept": 207,
+          "abstainShare": 0.865058670143416,
+          "helped": 4,
+          "harmed": 10,
+          "deltaPp": -2.898550724637681,
+          "deltaOfCorpusPp": -0.3911342894393742,
+          "pValue": 0.1795654296875,
+          "discordance": 0.06763285024154589,
+          "minDetectablePp": 5.064794201807045
+        },
+        {
+          "threshold": 0.2,
+          "cases": 1534,
+          "kept": 125,
+          "abstainShare": 0.9185136897001304,
+          "helped": 3,
+          "harmed": 5,
+          "deltaPp": -1.6,
+          "deltaOfCorpusPp": -0.1303780964797914,
+          "pValue": 0.7265624999999999,
+          "discordance": 0.064,
+          "minDetectablePp": 6.34020224283106
+        },
+        {
+          "threshold": 0.25,
+          "cases": 1534,
+          "kept": 79,
+          "abstainShare": 0.9485006518904824,
+          "helped": 2,
+          "harmed": 2,
+          "deltaPp": 0,
+          "deltaOfCorpusPp": 0,
+          "pValue": 1,
+          "discordance": 0.05063291139240506,
+          "minDetectablePp": 7.093670886075949
+        },
+        {
+          "threshold": 0.3,
+          "cases": 1534,
+          "kept": 38,
+          "abstainShare": 0.9752281616688396,
+          "helped": 1,
+          "harmed": 2,
+          "deltaPp": -2.631578947368421,
+          "deltaOfCorpusPp": -0.0651890482398957,
+          "pValue": 0.9999999999999994,
+          "discordance": 0.07894736842105263,
+          "minDetectablePp": 12.771595691599986
+        }
+      ],
+      "train": [
+        {
+          "threshold": 0,
+          "cases": 7000,
+          "kept": 7000,
+          "abstainShare": 0,
+          "helped": 187,
+          "harmed": 237,
+          "deltaPp": -0.7142857142857143,
+          "deltaOfCorpusPp": -0.7142857142857143,
+          "pValue": 0.017226341944081656,
+          "discordance": 0.060571428571428575,
+          "minDetectablePp": 0.8242387330013021
+        },
+        {
+          "threshold": 0.05,
+          "cases": 7000,
+          "kept": 4006,
+          "abstainShare": 0.4277142857142857,
+          "helped": 124,
+          "harmed": 150,
+          "deltaPp": -0.6490264603095357,
+          "deltaOfCorpusPp": -0.37142857142857144,
+          "pValue": 0.1308155892290372,
+          "discordance": 0.06839740389415876,
+          "minDetectablePp": 1.1577971265852638
+        },
+        {
+          "threshold": 0.1,
+          "cases": 7000,
+          "kept": 3148,
+          "abstainShare": 0.5502857142857143,
+          "helped": 100,
+          "harmed": 120,
+          "deltaPp": -0.6353240152477764,
+          "deltaOfCorpusPp": -0.2857142857142857,
+          "pValue": 0.20009222902829177,
+          "discordance": 0.0698856416772554,
+          "minDetectablePp": 1.3202152579950475
+        },
+        {
+          "threshold": 0.15,
+          "cases": 7000,
+          "kept": 1275,
+          "abstainShare": 0.8178571428571428,
+          "helped": 47,
+          "harmed": 54,
+          "deltaPp": -0.5490196078431373,
+          "deltaOfCorpusPp": -0.1,
+          "pValue": 0.5507089135982501,
+          "discordance": 0.0792156862745098,
+          "minDetectablePp": 2.2086079600298616
+        },
+        {
+          "threshold": 0.2,
+          "cases": 7000,
+          "kept": 741,
+          "abstainShare": 0.8941428571428571,
+          "helped": 31,
+          "harmed": 28,
+          "deltaPp": 0.4048582995951417,
+          "deltaOfCorpusPp": 0.04285714285714286,
+          "pValue": 0.7948436539828629,
+          "discordance": 0.0796221322537112,
+          "minDetectablePp": 2.9045304164005183
+        },
+        {
+          "threshold": 0.25,
+          "cases": 7000,
+          "kept": 356,
+          "abstainShare": 0.9491428571428572,
+          "helped": 17,
+          "harmed": 10,
+          "deltaPp": 1.9662921348314606,
+          "deltaOfCorpusPp": 0.1,
+          "pValue": 0.24778856337070068,
+          "discordance": 0.07584269662921349,
+          "minDetectablePp": 4.089780642815725
+        },
+        {
+          "threshold": 0.3,
+          "cases": 7000,
+          "kept": 117,
+          "abstainShare": 0.9832857142857143,
+          "helped": 7,
+          "harmed": 0,
+          "deltaPp": 5.982905982905983,
+          "deltaOfCorpusPp": 0.1,
+          "pValue": 0.015625000000000003,
+          "discordance": 0.05982905982905983,
+          "minDetectablePp": 6.336235191113661
+        }
+      ]
+    },
+    "questionTokens": {
+      "dev": [
+        {
+          "threshold": 0,
+          "cases": 1534,
+          "kept": 1534,
+          "abstainShare": 0,
+          "helped": 47,
+          "harmed": 68,
+          "deltaPp": -1.3689700130378095,
+          "deltaOfCorpusPp": -1.3689700130378095,
+          "pValue": 0.061708608239229155,
+          "discordance": 0.07496740547588006,
+          "minDetectablePp": 1.9588071992130136
+        },
+        {
+          "threshold": 6,
+          "cases": 1534,
+          "kept": 1514,
+          "abstainShare": 0.013037809647979182,
+          "helped": 47,
+          "harmed": 64,
+          "deltaPp": -1.1228533685601056,
+          "deltaOfCorpusPp": -1.108213820078227,
+          "pValue": 0.12847543208576817,
+          "discordance": 0.07331571994715984,
+          "minDetectablePp": 1.9498614144975805
+        },
+        {
+          "threshold": 8,
+          "cases": 1534,
+          "kept": 1439,
+          "abstainShare": 0.06192959582790092,
+          "helped": 46,
+          "harmed": 59,
+          "deltaPp": -0.9034051424600417,
+          "deltaOfCorpusPp": -0.847457627118644,
+          "pValue": 0.24143171756516163,
+          "discordance": 0.0729673384294649,
+          "minDetectablePp": 1.9952714417108264
+        },
+        {
+          "threshold": 10,
+          "cases": 1534,
+          "kept": 1241,
+          "abstainShare": 0.1910039113428944,
+          "helped": 39,
+          "harmed": 48,
+          "deltaPp": -0.7252215954875101,
+          "deltaOfCorpusPp": -0.5867014341590613,
+          "pValue": 0.39119096530073844,
+          "discordance": 0.07010475423045931,
+          "minDetectablePp": 2.105988405056798
+        },
+        {
+          "threshold": 12,
+          "cases": 1534,
+          "kept": 1026,
+          "abstainShare": 0.3311603650586702,
+          "helped": 36,
+          "harmed": 42,
+          "deltaPp": -0.5847953216374269,
+          "deltaOfCorpusPp": -0.3911342894393742,
+          "pValue": 0.5715867180030342,
+          "discordance": 0.07602339181286549,
+          "minDetectablePp": 2.4119487278216987
+        },
+        {
+          "threshold": 14,
+          "cases": 1534,
+          "kept": 814,
+          "abstainShare": 0.469361147327249,
+          "helped": 28,
+          "harmed": 37,
+          "deltaPp": -1.1056511056511056,
+          "deltaOfCorpusPp": -0.5867014341590613,
+          "pValue": 0.32108413568498406,
+          "discordance": 0.07985257985257985,
+          "minDetectablePp": 2.7752390922275842
+        },
+        {
+          "threshold": 16,
+          "cases": 1534,
+          "kept": 582,
+          "abstainShare": 0.620599739243807,
+          "helped": 19,
+          "harmed": 30,
+          "deltaPp": -1.8900343642611683,
+          "deltaOfCorpusPp": -0.7170795306388527,
+          "pValue": 0.15240777196147626,
+          "discordance": 0.08419243986254296,
+          "minDetectablePp": 3.370103092783506
+        }
+      ],
+      "train": [
+        {
+          "threshold": 0,
+          "cases": 7000,
+          "kept": 7000,
+          "abstainShare": 0,
+          "helped": 187,
+          "harmed": 237,
+          "deltaPp": -0.7142857142857143,
+          "deltaOfCorpusPp": -0.7142857142857143,
+          "pValue": 0.017226341944081656,
+          "discordance": 0.060571428571428575,
+          "minDetectablePp": 0.8242387330013021
+        },
+        {
+          "threshold": 6,
+          "cases": 7000,
+          "kept": 6973,
+          "abstainShare": 0.0038571428571428923,
+          "helped": 187,
+          "harmed": 236,
+          "deltaPp": -0.7027104546106411,
+          "deltaOfCorpusPp": -0.7000000000000001,
+          "pValue": 0.01949681433643145,
+          "discordance": 0.060662555571490036,
+          "minDetectablePp": 0.8264539304599336
+        },
+        {
+          "threshold": 8,
+          "cases": 7000,
+          "kept": 6551,
+          "abstainShare": 0.06414285714285717,
+          "helped": 180,
+          "harmed": 219,
+          "deltaPp": -0.5953289574110823,
+          "deltaOfCorpusPp": -0.5571428571428572,
+          "pValue": 0.05698543902583366,
+          "discordance": 0.06090673179667226,
+          "minDetectablePp": 0.854371945717261
+        },
+        {
+          "threshold": 10,
+          "cases": 7000,
+          "kept": 5617,
+          "abstainShare": 0.19757142857142862,
+          "helped": 164,
+          "harmed": 192,
+          "deltaPp": -0.4984867366921844,
+          "deltaOfCorpusPp": -0.4,
+          "pValue": 0.15233058248017836,
+          "discordance": 0.06337902795086345,
+          "minDetectablePp": 0.941214710059555
+        },
+        {
+          "threshold": 12,
+          "cases": 7000,
+          "kept": 4393,
+          "abstainShare": 0.37242857142857144,
+          "helped": 134,
+          "harmed": 156,
+          "deltaPp": -0.5007967220578192,
+          "deltaOfCorpusPp": -0.3142857142857143,
+          "pValue": 0.21744677607659377,
+          "discordance": 0.06601411336216709,
+          "minDetectablePp": 1.0861903163515998
+        },
+        {
+          "threshold": 14,
+          "cases": 7000,
+          "kept": 3203,
+          "abstainShare": 0.5424285714285715,
+          "helped": 104,
+          "harmed": 121,
+          "deltaPp": -0.5307524196066188,
+          "deltaOfCorpusPp": -0.24285714285714283,
+          "pValue": 0.2860987737578431,
+          "discordance": 0.07024664377146425,
+          "minDetectablePp": 1.3122073056509522
+        },
+        {
+          "threshold": 16,
+          "cases": 7000,
+          "kept": 2169,
+          "abstainShare": 0.6901428571428572,
+          "helped": 69,
+          "harmed": 84,
+          "deltaPp": -0.6915629322268326,
+          "deltaOfCorpusPp": -0.2142857142857143,
+          "pValue": 0.25763377654675634,
+          "discordance": 0.07053941908713693,
+          "minDetectablePp": 1.5979172839530684
+        }
+      ]
+    }
+  },
+  "strata": {
+    "dev": [
+      {
+        "value": "challenging",
+        "cases": 145,
+        "helped": 6,
+        "harmed": 6,
+        "deltaPp": 0,
+        "pValue": 1,
+        "minDetectablePp": 6.69407774180413
+      },
+      {
+        "value": "moderate",
+        "cases": 464,
+        "helped": 12,
+        "harmed": 23,
+        "deltaPp": -2.3706896551724137,
+        "pValue": 0.08953107893467008,
+        "minDetectablePp": 3.5725981793631734
+      },
+      {
+        "value": "simple",
+        "cases": 925,
+        "helped": 29,
+        "harmed": 39,
+        "deltaPp": -1.0810810810810811,
+        "pValue": 0.274990396170978,
+        "minDetectablePp": 2.4979333974012294
+      }
+    ],
+    "train": [
+      {
+        "value": "unstated",
+        "cases": 7000,
+        "helped": 187,
+        "harmed": 237,
+        "deltaPp": -0.7142857142857143,
+        "pValue": 0.017226341944081656,
+        "minDetectablePp": 0.8242387330013021
+      }
+    ]
+  }
+}

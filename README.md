@@ -810,7 +810,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 5,916 | **0** |
 | `core` | 69 | 20,117 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 200 | 60,387 | 34, each with a written reason |
+| `eval` | 201 | 60,833 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,309 | 0 |
 
@@ -2231,3 +2231,53 @@ receive was learned on another schema; gate on (`minFacets: 2`), 0.0%, retention
 queries, abstention 100% on the rest. Zero model calls, ¥0.
 
 ![R298 identity](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r298-identity.png)
+
+## R299 — what the selector's numbers are worth, and what a gate can buy
+
+R297 and R298 quoted +0.49pp, +0.65pp and +0.36pp. Each came from a rule that read the item's own
+helped/harmed counts **on the same cases the reading then scored**, and the record said so in a
+parenthesis — "an in-fold ceiling". R299 turns the parenthesis into a number by fitting the rule on one
+half of each item's record and scoring the other half, in both directions, then pooling.
+
+| fold | rule | net per citation, in sample | net per citation, cross-fit | items signed on both halves | same sign | p |
+|---|---|---|---|---|---|---|
+| dev | strict (`harmed >= helped` refuses) | **+7.95** | **−0.73** | 35 | 20 | 0.50 |
+| dev | loose (`harmed > helped` refuses) | +2.53 | −0.73 | — | — | — |
+| train | strict | **+21.36** | **+1.99** | 12 | 8 | 0.39 |
+| train | loose | +2.98 | −0.42 | — | — | — |
+
+The rule's apparent value collapses when it has to be fitted somewhere other than where it is scored, and
+the reason is in the middle columns: an item whose record nets positive on half its cases nets positive on
+the other half no more often than a coin. **The sign of an item's effect is not a property of the item.**
+
+**The as-shipped pack, with no selection at all.** 1,534 dev cases served, 47 helped, 68 harmed,
+**−1.37pp**; 7,000 train cases, 187 helped, 237 harmed, **−0.71pp**. Both are smaller than the effect each
+fold can resolve (1.96pp and 0.82pp), so the honest statement is that the layer is **indistinguishable
+from a no-op** on this corpus — not that it is harmful.
+
+**Can a gate that never sees an outcome do better?** Three outcome-blind features, thresholds chosen on dev
+and applied unchanged to train, corpus-level delta (abstained cases count as no change):
+
+| feature | best dev setting | dev Δ | train Δ at that setting | verdict |
+|---|---|---|---|---|
+| pack coverage, max item | 0.10 | −0.39pp | −0.49pp | no gate proposed |
+| pack coverage, weakest item | 0.25 | 0.00pp | +0.10pp | no gate proposed (keeps 5%, under the 10% floor) |
+| question tokens | 12 | −0.39pp | −0.31pp | no gate proposed |
+
+Every threshold moves the fold toward zero and stops there. The one cell that looks like a win — weakest-item
+coverage at 0.30 reads +5.98pp on train's 117 surviving cases — reads −2.63pp on dev's 38. It is a
+reversal, not a finding, and it is in the artefact so that a later round has to argue with it rather than
+rediscover it.
+
+**Why selection cannot be the lever.** The pack is 68 distinct statements for 1,534 questions: 2,971
+injections, **43.7 per statement**, and **at least 8 of the 68 (11.8%)** name a column, a table or an
+identifier a question could match against (a lower bound: the count needs backticks, quotes or snake_case). A claim served 44 times has to be universal to be worth serving, and these
+are not. The 186 items the store reports are those 68 sentences repeated across database scopes.
+
+**What a host should do with this.** The four admission rules are conservative and a store built from
+generic claims will abstain on almost everything — that is the rules working, not failing. `minCoverage`
+buys silence, not value. And no number on this page is an accuracy claim: the fold-level readings are
+`pnpm eval:ceiling`, they cost ¥0, and they are the reason the next round works on what the claims *say*
+rather than on which ones to serve.
+
+![R299 ceiling](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r299-ceiling.png)
