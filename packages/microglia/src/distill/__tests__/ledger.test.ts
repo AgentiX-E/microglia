@@ -9,7 +9,7 @@ import {
   type ReviewDecision,
 } from '../ledger.js';
 import { DEFAULT_RETROSPECT_POLICY } from '../witness.js';
-import type { GuidelineProposal, RetrospectSource } from '../types.js';
+import type { GuidelineProposal, RetrospectSource } from '../retrospect-types.js';
 
 const at = 1_700_000_000_000;
 

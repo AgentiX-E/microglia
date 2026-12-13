@@ -27,10 +27,10 @@
  * merge that copies rather than paraphrases, which is the one thing ACE's `brevity bias`
  * measurement says must not happen.
  */
-import { hashText } from '../kernel/index.js';
-import type { KnowledgeItem } from '../kernel/index.js';
+import { hashText } from '../protocol/index.js';
+import type { KnowledgeItem } from '../protocol/index.js';
 import { contentWords } from './witness.js';
-import type { GuidelineProposal, RetrospectSource } from './types.js';
+import type { GuidelineProposal, RetrospectSource } from './retrospect-types.js';
 
 export type RetrospectCluster = {
   readonly id: string;

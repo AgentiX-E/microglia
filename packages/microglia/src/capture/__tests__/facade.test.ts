@@ -12,7 +12,7 @@ import {
   mulberry32,
   type Json,
   type RunRecord,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { openMicroglia, type Microglia } from '../index.js';
 

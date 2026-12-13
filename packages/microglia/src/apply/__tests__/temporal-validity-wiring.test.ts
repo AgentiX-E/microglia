@@ -21,7 +21,7 @@
  * no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   DistillCandidate,
   FmrGate,
@@ -29,7 +29,7 @@ import type {
   TvGate,
   TvGateInput,
   TvGateResult,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { temporalValidity } from '../temporal-validity.js';
 import type { TrackedMemory } from '../temporal-validity.js';
@@ -166,7 +166,7 @@ describe('R280 temporal-validity gate is a real product decision', () => {
       item('k_1', 'The deploy report is written in markdown.'),
       item('k_2', 'The deploy report is stored in the archive.'),
     ]);
-    const cc: import('../../kernel/index.js').CcGate = () => ({
+    const cc: import('../../protocol/index.js').CcGate = () => ({
       verdict: 'quarantine', reason: 'joint-literal', flaggedIds: [],
     });
     const all = await buildPack(QUERY, { memory: store });

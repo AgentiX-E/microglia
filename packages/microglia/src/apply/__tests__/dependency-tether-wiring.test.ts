@@ -25,14 +25,14 @@
  * because those bytes do not fit the core bundle. These tests use a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   DistillCandidate,
   DtGate,
   DtGateInput,
   DtGateResult,
   KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { dependencyTether } from '../dependency-tether.js';
 import type {
@@ -224,7 +224,7 @@ describe('R284 dependency-tether runtime wiring - a real product decision', () =
       item('k_1', 'The deploy report is written in markdown.'),
       item('k_2', 'The deploy report is reviewed on Fridays.'),
     ]);
-    const cf: import('../../kernel/index.js').CfGate = (input) => ({
+    const cf: import('../../protocol/index.js').CfGate = (input) => ({
       verdict: 'reject',
       reason: 'claim-drift',
       flaggedIds: [input.items[1]!.id],
@@ -242,7 +242,7 @@ describe('R284 dependency-tether runtime wiring - ordering', () => {
   it('coexists with an injected cfGate reading and runs after it', async () => {
     const store = await storeOf([item('k_1', 'The deploy report is written in markdown.')]);
     const seenOrder: string[] = [];
-    const cf: import('../../kernel/index.js').CfGate = (input) => {
+    const cf: import('../../protocol/index.js').CfGate = (input) => {
       seenOrder.push('cf');
       return { verdict: 'admit', reason: 'faithful', flaggedIds: [], reweightedIds: [] };
     };

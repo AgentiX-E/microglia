@@ -37,7 +37,7 @@
  * injected by the caller (`unitCostMicros`), so the gate is provider-agnostic: a DeepSeek quote today and any other
  * provider tomorrow use the same ladder.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Pre-registered value floors. Written before any readback, and exported so a reader can bind them. */
 export const FRAGMENTATION_FLOOR_MILLI = 300;

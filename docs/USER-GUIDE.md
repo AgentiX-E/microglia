@@ -4161,7 +4161,7 @@ At 2.9 and 3.2 renders per item the harm share differs by fifteen points, so **r
 determine the harm** at these store sizes, and the one drawn below the revert bar withdrew the policy: a
 `serveRotation: fair-share` registration is no longer the recommended default, and nothing in the template sets it.
 
-What remains true, and is why the switch is still in the kernel:
+What remains true, and is why the switch is still in the protocol layer:
 
 - the cap acts on exactly what its reading says — `maxRenders` equalled the cap in all three bounded draws, the
   leader's renders fell from 12 to 3–4, every servable item was served and no phase was starved;

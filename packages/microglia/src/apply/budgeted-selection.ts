@@ -34,7 +34,7 @@
  * every MemCredit decision's net contribution is measurable. Every guard refuses rather than
  * defaults, and duplicate ids are rejected for determinism.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Credit-validity states, supplied from released metadata (never inferred from text). */
 export const BS_TRI_STATES = ['pass', 'fail', 'unresolved'] as const;

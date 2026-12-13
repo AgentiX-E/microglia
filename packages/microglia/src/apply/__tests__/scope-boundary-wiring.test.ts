@@ -11,14 +11,14 @@
  *     flagged ids, `withhold` yields a named silence distinct from "nothing matched".
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   DistillCandidate,
   KnowledgeItem,
   SbGate,
   SbGateInput,
   SbGateResult,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { buildPack } from '../pack.js';
 

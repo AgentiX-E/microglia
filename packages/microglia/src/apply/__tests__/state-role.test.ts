@@ -15,7 +15,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import type { KnowledgeItem, KnowledgeScope } from '../../kernel/index.js';
+import type { KnowledgeItem, KnowledgeScope } from '../../protocol/index.js';
 import {
   STATE_ROLES,
   resolveStates,

@@ -12,8 +12,8 @@
  *  3. **Bounded.** Items are added until the character budget is exhausted; the
  *     number dropped is reported rather than silently discarded.
  */
-import { MicrogliaError, hashText, hashJson } from '../kernel/index.js';
-import type { Json, KnowledgeItem, KnowledgePack, KnowledgeStatus, RecallQuery } from '../kernel/index.js';
+import { MicrogliaError, hashText, hashJson } from '../protocol/index.js';
+import type { Json, KnowledgeItem, KnowledgePack, KnowledgeStatus, RecallQuery } from '../protocol/index.js';
 import { resolveStates, type StateRole } from './state-role.js';
 import type { ShapeFold } from './shape-fold.js';
 

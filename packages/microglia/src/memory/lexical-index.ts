@@ -6,7 +6,7 @@
  * the honest cost of an embedded, crash-safe store: no separate index file to
  * fall out of sync with the data.
  */
-import { present, tokenize } from '../kernel/index.js';
+import { present, tokenize } from '../protocol/index.js';
 
 export class LexicalIndex {
   private readonly postings = new Map<string, Set<string>>();

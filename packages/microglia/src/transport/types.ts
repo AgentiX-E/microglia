@@ -6,7 +6,7 @@
  * code run against a hosted API, a local gateway, or a test double the host
  * writes itself — without the library importing an SDK.
  */
-import type { Json, JsonObject } from '../kernel/types.js';
+import type { Json, JsonObject } from '../protocol/types.js';
 
 export type LlmRequest = {
   readonly prompt: string;

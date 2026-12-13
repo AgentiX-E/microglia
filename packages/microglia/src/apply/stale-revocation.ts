@@ -44,7 +44,7 @@
  * duplicate item id or a negative serial would otherwise make the readback counts silently wrong. The module
  * audits a description supplied by the caller; it neither edits the store nor fetches any memory.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Closed, ordered vocabulary of how new evidence relates to the memories it meets. */
 export const EVIDENCE_RELATIONS = ['extend', 'co-reference', 'propagation'] as const;

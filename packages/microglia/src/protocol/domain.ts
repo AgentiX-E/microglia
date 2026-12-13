@@ -1,11 +1,13 @@
 /**
- * `@agentix-e/microglia` — contracts and pure algorithms.
+ * The domain half of `./protocol`: the field list and the pure algorithms, without the instrument.
  *
- * No I/O, no clock reads, no provider SDKs. Everything here can run in Node, a
- * browser, a worker, or a test with a pinned clock. That constraint is what
- * makes the rest of the monorepo testable without mocks.
+ * This module exists because of a number, not a taste. When `kernel` was folded into `protocol`
+ * (R296), the barrel began re-exporting the gate catalogue and the SDK's root bundle grew from
+ * 63,733 B to 84,830 B against a 63,900 B ceiling — a host that embeds the library would have paid
+ * 21 KB for a measurement apparatus it never calls. The published `/protocol` still carries both
+ * halves; the root entry imports this module, which is the same set of symbols it imported from
+ * `kernel` before the fold.
  */
-
 export type {
   Actor,
   ActorType,
@@ -26,161 +28,47 @@ export type {
   KnowledgeItem,
   KnowledgeKind,
   KnowledgePack,
-  CcGate,
-  CcGateInput,
-  CcGateItem,
-  CcGateReading,
-  CcGateResult,
-  CcGateVerdict,
-  AdGate,
-  AdGateInput,
-  AdGateItem,
-  AdGateReading,
-  AdGateResult,
-  AdGateVerdict,
-  SbGate,
-  SbGateInput,
-  SbGateItem,
-  SbGateReading,
-  SbGateResult,
-  SbGateVerdict,
-  RaGate,
-  RaGateInput,
-  RaGateItem,
-  RaGateReading,
-  RaGateResult,
-  RaGateVerdict,
-  GgGate,
-  GgGateInput,
-  GgGateItem,
-  GgGateReading,
-  GgGateResult,
-  GgGateVerdict,
-  CuGate,
-  CuGateInput,
-  CuGateItem,
-  CuGateReading,
-  CuGateResult,
-  CuGateVerdict,
-  BsGate,
-  BsGateInput,
-  BsGateItem,
-  BsGateReading,
-  BsGateResult,
-  BsGateVerdict,
-  EvGate,
-  EvGateInput,
-  EvGateItem,
-  EvGateReading,
-  EvGateResult,
-  EvGateVerdict,
-  ApGate,
-  ApGateInput,
-  ApGateItem,
-  ApGateReading,
-  ApGateResult,
-  ApGateVerdict,
-  OcGate,
-  OcGateInput,
-  OcGateItem,
-  OcGateReading,
-  OcGateResult,
-  OcGateVerdict,
-  FmrGate,
-  FmrGateInput,
-  FmrGateItem,
-  FmrGateReading,
-  FmrGateResult,
-  FmrGateVerdict,
-  TvGate,
-  TvGateInput,
-  TvGateItem,
-  TvGateReading,
-  TvGateResult,
-  TvGateVerdict,
-  RiGate,
-  RiGateInput,
-  RiGateItem,
-  RiGateReading,
-  RiGateResult,
-  RiGateVerdict,
-  CfGate,
-  CfGateInput,
-  CfItem,
-  CfGateReading,
-  CfGateResult,
-  CfGateVerdict,
-  DtGate,
-  DtGateInput,
-  DtItem,
-  DtGateReading,
-  DtGateResult,
-  DtGateVerdict,
-  SgGate,
-  SgGateInput,
-  SgItem,
-  SgGateReading,
-  SgGateResult,
-  SgGateVerdict,
-  SpGate,
-  SpGateInput,
-  SpItem,
-  SpGateReading,
-  SpGateResult,
-  SpGateVerdict,
-  CpGate,
-  CpGateInput,
-  CpItem,
-  CpGateReading,
-  CpGateResult,
-  CpGateVerdict,
-  CfrGate,
-  CfrGateInput,
-  CfrItem,
-  CfrGateReading,
-  CfrGateResult,
-  CfrGateVerdict,
-  SrGate,
-  SrGateInput,
-  SrItem,
-  SrGateReading,
-  SrGateResult,
-  SrGateVerdict,
-  AlGate,
-  AlGateInput,
-  AlItem,
-  AlGateReading,
-  AlGateResult,
-  AlGateVerdict,
-  CaGate,
-  CaGateInput,
-  CaItem,
-  CaGateReading,
-  CaGateResult,
-  CaGateVerdict,
-  EgGate,
-  EgGateInput,
-  EgItem,
-  EgGateReading,
-  EgGateResult,
-  EgGateVerdict,
   KnowledgePolarity,
   KnowledgeScope,
-  SpeakDecision,
-  SpeakSilence,
   KnowledgeStatus,
   Policy,
+  ProvenanceTier,
   RatingValue,
   RecallQuery,
   RunProvenance,
   RunRecord,
-  ProvenanceTier,
   ShapeFold,
   ShapeMode,
+  SpeakDecision,
+  SpeakSilence,
   TaskRecord,
   TaskStatus,
   Utility,
-  SignalStrength,
+} from './types.js';
+export type {
+  CcGate, CcGateInput, CcGateItem, CcGateReading, CcGateResult, CcGateVerdict,
+  AdGate, AdGateInput, AdGateItem, AdGateReading, AdGateResult, AdGateVerdict,
+  SbGate, SbGateInput, SbGateItem, SbGateReading, SbGateResult, SbGateVerdict,
+  RaGate, RaGateInput, RaGateItem, RaGateReading, RaGateResult, RaGateVerdict,
+  GgGate, GgGateInput, GgGateItem, GgGateReading, GgGateResult, GgGateVerdict,
+  CuGate, CuGateInput, CuGateItem, CuGateReading, CuGateResult, CuGateVerdict,
+  BsGate, BsGateInput, BsGateItem, BsGateReading, BsGateResult, BsGateVerdict,
+  EvGate, EvGateInput, EvGateItem, EvGateReading, EvGateResult, EvGateVerdict,
+  ApGate, ApGateInput, ApGateItem, ApGateReading, ApGateResult, ApGateVerdict,
+  OcGate, OcGateInput, OcGateItem, OcGateReading, OcGateResult, OcGateVerdict,
+  FmrGate, FmrGateInput, FmrGateItem, FmrGateReading, FmrGateResult, FmrGateVerdict,
+  TvGate, TvGateInput, TvGateItem, TvGateReading, TvGateResult, TvGateVerdict,
+  RiGate, RiGateInput, RiGateItem, RiGateReading, RiGateResult, RiGateVerdict,
+  CfGate, CfGateInput, CfItem, CfGateReading, CfGateResult, CfGateVerdict,
+  DtGate, DtGateInput, DtItem, DtGateReading, DtGateResult, DtGateVerdict,
+  SgGate, SgGateInput, SgItem, SgGateReading, SgGateResult, SgGateVerdict,
+  SpGate, SpGateInput, SpItem, SpGateReading, SpGateResult, SpGateVerdict,
+  CpGate, CpGateInput, CpItem, CpGateReading, CpGateResult, CpGateVerdict,
+  CfrGate, CfrGateInput, CfrItem, CfrGateReading, CfrGateResult, CfrGateVerdict,
+  SrGate, SrGateInput, SrItem, SrGateReading, SrGateResult, SrGateVerdict,
+  AlGate, AlGateInput, AlItem, AlGateReading, AlGateResult, AlGateVerdict,
+  CaGate, CaGateInput, CaItem, CaGateReading, CaGateResult, CaGateVerdict,
+  EgGate, EgGateInput, EgItem, EgGateReading, EgGateResult, EgGateVerdict,
 } from './types.js';
 
 export { MicrogliaError, isMicrogliaError, type MicrogliaErrorCode } from './errors.js';
@@ -193,11 +81,7 @@ export { MicrogliaError, isMicrogliaError, type MicrogliaErrorCode } from './err
  * prevent. A seventh knob added to `RecallQuery` arrives as a compile error one directory from the type
  * rather than one package away.
  */
-export {
-  recallQueryOf,
-  type RecallFixed,
-  type RecallParsed,
-} from './recall-query.js';
+export { recallQueryOf, type RecallFixed, type RecallParsed } from './recall-query.js';
 
 /** Value, not a type: the ordering the promotion gate compares tiers with. */
 export { TIER_RANK } from './types.js';
@@ -209,27 +93,11 @@ export { tierFor } from './provenance.js';
 /** Value, not a type: the side an event's signal sits on, derived from the signal rather than the kind. */
 export { polarityFor } from './provenance.js';
 
-export {
-  contentKey,
-  mulberry32,
-  newId,
-  type RandomSource,
-} from './ids.js';
-
+export { contentKey, mulberry32, newId, type RandomSource } from './ids.js';
 export { fixedClock, steppingClock, systemClock, type Clock } from './clock.js';
-
 export { canonicalize, hashJson, hashText, jsonEqual } from './hash.js';
-
 export { withoutEvidence } from './knowledge.js';
-
-export {
-  applyOps,
-  countLeaves,
-  diffJson,
-  editDistance,
-  opCount,
-} from './diff.js';
-
+export { applyOps, countLeaves, diffJson, editDistance, opCount } from './diff.js';
 export {
   bm25Score,
   diceSimilarity,
@@ -239,7 +107,6 @@ export {
   recallText,
   tokenize,
 } from './similarity.js';
-
 export {
   bootstrapCI,
   clamp01,
@@ -255,7 +122,6 @@ export {
   wilsonLower,
   type Interval,
 } from './stats.js';
-
 export {
   hasHighSeverity,
   redact,
@@ -264,11 +130,8 @@ export {
   type GuardFinding,
   type RedactionResult,
 } from './guard.js';
-
 export { defaultPolicy, resolvePolicy } from './policy.js';
-
 export { present } from './present.js';
-
 export {
   WRITE_ADMISSION_THRESHOLD,
   WRITE_ADMISSION_TOP_S,
@@ -278,7 +141,6 @@ export {
   type WriteDecision,
   type WriteNeighbour,
 } from './write-admission.js';
-
 export {
   applyOutcome,
   corroborationShare,
@@ -304,7 +166,6 @@ export {
   visibleBefore,
   type AdmissionDecision,
 } from './knowledge.js';
-
 export {
   SERVE_PROFILE,
   SERVE_PROFILE_FIELDS,
@@ -320,3 +181,4 @@ export {
   type ServeProfileDiff,
   type ServeProfileDivergence,
 } from './serve-profile.js';
+

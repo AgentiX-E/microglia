@@ -5,7 +5,7 @@ import {
   mergeEvidence,
   type DistillCandidate,
   type KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { buildPack } from '../pack.js';
 

@@ -9,8 +9,8 @@
  * idempotent, survives a torn append better than a partial patch, and makes
  * `compact()` a filter rather than a replay engine.
  */
-import { MicrogliaError } from '../kernel/index.js';
-import type { ErasureTombstone, FeedbackEvent, KnowledgeItem, RunRecord } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
+import type { ErasureTombstone, FeedbackEvent, KnowledgeItem, RunRecord } from '../protocol/index.js';
 import type { Journal, JournalSnapshot } from './memory-journal.js';
 import { mkdir, open, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';

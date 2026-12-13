@@ -14,7 +14,7 @@
  * it closes a task. A library that invented a task table to emit one event type
  * would be building a second product.
  */
-import type { KnowledgeItem, TaskRecord } from '../kernel/index.js';
+import type { KnowledgeItem, TaskRecord } from '../protocol/index.js';
 
 export type DeliveryType =
   | 'knowledge.admitted'

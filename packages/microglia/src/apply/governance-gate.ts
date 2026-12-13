@@ -35,7 +35,7 @@
  * become a pass. Ablations remove one dimension (treat it as pass) and report the before/after score
  * and verdict, so each dimension's net contribution is measurable.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Per-dimension verification state, supplied from released metadata (never inferred from text). */
 export const GG_TRI_STATES = ['pass', 'fail', 'unresolved'] as const;

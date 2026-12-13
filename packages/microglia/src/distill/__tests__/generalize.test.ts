@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
-import type { DistillCandidate, KnowledgeItem } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
+import type { DistillCandidate, KnowledgeItem } from '../../protocol/index.js';
 import {
   WIDENING_TASKS,
   canGeneralize,

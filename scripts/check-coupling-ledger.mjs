@@ -59,6 +59,19 @@ function checks(fresh, committed) {
   const deferred = coupled.filter((entry) => entry.verdict === 'deferred');
   const unclassified = coupled.filter((entry) => entry.verdict === 'general');
   const upward = (fresh.edges ?? []).filter((edge) => edge.upward);
+  // The set, not the count. A count is satisfied by six edges that are not these six, and the documents
+  // quote the direction of each one, so the check reads the pairs. `core -> protocol` arrived in R296:
+  // while the base lived in `kernel`, fifty-nine files in `core` importing it was an intra-layer import
+  // and never appeared as an edge at all.
+  const EXPECTED_EDGES = [
+    'browser->core',
+    'core->protocol',
+    'eval->core',
+    'eval->protocol',
+    'eval->sql',
+    'node->core',
+  ];
+  const edgePairs = (fresh.edges ?? []).map((edge) => `${edge.from}->${edge.to}`).sort();
   const commentOnly = fresh.commentOnly ?? [];
 
   return [
@@ -69,10 +82,10 @@ function checks(fresh, committed) {
         unclassified.length === 0,
     ],
     [
-      'no package imports upward: five edges, all downwards',
+      'no package imports upward, and the edge set is the six the documents quote',
       gates['V73-no-package-imports-upward']?.pass === true &&
-        (fresh.edges ?? []).length === 5 &&
-        upward.length === 0,
+        upward.length === 0 &&
+        edgePairs.join(',') === [...EXPECTED_EDGES].sort().join(','),
     ],
     [
       'core is scenario-free: every module classified, zero coupled',
@@ -199,6 +212,7 @@ function fixture(overrides = {}) {
       { from: 'eval', to: 'sql', files: 3, upward: false },
       { from: 'node', to: 'core', files: 2, upward: false },
       { from: 'browser', to: 'core', files: 1, upward: false },
+      { from: 'core', to: 'protocol', files: 59, upward: false },
     ],
     gates: [
       { id: 'V72-every-coupled-module-has-a-verdict', pass: true },
@@ -267,7 +281,7 @@ function selfTest() {
         ],
       }),
       fixture(),
-      ['no package imports upward: five edges, all downwards'],
+      ['no package imports upward, and the edge set is the six the documents quote'],
     ],
     [
       // A deferral is a decision somebody wrote down, so an empty reason is a lost decision. The

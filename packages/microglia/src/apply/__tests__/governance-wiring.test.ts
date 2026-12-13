@@ -15,14 +15,14 @@
  * those bytes do not fit the core bundle. These tests use a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   DistillCandidate,
   GgGate,
   GgGateInput,
   GgGateResult,
   KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { buildPack } from '../pack.js';
 
@@ -134,7 +134,7 @@ describe('R271 governance gate is a real product decision', () => {
   it('governance-unresolved outranks admissibility-unresolved when both refuse', async () => {
     const store = await storeOf([item('k_1', 'The deploy report is written in markdown.')]);
     const g = gate({ verdict: 'unresolved', reason: 'unresolved' });
-    const ra: import('../../kernel/index.js').RaGate = () => ({
+    const ra: import('../../protocol/index.js').RaGate = () => ({
       verdict: 'unresolved', reason: 'unresolved', flaggedIds: [],
     });
     const pack = await buildPack(QUERY, { memory: store, raGate: ra, ggGate: g.fn });
@@ -146,7 +146,7 @@ describe('R271 governance gate is a real product decision', () => {
       item('k_1', 'The deploy report is written in markdown.'),
       item('k_2', 'The deploy report is stored in the archive.'),
     ]);
-    const cc: import('../../kernel/index.js').CcGate = () => ({
+    const cc: import('../../protocol/index.js').CcGate = () => ({
       verdict: 'quarantine', reason: 'joint-literal', flaggedIds: [],
     });
     const all = await buildPack(QUERY, { memory: store });

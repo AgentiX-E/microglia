@@ -145,6 +145,50 @@ describe('the SDK subpath surface', () => {
     }
   });
 
+  it('names every published entry as exactly one directory, and publishes no other', () => {
+    // The merge collapsed six packages into one, but left four alias directories behind — `kernel`,
+    // `providers`, `delivery`, `retrospect` — each with its own `index.ts`, so the same surface had two
+    // doors: the entry the manifest publishes and a relative path inside the package. A reader had to
+    // learn four aliases, and the compiler could not tell whether a module was reached through the
+    // published contract or around it. R296 folded the four directories into the entries that name them;
+    // this test is what keeps a fifth alias from appearing.
+    // Entries are one level deep, so the walk is one level deep: a nested `index.ts` is an internal
+    // grouping (the benchmark workload is the one that exists) and cannot be an entry by construction.
+    const dirs = readdirSync(SRC, { withFileTypes: true })
+      .filter(
+        (entry) =>
+          entry.isDirectory() &&
+          entry.name !== '__tests__' &&
+          statSync(join(SRC, entry.name, 'index.ts'), { throwIfNoEntry: false }) !== undefined,
+      )
+      .map((entry) => entry.name)
+      .sort();
+
+    // The package root is an entry too, and its module is `src/index.ts` rather than a directory.
+    const withRoot = ['', ...dirs];
+
+    const expected = Object.keys(exportsOf(sdk))
+      .filter((key) => key === '.' || String(exportsOf(sdk)[key]?.default).endsWith('/index.js'))
+      .map((key) => (key === '.' ? '' : key.slice(2)))
+      .sort();
+    expect(withRoot).toEqual(expected);
+
+    // `memory/node` is an entry that is a file rather than a directory, so the equality above would
+    // accept a manifest that lost it. The count pins the two shapes together: ten directories and the
+    // root, plus that one file.
+    expect(Object.keys(exportsOf(sdk))).toHaveLength(withRoot.length + 1);
+  });
+
+  it('lists in the barrel docblock only subpaths the manifest publishes', () => {
+    // The docblock used to advertise `/kernel`, which the merge had already stopped publishing. A
+    // comment cannot be type-checked, so it is checked here: a subpath named in the barrel's usage
+    // block must be one a reader can actually import.
+    const text = readFileSync(join(SRC, 'index.ts'), 'utf8');
+    const advertised = [...text.matchAll(/^\s\*\s+\/([a-z]+(?:\/[a-z]+)?)\s/gm)].map((m) => `./${m[1]}`);
+    const published = Object.keys(exportsOf(sdk)).filter((key) => key !== '.');
+    expect([...new Set(advertised)].sort()).toEqual([...published].sort());
+  });
+
   it('names the server entries the same way in all three readers', () => {
     const surfaceOfServer = exportsOf(server);
     expect(Object.keys(surfaceOfServer)).toEqual(['.', './stores']);

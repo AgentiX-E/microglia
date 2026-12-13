@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { MicrogliaError } from '../../kernel/index.js';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
-import type { DistillCandidate, KnowledgeItem } from '../../kernel/index.js';
+import { MicrogliaError } from '../../protocol/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
+import type { DistillCandidate, KnowledgeItem } from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { curateKnowledge, density } from '../curate.js';
 import { openMicroglia } from '../index.js';

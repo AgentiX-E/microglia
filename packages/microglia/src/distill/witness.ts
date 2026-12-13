@@ -27,7 +27,7 @@ import type {
   WitnessFinding,
   WitnessReport,
   WitnessVerdict,
-} from './types.js';
+} from './retrospect-types.js';
 
 /**
  * Words that carry the trigger's connective grammar rather than its content.

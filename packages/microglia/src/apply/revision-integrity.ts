@@ -33,7 +33,7 @@
  * duplicate site id or an unknown state would otherwise make the readback counts silently wrong. The module audits a
  * description supplied by the caller; it neither edits the store nor fetches any memory.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Closed, ordered vocabulary of revision intents. */
 export const REVISION_INTENTS = ['retract', 'correct'] as const;

@@ -48,7 +48,7 @@
  * rather than defaults: malformed statements or budgets must never silently become a clean reading. All
  * quantities are integers, so the product and the independent Python reader compare integers.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Host-agnostic verdicts, in increasing strictness. */
 export const OBSOLETE_VERDICTS = ['retain', 'retire'] as const;

@@ -5,7 +5,7 @@
  * three paraphrases of one rule consume the room that a second, distinct rule
  * needed — the same failure mode as a top-k retrieval with no diversity.
  */
-import { defaultPolicy, mmrSelect, queryCoverage, recallText } from '../kernel/index.js';
+import { defaultPolicy, mmrSelect, queryCoverage, recallText } from '../protocol/index.js';
 import type {
   AdGate,
   AdGateReading,
@@ -56,7 +56,7 @@ import type {
   CaGateReading,
   EgGate,
   EgGateReading,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import { SERVING_DEFAULTS } from '../memory/serving.js';
 import { emptyPack, makePack, type NoteMode } from './render.js';

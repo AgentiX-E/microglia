@@ -15,7 +15,7 @@ import type {
   Policy,
   RecallQuery,
   RunRecord,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 
 export type EventFilter = {
   readonly namespace?: string;

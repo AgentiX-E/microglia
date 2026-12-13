@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { createKnowledgeItem, defaultPolicy, expireKnowledge, type DistillCandidate, type KnowledgeItem } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy, expireKnowledge, type DistillCandidate, type KnowledgeItem } from '../../protocol/index.js';
 import { encodeItemLine, makePack, renderPack } from '../render.js';
 
 const AT = 1_700_000_000_000;

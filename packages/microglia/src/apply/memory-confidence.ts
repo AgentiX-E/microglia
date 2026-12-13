@@ -51,7 +51,7 @@
  * item's confidence in integer thousandths so the product and the independent Python reader compare
  * integers, not floats. Every guard refuses rather than defaults.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Closed, ordered vocabulary of a memory's source credibility class (MMA confidence_v2.yaml). */
 export const CONFIDENCE_SOURCES = ['knowledge', 'semantic', 'procedural', 'resource', 'episodic'] as const;

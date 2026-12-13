@@ -6,7 +6,7 @@ import {
   mergeEvidence,
   type DistillCandidate,
   type KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { makePack, renderPack } from '../index.js';
 
 const at = 1_700_000_000_000;

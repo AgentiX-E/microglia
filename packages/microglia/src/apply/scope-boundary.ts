@@ -43,7 +43,7 @@
  * rather than defaults: a malformed scope must never silently become an in-scope one. All quantities are
  * integers, so the product and the independent Python reader compare integers.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Risk level at which a memory was formed / of the live task. */
 export const RISK_LEVELS = ['low', 'high'] as const;

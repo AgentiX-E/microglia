@@ -12,7 +12,7 @@
  * Export is a pure read of the journal. Nothing is uploaded, and nothing leaves
  * the host's process unless the host writes the returned string.
  */
-import type { Json } from '../kernel/index.js';
+import type { Json } from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { DatasetRow, ExportFormat } from './options.js';
 

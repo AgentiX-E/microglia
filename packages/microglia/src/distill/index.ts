@@ -64,4 +64,48 @@ export {
  * `DistillCandidate` and is admitted like any other. That is why it lives on this subpath
  * rather than beside the store — the queue is an input to distillation, not a side door.
  */
-export * from '../retrospect/index.js';
+export {
+  CHAIN_COHESION_FLOOR,
+  DEFAULT_CLUSTER_OPTIONS,
+  clusterCensusOf,
+  clusterSources,
+  deterministicProposal,
+  seedTriggerOf,
+  sourcesOf,
+  type ClusterCensus,
+  type ClusterOptions,
+  type RetrospectCluster,
+  type SourcesOptions,
+} from './cluster.js';
+export {
+  applyDecision,
+  applyDecisions,
+  buildBatch,
+  summaryOf,
+  toDistillCandidate,
+  type ReviewAction,
+  type ReviewBatch,
+  type ReviewDecision,
+  type ReviewItem,
+  type ReviewState,
+  type ReviewSummary,
+} from './ledger.js';
+export {
+  DEFAULT_RETROSPECT_POLICY,
+  admissibilityOf,
+  contentWords,
+  isNegated,
+  verdictOf,
+  witnessOf,
+  type AdmissibilityReport,
+  type RetrospectPolicy,
+} from './witness.js';
+export type {
+  Admissibility,
+  CollateralFinding,
+  GuidelineProposal,
+  RetrospectSource,
+  WitnessFinding,
+  WitnessReport,
+  WitnessVerdict,
+} from './retrospect-types.js';

@@ -355,7 +355,9 @@ describe('shares', () => {
   });
 
   it('declares the six layers in dependency order, and every one of them has a rank', () => {
-    expect([...LAYER_ORDER]).toEqual(['core', 'protocol', 'sql', 'eval', 'browser', 'node']);
+    // `protocol` first: it is the base and imports nothing. R296 folded `kernel` into it, which is what
+    // made that true — before the fold the base lived in a directory the manifest did not publish.
+    expect([...LAYER_ORDER]).toEqual(['protocol', 'core', 'sql', 'eval', 'browser', 'node']);
     expect(SCENARIO_WORDS.length).toBe(6);
   });
 });

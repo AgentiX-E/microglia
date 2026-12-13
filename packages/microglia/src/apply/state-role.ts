@@ -39,8 +39,8 @@
  * every artefact committed before R244 re-renders byte-for-byte identically. That is the same switch discipline as
  * `note`, `budgetBasis`, `shape` and `decision`.
  */
-import type { KnowledgeItem, KnowledgeScope, KnowledgeStatus } from '../kernel/index.js';
-import { scopeKey } from '../kernel/index.js';
+import type { KnowledgeItem, KnowledgeScope, KnowledgeStatus } from '../protocol/index.js';
+import { scopeKey } from '../protocol/index.js';
 
 /** The closed vocabulary the renderer may print as an item's state. */
 export const STATE_ROLES = ['current', 'historical', 'transition'] as const;

@@ -40,7 +40,7 @@ import { build } from 'esbuild';
  * Raised once on 2026-11-07, 44,000 -> 46,000 raw (gzip untouched: 15,191 measured
  * against a 16,000 ceiling):
  *
- *   `kernel/admission.ts` — the write-time decision (`add` / `update` / `noop` against
+ *   `protocol/admission.ts` — the write-time decision (`add` / `update` / `noop` against
  *   the top-s nearest memories), its two configurable bounds, the validation that makes
  *   a bad bound a thrown error rather than a silent default, and the lexical
  *   neighbourhood that a store without embeddings uses. Measured 45,309 raw at this
@@ -59,7 +59,7 @@ import { build } from 'esbuild';
  * Raised once on 2026-11-12, 47,000 -> 47,500 raw and 16,000 -> 16,200 gzip (the first
  * time the gzip ceiling has moved), for one correction:
  *
- *   the reference exemption in `kernel/guard.ts` — the phone rule no longer replaces a
+ *   the reference exemption in `protocol/guard.ts` — the phone rule no longer replaces a
  *   bare digit run under a reference key, and both redaction entry points carry the key
  *   that decides. It is the difference between a store that quotes a product id and one
  *   that says `product_id="[phone]"`, which R88 measured as 46 of 128 entity values lost
@@ -75,7 +75,7 @@ import { build } from 'esbuild';
  *   one per failure, the medoid that survives it, and the support census the artefact reads. It ships
  *   because the arm it prices is the only store-side mechanism left with a counted target (53 shapes,
  *   5 taught by three tasks) and because a mechanism that exists only in a document is not a mechanism.
- *   `kernel/recall-query.ts` (1,004 B) — the wire's field list, moved out of the HTTP package. This is
+ *   `protocol/recall-query.ts` (1,004 B) — the wire's field list, moved out of the HTTP package. This is
  *   the part that is not optional: the driver grades the arm through its own facade, the facade read
  *   `task` and `text` and dropped every other pair, and the switch R109 needs would have been inert in
  *   exactly the way the prefix arm's four knobs were. One parser, two callers.
@@ -111,7 +111,7 @@ import { build } from 'esbuild';
  *
  * Raised once on 2026-11-18, 52,500 -> 53,000 raw and 17,900 -> 18,300 gzip, for one mechanism:
  *
- *   the exclusion path — `RecallQuery.exclude` on the type, its validation in `kernel/recall-query.ts`
+ *   the exclusion path — `RecallQuery.exclude` on the type, its validation in `protocol/recall-query.ts`
  *   (one shape test and one count bound, so a caller's own list cannot arrive longer than the corpus it
  *   addresses), and the skip inside `EmbeddedMemory.search` that keeps a withheld item out of the
  *   candidate set *before* ranking. It ships because R143's two folds priced the quantity it acts on:
@@ -124,7 +124,7 @@ import { build } from 'esbuild';
  *   rather than a correction by this file's own rule, argued as one.
  *
  * Raised on 2026-11-22, 53,000 -> 54,000 raw and 18,300 -> 18,500 gzip, for one mechanism: the shipping
- * contract. `kernel/serve-profile.ts` holds the five knobs a deployment ships plus the one function that turns
+ * contract. `protocol/serve-profile.ts` holds the five knobs a deployment ships plus the one function that turns
  * them into `openMicroglia` options, and it is in the bundle because the product reads it: `createServer` spreads
  * `serveOptions()` so a knob an arm won cannot be lost in a deployment, and the audit beside it refuses a value
  * the record and the product disagree about. Measured 53,788 raw and 18,389 gzip at this commit, so the raise is

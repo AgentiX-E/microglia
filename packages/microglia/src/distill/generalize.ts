@@ -22,8 +22,8 @@
  *
  * Both halves are pure functions, so the bound is testable without a store.
  */
-import { jsonEqual, present } from '../kernel/index.js';
-import type { DistillCandidate, EvidenceRef, KnowledgeItem, KnowledgeScope } from '../kernel/index.js';
+import { jsonEqual, present } from '../protocol/index.js';
+import type { DistillCandidate, EvidenceRef, KnowledgeItem, KnowledgeScope } from '../protocol/index.js';
 
 /** Distinct tasks required before a claim may widen beyond its endorsers. */
 export const WIDENING_TASKS = 3;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy, type DistillCandidate, type KnowledgeItem } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy, type DistillCandidate, type KnowledgeItem } from '../../protocol/index.js';
 import {
   clusterCensusOf,
   clusterSources,
@@ -8,7 +8,7 @@ import {
   sourcesOf,
   type RetrospectCluster,
 } from '../cluster.js';
-import type { RetrospectSource } from '../types.js';
+import type { RetrospectSource } from '../retrospect-types.js';
 
 const at = 1_700_000_000_000;
 

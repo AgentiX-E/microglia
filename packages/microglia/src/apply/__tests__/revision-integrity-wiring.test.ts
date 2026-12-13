@@ -22,7 +22,7 @@
  * no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   DistillCandidate,
   FmrGate,
@@ -30,7 +30,7 @@ import type {
   RiGate,
   RiGateInput,
   RiGateResult,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { revisionIntegrity } from '../revision-integrity.js';
 import type { RevisionSite } from '../revision-integrity.js';
@@ -167,7 +167,7 @@ describe('R281 revision-integrity gate is a real product decision', () => {
       item('k_1', 'The deploy report is written in markdown.'),
       item('k_2', 'The deploy report is stored in the archive.'),
     ]);
-    const cc: import('../../kernel/index.js').CcGate = () => ({
+    const cc: import('../../protocol/index.js').CcGate = () => ({
       verdict: 'quarantine', reason: 'joint-literal', flaggedIds: [],
     });
     const all = await buildPack(QUERY, { memory: store });
@@ -178,7 +178,7 @@ describe('R281 revision-integrity gate is a real product decision', () => {
 
   it('riGate runs after tvGate and coexists with its reading', async () => {
     const store = await storeOf([item('k_1', 'The deploy report is written in markdown.')]);
-    const tv: import('../../kernel/index.js').TvGate = () => ({
+    const tv: import('../../protocol/index.js').TvGate = () => ({
       verdict: 'admit', reason: 'clear', flaggedIds: [], reweightedIds: [],
     });
     const g = gate({ verdict: 'admit', reason: 'full-purge' });

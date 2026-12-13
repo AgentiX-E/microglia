@@ -6,7 +6,7 @@ import {
   type DistillCandidate,
   type FeedbackEvent,
   type RunRecord,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { distill, type Interpreter } from '../index.js';
 

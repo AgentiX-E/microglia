@@ -12,8 +12,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { EmbeddedMemory } from '../index.js';
 import { JsonlJournal, journalPath } from '../node.js';
-import type { FeedbackEvent, KnowledgeItem, RunRecord } from '../../kernel/index.js';
-import { defaultPolicy, createKnowledgeItem } from '../../kernel/index.js';
+import type { FeedbackEvent, KnowledgeItem, RunRecord } from '../../protocol/index.js';
+import { defaultPolicy, createKnowledgeItem } from '../../protocol/index.js';
 
 const AT = 1_700_000_000_000;
 

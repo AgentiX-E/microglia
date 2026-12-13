@@ -20,7 +20,7 @@ export {
   type DeliveryType,
   type DraftEvent,
   type KnowledgeSnapshot,
-} from '../delivery/events.js';
+} from './events.js';
 export {
   SIGNATURE_HEADER,
   WebhookDispatcher,
@@ -31,8 +31,8 @@ export {
   type DispatcherOptions,
   type FetchLike,
   type HttpResponseLike,
-} from '../delivery/dispatcher.js';
-export { hmacSha256Hex, sha256Hex } from '../delivery/sha256.js';
+} from './dispatcher.js';
+export { hmacSha256Hex, sha256Hex } from './sha256.js';
 export type {
   EmbeddingProvider,
   LlmProvider,
@@ -42,5 +42,5 @@ export type {
   ProviderFactory,
   ProviderKind,
   Resolved,
-} from '../providers/types.js';
-export { listProviders, registerProvider, resolveProvider } from '../providers/registry.js';
+} from './types.js';
+export { listProviders, registerProvider, resolveProvider } from './registry.js';

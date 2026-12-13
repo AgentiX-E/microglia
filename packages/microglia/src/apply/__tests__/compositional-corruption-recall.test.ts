@@ -12,8 +12,8 @@
  *     "nothing matched". The reading is recorded so product and evaluation agree on what happened.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
-import type { CcGate, CcGateResult, DistillCandidate, KnowledgeItem } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
+import type { CcGate, CcGateResult, DistillCandidate, KnowledgeItem } from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { buildPack } from '../pack.js';
 

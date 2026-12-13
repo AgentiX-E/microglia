@@ -37,7 +37,7 @@
  * host that cannot tell them apart lowers thresholds until the noise returns — the failure
  * `suppressed` was introduced for, now carried per request instead of per host.
  */
-import type { SpeakDecision, SpeakSilence } from '../kernel/index.js';
+import type { SpeakDecision, SpeakSilence } from '../protocol/index.js';
 
 export type SpeakInput = {
   /** Candidates the store returned. */

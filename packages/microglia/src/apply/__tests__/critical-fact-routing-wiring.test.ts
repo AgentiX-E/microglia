@@ -37,13 +37,13 @@
  * no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   CfrGate,
   CfrGateInput,
   DistillCandidate,
   KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { criticalFactRouting } from '../critical-fact-routing.js';
 import type {
@@ -258,7 +258,7 @@ describe('R288 critical-fact routing runtime wiring - a real product decision', 
     // MMR may reorder the two candidates, so capture the survivor dynamically rather than assuming
     // which id lands at items[1]. The invariant under test is that cfrGate sees exactly what cfGate kept.
     let survivorId = '';
-    const cf: import('../../kernel/index.js').CfGate = (input) => {
+    const cf: import('../../protocol/index.js').CfGate = (input) => {
       survivorId = input.items[0]!.id;
       return {
         verdict: 'reject',
@@ -286,7 +286,7 @@ describe('R288 critical-fact routing runtime wiring - ordering', () => {
   it('coexists with an injected cpGate reading and runs after it', async () => {
     const store = await storeOf([item('k_1', 'A necessary fact reachable by relevance.')]);
     const seenOrder: string[] = [];
-    const cp: import('../../kernel/index.js').CpGate = (input) => {
+    const cp: import('../../protocol/index.js').CpGate = (input) => {
       seenOrder.push('cp');
       return { verdict: 'admit', reason: 'clean-context', keptIds: input.items.map((i) => i.id) };
     };

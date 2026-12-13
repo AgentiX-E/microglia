@@ -202,7 +202,7 @@ wrappers, and a candidate that does not fit is refused at render rather than tru
 counts as `droppedForSize`. A pack whose budget is below the wrapper renders nothing at all.
 
 **Recall text** — what a rule is matched by: its condition followed by its statement (`recallText` in
-the kernel). One definition rather than three, because the BM25 index, the `minCoverage` floor and the
+the protocol layer). One definition rather than three, because the BM25 index, the `minCoverage` floor and the
 MMR diversity ranking each used to decide for themselves, and all three had settled on the statement
 alone. A rule distilled without a condition therefore has only its claim to be found by, which on an
 agentic benchmark meant an empty pack on 38% of 1,528 requests.
@@ -607,6 +607,14 @@ by the bare model against 41.4%) and pack size was not assigned.
 **Subpath export** — a named entry into one package (`@agentix-e/microglia/apply`). It lets a
 host import one module without importing the package's whole graph, which is what keeps "one
 install" from meaning "one bundle".
+
+**Entry (published)** — one key of `exports` in the SDK manifest: the package root, nine subpaths, and
+`./memory/node`, which is a file rather than a directory. The mapping is one-to-one with the
+directories under `src/`: `release-units.test.ts` walks the tree, lists every directory that holds an
+`index.ts`, and fails when the two lists differ. That test exists because the merge that collapsed six
+packages into one left `kernel`, `providers`, `delivery` and `retrospect` behind as directories with
+their own `index.ts` — four second doors to a surface the manifest already named, and four aliases a
+reader had to learn.
 
 **Provider** — a host-supplied model client: `LlmProvider` has one method (`complete`),
 `EmbeddingProvider` has one (`embed`). The library never constructs one, and has no default.
@@ -1225,12 +1233,17 @@ question about a signature — *does the function mention a database?* — and t
 that `V72` requires every module outside this layer that names a database to carry a written reason, so
 the boundary is enforced by a gate rather than by a folder the compiler cannot see.
 
-**Layer rank** — `core ← protocol ← sql ← eval`, with `browser` beside `eval` and `node` above
+**Layer rank** — `protocol ← core ← sql ← eval`, with `browser` beside `eval` and `node` above
 `browser`. A layer may import only from a strictly lower rank, and `V73` fails the build on any edge
-that points at an equal or higher one. Five edges exist today and every one is downward. Since the merge
+that points at an equal or higher one. Six edges exist today and every one is downward. Since the merge
 that put five of the six layers in one package, the edge is read from the source text — a relative
 `../sql/x.js` crosses a layer exactly as `@agentix-e/microglia/sql` did — because a manifest no longer
 records it.
+
+`protocol` is the base and imports nothing; `core` sits above it. The order was the other way round
+until R296, when `kernel` was folded into `protocol`: while the base lived in its own directory, the
+fifty-nine imports from `core` reached it *inside* what the manifest called `/protocol` and never
+appeared as an edge, so the rank was describing a boundary that publishing did not have.
 
 **Coupling (of a module)** — Whether the module names a database in **code**, by the strict list
 `sql`, `sqlite`, `nl2sql`, `text-to-sql`, `bird`, `m-schema`. Comments are excluded, because a module
@@ -2213,7 +2226,7 @@ therefore one that is not dispatched.
 between the reach and the split's minimum detectable effect; a ceiling below the mde is a null by construction.
 
 **Serve profile** — The five knobs a deployment actually ships (`budget`, `note`, `budgetBasis`, `speakMargin`,
-`credit`), held as data in `packages/microglia/src/kernel/serve-profile.ts` and read by the product (`createServer`)
+`credit`), held as data in `packages/microglia/src/protocol/serve-profile.ts` and read by the product (`createServer`)
 and by an eval control arm through `serveOptions()`. A field's value `null` means "the library's own default" and
 is deliberately distinct from the default's value: `speakMargin: 0` attaches `pack.decision` where an absent
 margin does not.

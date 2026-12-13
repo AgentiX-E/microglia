@@ -18,7 +18,7 @@ import {
   tokenize,
   visibleBefore,
   withoutEvidence,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 import type {
   ErasureReport,
   ErasureSelector,
@@ -29,7 +29,7 @@ import type {
   ProvenanceTier,
   RecallQuery,
   RunRecord,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 import { LexicalIndex } from './lexical-index.js';
 import type { Journal } from './memory-journal.js';
 import type {

@@ -6,7 +6,7 @@ import {
   parseDistillResponse,
   type DropReason,
 } from '../llm.js';
-import type { FeedbackEvent, RunRecord } from '../../kernel/index.js';
+import type { FeedbackEvent, RunRecord } from '../../protocol/index.js';
 
 const at = 1_700_000_000_000;
 

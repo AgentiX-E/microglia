@@ -31,13 +31,13 @@
  * gate module and sees only candidate ids/text. These tests use a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   CpGate,
   CpGateInput,
   DistillCandidate,
   KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { contextPollution } from '../context-pollution.js';
 import type { ItemKind, PollutionAblation } from '../context-pollution.js';
@@ -218,7 +218,7 @@ describe('R287 context-pollution runtime wiring - a real product decision', () =
       item('k_1', 'A live instruction.'),
       item('k_2', 'An accumulated task log.'),
     ]);
-    const cf: import('../../kernel/index.js').CfGate = (input) => ({
+    const cf: import('../../protocol/index.js').CfGate = (input) => ({
       verdict: 'reject',
       reason: 'claim-drift',
       flaggedIds: [input.items[1]!.id],
@@ -236,7 +236,7 @@ describe('R287 context-pollution runtime wiring - ordering', () => {
   it('coexists with an injected spGate reading and runs after it', async () => {
     const store = await storeOf([item('k_1', 'A live instruction.')]);
     const seenOrder: string[] = [];
-    const sp: import('../../kernel/index.js').SpGate = (input) => {
+    const sp: import('../../protocol/index.js').SpGate = (input) => {
       seenOrder.push('sp');
       return { verdict: 'preserve', reason: 'no-challenges', flaggedIds: [], reweightedIds: [] };
     };

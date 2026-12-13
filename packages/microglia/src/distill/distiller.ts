@@ -23,9 +23,9 @@ import {
   scanForInjection,
   scoreKnowledge,
   decideStatus,
-} from '../kernel/index.js';
-import { tierFor, polarityFor } from '../kernel/index.js';
-import type { DistillCandidate, FeedbackEvent, KnowledgeItem } from '../kernel/index.js';
+} from '../protocol/index.js';
+import { tierFor, polarityFor } from '../protocol/index.js';
+import type { DistillCandidate, FeedbackEvent, KnowledgeItem } from '../protocol/index.js';
 import { generalizationPlan, mergeEvidence as mergeSiblingEvidence } from './generalize.js';
 import type { DistillOptions, DistillReport, InterpretContext } from './types.js';
 export async function distill(options: DistillOptions): Promise<DistillReport> {

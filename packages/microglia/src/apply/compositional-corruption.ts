@@ -44,7 +44,7 @@
  * as a microglia score. All quantities are integers or lowercased strings so the product and the independent
  * Python reader agree byte for byte.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Host-agnostic verdicts, in increasing strictness. */
 export const CC_VERDICTS = ['admit', 'quarantine', 'block'] as const;

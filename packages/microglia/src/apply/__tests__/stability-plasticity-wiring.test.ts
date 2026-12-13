@@ -26,13 +26,13 @@
  * ledger; the runtime imports no gate module. These tests use a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   DistillCandidate,
   KnowledgeItem,
   SpGate,
   SpGateInput,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { stabilityPlasticity } from '../stability-plasticity.js';
 import type { SpAblation } from '../stability-plasticity.js';
@@ -228,7 +228,7 @@ describe('R286 stability-plasticity runtime wiring - a real product decision', (
       item('k_1', 'The deploy report is written in markdown.'),
       item('k_2', 'The deploy report is reviewed on Fridays.'),
     ]);
-    const cf: import('../../kernel/index.js').CfGate = (input) => ({
+    const cf: import('../../protocol/index.js').CfGate = (input) => ({
       verdict: 'reject',
       reason: 'claim-drift',
       flaggedIds: [input.items[1]!.id],
@@ -246,7 +246,7 @@ describe('R286 stability-plasticity runtime wiring - ordering', () => {
   it('coexists with an injected sgGate reading and runs after it', async () => {
     const store = await storeOf([item('k_1', 'The deploy report is written in markdown.')]);
     const seenOrder: string[] = [];
-    const sg: import('../../kernel/index.js').SgGate = (input) => {
+    const sg: import('../../protocol/index.js').SgGate = (input) => {
       seenOrder.push('sg');
       return { verdict: 'admit', reason: 'current', keptIds: input.items.map((i) => i.id), reweightedIds: [] };
     };

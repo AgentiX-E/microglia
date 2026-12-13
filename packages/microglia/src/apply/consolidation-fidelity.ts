@@ -40,7 +40,7 @@
  * than defaults: malformed claims, episodes or ablation ids must never silently become a faithful reading.
  * Published rates are registered as constants for reader binding only and are never imported as a microglia score.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Host-agnostic verdicts, in increasing strictness. */
 export const CONSOLIDATION_VERDICTS = ['admit', 'reweight', 'reject'] as const;

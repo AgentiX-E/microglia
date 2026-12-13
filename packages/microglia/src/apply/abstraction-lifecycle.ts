@@ -39,7 +39,7 @@
  * Like `stateRole` and `viewConsensus`, nothing is wired into the default write path: a caller opts in, so every
  * artefact committed before R247 renders byte-identically.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** The closed, ordered vocabulary of dispositions. Order is part of the contract. */
 export const LIFECYCLE_DISPOSITIONS = ['retain', 'ephemeral', 'discard'] as const;

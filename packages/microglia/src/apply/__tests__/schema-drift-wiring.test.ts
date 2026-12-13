@@ -27,14 +27,14 @@
  * bytes do not fit the core bundle. These tests use a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   DistillCandidate,
   KnowledgeItem,
   SgGate,
   SgGateInput,
   SgGateResult,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { schemaDrift } from '../schema-drift.js';
 import type {
@@ -235,7 +235,7 @@ describe('R285 schema-drift runtime wiring - a real product decision', () => {
       item('k_1', 'The deploy report is written in markdown.'),
       item('k_2', 'The deploy report is reviewed on Fridays.'),
     ]);
-    const cf: import('../../kernel/index.js').CfGate = (input) => ({
+    const cf: import('../../protocol/index.js').CfGate = (input) => ({
       verdict: 'reject',
       reason: 'claim-drift',
       flaggedIds: [input.items[1]!.id],
@@ -253,7 +253,7 @@ describe('R285 schema-drift runtime wiring - ordering', () => {
   it('coexists with an injected dtGate reading and runs after it', async () => {
     const store = await storeOf([item('k_1', 'The deploy report is written in markdown.')]);
     const seenOrder: string[] = [];
-    const dt: import('../../kernel/index.js').DtGate = (input) => {
+    const dt: import('../../protocol/index.js').DtGate = (input) => {
       seenOrder.push('dt');
       return { verdict: 'trust', reason: 'no-candidates', flaggedIds: [], reweightedIds: [] };
     };

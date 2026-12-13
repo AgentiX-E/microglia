@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MicrogliaError } from '../../kernel/index.js';
+import { MicrogliaError } from '../../protocol/index.js';
 import {
   EVIDENCE_RELATIONS,
   ITEM_DISPOSITIONS,

@@ -111,23 +111,31 @@ import { EmbeddedMemory } from '@agentix-e/microglia/memory';
 import { registerProvider } from '@agentix-e/microglia/transport';
 ```
 
-| Subpath | Contents |
+| Entry | Contents |
 |---|---|
-| `core` | `openMicroglia`, the run handle, feedback types, knowledge lifecycle |
-| `core/kernel` | contracts and pure algorithms (statistics, diff, guard, similarity) |
-| `core/memory` | `EmbeddedMemory`, `JsonlJournal`, lexical index, `MemoryPort` |
-| `core/distill` | rule interpreter, model interpreter, generalisation |
-| `core/apply` | pack construction, MMR, budget, rendering |
-| `core/capture` | the facade, run handle, feedback normalisation, export, doctor |
-| `core/providers` | `LlmProvider`, `EmbeddingProvider`, the registry |
-| `core/delivery` | webhook events, HMAC signing, the retrying dispatcher |
+| `@agentix-e/microglia` | `openMicroglia`, the run handle, knowledge lifecycle |
+| `…/protocol` | contracts, pure algorithms (statistics, diff, guard, similarity), the 39 publication gates |
+| `…/capture` | the facade, feedback normalisation, export, doctor |
+| `…/apply` | pack construction, 23 injection gates, MMR, budget, rendering |
+| `…/distill` | rule interpreter, model interpreter, generalisation, retrospection |
+| `…/memory` | `EmbeddedMemory`, lexical index, `MemoryPort`, the portable journal |
+| `…/memory/node` | the JSONL journal — the only entry that touches the filesystem |
+| `…/transport` | webhook events, HMAC signing, the retrying dispatcher, model-provider registry |
+| `…/browser` | fetch client and offline outbox |
+| `…/eval` | the benchmark instrument, for hosts that re-run our readings |
+| `…/sql` | the text-to-SQL adapter: execution, guards, schema linking, diffs |
+
+The directory names are not a second vocabulary: every entry is one directory under
+`packages/microglia/src`, and `release-units.test.ts` fails if either side gains a name the other does
+not have. Before R296 the directories were still called `kernel`, `providers`, `delivery` and
+`retrospect` — four aliases a reader had to learn, and four second doors to a surface the manifest
+already names.
 
 ## Install
 
 ```bash
-pnpm add @agentix-e/microglia            # a host that is one process
-pnpm add @agentix-e/microglia-server           # a host that wants an HTTP boundary
-pnpm add @agentix-e/microglia/browser        # a front-end that talks to it
+pnpm add @agentix-e/microglia           # the SDK: one install, zero runtime dependencies
+pnpm add @agentix-e/microglia-server    # optional: the HTTP and MCP boundary
 ```
 
 Node 20 or newer. ESM only. No native modules.
@@ -799,12 +807,16 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `core` | 82 | 22,953 | **0** |
-| `protocol` | 3 | 1,922 | **0** |
+| `protocol` | 20 | 5,883 | **0** |
+| `core` | 66 | 19,177 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 200 | 60,377 | 34, each with a written reason |
+| `eval` | 200 | 60,387 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,309 | 0 |
+
+The order of the table is the order dependencies may point in, and it changed in R296: `protocol` is
+now the base — it imports nothing — and `core` sits above it. Before the fold the base was `kernel`, a
+directory reachable only *around* the contract, because `/protocol` re-exported it.
 
 **The adapter is 2.2% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
@@ -1027,7 +1039,7 @@ the repository compared the two and no line that looks like a configuration chan
 both halves and total in the product.
 
 So the shipped configuration is **a record with five fields** —
-[`packages/microglia/src/kernel/serve-profile.ts`](packages/microglia/src/kernel/serve-profile.ts) — and both sides read
+[`packages/microglia/src/protocol/serve-profile.ts`](packages/microglia/src/protocol/serve-profile.ts) — and both sides read
 it: `createServer` spreads `serveOptions()`, an eval control arm spreads the same call, and
 `eval/results/serve-profile.json` carries, per field, either the reading that chose the shipped value or a
 written reason there is none.

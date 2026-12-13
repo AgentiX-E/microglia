@@ -31,13 +31,13 @@
  * candidate ids/text. These tests use a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   DistillCandidate,
   KnowledgeItem,
   SrGate,
   SrGateInput,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { staleRevocation } from '../stale-revocation.js';
 import type {
@@ -231,7 +231,7 @@ describe('R289 stale-revocation runtime wiring - a real product decision', () =>
       item('k_2', 'A stale value still active.'),
     ]);
     let survivorId = '';
-    const cf: import('../../kernel/index.js').CfGate = (input) => {
+    const cf: import('../../protocol/index.js').CfGate = (input) => {
       survivorId = input.items[0]!.id;
       return {
         verdict: 'reject',
@@ -256,7 +256,7 @@ describe('R289 stale-revocation runtime wiring - ordering', () => {
   it('coexists with an injected cfrGate reading and runs after it', async () => {
     const store = await storeOf([item('k_1', 'The current value on lang.')]);
     const seenOrder: string[] = [];
-    const cfr: import('../../kernel/index.js').CfrGate = (input) => {
+    const cfr: import('../../protocol/index.js').CfrGate = (input) => {
       seenOrder.push('cfr');
       return {
         verdict: 'stay-retrievable',

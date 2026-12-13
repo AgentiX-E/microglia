@@ -6,8 +6,8 @@
  * attributed to the same immutable record. Making the run immutable is what
  * lets a correction cite the output it corrected, years later.
  */
-import { MicrogliaError, redactJson } from '../kernel/index.js';
-import type { FeedbackEvent, Json, JsonObject, RunRecord } from '../kernel/index.js';
+import { MicrogliaError, redactJson } from '../protocol/index.js';
+import type { FeedbackEvent, Json, JsonObject, RunRecord } from '../protocol/index.js';
 import type { FeedbackInput, FeedbackOptions, RunStart } from './options.js';
 import { assertJsonOutput } from './normalize.js';
 

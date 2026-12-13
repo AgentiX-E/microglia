@@ -5,7 +5,7 @@
  * back to an environment variable produces a stack trace three layers away from
  * the misconfiguration; a named error at the call site does not.
  */
-import { MicrogliaError } from '../kernel/errors.js';
+import { MicrogliaError } from '../protocol/errors.js';
 import type {
   EmbeddingProvider,
   LlmProvider,

@@ -21,7 +21,7 @@ import {
   type Json,
   type KnowledgeItem,
   type KnowledgeKind,
-} from "../../kernel/index.js";
+} from "../../protocol/index.js";
 import {
   claimContainment,
   claimTokens,

@@ -28,13 +28,13 @@
  * a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   CaGate,
   CaGateInput,
   DistillCandidate,
   KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { consistencyAdmission } from '../consistency-admission.js';
 import type { ConsistencyEvidence } from '../consistency-admission.js';
@@ -167,7 +167,7 @@ describe('R291 consistency-admission gate is a real product decision', () => {
       item('k_2', 'The deploy report is stored in the archive.'),
     ]);
     const all = await buildPack(QUERY, { memory: store });
-    const al: import('../../kernel/index.js').AlGate = () => ({
+    const al: import('../../protocol/index.js').AlGate = () => ({
       disposition: 'discard', reason: 'harmful-abstraction', keptIds: [],
     });
     const g = gate({ verdict: 'admit', reason: 'supported', keptIds: [] });
@@ -178,7 +178,7 @@ describe('R291 consistency-admission gate is a real product decision', () => {
 
   it('caGate and alGate readings coexist on the same pack', async () => {
     const store = await storeOf([item('k_1', 'The deploy report is written in markdown.')]);
-    const al: import('../../kernel/index.js').AlGate = () => ({
+    const al: import('../../protocol/index.js').AlGate = () => ({
       disposition: 'retain', reason: 'stable-help', keptIds: ['k_1'],
     });
     const all = await buildPack(QUERY, { memory: store });

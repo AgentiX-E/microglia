@@ -54,7 +54,7 @@
  * duplicate id or a `reachable` link that is not `linked` would make the readback silently wrong. The module audits
  * a description supplied by the caller; it neither retrieves memory nor edits any store.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Closed, ordered vocabulary of a lesson's source-task outcome. */
 export const LESSON_OUTCOMES = ['success', 'failure'] as const;

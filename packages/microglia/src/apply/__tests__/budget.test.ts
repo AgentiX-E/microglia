@@ -5,8 +5,8 @@
  * budget a host can size a context window against.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
-import type { KnowledgeItem } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
+import type { KnowledgeItem } from '../../protocol/index.js';
 import { CLOSE_TAG, OPEN_TAG, renderPack } from '../index.js';
 
 const AT = 1_700_000_000_000;

@@ -42,7 +42,7 @@
  * Every guard refuses rather than defaults: a malformed item must not silently become an admit.
  * Integer thousandths for scores; no floats in the product/reader boundary.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Verdicts, in increasing severity. `quarantine` withholds flagged ids; `reject` empties the pack. */
 export const AD_VERDICTS = ['admit', 'quarantine', 'reject'] as const;

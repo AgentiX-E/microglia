@@ -51,7 +51,7 @@
  * a malformed reading would otherwise quietly become a vote. Like `stateRole`, nothing is wired into the default
  * write path: a caller opts in by calling this gate, so every committed artefact stays byte-identical.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** The closed, ordered vocabulary of verdicts. Order is part of the contract. */
 export const VIEW_VERDICTS = [

@@ -33,7 +33,7 @@
  * continuous value, converted once at the boundary), so the product and the independent Python reader compare
  * integers, never floats.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Set verdicts. */
 export const CONSISTENCY_VERDICTS = ['admit', 'reject'] as const;

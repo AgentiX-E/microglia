@@ -53,14 +53,14 @@
  * join back to the store, and this project has already paid once for a record that cited a
  * corroboration no task contributed to.
  */
-import type { FoldedGroup, KnowledgeItem, ShapeFold, ShapeMode } from '../kernel/index.js';
+import type { FoldedGroup, KnowledgeItem, ShapeFold, ShapeMode } from '../protocol/index.js';
 import { claimContainment, claimTokens } from '../distill/consolidate.js';
 
 /**
  * The fold's types live in `kernel/types.ts`, beside the pack they are a field of; this module is the
  * policy over them and re-exports them so a caller that has the function has the vocabulary.
  */
-export type { FoldSupport, FoldedGroup, ShapeFold, ShapeMode } from '../kernel/index.js';
+export type { FoldSupport, FoldedGroup, ShapeFold, ShapeMode } from '../protocol/index.js';
 
 /**
  * Distinct tasks a group needs before it may fold. Two, because one task is not corroboration.

@@ -23,14 +23,14 @@
  * because those bytes do not fit the core bundle. These tests use a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   CfGate,
   CfGateInput,
   CfGateResult,
   DistillCandidate,
   KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { consolidationFidelity } from '../consolidation-fidelity.js';
 import type { ConsolidationSource } from '../consolidation-fidelity.js';
@@ -188,7 +188,7 @@ describe('R283 consolidation-fidelity runtime wiring - ordering', () => {
   it('coexists with an injected riGate reading and runs after it', async () => {
     const store = await storeOf([item('k_1', 'The deploy report is written in markdown.')]);
     const seenOrder: string[] = [];
-    const ri: import('../../kernel/index.js').RiGate = (input) => {
+    const ri: import('../../protocol/index.js').RiGate = (input) => {
       seenOrder.push('ri');
       return { verdict: 'admit', reason: 'tombstone-coverage', flaggedIds: [], reweightedIds: [] };
     };

@@ -13,7 +13,7 @@ import {
   defaultPolicy,
   type DistillCandidate,
   type KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { openMicroglia } from '../index.js';
 

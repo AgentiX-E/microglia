@@ -14,14 +14,14 @@
  *   - **Deterministic.** The same store and the same options produce the same
  *     decision, so a curated store can be compared with an uncurated one.
  */
-import { MicrogliaError, hashJson } from '../kernel/index.js';
+import { MicrogliaError, hashJson } from '../protocol/index.js';
 import {
   decideStatus,
   diceSimilarity,
   scoreKnowledge,
   scopeKey,
-} from '../kernel/index.js';
-import type { EvidenceRef, Json, KnowledgeItem, Policy } from '../kernel/index.js';
+} from '../protocol/index.js';
+import type { EvidenceRef, Json, KnowledgeItem, Policy } from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
 
 export type CurationOptions = {

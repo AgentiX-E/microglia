@@ -9,9 +9,11 @@
  *   import { buildProtocolGates, GATE_ORDER, inGateOrder } from '@agentix-e/microglia/protocol';
  *   import type { LaneAdapter } from '@agentix-e/microglia/protocol';
  *
- * The split into `core` and `protocol` cost every host a second install and every reader a hop, and
- * neither half compiled without the other's types. Nothing below changed meaning in the merge: the
- * kernel's export list arrives through the star re-export, and the gate surface is unchanged.
+ * The split into `core`, `kernel` and `protocol` cost every host three installs and every reader two
+ * hops, and none of the three compiled without the others' types. They are now one directory: the
+ * domain half (`./domain.ts` — the field list and the value-free algorithms) and the gate half
+ * (below). Both are published here, because a lane that measures needs both; a host that only embeds
+ * the library imports the package root, which composes the domain half and never the instrument.
  *
  * ## What it holds
  *
@@ -43,7 +45,7 @@
  * that "this protocol is scenario-agnostic" is a fact about the imports rather than an intention:
  * this package has no runtime dependency and cannot name a scenario even if someone wanted it to.
  */
-export * from '../kernel/index.js';
+export * from './domain.js';
 
 export {
   buildProtocolGates,

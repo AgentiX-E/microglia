@@ -36,7 +36,7 @@
  * refuses rather than defaults. Ablations remove one guard (treat it as pass) and report the verdict,
  * net utility and unmasked detrimental ids, so each guard's net contribution is measurable.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Per-guard verification state, supplied from released metadata (never inferred from text). */
 export const CU_TRI_STATES = ['pass', 'fail', 'unresolved'] as const;

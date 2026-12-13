@@ -16,7 +16,7 @@ import {
   mulberry32,
   resolvePolicy,
   systemClock,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 import type {
   WriteAdmissionOptions,
   AdGate,
@@ -54,9 +54,9 @@ import type {
   RandomSource,
   RecallQuery,
   RunRecord,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 import type { MemoryPort, MemoryStats } from '../memory/index.js';
-import type { DistillCandidate } from '../kernel/index.js';
+import type { DistillCandidate } from '../protocol/index.js';
 import type { NoteMode } from '../apply/index.js';
 import { buildPack } from '../apply/index.js';
 import {

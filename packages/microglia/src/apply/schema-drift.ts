@@ -39,7 +39,7 @@
  * rather than defaults: a malformed fingerprint must never silently become a current one. All quantities are
  * integers (thousandth rates, micro-unit costs), so the product and the independent Python reader compare integers.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Pre-registered rot floor: a carrier's stale-success rate at or above this is rot-resistant. */
 export const ROT_FLOOR_MILLI = 500;

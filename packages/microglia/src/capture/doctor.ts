@@ -6,8 +6,8 @@
  * that is still being injected, or a store that has stopped learning. `doctor`
  * names them so a dashboard can alert on a number instead of a feeling.
  */
-import { scoreKnowledge } from '../kernel/index.js';
-import type { Policy } from '../kernel/index.js';
+import { scoreKnowledge } from '../protocol/index.js';
+import type { Policy } from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { Diagnosis, DiagnosisIssue } from './options.js';
 

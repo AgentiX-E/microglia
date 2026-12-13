@@ -4,7 +4,7 @@ import {
   defaultPolicy,
   type DistillCandidate,
   type KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal, type MemoryPort } from '../index.js';
 
 const now = 1_700_000_000_000;

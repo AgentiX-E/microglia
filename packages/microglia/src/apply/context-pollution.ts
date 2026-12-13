@@ -35,7 +35,7 @@
  * malformed item must never silently become a clean context. All quantities are integers (token counts and
  * thousandth shares), so the product and the independent Python reader compare integers, never floats.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Pre-registered constants, exported so the independent reader can bind them. */
 export const LOG_SHARE_FLOOR_MILLI = 500;

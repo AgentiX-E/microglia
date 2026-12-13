@@ -15,9 +15,9 @@
  *     There is no code path where model output becomes an instruction to the
  *     model.
  */
-import { MicrogliaError, dedupeKeyOf } from '../kernel/index.js';
-import type { Json, KnowledgeKind, KnowledgeScope } from '../kernel/index.js';
-import type { DistillCandidate as Candidate } from '../kernel/index.js';
+import { MicrogliaError, dedupeKeyOf } from '../protocol/index.js';
+import type { Json, KnowledgeKind, KnowledgeScope } from '../protocol/index.js';
+import type { DistillCandidate as Candidate } from '../protocol/index.js';
 import type { Interpreter, InterpretContext } from './types.js';
 
 /** The provider contract. Deliberately smaller than any vendor SDK. */

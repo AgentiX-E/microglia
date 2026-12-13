@@ -34,7 +34,7 @@
 import { round4 } from './resolution.js';
 
 /** The six packages, in dependency order: a package may import only from a strictly lower rank. */
-export const LAYER_ORDER = ['core', 'protocol', 'sql', 'eval', 'browser', 'node'] as const;
+export const LAYER_ORDER = ['protocol', 'core', 'sql', 'eval', 'browser', 'node'] as const;
 
 export type Layer = (typeof LAYER_ORDER)[number];
 
@@ -72,9 +72,19 @@ export const LAYER_SOURCES: Readonly<Record<Layer, string>> = {
  */
 export const NESTED_LAYERS = ['protocol', 'sql', 'eval', 'browser'] as const;
 
+/**
+ * The order dependencies may point in, lowest first.
+ *
+ * `protocol` is the base and `core` sits above it. That looks like a demotion of the package root and
+ * is the opposite: until R296 the bottom of the graph was `kernel`, a directory that the published
+ * surface called `/protocol` through a re-export, so the base of the library was reachable only around
+ * the contract. Folding `kernel` into `protocol` put the domain model, the pure algorithms and the
+ * publication gates in one directory, and that directory now imports nothing — which is the property
+ * the old rank was trying to express with two names.
+ */
 const RANK: Readonly<Record<Layer, number>> = {
-  core: 0,
-  protocol: 1,
+  protocol: 0,
+  core: 1,
   sql: 2,
   eval: 3,
   browser: 3,

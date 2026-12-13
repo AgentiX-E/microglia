@@ -15,7 +15,7 @@ import type {
   Policy,
   RandomSource,
   RunRecord,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
 
 export type InterpretContext = {

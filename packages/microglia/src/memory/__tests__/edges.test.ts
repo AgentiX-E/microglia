@@ -7,7 +7,7 @@ import {
   defaultPolicy,
   type DistillCandidate,
   type FeedbackEvent,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../index.js';
 import { JsonlJournal, ensureParent, journalPath } from '../node.js';
 

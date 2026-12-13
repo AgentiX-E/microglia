@@ -47,7 +47,7 @@
  * integer thousandths so the product and the independent Python reader compare integers, not floats.
  * Every guard refuses rather than defaults.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Closed, ordered vocabulary of set dispositions. */
 export const GAIN_VERDICTS = ['admit', 'reject'] as const;

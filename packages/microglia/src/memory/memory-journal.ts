@@ -6,7 +6,7 @@
  * The JSONL implementation that does touch disk lives in `./journal.ts` and is published on
  * `./memory/node`.
  */
-import type { ErasureTombstone, FeedbackEvent, KnowledgeItem, RunRecord } from '../kernel/index.js';
+import type { ErasureTombstone, FeedbackEvent, KnowledgeItem, RunRecord } from '../protocol/index.js';
 
 export type JournalSnapshot = {
   readonly events: readonly FeedbackEvent[];

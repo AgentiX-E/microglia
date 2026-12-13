@@ -2,29 +2,29 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 300,
+  "scanned": 301,
   "totals": {
-    "modules": 300,
-    "lines": 88797,
+    "modules": 301,
+    "lines": 88992,
     "adapterLines": 1956,
-    "deferredLines": 12333,
-    "coupledShare": 0.1595
+    "deferredLines": 12343,
+    "coupledShare": 0.1593
   },
   "layers": [
     {
-      "layer": "core",
-      "productionModules": 82,
-      "modules": 82,
-      "lines": 22953,
+      "layer": "protocol",
+      "productionModules": 20,
+      "modules": 20,
+      "lines": 5883,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
     },
     {
-      "layer": "protocol",
-      "productionModules": 3,
-      "modules": 3,
-      "lines": 1922,
+      "layer": "core",
+      "productionModules": 66,
+      "modules": 66,
+      "lines": 19177,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -42,9 +42,9 @@
       "layer": "eval",
       "productionModules": 200,
       "modules": 200,
-      "lines": 60377,
+      "lines": 60387,
       "adapterLines": 0,
-      "deferredLines": 12333,
+      "deferredLines": 12343,
       "coupled": 34
     },
     {
@@ -71,6 +71,12 @@
       "from": "browser",
       "to": "core",
       "files": 2,
+      "upward": false
+    },
+    {
+      "from": "core",
+      "to": "protocol",
+      "files": 59,
       "upward": false
     },
     {
@@ -193,7 +199,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 611,
+      "lines": 621,
       "words": [
         "sql",
         "sqlite",
@@ -655,7 +661,7 @@
       ]
     },
     {
-      "pkg": "core",
+      "pkg": "protocol",
       "module": "knowledge",
       "words": [
         "bird"
@@ -813,7 +819,7 @@
       ]
     },
     {
-      "pkg": "core",
+      "pkg": "protocol",
       "module": "types",
       "words": [
         "bird"
@@ -833,20 +839,20 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "300 modules, 34 deferred with a reason"
+      "detail": "301 modules, 34 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
       "pass": true,
       "blocking": true,
-      "detail": "5 edges, every one downwards"
+      "detail": "6 edges, every one downwards"
     },
     {
       "id": "V74-core-is-scenario-free",
       "pass": true,
       "blocking": true,
-      "detail": "82 core modules, zero scenario words in code"
+      "detail": "66 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 88797 production lines across 300 modules: 7 adapter modules in `sql`, 34 deferred with a reason, and `core` at 0 coupled modules of 82; 5 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 88992 production lines across 301 modules: 7 adapter modules in `sql`, 34 deferred with a reason, and `core` at 0 coupled modules of 66; 6 package edges, 0 of them upward."
 }

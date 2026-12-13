@@ -6,7 +6,7 @@ import {
   mulberry32,
   type DistillCandidate,
   type FeedbackEvent,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { distill } from '../distiller.js';
 

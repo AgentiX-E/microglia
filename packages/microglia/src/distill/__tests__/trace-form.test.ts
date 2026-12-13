@@ -13,7 +13,7 @@
  * the prompt asks for and what the interpreter keeps, not about what a model will answer.
  */
 import { describe, expect, it } from 'vitest';
-import type { FeedbackEvent, RunRecord } from '../../kernel/index.js';
+import type { FeedbackEvent, RunRecord } from '../../protocol/index.js';
 import { buildDistillPrompt, createLlmInterpreter } from '../llm.js';
 import type { InterpretContext } from '../types.js';
 

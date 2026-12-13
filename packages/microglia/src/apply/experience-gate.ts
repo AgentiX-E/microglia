@@ -36,7 +36,7 @@
  * a muted guard would let a malformed stage silently become an admit. Integer thousandths only, so the product
  * and the independent Python reader compare integers, not floats.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** The eleven criteria, plus the cost lane. Closed and ordered; a stage may name no other source. */
 export const EXPERIENCE_GATE_SOURCES = [

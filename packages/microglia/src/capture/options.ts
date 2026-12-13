@@ -39,7 +39,7 @@ import type {
   Policy,
   RandomSource,
   RatingValue,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';

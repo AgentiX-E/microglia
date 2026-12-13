@@ -15,7 +15,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { buildDistillPrompt, createLlmInterpreter } from '../llm.js';
-import type { FeedbackEvent, RunRecord } from '../../kernel/index.js';
+import type { FeedbackEvent, RunRecord } from '../../protocol/index.js';
 
 const at = 1_700_000_000_000;
 

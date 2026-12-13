@@ -6,8 +6,8 @@
  * such is the honest representation: it can steer a prompt away from a failure
  * mode, and it cannot pretend to know the fix.
  */
-import { contentKey } from '../kernel/index.js';
-import type { DistillCandidate, FeedbackEvent } from '../kernel/index.js';
+import { contentKey } from '../protocol/index.js';
+import type { DistillCandidate, FeedbackEvent } from '../protocol/index.js';
 import type { Interpreter } from './types.js';
 
 const TRUST = {

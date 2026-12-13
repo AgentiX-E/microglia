@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { hmacSha256Hex, sha256Hex } from '../sha256.js';
 import { knowledgeEvents, snapshotOf, taskCompleted, type DraftEvent } from '../events.js';
 import { SIGNATURE_HEADER, WebhookDispatcher, eventId } from '../dispatcher.js';
-import type { KnowledgeItem, TaskRecord } from '../../kernel/index.js';
+import type { KnowledgeItem, TaskRecord } from '../../protocol/index.js';
 
 const encoder = new TextEncoder();
 

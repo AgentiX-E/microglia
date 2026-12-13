@@ -37,7 +37,7 @@
  * contribution is measurable. Published rates are registered as constants for reader binding only
  * and are never imported as a microglia score. Zero cost: no model, no clock, no network.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** The four MemTrapBench trap scenarios plus a neutral memory. */
 export const AP_TRAP_KINDS = ['task-boundary', 'cognitive-bias', 'trauma', 'safety', 'none'] as const;

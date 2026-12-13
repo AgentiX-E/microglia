@@ -28,13 +28,13 @@
  * EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   EgGate,
   EgGateInput,
   DistillCandidate,
   KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { buildPack } from '../pack.js';
 
@@ -174,7 +174,7 @@ describe('R292 experience gate is a real product decision', () => {
       item('k_1', 'The deploy report is written in markdown.'),
       item('k_2', 'The deploy report is stored in the archive.'),
     ]);
-    const ca: import('../../kernel/index.js').CaGate = () => ({
+    const ca: import('../../protocol/index.js').CaGate = () => ({
       verdict: 'reject', reason: 'contradicted', keptIds: [],
     });
     const g = gate({ verdict: 'admit', reason: 'all-admitted' });
@@ -185,7 +185,7 @@ describe('R292 experience gate is a real product decision', () => {
 
   it('egGate and caGate readings coexist on the same pack', async () => {
     const store = await storeOf([item('k_1', 'The deploy report is written in markdown.')]);
-    const ca: import('../../kernel/index.js').CaGate = () => ({
+    const ca: import('../../protocol/index.js').CaGate = () => ({
       verdict: 'admit', reason: 'supported', keptIds: ['k_1'],
     });
     const g = gate({ verdict: 'admit', reason: 'all-admitted' });

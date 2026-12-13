@@ -11,7 +11,7 @@ import {
   type FeedbackEvent,
   type KnowledgeItem,
   type RunRecord,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal, type MemoryPort } from '../index.js';
 import { JsonlJournal, journalPath } from '../node.js';
 

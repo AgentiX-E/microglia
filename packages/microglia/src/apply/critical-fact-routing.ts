@@ -44,7 +44,7 @@
  * rather than defaults: a malformed routing input must never silently become a resident one. All quantities
  * are integers, so the product and the independent Python reader compare integers.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Semantic-distance floor in thousandths: at or above it a fact is 'far' from its serving queries. */
 export const DISTANCE_FLOOR_MILLI = 500;

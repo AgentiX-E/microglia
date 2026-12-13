@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { defaultPolicy, fixedClock, mulberry32 } from '../../kernel/index.js';
-import type { DistillCandidate, FeedbackEvent } from '../../kernel/index.js';
+import { defaultPolicy, fixedClock, mulberry32 } from '../../protocol/index.js';
+import type { DistillCandidate, FeedbackEvent } from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { distill, type Interpreter } from '../index.js';
 

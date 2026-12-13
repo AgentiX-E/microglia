@@ -43,7 +43,7 @@
  * integers, so the product and the independent Python reader compare integers. Published rates are registered as
  * constants for reader binding only and are never imported as a microglia score.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Host-agnostic verdicts, in increasing strictness. */
 export const FMR_VERDICTS = ['admit', 'reweight', 'reject'] as const;

@@ -33,12 +33,12 @@
  *     store can be audited for exactly how often that happened. Refusing the option would
  *     not remove the disagreement, it would only remove the record of it.
  */
-import { MicrogliaError, hashText } from '../kernel/index.js';
-import type { DistillCandidate, EvidenceRef } from '../kernel/index.js';
+import { MicrogliaError, hashText } from '../protocol/index.js';
+import type { DistillCandidate, EvidenceRef } from '../protocol/index.js';
 import { admissibilityOf, witnessOf, type RetrospectPolicy } from './witness.js';
 import type { AdmissibilityReport } from './witness.js';
 import type { ClusterCensus } from './cluster.js';
-import type { GuidelineProposal, RetrospectSource } from './types.js';
+import type { GuidelineProposal, RetrospectSource } from './retrospect-types.js';
 
 export type ReviewAction =
   /** Admit as written. Requires a reviewable card. */

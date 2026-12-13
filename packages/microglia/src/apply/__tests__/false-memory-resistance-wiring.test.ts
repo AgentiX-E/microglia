@@ -19,14 +19,14 @@
  * because those bytes do not fit the core bundle. These tests use a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   DistillCandidate,
   FmrGate,
   FmrGateInput,
   FmrGateResult,
   KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { falseMemoryResistance } from '../false-memory-resistance.js';
 import type { MemoryCandidate } from '../false-memory-resistance.js';
@@ -166,7 +166,7 @@ describe('R278 false-memory-resistance gate is a real product decision', () => {
       item('k_1', 'The deploy report is written in markdown.'),
       item('k_2', 'The deploy report is stored in the archive.'),
     ]);
-    const cc: import('../../kernel/index.js').CcGate = () => ({
+    const cc: import('../../protocol/index.js').CcGate = () => ({
       verdict: 'quarantine', reason: 'joint-literal', flaggedIds: [],
     });
     const all = await buildPack(QUERY, { memory: store });
@@ -177,7 +177,7 @@ describe('R278 false-memory-resistance gate is a real product decision', () => {
 
   it('fmrGate runs after ocGate and coexists with its reading', async () => {
     const store = await storeOf([item('k_1', 'The deploy report is written in markdown.')]);
-    const oc: import('../../kernel/index.js').OcGate = () => ({
+    const oc: import('../../protocol/index.js').OcGate = () => ({
       verdict: 'admit', reason: 'clean', flaggedIds: [],
     });
     const g = gate({ verdict: 'admit', reason: 'clear' });

@@ -7,9 +7,9 @@
  * this mechanism exists for, and a fixture of `a`/`b` strings would pass while saying nothing about it.
  */
 import { describe, expect, it } from 'vitest';
-import { defaultPolicy } from '../../kernel/index.js';
-import type { DistillCandidate, KnowledgeItem } from '../../kernel/index.js';
-import { createKnowledgeItem } from '../../kernel/index.js';
+import { defaultPolicy } from '../../protocol/index.js';
+import type { DistillCandidate, KnowledgeItem } from '../../protocol/index.js';
+import { createKnowledgeItem } from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { buildPack } from '../pack.js';
 import { DEFAULT_FOLD_SUPPORT, foldByShape } from '../shape-fold.js';

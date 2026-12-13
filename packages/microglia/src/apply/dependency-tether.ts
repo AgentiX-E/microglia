@@ -48,7 +48,7 @@
  * rather than defaults: a malformed dependency input must never silently become a trusted verdict. All
  * quantities are integers, so the product and the independent Python reader compare integers.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** Host-agnostic verdicts, in increasing strictness. */
 export const DEPENDENCY_VERDICTS = ['trust', 'recheck', 'withdraw'] as const;

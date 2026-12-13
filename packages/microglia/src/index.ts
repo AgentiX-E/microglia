@@ -12,14 +12,20 @@
  *
  * The modules underneath are also reachable as subpaths, so a host that wants
  * only retrieval can import `@agentix-e/microglia/apply` and leave the
- * distiller out of its bundle:
+ * distiller out of its bundle. Ten subpaths are published; each is one
+ * directory under `src/`, and this list is checked against the manifest:
  *
- *   /memory    embedded store, journal, lexical index
- *   /distill   rules interpreter, model interpreter, generalisation
- *   /apply     pack construction, MMR, rendering
- *   /capture   the facade, run handle, feedback normalisation, export
- *   /kernel    contracts and pure algorithms
+ *   /protocol     contracts, pure algorithms, the 39 publication gates
+ *   /capture      the facade, feedback normalisation, export
+ *   /apply        pack construction, 23 injection gates, MMR, rendering
+ *   /distill      rules and model interpreters, generalisation, retrospection
+ *   /memory       embedded store, lexical index, the portable journal
+ *   /memory/node  the JSONL journal, the only entry that touches the filesystem
+ *   /transport    signed delivery events, the model-provider registry
+ *   /browser      fetch client and offline outbox
+ *   /eval         the benchmark instrument
+ *   /sql          the text-to-SQL adapter
  */
-export * from './kernel/index.js';
+export * from './protocol/domain.js';
 export * from './capture/index.js';
 

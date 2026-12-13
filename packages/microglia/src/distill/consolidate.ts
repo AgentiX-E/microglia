@@ -72,8 +72,8 @@ import {
   jsonEqual,
   scopeKey,
   scoreKnowledge,
-} from "../kernel/index.js";
-import type { KnowledgeItem, Policy, ProvenanceTier } from "../kernel/index.js";
+} from "../protocol/index.js";
+import type { KnowledgeItem, Policy, ProvenanceTier } from "../protocol/index.js";
 
 export type ConsolidationOptions = {
   readonly now: number;

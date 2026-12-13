@@ -11,8 +11,8 @@
  *  - a small edit or a reasoned thumbs-down needs corroboration;
  *  - an unreasoned thumbs-down never activates alone.
  */
-import { clamp01 } from '../kernel/index.js';
-import type { FeedbackSignal } from '../kernel/index.js';
+import { clamp01 } from '../protocol/index.js';
+import type { FeedbackSignal } from '../protocol/index.js';
 
 export function trustFor(signal: FeedbackSignal): number {
   switch (signal.type) {

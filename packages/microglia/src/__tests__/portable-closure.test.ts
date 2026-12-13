@@ -66,7 +66,7 @@ const walker = closure(join(SRC, 'index.ts'));
 describe('the portable closure', () => {
   it('walks a real graph rather than an empty one', () => {
     expect(walker.files.length).toBeGreaterThan(50);
-    expect(walker.files.some((f) => f.endsWith(join('kernel', 'index.ts')))).toBe(true);
+    expect(walker.files.some((f) => f.endsWith(join('protocol', 'index.ts')))).toBe(true);
   });
 
   it('reaches no node: specifier from the barrel', () => {

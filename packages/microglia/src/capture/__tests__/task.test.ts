@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MicrogliaError } from '../../kernel/index.js';
+import { MicrogliaError } from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { openMicroglia } from '../index.js';
 import type { Microglia } from '../microglia.js';

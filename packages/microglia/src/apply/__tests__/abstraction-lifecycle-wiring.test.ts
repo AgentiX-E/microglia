@@ -28,13 +28,13 @@
  * tests use a real EmbeddedMemory, no mocks.
  */
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
 import type {
   AlGate,
   AlGateInput,
   DistillCandidate,
   KnowledgeItem,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { abstractionLifecycle } from '../abstraction-lifecycle.js';
 import type { LifecycleAblation } from '../abstraction-lifecycle.js';
@@ -230,7 +230,7 @@ describe('R290 abstraction-lifecycle runtime wiring - a real product decision', 
       item('k_2', 'A harmful rule.'),
     ]);
     let survivorId = '';
-    const cf: import('../../kernel/index.js').CfGate = (input) => {
+    const cf: import('../../protocol/index.js').CfGate = (input) => {
       survivorId = input.items[0]!.id;
       return {
         verdict: 'reject',
@@ -263,7 +263,7 @@ describe('R290 abstraction-lifecycle runtime wiring - ordering', () => {
   it('coexists with an injected srGate reading and runs after it', async () => {
     const store = await storeOf([item('k_1', 'A retained rule.')]);
     const seenOrder: string[] = [];
-    const sr: import('../../kernel/index.js').SrGate = (input) => {
+    const sr: import('../../protocol/index.js').SrGate = (input) => {
       seenOrder.push('sr');
       return {
         verdict: 'clean',

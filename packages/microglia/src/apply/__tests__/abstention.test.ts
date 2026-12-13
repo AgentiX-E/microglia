@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createKnowledgeItem, defaultPolicy } from '../../kernel/index.js';
-import type { DistillCandidate, KnowledgeItem } from '../../kernel/index.js';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
+import type { DistillCandidate, KnowledgeItem } from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { openMicroglia } from '../../capture/index.js';
 import { makePack } from '../render.js';

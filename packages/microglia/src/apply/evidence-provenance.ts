@@ -34,7 +34,7 @@
  * measurable. Published rates are registered as constants for reader binding only and are never
  * imported as a microglia score. Zero cost: no model, no clock, no network.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** The three WikiTrace conditions that force a descent from an insight to its evidence chain. */
 export const EV_DESCENT_TRIGGERS = ['missing-detail', 'conflict', 'from-failure'] as const;

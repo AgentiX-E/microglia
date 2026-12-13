@@ -32,7 +32,7 @@
  * classifies a *description*; it does not fetch or score any system. A caller supplies the measured unit and the
  * signal labels it actually used, and this function reports the field that number is admissible in.
  */
-import { MicrogliaError } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
 
 /** The closed, ordered vocabulary of domain verdicts. */
 export const DOMAIN_VERDICTS = ['memory', 'host', 'ambiguous', 'other'] as const;

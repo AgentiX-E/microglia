@@ -3,7 +3,7 @@ import {
   createKnowledgeItem,
   defaultPolicy,
   type DistillCandidate,
-} from '../../kernel/index.js';
+} from '../../protocol/index.js';
 import { EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
 import { buildPack } from '../pack.js';
 

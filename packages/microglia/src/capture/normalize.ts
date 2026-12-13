@@ -14,14 +14,14 @@ import {
   hashJson,
   redact,
   redactJson,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 import type {
   Actor,
   FeedbackEvent,
   FeedbackSignal,
   Json,
   RunRecord,
-} from '../kernel/index.js';
+} from '../protocol/index.js';
 import type { FeedbackInput } from './options.js';
 import { normaliseReasons, trustFor } from './trust.js';
 

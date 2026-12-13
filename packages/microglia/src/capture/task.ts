@@ -13,8 +13,8 @@
  *   - a terminal decision happens once;
  *   - the decision becomes evidence, attached to the attempt it judges.
  */
-import { MicrogliaError } from '../kernel/index.js';
-import type { FeedbackEvent, RunRecord, TaskRecord, TaskStatus } from '../kernel/index.js';
+import { MicrogliaError } from '../protocol/index.js';
+import type { FeedbackEvent, RunRecord, TaskRecord, TaskStatus } from '../protocol/index.js';
 import type {
   FeedbackInput,
   FeedbackOptions,
