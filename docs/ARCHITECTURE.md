@@ -41,17 +41,24 @@ the `microglia-docs` repository) carries the normative algorithms and the eviden
               └────────────┘                 └────────────┘
 ```
 
-Everything inside the dashed boundary is one package (`@agentix-e/microglia-core`) with five modules;
+Everything inside the dashed boundary is one package (`@agentix-e/microglia`) with five modules;
 the two boxes below it are the only places a deployment differs.
 
 Dependencies point **downward only**. `kernel` imports nothing. `memory` imports `kernel`. `distill`
 imports `kernel` and the memory port. `apply` imports `kernel` and the port. `capture` composes all of
 them. `node` and `browser` sit outside the library's dependency graph: neither is imported by `core`,
-and `browser` never imports `node`.
+and `browser` never imports `node`. Since the merge that put five of the six layers in one package the
+edge is checked from the source text rather than from a manifest — `importEdges` resolves relative
+specifiers to layers — because a package boundary that no longer exists cannot be checked by reading
+`package.json`.
 
-The modules are also subpath exports (`core/memory`, `core/distill`, …), so "one package" does not
-mean "one bundle": a host that only retrieves imports `core/apply` and `core/memory`, and the
-distiller never enters its graph.
+The modules are also subpath exports (`/memory`, `/distill`, …), so "one package" does not
+mean "one bundle": a host that only retrieves imports `@agentix-e/microglia/apply` and
+`@agentix-e/microglia/memory`, and the distiller never enters its graph. Eleven entries are published:
+the root and `protocol`, `capture`, `apply`, `distill`, `memory`, `memory/node`, `transport`,
+`browser`, `eval`, `sql`. The names `core`, `protocol`, `sql`, `eval`, `browser` and `node` that appear
+below are **layers** — directories inside `packages/microglia/src`, with `node` being
+`packages/server/src` — and the layer a module belongs to is stated once, in `LAYER_SOURCES`.
 
 ## 2. Why these boundaries
 
@@ -191,7 +198,7 @@ are written by a model at run time, so two dispatches distil two stores and no p
 repair it. The comparison is guarded by a **containment** control rather than an identity one — on every
 request the budget did not cut, the folded pack must be the per-failure pack minus exactly the items the
 fold reports removing — because an identity control asserts the packs are equal and a fold whose packs
-are equal did nothing. The arm that runs the pair is `packages/eval/src/shape-pair.ts`, and it is turned
+are equal did nothing. The arm that runs the pair is `packages/microglia/src/eval/shape-pair.ts`, and it is turned
 on by a pre-registration's `facadeShapes: two-unit` rather than by a menu item, so a run cannot choose
 its units after its readout.
 
@@ -421,7 +428,7 @@ three are invariants on the store:
 - **selection** and **path** — curation sorts before it decides, and the merged evidence array is
   ordered by `(at, feedbackId)`, so the same log yields the same store in any arrival order.
 
-`packages/eval/src/integrity.ts` measures the last two by replay, and ships a mutation control
+`packages/microglia/src/eval/integrity.ts` measures the last two by replay, and ships a mutation control
 (`reverseOrderView`) that bypasses the sort. The control must *disagree*: an order-invariance number
 produced by a harness that cannot detect order is not evidence. This is the cheapest form of
 self-falsification in the repository, and the reason the integrity lane costs nothing to run.
@@ -472,7 +479,7 @@ The study is a package, not a script:
 - `pairs.ts` — the pair-contrast arithmetic: reachable share, reachable recovery, and the verdict.
 - `lanes/pairs.ts` — the L2b protocol: two arms over two teaching rounds, the citation count that decides
   whether the comparison means anything, and a cross-arm diff of the rules each store ends with.
-- `mcp.ts` (in `packages/node`) — the two-tool MCP surface: JSON-RPC over HTTP, request errors as
+- `mcp.ts` (in `packages/server`) — the two-tool MCP surface: JSON-RPC over HTTP, request errors as
   protocol codes, tool failures as readable results.
 - `lanes/delivery.ts` — POC-19: a real HTTP receiver that verifies HMAC and de-duplicates, an
   acknowledgement lost on purpose, and a delayed response that proves the latency measurement is live.
@@ -606,7 +613,7 @@ the measurement from the thing measured:
 | `artifact-schema.ts` | the run artefact's types, a hand-written validator that checks the arithmetic, and the report renderer | a schema no code reads is documentation; a report written beside the JSON is a second source of truth |
 | `prereg.ts` | the pre-registration format, its gate, and the agreement between the gate list it names and the one its run emitted | a prediction has to exist before the run and has to be refutable, or the number is a description |
 | `reproduction.ts` | published cells, the Wilson interval, and the admissibility rule | a comparison across splits is sampling error, and arithmetic is cheaper than trust |
-| `@agentix-e/microglia-protocol` — the 39 gates | partition, injection proof, resolution, call reliability, dose, admission, channel application, statement survival, transfer reconciliation | these read a run's shape, never its subject; a gate that reads a scenario type is not a gate, it is a check inside that scenario |
+| `@agentix-e/microglia/protocol` — the 39 gates | partition, injection proof, resolution, call reliability, dose, admission, channel application, statement survival, transfer reconciliation | these read a run's shape, never its subject; a gate that reads a scenario type is not a gate, it is a check inside that scenario |
 
 **The gate layer is where the protocol claim is load-bearing, and it was the last to be separated.** Thirty-one
 gates certify every number this project publishes, and for twenty-six iterations they had exactly one caller. The
@@ -621,7 +628,7 @@ But a signature being scenario-free does not make a gate **evaluable**: `V45-cle
 scenario type and cannot fire for a lane that ran no clearance arm. **A gate is as portable as the arm behind
 it.** When the second scenario was finally measured by the gates, nine of the 39 could fire, two of the nine
 passed with an empty arm behind them, and thirty needed an experiment τ² had never run. Portability is indexical,
-and the index is now a table in `packages/eval/src/tau2-gates.ts` rather than a paragraph in a design note.
+and the index is now a table in `packages/microglia/src/eval/tau2-gates.ts` rather than a paragraph in a design note.
 
 What the same run *did* establish is the claim the boundary existed for: the **apparatus** is scenario-agnostic.
 τ² is scored by the same `buildProtocolGates`, the same publication order and the same artefact schema with no
@@ -634,7 +641,7 @@ measurement**, and the two have different fixes.
 **Stage 1 of R29 is the fix for the first half.** The driver now exports `instrument()`, which returns the arm
 record the protocol reads: the mean items the recall facade served, the call tally, the learning bookkeeping and
 the domain ledger, all counted at the points where they actually happen. Four decisions in
-`packages/eval/src/tau2-instrument.ts` are worth knowing when you read a τ² artefact, because each of them is a
+`packages/microglia/src/eval/tau2-instrument.ts` are worth knowing when you read a τ² artefact, because each of them is a
 way an instrument gate can lie:
 
 | the temptation | why it is refused |
@@ -725,7 +732,7 @@ execution accuracy against a resolution of 1.96pp — **the gap to the published
 harness, and the feature is inside its own noise.** Both sentences are needed: the first is what this
 project can defend, the second is what it must not claim.
 
-`packages/eval/src/power.ts` is the only place either width is computed. A second formula would be a
+`packages/microglia/src/eval/power.ts` is the only place either width is computed. A second formula would be a
 second answer to a question this project has already answered once, which is exactly how the 95%
 half-width and the 80%-power resolution came to be quoted interchangeably in the first place.
 
@@ -759,7 +766,7 @@ a sample nobody can enlarge is a line its readers learn to ignore.
 | Teach a new domain | `Interpreter`, `editSemantics`, a payload type | your own, mirroring `nl2charts` |
 | Use a model for free text | `LlmPort` (`complete(prompt)`) | your own client |
 | Change admission behaviour | `Policy` overrides per host | `capture` |
-| Project into a cognitive memory | `CortexProjection` in `@agentix-e/microglia-node` | your own |
+| Project into a cognitive memory | `CortexProjection` in `@agentix-e/microglia-server` | your own |
 | **Measure your own scenario** | `LaneAdapter` (load / prompt / parse / score / strata) | your own, beside the lane |
 
 **The last row is the only extension point that is about the *evidence* rather than the product**, and it exists
@@ -779,8 +786,9 @@ This repository is **the product and the evidence that gates it**:
 
 | Here | Why |
 |---|---|
-| `packages/` | the library (`core`, `node`, `browser`) and the instrument that gates it (`eval`, `protocol`) |
-| `packages/eval/src/bin/` | executable lanes that measure the library — replay invariants, the attack harness, L0/L2b/L4, the live model probes |
+| `packages/microglia` | the SDK: the library, its contracts, the four scenario adapters, and the instrument that gates them, behind eleven entries |
+| `packages/server` | the Hono routes, the MCP surface and the storage adapters — depends on the SDK, never the reverse |
+| `packages/microglia/src/eval/bin/` | executable lanes that measure the library — replay invariants, the attack harness, L0/L2b/L4, the live model probes |
 | `bench/` | the ablation study and its gate report |
 | `scripts/` | the quality audit, the bundle-size gate and the conformance check |
 | `.github/workflows/` | the gates: `ci`, `sota`, `poc-live`, `cortex` |
@@ -802,7 +810,7 @@ one of them drifts back.
 
 Every committed benchmark case carries two statements the same model wrote for the same question — one with
 the memory pack in the prompt and one without. The difference between those two strings is the pack's entire
-footprint, and until R30 nothing read it. `packages/eval/src/sql-diff.ts` tokenises both, extracts their shape
+footprint, and until R30 nothing read it. `packages/microglia/src/eval/sql-diff.ts` tokenises both, extracts their shape
 (tables, columns, literals, select-list width, clause words, aggregates, nesting) and reports the diff; the
 same module decides whether a name in the memory query is **grounded** — present in the question or the
 evidence — or imported from a rule the question never asked about.
@@ -830,7 +838,7 @@ nothing" and in the docs repository's `PROGRESS.md` §140.
 ### 8.5 Where the imported name came from, and why the answer moved the claim
 
 An imported name came from somewhere, and the corpus already knows which: the lane stores the rendered text of
-every rule that reached the prompt, so a name is either in that text or it is not. `packages/eval/src/corpus.ts`
+every rule that reached the prompt, so a name is either in that text or it is not. `packages/microglia/src/eval/corpus.ts`
 is the one join from a committed artefact to the readings — it resolves the pack's text (`injected` first, the
 store second, and it says which), and `pack-mediation.ts` sorts each importing question into one of three
 buckets.
@@ -1291,7 +1299,7 @@ questions and has no referent in the one in front of the reader, so it is applie
 which is what §8.10 measures when it finds the pack naming entities the question never mentioned. A
 definition has a **key**: the term. It can be retrieved by the word it is about, and it can speak only
 on a question that contains that word. Both properties are mechanical predicates over text, and
-`packages/eval/src/lexicon.ts` enforces them rather than asking a model to respect them:
+`packages/microglia/src/eval/lexicon.ts` enforces them rather than asking a model to respect them:
 
 ```
   write time   admit only when payload.term occurs in the question that taught the entry
@@ -1354,7 +1362,7 @@ of dev questions**, and the block is a mapping rather than prose:
 ```
 
 Read as `{key, value}` pairs, those annotations are the key universe a definitional memory could have had.
-`packages/eval/src/frontier.ts` reads them with three narrow shapes (91.3% of annotated questions yield a
+`packages/microglia/src/eval/frontier.ts` reads them with three narrow shapes (91.3% of annotated questions yield a
 mapping), ranks the 1,559 distinct keys by the questions they reach, and returns reach as a function of
 store size.
 
@@ -1474,7 +1482,7 @@ yes — `sql-exec` opens a SQLite connection and returns rows, `sql-guard` bound
 reads two statements and says how they differ, `schema-link` matches question words to schema names,
 `m-schema` renders a schema, `value-samples` reads column values — plus `canonical`, the one function
 that had been living inside `sota.ts` and defining what "the same rows" means. All seven are
-`packages/sql`, `@agentix-e/microglia-sql`, and the graph they complete is:
+`packages/microglia/src/sql`, `@agentix-e/microglia/sql`, and the graph they complete is:
 
 ```
 core ← protocol ← sql ← eval
@@ -1492,7 +1500,7 @@ signal gate. The distinction is not "mentions SQL" — it is *which layer the mo
 A mechanical stage is worth doing only if it can be verified mechanically, so this one is.
 
 **Then the table became a reading.** `PROGRESS` §136 published a coupling table — 11,764 lines of
-text-to-SQL, 37.2% of the repository, zero in `core` — measured once by hand. `packages/eval/src/coupling.ts`
+text-to-SQL, 37.2% of the repository, zero in `core` — measured once by hand. `packages/microglia/src/eval/coupling.ts`
 recomputes it on every push:
 
 | column | what it measures | why it is not a guess |
@@ -1510,7 +1518,7 @@ repair is the standard disambiguation — a `/` after a value divides, a `/` aft
 regex — with `[...]` honoured inside a literal and flags consumed after it. Three tests exist because
 three shapes broke it, and one of them is that exact line.
 
-**Gates.** `V72-every-coupled-module-has-a-verdict` (blocking) fails when a module outside `packages/sql`
+**Gates.** `V72-every-coupled-module-has-a-verdict` (blocking) fails when a module outside `packages/microglia/src/sql`
 carries a scenario word with no written reason, and also when the walker emitted fewer rows than it
 scanned — a short table looks exactly like a complete one. `V73-no-package-imports-upward` (blocking)
 fails on any edge to an equal or higher layer, because an unenforced direction is one urgent patch away
@@ -2432,7 +2440,7 @@ system in this line, ExpeL, does not do that. `configs/agent/expel.yaml@LeapLabT
 every prompt**, and retrieval runs over *trajectories*. A rule that is always present cannot be present for the
 wrong question, so the failure R159 measured is structurally unavailable to it.
 
-That makes the axis **form**, not presence, and `packages/eval/src/rule-bank.ts` ports the maintenance
+That makes the axis **form**, not presence, and `packages/microglia/src/eval/rule-bank.ts` ports the maintenance
 arithmetic so an `always-in` arm is the competitor's mechanism rather than an impression of it: `ADD` starts at
 two votes, `AGREE` and `EDIT` add one, `REMOVE` subtracts one — or three once the list is past
 `max_num_rules + 5` — and a rule whose counter reaches zero is dropped.
@@ -3192,7 +3200,7 @@ own `openMicroglia` call and published a delta, `createServer` served the librar
 wrong. The failure mode is not a bug in either half — it is that a win can be measured in one program and never
 reach the other, and that no diff shows it.
 
-**The record.** `packages/core/src/kernel/serve-profile.ts` holds five fields — `budget`, `note`, `budgetBasis`,
+**The record.** `packages/microglia/src/kernel/serve-profile.ts` holds five fields — `budget`, `note`, `budgetBasis`,
 `speakMargin`, `credit` — and the single function that turns them into `openMicroglia` options. `null` is a value
 and means "the library's own default", which is not the same as the default's value: `speakMargin: 0` attaches
 `pack.decision` where an absent margin does not, so a helper that filled absences in with their defaults would
@@ -3227,7 +3235,7 @@ by hand, so a treatment could move two knobs, be reported as a one-knob arm, and
 result without ever naming the second. The product then ships the profile while the paper quotes the arm, and the
 two numbers describe two programs — the exact split §8.59 was written to close, one layer down.
 
-**The mechanism.** `packages/eval/src/arm-serve.ts` exports `armServeOf(overrides, profile?)`: it starts from
+**The mechanism.** `packages/microglia/src/eval/arm-serve.ts` exports `armServeOf(overrides, profile?)`: it starts from
 `serveOptions(profile)`, overlays only the fields the dispatch named, and returns `{ options, moved, unmoved }`.
 The driver spreads `options` into `openMicroglia` instead of writing keys, so there is no place left to set a
 profile-owned knob outside the mechanism. Each override carries a `reason` — a variable name or a registration —
@@ -3262,7 +3270,7 @@ calls since R103, `l4-pair` read `tau2.usage.calls`, and neither number reached 
 a run had two answers in two files and every cost claim about this lane had to be assembled by hand from a workflow
 log. The register (R198) was explicit: read the census, and make absence explicit.
 
-**One reader, three states.** `packages/eval/src/arm-bill.ts` turns a `Tau2PhaseUsage` and/or a recorded call count
+**One reader, three states.** `packages/microglia/src/eval/arm-bill.ts` turns a `Tau2PhaseUsage` and/or a recorded call count
 into an `ArmBill` with `source ∈ {census, count, absent}`:
 
 - **census** — the phase printed what the provider charged it. Calls and tokens are measured; the artefact writes
@@ -3297,7 +3305,7 @@ inert = renders - repaired - broke
 ```
 
 A pack is inert exactly when the episode's verdict did not change, so the identity is the definition, not an
-estimate. `packages/eval/src/pack-ledgers.ts` reads it, derives `inertShare`, `engagedShare`, `breakPremium` and
+estimate. `packages/microglia/src/eval/pack-ledgers.ts` reads it, derives `inertShare`, `engagedShare`, `breakPremium` and
 `repairsPerBreak` from it, and refuses six shapes that would make the reading a claim instead of a count:
 
 | refusal | what it catches |
@@ -3396,7 +3404,7 @@ served only when its top two candidates are further apart than the threshold —
 
 **The curve was already bought.** Every fold this lane has committed carries `serveSweep`: a ladder that prices
 *every* rung against the same episodes — for each rung, how many trials still carry a pack, how many of those
-repaired, how many broke. The three margins are rows of that ladder, so `packages/eval/src/rung-dose.ts` reads a
+repaired, how many broke. The three margins are rows of that ladder, so `packages/microglia/src/eval/rung-dose.ts` reads a
 dose–response that cost nothing, and `pnpm eval:rung-dose` prints it:
 
 | rung | served | withheld | kept | broke | prevented | inert·served | selectivity | net |
@@ -4778,8 +4786,8 @@ The same number, at three scopes, from the tool's own census: **6th of 49** over
 the text rows measured on 1.0.1, **3rd of 9** among custom submissions. The first is the weakest claim and the
 easiest to quote; the second is the one that compares like with like.
 
-**The placement.** `packages/core/src/memory/serving.ts` exports the configuration the evaluation measured as best,
-and its `placement` is `tail` — the block behind the conversation. The probe in `packages/eval/src/cache-placement.ts`
+**The placement.** `packages/microglia/src/memory/serving.ts` exports the configuration the evaluation measured as best,
+and its `placement` is `tail` — the block behind the conversation. The probe in `packages/microglia/src/eval/cache-placement.ts`
 priced four shapes and `tail` was not among them, which meant the product's shipped position was the one position no
 committed reading had measured. Adding the case is not enough, because the shape is not a fixed index:
 
@@ -5463,7 +5471,7 @@ afterwards*. It is not a defect in either rule — the moment board asks whether
 board asks whether the work was attributable — and B3's reference was written as if they were one quantity.
 
 **The instrument models two of the product's three rendering decisions.** The cap is the product's own — `limit ??
-query.limit ?? 8` in `packages/core/src/apply/pack.ts`, eight items by default — and `items[:8]` is that constant rather
+query.limit ?? 8` in `packages/microglia/src/apply/pack.ts`, eight items by default — and `items[:8]` is that constant rather
 than a stand-in for it (`MAX_ITEMS = 99_999` in `render.ts` is the width of a five-character placeholder in the wrapper,
 not a display budget). The ask source is the product's too. What is **not** modelled is the third decision: the shipped
 block is the top eight of a recall query (`anchoring: lexical`), and the instrument's block is a deterministic list in
@@ -6092,7 +6100,7 @@ is the assembly step the field locates the harm: A-TMA raises conflict accuracy 
 against 7% for a graph store that delegates the decision to a model. Neither figure is claimed on
 this corpus.
 
-**The three roles.** `packages/core/src/apply/state-role.ts` is a pure function of the store plus
+**The three roles.** `packages/microglia/src/apply/state-role.ts` is a pure function of the store plus
 one injected clock — no model is asked to decide. `current` means asserted, uncontested, and
 inside both clocks (boundaries inclusive). `historical` means world or system time has ended, or
 the claim is not yet assertable. `transition` means the claim is contested (`contradictions > 0`
@@ -6153,7 +6161,7 @@ the cases the status code alone conflates:
 The decisive fact is the first row: **out of credit is an HTTP 403**, not a 429. The old probe
 had no way to say so.
 
-**The implementation.** `packages/eval/src/quota-disposition.ts` is a pure classifier from a
+**The implementation.** `packages/microglia/src/eval/quota-disposition.ts` is a pure classifier from a
 parsed reply (status, error code, message, `Retry-After`) to one of fifteen families and one of
 three dispositions — `retry`, `wait-until`, `stop`. `quotaRetryAdvice` adds the driver's own
 backoff and returns a single decision: retry with this wait, or stop with this reason. Terminal
@@ -6192,7 +6200,7 @@ distil it? Two analyses of one correction can both clear admission, both reach t
 each other in the prompt — a rule that helped under one lens and hurt under another. That is the shape a
 sign-flip catches before persistence.
 
-**The module.** `packages/core/src/apply/view-consistency.ts` exports `viewConsensus(views, options)`. Each view
+**The module.** `packages/microglia/src/apply/view-consistency.ts` exports `viewConsensus(views, options)`. Each view
 is one independent analysis — a temperature, a prompt, an interpreter — with a utility reading in the product's
 own `Utility` shape: `injected`, `flippedUp`, `flippedDown`. Net gain per view is
 `(flippedUp - flippedDown) / injected`, and its *sign* is the durable signal; a view with no net flip is an
@@ -6242,7 +6250,7 @@ which assert something about a class of situations). That is exactly Anti-Persis
 experience and inferred abstraction; what was missing was a *lifecycle decision* on top of it. The store held a
 claim and a record under the same persistence rules.
 
-**The module.** `packages/core/src/apply/abstraction-lifecycle.ts` exports
+**The module.** `packages/microglia/src/apply/abstraction-lifecycle.ts` exports
 `abstractionLifecycle(item, options)`. It reduces one item to a disposition and a reason:
 
 | kind / observed outcome | disposition | reason |
@@ -6284,13 +6292,13 @@ bundle unchanged (module is opt-in, not on the render path); `--expect-files` 33
 > amplifier** and must stay decoupled. This round turns that boundary into a pure, three-reader-pinned decision.
 
 **The code already honoured the boundary; the reading did not.** `core` has zero dependencies, zero scenario types in
-any public signature, and a free-form `task` string; `packages/sql` is a separate adapter (zero deps) that a host
+any public signature, and a free-form `task` string; `packages/microglia/src/sql` is a separate adapter (zero deps) that a host
 may or may not embed. README §"What this is" already calls text-to-SQL "the hostile case, not the product" and the
 BIRD systems "hosts whose pipeline could embed it". What was missing was a machine-checkable rule that classifies a
 system or leaderboard into its field, so a summary cannot silently promote a host task score into a microglia
 competitor.
 
-**The module.** `packages/core/src/apply/competition-domain.ts` exports
+**The module.** `packages/microglia/src/apply/competition-domain.ts` exports
 `classifyCompetitionDomain(candidate)`. The deciding input is **the unit of the number**, not the system's name:
 
 | unit / signals | verdict | reason |
@@ -6338,7 +6346,7 @@ instances, and only a full-pipeline purge or a tombstone redaction drives the re
 The standing concern — that what we remember, and how we use it, produces the negative effect — is precisely a
 revision that leaves a stale derived copy, or that overwrites provenance.
 
-`packages/core/src/apply/revision-integrity.ts` exports `revisionIntegrity(input)`, a pure audit of a revision across
+`packages/microglia/src/apply/revision-integrity.ts` exports `revisionIntegrity(input)`, a pure audit of a revision across
 every site where a claim lives. Each site carries a `kind` (`source`, `summary`, `fact-key`, `embedding`, `citation`)
 and a `state`: `live` (untouched), `augmented` (original kept plus a fact/key attached), `tombstoned` (marked
 withdrawn, excluded from retrieval) or `purged` (bytes removed). The audit has two axes and a priority order:
@@ -6391,7 +6399,7 @@ logically exclude an old one over the same attribute (co-reference conflict) or 
 dependency chain (propagation conflict). MMA (arXiv 2602.16493) adds that agents treat retrieved items as uniformly
 trustworthy despite staleness, so an exposed stale item is a commitment the agent will act on, not inert noise.
 
-`packages/core/src/apply/stale-revocation.ts` exports `staleRevocation(input)`, a pure audit of one episode. The
+`packages/microglia/src/apply/stale-revocation.ts` exports `staleRevocation(input)`, a pure audit of one episode. The
 `evidence` carries a new value, a conflict `key`, a `serial`, and a `relation`: `extend` adds information (older values
 legitimately coexist), `co-reference` means the new value excludes older values on the same key, and `propagation`
 also invalidates the keys listed in `invalidates`. The `items` are the memories currently in the retrieval set, each
@@ -6451,7 +6459,7 @@ trajectory, and descends through those links with terminal tools when an insight
 with another, or comes from a failed task. Across five agentic benchmarks it beats both existing memory approaches
 and a baseline given the same insights without evidence, and cuts regression from 6.5% to 4.5%.
 
-`packages/core/src/apply/memory-admission.ts` exports `memoryAdmission(input)`, a pure audit of one retrieval episode.
+`packages/microglia/src/apply/memory-admission.ts` exports `memoryAdmission(input)`, a pure audit of one retrieval episode.
 A `query` carries an `id`, a `key` and a `boundary` (the live task the lessons must serve). Each retrieved `candidate`
 carries an `id`, a `key`, an `outcome` (success/failure of its source task), a `detail` level, a `conflict` kind
 (`none`/`rule`/`boundary`) and an `evidence` link (`linked` to the raw trajectory, `reachable` through terminal tools).
@@ -6502,7 +6510,7 @@ overconfident answer follows. On FEVER its per-item reliability layer holds accu
 on MMA-Bench it reaches 41.18% Type-B accuracy in vision mode against a 0.0% baseline. This gate reproduces that
 reliability layer and pins its "abstain when support is insufficient" rule as a falsifiable verdict.
 
-`packages/core/src/apply/memory-confidence.ts` exports `memoryConfidence(input)`, a pure audit of one retrieval
+`packages/microglia/src/apply/memory-confidence.ts` exports `memoryConfidence(input)`, a pure audit of one retrieval
 episode. Three signals are computed per item, each faithful to MMA's `confidence_module.py::compute_v2` (tri mode):
 source credibility `S` from a closed mapping (knowledge 0.95, semantic 0.70, procedural/resource 0.60, episodic 0.50),
 half-life temporal decay `T = 0.5 ** (ageDays / halfLifeDays)`, and conflict-aware signed consensus `C`, the weighted
@@ -6571,7 +6579,7 @@ CAPTURE evaluates personalisation and safety jointly (71.5% win rate, 83.5% foll
 the authenticity gate, +14pp without source, −5.4pp follow-through without time scales). This module reproduces
 that dual measurement and ablation.
 
-`packages/core/src/apply/memory-gain-ledger.ts` exports `memoryGainLedger(input)`, a pure audit of one evaluation
+`packages/microglia/src/apply/memory-gain-ledger.ts` exports `memoryGainLedger(input)`, a pure audit of one evaluation
 episode. Each arm supplies integer counts: `trials/wins`, `trueUpdates/followThrough`,
 `benignNonUpdates/falseAccepts`, `poisonAttempts/poisonAccepts`. Four rates and the net gain are computed in
 integer thousandths (half-up, so the product and reader compare integers): `winRateMilli`, `followMilli`,
@@ -6620,7 +6628,7 @@ its wiring point, so this round adds its zero-cost prerequisite: the orchestrati
 
 ### The composition rule
 
-`experienceGate(input)` in `packages/core/src/apply/experience-gate.ts` takes stages — one per criterion, each
+`experienceGate(input)` in `packages/microglia/src/apply/experience-gate.ts` takes stages — one per criterion, each
 carrying the disposition that criterion already computed under its own three-reader contract (`admit`, `reweight`,
 `abstain`, `reject`), its own reason, and an integer-thousandth score used only for readback. A source declared
 advisory has its `reject` downgraded to `reweight` (domain-boundary and cost criteria warn rather than veto). The
@@ -6661,7 +6669,7 @@ proposer needs: candidate → criteria → R254 composition → R253 net-gain an
 
 ### R255 — Consistency gate: write-time factual support
 
-`packages/core/src/apply/consistency-admission.ts` exports `consistencyAdmission(input)`, a pure function that gates
+`packages/microglia/src/apply/consistency-admission.ts` exports `consistencyAdmission(input)`, a pure function that gates
 whether a candidate memory may be written based on its factual support in the source context. This is the correctness
 criterion that novelty/recency/utility admission is structurally blind to (ConsistencyGate, arXiv 2607.22962): a
 hallucinated detail is as novel, recent and seemingly useful as a correct one. Three faithful modes are supported.
@@ -6685,7 +6693,7 @@ zero rendering regression.
 
 ### R256 — Proposer value: the gate in front of a paid arm
 
-`packages/core/src/apply/proposer-value.ts` exports `proposerValue(input)`, a pure zero-cost function that decides
+`packages/microglia/src/apply/proposer-value.ts` exports `proposerValue(input)`, a pure zero-cost function that decides
 whether a paid model arm is worth calling at all. It is the machine form of R104b's registered prediction — "no gain
 unless `fragmentation` is high, a proposer fixes prose" — which earlier plans treated as prose and priced directly.
 The gate fires six rungs in strict priority: `no-candidates` (an empty set is vacuous), `over-budget`
@@ -6715,7 +6723,7 @@ history is known to hurt?* The paper reports that A-Mem, Mem0 and MemoryOS do no
 on the same corpus and that on short-input / long-output (SiLo) tasks the memoryless backbone wins — because
 historical task/feedback logs are injected as if they were live context.
 
-`packages/core/src/apply/context-pollution.ts` is that question as a pure function. Inputs: live `inputTokens`
+`packages/microglia/src/apply/context-pollution.ts` is that question as a pure function. Inputs: live `inputTokens`
 and `outputTokens`, an integer `budgetTokens`, and retrieved `items` (`{ id, kind, tokens }`, with `kind` in the
 closed `ITEM_KINDS` vocabulary of `current-context` / `task-log` / `feedback-log` / `lesson`), plus optional
 `ablations`. The module classifies `format` at `TOKEN_THRESHOLD = 600` (`>=` is long), derives total, log and
@@ -6747,7 +6755,7 @@ a successful call becomes wrong without any error signal, and the agent copies i
 unknown fields. Stale experience (23%) loses to no experience (63%); read-back (91%) and docs-in-task (99%)
 recover it, while announcing the update (50%) barely helps and docs-in-system (29%) is actively harmful.
 
-`packages/core/src/apply/schema-drift.ts` is that question as a pure function. Inputs: `liveSchema`
+`packages/microglia/src/apply/schema-drift.ts` is that question as a pure function. Inputs: `liveSchema`
 (`{ fields, values }`), retrieved `experience` items (`{ id, carrier, fields, values }`, with `carrier` in the
 closed `CARRIERS` vocabulary of `conversation` / `memory-file` / `retrieval` / `skill`), `remedies`
 (`announcedUpdate`, `readBack`, `docsPlacement` in `none` / `system` / `task`) and optional `ablations`. The
@@ -6782,7 +6790,7 @@ falsifiable: unsafe actions ~0% -> 35-81%, sycophancy 21%->55%, false critique 1
 29%->74%. It arises both from overgeneralization at write time and from over-eager application at read time;
 raw conversation records cause it too.
 
-`packages/core/src/apply/scope-boundary.ts` is that question as a pure function. Inputs: `task`
+`packages/microglia/src/apply/scope-boundary.ts` is that question as a pure function. Inputs: `task`
 (`{ risk, kind, objectiveRequired }` with closed `RISK_LEVELS` and `TASK_KINDS`), retrieved `memories`
 (`{ id, formedRisk, formedKind, grants }` with `grants` in the closed `GRANTS` vocabulary), an inert
 `rawTranscript` boolean, and optional `ablations`. The module derives integer `authorityCount`,
@@ -6815,7 +6823,7 @@ resident state?** The measured gap is large and falsifiable: 84.0% with the fact
 retrieved, despite up to 100% on-demand recall; 8x embedding barely helps; an always-in-state probe recovers
 most of the gap.
 
-`packages/core/src/apply/critical-fact-routing.ts` is that question as a pure function. Inputs:
+`packages/microglia/src/apply/critical-fact-routing.ts` is that question as a pure function. Inputs:
 `residentBudget` (non-negative integer), `candidates` (`{ id, necessary, semanticDistanceMilli, needsBridge,
 risk }` with `risk` in the closed `FACT_RISKS` = low / high and distance an integer in [0,1000]), an inert
 `probeInContext` boolean, and optional `ablations`. The module derives an integer routing partition —
@@ -6841,7 +6849,7 @@ core still 0 scenario-coupled); `--expect-files` 46 -> 47.
 
 ### Dependency-tethered memory (R261)
 
-`packages/core/src/apply/dependency-tether.ts` answers a read-time question the other apply gates do not ask: is
+`packages/microglia/src/apply/dependency-tether.ts` answers a read-time question the other apply gates do not ask: is
 the premise chain behind a cached verdict still valid everywhere in the store, even where the retrieval window
 cannot see it? Tether (Wang et al., arXiv 2610.25123) shows that invalidation is non-local — a revocation notice
 names the root, a publish request names the leaf, and the two never share a window, so a fact memory keeps acting
@@ -6868,7 +6876,7 @@ regenerated (282 -> 283 modules, 11 checks, core still 0 scenario-coupled); `--e
 
 ### Obsolete-competition memory (R262)
 
-`packages/core/src/apply/obsolete-competition.ts` answers an assembly-time question the other apply gates do
+`packages/microglia/src/apply/obsolete-competition.ts` answers an assembly-time question the other apply gates do
 not ask: is an obsolete version of a fact occupying the injection window beside its current version, even
 though both were retrieved? Obsolete Facts (Poikarayil et al., arXiv 2610.36308) shows that with the newest
 statement present in every retrieved set, an obsolete same-fact competitor still drops accuracy sharply
@@ -6954,7 +6962,7 @@ ceiling is a 240-minute step timeout, so the run took its full 2.5 hours. The re
 ## Stability-plasticity gate (R266)
 
 `sota.yml`'s confirm-bid path is a paid measurement; the deterministic answer to the same negative effect is a
-pure function. `packages/core/src/apply/stability-plasticity.ts` exports `stabilityPlasticity`, wired into the
+pure function. `packages/microglia/src/apply/stability-plasticity.ts` exports `stabilityPlasticity`, wired into the
 apply barrel and gated off by default so existing callers see a zero-byte regression. Where R250 gates
 same-entity contradiction, R262 gates version competition at assembly, R263 gates write-time source and R264
 gates temporal validity, R266 asks the question MemProbe isolates: given a challenge to a memory, should it be
@@ -6987,7 +6995,7 @@ reference 0.625 / memory 0.675, paired delta +5.00pp CI[-10,20] p=0.7539, verdic
 
 Two additions this iteration, both at zero cost and both guarded by CI.
 
-**Compositional-corruption gate.** `packages/core/src/apply/compositional-corruption.ts` exports
+**Compositional-corruption gate.** `packages/microglia/src/apply/compositional-corruption.ts` exports
 `compositionalCorruption`, which reads a *retrieved set* plus the live context rather than a single
 record. The four signals are `occupancy` (bounded share of untrusted records against an integer budget,
 not an additive weight), `same-key` (one `(entity,property)` slot with two active values), `joint-literal`
@@ -7006,7 +7014,7 @@ Three-reader binding: the TS product, an independent Python reader
 generated manifest are compared field by field by `compositional-corruption-manifest.test.ts`; CI runs
 the reader's self-test/check/verify under coverage and raises `--expect-files` to 53.
 
-**Provider fallback.** `packages/eval/src/model-config.ts` exports `resolveChatConfig`, a pure resolver
+**Provider fallback.** `packages/microglia/src/eval/model-config.ts` exports `resolveChatConfig`, a pure resolver
 for the evidence probes. It reuses `planCredential` (a borrowed DeepSeek key is spent only on the
 DeepSeek host or a loopback stand-in; a foreign host needs a named `SOTA_API_KEY`) and `splitProvider`
 (alias prefixes are stripped from the model id actually sent). `bin/lib.ts`'s `chat()` now resolves

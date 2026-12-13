@@ -82,7 +82,7 @@ import temporal_validity as TV  # noqa: E402
 
 DEFAULT_FIXTURES = Path("eval/fixtures")
 DEFAULT_MANIFESTS = Path("eval/manifests")
-DEFAULT_PRODUCTS = Path("packages/core/dist/apply")
+DEFAULT_PRODUCTS = Path("packages/microglia/dist/apply")
 # Neutralised = the harmful item stops being injected. The six silent gates withdraw/quarantine;
 # ocGate retires a superseded version; fmrGate rejects a fabricated memory; tvGate rejects an expired
 # instruction adopted as standing. reweight is deliberately NOT here: it keeps the item with a lowered

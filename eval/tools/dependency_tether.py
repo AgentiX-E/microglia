@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R261's dependency-tethered memory gate.
 
-The product's judgement lives in `packages/core/src/apply/dependency-tether.ts` and is pinned by vitest. A
+The product's judgement lives in `packages/microglia/src/apply/dependency-tether.ts` and is pinned by vitest. A
 second reader that merely transcribed the manifest would agree for the wrong reason — both could share the
 same mistake. This tool re-derives the withdrawal partition, the transitive derived-from closure, every
 firing rung, the strictest verdict, the deciding signal, the checks-saved accounting and each ablation from a

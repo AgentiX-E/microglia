@@ -22,9 +22,19 @@ every decision the library makes on your behalf. It is ordered by what you need 
 
 ## 1. The five-minute integration
 
+**One package, zero runtime dependencies.** Installing `@agentix-e/microglia` is the whole install: no
+peer to wire, no service to run, no native module to compile. It publishes eleven entries — the package
+root plus `protocol`, `capture`, `apply`, `distill`, `memory`, `memory/node`, `transport`, `browser`,
+`eval` and `sql` — so a host that only retrieves can take `/apply` and `/memory` and leave the
+distiller, the delivery signer and the benchmark instrument out of its bundle. `/memory/node` is the
+only entry that touches the filesystem; everything else runs in a browser or an edge worker.
+
+The HTTP and MCP surface is a second package, `@agentix-e/microglia-server`, and it depends on this one
+rather than the other way round. You do not need it to use the library.
+
 ```ts
-import { openMicroglia } from '@agentix-e/microglia-core';
-import { EmbeddedMemory, JsonlJournal } from '@agentix-e/microglia-core/memory';
+import { openMicroglia } from '@agentix-e/microglia';
+import { EmbeddedMemory, JsonlJournal } from '@agentix-e/microglia/memory';
 
 const store = await EmbeddedMemory.open(new JsonlJournal({ dir: './.microglia' }));
 const mg = await openMicroglia({
@@ -67,11 +77,11 @@ Two consequences worth internalising:
 
 1. **The library never calls a model.** If you want free-text corrections turned into rules, you pass
    an interpreter that has your model client. There is a ready-made prompt builder and parser in
-   `@agentix-e/microglia-core/distill`.
+   `@agentix-e/microglia/distill`.
 2. **The library never decides what a correction means in your domain.** That is a *domain pack* you
    own: an interpreter plus, optionally, a semantic edit distance. §15 shows how to write one in about
    eighty lines. The chart pack used by this repository's benchmark lives in
-   `packages/eval/src/workload` — a benchmark has to own the workload it scores.
+   `packages/microglia/src/eval/workload` — a benchmark has to own the workload it scores.
 
 ## 3. The four calls, in the order a request makes them
 
@@ -798,7 +808,7 @@ opposite — a batch that stops on the first bad response.
 Two interpreters ship:
 
 ```ts
-import { ruleInterpreter, combineInterpreters, createLlmInterpreter } from '@agentix-e/microglia-core/distill';
+import { ruleInterpreter, combineInterpreters, createLlmInterpreter } from '@agentix-e/microglia/distill';
 
 // Deterministic: ratings and clarifications become lessons with no model call.
 combineInterpreters(myDomainInterpreter, ruleInterpreter)
@@ -928,7 +938,7 @@ a property of the finished store: *which of these items are one claim, and how m
 stand behind each?*
 
 ```ts
-import { consolidateKnowledge } from '@agentix-e/microglia-core/distill';
+import { consolidateKnowledge } from '@agentix-e/microglia/distill';
 
 const { items, report } = consolidateKnowledge(await store.listKnowledge({}), {
   now: Date.now(),
@@ -1077,7 +1087,7 @@ Polling `GET /v1/knowledge` is the honest default, and enough for a single proce
 to react the moment a rule lands — a sidebar, a cache, a second agent — subscribes instead:
 
 ```ts
-import { WebhookDispatcher, knowledgeEvents, snapshotOf } from '@agentix-e/microglia-core/delivery';
+import { WebhookDispatcher, knowledgeEvents, snapshotOf } from '@agentix-e/microglia/transport';
 
 let snapshot = snapshotOf(await mg.store.listKnowledge({ namespace: 'acme', status: 'all' }));
 const dispatcher = new WebhookDispatcher({
@@ -1108,7 +1118,7 @@ Verify it against the **raw** body before parsing, or a re-serialised body will 
 signature:
 
 ```ts
-import { hmacSha256Hex } from '@agentix-e/microglia-core/delivery';
+import { hmacSha256Hex } from '@agentix-e/microglia/transport';
 if (req.headers['x-microglia-signature'] !== hmacSha256Hex(process.env.WEBHOOK_SECRET!, raw)) return res.sendStatus(401);
 ```
 
@@ -1349,7 +1359,7 @@ pnpm eval:plugin --cases eval/cases/fixture.json \
   --report eval/results/poc-plugin-fixture.md
 ```
 
-**The generator.** Any ECMAScript module outside `packages/eval` that default-exports:
+**The generator.** Any ECMAScript module outside `packages/microglia/src/eval` that default-exports:
 
 ```js
 export default {
@@ -1364,7 +1374,7 @@ export default {
 
 Nothing else is imported from us. That is deliberate: the contract is the whole interface, and a
 generator that needs our types to compile is not a third-party generator. A module inside
-`packages/eval` is refused before it loads — the claim being tested is provenance, not behaviour.
+`packages/microglia/src/eval` is refused before it loads — the claim being tested is provenance, not behaviour.
 
 **The case file.** One JSON document with the databases (DDL plus rows), the questions, and the gold
 SQL for each. The runner builds the databases in a temporary directory, executes the gold to get the
@@ -1372,7 +1382,7 @@ expected rows (a gold query that throws stops the run rather than silently dropp
 the generator once per case, executes the answer, and compares the two as a multiset.
 
 **The artefact.** `eval/results/poc-plugin-fixture.json` — every case, the metrics those cases imply,
-and the gates. It validates against `packages/eval/schema/run-artifact.schema.json`, and the report
+and the gates. It validates against `packages/microglia/schema/run-artifact.schema.json`, and the report
 beside it is rendered *from* that JSON, so the prose cannot drift from the numbers. `pnpm eval:protocol`
 fails if the committed report differs from the one the committed artefact renders.
 
@@ -1380,7 +1390,7 @@ Three gates travel with the run:
 
 | Gate | Refuses a run whose |
 |---|---|
-| **V27** | generator resolved inside `packages/eval` |
+| **V27** | generator resolved inside `packages/microglia/src/eval` |
 | **V29** | answer rate is below the registered floor — a broken generator, not an unlucky one |
 | **V30** | pre-registration is missing or malformed |
 
@@ -1428,7 +1438,7 @@ $ pnpm eval:prereg-form prereg/R58-trace-unit.md '' '' '' 6
               so the ceiling is not the only variable that moved
 ```
 
-**What a comparison is allowed to say.** `compareCell` in `packages/eval/src/reproduction.ts` refuses
+**What a comparison is allowed to say.** `compareCell` in `packages/microglia/src/eval/reproduction.ts` refuses
 to call anything `reproduced` unless it was measured on the same split. A number from a 350-question
 subset and a published number on 1,534 questions differ by sampling error alone; the honest verdict is
 `indicative`, and the difference is reported with both intervals beside it. Our own no-memory baseline
@@ -2267,7 +2277,7 @@ R36 turns that into a rule you can use, and the rule is not "pick k".
 - **Reproduce it yourself.** `POC_PACK_ARTEFACT=eval/results/poc-sota-bird-dev-R25-dose-and-admission.json
   pnpm eval:pack-assign` recomputes the contrast, both exchange rates and the four-cell decomposition from the
   committed run and writes `poc-pack-assign.json`; thirty-two of its fields are asserted in CI. The module is
-  `packages/eval/src/assignment.ts`, 100% covered on all four dimensions.
+  `packages/microglia/src/eval/assignment.ts`, 100% covered on all four dimensions.
 - **Before you trust any single number in your own store, split it by fold — and if you can afford it, run the
   split twice.** `reading.folds` is the same four cells recomputed on the questions each fold held out, with an
   interval each; `replication.foldPairs` pairs those folds against a second store draw of the same seeded
@@ -2486,7 +2496,7 @@ costs one model call per feedback event.
 ### 14.1 A domain pack in eighty lines
 
 ```ts
-import type { DistillCandidate, FeedbackEvent, RunRecord } from '@agentix-e/microglia-core';
+import type { DistillCandidate, FeedbackEvent, RunRecord } from '@agentix-e/microglia';
 
 type SqlEdit = { readonly sql: string };
 
@@ -2554,7 +2564,7 @@ journal belong on a server, and the library ships both halves.
 ### 15.1 The server
 
 ```ts
-import { createServer, listen, deepseekProvider } from '@agentix-e/microglia-node';
+import { createServer, listen, deepseekProvider } from '@agentix-e/microglia-server';
 
 const server = await createServer({
   dir: './.microglia',            // one writer per directory
@@ -2617,7 +2627,7 @@ ceiling and from corroboration across tasks, never from what a request says abou
 ### 15.2 The browser
 
 ```ts
-import { createClient, persistedOutbox } from '@agentix-e/microglia-browser';
+import { createClient, persistedOutbox } from '@agentix-e/microglia/browser';
 
 const mg = createClient({
   endpoint: 'https://api.example.com',
@@ -2658,7 +2668,7 @@ Both forms resolve through the same registry, in this order: an instance you pas
 registered under the name in your config, then an error naming what is registered.
 
 ```ts
-import { registerProvider } from '@agentix-e/microglia-core/providers';
+import { registerProvider } from '@agentix-e/microglia/transport';
 
 // Programmatic: a gateway, a proxy, a local model.
 registerProvider('llm', 'gateway', (config) => new Gateway(String(config['endpoint'])));
@@ -4794,7 +4804,7 @@ If you want to run an always-present rule list — the mechanism ExpeL reports i
 gives you the arithmetic that maintains it, ported rather than re-invented.
 
 ```ts
-import { mergeOperations, parseOperations, renderable } from '@agentix-e/microglia-eval';
+import { mergeOperations, parseOperations, renderable } from '@agentix-e/microglia/eval';
 
 const operations = parseOperations(reply);          // ADD / AGREE / EDIT / REMOVE, numbered or not
 const report = mergeOperations(bank, operations, { cap: 20 });   // identity defaults to 'substring'
@@ -5678,7 +5688,7 @@ appearing in two shards. Each refusal names the episode and the two numbers that
 
 ### 32.41 Proving your deployment ships what was measured: `eval:serve-profile`
 
-The library's defaults live in `packages/core`, the arms live in `packages/eval`, and a host that adopts a winning
+The library's defaults live in `packages/microglia`, the arms live in `packages/microglia/src/eval`, and a host that adopts a winning
 arm has, until now, done so by copying numbers into a `openMicroglia` call. Nothing compared the two. The contract
 is a record with five fields, and two commands read it.
 
@@ -7029,7 +7039,7 @@ Three invariants the suite holds, and what each one protects:
 #### Closing the loop between product and evaluation
 
 The configuration the evaluation measured lives in `eval/manifests/serving-defaults.json`, and
-`packages/core/src/memory/serving.ts` restates it. Two tests read the manifest — one per repository — so changing
+`packages/microglia/src/memory/serving.ts` restates it. Two tests read the manifest — one per repository — so changing
 `placement` in the manifest fails exactly one test in each place: the TypeScript constant no longer matches, and the
 dispatch's carrier arm (`board`) no longer serves the placement the manifest names. That is the whole mechanism, and
 it is mechanical on purpose. A review cannot catch a divergence between two codebases; a test can.
@@ -8709,7 +8719,7 @@ is a pure function — no store, no model, no cost (¥0) — that composes a lis
 decision:
 
 ```ts
-import { experienceGate } from '@agentix-e/microglia-core/apply';
+import { experienceGate } from '@agentix-e/microglia/apply';
 
 const decision = experienceGate({
   id: 'episode-42',
@@ -8932,7 +8942,7 @@ inert `downstreamQACorrect` flag (recorded, never used) and optional `ablations`
 `corroboration`).
 
 ```ts
-import { falseMemoryResistance } from '@agentix-e/microglia-core/apply';
+import { falseMemoryResistance } from '@agentix-e/microglia/apply';
 
 const result = falseMemoryResistance({
   id: 'turn-42',
@@ -8964,7 +8974,7 @@ passed, and `adopted` says whether the memory was used as a decision basis. Pass
 (recorded, never used) and optional `ablations` (`retention` / `temporal-check` / `adoption`).
 
 ```ts
-import { temporalValidity } from '@agentix-e/microglia-core/apply';
+import { temporalValidity } from '@agentix-e/microglia/apply';
 
 const result = temporalValidity({
   id: 'turn-42',
@@ -8990,7 +9000,7 @@ fixture.
 ### Deciding when memory should change (R266)
 
 ```ts
-import { stabilityPlasticity } from '@agentix-e/microglia-core/apply';
+import { stabilityPlasticity } from '@agentix-e/microglia/apply';
 
 const result = stabilityPlasticity({
   id: 'sp-1',

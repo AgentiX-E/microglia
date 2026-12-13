@@ -1,7 +1,7 @@
 /**
  * A generator that is not ours, and does not import from this repository.
  *
- * This file exists to make one claim testable: a module outside `packages/eval` can be
+ * This file exists to make one claim testable: a module outside `packages/microglia/src/eval` can be
  * scored by the harness without anybody editing the harness. It is a keyword router of the
  * kind a text-to-SQL baseline would have shipped in 2019 — pick the table the question
  * names, count its rows, project every column when asked to list something — and it is

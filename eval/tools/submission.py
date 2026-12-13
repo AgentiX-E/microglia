@@ -101,7 +101,7 @@ METRICS = ("pass_1", "pass_2", "pass_3", "pass_4")
 STOCK_AGENTS = ("llm_agent",)
 
 #: A reward of one is a pass. τ²'s evaluator returns one of exactly two values, and a partial score counted as a
-#: pass would inflate every rate in this file — the same rule `note_pilot.py` and `packages/eval/src/l4.ts` apply.
+#: pass would inflate every rate in this file — the same rule `note_pilot.py` and `packages/microglia/src/eval/l4.ts` apply.
 PASS = 1.0
 
 

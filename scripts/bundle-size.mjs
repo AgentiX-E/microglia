@@ -312,8 +312,8 @@ import { build } from 'esbuild';
  * to 63,900 (167 headroom), recorded beside the measurement that forced it.
  */
 const BUDGETS = [
-  { name: 'browser', entry: 'packages/browser/dist/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/core/dist/index.js', raw: 63900, gzip: 21550 },
+  { name: 'browser', entry: 'packages/microglia/dist/browser/index.js', raw: 3200, gzip: 1600 },
+  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 63900, gzip: 21550 },
 ];
 
 const probe = process.argv.includes('--probe');

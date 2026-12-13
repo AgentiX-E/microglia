@@ -129,7 +129,7 @@ a non-significant reading is expected and is not a refutation.
 One dispatch through `sota.yml`, the same scenario pair and sample as R47,
 two arms, about 1 h 20 min. The source change is one optional environment
 variable read at the recall facade, a pre-registration header field and a
-checker that recomputes the declared floor; `packages/core`, the gate
+checker that recomputes the declared floor; `packages/microglia`, the gate
 definitions, the driver's learning phase and the pairing logic are untouched.
 Acceptance: `pnpm check` exit 0, coverage at least 95 percent on every
 dimension, `ci.yml` green before dispatch, `pnpm eval:prereg` all valid, and

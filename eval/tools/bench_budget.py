@@ -26,7 +26,7 @@ long-context QA set with n questions over d documents moves `d * context` tokens
 and that is where the twenty dollars came from.
 
 Everything here reads the rate card the two dispatchers read, so this file cannot drift from the bill
-it predicts: `eval/manifests/model-rates.json` is the card, `packages/eval/src/cost.ts` is one reader,
+it predicts: `eval/manifests/model-rates.json` is the card, `packages/microglia/src/eval/cost.ts` is one reader,
 `eval/drivers/tau2/run_split.py` is the other, and this is the third.
 """
 

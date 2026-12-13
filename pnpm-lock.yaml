@@ -8,21 +8,12 @@ importers:
 
   .:
     devDependencies:
-      '@agentix-e/microglia-browser':
+      '@agentix-e/microglia':
         specifier: workspace:*
-        version: link:packages/browser
-      '@agentix-e/microglia-core':
+        version: link:packages/microglia
+      '@agentix-e/microglia-server':
         specifier: workspace:*
-        version: link:packages/core
-      '@agentix-e/microglia-eval':
-        specifier: workspace:*
-        version: link:packages/eval
-      '@agentix-e/microglia-node':
-        specifier: workspace:*
-        version: link:packages/node
-      '@agentix-e/microglia-sql':
-        specifier: workspace:*
-        version: link:packages/sql
+        version: link:packages/server
       '@types/node':
         specifier: ^22.10.0
         version: 22.20.5
@@ -42,45 +33,19 @@ importers:
         specifier: ^3.2.7
         version: 3.2.7(@types/node@22.20.5)(tsx@4.23.15)
 
-  packages/browser:
-    dependencies:
-      '@agentix-e/microglia-core':
-        specifier: workspace:*
-        version: link:../core
+  packages/microglia: {}
 
-  packages/core: {}
-
-  packages/eval:
+  packages/server:
     dependencies:
-      '@agentix-e/microglia-core':
+      '@agentix-e/microglia':
         specifier: workspace:*
-        version: link:../core
-      '@agentix-e/microglia-protocol':
-        specifier: workspace:*
-        version: link:../protocol
-      '@agentix-e/microglia-sql':
-        specifier: workspace:*
-        version: link:../sql
-
-  packages/node:
-    dependencies:
-      '@agentix-e/microglia-core':
-        specifier: workspace:*
-        version: link:../core
+        version: link:../microglia
       '@hono/node-server':
         specifier: ^2.1.8
         version: 2.1.8(hono@4.13.18)
       hono:
         specifier: ^4.13.18
         version: 4.13.18
-    devDependencies:
-      '@agentix-e/microglia-browser':
-        specifier: workspace:*
-        version: link:../browser
-
-  packages/protocol: {}
-
-  packages/sql: {}
 
 packages:
 

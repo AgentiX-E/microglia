@@ -8,13 +8,13 @@ with a mode flag is easier to reason about than three scripts that must agree:
          be turned into corrections
   eval   run a split with `MicrogliaAgent` (or the plain agent) and save it
 
-The output is upstream's own `results.json`, which `packages/eval/src/l4.ts` already
+The output is upstream's own `results.json`, which `packages/microglia/src/eval/l4.ts` already
 knows how to read in both of its storage forms. Nothing here re-implements scoring:
 tau2's evaluator decides the reward, and this script only decides which tasks and
 which agent.
 
 Everything that can be decided without running is decided in TypeScript
-(`packages/eval/src/tau2.ts`): the split, the corrections, and the argv itself. What
+(`packages/microglia/src/eval/tau2.ts`): the split, the corrections, and the argv itself. What
 is left here is the part that must touch tau2.
 """
 
@@ -599,7 +599,7 @@ def usage_stats(memory: "dict | None" = None) -> dict:
 # Per million tokens, read from `eval/manifests/model-rates.json`.
 #
 # The card is data rather than source because it has two readers — this driver and
-# `packages/eval/src/cost.ts` — and two hardcoded copies of the same table is the arrangement
+# `packages/microglia/src/eval/cost.ts` — and two hardcoded copies of the same table is the arrangement
 # in which one of them is eventually wrong. It was two hardcoded copies until now: the S2/BIRD
 # lane billed nothing at all, so nothing could catch the drift, and the first thing the card
 # caught was that the lane had been asking for a retired model.
@@ -951,7 +951,7 @@ def inaction_of(simulations) -> dict | None:
     hidden, or whose trial number upstream did not set, makes the whole census unobservable: half a
     census silently reported as a whole one is the defect this field exists to prevent.
 
-    The reduction to per-task counts happens in TypeScript (`packages/eval/src/inaction.ts`), which
+    The reduction to per-task counts happens in TypeScript (`packages/microglia/src/eval/inaction.ts`), which
     is the half with tests. This function reports the episodes exactly as it saw them.
     """
     if simulations is None:

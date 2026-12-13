@@ -1,0 +1,32 @@
+{
+  "name": "@agentix-e/microglia-server",
+  "version": "0.3.0",
+  "description": "Microglia's HTTP, MCP, and storage-adaptor half. Depends on the SDK; the SDK never depends on it.",
+  "license": "MIT",
+  "author": "Lambertyan",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./stores": {
+      "types": "./dist/stores/index.d.ts",
+      "default": "./dist/stores/index.js"
+    }
+  },
+  "dependencies": {
+    "@agentix-e/microglia": "workspace:*",
+    "@hono/node-server": "^2.1.8",
+    "hono": "^4.13.18"
+  }
+}

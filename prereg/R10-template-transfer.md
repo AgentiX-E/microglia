@@ -107,7 +107,7 @@ counted.
    every other arm in this project stores, audits and reproduces. Making it emit templates would
    change every artefact at once and leave arm B incomparable to arm A on anything but the template.
    So the rule is stored as it always was and read structurally when it is shown
-   (`packages/eval/src/template.ts`): its identifiers that the *home* schema has become slots, its
+   (`packages/microglia/src/eval/template.ts`): its identifiers that the *home* schema has become slots, its
    other words stay words. Arm B therefore differs from arm A in one field of one rendered line.
 
 2. **A withheld attempt is absent from the ledger, not scored as zero.** The prediction above says a

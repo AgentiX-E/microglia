@@ -5,25 +5,23 @@ const here = (path: string): string => fileURLToPath(new URL(path, import.meta.u
 
 export default defineConfig({
   resolve: {
-    // The library is one package with module subpaths. Longest key first: Vite
-    // rewrites by prefix, so `.../core/memory` has to win over `.../core`.
+    // One library, one namespace, module subpaths. Longest key first: Vite rewrites
+    // by prefix, so `.../memory` has to win over the package root and `.../memory/node`
+    // over `.../memory`, or the rewrite produces a path that does not exist.
     alias: [
-      { find: '@agentix-e/microglia-core/memory/node', replacement: here('./packages/core/src/memory/node.ts') },
-      { find: '@agentix-e/microglia-core/memory', replacement: here('./packages/core/src/memory/index.ts') },
-      { find: '@agentix-e/microglia-core/distill', replacement: here('./packages/core/src/distill/index.ts') },
-      { find: '@agentix-e/microglia-core/apply', replacement: here('./packages/core/src/apply/index.ts') },
-      { find: '@agentix-e/microglia-core/capture', replacement: here('./packages/core/src/capture/index.ts') },
-      { find: '@agentix-e/microglia-core/delivery', replacement: here('./packages/core/src/delivery/index.ts') },
-      { find: '@agentix-e/microglia-core/providers', replacement: here('./packages/core/src/providers/index.ts') },
-      { find: '@agentix-e/microglia-core/kernel', replacement: here('./packages/core/src/kernel/index.ts') },
-      { find: '@agentix-e/microglia-core/retrospect', replacement: here('./packages/core/src/retrospect/index.ts') },
-      { find: '@agentix-e/microglia-core', replacement: here('./packages/core/src/index.ts') },
-      { find: '@agentix-e/microglia-protocol/adapter', replacement: here('./packages/protocol/src/adapter.ts') },
-      { find: '@agentix-e/microglia-protocol', replacement: here('./packages/protocol/src/index.ts') },
-      { find: '@agentix-e/microglia-eval', replacement: here('./packages/eval/src/index.ts') },
-      { find: '@agentix-e/microglia-sql', replacement: here('./packages/sql/src/index.ts') },
-      { find: '@agentix-e/microglia-node', replacement: here('./packages/node/src/index.ts') },
-      { find: '@agentix-e/microglia-browser', replacement: here('./packages/browser/src/index.ts') },
+      { find: '@agentix-e/microglia/memory/node', replacement: here('./packages/microglia/src/memory/node.ts') },
+      { find: '@agentix-e/microglia/memory', replacement: here('./packages/microglia/src/memory/index.ts') },
+      { find: '@agentix-e/microglia/distill', replacement: here('./packages/microglia/src/distill/index.ts') },
+      { find: '@agentix-e/microglia/apply', replacement: here('./packages/microglia/src/apply/index.ts') },
+      { find: '@agentix-e/microglia/capture', replacement: here('./packages/microglia/src/capture/index.ts') },
+      { find: '@agentix-e/microglia/transport', replacement: here('./packages/microglia/src/transport/index.ts') },
+      { find: '@agentix-e/microglia/protocol', replacement: here('./packages/microglia/src/protocol/index.ts') },
+      { find: '@agentix-e/microglia/browser', replacement: here('./packages/microglia/src/browser/index.ts') },
+      { find: '@agentix-e/microglia/sql', replacement: here('./packages/microglia/src/sql/index.ts') },
+      { find: '@agentix-e/microglia/eval', replacement: here('./packages/microglia/src/eval/index.ts') },
+      { find: '@agentix-e/microglia-server/stores', replacement: here('./packages/server/src/stores/index.ts') },
+      { find: '@agentix-e/microglia-server', replacement: here('./packages/server/src/index.ts') },
+      { find: '@agentix-e/microglia', replacement: here('./packages/microglia/src/index.ts') },
     ],
   },
   test: {

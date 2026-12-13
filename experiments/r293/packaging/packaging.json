@@ -3,31 +3,31 @@
   "node": "v22.13.1",
   "bundles": {
     "core barrel (.)": {
-      "entry": "packages/core/src/index.ts",
+      "entry": "packages/microglia/src/index.ts",
       "bytes": 63733,
       "shareOfBarrel": 1,
       "savedVsBarrel": 0
     },
     "/kernel": {
-      "entry": "packages/core/src/kernel/index.ts",
+      "entry": "packages/microglia/src/kernel/index.ts",
       "bytes": 21825,
       "shareOfBarrel": 0.3424,
       "savedVsBarrel": 0.6576
     },
     "/apply (pack)": {
-      "entry": "packages/core/src/apply/pack.ts",
+      "entry": "packages/microglia/src/apply/pack.ts",
       "bytes": 15916,
       "shareOfBarrel": 0.2497,
       "savedVsBarrel": 0.7503
     },
     "/memory": {
-      "entry": "packages/core/src/memory/index.ts",
+      "entry": "packages/microglia/src/memory/index.ts",
       "bytes": 11576,
       "shareOfBarrel": 0.1816,
       "savedVsBarrel": 0.8184
     },
     "/delivery": {
-      "entry": "packages/core/src/delivery/index.ts",
+      "entry": "packages/microglia/src/delivery/index.ts",
       "bytes": 5003,
       "shareOfBarrel": 0.0785,
       "savedVsBarrel": 0.9215
@@ -63,7 +63,7 @@
   "graph": {
     "packages": [
       {
-        "name": "@agentix-e/microglia-browser",
+        "name": "@agentix-e/microglia/browser",
         "version": "0.2.0",
         "type": "module",
         "sideEffects": false,
@@ -82,7 +82,7 @@
         "hardRuntimeDeps": []
       },
       {
-        "name": "@agentix-e/microglia-core",
+        "name": "@agentix-e/microglia",
         "version": "0.1.0",
         "type": "module",
         "sideEffects": false,
@@ -174,7 +174,7 @@
         "hardRuntimeDeps": []
       },
       {
-        "name": "@agentix-e/microglia-eval",
+        "name": "@agentix-e/microglia/eval",
         "version": "0.1.0",
         "type": "module",
         "sideEffects": false,
@@ -194,7 +194,7 @@
         "hardRuntimeDeps": []
       },
       {
-        "name": "@agentix-e/microglia-node",
+        "name": "@agentix-e/microglia-server",
         "version": "0.2.0",
         "type": "module",
         "sideEffects": false,
@@ -216,7 +216,7 @@
         ]
       },
       {
-        "name": "@agentix-e/microglia-protocol",
+        "name": "@agentix-e/microglia/protocol",
         "version": "0.1.0",
         "type": "module",
         "sideEffects": false,
@@ -245,7 +245,7 @@
         "hardRuntimeDeps": []
       },
       {
-        "name": "@agentix-e/microglia-sql",
+        "name": "@agentix-e/microglia/sql",
         "version": "0.1.0",
         "type": "module",
         "sideEffects": false,
@@ -267,24 +267,24 @@
     ],
     "edges": [
       {
-        "from": "@agentix-e/microglia-browser",
-        "to": "@agentix-e/microglia-core"
+        "from": "@agentix-e/microglia/browser",
+        "to": "@agentix-e/microglia"
       },
       {
-        "from": "@agentix-e/microglia-eval",
-        "to": "@agentix-e/microglia-core"
+        "from": "@agentix-e/microglia/eval",
+        "to": "@agentix-e/microglia"
       },
       {
-        "from": "@agentix-e/microglia-eval",
-        "to": "@agentix-e/microglia-protocol"
+        "from": "@agentix-e/microglia/eval",
+        "to": "@agentix-e/microglia/protocol"
       },
       {
-        "from": "@agentix-e/microglia-eval",
-        "to": "@agentix-e/microglia-sql"
+        "from": "@agentix-e/microglia/eval",
+        "to": "@agentix-e/microglia/sql"
       },
       {
-        "from": "@agentix-e/microglia-node",
-        "to": "@agentix-e/microglia-core"
+        "from": "@agentix-e/microglia-server",
+        "to": "@agentix-e/microglia"
       }
     ]
   },

@@ -39,7 +39,7 @@ to re-run the experiments — a new sample of the same population would carry th
 arms can be re-executed against corrected gold and compared with what the run recorded. No model is
 called; the cost is statement execution against the pinned databases.
 
-- `packages/eval/src/relabel.ts` — the accounting. Two booleans per arm per question, one under each
+- `packages/microglia/src/eval/relabel.ts` — the accounting. Two booleans per arm per question, one under each
   grading; it reports both arms' accuracies under both labels, the paired delta under both, the count
   of verdict flips, and the count of questions on which *the pair* changed shape.
 - `pnpm eval:relabel --bird path.json --gold corrected.json` — the reading, with McNemar intervals

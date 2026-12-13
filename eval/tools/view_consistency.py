@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R246's cross-view consistency gate.
 
-The product's classifier lives in `packages/core/src/apply/view-consistency.ts` and is pinned by vitest. A second
+The product's classifier lives in `packages/microglia/src/apply/view-consistency.ts` and is pinned by vitest. A second
 reader that merely transcribed the manifest would agree for the wrong reason — both could share the same mistake.
 This tool re-derives every verdict, count and figure from the fixture's bytes with an implementation that shares
 no code with TypeScript. The rule comes from SPLICE (arXiv 2610.30790): keep only candidates whose utility gain is

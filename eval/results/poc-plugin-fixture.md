@@ -33,6 +33,6 @@ Generator **keyword-router** 1.0.0, loaded from `eval/plugins/keyword-router.mjs
 
 | Gate | Name | Verdict | Detail |
 |---|---|---|---|
-| V27 | third-party-module | pass | loaded from eval/plugins/keyword-router.mjs, outside packages/eval |
+| V27 | third-party-module | pass | loaded from eval/plugins/keyword-router.mjs, outside the SDK package |
 | V30 | preregistration | pass | executes prereg/R8.1-offline-fixture.md |
 | V29 | answer-rate | pass | 6/6 answered = 100.00%, floor 99.00% |

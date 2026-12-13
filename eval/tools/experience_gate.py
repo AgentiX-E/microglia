@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R254's experience gate.
 
-The product's composition lives in `packages/core/src/apply/experience-gate.ts` and is pinned by vitest. A second
+The product's composition lives in `packages/microglia/src/apply/experience-gate.ts` and is pinned by vitest. A second
 reader that merely transcribed the manifest would agree for the wrong reason - both could share the same mistake.
 This tool re-derives every verdict, reason, deciding stage, integer score, count and ablation delta from a stage
 set's bytes with an implementation that shares no code with TypeScript. The ladder is the strictest effective

@@ -47,11 +47,11 @@ gold-verified correction by tool arity (`trust` 0.50–0.90), and
 `trust = 0.8`; `confidence` there is 0.4806; activation needs `trust = 0.89`.
 Sixteen of 32 items have `support ≥ 0.8` and `confidence < 0.6`.
 
-**The repair shipped in this round.** `packages/eval/src/tau2-admission.ts` exports
+**The repair shipped in this round.** `packages/microglia/src/eval/tau2-admission.ts` exports
 `tau2EditSemantics(before, after)`, which returns `1` only when `after` is the
 `correctionEdit` shape and `before` is the driver's completion, and `undefined`
 otherwise (structural distance stays the default for every other event).
-`tau2-driver.ts` passes it as `editSemantics` to `openMicroglia`; `packages/core`
+`tau2-driver.ts` passes it as `editSemantics` to `openMicroglia`; `packages/microglia`
 is untouched. `storeCensus` now carries an item-level `admission` block
 (min/max/mean of `trust`, `support`, `confidence`, and `supportOnly`), and the
 driver prints the three means. TDD: the corpus-shaped failing test came first;

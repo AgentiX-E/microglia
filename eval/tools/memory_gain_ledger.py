@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R253's memory net-gain ledger.
 
-The product's judgement lives in `packages/core/src/apply/memory-gain-ledger.ts` and is pinned by vitest. A second
+The product's judgement lives in `packages/microglia/src/apply/memory-gain-ledger.ts` and is pinned by vitest. A second
 reader that merely transcribed the manifest would agree for the wrong reason - both could share the same mistake.
 This tool re-derives every verdict, reason, deciding arm, integer rate, count and ablation delta from a policy's
 bytes with an implementation that shares no code with TypeScript. The dual utility/safety measurement and ablation

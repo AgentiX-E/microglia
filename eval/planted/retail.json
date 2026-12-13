@@ -1,7 +1,7 @@
 {
   "domain": "retail",
   "authored": "2026-11-09",
-  "why": "R57's controlled distractor: one rule per pack, at a level fixed before the dispatch. The text is committed here so the arm cannot be authored after seeing which episodes failed, and the file's digest travels into the artefact. The level is a count of the request's content terms the rule shares (far: none, near: two or more), calibrated against this domain's own request lengths rather than against a share of them; see PLANT_BANDS in packages/eval/src/plant.ts and the amendment in prereg/R57-toxicity.md.",
+  "why": "R57's controlled distractor: one rule per pack, at a level fixed before the dispatch. The text is committed here so the arm cannot be authored after seeing which episodes failed, and the file's digest travels into the artefact. The level is a count of the request's content terms the rule shares (far: none, near: two or more), calibrated against this domain's own request lengths rather than against a share of them; see PLANT_BANDS in packages/microglia/src/eval/plant.ts and the amendment in prereg/R57-toxicity.md.",
   "rules": [
     {
       "id": "far-restock",

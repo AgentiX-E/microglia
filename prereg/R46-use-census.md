@@ -16,7 +16,7 @@ green. This dispatch is the P1 step of `TECH-DESIGN` section 17.90.
 ## What this round is not
 
 It is not an arm. No pack, rule, admission decision, scope, threshold, gate or
-line of `packages/core` changes. The dispatch inputs are R45's verbatim —
+line of `packages/microglia` changes. The dispatch inputs are R45's verbatim —
 `l4=true`, `bird=false`, `probe=false`, `l4_arms=both`, `l4_train_share=0.5`,
 `adjudicate=false`, `split=minidev` — with only `prereg` renamed, so the
 artefact name becomes `poc-sota-bird-R46-use-census.json` and R45's file is
@@ -103,7 +103,7 @@ requires; it is not computed from R45's delta or from this run's delta.
 
 One dispatch through `sota.yml`, the same scenario pair and sample as R45, two
 arms, about 1 h 20 min. No new dataset, no new model family, no change to the
-merge gate, no change to `packages/core`, `sota.yml` or any gate definition.
+merge gate, no change to `packages/microglia`, `sota.yml` or any gate definition.
 Acceptance: `pnpm check` exit 0, coverage at least 95 percent on every
 dimension, `ci.yml` green before dispatch, and both repositories pushed as
 Lambertyan.

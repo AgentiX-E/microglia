@@ -27,7 +27,7 @@ const isCode = (path) => path.endsWith('.ts') || path.endsWith('.mjs');
 const isTest = (path) => path.includes('__tests__') || path.endsWith('.test.ts');
 
 const RUNTIME_ALLOWLIST = {
-  'packages/node/package.json': new Set(['hono', '@hono/node-server']),
+  'packages/server/package.json': new Set(['hono', '@hono/node-server']),
 };
 
 const SECRET = /\b(sk-[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{20,})\b/;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R258's schema-drift gate.
 
-The product's judgement lives in `packages/core/src/apply/schema-drift.ts` and is pinned by vitest. A second
+The product's judgement lives in `packages/microglia/src/apply/schema-drift.ts` and is pinned by vitest. A second
 reader that merely transcribed the manifest would agree for the wrong reason — both could share the same mistake.
 This tool re-derives the field/value fingerprint drift, the carrier rot risk, every firing rung, the strictest
 verdict, the deciding signal, the kept ids and each ablation from a query's bytes with an implementation that

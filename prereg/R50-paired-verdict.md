@@ -54,7 +54,7 @@ on τ² retail it always will. What changes is that the *finding* gate stops
 pretending that statement is a failure of the memory.
 
 The verdict is one of three states, computed by `pairedVerdict` in
-`packages/eval/src/paired-verdict.ts` from the same two numbers the report prints:
+`packages/microglia/src/eval/paired-verdict.ts` from the same two numbers the report prints:
 
 - **HARM** — the R45 rule fired, called rather than copied. Blocking.
 - **BENEFIT** — a positive delta, `p` below 0.05, **and** `delta >= detectablePp`. The third

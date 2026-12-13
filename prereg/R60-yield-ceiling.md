@@ -59,7 +59,7 @@ appears; if nothing does, the class structure is the constraint rather than the 
 
 `TAU_TRACE_CLAIMS` moves the trace form's ceiling from 3 to **6**. The number is passed to the
 interpreter, where it becomes *both* the sentence the model reads and the count the parser keeps
-(`traceCeilingLine` in `packages/core/src/distill`), because a prompt that asks for six while the
+(`traceCeilingLine` in `packages/microglia/src/distill`), because a prompt that asks for six while the
 parser keeps two is the defect the parameter exists to remove: before this iteration the instruction
 said "at most three" in prose and the trim was whatever the caller passed.
 

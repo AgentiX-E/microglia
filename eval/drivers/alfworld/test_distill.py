@@ -1,6 +1,6 @@
 """The decisions in `distill.py`, against the competitor's arithmetic and the vectors both sides share.
 
-`rule-op-vectors.json` is a contract, not a fixture: `packages/eval/src/__tests__/rule-bank-vectors.test.ts`
+`rule-op-vectors.json` is a contract, not a fixture: `packages/microglia/src/eval/__tests__/rule-bank-vectors.test.ts`
 reads the same file and checks the TypeScript port against it. Two ports of one algorithm that are only tested
 against themselves will agree with each other and not with the paper; this file and that one are the smallest
 arrangement in which a drift between them is a red build on both sides instead of a silent divergence between

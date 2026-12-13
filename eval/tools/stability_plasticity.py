@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R266's stability-plasticity gate.
 
-The product's judgement lives in `packages/core/src/apply/stability-plasticity.ts` and is pinned by vitest.
+The product's judgement lives in `packages/microglia/src/apply/stability-plasticity.ts` and is pinned by vitest.
 A second reader that merely transcribed the manifest would agree for the wrong reason — both could share the
 same mistake. This tool re-derives each challenge's action, the strictest verdict, the deciding signal, the
 instability ratio, the id partitions and each ablation from a query's bytes with an implementation that shares

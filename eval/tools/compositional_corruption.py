@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R267's compositional-corruption gate.
 
-The product's judgement lives in `packages/core/src/apply/compositional-corruption.ts` and is pinned by vitest.
+The product's judgement lives in `packages/microglia/src/apply/compositional-corruption.ts` and is pinned by vitest.
 A second reader that merely transcribed the manifest would agree for the wrong reason — both could share the
 same mistake. This tool re-derives every field from a query's bytes with an implementation that shares no code
 with TypeScript: the occupancy ratio, the conflicting key-slot set, the complete fragment groups, the joint

@@ -7,7 +7,7 @@ functions lived inside `r56_readback.py` until R58's verifier needed them, and a
 is the defect this directory's `_pair.py` header describes: two implementations of one claim, drifting
 the first time a branch is added, with each file's self-test grading its own copy.
 
-The chain is rendered in the shape `funnelReading` prints it (`packages/protocol/src/gates.ts`), units
+The chain is rendered in the shape `funnelReading` prints it (`packages/microglia/src/protocol/gates.ts`), units
 and all, because the artefact carries that sentence too and a reader holding both should not have to
 work out whether `32 -> 30` and `32 correction(s) -> 30 candidate(s)` are the same chain.
 
@@ -23,7 +23,7 @@ from __future__ import annotations
 from typing import Any
 
 # The writer is `l4.ts`'s `noMeasurement`, and the sentence after this prefix is `funnelReading`'s.
-# `packages/eval/src/__tests__/stopped-run-sentence.test.ts` asserts that this literal and the one in
+# `packages/microglia/src/eval/__tests__/stopped-run-sentence.test.ts` asserts that this literal and the one in
 # the writer are the same, so a reworded note cannot turn the relay below into a silent `absent`.
 STOPPED_PREFIX = "The run stopped before any task was scored:"
 

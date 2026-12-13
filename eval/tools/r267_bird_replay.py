@@ -309,7 +309,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--art", type=Path, default=DEFAULT_ART)
     p.add_argument("--product", type=Path,
-                   default=Path("packages/core/dist/apply/compositional-corruption.js"))
+                   default=Path("packages/microglia/dist/apply/compositional-corruption.js"))
     p.add_argument("--write", type=Path, help="write the replay report to this path")
     p.add_argument("--self-test", action="store_true")
     args = p.parse_args(argv)

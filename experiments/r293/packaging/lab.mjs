@@ -27,11 +27,11 @@ process.stdout.on('error', (error) => {
 });
 
 const ENTRIES = {
-  'core barrel (.)': 'packages/core/src/index.ts',
-  '/kernel': 'packages/core/src/kernel/index.ts',
-  '/apply (pack)': 'packages/core/src/apply/pack.ts',
-  '/memory': 'packages/core/src/memory/index.ts',
-  '/delivery': 'packages/core/src/delivery/index.ts',
+  'core barrel (.)': 'packages/microglia/src/index.ts',
+  '/protocol': 'packages/microglia/src/protocol/index.ts',
+  '/apply (pack)': 'packages/microglia/src/apply/pack.ts',
+  '/memory': 'packages/microglia/src/memory/index.ts',
+  '/transport': 'packages/microglia/src/transport/index.ts',
 };
 
 const FORBIDDEN = [
@@ -175,7 +175,7 @@ const report = {
       p.exportsOrder.every((e) => e.subpath === './package.json' || (e.order[0] === 'types' && e.order[e.order.length - 1] === 'default')),
     ),
     sideEffectsFalse: graph.packages.every((p) => p.sideEffects === false),
-    sdkHasNoHardRuntimeDeps: (graph.packages.find((p) => p.name === '@agentix-e/microglia-core') ?? {}).hardRuntimeDeps?.length === 0,
+    sdkHasNoHardRuntimeDeps: (graph.packages.find((p) => p.name === '@agentix-e/microglia') ?? {}).hardRuntimeDeps?.length === 0,
   },
 };
 

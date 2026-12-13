@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R244's state roles, re-derived from store bytes.
 
-The product's classifier lives in `packages/core/src/apply/state-role.ts` and is pinned by vitest. A second reader
+The product's classifier lives in `packages/microglia/src/apply/state-role.ts` and is pinned by vitest. A second reader
 that merely transcribed the manifest would agree with the product for the wrong reason — both could be wrong in the
 same way, and nothing would fail. So this tool re-derives every role from the fixture's bytes with an implementation
 that shares no code with TypeScript, and the manifest is checked against it two ways:

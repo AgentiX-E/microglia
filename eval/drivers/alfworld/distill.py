@@ -15,12 +15,12 @@ treatment wearing the same arm's name.
   `You will be given successful tasks trials in which you were placed in a household environment and tasks
   to complete.` and the human template that ends with the operation format and the "list is full" suffix;
 * `parse_rules` reads the four operations out of the reply, and `update_rules` applies them with the vote
-  arithmetic that `packages/eval/src/rule-bank.ts` already ports for the TypeScript side.
+  arithmetic that `packages/microglia/src/eval/rule-bank.ts` already ports for the TypeScript side.
 
 This file is the same arithmetic in Python, because the ALFWorld lane runs in Python on a runner that has
 `textworld` and no `node` guarantee. Two implementations of one arithmetic is a drift hazard, so the hazard
 is handled rather than tolerated: `rule-op-vectors.json` beside this file is a shared contract, and both
-`test_distill.py` and `packages/eval/src/__tests__/rule-bank-vectors.test.ts` read it. A port that starts
+`test_distill.py` and `packages/microglia/src/eval/__tests__/rule-bank-vectors.test.ts` read it. A port that starts
 agreeing with itself and not with the other side fails two builds, not none.
 
 **The one path the competitor uses that this file cannot.** ExpeL's first critique pass compares a

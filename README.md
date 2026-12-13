@@ -8,8 +8,8 @@ the next request. It ships no UI, opens no socket, and requires no service. It r
 browser.
 
 ```ts
-import { openMicroglia } from '@agentix-e/microglia-core';
-import { EmbeddedMemory, JsonlJournal } from '@agentix-e/microglia-core/memory';
+import { openMicroglia } from '@agentix-e/microglia';
+import { EmbeddedMemory, JsonlJournal } from '@agentix-e/microglia/memory';
 
 const store = await EmbeddedMemory.open(new JsonlJournal({ dir: './.microglia' }));
 const mg = await openMicroglia({ app: 'nl2charts', namespace: 'acme', store });
@@ -88,10 +88,10 @@ const pack = await mg.recall({ task: 'ticket.classify', text: subject, scope: { 
 
 | Package | Role | Runtime dependencies |
 |---|---|---|
-| `@agentix-e/microglia-core` | The library: domain model, store, distillation, pack construction, facade, provider contracts | none |
-| `@agentix-e/microglia-node` | HTTP ingestion and recall on Hono, an MCP tool surface (`POST /v1/mcp`), DeepSeek and Zhipu providers | core, `hono` |
-| `@agentix-e/microglia-browser` | Client with an offline outbox; talks to the node server | core |
-| `@agentix-e/microglia-protocol` | The measurement apparatus: 39 validity gates, their publication order, and the `LaneAdapter` contract a scenario implements to be scored by it | none |
+| `@agentix-e/microglia` | The library: domain model, store, distillation, pack construction, facade, provider contracts | none |
+| `@agentix-e/microglia-server` | HTTP ingestion and recall on Hono, an MCP tool surface (`POST /v1/mcp`), DeepSeek and Zhipu providers | core, `hono` |
+| `@agentix-e/microglia/browser` | Client with an offline outbox; talks to the node server | core |
+| `@agentix-e/microglia/protocol` | The measurement apparatus: 39 validity gates, their publication order, and the `LaneAdapter` contract a scenario implements to be scored by it | none |
 
 `core` is the whole mechanism in one install and has **no runtime dependency**, so it bundles for the
 browser unchanged. `protocol` is the exception to "the library is the product": it is the instrument that
@@ -106,9 +106,9 @@ instrument, and the audit that says so is committed beside the lane. Its modules
 subpaths, which is how a host that only needs retrieval keeps the distiller out of its bundle:
 
 ```ts
-import { buildPack } from '@agentix-e/microglia-core/apply';   // retrieval only
-import { EmbeddedMemory } from '@agentix-e/microglia-core/memory';
-import { registerProvider } from '@agentix-e/microglia-core/providers';
+import { buildPack } from '@agentix-e/microglia/apply';   // retrieval only
+import { EmbeddedMemory } from '@agentix-e/microglia/memory';
+import { registerProvider } from '@agentix-e/microglia/transport';
 ```
 
 | Subpath | Contents |
@@ -125,9 +125,9 @@ import { registerProvider } from '@agentix-e/microglia-core/providers';
 ## Install
 
 ```bash
-pnpm add @agentix-e/microglia-core            # a host that is one process
-pnpm add @agentix-e/microglia-node           # a host that wants an HTTP boundary
-pnpm add @agentix-e/microglia-browser        # a front-end that talks to it
+pnpm add @agentix-e/microglia            # a host that is one process
+pnpm add @agentix-e/microglia-server           # a host that wants an HTTP boundary
+pnpm add @agentix-e/microglia/browser        # a front-end that talks to it
 ```
 
 Node 20 or newer. ESM only. No native modules.
@@ -136,13 +136,13 @@ Node 20 or newer. ESM only. No native modules.
 
 **In one process.** `core` only: the facade reads a journal from disk, your code calls it.
 
-**Behind HTTP.** `@agentix-e/microglia-node` serves five endpoints — `POST /v1/feedback`,
+**Behind HTTP.** `@agentix-e/microglia-server` serves five endpoints — `POST /v1/feedback`,
 `GET /v1/recall`, `POST /v1/distill`, `GET /v1/knowledge`, `GET /v1/health` — so a browser never holds
 your model key or your store.
 
 ```ts
-import { createServer } from '@agentix-e/microglia-node';
-import { deepseekProvider } from '@agentix-e/microglia-node';
+import { createServer } from '@agentix-e/microglia-server';
+import { deepseekProvider } from '@agentix-e/microglia-server';
 
 const server = await createServer({
   dir: './.microglia',
@@ -152,11 +152,11 @@ const server = await createServer({
 });
 ```
 
-**In the tab.** `@agentix-e/microglia-browser` queues a correction before sending it, so a tab that
+**In the tab.** `@agentix-e/microglia/browser` queues a correction before sending it, so a tab that
 closes mid-edit does not lose the only signal worth collecting:
 
 ```ts
-import { createClient, persistedOutbox } from '@agentix-e/microglia-browser';
+import { createClient, persistedOutbox } from '@agentix-e/microglia/browser';
 
 const mg = createClient({
   endpoint: 'https://api.example.com',
@@ -802,16 +802,19 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `core` | 82 | 22,953 | **0** |
 | `protocol` | 3 | 1,922 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 200 | 60,281 | 25, each with a written reason |
+| `eval` | 200 | 60,377 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,309 | 0 |
 
-**The scenario is 2.2% of the production tree and none of it is in the library.** `core` names no
+**The adapter is 2.2% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
-render SQL. The 25 modules that keep a scenario word outside the adapter each carry a reason in the
-source, from *the dataset loader* to *the lane that has not been split yet*, and the gate fails if
-a 26th arrives without one.
+render SQL. The 34 modules that keep a scenario word outside the adapter each carry a reason in the
+source, from *the dataset loader* to *the lane that has not been split yet*, and the gate fails if a
+35th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
+one: the specifier `../sql/sql-diff.js` names the layer exactly as `@agentix-e/microglia-sql` did, and
+eight modules that had always imported the differ had been missing from a ledger generated before they
+did.
 
 Three things make this a measurement rather than a claim:
 
@@ -1024,7 +1027,7 @@ the repository compared the two and no line that looks like a configuration chan
 both halves and total in the product.
 
 So the shipped configuration is **a record with five fields** —
-[`packages/core/src/kernel/serve-profile.ts`](packages/core/src/kernel/serve-profile.ts) — and both sides read
+[`packages/microglia/src/kernel/serve-profile.ts`](packages/microglia/src/kernel/serve-profile.ts) — and both sides read
 it: `createServer` spreads `serveOptions()`, an eval control arm spreads the same call, and
 `eval/results/serve-profile.json` carries, per field, either the reading that chose the shipped value or a
 written reason there is none.
@@ -1056,7 +1059,7 @@ the artefact could see the second. That is closed below.
 
 ### A treatment arm is the profile plus the fields the dispatch named
 
-`armServeOf()` — [`packages/eval/src/arm-serve.ts`](packages/eval/src/arm-serve.ts) — builds an arm's host
+`armServeOf()` — [`packages/microglia/src/eval/arm-serve.ts`](packages/microglia/src/eval/arm-serve.ts) — builds an arm's host
 options by starting from `serveOptions()` and overlaying only the fields the dispatch named. The driver spreads
 the result instead of writing its own keys, so **no knob can be set outside the mechanism**, and every field that
 moved is named with the variable or reading that moved it:
@@ -1087,7 +1090,7 @@ literal while the driver had been counting provider calls since R103 and the pai
 One run therefore had two answers in two files.
 
 An arm's bill is now read once, by
-[`packages/eval/src/arm-bill.ts`](packages/eval/src/arm-bill.ts), into **three states that are never spelled the
+[`packages/microglia/src/eval/arm-bill.ts`](packages/microglia/src/eval/arm-bill.ts), into **three states that are never spelled the
 same way**:
 
 | state | what was measured | written as |
@@ -1317,16 +1320,29 @@ cheap design and the one the literature's +23.9 describes.
 ## Repository layout
 
 ```
-packages/core     the library, behind five subpath exports
-packages/protocol the validity gates, paired statistics, artefact schema and lane contract
-packages/sql      the text-to-SQL adapter: execution, guards, schema linking, diffs — 1,956 lines
-packages/node     Hono routes, vendor providers, server bootstrap
-packages/browser  fetch client and offline outbox
-packages/eval     the benchmark instrument (private, not published); lanes in src/bin/
-bench/        the ablation study and its gate report
-scripts/      the quality audit that CI runs
-docs/         user guide, architecture, glossary
+packages/microglia   the SDK: one install, eleven entries, zero runtime dependencies
+  ├─ .               openMicroglia and the run handle (capture, recall, distill)
+  ├─ /protocol       contracts, pure algorithms, and the publication gates
+  ├─ /capture        the facade, feedback normalisation, export, erasure
+  ├─ /apply          pack construction, 23 gates, MMR, rendering
+  ├─ /distill        rules interpreter, model interpreter, retrospection
+  ├─ /memory         embedded store, lexical index, portable journal
+  ├─ /memory/node    the JSONL journal, the only entry that touches the filesystem
+  ├─ /transport      signed delivery events and the model-provider registry
+  ├─ /browser        fetch client and offline outbox
+  ├─ /eval           the benchmark instrument (ships for hosts that re-run our readings)
+  └─ /sql            the text-to-SQL adapter: execution, guards, schema linking, diffs
+packages/server      Hono routes, MCP, storage adapters (`/stores`); depends on the SDK, never the reverse
+bench/               the ablation study and its gate report
+scripts/             the quality audit that CI runs
+docs/                user guide, architecture, glossary
 ```
+
+The layer names in the table above (`core`, `protocol`, `sql`, `eval`, `browser`, `node`) are now
+directories inside `packages/microglia/src`, not packages beside it: `node` is `packages/server/src`
+and `core` is the package root minus the four directories under it. The walk that produces the table
+reads `LAYER_SOURCES` in `src/eval/coupling.ts`, so the mapping is stated once and every reading of it —
+the command, the README test and the ledger check — agrees.
 
 ## Development
 
@@ -1337,7 +1353,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.95 / 99.74 / 100 / 99.95** over **7,492 tests**; the branch arms that remain uncovered are
+**99.83 / 99.60 / 99.91 / 99.83** over **7,717 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

@@ -39,7 +39,7 @@ Three refusals, each of them a state that would otherwise produce a number about
 
 And one rule that is arithmetic rather than policy: a task with fewer than `k` scoreable trials leaves the
 `pass^k` denominator. Averaging it as a zero is the biased estimate this lane exists to avoid — the same rule
-`packages/eval/src/l4.ts` implements on the TypeScript side and for the same reason.
+`packages/microglia/src/eval/l4.ts` implements on the TypeScript side and for the same reason.
 
 Usage:
   python3 eval/drivers/tau2/note_pilot.py --control c-5.log,c-9.log --treatment t-5.log,t-9.log \\

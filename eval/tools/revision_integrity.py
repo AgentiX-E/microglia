@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R249's revision-integrity gate.
 
-The product's audit lives in `packages/core/src/apply/revision-integrity.ts` and is pinned by vitest. A second reader
+The product's audit lives in `packages/microglia/src/apply/revision-integrity.ts` and is pinned by vitest. A second reader
 that merely transcribed the manifest would agree for the wrong reason - both could share the same mistake. This tool
 re-derives every verdict, reason and count from the fixture's bytes with an implementation that shares no code with
 TypeScript. The rule comes from two papers: Deploy-Time Memory (arXiv 2606.10062) measures a Forgetting Residual Score

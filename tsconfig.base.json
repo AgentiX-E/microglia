@@ -23,47 +23,44 @@
     "forceConsistentCasingInFileNames": true,
     "baseUrl": ".",
     "paths": {
-      "@agentix-e/microglia-core": [
-        "packages/core/src/index.ts"
+      "@agentix-e/microglia": [
+        "packages/microglia/src/index.ts"
       ],
-      "@agentix-e/microglia-core/kernel": [
-        "packages/core/src/kernel/index.ts"
+      "@agentix-e/microglia/protocol": [
+        "packages/microglia/src/protocol/index.ts"
       ],
-      "@agentix-e/microglia-core/memory": [
-        "packages/core/src/memory/index.ts"
+      "@agentix-e/microglia/capture": [
+        "packages/microglia/src/capture/index.ts"
       ],
-      "@agentix-e/microglia-core/distill": [
-        "packages/core/src/distill/index.ts"
+      "@agentix-e/microglia/apply": [
+        "packages/microglia/src/apply/index.ts"
       ],
-      "@agentix-e/microglia-core/apply": [
-        "packages/core/src/apply/index.ts"
+      "@agentix-e/microglia/distill": [
+        "packages/microglia/src/distill/index.ts"
       ],
-      "@agentix-e/microglia-core/capture": [
-        "packages/core/src/capture/index.ts"
+      "@agentix-e/microglia/memory": [
+        "packages/microglia/src/memory/index.ts"
       ],
-      "@agentix-e/microglia-core/delivery": [
-        "packages/core/src/delivery/index.ts"
+      "@agentix-e/microglia/memory/node": [
+        "packages/microglia/src/memory/node.ts"
       ],
-      "@agentix-e/microglia-protocol": [
-        "packages/protocol/src/index.ts"
+      "@agentix-e/microglia/transport": [
+        "packages/microglia/src/transport/index.ts"
       ],
-      "@agentix-e/microglia-protocol/adapter": [
-        "packages/protocol/src/adapter.ts"
+      "@agentix-e/microglia/browser": [
+        "packages/microglia/src/browser/index.ts"
       ],
-      "@agentix-e/microglia-eval": [
-        "packages/eval/src/index.ts"
+      "@agentix-e/microglia/eval": [
+        "packages/microglia/src/eval/index.ts"
       ],
-      "@agentix-e/microglia-sql": [
-        "packages/sql/src/index.ts"
+      "@agentix-e/microglia/sql": [
+        "packages/microglia/src/sql/index.ts"
       ],
-      "@agentix-e/microglia-node": [
-        "packages/node/src/index.ts"
+      "@agentix-e/microglia-server": [
+        "packages/server/src/index.ts"
       ],
-      "@agentix-e/microglia-browser": [
-        "packages/browser/src/index.ts"
-      ],
-      "@agentix-e/microglia-core/providers": [
-        "packages/core/src/providers/index.ts"
+      "@agentix-e/microglia-server/stores": [
+        "packages/server/src/stores/index.ts"
       ]
     }
   }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R262's obsolete-competition assembly gate.
 
-The product's judgement lives in `packages/core/src/apply/obsolete-competition.ts` and is pinned by vitest. A
+The product's judgement lives in `packages/microglia/src/apply/obsolete-competition.ts` and is pinned by vitest. A
 second reader that merely transcribed the manifest would agree for the wrong reason — both could share the
 same mistake. This tool re-derives the injection window, the store-wide superseder map, every firing rung,
 the strictest verdict, the deciding signal, the token-freedom accounting and each ablation from a query's

@@ -604,7 +604,7 @@ by the bare model against 41.4%) and pack size was not assigned.
 | "Semantic search" | *lexical retrieval with an optional embedding channel* | BM25 is the default because it wins on the measured workloads |
 | "Hallucination" | *defect family*, *correction* | A correction is about a specific wrong output, not a model property |
 
-**Subpath export** — a named entry into one package (`@agentix-e/microglia-core/apply`). It lets a
+**Subpath export** — a named entry into one package (`@agentix-e/microglia/apply`). It lets a
 host import one module without importing the package's whole graph, which is what keeps "one
 install" from meaning "one bundle".
 
@@ -751,7 +751,7 @@ See also: scope, tier, reason code in `USER-GUIDE` §3.1.
 **Candidate contract** — The interface between a generator and the harness: a module exporting
 `contract`, `name`, `version` and `generate(request)`, where the request carries the question, its
 evidence and the schema. Deliberately minimal, so a third party can be measured without porting their
-system into ours, and deliberately placed outside `packages/eval`, which the loader enforces.
+system into ours, and deliberately placed outside `packages/microglia/src/eval`, which the loader enforces.
 
 **Run artefact** — One run as a JSON document: the generator, every case with its answer or the reason
 there is none, the metrics those cases imply, and the gates that judged them. Published as a JSON
@@ -1218,15 +1218,19 @@ the record publishes both for the same arm: `values` is **+1.17pp against `none`
 `full`**. Neither is wrong and they answer different questions, which is why every row in the resolution
 ledger carries its `control` in the row and in the contrast name.
 
-**Adapter (layer)** — The package that owns everything a scenario needs and nothing else:
-`@agentix-e/microglia-sql` holds the seven modules that execute, guard, differ, link and render SQL,
-**1,766 lines**. The cut is one question about a signature — *does the function mention a database?* —
-and the reason it is a package rather than a folder is that a rule can only be enforced across a
-boundary the compiler can see.
+**Adapter (layer)** — The layer that owns everything a scenario needs and nothing else:
+`packages/microglia/src/sql` holds the seven modules that execute, guard, differ, link and render SQL,
+**1,956 lines**, and it is the only layer whose files are all classified `adapter`. The cut is one
+question about a signature — *does the function mention a database?* — and the reason the rule holds is
+that `V72` requires every module outside this layer that names a database to carry a written reason, so
+the boundary is enforced by a gate rather than by a folder the compiler cannot see.
 
 **Layer rank** — `core ← protocol ← sql ← eval`, with `browser` beside `eval` and `node` above
-`browser`. A package may import only from a strictly lower rank, and `V73` fails the build on any edge
-that points at an equal or higher one. Five edges exist today and every one is downward.
+`browser`. A layer may import only from a strictly lower rank, and `V73` fails the build on any edge
+that points at an equal or higher one. Five edges exist today and every one is downward. Since the merge
+that put five of the six layers in one package, the edge is read from the source text — a relative
+`../sql/x.js` crosses a layer exactly as `@agentix-e/microglia/sql` did — because a manifest no longer
+records it.
 
 **Coupling (of a module)** — Whether the module names a database in **code**, by the strict list
 `sql`, `sqlite`, `nl2sql`, `text-to-sql`, `bird`, `m-schema`. Comments are excluded, because a module
@@ -1234,13 +1238,15 @@ that explains why it is *not* SQL-specific is not coupled to SQL. `query`, `sche
 `column` are excluded on purpose: they are also a memory store's vocabulary, and a gate that cries wolf
 gets suppressed.
 
-**Deferral** — A module outside `packages/sql` that names a scenario anyway, with the dependency that
-keeps it there written into `DEFERRALS`. There are twelve, from *the dataset loader* through *the
-record field is a string* to *the lane that has not been split yet*. A thirteenth cannot arrive
+**Deferral** — A module outside `packages/microglia/src/sql` that names a scenario anyway, with the dependency that
+keeps it there written into `DEFERRALS`. There are thirty-four, from *the dataset loader* through *the
+record field is a string* to *the lane that has not been split yet*. The count rose from twelve in the
+merge: eight modules had always imported the differ, and the ledger that lacked them had been generated
+before they did — the specifier changed shape, the coupling did not. A thirty-fifth cannot arrive
 silently: `V72` fails until it is moved or a reason is written.
 
-**Verdict** — `adapter` (it lives in the adapter package), `deferred` (it names a scenario and has a
-reason), or `general` (it names none). The verdict is derived from the package and the word count, so a
+**Verdict** — `adapter` (it lives in the adapter layer), `deferred` (it names a scenario and has a
+reason), or `general` (it names none). The verdict is derived from the layer and the word count, so a
 row cannot disagree with where the file is.
 
 **Cross-domain arm** — An arm that learns from one scenario and is scored on another: the store is
@@ -2207,7 +2213,7 @@ therefore one that is not dispatched.
 between the reach and the split's minimum detectable effect; a ceiling below the mde is a null by construction.
 
 **Serve profile** — The five knobs a deployment actually ships (`budget`, `note`, `budgetBasis`, `speakMargin`,
-`credit`), held as data in `packages/core/src/kernel/serve-profile.ts` and read by the product (`createServer`)
+`credit`), held as data in `packages/microglia/src/kernel/serve-profile.ts` and read by the product (`createServer`)
 and by an eval control arm through `serveOptions()`. A field's value `null` means "the library's own default" and
 is deliberately distinct from the default's value: `speakMargin: 0` attaches `pack.decision` where an absent
 margin does not.
@@ -3208,7 +3214,7 @@ external benchmark submission, not a storage mechanism.
 HTTP status, error code and message: a rate limit, a spend window, a key quota, a subscription
 cap, an insufficient balance, a server fault, or a client refusal. A `429` is a family of these,
 not a single verdict; out of credit is an HTTP `403 INSUFFICIENT_BALANCE`. Fifteen families are
-defined in `packages/eval/src/quota-disposition.ts`.
+defined in `packages/microglia/src/eval/quota-disposition.ts`.
 
 **Disposition (R245)** — one of three actions a driver takes from a quota family: `retry` (a rate
 limit or server fault — back off and re-send), `wait-until` (a window or cap — stop and report the

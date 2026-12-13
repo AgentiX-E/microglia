@@ -1,6 +1,6 @@
 {
-  "note": "The shared contract for ExpeL's rule arithmetic. Read by eval/drivers/alfworld/test_distill.py (Python) and packages/eval/src/__tests__/rule-bank-vectors.test.ts (TypeScript). Any case that one side passes and the other fails is a drift between distill.py and rule-bank.ts, which is the failure mode two ports of one algorithm have.",
-  "source": "agent/expel.py@LeapLabTHU/ExpeL:e41ec9a2 (parse_rules, update_rules); ported to packages/eval/src/rule-bank.ts",
+  "note": "The shared contract for ExpeL's rule arithmetic. Read by eval/drivers/alfworld/test_distill.py (Python) and packages/microglia/src/eval/__tests__/rule-bank-vectors.test.ts (TypeScript). Any case that one side passes and the other fails is a drift between distill.py and rule-bank.ts, which is the failure mode two ports of one algorithm have.",
+  "source": "agent/expel.py@LeapLabTHU/ExpeL:e41ec9a2 (parse_rules, update_rules); ported to packages/microglia/src/eval/rule-bank.ts",
   "cases": [
     {
       "name": "an add starts at two votes",

@@ -2,7 +2,7 @@ name: note-pilot
 
 # R206a — the pilot, in its own file because the arm is a different shape.
 #
-# The pack lane's driver (`packages/eval/src/bin/tau2-driver.ts`) builds a store, splits a corpus, pins a query
+# The pack lane's driver (`packages/microglia/src/eval/bin/tau2-driver.ts`) builds a store, splits a corpus, pins a query
 # and pairs two arms through a sidecar service. R206 runs `microglia_agent` with no facade at all, `--rounds 4`
 # and one file the runner writes between rounds, so its argv is four words long and its reading is three blocks
 # of counters. Teaching a 1,900-line driver a second shape would mean its own pair of arms could disagree about

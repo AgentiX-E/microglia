@@ -1714,7 +1714,7 @@ def _attempts_of(document: dict, k: int = 1) -> dict:
     """The `pass^k` outcome per task: one when its first `k` attempts all passed, zero otherwise.
 
     A task with fewer than `k` attempts **leaves the map** rather than counting as a failure — the same rule
-    `note_pilot.py` applies to a `pass^k` denominator and `packages/eval/src/l4.ts` applies on the TypeScript side.
+    `note_pilot.py` applies to a `pass^k` denominator and `packages/microglia/src/eval/l4.ts` applies on the TypeScript side.
     Filling it with a zero would report "reliably fails" about a task nobody tried twice, which is the defect this
     lane has caught once already in a different coat.
     """

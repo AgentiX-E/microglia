@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R252's confidence and abstention gate.
 
-The product's judgement lives in `packages/core/src/apply/memory-confidence.ts` and is pinned by vitest. A second
+The product's judgement lives in `packages/microglia/src/apply/memory-confidence.ts` and is pinned by vitest. A second
 reader that merely transcribed the manifest would agree for the wrong reason — both could share the same mistake.
 This tool re-derives every verdict, reason, deciding id, count and deciding score from an episode's bytes with an
 implementation that shares no code with TypeScript. The scoring follows MMA's Confidence Module

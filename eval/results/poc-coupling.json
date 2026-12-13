@@ -5,10 +5,10 @@
   "scanned": 300,
   "totals": {
     "modules": 300,
-    "lines": 88701,
+    "lines": 88797,
     "adapterLines": 1956,
-    "deferredLines": 9918,
-    "coupledShare": 0.1324
+    "deferredLines": 12333,
+    "coupledShare": 0.1595
   },
   "layers": [
     {
@@ -42,10 +42,10 @@
       "layer": "eval",
       "productionModules": 200,
       "modules": 200,
-      "lines": 60281,
+      "lines": 60377,
       "adapterLines": 0,
-      "deferredLines": 9918,
-      "coupled": 25
+      "deferredLines": 12333,
+      "coupled": 34
     },
     {
       "layer": "browser",
@@ -76,13 +76,13 @@
     {
       "from": "eval",
       "to": "core",
-      "files": 74,
+      "files": 72,
       "upward": false
     },
     {
       "from": "eval",
       "to": "protocol",
-      "files": 10,
+      "files": 12,
       "upward": false
     },
     {
@@ -102,7 +102,7 @@
     {
       "pkg": "eval",
       "module": "artefacts",
-      "path": "packages/eval/src/artefacts.ts",
+      "path": "packages/microglia/src/eval/artefacts.ts",
       "lines": 169,
       "words": [
         "sqlite",
@@ -114,7 +114,7 @@
     {
       "pkg": "eval",
       "module": "artifact-pool",
-      "path": "packages/eval/src/artifact-pool.ts",
+      "path": "packages/microglia/src/eval/artifact-pool.ts",
       "lines": 125,
       "words": [
         "sql"
@@ -125,7 +125,7 @@
     {
       "pkg": "eval",
       "module": "artifact-schema",
-      "path": "packages/eval/src/artifact-schema.ts",
+      "path": "packages/microglia/src/eval/artifact-schema.ts",
       "lines": 348,
       "words": [
         "sql"
@@ -136,7 +136,7 @@
     {
       "pkg": "eval",
       "module": "assertion",
-      "path": "packages/eval/src/assertion.ts",
+      "path": "packages/microglia/src/eval/assertion.ts",
       "lines": 313,
       "words": [
         "sql"
@@ -147,7 +147,7 @@
     {
       "pkg": "eval",
       "module": "bird-data",
-      "path": "packages/eval/src/bird-data.ts",
+      "path": "packages/microglia/src/eval/bird-data.ts",
       "lines": 486,
       "words": [
         "sql",
@@ -159,7 +159,7 @@
     {
       "pkg": "eval",
       "module": "bird-rows",
-      "path": "packages/eval/src/bird-rows.ts",
+      "path": "packages/microglia/src/eval/bird-rows.ts",
       "lines": 175,
       "words": [
         "sql"
@@ -170,7 +170,7 @@
     {
       "pkg": "eval",
       "module": "content-signal",
-      "path": "packages/eval/src/content-signal.ts",
+      "path": "packages/microglia/src/eval/content-signal.ts",
       "lines": 219,
       "words": [
         "sql"
@@ -180,9 +180,20 @@
     },
     {
       "pkg": "eval",
+      "module": "corpus",
+      "path": "packages/microglia/src/eval/corpus.ts",
+      "lines": 160,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "imports `diffQueries` to describe how an edited answer differs from its predecessor; it holds no connection and executes nothing"
+    },
+    {
+      "pkg": "eval",
       "module": "coupling",
-      "path": "packages/eval/src/coupling.ts",
-      "lines": 517,
+      "path": "packages/microglia/src/eval/coupling.ts",
+      "lines": 611,
       "words": [
         "sql",
         "sqlite",
@@ -196,8 +207,30 @@
     },
     {
       "pkg": "eval",
+      "module": "diff-corpus",
+      "path": "packages/microglia/src/eval/diff-corpus.ts",
+      "lines": 66,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the same differ over a pair of corpora; it reads two documents and computes a delta"
+    },
+    {
+      "pkg": "eval",
+      "module": "empty-result",
+      "path": "packages/microglia/src/eval/empty-result.ts",
+      "lines": 124,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "classifies an empty attempt against the gold query by table set and value; it reads shapes and writes no statement"
+    },
+    {
+      "pkg": "eval",
       "module": "exemplars",
-      "path": "packages/eval/src/exemplars.ts",
+      "path": "packages/microglia/src/eval/exemplars.ts",
       "lines": 215,
       "words": [
         "sql"
@@ -207,8 +240,19 @@
     },
     {
       "pkg": "eval",
+      "module": "feature-overlap",
+      "path": "packages/microglia/src/eval/feature-overlap.ts",
+      "lines": 97,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "takes the `QueryDelta` type from the differ so its features and the differ agree by construction, and computes no query"
+    },
+    {
+      "pkg": "eval",
       "module": "gate-matrix",
-      "path": "packages/eval/src/gate-matrix.ts",
+      "path": "packages/microglia/src/eval/gate-matrix.ts",
       "lines": 118,
       "words": [
         "bird"
@@ -218,8 +262,19 @@
     },
     {
       "pkg": "eval",
+      "module": "gate-stability",
+      "path": "packages/microglia/src/eval/gate-stability.ts",
+      "lines": 333,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "takes `GroundingMode` from the schema reader so a gate and the adapter cannot disagree about what \"grounded\" means; it opens nothing"
+    },
+    {
+      "pkg": "eval",
       "module": "gold-revision",
-      "path": "packages/eval/src/gold-revision.ts",
+      "path": "packages/microglia/src/eval/gold-revision.ts",
       "lines": 209,
       "words": [
         "sql"
@@ -230,7 +285,7 @@
     {
       "pkg": "eval",
       "module": "judge",
-      "path": "packages/eval/src/judge.ts",
+      "path": "packages/microglia/src/eval/judge.ts",
       "lines": 295,
       "words": [
         "sql"
@@ -241,7 +296,7 @@
     {
       "pkg": "eval",
       "module": "lane-scope",
-      "path": "packages/eval/src/lane-scope.ts",
+      "path": "packages/microglia/src/eval/lane-scope.ts",
       "lines": 118,
       "words": [
         "bird"
@@ -251,8 +306,19 @@
     },
     {
       "pkg": "eval",
+      "module": "link-bind",
+      "path": "packages/microglia/src/eval/link-bind.ts",
+      "lines": 410,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "links a table shape to the tokens of a question; the adapter supplies the shape, this module supplies the binding"
+    },
+    {
+      "pkg": "eval",
       "module": "pack-copy",
-      "path": "packages/eval/src/pack-copy.ts",
+      "path": "packages/microglia/src/eval/pack-copy.ts",
       "lines": 837,
       "words": [
         "sql"
@@ -263,8 +329,8 @@
     {
       "pkg": "eval",
       "module": "plugin",
-      "path": "packages/eval/src/plugin.ts",
-      "lines": 420,
+      "path": "packages/microglia/src/eval/plugin.ts",
+      "lines": 422,
       "words": [
         "sql"
       ],
@@ -274,7 +340,7 @@
     {
       "pkg": "eval",
       "module": "pool",
-      "path": "packages/eval/src/pool.ts",
+      "path": "packages/microglia/src/eval/pool.ts",
       "lines": 551,
       "words": [
         "sql"
@@ -284,8 +350,19 @@
     },
     {
       "pkg": "eval",
+      "module": "query-diff",
+      "path": "packages/microglia/src/eval/query-diff.ts",
+      "lines": 615,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "joins the differ's description of an edit to the outcome that followed it; the statements are strings it carries, not statements it runs"
+    },
+    {
+      "pkg": "eval",
       "module": "reconstruct",
-      "path": "packages/eval/src/reconstruct.ts",
+      "path": "packages/microglia/src/eval/reconstruct.ts",
       "lines": 144,
       "words": [
         "sql"
@@ -295,8 +372,19 @@
     },
     {
       "pkg": "eval",
+      "module": "referent",
+      "path": "packages/microglia/src/eval/referent.ts",
+      "lines": 105,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "asks `sqlShapeOf` what a statement refers to so that a follow-up question can be resolved against it; it executes nothing"
+    },
+    {
+      "pkg": "eval",
       "module": "reproduction",
-      "path": "packages/eval/src/reproduction.ts",
+      "path": "packages/microglia/src/eval/reproduction.ts",
       "lines": 271,
       "words": [
         "bird",
@@ -308,7 +396,7 @@
     {
       "pkg": "eval",
       "module": "retry-trigger",
-      "path": "packages/eval/src/retry-trigger.ts",
+      "path": "packages/microglia/src/eval/retry-trigger.ts",
       "lines": 169,
       "words": [
         "sql"
@@ -318,8 +406,19 @@
     },
     {
       "pkg": "eval",
+      "module": "reuse-ceiling",
+      "path": "packages/microglia/src/eval/reuse-ceiling.ts",
+      "lines": 409,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "asks `sqlShapeOf` for the columns a statement names, so the ceiling it reports uses the adapter's definition of a column rather than a second one"
+    },
+    {
+      "pkg": "eval",
       "module": "rose-vec",
-      "path": "packages/eval/src/rose-vec.ts",
+      "path": "packages/microglia/src/eval/rose-vec.ts",
       "lines": 220,
       "words": [
         "sql"
@@ -330,7 +429,7 @@
     {
       "pkg": "eval",
       "module": "selector",
-      "path": "packages/eval/src/selector.ts",
+      "path": "packages/microglia/src/eval/selector.ts",
       "lines": 386,
       "words": [
         "sql"
@@ -341,7 +440,7 @@
     {
       "pkg": "eval",
       "module": "sota",
-      "path": "packages/eval/src/sota.ts",
+      "path": "packages/microglia/src/eval/sota.ts",
       "lines": 2650,
       "words": [
         "sql",
@@ -354,7 +453,7 @@
     {
       "pkg": "eval",
       "module": "validity",
-      "path": "packages/eval/src/validity.ts",
+      "path": "packages/microglia/src/eval/validity.ts",
       "lines": 324,
       "words": [
         "sql"
@@ -365,7 +464,7 @@
     {
       "pkg": "eval",
       "module": "value-correction",
-      "path": "packages/eval/src/value-correction.ts",
+      "path": "packages/microglia/src/eval/value-correction.ts",
       "lines": 313,
       "words": [
         "sql"
@@ -376,7 +475,7 @@
     {
       "pkg": "eval",
       "module": "width",
-      "path": "packages/eval/src/width.ts",
+      "path": "packages/microglia/src/eval/width.ts",
       "lines": 326,
       "words": [
         "bird"
@@ -387,7 +486,7 @@
     {
       "pkg": "sql",
       "module": "m-schema",
-      "path": "packages/sql/src/m-schema.ts",
+      "path": "packages/microglia/src/sql/m-schema.ts",
       "lines": 183,
       "words": [
         "sqlite"
@@ -398,7 +497,7 @@
     {
       "pkg": "sql",
       "module": "schema-link",
-      "path": "packages/sql/src/schema-link.ts",
+      "path": "packages/microglia/src/sql/schema-link.ts",
       "lines": 425,
       "words": [
         "sql"
@@ -409,7 +508,7 @@
     {
       "pkg": "sql",
       "module": "sql-diff",
-      "path": "packages/sql/src/sql-diff.ts",
+      "path": "packages/microglia/src/sql/sql-diff.ts",
       "lines": 574,
       "words": [
         "sql"
@@ -420,7 +519,7 @@
     {
       "pkg": "sql",
       "module": "sql-exec",
-      "path": "packages/sql/src/sql-exec.ts",
+      "path": "packages/microglia/src/sql/sql-exec.ts",
       "lines": 324,
       "words": [
         "sql",
@@ -432,7 +531,7 @@
     {
       "pkg": "sql",
       "module": "sql-guard",
-      "path": "packages/sql/src/sql-guard.ts",
+      "path": "packages/microglia/src/sql/sql-guard.ts",
       "lines": 324,
       "words": [
         "sql",
@@ -512,21 +611,7 @@
     },
     {
       "pkg": "eval",
-      "module": "diff-corpus",
-      "words": [
-        "bird"
-      ]
-    },
-    {
-      "pkg": "eval",
       "module": "embed-probe",
-      "words": [
-        "bird"
-      ]
-    },
-    {
-      "pkg": "eval",
-      "module": "empty-result",
       "words": [
         "bird"
       ]
@@ -581,13 +666,6 @@
       "module": "lexicon",
       "words": [
         "sql"
-      ]
-    },
-    {
-      "pkg": "eval",
-      "module": "link-bind",
-      "words": [
-        "sqlite"
       ]
     },
     {
@@ -665,13 +743,6 @@
     {
       "pkg": "core",
       "module": "render",
-      "words": [
-        "bird"
-      ]
-    },
-    {
-      "pkg": "eval",
-      "module": "reuse-ceiling",
       "words": [
         "bird"
       ]
@@ -762,7 +833,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "300 modules, 25 deferred with a reason"
+      "detail": "300 modules, 34 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -777,5 +848,5 @@
       "detail": "82 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 88701 production lines across 300 modules: 7 adapter modules in `sql`, 25 deferred with a reason, and `core` at 0 coupled modules of 82; 5 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 88797 production lines across 300 modules: 7 adapter modules in `sql`, 34 deferred with a reason, and `core` at 0 coupled modules of 82; 5 package edges, 0 of them upward."
 }

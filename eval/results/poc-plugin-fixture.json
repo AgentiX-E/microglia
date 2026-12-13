@@ -83,7 +83,7 @@
       "code": "V27",
       "name": "third-party-module",
       "ok": true,
-      "detail": "loaded from eval/plugins/keyword-router.mjs, outside packages/eval"
+      "detail": "loaded from eval/plugins/keyword-router.mjs, outside the SDK package"
     },
     {
       "code": "V30",

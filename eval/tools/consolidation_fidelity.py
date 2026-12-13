@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R283's consolidation-fidelity gate.
 
-The product's reading lives in `packages/core/src/apply/consolidation-fidelity.ts` and is pinned by vitest. A second
+The product's reading lives in `packages/microglia/src/apply/consolidation-fidelity.ts` and is pinned by vitest. A second
 reader that merely transcribed the manifest would agree for the wrong reason - both could share the same mistake.
 This tool re-derives every verdict, reason and count from the fixture's bytes with an implementation that shares no
 code with TypeScript. The rule comes from two papers: "Useful Memories Become Faulty When Continuously Updated by

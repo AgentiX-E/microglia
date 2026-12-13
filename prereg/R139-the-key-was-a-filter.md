@@ -47,7 +47,7 @@ actually writes. This round checks it, and the answer is that the category was n
 
 ## What the store says, measured on R137's own artefact and costing nothing
 
-`pnpm tsx packages/eval/src/bin/store-redundancy.ts eval/results/arms/memory/poc-l4.json` prints:
+`pnpm tsx packages/microglia/src/eval/bin/store-redundancy.ts eval/results/arms/memory/poc-l4.json` prints:
 
 ```
 redundancy: 64 statement(s), 43 distinct claim(s) (32.8% restated), largest 9,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The evaluation's independent reading of R260's critical-fact routing gate.
 
-The product's judgement lives in `packages/core/src/apply/critical-fact-routing.ts` and is pinned by vitest. A
+The product's judgement lives in `packages/microglia/src/apply/critical-fact-routing.ts` and is pinned by vitest. A
 second reader that merely transcribed the manifest would agree for the wrong reason — both could share the
 same mistake. This tool re-derives the implicit-association blind-spot partition (resident / retrievable /
 dropped), high-risk-first resident ordering under budget, every firing rung, the strictest verdict, the

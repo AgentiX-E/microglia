@@ -1,0 +1,71 @@
+{
+  "name": "@agentix-e/microglia",
+  "version": "0.3.0",
+  "description": "Microglia — a headless feedback flywheel SDK for agentic workflows: capture outcomes, distil them into knowledge, and decide what may be injected.",
+  "keywords": [
+    "agent-memory",
+    "feedback-flywheel",
+    "knowledge-distillation",
+    "evaluation",
+    "llm"
+  ],
+  "license": "MIT",
+  "author": "Lambertyan",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol/index.d.ts",
+      "default": "./dist/protocol/index.js"
+    },
+    "./capture": {
+      "types": "./dist/capture/index.d.ts",
+      "default": "./dist/capture/index.js"
+    },
+    "./apply": {
+      "types": "./dist/apply/index.d.ts",
+      "default": "./dist/apply/index.js"
+    },
+    "./distill": {
+      "types": "./dist/distill/index.d.ts",
+      "default": "./dist/distill/index.js"
+    },
+    "./memory": {
+      "types": "./dist/memory/index.d.ts",
+      "default": "./dist/memory/index.js"
+    },
+    "./memory/node": {
+      "types": "./dist/memory/node.d.ts",
+      "default": "./dist/memory/node.js"
+    },
+    "./transport": {
+      "types": "./dist/transport/index.d.ts",
+      "default": "./dist/transport/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser/index.d.ts",
+      "default": "./dist/browser/index.js"
+    },
+    "./eval": {
+      "types": "./dist/eval/index.d.ts",
+      "default": "./dist/eval/index.js"
+    },
+    "./sql": {
+      "types": "./dist/sql/index.d.ts",
+      "default": "./dist/sql/index.js"
+    }
+  },
+  "dependencies": {}
+}

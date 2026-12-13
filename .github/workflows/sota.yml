@@ -191,7 +191,7 @@ jobs:
   # each other: `bird` defaulted to `true` for every dispatch, so a τ² dispatch bought a 1,768-call,
   # seventeen-minute BIRD measurement of an arm nobody grades (42524907557). The rule is the one the
   # rest of the lane already follows for the recall floor and the facade pair — the registration
-  # decides the experiment — and it lives in `packages/eval/src/lane-scope.ts` rather than in an
+  # decides the experiment — and it lives in `packages/microglia/src/eval/lane-scope.ts` rather than in an
   # `if:` because a workflow expression cannot be unit-tested and this one is.
   #
   # It reads the registration and nothing else. A job gated on its output is a job whose gate has
@@ -884,7 +884,7 @@ jobs:
         timeout-minutes: 90
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          BIRD_DB_DIR: ${{ github.workspace }}/packages/eval/.cache/bird
+          BIRD_DB_DIR: ${{ github.workspace }}/packages/microglia/.cache/bird
           JUDGE_CONCURRENCY: '4'
         run: pnpm eval:adjudicate
 
@@ -1636,7 +1636,7 @@ jobs:
           TAU_MAX_CALLS: ${{ vars.TAU_MAX_CALLS }}
           TAU_WRITE_ADMISSION_THRESHOLD: ${{ vars.TAU_WRITE_ADMISSION_THRESHOLD }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          TAU_DRIVER: ${{ vars.TAU_DRIVER || './packages/eval/src/bin/tau2-driver.ts' }}
+          TAU_DRIVER: ${{ vars.TAU_DRIVER || './packages/microglia/src/eval/bin/tau2-driver.ts' }}
           TAU_RESULTS: ${{ vars.TAU_RESULTS }}
           TAU_MODEL: ${{ vars.TAU_MODEL || 'deepseek/deepseek-flash' }}
           # R93: the judge τ² uses to grade `nl_assertions`. The release's own default is
@@ -1752,7 +1752,7 @@ jobs:
           # The reference arm is memory-free and never runs a paired facade, but
           # it uses the same provider, so it takes the same pre-flight gate.
           TAU_PROVIDER_PROBE: ${{ steps.recall_floor.outputs.pair == 'true' && 'true' || 'false' }}
-          TAU_DRIVER: ${{ vars.TAU_DRIVER || './packages/eval/src/bin/tau2-driver.ts' }}
+          TAU_DRIVER: ${{ vars.TAU_DRIVER || './packages/microglia/src/eval/bin/tau2-driver.ts' }}
           TAU_RESULTS: ${{ vars.TAU_RESULTS }}
           TAU_MODEL: ${{ vars.TAU_MODEL || 'deepseek/deepseek-flash' }}
           # R93: the judge τ² uses to grade `nl_assertions`. The release's own default is

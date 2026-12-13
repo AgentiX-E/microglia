@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The driver's half of one manifest, two readers.
 
-`eval/manifests/serving-defaults.json` is what the evaluation measured; `packages/core/src/memory/serving.ts` is what
+`eval/manifests/serving-defaults.json` is what the evaluation measured; `packages/microglia/src/memory/serving.ts` is what
 the product ships, and `serving.test.ts` binds the two on the TypeScript side. This file binds the **third** reader,
 which is the one that actually spends the money: the dispatch's own arm definition, where a placement is written as
 a `--note-source` argument rather than as a constant.
