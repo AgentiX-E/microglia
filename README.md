@@ -2381,7 +2381,9 @@ verdicts:
 | `reject` | nothing | as above, and the pack's decision to speak follows it |
 
 `proposer-wiring.test.ts` pins the three properties that make this a product decision rather than a
-field, on a real `EmbeddedMemory` with no mocks:
+field, and `proposer-passthrough.test.ts` pins that the option a host puts on `openMicroglia` reaches
+the pack on the request path — the class field and the spread that forwards it were, for `egGate`,
+asserted nowhere. Ten cases, real `EmbeddedMemory`, no mocks:
 
 1. **Zero-byte regression** — absent the option, no field is written and no function is called.
 2. **The gate is asked once, after the experience gate** — it prices the survivors of every earlier
