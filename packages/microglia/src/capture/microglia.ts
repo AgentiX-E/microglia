@@ -58,6 +58,7 @@ import type {
 import type { MemoryPort, MemoryStats } from '../memory/index.js';
 import type { DistillCandidate } from '../protocol/index.js';
 import type { NoteMode } from '../apply/index.js';
+import type { SignatureGateOptions } from '../apply/index.js';
 import { buildPack } from '../apply/index.js';
 import {
   distill as distillLog,
@@ -216,6 +217,14 @@ export class Microglia implements RunHost {
    */
   private readonly caGate: CaGate | undefined;
   private readonly egGate: EgGate | undefined;
+  /**
+   * See `MicrogliaOptions.signature`; `undefined` means this host declared no premise floor.
+   *
+   * Unlike the twenty-three gates above this is not a callback: the runtime evaluates a claim's premise
+   * from its own scope, so what the host declares is how much premise to require. That is also why it is
+   * the only gate whose bytes are in this bundle rather than in the module the host closes over.
+   */
+  private readonly signature: SignatureGateOptions | undefined;
   private readonly creditEnabled: boolean;
   private readonly corroborationFloor: number | undefined;
   /**
@@ -284,6 +293,7 @@ export class Microglia implements RunHost {
     this.alGate = options.alGate;
     this.caGate = options.caGate;
     this.egGate = options.egGate;
+    this.signature = options.signature;
     this.creditEnabled = options.credit ?? true;
     this.editSemantics = options.editSemantics;
     this.corroborationFloor = options.corroborationFloor;
@@ -409,6 +419,8 @@ export class Microglia implements RunHost {
         ...(this.caGate === undefined ? {} : { caGate: this.caGate }),
         // R292: absent on every host that injected no experience gate, so the pack is byte-identical.
         ...(this.egGate === undefined ? {} : { egGate: this.egGate }),
+        // R297: absent on every host that declared no premise floor, so the pack is byte-identical.
+        ...(this.signature === undefined ? {} : { signature: this.signature }),
       },
     );
     // An empty pack for a reason is not the same as an empty pack for no reason, and a

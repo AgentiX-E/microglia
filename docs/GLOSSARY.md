@@ -3920,3 +3920,58 @@ The *evidence-provenance gate* is the eighth optional, host-injected decision on
 ## Applicability gate (R275)
 
 The *applicability gate* is the ninth optional, host-injected decision on the recall seam. It answers the question the earlier gates leave open: a memory that is correct, well-governed, useful and affordable can still be a cognitive trap when applied in the wrong situation. It is based on arXiv 2608.20202 (MemTrapBench). A memory trap is *Reasoning Fixation* (an earlier pattern anchors the model - Task Boundary, Cognitive Bias, Trauma) or *Belief Distortion* (a counterfactual or sandbox premise changes what the model treats as true - Safety). Each candidate carries a *trap kind* and a matching *family*, an *applicability* state (applicable/inapplicable/unresolved), a *condition-shifted* flag and an *explicit-reset* flag. A memory is *withdrawn* when it is inapplicable or carries a trap family whose condition shifted; an unresolved applicability fails the whole set closed with `applicability-unresolved`; the explicit-reset flag and the item *text* are echoed but never consulted. Three ablations (no trap detection, no applicability check, trust-all) quantify each decision's net contribution. When no gate is injected, the pack is byte-identical.
+
+## Family key (R297)
+
+The identity of a claim, computed over `namespace | kind | scopeKey(scope) | polarity | payloadShape`.
+It exists because the previous entry key hashed the *statement* into the identity, so a paraphrase was
+a new entry: on 7,000 recorded BIRD train questions that produced 203 ids of which 93.6% carried two to
+five wordings, one id covering two unrelated questions, and a train/dev intersection of zero.
+
+Three distinctions the key makes, each of which the sentence cannot:
+
+| Component | What it separates | Why not the other thing |
+|---|---|---|
+| `polarity` | a repair from a pass | reading a negation out of the text splits "do not use a line chart" from "use a line chart" in spelling and merges them in meaning |
+| `payloadShape` | a rule with a template from one without | payload *values* in the key split one rule into one family per instance |
+| `scopeKey` | one schema, intent, field or reason code from another | this is the half that an aggregate must not migrate across |
+
+**Observation count** is the number of distinct tasks behind a family, or distinct runs where no task was
+declared — never the number of events. Eight attempts of one task are one observation by one user. The
+field is spelled `observations` and not `support` because `KnowledgeItem.support` is already the weight
+sum, and two quantities with one name is how the next reader gets the units wrong.
+
+**Variant count** is how many distinct wordings were merged into the family. It is the direct measure of
+paraphrasing pressure, and the number that made the old key's cost visible.
+
+## Induction (R297)
+
+Grouping claims under the family key, keeping one wording and merging the evidence. `induceFamilies`
+keeps the wording carried by the most evidence (ties broken by code-unit order, so two processes agree),
+never rewrites it, and reports `observations`, `weight`, `variants` and the merged evidence ordered by
+time then id.
+
+The refusal to rewrite is the point. Summarising a family into one sentence is the step that loses what
+the family was for: ACE's context collapse reached 18,282 → 122 tokens of working context for −9.6pp
+accuracy, and ALTK-Evolve's aviation arm found 14 items with support ≥ 3 beating 101 lossless ones
+(45.0 against 40.0 Pass^4). Fewer, wider units win — provided the merge conserves what it absorbed.
+
+## Signature (R297)
+
+A claim's premise as data the read path can evaluate: `{ facets: [{ key, op, value }] }`, derived from
+the scope the claim was learned under by `signatureOf`. It exists because `when` is free text: rendered
+before the statement, and unreadable to the injection decision, which is why the only stratum that reads
+positive on both folds ("non-aggregate with a stated premise") could not be acted on automatically.
+
+**Facet** — one condition, `eq` or `in` over a named feature. The keys derived from scope are `task`,
+`domain`, `schemaDigest`, `intent`, `field`, `reasonCode`; a host may name others through `features`.
+
+**Fail-closed evaluation** — a facet whose feature the query does not declare is withheld, because
+"cannot decide" is not "holds". This is the opposite of `scopeMatches`, which treats a missing field on
+either side as a match: right for retrieval, wrong for a premise.
+
+**Signature reason** — the named outcome of an evaluation, recorded in `pack.signatureGate.byReason`:
+`no-facets` (the claim states no premise), `below-floor` (less premise than the host requires),
+`undeclared-feature` (the query does not say what the premise needs — the host's problem, not the
+claim's) and `value-mismatch` (the query says something incompatible). A third of the diagnostic value is
+in that separation: a total alone cannot tell a misconfigured host from a misapplied rule.

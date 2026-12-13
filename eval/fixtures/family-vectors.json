@@ -1,0 +1,153 @@
+{
+  "schema": "microglia/family-vectors/1",
+  "vectors": [
+    {
+      "name": "minimal",
+      "input": {
+        "namespace": "acme",
+        "kind": "constraint",
+        "scope": {
+          "task": "bird.answer"
+        }
+      },
+      "payloadShape": "none",
+      "key": "ad861095bccb09e7"
+    },
+    {
+      "name": "schema",
+      "input": {
+        "namespace": "acme",
+        "kind": "constraint",
+        "scope": {
+          "task": "bird.answer",
+          "domain": "bird",
+          "schemaDigest": "db_movie"
+        }
+      },
+      "payloadShape": "none",
+      "key": "adac5e292db1920b"
+    },
+    {
+      "name": "full-scope",
+      "input": {
+        "namespace": "acme",
+        "kind": "strategy",
+        "scope": {
+          "task": "bird.answer",
+          "domain": "bird",
+          "schemaDigest": "db_movie",
+          "intent": "count",
+          "field": "movieid",
+          "reasonCode": "E_GROUP"
+        }
+      },
+      "payloadShape": "none",
+      "key": "1566b7c030bbe11e"
+    },
+    {
+      "name": "polarity-pass",
+      "input": {
+        "namespace": "acme",
+        "kind": "constraint",
+        "scope": {
+          "task": "bird.answer"
+        },
+        "polarity": "pass"
+      },
+      "payloadShape": "none",
+      "key": "5af8e0fe0cc5ca84"
+    },
+    {
+      "name": "polarity-repair",
+      "input": {
+        "namespace": "acme",
+        "kind": "constraint",
+        "scope": {
+          "task": "bird.answer"
+        },
+        "polarity": "repair"
+      },
+      "payloadShape": "none",
+      "key": "517a41aad36cf060"
+    },
+    {
+      "name": "payload-none",
+      "input": {
+        "namespace": "acme",
+        "kind": "constraint",
+        "scope": {
+          "task": "bird.answer"
+        }
+      },
+      "payloadShape": "none",
+      "key": "ad861095bccb09e7"
+    },
+    {
+      "name": "payload-empty",
+      "input": {
+        "namespace": "acme",
+        "kind": "constraint",
+        "scope": {
+          "task": "bird.answer"
+        },
+        "payload": {}
+      },
+      "payloadShape": "empty",
+      "key": "7113e3d0e6cd3b52"
+    },
+    {
+      "name": "payload-flat",
+      "input": {
+        "namespace": "acme",
+        "kind": "constraint",
+        "scope": {
+          "task": "bird.answer"
+        },
+        "payload": {
+          "sql": "x",
+          "limit": 3
+        }
+      },
+      "payloadShape": "limit,sql",
+      "key": "4de8a51279e5a8b8"
+    },
+    {
+      "name": "payload-nested-array",
+      "input": {
+        "namespace": "acme",
+        "kind": "constraint",
+        "scope": {
+          "task": "bird.answer"
+        },
+        "payload": {
+          "rows": [
+            {
+              "a": 1
+            },
+            {
+              "a": 2,
+              "b": true
+            }
+          ]
+        }
+      },
+      "payloadShape": "rows[].a,rows[].b",
+      "key": "48700d0c2a4ed822"
+    },
+    {
+      "name": "payload-null-leaf",
+      "input": {
+        "namespace": "acme",
+        "kind": "constraint",
+        "scope": {
+          "task": "bird.answer"
+        },
+        "payload": {
+          "a": null
+        }
+      },
+      "payloadShape": "a",
+      "key": "2d723926ed3fc1b0"
+    }
+  ]
+}

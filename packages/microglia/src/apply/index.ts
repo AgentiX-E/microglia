@@ -599,3 +599,23 @@ export {
   type ConsolidationSource,
   type ConsolidationVerdict,
 } from './consolidation-fidelity.js';
+
+export {
+  FACET_KEYS,
+  SIGNATURE_SCHEMA,
+  matchesSignature,
+  signatureGate,
+  signatureOf,
+  signatureVerdictOf,
+  type Facet,
+  type FacetKey,
+  type Signature,
+  type SignatureContext,
+  type SignatureGateItem,
+  type SignatureGateOptions,
+  type SignatureGateResult,
+  type SignatureOptions,
+  type SignatureReason,
+  type SignatureSchema,
+  type SignatureVerdict,
+} from './signature.js';

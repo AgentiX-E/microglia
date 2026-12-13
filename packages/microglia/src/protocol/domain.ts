@@ -69,6 +69,7 @@ export type {
   AlGate, AlGateInput, AlItem, AlGateReading, AlGateResult, AlGateVerdict,
   CaGate, CaGateInput, CaItem, CaGateReading, CaGateResult, CaGateVerdict,
   EgGate, EgGateInput, EgItem, EgGateReading, EgGateResult, EgGateVerdict,
+  SignatureGateReading, SignatureGateReason,
 } from './types.js';
 
 export { MicrogliaError, isMicrogliaError, type MicrogliaErrorCode } from './errors.js';

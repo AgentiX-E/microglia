@@ -41,7 +41,7 @@ import type {
   RatingValue,
 } from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
-import type { NoteMode } from '../apply/index.js';
+import type { NoteMode, SignatureGateOptions } from '../apply/index.js';
 import type { Interpreter } from '../distill/index.js';
 
 export type MicrogliaOptions = {
@@ -326,6 +326,18 @@ export type MicrogliaOptions = {
   readonly caGate?: CaGate;
   /** The experience-gate meta-combiner, composed over each survivor's stage ledger after consistency admission. */
   readonly egGate?: EgGate;
+  /**
+   * R297: how much premise a claim must state before it may be injected.
+   *
+   * The twenty-three `*Gate` options are callbacks the host closes over, because those modules' bytes do
+   * not fit this bundle. This one carries no callback: a claim's premise is derived from its own scope
+   * (`signatureOf`), so the runtime can evaluate it and the host only says how strict to be.
+   *
+   * `minFacets: 2` is the setting R294's measurement argues for - it requires a condition beyond the task
+   * name - and it is not the default, because the check is fail-closed and a host whose queries declare
+   * no scope would be handed an empty memory by an upgrade. Absent is byte-identical.
+   */
+  readonly signature?: SignatureGateOptions;
   /** Apply feedback to the knowledge that was in the run's prompt. Default true. */
   readonly credit?: boolean;
   /**

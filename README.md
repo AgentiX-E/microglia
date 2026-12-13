@@ -807,8 +807,8 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `protocol` | 20 | 5,883 | **0** |
-| `core` | 66 | 19,177 | **0** |
+| `protocol` | 20 | 5,916 | **0** |
+| `core` | 68 | 19,714 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,387 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
@@ -1336,7 +1336,7 @@ packages/microglia   the SDK: one install, eleven entries, zero runtime dependen
   ├─ .               openMicroglia and the run handle (capture, recall, distill)
   ├─ /protocol       contracts, pure algorithms, and the publication gates
   ├─ /capture        the facade, feedback normalisation, export, erasure
-  ├─ /apply          pack construction, 23 gates, MMR, rendering
+  ├─ /apply          pack construction, 24 gates, MMR, rendering
   ├─ /distill        rules interpreter, model interpreter, retrospection
   ├─ /memory         embedded store, lexical index, portable journal
   ├─ /memory/node    the JSONL journal, the only entry that touches the filesystem
@@ -1365,7 +1365,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.60 / 99.91 / 99.83** over **7,717 tests**; the branch arms that remain uncovered are
+**99.83 / 99.56 / 99.91 / 99.83** over **7,787 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -2143,3 +2143,44 @@ This is the retrieval-time answer to the standing claim that it is not *what* is
 The replay binds the native four-verdict vocabulary through an explicit disposition map (`admit`→clean, `reweight`→reweighted, `abstain`/`reject`→neutralised), never flattening it; a missing mapping is refused. One real decisive-stage ablation flips the verdict while a matched hold keeps it honest (H3). `pnpm check` passes with the full suite green. The replay grew from nineteen gates / 247 cases to twenty gates / 255 cases (schema `@14`), with the egGate decisive-stage ablation measurable and H1–H5 all HELD over 255 cases at zero drift; the egGate slice is 8 cases with 5 neutralised, 2 clean, 1 reweighted, 1 ablation flip and 0 fail-closed. The core layer census moved from 22,719 to 22,786 production lines (the EgGate type family, the pack.ts set-level filter call site and the capture-layer passthrough). Bundle ceilings were raised deliberately only after measurement: raw 63,733 (183 over the old 63,550) → 63,900; gzip 21,435 stayed under 21,550 and was left unchanged. Zero model calls, CNY 0.
 
 ![R292 experience-gate replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r292-experience-gate-replay.png)
+
+## R297 — the family key, and a premise the read path can check
+
+The twenty-fourth runtime gate is the first one the library evaluates itself. The twenty-three before it are
+`*Gate` callbacks a host closes over, because those modules' bytes do not fit this bundle; a premise is derived
+from the claim's own scope, so `apply/signature.ts` evaluates it inside `buildPack` and the host only declares
+how strict to be.
+
+It is the second half of a correction. `dedupeKeyOf` hashed the *statement* into the identity, so a paraphrase
+was a new entry — on 7,000 recorded BIRD train questions, 203 families of which 93.6% carried two to five
+wordings, one family covering two unrelated questions, and a train/dev intersection of zero. The store was not
+accumulating experience; it was accumulating per-question rewrites of a nearest-neighbour prompt.
+
+`distill/family.ts` replaces the sentence with the structure that made the claim worth writing:
+`namespace | kind | scope | polarity | payloadShape`. `induceFamilies` groups under it and keeps one wording
+**verbatim** — the one carrying the most evidence, ties by code-unit order — merging the evidence and never
+summarising, because summarising is the step that loses what the family was for. Support is counted per task
+where a task was declared and per run otherwise; the field is spelled `observations`, not `support`, because
+`KnowledgeItem.support` is already the weight sum.
+
+A premise, by contrast, is `{ facets: [{ key, op, value }] }` derived from that scope by `signatureOf`, and
+`signatureVerdictOf` decides it fail-closed on four axes: `no-facets`, `below-floor`, `undeclared-feature`,
+`value-mismatch`. The third axis is the one that changes behaviour and the opposite of what `scopeMatches`
+does — right for retrieval, wrong for a premise, because "cannot decide" is not "holds". The gate runs before
+diversification, so a claim that does not apply cannot take a slot from one that does.
+
+Replaying the same four admission rules over the same recordings under both keys: 203 families → 116, admitted
+6.4% → **14.7%**, abstain 99.1% → **81.6%**, replay net +0.09pp (p=0.109) → **+0.49pp (p=0.0005)**. Dev moves
+the same way (66 → 22, 10.6% → 31.8%, +0.00pp → +0.65pp) and does not reach significance at 1,534 questions.
+All in-fold ceilings, as R294b's were, and zero model calls. One reading closes a road: a premise stated in
+*every* wording of a family is stated in **none** of the 116 — the text-level premise does not survive
+induction, which is the empirical reason the premise had to become data.
+
+`signature` is opt-in. `minFacets: 2` is what the measurement argues for and deliberately not the default: the
+check is fail-closed, and an upgrade must not hand a host whose queries declare no scope an empty memory.
+Measured 65,360 raw and 21,950 gzip; the ceiling was raised to 65,600 / 22,050 with the reason recorded beside
+it in `scripts/bundle-size.mjs`, because 1,460 bytes is a mechanism rather than drift. `distill()` still writes
+through `dedupeKeyOf`; switching the write path changes how `KnowledgeItem.id` is derived, so it travels with a
+migration rather than a default flip.
+
+![R297 family key](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r297-family-key.png)

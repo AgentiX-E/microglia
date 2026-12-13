@@ -310,10 +310,21 @@ import { build } from 'esbuild';
  * site and the capture-layer passthrough add real bytes: measured 63,733 raw (183 over the 63,550
  * ceiling) while gzip 21,435 stayed under 21,550. Only raw crossed, so only raw is raised deliberately
  * to 63,900 (167 headroom), recorded beside the measurement that forced it.
+ *
+ * R297 wired the twenty-fourth gate, and it is the first one whose bytes are *inside* this bundle rather
+ * than behind a host callback. The other twenty-three are `*Gate` options the host closes over, which is
+ * why their cost here is a type family and a call site. A premise, by contrast, is derived from the
+ * claim's own scope, so `apply/signature.ts` (1,075 B minified from source) ships: `signatureOf`,
+ * `signatureVerdictOf` and the set-level `signatureGate`, plus the `signatureFloor` passthrough in
+ * capture. Measured 65,360 raw and 21,950 gzip at this commit - the largest single raise this gate has
+ * taken, and the one worth arguing: 1,460 raw is not drift, it is a mechanism, and the alternative was a
+ * write-path rule that exists only in a document. It ships with `minFacets: 2` described in the docs as
+ * the setting the measurement argues for and NOT as the default, because the check is fail-closed and an
+ * upgrade must not empty a host's memory. Raised to 65,600 (240 headroom) and 22,050 (100 headroom).
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/microglia/dist/browser/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 63900, gzip: 21550 },
+  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 65600, gzip: 22050 },
 ];
 
 const probe = process.argv.includes('--probe');

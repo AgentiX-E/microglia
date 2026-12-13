@@ -7178,3 +7178,79 @@ The ninth host-injected gate addresses the failure the first eight do not ask ab
 `protocol/types.ts` adds the `ApGate` type family (`ApGateItem`, `ApGateInput`, `ApGateResult`, `ApGateReading`, `ApGateVerdict`), a `KnowledgePack.apGate` observer field and a new `applicability-unresolved` suppressed literal. `apply/pack.ts` calls `apGate` after the evidence-provenance gate over its survivors, filters by the returned `flaggedIds` (the same single mechanism as every earlier gate), updates the speak decision and the positive/absence split to use the ninth gate's survivors, and gives `applicability-unresolved` the highest silence priority. `capture/options.ts` and `microglia.ts` pass `apGate` through the full chain. The runtime does not import the pure module (bundle limit); the host closes over it. Measured 58,834 raw and 20,085 gzip; the raw dimension crossed the 58,500 ceiling by 334 and was raised deliberately to 59,400 with 566 headroom, gzip left unchanged. With no gate injected there is no call, no field and a byte-identical pack.
 
 The pure `applicabilityGate` withdraws a memory whose applicability is `inapplicable`, or one whose trap family is set and whose condition shifted; an `unresolved` applicability fails the whole set closed. The trap family must match the kind (enforced, never silently inferred), the explicit-reset flag and item text are echoed but never consulted. Three ablations (no-trap-detection, no-applicability-check, trust-all) rerun the decision to make each decision's contribution measurable. This is the post-retrieval check that scope-boundary (R259, grant over-reach at write time) cannot see. No multiplicative-safety claim is made for correlated gates.
+
+## The family key and the signature gate (R297)
+
+The twenty-fourth runtime gate is the first one the library evaluates itself. The twenty-three before it
+are `*Gate` callbacks a host closes over, because those modules' bytes do not fit the core bundle; a
+premise, by contrast, is derived from the claim's own scope, so `apply/signature.ts` evaluates it inside
+`buildPack` and the host only declares how strict to be.
+
+**Why identity had to move first.** `dedupeKeyOf` hashed the statement into the entry key:
+`namespace | kind | scope | NFKC · lower · trim(statement)`. On the 7,000 recorded BIRD train questions
+that produced 203 family ids of which 93.6% carried two to five paraphrases, one id covering both "how
+many movies" and "how many orders", and a train/dev intersection of **zero**. The store was not
+accumulating experience; it was accumulating per-question rewrites of a nearest-neighbour prompt.
+`distill/family.ts` replaces the sentence with the structure that made the claim worth writing —
+`namespace | kind | scope | polarity | payloadShape` — with three decisions that are each a measurement
+rather than a preference:
+
+- **Polarity is a key field, read from the signal.** `polarityFor` already classifies the observation's
+  side; reading a negation out of the sentence would separate "do not use a line chart" from "use a line
+  chart" in spelling and merge them in meaning.
+- **Payload shape, not payload values.** A template with a different number in it is the same template;
+  values in the key split one rule into as many families as it has instances.
+- **Induction does not rewrite.** `induceFamilies` keeps one wording verbatim — most evidence, ties by
+  code-unit order — and merges the evidence. Summarising a family into one sentence is the step that
+  loses what the family was for: ACE's context collapse measured 18,282 → 122 tokens of working context
+  for −9.6pp accuracy.
+
+Support is counted the way the store has always counted it, per task where a task was declared and per
+run otherwise, and the field is called `observations` rather than `support` because
+`KnowledgeItem.support` is already the weight sum.
+
+**Why the premise had to become data.** `when` is free text. It is rendered before the statement, and
+the stratum "non-aggregate with a stated premise" is the only cell that reads positive on both recorded
+folds (+0.88pp / +3.68pp) — and none of that reached the injection decision, because a sentence cannot be
+checked. `signatureOf(scope)` turns every declared scope field into an equality facet and
+`signatureVerdictOf` evaluates it fail-closed on four axes: `no-facets`, `below-floor`,
+`undeclared-feature`, `value-mismatch`. The third is the one that changes behaviour. `scopeMatches` treats
+a field missing on either side as a match, which is right for retrieval — a broad query should reach
+narrow rules — and wrong for a premise, where "cannot decide" is not "holds". That asymmetry is what
+stops an aggregate rule induced on one schema from migrating; it is also why a host that passes no scope
+gets an empty pack from this gate instead of a plausible wrong one.
+
+The gate runs before diversification, because a claim that does not apply must not take a slot from one
+that does — the difference between filtering and truncating. It is opt-in (`signature: { minFacets,
+features }`), and the default is deliberately not the measured setting: `minFacets: 2` is what the
+stratification argues for, and handing that to every existing host on an upgrade would empty the memory
+of anyone whose queries declare no scope.
+
+**The reading.** Replaying the four admission rules over the recorded folds under both keys, ¥0:
+
+| key | train families | admitted | abstain | replay net | p |
+|---|---|---|---|---|---|
+| statement | 203 | 13 (6.4%) | 99.1% | +0.09pp | 0.109 |
+| structural | 116 | 17 (14.7%) | 81.6% | +0.49pp | 0.0005 |
+| statement (dev) | 66 | 7 (10.6%) | 99.4% | +0.00pp | 1.0 |
+| structural (dev) | 22 | 7 (31.8%) | 68.4% | +0.65pp | 0.121 |
+
+Same recordings, same rules, no model call: the admission rate more than doubles and train's net gain
+crosses from indistinguishable to p = 0.0005. Dev moves the same way and does not reach significance at
+1,534 questions, which is reported rather than pooled. Both columns are in-fold ceilings, as R294b's were.
+
+A second reading is less comfortable and more useful: a premise present in *every* wording of a family is
+present in **none** of the 116. The text-level premise does not survive induction at all — which is the
+empirical reason the premise had to become data.
+
+**What it costs.** `apply/signature.ts` measures 1,075 B minified from source, and with the capture
+passthrough the core bundle went 63,733 → 65,360 raw and 21,435 → 21,950 gzip: the largest single raise
+this gate has taken. It is recorded next to the number in `scripts/bundle-size.mjs` rather than adjusted
+silently, because 1,460 bytes is not drift — it is a mechanism, and the alternative was a write-path rule
+that exists only in a document.
+
+**What is not wired, and why.** `distill()` still writes through `dedupeKeyOf`. Switching the write path
+is not an export change: it changes how `KnowledgeItem.id` is derived, which changes every stored id, the
+delivery ledger's referents and every committed artefact that names an item. `induceFamilies` therefore
+ships as a pure function with a replay that prices it, and the store-level switch is M3's first task —
+with a migration, not with a default flipped.

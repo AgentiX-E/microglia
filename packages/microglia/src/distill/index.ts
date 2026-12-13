@@ -20,6 +20,15 @@ export type {
 } from './types.js';
 
 export { distill } from './distiller.js';
+export {
+  FAMILY_KEY_VERSION,
+  familyKeyOf,
+  induceFamilies,
+  keyPathsOf,
+  payloadShapeOf,
+  type Family,
+  type FamilyIdentity,
+} from './family.js';
 export { combineInterpreters, ruleBasedCandidates, ruleInterpreter } from './rules.js';
 export {
   WIDENING_TASKS,

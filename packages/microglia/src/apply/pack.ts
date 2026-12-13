@@ -62,6 +62,7 @@ import { SERVING_DEFAULTS } from '../memory/serving.js';
 import { emptyPack, makePack, type NoteMode } from './render.js';
 import { foldByShape, type ShapeFold, type ShapeMode } from './shape-fold.js';
 import { decideSpeak, suppressionOf } from './speak.js';
+import { signatureGate, type SignatureGateOptions } from './signature.js';
 
 export type BuildPackOptions = {
   readonly memory: MemoryPort;
@@ -381,6 +382,20 @@ export type BuildPackOptions = {
    * `decideSpeak`. The reading is on `pack.egGate`; absent means no call and a byte-identical pack.
    */
   readonly egGate?: EgGate;
+  /**
+   * R297: the signature gate, asked before diversification and therefore before every other gate.
+   *
+   * The twenty-three gates above all read the set the model would see and decide what to withhold from
+   * it; this one decides whether a claim applies at all. A claim's premise is derived from its own scope
+   * (`signatureOf`), and the query's declaration is what it is checked against - so what the option
+   * carries is how much premise to require, not a callback. `minFacets: 2` is "the task name is not a
+   * condition"; `features` is how a host names something the scope schema does not have.
+   *
+   * Absent means no call, no field, byte-identical to the pre-R297 pack. That default is deliberate: the
+   * check is fail-closed, so a host whose queries declare no scope gets an empty pack rather than a
+   * wrong one, and no existing caller may be handed that behaviour by an upgrade.
+   */
+  readonly signature?: SignatureGateOptions;
 };
 
 export async function buildPack(
@@ -414,8 +429,32 @@ export async function buildPack(
       ? byRelevance
       : byRelevance.filter((hit) => hit.item.evidence.length >= minEvidence);
 
+  // R297 — the signature gate runs before diversification, because a claim that does not apply must not
+  // take a slot from one that does. A premise is derived from the claim's own scope, so this is the only
+  // gate in the chain the runtime evaluates itself rather than through a host callback. Absent means no
+  // call, no field, and the exact pre-R297 selection.
+  const signed =
+    options.signature === undefined
+      ? undefined
+      : signatureGate(
+          eligible.map((hit) => ({ id: hit.item.id, scope: hit.item.scope })),
+          {
+            task: query.task,
+            ...(query.scope === undefined ? {} : { scope: query.scope }),
+            ...(options.signature.features === undefined
+              ? {}
+              : { features: options.signature.features }),
+          },
+          options.signature.minFacets === undefined
+            ? {}
+            : { minFacets: options.signature.minFacets },
+        );
+  const signedKeep = signed === undefined ? undefined : new Set(signed.keptIds);
+  const preselected =
+    signedKeep === undefined ? eligible : eligible.filter((hit) => signedKeep.has(hit.item.id));
+
   const selected = mmrSelect<KnowledgeItem>(
-    eligible.map((hit) => ({ item: hit.item, relevance: hit.score, text: recallText(hit.item) })),
+    preselected.map((hit) => ({ item: hit.item, relevance: hit.score, text: recallText(hit.item) })),
     limit,
     1 - Math.min(1, Math.max(0, options.diversity ?? 0.25)),
   );
@@ -917,6 +956,7 @@ export async function buildPack(
       ...(alReading === undefined ? {} : { alGate: alReading }),
       ...(caReading === undefined ? {} : { caGate: caReading }),
       ...(egReading === undefined ? {} : { egGate: egReading }),
+      ...(signed === undefined ? {} : { signatureGate: signed.reading }),
     };
   }
 
@@ -969,7 +1009,8 @@ export async function buildPack(
   const withSr = srReading === undefined ? withCfr : { ...withCfr, srGate: srReading };
   const withAl = alReading === undefined ? withSr : { ...withSr, alGate: alReading };
   const withCa = caReading === undefined ? withAl : { ...withAl, caGate: caReading };
-  return egReading === undefined ? withCa : { ...withCa, egGate: egReading };
+  const withEg = egReading === undefined ? withCa : { ...withCa, egGate: egReading };
+  return signed === undefined ? withEg : { ...withEg, signatureGate: signed.reading };
 }
 
 /**

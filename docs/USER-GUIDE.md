@@ -1006,6 +1006,92 @@ behind it is still served, and on a store that is larger than the request popula
 answered with one. The mechanism that acts on it is a serve-time floor — `retireBelowSupport` in the
 library, `serveSupport` in a registration — documented in §13.28.
 
+### 8.5 The premise: a condition the read path can check
+
+A rule says what is true. It does not say *when* it is true, and the prompt asks your model to treat the
+first as the second. That gap was measured, not assumed: rules credited with a hurt sat at the same
+distance from the question that was harmed as rules credited with a help (median cosine 0.232 against
+0.228, p = 0.86) at the same word coverage (0.133 against 0.130). Adding a `when` sentence to the item
+closed the gap for a *reader* — the stratum "non-aggregate with a stated premise" is the only cell that
+reads positive on both recorded folds (+0.88pp on 796 train questions, +3.68pp on 190 dev) — and left it
+open for the *pack*: a sentence is rendered, not checked, so injection never knew whether the premise
+held.
+
+Two primitives close that, and neither needs a migration:
+
+```ts
+import { familyKeyOf, induceFamilies } from '@agentix-e/microglia/distill';
+import { signatureOf, signatureVerdictOf } from '@agentix-e/microglia/apply';
+```
+
+**Identity.** `familyKeyOf(claim)` is `namespace | kind | scope | polarity | payloadShape` and no
+statement. Two wordings of one claim are one claim; two claims on two schemas are two. `induceFamilies`
+groups claims under that key, keeps one wording **verbatim** (the one carrying the most evidence, ties by
+code-unit order) and merges the evidence, reporting `observations` — distinct tasks, or distinct runs
+where no task was declared — and `variants`, how many wordings it absorbed. It never rewrites: the step
+that summarises a family into one sentence is the step that loses what the family was for.
+
+The recorded BIRD folds say what the old key cost. With the statement in the key, 203 families on 7,000
+train questions, 93.6% of them carrying two to five paraphrases, train and dev sharing **zero**; with the
+structural key, 116 families and a family that 212 questions independently reached.
+
+**Premise.** `signatureOf(scope)` turns every declared scope field into an equality facet —
+`{ facets: [{ key, op, value }] }` — and `signatureVerdictOf(signature, query)` decides whether it holds,
+fail-closed on four axes:
+
+| Reason | What it means | Whose problem it is |
+|---|---|---|
+| `no-facets` | the claim states no premise | the write path |
+| `below-floor` | the claim states less premise than you require | the write path |
+| `undeclared-feature` | your query does not say what the premise needs to know | **yours** |
+| `value-mismatch` | your query says something incompatible | the claim |
+
+That third row is the one that surprises people, and it is the point. `scopeMatches` treats a field
+missing on either side as a match, which is right for *retrieval* — a broad query should reach narrow
+rules — and wrong for a *premise*, where "cannot decide" is not "holds". A host that passes no scope
+therefore gets an empty pack from this gate rather than a plausible-looking wrong one.
+
+You opt in, because the check is fail-closed and an upgrade must never hand a working host an empty
+memory:
+
+```ts
+const mg = await openMicroglia({
+  app: 'my-app',
+  namespace: 'acme',
+  store,
+  signature: { minFacets: 2, features: { warehouse: 'clickhouse' } },
+});
+const pack = await mg.recall({ task, text, scope: { schemaDigest: 'db_movie' } });
+console.log(pack.signatureGate);   // { floor: 2, candidates: 3, withheld: 1, byReason: { 'below-floor': 1 } }
+```
+
+`minFacets: 2` is the setting the measurement argues for — one facet is the task name, which every claim
+and every query share, so a floor of one asserts nothing. It is deliberately *not* the default: the two
+readings differ by everything (with the floor at one, all 116 train families pass; at two, the ones that
+survive are the ones that named a case). `features` is where you declare something the scope schema does
+not have — a warehouse, a locale, a model id — and it is consulted before `scope`, so an explicit
+declaration is never overruled by a field of the same name.
+
+**The cost, measured.** Replaying the four rules the R294b study wrote down — at least three independent observations, a stated
+premise, a positive net on the family's own record, and no schema crossing for an aggregate — over the
+recorded folds under both keys:
+
+| key | train families | admitted | abstain | replay net | p |
+|---|---|---|---|---|---|
+| statement (R294b) | 203 | 13 (6.4%) | 99.1% | +0.09pp | 0.109 |
+| structural | **116** | **17 (14.7%)** | **81.6%** | **+0.49pp** | **0.0005** |
+| statement (dev) | 66 | 7 (10.6%) | 99.4% | +0.00pp | 1.0 |
+| structural (dev) | **22** | **7 (31.8%)** | **68.4%** | **+0.65pp** | 0.121 |
+
+The admission rate more than doubles and the net gain on train crosses from indistinguishable to
+p = 0.0005 — on the same recordings, the same rules, and no model call. Dev moves the same way and does
+not reach significance at 1,534 questions; it is reported as it is rather than pooled.
+
+Two honest limits. The induction reads the outcomes the fold is scored on, so both columns are in-fold
+ceilings, exactly as R294b's were. And a premise stated in *every* wording of a family is stated in
+**none** of the 116: the text-level premise does not survive induction at all, which is the empirical
+reason the premise had to become data.
+
 ## 9. Exporting a dataset
 
 ```ts

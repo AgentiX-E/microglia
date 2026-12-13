@@ -565,6 +565,38 @@ export type KnowledgePack = {
    * host declared `egGate`, so every pack written before the hook existed is byte-identical.
    */
   readonly egGate?: EgGateReading;
+  /**
+   * What the signature gate (R297) read, when the host declared a premise floor.
+   *
+   * The twenty-fourth runtime gate and the only one that is not a host callback: a claim's premise is
+   * derived from its own scope, so the runtime evaluates it without importing a gate module. Absent
+   * unless the host declared `signature`, so every pack written before the field existed is
+   * byte-identical.
+   */
+  readonly signatureGate?: SignatureGateReading;
+};
+
+/**
+ * The four ways a premise can fail to hold, plus the count of candidates it was asked about.
+ *
+ * The reasons are part of the reading rather than a log line because they answer different questions:
+ * `undeclared-feature` is a host that has not told the query what it knows, and `value-mismatch` is a
+ * rule that does not apply here. A pack that reports only a total cannot separate a misconfigured host
+ * from a well-configured one.
+ */
+export type SignatureGateReason =
+  | 'no-facets'
+  | 'below-floor'
+  | 'undeclared-feature'
+  | 'value-mismatch';
+
+export type SignatureGateReading = {
+  /** The floor the host declared, echoed so a reader does not have to reconstruct it. */
+  readonly floor: number;
+  readonly candidates: number;
+  readonly withheld: number;
+  /** Only the reasons that actually decided something are present. */
+  readonly byReason: Partial<Record<SignatureGateReason, number>>;
 };
 
 /** The minimal view of a retrieved record the compositional gate needs from the runtime. */
