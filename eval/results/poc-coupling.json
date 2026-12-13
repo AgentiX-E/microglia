@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 305,
+  "scanned": 307,
   "totals": {
-    "modules": 305,
-    "lines": 90411,
+    "modules": 307,
+    "lines": 90820,
     "adapterLines": 1956,
-    "deferredLines": 12343,
-    "coupledShare": 0.1568
+    "deferredLines": 12367,
+    "coupledShare": 0.1563
   },
   "layers": [
     {
@@ -22,9 +22,9 @@
     },
     {
       "layer": "core",
-      "productionModules": 69,
-      "modules": 69,
-      "lines": 20117,
+      "productionModules": 70,
+      "modules": 70,
+      "lines": 20278,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -40,11 +40,11 @@
     },
     {
       "layer": "eval",
-      "productionModules": 201,
-      "modules": 201,
-      "lines": 60833,
+      "productionModules": 202,
+      "modules": 202,
+      "lines": 61081,
       "adapterLines": 0,
-      "deferredLines": 12343,
+      "deferredLines": 12367,
       "coupled": 34
     },
     {
@@ -82,13 +82,13 @@
     {
       "from": "eval",
       "to": "core",
-      "files": 72,
+      "files": 73,
       "upward": false
     },
     {
       "from": "eval",
       "to": "protocol",
-      "files": 12,
+      "files": 13,
       "upward": false
     },
     {
@@ -447,7 +447,7 @@
       "pkg": "eval",
       "module": "sota",
       "path": "packages/microglia/src/eval/sota.ts",
-      "lines": 2650,
+      "lines": 2674,
       "words": [
         "sql",
         "sqlite",
@@ -558,6 +558,13 @@
     {
       "pkg": "eval",
       "module": "admission",
+      "words": [
+        "bird"
+      ]
+    },
+    {
+      "pkg": "core",
+      "module": "aggregate",
       "words": [
         "bird"
       ]
@@ -853,7 +860,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "305 modules, 34 deferred with a reason"
+      "detail": "307 modules, 34 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -865,8 +872,8 @@
       "id": "V74-core-is-scenario-free",
       "pass": true,
       "blocking": true,
-      "detail": "69 core modules, zero scenario words in code"
+      "detail": "70 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 90411 production lines across 305 modules: 7 adapter modules in `sql`, 34 deferred with a reason, and `core` at 0 coupled modules of 69; 6 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 90820 production lines across 307 modules: 7 adapter modules in `sql`, 34 deferred with a reason, and `core` at 0 coupled modules of 70; 6 package edges, 0 of them upward."
 }

@@ -114,6 +114,20 @@ export type DistillOptions = {
    */
   readonly identity?: 'family' | 'statement';
   /**
+   * Refuse claims that assert something about a count, a total, an average or an extreme. Default
+   * false, which is the behaviour every lane before R300 measured.
+   *
+   * R294 partitioned the recordings by exactly this marker and the aggregate half read −2.77pp on dev
+   * and −1.85pp on train in both signs, against −0.23 and −0.34 for the rest; on dev the aggregate half
+   * was the *easier* half, so the loss is content rather than difficulty. The refusal is a write-side
+   * act because R299 showed no read-side gate can separate a harmful claim from a helpful one.
+   *
+   * The default is false because that evidence is a partition of an observational corpus. A product
+   * default that changes which claims are stored is not something this project flips on an
+   * observational reading: R300 dispatches the randomised arm, and the default follows that number.
+   */
+  readonly rejectAggregates?: boolean;
+  /**
    * How much of the smaller claim's wording the larger has to restate before they are one claim.
    *
    * The key groups and this decides, because a key cannot: "cancel before the order ships" and "never
@@ -138,6 +152,14 @@ export type DistillReport = {
   readonly rejectedUnsafe: number;
   /** Claims citing an event other than the one being interpreted. */
   readonly rejectedBorrowed: number;
+  /**
+   * Claims refused because they assert something about a count.
+   *
+   * Only non-zero with `rejectAggregates` on, and kept apart from `rejectedUnsafe` because the two
+   * answer different questions: one asks whether the store was attacked, the other how much of it was
+   * cardinality. A reader deciding whether to ship the screen needs the second number alone.
+   */
+  readonly rejectedAggregate: number;
   readonly rejectedByHost: number;
   /** Events whose interpreter threw. Non-strict runs count them and continue. */
   readonly failed: number;

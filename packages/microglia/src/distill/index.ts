@@ -22,10 +22,14 @@ export type {
 export { distill } from './distiller.js';
 export {
   collapseToFamilies,
+  retireAggregateClaims,
+  type AggregateRetireOptions,
+  type AggregateRetireReport,
   type CollapsePort,
   type FamilyCollapseOptions,
   type FamilyCollapseReport,
 } from './migrate.js';
+export { AGGREGATE_MARKER, isAggregateClaim } from './aggregate.js';
 export {
   FAMILY_KEY_VERSION,
   MERGE_CONTAINMENT_FLOOR,

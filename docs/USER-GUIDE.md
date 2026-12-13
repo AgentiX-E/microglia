@@ -9483,3 +9483,42 @@ knowing before you set a threshold:
 Nothing in this section is an accuracy claim about your corpus: it is what the four rules' inputs can and
 cannot predict. Reproduce it with `pnpm eval:ceiling` (zero model calls, ¥0) and read the artefact under
 `experiments/r299/ceiling.json`.
+
+## Should you refuse aggregate claims?
+
+R294's partition, and R300's re-read of it, say that a claim about a count is where most of the measured
+damage sits: −2.98pp on the dev recordings and −1.51pp on train, against +0.96pp and +0.21pp for the
+claims that assert something about a question instead. If your store is full of "counting rows uses
+`COUNT` on the key column", that is the shape of the problem.
+
+**Turning the screen on:**
+
+```ts
+await mg.distill({ rejectAggregates: true });
+```
+
+`report.rejectedAggregate` tells you how many claims it refused — separate from `rejectedUnsafe`, because
+the two answer different questions.
+
+**Withdrawing what is already stored:**
+
+```ts
+const report = await retireAggregateClaims(store, { now: Date.now() });
+// { scanned, live, retired, alreadyRetired, kept, wrote }
+```
+
+It is idempotent, so running it on every startup is safe; `{ dryRun: true }` first if you want the count
+before the change.
+
+**What to expect.** On the recordings, refusing aggregate claims withdrew a third of the store and left
+91% of questions still served, because most packs carried a second, declarative claim. Your own numbers
+will differ; measure them rather than assume them.
+
+**What not to expect.** A gain you did not measure. The partition says the *aggregate* half is damaged; it
+does not say the remainder helps. On these recordings the remainder is +0.96pp on dev and +0.21pp on
+train, which is inside the resolution of both folds.
+
+**The one thing to check before you trust a filter.** How many claims did each question get before and
+after? A pack of two that becomes a pack of one is a *shorter* pack, and a pack of one is its own
+treatment. If your filter empties packs rather than shortening them, you have changed the dose as well as
+the content, and no delta you compute will tell you which one moved.

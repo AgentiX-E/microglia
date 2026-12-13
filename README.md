@@ -808,9 +808,9 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
 | `protocol` | 20 | 5,916 | **0** |
-| `core` | 69 | 20,117 | **0** |
+| `core` | 70 | 20,278 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 201 | 60,833 | 34, each with a written reason |
+| `eval` | 202 | 61,087 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,309 | 0 |
 
@@ -2281,3 +2281,65 @@ buys silence, not value. And no number on this page is an accuracy claim: the fo
 rather than on which ones to serve.
 
 ![R299 ceiling](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r299-ceiling.png)
+
+## R300 — what the memory says, when the memory is what hurts
+
+R299 closed the question of *which* claim to serve: no read-time gate can separate a harmful claim from
+a helpful one, because the sign of an item's effect does not survive being fitted on half of its own
+record. What was left is the question the user of such a system asks first — **is the content wrong?**
+R294 answered it as a partition, and R300 turns the answer into a rule.
+
+### The partition, re-read
+
+Every recorded question is split by whether any claim in its pack asserts a **count, a total, an average
+or an extreme**. The marker is R294's, unchanged (`\b(count|sum|avg|min|max)\b`), and the split is not a
+model's judgement — it is a regex over the recorded text, so nothing about it can absorb the outcome it
+is later scored on.
+
+| fold | group | cases | helped | harmed | delta | answered without memory |
+|---|---|---|---|---|---|---|
+| dev | aggregate in pack | 906 (59%) | 19 | 46 | **−2.98pp** | 59.3% |
+| dev | no aggregate | 628 (41%) | 28 | 22 | **+0.96pp** | 55.3% |
+| train | aggregate in pack | 465 (33%) | 8 | 15 | **−1.51pp** | 57.6% |
+| train | no aggregate | 935 (67%) | 34 | 32 | **+0.21pp** | 56.9% |
+
+Two folds, one sign, and the aggregate group is the **easier** one on both folds — so the loss is not
+difficulty wearing a content label. A claim about a count is a claim about one schema's cardinalities;
+the next schema falsifies it, and the sentence carries nothing that says which one it is standing in.
+
+The predicate is a choice, so its sensitivity is reported rather than assumed. A wider marker that also
+catches the prose forms (`average`, `maximum`, `ratio`, `total`) moves 39.7% of dev statements instead
+of 29.4%, and the partition holds: −2.18pp and +1.45pp on dev, −2.16pp and +1.41pp on train.
+
+### The screen, and its default
+
+`distill({ rejectAggregates: true })` refuses an aggregate claim at the door and counts it apart from
+the injection screen (`report.rejectedAggregate`). `retireAggregateClaims(store, { now })` withdraws the
+ones a store already holds, idempotently and with a reason (`aggregate-screen`) rather than silently.
+
+**The default is off.** The evidence above is a partition of an observational corpus: the two halves are
+different questions. This project does not flip a product default on that, and R300 registers the
+randomised arm instead. What shipping the screen would cost is measured on the same recordings:
+
+| dev | items | claims refused | questions still served |
+|---|---|---|---|
+| screen off | 186 | 0 | 1,534 (100%) |
+| narrow marker | 120 | 1,008 | 1,397 (91%) |
+| wide marker | 83 | — | 1,062 (69%) |
+
+### The trap the numbers set
+
+Filtering a pack changes **two** things: which claims it carries, and how many. On dev, removing the
+aggregate claims moves the pack sizes from `{1: 97, 2: 1,437}` to `{0: 137, 1: 831, 2: 566}` — a ninth of
+the corpus loses its pack entirely and half of it drops to one claim. A one-claim pack is its own
+treatment (measured at +2.62pp against a pack of two), so an arm that changed both would attribute a dose
+effect to content. **`full-one` has to run beside `full-declarative`** or the reading is uninterpretable.
+
+### What is not claimed
+
+`experiments/r300/aggregate-screen.json` also carries the served population's recorded delta under each
+configuration. It is **not a reading of the screen**: the answers were produced under the unfiltered pack,
+so a question whose pack is shortened is scored as if nothing had changed. It is in the artefact because
+a reader will compute it, and labelled because otherwise it reads as a prediction.
+
+![R300 aggregate screen](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r300-aggregate-screen.png)

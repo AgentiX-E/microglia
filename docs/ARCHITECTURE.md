@@ -7347,3 +7347,42 @@ as a selector.
 size and supply are different facts: 186 items on dev are 68 sentences repeated across scopes, 2,971
 injections, 43.7 per sentence, and at least 8 of the 68 name a column, table or identifier. A claim reused at that
 rate has to be universal; the next round's work is what the claims say, not which ones to serve.
+
+## The write-side content screen (R300)
+
+`assessWrite` has four rules and all but one read *evidence*; none reads *what the claim says*. R294's
+partition says that is the missing dimension: a claim about a count reads −2.98pp on the dev recordings
+and −1.51pp on train, while the rest reads +0.96 and +0.21, with the aggregate half the *easier* half on
+both folds. So the layer gained a content screen, and it sits where content is still the candidate's own
+words.
+
+**Where it runs.** `sanitize()` in `distill/distiller.ts`, before the injection scan. Two refusals can
+fire on one claim (unsafe and aggregate), and only one of them is actionable by the host that turned the
+screen on, so the reasons are counted apart: `rejectedAggregate` is not folded into `rejectedUnsafe`.
+
+**Why the write side.** R299 priced the read side: a rule that refuses items by their own helped/harmed
+record cannot be fitted out of sample (20 of 35 items keep their sign on dev, p = 0.50), and a threshold
+on an outcome-blind feature earns at most 0.00pp on dev at any setting. A claim that is harmful *in
+general* therefore has to be refused when it is written. There is no read-time filter left that could
+catch it.
+
+**What the predicate is.** `AGGREGATE_MARKER = /\b(count|sum|avg|min|max)\b/i`, R294's own, because the
+reading and the rule must be one predicate or the reading does not describe the rule. It is narrow on
+purpose: `maximum`, `average` and `ratio` pass. That is a known false negative and it is why the thing is
+an admission rule rather than a classifier — it is allowed to miss and it is not allowed to guess. The
+wide marker lives with the reading (`eval/bin/aggregate-screen.ts`), not with the rule, so it cannot be
+shipped by accident.
+
+**Why the default is off.** The evidence is a partition of an observational corpus, not a randomised
+comparison: the two halves are different questions. `DistillOptions.rejectAggregates` is therefore a
+switch a host turns on, and R300 registers the arm that would justify turning it on by default.
+
+**The migration.** A switch stops the next write and does nothing to the store. `retireAggregateClaims`
+withdraws what is already there, idempotently, keeping the evidence and recording
+`statusReason: 'aggregate-screen'` — a withdrawal has to be auditable rather than a disappearance. The
+predicate is injectable so the wide marker can be measured over the same store instead of re-implemented.
+
+**The dose confound, stated in the type.** Filtering a pack changes which claims it carries and how many.
+On dev it moves pack sizes from `{1: 97, 2: 1,437}` to `{0: 137, 1: 831, 2: 566}`; a one-claim pack is its
+own treatment. Any arm measuring the screen has to run beside `full-one`, and the module says so where the
+arm is defined rather than in a note someone may not read.

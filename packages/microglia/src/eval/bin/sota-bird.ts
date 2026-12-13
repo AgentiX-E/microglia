@@ -94,6 +94,7 @@ import { openMicroglia } from '@agentix-e/microglia/capture';
 import {
   combineInterpreters,
   createLlmInterpreter,
+  isAggregateClaim,
   ruleInterpreter,
   type ConsolidationCensus,
   type DistillForm,
@@ -5333,6 +5334,26 @@ async function runFold(
       if (repairPack !== undefined) {
         call(position, 'full-repair', repairPack.rendered, repairPack.ids.length);
       }
+    }
+    if (ARMS.has('full-declarative')) {
+      // The write-side screen, read on the read side: the pack with the aggregate claims removed. R294
+      // partitioned the corpus this way and both folds agreed the aggregate half is where the damage is;
+      // this arm asks the same question as a causal comparison, on the same questions.
+      //
+      // `full-one` has to run beside it. Removing a claim from a two-item pack also shortens the pack, and
+      // a pack of one is its own treatment (measured at +2.62pp against a pack of two), so an arm that
+      // changed both would attribute the dose to the content.
+      const declarative = pack.items.filter((item) => !isAggregateClaim(item.statement));
+      const kept = makePack(declarative, { budget: pack.budget });
+      call(position, 'full-declarative', kept.rendered, kept.ids.length);
+    }
+    if (ARMS.has('full-aggregate')) {
+      // The complement, so the comparison has both halves of the same partition rather than one half and
+      // a remainder. Same size discipline applies: this arm's pack is naturally shorter, and that is a
+      // property of the hypothesis rather than a defect to correct.
+      const aggregate = pack.items.filter((item) => isAggregateClaim(item.statement));
+      const kept = makePack(aggregate, { budget: pack.budget });
+      call(position, 'full-aggregate', kept.rendered, kept.ids.length);
     }
     if (ARMS.has('full-grounded')) {
       // Checkable rules only. The filter reads the schema of this database, not the question,

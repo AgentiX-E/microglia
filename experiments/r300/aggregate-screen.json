@@ -1,0 +1,208 @@
+{
+  "schema": "microglia/r300/aggregate-screen/1",
+  "note": "the aggregate partition and what the write-side screen would leave; the served population is a prediction from recorded answers, not a re-run",
+  "generator": "packages/microglia/src/eval/bin/aggregate-screen.ts",
+  "markers": {
+    "narrow": "\\b(count|sum|avg|min|max)\\b",
+    "narrowSource": "R294 memory_composition.py, unchanged",
+    "wide": "\\b(count|counts|counting|sum|sums|total|avg|average|mean|min|minimum|max|maximum|ratio|percentage|proportion)\\b"
+  },
+  "folds": {
+    "dev": {
+      "cases": 1534,
+      "statements": 68,
+      "markers": {
+        "narrow": {
+          "hits": 20,
+          "share": 0.294118
+        },
+        "wide": {
+          "hits": 27,
+          "share": 0.397059
+        }
+      },
+      "partitions": {
+        "narrow": {
+          "agg": {
+            "cases": 906,
+            "helped": 19,
+            "harmed": 46,
+            "deltaPp": -2.980132,
+            "baselineAccuracy": 0.592715
+          },
+          "rest": {
+            "cases": 628,
+            "helped": 28,
+            "harmed": 22,
+            "deltaPp": 0.955414,
+            "baselineAccuracy": 0.552548
+          }
+        },
+        "wide": {
+          "agg": {
+            "cases": 1190,
+            "helped": 32,
+            "harmed": 58,
+            "deltaPp": -2.184874,
+            "baselineAccuracy": 0.590756
+          },
+          "rest": {
+            "cases": 344,
+            "helped": 15,
+            "harmed": 10,
+            "deltaPp": 1.453488,
+            "baselineAccuracy": 0.526163
+          }
+        }
+      },
+      "packs": {
+        "narrow": {
+          "before": {
+            "1": 97,
+            "2": 1437
+          },
+          "after": {
+            "0": 137,
+            "1": 831,
+            "2": 566
+          }
+        },
+        "wide": {
+          "before": {
+            "1": 97,
+            "2": 1437
+          },
+          "after": {
+            "0": 472,
+            "1": 755,
+            "2": 307
+          }
+        }
+      },
+      "stores": {
+        "off": {
+          "items": 186,
+          "active": 186,
+          "retired": 0,
+          "rejected": 0,
+          "covered": 1534,
+          "coveredShare": 1,
+          "recordedDeltaPp": -1.36897
+        },
+        "narrow": {
+          "items": 120,
+          "active": 120,
+          "retired": 0,
+          "rejected": 1008,
+          "covered": 1397,
+          "coveredShare": 0.910691,
+          "recordedDeltaPp": -1.503221
+        }
+      },
+      "wideStore": {
+        "items": 83,
+        "covered": 1062,
+        "coveredShare": 0.692308,
+        "recordedDeltaPp": -0.847458
+      }
+    },
+    "train": {
+      "cases": 1400,
+      "statements": 180,
+      "markers": {
+        "narrow": {
+          "hits": 47,
+          "share": 0.261111
+        },
+        "wide": {
+          "hits": 68,
+          "share": 0.377778
+        }
+      },
+      "partitions": {
+        "narrow": {
+          "agg": {
+            "cases": 465,
+            "helped": 8,
+            "harmed": 15,
+            "deltaPp": -1.505376,
+            "baselineAccuracy": 0.576344
+          },
+          "rest": {
+            "cases": 935,
+            "helped": 34,
+            "harmed": 32,
+            "deltaPp": 0.213904,
+            "baselineAccuracy": 0.568984
+          }
+        },
+        "wide": {
+          "agg": {
+            "cases": 693,
+            "helped": 14,
+            "harmed": 29,
+            "deltaPp": -2.164502,
+            "baselineAccuracy": 0.5671
+          },
+          "rest": {
+            "cases": 707,
+            "helped": 28,
+            "harmed": 18,
+            "deltaPp": 1.414427,
+            "baselineAccuracy": 0.575672
+          }
+        }
+      },
+      "packs": {
+        "narrow": {
+          "before": {
+            "1": 88,
+            "2": 1312
+          },
+          "after": {
+            "0": 57,
+            "1": 488,
+            "2": 855
+          }
+        },
+        "wide": {
+          "before": {
+            "1": 88,
+            "2": 1312
+          },
+          "after": {
+            "0": 225,
+            "1": 540,
+            "2": 635
+          }
+        }
+      },
+      "stores": {
+        "off": {
+          "items": 929,
+          "active": 929,
+          "retired": 0,
+          "rejected": 0,
+          "covered": 1400,
+          "coveredShare": 1,
+          "recordedDeltaPp": -0.357143
+        },
+        "narrow": {
+          "items": 763,
+          "active": 763,
+          "retired": 0,
+          "rejected": 514,
+          "covered": 1343,
+          "coveredShare": 0.959286,
+          "recordedDeltaPp": -0.22338
+        }
+      },
+      "wideStore": {
+        "items": 617,
+        "covered": 1175,
+        "coveredShare": 0.839286,
+        "recordedDeltaPp": -0.085106
+      }
+    }
+  }
+}

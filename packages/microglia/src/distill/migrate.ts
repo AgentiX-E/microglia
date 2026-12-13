@@ -32,6 +32,7 @@
  *    tasks of corroboration can reach it by folding three wordings of one claim, which is the whole
  *    reason recurrence and paraphrase had to stop being the same number.
  */
+import { isAggregateClaim } from './aggregate.js';
 import { familyKeyOf, sameClaim } from './family.js';
 import { TIER_RANK, decideStatus, scoreKnowledge } from '../protocol/index.js';
 import type {
@@ -241,6 +242,86 @@ export async function collapseToFamilies(
     dropped,
     alreadyRetired,
     whenConflicts,
+    wrote: options.dryRun !== true && retired > 0,
+  };
+}
+
+/**
+ * Withdraw the aggregate claims a store already holds.
+ *
+ * `rejectAggregates` stops the next one from being written and does nothing to the ones already there.
+ * R297 found the same asymmetry for the family key and answered it with a pass over the existing store;
+ * this is the same answer for the same reason. The pass withdraws rather than folds — an aggregate claim
+ * has nothing to fold into — so the item keeps its evidence and gains a reason that names the screen,
+ * which is what makes a withdrawal auditable instead of a disappearance.
+ *
+ * The predicate is injected because the screen has two markers: R294's narrow one, which the published
+ * partition used, and a wide one that catches the aggregates phrased as prose ("an average", "the
+ * maximum"). Measuring the second over the same store is a sensitivity analysis, and it must not be a
+ * second implementation that can drift from the first.
+ */
+export type AggregateRetireOptions = {
+  readonly now: number;
+  /** Withdraw one namespace. Absent withdraws every item the port returns. */
+  readonly namespace?: string;
+  /** Report what would happen and write nothing. */
+  readonly dryRun?: boolean;
+  /** Defaults to `isAggregateClaim`, which is R294's marker. */
+  readonly matches?: (statement: string) => boolean;
+};
+
+export type AggregateRetireReport = {
+  readonly scanned: number;
+  /** Items that were not already retired when the pass started. */
+  readonly live: number;
+  /** Items this pass withdrew. */
+  readonly retired: number;
+  /** Items an earlier pass had withdrawn, counted so the arithmetic closes. */
+  readonly alreadyRetired: number;
+  readonly kept: number;
+  /** False on a dry run, and on a run that had nothing to withdraw. */
+  readonly wrote: boolean;
+};
+
+export async function retireAggregateClaims(
+  memory: CollapsePort,
+  options: AggregateRetireOptions,
+): Promise<AggregateRetireReport> {
+  const items = await memory.listKnowledge({
+    status: 'all',
+    ...(options.namespace === undefined ? {} : { namespace: options.namespace }),
+  });
+  const matches = options.matches ?? isAggregateClaim;
+  let live = 0;
+  let retired = 0;
+  let alreadyRetired = 0;
+  let kept = 0;
+  for (const item of items) {
+    if (item.status === 'retired') {
+      alreadyRetired += 1;
+      continue;
+    }
+    live += 1;
+    if (!matches(item.statement)) {
+      kept += 1;
+      continue;
+    }
+    retired += 1;
+    if (options.dryRun === true) continue;
+    await memory.putKnowledge({
+      ...item,
+      status: 'retired',
+      statusReason: 'aggregate-screen',
+      systemUntil: options.now,
+      updatedAt: options.now,
+    });
+  }
+  return {
+    scanned: items.length,
+    live,
+    retired,
+    alreadyRetired,
+    kept,
     wrote: options.dryRun !== true && retired > 0,
   };
 }

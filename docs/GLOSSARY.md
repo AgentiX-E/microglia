@@ -4034,3 +4034,28 @@ measures its ceiling: every threshold in the grid moves the corpus delta toward 
 A paired difference divided by the whole fold rather than by the cases kept, so abstained cases count as no
 change. The only delta comparable with an as-shipped baseline; the kept-population delta answers a different
 question ("does the pack work where it is served").
+
+## Aggregate claim
+
+A statement about a count, a total, an average or an extreme — `count`, `sum`, `avg`, `min`, `max` as
+whole words. It is a claim about one schema's cardinalities, so the next schema falsifies it while the
+sentence stays readable. R294's partition: −2.98pp on dev, −1.51pp on train, with the aggregate half the
+easier half on both folds.
+
+## Aggregate screen
+
+The write-side rule (`DistillOptions.rejectAggregates`) that refuses an aggregate claim at the door. Off
+by default, because the evidence for it is a partition of an observational corpus; it becomes a default
+only if R300's randomised arm agrees.
+
+## Pack dose
+
+How many claims a question is served. A pack of one is its own treatment (+2.62pp against a pack of two
+on dev), so a filter that removes claims changes content and dose at once, and the two have to be
+separated by a `full-one` arm before anything can be attributed to content.
+
+## Withdrawal reason
+
+The `statusReason` an item keeps after a migration retires it (`aggregate-screen`,
+`family-collapse:<id>`). A withdrawal is a fact about the store, and a fact nobody can audit is
+indistinguishable from a deletion.

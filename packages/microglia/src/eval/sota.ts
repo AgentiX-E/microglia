@@ -303,6 +303,28 @@ export type SqlArm =
    */
   | 'full-grounded'
   /**
+   * The pack with the aggregate claims removed, which is the write-side screen read on the read side.
+   *
+   * R294 partitioned 8,534 recorded questions by whether any claim in the pack asserted a count and got
+   * one sign in both folds: −2.77pp on dev, −1.85pp on train for the aggregate half, and −0.23 / −0.34 for
+   * the rest. On dev the aggregate half was also the *easier* half (59.3% against 55.3% answered without
+   * memory), so difficulty cannot carry the difference.
+   *
+   * This arm exists because that reading is observational: the two halves are different questions. The
+   * causal version filters the pack and asks the same questions again. It must run beside `full-one`,
+   * because removing a claim from a two-item pack also shortens the pack, and a one-item pack is its own
+   * treatment — the arm that changes both would attribute a dose effect to content.
+   */
+  | 'full-declarative'
+  /**
+   * The complement: the pack holding only the aggregate claims.
+   *
+   * Without it `full-declarative` is compared against a mixed pack and the reading is "all of it" against
+   * "most of it". With it the partition is the experiment: two halves of one store, the same questions,
+   * the same size discipline.
+   */
+  | 'full-aggregate'
+  /**
    * The pack is never shown before the first answer, only after a failure.
    *
    * Every arm so far puts guidance in front of the question, and iteration 80 measured what
@@ -1155,6 +1177,8 @@ const OPTIONAL_ARM_TABLE: Record<Exclude<SqlArm, 'none' | 'full'>, true> = {
   'full-one': true,
   'full-accepted': true,
   'full-grounded': true,
+  'full-declarative': true,
+  'full-aggregate': true,
   'full-sampled': true,
   'full-onretry': true,
   'full-repair': true,

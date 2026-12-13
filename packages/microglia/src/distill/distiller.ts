@@ -26,6 +26,7 @@ import {
 } from '../protocol/index.js';
 import { tierFor, polarityFor } from '../protocol/index.js';
 import type { DistillCandidate, FeedbackEvent, KnowledgeItem } from '../protocol/index.js';
+import { isAggregateClaim } from './aggregate.js';
 import { familyKeyOf, sameClaim } from './family.js';
 import { generalizationPlan, mergeEvidence as mergeSiblingEvidence } from './generalize.js';
 import type { DistillOptions, DistillReport, InterpretContext } from './types.js';
@@ -48,6 +49,7 @@ export async function distill(options: DistillOptions): Promise<DistillReport> {
     rephrased: 0,
     rejectedUnsafe: 0,
     rejectedBorrowed: 0,
+    rejectedAggregate: 0,
     rejectedByHost: 0,
     failed: 0,
     conditionConflicts: 0,
@@ -89,6 +91,7 @@ export async function distill(options: DistillOptions): Promise<DistillReport> {
       const screened = sanitize({ ...raw, tier: raw.tier ?? tierFor(event.kind) }, options, event);
       if (!screened.ok) {
         if (screened.reason === 'borrowed') report.rejectedBorrowed += 1;
+        else if (screened.reason === 'aggregate') report.rejectedAggregate += 1;
         else report.rejectedUnsafe += 1;
         continue;
       }
@@ -337,7 +340,7 @@ async function contradictSameScope(
 
 type ScreenResult =
   | { readonly ok: true; readonly candidate: DistillCandidate }
-  | { readonly ok: false; readonly reason: 'unsafe' | 'borrowed' };
+  | { readonly ok: false; readonly reason: 'unsafe' | 'borrowed' | 'aggregate' };
 
 /**
  * Redact first, then screen. Screening a secret before removing it is pointless.
@@ -360,6 +363,14 @@ function sanitize(
     return { ok: false, reason: 'borrowed' };
   }
   const statement = redact(candidate.statement).text;
+  // Before the injection screen rather than after it: an aggregate claim is refused for what it says,
+  // and a claim that is both unsafe and an aggregate is two refusals where only one is actionable. The
+  // count is kept apart from `rejectedUnsafe` for the same reason — a reader who turns the screen on
+  // needs to know how much of the store it took, and a reader who leaves it off needs the number to be
+  // zero rather than "some of it was unsafe anyway".
+  if (options.rejectAggregates === true && isAggregateClaim(statement)) {
+    return { ok: false, reason: 'aggregate' };
+  }
   const findings = scanForInjection(statement);
   if (options.policy.rejectUnsafeKnowledge && hasHighSeverity(findings)) {
     return { ok: false, reason: 'unsafe' };
