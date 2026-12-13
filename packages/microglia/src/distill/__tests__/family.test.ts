@@ -150,9 +150,9 @@ describe('familyKeyOf', () => {
 describe('induceFamilies', () => {
   it('merges paraphrases into one family and counts the wordings it absorbed', () => {
     const families = induceFamilies([
-      candidate({ id: 'a', statement: 'Use DISTINCT because ratings repeat a movie.' }),
-      candidate({ id: 'b', statement: 'Count distinct movie ids, one row per rating.' }),
-      candidate({ id: 'c', statement: 'A movie appears once per rating, so count distinct.' }),
+      candidate({ id: 'a', statement: 'Use DISTINCT because a movie repeats once per rating.' }),
+      candidate({ id: 'b', statement: 'Use DISTINCT for movie ids: a movie repeats once per rating.' }),
+      candidate({ id: 'c', statement: 'Use DISTINCT: a movie repeats once per rating, so count distinct ids.' }),
     ]);
     expect(families).toHaveLength(1);
     expect(families[0]?.variants).toBe(3);

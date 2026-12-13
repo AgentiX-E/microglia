@@ -21,11 +21,19 @@ export type {
 
 export { distill } from './distiller.js';
 export {
+  collapseToFamilies,
+  type CollapsePort,
+  type FamilyCollapseOptions,
+  type FamilyCollapseReport,
+} from './migrate.js';
+export {
   FAMILY_KEY_VERSION,
+  MERGE_CONTAINMENT_FLOOR,
   familyKeyOf,
   induceFamilies,
   keyPathsOf,
   payloadShapeOf,
+  sameClaim,
   type Family,
   type FamilyIdentity,
 } from './family.js';

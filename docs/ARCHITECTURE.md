@@ -7254,3 +7254,62 @@ is not an export change: it changes how `KnowledgeItem.id` is derived, which cha
 delivery ledger's referents and every committed artefact that names an item. `induceFamilies` therefore
 ships as a pure function with a replay that prices it, and the store-level switch is M3's first task —
 with a migration, not with a default flipped.
+
+## The write path's unit, and what the key is not allowed to decide (R298)
+
+R297 shipped `familyKeyOf` and left the write path on the statement, on the recorded belief that the
+switch changed how `KnowledgeItem.id` is derived. It does not — ids are random (`newId`) — and the
+correction matters, because the real reason to defer was different and larger: switching the key does not
+fold the paraphrases already stored, so an upgraded host would inherit a permanently half-folded store and
+the key would look inert on exactly the stores that needed it.
+
+**The switch.** `distill()` now deduplicates by `familyKeyOf`. `identity: 'statement'` remains, not as a
+compatibility shim but as the arm the ablation reads.
+
+**The guard, and the defect that forced it.** The first version merged on the key alone, and a test caught
+the defect that makes that unsafe: "Cancel before the order ships" and "Never cancel an order" share a
+namespace, a kind, a scope and a payload shape (`{rule: …}`), and they are opposites. Merging them pools
+the evidence of two opposing rules into one item and drops one of them without a count. `sameClaim` is
+the second condition, with two parts:
+
+- **payload disagreement is a contradiction**, and the conflict path already exists for it;
+- **wording overlap** at 0.6 containment, calibrated on the same register `consolidateKnowledge` used
+  (0.700 repeat / 0.533 closest non-repeat). Without it, a payload-free key turns a store of distinct
+  procedures into one item, which is the collapse R58 measured at 200 notes → 3 items.
+
+`mergeFloor` exposes the floor, and `0` is the shape-only arm: the unit R297 replayed.
+
+**The reading that replaces R297's.** Distilling the recorded packs through the real write path, and
+scoring both stores with the same four admission rules:
+
+| fold | arm | items | admitted | abstain | net | p |
+|---|---|---|---|---|---|---|
+| dev | statement | 187 | 6 (3.2%) | 99.9% | +0.00pp | 1.0 |
+| dev | family (guarded) | 186 | 6 (3.2%) | 99.9% | +0.00pp | 1.0 |
+| dev | family, shape only | 22 | 7 (31.8%) | 68.4% | +0.65pp | 0.121 |
+| train | statement | 939 | 6 (0.6%) | 99.1% | +0.36pp | 0.063 |
+| train | family (guarded) | 929 | 6 (0.7%) | 99.1% | +0.36pp | 0.063 |
+| train | family, shape only | 113 | 13 (11.5%) | 82.1% | +1.21pp | 0.0009 |
+
+The shape-only column reproduces R297's dev arm to the digit, which is the harness validating itself. The
+guarded column does not, and that is the finding: R297's `+0.49pp` was bought by coarsening — collapsing
+every claim of one (kind, scope) into one item — and coarsening is the thing the guard exists to stop. On
+the recorded corpus, identity is worth one fold in 187 (dev) and ten in 939 (train).
+
+**Where the constraint actually is.** Refusals per item are `net-nonpositive` (158 dev / 867 train) and
+`no-premise` (159 / 857), against `thin-evidence` (37 / 564). The folds are constrained differently: on dev
+48% of items carry ten or more observations, so the missing thing is a stated premise and a positive
+record of their own; on train only 4.3% do, and 359 of 929 items are singletons, so train is short of
+observations too. Neither is short of a key change, which redirects the next lever to the write side's
+premise — the signature, moved one layer earlier.
+
+**The migration.** `collapseToFamilies` folds an inherited store: exact (the same `sameClaim`, no
+threshold), idempotent, dry-run capable, retired items left retired, and the survivor re-scored — union
+evidence is more evidence, so three wordings of one claim can corroborate what one could not.
+
+**The gate's ablation, finally.** The signature gate had no variance on BIRD (every rule is asked about
+under the schema it was learned on), so R297 could only price it with wiring tests. R298 builds the slice
+where it acts: 120 rules over 20 schemas, and queries that declare *no scope* — the one population where
+`scopeMatches` passes everything, because an undeclared field is a match. With the gate off, 95.0% of what
+those queries receive was learned on another schema; with `minFacets: 2`, 0.0%, while every same-schema
+query keeps its rule (retention 100%) and every scope-less query abstains (100%). Zero model calls.

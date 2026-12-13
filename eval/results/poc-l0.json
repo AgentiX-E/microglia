@@ -59,9 +59,9 @@
     },
     {
       "arm": "unguarded",
-      "top1": 0.6432692307692308,
-      "knowledge": 53,
-      "active": 7
+      "top1": 0.5355769230769231,
+      "knowledge": 46,
+      "active": 4
     },
     {
       "arm": "no-generalization",

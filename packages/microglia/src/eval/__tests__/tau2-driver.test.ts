@@ -781,11 +781,16 @@ process.exit(9);
       expect(record?.provenance?.edited).toBe(1);
       expect(record?.provenance?.passed).toBe(2);
       expect(record?.provenance?.tasksPassed).toBe(2);
-      // Every claim is attributable, and at least one came from a pass -- without this the round
-      // would grade a store it cannot split.
+      // Every claim is attributable, and the pass population reached the store -- without this the
+      // round would grade a store it cannot split.
       expect(record?.provenance?.itemsUnattributed).toBe(0);
       expect(record?.provenance?.evidenceUnattributed).toBe(0);
-      expect(record?.provenance?.itemsPassedOnly).toBeGreaterThan(0);
+      // R298 moved the write path to the claim as the unit, so the stub's three wordings ("... (0)",
+      // "(1)", "(2)") are one item whose evidence spans both populations. The census files it as
+      // mixed, which is the truthful reading: one claim, three runs, and the split is still readable
+      // per evidence row. Under the old unit this was three passed-only/edited-only items.
+      expect(record?.provenance?.itemsMixed).toBeGreaterThan(0);
+      expect(record?.provenance?.itemsPassedOnly).toBe(0);
       // The prompt names the passing shape: a record whose `expected` is absent must not be left for
       // the model to interpret as a lost reference.
       expect(prompts.some((prompt) => prompt.includes('`rubricMet` is true'))).toBe(true);

@@ -26,6 +26,7 @@ import {
 } from '../protocol/index.js';
 import { tierFor, polarityFor } from '../protocol/index.js';
 import type { DistillCandidate, FeedbackEvent, KnowledgeItem } from '../protocol/index.js';
+import { familyKeyOf, sameClaim } from './family.js';
 import { generalizationPlan, mergeEvidence as mergeSiblingEvidence } from './generalize.js';
 import type { DistillOptions, DistillReport, InterpretContext } from './types.js';
 export async function distill(options: DistillOptions): Promise<DistillReport> {
@@ -51,6 +52,7 @@ export async function distill(options: DistillOptions): Promise<DistillReport> {
     failed: 0,
     conditionConflicts: 0,
     incomingWithoutDomain: 0,
+    mergedWording: 0,
   };
 
   const contexts: InterpretContext[] = [];
@@ -106,6 +108,7 @@ export async function distill(options: DistillOptions): Promise<DistillReport> {
       report.contradicted += result.contradicted;
       report.conditionConflicts += result.conditionConflicts;
       report.rephrased += result.rephrased ?? 0;
+      report.mergedWording += result.mergedWording ?? 0;
     }
   }
 
@@ -122,7 +125,25 @@ type UpsertResult = {
   readonly conditionConflicts: number;
   /** A cross-task paraphrase merged into an item another task already stated. */
   readonly rephrased?: number;
+  /** The merge absorbed a wording the store had not held before. */
+  readonly mergedWording?: number;
 };
+
+/**
+ * The identity a write is deduplicated under.
+ *
+ * Two functions rather than a boolean at the call site: the merge below compares a *stored item* with an
+ * incoming *candidate*, and both sides have to be keyed by the same function or the store silently holds
+ * two populations.
+ */
+function identityOf(options: DistillOptions): (value: DistillCandidate | KnowledgeItem) => string {
+  return options.identity === 'statement' ? dedupeKeyOf : familyKeyOf;
+}
+
+/** The normalisation `dedupeKeyOf` applies, reused so "same wording" means one thing in this file. */
+function wordingOf(statement: string): string {
+  return statement.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+}
 
 async function upsert(options: DistillOptions, candidate: DistillCandidate): Promise<UpsertResult> {
   const now = options.clock.now();
@@ -137,8 +158,23 @@ async function upsert(options: DistillOptions, candidate: DistillCandidate): Pro
       ? 0
       : await contradictSameScope(pool, candidate, options, now);
 
-  const key = dedupeKeyOf(candidate);
-  const exact = pool.find((item) => dedupeKeyOf(item) === key && item.status !== 'retired');
+  const identity = identityOf(options);
+  const key = identity(candidate);
+  /**
+   * Same key *and* same claim.
+   *
+   * The key groups; it does not decide. "Cancel before the order ships" and "never cancel an order"
+   * share a namespace, a kind, a scope and a payload shape, and merging them would pool the evidence of
+   * two opposing rules into one item and drop one of them without a count. `sameClaim` is the second
+   * condition, and the contradiction pass above is what a rejected merge falls through to.
+   */
+  const exact = pool.find(
+    (item) =>
+      identity(item) === key &&
+      item.status !== 'retired' &&
+      (options.identity === 'statement' ||
+        sameClaim(item, candidate, options.mergeFloor)),
+  );
   if (exact) {
     const merged = mergeItemEvidence(exact, candidate, options.policy, now);
     await options.memory.putKnowledge(merged);
@@ -146,6 +182,13 @@ async function upsert(options: DistillOptions, candidate: DistillCandidate): Pro
       outcome: merged.status === 'quarantined' ? 'quarantined' : 'merged',
       superseded: 0,
       contradicted,
+      // A wording only counts when the merge actually took a new observation: the same event distilled
+      // twice is a no-op, and reporting it as a paraphrase would make the count measure re-runs.
+      mergedWording:
+        merged.evidence.length > exact.evidence.length &&
+        wordingOf(exact.statement) !== wordingOf(candidate.statement)
+          ? 1
+          : 0,
       // The merge keeps the first condition. A second, different one is a fact
       // about the claim (it was learned under two conditions, or one of them is
       // wrong) and is counted rather than dropped, because a rule whose scope

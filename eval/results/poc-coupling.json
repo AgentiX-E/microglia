@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 303,
+  "scanned": 304,
   "totals": {
-    "modules": 303,
-    "lines": 89562,
+    "modules": 304,
+    "lines": 89965,
     "adapterLines": 1956,
     "deferredLines": 12343,
-    "coupledShare": 0.1582
+    "coupledShare": 0.1575
   },
   "layers": [
     {
@@ -22,9 +22,9 @@
     },
     {
       "layer": "core",
-      "productionModules": 68,
-      "modules": 68,
-      "lines": 19714,
+      "productionModules": 69,
+      "modules": 69,
+      "lines": 20117,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -76,7 +76,7 @@
     {
       "from": "core",
       "to": "protocol",
-      "files": 61,
+      "files": 62,
       "upward": false
     },
     {
@@ -833,6 +833,13 @@
       ]
     },
     {
+      "pkg": "core",
+      "module": "types",
+      "words": [
+        "bird"
+      ]
+    },
+    {
       "pkg": "sql",
       "module": "value-samples",
       "words": [
@@ -846,7 +853,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "303 modules, 34 deferred with a reason"
+      "detail": "304 modules, 34 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -858,8 +865,8 @@
       "id": "V74-core-is-scenario-free",
       "pass": true,
       "blocking": true,
-      "detail": "68 core modules, zero scenario words in code"
+      "detail": "69 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 89562 production lines across 303 modules: 7 adapter modules in `sql`, 34 deferred with a reason, and `core` at 0 coupled modules of 68; 6 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 89965 production lines across 304 modules: 7 adapter modules in `sql`, 34 deferred with a reason, and `core` at 0 coupled modules of 69; 6 package edges, 0 of them upward."
 }

@@ -19,9 +19,11 @@
  *    the side is a property of the observation, not of the text: reading a negation out of a sentence
  *    separates "do not use a line chart" from "use a line chart" in spelling and merges them in
  *    meaning. `polarityFor` already classifies the signal; the key reads that.
- *  - **Shape, not values.** The payload's key paths decide identity, so a template with a different
- *    number in it is the same template. Putting values in the key splits one rule into as many
- *    families as it has instances.
+ *  - **Shape, not values, in the key.** The payload's key paths decide identity, so a template with a
+ *    different number in it is the same family. Putting values in the key splits one rule into as many
+ *    families as it has instances. Shape is not sufficient to *merge* two claims, though: two rules with
+ *    one shape and different values are opposites as often as they are instances, so `sameClaim` asks a
+ *    second question before the write path pools their evidence.
  *  - **Scope stays whole.** `scopeKey` was already the structured half of the old key, and it carries
  *    `schemaDigest`, which is what an aggregate rule must not migrate across.
  *
@@ -30,8 +32,10 @@
  * measured 18,282 -> 122 tokens of working context for -9.6pp accuracy. The choice is deterministic
  * (most evidence, then code-unit order) so two processes inducing the same claims agree.
  */
+import { jsonEqual } from '../protocol/hash.js';
 import { contentKey } from '../protocol/ids.js';
 import { scopeKey } from '../protocol/knowledge.js';
+import { claimContainment, claimTokens } from './consolidate.js';
 import type {
   DistillCandidate,
   EvidenceRef,
@@ -109,6 +113,50 @@ export function payloadShapeOf(payload: Json | undefined): string {
 }
 
 /**
+ * How much of the smaller claim's wording the larger has to restate before the two are one claim.
+ *
+ * Calibrated on the register `consolidateKnowledge` was written against, and reused rather than
+ * re-derived: the one genuine pair of repeats in that store reads 0.700 and the closest pair that is
+ * not a repeat reads 0.533, so a floor of 0.6 sits between two measured values. The key alone cannot
+ * make this call — "cancel before the order ships" and "never cancel an order" share a namespace, a
+ * kind, a scope and a payload shape, and they are opposites. R298's first version merged them, which is
+ * what the guard is for.
+ */
+export const MERGE_CONTAINMENT_FLOOR = 0.6;
+
+/**
+ * Whether two claims that share a key are one claim, rather than two that happen to look alike.
+ *
+ * Two conditions, and each has a failure it prevents:
+ *
+ *  - **Payloads that disagree.** Two rules of one shape with different values are a contradiction, not
+ *    two wordings: merging them would pool the evidence of two opposing rules into one item and drop one
+ *    of the two rules without a count.
+ *  - **Wordings that do not overlap.** A key with no payload component says every prose claim in one
+ *    scope is one claim, which turns a store of distinct procedures into one item. A paraphrase restates
+ *    the smaller claim's terms; a different procedure does not.
+ */
+export function sameClaim(
+  left: Pick<DistillCandidate, 'statement' | 'payload'>,
+  right: Pick<DistillCandidate, 'statement' | 'payload'>,
+  floor: number = MERGE_CONTAINMENT_FLOOR,
+): boolean {
+  if (
+    left.payload !== undefined &&
+    right.payload !== undefined &&
+    !jsonEqual(left.payload, right.payload)
+  ) {
+    return false;
+  }
+  // `floor <= 0` is the shape-only arm: the key and the payload decide, the wording does not. It exists
+  // because R297 measured that arm, and a report that cannot reproduce its own predecessor cannot say what
+  // the guard costs. The payload condition is not part of what `floor` removes: it separates a
+  // contradiction from an instance, and no floor can do that.
+  if (floor <= 0) return true;
+  return claimContainment(claimTokens(left.statement), claimTokens(right.statement)) >= floor;
+}
+
+/**
  * The identity of a claim: same key, same experience.
  *
  * Unclassified polarity is its own value and not a default of `pass`. An observation whose side nobody
@@ -144,6 +192,14 @@ export type Family = {
   readonly scope: KnowledgeScope;
   readonly polarity: KnowledgePolarity | undefined;
   readonly payloadShape: string;
+  /**
+   * Which claim inside the key this is.
+   *
+   * A key can hold more than one: "cancel before the order ships" and "never cancel an order" share
+   * namespace, kind, scope and payload shape. They are two claims, so they are two families with one
+   * key, and the index is what keeps them apart in a list.
+   */
+  readonly cluster: number;
   /** The wording carried by the most evidence, verbatim; ties broken by code-unit order. */
   readonly statement: string;
   /** The observation that wording came from, unchanged. */
@@ -178,7 +234,10 @@ function byStatement(left: DistillCandidate, right: DistillCandidate): number {
  * claims are the same claim, which wording to keep, and how much independent evidence that claim has;
  * the write path decides what to do with that.
  */
-export function induceFamilies(candidates: readonly DistillCandidate[]): readonly Family[] {
+export function induceFamilies(
+  candidates: readonly DistillCandidate[],
+  floor: number = MERGE_CONTAINMENT_FLOOR,
+): readonly Family[] {
   const groups = new Map<string, DistillCandidate[]>();
   for (const candidate of candidates) {
     const key = familyKeyOf(candidate);
@@ -190,45 +249,67 @@ export function induceFamilies(candidates: readonly DistillCandidate[]): readonl
   const families: Family[] = [];
   for (const [key, group] of groups) {
     const sorted = [...group].sort(byStatement);
-    let representative = sorted[0] as DistillCandidate;
+    const clusters: DistillCandidate[][] = [];
     for (const candidate of sorted) {
-      // `>` and not `>=`: the list is already in statement order, so an equal weight keeps the first,
-      // which is the smallest statement. That is what makes the choice independent of input order.
-      if (candidate.evidence.weight > representative.evidence.weight) representative = candidate;
+      // First fit against *every* member rather than the representative: a cluster has to be
+      // pairwise overlapping, so a chain of A~B, B~C with A!~C cannot fold distant claims together.
+      // The order is the statement order, which makes the partition deterministic.
+      const home = clusters.find((members) =>
+        members.every((member) => sameClaim(member, candidate, floor)),
+      );
+      if (home === undefined) clusters.push([candidate]);
+      else home.push(candidate);
     }
-
-    const seen = new Set<string>();
-    const evidences: EvidenceRef[] = [];
-    const observations = new Set<string>();
-    let weight = 0;
-    for (const candidate of group) {
-      const { evidence } = candidate;
-      if (seen.has(evidence.feedbackId)) continue;
-      seen.add(evidence.feedbackId);
-      evidences.push(evidence);
-      observations.add(observationKeyOf(evidence));
-      weight += evidence.weight;
+    for (const [cluster, members] of clusters.entries()) {
+      families.push(familyOf(key, cluster, members));
     }
-    evidences.sort(compareEvidence);
-
-    const wordings = new Set(group.map((candidate) => candidate.statement));
-    const first = group[0] as DistillCandidate;
-    families.push({
-      key,
-      namespace: first.namespace,
-      kind: first.kind,
-      scope: first.scope,
-      polarity: first.polarity,
-      payloadShape: payloadShapeOf(first.payload),
-      statement: representative.statement,
-      representative,
-      observations: observations.size,
-      weight,
-      variants: wordings.size,
-      evidences,
-    });
   }
 
-  families.sort((left, right) => (left.key < right.key ? -1 : left.key > right.key ? 1 : 0));
+  families.sort((left, right) =>
+    left.key === right.key ? left.cluster - right.cluster : left.key < right.key ? -1 : 1,
+  );
   return families;
+}
+
+/** One cluster of one key, folded into the family a reader and the store both consume. */
+function familyOf(key: string, cluster: number, group: readonly DistillCandidate[]): Family {
+  const sorted = [...group].sort(byStatement);
+  let representative = sorted[0] as DistillCandidate;
+  for (const candidate of sorted) {
+    // `>` and not `>=`: the list is already in statement order, so an equal weight keeps the first,
+    // which is the smallest statement. That is what makes the choice independent of input order.
+    if (candidate.evidence.weight > representative.evidence.weight) representative = candidate;
+  }
+
+  const seen = new Set<string>();
+  const evidences: EvidenceRef[] = [];
+  const observations = new Set<string>();
+  let weight = 0;
+  for (const candidate of group) {
+    const { evidence } = candidate;
+    if (seen.has(evidence.feedbackId)) continue;
+    seen.add(evidence.feedbackId);
+    evidences.push(evidence);
+    observations.add(observationKeyOf(evidence));
+    weight += evidence.weight;
+  }
+  evidences.sort(compareEvidence);
+
+  const wordings = new Set(group.map((candidate) => candidate.statement));
+  const first = group[0] as DistillCandidate;
+  return {
+    key,
+    cluster,
+    namespace: first.namespace,
+    kind: first.kind,
+    scope: first.scope,
+    polarity: first.polarity,
+    payloadShape: payloadShapeOf(first.payload),
+    statement: representative.statement,
+    representative,
+    observations: observations.size,
+    weight,
+    variants: wordings.size,
+    evidences,
+  };
 }

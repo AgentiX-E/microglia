@@ -808,7 +808,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
 | `protocol` | 20 | 5,916 | **0** |
-| `core` | 68 | 19,714 | **0** |
+| `core` | 69 | 20,117 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 200 | 60,387 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
@@ -1365,7 +1365,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.56 / 99.91 / 99.83** over **7,787 tests**; the branch arms that remain uncovered are
+**99.82 / 99.48 / 99.91 / 99.82** over **7,811 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
@@ -2184,3 +2184,50 @@ through `dedupeKeyOf`; switching the write path changes how `KnowledgeItem.id` i
 migration rather than a default flip.
 
 ![R297 family key](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r297-family-key.png)
+
+## R298 — the write path's unit, and a correction to R297
+
+R297 shipped the family key and left `distill()` hashing the statement, so the store a product built was
+still one item per wording. R298 moves the write path onto the claim — and corrects what R297 claimed the
+move was worth.
+
+The switch is `identity: 'family'` (default). The key groups; it does not decide. "Cancel before the order
+ships" and "Never cancel an order" share a namespace, a kind, a scope and a payload shape, and they are
+opposites, so `sameClaim` asks a second question before the write path pools evidence: payloads that
+disagree are two rules, and so are wordings that do not overlap at `mergeFloor` (0.6, between the 0.700
+and 0.533 that `consolidateKnowledge` was calibrated on). `mergeFloor: 0` is the shape-only arm — it
+exists because R297 measured it, and a report that cannot reproduce its own predecessor cannot price its
+own guard.
+
+**The reading, through the real write path**, both stores scored with R294b's four rules:
+
+| fold | arm | items | admitted | abstain | net | p |
+|---|---|---|---|---|---|---|
+| dev | statement | 187 | 6 (3.2%) | 99.9% | +0.00pp | 1.0 |
+| dev | family (guarded) | 186 | 6 (3.2%) | 99.9% | +0.00pp | 1.0 |
+| dev | family, shape only | 22 | 7 (31.8%) | 68.4% | +0.65pp | 0.121 |
+| train | statement | 939 | 6 (0.6%) | 99.1% | +0.36pp | 0.063 |
+| train | family (guarded) | 929 | 6 (0.7%) | 99.1% | +0.36pp | 0.063 |
+| train | family, shape only | 113 | 13 (11.5%) | 82.1% | +1.21pp | 0.0009 |
+
+The shape-only arm reproduces R297's dev numbers exactly — 22 items, 7 admitted, 68.4%, +0.65pp, p =
+0.121 — which is how the harness shows it is measuring the same corpus. The guarded arm does not: on this
+corpus it folds one item out of 187 and ten out of 939, and admits the same six. **R297's +0.49pp was
+coarsening, not identity.** The guard is the difference, and the guard is what keeps a store from merging
+two opposing rules into one item with pooled evidence.
+
+**What the refusals say.** Per item: `net-nonpositive` 158 (dev) / 867 (train), `no-premise` 159 / 857,
+`thin-evidence` 37 / 564. The two folds are constrained differently: on dev, 48% of items carry ten or
+more observations, so what they lack is a stated premise and a positive record of their own; on train only
+4.3% do, and 359 of 929 items are singletons, so train lacks the observations as well. Neither fold is
+short of a key change.
+
+**Migrating.** `collapseToFamilies(store, { policy, now })` applies the same rule to a store written
+before the switch: exact, idempotent, dry-runnable, retired items stay retired, survivor re-scored.
+
+**The signature gate's ablation.** BIRD gives the gate no variance, so R298 builds the slice where it
+acts: 120 rules over 20 schemas, queries that declare no scope. Gate off, 95.0% of what those queries
+receive was learned on another schema; gate on (`minFacets: 2`), 0.0%, retention 100% on same-schema
+queries, abstention 100% on the rest. Zero model calls, ¥0.
+
+![R298 identity](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r298-identity.png)

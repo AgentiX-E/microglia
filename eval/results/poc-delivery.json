@@ -6,8 +6,8 @@
   "calls": 0,
   "metrics": {
     "corrections": 50,
-    "events_published": 50,
-    "events_delivered": 50,
+    "events_published": 40,
+    "events_delivered": 40,
     "missed": 0,
     "duplicates": 1,
     "retries": 1,

@@ -119,6 +119,23 @@ describe('distillation branches', () => {
     // dispatches. A claim is its sentence, and widening must say so.
     const memory = await EmbeddedMemory.open(new MemoryJournal());
     const domains = ['a', 'b', 'c'];
+    // Twelve sentences that share a scope and no wording. The first version of this fixture said
+    // "Lesson 0: a distinct claim about one question" twelve times with the counter changed, which is
+    // one claim under any reading of the words — the test would have measured the counter.
+    const topics = [
+      'group by the release year before averaging the runtime',
+      'cast the ratio to decimal before dividing',
+      'exclude cancelled orders from revenue totals',
+      'join the customer table on the verified email',
+      'cap the report at two hundred rows',
+      'count distinct artists instead of track rows',
+      'filter null island coordinates before mapping',
+      'bucket timestamps by local midnight',
+      'sum quantities across the warehouse ledger',
+      'rank employees by tenure then surname',
+      'trim whitespace from the postal code',
+      'split the address into city and street',
+    ];
     const events = Array.from({ length: 12 }, (_, index) => event(`fb_${index}`));
     for (const item of events) await memory.appendEvent(item);
 
@@ -138,7 +155,7 @@ describe('distillation branches', () => {
         return [
           candidate(context.event.id, {
             scope: { task: 'chart.recommend', domain: domains[index % domains.length] as string },
-            statement: `Lesson ${index}: a distinct claim about one question.`,
+            statement: `${topics[index] as string}.`,
             payload: undefined,
             // What the parser produces for a distinct sentence; the helper's `k_<domain>`
             // default would merge every third claim through the exact-duplicate path instead.

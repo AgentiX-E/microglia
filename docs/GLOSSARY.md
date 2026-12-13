@@ -3975,3 +3975,31 @@ either side as a match: right for retrieval, wrong for a premise.
 `undeclared-feature` (the query does not say what the premise needs — the host's problem, not the
 claim's) and `value-mismatch` (the query says something incompatible). A third of the diagnostic value is
 in that separation: a total alone cannot tell a misconfigured host from a misapplied rule.
+
+## Write identity (R298)
+
+Which of two claims the store considers one. `DistillOptions.identity` is `'family'` (default) or
+`'statement'` (the pre-R298 unit, kept because the ablation and the published numbers use it).
+
+**Merge guard** — `sameClaim(a, b, floor)`: the second condition after the key, and the reason the key
+alone is not allowed to merge. Two parts: a payload disagreement is a contradiction and never a merge,
+and the wordings must overlap at `mergeFloor` (default 0.6) of the smaller claim's content terms.
+
+**`mergeFloor`** — how much of the smaller claim's wording the larger must restate. `0` removes that
+condition, leaving the key and the payload to decide: it is the shape-only arm R297 replayed, and passing
+it is how the ablation prices the guard instead of asserting its value. The payload condition survives
+any floor, because it separates a contradiction from an instance and no similarity threshold can.
+
+**Shape-only arm** — distilling with `mergeFloor: 0`. It collapses every claim of one (kind, scope,
+polarity, payload shape) into one item, which on the recorded BIRD packs turns 939 items into 113 and
+lifts admission from 6 to 13 — and is exactly the coarsening the guard prevents when two of those claims
+are opposites. R297's `+0.49pp` was this arm; the product is not it.
+
+**Fold** (`collapseToFamilies`) — the migration that applies the same rule to a store written before the
+switch: group by key, split by `sameClaim`, keep the best-evidenced wording, merge the evidence, retire
+the twins, re-score the survivor. Idempotent, dry-runnable, and it never un-retires anything.
+
+**Signature slice** (`eval:signature-slice`) — the synthetic population the signature gate is priced on:
+120 rules over 20 schemas and queries that declare no scope. It exists because the recorded folds give the
+gate no variance: every rule is asked about under the schema it was learned on, so the gate never has a
+premise to refuse.

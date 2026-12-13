@@ -1,0 +1,54 @@
+{
+  "schema": "microglia/r298/signature-slice/1",
+  "note": "synthetic by construction: rules spread over 20 schemas, queries that declare no scope. The slice exists because the recorded folds have no cross-schema variance for the gate to act on.",
+  "population": {
+    "schemas": 20,
+    "rules": 120,
+    "rules_per_schema": 6,
+    "queries_per_arm": 120
+  },
+  "arms": {
+    "off": {
+      "same_schema": {
+        "queries": 120,
+        "injected": 120,
+        "hits": 120,
+        "leaked": 0,
+        "empty": 0,
+        "retention": 1
+      },
+      "cross_schema": {
+        "queries": 120,
+        "injected": 360,
+        "hits": 0,
+        "leaked": 342,
+        "empty": 0,
+        "leakage": 0.95,
+        "abstention": 0
+      }
+    },
+    "on": {
+      "same_schema": {
+        "queries": 120,
+        "injected": 120,
+        "hits": 120,
+        "leaked": 0,
+        "empty": 0,
+        "retention": 1
+      },
+      "cross_schema": {
+        "queries": 120,
+        "injected": 0,
+        "hits": 0,
+        "leaked": 0,
+        "empty": 120,
+        "leakage": 0,
+        "abstention": 1
+      }
+    }
+  },
+  "cost": {
+    "model_calls": 0,
+    "cny": 0
+  }
+}

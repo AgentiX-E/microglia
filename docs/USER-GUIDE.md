@@ -1092,6 +1092,77 @@ ceilings, exactly as R294b's were. And a premise stated in *every* wording of a 
 **none** of the 116: the text-level premise does not survive induction at all, which is the empirical
 reason the premise had to become data.
 
+### 8.6 The write path's unit, and the guard that decides
+
+R297 shipped the family key as a pure function and left `distill()` hashing the statement, so the store a
+product built was still one item per wording. R298 moved the write path onto the claim, and found out on
+the way that the key alone must not be trusted to merge two rules.
+
+```ts
+const mg = await openMicroglia({ app, namespace, store });   // identity defaults to 'family'
+const report = await distill({ memory, policy, clock, random, interpreter });
+report.mergedWording;   // claims merged that arrived under different words
+```
+
+**What the key decides, and what it does not.** `familyKeyOf` groups: `namespace | kind | scope |
+polarity | payloadShape`. Two rules can share all five and be opposites — `{rule: 'before-shipping'}`
+against `{rule: 'never'}` — so the write path asks a second question before pooling evidence:
+
+```ts
+import { sameClaim, MERGE_CONTAINMENT_FLOOR } from '@agentix-e/microglia/distill';
+```
+
+1. **Payloads that disagree are two rules.** Both present and unequal means a contradiction, which the
+   existing conflict path handles; merging would pool the evidence of two opposing rules and drop one
+   without a count.
+2. **Wordings that do not overlap are two rules.** `claimContainment` over content terms, at 0.6 —
+   between the two values measured on the register `consolidateKnowledge` was calibrated on (0.700 for
+   its one genuine repeat pair, 0.533 for the closest pair that is not). Without it, a key with no payload
+   component says every prose claim in one scope is one claim, which is the collapse R58 measured: 200
+   distinct procedure notes, 3 items.
+
+`mergeFloor` is the knob. `0` removes the wording condition and leaves the key and the payload deciding:
+it is the shape-only arm, which exists because R297 measured it, and a report that cannot reproduce its own
+predecessor cannot say what the guard costs. The payload condition survives any floor — it separates a
+contradiction from an instance, and no similarity threshold can.
+
+**The reading, and it is not the one R297 published.** Distilling the recorded packs twice, through the
+real write path, and scoring both stores with the four admission rules:
+
+| fold | arm | items | admitted | abstain | net | p |
+|---|---|---|---|---|---|---|
+| dev | statement | 187 | 6 (3.2%) | 99.9% | +0.00pp | 1.0 |
+| dev | **family (guarded)** | **186** | **6 (3.2%)** | **99.9%** | **+0.00pp** | **1.0** |
+| dev | family, shape only | 22 | 7 (31.8%) | 68.4% | +0.65pp | 0.121 |
+| train | statement | 939 | 6 (0.6%) | 99.1% | +0.36pp | 0.063 |
+| train | **family (guarded)** | **929** | **6 (0.7%)** | **99.1%** | **+0.36pp** | **0.063** |
+| train | family, shape only | 113 | 13 (11.5%) | 82.1% | +1.21pp | 0.0009 |
+
+The shape-only arm reproduces R297's dev numbers exactly — 22 items, 7 admitted, 68.4% abstain, +0.65pp,
+p = 0.121 — which is what makes the harness trustworthy. The guarded arm does not: on this corpus it
+merges 1 item out of 187 (dev) and 10 out of 939 (train), and admits the same six. **R297's +0.49pp was
+coarsening, not identity**, and the guard is what separates the two.
+
+**What the refusals say instead.** Per item, the recorded claims are refused for `net-nonpositive`
+(158 dev / 867 train) and `no-premise` (159 / 857) far more often than for `thin-evidence` (37 / 564).
+The two folds are constrained differently: on dev 48% of items carry ten or more observations, and what
+they lack is a stated premise and a positive record of their own; on train only 4.3% do, and 359 of 929
+items are singletons. So identity was never the binding constraint on this corpus, and the next lever is
+the write side's premise, not the key.
+
+**Migrating a store written before this.** The switch alone would leave every inherited paraphrase in
+place, so it ships with a fold:
+
+```ts
+import { collapseToFamilies } from '@agentix-e/microglia/distill';
+const folded = await collapseToFamilies(store, { policy, now, dryRun: true });
+// { scanned, families, collapsed, retired, dropped, alreadyRetired, whenConflicts, wrote: false }
+```
+
+It is exact (no threshold: `sameClaim` decides), idempotent (a folded store folds to itself), keeps
+retired items retired (they are the record of what was withdrawn), and re-scores the survivor, so three
+wordings of one claim can corroborate what one could not.
+
 ## 9. Exporting a dataset
 
 ```ts

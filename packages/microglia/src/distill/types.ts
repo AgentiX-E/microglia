@@ -100,6 +100,30 @@ export type DistillOptions = {
    * knows which errors its own interpreter raises — so the host supplies the test.
    */
   readonly fatal?: (error: unknown) => boolean;
+  /**
+   * What counts as the same thing twice: the claim, or the wording of it.
+   *
+   * `'family'` is the default and the point of R298. R294 measured the alternative on 7,000 recorded
+   * BIRD questions: 93.6% of the entry ids carried two to five paraphrases of one claim, one id
+   * covered two unrelated questions, and the train/dev intersection was zero. An identity that hashes
+   * the statement counts a rewording as a discovery, so the store grows and every family stays too thin
+   * for a recurrence threshold to reach.
+   *
+   * `'statement'` is the pre-R298 unit, kept because a host that published numbers under it must be able
+   * to reproduce them. It is not a compatibility shim for a defect: it is the arm the ablation reads.
+   */
+  readonly identity?: 'family' | 'statement';
+  /**
+   * How much of the smaller claim's wording the larger has to restate before they are one claim.
+   *
+   * The key groups and this decides, because a key cannot: "cancel before the order ships" and "never
+   * cancel an order" share a namespace, a kind, a scope and a payload shape. The default of 0.6 sits
+   * between two measured values on the register `consolidateKnowledge` was calibrated on (0.700 for its
+   * one genuine repeat pair, 0.533 for the closest pair that is not). Zero is the shape-only arm: it is
+   * the unit R297 replayed, and passing it is how the ablation prices the guard rather than asserting
+   * its value.
+   */
+  readonly mergeFloor?: number;
 };
 
 export type DistillReport = {
@@ -152,6 +176,14 @@ export type DistillReport = {
    * which is also what a corroboration gate asks for.
    */
   readonly rephrased: number;
+  /**
+   * Merges that absorbed a *different wording* of a claim already stored.
+   *
+   * The number the old unit reported as `created`. It is separate from `merged` because a second
+   * observation of the same sentence is corroboration and a second sentence for the same observation is
+   * paraphrase pressure, and only the second one is what splitting the store used to buy.
+   */
+  readonly mergedWording: number;
 };
 
 export type { Clock, DistillCandidate, FeedbackEvent, KnowledgeItem, Policy, RandomSource, RunRecord };

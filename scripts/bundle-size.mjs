@@ -311,6 +311,13 @@ import { build } from 'esbuild';
  * ceiling) while gzip 21,435 stayed under 21,550. Only raw crossed, so only raw is raised deliberately
  * to 63,900 (167 headroom), recorded beside the measurement that forced it.
  *
+ *
+ * R298 moved the write path onto the claim and had to ship `sameClaim` with it: the key groups, and the
+ * guard is what stops two opposing rules of one shape from pooling their evidence. That is `distill/family.ts`
+ * (774 B) plus the tokenizer it shares with `consolidateKnowledge` (469 B) plus the identity switch and the
+ * clustering in `distill/distiller.ts`. Measured 66,467 raw / 22,318 gzip against the R297 ceilings, so both
+ * are raised deliberately: 67,600 raw (1,133 headroom) and 22,500 gzip (182). The alternative was a guard
+ * that exists only in the offline consolidation pass, which is the pass a product does not run.
  * R297 wired the twenty-fourth gate, and it is the first one whose bytes are *inside* this bundle rather
  * than behind a host callback. The other twenty-three are `*Gate` options the host closes over, which is
  * why their cost here is a type family and a call site. A premise, by contrast, is derived from the
@@ -324,7 +331,7 @@ import { build } from 'esbuild';
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/microglia/dist/browser/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 65600, gzip: 22050 },
+  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 67600, gzip: 22500 },
 ];
 
 const probe = process.argv.includes('--probe');
