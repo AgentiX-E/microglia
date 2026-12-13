@@ -1115,7 +1115,10 @@
       "bar": "registered in prereg/R236-clause-mechanism.md before any dispatch: B1 on at least 95% of the 60 episodes some block the model reads carries an OPEN ask of the family the episode later writes, measured on the dispatched transcript; B2 the share of episodes whose graded tool call names a family that was open at the time of the call is not below the same share on the 456 contract transcripts (a direction with a margin, not a win, at plus or minus 9 points); B3 total spend at most Y3, read from the run's own agent_cost and user_cost",
       "dispatchedAt": "2026-12-13T09:22:01Z",
       "run": 49092216197,
-      "dispatchNote": "Dispatched on the registered instrument: arms=clause, trials=2, seed=400, k=1, and the thirty tasks Amendment 2 fixed by stride (positions floor(i*114/30) of the bank order) rather than a subset chosen after a reading. The date was five days past when the dispatch was made; the round was never cancelled, so it is reported as late rather than erased."
+      "dispatchNote": "Dispatched on the registered instrument: arms=clause, trials=2, seed=400, k=1, and the thirty tasks Amendment 2 fixed by stride (positions floor(i*114/30) of the bank order) rather than a subset chosen after a reading. The date was five days past when the dispatch was made; the round was never cancelled, so it is reported as late rather than erased.",
+      "actualUsd": 0.3378,
+      "episodesRun": 60,
+      "readingOwed": "The dispatch wrote its documents and no reading: the workflow reports sixty episodes for USD 0.3378 and leaves clause.json as the artifact, so the registered bars (B1 open-ask share, B2 family-at-call, B3 spend) are still to be taken off that file by a reader. The status stays `dispatched` because that is exactly the distinction it encodes: a run exists and its numbers have not been read yet."
     },
     {
       "id": "R237",
