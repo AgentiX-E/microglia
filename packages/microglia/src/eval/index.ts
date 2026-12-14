@@ -807,6 +807,15 @@ export {
   type ReplicateAggregateOptions,
   type ReplicateAggregateReading,
 } from './replicate-aggregate.js';
+export {
+  crossfitArmReading,
+  crossfitArmLines,
+  type CrossfitArmGrid,
+  type CrossfitArmContrast,
+  type CrossfitArmFoldReading,
+  type CrossfitArmReading,
+  type CrossfitArmOptions,
+} from './crossfit-arms.js';
 
 export {
   TAU2_MEMORY_LAYERS,

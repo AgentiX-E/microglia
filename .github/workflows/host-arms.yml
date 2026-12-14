@@ -122,6 +122,7 @@ jobs:
             --coverage.include='packages/microglia/src/eval/noise-floor.ts' \
             --coverage.include='packages/microglia/src/eval/replicate-aggregate.ts' \
             --coverage.include='packages/microglia/src/eval/grid-budget.ts' \
+            --coverage.include='packages/microglia/src/eval/crossfit-arms.ts' \
             --coverage.include='packages/microglia/src/eval/memory-layer.ts' \
             --coverage.thresholds.lines=95 \
             --coverage.thresholds.branches=95 \
@@ -137,6 +138,8 @@ jobs:
             packages/microglia/src/eval/__tests__/noise-floor.test.ts \
             packages/microglia/src/eval/__tests__/replicate-aggregate.test.ts \
             packages/microglia/src/eval/__tests__/grid-budget.test.ts \
+            packages/microglia/src/eval/__tests__/crossfit-arms.test.ts \
+            packages/microglia/src/eval/__tests__/crossfit-arms-bin.test.ts \
             packages/microglia/src/eval/__tests__/tau2-memory-layer.test.ts \
             packages/microglia/src/eval/__tests__/three-arm-bin.test.ts \
             packages/ui/src/__tests__/three-arm-state.test.ts
@@ -226,6 +229,45 @@ jobs:
           grep -q 'knowledge: reference -> held delta=-12.50pp' "$DIR/reading.txt"
           grep -q 'majority=n/a' "$DIR/reading.txt"
           POC_RESULT_DIR="$DIR" pnpm eval:replicate-aggregate -- --check --record smoke
+
+      - name: The cross-fit, as a command, on two folds whose answer is known
+        # R315: two fixture folds over one eight-task corpus, four answered per fold; each fold moves
+        # +25pp knowledge, +25pp selection and +50pp net, and the pool tiles all eight tasks with no
+        # leaked or repeated task. A fold duplicated or a task leaked fails before any money is spent.
+        run: |
+          set -euo pipefail
+          DIR="$(mktemp -d)"
+          python3 - "$DIR" <<'PY'
+          import json, os, sys
+          out = sys.argv[1]
+          def doc(pattern, ids, learned, served):
+              rows = [{"id": task, "passed_all": mark == "1", "successes": 1 if mark == "1" else 0, "trials": 1}
+                      for task, mark in zip(ids, pattern)]
+              tau2 = {
+                  "sampling": {"temperature": 0, "seed": 300},
+                  "split": {"train": learned, "test": ids},
+              }
+              if served is not None:
+                  tau2["recall"] = {"served": served}
+                  tau2["memoryLayer"] = {"kind": "embedded", "storage": "MemoryJournal", "admit": None}
+              return {"id": "poc-l4", "model": "fixture", "metrics": {"pass4": 0.5, "k": 1, "tasks": len(rows)},
+                      "tau2": tau2, "per_task": rows}
+          fold_a = [f"t{i}" for i in range(1, 5)]
+          fold_b = [f"t{i}" for i in range(5, 9)]
+          for label, test_ids, train_ids in (("official", fold_a, fold_b), ("swapped", fold_b, fold_a)):
+              for arm, pattern, served in (("reference", "1000", None), ("held", "1100", 1), ("memory", "1110", 1)):
+                  directory = os.path.join(out, label, arm)
+                  os.makedirs(directory, exist_ok=True)
+                  with open(os.path.join(directory, "poc-l4.json"), "w") as handle:
+                      json.dump(doc(pattern, test_ids, train_ids, served), handle)
+          PY
+          POC_RESULT_DIR="$DIR" pnpm eval:crossfit-arms -- \
+            --fold "official=$DIR/official" --fold "swapped=$DIR/swapped" \
+            --record smoke --write | tee "$DIR/reading.txt"
+          grep -q 'folds=2 tasks=8/8 complete=yes' "$DIR/reading.txt"
+          grep -q 'pooled knowledge (reference -> held): delta=25.00pp' "$DIR/reading.txt"
+          grep -q 'pooled net (reference -> live): delta=50.00pp' "$DIR/reading.txt"
+          POC_RESULT_DIR="$DIR" pnpm eval:crossfit-arms -- --check --record smoke
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they

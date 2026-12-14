@@ -54,6 +54,7 @@
     "eval:l4": "tsx packages/microglia/src/eval/bin/l4.ts",
     "eval:noise-floor": "tsx packages/microglia/src/eval/bin/noise-floor.ts",
     "eval:replicate-aggregate": "tsx packages/microglia/src/eval/bin/replicate-aggregate.ts",
+    "eval:crossfit-arms": "tsx packages/microglia/src/eval/bin/crossfit-arms.ts",
     "eval:note-pilot": "python3 eval/drivers/tau2/note_pilot.py",
     "eval:note-readback": "python3 eval/verifiers/r206_readback.py",
     "eval:opening-stability": "python3 eval/verifiers/opening_stability.py",
