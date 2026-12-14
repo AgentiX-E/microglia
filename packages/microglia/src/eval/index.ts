@@ -797,6 +797,18 @@ export {
 } from './noise-floor.js';
 
 export {
+  aggregateLines,
+  replicateAggregateReading,
+  signFlipExactP,
+  type AggregateContrast,
+  type AggregateGrid,
+  type AggregateMajority,
+  type AggregateReplicateContrast,
+  type ReplicateAggregateOptions,
+  type ReplicateAggregateReading,
+} from './replicate-aggregate.js';
+
+export {
   TAU2_MEMORY_LAYERS,
   cortexMemoryLayerRecord,
   cortexStorageDist,

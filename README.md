@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 82 | 22,842 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 210 | 62,643 | 35, each with a written reason |
+| `eval` | 211 | 63,071 | 35, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1593,6 +1593,17 @@ all three contrasts stayed `UNRESOLVED` (knowledge +2.50pp [0.00, 7.50], selecti
 net −5.00pp [−15.00, 5.00]) — one draw at n=40 cannot clear the ±7.5pp floor R312 measured. Cortex is now
 the lane's registered memory layer.
 
+**Averaging repeated grids before pairing (R314).** Because R312 showed that a single 40-task grid cannot
+resolve 5pp, the lane can repeat the three-arm grid and reduce the draws with `pnpm eval:replicate-aggregate`:
+each task's outcome becomes its pass rate over the R draws, the contrast is the mean over tasks of the
+arm-to-arm difference, the interval is a seeded bootstrap over tasks and the p-value is the exact sign-flip
+randomization over the integer task differences. The record also carries every replicate's own single-draw
+reading, the aggregate-over-single-draw MDE ratio, the variance gain against the single draws, the pairing
+gain against an unpaired comparison, and (for an odd R) the majority-of-replicates estimator. The register
+is `prereg/R314-replicate-aggregate.md`; the zero-cost retrospective on R312's three embedded grids is
+`eval/results/poc-replicate-aggregate-r312.json` (aggregate MDE 7.3–8.6pp against 13.7–15.1pp single-draw,
+variance gain 3.1–3.6, pairing gain 1.9–2.4).
+
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
 numbers mean when they disagree, and for the two ways the grid can be served one store.
@@ -1634,7 +1645,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.47 / 99.92 / 99.83** over **8,491 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,509 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

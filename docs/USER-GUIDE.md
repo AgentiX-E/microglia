@@ -10044,6 +10044,36 @@ of them while the reference arm recorded none. Pass^4 was 0.900 / 0.925 / 0.850 
 `UNRESOLVED` at 1,958 calls ($0.2523 ≈ ¥1.8) — the mechanism is in place; a verdict still waits on a
 reading that shrinks the 40-task noise floor.
 
+**Average repeated grids before reading a delta (R314).** One grid at 40 tasks cannot resolve the 5pp
+bar (R312 measured its noise floor at max |delta| 7.5pp). Repeating the grid and reducing the draws is the
+cheaper way to narrow the interval:
+
+```bash
+gh workflow run host-arms --repo AgentiX-E/microglia \
+  -f test_tasks=40 -f train_tasks=74 \
+  -f store_file=eval/stores/r309-retail.json \
+  -f temperature=0 -f replicates=4 -f memory_layer=cortex
+```
+
+The workflow writes each grid under `replicate-N/{reference,held,memory}/poc-l4.json` and, for
+`replicates > 1`, reduces them with `pnpm eval:replicate-aggregate`. Locally:
+
+```bash
+pnpm eval:replicate-aggregate -- \
+  --grid eval/results/history/r312-rep1-arm- \
+  --grid eval/results/history/r312-rep2-arm- \
+  --grid eval/results/history/r312-rep3-arm- \
+  --record poc-replicate-aggregate-r312 --write
+pnpm eval:replicate-aggregate -- --check --record poc-replicate-aggregate-r312
+```
+
+A `--grid` is either a runner-style directory or a file prefix (`history/` naming). For each arm pair the
+record reports the aggregated delta and interval (task-clustered bootstrap), the exact sign-flip p-value,
+the standard error and 80%-power MDE (`2.802 * SE`), the same numbers for every single draw, the variance
+gain, the pairing gain (independent-samples SE over paired SE), the majority-of-replicates estimator for
+odd R, and a `pairedVerdict`. It refuses grids that mix models, sampling blocks or memory layers. A grid
+of R draws costs about R × $0.25 (≈ ¥1.8), so four draws is ≈ ¥7.3.
+
 **Cost.** The grid is three arms over a capped population. A dispatch that serves a snapshot refuses more
 than 120 held-out tasks across all replicates (three repeats of the 40-task grid is ≈ ¥6), because no arm
 buys a learn half; a dispatch that builds its stores is capped at 24 in total and not normally replicated.

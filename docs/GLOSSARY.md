@@ -4397,3 +4397,18 @@ The journal a τ² arm serves its store from, recorded as `{kind, storage, admit
 `TAU_MEMORY_LAYER=cortex`). `admit` is `null` for the embedded journal (it has no gate) and cortex's
 admission threshold (`0.5`) otherwise. A restored snapshot written through the cortex journal is re-opened
 before evaluation so the gate filters the rows; the reference arm opens no store and carries no memoryLayer.
+
+## Replicate aggregate (`poc-replicate-aggregate.json`)
+
+The committed result of `pnpm eval:replicate-aggregate`, added in R314. It reduces R >= 2 replicated
+three-arm grids (the `replicate-N/{reference,held,memory}/poc-l4.json` documents a multi-replicate
+dispatch writes) to task-clustered contrasts: each task's outcome is its pass rate over the R draws, the
+delta is the mean over tasks of the arm-to-arm rate difference, the interval is a seeded percentile
+bootstrap over tasks, the p-value is the exact two-sided sign-flip randomization over the integer task
+differences, and the 80%-power minimum detectable difference is `2.802 * SE`. Beside the aggregate the
+record carries every replicate's single-draw reading, `varianceGain` (mean single-draw SE squared over
+aggregate SE squared), `unpairedSePp` / `pairingGain`, a `majority` estimator on the majority-of-R outcome
+for odd R (null for even R), and a `pairedVerdict`. The record embeds every grid's rows and metadata, and
+`--check` recomputes the reading from the file alone; mixed models, sampling blocks or memory layers are
+refused. R314's paid grid is `poc-replicate-aggregate-r314.json`; the retrospective on R312's three
+embedded grids is `poc-replicate-aggregate-r312.json`.

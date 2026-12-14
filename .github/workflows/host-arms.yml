@@ -116,6 +116,7 @@ jobs:
             --coverage.include='packages/microglia/src/eval/l4-revert.ts' \
             --coverage.include='packages/microglia/src/eval/paired-verdict.ts' \
             --coverage.include='packages/microglia/src/eval/noise-floor.ts' \
+            --coverage.include='packages/microglia/src/eval/replicate-aggregate.ts' \
             --coverage.include='packages/microglia/src/eval/memory-layer.ts' \
             --coverage.thresholds.lines=95 \
             --coverage.thresholds.branches=95 \
@@ -129,6 +130,7 @@ jobs:
             packages/microglia/src/eval/__tests__/l4-revert.test.ts \
             packages/microglia/src/eval/__tests__/paired-verdict.test.ts \
             packages/microglia/src/eval/__tests__/noise-floor.test.ts \
+            packages/microglia/src/eval/__tests__/replicate-aggregate.test.ts \
             packages/microglia/src/eval/__tests__/tau2-memory-layer.test.ts \
             packages/microglia/src/eval/__tests__/three-arm-bin.test.ts \
             packages/ui/src/__tests__/three-arm-state.test.ts
@@ -186,6 +188,38 @@ jobs:
             --replicate "$DIR/a.json" --replicate "$DIR/b.json" --write | tee "$DIR/reading.txt"
           grep -q 'flips=1/5' "$DIR/reading.txt"
           POC_RESULT_DIR="$DIR" pnpm eval:noise-floor -- --check
+
+      - name: The replicate aggregate, as a command, on two grids whose difference is known
+        # R314: two fixture grids over four tasks whose aggregate knowledge delta is -12.50pp; the record
+        # written must recompute to itself from its own embedded rows, and an even replicate count has no
+        # majority estimator.
+        run: |
+          set -euo pipefail
+          DIR="$(mktemp -d)"
+          python3 - "$DIR" <<'PY'
+          import json, os, sys
+          out = sys.argv[1]
+          def doc(pattern, served):
+              rows = [{"id": f"t{i + 1}", "passed_all": mark == "1", "successes": 1 if mark == "1" else 0, "trials": 1}
+                      for i, mark in enumerate(pattern)]
+              tau2 = {"sampling": {"temperature": 0, "seed": 300}}
+              if served is not None:
+                  tau2["recall"] = {"served": served}
+              return {"id": "poc-l4", "model": "fixture", "metrics": {"pass4": 0.5, "k": 1, "tasks": len(rows)},
+                      "tau2": tau2, "per_task": rows}
+          grids = [("replicate-1", ("1001", "1100", "0111")), ("replicate-2", ("1011", "0101", "1101"))]
+          for label, (ref, held, live) in grids:
+              for arm, pattern, served in (("reference", ref, None), ("held", held, 1), ("memory", live, 1)):
+                  directory = os.path.join(out, label, arm)
+                  os.makedirs(directory, exist_ok=True)
+                  with open(os.path.join(directory, "poc-l4.json"), "w") as handle:
+                      json.dump(doc(pattern, served), handle)
+          PY
+          POC_RESULT_DIR="$DIR" pnpm eval:replicate-aggregate -- \
+            --grid "$DIR/replicate-1" --grid "$DIR/replicate-2" --record smoke --write | tee "$DIR/reading.txt"
+          grep -q 'knowledge: reference -> held delta=-12.50pp' "$DIR/reading.txt"
+          grep -q 'majority=n/a' "$DIR/reading.txt"
+          POC_RESULT_DIR="$DIR" pnpm eval:replicate-aggregate -- --check --record smoke
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they
@@ -326,7 +360,9 @@ jobs:
           # benchmark's own held-out half.
           # R312: the ceiling is over every grid the dispatch buys. A restored store grid measured $0.27
           # (≈ ¥2.0) for 3 arms x 40 tasks, so 120 tasks across replicates is ≈ ¥6 and stays inside ¥40.
-          if [ -n "$STORE" ]; then CEILING=120; LEDGER="three arms, one restored store, no learn half"; elif [ -n "$PIN" ]; then CEILING=120; LEDGER="three arms, no learn half"; else CEILING=24; LEDGER="plus a learn half on the two arms with a store"; fi
+          # R314: the replicate-aggregate test buys four grids at 40 tasks (160 tasks, measured $0.2523
+          # per grid, ≈ ¥7.3), inside its ¥10 round allocation.
+          if [ -n "$STORE" ]; then CEILING=160; LEDGER="three arms, one restored store, no learn half"; elif [ -n "$PIN" ]; then CEILING=120; LEDGER="three arms, no learn half"; else CEILING=24; LEDGER="plus a learn half on the two arms with a store"; fi
           BUDGET_TASKS=$((TEST * REPLICATES))
           if [ "$BUDGET_TASKS" -gt "$CEILING" ]; then
             echo "::error::$REPLICATES grid(s) x $TEST held-out tasks = $BUDGET_TASKS is above the round's budget ($CEILING is the ceiling for $LEDGER)"
@@ -586,6 +622,25 @@ jobs:
             | tee "$GITHUB_STEP_SUMMARY"
           POC_RESULT_DIR="$NOISE" pnpm eval:noise-floor -- --check
 
+      - name: The aggregate across replicates
+        # R314: average each task over the replicated grids before pairing the arms — a task-clustered
+        # bootstrap interval, an exact sign-flip p-value on the task-level mean, and the single-draw MDE
+        # beside the aggregate one. The record embeds every grid's rows so --check re-derives it alone.
+        if: github.event.inputs.replicates != '' && github.event.inputs.replicates != '1'
+        run: |
+          set -euo pipefail
+          ARMS="${RUNNER_TEMP}/arms"
+          REPLICATES="${{ github.event.inputs.replicates || '1' }}"
+          AGG="${ARMS}/aggregate"
+          mkdir -p "$AGG"
+          ARGS=()
+          for r in $(seq 1 "$REPLICATES"); do
+            ARGS+=(--grid "${ARMS}/replicate-${r}")
+          done
+          POC_RESULT_DIR="$AGG" pnpm eval:replicate-aggregate -- "${ARGS[@]}" \
+            --record poc-replicate-aggregate --write | tee "$GITHUB_STEP_SUMMARY"
+          POC_RESULT_DIR="$AGG" pnpm eval:replicate-aggregate -- --check --record poc-replicate-aggregate
+
       - name: Upload the arms and the reading
         if: always()
         uses: actions/upload-artifact@v4
@@ -597,4 +652,5 @@ jobs:
             ${{ runner.temp }}/arms/**/.volatile/*.json
             ${{ runner.temp }}/arms/reading/poc-three-arm.json
             ${{ runner.temp }}/arms/noise/poc-noise-floor.json
+            ${{ runner.temp }}/arms/aggregate/poc-replicate-aggregate.json
           if-no-files-found: warn
