@@ -18,6 +18,8 @@ export default defineConfig({
       { find: '@agentix-e/microglia/protocol', replacement: here('./packages/microglia/src/protocol/index.ts') },
       { find: '@agentix-e/microglia/browser', replacement: here('./packages/microglia/src/browser/index.ts') },
       { find: '@agentix-e/microglia/sql', replacement: here('./packages/microglia/src/sql/index.ts') },
+      { find: '@agentix-e/microglia/store', replacement: here('./packages/microglia/src/store/index.ts') },
+      { find: '@agentix-e/microglia/control-plane', replacement: here('./packages/microglia/src/control-plane/index.ts') },
       { find: '@agentix-e/microglia/eval', replacement: here('./packages/microglia/src/eval/index.ts') },
       { find: '@agentix-e/microglia-server/stores', replacement: here('./packages/server/src/stores/index.ts') },
       { find: '@agentix-e/microglia-server', replacement: here('./packages/server/src/index.ts') },

@@ -124,6 +124,28 @@ import { registerProvider } from '@agentix-e/microglia/transport';
 | `…/browser` | fetch client and offline outbox |
 | `…/eval` | the benchmark instrument, for hosts that re-run our readings |
 | `…/sql` | the text-to-SQL adapter: execution, guards, schema linking, diffs |
+| `…/store` | the control plane's storage port, plus in-memory and JSONL adapters |
+| `…/control-plane` | thirteen commands, one pure `transition`, and a log that replays to the same state |
+
+**The last two are the flywheel's other half.** Everything above answers "what may be injected"; the
+control plane answers "what has this flywheel decided, and may we promote it". It is a pure function over
+state — `transition(state, command, at)` — with the clock, the store and the queue pushed into an
+imperative shell, so the sixteen decisions it makes (thirteen commands, two gates, one promotion rule) are
+testable without either. Its log carries the hash of the state and of the effects each command produced,
+which makes "the log is complete" a comparison rather than a promise: rehydrating a truncated, reordered or
+edited log fails with the sequence number of the event that did not rebuild.
+
+```ts
+import { createControlPlane } from '@agentix-e/microglia/control-plane';
+import { JsonlStore } from '@agentix-e/microglia/store';
+
+const store = await JsonlStore.open(fileSink('flywheel.jsonl'));   // any two-method sink
+const plane = createControlPlane({ store, clock: () => Date.now() });
+await plane.apply({ kind: 'cycle.assess', cycleId: 'c7', suiteRevision: 's3',
+                    baselineRunId: 'run_base', candidateRunId: 'run_cand', contaminationRate: 0.01 });
+const receipt = await plane.apply({ kind: 'gate.evaluate', subject: 'promotion', id: 'p_12' });
+// receipt.result → { decision: 'withhold', verdict: 'REGRESSION', blockers: ['rollback-pending'] }
+```
 
 The directory names are not a second vocabulary: every entry is one directory under
 `packages/microglia/src`, and `release-units.test.ts` fails if either side gains a name the other does
@@ -808,9 +830,9 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
 | `protocol` | 20 | 5,960 | **0** |
-| `core` | 70 | 20,456 | **0** |
+| `core` | 80 | 22,374 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 202 | 61,092 | 34, each with a written reason |
+| `eval` | 202 | 61,098 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `node` | 6 | 1,309 | 0 |
 

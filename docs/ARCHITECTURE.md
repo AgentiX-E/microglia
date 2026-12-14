@@ -786,7 +786,7 @@ This repository is **the product and the evidence that gates it**:
 
 | Here | Why |
 |---|---|
-| `packages/microglia` | the SDK: the library, its contracts, the four scenario adapters, and the instrument that gates them, behind eleven entries |
+| `packages/microglia` | the SDK: the library, its contracts, the four scenario adapters, the instrument that gates them, and the control plane that decides what may be promoted, behind thirteen entries |
 | `packages/server` | the Hono routes, the MCP surface and the storage adapters — depends on the SDK, never the reverse |
 | `packages/microglia/src/eval/bin/` | executable lanes that measure the library — replay invariants, the attack harness, L0/L2b/L4, the live model probes |
 | `bench/` | the ablation study and its gate report |
@@ -7489,3 +7489,54 @@ predicate is injectable so the wide marker can be measured over the same store i
 On dev it moves pack sizes from `{1: 97, 2: 1,437}` to `{0: 137, 1: 831, 2: 566}`; a one-claim pack is its
 own treatment. Any arm measuring the screen has to run beside `full-one`, and the module says so where the
 arm is defined rather than in a note someone may not read.
+
+
+## The control plane and its store (R303)
+
+**The problem it answers.** Every question above is "may this be injected". None of them is "has this
+flywheel decided anything, and may we promote it" — which is the question a team asks at the end of a
+week, and the one a vendor answers with a dashboard backed by a service. The control plane is that half,
+and it is deliberately not a service: it is a pure function and a log.
+
+**The shape.** `transition(state, command, at) → { state, effects, result }`. Thirteen commands
+(`dataset.create`, `dataset.fromTraces`, `evaluator.register`, `online.rule`, `experiment.record`,
+`experiment.compare`, `prompt.version`, `prompt.promote`, `label.attach`, `ablation.record`,
+`cycle.assess`, `rollback.prepare`, `gate.evaluate`), four effect kinds (`store.put`, `store.del`,
+`event`, `gate`), and one shell that owns the clock, the store and a queue.
+
+**Thirteen commands produce twenty-six effects: ten `store.put`, one `store.del`, thirteen `event`, two
+`gate`.** That total is computed by a test rather than asserted by this paragraph, and the composition
+matters more than the total: a number alone would be satisfied by fourteen commands of the wrong shape.
+
+**Readings do not write rows.** `experiment.compare`, `cycle.assess` and `gate.evaluate` emit a gate and
+an event and no store effect. A cycle report is a reading; the moment it is also a row there are two
+representations of one fact, and the one that is queried eventually disagrees with the one that is
+replayed. What the report contains is the *event's outcome*, which is exactly what a replay reads.
+
+**The two hashes.** Each event carries `stateHash` (the state it produced) and `effectHash` (the effects
+it asked for). `rehydrate` recomputes both and compares. That is what turns "the log is complete" into a
+comparison: a truncated log fails on the sequence gap, a reordered one fails on the first state hash, an
+edited one fails on the event it was edited in. The failure is reported with the sequence number, because
+"the log does not replay" and "event 812 does not replay" are different amounts of help.
+
+**Three stores, one answer.** `MemoryStore` and `JsonlStore` are implemented independently — not as a
+subclass of a shared base — and driven through the same thirteen commands; the test asserts one
+`stateHash` and one `effectHash` across memory, a memory-backed JSONL sink and a file. The independence is
+the point: two subclasses of one implementation agreeing with each other is not evidence.
+
+**The store port is a structural copy of cortex's `Storage`** — `(table, key, value)`, a prefix/tag
+predicate, a transaction callback, `close` — with two additions and one deliberate difference. The
+additions are `appendEvent`/`listEvents` and `StoreTransaction.appendEvent`: a store that can write rows
+but not the log can commit half a command, and the half it loses is the one that makes the state
+recoverable. The difference is that `query` returns rows *carrying their key*; a listing that cannot name
+its rows forces a per-row lookup, and every caller here needs the name.
+
+**Why the JSONL adapter has no `node:` import.** It takes a two-method `LineSink` (`append`, `read`) and
+ships the filesystem sink with the server package. The SDK is bundled for the browser
+(`bundle-size.mjs` builds with `platform: browser`, where a Node builtin is an error), and an adapter that
+is convenient in a process is a build failure in a page.
+
+**Two defects this round found in the gates around it.** `release-units.test.ts` collected the subpaths a
+barrel advertises with `/([a-z]+)/`, and `coupling.ts` matched import specifiers with `([a-z/]+)`: neither
+could see a hyphen, so `./control-plane` was invisible to the gate that exists to check it and to the
+walker that counts cross-layer edges. Both patterns now admit `-`, and both carry the reason.

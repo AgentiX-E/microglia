@@ -9552,3 +9552,94 @@ train, which is inside the resolution of both folds.
 after? A pack of two that becomes a pack of one is a *shorter* pack, and a pack of one is its own
 treatment. If your filter empties packs rather than shortening them, you have changed the dose as well as
 the content, and no delta you compute will tell you which one moved.
+
+## Running the flywheel: the thirteen commands
+
+Everything before this chapter is about one request: recall, inject, answer. This chapter is about the
+week: what did we measure, what did it say, and may we ship it.
+
+The control plane is a library, not a service. It has no port, no daemon and no schema you have to
+migrate — a store and a clock are the whole configuration.
+
+```ts
+import { createControlPlane } from '@agentix-e/microglia/control-plane';
+import { MemoryStore } from '@agentix-e/microglia/store';
+
+const plane = createControlPlane({ store: new MemoryStore(), clock: () => Date.now() });
+```
+
+### The commands
+
+| Command | What it records | Refuses |
+|---|---|---|
+| `dataset.create` | a case set with a revision | zero or fractional cases |
+| `dataset.fromTraces` | a case set derived from traces | no traces |
+| `evaluator.register` | a scorer, its method and its kappa | kappa outside [0, 1] |
+| `online.rule` | a sampling rule over an evaluator | an evaluator that is not registered; a rate outside (0, 1] |
+| `experiment.record` | one arm: outcomes, harness, revision, cost | no outcomes, an unknown revision, a case twice |
+| `experiment.compare` | a paired reading of two arms | a run that was never recorded |
+| `prompt.version` | an immutable prompt version | — |
+| `prompt.promote` | makes one version live | an unknown version; a pending rollback |
+| `label.attach` | a human label on a run or a case | — (the id is the label's content) |
+| `ablation.record` | one dimension's on/off pass counts | passes that do not fit the cases |
+| `cycle.assess` | the week's verdict, with cost and contamination | a run that was never recorded |
+| `rollback.prepare` | withdraws the live pointer | an unknown cycle; a cycle that did not regress (unless `force`) |
+| `gate.evaluate` | asks the promotion question, writes nothing | an unknown cycle or prompt |
+
+Each call returns a receipt: the command's own answer, the hashes of the state and the effects it
+produced, and any gate it raised. You do not have to read the state back to learn what you just did.
+
+```ts
+const receipt = await plane.apply({
+  kind: 'cycle.assess', cycleId: 'c7', suiteRevision: 's3',
+  baselineRunId: 'run_base', candidateRunId: 'run_cand',
+  contaminationRate: 0.01,
+});
+// receipt.result → { cycleId: 'c7', verdict: 'REGRESSION', delta: -0.6, rollbackReady: true }
+```
+
+### The verdict is four states, and one of them is "we cannot say"
+
+- **IMPROVEMENT** — the 95% interval over the paired per-case differences is strictly above zero.
+- **REGRESSION** — strictly below zero.
+- **PASS** — the two arms agreed case for case. Not "the point estimate was positive".
+- **INCONCLUSIVE** — anything else, with a `blockers` list naming why: `dataset-revision`,
+  `harness-hash`, `no-paired-cases`, `contamination`, `interval-spans-zero`.
+
+Two arms measured on different dataset revisions or different harnesses are never compared; the delta is
+still printed, because someone asked, but no verdict is drawn from it. Contamination above the policy
+ceiling is a blocker rather than a discount, because a share of cases that entered through the arm under
+test inflates that arm by construction.
+
+### Asking before you ship
+
+```ts
+const answer = await plane.apply({ kind: 'gate.evaluate', subject: 'promotion', id: 'p_12' });
+// → { decision: 'withhold', verdict: 'REGRESSION', blockers: ['rollback-pending'] }
+```
+
+`admit` / `withhold` / `unresolved`: a pending rollback withholds everything, no assessment at all is
+`unresolved`, and otherwise the latest cycle decides. `gate.evaluate` recomputes the reading from the two
+runs and refuses to answer if the stored report disagrees — a report that was edited rather than measured
+is corruption, not a second opinion.
+
+### Restarting without trusting the store
+
+The state is a fold over the log, and every event carries the hash of the state and of the effects it
+produced. `plane.rehydrate()` rebuilds both and fails on a gap, a reordering or an edit, naming the
+sequence number:
+
+```ts
+const replay = await plane.rehydrate();   // { state, events }
+// MG_E_STORE_CORRUPT: event 812 replays to state 3f1c…, but the log claims 9a02…
+```
+
+That check is why a host may change databases without changing its answers. Build the same log in
+`MemoryStore`, in `JsonlStore` over any two-method sink, or in your own adapter, and the final state hash
+is the same number.
+
+### What it costs
+
+Nothing per command: no model is called, no network is touched, and the whole sequence is arithmetic over
+records you already had. The bootstrap is seeded from the two run ids, so the same two runs give the same
+interval today and after a restart.

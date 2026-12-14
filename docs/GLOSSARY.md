@@ -608,8 +608,8 @@ by the bare model against 41.4%) and pack size was not assigned.
 host import one module without importing the package's whole graph, which is what keeps "one
 install" from meaning "one bundle".
 
-**Entry (published)** — one key of `exports` in the SDK manifest: the package root, nine subpaths, and
-`./memory/node`, which is a file rather than a directory. The mapping is one-to-one with the
+**Entry (published)** — one key of `exports` in the SDK manifest: the package root, eleven directory
+subpaths, and `./memory/node`, which is a file rather than a directory. The mapping is one-to-one with the
 directories under `src/`: `release-units.test.ts` walks the tree, lists every directory that holds an
 `index.ts`, and fails when the two lists differ. That test exists because the merge that collapsed six
 packages into one left `kernel`, `providers`, `delivery` and `retrospect` behind as directories with
@@ -4110,3 +4110,58 @@ separated by a `full-one` arm before anything can be attributed to content.
 The `statusReason` an item keeps after a migration retires it (`aggregate-screen`,
 `family-collapse:<id>`). A withdrawal is a fact about the store, and a fact nobody can audit is
 indistinguishable from a deletion.
+
+
+## Control plane
+
+The half of the flywheel that answers "what has this decided, and may we promote it". A pure function
+`transition(state, command, at)` over thirteen commands, an event log that replays to the same state, and
+a shell that owns the clock, the store and the queue. It is a library, not a service: nothing listens on a
+port.
+
+## Command
+
+One of the thirteen things a host may ask the control plane to do (`dataset.create`, `cycle.assess`,
+`gate.evaluate`, …). A command is normalised before it is hashed, so `experiment.compare` with and without
+`draws` is one event rather than two spellings of one.
+
+## Effect
+
+What a command asks the world to do: `store.put`, `store.del`, `event`, `gate`. The core returns effects
+and never performs them; the shell applies one command's effects in one transaction, with the event line
+last.
+
+## Verdict (four-state)
+
+`PASS` / `IMPROVEMENT` / `REGRESSION` / `INCONCLUSIVE`. `PASS` means the two arms agreed case for case —
+not "the point estimate was positive". An interval that spans zero is `INCONCLUSIVE` however far the point
+estimate moved, and so is any comparison whose arms were measured on different dataset revisions or
+harnesses.
+
+## Blocker
+
+The reason a verdict is `INCONCLUSIVE`, named: `dataset-revision`, `harness-hash`, `no-paired-cases`,
+`contamination`, `interval-spans-zero`, `rollback-pending`, `no-cycle`. A four-state verdict that cannot
+say what stopped it is not actionable.
+
+## State hash and effect hash
+
+The two claims each event carries about itself: the state it produced and the effects it asked for. Replay
+recomputes both, so "the log is complete" is a comparison rather than a promise.
+
+## Replay (rehydrate)
+
+Rebuilding the state by folding the log through `transition`. A log with a gap, a reordering, or an edited
+hash is refused with the sequence number of the event that did not rebuild.
+
+## Promotion gate
+
+The read-only question a host asks before it ships anything: `gate.evaluate` with `subject: 'promotion'`.
+A pending rollback withholds, no assessment at all is `unresolved`, and otherwise the latest assessment by
+`seq` decides — `seq` rather than timestamp, because two cycles can share a clock reading.
+
+## Line sink
+
+The two methods (`append`, `read`) a JSONL store needs from whatever holds its lines. Keeping the sink out
+of the adapter is what lets `./store` be bundled for the browser while the filesystem sink lives with the
+server.

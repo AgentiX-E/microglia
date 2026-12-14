@@ -12,7 +12,7 @@
  *
  * The modules underneath are also reachable as subpaths, so a host that wants
  * only retrieval can import `@agentix-e/microglia/apply` and leave the
- * distiller out of its bundle. Ten subpaths are published; each is one
+ * distiller out of its bundle. Twelve subpaths are published; each is one
  * directory under `src/`, and this list is checked against the manifest:
  *
  *   /protocol     contracts, pure algorithms, the 39 publication gates
@@ -25,6 +25,8 @@
  *   /browser      fetch client and offline outbox
  *   /eval         the benchmark instrument
  *   /sql          the text-to-SQL adapter
+ *   /store        the control plane's storage port and two adapters
+ *   /control-plane thirteen commands, one pure function, a replayable log
  */
 export * from './protocol/domain.js';
 export * from './capture/index.js';

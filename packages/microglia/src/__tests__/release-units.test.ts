@@ -101,7 +101,7 @@ describe('the three publish units', () => {
 describe('the SDK subpath surface', () => {
   const surface = exportsOf(sdk);
 
-  it('publishes eleven entries: ten business subpaths and the package root', () => {
+  it('publishes thirteen entries: twelve business subpaths and the package root', () => {
     expect(Object.keys(surface)).toEqual([
       '.',
       './protocol',
@@ -114,8 +114,10 @@ describe('the SDK subpath surface', () => {
       './browser',
       './eval',
       './sql',
+      './store',
+      './control-plane',
     ]);
-    expect(Object.keys(surface).filter((key) => key !== '.')).toHaveLength(10);
+    expect(Object.keys(surface).filter((key) => key !== '.')).toHaveLength(12);
   });
 
   it('orders every entry as types first and default last', () => {
@@ -184,7 +186,9 @@ describe('the SDK subpath surface', () => {
     // comment cannot be type-checked, so it is checked here: a subpath named in the barrel's usage
     // block must be one a reader can actually import.
     const text = readFileSync(join(SRC, 'index.ts'), 'utf8');
-    const advertised = [...text.matchAll(/^\s\*\s+\/([a-z]+(?:\/[a-z]+)?)\s/gm)].map((m) => `./${m[1]}`);
+    // `[a-z-]`: the pattern used to be `[a-z]`, so a hyphenated subpath was invisible to the very gate
+    // that exists to notice a subpath the manifest does not publish. `./control-plane` is the first one.
+    const advertised = [...text.matchAll(/^\s\*\s+\/([a-z-]+(?:\/[a-z]+)?)\s/gm)].map((m) => `./${m[1]}`);
     const published = Object.keys(exportsOf(sdk)).filter((key) => key !== '.');
     expect([...new Set(advertised)].sort()).toEqual([...published].sort());
   });

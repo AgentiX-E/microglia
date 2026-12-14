@@ -459,6 +459,8 @@ const SUBPATH_LAYER: Readonly<Record<string, Layer>> = {
   distill: 'core',
   memory: 'core',
   transport: 'core',
+  store: 'core',
+  'control-plane': 'core',
 };
 
 /** The layer a repository-relative module path belongs to, or `undefined` for anything outside `packages/`. */
@@ -497,7 +499,11 @@ export function importEdges(sources: readonly ModuleSource[]): readonly ImportEd
     const targets = new Set<Layer>();
     // Comments are stripped first: a docstring that names a layer is an explanation, not an import.
     const text = stripComments(module.source);
-    for (const match of text.matchAll(/['"]@agentix-e\/microglia(-server)?(?:\/([a-z/]+))?['"]/g)) {
+    // `[a-z/-]`: the character class used to exclude `-`, so a hyphenated subpath did not match at all
+    // and its edge was dropped — a walker reporting a clean ledger for a package that had just grown a
+    // cross-layer import. `./control-plane` is the first hyphenated entry, and it is why this is a fix
+    // rather than a note.
+    for (const match of text.matchAll(/['"]@agentix-e\/microglia(-server)?(?:\/([a-z/-]+))?['"]/g)) {
       const server = match[1] === '-server';
       const subpath = match[2] ?? '';
       const target = server ? 'node' : SUBPATH_LAYER[subpath];
