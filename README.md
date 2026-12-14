@@ -1543,7 +1543,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,394 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,396 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

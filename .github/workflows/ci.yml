@@ -1640,6 +1640,37 @@ jobs:
         # between the two rows is the corpus, and a verdict that flips is this round's defect.
         run: pnpm eval:reuse --check
 
+      # Twenty-two of the chain's fifty-seven commands were named by `package.json` and by nothing
+      # that runs. `pnpm check` is a local gate, and this workflow mirrors it step by step so that a
+      # red reading stops a merge — but the mirror had drifted: the parity, AG-UI, cortex-journal and
+      # three-arm readings, and eighteen older ones, were recomputed only on the machine of whoever
+      # remembered to run the chain. `check-chain.test.ts` now compares the two lists, so the next
+      # command added to one has to be added to the other.
+      - name: The readings the chain names, recomputed here (they used to run only on a laptop)
+        run: |
+          pnpm eval:round-clock
+          pnpm eval:serving-defaults
+          pnpm eval:anchor
+          pnpm eval:composition
+          pnpm eval:family
+          pnpm eval:identity
+          pnpm eval:ceiling
+          pnpm eval:aggregate-screen
+          pnpm eval:signature-slice -- --check
+          pnpm eval:policy
+          pnpm eval:pack-shape
+          pnpm eval:coupling-check
+          pnpm eval:arm-coverage
+          pnpm eval:conditional eval/results/poc-l4-pair-official.json eval/results/poc-l4-pair-swapped.json eval/results/poc-l4-pair-r152.json eval/results/poc-l4-pair-r152c.json --draws=eval/results/poc-l4-draws.json
+          pnpm eval:l4-regrade eval/results/poc-l4-pair-official.json eval/results/poc-l4-pair-swapped.json eval/results/poc-l4-pair-r152.json eval/results/poc-l4-pair-r152c.json
+          pnpm eval:pack-ledgers --check
+          pnpm eval:rung-dose --check
+          pnpm eval:exchange --check
+          pnpm eval:parity --check
+          pnpm eval:agui --check
+          pnpm eval:cortex-memory -- --check
+          pnpm eval:three-arm -- --check
+
       - name: CPU scale and latency
         run: pnpm eval:scale
 
