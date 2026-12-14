@@ -1,0 +1,472 @@
+{
+  "schema": "microglia.store-snapshot/1",
+  "source": {
+    "domain": "retail",
+    "pin": "R92 (run 43414049093): 15 of the benchmark's 74 retail learn tasks failed at one trial, on v1.0.1 with deepseek-flash as both agent and judge",
+    "arm": "held"
+  },
+  "count": 12,
+  "digest": "8d3ae4e35b3e76459bf212c9370ebf6281bb6e227f587e10d5656afb26288e25",
+  "items": [
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1d_4d1mw",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "order item modification"
+      },
+      "statement": "A request to upgrade items in pending orders is resolved by identifying the user, retrieving the user's orders, fetching product details for the items in each order, and then modifying the eligible pending order's items with the chosen replacement variants and payment method.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq08_fjphb",
+          "runId": "run_01hf7uaq06_27jga",
+          "at": 1700000000008,
+          "weight": 0.9,
+          "taskId": "20"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000045,
+      "validUntil": null,
+      "systemFrom": 1700000000045,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000045,
+      "updatedAt": 1700000000045,
+      "when": "The request asks to replace or upgrade items in one or more existing orders and specifies a payment method for the price difference.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1e_48j8t",
+      "namespace": "tau2",
+      "kind": "constraint",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "order item modification"
+      },
+      "statement": "When a replacement variant must preserve a specific attribute such as shoe size, the new item selected for that position must match the original item's value for that attribute.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq08_fjphb",
+          "runId": "run_01hf7uaq06_27jga",
+          "at": 1700000000008,
+          "weight": 0.9,
+          "taskId": "20"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000046,
+      "validUntil": null,
+      "systemFrom": 1700000000046,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000046,
+      "updatedAt": 1700000000046,
+      "when": "The request states that a particular attribute of the replacement item must remain the same as the original.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1f_7b5n2",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "resolve multi-order return and modification request"
+      },
+      "statement": "A retail request that combines returning an item from one order with modifying an item in another order is resolved by identifying the user, retrieving the relevant order and product details, then performing the return and the modification as separate tool calls.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0b_7d5kx",
+          "runId": "run_01hf7uaq09_5szrh",
+          "at": 1700000000011,
+          "weight": 0.9,
+          "taskId": "35"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000047,
+      "validUntil": null,
+      "systemFrom": 1700000000047,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000047,
+      "updatedAt": 1700000000047,
+      "when": "The request asks for both a return of an item and a modification of an item in a different order.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1g_43vcv",
+      "namespace": "tau2",
+      "kind": "constraint",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "handle unavailable replacement item"
+      },
+      "statement": "When a requested replacement item is unavailable, the modification step must be preceded by retrieving the available options that match the requested attributes so the user can choose among them.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0b_7d5kx",
+          "runId": "run_01hf7uaq09_5szrh",
+          "at": 1700000000011,
+          "weight": 0.9,
+          "taskId": "35"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000048,
+      "validUntil": null,
+      "systemFrom": 1700000000048,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000048,
+      "updatedAt": 1700000000048,
+      "when": "The request specifies a replacement item and states that alternatives should be presented if the exact item is unavailable.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1h_35xy1",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "update_addresses"
+      },
+      "statement": "When a request asks to correct an address across a user's account and all of their orders, the user record and every order record are each updated with the same new address, and the user's address is modified after the order addresses.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0e_1mt8y",
+          "runId": "run_01hf7uaq0c_fhjvq",
+          "at": 1700000000014,
+          "weight": 0.9,
+          "taskId": "41"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000049,
+      "validUntil": null,
+      "systemFrom": 1700000000049,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000049,
+      "updatedAt": 1700000000049,
+      "when": "The request asks to check or correct the user's address and the addresses of all orders belonging to that user.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1i_cw2bv",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "modify_order_items"
+      },
+      "statement": "When a request asks to replace an item in a pending order with a different product, the replacement product's details are retrieved and the order is re-read before the order items are modified.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0e_1mt8y",
+          "runId": "run_01hf7uaq0c_fhjvq",
+          "at": 1700000000014,
+          "weight": 0.9,
+          "taskId": "41"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000050,
+      "validUntil": null,
+      "systemFrom": 1700000000050,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000050,
+      "updatedAt": 1700000000050,
+      "when": "The request asks to change an item in an existing pending order to another product.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1j_45h20",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "exchange_delivered_order_items"
+      },
+      "statement": "A retail exchange request is resolved by identifying the user from name and zip, retrieving user details, retrieving the order and product details, and then invoking the exchange action with the order, item, replacement item, and payment method identifiers.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0h_9hmy9",
+          "runId": "run_01hf7uaq0f_a1rc8",
+          "at": 1700000000017,
+          "weight": 0.9,
+          "taskId": "52"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000051,
+      "validUntil": null,
+      "systemFrom": 1700000000051,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000051,
+      "updatedAt": 1700000000051,
+      "when": "The request asks to exchange an item from a delivered order and the user, order, product, and payment identifiers are not already supplied.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1k_0fbxd",
+      "namespace": "tau2",
+      "kind": "constraint",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "product_selection"
+      },
+      "statement": "When a replacement item is chosen to maximize one specification while all other specifications must remain equal, the replacement product is selected from the product catalog by matching the non-target specifications and maximizing the target specification.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0h_9hmy9",
+          "runId": "run_01hf7uaq0f_a1rc8",
+          "at": 1700000000017,
+          "weight": 0.9,
+          "taskId": "52"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000052,
+      "validUntil": null,
+      "systemFrom": 1700000000052,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000052,
+      "updatedAt": 1700000000052,
+      "when": "The request specifies a replacement criterion that maximizes one product attribute while requiring all other attributes to match the original item.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1l_2z6am",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "order modification",
+        "field": "actions",
+        "reasonCode": "edit"
+      },
+      "statement": "When a request combines returning some delivered items with exchanging another delivered item, the return action is issued before the exchange action.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0q_ejz2m",
+          "runId": "run_01hf7uaq0o_5xmhj",
+          "at": 1700000000026,
+          "weight": 0.9,
+          "taskId": "91"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000053,
+      "validUntil": null,
+      "systemFrom": 1700000000053,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000053,
+      "updatedAt": 1700000000053,
+      "when": "The request asks for both a return of delivered items and an exchange of a different delivered item.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1m_eza97",
+      "namespace": "tau2",
+      "kind": "constraint",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "order modification",
+        "field": "actions",
+        "reasonCode": "edit"
+      },
+      "statement": "A return action lists every item to be returned in a single item_ids array under one order_id, and an exchange action lists the original item in item_ids and its replacement in new_item_ids.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0q_ejz2m",
+          "runId": "run_01hf7uaq0o_5xmhj",
+          "at": 1700000000026,
+          "weight": 0.9,
+          "taskId": "91"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000054,
+      "validUntil": null,
+      "systemFrom": 1700000000054,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000054,
+      "updatedAt": 1700000000054,
+      "when": "The request involves returning or exchanging delivered items and the action arguments must be constructed.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1n_0eenh",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "order and user address update with item exchange"
+      },
+      "statement": "When a request asks for both an order's shipping address and the user's default address to be changed to the same new address, the pending order address is updated before the user default address, and any item exchange is performed after both address changes.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq19_d72ag",
+          "runId": "run_01hf7uaq17_063ga",
+          "at": 1700000000041,
+          "weight": 0.9,
+          "taskId": "109"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000055,
+      "validUntil": null,
+      "systemFrom": 1700000000055,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000055,
+      "updatedAt": 1700000000055,
+      "when": "The request asks for an order address change, a user default address change, and an item exchange, and the user specifies the order of these changes.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq1o_89b37",
+      "namespace": "tau2",
+      "kind": "constraint",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "address lookup from order history"
+      },
+      "statement": "An address the user declines to state explicitly is resolved by looking it up from the user's existing orders rather than asking the user to supply it.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq19_d72ag",
+          "runId": "run_01hf7uaq17_063ga",
+          "at": 1700000000041,
+          "weight": 0.9,
+          "taskId": "109"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000056,
+      "validUntil": null,
+      "systemFrom": 1700000000056,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000056,
+      "updatedAt": 1700000000056,
+      "when": "The request requires an address value that the user refuses to reveal but indicates is recorded in prior orders.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    }
+  ]
+}
