@@ -5,33 +5,58 @@
       "id": "R47",
       "run": "42337250684",
       "artefact": "poc-l4-pair.json",
-      "l4Paired": { "scope": "within-run", "deltaPp": 12, "p": 0.1093749999999998, "paired": 50 },
+      "l4Paired": {
+        "scope": "within-run",
+        "deltaPp": 12,
+        "p": 0.1093749999999998,
+        "paired": 50
+      },
       "servedPacks": 1491,
       "detectablePp": null,
-      "expected": { "fires": false, "branch": "clear", "state": "UNRESOLVED", "claim": null }
+      "expected": {
+        "fires": false,
+        "branch": "clear",
+        "state": "UNRESOLVED",
+        "claim": null
+      }
     },
     {
       "id": "R48",
       "run": "42353229972",
       "artefact": "poc-l4-pair.json",
-      "l4Paired": { "scope": "within-run", "deltaPp": -6, "p": 0.4531250000000005, "paired": 50 },
+      "l4Paired": {
+        "scope": "within-run",
+        "deltaPp": -6,
+        "p": 0.4531250000000005,
+        "paired": 50
+      },
       "servedPacks": 965,
       "detectablePp": null,
       "expected": {
-        "fires": true,
-        "branch": "below-bar-with-served-pack",
-        "state": "HARM",
-        "claim": "the memory costs accuracy: -6.00pp"
+        "fires": false,
+        "branch": "below-bar-under-powered",
+        "state": "UNRESOLVED",
+        "claim": null
       }
     },
     {
       "id": "R49",
       "run": "3ea349af",
       "artefact": "poc-l4-pair.json",
-      "l4Paired": { "scope": "within-run", "deltaPp": -4, "p": 0.6875, "paired": 50 },
+      "l4Paired": {
+        "scope": "within-run",
+        "deltaPp": -4,
+        "p": 0.6875,
+        "paired": 50
+      },
       "servedPacks": 949,
       "detectablePp": 13.73,
-      "expected": { "fires": false, "branch": "clear", "state": "UNRESOLVED", "claim": null }
+      "expected": {
+        "fires": false,
+        "branch": "clear",
+        "state": "UNRESOLVED",
+        "claim": null
+      }
     }
   ]
 }

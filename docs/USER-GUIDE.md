@@ -9973,11 +9973,13 @@ of them describes two experiments: a pin that changed nothing, a control holding
 store under a name that says it is the snapshot.
 
 **The revert rule, and the sample it rests on.** A below-−5 pp delta with a served pack still reverts the
-memory — but only when the pair could have resolved that bar: the interval's upper end below zero, or at
-least 40 paired tasks. Below that floor the verdict is `below-bar-under-powered` rather than `HARM` or
-`clear`, because "the delta is below the bar on a sample too small to see the bar" is a third finding and
-naming it `clear` would read as a pass. The significant branch is unchanged: a p-value is already the sample's
-statement about its own precision.
+memory — but only when the pair could have resolved that bar: the interval's upper end must be below zero
+**and** the pair must have at least 40 tasks. R310 showed why both are required: the same committed store
+served twice gave `net +12.50 pp` and then `−10.00 pp` on 40 tasks whose interval was `[−22.50, +2.50]`,
+while the reference arm alone flipped 9 of 40 tasks between runs. Where the branch is withheld the verdict is
+`below-bar-under-powered` rather than `HARM` or `clear`, because "the delta is below the bar on a sample
+too small to see the bar" is a third finding and naming it `clear` would read as a pass. The significant
+branch is unchanged: a p-value is already the sample's statement about its own precision.
 
 **Cost.** The grid is three arms over a capped population. A dispatch that serves a snapshot refuses more
 than 40 held-out tasks per arm, because no arm buys a learn half; a dispatch that builds its stores is capped

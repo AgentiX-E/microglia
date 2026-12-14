@@ -543,8 +543,8 @@
       "lost": 6,
       "gained": 2,
       "detectablePp": 19.813132008847063,
-      "verdict": "HARM",
-      "reason": "l4-paired -10.00pp is below the -5pp bar with 40 served packs; n=40 is at or above the 40-task floor; significance is not required on this branch; revert on the reading"
+      "verdict": "UNRESOLVED",
+      "reason": "-10.00pp at p=0.2891 with n=40 pairs does not clear the 19.81pp the sample can resolve; no effect larger than 19.81pp in either direction was shown"
     },
     "additivityPp": 0
   },
@@ -561,7 +561,7 @@
         "netHalfWidthPp": 12.5,
         "knowledge": "UNRESOLVED",
         "selection": "UNRESOLVED",
-        "net": "HARM",
+        "net": "UNRESOLVED",
         "paired": 40
       }
     }

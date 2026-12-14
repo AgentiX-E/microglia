@@ -10,16 +10,19 @@
  *   explanation. A plausible story about why a bad pack hurt is not evidence
  *   that the next pack will help.
  *
- * ## R309's amendment, and what it does not change
+ * ## R311's amendment, and what it does not change
  *
- * The below-bar branch reads a point estimate and is silent about its precision, so it fired on R308's
- * `-8.33pp` at n=24 — a reading whose own interval was ±21pp, i.e. a sample that could not resolve the
- * 5pp bar the branch quoted. The amended rule requires one of two things before that branch fires: an
- * interval that ends below zero, or at least `REVERT_SAMPLE_FLOOR` paired tasks. The significant branch is
- * untouched: a p-value below the bar is still enough on its own, because a p-value *is* the sample's own
- * statement about its precision. Nothing here raises the delta bar or weakens either branch — the
- * amendment can only withhold a revert on a sample too small to have measured one, and the branch it
- * withholds under (`below-bar-under-powered`) is named in the verdict so the reading is not lost.
+ * The below-bar branch reads a point estimate and is silent about its precision. R309 tried to close that
+ * with an alternative: fire when the interval ends below zero *or* when `paired >= REVERT_SAMPLE_FLOOR`.
+ * R310 refuted the second half: one committed store served twice produced `net +12.50pp` then `net -10.00pp`
+ * on the same 40 tasks, while the memory-free reference arm alone flipped 9 of 40 tasks between dispatches
+ * (0.750 -> 0.875) and the pair's own `detectablePp` was 19.81pp — a 40-task single-trial grid cannot
+ * resolve the 5pp bar it was graded against, and `tasksForDelta(0.05, 0.275)` is 864 paired trials. So the
+ * below-bar branch now requires **both**: an interval whose upper end is below zero **and** at least
+ * `REVERT_SAMPLE_FLOOR` paired tasks. The significant branch is untouched: a p-value below the bar is
+ * still enough on its own, because a p-value *is* the sample's own statement about its precision. Relative
+ * to R309 this can only withhold a revert — never add one — and the branch it withholds under
+ * (`below-bar-under-powered`) is named in the verdict so the reading is not lost.
  *
  * Two readings are easy to confuse, and the confusion is not harmless:
  *
@@ -46,16 +49,14 @@ export const REVERT_P_BAR = 0.05;
 export const REVERT_DELTA_BAR_PP = -5;
 
 /**
- * The smallest pair the below-bar branch may fire on, R309's addition.
+ * The smallest pair the below-bar branch may fire on; R309's addition, made a necessary condition by R311.
  *
- * The branch reads a point estimate and says nothing about its precision, and R308 is what that costs:
- * `selection` read -8.33pp on 24 paired tasks and the rule fired, while the same reading carried a
- * bootstrap interval of roughly ±21pp — the sample could not resolve the 5pp bar the rule was quoting, so
- * the revert was a statement about the sample rather than about the memory. The floor is not a
- * significance test (the branch deliberately has none: it exists to avoid shipping a plausible-looking
- * harm while a better one is bought); it says the sample has to be big enough for "5pp worse" to have
- * been measurable at all. Forty tasks is the benchmark's own held-out half, which is the smallest
- * population this lane can buy without re-deriving a number per dispatch.
+ * R308 is what an unresolvable point estimate costs: `selection` read -8.33pp on 24 paired tasks and the
+ * rule fired while the same reading carried a bootstrap interval of roughly ±21pp. The floor is not a
+ * significance test (the branch deliberately has none); it is a minimum population, and R310 showed a
+ * count floor alone is not a resolution either — one store served twice swung from +12.5pp to -10.0pp on
+ * 40 tasks whose interval contained zero. R311 therefore requires this floor **and** an interval ending
+ * below zero; forty tasks is the benchmark's own held-out half.
  */
 export const REVERT_SAMPLE_FLOOR = 40;
 
@@ -76,9 +77,9 @@ export type PairedReading = {
    * The upper end of the paired interval, in percentage points, when the caller has one.
    *
    * Optional because one call site (`l4.ts`) has the delta and the p-value but not the interval, and
-   * inventing one there would be worse than not having it. Absent is not a resolution: the below-bar
-   * branch then rests on the sample floor alone, which is the conservative direction (it can only
-   * withhold a revert, never cause one).
+   * inventing one there would be worse than not having it. Absent is not a resolution: R311 requires the
+   * interval to end below zero before the below-bar branch fires, so absence withholds the revert — the
+   * conservative direction, and the same direction R309 took.
    */
   readonly ciHighPp?: number;
 };
@@ -142,34 +143,36 @@ export function revertRule(reading: PairedReading, servedPacks: number): RevertV
     };
   }
   if (servedPacks > 0 && reading.deltaPp < REVERT_DELTA_BAR_PP) {
-    // R309: two ways to have resolved the bar. An interval whose upper end is below zero says the effect
-    // is credibly negative whatever the sample size; a pair at or above the floor says the sample was big
-    // enough for the bar to have been measurable. Either is enough, and the reason line names which one
-    // held so a reader can tell the two apart.
+    // R311: both resolutions are required. An interval whose upper end is below zero says the effect is
+    // credibly negative; a pair at or above the floor says the sample is big enough to be graded at all.
+    // Either alone was R309's rule; R310 refuted the count as a proxy for the interval.
     const resolvedNegative = reading.ciHighPp !== undefined && reading.ciHighPp < 0;
     const powered = reading.paired >= REVERT_SAMPLE_FLOOR;
     // The interval, said once. `undefined` is named rather than rendered as a number: a caller that never
     // estimated one must not have "0.00pp" printed beside its delta.
     const upper = reading.ciHighPp === undefined ? 'not estimated' : `${reading.ciHighPp.toFixed(2)}pp`;
-    if (resolvedNegative || powered) {
-      const because = resolvedNegative
-        ? powered
-          ? `the interval ends at ${upper} and n=${String(reading.paired)} is at the floor`
-          : `the interval ends at ${upper}, below zero`
-        : `n=${String(reading.paired)} is at or above the ${String(REVERT_SAMPLE_FLOOR)}-task floor`;
+    if (resolvedNegative && powered) {
       return {
         fires: true,
         branch: 'below-bar-with-served-pack',
-        reason: `l4-paired ${reading.deltaPp.toFixed(2)}pp is below the ${String(REVERT_DELTA_BAR_PP)}pp bar with ${String(servedPacks)} served packs; ${because}; significance is not required on this branch; revert on the reading`,
+        reason:
+          `l4-paired ${reading.deltaPp.toFixed(2)}pp is below the ${String(REVERT_DELTA_BAR_PP)}pp bar with ` +
+          `${String(servedPacks)} served packs; the interval ends at ${upper}, below zero, and ` +
+          `n=${String(reading.paired)} is at or above the ${String(REVERT_SAMPLE_FLOOR)}-task floor; ` +
+          'significance is not required on this branch; revert on the reading',
       };
     }
+    const why = !powered && !resolvedNegative
+      ? `n=${String(reading.paired)} is under the ${String(REVERT_SAMPLE_FLOOR)}-task floor and the interval (${upper}) does not exclude zero`
+      : !powered
+        ? `the interval ends at ${upper}, below zero, but n=${String(reading.paired)} is under the ${String(REVERT_SAMPLE_FLOOR)}-task floor`
+        : `n=${String(reading.paired)} is at or above the ${String(REVERT_SAMPLE_FLOOR)}-task floor but the interval (${upper}) does not exclude zero`;
     return {
       fires: false,
       branch: 'below-bar-under-powered',
       reason:
-        `l4-paired ${reading.deltaPp.toFixed(2)}pp is below the ${REVERT_DELTA_BAR_PP}pp bar with ` +
-        `${String(servedPacks)} served packs, but n=${String(reading.paired)} is under the ` +
-        `${String(REVERT_SAMPLE_FLOOR)}-task floor and the interval (${upper}) does not exclude zero: ` +
+        `l4-paired ${reading.deltaPp.toFixed(2)}pp is below the ${String(REVERT_DELTA_BAR_PP)}pp bar with ` +
+        `${String(servedPacks)} served packs, but ${why}: ` +
         'the sample could not resolve the bar it is being graded against, so the ' +
         'reading is kept and nothing is reverted on it',
     };

@@ -101,10 +101,30 @@ describe('pairedVerdict — HARM is the R45 rule, called rather than copied', ()
     expect(verdict.reason).toContain('significantly negative');
   });
 
-  it('fires on the below-bar branch without significance, because the bar does not require it', () => {
-    const verdict = pairedVerdict(input({ deltaPp: -6, p: 0.45, servedPacks: 965, detectablePp: 13 }));
+  it('fires on the below-bar branch when the interval excludes zero, because significance is not required', () => {
+    const verdict = pairedVerdict({
+      deltaPp: -6,
+      p: 0.45,
+      servedPacks: 965,
+      detectablePp: 13,
+      ciHighPp: -1,
+      paired: 50,
+    });
     expect(verdict.state).toBe('HARM');
     expect(verdict.harm.branch).toBe('below-bar-with-served-pack');
+  });
+
+  it('withholds a below-bar reading whose interval contains zero, as R310 net did', () => {
+    const verdict = pairedVerdict({
+      deltaPp: -10,
+      p: 0.289,
+      servedPacks: 40,
+      detectablePp: 19.81,
+      ciHighPp: 2.5,
+      paired: 40,
+    });
+    expect(verdict.state).toBe('UNRESOLVED');
+    expect(verdict.harm.branch).toBe('below-bar-under-powered');
   });
 
   it('does not fire on -6pp when nothing was served: an empty pack cannot have hurt through its content', () => {
@@ -153,7 +173,9 @@ describe('pairedVerdict — an unestimable resolution excludes nothing, and says
   });
 
   it('still reports harm when the harm branch fires on an unestimable resolution', () => {
-    const verdict = pairedVerdict(input({ deltaPp: -7, p: 0.3, servedPacks: 5, detectablePp: Infinity }));
+    // The below-bar branch fires when the interval excludes zero (R311 also requires the sample floor);
+    // an unestimable resolution excludes nothing in the other direction, so harm still stands.
+    const verdict = pairedVerdict(input({ deltaPp: -7, p: 0.3, servedPacks: 5, detectablePp: Infinity, ciHighPp: -1 }));
     expect(verdict.state).toBe('HARM');
   });
 });

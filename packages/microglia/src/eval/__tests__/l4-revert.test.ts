@@ -78,13 +78,17 @@ describe('revertRule — the registered R45 invariant', () => {
     expect(v.branch).toBe('clear');
   });
 
-  it('R48 -6pp with 965 served packs fires on the below-bar branch even though p=0.4531 is not significant', () => {
+  it('R48 -6pp with 965 served packs is withheld: no interval was recorded to resolve the bar', () => {
+    // R311: absence of an interval is "not resolved", not a licence to fire on the point estimate. The
+    // reading is kept and named `below-bar-under-powered`; the significant branch is where an unresolvable
+    // row may still revert, and R48's p is 0.4531.
     const r48 = fixture.readings.find((r) => r.id === 'R48')!;
     const v = revertRule(r48.l4Paired, r48.servedPacks);
-    expect(v.fires).toBe(true);
-    expect(v.branch).toBe('below-bar-with-served-pack');
+    expect(v.fires).toBe(false);
+    expect(v.branch).toBe('below-bar-under-powered');
     expect(r48.l4Paired.p).toBeGreaterThan(REVERT_P_BAR);
     expect(v.reason).toMatch(/served/i);
+    expect(v.reason).toMatch(/not estimated/);
   });
 
   it('fires on the significant-negative branch for a negative delta at p < 0.05', () => {
@@ -174,20 +178,39 @@ describe('the below-bar branch and the sample it rests on', () => {
     expect(verdict.reason).toMatch(/could not resolve the bar/);
   });
 
-  it('fires on the same delta when the interval ends below zero, at any sample size', () => {
-    // A resolved interval is a statement about the effect; the sample floor is a proxy for one. The
-    // interval wins, because it is the number the pair actually measured.
-    const verdict = revertRule(withInterval(-8.33, -1.2, 24), 24);
+  it('fires when the interval ends below zero and the pair is at the floor', () => {
+    // R311: both resolutions are required. An interval below zero at the floor fires and names both facts.
+    const verdict = revertRule(withInterval(-8.33, -1.2, 40), 24);
     expect(verdict.fires).toBe(true);
     expect(verdict.branch).toBe('below-bar-with-served-pack');
-    expect(verdict.reason).toMatch(/ends at -1.20pp, below zero/);
+    expect(verdict.reason).toMatch(/ends at -1.20pp/);
+    expect(verdict.reason).toMatch(/n=40 is at or above the 40-task floor/);
   });
 
-  it('fires at the floor without an interval, and says the floor is what decided it', () => {
+  it('withholds when the interval ends below zero but the pair is under the floor', () => {
+    const verdict = revertRule(withInterval(-8.33, -1.2, 24), 24);
+    expect(verdict.fires).toBe(false);
+    expect(verdict.branch).toBe('below-bar-under-powered');
+    expect(verdict.reason).toMatch(/ends at -1.20pp, below zero/);
+    expect(verdict.reason).toMatch(/n=24 is under the 40-task floor/);
+  });
+
+  it('withholds at the floor when no interval was recorded', () => {
+    // A point estimate alone is not resolved harm, whatever the count: R311 registered this after R310's
+    // same-store reading graded HARM through the count while its interval contained zero.
     const verdict = revertRule(within(-6, 0.45, REVERT_SAMPLE_FLOOR), 949);
-    expect(verdict.fires).toBe(true);
-    expect(verdict.branch).toBe('below-bar-with-served-pack');
+    expect(verdict.fires).toBe(false);
+    expect(verdict.branch).toBe('below-bar-under-powered');
     expect(verdict.reason).toMatch(/n=40 is at or above the 40-task floor/);
+    expect(verdict.reason).toMatch(/not estimated/);
+  });
+
+  it('withholds at the floor when the interval still contains zero, as R310 net did', () => {
+    const verdict = revertRule(withInterval(-10, 2.5, 40), 40);
+    expect(verdict.fires).toBe(false);
+    expect(verdict.branch).toBe('below-bar-under-powered');
+    expect(verdict.reason).toMatch(/n=40 is at or above the 40-task floor/);
+    expect(verdict.reason).toMatch(/the interval \(2.50pp\) does not exclude zero/);
   });
 
   it('does not fire one task under the floor with no interval to resolve it', () => {
@@ -197,12 +220,6 @@ describe('the below-bar branch and the sample it rests on', () => {
     // An unmetered interval is named as unmetered rather than reported as zero: a zero would read as an
     // interval that resolves the effect.
     expect(verdict.reason).toMatch(/not estimated/);
-  });
-
-  it('names both resolutions when both hold', () => {
-    const verdict = revertRule(withInterval(-9, -3, 60), 949);
-    expect(verdict.fires).toBe(true);
-    expect(verdict.reason).toMatch(/ends at -3.00pp and n=60 is at the floor/);
   });
 
   it('leaves the significant branch untouched: a p-value is its own resolution', () => {

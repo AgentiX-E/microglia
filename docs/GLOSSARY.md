@@ -4362,9 +4362,11 @@ The first R309 dispatch restored its store correctly and was refused by the lear
 
 ## Under-powered revert (`below-bar-under-powered`)
 
-A verdict branch, added in R309: the delta is below the −5 pp bar with a served pack, but the pair either has
-fewer than 40 tasks or carries an interval that still contains zero. It does **not** fire — nothing is
-reverted — and it is a branch of its own rather than `clear`, because "the bar was crossed on a sample that
-could not have measured it" and "the bar was not crossed" call for different next steps. R308 is the reading
-that bought it: −8.33 pp on 24 tasks whose own interval was ±21 pp, with 0.01 pp deciding whether the memory
-would be reverted.
+A verdict branch, added in R309 and tightened in R311: the delta is below the −5 pp bar with a served pack,
+but the pair either has fewer than 40 tasks or carries an interval that still contains zero (including an
+interval that was never estimated). It does **not** fire — nothing is reverted — and it is a branch of its
+own rather than `clear`, because "the bar was crossed on a sample that could not have measured it" and "the
+bar was not crossed" call for different next steps. R308 bought the floor: −8.33 pp on 24 tasks whose own
+interval was ±21 pp. R310 bought the interval requirement: one committed store served twice read
+`net +12.50 pp` then `−10.00 pp` with interval `[−22.50, +2.50]` on 40 tasks, while the reference arm alone
+flipped 9 of 40 tasks between runs — a count is not a resolution.

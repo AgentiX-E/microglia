@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 82 | 22,842 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 208 | 62,206 | 34, each with a written reason |
+| `eval` | 208 | 62,209 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1529,11 +1529,23 @@ digests are one string, which turns "one store" from a measurement into a gate. 
 `restored: N` in its funnel and is graded by `restoredVerdict` — no learning stages, exactly the snapshot's
 items stored, at least one servable — because grading it by the learning chain refuses a restore that worked.
 
-The revert rule moved with it. A below-−5 pp delta with a served pack now also needs the pair to have resolved
-that bar — an interval whose upper end is below zero, or at least forty paired tasks. R308 is why: `−8.33 pp` on
-24 tasks whose own interval was ±21 pp fired the old rule, and 0.01 pp decided whether the memory would be
-reverted. Below the floor the verdict is `below-bar-under-powered` rather than `clear`, so the reading is kept
-and nothing is reverted on it.
+The revert rule moved with it. A below-−5 pp delta with a served pack now needs both an interval whose upper
+end is below zero and at least forty paired tasks. R308 is why it needs the floor: `−8.33 pp` on 24 tasks
+whose own interval was ±21 pp fired the old rule. R310 is why the floor alone is not a resolution: one
+committed store served twice gave `net +12.50 pp` then `−10.00 pp` on 40 tasks (`detectablePp 19.81 pp`,
+interval `[−22.50, +2.50]`) while the memory-free reference arm alone flipped 9 of 40 tasks between the two
+dispatches — so a 40-task grid cannot certify a 5 pp bar, and a point estimate alone never fires the
+below-bar branch. Where the branch is withheld the verdict is `below-bar-under-powered` rather than `clear`,
+so the reading is kept and nothing is reverted on it.
+
+**The two dispatches, read.** R309 (`49274217373`) wrote the store from the pinned 74-task learn half (15
+corrections, 12 items, digest `8d3ae4e3…`) and the memory arm restored that digest with no learn half
+(`rows 0`, `distilled 0`, funnel `restored 12 → stored 12 → servable 12`). Its three contrasts read
+`knowledge +12.50 pp`, `selection 0.00 pp`, `net +12.50 pp`, all `UNRESOLVED`. R310 (`49276392671`) restored
+the committed `eval/stores/r309-retail.json` into both memory arms with no distillation at all: both digests
+equal `8d3ae4e3…`, and the same store read `selection −5.00 pp`, `net −10.00 pp` (`UNRESOLVED` after R311's
+interval rule). Nine of forty task outcomes flipped on the reference arm alone between the two runs; the
+single-grid net is a sample of the agent, not a property of the memory.
 
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
@@ -1576,7 +1588,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,451 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,459 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
