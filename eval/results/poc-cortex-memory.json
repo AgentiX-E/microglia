@@ -1,0 +1,77 @@
+{
+  "schema": "microglia/r306/cortex-memory/1",
+  "note": "one scripted sequence over two journals; the readings are computed from the ports and compared as objects, so a pack that differs only in order or only in a score fails here.",
+  "snapshot": {
+    "events": 1,
+    "runs": 2,
+    "knowledge": 2
+  },
+  "packs": [
+    {
+      "query": "trend",
+      "ids": [
+        "k_cancel",
+        "k_line"
+      ],
+      "scores": [
+        0.905782,
+        0.89353
+      ]
+    },
+    {
+      "query": "cancellations",
+      "ids": [
+        "k_cancel"
+      ],
+      "scores": [
+        0.905782
+      ]
+    },
+    {
+      "query": "scope-only",
+      "ids": [
+        "k_cancel",
+        "k_line"
+      ],
+      "scores": [
+        0.255782,
+        0.255782
+      ]
+    }
+  ],
+  "parity": {
+    "memory": "{\"events\":1,\"runs\":2,\"knowledge\":2,\"packs\":[{\"query\":\"trend\",\"ids\":[\"k_cancel\",\"k_line\"],\"scores\":[0.905782,0.89353]},{\"query\":\"cancellations\",\"ids\":[\"k_cancel\"],\"scores\":[0.905782]},{\"query\":\"scope-only\",\"ids\":[\"k_cancel\",\"k_line\"],\"scores\":[0.255782,0.255782]}],\"erasure\":{\"events\":1,\"runs\":0,\"knowledge\":1,\"rescored\":0}}",
+    "cortex": "{\"events\":1,\"runs\":2,\"knowledge\":2,\"packs\":[{\"query\":\"trend\",\"ids\":[\"k_cancel\",\"k_line\"],\"scores\":[0.905782,0.89353]},{\"query\":\"cancellations\",\"ids\":[\"k_cancel\"],\"scores\":[0.905782]},{\"query\":\"scope-only\",\"ids\":[\"k_cancel\",\"k_line\"],\"scores\":[0.255782,0.255782]}],\"erasure\":{\"events\":1,\"runs\":0,\"knowledge\":1,\"rescored\":0}}",
+    "equal": true
+  },
+  "erasure": {
+    "events": 1,
+    "runs": 0,
+    "knowledge": 1,
+    "rescored": 0,
+    "equal": true
+  },
+  "admission": {
+    "rows": 2,
+    "served_at_threshold": 1,
+    "served_when_open": 2,
+    "withheld": [
+      "k_weak"
+    ]
+  },
+  "eviction": {
+    "served_before": 2,
+    "served_after": 1,
+    "removed": "k_cancel"
+  },
+  "projection": {
+    "memory_rows": 1,
+    "tags_per_row": 6,
+    "reads_carried": 3,
+    "namespaced": true
+  },
+  "cost": {
+    "model_calls": 0,
+    "cny": 0
+  }
+}

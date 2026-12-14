@@ -852,12 +852,12 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
 | `protocol` | 20 | 5,960 | **0** |
-| `core` | 80 | 22,397 | **0** |
+| `core` | 82 | 22,842 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 203 | 61,177 | 34, each with a written reason |
+| `eval` | 204 | 61,286 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
-| `node` | 14 | 3,214 | 4, each with a written reason |
+| `node` | 14 | 3,079 | 4, each with a written reason |
 
 The order of the table is the order dependencies may point in, and it changed in R296: `protocol` is
 now the base — it imports nothing — and `core` sits above it. Before the fold the base was `kernel`, a
@@ -1430,6 +1430,54 @@ pnpm eval:agui --check
 # r305: the agui stream recomputes to itself
 ```
 
+## Where the memory lives: one journal, two stores, the same pack from both
+
+Microglia's product is not a database. It is a decision procedure — which experiences become knowledge,
+which knowledge is served at which moment, and what happens when one of them was wrong — and that
+procedure sits above a narrow seam called a **journal**: load a snapshot, append a record, rewrite the
+log. Everything that ranks, filters, expires, erases or re-derives lives above it, once.
+
+So a host that already runs [cortex](https://github.com/AgentiX-E/cortex) as its cognitive memory layer
+does not adopt a second memory. It swaps the journal:
+
+```ts
+import { CortexJournal, EmbeddedMemory } from '@agentix-e/microglia/memory';
+
+const memory = await EmbeddedMemory.open(
+  new CortexJournal({ storage: cortex.storage }),   // any cortex `Storage`
+);
+// …and the SDK is unchanged: distill, recall, apply, forget all take this port.
+```
+
+Every knowledge write lands as two rows in the same storage:
+
+| row | key | who reads it |
+|---|---|---|
+| microglia's own item | `k:<id>` | the journal, on open |
+| cortex's `MemoryValue` | `memories` / `<id>` | cortex's value gate, FSRS scheduler, contradiction pass |
+
+The second row is the **admission rule**, not decoration. An item is served only if its `memories` row
+exists and its `value` is at or above the gate, so a host that evicts, contradicts or erases a memory in
+cortex stops having it injected without touching microglia's tables. That is what "cortex is the memory
+layer" has to mean; anything weaker would be a copy of cortex's rows kept for decoration.
+
+```bash
+pnpm eval:cortex-memory -- --check
+# r306: the cortex journal recomputes to itself
+```
+
+The command runs one scripted sequence — events, runs, three items, three queries, one erasure — over
+both journals and requires the readings to be **equal as objects**: same listings, same pack, same order,
+same scores, same erasure report. `admit: 0` opens the gate for that comparison; with the gate closed the
+only permitted difference is the withheld item, and that is asserted separately. A second reading deletes
+one `memories` row and requires the pack to shrink by exactly that item.
+
+**What it does not do.** The gate is read when the store is opened, so a memory cortex penalises *during*
+a session is still served for the rest of that session. A host opens one memory per flywheel cycle and
+computes one pack per cycle, which makes that the right trade; a host that keeps one process for weeks
+needs a journal that re-reads, and `admit` is where it would say so. The boundary is written down here and
+pinned by a test rather than left to be discovered.
+
 ## Repository layout
 
 ```
@@ -1467,7 +1515,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,336 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,368 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

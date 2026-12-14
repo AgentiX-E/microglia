@@ -9843,3 +9843,55 @@ Both are deterministic: the run id is derived from the cycle and its sequence nu
 is the hash of the proposal, and nothing reads a clock. Two processes asked for the same cycle produce the
 same bytes — which is what lets you cache the stream, diff two of them, or assert that a proxy did not
 rewrite one.
+
+## Running on cortex as the memory layer
+
+If your agent already keeps its memories in [cortex](https://github.com/AgentiX-E/cortex), microglia does
+not ask you to stand up a second store. It takes your cortex `Storage` (any object with `put` / `get` /
+`del` / `query` / `transaction` / `close`) and keeps its ledger and its memories in the same database:
+
+```ts
+import { openMicroglia } from '@agentix-e/microglia/capture';
+import { CortexJournal, EmbeddedMemory } from '@agentix-e/microglia/memory';
+
+const store = await EmbeddedMemory.open(new CortexJournal({ storage: cortex.storage }));
+const agent = await openMicroglia({ app: 'billing-agent', namespace: 'acme', store });
+
+// Unchanged from a JSONL store from here on: capture, recall, feedback, distill.
+const pack = await agent.recall({ task: 'refund.request', text: incomingMessage });
+const run = agent.begin({ task: 'refund.request', input: { question: incomingMessage }, pack });
+await run.complete({ answer: reply });
+run.rate('down', ['wrong_refund_window']);      // one feedback event, cited to the pack's ids
+await agent.distill({ since: lastCursor });     // this cycle's events become knowledge
+```
+
+Every knowledge item is written twice in that database: once as microglia's own record (`k:<id>`, holding
+the evidence, the scope, the payload and the erasure lineage) and once as cortex's `MemoryValue` in the
+`memories` table. The second row is what cortex's own machinery — its write gate, its review scheduler, its
+contradiction pass — acts on.
+
+**Three consequences worth knowing before you deploy it.**
+
+1. **Cortex decides what memory exists.** An item is served only while its `memories` row is present and
+   its `value` is at or above `CORTEX_ADMIT_THRESHOLD` (0.5). Delete the row in cortex — an eviction, a
+   contradiction, a user erasure — and the item stops being injected at the next open, with no write to
+   microglia's tables. Write the item again and it is admitted again.
+2. **The gate is read when you open the store.** A memory cortex penalises in the middle of a session is
+   served for the rest of that session. Open one memory per cycle — which is what the flywheel does — and
+   this cannot bite you. A long-lived process that needs the stricter rule should re-open, or pass `admit`
+   explicitly and own the policy itself.
+3. **The storage stays open when the memory closes.** `CortexJournal` does not close a handle it did not
+   open; pass `closeStorage: true` only when you own it. `forget()` prunes both the ledger row and the
+   `memories` row in one transaction, because an erased rule that cortex still schedules is a rule that will
+   keep being reviewed.
+
+To see the two journals agree on your machine — no model calls, no network:
+
+```bash
+pnpm eval:cortex-memory -- --write   # write eval/results/poc-cortex-memory.json
+pnpm eval:cortex-memory -- --check   # recompute and compare; exits 1 on drift
+```
+
+The reading compares the two journals as objects over one scripted sequence: the same listings, the same
+pack in the same order with the same scores, the same erasure report. It then deletes one `memories` row
+and requires the pack to shrink by exactly that item.

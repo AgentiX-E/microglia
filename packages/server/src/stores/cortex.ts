@@ -24,6 +24,16 @@
 import { MicrogliaError } from '@agentix-e/microglia';
 import { canonicalize } from '@agentix-e/microglia/protocol';
 import { eventOf, windowOf } from '@agentix-e/microglia/store';
+import {
+  CORTEX_FACT_TABLE,
+  CORTEX_MEMORY_TABLE,
+  tagsOf,
+  toCortexFact,
+  toCortexMemory,
+  type CortexMemoryValue,
+  type CortexStorage,
+  type CortexTransaction,
+} from '@agentix-e/microglia/memory';
 import type { KnowledgeItem } from '@agentix-e/microglia';
 import type {
   ControlPlaneStore,
@@ -36,169 +46,32 @@ import type {
 } from '@agentix-e/microglia/store';
 
 /**
- * Structural copies of cortex's `MemoryValue` and `Fact`.
+ * Re-exported from `@agentix-e/microglia/memory`.
  *
- * They are re-declared rather than imported because the packages are not on
- * npm; a structural copy is checked against the documented shape at the call
- * site and cannot drift silently behind a version range that does not exist.
- * When cortex publishes, these become `import type` and the adapter gains a
- * conformance test against the real package.
+ * The structural copy moved down in R306 when the journal became its second reader: one copy of a foreign
+ * contract, two adapters, and the conformance lane comparing it against the real build. The names are kept
+ * here so an existing `import { cortexStore, type CortexStorage } from '…/stores'` line still compiles.
  */
-export type CortexMemoryValue = {
-  id: string;
-  content: string;
-  value: number;
-  confidence: number;
-  source: string;
-  sourceTrust: number;
-  type: 'episodic' | 'semantic' | 'procedural';
-  tags: string[];
-  createdAt: number;
-  lastAccessedAt: number;
-  stability: number;
-  difficulty: number;
-  /**
-   * How many times this memory has been read back, which is cortex's retention tie-break.
-   *
-   * Added after the `cortex` lane caught its absence: cortex's `createMemory` began emitting it, the adapter's
-   * structural copy did not, and the conformance comparison refused the projection on a key set that differed by
-   * one field. The local suite could not have seen it — the copy is written against a package that is not on
-   * npm — which is what the lane is for.
-   */
-  reads: number;
-};
-
-export type CortexFact = {
-  id: string;
-  subject: string;
-  predicate: string;
-  object: string;
-  validFrom: number;
-  validUntil: number;
-  systemFrom: number;
-  systemUntil: number;
-  source: string;
-  sourceTrust: number;
-  confidence: number;
-};
-
-/** Per-row options, as `cortex-core` declares them. `ttlMs` is carried but not used by this adapter. */
-export type CortexPutOptions = {
-  readonly ttlMs?: number;
-  readonly tags?: string[];
-};
-
-/** What a listing may be narrowed by, including the prefix the projection adapter does not need. */
-export type CortexQueryPredicate = {
-  readonly tags?: string[];
-  readonly keyPrefix?: string;
-  readonly limit?: number;
-  readonly offset?: number;
-};
-
-/** The three writes a cortex transaction offers. */
-export interface CortexTransaction {
-  put(table: string, key: string, value: unknown, opts?: CortexPutOptions): Promise<void>;
-  get<T>(table: string, key: string): Promise<T | undefined>;
-  del(table: string, key: string): Promise<void>;
-}
-
-/**
- * The subset of `cortex-core`'s `Storage` these adapters need.
- *
- * Widened in R304 to the whole interface — `transaction`, `close`, and a predicate with `keyPrefix` and
- * `offset` — because the second adapter here (`cortexStore`) is a `ControlPlaneStore` and therefore
- * needs all three. Before that, this copy was the shape one projection happened to use, which is a
- * dangerous thing to publish as "cortex's contract": a host would implement it, the compiler would
- * agree, and the first call to `transaction` would fail at runtime.
- */
-export interface CortexStorage {
-  put(table: string, key: string, value: unknown, opts?: CortexPutOptions): Promise<void>;
-  get<T>(table: string, key: string): Promise<T | undefined>;
-  del(table: string, key: string): Promise<void>;
-  query<T>(table: string, predicate?: CortexQueryPredicate): Promise<T[]>;
-  transaction<T>(fn: (tx: CortexTransaction) => Promise<T>): Promise<T>;
-  close(): Promise<void>;
-}
-
-export const CORTEX_MEMORY_TABLE = 'memories';
-export const CORTEX_FACT_TABLE = 'facts';
+export {
+  CORTEX_ADMIT_THRESHOLD,
+  CORTEX_FACT_TABLE,
+  CORTEX_MEMORY_TABLE,
+  tagsOf,
+  toCortexFact,
+  toCortexMemory,
+  type CortexFact,
+  type CortexMemoryValue,
+  type CortexPutOptions,
+  type CortexQueryPredicate,
+  type CortexStorage,
+  type CortexTransaction,
+} from '@agentix-e/microglia/memory';
 
 export type ProjectionOptions = {
   readonly storage: CortexStorage;
   /** Source label recorded on every projected memory. Defaults to `microglia`. */
   readonly source?: string;
 };
-
-/**
- * Map a knowledge item into cortex's `MemoryValue`.
- *
- * Field choices that matter:
- *  - `value` is the fused confidence, which is what cortex's write gate reads.
- *  - `sourceTrust` is preserved from the item, so quarantine decisions survive
- *    the projection.
- *  - `tags` carry namespace and scope, because cortex's `QueryPredicate` filters
- *    on exact tags and has no notion of our scope object.
- *  - `type` is `semantic` for constraints and `episodic` for exemplars: a rule
- *    is knowledge, a worked example is an experience.
- */
-export function toCortexMemory(item: KnowledgeItem, source = 'microglia'): CortexMemoryValue {
-  return {
-    id: item.id,
-    content: item.statement,
-    value: item.confidence,
-    confidence: item.confidence,
-    source,
-    sourceTrust: item.trust,
-    type: item.kind === 'exemplar' ? 'episodic' : 'semantic',
-    tags: tagsOf(item),
-    createdAt: item.createdAt,
-    lastAccessedAt: item.updatedAt,
-    // Cortex's FSRS defaults: one day of stability, mid difficulty. An expired
-    // rule is projected at the floor so a consumer that schedules review does
-    // not treat it as durable.
-    stability: item.validUntil === Infinity ? 1 : 0.5,
-    difficulty: 5,
-    // Cortex's `reads` is "how many windows have quoted this entry", the observed count its retention rank
-    // tie-breaks on. `item.applied` is the same event counted on this side — "runs in which this item was
-    // retrieved and injected" — so the projection carries the count rather than resetting it to the factory's
-    // zero: a consumer that schedules review would otherwise treat a rule used a hundred times as unread.
-    reads: item.applied,
-  };
-}
-
-export function toCortexFact(item: KnowledgeItem): CortexFact {
-  const [subject, predicate] = splitStatement(item.statement);
-  return {
-    id: `${item.id}:fact`,
-    subject,
-    predicate,
-    object: item.payload === undefined ? item.statement : JSON.stringify(item.payload),
-    validFrom: item.validFrom,
-    validUntil: item.validUntil,
-    systemFrom: item.systemFrom,
-    systemUntil: item.systemUntil,
-    source: `microglia:${item.kind}`,
-    sourceTrust: item.trust,
-    confidence: item.confidence,
-  };
-}
-
-export function tagsOf(item: KnowledgeItem): string[] {
-  const scope = item.scope;
-  const tags = [
-    `ns:${item.namespace}`,
-    `task:${scope.task}`,
-    `kind:${item.kind}`,
-    `status:${item.status}`,
-  ];
-  if (scope.domain) tags.push(`domain:${scope.domain}`);
-  if (scope.schemaDigest) tags.push(`schema:${scope.schemaDigest}`);
-  if (scope.intent) tags.push(`intent:${scope.intent}`);
-  if (scope.field) tags.push(`field:${scope.field}`);
-  if (scope.reasonCode) tags.push(`reason:${scope.reasonCode}`);
-  return tags;
-}
 
 export class CortexProjection {
   private readonly storage: CortexStorage;
@@ -247,14 +120,6 @@ export class CortexProjection {
     await this.storage.del(CORTEX_MEMORY_TABLE, item.id);
     await this.storage.del(CORTEX_FACT_TABLE, `${item.id}:fact`);
   }
-}
-
-function splitStatement(statement: string): [string, string] {
-  const dot = statement.indexOf('.');
-  const head = dot === -1 ? statement : statement.slice(0, dot);
-  const space = head.indexOf(' ');
-  if (space === -1) return [head, 'states'];
-  return [head.slice(0, space), head.slice(space + 1)];
 }
 
 /**

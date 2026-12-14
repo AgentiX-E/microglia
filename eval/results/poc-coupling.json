@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 330,
+  "scanned": 333,
   "totals": {
-    "modules": 330,
-    "lines": 95973,
+    "modules": 333,
+    "lines": 96392,
     "adapterLines": 1956,
     "deferredLines": 13216,
-    "coupledShare": 0.1568
+    "coupledShare": 0.1561
   },
   "layers": [
     {
@@ -22,9 +22,9 @@
     },
     {
       "layer": "core",
-      "productionModules": 80,
-      "modules": 80,
-      "lines": 22397,
+      "productionModules": 82,
+      "modules": 82,
+      "lines": 22842,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -40,9 +40,9 @@
     },
     {
       "layer": "eval",
-      "productionModules": 203,
-      "modules": 203,
-      "lines": 61177,
+      "productionModules": 204,
+      "modules": 204,
+      "lines": 61286,
       "adapterLines": 0,
       "deferredLines": 12392,
       "coupled": 34
@@ -69,7 +69,7 @@
       "layer": "node",
       "productionModules": 14,
       "modules": 14,
-      "lines": 3214,
+      "lines": 3079,
       "adapterLines": 0,
       "deferredLines": 824,
       "coupled": 4
@@ -85,13 +85,13 @@
     {
       "from": "core",
       "to": "protocol",
-      "files": 71,
+      "files": 73,
       "upward": false
     },
     {
       "from": "eval",
       "to": "core",
-      "files": 73,
+      "files": 74,
       "upward": false
     },
     {
@@ -748,6 +748,13 @@
     },
     {
       "pkg": "eval",
+      "module": "in-memory-cortex-storage",
+      "words": [
+        "sqlite"
+      ]
+    },
+    {
+      "pkg": "eval",
       "module": "inert",
       "words": [
         "sql",
@@ -940,7 +947,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "330 modules, 38 deferred with a reason"
+      "detail": "333 modules, 38 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -952,8 +959,8 @@
       "id": "V74-core-is-scenario-free",
       "pass": true,
       "blocking": true,
-      "detail": "80 core modules, zero scenario words in code"
+      "detail": "82 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 95973 production lines across 330 modules: 7 adapter modules in `sql`, 38 deferred with a reason, and `core` at 0 coupled modules of 80; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 96392 production lines across 333 modules: 7 adapter modules in `sql`, 38 deferred with a reason, and `core` at 0 coupled modules of 82; 9 package edges, 0 of them upward."
 }

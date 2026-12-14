@@ -20,6 +20,28 @@ export type {
 export type { Journal, JournalSnapshot } from './memory-journal.js';
 export { MemoryJournal } from './memory-journal.js';
 
+/**
+ * Cortex's storage contract and the journal that makes cortex a memory layer.
+ *
+ * Exported from the portable entry rather than from `./node` because neither file imports anything: a
+ * `Storage` is an object the host hands over, and a browser host with a cortex store uses the same journal.
+ */
+export {
+  CORTEX_ADMIT_THRESHOLD,
+  CORTEX_FACT_TABLE,
+  CORTEX_MEMORY_TABLE,
+  tagsOf,
+  toCortexFact,
+  toCortexMemory,
+  type CortexFact,
+  type CortexMemoryValue,
+  type CortexPutOptions,
+  type CortexQueryPredicate,
+  type CortexStorage,
+  type CortexTransaction,
+} from './cortex-contract.js';
+export { CORTEX_JOURNAL_TABLES, CortexJournal, type CortexJournalOptions } from './cortex-journal.js';
+
 export { LexicalIndex } from './lexical-index.js';
 export { EmbeddedMemory, rehydrateKnowledge } from './store.js';
 

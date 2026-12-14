@@ -92,6 +92,120 @@ for (const key of ['subject', 'predicate', 'object', 'validFrom', 'validUntil', 
   if (!(key in fact)) problems.push(`fact projection is missing ${key}`);
 }
 
+/**
+ * The journal, over cortex's own SQLite storage.
+ *
+ * The structural copy above is checked field by field against cortex's factory, which proves the *shape*.
+ * It does not prove the *backend*: `CortexJournal` writes five tables and reads them back, and a stand-in
+ * with a `Map` behind it cannot say whether cortex's engine returns rows in the order the journal assumes,
+ * whether `transaction` nests, or whether `query` with a tag filter behaves as declared. `runConformance`
+ * over a real `Storage` is what answers those, so this lane runs the whole sequence twice — once over the
+ * in-memory journal, once over cortex's `SqliteStorage` — and compares the readings as objects.
+ *
+ * `CORTEX_STORAGE_DIST` points at `packages/cortex-storage/dist/storage/sqlite.js` in the clone. The
+ * workflow sets it *and* `CORTEX_REQUIRE_JOURNAL=1`, so a clone whose layout changed fails here instead of
+ * quietly skipping the only real-engine evidence this repository has.
+ */
+const storageDist = process.env.CORTEX_STORAGE_DIST;
+if (storageDist === undefined && process.env.CORTEX_REQUIRE_JOURNAL === '1') {
+  problems.push('CORTEX_STORAGE_DIST is unset: the journal half of this lane would have been skipped');
+}
+if (storageDist !== undefined) {
+  const { SqliteStorage } = await import(pathToFileURL(storageDist).href);
+  const memoryDist = new URL('../packages/microglia/dist/memory/index.js', import.meta.url).pathname;
+  const memory = await import(pathToFileURL(memoryDist).href);
+
+  // The items come from the built protocol rather than from a hand-written literal: a fixture that spelled
+  // out every field would stop exercising `createKnowledgeItem`, which is where `confidence` is computed and
+  // where the `memories` row's `value` comes from.
+  const protocol = await import(
+    pathToFileURL(new URL('../packages/microglia/dist/protocol/index.js', import.meta.url).pathname).href
+  );
+  const now = 1_700_000_000_000;
+  const make = (id, overrides = {}) =>
+    protocol.createKnowledgeItem(
+      {
+        namespace: 'acme',
+        kind: 'constraint',
+        scope: { task: 'chart.recommend', domain: 'sales', intent: 'trend' },
+        statement: 'For a monthly trend in sales, prefer a line chart.',
+        evidence: { feedbackId: 'fb_1', runId: 'run_1', at: now, weight: 0.9 },
+        trust: 0.9,
+        dedupeKey: id,
+        ...overrides,
+      },
+      protocol.defaultPolicy,
+      now,
+      id,
+    );
+
+  const sequence = async (port) => {
+    await port.appendEvent({
+      schema: 'microglia.feedback/1',
+      id: 'fb_1',
+      at: now,
+      namespace: 'acme',
+      sessionId: 's1',
+      runId: 'run_1',
+      task: 'chart.recommend',
+      kind: 'rating',
+      actor: { type: 'user' },
+      trust: 0.5,
+      signal: { type: 'rating', value: 'down', reasons: ['wrong_chart_type'] },
+      provenance: { knowledgeIds: [] },
+      redactions: 0,
+    });
+    await port.putKnowledge(make('k_line'));
+    await port.putKnowledge(
+      make('k_cancel', {
+        statement: 'Exclude cancelled orders from revenue.',
+        evidence: { feedbackId: 'fb_2', runId: 'run_2', at: now, weight: 0.9 },
+      }),
+    );
+    const hits = await port.search({ task: 'chart.recommend', text: 'monthly revenue trend', namespace: 'acme' });
+    return {
+      ids: hits.map((hit) => hit.item.id),
+      scores: hits.map((hit) => Number(hit.score.toFixed(6))),
+      events: (await port.listEvents()).length,
+      knowledge: (await port.listKnowledge({ status: 'all' })).length,
+    };
+  };
+
+  const referencePort = await memory.EmbeddedMemory.open(new memory.MemoryJournal());
+  const expected = await sequence(referencePort);
+  await referencePort.close();
+
+  const storage = new SqliteStorage({ filename: ':memory:' });
+  const journal = new memory.CortexJournal({ storage, admit: 0 });
+  const fromCortex = await memory.EmbeddedMemory.open(journal);
+  const actual = await sequence(fromCortex);
+  await fromCortex.close();
+
+  // Reopened over the same engine: a journal whose rows survived the first close is the difference between a
+  // store and a cache, and the reopen is the only place that shows it.
+  const again = await memory.EmbeddedMemory.open(
+    new memory.CortexJournal({ storage, admit: 0, closeStorage: true }),
+  );
+  const reopened = {
+    ids: (await again.listKnowledge()).map((item) => item.id).sort(),
+    events: (await again.listEvents()).length,
+  };
+  await again.close();
+
+  if (JSON.stringify(expected) !== JSON.stringify(actual)) {
+    problems.push(
+      `the journal over cortex storage answers differently: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`,
+    );
+  }
+  if (reopened.ids.join(',') !== 'k_cancel,k_line') {
+    problems.push(`the journal did not survive a reopen: ${reopened.ids.join(',') || 'nothing'}`);
+  }
+  if (reopened.events !== 1) problems.push(`the event log did not survive a reopen: ${String(reopened.events)}`);
+  if (problems.length === 0) {
+    process.stdout.write('cortex conformance: the journal round-trips on cortex\'s own SQLite storage\n');
+  }
+}
+
 if (problems.length > 0) {
   process.stderr.write(`cortex conformance failed (${problems.length})\n`);
   for (const problem of problems) process.stderr.write(`  - ${problem}\n`);

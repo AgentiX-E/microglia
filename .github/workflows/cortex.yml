@@ -55,4 +55,9 @@ jobs:
       - name: Conformance
         env:
           CORTEX_DIST: ${{ runner.temp }}/cortex/packages/cortex-core/dist/index.js
+          # R306: the journal half. `CORTEX_REQUIRE_JOURNAL` makes an unset path a failure rather than a
+          # silent skip — a lane whose only real-engine evidence can disappear with one env var is a lane
+          # that reports green on nothing.
+          CORTEX_STORAGE_DIST: ${{ runner.temp }}/cortex/packages/cortex-storage/dist/storage/sqlite.js
+          CORTEX_REQUIRE_JOURNAL: '1'
         run: node scripts/cortex-conformance.mjs

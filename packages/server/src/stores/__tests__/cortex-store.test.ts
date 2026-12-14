@@ -1,103 +1,35 @@
 /**
- * The cortex adapter, over a `Storage`.
+ * The cortex control-plane adapter, over a `Storage`.
  *
- * ## What the storage below is, and is not
+ * The storage is shared with the journal's suite (`memory/__tests__/cortex-stand-in.ts`) because R306 gave
+ * the structural contract a second reader. Two copies of a foreign contract's behaviour, drifting apart in
+ * two test files, is the defect R303 and R304 already paid for; its header says what it is and is not.
  *
- * `@agentix-e/cortex-*` is not on npm, so the dependency this adapter targets cannot be installed here.
- * The class below implements cortex's documented `Storage` — `put`/`get`/`del`/`query` with tags, a key
- * prefix and a page, plus `transaction` and `close` — and is a stand-in for the *driver*, not for the
- * adapter under test: every line of `CortexStore` runs, against a real object with real state, and the
- * forty conformance cases are the same ones the other five adapters pass.
- *
- * Two properties are deliberately unlike a real engine, because they are the ones the adapter must not
- * depend on. `query` returns rows in insertion order rather than sorted, and `transaction` may hand the
- * callback any object with the three writes. An adapter that quietly relied on either would pass here
- * only if this file stopped being honest.
- *
- * The `cortex` workflow (`scripts/cortex-conformance.mjs`) runs the projection adapter against the real
- * cortex build; when cortex publishes, this suite moves there and this class is deleted.
+ * `InMemoryCortexStorage` is a stand-in for the *driver*, not for the adapter under test: every line of
+ * `CortexStore` runs against an object with real state, and the forty conformance cases are the ones the
+ * other five stores pass. The `cortex` workflow runs the projection against the real build; when cortex
+ * publishes, this suite moves there and the stand-in is deleted.
  */
 import { describe, expect, it } from 'vitest';
 import { MicrogliaError } from '@agentix-e/microglia';
 import type { ControlPlaneStore } from '@agentix-e/microglia/store';
 import { runConformance, eventOf } from '../../../../microglia/src/store/__tests__/conformance.js';
-import {
-  cortexStore,
-  type CortexPutOptions,
-  type CortexQueryPredicate,
-  type CortexStorage,
-  type CortexTransaction,
-} from '../cortex.js';
+import { InMemoryCortexStorage } from '../../../../microglia/src/eval/in-memory-cortex-storage.js';
+import { cortexStore } from '../cortex.js';
 
-type Row = { value: unknown; tags: string[] };
-
-class StandInStorage implements CortexStorage {
-  public readonly tables = new Map<string, Map<string, Row>>();
-  public closed = false;
-
-  private table(name: string): Map<string, Row> {
-    let rows = this.tables.get(name);
-    if (rows === undefined) {
-      rows = new Map();
-      this.tables.set(name, rows);
-    }
-    return rows;
-  }
-
-  public put(table: string, key: string, value: unknown, opts?: CortexPutOptions): Promise<void> {
-    this.table(table).set(key, { value, tags: opts?.tags ?? [] });
-    return Promise.resolve();
-  }
-
-  public get<T>(table: string, key: string): Promise<T | undefined> {
-    return Promise.resolve(this.tables.get(table)?.get(key)?.value as T | undefined);
-  }
-
-  public del(table: string, key: string): Promise<void> {
-    this.tables.get(table)?.delete(key);
-    return Promise.resolve();
-  }
-
-  /** Insertion order, deliberately: `Storage.query` promises no order, so the adapter must impose one. */
-  public query<T>(table: string, predicate?: CortexQueryPredicate): Promise<T[]> {
-    const required = predicate?.tags ?? [];
-    const prefix = predicate?.keyPrefix;
-    const rows = [...(this.tables.get(table)?.entries() ?? [])]
-      .filter(([key]) => prefix === undefined || key.startsWith(prefix))
-      .filter(([, row]) => required.every((tag) => row.tags.includes(tag)))
-      .map(([, row]) => row.value as T);
-    const from = predicate?.offset ?? 0;
-    const page = predicate?.limit === undefined ? rows.slice(from) : rows.slice(from, from + predicate.limit);
-    return Promise.resolve(page);
-  }
-
-  public async transaction<T>(fn: (tx: CortexTransaction) => Promise<T>): Promise<T> {
-    const snapshot = new Map(
-      [...this.tables].map(([name, rows]) => [name, new Map([...rows].map(([key, row]) => [key, { ...row }]))]),
-    );
-    try {
-      return await fn(this);
-    } catch (error) {
-      this.tables.clear();
-      for (const [name, rows] of snapshot) this.tables.set(name, rows);
-      throw error;
-    }
-  }
-
-  public close(): Promise<void> {
-    this.closed = true;
-    return Promise.resolve();
-  }
-}
-
+/**
+ * The storage this file runs against is shared with the journal's suite (`memory/__tests__`), because R306
+ * gave the contract a second reader: two copies of a foreign contract's behaviour, drifting apart in two
+ * test files, is the defect R303 and R304 already paid for. Its own header says what it is and is not.
+ */
 runConformance({
   name: 'cortex (its Storage)',
-  make: async () => cortexStore(new StandInStorage()),
+  make: async () => cortexStore(new InMemoryCortexStorage()),
 });
 
 describe('cortex: the mapping', () => {
   it('keeps a key that is not a valid cortex tag, and returns it with the value', async () => {
-    const store = cortexStore(new StandInStorage());
+    const store = cortexStore(new InMemoryCortexStorage());
     // The composite key carries a separator that no tag filter can see: the row's identity lives in the
     // envelope, and the table name travels as a tag.
     await store.put('run', 'run_1', { arm: 'baseline' });
@@ -106,14 +38,14 @@ describe('cortex: the mapping', () => {
   });
 
   it('orders a listing itself, because the storage does not promise an order', async () => {
-    const store = cortexStore(new StandInStorage());
+    const store = cortexStore(new InMemoryCortexStorage());
     for (const key of ['b', 'a', 'c']) await store.put('run', key, { key });
     expect((await store.query('run')).map((row) => row.key)).toEqual(['a', 'b', 'c']);
     expect((await store.query('run', { offset: 1, limit: 1 })).map((row) => row.key)).toEqual(['b']);
   });
 
   it('pages after the prefix filter rather than instead of it', async () => {
-    const store = cortexStore(new StandInStorage());
+    const store = cortexStore(new InMemoryCortexStorage());
     await store.put('run', 'x_1', { n: 1 });
     await store.put('run', 'r_1', { n: 2 });
     await store.put('run', 'r_2', { n: 3 });
@@ -121,7 +53,7 @@ describe('cortex: the mapping', () => {
   });
 
   it('names the log head, and refuses to append onto a head whose event is gone', async () => {
-    const storage = new StandInStorage();
+    const storage = new InMemoryCortexStorage();
     const store = cortexStore(storage);
     await store.appendEvent(eventOf(1));
     // A store edited under the adapter — a hand fix, a restore of half a backup — leaves a head that
@@ -133,7 +65,7 @@ describe('cortex: the mapping', () => {
   });
 
   it('joins a nested transaction rather than opening a second one', async () => {
-    const store = cortexStore(new StandInStorage());
+    const store = cortexStore(new InMemoryCortexStorage());
     await store.transaction(async (outer) => {
       await outer.put('dataset', 'ds_1', { id: 'ds_1' });
       await store.transaction(async (inner) => {
@@ -144,7 +76,7 @@ describe('cortex: the mapping', () => {
   });
 
   it('carries tags through the transaction handle', async () => {
-    const store = cortexStore(new StandInStorage());
+    const store = cortexStore(new InMemoryCortexStorage());
     await store.transaction(async (tx) => {
       await tx.put('run', 'r_1', { n: 1 }, { tags: ['baseline'] });
     });
@@ -152,7 +84,7 @@ describe('cortex: the mapping', () => {
   });
 
   it('appends inside an open transaction rather than opening a second one', async () => {
-    const store = cortexStore(new StandInStorage());
+    const store = cortexStore(new InMemoryCortexStorage());
     await store.transaction(async () => {
       // The public `appendEvent` sees a transaction already open and joins it; a second
       // `storage.transaction` here would either nest on an engine that cannot nest or lose the writes
@@ -163,7 +95,7 @@ describe('cortex: the mapping', () => {
   });
 
   it('leaves the storage open on close, because the host keeps its memories there', async () => {
-    const storage = new StandInStorage();
+    const storage = new InMemoryCortexStorage();
     const store = cortexStore(storage);
     await store.close();
     expect(storage.closed).toBe(false);
@@ -171,13 +103,13 @@ describe('cortex: the mapping', () => {
   });
 
   it('refuses a value JSON cannot carry', async () => {
-    const store: ControlPlaneStore = cortexStore(new StandInStorage());
+    const store: ControlPlaneStore = cortexStore(new InMemoryCortexStorage());
     await expect(store.put('run', 'x', undefined)).rejects.toThrow(/undefined/);
     expect(await store.get('run', 'x')).toBeUndefined();
   });
 
   it('treats a table nobody wrote as an empty one, since the storage has no schema', async () => {
-    const store = cortexStore(new StandInStorage());
+    const store = cortexStore(new InMemoryCortexStorage());
     expect(await store.query('never-written')).toEqual([]);
     expect(await store.listEvents()).toEqual([]);
   });

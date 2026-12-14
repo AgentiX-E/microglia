@@ -7710,3 +7710,78 @@ hash, and the transport that carries it belongs to the host. No streaming from t
 returns an array and `encodeAgUiSse` writes frames; a producer that emitted frame by frame as it computed
 would be a different, and better, design that this round did not need, because a cycle report is one
 object that already exists in full.
+
+
+## One journal, two stores: cortex as the memory layer (R306)
+
+The product's claim is a *decision procedure*: which experiences become knowledge, which knowledge is
+served at which moment, and what happens when one of them was wrong. That procedure needs storage and must
+not become storage. The seam that keeps the two apart is the `Journal` port — `load()` a snapshot,
+append a record, `rewrite()` the log — and everything that ranks, filters, expires, erases or re-derives
+sits above it, in exactly one implementation (`EmbeddedMemory`).
+
+```
+        MemoryPort  (what capture / distill / apply / recall know about)
+             │
+      EmbeddedMemory  ── scope as an index, BM25 normalisation, confidence weight,
+             │           specificity bonus, exclusion skip, erasure re-derivation
+          Journal
+        ┌────┴─────────────┐
+  MemoryJournal       CortexJournal          ← the seam that R306 filled
+  (in process)        (cortex `Storage`)
+        │                   │
+     JsonlJournal          memories / k:<id> / microglia_events / …
+   (a directory)        (the host's own database)
+```
+
+Cortex does not get a second memory implementation; it gets a journal. `EmbeddedMemory.open(new
+CortexJournal({ storage }))` is a cortex-backed store that answers the same queries the same way, and the
+differential reading (`pnpm eval:cortex-memory -- --check`) is what keeps that claim from becoming
+rhetoric: one scripted sequence, two journals, equal listings, equal packs **in the same order with the
+same scores**, equal erasure report.
+
+### Two rows per item, and the second one is the rule
+
+| row | key | written by | read by |
+|---|---|---|---|
+| microglia's item | `microglia_knowledge` / `k:<id>` | the journal | the journal, on open |
+| cortex's memory | `memories` / `<id>` | the journal, and `CortexProjection` | cortex's value gate, FSRS scheduler, contradiction pass |
+
+The memories row is not a cache of the item. It is the admission rule: `load()` serves an item only when
+its `memories` row exists **and** its `value` is at or above `CORTEX_ADMIT_THRESHOLD`, so the host's own
+eviction, contradiction or erasure in cortex removes the item from packs without a single write to
+microglia's tables. That is the operational difference between "cortex is the memory layer" and "cortex is
+a key-value bucket microglia happens to use".
+
+The cost is stated rather than hidden: the gate is read at `open()`, so a memory penalised *during* a
+session is still served for the rest of that session. One memory per flywheel cycle makes that the right
+trade; a long-lived process needs a journal that re-reads, and `admit` is where such a host would say so.
+
+### Why the journal was not allowed to be a second implementation
+
+A `CortexMemory implements MemoryPort` would have been the third time this repository gave one contract two
+readers, and the first two both ended as defects: R303 taught the coupling walker a new layer and not the
+README test, R304 hard-coded an edge count in two places. The selection arithmetic here — scope as an
+index, normalised BM25, the confidence weight, the specificity bonus, the exclusion skip — is the part a
+second implementation would have silently re-derived, with a different tie-break.
+
+### The contract moved down once
+
+`CortexStorage`, `MemoryValue`, `Fact`, the table names and the projection functions lived in
+`server/stores/cortex.ts` while the projection was their only reader. The journal made them a contract with
+two readers, so R306 moved the structural copy into `memory/cortex-contract.ts` — the portable entry — and
+`server/stores` re-exports it. One copy, checked against the real cortex build by
+`scripts/cortex-conformance.mjs` in the `cortex` workflow, which is the only place the copy can be wrong in
+a way the local suite cannot see.
+
+### What the suite gained
+
+| file | claim |
+|---|---|
+| `memory/__tests__/cortex-journal.test.ts` | 19 cases: differential equality (order, scores, erasure), reverse-order storage, admission at threshold vs `admit: 0`, host eviction and re-admission, tag/`reads` projection, transaction rollback, write serialisation, `rewrite` pruning, close semantics, schema refusal |
+| `memory/__tests__/cortex-contract.test.ts` | 7 cases: every optional scope tag, `value` = fused confidence, `reads` = applied, semantic vs episodic, stability floor, triple splitting including the no-period and one-word fallbacks |
+| `eval/__tests__/in-memory-cortex-storage.test.ts` | 6 cases: tag filter + prefix + page order, two kinds of absence, insertion order and its reverse, rollback, write log, untagged rows |
+
+Coverage of the three new modules is 100 / 100 / 100 / 100, 100 / 100 / 100 / 100 and 100 / 96.96 / 100 /
+100; the last file's remaining branch arms are chained optional calls, the same v8 accounting artefact
+recorded for `app.ts` in the internal design.

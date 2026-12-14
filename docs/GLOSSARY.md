@@ -4278,3 +4278,37 @@ The seven values a screen shows, derived from a cycle report: title, subtitle, m
 uncertainty, verdict, reason. It is the seam between "what happened" and "what is drawn" — a report carries
 a policy, a sequence number and a timestamp that no screen shows, and this type drops them, which is what
 lets the presentation layer draw from a fixture or a replayed log without a control plane.
+
+## Journal
+
+The narrow port beneath the memory store: `load()` a snapshot, `appendEvent` / `appendRun` /
+`writeKnowledge`, `rewrite()` the whole log, `appendErasure`. Everything that ranks, filters, expires or
+re-derives lives above it, once — which is why a second storage backend is a journal rather than a second
+memory implementation.
+
+## Cortex journal (`CortexJournal`)
+
+A `Journal` over a cortex `Storage`. It keeps microglia's own rows (events, runs, items, erasures) and
+writes each knowledge item a second time as cortex's `MemoryValue`, so cortex's value gate, retention
+scheduler and contradiction pass act on the same knowledge. `EmbeddedMemory.open(new CortexJournal({
+storage }))` is a cortex-backed memory that answers the same queries as the in-process one.
+
+## Admission threshold (cortex)
+
+`CORTEX_ADMIT_THRESHOLD = 0.5`, the `value` below which cortex's own gate would not admit a memory. The
+journal reads it at `open()`: an item with no `memories` row, or with a `value` under the threshold, is
+not loaded and therefore cannot be served. `admit: 0` opens the gate, which is what the differential
+reading uses to compare the two journals with nothing withheld.
+
+## Eviction (of a memory)
+
+Deleting an item's row in cortex's `memories` table — the host's own erasure, contradiction or retention
+pass — while microglia's ledger keeps the item. The item stops being injected at the next open, and
+re-writing it re-admits it. It is the operational meaning of "cortex is the memory layer": the host decides
+what memory exists, microglia decides what is said.
+
+## Memory port (`MemoryPort`)
+
+The interface `capture`, `distill`, `apply` and `recall` know about storage: events, runs, knowledge,
+`search`, `forget`, `stats`, `close`. Cortex, a directory of JSONL files, and an in-process journal are all
+interchangeable behind it, which is what lets the product ship without choosing a vendor for the host.
