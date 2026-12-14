@@ -4312,3 +4312,32 @@ what memory exists, microglia decides what is said.
 The interface `capture`, `distill`, `apply` and `recall` know about storage: events, runs, knowledge,
 `search`, `forget`, `stats`, `close`. Cortex, a directory of JSONL files, and an in-process journal are all
 interchangeable behind it, which is what lets the product ship without choosing a vendor for the host.
+
+## Arm
+
+One configuration of the agent under test, run over the same tasks as the arms it is compared with. Microglia's
+τ² lane has four: `reference` (no memory), `held` (one pack, replayed), `scaffold` (the wrapper over a store
+that is empty by construction), `memory` (the product).
+
+## Held arm (`TAU_HELD=first-pack`)
+
+The wrapper over the product's store, served the answer to its **first** request and that answer replayed for
+every request after it. It separates *having the knowledge* from *choosing when to say it*: the pack is real,
+the ranking decision is removed. Named for the answer it holds, because "the frozen store" already means
+something else here — the store that stops learning during evaluation.
+
+## Knowledge effect
+
+`held − reference`, in percentage points, paired on the task id. What the store is worth when nothing chooses
+*between* requests. A positive value says the memory learned something true about the task.
+
+## Selection effect
+
+`memory − held`, in points, paired. What re-ranking on every request is worth over holding one answer. This is
+the product's actual claim, and it is the term a two-arm reading hides inside the net.
+
+## Host-arms reading
+
+The three-arm decomposition, with each contrast's interval, its verdict and the sample's resolution. It is
+written to `eval/results/poc-three-arm.json` and also emitted as a `STATE_DELTA` patch at `/hostArms`, so a
+presentation layer can show the measurement without a second pipeline.

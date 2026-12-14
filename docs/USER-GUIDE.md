@@ -9895,3 +9895,56 @@ pnpm eval:cortex-memory -- --check   # recompute and compare; exits 1 on drift
 The reading compares the two journals as objects over one scripted sequence: the same listings, the same
 pack in the same order with the same scores, the same erasure report. It then deletes one `memories` row
 and requires the pack to shrink by exactly that item.
+
+
+## Measuring what the memory is worth, without confusing knowing with choosing
+
+A memory can raise a task's success rate for two different reasons, and until you separate them you do not
+know which one you bought. **Knowledge** is what the store has learned about the task. **Selection** is the
+decision to show a particular item at a particular moment. A single "memory on vs memory off" number is the
+sum of the two, and it is the number every memory product reports.
+
+Microglia runs a three-arm grid instead, because it has to be able to tell those two apart:
+
+| arm | what it is | what it costs |
+|---|---|---|
+| `reference` | the host agent with no memory at all | baseline |
+| `held` | the same agent, same store, served **one** pack — the answer to its first request — replayed on every request after it | one retrieval |
+| `memory` | the same agent, same store, re-ranked on every request | one retrieval per turn |
+
+The three contrasts are then one change each: `held − reference` is what the store knows, `memory − held`
+is what choosing per request is worth, and `memory − reference` is their sum.
+
+```bash
+# In CI, which is where a paid grid belongs (provider key, capped population, artefact uploaded):
+gh workflow run host-arms --repo AgentiX-E/microglia \
+  -f test_tasks=12 -f train_tasks=8 -f model=deepseek-chat
+
+# Locally, once the three arms have been scored into `poc-l4.json` documents:
+pnpm eval:three-arm --reference arms/reference/poc-l4.json \
+                    --held      arms/held/poc-l4.json \
+                    --live      arms/memory/poc-l4.json --write
+pnpm eval:three-arm --check      # recomputes the reading from its own rows
+```
+
+The reading is one line per contrast, and each ends in a verdict — `HARM`, `BENEFIT` or `UNRESOLVED` —
+graded by the same rule the two-arm readout uses: a benefit needs a positive delta, p < 0.05 **and** a
+delta at least as large as the smallest effect the sample could resolve.
+
+**What the numbers mean when they disagree.** A positive `knowledge` with a negative `selection` is a store
+that learned something true and a policy that chose badly — a reading you cannot see in the sum, because the
+sum can look like "no effect" while two mechanisms cancel. That is the case this grid exists for.
+
+**What it refuses.** An arm whose artefact carries no `tau2.recall.served` count is refused rather than read
+as zero: that count is the only guard on the "below −5 pp with a served pack" revert branch, and a zero would
+silently disable it. Two arms that scored different task sets are refused too — three deltas over three
+denominators still add up, and mean nothing.
+
+**What it cannot tell you.** Two arms build a store each, from the same tasks and the same model, and
+distillation is a sampled model, so the two stores can differ in wording. The workflow prints both stores'
+sizes before the reading is read; a difference there is a caveat on the contrast, not on the direction.
+Pinning the learn half (`TAU_PIN_FILE`) is how a later dispatch removes even that.
+
+**Cost.** The grid is three arms over a capped population, and the dispatch refuses more than 24 held-out
+tasks per arm. At the defaults it is roughly fifty episodes, which is what makes it affordable to run on a
+schedule rather than once a quarter.

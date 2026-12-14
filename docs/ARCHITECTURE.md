@@ -7785,3 +7785,63 @@ a way the local suite cannot see.
 Coverage of the three new modules is 100 / 100 / 100 / 100, 100 / 100 / 100 / 100 and 100 / 96.96 / 100 /
 100; the last file's remaining branch arms are chained optional calls, the same v8 accounting artefact
 recorded for `app.ts` in the internal design.
+
+
+## Three arms, and the difference between knowing and choosing (R307)
+
+Every τ² contrast this project published before R307 is a difference of two *objects*: `memory` against τ²'s
+own agent, `scaffold` (the wrapper over an empty store) against `memory`. Those four published contrasts all
+move more than one thing. `memory − reference` moves the store, the wrapper's prompt, the `<rules>` block, the
+recall call and the ranking decision at once; `memory − scaffold` removes the knowledge and leaves the wrapper.
+What was never separated is the last term: **the decision to speak a particular item at a particular moment**,
+which is the entire difference between microglia and "a file the prompt reads".
+
+```
+   reference ──── knowledge ────▶ held ──── selection ────▶ memory
+        └───────────────────── net ──────────────────────┘
+```
+
+### The mechanism is one wrapper
+
+`holdServe(recall)` wraps a facade callback: the first request is answered by the live host — same store, same
+knobs, same query — and that answer is replayed for every request after it. Three decisions are load-bearing:
+
+1. **Silence is held too.** Re-asking while the pack is empty would make the arm live exactly on the requests
+   where a store has least to say, which is where ranking and replay differ most.
+2. **A failed first call holds nothing.** The facade turns a throw into a 500 and the agent continues without a
+   pack; caching that would turn a socket failure into a permanently empty memory for the phase.
+3. **The census counts requests.** `asked = 1, replayed = 74` is the arm working; `asked = 75` is a dispatch
+   that set the variable and reached an unwrapped facade, and the two must not print the same sentence. The
+   artefact carries the census (`tau2.held`), so the mechanism is checkable from the file alone.
+
+### The name is `held`, not `frozen`
+
+This repository already says "the frozen store" about the store that stops learning while the evaluation phase
+runs. Two meanings of one word in one lane is how a reader compares the wrong two arms, so the arm is named for
+the thing it holds.
+
+### What the arm cannot be asked
+
+A rehearsal — replaying the learn half's own cases through the store — prices repair, and the held arm answers
+every question with one answer, so a rehearsal of it would measure the treatment instead of the store. The
+driver refuses the combination at module load rather than skipping it: a skip leaves the `rehearsal` block
+absent, and absence is how this lane spells "not bought".
+
+### The decomposition is carried as a patch
+
+`threeArmReading` returns the three contrasts *and* a `STATE_DELTA` patch at `/hostArms`, so the same numbers a
+report quotes can be rendered by the presentation layer that shows cycles. The patch type is declared in
+`eval` rather than imported from `ui`, because the layer order is `protocol → core → sql → eval → browser → ui →
+node`; the two shapes are held together by a test in `packages/ui`, which may import downward, that decodes the
+patch and asserts the numbers survive.
+
+### What the suite gained
+
+| file | claim |
+|---|---|
+| `eval/__tests__/tau2-held.test.ts` | 6 cases: replay identity, silence held, a throw freezes nothing, the decision travels with the block, a copy per answer, `asked + replayed` = requests |
+| `eval/__tests__/three-arm.test.ts` | 8 cases: +20/+20/+40 decomposition, BENEFIT, a negative selection reported as HARM, a flat grid as UNRESOLVED, three refusals, reproducibility by seed |
+| `eval/__tests__/three-arm-bin.test.ts` | 7 cases: four refusals as a process, `--write` then `--check`, a hand-edited artefact caught, a missing artefact refused |
+| `ui/src/__tests__/three-arm-state.test.ts` | 2 cases: the patch merges into a decoded state with its numbers, a flat grid carries no direction |
+
+`tau2-held.ts` and `three-arm.ts` are at 100 / 100 / 100 / 100.

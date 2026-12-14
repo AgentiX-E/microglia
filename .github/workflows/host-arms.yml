@@ -36,9 +36,9 @@ on:
         required: false
         default: '4'
       model:
-        description: 'The model both the agent and the simulator speak through'
+        description: 'The model both the agent and the simulator speak through, in litellm''s spelling (the lane that has run here before uses deepseek-flash with thinking off)'
         required: false
-        default: 'deepseek-chat'
+        default: 'deepseek/deepseek-flash'
 
 permissions:
   contents: read
@@ -51,7 +51,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TAU_MODEL: ${{ github.event.inputs.model || 'deepseek-chat' }}
+  TAU_MODEL: ${{ github.event.inputs.model || 'deepseek/deepseek-flash' }}
 
 jobs:
   contract:
@@ -231,7 +231,20 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           TAU_PYTHON: ${{ github.workspace }}/.tau2-bench/.venv/bin/python
-          TAU_DRIVER: packages/microglia/dist/eval/bin/tau2-driver.js
+          # The source, not `dist`: `bin/` is excluded from the library build (a bin is not a module a
+          # caller imports), and `l4.ts` imports this under `tsx`, which reads TypeScript directly. Pointing
+          # at `dist/eval/bin/...` is what this workflow did on its first dispatch, and the run reported
+          # `status_driver_missing` — a not-run that exits zero.
+          TAU_DRIVER: ./packages/microglia/src/eval/bin/tau2-driver.ts
+          # `deepseek-flash` deliberates before its first tool call unless told not to, and that
+          # deliberation is billed at the output rate on every turn of every episode while it cannot change
+          # the reward. The lane that has run τ² here before asks for it off; a grid that differed on it
+          # would differ on two things.
+          TAU_THINKING: disabled
+          # The sample, not the benchmark's bar: a floor of 60 would fail `l4-coverage` on a twelve-task
+          # grid and take the arm's artefact with it. The number is stated so the gate grades the sample the
+          # dispatch bought rather than a published cell it never ran.
+          TAU_MIN_TASKS: ${{ github.event.inputs.test_tasks || '12' }}
           TAU_TASK_SPLIT: official
           TAU_TRAIN_TASKS: ${{ github.event.inputs.train_tasks || '8' }}
           TAU_TEST_TASKS: ${{ github.event.inputs.test_tasks || '12' }}
@@ -243,6 +256,10 @@ jobs:
           ARMS="${RUNNER_TEMP}/arms"
           mkdir -p "$ARMS"
 
+          # A run that reaches a `status_*` metric is not a run: `l4.ts` reports `not-run` and exits zero,
+          # because an environment it could not reach is not a measurement that failed. A workflow that
+          # took that zero for success would be green on nothing — the exact defect this repository has
+          # caught in two other lanes — so every arm's artefact is read back before the next arm starts.
           run_arm () {
             local arm="$1"; shift
             echo "::group::arm ${arm}"
@@ -251,6 +268,21 @@ jobs:
               echo "::endgroup::"
               exit 30
             }
+            python3 - "$ARMS/${arm}/poc-l4.json" "$arm" <<'PY' || { echo "::endgroup::"; exit 31; }
+          import json, sys
+          path, arm = sys.argv[1], sys.argv[2]
+          document = json.load(open(path))
+          metrics = document.get("metrics") or {}
+          not_run = {key: value for key, value in metrics.items() if key.startswith("status_") and value}
+          rows = document.get("per_task") or []
+          if not_run:
+              print(f"::error::{arm} wrote a not-run artefact: {not_run}")
+              sys.exit(1)
+          if not rows:
+              print(f"::error::{arm} scored no tasks: {path} carries no per_task rows")
+              sys.exit(1)
+          print(f"{arm}: {len(rows)} task(s) scored, pass4={metrics.get('pass4')}")
+          PY
             echo "::endgroup::"
           }
 

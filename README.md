@@ -1478,6 +1478,34 @@ computes one pack per cycle, which makes that the right trade; a host that keeps
 needs a journal that re-reads, and `admit` is where it would say so. The boundary is written down here and
 pinned by a test rather than left to be discovered.
 
+### What the memory is worth, split into knowing and choosing
+
+A memory helps for two reasons: it knows something, and it says it at the right moment. A "memory on vs
+memory off" number is the sum of the two — and the sum can look like nothing while two mechanisms cancel.
+
+Microglia runs a three-arm grid to separate them:
+
+| arm | what it is |
+|---|---|
+| `reference` | the agent with no memory |
+| `held` | the agent and the store, served one pack — the answer to its first request — replayed |
+| `memory` | the agent and the store, re-ranked on every request |
+
+`held − reference` is what the store knows; `memory − held` is what choosing per request is worth. Each is
+graded on its own interval, by the same HARM / BENEFIT / UNRESOLVED rule every other paired reading uses.
+
+```bash
+pnpm eval:three-arm --reference arms/reference/poc-l4.json \
+                    --held      arms/held/poc-l4.json \
+                    --live      arms/memory/poc-l4.json --write
+pnpm eval:three-arm --check     # recomputes the reading from its own rows
+```
+
+The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
+the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
+numbers mean when they disagree, and for the one thing the grid cannot tell you: two arms distil two stores,
+and a sampled model writes them in different words.
+
 ## Repository layout
 
 ```
