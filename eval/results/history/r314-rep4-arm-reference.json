@@ -1,0 +1,1577 @@
+{
+  "id": "poc-l4",
+  "title": "L4 — τ²-bench pass^4 against ALTK-Evolve",
+  "model": "deepseek/deepseek-flash",
+  "n": 40,
+  "calls": 653,
+  "usage": {
+    "calls": 653,
+    "prompt_tokens": 2976651,
+    "completion_tokens": 64023,
+    "cached_tokens": 2721249,
+    "uncached_tokens": 255402,
+    "cache_hit_rate": 0.914198204626609,
+    "cache": {
+      "measured": true,
+      "calls_with_messages": 653,
+      "chars_per_token": 4.9272,
+      "prefix_tokens": 1798.5,
+      "last_tokens": 145.1,
+      "tail2_tokens": 62.9,
+      "system_tokens_per_call": 1042.4,
+      "conversation_tokens_per_call": 852.8,
+      "tools_tokens_per_call": 1545.8,
+      "prompt_tokens_per_call": 4558.4,
+      "residual_tokens_per_call": 1117.4,
+      "cached_tokens_per_call": 4167.3,
+      "uncached_tokens_per_call": 391.1,
+      "system_chars_per_call": 5136.1,
+      "conversation_chars_per_call": 4202,
+      "prefix_coverage": 2.3171,
+      "first_call": {
+        "messages": 2,
+        "chars": 1828,
+        "prompt_tokens": 371,
+        "cached_tokens": 128
+      }
+    },
+    "cost": {
+      "usd": 0.0849,
+      "band": "off_peak",
+      "rates": {
+        "miss": 0.15,
+        "hit": 0.003,
+        "out": 0.6
+      },
+      "usd_in_other_band": 0.1698
+    }
+  },
+  "metrics": {
+    "pass4": 0.85,
+    "usage_absent": 0,
+    "usage_counted": 0,
+    "prompt_tokens": 2976651,
+    "completion_tokens": 64023,
+    "uncached_tokens": 255402,
+    "episode_rate": 0.85,
+    "episode_half_width_pp": 11.07,
+    "rate_to_the_k": 0.85,
+    "episode_trials": 40,
+    "arm": 0,
+    "scaffold_arm": 0,
+    "published_bar_applies": 0,
+    "bar_backbone_matches": 0,
+    "bar_k_matches": 0,
+    "planted_arm": 0,
+    "tasks": 40,
+    "unscored_tasks": 0,
+    "unscored_reported": 1,
+    "min_tasks": 40,
+    "k": 1,
+    "inferred_trials": 0,
+    "gates_passed": 3
+  },
+  "notes": [
+    "Source: ./packages/microglia/src/eval/bin/tau2-driver.ts (driver form). Two arms must share the split.",
+    "The published bar is ALTK-Evolve's 0.575 on τ²-retail pass^4, and it was measured on gpt-4.1: this run used deepseek/deepseek-flash, so the delta is a different backbone as well as a different prompt. The comparable quantity is the paired control.",
+    "Arm bill (census): 653 provider call(s), 2976651 prompt token(s) of which 255402 uncached, 64023 completion token(s).",
+    "sota: 0.8500 against ALTK-Evolve's baseline 0.575 (+27.50pp) and its submitted 0.6754 (+17.46pp) — the submission covers 114 tasks and this run 40, so that delta is cross-sample, not a ranking",
+    "Two denominators: pass^4 is p^k over 40 task(s) and `episode_rate` is over 40 episode(s), whose half-width is 11.07pp against the headline's. `rate_to_the_k` is what the rate alone implies; a pass^4 above it is a *finding* — the misses clustered into fewer tasks — and not an improvement.",
+    "pass^1 is the unbiased C(c,1)/C(n,1) mean over 40 tasks, with success defined as `reward == 1.0` exactly, as upstream scores it.",
+    "Metric: this arm was scored at k = 1 and both published bars are pass^4. `published_bar_applies` is 0 for that reason and the delta is withheld rather than annotated, because pass^1 and pass^4 are two statistics and a delta across them is not a memory effect.",
+    "The split covers the minimum: 40 scored tasks against a floor of 40."
+  ],
+  "per_task": [
+    {
+      "id": "retail/5",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/9",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/12",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/17",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/18",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/26",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/27",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/32",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/33",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/36",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/38",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/39",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/40",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/42",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/45",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/49",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/51",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/53",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/55",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/56",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/60",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/61",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/62",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/64",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/65",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/68",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/70",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/71",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/74",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/77",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/79",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/86",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/90",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/94",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/97",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/100",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/101",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/102",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/108",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/111",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    }
+  ],
+  "tau2": {
+    "arm": "reference",
+    "tasks": 40,
+    "trials": 1,
+    "sampling": {
+      "temperature": 0,
+      "seed": 300
+    },
+    "unscored": 0,
+    "failures": [],
+    "meanPackIds": 0,
+    "turns": {
+      "total": 444,
+      "failures": 0,
+      "scope": "run"
+    },
+    "usage": {
+      "calls": 653,
+      "prompt_tokens": 2976651,
+      "completion_tokens": 64023,
+      "cached_tokens": 2721249,
+      "uncached_tokens": 255402,
+      "cache_hit_rate": 0.914198204626609,
+      "cache": {
+        "measured": true,
+        "calls_with_messages": 653,
+        "chars_per_token": 4.9272,
+        "prefix_tokens": 1798.5,
+        "last_tokens": 145.1,
+        "tail2_tokens": 62.9,
+        "system_tokens_per_call": 1042.4,
+        "conversation_tokens_per_call": 852.8,
+        "tools_tokens_per_call": 1545.8,
+        "prompt_tokens_per_call": 4558.4,
+        "residual_tokens_per_call": 1117.4,
+        "cached_tokens_per_call": 4167.3,
+        "uncached_tokens_per_call": 391.1,
+        "system_chars_per_call": 5136.1,
+        "conversation_chars_per_call": 4202,
+        "prefix_coverage": 2.3171,
+        "first_call": {
+          "messages": 2,
+          "chars": 1828,
+          "prompt_tokens": 371,
+          "cached_tokens": 128
+        }
+      },
+      "cost": {
+        "usd": 0.0849,
+        "band": "off_peak",
+        "rates": {
+          "miss": 0.15,
+          "hit": 0.003,
+          "out": 0.6
+        },
+        "usd_in_other_band": 0.1698
+      }
+    },
+    "learning": {
+      "rows": 0,
+      "unanswered": 0,
+      "edited": 0,
+      "distilled": 0,
+      "distillFailed": 0
+    },
+    "domainOrigin": {
+      "storedWithDomain": 0,
+      "storedWithoutDomain": 0,
+      "unscopedIn": 0,
+      "widenedIn": 0
+    },
+    "split": {
+      "train": [],
+      "test": [
+        "retail/5",
+        "retail/9",
+        "retail/12",
+        "retail/17",
+        "retail/18",
+        "retail/26",
+        "retail/27",
+        "retail/32",
+        "retail/33",
+        "retail/36",
+        "retail/38",
+        "retail/39",
+        "retail/40",
+        "retail/42",
+        "retail/45",
+        "retail/49",
+        "retail/51",
+        "retail/53",
+        "retail/55",
+        "retail/56",
+        "retail/60",
+        "retail/61",
+        "retail/62",
+        "retail/64",
+        "retail/65",
+        "retail/68",
+        "retail/70",
+        "retail/71",
+        "retail/74",
+        "retail/77",
+        "retail/79",
+        "retail/86",
+        "retail/90",
+        "retail/94",
+        "retail/97",
+        "retail/100",
+        "retail/101",
+        "retail/102",
+        "retail/108",
+        "retail/111"
+      ]
+    },
+    "scenario": {
+      "learn": "retail",
+      "test": "retail",
+      "recall": "retail"
+    },
+    "cost": {
+      "usd": 0.0849,
+      "band": "off_peak",
+      "conversations": 40,
+      "perConversation": 0.0021225000000000003
+    },
+    "declaredEmptyStore": false,
+    "turnCensus": {
+      "episodes": 40,
+      "measurable": 40,
+      "toolErrors": 7,
+      "toolResultsWithFlag": 303,
+      "toolCalls": 303,
+      "toolResults": 303,
+      "repeatCalls": 1,
+      "callsWithoutArguments": 0,
+      "userAfterAction": 151,
+      "userAfterError": 24,
+      "assistant": 444,
+      "rows": [
+        {
+          "task": "17",
+          "trial": 0,
+          "assistant": 8,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 3,
+          "toolResults": 3,
+          "toolResultsWithFlag": 3,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "9",
+          "trial": 0,
+          "assistant": 10,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 8,
+          "toolResults": 8,
+          "toolResultsWithFlag": 8,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "12",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 2,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "5",
+          "trial": 0,
+          "assistant": 14,
+          "user": 8,
+          "userAfterAction": 6,
+          "userAfterError": 0,
+          "toolCalls": 9,
+          "toolResults": 9,
+          "toolResultsWithFlag": 9,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "26",
+          "trial": 0,
+          "assistant": 9,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "18",
+          "trial": 0,
+          "assistant": 12,
+          "user": 7,
+          "userAfterAction": 5,
+          "userAfterError": 0,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "27",
+          "trial": 0,
+          "assistant": 11,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 2,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "33",
+          "trial": 0,
+          "assistant": 8,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "32",
+          "trial": 0,
+          "assistant": 17,
+          "user": 11,
+          "userAfterAction": 9,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "36",
+          "trial": 0,
+          "assistant": 14,
+          "user": 7,
+          "userAfterAction": 5,
+          "userAfterError": 5,
+          "toolCalls": 11,
+          "toolResults": 11,
+          "toolResultsWithFlag": 11,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "38",
+          "trial": 0,
+          "assistant": 14,
+          "user": 8,
+          "userAfterAction": 6,
+          "userAfterError": 6,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "39",
+          "trial": 0,
+          "assistant": 12,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 3,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "40",
+          "trial": 0,
+          "assistant": 9,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 4,
+          "toolResults": 4,
+          "toolResultsWithFlag": 4,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "42",
+          "trial": 0,
+          "assistant": 15,
+          "user": 9,
+          "userAfterAction": 6,
+          "userAfterError": 0,
+          "toolCalls": 9,
+          "toolResults": 9,
+          "toolResultsWithFlag": 9,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "45",
+          "trial": 0,
+          "assistant": 12,
+          "user": 7,
+          "userAfterAction": 5,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "51",
+          "trial": 0,
+          "assistant": 10,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "49",
+          "trial": 0,
+          "assistant": 10,
+          "user": 5,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 9,
+          "toolResults": 9,
+          "toolResultsWithFlag": 9,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "53",
+          "trial": 0,
+          "assistant": 10,
+          "user": 6,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "60",
+          "trial": 0,
+          "assistant": 8,
+          "user": 4,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 4,
+          "toolResults": 4,
+          "toolResultsWithFlag": 4,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "56",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "55",
+          "trial": 0,
+          "assistant": 11,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 3,
+          "toolCalls": 14,
+          "toolResults": 14,
+          "toolResultsWithFlag": 14,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "61",
+          "trial": 0,
+          "assistant": 8,
+          "user": 4,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 4,
+          "toolResults": 4,
+          "toolResultsWithFlag": 4,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "62",
+          "trial": 0,
+          "assistant": 10,
+          "user": 6,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "65",
+          "trial": 0,
+          "assistant": 8,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 3,
+          "toolResults": 3,
+          "toolResultsWithFlag": 3,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "64",
+          "trial": 0,
+          "assistant": 12,
+          "user": 7,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "68",
+          "trial": 0,
+          "assistant": 10,
+          "user": 6,
+          "userAfterAction": 3,
+          "userAfterError": 3,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "70",
+          "trial": 0,
+          "assistant": 9,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 8,
+          "toolResults": 8,
+          "toolResultsWithFlag": 8,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "77",
+          "trial": 0,
+          "assistant": 8,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 4,
+          "toolResults": 4,
+          "toolResultsWithFlag": 4,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "71",
+          "trial": 0,
+          "assistant": 12,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "74",
+          "trial": 0,
+          "assistant": 15,
+          "user": 8,
+          "userAfterAction": 6,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 1,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "79",
+          "trial": 0,
+          "assistant": 10,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "86",
+          "trial": 0,
+          "assistant": 10,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "90",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "94",
+          "trial": 0,
+          "assistant": 13,
+          "user": 8,
+          "userAfterAction": 5,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "97",
+          "trial": 0,
+          "assistant": 10,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "100",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 11,
+          "toolResults": 11,
+          "toolResultsWithFlag": 11,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "108",
+          "trial": 0,
+          "assistant": 9,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "102",
+          "trial": 0,
+          "assistant": 14,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "101",
+          "trial": 0,
+          "assistant": 16,
+          "user": 8,
+          "userAfterAction": 5,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "111",
+          "trial": 0,
+          "assistant": 12,
+          "user": 7,
+          "userAfterAction": 5,
+          "userAfterError": 0,
+          "toolCalls": 9,
+          "toolResults": 9,
+          "toolResultsWithFlag": 9,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        }
+      ]
+    },
+    "inaction": {
+      "observable": true,
+      "episodes": [
+        {
+          "task": "17",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "9",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "12",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "5",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "26",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "18",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "27",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "33",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "32",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "36",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "38",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "39",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "40",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "42",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "45",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "51",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "49",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "53",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "60",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "56",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "55",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "61",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "62",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "65",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "64",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "68",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "70",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "77",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "71",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "74",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "79",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "86",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "90",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "94",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "97",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "100",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "108",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "102",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "101",
+          "trial": 0,
+          "acted": true
+        },
+        {
+          "task": "111",
+          "trial": 0,
+          "acted": true
+        }
+      ]
+    }
+  },
+  "per_trial": [
+    {
+      "id": "retail/17",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/9",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/12",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/5",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/26",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/18",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/27",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/33",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/32",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/36",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/38",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/39",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/40",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/42",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/45",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/51",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/49",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/53",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/60",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/56",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/55",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/61",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/62",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/65",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/64",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/68",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/70",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/77",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/71",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/74",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/79",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/86",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/90",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/94",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/97",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/100",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/108",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/102",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/101",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/111",
+      "trial": 0,
+      "reward": 0
+    }
+  ],
+  "samples": [
+    {
+      "id": "l4-control-arm",
+      "pass": true,
+      "actual": "40 scored, 0 unscored",
+      "criterion": "the memory-free control scored every task it claims, so the pairing step joins on all of them"
+    },
+    {
+      "id": "l4-coverage",
+      "pass": true,
+      "actual": 40,
+      "criterion": ">= 40 tasks"
+    },
+    {
+      "id": "l4-fully-scored",
+      "pass": true,
+      "actual": 0,
+      "criterion": "= 0 unscored tasks"
+    }
+  ]
+}

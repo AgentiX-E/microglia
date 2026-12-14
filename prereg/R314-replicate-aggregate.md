@@ -95,3 +95,68 @@ registered as a secondary estimator and null at an even replicate count.
   two contrasts. Replicate aggregation is then the lane's registered reading for multi-replicate grids,
   every aggregate-plus-single-draw reading reports the measured MDE beside its delta, and the next step
   is to price the 5pp bar (R around 10–16 grids, ≈ ¥18–29) against the alternative levers before M8.
+
+## Outcome — averaging four grids cut the MDE to 0.50-0.60x; the contrasts still stay UNRESOLVED (2026-12-14)
+
+Dispatch `49331595834` (`test_tasks=40, train_tasks=74, store_file=eval/stores/r309-retail.json,
+temperature=0, replicates=4, memory_layer=cortex`); contract job (including the new aggregate smoke) and
+arms job green. The cortex conformance run `49335737669` (adapter vs cortex-core, cloned at HEAD) was green
+on the same commit (`5c53454e`). **7,955 calls, $1.0129 (≈ ¥7.3)**, inside the ¥10 allocation.
+
+| replicate | reference pass^4 | held | memory | knowledge | selection | net |
+|---|---|---|---|---|---|---|
+| 1 | 0.900 | 0.875 | 0.925 | −2.50pp | +5.00pp | +2.50pp |
+| 2 | 0.900 | 0.925 | 0.950 | +2.50pp | +2.50pp | +5.00pp |
+| 3 | 0.850 | 0.925 | 0.925 | +7.50pp | 0.00pp | +7.50pp |
+| 4 | 0.850 | 0.925 | 0.900 | +7.50pp | −2.50pp | +5.00pp |
+| **aggregate** | **0.875** | **0.9125** | **0.925** | **+3.75pp** | **+1.25pp** | **+5.00pp** |
+
+**The aggregate contrasts** (`eval/results/poc-replicate-aggregate-r314.json`, recomputed from rows by
+`--check`; additive residue 0.00e+0pp):
+
+| contrast | delta | 95% interval | p | SE | MDE | single-draw MDE | ratio | varianceGain | pairingGain | half-width ratio | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| knowledge | +3.75pp | −1.25, 8.75 | 0.2461 | 2.62 | 7.33pp | 14.61pp | **0.502** | **4.09** | **2.01** | 0.53 | UNRESOLVED |
+| selection | +1.25pp | −3.75, 6.25 | 0.8203 | 2.68 | 7.50pp | 13.97pp | **0.537** | **3.54** | **1.73** | 0.53 | UNRESOLVED |
+| net | +5.00pp | −1.25, 11.88 | 0.2334 | 3.49 | 9.78pp | 16.32pp | **0.599** | **2.84** | **1.46** | 0.60 | UNRESOLVED |
+
+Every one of the four grids restored digest `8d3ae4e3…` (12 items, `rows 0`, `distilled 0`, funnel
+`12 -> 12 -> 12`) on both memory arms, recorded `memoryLayer = {kind: cortex, storage: SqliteStorage,
+admit: 0.5}`, and the reference carried none; all 12 documents record `sampling = {temperature: 0, seed:
+300}` and model `deepseek/deepseek-flash`.
+
+**The four reference draws' noise floor** (`eval/results/poc-noise-floor-r314.json`, 4 draws x 40 tasks):
+mean flips 5.00, max 6 (15.0%), mean |delta| 3.33pp, max |delta| 5.00pp, 29 unanimous pass / 2 fail /
+9 split, pairwise MDE 14.01–17.16pp.
+
+### The predictions, scored
+
+| prediction | registered | measured | |
+|---|---|---|---|
+| configuration: cortex storage, same digest, funnel, sampling | 4/4 grids, 12/12 documents | 4/4 grids, 12/12 documents; record configuration `cortex|SqliteStorage|0.5` | holds |
+| MDE ratio <= 0.60 on all three | 0.50 predicted | 0.502 / 0.537 / **0.599** | holds (net at the bar) |
+| varianceGain >= 2.5 on all three | 1/sqrt(R) expected | 4.09 / 3.54 / 2.84 | holds |
+| half-width ratio <= 0.70 on all three | ~0.5 predicted | 0.53 / 0.53 / 0.60 | holds |
+| pairingGain > 1 on at least two | R312 read 1.89–2.44 | 2.01 / 1.73 / 1.46 (all three) | holds |
+| no verdict at R=4; majority null | MDE 8–10pp | MDE 7.33 / 7.50 / 9.78pp; all UNRESOLVED; majority null | holds |
+| cost about $1.01 | inside ¥10 | **$1.0129 (≈ ¥7.3)** | holds |
+
+### The branch
+
+- **Void** — no: all four grids restored the same digest and served `12 -> 12 -> 12`; the CLI accepted
+  one configuration; `--check` recomputed both committed records from their rows.
+- **Mechanism fails** — no: no contrast exceeds 0.75 and varianceGain is above 2.5 on all three.
+- **Pass** — applies. Replicate aggregation is the lane's registered reading of multi-replicate grids:
+  every aggregate reading reports the measured MDE beside its delta and beside the mean single-draw MDE.
+  The registered consequence holds: a 5pp-resolvable three-arm grid on 40 tasks needs R ≈
+  4 * (MDE/5)^2 ≈ 9 (knowledge) / 9 (selection) / 16 (net) grids — about 9–16 × $0.25 ≈ **¥16–29** —
+  which M8 must price explicitly against the alternative levers (more tasks, or reporting the measured
+  MDE rather than the 5pp bar).
+
+**What the pairing and variance gains say.** Paired by task, the standard error is 46–101% smaller than
+an independent-samples comparison of the same arms (pairingGain 1.46–2.01), because task difficulty
+cancels. Repeating each task K times does not shrink the task-variance term (variance decomposition
+`sigma_task^2/N + sigma_agent^2/(N*K)`): the observed varianceGain 2.84–4.09 is close to R=4 here
+because the task-level effect is nearly homogeneous on this grid; a treatment with heterogeneous
+task-level effects would saturate below R, which is why the record reports `varianceGain` rather than
+assuming 1/sqrt(R).

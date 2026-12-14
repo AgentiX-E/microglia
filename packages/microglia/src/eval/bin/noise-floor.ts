@@ -167,8 +167,16 @@ function armsFromRecord(record: Record_): NoiseReplicate[] {
   });
 }
 
-function replay(argv: readonly string[]): void {
-  const recordFile = join(RESULT_DIR, `${RECORD_NAME}.json`);
+function recordNameOf(argv: readonly string[]): string {
+  const index = argv.indexOf('--record');
+  if (index === -1) return RECORD_NAME;
+  const value = argv[index + 1];
+  if (value === undefined || value === '' || value.startsWith('--')) fail('--record needs a name');
+  return value;
+}
+
+function replay(name: string): void {
+  const recordFile = join(RESULT_DIR, `${name}.json`);
   let record: Record_;
   try {
     record = JSON.parse(readFileSync(recordFile, 'utf8')) as Record_;
@@ -189,14 +197,15 @@ function replay(argv: readonly string[]): void {
         'moved and the other did not',
     );
   }
-  process.stdout.write(`[noise-floor] ${RECORD_NAME}: the noise floor recomputes to itself\n`);
+  process.stdout.write(`[noise-floor] ${name}: the noise floor recomputes to itself\n`);
   process.stdout.write(`${noiseFloorSentence(fresh)}\n`);
 }
 
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);
+  const name = recordNameOf(argv);
   if (argv.includes('--check')) {
-    replay(argv);
+    replay(name);
     return;
   }
   const paths: string[] = [];
@@ -235,15 +244,18 @@ async function main(): Promise<void> {
       calls: loaded[index]?.calls ?? null,
     }));
     const record = {
-      id: RECORD_NAME,
+      id: name,
       schema: SCHEMA,
-      title: 'R312 — repeated identical draws: the lane’s run-to-run noise floor',
+      title:
+        name === RECORD_NAME
+          ? 'R312 — repeated identical draws: the lane’s run-to-run noise floor'
+          : 'R314 — four replicated draws: the lane’s run-to-run noise floor',
       source: paths,
       replicates: stored,
       reading,
     };
-    await writeJson(RECORD_NAME, record);
-    process.stdout.write(`[noise-floor] wrote ${join(RESULT_DIR, `${RECORD_NAME}.json`)}\n`);
+    await writeJson(name, record);
+    process.stdout.write(`[noise-floor] wrote ${join(RESULT_DIR, `${name}.json`)}\n`);
   }
 }
 

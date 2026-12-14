@@ -1604,6 +1604,16 @@ is `prereg/R314-replicate-aggregate.md`; the zero-cost retrospective on R312's t
 `eval/results/poc-replicate-aggregate-r312.json` (aggregate MDE 7.3–8.6pp against 13.7–15.1pp single-draw,
 variance gain 3.1–3.6, pairing gain 1.9–2.4).
 
+**What R314 measured.** Dispatch `49331595834` ran four identical replicated grids with
+`memory_layer=cortex` (7,955 calls, $1.0129 ≈ ¥7.3): every grid restored digest `8d3ae4e3…` (12 items,
+zero distillation) into cortex's `SqliteStorage` and served funnel `12 -> 12 -> 12`. The aggregate
+contrasts (recomputed from rows by `--check`) are knowledge +3.75pp [−1.25, 8.75], selection +1.25pp
+[−3.75, 6.25], net +5.00pp [−1.25, 11.88] — all `UNRESOLVED` — with aggregate MDE 7.33 / 7.50 / 9.78pp
+against mean single-draw 14.61 / 13.97 / 16.32pp (ratio 0.502 / 0.537 / 0.599), varianceGain 4.09 / 3.54 /
+2.84, pairingGain 2.01 / 1.73 / 1.46, half-width ratio 0.53 / 0.53 / 0.60. The four reference draws alone
+give a 4-draw noise floor of mean |delta| 3.33pp (max 5.00pp, max 6/40 flips). A 5pp-resolvable grid on
+40 tasks prices at R ≈ 9–16 grids (≈ ¥16–29).
+
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
 numbers mean when they disagree, and for the two ways the grid can be served one store.
@@ -1645,7 +1655,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,509 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,510 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

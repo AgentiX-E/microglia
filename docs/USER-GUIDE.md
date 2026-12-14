@@ -10074,6 +10074,14 @@ gain, the pairing gain (independent-samples SE over paired SE), the majority-of-
 odd R, and a `pairedVerdict`. It refuses grids that mix models, sampling blocks or memory layers. A grid
 of R draws costs about R × $0.25 (≈ ¥1.8), so four draws is ≈ ¥7.3.
 
+**What the replicated grid showed (R314).** Four grids at `temperature: 0`, `memory_layer=cortex`
+(7,955 calls, $1.0129 ≈ ¥7.3) gave aggregate pass^4 0.875 / 0.9125 / 0.925 and aggregate contrasts
+knowledge +3.75pp [−1.25, 8.75], selection +1.25pp [−3.75, 6.25], net +5.00pp [−1.25, 11.88] — all
+`UNRESOLVED`. The aggregate MDEs (7.33 / 7.50 / 9.78pp) are 0.50–0.60x the mean single-draw MDEs
+(14.61 / 13.97 / 16.32pp), with variance gains 4.09 / 3.54 / 2.84 and pairing gains 2.01 / 1.73 / 1.46.
+The four reference draws' own noise floor is mean |delta| 3.33pp (max 5.00pp, max 6/40 flips). Averaging
+draws buys resolution, but a 5pp-resolvable grid on 40 tasks still needs R ≈ 9–16 grids (≈ ¥16–29).
+
 **Cost.** The grid is three arms over a capped population. A dispatch that serves a snapshot refuses more
 than 120 held-out tasks across all replicates (three repeats of the 40-task grid is ≈ ¥6), because no arm
 buys a learn half; a dispatch that builds its stores is capped at 24 in total and not normally replicated.

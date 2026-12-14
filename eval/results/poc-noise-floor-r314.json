@@ -1,0 +1,814 @@
+{
+  "id": "poc-noise-floor-r314",
+  "schema": "microglia.noise-floor/1",
+  "title": "R314 — four replicated draws: the lane’s run-to-run noise floor",
+  "source": [
+    "eval/results/history/r314-rep1-arm-reference.json",
+    "eval/results/history/r314-rep2-arm-reference.json",
+    "eval/results/history/r314-rep3-arm-reference.json",
+    "eval/results/history/r314-rep4-arm-reference.json"
+  ],
+  "replicates": [
+    {
+      "label": "replicate-1",
+      "source": "eval/results/history/r314-rep1-arm-reference.json",
+      "model": "deepseek/deepseek-flash",
+      "sampling": {
+        "temperature": 0,
+        "seed": 300
+      },
+      "pass4": 0.9,
+      "costUsd": 0.0871,
+      "calls": 683,
+      "tasks": [
+        {
+          "id": "retail/5",
+          "passed_all": true
+        },
+        {
+          "id": "retail/9",
+          "passed_all": true
+        },
+        {
+          "id": "retail/12",
+          "passed_all": true
+        },
+        {
+          "id": "retail/17",
+          "passed_all": true
+        },
+        {
+          "id": "retail/18",
+          "passed_all": true
+        },
+        {
+          "id": "retail/26",
+          "passed_all": true
+        },
+        {
+          "id": "retail/27",
+          "passed_all": false
+        },
+        {
+          "id": "retail/32",
+          "passed_all": true
+        },
+        {
+          "id": "retail/33",
+          "passed_all": true
+        },
+        {
+          "id": "retail/36",
+          "passed_all": true
+        },
+        {
+          "id": "retail/38",
+          "passed_all": false
+        },
+        {
+          "id": "retail/39",
+          "passed_all": true
+        },
+        {
+          "id": "retail/40",
+          "passed_all": true
+        },
+        {
+          "id": "retail/42",
+          "passed_all": true
+        },
+        {
+          "id": "retail/45",
+          "passed_all": true
+        },
+        {
+          "id": "retail/49",
+          "passed_all": false
+        },
+        {
+          "id": "retail/51",
+          "passed_all": true
+        },
+        {
+          "id": "retail/53",
+          "passed_all": true
+        },
+        {
+          "id": "retail/55",
+          "passed_all": true
+        },
+        {
+          "id": "retail/56",
+          "passed_all": true
+        },
+        {
+          "id": "retail/60",
+          "passed_all": true
+        },
+        {
+          "id": "retail/61",
+          "passed_all": true
+        },
+        {
+          "id": "retail/62",
+          "passed_all": true
+        },
+        {
+          "id": "retail/64",
+          "passed_all": true
+        },
+        {
+          "id": "retail/65",
+          "passed_all": true
+        },
+        {
+          "id": "retail/68",
+          "passed_all": true
+        },
+        {
+          "id": "retail/70",
+          "passed_all": true
+        },
+        {
+          "id": "retail/71",
+          "passed_all": true
+        },
+        {
+          "id": "retail/74",
+          "passed_all": false
+        },
+        {
+          "id": "retail/77",
+          "passed_all": true
+        },
+        {
+          "id": "retail/79",
+          "passed_all": true
+        },
+        {
+          "id": "retail/86",
+          "passed_all": true
+        },
+        {
+          "id": "retail/90",
+          "passed_all": true
+        },
+        {
+          "id": "retail/94",
+          "passed_all": true
+        },
+        {
+          "id": "retail/97",
+          "passed_all": true
+        },
+        {
+          "id": "retail/100",
+          "passed_all": true
+        },
+        {
+          "id": "retail/101",
+          "passed_all": true
+        },
+        {
+          "id": "retail/102",
+          "passed_all": true
+        },
+        {
+          "id": "retail/108",
+          "passed_all": true
+        },
+        {
+          "id": "retail/111",
+          "passed_all": true
+        }
+      ]
+    },
+    {
+      "label": "replicate-2",
+      "source": "eval/results/history/r314-rep2-arm-reference.json",
+      "model": "deepseek/deepseek-flash",
+      "sampling": {
+        "temperature": 0,
+        "seed": 300
+      },
+      "pass4": 0.9,
+      "costUsd": 0.0855,
+      "calls": 668,
+      "tasks": [
+        {
+          "id": "retail/5",
+          "passed_all": false
+        },
+        {
+          "id": "retail/9",
+          "passed_all": true
+        },
+        {
+          "id": "retail/12",
+          "passed_all": true
+        },
+        {
+          "id": "retail/17",
+          "passed_all": true
+        },
+        {
+          "id": "retail/18",
+          "passed_all": true
+        },
+        {
+          "id": "retail/26",
+          "passed_all": true
+        },
+        {
+          "id": "retail/27",
+          "passed_all": false
+        },
+        {
+          "id": "retail/32",
+          "passed_all": false
+        },
+        {
+          "id": "retail/33",
+          "passed_all": true
+        },
+        {
+          "id": "retail/36",
+          "passed_all": true
+        },
+        {
+          "id": "retail/38",
+          "passed_all": true
+        },
+        {
+          "id": "retail/39",
+          "passed_all": true
+        },
+        {
+          "id": "retail/40",
+          "passed_all": true
+        },
+        {
+          "id": "retail/42",
+          "passed_all": true
+        },
+        {
+          "id": "retail/45",
+          "passed_all": true
+        },
+        {
+          "id": "retail/49",
+          "passed_all": true
+        },
+        {
+          "id": "retail/51",
+          "passed_all": true
+        },
+        {
+          "id": "retail/53",
+          "passed_all": true
+        },
+        {
+          "id": "retail/55",
+          "passed_all": true
+        },
+        {
+          "id": "retail/56",
+          "passed_all": true
+        },
+        {
+          "id": "retail/60",
+          "passed_all": true
+        },
+        {
+          "id": "retail/61",
+          "passed_all": true
+        },
+        {
+          "id": "retail/62",
+          "passed_all": true
+        },
+        {
+          "id": "retail/64",
+          "passed_all": true
+        },
+        {
+          "id": "retail/65",
+          "passed_all": true
+        },
+        {
+          "id": "retail/68",
+          "passed_all": true
+        },
+        {
+          "id": "retail/70",
+          "passed_all": true
+        },
+        {
+          "id": "retail/71",
+          "passed_all": true
+        },
+        {
+          "id": "retail/74",
+          "passed_all": false
+        },
+        {
+          "id": "retail/77",
+          "passed_all": true
+        },
+        {
+          "id": "retail/79",
+          "passed_all": true
+        },
+        {
+          "id": "retail/86",
+          "passed_all": true
+        },
+        {
+          "id": "retail/90",
+          "passed_all": true
+        },
+        {
+          "id": "retail/94",
+          "passed_all": true
+        },
+        {
+          "id": "retail/97",
+          "passed_all": true
+        },
+        {
+          "id": "retail/100",
+          "passed_all": true
+        },
+        {
+          "id": "retail/101",
+          "passed_all": true
+        },
+        {
+          "id": "retail/102",
+          "passed_all": true
+        },
+        {
+          "id": "retail/108",
+          "passed_all": true
+        },
+        {
+          "id": "retail/111",
+          "passed_all": true
+        }
+      ]
+    },
+    {
+      "label": "replicate-3",
+      "source": "eval/results/history/r314-rep3-arm-reference.json",
+      "model": "deepseek/deepseek-flash",
+      "sampling": {
+        "temperature": 0,
+        "seed": 300
+      },
+      "pass4": 0.85,
+      "costUsd": 0.0855,
+      "calls": 656,
+      "tasks": [
+        {
+          "id": "retail/5",
+          "passed_all": false
+        },
+        {
+          "id": "retail/9",
+          "passed_all": true
+        },
+        {
+          "id": "retail/12",
+          "passed_all": true
+        },
+        {
+          "id": "retail/17",
+          "passed_all": true
+        },
+        {
+          "id": "retail/18",
+          "passed_all": true
+        },
+        {
+          "id": "retail/26",
+          "passed_all": true
+        },
+        {
+          "id": "retail/27",
+          "passed_all": false
+        },
+        {
+          "id": "retail/32",
+          "passed_all": true
+        },
+        {
+          "id": "retail/33",
+          "passed_all": true
+        },
+        {
+          "id": "retail/36",
+          "passed_all": true
+        },
+        {
+          "id": "retail/38",
+          "passed_all": false
+        },
+        {
+          "id": "retail/39",
+          "passed_all": false
+        },
+        {
+          "id": "retail/40",
+          "passed_all": true
+        },
+        {
+          "id": "retail/42",
+          "passed_all": true
+        },
+        {
+          "id": "retail/45",
+          "passed_all": true
+        },
+        {
+          "id": "retail/49",
+          "passed_all": true
+        },
+        {
+          "id": "retail/51",
+          "passed_all": true
+        },
+        {
+          "id": "retail/53",
+          "passed_all": true
+        },
+        {
+          "id": "retail/55",
+          "passed_all": true
+        },
+        {
+          "id": "retail/56",
+          "passed_all": true
+        },
+        {
+          "id": "retail/60",
+          "passed_all": true
+        },
+        {
+          "id": "retail/61",
+          "passed_all": true
+        },
+        {
+          "id": "retail/62",
+          "passed_all": true
+        },
+        {
+          "id": "retail/64",
+          "passed_all": true
+        },
+        {
+          "id": "retail/65",
+          "passed_all": true
+        },
+        {
+          "id": "retail/68",
+          "passed_all": true
+        },
+        {
+          "id": "retail/70",
+          "passed_all": true
+        },
+        {
+          "id": "retail/71",
+          "passed_all": true
+        },
+        {
+          "id": "retail/74",
+          "passed_all": false
+        },
+        {
+          "id": "retail/77",
+          "passed_all": true
+        },
+        {
+          "id": "retail/79",
+          "passed_all": true
+        },
+        {
+          "id": "retail/86",
+          "passed_all": true
+        },
+        {
+          "id": "retail/90",
+          "passed_all": true
+        },
+        {
+          "id": "retail/94",
+          "passed_all": true
+        },
+        {
+          "id": "retail/97",
+          "passed_all": true
+        },
+        {
+          "id": "retail/100",
+          "passed_all": true
+        },
+        {
+          "id": "retail/101",
+          "passed_all": true
+        },
+        {
+          "id": "retail/102",
+          "passed_all": true
+        },
+        {
+          "id": "retail/108",
+          "passed_all": true
+        },
+        {
+          "id": "retail/111",
+          "passed_all": false
+        }
+      ]
+    },
+    {
+      "label": "replicate-4",
+      "source": "eval/results/history/r314-rep4-arm-reference.json",
+      "model": "deepseek/deepseek-flash",
+      "sampling": {
+        "temperature": 0,
+        "seed": 300
+      },
+      "pass4": 0.85,
+      "costUsd": 0.0849,
+      "calls": 653,
+      "tasks": [
+        {
+          "id": "retail/5",
+          "passed_all": true
+        },
+        {
+          "id": "retail/9",
+          "passed_all": true
+        },
+        {
+          "id": "retail/12",
+          "passed_all": true
+        },
+        {
+          "id": "retail/17",
+          "passed_all": true
+        },
+        {
+          "id": "retail/18",
+          "passed_all": true
+        },
+        {
+          "id": "retail/26",
+          "passed_all": true
+        },
+        {
+          "id": "retail/27",
+          "passed_all": false
+        },
+        {
+          "id": "retail/32",
+          "passed_all": true
+        },
+        {
+          "id": "retail/33",
+          "passed_all": true
+        },
+        {
+          "id": "retail/36",
+          "passed_all": true
+        },
+        {
+          "id": "retail/38",
+          "passed_all": true
+        },
+        {
+          "id": "retail/39",
+          "passed_all": true
+        },
+        {
+          "id": "retail/40",
+          "passed_all": true
+        },
+        {
+          "id": "retail/42",
+          "passed_all": true
+        },
+        {
+          "id": "retail/45",
+          "passed_all": true
+        },
+        {
+          "id": "retail/49",
+          "passed_all": true
+        },
+        {
+          "id": "retail/51",
+          "passed_all": true
+        },
+        {
+          "id": "retail/53",
+          "passed_all": true
+        },
+        {
+          "id": "retail/55",
+          "passed_all": true
+        },
+        {
+          "id": "retail/56",
+          "passed_all": false
+        },
+        {
+          "id": "retail/60",
+          "passed_all": true
+        },
+        {
+          "id": "retail/61",
+          "passed_all": true
+        },
+        {
+          "id": "retail/62",
+          "passed_all": true
+        },
+        {
+          "id": "retail/64",
+          "passed_all": true
+        },
+        {
+          "id": "retail/65",
+          "passed_all": true
+        },
+        {
+          "id": "retail/68",
+          "passed_all": false
+        },
+        {
+          "id": "retail/70",
+          "passed_all": true
+        },
+        {
+          "id": "retail/71",
+          "passed_all": true
+        },
+        {
+          "id": "retail/74",
+          "passed_all": false
+        },
+        {
+          "id": "retail/77",
+          "passed_all": false
+        },
+        {
+          "id": "retail/79",
+          "passed_all": true
+        },
+        {
+          "id": "retail/86",
+          "passed_all": true
+        },
+        {
+          "id": "retail/90",
+          "passed_all": true
+        },
+        {
+          "id": "retail/94",
+          "passed_all": true
+        },
+        {
+          "id": "retail/97",
+          "passed_all": true
+        },
+        {
+          "id": "retail/100",
+          "passed_all": true
+        },
+        {
+          "id": "retail/101",
+          "passed_all": true
+        },
+        {
+          "id": "retail/102",
+          "passed_all": true
+        },
+        {
+          "id": "retail/108",
+          "passed_all": true
+        },
+        {
+          "id": "retail/111",
+          "passed_all": false
+        }
+      ]
+    }
+  ],
+  "reading": {
+    "replicates": 4,
+    "tasks": 40,
+    "pairs": [
+      {
+        "first": "replicate-1",
+        "second": "replicate-2",
+        "paired": 40,
+        "flips": 4,
+        "flipRate": 0.1,
+        "deltaPp": 0,
+        "ciLowPp": -10,
+        "ciHighPp": 10,
+        "p": 1,
+        "lost": 2,
+        "gained": 2,
+        "detectablePp": 14.01
+      },
+      {
+        "first": "replicate-1",
+        "second": "replicate-3",
+        "paired": 40,
+        "flips": 4,
+        "flipRate": 0.1,
+        "deltaPp": -5,
+        "ciLowPp": -15,
+        "ciHighPp": 5,
+        "p": 0.6249999999999994,
+        "lost": 3,
+        "gained": 1,
+        "detectablePp": 14.01
+      },
+      {
+        "first": "replicate-1",
+        "second": "replicate-4",
+        "paired": 40,
+        "flips": 6,
+        "flipRate": 0.15,
+        "deltaPp": -5,
+        "ciLowPp": -17.5,
+        "ciHighPp": 7.5,
+        "p": 0.6875000000000013,
+        "lost": 4,
+        "gained": 2,
+        "detectablePp": 17.158675648196162
+      },
+      {
+        "first": "replicate-2",
+        "second": "replicate-3",
+        "paired": 40,
+        "flips": 4,
+        "flipRate": 0.1,
+        "deltaPp": -5,
+        "ciLowPp": -15,
+        "ciHighPp": 5,
+        "p": 0.6249999999999994,
+        "lost": 3,
+        "gained": 1,
+        "detectablePp": 14.01
+      },
+      {
+        "first": "replicate-2",
+        "second": "replicate-4",
+        "paired": 40,
+        "flips": 6,
+        "flipRate": 0.15,
+        "deltaPp": -5,
+        "ciLowPp": -17.5,
+        "ciHighPp": 7.5,
+        "p": 0.6875000000000013,
+        "lost": 4,
+        "gained": 2,
+        "detectablePp": 17.158675648196162
+      },
+      {
+        "first": "replicate-3",
+        "second": "replicate-4",
+        "paired": 40,
+        "flips": 6,
+        "flipRate": 0.15,
+        "deltaPp": 0,
+        "ciLowPp": -12.5,
+        "ciHighPp": 12.5,
+        "p": 1,
+        "lost": 3,
+        "gained": 3,
+        "detectablePp": 17.158675648196162
+      }
+    ],
+    "meanFlips": 5,
+    "maxFlips": 6,
+    "meanFlipRate": 0.125,
+    "maxFlipRate": 0.15,
+    "meanAbsDeltaPp": 3.3333333333333335,
+    "maxAbsDeltaPp": 5,
+    "unanimousPass": 29,
+    "unanimousFail": 2,
+    "splitTasks": 9,
+    "majorityPassRate": null,
+    "sampling": {
+      "temperature": 0,
+      "seed": 300
+    },
+    "model": "deepseek/deepseek-flash"
+  }
+}

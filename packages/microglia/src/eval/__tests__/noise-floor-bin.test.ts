@@ -255,4 +255,19 @@ describe('the noise-floor command', () => {
     );
     expect(run(['--check'], dir).out).toContain('did not score the same tasks');
   });
+
+  it('names a second record with --record and refuses a flag without a name', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'noise-floor-'));
+    const paths = writeDocs(dir, ['11110', '11100', '11001']);
+    const written = run([...replicateArgs(paths), '--record', 'poc-noise-floor-r314', '--write'], dir);
+    expect(written.code).toBe(0);
+    expect(written.out).toContain('wrote');
+    expect(written.out).toContain('poc-noise-floor-r314.json');
+    const checked = run(['--check', '--record', 'poc-noise-floor-r314'], dir);
+    expect(checked.code).toBe(0);
+    expect(checked.out).toContain('poc-noise-floor-r314: the noise floor recomputes to itself');
+    const unnamed = run([...replicateArgs(paths), '--record'], dir);
+    expect(unnamed.code).toBe(1);
+    expect(unnamed.out).toContain('--record needs a name');
+  });
 });
