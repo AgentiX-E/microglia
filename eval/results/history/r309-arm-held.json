@@ -1,0 +1,2578 @@
+{
+  "id": "poc-l4",
+  "title": "L4 — τ²-bench pass^4 against ALTK-Evolve",
+  "model": "deepseek/deepseek-flash",
+  "n": 40,
+  "calls": 639,
+  "usage": {
+    "calls": 639,
+    "prompt_tokens": 3004712,
+    "completion_tokens": 66411,
+    "cached_tokens": 2739576,
+    "uncached_tokens": 265136,
+    "cache_hit_rate": 0.9117599290714051,
+    "cache": {
+      "measured": true,
+      "calls_with_messages": 639,
+      "chars_per_token": 4.878,
+      "prefix_tokens": 1953.3,
+      "last_tokens": 154.3,
+      "tail2_tokens": 68.2,
+      "system_tokens_per_call": 1197.2,
+      "conversation_tokens_per_call": 852.7,
+      "tools_tokens_per_call": 1560.1,
+      "prompt_tokens_per_call": 4702.2,
+      "residual_tokens_per_call": 1092.2,
+      "cached_tokens_per_call": 4287.3,
+      "uncached_tokens_per_call": 414.9,
+      "system_chars_per_call": 5840.1,
+      "conversation_chars_per_call": 4159.5,
+      "prefix_coverage": 2.1949,
+      "first_call": {
+        "messages": 2,
+        "chars": 2039,
+        "prompt_tokens": 418,
+        "cached_tokens": 256
+      },
+      "packed_calls": 395,
+      "system_chars_per_packed_call": 8197,
+      "pack_copies_per_packed_call": 1,
+      "packed_calls_with_copies": 0,
+      "system_chars_per_unpacked_call": 2024.5,
+      "injected_chars_per_packed_call": 1141,
+      "carriage_chars_per_packed_call": 7056,
+      "carriage_tokens_per_call": 1446.5
+    },
+    "cost": {
+      "usd": 0.0878,
+      "band": "off_peak",
+      "rates": {
+        "miss": 0.15,
+        "hit": 0.003,
+        "out": 0.6
+      },
+      "usd_in_other_band": 0.1757
+    }
+  },
+  "metrics": {
+    "pass4": 0.875,
+    "usage_absent": 0,
+    "usage_counted": 0,
+    "prompt_tokens": 3004712,
+    "completion_tokens": 66411,
+    "uncached_tokens": 265136,
+    "episode_rate": 0.875,
+    "episode_half_width_pp": 10.25,
+    "rate_to_the_k": 0.875,
+    "episode_trials": 40,
+    "arm": 1,
+    "scaffold_arm": 0,
+    "published_bar_applies": 0,
+    "bar_backbone_matches": 0,
+    "bar_k_matches": 0,
+    "planted_arm": 0,
+    "tasks": 40,
+    "unscored_tasks": 0,
+    "unscored_reported": 1,
+    "min_tasks": 40,
+    "k": 1,
+    "inferred_trials": 0,
+    "gates_passed": 3
+  },
+  "notes": [
+    "Source: ./packages/microglia/src/eval/bin/tau2-driver.ts (driver form). Two arms must share the split.",
+    "The published bar is ALTK-Evolve's 0.575 on τ²-retail pass^4, and it was measured on gpt-4.1: this run used deepseek/deepseek-flash, so the delta is a different backbone as well as a different prompt. The comparable quantity is the paired control.",
+    "Arm bill (census): 639 provider call(s), 3004712 prompt token(s) of which 265136 uncached, 66411 completion token(s).",
+    "sota: 0.8750 against ALTK-Evolve's baseline 0.575 (+30.00pp) and its submitted 0.6754 (+19.96pp) — the submission covers 114 tasks and this run 40, so that delta is cross-sample, not a ranking",
+    "Two denominators: pass^4 is p^k over 40 task(s) and `episode_rate` is over 40 episode(s), whose half-width is 10.25pp against the headline's. `rate_to_the_k` is what the rate alone implies; a pass^4 above it is a *finding* — the misses clustered into fewer tasks — and not an improvement.",
+    "pass^1 is the unbiased C(c,1)/C(n,1) mean over 40 tasks, with success defined as `reward == 1.0` exactly, as upstream scores it.",
+    "Metric: this arm was scored at k = 1 and both published bars are pass^4. `published_bar_applies` is 0 for that reason and the delta is withheld rather than annotated, because pass^1 and pass^4 are two statistics and a delta across them is not a memory effect.",
+    "The split covers the minimum: 40 scored tasks against a floor of 40."
+  ],
+  "per_task": [
+    {
+      "id": "retail/5",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/9",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/12",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/17",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/18",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/26",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/27",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/32",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/33",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/36",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/38",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/39",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/40",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/42",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/45",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/49",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/51",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/53",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/55",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/56",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/60",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/61",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/62",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/64",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/65",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/68",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/70",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/71",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/74",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/77",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/79",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/86",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/90",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/94",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/97",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/100",
+      "successes": 0,
+      "trials": 1,
+      "passed_all": false,
+      "outcomes": [
+        false
+      ]
+    },
+    {
+      "id": "retail/101",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/102",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/108",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    },
+    {
+      "id": "retail/111",
+      "successes": 1,
+      "trials": 1,
+      "passed_all": true,
+      "outcomes": [
+        true
+      ]
+    }
+  ],
+  "tau2": {
+    "arm": "held",
+    "tasks": 40,
+    "trials": 1,
+    "unscored": 0,
+    "failures": [],
+    "meanPackIds": 2,
+    "turns": {
+      "total": 435,
+      "failures": 0,
+      "scope": "run"
+    },
+    "usage": {
+      "calls": 639,
+      "prompt_tokens": 3004712,
+      "completion_tokens": 66411,
+      "cached_tokens": 2739576,
+      "uncached_tokens": 265136,
+      "cache_hit_rate": 0.9117599290714051,
+      "cache": {
+        "measured": true,
+        "calls_with_messages": 639,
+        "chars_per_token": 4.878,
+        "prefix_tokens": 1953.3,
+        "last_tokens": 154.3,
+        "tail2_tokens": 68.2,
+        "system_tokens_per_call": 1197.2,
+        "conversation_tokens_per_call": 852.7,
+        "tools_tokens_per_call": 1560.1,
+        "prompt_tokens_per_call": 4702.2,
+        "residual_tokens_per_call": 1092.2,
+        "cached_tokens_per_call": 4287.3,
+        "uncached_tokens_per_call": 414.9,
+        "system_chars_per_call": 5840.1,
+        "conversation_chars_per_call": 4159.5,
+        "prefix_coverage": 2.1949,
+        "first_call": {
+          "messages": 2,
+          "chars": 2039,
+          "prompt_tokens": 418,
+          "cached_tokens": 256
+        },
+        "packed_calls": 395,
+        "system_chars_per_packed_call": 8197,
+        "pack_copies_per_packed_call": 1,
+        "packed_calls_with_copies": 0,
+        "system_chars_per_unpacked_call": 2024.5,
+        "injected_chars_per_packed_call": 1141,
+        "carriage_chars_per_packed_call": 7056,
+        "carriage_tokens_per_call": 1446.5
+      },
+      "cost": {
+        "usd": 0.0878,
+        "band": "off_peak",
+        "rates": {
+          "miss": 0.15,
+          "hit": 0.003,
+          "out": 0.6
+        },
+        "usd_in_other_band": 0.1757
+      }
+    },
+    "learning": {
+      "rows": 74,
+      "unanswered": 0,
+      "edited": 15,
+      "distilled": 12,
+      "distillFailed": 0,
+      "candidates": 30,
+      "events": 15,
+      "llmFailed": 0,
+      "dropped": {},
+      "pin": {
+        "source": "R92 (run 43414049093): 15 of the benchmark's 74 retail learn tasks failed at one trial, on v1.0.1 with deepseek-flash as both agent and judge",
+        "failures": 15,
+        "tasks": 74,
+        "corpus": "/home/runner/work/microglia/microglia/.tau2-bench/data/tau2/domains/retail/tasks.json"
+      },
+      "storeDigest": "8d3ae4e35b3e76459bf212c9370ebf6281bb6e227f587e10d5656afb26288e25",
+      "storeCount": 12
+    },
+    "domainOrigin": {
+      "storedWithDomain": 12,
+      "storedWithoutDomain": 0,
+      "unscopedIn": 0,
+      "widenedIn": 0
+    },
+    "split": {
+      "train": [
+        "retail/0",
+        "retail/1",
+        "retail/10",
+        "retail/103",
+        "retail/104",
+        "retail/105",
+        "retail/106",
+        "retail/107",
+        "retail/109",
+        "retail/11",
+        "retail/110",
+        "retail/112",
+        "retail/113",
+        "retail/13",
+        "retail/14",
+        "retail/15",
+        "retail/16",
+        "retail/19",
+        "retail/2",
+        "retail/20",
+        "retail/21",
+        "retail/22",
+        "retail/23",
+        "retail/24",
+        "retail/25",
+        "retail/28",
+        "retail/29",
+        "retail/3",
+        "retail/30",
+        "retail/31",
+        "retail/34",
+        "retail/35",
+        "retail/37",
+        "retail/4",
+        "retail/41",
+        "retail/43",
+        "retail/44",
+        "retail/46",
+        "retail/47",
+        "retail/48",
+        "retail/50",
+        "retail/52",
+        "retail/54",
+        "retail/57",
+        "retail/58",
+        "retail/59",
+        "retail/6",
+        "retail/63",
+        "retail/66",
+        "retail/67",
+        "retail/69",
+        "retail/7",
+        "retail/72",
+        "retail/73",
+        "retail/75",
+        "retail/76",
+        "retail/78",
+        "retail/8",
+        "retail/80",
+        "retail/81",
+        "retail/82",
+        "retail/83",
+        "retail/84",
+        "retail/85",
+        "retail/87",
+        "retail/88",
+        "retail/89",
+        "retail/91",
+        "retail/92",
+        "retail/93",
+        "retail/95",
+        "retail/96",
+        "retail/98",
+        "retail/99"
+      ],
+      "test": [
+        "retail/100",
+        "retail/101",
+        "retail/102",
+        "retail/108",
+        "retail/111",
+        "retail/12",
+        "retail/17",
+        "retail/18",
+        "retail/26",
+        "retail/27",
+        "retail/32",
+        "retail/33",
+        "retail/36",
+        "retail/38",
+        "retail/39",
+        "retail/40",
+        "retail/42",
+        "retail/45",
+        "retail/49",
+        "retail/5",
+        "retail/51",
+        "retail/53",
+        "retail/55",
+        "retail/56",
+        "retail/60",
+        "retail/61",
+        "retail/62",
+        "retail/64",
+        "retail/65",
+        "retail/68",
+        "retail/70",
+        "retail/71",
+        "retail/74",
+        "retail/77",
+        "retail/79",
+        "retail/86",
+        "retail/9",
+        "retail/90",
+        "retail/94",
+        "retail/97"
+      ]
+    },
+    "scenario": {
+      "learn": "retail",
+      "test": "retail",
+      "recall": "retail"
+    },
+    "scenarioTasks": {
+      "learn": 114,
+      "test": 114
+    },
+    "writeAdmission": {
+      "mode": "off",
+      "rephrased": 0,
+      "suppressed": 0
+    },
+    "store": {
+      "stored": 12,
+      "active": 12,
+      "servable": 12,
+      "statuses": {
+        "active": 12,
+        "candidate": 0,
+        "quarantined": 0,
+        "retired": 0,
+        "other": 0
+      },
+      "reasons": {
+        "confidence-cleared": 12
+      },
+      "admission": {
+        "measured": 12,
+        "trustMin": 0.9,
+        "trustMax": 0.9,
+        "trustMean": 0.9000000000000002,
+        "supportMin": 0.9,
+        "supportMax": 0.9,
+        "supportMean": 0.9000000000000002,
+        "confidenceMin": 0.6165200693786436,
+        "confidenceMax": 0.6165200693786436,
+        "confidenceMean": 0.6165200693786436,
+        "supportOnly": 0
+      },
+      "conditioned": 12,
+      "unconditioned": 0
+    },
+    "storeItems": {
+      "items": [
+        {
+          "id": "k_01hf7uaq1o_89b37",
+          "kind": "constraint",
+          "status": "active",
+          "when": "The request requires an address value that the user refuses to reveal but indicates is recorded in prior orders.",
+          "statement": "An address the user declines to state explicitly is resolved by looking it up from the user's existing orders rather than asking the user to supply it.",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "address lookup from order history"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "modify_pending_order_address > modify_user_address > modify_pending_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1n_0eenh",
+          "kind": "procedure",
+          "status": "active",
+          "when": "The request asks for an order address change, a user default address change, and an item exchange, and the user specifies the order of these changes.",
+          "statement": "When a request asks for both an order's shipping address and the user's default address to be changed to the same new address, the pending order address is updated before the user default address, and any item exchange is performed after b…",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "order and user address update with item exchange"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "modify_pending_order_address > modify_user_address > modify_pending_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1m_eza97",
+          "kind": "constraint",
+          "status": "active",
+          "when": "The request involves returning or exchanging delivered items and the action arguments must be constructed.",
+          "statement": "A return action lists every item to be returned in a single item_ids array under one order_id, and an exchange action lists the original item in item_ids and its replacement in new_item_ids.",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "order modification",
+            "field": "actions",
+            "reasonCode": "edit"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "return_delivered_order_items > exchange_delivered_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1l_2z6am",
+          "kind": "procedure",
+          "status": "active",
+          "when": "The request asks for both a return of delivered items and an exchange of a different delivered item.",
+          "statement": "When a request combines returning some delivered items with exchanging another delivered item, the return action is issued before the exchange action.",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "order modification",
+            "field": "actions",
+            "reasonCode": "edit"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "return_delivered_order_items > exchange_delivered_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1k_0fbxd",
+          "kind": "constraint",
+          "status": "active",
+          "when": "The request specifies a replacement criterion that maximizes one product attribute while requiring all other attributes to match the original item.",
+          "statement": "When a replacement item is chosen to maximize one specification while all other specifications must remain equal, the replacement product is selected from the product catalog by matching the non-target specifications and maximizing the tar…",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "product_selection"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "find_user_id_by_name_zip > get_user_details > get_order_details > get_product_details > exchange_delivered_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1j_45h20",
+          "kind": "procedure",
+          "status": "active",
+          "when": "The request asks to exchange an item from a delivered order and the user, order, product, and payment identifiers are not already supplied.",
+          "statement": "A retail exchange request is resolved by identifying the user from name and zip, retrieving user details, retrieving the order and product details, and then invoking the exchange action with the order, item, replacement item, and payment m…",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "exchange_delivered_order_items"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "find_user_id_by_name_zip > get_user_details > get_order_details > get_product_details > exchange_delivered_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1i_cw2bv",
+          "kind": "procedure",
+          "status": "active",
+          "when": "The request asks to change an item in an existing pending order to another product.",
+          "statement": "When a request asks to replace an item in a pending order with a different product, the replacement product's details are retrieved and the order is re-read before the order items are modified.",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "modify_order_items"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "find_user_id_by_name_zip > get_user_details > get_order_details > modify_pending_order_address > modify_user_address > get_product_details > get_order_details > modify_pending_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1h_35xy1",
+          "kind": "procedure",
+          "status": "active",
+          "when": "The request asks to check or correct the user's address and the addresses of all orders belonging to that user.",
+          "statement": "When a request asks to correct an address across a user's account and all of their orders, the user record and every order record are each updated with the same new address, and the user's address is modified after the order addresses.",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "update_addresses"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "find_user_id_by_name_zip > get_user_details > get_order_details > modify_pending_order_address > modify_user_address > get_product_details > get_order_details > modify_pending_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1g_43vcv",
+          "kind": "constraint",
+          "status": "active",
+          "when": "The request specifies a replacement item and states that alternatives should be presented if the exact item is unavailable.",
+          "statement": "When a requested replacement item is unavailable, the modification step must be preceded by retrieving the available options that match the requested attributes so the user can choose among them.",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "handle unavailable replacement item"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "find_user_id_by_email > get_user_details > get_order_details > get_product_details > return_delivered_order_items > modify_pending_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1f_7b5n2",
+          "kind": "procedure",
+          "status": "active",
+          "when": "The request asks for both a return of an item and a modification of an item in a different order.",
+          "statement": "A retail request that combines returning an item from one order with modifying an item in another order is resolved by identifying the user, retrieving the relevant order and product details, then performing the return and the modification…",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "resolve multi-order return and modification request"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "find_user_id_by_email > get_user_details > get_order_details > get_product_details > return_delivered_order_items > modify_pending_order_items",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1e_48j8t",
+          "kind": "constraint",
+          "status": "active",
+          "when": "The request states that a particular attribute of the replacement item must remain the same as the original.",
+          "statement": "When a replacement variant must preserve a specific attribute such as shoe size, the new item selected for that position must match the original item's value for that attribute.",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "order item modification"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "find_user_id_by_name_zip > get_user_details > get_order_details > get_product_details > modify_pending_order_items > get_order_details",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        },
+        {
+          "id": "k_01hf7uaq1d_4d1mw",
+          "kind": "procedure",
+          "status": "active",
+          "when": "The request asks to replace or upgrade items in one or more existing orders and specifies a payment method for the price difference.",
+          "statement": "A request to upgrade items in pending orders is resolved by identifying the user, retrieving the user's orders, fetching product details for the items in each order, and then modifying the eligible pending order's items with the chosen rep…",
+          "trust": 0.9,
+          "scope": {
+            "task": "tau2.act",
+            "domain": "retail",
+            "intent": "order item modification"
+          },
+          "supportTasks": 1,
+          "evidence": 1,
+          "shape": "find_user_id_by_name_zip > get_user_details > get_order_details > get_product_details > modify_pending_order_items > get_order_details",
+          "statusReason": "confidence-cleared",
+          "polarity": "repair"
+        }
+      ],
+      "limit": 64,
+      "maxChars": 240,
+      "omitted": 0,
+      "truncated": 5,
+      "scopeDims": [
+        "task",
+        "domain",
+        "schemaDigest",
+        "intent",
+        "field",
+        "reasonCode"
+      ],
+      "shapeCarried": true
+    },
+    "redundancy": {
+      "statements": 12,
+      "pairs": 66,
+      "joined": 1,
+      "groups": 11,
+      "redundancy": 0.08333333333333337,
+      "largest": 2,
+      "floor": 0.6,
+      "truncated": 12,
+      "joinedWithinKey": 0,
+      "joinedAcrossKey": 0
+    },
+    "queries": {
+      "requests": 1,
+      "distinct": 1,
+      "meanChars": 78,
+      "p50Chars": 78,
+      "digest": "79df02c19f67d883",
+      "askedDigest": "79df02c19f67d883",
+      "replaced": 0,
+      "pin": null,
+      "texts": [
+        {
+          "index": 0,
+          "text": "Hi! I’d like to exchange the water bottle and the desk lamp I bought recently."
+        }
+      ]
+    },
+    "benchmark": {
+      "version": "unpinned",
+      "commit": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+      "judge": "deepseek/deepseek-flash"
+    },
+    "cost": {
+      "usd": 0.0878,
+      "band": "off_peak",
+      "conversations": 40,
+      "perConversation": 0.0022
+    },
+    "distillForm": {
+      "form": "lesson",
+      "toolInventory": [
+        "cancel_pending_order",
+        "exchange_delivered_order_items",
+        "find_user_id_by_email",
+        "find_user_id_by_name_zip",
+        "get_order_details",
+        "get_product_details",
+        "get_user_details",
+        "modify_pending_order_address",
+        "modify_pending_order_items",
+        "modify_user_address",
+        "return_delivered_order_items"
+      ],
+      "refused": 18,
+      "maxTokens": 1200
+    },
+    "distillUnit": {
+      "unit": "correction",
+      "traces": 0,
+      "traced": 0,
+      "claims": 30
+    },
+    "faithfulness": {
+      "corrections": 15,
+      "withoutEntities": 0,
+      "entities": 156,
+      "kept": 0,
+      "whole": 0,
+      "unwritten": 0,
+      "redacted": 2,
+      "form": "lesson",
+      "formForbidsTheCase": true
+    },
+    "distillScope": "edited",
+    "distillReplies": {
+      "calls": 15,
+      "answered": 15,
+      "empty": 0,
+      "blank": 0,
+      "unparsed": 0,
+      "chars": 14466,
+      "clientCalls": 15
+    },
+    "distillWriter": {
+      "state": "model",
+      "asked": 15,
+      "faults": 0,
+      "primaryClaims": 30,
+      "fallbackClaims": 0,
+      "modelCoverage": 1,
+      "sentence": "the model wrote 30 claim(s) from 15 of 15 event(s) (1.0000) and no event fell back"
+    },
+    "distillFaults": {
+      "events": 0,
+      "answered": 0,
+      "primaryClaims": 30,
+      "fallbackClaims": 0,
+      "reasons": [],
+      "samples": {}
+    },
+    "distillClient": {
+      "calls": 15,
+      "prompts": 15,
+      "failures": 0,
+      "retries": 0,
+      "tokens": 20776,
+      "promptTokens": 17617,
+      "cachedTokens": 2432,
+      "completionTokens": 3159,
+      "reasoningTokens": 0,
+      "timeouts": 0
+    },
+    "distillModel": "deepseek-flash",
+    "provenance": {
+      "edited": 15,
+      "passed": 0,
+      "tasksEdited": 15,
+      "tasksPassed": 0,
+      "itemsEditedOnly": 12,
+      "itemsPassedOnly": 0,
+      "itemsMixed": 0,
+      "itemsUnattributed": 0,
+      "evidenceUnattributed": 0
+    },
+    "traceClaims": {
+      "ceiling": 3,
+      "declared": false
+    },
+    "yieldCensus": {
+      "corrections": 15,
+      "assertions": 9,
+      "claims": 12,
+      "maxClaims": 2,
+      "medianClaims": 0,
+      "perCorrection": [
+        {
+          "taskId": "2",
+          "assertions": 1,
+          "claims": 0
+        },
+        {
+          "taskId": "4",
+          "assertions": 1,
+          "claims": 0
+        },
+        {
+          "taskId": "20",
+          "assertions": 0,
+          "claims": 2
+        },
+        {
+          "taskId": "35",
+          "assertions": 0,
+          "claims": 2
+        },
+        {
+          "taskId": "41",
+          "assertions": 0,
+          "claims": 2
+        },
+        {
+          "taskId": "52",
+          "assertions": 0,
+          "claims": 2
+        },
+        {
+          "taskId": "76",
+          "assertions": 1,
+          "claims": 0
+        },
+        {
+          "taskId": "78",
+          "assertions": 0,
+          "claims": 0
+        },
+        {
+          "taskId": "91",
+          "assertions": 0,
+          "claims": 2
+        },
+        {
+          "taskId": "92",
+          "assertions": 0,
+          "claims": 0
+        },
+        {
+          "taskId": "95",
+          "assertions": 3,
+          "claims": 0
+        },
+        {
+          "taskId": "98",
+          "assertions": 0,
+          "claims": 0
+        },
+        {
+          "taskId": "105",
+          "assertions": 1,
+          "claims": 0
+        },
+        {
+          "taskId": "109",
+          "assertions": 2,
+          "claims": 2
+        },
+        {
+          "taskId": "112",
+          "assertions": 0,
+          "claims": 0
+        }
+      ]
+    },
+    "merge": {
+      "corrections": 15,
+      "shapes": 14,
+      "mergeable": 2,
+      "wouldStore": 14,
+      "support": {
+        "max": 2,
+        "atLeastTwo": 1,
+        "atLeastThree": 0
+      },
+      "groups": [
+        {
+          "shape": "exchange_delivered_order_items",
+          "corrections": 2,
+          "tasks": [
+            "95",
+            "105"
+          ]
+        }
+      ],
+      "omitted": 0
+    },
+    "injectionNote": {
+      "mode": "standard",
+      "declared": false
+    },
+    "funnel": {
+      "corrections": 15,
+      "asked": 15,
+      "dropped": {},
+      "candidates": 30,
+      "admitted": 12,
+      "stored": 12,
+      "servable": 12,
+      "refused": 18,
+      "failed": 0
+    },
+    "held": {
+      "asked": 1,
+      "replayed": 39,
+      "renderedChars": 1141
+    },
+    "recall": {
+      "requests": 1,
+      "served": 1,
+      "empty": 0
+    },
+    "serveBody": "rendered",
+    "storeGrowth": {
+      "before": 12,
+      "after": 12,
+      "grew": false
+    },
+    "pack": {
+      "budget": 1200,
+      "capacity": null,
+      "knobs": "",
+      "requests": 1,
+      "filled": 1,
+      "empty": 0,
+      "emptiedBySize": 0,
+      "droppedForSize": 6,
+      "summary": {
+        "meanIds": 2,
+        "meanChars": 1141
+      },
+      "fold": {
+        "packs": 1,
+        "folded": 0,
+        "groups": 0,
+        "refused": 0,
+        "unnamed": 0,
+        "unnamedItems": 0,
+        "suppressed": 0,
+        "units": 2,
+        "atLeastTwo": 0,
+        "atLeastThree": 0,
+        "max": 1
+      },
+      "margins": {
+        "censused": 0,
+        "rivaled": 0,
+        "ladder": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.15": 0,
+          "0.20": 0,
+          "0.30": 0
+        },
+        "p10": null,
+        "p50": null,
+        "p90": null,
+        "perRequest": [
+          null
+        ]
+      },
+      "ledger": [
+        [
+          "k_01hf7uaq1l_2z6am",
+          "k_01hf7uaq1o_89b37"
+        ]
+      ]
+    },
+    "memory": {
+      "recall_url": "http://127.0.0.1:39125",
+      "recall_failures": 0,
+      "recalls": 40,
+      "recall_empty": 0,
+      "silent_because": {},
+      "census": 0,
+      "episodeStarts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "recallRepeats": 0,
+      "boundaryTexts": [
+        "Hi! I’d like to exchange the water bottle and the desk lamp I bought recently.",
+        "Hi, I need to change the delivery address for one of my orders—it should go to Suite 641 instead. Can you help me with that?",
+        "Hi there! I’d like to set up exchanges for two items from a recent order: a water bottle and a desk lamp. I’m hoping to swap the bottle for a larger size, and the lamp for a brighter model—ideally one that uses an AC adapter (battery would be my second choice, USB my last). Could you help me with that?",
+        "Hi, I need some help with my recent order. I want to return or cancel a bunch of items I bought, but I’d rather not go into details right now. Can you help me sort this out?",
+        "Hey. I need to return an office chair I ordered—it arrived with some broken parts.",
+        "Hi! I need some help with an order that was sent to Texas by mistake. It's urgent. I'd like to get the tracking number for that order, and also arrange to return everything except the pet bed. I don't remember the order number, though. Can you help?",
+        "Hi! I need to take care of a couple things from a recent order. I want to return the hose and the backpack, and I also want to exchange the hiking boots for the exact same item but in the waterproof version. Can you help me with both at once? I’m hoping to get this sorted quickly. What do you need from me?",
+        "Hi. I’m honestly pretty upset right now—I just lost the tablet I literally just received. Can you pull up the tracking number for that tablet order for me? I’m Olivia Lopez, and I’m in Texas, zip 76171.",
+        "Hey there! So, funny story—I went all in on this whole work-from-home thing, you know, got myself some home office stuff and also tossed in some hiking gear, planning to hang out at my parents' place near Seattle and make the most of the great outdoors. But plot twist: my company is calling us all back to the office soon. Can I cancel just the office items from my order and keep the hiking stuff? And if that works, how much would I get back? I'd love to have the refund go right back to however I",
+        "I just ordered something, but my card only has $1,131 left. The order total is over $1,160. Can you split the payment with another card?",
+        "Hey, I just placed an order but my card only has $950 left and the total is over $1100. Can you help me split the payment between two cards?",
+        "Hey there! I hope your day is going better than a penguin in flip-flops! I just moved from the sunny beaches of Florida to the dry heat of Phoenix—my flip-flops are filing a complaint! I need to update my address on my account. Can you help me out with that? Also, I’m on a quest for the cheapest t-shirt you’ve got right now—preferably one that doesn’t cost an arm and a leg, because I need those for waving at the cactus!",
+        "Hi—thanks for taking my chat. I’m in the middle of finals and kind of stressed, so I’m hoping to knock this out quickly. Could you help me with two things?\n1) I need to know how much balance I have left on my gift card.\n2) For my most recent order, I can’t remember whether I used my Visa, Mastercard, or Amex—can you check which card was charged?\n\nAlso, if possible, I’d love to apply the gift card balance to that order. If that can’t be done, I’d like to switch the payment method to my Visa (I ha",
+        "Hi! I just created a new account and placed a few orders. I think I might have entered my address wrong, and I’d like to check and fix it—for my account and for the orders. Also, could you look up the jigsaw I ordered? If it hasn’t shipped, I want to switch it to the easiest one with the fewest pieces for my kid. I usually pay with PayPal.",
+        "Hey, I'm trying to swap out a robotic vacuum that was in my [recent] order for a canister type from the same product line. Can you help with tht?",
+        "Hi! I accidentally ordered a Wireless Earbud with IPX7 water resistance, but I don’t need that feature. I’d like to exchange it for the cheapest earbud from the rest of that order—the one with the same water resistance level as the other earbuds I bought. Can you help me set that up?",
+        "Hi there! I need to return a digital camera I received. I want a refund back to the original payment method. I think the order number might be #W8855135, but I’m not 100% sure. Can you help me start the return?",
+        "Hi, I need help with a refund. I just received a bicycle from you, and it arrived damaged. I’m pretty frustrated because it was really expensive, and I’d like to return it and get my money back as soon as possible—credited back to my original credit card.",
+        "Hi, I'd like to check on my order—specifically the air purifier. Can you tell me when it’s arriving?",
+        "Hi. This is Amelia. I’m really sorry, I’m a bit all over the place right now—I’m dealing with a sudden financial situation and I need to cut back wherever I can, so I’m trying to cancel or return every order I can. If something hasn’t shipped yet, I want to cancel it. For anything that’s already arrived, I’d like to return it, but to be honest I don’t even remember exactly what I ordered—could you first list the items for me before we start any returns? I’m in Philadelphia, and I’m a long-time c",
+        "Hi, I’d like to change the wireless earbuds in my order W5061109 to a blue colored version instead. My name is Chen Johnson, and I’m in Houston, TX, 77004. I don’t remember my email address, but I’d really appreciate it if you could get this sorted as soon as possible. Also, I want to make sure the price for the blue earbuds is the same as or lower than what I originally paid—can you verify that for me? Thanks!",
+        "Hi, I’d like to change the wireless earbuds in my order W5061109 to a blue colored version. My name is Chen Johnson and I’m in Houston, TX, 77004. I’d also like to make sure the price stays the same or is lower. Could you please help me get this resolved as soon as possible?",
+        "Hi there! Can you guess the poem if I give you the first line: “Two roads diverged in a yellow wood”?",
+        "Hi, I bought a camera recently and I’d like to exchange it for the highest resolution, waterproof camera I can get for the price I paid. Can you help me with that?",
+        "Hi there! I’d like to exchange a bookshelf from my most recent order for a camera instead. Could you help me with that?",
+        "Hi, I was hoping you could help me find out how much I paid for my most recent order. I’m not sure exactly when I placed it. Can you look that up for me?",
+        "Yeah, I just got a helmet from you guys and it’s way too small. I need to exchange it for a medium—and I want one with high ventilation, not the basic kind. Also, if you’ve got a blue one, that’s what I want. Let’s get this sorted, how much do I need to pay today if I use my original payment?",
+        "Hi there! I placed an order recently and realized I made a mistake with the shipping address—it’s going to my son’s place in DC, but I need it sent to my home in Charlotte instead. I also want to make a couple of adjustments to the items, if possible. Can you help me with that?",
+        "Hi, um… I’m sorry to bother you. I bought a laptop recently, and I’d like to exchange it for one with an i9 processor. Also… I have a pending order with five items, but I can’t find the order number. I’d like to cancel that order if that’s okay.",
+        "Hi there! I recently bought a perfume from you, tried a little bit, and I really love it. I’d like to get the biggest size you have for this fragrance. Can you help me with that?",
+        "Hi. I think I messed up. I ordered a 500ml water bottle, but I also just placed an order for the 1000ml version. I’d like to change the 500ml to the same color as the 1L one I ordered, just in the bigger size. I don’t want to cancel anything—can you help switch it instead? I’m a bit anxious about this, sorry.",
+        "Hm. I need two things, please.\n\n1) Exchange the Fleece Jacket for the red color and the half‑zip version.\n2) Update my default shipping address to my Washington, DC address that’s already on one of my orders. I’d prefer not to read it out.\n\nIs that possible?",
+        "Hi! I just bought a digital camera and I want to confirm if it has 10x zoom. Can you check that for me?",
+        "Hi, I got a laptop recently, but it’s not quite what I need. I’d like to exchange it for one with an i7 processor, 8GB RAM, and a 1TB SSD. Can you help me set up that swap?",
+        "Hi, I hope you’re doing well. I have a couple of things I’d like to sort out with my order. First, I want to exchange the Bluetooth Speaker I ordered for the cheapest green type available. Also, I’d like to change the delivery address for my LA order to my NYC address—the one I use for my other orders. Can you help with both of these at once?",
+        "Hi, um, I’m not sure if this is even possible, but I need some help with a recent order. I want to return my luggage set because I’d prefer the same one but in red instead. Also, I think I need to send back my skateboard from the same order and get a new one, but it needs to be 34 inches with a custom design. Oh, and I also want to return my hiking boots. Sorry, I’m a bit all over the place—I just always worry I’ll get something wrong. Could you help me sort this out?",
+        "I just placed an order with two watches—need to change the shipping address to my New York address. It’s the same one I used on my other order. Can you do that?",
+        "Hi, I just placed an order with two watches and need to make a couple changes. Can you help me out?",
+        "Hi! I just received an order and I’d like to return everything except a tablet. There’s an E‑Reader in the order that I want to send back as well. Could you tell me how much I’d get refunded if I return everything except the tablet?",
+        "Hi… I need help with two things, hope that’s okay. I want to change my laptop order—ship it to my NYC address that’s already on my profile—and also tweak the laptop specs to an i5, 256GB SSD, space grey. And I need to exchange my watch to a black dial but keep the leather strap. I’m a bit down today, so I’d appreciate it if we can go through it together, step by step."
+      ],
+      "injectedEpisodes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "episodesWithBody": 40,
+      "packChars": 1141,
+      "injectedChars": 1141,
+      "injectedMessages": 395,
+      "injectedCharsTotal": 450695,
+      "injectedCharsPerCall": 1141,
+      "calls": 395,
+      "packCopiesDropped": 355,
+      "rivaled": null,
+      "margin_p10": null,
+      "margin_p50": null,
+      "margin_p90": null,
+      "margin_ladder": {
+        "0.01": 0,
+        "0.02": 0,
+        "0.05": 0,
+        "0.10": 0,
+        "0.15": 0,
+        "0.20": 0,
+        "0.30": 0
+      },
+      "boundaryTasks": [
+        "5",
+        "17",
+        "9",
+        "12",
+        "18",
+        "26",
+        "27",
+        "32",
+        "33",
+        "36",
+        "38",
+        "39",
+        "40",
+        "42",
+        "45",
+        "49",
+        "51",
+        "53",
+        "56",
+        "55",
+        "60",
+        "61",
+        "62",
+        "64",
+        "65",
+        "68",
+        "70",
+        "71",
+        "74",
+        "77",
+        "79",
+        "86",
+        "90",
+        "94",
+        "97",
+        "100",
+        "101",
+        "102",
+        "108",
+        "111"
+      ],
+      "boundaryTasksUnmatched": 0
+    },
+    "turnCensus": {
+      "episodes": 40,
+      "measurable": 40,
+      "toolErrors": 6,
+      "toolResultsWithFlag": 300,
+      "toolCalls": 300,
+      "toolResults": 300,
+      "repeatCalls": 0,
+      "callsWithoutArguments": 0,
+      "userAfterAction": 150,
+      "userAfterError": 20,
+      "assistant": 435,
+      "rows": [
+        {
+          "task": "17",
+          "trial": 0,
+          "assistant": 9,
+          "user": 6,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 3,
+          "toolResults": 3,
+          "toolResultsWithFlag": 3,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "12",
+          "trial": 0,
+          "assistant": 10,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 5,
+          "toolResults": 5,
+          "toolResultsWithFlag": 5,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "9",
+          "trial": 0,
+          "assistant": 10,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 8,
+          "toolResults": 8,
+          "toolResultsWithFlag": 8,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "5",
+          "trial": 0,
+          "assistant": 14,
+          "user": 9,
+          "userAfterAction": 6,
+          "userAfterError": 0,
+          "toolCalls": 8,
+          "toolResults": 8,
+          "toolResultsWithFlag": 8,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "26",
+          "trial": 0,
+          "assistant": 9,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "18",
+          "trial": 0,
+          "assistant": 12,
+          "user": 7,
+          "userAfterAction": 5,
+          "userAfterError": 0,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "27",
+          "trial": 0,
+          "assistant": 13,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 1,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "33",
+          "trial": 0,
+          "assistant": 9,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "32",
+          "trial": 0,
+          "assistant": 15,
+          "user": 9,
+          "userAfterAction": 8,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "36",
+          "trial": 0,
+          "assistant": 14,
+          "user": 7,
+          "userAfterAction": 5,
+          "userAfterError": 5,
+          "toolCalls": 11,
+          "toolResults": 11,
+          "toolResultsWithFlag": 11,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "40",
+          "trial": 0,
+          "assistant": 8,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 4,
+          "toolResults": 4,
+          "toolResultsWithFlag": 4,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "38",
+          "trial": 0,
+          "assistant": 14,
+          "user": 8,
+          "userAfterAction": 6,
+          "userAfterError": 6,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "39",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "42",
+          "trial": 0,
+          "assistant": 12,
+          "user": 6,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 9,
+          "toolResults": 9,
+          "toolResultsWithFlag": 9,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "49",
+          "trial": 0,
+          "assistant": 9,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 9,
+          "toolResults": 9,
+          "toolResultsWithFlag": 9,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "45",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "51",
+          "trial": 0,
+          "assistant": 12,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 8,
+          "toolResults": 8,
+          "toolResultsWithFlag": 8,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "53",
+          "trial": 0,
+          "assistant": 10,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "56",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "60",
+          "trial": 0,
+          "assistant": 7,
+          "user": 4,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 3,
+          "toolResults": 3,
+          "toolResultsWithFlag": 3,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "61",
+          "trial": 0,
+          "assistant": 8,
+          "user": 4,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 4,
+          "toolResults": 4,
+          "toolResultsWithFlag": 4,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "55",
+          "trial": 0,
+          "assistant": 13,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 4,
+          "toolCalls": 14,
+          "toolResults": 14,
+          "toolResultsWithFlag": 14,
+          "toolErrors": 2,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "62",
+          "trial": 0,
+          "assistant": 11,
+          "user": 7,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "64",
+          "trial": 0,
+          "assistant": 10,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "65",
+          "trial": 0,
+          "assistant": 7,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 3,
+          "toolResults": 3,
+          "toolResultsWithFlag": 3,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "68",
+          "trial": 0,
+          "assistant": 11,
+          "user": 7,
+          "userAfterAction": 4,
+          "userAfterError": 4,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 1,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "70",
+          "trial": 0,
+          "assistant": 9,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 8,
+          "toolResults": 8,
+          "toolResultsWithFlag": 8,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "74",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 9,
+          "toolResults": 9,
+          "toolResultsWithFlag": 9,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "71",
+          "trial": 0,
+          "assistant": 14,
+          "user": 8,
+          "userAfterAction": 6,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "77",
+          "trial": 0,
+          "assistant": 10,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 5,
+          "toolResults": 5,
+          "toolResultsWithFlag": 5,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "79",
+          "trial": 0,
+          "assistant": 9,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "86",
+          "trial": 0,
+          "assistant": 10,
+          "user": 5,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "90",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "94",
+          "trial": 0,
+          "assistant": 11,
+          "user": 6,
+          "userAfterAction": 3,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "97",
+          "trial": 0,
+          "assistant": 10,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 7,
+          "toolResults": 7,
+          "toolResultsWithFlag": 7,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "100",
+          "trial": 0,
+          "assistant": 10,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 9,
+          "toolResults": 9,
+          "toolResultsWithFlag": 9,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "101",
+          "trial": 0,
+          "assistant": 13,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "108",
+          "trial": 0,
+          "assistant": 10,
+          "user": 6,
+          "userAfterAction": 4,
+          "userAfterError": 0,
+          "toolCalls": 6,
+          "toolResults": 6,
+          "toolResultsWithFlag": 6,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "102",
+          "trial": 0,
+          "assistant": 16,
+          "user": 9,
+          "userAfterAction": 7,
+          "userAfterError": 0,
+          "toolCalls": 10,
+          "toolResults": 10,
+          "toolResultsWithFlag": 10,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        },
+        {
+          "task": "111",
+          "trial": 0,
+          "assistant": 11,
+          "user": 4,
+          "userAfterAction": 2,
+          "userAfterError": 0,
+          "toolCalls": 11,
+          "toolResults": 11,
+          "toolResultsWithFlag": 11,
+          "toolErrors": 0,
+          "repeatCalls": 0,
+          "callsWithoutArguments": 0
+        }
+      ]
+    },
+    "inaction": {
+      "state": "OBSERVED",
+      "tasks": [
+        {
+          "id": "retail/100",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/101",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/102",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/108",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/111",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/12",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/17",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/18",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/26",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/27",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/32",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/33",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/36",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/38",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/39",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/40",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/42",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/45",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/49",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/5",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/51",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/53",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/55",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/56",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/60",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/61",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/62",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/64",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/65",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/68",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/70",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/71",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/74",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/77",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/79",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/86",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/9",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/90",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/94",
+          "inactive": 0,
+          "trials": 1
+        },
+        {
+          "id": "retail/97",
+          "inactive": 0,
+          "trials": 1
+        }
+      ],
+      "inactiveTrials": 0,
+      "totalTrials": 40
+    },
+    "use": {
+      "arm": "as-is",
+      "recallRequests": 1,
+      "recallServed": 1,
+      "meanPackIds": 2,
+      "injectedPairs": 2,
+      "zeroCoveragePairs": 1,
+      "widenedItems": 0
+    },
+    "served": {
+      "requests": 1,
+      "identified": 1,
+      "distinct": 2,
+      "meanPerRequest": 2,
+      "maxPerRequest": 2,
+      "byItem": [
+        {
+          "id": "k_01hf7uaq1l_2z6am",
+          "requests": 1
+        },
+        {
+          "id": "k_01hf7uaq1o_89b37",
+          "requests": 1
+        }
+      ],
+      "concentration": {
+        "topOne": 0.5,
+        "topFive": 1,
+        "once": 2,
+        "effective": 2
+      }
+    },
+    "coverage": {
+      "measuredPairs": 2,
+      "unmeasurablePairs": 0,
+      "unmeasurablePacks": 0,
+      "nonzeroQuantiles": {
+        "min": 0.1111111111111111,
+        "p10": 0.1111111111111111,
+        "p25": 0.1111111111111111,
+        "p50": 0.1111111111111111,
+        "p75": 0.1111111111111111,
+        "p90": 0.1111111111111111,
+        "max": 0.1111111111111111
+      },
+      "floors": [
+        {
+          "minCoverage": 0,
+          "retainedPairs": 2,
+          "retainedPacks": 1,
+          "emptiedPacks": 0
+        },
+        {
+          "minCoverage": 0.01,
+          "retainedPairs": 1,
+          "retainedPacks": 1,
+          "emptiedPacks": 0
+        },
+        {
+          "minCoverage": 0.02,
+          "retainedPairs": 1,
+          "retainedPacks": 1,
+          "emptiedPacks": 0
+        },
+        {
+          "minCoverage": 0.03,
+          "retainedPairs": 1,
+          "retainedPacks": 1,
+          "emptiedPacks": 0
+        },
+        {
+          "minCoverage": 0.05,
+          "retainedPairs": 1,
+          "retainedPacks": 1,
+          "emptiedPacks": 0
+        },
+        {
+          "minCoverage": 0.08,
+          "retainedPairs": 1,
+          "retainedPacks": 1,
+          "emptiedPacks": 0
+        },
+        {
+          "minCoverage": 0.1,
+          "retainedPairs": 1,
+          "retainedPacks": 1,
+          "emptiedPacks": 0
+        },
+        {
+          "minCoverage": 0.15,
+          "retainedPairs": 0,
+          "retainedPacks": 0,
+          "emptiedPacks": 1
+        },
+        {
+          "minCoverage": 0.2,
+          "retainedPairs": 0,
+          "retainedPacks": 0,
+          "emptiedPacks": 1
+        },
+        {
+          "minCoverage": 0.3,
+          "retainedPairs": 0,
+          "retainedPacks": 0,
+          "emptiedPacks": 1
+        }
+      ],
+      "medians": {
+        "pairs": 2,
+        "zeroPairs": 1,
+        "medianAllPairs": 0.1111111111111111,
+        "medianNonzero": 0.1111111111111111
+      }
+    }
+  },
+  "per_trial": [
+    {
+      "id": "retail/17",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/12",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/9",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/5",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/26",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/18",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/27",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/33",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/32",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/36",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/40",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/38",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/39",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/42",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/49",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/45",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/51",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/53",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/56",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/60",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/61",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/55",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/62",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/64",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/65",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/68",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/70",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/74",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/71",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/77",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/79",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/86",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/90",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/94",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/97",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/100",
+      "trial": 0,
+      "reward": 0
+    },
+    {
+      "id": "retail/101",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/108",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/102",
+      "trial": 0,
+      "reward": 1
+    },
+    {
+      "id": "retail/111",
+      "trial": 0,
+      "reward": 1
+    }
+  ],
+  "samples": [
+    {
+      "id": "l4-control-arm",
+      "pass": true,
+      "actual": "40 scored, 0 unscored",
+      "criterion": "the held treatment scored every task it claims, so the pair separates the ranking from the knowledge"
+    },
+    {
+      "id": "l4-coverage",
+      "pass": true,
+      "actual": 40,
+      "criterion": ">= 40 tasks"
+    },
+    {
+      "id": "l4-fully-scored",
+      "pass": true,
+      "actual": 0,
+      "criterion": "= 0 unscored tasks"
+    }
+  ]
+}
