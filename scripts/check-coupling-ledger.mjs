@@ -29,6 +29,20 @@ import { join } from 'node:path';
 
 const COMMITTED = 'eval/results/poc-coupling.json';
 
+const EXPECTED_EDGES = [
+  'browser->core',
+  'core->protocol',
+  'eval->core',
+  'eval->protocol',
+  'eval->sql',
+  'node->core',
+  'node->protocol',
+];
+// Built from the constant rather than typed: the claim said "the six" for one commit after the edge
+// set grew to seven, and seven of this file's own self-test cases went red on a number that measures
+// nothing. A sentence about a list is a list's dependent, not its neighbour.
+const EDGE_CLAIM = `no package imports upward, and the edge set is exactly the ${EXPECTED_EDGES.length} pairs the documents quote`;
+
 /** Read one artefact, with the fix in the message rather than a stack trace. */
 function read(path) {
   if (!existsSync(path)) {
@@ -65,15 +79,6 @@ function checks(fresh, committed) {
   // intra-layer import and never appeared as an edge at all. `node -> protocol` arrived in R304, when
   // the server's parity check began hashing a state with the protocol's own `hashJson` rather than a
   // second copy of it.
-  const EXPECTED_EDGES = [
-    'browser->core',
-    'core->protocol',
-    'eval->core',
-    'eval->protocol',
-    'eval->sql',
-    'node->core',
-    'node->protocol',
-  ];
   const edgePairs = (fresh.edges ?? []).map((edge) => `${edge.from}->${edge.to}`).sort();
   const commentOnly = fresh.commentOnly ?? [];
 
@@ -85,7 +90,7 @@ function checks(fresh, committed) {
         unclassified.length === 0,
     ],
     [
-      'no package imports upward, and the edge set is the six the documents quote',
+      EDGE_CLAIM,
       gates['V73-no-package-imports-upward']?.pass === true &&
         upward.length === 0 &&
         edgePairs.join(',') === [...EXPECTED_EDGES].sort().join(','),
@@ -218,14 +223,15 @@ function fixture(overrides = {}) {
       { layer: 'browser', modules: 2, lines: 10, adapterLines: 0, deferredLines: 0, coupled: 0 },
       { layer: 'sql', modules: 7, lines: 20, adapterLines: 20, deferredLines: 0, coupled: 5 },
     ],
-    edges: [
-      { from: 'eval', to: 'core', files: 47, upward: false },
-      { from: 'eval', to: 'protocol', files: 8, upward: false },
-      { from: 'eval', to: 'sql', files: 3, upward: false },
-      { from: 'node', to: 'core', files: 2, upward: false },
-      { from: 'browser', to: 'core', files: 1, upward: false },
-      { from: 'core', to: 'protocol', files: 59, upward: false },
-    ],
+    // Derived from the edge set the check expects, because the fixture's job is to be the tree the check
+    // wants. Hand-typed, it went stale on the commit that added the seventh edge, and every case that
+    // asserted "only the thing I broke fails" reported an extra failure instead.
+    edges: EXPECTED_EDGES.map((pair, index) => ({
+      from: pair.slice(0, pair.indexOf('->')),
+      to: pair.slice(pair.indexOf('->') + 2),
+      files: index + 1,
+      upward: false,
+    })),
     gates: [
       { id: 'V72-every-coupled-module-has-a-verdict', pass: true },
       { id: 'V73-no-package-imports-upward', pass: true },
@@ -293,7 +299,7 @@ function selfTest() {
         ],
       }),
       fixture(),
-      ['no package imports upward, and the edge set is the six the documents quote'],
+      [EDGE_CLAIM],
     ],
     [
       // A deferral is a decision somebody wrote down, so an empty reason is a lost decision. The

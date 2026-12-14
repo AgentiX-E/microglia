@@ -7559,10 +7559,10 @@ definition of correct. `stores/index.ts` is the table a host reads: memory, `jso
 twice — once by calling the plane, once by POSTing the command to `/commands` — and the receipt is
 compared as `JSON.stringify(direct) === body`. A field-by-field comparison passes three failures this
 catches: a key the serialiser dropped because it was `undefined`, an ordering that changed, and an
-`int8` column that arrived as a string. The measurement is `eval:parity`: **13/13 receipts identical**, the smallest compared body **112 bytes** so
-the thirteen are not thirteen empty objects,
-effect census **`store.put` 10 / `store.del` 1 / `event` 13 / `gate` 2** folded from the script rather
-than quoted, and both planes on **`stateHash 8d9e99b0b99af232`**.
+`int8` column that arrived as a string. The measurement is `eval:parity`: **13/13 receipts identical**,
+bodies of 112 to 358 bytes so the thirteen are answers rather than stubs, effect census **`store.put` 10
+/ `store.del` 1 / `event` 13 / `gate` 2** folded from the script rather than quoted, and both planes on
+**`stateHash 8d9e99b0b99af232`**.
 
 **Two planes, not one.** The obvious implementation drives one plane twice and compares the second
 receipt to the first — which compares a receipt to its own sequel, because the second application starts
@@ -7606,11 +7606,12 @@ a retry re-sends a buffer the peer may already have applied, so the peer's trans
 idempotent per write. The tests mount `handleStoreRpc` on a real `node:http` server, so the client is
 exercised over a socket rather than over a stub.
 
-**Cortex is a table of rows and a table of tags, and its log is a row.** `{k, v}` under `cp:row`, tags
-under `t:<table>`/`g:<tag>`, events under `ev:<seq>` with the sequence zero-padded to twelve digits so
-that lexicographic order is numeric order. The log's head lives in `control_meta#log-head` and is
-written **in the same transaction** as the event: two rows that must agree, written separately, are two
-rows that will eventually disagree.
+**Cortex holds rows in a row space, and the log is rows too.** A row is `{k, v}` in `control_rows`,
+tagged `cp:row` so a prefix scan can find them, `t:<table>` so one table can be listed, and `g:<tag>` for
+each tag a caller attached. An event is a row in `control_events` keyed `ev:<seq>` with the sequence
+zero-padded to twelve digits so that lexicographic order is numeric order. The log's head is the meta row
+`(control_meta, log-head)`, written **in the same transaction** as the event it names: two rows that must
+agree, written separately, are two rows that will eventually disagree.
 
 **The defect this round found.** `normaliseCommand` ended with `default: return input as Command`, so a
 command with an unknown `kind` passed through to `applyCommand`'s exhaustive switch, returned

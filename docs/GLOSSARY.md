@@ -4193,9 +4193,9 @@ wrong hole.
 
 ## Log head
 
-The row (`control_meta#log-head`) that names the last sequence number written. It is written in the same
-transaction as the event it names; a head that says event *N* while the log's last event is *N−1* means a
-half-committed command, and the store refuses to append on top of it.
+The meta row `(control_meta, log-head)` that names the last sequence number written. It is written in the
+same transaction as the event it names; a head that says event *N* while the log's last event is *N−1*
+means a half-committed command, and the store refuses to append on top of it.
 
 ## Overlay (remote store)
 
