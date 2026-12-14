@@ -1433,7 +1433,7 @@ pnpm eval:agui --check
 ## Repository layout
 
 ```
-packages/microglia   the SDK: one install, eleven entries, zero runtime dependencies
+packages/microglia   the SDK: one install, thirteen entries, zero runtime dependencies
   ├─ .               openMicroglia and the run handle (capture, recall, distill)
   ├─ /protocol       contracts, pure algorithms, and the publication gates
   ├─ /capture        the facade, feedback normalisation, export, erasure
