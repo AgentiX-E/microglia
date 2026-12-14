@@ -97,6 +97,12 @@
             "policy": "pass",
             "retention": "fail"
           }
+        ],
+        "ablations": [
+          {
+            "id": "ab-retention",
+            "removedDimension": "retention"
+          }
         ]
       }
     },

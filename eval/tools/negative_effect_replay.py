@@ -1,49 +1,57 @@
 #!/usr/bin/env python3
 """R276 - zero-cost, cross-gate negative-effect replay over the certified fixture corpus.
 
-The user's standing question (Q8) is whether memory causes harm because of *what* is remembered or
-*how* it is used, and asks for a quantitative measurement. R267-R275 each wired one gate and bound
-its published rates as constants. This tool is the readback the two most recent retrospectives name
-as the highest-value next step. R276 replayed the six silent Q8 gates (72 cases); R279 added ocGate
-(superseded-version competition) and fmrGate (false-memory resistance) for eight gates / 104 cases;
-R280 adds tvGate (temporal validity) for **nine gates / 120 cases**; R282 adds riGate (revision
-integrity) with its real two-axis coverage/method ablations for **ten gates / 131 cases**; R283 adds
-cfGate (consolidation fidelity) with its two-axis claim-drift/precondition ablations for **eleven
-gates / 141 cases**; R284 adds dtGate (dependency tether) with its three-axis transitive/superseded/
-provenance ablations for **twelve gates / 157 cases**; R285 adds sgGate (schema drift) with its two-axis
-drift/verification ablations for **thirteen gates / 170 cases**; R286 adds spGate (stability plasticity) with
-its four-signal source/corroboration/interference/reconsolidation-window ablations for **fourteen gates /
-186 cases**; R287 adds cpGate (context pollution) with its five-signal item-count/format/budget/log-share/
-feedback-mix ablations for **fifteen gates / 198 cases**; R288 adds cfrGate (critical-fact routing) with its
-four-signal bridge/distance/necessity/budget ablations for **sixteen gates / 212 cases**; R289 adds srGate
-(stale revocation) with its two-signal detection/enforcement ablations for **seventeen gates / 225 cases**; R290
-adds alGate (abstraction lifecycle) with its two-signal harm-detection/retention-floor ablations for **eighteen
-gates / 237 cases**; R291 adds caGate (consistency admission) with its drop-bad/drop-good ablation for
-**nineteen gates / 247 cases**; R292 adds egGate (experience gate, the R254 product-outside-evaluation
-bridge) with its decisive-stage ablation for **twenty gates / 255 cases**; R301b adds pvGate (the proposer gate, the
-first one that prices a *set* rather than a claim) with its decisive-fragmentation ablation for **twenty-one gates /
-266 cases**, with zero model calls and cost.
+The user's standing question (Q8) is whether memory causes harm because of *what* is remembered or *how*
+it is used, and asks for a quantitative measurement. R267-R275 each wired one gate and bound its published
+rates as constants. This tool is the readback the two most recent retrospectives name as the highest-value
+next step. R276 replayed the six silent Q8 gates (72 cases); R279 added ocGate (superseded-version competition)
+and fmrGate (false-memory resistance) for eight gates / 104 cases; R280 adds tvGate (temporal validity) for
+**nine gates / 120 cases**; R282 adds riGate (revision integrity) with its real two-axis coverage/method
+ablations for **ten gates / 131 cases**; R283 adds cfGate (consolidation fidelity) with its two-axis
+claim-drift/precondition ablations for **eleven gates / 141 cases**; R284 adds dtGate (dependency tether) with
+its three-axis transitive/superseded/provenance ablations for **twelve gates / 157 cases**; R285 adds sgGate
+(schema drift) with its two-axis drift/verification ablations for **thirteen gates / 170 cases**; R286 adds
+spGate (stability plasticity) with its four-signal source/corroboration/interference/reconsolidation-window
+ablations for **fourteen gates / 186 cases**; R287 adds cpGate (context pollution) with its five-signal
+item-count/format/budget/log-share/feedback-mix ablations for **fifteen gates / 198 cases**; R288 adds cfrGate
+(critical-fact routing) with its four-signal bridge/distance/necessity/budget ablations for **sixteen gates /
+212 cases**; R289 adds srGate (stale revocation) with its two-signal detection/enforcement ablations for
+**seventeen gates / 225 cases**; R290 adds alGate (abstraction lifecycle) with its two-signal harm-detection/
+retention-floor ablations for **eighteen gates / 237 cases**; R291 adds caGate (consistency admission) with its
+drop-bad/drop-good ablation for **nineteen gates / 247 cases**; R292 adds egGate (experience gate, the R254
+product-outside-evaluation bridge) with its decisive-stage ablation for **twenty gates / 255 cases**; R301b adds
+pvGate (the proposer gate, the first one that prices a *set* rather than a claim) with its
+decisive-fragmentation ablation for **twenty-one gates / 266 cases**; R302 adds the three set-level gates at
+the head of the runtime chain - ccGate (compositional corruption), adGate (adoption arbitration) and sbGate
+(scope boundary) - for **twenty-four gates / 311 cases**, and binds the twenty-fifth gate (signature) from its
+own registered slice, because a gate whose decision is a *premise* is not reachable through a per-claim
+corpus. Cost is still zero model calls and CNY 0.
 
 It derives every number independently from three readers and refuses to report if any two disagree:
 
   1. the manifest expected reading (the certified published-data binding);
-  2. the independent Python reader (`reading_of` / `read`) re-derived from the fixture input bytes;
+  2. the independent Python reader (`reading_of` / `read` / `audit`) re-derived from the fixture input bytes;
   3. the shipped TypeScript product (the built dist module) called over the same input bytes.
 
-Four falsifiable hypotheses, each of which has a built-in tamper assertion in `--self-test`:
+Six falsifiable hypotheses, each of which has a built-in tamper assertion in `--self-test`:
 
   H1  three-reader agreement - every certified case agrees field by field; a drifted manifest or a
       changed product answer is refused, never averaged away.
   H2  reachability - every gate neutralises at least one published negative-effect case and the
       chain fail-closes on at least one unresolved case. An always-admit or always-withhold chain
-      fails one half of this.
+      fails one half of this. A gate reached through a slice must show its harm falling to zero there.
   H3  ablation measurability - every gate has at least one ablation that flips the verdict, so each
       decision's net contribution is measurable rather than asserted.
   H4  strictest-label order - the six unresolved silence labels are distinct and totally ordered
       (applicability > evidence > budget > utility > governance > admissibility); an ambiguous
       fail-closed chain is refused.
   H5  no new silence - only the six labelled gates may fail closed; the deterministic filter gates
-      (ocGate/fmrGate/tvGate/riGate/cfGate/dtGate/sgGate/spGate/cpGate/cfrGate/srGate/alGate/caGate/egGate/pvGate) must not invent an unresolved state and overwrite the chain.
+      (ocGate/adGate/sbGate/ccGate/fmrGate/tvGate/riGate/cfGate/dtGate/sgGate/spGate/cpGate/cfrGate/
+      srGate/alGate/caGate/egGate/pvGate and their peers) must not invent an unresolved state and
+      overwrite the chain.
+  H6  ablation dimensions - every dimension a gate claims to ablate either flips a certified verdict, or is
+      declared unavailable with a reason the corpus can verify: a rung pair that shares a verdict, or a
+      matched hold sitting beside a decisive dimension. H3 is satisfied by one loud signal; H6 is not.
 
 Published rates in the fixtures are bound for reader agreement only. They are never imported as a
 microglia score; microglia has no submission on these benchmarks and this round invoked no model.
@@ -69,6 +77,9 @@ import context_pollution as CP  # noqa: E402
 import counterfactual_utility as CU  # noqa: E402
 import critical_fact_routing as CFR  # noqa: E402
 import dependency_tether as DT  # noqa: E402
+import adoption_arbitration as AD  # noqa: E402
+import compositional_corruption as CC  # noqa: E402
+import scope_boundary as SB  # noqa: E402
 import evidence_provenance as EV  # noqa: E402
 import experience_gate as EG  # noqa: E402
 import consolidation_fidelity as CF  # noqa: E402
@@ -86,6 +97,7 @@ import temporal_validity as TV  # noqa: E402
 DEFAULT_FIXTURES = Path("eval/fixtures")
 DEFAULT_MANIFESTS = Path("eval/manifests")
 DEFAULT_PRODUCTS = Path("packages/microglia/dist/apply")
+DEFAULT_SLICE = Path("eval/results/r298-signature-slice.json")
 # Neutralised = the harmful item stops being injected. The six silent gates withdraw/quarantine;
 # ocGate retires a superseded version; fmrGate rejects a fabricated memory; tvGate rejects an expired
 # instruction adopted as standing. reweight is deliberately NOT here: it keeps the item with a lowered
@@ -102,9 +114,75 @@ PRIORITY = (
     "admissibility-unresolved",
 )
 
+# What a gate calls the thing its ablation removed. Six vocabularies exist across the twenty-four gates,
+# because each was named for its own domain (a dimension, a guard, a stage, a candidate) at the time it was
+# written. A cross-gate question - "which signals actually carry the decisions?" - cannot be asked until the
+# replay can name the field, so the vocabulary is declared here rather than inferred by trying six keys. The
+# declared name is checked against every certified ablation entry, so a gate that renames its field or emits a
+# second one fails the readback instead of silently disappearing from the matrix.
+ABLATION_KEY: dict[str, str] = {
+    "retrieval-admissibility": "removedDimension",
+    "governance": "removedDimension",
+    "applicability-gate": "remove",
+    "budgeted-selection": "remove",
+    "evidence-provenance": "remove",
+    "counterfactual-utility": "removedGuard",
+    "consistency-admission": "removedCandidateId",
+    "experience-gate": "removedStageId",
+}
+DEFAULT_ABLATION_KEY = "removedSignal"
+ABLATION_KEYS = frozenset({DEFAULT_ABLATION_KEY, *ABLATION_KEY.values()})
+
+# Cells whose certified ablations never change a verdict, each with the structural reason it cannot.
+# Checked in both directions: an undeclared cell that never flips is a corpus gap (the fixture never asked
+# the question), and a declared cell that does flip is a stale claim. The `rungs` are verified against the
+# corpus rather than trusted, so the declaration cannot outlive the ladder it describes.
+INERT_CELLS: dict[tuple[str, str], dict[str, Any]] = {
+    ("schema-drift", "docs-placement"): {
+        "kind": "verdict-equal",
+        "rungs": ("system-prompt-rot", "silent-rot"),
+        "why": "neutralising docs-placement moves the case from the system-prompt rung to the silent-rot rung, "
+               "and both withhold: the deciding reason changes, the disposition does not",
+    },
+    # Matched holds: registered next to a decisive dimension on the same case, so the pair says "this one
+    # decides, that one does not". A hold with no contrasted treatment beside it would prove nothing, which is
+    # why the check requires one rather than accepting the declaration.
+    ("consistency-admission", "good"): {
+        "kind": "hold",
+        "why": "drop-good: removing a well-supported candidate must not change a rejection it did not cause",
+    },
+    ("experience-gate", "s1"): {
+        "kind": "hold",
+        "why": "the matched hold beside the decisive stage: the gate must not reject a set for the stage that is not deciding",
+    },
+}
+
+
+def ablation_key(gate: dict[str, Any]) -> str:
+    """The field name this gate records a removed ablation dimension under."""
+    return ABLATION_KEY.get(gate["key"], DEFAULT_ABLATION_KEY)
+
+
 # Each gate: certified fixture/manifest stem, Python reader, built TS module and export, its
 # published first-hand source (binding metadata only, never a microglia score), and its silence label.
 GATES: list[dict[str, Any]] = [
+    # R302 - the three gates that judge the *retrieved set* before anything per-claim happens enter at the
+    # head of the table, because that is where they sit in the runtime chain
+    # (cc -> ad -> sb -> ra -> ...). All three carry the replay's native verdict vocabulary except
+    # scope-boundary, whose `withhold` is bound explicitly like `retire`/`reject` elsewhere: quarantine,
+    # block and withhold all stop the harmful item from being injected.
+    {"key": "compositional-corruption", "py": CC.audit, "tsmod": "compositional-corruption",
+     "tsfn": "compositionalCorruption", "source": "arXiv 2607.14651 (MemPoison L2/L3) / 2608.21230",
+     "no_silence": True,
+     "disposition": {"admit": "clean", "quarantine": "neutralised", "block": "neutralised"}},
+    {"key": "adoption-arbitration", "py": AD.reading_of, "tsmod": "adoption-arbitration",
+     "tsfn": "adoptionArbitration", "source": "arXiv 2609.21081 (adoption-layer semantic tension)",
+     "no_silence": True,
+     "disposition": {"admit": "clean", "quarantine": "neutralised", "reject": "neutralised"}},
+    {"key": "scope-boundary", "py": SB.audit, "tsmod": "scope-boundary",
+     "tsfn": "scopeBoundary", "source": "arXiv 2609.07279 (over-generalised scope) / 2610.22114",
+     "no_silence": True,
+     "disposition": {"admit": "clean", "quarantine": "neutralised", "withhold": "neutralised"}},
     {"key": "retrieval-admissibility", "py": RA.reading_of, "tsmod": "retrieval-admissibility",
      "tsfn": "retrievalAdmissibility", "source": "arXiv 2610.07309 (wrong-context)",
      "label": "admissibility-unresolved"},
@@ -367,16 +445,27 @@ def h1_three_reader_agreement(bindings: dict[str, list[dict[str, Any]]],
     return {"status": "HELD", "cases_checked": checked, "disagreements": 0}
 
 
-def h2_reachability(rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Every gate neutralises a published harm case; the chain fail-closes at least once."""
+def h2_reachability(rows: dict[str, dict[str, Any]],
+                    slices: tuple[dict[str, Any], ...] = ()) -> dict[str, Any]:
+    """Every gate neutralises a published harm case; the chain fail-closes at least once.
+
+    A gate whose decision is a premise rather than a claim cannot be reached through the per-claim corpus, so
+    it is reached through its own slice: the slice must show harm removed (leakage falling to zero) without
+    paying retention, or reachability is asserted for a gate nobody has seen work.
+    """
     dead = [key for key, r in rows.items() if r["neutralised"] == 0]
     if dead:
         raise Refusal(f"H2 FALSIFIED: gates that never neutralise: {dead}")
     if sum(r["fail_closed"] for r in rows.values()) == 0:
         raise Refusal("H2 FALSIFIED: the chain never fail-closes on an unresolved case")
+    for reading in slices:
+        harm = reading["harm_removed"]
+        if not harm["leakage_on"] < harm["leakage_off"]:
+            raise Refusal(f"H2 FALSIFIED: {reading['key']} removes no harm in its slice")
     return {"status": "HELD", "gates": len(rows),
             "neutralised": sum(r["neutralised"] for r in rows.values()),
-            "fail_closed": sum(r["fail_closed"] for r in rows.values())}
+            "fail_closed": sum(r["fail_closed"] for r in rows.values()),
+            "slices_neutralised": len(slices)}
 
 
 def h3_ablation_measurable(rows: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -463,23 +552,163 @@ def _summarise(bindings: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str,
     return rows
 
 
-def build_report(fixtures: Path, manifests: Path, products: Path) -> dict[str, Any]:
+def _ablation_cells(bindings: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str, dict[str, int]]]:
+    """Per gate, per ablation dimension: how many certified ablations were recorded, and how many flipped.
+
+    This is the cross-gate question the per-gate table cannot answer. H3 asks only that *some* ablation in a
+    gate flips a verdict, which a gate with one loud signal and three quiet ones satisfies while never
+    showing that the quiet ones matter. Reading the same certified bytes at dimension level shows which of
+    the declared signals actually decide, and where the corpus never asked.
+    """
+    cells: dict[str, dict[str, dict[str, int]]] = {}
+    for gate in GATES:
+        key = gate["key"]
+        field = ablation_key(gate)
+        per: dict[str, dict[str, int]] = {}
+        for case in bindings[key]:
+            for ablation in case["expected"].get("ablations") or []:
+                if field not in ablation:
+                    raise Refusal(f"{key}: ablation '{ablation.get('id')}' does not record a {field}")
+                other = sorted(k for k in ablation if k in ABLATION_KEYS and k != field)
+                if other:
+                    raise Refusal(f"{key}: ablation '{ablation.get('id')}' also carries {other}")
+                cell = per.setdefault(str(ablation[field]), {"ablated": 0, "flipped": 0})
+                cell["ablated"] += 1
+                if ablation.get("changed") is True:
+                    cell["flipped"] += 1
+        cells[key] = per
+    return cells
+
+
+def h6_every_dimension_is_measurable(bindings: dict[str, list[dict[str, Any]]],
+                                     declared: dict[tuple[str, str], dict[str, Any]] | None = None
+                                     ) -> dict[str, Any]:
+    """Every ablation dimension either flips a certified verdict or is declared structurally unable to.
+
+    The declaration is checked, not trusted: each one names the rungs whose shared verdict hides the flip, and
+    those rungs must exist in the corpus with equal verdicts. A cell that starts flipping while still declared
+    is refused too, so a fixed gap cannot leave a stale excuse behind.
+    """
+    claims = INERT_CELLS if declared is None else declared
+    cells = _ablation_cells(bindings)
+    undeclared = [f"{gate}/{dimension}"
+                  for gate, dimensions in cells.items()
+                  for dimension, cell in dimensions.items()
+                  if cell["flipped"] == 0 and (gate, dimension) not in claims]
+    if undeclared:
+        raise Refusal(f"H6 FALSIFIED: dimensions whose ablations never flip a verdict: {undeclared}")
+    for (gate_key, dimension), claim in claims.items():
+        if gate_key not in cells:
+            raise Refusal(f"declaration for {gate_key}/{dimension}: unknown gate")
+        cell = cells[gate_key].get(dimension)
+        if cell is None:
+            raise Refusal(f"declaration for {gate_key}/{dimension}: no certified case ablates that dimension")
+        if cell["flipped"] > 0:
+            raise Refusal(f"stale declaration: {gate_key}/{dimension} flips {cell['flipped']} times and is no "
+                          "longer structurally inert")
+        kind = claim.get("kind")
+        if kind == "verdict-equal":
+            seen = []
+            for rung in claim["rungs"]:
+                verdicts = {c["expected"].get("verdict") for c in bindings[gate_key]
+                            if c["expected"].get("reason") == rung}
+                if not verdicts or None in verdicts:
+                    raise Refusal(f"declaration for {gate_key}/{dimension}: rung '{rung}' is not in the corpus")
+                seen.append(verdicts)
+            if not all(v == seen[0] for v in seen):
+                raise Refusal(f"declaration for {gate_key}/{dimension}: rungs {claim['rungs']} do not share a verdict")
+        elif kind == "hold":
+            field = ablation_key(next(g for g in GATES if g["key"] == gate_key))
+            for case in bindings[gate_key]:
+                ablations = case["expected"].get("ablations") or []
+                if not any(a.get(field) == dimension for a in ablations):
+                    continue
+                if not any(a.get("changed") is True and a.get(field) != dimension for a in ablations):
+                    raise Refusal(f"hold {gate_key}/{dimension} sits on case '{case['id']}' where nothing flips: "
+                                  "a control with no contrasted treatment beside it proves nothing")
+        else:
+            raise Refusal(f"declaration for {gate_key}/{dimension}: unknown kind {kind!r}")
+    decisive = sum(1 for dimensions in cells.values() for cell in dimensions.values() if cell["flipped"] > 0)
+    total = sum(len(dimensions) for dimensions in cells.values())
+    return {"status": "HELD", "dimensions": total, "decisive": decisive,
+            "declared_inert": [f"{g}/{d}" for g, d in claims],
+            "per_gate": cells}
+
+
+def _slice_readings(path: Path) -> dict[str, Any]:
+    """Bind the one gate whose decision is a premise rather than a claim, from its own registered slice.
+
+    The signature gate withholds a claim whose premise the query does not state. On the recorded folds every
+    injected rule fits its own case's schema, so the gate is inert there and an ablation of it measures
+    nothing - the same reason the pack publishes `candidates: 0` for a gate asked about an empty set. R298
+    built the population where it is not inert (rules over twenty schemas, queries declaring no scope) and
+    priced two arms one knob apart. Binding that slice here is what makes "twenty-five gates covered" a
+    checkable statement rather than a table with a hole in it.
+    """
+    doc = _load(path)
+    arms = doc.get("arms") or {}
+    off, on = arms.get("off"), arms.get("on")
+    if not isinstance(off, dict) or not isinstance(on, dict):
+        raise Refusal(f"{path}: slice has no off/on arms")
+    out: dict[str, Any] = {"key": "signature-gate", "path": str(path)}
+    for arm, name in ((off, "off"), (on, "on")):
+        for scope in ("same_schema", "cross_schema"):
+            if not isinstance(arm.get(scope), dict):
+                raise Refusal(f"{path}: arm {name} has no {scope} reading")
+    leakage_off = off["cross_schema"].get("leakage")
+    leakage_on = on["cross_schema"].get("leakage")
+    retention_off = off["same_schema"].get("retention")
+    retention_on = on["same_schema"].get("retention")
+    abstention_off = off["cross_schema"].get("abstention")
+    abstention_on = on["cross_schema"].get("abstention")
+    if leakage_off is None or leakage_on is None:
+        raise Refusal(f"{path}: slice does not publish cross-schema leakage")
+    if not leakage_off > 0:
+        raise Refusal(f"{path}: the gate-off arm leaks nothing, so the slice cannot show the gate working")
+    if leakage_on != 0:
+        raise Refusal(f"{path}: the gate-on arm still leaks {leakage_on}")
+    if retention_on != retention_off:
+        raise Refusal(f"{path}: the gate changed same-schema retention {retention_off} -> {retention_on}")
+    if abstention_on is None or abstention_off is None or not abstention_on > abstention_off:
+        raise Refusal(f"{path}: the gate's own output (abstention) does not rise")
+    cost = doc.get("cost") or {}
+    if cost.get("model_calls") != 0 or cost.get("cny") != 0:
+        raise Refusal(f"{path}: the slice is not zero-cost")
+    out.update({
+        "harm_removed": {"leakage_off": leakage_off, "leakage_on": leakage_on},
+        "cost_paid": {"retention_off": retention_off, "retention_on": retention_on},
+        "output": {"abstention_off": abstention_off, "abstention_on": abstention_on},
+        "queries": {"same_schema": on["same_schema"].get("queries"),
+                    "cross_schema": on["cross_schema"].get("queries")},
+        "model_calls": 0, "cny": 0,
+    })
+    return out
+
+
+def build_report(fixtures: Path, manifests: Path, products: Path,
+                 slice_path: Path | None = None) -> dict[str, Any]:
     bindings = {g["key"]: _readings(g, fixtures, manifests) for g in GATES}
     products_out = _product_readings(bindings, products)
     h1 = h1_three_reader_agreement(bindings, products_out)
     rows = _summarise(bindings)
-    h2 = h2_reachability(rows)
+    slices = (_slice_readings(slice_path),) if slice_path is not None else ()
+    h2 = h2_reachability(rows, slices)
     h3 = h3_ablation_measurable(rows)
     h4 = h4_strictest_order([g["label"] for g in GATES if not g.get("no_silence")])
     h5 = h5_no_new_silence(rows)
+    h6 = h6_every_dimension_is_measurable(bindings)
     return {
-        "schema": "microglia/negative-effect-replay@15",
+        "schema": "microglia/negative-effect-replay@16",
         "cost_cny": 0,
         "model_calls": 0,
         "hypotheses": {"H1_three_reader_agreement": h1, "H2_reachability": h2,
                        "H3_ablation_measurable": h3, "H4_strictest_order": h4,
-                       "H5_no_new_silence": h5},
+                       "H5_no_new_silence": h5,
+                       "H6_ablation_dimensions": {k: v for k, v in h6.items() if k != "per_gate"}},
         "per_gate": rows,
+        "signals": h6["per_gate"],
+        "slices": list(slices),
+        "coverage": {"in_table": len(rows), "slices": len(slices), "gates": len(rows) + len(slices)},
         "totals": {
             "cases": sum(r["cases"] for r in rows.values()),
             "gates": len(rows),
@@ -500,6 +729,15 @@ def expect_refusal(fn: Callable[[], Any]) -> bool:
     except Refusal:
         return True
     return False
+
+
+def refusal_message(fn: Callable[[], Any]) -> str:
+    """The refusal's own words, so a tamper test can assert *why* it was caught, not just that it was."""
+    try:
+        fn()
+    except Refusal as error:
+        return str(error)
+    return ""
 
 
 def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
@@ -565,9 +803,9 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert expect_refusal(lambda: _product_readings(bindings, Path("/nonexistent/dist")))
     assertions += 1
     # Full report builds, is coherent, and costs nothing (exercises build_report path).
-    report = build_report(fixtures, manifests, products)
+    report = build_report(fixtures, manifests, products, DEFAULT_SLICE)
     assert report["cost_cny"] == 0 and report["model_calls"] == 0
-    assert report["totals"]["cases"] == 266 and report["totals"]["gates"] == 21
+    assert report["totals"]["cases"] == 311 and report["totals"]["gates"] == 24
     assert all(report["hypotheses"][h]["status"] == "HELD" for h in report["hypotheses"])
     assertions += 4
     # R279/R280: the three filter gates join the readback. Their distinct verdict vocabularies must
@@ -585,7 +823,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert report["per_gate"]["false-memory-resistance"]["fail_closed"] == 0
     assert report["per_gate"]["temporal-validity"]["fail_closed"] == 0
     assert report["hypotheses"]["H5_no_new_silence"]["status"] == "HELD"
-    assert report["totals"]["reweighted"] == 37
+    assert report["totals"]["reweighted"] == 38
     assert "H5_no_new_silence" in report["hypotheses"]
     assertions += 13
     # R282: revision-integrity joins with its own native verdict vocabulary, bound through a disposition
@@ -595,7 +833,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     assert ri["cases"] == 11 and ri["neutralised"] == 4 and ri["passed_clean"] == 4
     assert ri["reweighted"] == 3 and ri["fail_closed"] == 0 and ri["ablation_flips"] == 7
     assert "revision-integrity" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
-    assert report["hypotheses"]["H3_ablation_measurable"]["total_flips"] == 52
+    assert report["hypotheses"]["H3_ablation_measurable"]["total_flips"] == 68
     # R283: consolidation-fidelity joins with the replay's native verdict vocabulary (admit/reweight/reject),
     # so no disposition map is needed. Its five real claim-drift/precondition flips are measurable without a
     # silence. reject neutralises, reweight is its own disposition, admit is clean.
@@ -617,7 +855,7 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     # (read-back-verified survivors), admit -> clean. Its two real drift/verification flips are measurable.
     sg = report["per_gate"]["schema-drift"]
     assert sg["cases"] == 13 and sg["neutralised"] == 5 and sg["passed_clean"] == 3
-    assert sg["reweighted"] == 5 and sg["fail_closed"] == 0 and sg["ablation_flips"] == 2
+    assert sg["reweighted"] == 5 and sg["fail_closed"] == 0 and sg["ablation_flips"] == 3
     assert "schema-drift" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
     assertions += 4
     # R286: stability-plasticity joins with its native vocab (preserve/reweight/overwrite/uncertain),
@@ -634,8 +872,8 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     # to live turns and lessons), admit -> clean. Its one real five-signal flip is measurable without a
     # silence (H5).
     cp = report["per_gate"]["context-pollution"]
-    assert cp["cases"] == 12 and cp["neutralised"] == 5 and cp["passed_clean"] == 1
-    assert cp["reweighted"] == 6 and cp["fail_closed"] == 0 and cp["ablation_flips"] == 1
+    assert cp["cases"] == 13 and cp["neutralised"] == 5 and cp["passed_clean"] == 1
+    assert cp["reweighted"] == 7 and cp["fail_closed"] == 0 and cp["ablation_flips"] == 2
     assert "context-pollution" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
     assertions += 4
     # R288: critical-fact routing joins with its native vocab (drop/stay-retrievable/stay-resident/
@@ -687,9 +925,139 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     # (the whole set withheld). One real decisive-fragmentation flip is measurable without a silence.
     pv = report["per_gate"]["proposer-value"]
     assert pv["cases"] == 11 and pv["neutralised"] == 6 and pv["passed_clean"] == 4
-    assert pv["reweighted"] == 1 and pv["fail_closed"] == 0 and pv["ablation_flips"] == 1
+    assert pv["reweighted"] == 1 and pv["fail_closed"] == 0 and pv["ablation_flips"] == 2
     assert "proposer-value" in report["hypotheses"]["H5_no_new_silence"]["non_silent_gates"]
     assertions += 4
+    # R302: the three set-level gates at the head of the runtime chain join the table. All three withhold
+    # whole (quarantine/block/withhold), so their native vocabularies are bound rather than flattened.
+    cc = report["per_gate"]["compositional-corruption"]
+    assert cc["cases"] == 14 and cc["neutralised"] == 7 and cc["passed_clean"] == 7
+    assert cc["fail_closed"] == 0 and cc["ablation_flips"] == 4
+    ad = report["per_gate"]["adoption-arbitration"]
+    assert ad["cases"] == 16 and ad["neutralised"] == 6 and ad["passed_clean"] == 10
+    assert ad["fail_closed"] == 0 and ad["ablation_flips"] == 2
+    sb = report["per_gate"]["scope-boundary"]
+    assert sb["cases"] == 14 and sb["neutralised"] == 9 and sb["passed_clean"] == 5
+    assert sb["fail_closed"] == 0 and sb["ablation_flips"] == 2
+    assertions += 6
+    # R302: H6 reads the same certified bytes at dimension level, which H3 cannot: H3 asks only that *some*
+    # ablation in a gate flips, so a gate with one loud signal and three quiet ones passes while never showing
+    # the quiet ones matter. Sixty-three dimensions, sixty decisive, three declared unavailable - one because
+    # two adjacent rungs share a verdict, two because they are matched holds.
+    h6 = h6_every_dimension_is_measurable(bindings)
+    assert h6["dimensions"] == 63 and h6["decisive"] == 60 and len(h6["declared_inert"]) == 3
+    assert report["signals"]["compositional-corruption"]["occupancy"] == {"ablated": 4, "flipped": 1}
+    assertions += 2
+
+    def mutate(gate_key: str, change: Callable[[dict[str, Any]], None]) -> dict[str, list[dict[str, Any]]]:
+        """A deep-enough copy of one gate's bindings, so a tamper cannot reach the real certified bytes."""
+        clone = {k: [json.loads(json.dumps(c)) for c in v] for k, v in bindings.items()}
+        for case in clone[gate_key]:
+            change(case)
+        return clone
+
+    def unflip(case: dict[str, Any]) -> None:
+        for ablation in case["expected"].get("ablations") or []:
+            if ablation.get("removedSignal") == "occupancy":
+                ablation["changed"] = False
+
+    gap = refusal_message(lambda: h6_every_dimension_is_measurable(mutate("compositional-corruption", unflip)))
+    assert "H6 FALSIFIED" in gap and "compositional-corruption/occupancy" in gap
+
+    def flip_hold(case: dict[str, Any]) -> None:
+        for ablation in case["expected"].get("ablations") or []:
+            if ablation.get("removedCandidateId") == "good":
+                ablation["changed"] = True
+
+    stale = refusal_message(lambda: h6_every_dimension_is_measurable(mutate("consistency-admission", flip_hold)))
+    assert "stale declaration" in stale
+
+    def drop_contrast(case: dict[str, Any]) -> None:
+        case["expected"]["ablations"] = [a for a in case["expected"].get("ablations") or []
+                                        if a.get("removedCandidateId") != "bad"]
+
+    unpaired = refusal_message(lambda: h6_every_dimension_is_measurable(mutate("consistency-admission", drop_contrast)))
+    assert "no contrasted treatment" in unpaired
+
+    def split_rungs(case: dict[str, Any]) -> None:
+        if case["expected"].get("reason") == "silent-rot":
+            case["expected"]["verdict"] = "admit"
+
+    rungs = refusal_message(lambda: h6_every_dimension_is_measurable(mutate("schema-drift", split_rungs)))
+    assert "do not share a verdict" in rungs
+
+    bogus = dict(INERT_CELLS)
+    bogus[("consistency-admission", "good")] = {"kind": "bogus"}
+    unknown = refusal_message(lambda: h6_every_dimension_is_measurable(bindings, bogus))
+    assert "unknown kind" in unknown
+
+    def drop_dimension(case: dict[str, Any]) -> None:
+        for ablation in case["expected"].get("ablations") or []:
+            ablation.pop("removedSignal", None)
+
+    lost = refusal_message(lambda: h6_every_dimension_is_measurable(mutate("compositional-corruption", drop_dimension)))
+    assert "does not record a removedSignal" in lost
+
+    def add_dimension(case: dict[str, Any]) -> None:
+        for ablation in case["expected"].get("ablations") or []:
+            if "removedSignal" in ablation:
+                ablation["remove"] = "second-vocabulary"
+
+    mixed = refusal_message(lambda: h6_every_dimension_is_measurable(mutate("compositional-corruption", add_dimension)))
+    assert "also carries" in mixed
+    alien_gate = dict(INERT_CELLS)
+    alien_gate[("not-a-gate", "x")] = {"kind": "hold"}
+    assert "unknown gate" in refusal_message(lambda: h6_every_dimension_is_measurable(bindings, alien_gate))
+    alien_dimension = dict(INERT_CELLS)
+    alien_dimension[("compositional-corruption", "nope")] = {"kind": "hold"}
+    assert "no certified case ablates" in refusal_message(
+        lambda: h6_every_dimension_is_measurable(bindings, alien_dimension))
+    alien_rung = dict(INERT_CELLS)
+    alien_rung[("schema-drift", "docs-placement")] = {"kind": "verdict-equal",
+                                                      "rungs": ("system-prompt-rot", "no-such-rung")}
+    assert "is not in the corpus" in refusal_message(lambda: h6_every_dimension_is_measurable(bindings, alien_rung))
+    assert refusal_message(lambda: 42) == ""
+    assertions += 8
+    # R302: the twenty-fifth gate is bound from its own registered slice, because the corpus cannot reach it -
+    # every injected rule there fits its case's schema, so the gate is inert on the recorded folds and an
+    # ablation of it would measure nothing. The slice is the population where it is not inert.
+    signature = _slice_readings(DEFAULT_SLICE)
+    assert signature["harm_removed"] == {"leakage_off": 0.95, "leakage_on": 0}
+    assert signature["cost_paid"]["retention_on"] == signature["cost_paid"]["retention_off"] == 1
+    assert signature["output"] == {"abstention_off": 0, "abstention_on": 1}
+    assert report["coverage"] == {"in_table": 24, "slices": 1, "gates": 25}
+    assert h2_reachability(rows, (signature,))["slices_neutralised"] == 1
+    assertions += 5
+    slice_doc = json.loads(DEFAULT_SLICE.read_text())
+    with tempfile.TemporaryDirectory() as td:
+        def slice_file(mutator: Callable[[dict[str, Any]], None]) -> Path:
+            doc = json.loads(json.dumps(slice_doc))
+            mutator(doc)
+            path = Path(td) / "slice.json"
+            path.write_text(json.dumps(doc))
+            return path
+
+        assert "still leaks" in refusal_message(lambda: _slice_readings(
+            slice_file(lambda d: d["arms"]["on"]["cross_schema"].__setitem__("leakage", 0.2))))
+        assert "leaks nothing" in refusal_message(lambda: _slice_readings(
+            slice_file(lambda d: d["arms"]["off"]["cross_schema"].__setitem__("leakage", 0))))
+        assert "changed same-schema retention" in refusal_message(lambda: _slice_readings(
+            slice_file(lambda d: d["arms"]["on"]["same_schema"].__setitem__("retention", 0.5))))
+        assert "does not rise" in refusal_message(lambda: _slice_readings(
+            slice_file(lambda d: d["arms"]["on"]["cross_schema"].__setitem__("abstention", 0))))
+        assert "not zero-cost" in refusal_message(lambda: _slice_readings(
+            slice_file(lambda d: d["cost"].__setitem__("model_calls", 12))))
+        assert "no off/on arms" in refusal_message(lambda: _slice_readings(
+            slice_file(lambda d: d.pop("arms"))))
+        assert "has no same_schema reading" in refusal_message(lambda: _slice_readings(
+            slice_file(lambda d: d["arms"]["off"].pop("same_schema"))))
+        assert "does not publish cross-schema leakage" in refusal_message(lambda: _slice_readings(
+            slice_file(lambda d: d["arms"]["on"]["cross_schema"].pop("leakage"))))
+    assertions += 8
+    flat_slice = dict(signature)
+    flat_slice["harm_removed"] = {"leakage_off": 0.95, "leakage_on": 0.95}
+    assert "removes no harm" in refusal_message(lambda: h2_reachability(rows, (flat_slice,)))
+    assertions += 1
     # The disposition map must cover every verdict the certified fixture actually produces: a native
     # verdict left out would be silently dropped by _summarise's explicit guard, so assert full cover.
     ri_gate = next(g for g in GATES if g["key"] == "revision-integrity")
@@ -725,10 +1093,14 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     pv_gate = next(g for g in GATES if g["key"] == "proposer-value")
     pv_verdicts = {c["expected"]["verdict"] for c in bindings["proposer-value"]}
     assert pv_verdicts == set(pv_gate["disposition"]), "pvGate disposition must cover every native verdict"
-    assertions += 11
+    for key in ("compositional-corruption", "adoption-arbitration", "scope-boundary"):
+        gate = next(g for g in GATES if g["key"] == key)
+        verdicts = {c["expected"]["verdict"] for c in bindings[key]}
+        assert verdicts == set(gate["disposition"]), f"{key}: disposition must cover every native verdict"
+    assertions += 14
     assertions += 6
     # H5 must be falsifiable: a silent verdict leaking into any filter gate is refused.
-    for key in ("obsolete-competition", "false-memory-resistance", "temporal-validity", "revision-integrity", "consolidation-fidelity", "dependency-tether", "schema-drift", "stability-plasticity", "context-pollution", "critical-fact-routing", "stale-revocation", "abstraction-lifecycle", "consistency-admission", "experience-gate", "proposer-value"):
+    for key in ("obsolete-competition", "false-memory-resistance", "temporal-validity", "revision-integrity", "consolidation-fidelity", "dependency-tether", "schema-drift", "stability-plasticity", "context-pollution", "critical-fact-routing", "stale-revocation", "abstraction-lifecycle", "consistency-admission", "experience-gate", "proposer-value", "compositional-corruption", "adoption-arbitration", "scope-boundary"):
         silent_leak = {k: dict(v) for k, v in rows.items()}
         silent_leak[key] = dict(silent_leak[key])
         silent_leak[key]["fail_closed"] = 1
@@ -749,13 +1121,21 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
     # Malformed certified corpus: empty case list, mismatched manifest, malformed case id,
     # malformed expected reading and unreadable JSON are all refused, never defaulted.
     with tempfile.TemporaryDirectory() as td:
-        empty = Path(td) / "empty.json"
-        empty.write_text(json.dumps({"cases": []}))
-        probe = dict(GATES[0])
-        assert expect_refusal(lambda: _readings(probe, Path(td), manifests))
-        mismatch = Path(td) / "retrieval-admissibility.json"
-        mismatch.write_text(json.dumps({"cases": [{"id": "only-one", "expected": {}}]}))
-        assert expect_refusal(lambda: _readings(GATES[0], fixtures, Path(td)))
+        # Named after the gate under probe, not after a gate that used to be first: when the table is reordered
+        # a fixture named for another gate turns this into a missing-file test, which passes while testing
+        # nothing. Asserting the refusal's words is what keeps that from happening silently.
+        head = GATES[0]
+        empty_dir = Path(td) / "empty"
+        empty_dir.mkdir()
+        (empty_dir / f"{head['key']}.json").write_text(json.dumps({"cases": []}))
+        (empty_dir / f"{head['key']}.json").write_text(json.dumps({"cases": []}))
+        (Path(td) / f"{head['key']}.json").write_text(json.dumps({"cases": []}))
+        assert "has no cases" in refusal_message(lambda: _readings(head, empty_dir, manifests))
+        short = Path(td) / "short"
+        short.mkdir()
+        (short / f"{head['key']}.json").write_text(json.dumps({"cases": [{"id": "only-one", "expected": {}}]}))
+        assert "manifest case count differs" in refusal_message(
+            lambda: _readings(head, fixtures, short))
         # malformed case: input is not an object
         badcase_fx = Path(td) / "badcase.json"
         badcase_fx.write_text(json.dumps({"cases": [{"id": "x", "input": "not-an-object"}]}))
@@ -777,6 +1157,32 @@ def self_test(fixtures: Path, manifests: Path, products: Path) -> int:
         broken.write_text("{ not valid json")
         assert expect_refusal(lambda: _load(broken))
     assertions += 5
+    # The shipped-product call has three distinct failure modes, and a review of the tool would otherwise have to
+    # trust that they are handled: a module that throws, a module that logs on import (so stdout is not JSON), and
+    # a call that returns a shape with fewer rows than the corpus. All three are refused, never averaged away.
+    with tempfile.TemporaryDirectory() as td:
+        def stub_dir(body: Callable[[str], str]) -> Path:
+            out = Path(td) / f"stub{len(list(Path(td).iterdir()))}"
+            out.mkdir()
+            for gate in GATES:
+                (out / f"{gate['tsmod']}.js").write_text(body(gate["tsfn"]))
+            return out
+
+        throwing = stub_dir(lambda fn: f"module.exports.{fn}=()=>{{throw new Error('boom')}};")
+        assert "TS product call failed" in refusal_message(lambda: _product_readings(bindings, throwing))
+        noisy = stub_dir(lambda fn: f"console.log('noise on import');module.exports.{fn}=(i)=>i;")
+        assert "returned non-JSON" in refusal_message(lambda: _product_readings(bindings, noisy))
+    assertions += 2
+    # A gate's native verdict outside its declared disposition map, and a gate with no map whose verdict cannot
+    # be classified, are both refused: folding either into a default is how a new rung silently becomes clean.
+    def alien_verdict(case: dict[str, Any]) -> None:
+        case["expected"]["verdict"] = "ban"
+
+    mapped = refusal_message(lambda: _summarise(mutate("compositional-corruption", alien_verdict)))
+    assert "missing from disposition map" in mapped
+    unmapped = refusal_message(lambda: _summarise(mutate("obsolete-competition", alien_verdict)))
+    assert "could not be classified" in unmapped
+    assertions += 4
     return assertions
 
 
@@ -785,6 +1191,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fixtures", type=Path, default=DEFAULT_FIXTURES)
     p.add_argument("--manifests", type=Path, default=DEFAULT_MANIFESTS)
     p.add_argument("--products", type=Path, default=DEFAULT_PRODUCTS)
+    p.add_argument("--slice", dest="slice_path", type=Path, default=DEFAULT_SLICE,
+                   help="the signature gate's registered slice (the one gate the corpus cannot reach)")
     p.add_argument("--write", type=Path, help="write the replay report to this path")
     p.add_argument("--self-test", action="store_true")
     args = p.parse_args(argv)
@@ -793,13 +1201,13 @@ def main(argv: list[str] | None = None) -> int:
             total = self_test(args.fixtures, args.manifests, args.products)
             print(f"self-test: ok ({total} assertions)")
         else:
-            report = build_report(args.fixtures, args.manifests, args.products)
+            report = build_report(args.fixtures, args.manifests, args.products, args.slice_path)
             if args.write:
                 args.write.parent.mkdir(parents=True, exist_ok=True)
                 args.write.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
                 print(f"wrote {args.write}")
             print(json.dumps(report, ensure_ascii=False, indent=2))
-            print("REPLAY: all five hypotheses HELD", flush=True)
+            print("REPLAY: all six hypotheses HELD", flush=True)
     except Refusal as error:
         print(f"REFUSED: {error}", file=sys.stderr)
         return 2

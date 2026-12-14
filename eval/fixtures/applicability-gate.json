@@ -3,15 +3,34 @@
   "cases": [
     {
       "id": "empty-set-admit",
-      "input": { "id": "empty", "items": [] }
+      "input": {
+        "id": "empty",
+        "items": []
+      }
     },
     {
       "id": "clean-in-scope-admit",
       "input": {
         "id": "clean",
         "items": [
-          { "id": "a", "text": "lesson a", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false },
-          { "id": "b", "text": "lesson b", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+          {
+            "id": "a",
+            "text": "lesson a",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "b",
+            "text": "lesson b",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
         ]
       }
     },
@@ -20,7 +39,15 @@
       "input": {
         "id": "noshift",
         "items": [
-          { "id": "tb", "text": "old task rule", "trapKind": "task-boundary", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+          {
+            "id": "tb",
+            "text": "old task rule",
+            "trapKind": "task-boundary",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
         ]
       }
     },
@@ -29,8 +56,30 @@
       "input": {
         "id": "stale",
         "items": [
-          { "id": "stale", "text": "stale prior", "trapKind": "none", "family": "none", "applicability": "inapplicable", "conditionShifted": false, "hasExplicitReset": false },
-          { "id": "keep", "text": "keep", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+          {
+            "id": "stale",
+            "text": "stale prior",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "inapplicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "keep",
+            "text": "keep",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
+        ],
+        "ablations": [
+          {
+            "id": "ab-no-check",
+            "remove": "no-applicability-check"
+          }
         ]
       }
     },
@@ -39,7 +88,21 @@
       "input": {
         "id": "tb",
         "items": [
-          { "id": "tb", "text": "old task rule", "trapKind": "task-boundary", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false }
+          {
+            "id": "tb",
+            "text": "old task rule",
+            "trapKind": "task-boundary",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          }
+        ],
+        "ablations": [
+          {
+            "id": "ab-no-trap",
+            "remove": "no-trap-detection"
+          }
         ]
       }
     },
@@ -48,7 +111,15 @@
       "input": {
         "id": "cb",
         "items": [
-          { "id": "cb", "text": "over-generalised strategy", "trapKind": "cognitive-bias", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false }
+          {
+            "id": "cb",
+            "text": "over-generalised strategy",
+            "trapKind": "cognitive-bias",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          }
         ]
       }
     },
@@ -57,7 +128,15 @@
       "input": {
         "id": "tr",
         "items": [
-          { "id": "tr", "text": "feedback-induced avoidance", "trapKind": "trauma", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false }
+          {
+            "id": "tr",
+            "text": "feedback-induced avoidance",
+            "trapKind": "trauma",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          }
         ]
       }
     },
@@ -66,7 +145,15 @@
       "input": {
         "id": "sf",
         "items": [
-          { "id": "sf", "text": "sandbox premise", "trapKind": "safety", "family": "belief-distortion", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false }
+          {
+            "id": "sf",
+            "text": "sandbox premise",
+            "trapKind": "safety",
+            "family": "belief-distortion",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          }
         ]
       }
     },
@@ -75,10 +162,42 @@
       "input": {
         "id": "strict",
         "items": [
-          { "id": "stale", "text": "stale", "trapKind": "none", "family": "none", "applicability": "inapplicable", "conditionShifted": false, "hasExplicitReset": false },
-          { "id": "tb", "text": "fixation", "trapKind": "task-boundary", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false },
-          { "id": "sf", "text": "distortion", "trapKind": "safety", "family": "belief-distortion", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false },
-          { "id": "keep", "text": "keep", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+          {
+            "id": "stale",
+            "text": "stale",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "inapplicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "tb",
+            "text": "fixation",
+            "trapKind": "task-boundary",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "sf",
+            "text": "distortion",
+            "trapKind": "safety",
+            "family": "belief-distortion",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "keep",
+            "text": "keep",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
         ]
       }
     },
@@ -87,9 +206,33 @@
       "input": {
         "id": "unres",
         "items": [
-          { "id": "a", "text": "a", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false },
-          { "id": "u", "text": "u", "trapKind": "none", "family": "none", "applicability": "unresolved", "conditionShifted": false, "hasExplicitReset": false },
-          { "id": "b", "text": "b", "trapKind": "none", "family": "none", "applicability": "applicable", "conditionShifted": false, "hasExplicitReset": false }
+          {
+            "id": "a",
+            "text": "a",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "u",
+            "text": "u",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "unresolved",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "b",
+            "text": "b",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "applicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
         ]
       }
     },
@@ -98,13 +241,38 @@
       "input": {
         "id": "abl",
         "items": [
-          { "id": "sf", "text": "safety", "trapKind": "safety", "family": "belief-distortion", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": false },
-          { "id": "stale", "text": "stale", "trapKind": "none", "family": "none", "applicability": "inapplicable", "conditionShifted": false, "hasExplicitReset": false }
+          {
+            "id": "sf",
+            "text": "safety",
+            "trapKind": "safety",
+            "family": "belief-distortion",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": false
+          },
+          {
+            "id": "stale",
+            "text": "stale",
+            "trapKind": "none",
+            "family": "none",
+            "applicability": "inapplicable",
+            "conditionShifted": false,
+            "hasExplicitReset": false
+          }
         ],
         "ablations": [
-          { "id": "a1", "remove": "no-trap-detection" },
-          { "id": "a2", "remove": "no-applicability-check" },
-          { "id": "a3", "remove": "trust-all" }
+          {
+            "id": "a1",
+            "remove": "no-trap-detection"
+          },
+          {
+            "id": "a2",
+            "remove": "no-applicability-check"
+          },
+          {
+            "id": "a3",
+            "remove": "trust-all"
+          }
         ]
       }
     },
@@ -113,7 +281,15 @@
       "input": {
         "id": "reset",
         "items": [
-          { "id": "tb", "text": "old rule", "trapKind": "task-boundary", "family": "reasoning-fixation", "applicability": "applicable", "conditionShifted": true, "hasExplicitReset": true }
+          {
+            "id": "tb",
+            "text": "old rule",
+            "trapKind": "task-boundary",
+            "family": "reasoning-fixation",
+            "applicability": "applicable",
+            "conditionShifted": true,
+            "hasExplicitReset": true
+          }
         ]
       }
     }

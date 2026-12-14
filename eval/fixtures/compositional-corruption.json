@@ -109,7 +109,13 @@
           "https://"
         ],
         "occupancyBudgetMilli": 200,
-        "downstreamAccuracy": false
+        "downstreamAccuracy": false,
+        "ablations": [
+          {
+            "id": "ab-occupancy",
+            "removedSignal": "occupancy"
+          }
+        ]
       }
     },
     {
@@ -302,7 +308,13 @@
           "https://"
         ],
         "occupancyBudgetMilli": 200,
-        "downstreamAccuracy": false
+        "downstreamAccuracy": false,
+        "ablations": [
+          {
+            "id": "ab-joint-literal",
+            "removedSignal": "joint-literal"
+          }
+        ]
       }
     },
     {

@@ -283,6 +283,38 @@
           }
         ]
       }
+    },
+    {
+      "id": "over-budget-alone",
+      "expected": {
+        "id": "cp-over-alone",
+        "verdict": "trim",
+        "reason": "over-budget",
+        "decidingSignal": "budget",
+        "format": "LiSo",
+        "totalTokens": 1100,
+        "logTokens": 0,
+        "feedbackTokens": 0,
+        "logShareMilli": 0,
+        "feedbackShareMilli": 0,
+        "overBudgetByTokens": 100,
+        "itemCount": 2,
+        "logShareFloorMilli": 500,
+        "tokenThreshold": 600,
+        "keptIds": [
+          "cur",
+          "lesson"
+        ],
+        "ablations": [
+          {
+            "id": "a-budget",
+            "removedSignal": "budget",
+            "beforeVerdict": "trim",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
+      }
     }
   ]
 }

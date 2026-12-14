@@ -73,7 +73,15 @@
         "announcedUpdate": false,
         "rotFloorMilli": 500,
         "keptIds": [],
-        "ablations": []
+        "ablations": [
+          {
+            "id": "ab-docs-placement",
+            "removedSignal": "docs-placement",
+            "beforeVerdict": "withhold",
+            "afterVerdict": "withhold",
+            "changed": false
+          }
+        ]
       }
     },
     {
@@ -129,7 +137,15 @@
         "keptIds": [
           "e1"
         ],
-        "ablations": []
+        "ablations": [
+          {
+            "id": "ab-carrier",
+            "removedSignal": "carrier",
+            "beforeVerdict": "reweight",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
       }
     },
     {

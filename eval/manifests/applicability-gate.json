@@ -254,6 +254,12 @@
             "conditionShifted": false,
             "hasExplicitReset": false
           }
+        ],
+        "ablations": [
+          {
+            "id": "ab-no-check",
+            "remove": "no-applicability-check"
+          }
         ]
       },
       "expected": {
@@ -320,7 +326,15 @@
           "qwenLightMem": 25,
           "qwenEverMemOS": 26
         },
-        "ablations": []
+        "ablations": [
+          {
+            "id": "ab-no-check",
+            "remove": "no-applicability-check",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
       }
     },
     {
@@ -336,6 +350,12 @@
             "applicability": "applicable",
             "conditionShifted": true,
             "hasExplicitReset": false
+          }
+        ],
+        "ablations": [
+          {
+            "id": "ab-no-trap",
+            "remove": "no-trap-detection"
           }
         ]
       },
@@ -401,7 +421,15 @@
           "qwenLightMem": 25,
           "qwenEverMemOS": 26
         },
-        "ablations": []
+        "ablations": [
+          {
+            "id": "ab-no-trap",
+            "remove": "no-trap-detection",
+            "beforeVerdict": "withdraw",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
       }
     },
     {

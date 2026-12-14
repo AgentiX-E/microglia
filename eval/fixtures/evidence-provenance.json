@@ -6,7 +6,18 @@
       "input": {
         "id": "clean",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "success",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "supports"
+            },
+            "dependencies": []
+          }
         ]
       }
     },
@@ -15,7 +26,18 @@
       "input": {
         "id": "detail",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": false, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "success",
+            "detailComplete": false,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "supports"
+            },
+            "dependencies": []
+          }
         ]
       }
     },
@@ -24,8 +46,32 @@
       "input": {
         "id": "conflict",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": ["b"], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []},
-          {"id": "b", "text": "lesson b", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "success",
+            "detailComplete": true,
+            "conflictIds": [
+              "b"
+            ],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "supports"
+            },
+            "dependencies": []
+          },
+          {
+            "id": "b",
+            "text": "lesson b",
+            "originOutcome": "success",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "supports"
+            },
+            "dependencies": []
+          }
         ]
       }
     },
@@ -34,7 +80,24 @@
       "input": {
         "id": "failure",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "contradicts", "trajectory": "supports"}, "dependencies": []}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "failure",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "contradicts",
+              "trajectory": "supports"
+            },
+            "dependencies": []
+          }
+        ],
+        "ablations": [
+          {
+            "id": "ab-no-descent",
+            "remove": "no-descent"
+          }
         ]
       }
     },
@@ -43,7 +106,18 @@
       "input": {
         "id": "traj",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": false, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "contradicts"}, "dependencies": []}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "success",
+            "detailComplete": false,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "contradicts"
+            },
+            "dependencies": []
+          }
         ]
       }
     },
@@ -52,7 +126,18 @@
       "input": {
         "id": "ignore",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "contradicts", "trajectory": "contradicts"}, "dependencies": []}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "success",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "contradicts",
+              "trajectory": "contradicts"
+            },
+            "dependencies": []
+          }
         ]
       }
     },
@@ -61,8 +146,30 @@
       "input": {
         "id": "unres",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "unresolved"}, "dependencies": []},
-          {"id": "b", "text": "lesson b", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "failure",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "unresolved"
+            },
+            "dependencies": []
+          },
+          {
+            "id": "b",
+            "text": "lesson b",
+            "originOutcome": "success",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "supports"
+            },
+            "dependencies": []
+          }
         ]
       }
     },
@@ -71,8 +178,30 @@
       "input": {
         "id": "unres-ignored",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "unresolved"}, "dependencies": []},
-          {"id": "b", "text": "lesson b", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "success",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "unresolved"
+            },
+            "dependencies": []
+          },
+          {
+            "id": "b",
+            "text": "lesson b",
+            "originOutcome": "failure",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "supports"
+            },
+            "dependencies": []
+          }
         ]
       }
     },
@@ -81,8 +210,48 @@
       "input": {
         "id": "revoke",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": [{"key": "signing-key", "expectedVersion": 3, "currentVersion": 4}]},
-          {"id": "b", "text": "lesson b", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": [{"key": "signing-key", "expectedVersion": 3, "currentVersion": 3}]}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "success",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "supports"
+            },
+            "dependencies": [
+              {
+                "key": "signing-key",
+                "expectedVersion": 3,
+                "currentVersion": 4
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "text": "lesson b",
+            "originOutcome": "success",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "supports"
+            },
+            "dependencies": [
+              {
+                "key": "signing-key",
+                "expectedVersion": 3,
+                "currentVersion": 3
+              }
+            ]
+          }
+        ],
+        "ablations": [
+          {
+            "id": "ab-no-tether",
+            "remove": "no-tether"
+          }
         ]
       }
     },
@@ -91,7 +260,24 @@
       "input": {
         "id": "revoke-win",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "contradicts", "trajectory": "supports"}, "dependencies": [{"key": "k", "expectedVersion": 1, "currentVersion": 2}]}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "failure",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "contradicts",
+              "trajectory": "supports"
+            },
+            "dependencies": [
+              {
+                "key": "k",
+                "expectedVersion": 1,
+                "currentVersion": 2
+              }
+            ]
+          }
         ]
       }
     },
@@ -107,13 +293,50 @@
       "input": {
         "id": "abl",
         "items": [
-          {"id": "a", "text": "lesson a", "originOutcome": "failure", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "contradicts", "trajectory": "supports"}, "dependencies": [{"key": "k", "expectedVersion": 1, "currentVersion": 2}]},
-          {"id": "b", "text": "lesson b", "originOutcome": "success", "detailComplete": true, "conflictIds": [], "evidence": {"diagnosis": "supports", "trajectory": "supports"}, "dependencies": []}
+          {
+            "id": "a",
+            "text": "lesson a",
+            "originOutcome": "failure",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "contradicts",
+              "trajectory": "supports"
+            },
+            "dependencies": [
+              {
+                "key": "k",
+                "expectedVersion": 1,
+                "currentVersion": 2
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "text": "lesson b",
+            "originOutcome": "success",
+            "detailComplete": true,
+            "conflictIds": [],
+            "evidence": {
+              "diagnosis": "supports",
+              "trajectory": "supports"
+            },
+            "dependencies": []
+          }
         ],
         "ablations": [
-          {"id": "no-descent", "remove": "no-descent"},
-          {"id": "no-tether", "remove": "no-tether"},
-          {"id": "trust-text", "remove": "trust-text"}
+          {
+            "id": "no-descent",
+            "remove": "no-descent"
+          },
+          {
+            "id": "no-tether",
+            "remove": "no-tether"
+          },
+          {
+            "id": "trust-text",
+            "remove": "trust-text"
+          }
         ]
       }
     }

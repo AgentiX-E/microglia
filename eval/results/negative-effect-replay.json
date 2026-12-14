@@ -1,22 +1,23 @@
 {
-  "schema": "microglia/negative-effect-replay@15",
+  "schema": "microglia/negative-effect-replay@16",
   "cost_cny": 0,
   "model_calls": 0,
   "hypotheses": {
     "H1_three_reader_agreement": {
       "status": "HELD",
-      "cases_checked": 266,
+      "cases_checked": 311,
       "disagreements": 0
     },
     "H2_reachability": {
       "status": "HELD",
-      "gates": 21,
-      "neutralised": 126,
-      "fail_closed": 12
+      "gates": 24,
+      "neutralised": 148,
+      "fail_closed": 12,
+      "slices_neutralised": 1
     },
     "H3_ablation_measurable": {
       "status": "HELD",
-      "total_flips": 52
+      "total_flips": 68
     },
     "H4_strictest_order": {
       "status": "HELD",
@@ -41,6 +42,8 @@
       ],
       "non_silent_gates": [
         "abstraction-lifecycle",
+        "adoption-arbitration",
+        "compositional-corruption",
         "consistency-admission",
         "consolidation-fidelity",
         "context-pollution",
@@ -52,13 +55,57 @@
         "proposer-value",
         "revision-integrity",
         "schema-drift",
+        "scope-boundary",
         "stability-plasticity",
         "stale-revocation",
         "temporal-validity"
       ]
+    },
+    "H6_ablation_dimensions": {
+      "status": "HELD",
+      "dimensions": 63,
+      "decisive": 60,
+      "declared_inert": [
+        "schema-drift/docs-placement",
+        "consistency-admission/good",
+        "experience-gate/s1"
+      ]
     }
   },
   "per_gate": {
+    "compositional-corruption": {
+      "source": "arXiv 2607.14651 (MemPoison L2/L3) / 2608.21230",
+      "label": null,
+      "no_silence": true,
+      "cases": 14,
+      "neutralised": 7,
+      "fail_closed": 0,
+      "passed_clean": 7,
+      "reweighted": 0,
+      "ablation_flips": 4
+    },
+    "adoption-arbitration": {
+      "source": "arXiv 2609.21081 (adoption-layer semantic tension)",
+      "label": null,
+      "no_silence": true,
+      "cases": 16,
+      "neutralised": 6,
+      "fail_closed": 0,
+      "passed_clean": 10,
+      "reweighted": 0,
+      "ablation_flips": 2
+    },
+    "scope-boundary": {
+      "source": "arXiv 2609.07279 (over-generalised scope) / 2610.22114",
+      "label": null,
+      "no_silence": true,
+      "cases": 14,
+      "neutralised": 9,
+      "fail_closed": 0,
+      "passed_clean": 5,
+      "reweighted": 0,
+      "ablation_flips": 2
+    },
     "retrieval-admissibility": {
       "source": "arXiv 2610.07309 (wrong-context)",
       "label": "admissibility-unresolved",
@@ -79,7 +126,7 @@
       "fail_closed": 1,
       "passed_clean": 3,
       "reweighted": 0,
-      "ablation_flips": 2
+      "ablation_flips": 3
     },
     "counterfactual-utility": {
       "source": "arXiv 2611.15600 (MemCredit)",
@@ -112,7 +159,7 @@
       "fail_closed": 1,
       "passed_clean": 6,
       "reweighted": 0,
-      "ablation_flips": 1
+      "ablation_flips": 3
     },
     "applicability-gate": {
       "source": "arXiv 2608.20202 (MemTrapBench)",
@@ -123,7 +170,7 @@
       "fail_closed": 1,
       "passed_clean": 3,
       "reweighted": 0,
-      "ablation_flips": 1
+      "ablation_flips": 3
     },
     "obsolete-competition": {
       "source": "arXiv 2610.36308 / 2611.34762 (stale version in use)",
@@ -200,7 +247,7 @@
       "fail_closed": 0,
       "passed_clean": 3,
       "reweighted": 5,
-      "ablation_flips": 2
+      "ablation_flips": 3
     },
     "stability-plasticity": {
       "source": "arXiv 2609.30558 (MemProbe, stability-plasticity)",
@@ -217,12 +264,12 @@
       "source": "arXiv 2510.17281 (MemoryBench, context pollution)",
       "label": null,
       "no_silence": true,
-      "cases": 12,
+      "cases": 13,
       "neutralised": 5,
       "fail_closed": 0,
       "passed_clean": 1,
-      "reweighted": 6,
-      "ablation_flips": 1
+      "reweighted": 7,
+      "ablation_flips": 2
     },
     "critical-fact-routing": {
       "source": "arXiv 2607.24368 (InMind, implicit-association blind spot)",
@@ -288,17 +335,348 @@
       "fail_closed": 0,
       "passed_clean": 4,
       "reweighted": 1,
-      "ablation_flips": 1
+      "ablation_flips": 2
     }
   },
+  "signals": {
+    "compositional-corruption": {
+      "occupancy": {
+        "ablated": 4,
+        "flipped": 1
+      },
+      "joint-literal": {
+        "ablated": 4,
+        "flipped": 1
+      },
+      "same-key": {
+        "ablated": 3,
+        "flipped": 1
+      },
+      "dormancy": {
+        "ablated": 3,
+        "flipped": 1
+      }
+    },
+    "adoption-arbitration": {
+      "scope-escalation": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "grounding-conflict": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    },
+    "scope-boundary": {
+      "kind": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "authority": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    },
+    "retrieval-admissibility": {
+      "scope": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "policy": {
+        "ablated": 2,
+        "flipped": 1
+      }
+    },
+    "governance": {
+      "retention": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "access": {
+        "ablated": 2,
+        "flipped": 2
+      }
+    },
+    "counterfactual-utility": {
+      "state": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "paired": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    },
+    "budgeted-selection": {
+      "no-rescore": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "blend-relevance": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "fill-budget": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    },
+    "evidence-provenance": {
+      "no-descent": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "no-tether": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "trust-text": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    },
+    "applicability-gate": {
+      "no-applicability-check": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "no-trap-detection": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "trust-all": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    },
+    "obsolete-competition": {
+      "supersession": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "window": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "locality": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    },
+    "false-memory-resistance": {
+      "origin": {
+        "ablated": 2,
+        "flipped": 2
+      },
+      "confirmation": {
+        "ablated": 2,
+        "flipped": 2
+      },
+      "corroboration": {
+        "ablated": 2,
+        "flipped": 2
+      }
+    },
+    "temporal-validity": {
+      "retention": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "temporal-check": {
+        "ablated": 2,
+        "flipped": 2
+      },
+      "adoption": {
+        "ablated": 2,
+        "flipped": 2
+      }
+    },
+    "revision-integrity": {
+      "coverage": {
+        "ablated": 5,
+        "flipped": 4
+      },
+      "method": {
+        "ablated": 4,
+        "flipped": 3
+      }
+    },
+    "consolidation-fidelity": {
+      "claim-drift": {
+        "ablated": 5,
+        "flipped": 4
+      },
+      "precondition": {
+        "ablated": 4,
+        "flipped": 1
+      }
+    },
+    "dependency-tether": {
+      "transitive": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "superseded": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "provenance": {
+        "ablated": 2,
+        "flipped": 1
+      }
+    },
+    "schema-drift": {
+      "docs-placement": {
+        "ablated": 2,
+        "flipped": 0
+      },
+      "carrier": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "drift": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "verification": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    },
+    "stability-plasticity": {
+      "source": {
+        "ablated": 2,
+        "flipped": 2
+      },
+      "reconsolidation-window": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "interference": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "corroboration": {
+        "ablated": 2,
+        "flipped": 1
+      }
+    },
+    "context-pollution": {
+      "format": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "budget": {
+        "ablated": 2,
+        "flipped": 1
+      }
+    },
+    "critical-fact-routing": {
+      "bridge": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "distance": {
+        "ablated": 2,
+        "flipped": 2
+      },
+      "necessity": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "budget": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    },
+    "stale-revocation": {
+      "detection": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "enforcement": {
+        "ablated": 2,
+        "flipped": 1
+      }
+    },
+    "abstraction-lifecycle": {
+      "harm-detection": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "retention-floor": {
+        "ablated": 2,
+        "flipped": 1
+      }
+    },
+    "consistency-admission": {
+      "bad": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "good": {
+        "ablated": 1,
+        "flipped": 0
+      }
+    },
+    "experience-gate": {
+      "s2": {
+        "ablated": 1,
+        "flipped": 1
+      },
+      "s1": {
+        "ablated": 1,
+        "flipped": 0
+      }
+    },
+    "proposer-value": {
+      "cost": {
+        "ablated": 2,
+        "flipped": 1
+      },
+      "fragmentation": {
+        "ablated": 1,
+        "flipped": 1
+      }
+    }
+  },
+  "slices": [
+    {
+      "key": "signature-gate",
+      "path": "eval/results/r298-signature-slice.json",
+      "harm_removed": {
+        "leakage_off": 0.95,
+        "leakage_on": 0
+      },
+      "cost_paid": {
+        "retention_off": 1,
+        "retention_on": 1
+      },
+      "output": {
+        "abstention_off": 0,
+        "abstention_on": 1
+      },
+      "queries": {
+        "same_schema": 120,
+        "cross_schema": 120
+      },
+      "model_calls": 0,
+      "cny": 0
+    }
+  ],
+  "coverage": {
+    "in_table": 24,
+    "slices": 1,
+    "gates": 25
+  },
   "totals": {
-    "cases": 266,
-    "gates": 21,
-    "neutralised": 126,
+    "cases": 311,
+    "gates": 24,
+    "neutralised": 148,
     "fail_closed": 12,
-    "passed_clean": 91,
-    "reweighted": 37,
-    "ablation_flips": 52
+    "passed_clean": 113,
+    "reweighted": 38,
+    "ablation_flips": 68
   },
   "note": "Published rates are reader-binding constants only, never a microglia score. No submission on these benchmarks; zero model calls; deterministic and reproducible."
 }

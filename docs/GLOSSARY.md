@@ -3597,6 +3597,36 @@ declares a set's size once and every reader derives the ladder's `candidateCount
 certified a gate pricing a different count is impossible to write — the one wiring bug unique to a set-level gate.
 
 
+### Ablation dimension (R302)
+
+What a gate's ablation removed, named by the gate itself. Six vocabularies exist across the twenty-four gates
+(`removedSignal`, `removedDimension`, `remove`, `removedGuard`, `removedCandidateId`, `removedStageId`); the replay
+declares which one each gate uses and refuses an entry that omits it or carries a second one. Without that
+declaration a cross-gate question cannot be asked at all: a matrix keyed on one name reads the other gates as
+unknown.
+
+### Decisive dimension (R302)
+
+An ablation dimension whose removal changes at least one certified verdict. Of the sixty-three dimensions across
+the twenty-four gates, sixty are decisive. A dimension that never decides is either a corpus gap (the fixture
+never asked the ablation on the case where that dimension alone fires) or one of the two structural cases below.
+
+### Declared inert cell (R302)
+
+A (gate, dimension) pair whose ablations never flip a verdict, declared with a reason the corpus can verify.
+`verdict-equal`: the dimension's rung and the next stricter rung share a verdict, so muting it changes the deciding
+reason but not the disposition (`schema-drift / docs-placement`). `hold`: a matched control sitting on the same case
+as a decisive dimension, which shows that removing *that* signal does not change a verdict it did not cause
+(`consistency-admission / good`, `experience-gate / s1`). A declaration that outlives its reason is refused.
+
+### Slice-bound gate (R302)
+
+A gate whose decision is a premise rather than a claim — the signature gate — and which the per-claim corpus
+therefore cannot reach: on the recorded folds every rule fits its own case's schema, so the gate is inert and an
+ablation of it would measure nothing. It is bound from its own registered slice instead (R298), where the readings
+are leakage, retention and abstention. Coverage is then reported as `in_table + slices = gates`, which is what makes
+"every gate is covered" checkable rather than a table with a hole in it.
+
 ### Context pollution (R257)
 
 The degradation that occurs when accumulated task/feedback logs are injected as if they were live context,

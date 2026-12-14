@@ -47,7 +47,15 @@
         "fragmentationFloorMilli": 300,
         "witnessFloorMilli": 500,
         "chainedCeilingMilli": 300,
-        "ablations": []
+        "ablations": [
+          {
+            "id": "ab-cost",
+            "removedSignal": "cost",
+            "beforeVerdict": "reject",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
       }
     },
     {

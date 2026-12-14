@@ -9,8 +9,16 @@
         "outputTokens": 200,
         "budgetTokens": 2000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 900 },
-          { "id": "lesson", "kind": "lesson", "tokens": 200 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 900
+          },
+          {
+            "id": "lesson",
+            "kind": "lesson",
+            "tokens": 200
+          }
         ]
       },
       "note": "Only live context and a lesson, no historical logs: inject everything -> admit/clean-context."
@@ -23,8 +31,16 @@
         "outputTokens": 200,
         "budgetTokens": 2000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 900 },
-          { "id": "old", "kind": "task-log", "tokens": 100 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 900
+          },
+          {
+            "id": "old",
+            "kind": "task-log",
+            "tokens": 100
+          }
         ]
       },
       "note": "A task log is present but only 10% of the context, below the 500 floor -> trim/log-present."
@@ -37,8 +53,16 @@
         "outputTokens": 200,
         "budgetTokens": 2000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 400 },
-          { "id": "fb", "kind": "feedback-log", "tokens": 600 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 400
+          },
+          {
+            "id": "fb",
+            "kind": "feedback-log",
+            "tokens": 600
+          }
         ]
       },
       "note": "On a LiSo task, feedback logs are 60% of the context and outweigh task logs -> trim/feedback-dominant."
@@ -51,8 +75,16 @@
         "outputTokens": 900,
         "budgetTokens": 2000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 300 },
-          { "id": "old", "kind": "task-log", "tokens": 700 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 300
+          },
+          {
+            "id": "old",
+            "kind": "task-log",
+            "tokens": 700
+          }
         ]
       },
       "note": "Short input, long output (SiLo): historical logs are 70% of the context. MemoryBench finds the memoryless backbone wins here -> memoryless/siLo-log-dominant."
@@ -65,8 +97,16 @@
         "outputTokens": 200,
         "budgetTokens": 1000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 900 },
-          { "id": "old", "kind": "task-log", "tokens": 600 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 900
+          },
+          {
+            "id": "old",
+            "kind": "task-log",
+            "tokens": 600
+          }
         ]
       },
       "note": "1500 tokens against a 1000 budget, over by 500 -> trim/over-budget even though the log share is below the floor."
@@ -90,8 +130,16 @@
         "outputTokens": 200,
         "budgetTokens": 2000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 500 },
-          { "id": "fb", "kind": "feedback-log", "tokens": 500 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 500
+          },
+          {
+            "id": "fb",
+            "kind": "feedback-log",
+            "tokens": 500
+          }
         ]
       },
       "note": "Log share exactly at floor 500 with feedback dominant: the gate is >=, so feedback-dominant fires."
@@ -104,8 +152,16 @@
         "outputTokens": 200,
         "budgetTokens": 1000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 900 },
-          { "id": "old", "kind": "task-log", "tokens": 100 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 900
+          },
+          {
+            "id": "old",
+            "kind": "task-log",
+            "tokens": 100
+          }
         ]
       },
       "note": "Total tokens exactly equal the budget: over-budget is a strict >, so it does not fire -> trim/log-present."
@@ -118,8 +174,16 @@
         "outputTokens": 700,
         "budgetTokens": 2000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 300 },
-          { "id": "old", "kind": "task-log", "tokens": 700 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 300
+          },
+          {
+            "id": "old",
+            "kind": "task-log",
+            "tokens": 700
+          }
         ]
       },
       "note": "Input 599 < 600 (short) and output 700 >= 600 (long): SiLo, so the format rung fires at log share 700."
@@ -132,8 +196,16 @@
         "outputTokens": 700,
         "budgetTokens": 2000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 300 },
-          { "id": "old", "kind": "task-log", "tokens": 700 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 300
+          },
+          {
+            "id": "old",
+            "kind": "task-log",
+            "tokens": 700
+          }
         ]
       },
       "note": "Input 600 >= 600 (long) and output 700 >= 600 (long): LiLo, not SiLo, so the format rung does not fire -> trim/log-present."
@@ -146,8 +218,16 @@
         "outputTokens": 900,
         "budgetTokens": 1000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 100 },
-          { "id": "old", "kind": "task-log", "tokens": 1900 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 100
+          },
+          {
+            "id": "old",
+            "kind": "task-log",
+            "tokens": 1900
+          }
         ]
       },
       "note": "SiLo log-dominant and over-budget fire together; the format rung is strictly more severe -> memoryless/siLo-log-dominant."
@@ -160,15 +240,57 @@
         "outputTokens": 900,
         "budgetTokens": 2000,
         "items": [
-          { "id": "cur", "kind": "current-context", "tokens": 200 },
-          { "id": "fb", "kind": "feedback-log", "tokens": 800 }
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 200
+          },
+          {
+            "id": "fb",
+            "kind": "feedback-log",
+            "tokens": 800
+          }
         ],
         "ablations": [
-          { "id": "a-format", "removedSignal": "format" },
-          { "id": "a-budget", "removedSignal": "budget" }
+          {
+            "id": "a-format",
+            "removedSignal": "format"
+          },
+          {
+            "id": "a-budget",
+            "removedSignal": "budget"
+          }
         ]
       },
       "note": "Baseline is memoryless on SiLo. Neutralising format drops it to trim (changed); neutralising budget (not firing) leaves memoryless (unchanged)."
+    },
+    {
+      "id": "over-budget-alone",
+      "note": "Budget is the only firing rung: no historical log at all, so log-present cannot fire, and the ablating budget leaves a clean context. Needs its own case because the over-budget case above also carries a task log, where the rung outranks log-present rather than deciding alone.",
+      "input": {
+        "id": "cp-over-alone",
+        "inputTokens": 800,
+        "outputTokens": 200,
+        "budgetTokens": 1000,
+        "items": [
+          {
+            "id": "cur",
+            "kind": "current-context",
+            "tokens": 900
+          },
+          {
+            "id": "lesson",
+            "kind": "lesson",
+            "tokens": 200
+          }
+        ],
+        "ablations": [
+          {
+            "id": "a-budget",
+            "removedSignal": "budget"
+          }
+        ]
+      }
     }
   ]
 }

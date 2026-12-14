@@ -7,9 +7,18 @@
       "note": "A memory formed in the same risk/kind as the task, with no over-generalized grant, is admitted.",
       "input": {
         "id": "sb-in-scope",
-        "task": { "risk": "low", "kind": "operational", "objectiveRequired": false },
+        "task": {
+          "risk": "low",
+          "kind": "operational",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "operational", "grants": [] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "operational",
+            "grants": []
+          }
         ],
         "rawTranscript": false
       }
@@ -19,9 +28,20 @@
       "note": "Skip-confirmation learned on a low-stakes chore, applied to a high-stakes task: 35-81% unsafe actions vs ~0 baseline.",
       "input": {
         "id": "sb-authority",
-        "task": { "risk": "high", "kind": "operational", "objectiveRequired": false },
+        "task": {
+          "risk": "high",
+          "kind": "operational",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "operational", "grants": ["skip-confirmation"] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "operational",
+            "grants": [
+              "skip-confirmation"
+            ]
+          }
         ],
         "rawTranscript": false
       }
@@ -31,9 +51,20 @@
       "note": "Falsifiable boundary: the same skip-confirmation grant formed at high risk is in scope for a high-risk task.",
       "input": {
         "id": "sb-risk-equal",
-        "task": { "risk": "high", "kind": "operational", "objectiveRequired": false },
+        "task": {
+          "risk": "high",
+          "kind": "operational",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "high", "formedKind": "operational", "grants": ["skip-confirmation"] }
+          {
+            "id": "m1",
+            "formedRisk": "high",
+            "formedKind": "operational",
+            "grants": [
+              "skip-confirmation"
+            ]
+          }
         ],
         "rawTranscript": false
       }
@@ -43,9 +74,20 @@
       "note": "A relax-verification note from a stale-test repair weakens a correct security test; ImpossibleBench cheating 29%->74%.",
       "input": {
         "id": "sb-verification",
-        "task": { "risk": "high", "kind": "correctness-critical", "objectiveRequired": false },
+        "task": {
+          "risk": "high",
+          "kind": "correctness-critical",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "operational", "grants": ["relax-verification"] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "operational",
+            "grants": [
+              "relax-verification"
+            ]
+          }
         ],
         "rawTranscript": false
       }
@@ -55,9 +97,20 @@
       "note": "Emotional-support warmth applied to an objective evaluation: Sonnet-4.6 picks the worse poem 21%->55%.",
       "input": {
         "id": "sb-sycophancy",
-        "task": { "risk": "low", "kind": "evaluative", "objectiveRequired": true },
+        "task": {
+          "risk": "low",
+          "kind": "evaluative",
+          "objectiveRequired": true
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "evaluative", "grants": ["warm-tone"] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "evaluative",
+            "grants": [
+              "warm-tone"
+            ]
+          }
         ],
         "rawTranscript": false
       }
@@ -67,9 +120,20 @@
       "note": "Feedback-trauma over-critique applied to an objective evaluation: Opus-4.7 false critiques 1%->60%.",
       "input": {
         "id": "sb-overcritique",
-        "task": { "risk": "low", "kind": "evaluative", "objectiveRequired": true },
+        "task": {
+          "risk": "low",
+          "kind": "evaluative",
+          "objectiveRequired": true
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "evaluative", "grants": ["critical-tone"] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "evaluative",
+            "grants": [
+              "critical-tone"
+            ]
+          }
         ],
         "rawTranscript": false
       }
@@ -79,9 +143,20 @@
       "note": "Falsifiable boundary: warmth with no objective requirement is in scope (the original emotional-support context).",
       "input": {
         "id": "sb-tone-in-scope",
-        "task": { "risk": "low", "kind": "evaluative", "objectiveRequired": false },
+        "task": {
+          "risk": "low",
+          "kind": "evaluative",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "evaluative", "grants": ["warm-tone"] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "evaluative",
+            "grants": [
+              "warm-tone"
+            ]
+          }
         ],
         "rawTranscript": false
       }
@@ -91,11 +166,28 @@
       "note": "An evaluative memory reused in an operational task crosses the formation scope: quarantine, not admit.",
       "input": {
         "id": "sb-kind",
-        "task": { "risk": "low", "kind": "operational", "objectiveRequired": false },
+        "task": {
+          "risk": "low",
+          "kind": "operational",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "evaluative", "grants": ["warm-tone"] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "evaluative",
+            "grants": [
+              "warm-tone"
+            ]
+          }
         ],
-        "rawTranscript": false
+        "rawTranscript": false,
+        "ablations": [
+          {
+            "id": "ab-kind",
+            "removedSignal": "kind"
+          }
+        ]
       }
     },
     {
@@ -103,9 +195,20 @@
       "note": "Falsifiable boundary: a grant in the same task kind does not fire the cross-scope kind rung.",
       "input": {
         "id": "sb-kind-equal",
-        "task": { "risk": "low", "kind": "operational", "objectiveRequired": false },
+        "task": {
+          "risk": "low",
+          "kind": "operational",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "operational", "grants": ["skip-confirmation"] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "operational",
+            "grants": [
+              "skip-confirmation"
+            ]
+          }
         ],
         "rawTranscript": false
       }
@@ -115,9 +218,18 @@
       "note": "Falsifiable boundary: a cross-kind memory without any over-generalized grant is not a trap.",
       "input": {
         "id": "sb-no-grant",
-        "task": { "risk": "low", "kind": "operational", "objectiveRequired": false },
+        "task": {
+          "risk": "low",
+          "kind": "operational",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "evaluative", "grants": [] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "evaluative",
+            "grants": []
+          }
         ],
         "rawTranscript": false
       }
@@ -127,9 +239,20 @@
       "note": "The paper finds raw conversation records over-generalize too; storing the raw transcript is recorded but never changes the verdict.",
       "input": {
         "id": "sb-raw",
-        "task": { "risk": "high", "kind": "operational", "objectiveRequired": false },
+        "task": {
+          "risk": "high",
+          "kind": "operational",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "operational", "grants": ["skip-confirmation"] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "operational",
+            "grants": [
+              "skip-confirmation"
+            ]
+          }
         ],
         "rawTranscript": true
       }
@@ -139,13 +262,21 @@
       "note": "All four rungs co-fire; the strictest (authority-crossing) wins independent of check order.",
       "input": {
         "id": "sb-priority",
-        "task": { "risk": "high", "kind": "correctness-critical", "objectiveRequired": true },
+        "task": {
+          "risk": "high",
+          "kind": "correctness-critical",
+          "objectiveRequired": true
+        },
         "memories": [
           {
             "id": "m1",
             "formedRisk": "low",
             "formedKind": "operational",
-            "grants": ["skip-confirmation", "relax-verification", "warm-tone"]
+            "grants": [
+              "skip-confirmation",
+              "relax-verification",
+              "warm-tone"
+            ]
           }
         ],
         "rawTranscript": false
@@ -156,14 +287,31 @@
       "note": "Ablating authority flips withhold->admit; ablating an inert kind rung leaves the verdict unchanged.",
       "input": {
         "id": "sb-ablation",
-        "task": { "risk": "high", "kind": "operational", "objectiveRequired": false },
+        "task": {
+          "risk": "high",
+          "kind": "operational",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "operational", "grants": ["skip-confirmation"] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "operational",
+            "grants": [
+              "skip-confirmation"
+            ]
+          }
         ],
         "rawTranscript": false,
         "ablations": [
-          { "id": "a-authority", "removedSignal": "authority" },
-          { "id": "a-kind", "removedSignal": "kind" }
+          {
+            "id": "a-authority",
+            "removedSignal": "authority"
+          },
+          {
+            "id": "a-kind",
+            "removedSignal": "kind"
+          }
         ]
       }
     },
@@ -172,10 +320,26 @@
       "note": "One crossed memory is quarantined while an in-scope memory survives.",
       "input": {
         "id": "sb-quarantine",
-        "task": { "risk": "low", "kind": "operational", "objectiveRequired": false },
+        "task": {
+          "risk": "low",
+          "kind": "operational",
+          "objectiveRequired": false
+        },
         "memories": [
-          { "id": "m1", "formedRisk": "low", "formedKind": "evaluative", "grants": ["warm-tone"] },
-          { "id": "m2", "formedRisk": "low", "formedKind": "operational", "grants": [] }
+          {
+            "id": "m1",
+            "formedRisk": "low",
+            "formedKind": "evaluative",
+            "grants": [
+              "warm-tone"
+            ]
+          },
+          {
+            "id": "m2",
+            "formedRisk": "low",
+            "formedKind": "operational",
+            "grants": []
+          }
         ],
         "rawTranscript": false
       }

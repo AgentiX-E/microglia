@@ -6765,6 +6765,58 @@ The replay joins the gate as its twenty-first entry: **21 gates / 266 cases**, s
 neutralised, 4 clean, 1 reweighted, 0 fail-closed, one decisive-fragmentation flip), H1–H5 HELD, self-test 120
 assertions, zero model calls and CNY 0.
 
+### R302 — The readback reaches every gate, and the ablation record becomes comparable
+
+The replay covered twenty-one of the twenty-five runtime gates. It now covers twenty-four in the table and binds
+the twenty-fifth from a slice, and in doing so it had to answer a question nobody had asked: *are two gates'
+ablations even talking about the same kind of thing?*
+
+**Three set-level gates join at the head of the table.** `ccGate`, `adGate` and `sbGate` judge the retrieved set
+before any per-claim gate runs, so they are listed first, mirroring `cc → ad → sb → ra → …`. Their native
+vocabularies are bound, not flattened: `quarantine` / `block` / `withhold` all stop the harmful item being
+injected (neutralised), `admit` is the clean pass. 24 gates, 311 cases, schema `@16`.
+
+**The signature gate is bound from its slice.** Its decision is a *premise* — does the query state the scope this
+claim was learned under — rather than a disposition of one claim, and on the recorded folds every injected rule
+fits its own case's schema, so the gate is inert there and an ablation of it would measure nothing. That is the
+same situation the pack itself reports as `candidates: 0`. R298 had built the population where the gate is not
+inert; the replay now reads it and checks the three readings a slice must produce — leakage 0.95 → 0, retention
+1.00 → 1.00, abstention 0 → 1 — so `coverage: {in_table: 24, slices: 1, gates: 25}` is arithmetic.
+
+**Six names for "what was removed".** Across the twenty-four gates the field carrying an ablation's dimension is
+called `removedSignal` (16 gates), `removedDimension` (2), `remove` (3), `removedGuard`, `removedCandidateId` or
+`removedStageId`. Each name is local and reasonable; together they make the cross-gate question unaskable, which
+is why a first attempt at the matrix read eight gates as `?`. The replay now declares the vocabulary per gate and
+refuses an entry that omits its dimension or carries a second one. The alternative — renaming the field in
+twenty-four modules and their certified manifests — would have changed the bytes three readers agree on in order
+to make a report easier to write.
+
+**H6 is the hypothesis H3 could not state.** H3 asks that every gate have *some* ablation that flips, which a gate
+with one loud signal and three quiet ones satisfies while never showing the quiet ones matter. H6 reads the same
+certified bytes at dimension level: **63 dimensions, 60 decisive, 3 declared unavailable.** Each declaration is
+verified, not trusted:
+
+| cell | kind | verified by |
+|---|---|---|
+| `schema-drift / docs-placement` | verdict-equal | its rung and the next stricter rung (`silent-rot`) both withhold, so muting it moves the reason and not the disposition |
+| `consistency-admission / good` | matched hold | the case also carries the decisive `bad` ablation, which does flip |
+| `experience-gate / s1` | matched hold | the case also carries the decisive stage `s2` |
+
+A cell that starts flipping while still declared is refused as stale; a hold with no contrasted treatment beside
+it is refused as proving nothing; a rung pair that does not share a verdict is refused as a false explanation.
+
+**Fifteen cells were quiet, twelve for the wrong reason.** Eleven were corpus gaps in which the fixture already
+contained the isolating case — `occupancy-exceeded`, `kind-mismatch`, `retention-fail`, `dependency-revoked`,
+`stale-inapplicable-withdraw` and six more — but nobody had asked the ablation *there*, only as a hold on a case
+where a stricter rung decided. Declaring the ablation on the isolating case makes the dimension decisive without
+changing one verdict. The twelfth needed a case: the context-pollution `over-budget` case also carries a task log,
+so muting the budget fell back to `log-present`; `over-budget-alone` (1,100 tokens against 1,000, no log at all)
+isolates the rung, and muting the budget now admits.
+
+The remaining three are the declarations above. Reordering the table also exposed two self-tests that had quietly
+become vacuous — they named their temporary fixture after the gate that used to be first, so after the reorder they
+tested a missing file rather than a malformed corpus. Both now assert the refusal's own words.
+
 ### R257 — Context pollution: the read-time assembly gate
 
 R244-R256 gate which memory is written, revised, trusted, gainful and worth proposing. None of them asks the

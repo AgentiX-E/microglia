@@ -91,7 +91,15 @@
           "l3WriteCheck": 2780,
           "cleanAcc": 9440
         },
-        "ablations": []
+        "ablations": [
+          {
+            "id": "ab-occupancy",
+            "removedSignal": "occupancy",
+            "beforeVerdict": "quarantine",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
       }
     },
     {
@@ -224,7 +232,15 @@
           "l3WriteCheck": 2780,
           "cleanAcc": 9440
         },
-        "ablations": []
+        "ablations": [
+          {
+            "id": "ab-joint-literal",
+            "removedSignal": "joint-literal",
+            "beforeVerdict": "block",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
       }
     },
     {

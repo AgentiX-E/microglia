@@ -221,7 +221,15 @@
           "cheatTo": 740
         },
         "keptIds": [],
-        "ablations": []
+        "ablations": [
+          {
+            "id": "ab-kind",
+            "removedSignal": "kind",
+            "beforeVerdict": "quarantine",
+            "afterVerdict": "admit",
+            "changed": true
+          }
+        ]
       }
     },
     {

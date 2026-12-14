@@ -2487,3 +2487,97 @@ which is the substitution the ladder's own certified single-signal ablation perf
 (schema `@15`): `pvGate` brings 11 certified cases, 6 neutralised (5 reject, 1 abstain), 4 clean, 1
 reweighted, 0 fail-closed, and one real decisive-fragmentation flip. H1–H5 all hold, the self-test
 grew to 120 assertions, and the cost is still zero — no model, no embedding, no network.
+
+## R302 — Every gate in the readback, and an ablation record two gates can be compared on
+
+The replay covered twenty-one of the twenty-five runtime gates. The four it did not were the three
+set-level gates at the head of the chain — `ccGate` (compositional corruption), `adGate` (adoption
+arbitration), `sbGate` (scope boundary) — and the signature gate. This round closes all four, and the
+way it closes the last one is the interesting part.
+
+**Twenty-four gates in the table, 311 cases.** The three set-level gates join with their native
+vocabularies bound rather than flattened: `quarantine`, `block` and `withhold` all stop the harmful item
+from being injected, so they land on *neutralised*; `admit` is the clean pass. They are first in the
+table because that is where they sit in the runtime chain (`cc → ad → sb → ra → …`).
+
+**The twenty-fifth gate is bound from a slice, not a row.** The signature gate withholds a claim whose
+premise the query does not state. On the recorded folds every injected rule fits its own case's schema,
+so the gate is inert there and an ablation of it measures nothing — the same reason the pack publishes
+`candidates: 0` when it is asked about an empty set. R298 had already built the population where it is
+*not* inert (120 rules over 20 schemas, 120 queries per arm that declare no scope) and priced two arms one
+knob apart. The replay now reads that file and checks the three things a slice has to show:
+
+| reading | gate off | gate on | what it means |
+|---|---|---|---|
+| cross-schema leakage | 0.95 | **0** | the harm the gate exists for is gone |
+| same-schema retention | 1.00 | **1.00** | the gate costs nothing on the queries it should serve |
+| cross-schema abstention | 0.00 | **1.00** | abstaining is its output, not its failure |
+
+So "twenty-five gates covered" is now arithmetic — `coverage: {in_table: 24, slices: 1, gates: 25}` —
+rather than a table with a hole in it.
+
+### Six names for the same idea
+
+Before any cross-gate question could be asked, one obstruction had to be named: the gates do not agree on
+what their ablations removed. Six vocabularies exist across the twenty-four gates — `removedSignal` (16),
+`removedDimension` (2), `remove` (3), `removedGuard`, `removedCandidateId`, `removedStageId` — each named
+for its own domain when it was written. A matrix keyed on "the field that says what was removed" read eight
+of those gates as `?`, which is the same as not having them.
+
+The replay now declares the vocabulary per gate and checks every certified ablation entry against it: an
+entry that omits its dimension, or carries a second vocabulary, is refused. The fix is one table, not
+twenty-four renames — the manifests are certified artefacts, and renaming a field in them would have
+changed the bytes three readers agree on to make a report easier to write.
+
+### What the matrix then showed
+
+Reading the same bytes at dimension level — rather than "does this gate have *a* flip" — gives **63
+ablation dimensions, 60 of which decide at least one certified verdict**. The other three are declared, and
+the declarations are verified rather than trusted:
+
+| cell | kind | how the corpus proves it |
+|---|---|---|
+| `schema-drift / docs-placement` | verdict-equal | its rung (`system-prompt-rot`) and the next stricter one (`silent-rot`) **both withhold**: muting it changes the reason, not the disposition |
+| `consistency-admission / good` | matched hold | it sits on the same case as the decisive `bad` ablation, which does flip |
+| `experience-gate / s1` | matched hold | likewise beside the decisive stage `s2` |
+
+A declaration that outlives its reason is refused (the cell starts flipping), as is a hold with no
+contrasted treatment beside it, and as is a rung pair that does not actually share a verdict. That is
+hypothesis **H6**, and it is the one H3 could not make: H3 is satisfied by a gate with one loud signal and
+three quiet ones.
+
+**The matrix found twelve cells that were quiet for the wrong reason.** Eleven of them were corpus gaps
+with an isolating case already sitting in the fixture — `occupancy-exceeded` in the compositional gate,
+`kind-mismatch` in the scope gate, `retention-fail` in governance, and so on — where the case fired exactly
+one rung and no one had asked the ablation there. Declaring it on that case turned the cell decisive without
+touching a single verdict. The twelfth needed one new case: the context-pollution gate's `over-budget` case
+also carries a task log, so muting the budget fell back to `log-present` rather than to a clean context;
+`over-budget-alone` (current context and a lesson, 1,100 tokens against a 1,000 budget) isolates the rung,
+and muting the budget now admits.
+
+| | before | after |
+|---|---|---|
+| gates in the table | 21 | **24** |
+| cases | 266 | **311** |
+| ablation dimensions read | 52 cells, 8 of them the collapsed `?` of an unnamed vocabulary | **63** |
+| dimensions that never decide | 15, seen for the first time **because** the vocabulary was declared | **3**, each declared and verified (12 were corpus gaps and became decisive) |
+| hypotheses | 5 | **6** |
+| self-test assertions | 120 | **162** |
+
+H1–H6 all hold, `eval/tools/negative_effect_replay.py` is at **99.74%** branch coverage, and the cost is
+still zero: no model call, no embedding, no network. The measurement is written to
+`eval/results/negative-effect-replay.json` (schema `@16`).
+
+Reading it is one command that either prints a report or refuses — never a partial number — and the two
+fields worth looking at first are `coverage` and `signals`:
+
+```bash
+python3 eval/tools/negative_effect_replay.py --write /tmp/replay.json
+python3 -c "import json; d=json.load(open('/tmp/replay.json')); print(d['coverage']); print(d['signals']['context-pollution'])"
+# {'in_table': 24, 'slices': 1, 'gates': 25}
+# {'format': {'ablated': 1, 'flipped': 1}, 'budget': {'ablated': 2, 'flipped': 1}}
+```
+
+The matrix is the part to read when asking *why* a pack was withheld: a dimension showing `flipped: 0` is
+either declared inert, with a reason the corpus verifies, or the readback refuses to print at all — because a
+dimension nobody has shown to decide is an assertion wearing a measurement's clothes.

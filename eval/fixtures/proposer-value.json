@@ -36,7 +36,13 @@
         "chainedShareMilli": 100,
         "candidateCount": 30,
         "unitCostMicros": 10000,
-        "budgetMicros": 200000
+        "budgetMicros": 200000,
+        "ablations": [
+          {
+            "id": "ab-cost",
+            "removedSignal": "cost"
+          }
+        ]
       },
       "note": "30 * 10000 = 300000 micros > budget 200000, over by 100000 -> reject/over-budget even though the value signals are high."
     },
@@ -142,8 +148,14 @@
         "unitCostMicros": 10000,
         "budgetMicros": 200000,
         "ablations": [
-          { "id": "a-frag", "removedSignal": "fragmentation" },
-          { "id": "a-cost", "removedSignal": "cost" }
+          {
+            "id": "a-frag",
+            "removedSignal": "fragmentation"
+          },
+          {
+            "id": "a-cost",
+            "removedSignal": "cost"
+          }
         ]
       },
       "note": "Baseline rejects on low fragmentation. Removing that signal flips to admit (changed); removing cost leaves reject (unchanged) — the gate that decided is named by falsification."

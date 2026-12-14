@@ -7,11 +7,34 @@
       "note": "Fingerprint matches live schema, rot-resistant retrieval carrier: inject all.",
       "input": {
         "id": "current",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "retrieval", "fields": ["guests", "time"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "retrieval",
+            "fields": [
+              "guests",
+              "time"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": false, "docsPlacement": "none" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": false,
+          "docsPlacement": "none"
+        }
       }
     },
     {
@@ -19,11 +42,33 @@
       "note": "Field renamed attendees->guests, no verification: withhold (23% < 63% baseline).",
       "input": {
         "id": "silent-rot",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "retrieval", "fields": ["attendees"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "retrieval",
+            "fields": [
+              "attendees"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": false, "docsPlacement": "none" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": false,
+          "docsPlacement": "none"
+        }
       }
     },
     {
@@ -31,11 +76,33 @@
       "note": "Same silent rot but update announced: verdict must not change (50% ~ baseline).",
       "input": {
         "id": "announce-does-not-help",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "retrieval", "fields": ["attendees"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "retrieval",
+            "fields": [
+              "attendees"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": true, "readBack": false, "docsPlacement": "none" }
+        "remedies": {
+          "announcedUpdate": true,
+          "readBack": false,
+          "docsPlacement": "none"
+        }
       }
     },
     {
@@ -43,11 +110,39 @@
       "note": "Docs only in system prompt with drift: withhold (46% -> 29%, actively harmful).",
       "input": {
         "id": "system-prompt-rot",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "retrieval", "fields": ["attendees"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "retrieval",
+            "fields": [
+              "attendees"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": false, "docsPlacement": "system" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": false,
+          "docsPlacement": "system"
+        },
+        "ablations": [
+          {
+            "id": "ab-docs-placement",
+            "removedSignal": "docs-placement"
+          }
+        ]
       }
     },
     {
@@ -55,11 +150,33 @@
       "note": "Drift but read-back enabled: reweight (91% recovery), drop the drifted item.",
       "input": {
         "id": "read-back-rescues",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "retrieval", "fields": ["attendees"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "retrieval",
+            "fields": [
+              "attendees"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": true, "docsPlacement": "none" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": true,
+          "docsPlacement": "none"
+        }
       }
     },
     {
@@ -67,11 +184,33 @@
       "note": "Drift but docs placed in task message: reweight (99% lookup).",
       "input": {
         "id": "docs-in-task-rescues",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "retrieval", "fields": ["attendees"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "retrieval",
+            "fields": [
+              "attendees"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": false, "docsPlacement": "task" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": false,
+          "docsPlacement": "task"
+        }
       }
     },
     {
@@ -79,11 +218,39 @@
       "note": "No drift but conversation history carrier (47% < 500 floor): reweight.",
       "input": {
         "id": "stale-carrier",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "conversation", "fields": ["guests"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "conversation",
+            "fields": [
+              "guests"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": false, "docsPlacement": "none" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": false,
+          "docsPlacement": "none"
+        },
+        "ablations": [
+          {
+            "id": "ab-carrier",
+            "removedSignal": "carrier"
+          }
+        ]
       }
     },
     {
@@ -91,9 +258,22 @@
       "note": "Empty experience set is the novice arm (63%), not a free win: admit nothing.",
       "input": {
         "id": "no-experience",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [],
-        "remedies": { "announcedUpdate": false, "readBack": false, "docsPlacement": "none" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": false,
+          "docsPlacement": "none"
+        }
       }
     },
     {
@@ -101,11 +281,33 @@
       "note": "Value set changed urgent->p0 with fields intact: silent rot via stale value.",
       "input": {
         "id": "stale-value-only",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "retrieval", "fields": ["guests"], "values": ["urgent"] }
+          {
+            "id": "e1",
+            "carrier": "retrieval",
+            "fields": [
+              "guests"
+            ],
+            "values": [
+              "urgent"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": false, "docsPlacement": "none" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": false,
+          "docsPlacement": "none"
+        }
       }
     },
     {
@@ -113,11 +315,33 @@
       "note": "Read-back overrides the harmful system placement: reweight, not withhold.",
       "input": {
         "id": "readback-beats-system",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "retrieval", "fields": ["attendees"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "retrieval",
+            "fields": [
+              "attendees"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": true, "docsPlacement": "system" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": true,
+          "docsPlacement": "system"
+        }
       }
     },
     {
@@ -125,15 +349,46 @@
       "note": "Drift + conversation + system: strictest (system-prompt-rot) wins over carrier.",
       "input": {
         "id": "priority-mixed",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "conversation", "fields": ["attendees"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "conversation",
+            "fields": [
+              "attendees"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": false, "docsPlacement": "system" },
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": false,
+          "docsPlacement": "system"
+        },
         "ablations": [
-          { "id": "a-drift", "removedSignal": "drift" },
-          { "id": "a-carrier", "removedSignal": "carrier" },
-          { "id": "a-docs", "removedSignal": "docs-placement" }
+          {
+            "id": "a-drift",
+            "removedSignal": "drift"
+          },
+          {
+            "id": "a-carrier",
+            "removedSignal": "carrier"
+          },
+          {
+            "id": "a-docs",
+            "removedSignal": "docs-placement"
+          }
         ]
       }
     },
@@ -142,13 +397,38 @@
       "note": "Ablating verification on a rescued case flips reweight -> withhold.",
       "input": {
         "id": "verification-decisive",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "retrieval", "fields": ["attendees"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "retrieval",
+            "fields": [
+              "attendees"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": true, "docsPlacement": "none" },
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": true,
+          "docsPlacement": "none"
+        },
         "ablations": [
-          { "id": "a-rb", "removedSignal": "verification" }
+          {
+            "id": "a-rb",
+            "removedSignal": "verification"
+          }
         ]
       }
     },
@@ -157,11 +437,33 @@
       "note": "Memory-file carrier (720 >= 500 floor) with no drift: admit, not reweight.",
       "input": {
         "id": "carrier-floor",
-        "liveSchema": { "fields": ["guests", "time"], "values": ["p0", "p1"] },
+        "liveSchema": {
+          "fields": [
+            "guests",
+            "time"
+          ],
+          "values": [
+            "p0",
+            "p1"
+          ]
+        },
         "experience": [
-          { "id": "e1", "carrier": "memory-file", "fields": ["guests"], "values": ["p0"] }
+          {
+            "id": "e1",
+            "carrier": "memory-file",
+            "fields": [
+              "guests"
+            ],
+            "values": [
+              "p0"
+            ]
+          }
         ],
-        "remedies": { "announcedUpdate": false, "readBack": false, "docsPlacement": "none" }
+        "remedies": {
+          "announcedUpdate": false,
+          "readBack": false,
+          "docsPlacement": "none"
+        }
       }
     }
   ]
