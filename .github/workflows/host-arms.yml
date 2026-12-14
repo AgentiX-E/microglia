@@ -55,6 +55,10 @@ on:
         description: 'Identical three-arm grids to run back to back (1..5), reduced by eval:noise-floor. 3 at 40 tasks is the R312 registration'
         required: false
         default: '1'
+      task_split:
+        description: 'The benchmark''s own split direction: official (learn 74, answer 40) or official-swapped (learn 40, answer 74, the other fold of the cross-fit). R315 registers the reversed fold'
+        required: false
+        default: 'official'
       memory_layer:
         description: 'Journal serving the store: embedded (microglia MemoryJournal, default) or cortex (CortexJournal over cortex SqliteStorage, cloned and built from AgentiX-E/cortex HEAD). R313 registers cortex'
         required: false
@@ -117,6 +121,7 @@ jobs:
             --coverage.include='packages/microglia/src/eval/paired-verdict.ts' \
             --coverage.include='packages/microglia/src/eval/noise-floor.ts' \
             --coverage.include='packages/microglia/src/eval/replicate-aggregate.ts' \
+            --coverage.include='packages/microglia/src/eval/grid-budget.ts' \
             --coverage.include='packages/microglia/src/eval/memory-layer.ts' \
             --coverage.thresholds.lines=95 \
             --coverage.thresholds.branches=95 \
@@ -131,6 +136,7 @@ jobs:
             packages/microglia/src/eval/__tests__/paired-verdict.test.ts \
             packages/microglia/src/eval/__tests__/noise-floor.test.ts \
             packages/microglia/src/eval/__tests__/replicate-aggregate.test.ts \
+            packages/microglia/src/eval/__tests__/grid-budget.test.ts \
             packages/microglia/src/eval/__tests__/tau2-memory-layer.test.ts \
             packages/microglia/src/eval/__tests__/three-arm-bin.test.ts \
             packages/ui/src/__tests__/three-arm-state.test.ts
@@ -292,6 +298,41 @@ jobs:
             console.log("the memory-layer resolver refuses unknown layers and names the default");
           '
 
+      - name: The grid budget, including the trials it used to leave out
+        # R315: the size check is a module now; the shapes below are the ones this lane runs (the R314
+        # four-by-forty grid, the reversed fold at 74 x 4) and the ones it must refuse.
+        run: |
+          set -euo pipefail
+          node -e '
+            const { sizeGrid, GridBudgetError, GRID_CEILINGS } = require("./packages/microglia/dist/eval/grid-budget.js");
+            const base = { trainTasks: "74", trials: "1", replicates: "1", temperature: "0",
+              memoryLayer: "cortex", taskSplit: "official", storePin: "", storeFile: "eval/stores/r309-retail.json" };
+            const restored = sizeGrid({ ...base, testTasks: "40" });
+            if (restored.budget !== 40 || restored.ceiling !== GRID_CEILINGS.restoredStore) process.exit(1);
+            const four = sizeGrid({ ...base, testTasks: "40", replicates: "4" });
+            if (four.budget !== 160) { console.error("four replicated grids passed as fewer"); process.exit(1); }
+            const trials = sizeGrid({ ...base, testTasks: "40", trials: "4" });
+            if (trials.budget !== 160) { console.error("trials were left out of the budget"); process.exit(1); }
+            const swapped = sizeGrid({ ...base, storeFile: "", taskSplit: "official-swapped", testTasks: "74", trainTasks: "40", trials: "4" });
+            if (swapped.budget !== 296) process.exit(1);
+            const bad = [
+              () => sizeGrid({ ...base, testTasks: "41", trials: "4" }),
+              () => sizeGrid({ ...base, memoryLayer: "cortx" }),
+              () => sizeGrid({ ...base, trials: "5" }),
+              () => sizeGrid({ ...base, testTasks: "0" }),
+              () => sizeGrid({ ...base, taskSplit: "backwards" }),
+            ];
+            for (const call of bad) {
+              let caught = null;
+              try { call(); } catch (error) { caught = error; }
+              if (!(caught instanceof GridBudgetError) || !Number.isInteger(caught.exitCode)) {
+                console.error("a grid shape that should have been refused was accepted");
+                process.exit(1);
+              }
+            }
+            console.log("the grid budget counts trials, admits the reversed fold and refuses the malformed shapes");
+          '
+
   arms:
     name: arms — reference, held, memory on one grid
     needs: contract
@@ -319,55 +360,57 @@ jobs:
             exit 10
           fi
 
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
       - name: Size the grid before it is bought
-        # The ceiling is checked here rather than trusted to the inputs: a dispatch of three arms at thirty
-        # held-out tasks is ¥50 of episodes at the peak rate, and the round's budget is ¥40.
+        # R315: the budget is `test_tasks x replicates x trials` (trials used to be left out of the
+        # product, so a four-trial grid was checked as a one-trial one). The rules live in
+        # `eval/grid-budget.ts`, covered by the contract job, and this step only passes the menu in
+        # and exits with the code the module names.
+        env:
+          GRID_TEST_TASKS: ${{ github.event.inputs.test_tasks || '12' }}
+          GRID_TRAIN_TASKS: ${{ github.event.inputs.train_tasks || '8' }}
+          GRID_TRIALS: ${{ github.event.inputs.trials || '1' }}
+          GRID_REPLICATES: ${{ github.event.inputs.replicates || '1' }}
+          GRID_TEMPERATURE: ${{ github.event.inputs.temperature || '' }}
+          GRID_MEMORY_LAYER: ${{ github.event.inputs.memory_layer || 'embedded' }}
+          GRID_TASK_SPLIT: ${{ github.event.inputs.task_split || 'official' }}
+          GRID_STORE_PIN: ${{ github.event.inputs.store_pin || '' }}
+          GRID_STORE_FILE: ${{ github.event.inputs.store_file || '' }}
         run: |
           set -euo pipefail
-          TEST="${{ github.event.inputs.test_tasks || '12' }}"
-          TRAIN="${{ github.event.inputs.train_tasks || '8' }}"
+          node - "$GITHUB_STEP_SUMMARY" <<'JS'
+          const fs = require("node:fs");
+          const { sizeGrid, GridBudgetError } = require("./packages/microglia/dist/eval/grid-budget.js");
+          const env = process.env;
+          try {
+            const sized = sizeGrid({
+              testTasks: env.GRID_TEST_TASKS ?? "",
+              trainTasks: env.GRID_TRAIN_TASKS ?? "",
+              trials: env.GRID_TRIALS ?? "",
+              replicates: env.GRID_REPLICATES ?? "",
+              temperature: env.GRID_TEMPERATURE ?? "",
+              memoryLayer: env.GRID_MEMORY_LAYER ?? "",
+              taskSplit: env.GRID_TASK_SPLIT ?? "",
+              storePin: env.GRID_STORE_PIN ?? "",
+              storeFile: env.GRID_STORE_FILE ?? "",
+            });
+            console.log(sized.summary);
+            if (process.argv[2]) fs.appendFileSync(process.argv[2], `${sized.summary}\n`);
+          } catch (error) {
+            if (error instanceof GridBudgetError) {
+              console.error(`::error::${error.message}`);
+              process.exit(error.exitCode);
+            }
+            throw error;
+          }
+          JS
           PIN="${{ github.event.inputs.store_pin || '' }}"
           STORE="${{ github.event.inputs.store_file || '' }}"
-          REPLICATES="${{ github.event.inputs.replicates || '1' }}"
-          TEMP="${{ github.event.inputs.temperature || '' }}"
-          MEMORY_LAYER="${{ github.event.inputs.memory_layer || 'embedded' }}"
-          case "$MEMORY_LAYER" in
-            embedded|cortex) ;;
-            *) echo "::error::memory_layer '$MEMORY_LAYER' is neither embedded nor cortex"; exit 16 ;;
-          esac
-          case "$REPLICATES" in ''|*[!0-9]*) echo "::error::replicates must be an integer in 1..5"; exit 15;; esac
-          if [ "$REPLICATES" -lt 1 ] || [ "$REPLICATES" -gt 5 ]; then
-            echo "::error::replicates=$REPLICATES is outside 1..5"; exit 15
-          fi
-          if [ -n "$TEMP" ]; then
-            python3 - "$TEMP" <<'PY' || exit 17
-          import math, sys
-          try:
-              value = float(sys.argv[1])
-          except ValueError:
-              print(f"::error::temperature '{sys.argv[1]}' is not a number")
-              sys.exit(1)
-          if not math.isfinite(value) or value < 0 or value > 2:
-              print(f"::error::temperature '{sys.argv[1]}' is outside [0, 2]")
-              sys.exit(1)
-          PY
-          fi
-          # A pinned dispatch buys no learn episodes: the half is rebuilt from the id list. That is what
-          # pays for the benchmark's own 40 held-out tasks inside the same round budget, and it is why the
-          # ceiling is stated per shape rather than as one number that has to be re-derived by the caller.
-          # R309: a snapshot buys the learn half twice over — the restoring arm distils nothing at all —
-          # so a dispatch that names one is the cheapest shape the grid has, and the ceiling stays at the
-          # benchmark's own held-out half.
-          # R312: the ceiling is over every grid the dispatch buys. A restored store grid measured $0.27
-          # (≈ ¥2.0) for 3 arms x 40 tasks, so 120 tasks across replicates is ≈ ¥6 and stays inside ¥40.
-          # R314: the replicate-aggregate test buys four grids at 40 tasks (160 tasks, measured $0.2523
-          # per grid, ≈ ¥7.3), inside its ¥10 round allocation.
-          if [ -n "$STORE" ]; then CEILING=160; LEDGER="three arms, one restored store, no learn half"; elif [ -n "$PIN" ]; then CEILING=120; LEDGER="three arms, no learn half"; else CEILING=24; LEDGER="plus a learn half on the two arms with a store"; fi
-          BUDGET_TASKS=$((TEST * REPLICATES))
-          if [ "$BUDGET_TASKS" -gt "$CEILING" ]; then
-            echo "::error::$REPLICATES grid(s) x $TEST held-out tasks = $BUDGET_TASKS is above the round's budget ($CEILING is the ceiling for $LEDGER)"
-            exit 11
-          fi
           if [ -n "$PIN" ] && [ ! -f "${GITHUB_WORKSPACE}/${PIN}" ]; then
             echo "::error::store_pin names '$PIN', which is not in this checkout"
             exit 12
@@ -376,17 +419,6 @@ jobs:
             echo "::error::store_file names '$STORE', which is not in this checkout"
             exit 13
           fi
-          if [ -n "$STORE" ] && [ -n "$PIN" ]; then
-            echo "::error::store_file and store_pin name two experiments: a restored store has no learn half, so the pin would be a variable that changed nothing"
-            exit 14
-          fi
-          echo "grid: 3 arms x $TEST test task(s) x $REPLICATES replicate(s), $LEDGER, pin='${PIN:-none}', store='${STORE:-none}', temperature='${TEMP:-provider-default}', memory_layer='$MEMORY_LAYER', train cap $TRAIN" | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Install
-        run: pnpm install --frozen-lockfile
-
-      - name: Build
-        run: pnpm build
 
       - name: Clone cortex at HEAD for the memory layer
         # R313: the cortex layer is cortex's own code, not a structural copy. The clone is the same one
@@ -456,7 +488,7 @@ jobs:
           # grid and take the arm's artefact with it. The number is stated so the gate grades the sample the
           # dispatch bought rather than a published cell it never ran.
           TAU_MIN_TASKS: ${{ github.event.inputs.test_tasks || '12' }}
-          TAU_TASK_SPLIT: official
+          TAU_TASK_SPLIT: ${{ github.event.inputs.task_split || 'official' }}
           # The learn half, from a list rather than from episodes. Every arm reads the same list, so the
           # three arms cannot differ by *which* tasks taught — the difference R307 could not rule out
           # (3 distilled items on `held`, 4 on `memory`). Empty means learn as usual.
