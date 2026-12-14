@@ -4227,3 +4227,54 @@ A module outside the SQL adapter that names a scenario word and carries a writte
 why it is not an adapter. The count is published in the README and a gate fails if one arrives without a
 reason; `node` was the one layer required to hold zero of them until R304, when the store adapters made
 naming a language the whole job of four modules.
+
+## Catalogue
+
+The four components a screen may contain, with the props each one declares and whether it takes child
+names: `Card`, `CardHeader`, `Metric`, `GateBadge`. It is the security boundary of the presentation layer —
+a component outside it has no renderer to reach — and it travels in the `STATE_SNAPSHOT` so a client can
+discover that it is a version behind before it draws anything.
+
+## Line language (`openui`)
+
+One node per line, `name = Component(arg, ...)`, with forward references so a frame can be drawn before its
+contents arrive. Four lines describe the whole report. Arguments are positional and bound in catalogue
+order, which is why reordering a prop is a catalogue version change rather than a code change.
+
+## Bundled renderer / custom renderer
+
+The two routes to the same screen. The bundled one builds the tree from the report's facts; the custom one
+parses the line language and resolves it against the catalogue. They share the facts and nothing else, and
+`sameTree` is the assertion that they draw the same thing — which makes the text a lossless encoding rather
+than a summary.
+
+## Skeleton
+
+The frame drawn from `root = Card([...])` before the named nodes exist. It is a consequence of forward
+references rather than a separate feature: a renderer that can resolve a name it has not seen simply draws
+the slot and waits.
+
+## Interrupt
+
+A `CUSTOM` event named `interrupt` that carries a question, the command a human is being asked to approve,
+and the 64-bit hash of that command. The stream always ends with one — the question changes with the
+verdict, not the shape of the stream — because a client with two shapes handles one of them rarely.
+
+## Content hash (of a proposal)
+
+The `hashJson` of the proposal a human was shown, sent in the interrupt and echoed in the response.
+`verifyActionResponse` recomputes it rather than trusting the copy it received, which is what refuses a
+stream that pairs a proposal with a hash it does not describe.
+
+## AG-UI event
+
+One of ten typed records in the presentation stream: `RUN_STARTED`, `STATE_SNAPSHOT`, `STEP_STARTED`,
+`STATE_DELTA`, `STEP_FINISHED`, `TEXT_MESSAGE_START`, `TEXT_MESSAGE_CONTENT`, `TEXT_MESSAGE_END`, `CUSTOM`,
+`RUN_FINISHED`. `AGUI_EVENT_TYPES` is the same list as data, so a test can count it without parsing types.
+
+## Projection (`ReportFacts`)
+
+The seven values a screen shows, derived from a cycle report: title, subtitle, metric label, reading,
+uncertainty, verdict, reason. It is the seam between "what happened" and "what is drawn" — a report carries
+a policy, a sequence number and a timestamp that no screen shows, and this type drops them, which is what
+lets the presentation layer draw from a fixture or a replayed log without a control plane.

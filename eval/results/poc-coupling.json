@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 324,
+  "scanned": 330,
   "totals": {
-    "modules": 324,
-    "lines": 94680,
+    "modules": 330,
+    "lines": 95973,
     "adapterLines": 1956,
-    "deferredLines": 13185,
-    "coupledShare": 0.1586
+    "deferredLines": 13216,
+    "coupledShare": 0.1568
   },
   "layers": [
     {
@@ -40,11 +40,11 @@
     },
     {
       "layer": "eval",
-      "productionModules": 202,
-      "modules": 202,
-      "lines": 61105,
+      "productionModules": 203,
+      "modules": 203,
+      "lines": 61177,
       "adapterLines": 0,
-      "deferredLines": 12385,
+      "deferredLines": 12392,
       "coupled": 34
     },
     {
@@ -57,12 +57,21 @@
       "coupled": 0
     },
     {
-      "layer": "node",
-      "productionModules": 13,
-      "modules": 13,
-      "lines": 2982,
+      "layer": "ui",
+      "productionModules": 4,
+      "modules": 4,
+      "lines": 989,
       "adapterLines": 0,
-      "deferredLines": 800,
+      "deferredLines": 0,
+      "coupled": 0
+    },
+    {
+      "layer": "node",
+      "productionModules": 14,
+      "modules": 14,
+      "lines": 3214,
+      "adapterLines": 0,
+      "deferredLines": 824,
       "coupled": 4
     }
   ],
@@ -100,13 +109,25 @@
     {
       "from": "node",
       "to": "core",
-      "files": 11,
+      "files": 12,
       "upward": false
     },
     {
       "from": "node",
       "to": "protocol",
-      "files": 3,
+      "files": 4,
+      "upward": false
+    },
+    {
+      "from": "node",
+      "to": "ui",
+      "files": 1,
+      "upward": false
+    },
+    {
+      "from": "ui",
+      "to": "protocol",
+      "files": 4,
       "upward": false
     }
   ],
@@ -205,7 +226,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 634,
+      "lines": 641,
       "words": [
         "sql",
         "sqlite",
@@ -591,7 +612,7 @@
       "pkg": "node",
       "module": "surface",
       "path": "packages/server/src/surface.ts",
-      "lines": 177,
+      "lines": 201,
       "words": [
         "sqlite"
       ],
@@ -919,13 +940,13 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "324 modules, 38 deferred with a reason"
+      "detail": "330 modules, 38 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
       "pass": true,
       "blocking": true,
-      "detail": "7 edges, every one downwards"
+      "detail": "9 edges, every one downwards"
     },
     {
       "id": "V74-core-is-scenario-free",
@@ -934,5 +955,5 @@
       "detail": "80 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 94680 production lines across 324 modules: 7 adapter modules in `sql`, 38 deferred with a reason, and `core` at 0 coupled modules of 80; 7 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 95973 production lines across 330 modules: 7 adapter modules in `sql`, 38 deferred with a reason, and `core` at 0 coupled modules of 80; 9 package edges, 0 of them upward."
 }

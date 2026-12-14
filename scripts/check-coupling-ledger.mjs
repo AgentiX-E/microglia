@@ -37,6 +37,8 @@ const EXPECTED_EDGES = [
   'eval->sql',
   'node->core',
   'node->protocol',
+  'node->ui',
+  'ui->protocol',
 ];
 // Built from the constant rather than typed: the claim said "the six" for one commit after the edge
 // set grew to seven, and seven of this file's own self-test cases went red on a number that measures

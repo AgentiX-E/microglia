@@ -90,6 +90,8 @@ const pack = await mg.recall({ task: 'ticket.classify', text: subject, scope: { 
 |---|---|---|
 | `@agentix-e/microglia` | The library: domain model, store, distillation, pack construction, facade, provider contracts | none |
 | `@agentix-e/microglia-server` | HTTP ingestion and recall on Hono, an MCP tool surface (`POST /v1/mcp`), DeepSeek and Zhipu providers | core, `hono` |
+| `@agentix-e/microglia-server/stores` | Six store adapters behind one port: SQLite, Postgres, remote, Cortex, plus the file sink | core |
+| `@agentix-e/microglia-ui` | The presentation half: a component catalogue, the line language, two renderers, the AG-UI decoder | core |
 | `@agentix-e/microglia/browser` | Client with an offline outbox; talks to the node server | core |
 | `@agentix-e/microglia/protocol` | The measurement apparatus: 39 validity gates, their publication order, and the `LaneAdapter` contract a scenario implements to be scored by it | none |
 
@@ -172,8 +174,13 @@ already names.
 
 ```bash
 pnpm add @agentix-e/microglia           # the SDK: one install, zero runtime dependencies
-pnpm add @agentix-e/microglia-server    # optional: the HTTP and MCP boundary
+pnpm add @agentix-e/microglia-server    # optional: the HTTP, MCP and storage boundary
+pnpm add @agentix-e/microglia-ui        # optional: the catalogue, the line language, the decoder
 ```
+
+The three are one library with three surfaces and a one-way dependency between them:
+`server → ui → sdk`. A host that only embeds the library installs neither of the other two, and a host that
+only renders installs `ui` alone.
 
 Node 20 or newer. ESM only. No native modules.
 
@@ -847,15 +854,16 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 5,960 | **0** |
 | `core` | 80 | 22,397 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 202 | 61,105 | 34, each with a written reason |
+| `eval` | 203 | 61,177 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
-| `node` | 13 | 2,982 | 4, each with a written reason |
+| `ui` | 4 | 989 | 0 |
+| `node` | 14 | 3,214 | 4, each with a written reason |
 
 The order of the table is the order dependencies may point in, and it changed in R296: `protocol` is
 now the base — it imports nothing — and `core` sits above it. Before the fold the base was `kernel`, a
 directory reachable only *around* the contract, because `/protocol` re-exported it.
 
-**The adapter is 2.1% of the production tree and none of it is in the core.** `core` names no
+**The adapter is 2.0% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 38 modules that keep a scenario word outside the adapter each carry a reason in the
@@ -1374,6 +1382,54 @@ because asks were collected from every user message rather than from the request
 therefore a **checker** — state written by the write path and emitted only when it changes — which is both the
 cheap design and the one the literature's +23.9 describes.
 
+## Seeing a cycle: 13 events, 4 lines, and two renderers that must draw the same thing
+
+A control plane that can compute a verdict and cannot show it is a control plane nobody uses. The
+presentation half is a third publish unit — `@agentix-e/microglia-ui` — because a host's front end and a
+host's terminal want the same screen and neither of them wants the other's framework.
+
+One assessed cycle becomes **thirteen events over ten types**, and the shape is a contract rather than a
+serialisation of the report:
+
+```text
+RUN_STARTED → STATE_SNAPSHOT → STEP_STARTED → STATE_DELTA → STEP_FINISHED
+            → TEXT_MESSAGE_START → TEXT_MESSAGE_CONTENT ×4 → TEXT_MESSAGE_END
+            → CUSTOM (interrupt) → RUN_FINISHED
+```
+
+The snapshot carries what does not change — the cycle, the suite revision, the catalogue the client
+agreed to — and the delta carries what the measurement produced. Splitting them by *lifetime* gives the
+delta a job: a decoder that drops it draws a frame with no readings, which is a failure a test can see.
+A single snapshot carrying everything would make the delta decorative.
+
+**Four of those events carry the screen as text**, and the text is not a summary. Two renderers read the
+same facts by different routes — one builds the tree from the report, the other parses four lines and
+resolves them against the catalogue — and `eval:agui` asserts that the two trees are equal. If they are,
+the text is a *lossless* encoding, which is what lets a terminal, a diff view, or a transcript pasted into
+a code review show what the bundled front end shows. The test that keeps this honest is the one that
+changes a single digit in the text and expects the trees to differ: two renderers that both read the text
+would agree no matter what it said.
+
+**The catalogue is the security boundary.** Four components, three prop kinds, and a renderer that refuses
+anything else — a component outside the catalogue has no renderer to reach, so "not registered" is a
+refusal rather than a badly drawn rectangle. This is why the language is line-oriented and tiny: every
+addition to the grammar is a place where "render text" becomes "execute text".
+
+**An approval is refusable.** The `CUSTOM` interrupt carries the hash of the proposal the human is shown,
+and the response carries it back. `verifyActionResponse` re-hashes the proposal rather than trusting the
+hash it arrived with, so a stream assembled by something other than the producer — any proposal next to
+any hash — is refused instead of approved. The window between showing a proposal and executing it is
+exactly where the proposal can change.
+
+**Two stores, one stream.** The same cycle assessed through a `Map` and through a real SQLite engine
+produces the same stream bytes (`5df36994010f8e2e` for both), which is what makes `/agui` a rendering of
+the measurement rather than of the storage layer:
+
+```bash
+pnpm eval:agui --check
+# r305: the agui stream recomputes to itself
+```
+
 ## Repository layout
 
 ```
@@ -1389,15 +1445,16 @@ packages/microglia   the SDK: one install, eleven entries, zero runtime dependen
   ├─ /browser        fetch client and offline outbox
   ├─ /eval           the benchmark instrument (ships for hosts that re-run our readings)
   └─ /sql            the text-to-SQL adapter: execution, guards, schema linking, diffs
-packages/server      Hono routes, MCP, storage adapters (`/stores`); depends on the SDK, never the reverse
+packages/ui          the presentation half: catalogue, line language, two renderers, AG-UI decoder; depends on the SDK
+packages/server      Hono routes, MCP, the AG-UI producer, storage adapters (`/stores`); depends on `ui` and the SDK
 bench/               the ablation study and its gate report
 scripts/             the quality audit that CI runs
 docs/                user guide, architecture, glossary
 ```
 
-The layer names in the table above (`core`, `protocol`, `sql`, `eval`, `browser`, `node`) are now
-directories inside `packages/microglia/src`, not packages beside it: `node` is `packages/server/src`
-and `core` is the package root minus the four directories under it. The walk that produces the table
+The layer names in the table above (`core`, `protocol`, `sql`, `eval`, `browser`, `ui`, `node`) are now
+directories, not packages beside each other: `core` is the SDK package root minus the four directories
+under it, `node` is `packages/server/src`, and `ui` is `packages/ui/src`. The walk that produces the table
 reads `LAYER_SOURCES` in `src/eval/coupling.ts`, so the mapping is stated once and every reading of it —
 the command, the README test and the ledger check — agrees.
 
@@ -1410,7 +1467,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.82 / 99.48 / 99.91 / 99.82** over **7,811 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,336 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

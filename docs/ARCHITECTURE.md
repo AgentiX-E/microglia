@@ -7624,3 +7624,89 @@ else looks at the input. It is the same class of bug as the layer table: a defau
 migration story for an existing schema. The `sql` adapters are proven against a real engine for SQLite
 and against a real engine *with Postgres' syntax* for Postgres; the gap is named in `pg.ts` rather than
 papered over.
+
+## A third publish unit, thirteen events, and two renderers that must agree (R305)
+
+**The problem it answers.** R304 finished the control plane: thirteen commands, four effect kinds, six
+stores, and a byte-level proof that the HTTP face is the library. All of it produced `CycleReport` objects
+and none of it could show one. A flywheel that computes a verdict nobody can look at is a flywheel whose
+verdict gets read out of a database by hand.
+
+**The shape.** A third publish unit, `@agentix-e/microglia-ui`, and one new route on the server. The unit
+holds four pieces that are useful separately: a catalogue (what a screen may contain), a line language
+(what a screen says), two renderers and a decoder. The dependency edge runs `server → ui → sdk` and never
+back: the server produces the stream the presentation unit decodes, so the event types have one definition
+and a host that only wants the SDK installs neither of the other two.
+
+**Thirteen events over ten types is a contract, not a serialisation.** A report has fifteen fields; a
+stream that carried them would be a JSON blob with a type tag. The stream is a narrative with a fixed
+shape — run, snapshot, delta, text, interrupt, finish — and each part earns its place by *when* it
+arrives:
+
+```text
+RUN_STARTED → STATE_SNAPSHOT → STEP_STARTED → STATE_DELTA → STEP_FINISHED
+            → TEXT_MESSAGE_START → TEXT_MESSAGE_CONTENT ×4 → TEXT_MESSAGE_END
+            → CUSTOM (interrupt) → RUN_FINISHED
+```
+
+**The snapshot and the delta are split by lifetime.** Everything that does not change — the cycle id, the
+suite revision, the catalogue the client agreed to, the case count — is in the snapshot. Everything the
+measurement produced — the delta, the interval, the cost, the contamination rate, the blockers — arrives in
+one `STATE_DELTA`. The split is not tidiness: a snapshot that carried the readings would make the delta
+decorative, and a decoder that dropped the delta would look correct until the first stream where the two
+disagreed. Split by lifetime and the delta is the *only* route the numbers take to a screen, so dropping it
+draws a frame with no readings — a failure a test can see.
+
+**`add` creates the container it needs.** A JSON pointer that descends through a key the snapshot never
+declared creates an array when the next segment is a digit and an object otherwise, because a delta that
+could only fill a declared shape would need a snapshot change for every new field — the opposite of what a
+delta is for. A pointer that descends through a *scalar* is refused with the whole path in the message: the
+caller wrote one path and has to find it in one glance.
+
+**Four lines carry the screen, and the two renderers must not share an input.** The bundled renderer builds
+the tree from the facts; the custom renderer parses the four lines and resolves them against the catalogue.
+`eval:agui` asserts the two trees are equal, which makes the text a *lossless* encoding of the screen —
+that is what lets a terminal or a transcript show what a bundled front end shows. The case that keeps the
+assertion from being a tautology is the one that changes a single digit in the text and expects the trees to
+differ: two renderers that both read the text agree no matter what it says.
+
+**Forward references are the skeleton.** `root = Card(["header", "metric", "gate"])` names three nodes that
+do not exist yet, so a renderer can draw the frame and fill the slots as the lines arrive. A nested tree
+would have to be complete before anything could be drawn, and a skeleton would need a second mechanism.
+
+**Positional props, and the version that pays for them.** `Metric("pass^1", 0.8333, 0.02)` binds label,
+value and uncertainty in the order the catalogue declares them. Named props would make each line longer and
+the compiler would emit the larger half of a JSON object. The cost is real: reordering a prop changes what
+every existing line means, so it is a catalogue *version* change rather than a code change — and the version
+travels in the snapshot, which is how a client discovers it is one version behind.
+
+**No `zod`.** A props table is a name and one of three kinds; validating it is a loop. A schema library
+would add eleven kilobytes to a package whose whole promise is that a host can delete it, and the four kinds
+are closed on purpose: a fifth is the moment to reconsider.
+
+**The catalogue is the boundary.** A component outside it has no renderer to reach, so "not registered" is a
+refusal rather than a badly drawn rectangle. The producer refuses at compile time and the consumer refuses
+again at decode time — not because we expect a hostile producer, but because the two refusals are the same
+rule stated where each of them can enforce it. The language is line-oriented and deliberately small for the
+same reason: every addition to the grammar is a place where "render text" becomes "execute text".
+
+**An approval is refusable.** The `CUSTOM` interrupt carries the hash of the proposal the human is shown,
+and the response carries it back. `verifyActionResponse` re-hashes the proposal rather than trusting the
+hash it arrived with, so a stream assembled by something other than the producer — any proposal, any hash —
+is refused. The failure it prevents is silent otherwise, and the window between showing a proposal and
+executing it is exactly where the proposal can change.
+
+**The defect this round found, and it was ours twice.** `bin/coupling.ts` and `readme-layers.test.ts` each
+had their own walk over the production tree. R305 added a `ui` layer, taught the command to walk it, and
+forgot the test — so the README table (checked against the test's walk) and the ledger (written by the
+command's walk) disagreed about a layer that existed in both. The fix is one walk, `eval/sources.ts`, that
+both import: **a second walk is a second answer**, and the two diverge on exactly the commit that changes
+the tree. Two smaller ones are recorded in `AUDIT`: the bundled-line counter subtracts one and reports three
+against four, and a `TEXT_MESSAGE_END` for a message that is not the open one used to close the open one.
+
+**What the round does not claim.** No rendered pixels: the tree is where this package's job ends, and both
+"renderers" produce the same `UiNode`. No interactive client: the approval round trip is two functions and a
+hash, and the transport that carries it belongs to the host. No streaming from the producer — `toAgUiStream`
+returns an array and `encodeAgUiSse` writes frames; a producer that emitted frame by frame as it computed
+would be a different, and better, design that this round did not need, because a cycle report is one
+object that already exists in full.

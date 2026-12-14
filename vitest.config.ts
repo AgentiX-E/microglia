@@ -21,6 +21,12 @@ export default defineConfig({
       { find: '@agentix-e/microglia/store', replacement: here('./packages/microglia/src/store/index.ts') },
       { find: '@agentix-e/microglia/control-plane', replacement: here('./packages/microglia/src/control-plane/index.ts') },
       { find: '@agentix-e/microglia/eval', replacement: here('./packages/microglia/src/eval/index.ts') },
+      // The `-ui` and `-server` specifiers share the SDK's prefix, so they must come before the package root
+      // or the rewrite turns `@agentix-e/microglia-ui/agui` into `packages/microglia/src/index.ts/agui`.
+      { find: '@agentix-e/microglia-ui/agui', replacement: here('./packages/ui/src/agui.ts') },
+      { find: '@agentix-e/microglia-ui/catalog', replacement: here('./packages/ui/src/catalog.ts') },
+      { find: '@agentix-e/microglia-ui/openui', replacement: here('./packages/ui/src/openui.ts') },
+      { find: '@agentix-e/microglia-ui', replacement: here('./packages/ui/src/index.ts') },
       { find: '@agentix-e/microglia-server/stores', replacement: here('./packages/server/src/stores/index.ts') },
       { find: '@agentix-e/microglia-server', replacement: here('./packages/server/src/index.ts') },
       { find: '@agentix-e/microglia', replacement: here('./packages/microglia/src/index.ts') },

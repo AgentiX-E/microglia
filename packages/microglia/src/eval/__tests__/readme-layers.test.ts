@@ -11,53 +11,16 @@
  * sentences that quote it, and fails on any disagreement. It is a gate rather than a report because
  * the failure it catches has already happened once and had no symptom.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-  LAYER_ORDER,
-  LAYER_SOURCES,
-  NESTED_LAYERS,
-  isProductionModulePath,
-  layerTotals,
-  moduleRow,
-  NON_PRODUCTION_DIRS,
-  type Layer,
-  type ModuleSource,
-} from '../coupling.js';
+import { layerTotals, moduleRow } from '../coupling.js';
+import { collectLayerSources } from '../sources.js';
 
 const ROOT = process.cwd();
 
-function collect(dir: string, pkg: Layer, into: ModuleSource[], skip: ReadonlySet<string>): void {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const path = join(dir, entry.name);
-    if (skip.has(path)) continue;
-    if (entry.isDirectory()) {
-      if (NON_PRODUCTION_DIRS.has(entry.name)) continue;
-      collect(path, pkg, into, skip);
-      continue;
-    }
-    if (!isProductionModulePath(path)) continue;
-    into.push({ path: path.slice(ROOT.length + 1), pkg, source: readFileSync(path, 'utf8') });
-  }
-}
-
-const sources: ModuleSource[] = [];
-// The same two-phase walk the command does: the nested layers first, then the package root with
-// their directories skipped, so no module is counted twice and none is missed.
-for (const layer of [...NESTED_LAYERS, 'node'] as const) {
-  try {
-    collect(join(ROOT, LAYER_SOURCES[layer]), layer, sources, new Set());
-  } catch {
-    // A directory that is not checked out in this tree is simply absent, exactly as in the command.
-  }
-}
-const claimed = new Set(NESTED_LAYERS.map((layer) => join(ROOT, LAYER_SOURCES[layer])));
-try {
-  collect(join(ROOT, LAYER_SOURCES.core), 'core', sources, claimed);
-} catch {
-  // as above
-}
+// One walk, shared with the command: two copies drifted the first time a layer was added (R305, `ui`).
+const sources = collectLayerSources(ROOT);
 
 const totals = layerTotals(sources.map(moduleRow));
 const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');

@@ -1,5 +1,5 @@
 /**
- * The control plane over HTTP: one description, one forwarder, four routes.
+ * The control plane over HTTP: one description, one forwarder, five routes.
  *
  * ## Why the description is generated rather than written
  *
@@ -21,6 +21,7 @@ import { Hono } from 'hono';
 import { isMicrogliaError } from '@agentix-e/microglia';
 import { COMMAND_KINDS, EFFECT_KINDS, TABLES } from '@agentix-e/microglia/control-plane';
 import { statusFor } from './app.js';
+import { encodeAgUiSse, toAgUiStream } from './agui.js';
 import type { Context } from 'hono';
 import type {
   CommandInput,
@@ -36,6 +37,10 @@ export const SURFACE_ROUTES = [
   { method: 'POST', path: '/commands' },
   { method: 'GET', path: '/state' },
   { method: 'POST', path: '/rehydrate' },
+  // The presentation face. It is part of the surface rather than a router of its own because a client that
+  // reads `/surface` to discover what this process offers should learn that a cycle can be watched, rather
+  // than discover it from a changelog.
+  { method: 'GET', path: '/cycles/:cycleId/agui' },
 ] as const;
 
 export type SurfaceRoute = (typeof SURFACE_ROUTES)[number];
@@ -115,6 +120,25 @@ export function createControlRouter(options: ControlRouterOptions): Hono {
   app.get('/surface', (c) => c.body(JSON.stringify(describeSurface()), 200, JSON_HEADERS));
 
   app.get('/state', (c) => c.body(JSON.stringify(plane.state()), 200, JSON_HEADERS));
+
+  /**
+   * One cycle as a stream the browser can consume.
+   *
+   * Server-sent events rather than a JSON body: the stream has a shape — run, snapshot, delta, text,
+   * interrupt — so a client can draw the frame before the readings arrive. A JSON body would have to be
+   * assembled first, and would lose the one property the format exists for.
+   */
+  app.get('/cycles/:cycleId/agui', (c) => {
+    const report = plane.state().cycles[c.req.param('cycleId')];
+    if (report === undefined) {
+      return c.json({ error: `no cycle ${c.req.param('cycleId')}` }, 404);
+    }
+    return c.body(encodeAgUiSse(toAgUiStream(report)), 200, {
+      ...JSON_HEADERS,
+      'content-type': 'text/event-stream',
+      'cache-control': 'no-cache',
+    });
+  });
 
   app.post('/rehydrate', async (c) => {
     try {

@@ -15,52 +15,24 @@
  * No model call. No artefact input. The output changes only when the source does, which is what
  * makes it diffable in CI on every push.
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   LAYER_ORDER,
   LAYER_SOURCES,
-  NESTED_LAYERS,
   coupledShare,
   coreGate,
   importEdges,
-  isProductionModulePath,
   layerGate,
   layerTotals,
   moduleRow,
-  NON_PRODUCTION_DIRS,
   totalityGate,
-  type Layer,
-  type ModuleSource,
 } from '../coupling.js';
+import { collectLayerSources } from '../sources.js';
 import { REPO_ROOT, writeJson } from './lib.js';
 
 const ROOT = REPO_ROOT;
 
-function collect(dir: string, pkg: Layer, into: ModuleSource[], skip: ReadonlySet<string>): void {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const path = join(dir, entry.name);
-    if (skip.has(path)) continue;
-    if (entry.isDirectory()) {
-      if (NON_PRODUCTION_DIRS.has(entry.name)) continue;
-      collect(path, pkg, into, skip);
-      continue;
-    }
-    if (!isProductionModulePath(path)) continue;
-    into.push({ path: path.slice(ROOT.length + 1), pkg, source: readFileSync(path, 'utf8') });
-  }
-}
-
-const sources: ModuleSource[] = [];
-// `core` is the package root minus the four directories below it, so it is walked last with those
-// four skipped; the order is otherwise irrelevant because each walk owns a subtree.
-for (const layer of [...NESTED_LAYERS, 'node'] as const) {
-  const dir = join(ROOT, LAYER_SOURCES[layer]);
-  if (existsSync(dir)) collect(dir, layer, sources, new Set());
-}
-const claimed = new Set(NESTED_LAYERS.map((layer) => join(ROOT, LAYER_SOURCES[layer])));
-const coreDir = join(ROOT, LAYER_SOURCES.core);
-if (existsSync(coreDir)) collect(coreDir, 'core', sources, claimed);
+const sources = collectLayerSources(ROOT);
 
 const rows = sources.map(moduleRow);
 const edges = importEdges(sources);

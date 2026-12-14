@@ -26,10 +26,12 @@ const SRC = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = resolve(SRC, '..', '..', '..');
 const SDK = 'packages/microglia';
 const SERVER = 'packages/server';
+const UI = 'packages/ui';
 
 const manifestOf = (dir: string): Record<string, unknown> =>
   JSON.parse(readFileSync(join(REPO, dir, 'package.json'), 'utf8')) as Record<string, unknown>;
 
+const ui = manifestOf(UI);
 const sdk = manifestOf(SDK);
 const server = manifestOf(SERVER);
 
@@ -55,7 +57,7 @@ const paths = (JSON.parse(readFileSync(join(REPO, 'tsconfig.base.json'), 'utf8')
 }).compilerOptions.paths;
 
 describe('the three publish units', () => {
-  it('is a workspace of exactly two packages, named for their roles', () => {
+  it('is a workspace of exactly three packages, named for their roles', () => {
     const names = readdirSync(join(REPO, 'packages'))
       .filter((entry) => statSync(join(REPO, 'packages', entry)).isDirectory())
       .filter((entry) => {
@@ -67,7 +69,11 @@ describe('the three publish units', () => {
       })
       .map((entry) => manifestOf(join('packages', entry)).name)
       .sort();
-    expect(names).toEqual(['@agentix-e/microglia', '@agentix-e/microglia-server']);
+    expect(names).toEqual([
+      '@agentix-e/microglia',
+      '@agentix-e/microglia-server',
+      '@agentix-e/microglia-ui',
+    ]);
   });
 
   it('gives the SDK no runtime dependency at all', () => {
@@ -77,24 +83,40 @@ describe('the three publish units', () => {
     expect(sdk.files).toEqual(['dist']);
   });
 
-  it('gives the server the SDK and nothing but a router', () => {
+  it('gives the server the SDK, the presentation contract, and a router', () => {
+    // `-ui` is not decoration: the server produces the stream the presentation package decodes, and two
+    // definitions of that stream would be two contracts. The dependency runs downward, so a host that only
+    // wants the SDK never installs either of the other two.
     expect(Object.keys(server.dependencies as object).sort()).toEqual([
       '@agentix-e/microglia',
+      '@agentix-e/microglia-ui',
       '@hono/node-server',
       'hono',
     ]);
     expect(server.sideEffects).toBe(false);
   });
 
-  it('has exactly one internal publish edge, and it points from the server to the SDK', () => {
+  it('gives the presentation unit the SDK and no third-party dependency', () => {
+    expect(Object.keys(ui.dependencies as object)).toEqual(['@agentix-e/microglia']);
+    expect(ui.peerDependencies).toBeUndefined();
+    expect(ui.sideEffects).toBe(false);
+  });
+
+  it('has exactly three internal publish edges, and every one points downward', () => {
     const edges: string[] = [];
-    for (const unit of [SDK, SERVER]) {
+    for (const unit of [SDK, UI, SERVER]) {
       const manifest = manifestOf(unit);
       for (const name of Object.keys((manifest.dependencies as object | undefined) ?? {})) {
         if (name.startsWith('@agentix-e/')) edges.push(`${unit} -> ${name}`);
       }
     }
-    expect(edges).toEqual(['packages/server -> @agentix-e/microglia']);
+    // Sorted, because the assertion is about the set of edges rather than the order three manifests happen
+    // to be read in.
+    expect(edges.sort()).toEqual([
+      'packages/server -> @agentix-e/microglia',
+      'packages/server -> @agentix-e/microglia-ui',
+      'packages/ui -> @agentix-e/microglia',
+    ]);
   });
 });
 
@@ -203,5 +225,60 @@ describe('the SDK subpath surface', () => {
       const alias = aliases().find((candidate) => candidate.find === specifier);
       expect(alias?.replacement, `vitest alias for ${specifier}`).toBe(`./${twin}`);
     }
+  });
+});
+
+/**
+ * The third unit is checked by the same three readers as the other two.
+ *
+ * It is easy to add a package and forget one of the three tables — the manifest, the compiler paths, the test
+ * runner's aliases — because the package resolves through whichever one happens to be consulted first. The
+ * symptom is a subpath that imports in a test and 404s for a consumer, which is the exact failure this whole
+ * file exists to prevent.
+ */
+describe('the presentation unit surface', () => {
+  const surfaceOfUi = exportsOf(ui);
+
+  it('publishes four entries: the barrel and the three pieces a host may want alone', () => {
+    expect(Object.keys(surfaceOfUi)).toEqual(['.', './agui', './catalog', './openui']);
+  });
+
+  it('orders every entry as types first and default last', () => {
+    for (const [name, entry] of Object.entries(surfaceOfUi)) {
+      expect(Object.keys(entry), name).toEqual(['types', 'default']);
+    }
+  });
+
+  it('points every entry at a source file that exists', () => {
+    for (const [name, entry] of Object.entries(surfaceOfUi)) {
+      const declared = sourceTwin(UI, String(entry.default));
+      expect(statSync(join(REPO, declared)).isFile(), name).toBe(true);
+      expect(declared, `${name} types and default`).toBe(
+        join(UI, 'src', String(entry.types).replace(/^\.\/dist\//, '').replace(/\.d\.ts$/, '.ts')),
+      );
+    }
+  });
+
+  it('keeps the compiler and the test runner reading the same table', () => {
+    const table = aliases();
+    for (const [name, entry] of Object.entries(surfaceOfUi)) {
+      const twin = sourceTwin(UI, String(entry.default));
+      const specifier = name === '.' ? '@agentix-e/microglia-ui' : `@agentix-e/microglia-ui${name.slice(1)}`;
+      expect(paths[specifier], `tsconfig paths for ${specifier}`).toEqual([twin]);
+      const alias = table.find((candidate) => candidate.find === specifier);
+      expect(alias, `vitest alias for ${specifier}`).toBeDefined();
+      expect(alias?.replacement, `vitest alias for ${specifier}`).toBe(`./${twin}`);
+    }
+  });
+
+  it('is ordered before the SDK root in the alias table, or the rewrite would steal its prefix', () => {
+    // `@agentix-e/microglia-ui` starts with `@agentix-e/microglia`, and Vite rewrites by prefix. This is the
+    // one failure that the three-reader check above cannot see: every table agrees, and the loader still
+    // resolves the wrong file.
+    const table = aliases();
+    const uiIndex = table.findIndex((candidate) => candidate.find === '@agentix-e/microglia-ui');
+    const sdkIndex = table.findIndex((candidate) => candidate.find === '@agentix-e/microglia');
+    expect(uiIndex).toBeGreaterThanOrEqual(0);
+    expect(uiIndex).toBeLessThan(sdkIndex);
   });
 });

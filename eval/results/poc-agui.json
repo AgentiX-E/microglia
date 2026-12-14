@@ -1,0 +1,37 @@
+{
+  "schema": "microglia/r305/agui-stream/1",
+  "note": "one assessed cycle, drawn four ways: the event stream a browser receives, the four lines a custom renderer receives, the frame a bundled renderer draws, and the same stream produced from two different stores. Every count is read back from the produced stream rather than quoted.",
+  "cycle": "cyc_1",
+  "stream": {
+    "events": 13,
+    "types": 10,
+    "text_message_content": 4,
+    "bytes": 2025,
+    "sha": "5df36994010f8e2e"
+  },
+  "decoded": {
+    "lines": 4,
+    "problems": 0,
+    "catalogue_complete": true
+  },
+  "screen": {
+    "bundledLines": 4,
+    "customLines": 4,
+    "sameSemantics": true
+  },
+  "stores": {
+    "memory": "5df36994010f8e2e",
+    "sqlite": "5df36994010f8e2e",
+    "equal": true
+  },
+  "interrupt": {
+    "question": "Prepare a rollback for cyc_1?",
+    "command": "rollback.prepare",
+    "contentHash": "d5e8ef62fc6564d4",
+    "accepted": true
+  },
+  "cost": {
+    "model_calls": 0,
+    "cny": 0
+  }
+}

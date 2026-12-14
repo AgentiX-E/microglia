@@ -21,6 +21,14 @@ export {
   type McpTool,
 } from './mcp.js';
 export { createServer, listen, type Server, type ServerOptions } from './server.js';
+export {
+  DEFAULT_TITLE,
+  decodeAgUiSse,
+  encodeAgUiSse,
+  factsOf,
+  toAgUiStream,
+  type StreamOptions,
+} from './agui.js';
 export { verifyParity, type ParityMismatch, type ParityReport, type ParityScript, type VerifyOptions } from './parity.js';
 export {
   SURFACE_ADAPTERS,

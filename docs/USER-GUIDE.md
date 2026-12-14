@@ -9736,3 +9736,110 @@ Two limits, stated because they will surprise somebody otherwise: a read inside 
 own writes plus the peer's committed state, but not a single consistent snapshot; and a retry re-sends a
 buffer the peer may already have applied, so writes must be idempotent per key. `put` is (`insert … on
 conflict`), and an identical event re-append is treated as a retry rather than an error.
+
+## Showing a cycle to a person
+
+The control plane answers in receipts and states; a person needs a screen. Three packages cover three
+roles, and you install only the ones you use:
+
+| you are | install | you call |
+|---|---|---|
+| a server that serves cycles | `@agentix-e/microglia-server` | `createControlRouter` — the `/cycles/:id/agui` route |
+| a renderer with your own components | `@agentix-e/microglia-ui` | `decodeAgUi`, `renderLines` |
+| a terminal, a diff, a transcript | `@agentix-e/microglia-ui` | the four lines, as text |
+
+### One request, one stream
+
+```bash
+curl -N http://localhost:8787/cycles/cyc_1/agui
+```
+
+```text
+event: RUN_STARTED
+data: {"type":"RUN_STARTED","runId":"run:cyc_1:4","threadId":"cycle:cyc_1"}
+
+event: STATE_SNAPSHOT
+data: {"type":"STATE_SNAPSHOT","snapshot":{"cycleId":"cyc_1","suiteRevision":"s1","catalog":["Card","CardHeader","Metric","GateBadge"],"report":{"baselineRunId":"run_base","candidateRunId":"run_cand","cases":10}}}
+…
+```
+
+Thirteen events over ten types: the run, the snapshot, one measurement step, the readings as a delta, four
+lines of text, the interrupt, the end. A client that can draw the frame from `STATE_SNAPSHOT` shows it
+before the readings arrive, which is why the readings are not in the snapshot.
+
+### Drawing it yourself
+
+```ts
+import { CATALOG, decodeAgUi, renderLines, toJson } from '@agentix-e/microglia-ui';
+
+const response = await fetch('/cycles/cyc_1/agui');
+const events = (await response.text())
+  .split('\n\n')
+  .flatMap((frame) => frame.split('\n').filter((line) => line.startsWith('data:')))
+  .map((line) => JSON.parse(line.slice(5)) as never);
+
+const model = decodeAgUi(events, CATALOG);
+if (model.problems.length > 0) console.warn(model.problems);
+
+const { root, problems } = renderLines(model.lines);
+// `root` is `{ component, props, children }` — a tree, not markup. Your renderer decides what a `Card` is.
+```
+
+`problems` is not a warning list to log and ignore: each entry names the line and what is wrong with it,
+and a non-empty list means `root` is `null`, because a screen with an unrenderable part is worse than no
+screen.
+
+### What the client can draw
+
+A client that cannot draw everything says so, and gets the rest:
+
+```ts
+import { toAgUiStream } from '@agentix-e/microglia-server';
+
+const stream = toAgUiStream(report, { offered: ['Card', 'Metric'] });
+// snapshot.catalog is ["Card", "Metric"]; the negotiation's `missing` list is what you are behind on
+```
+
+The stream itself is unchanged. Negotiation decides what a client *may* draw, never what the producer
+says, because a producer that omitted a component would be a producer with two code paths.
+
+### The approval round trip
+
+Every stream ends with an interrupt: the next action needs a person.
+
+```ts
+import { actionResponseFor, decodeAgUi, verifyActionResponse } from '@agentix-e/microglia-ui';
+
+const interrupt = decodeAgUi(events).interrupt;
+if (interrupt === null) throw new Error('this stream expects no approval');
+
+// What the person sees is `interrupt.question`; what they are approving is `interrupt.proposal`.
+const response = actionResponseFor(interrupt, true, 'checked the paired interval');
+
+const verdict = verifyActionResponse(interrupt, response);
+if (!verdict.ok) throw new Error(verdict.reason); // "the response approves different content", …
+// Only now apply `interrupt.proposal` — as a command, to the plane, on the server side.
+```
+
+`verifyActionResponse` re-hashes `interrupt.proposal` rather than trusting `interrupt.contentHash`, so a
+stream that pairs a proposal with a hash it does not describe is refused. The check exists because the
+window between showing a proposal and executing it is where the proposal can change, and "approve A, execute
+B" is silent without it.
+
+### Producing a stream somewhere else
+
+If your transport is not HTTP — a queue, a websocket, a serverless handler — skip the route and use the two
+functions it calls:
+
+```ts
+import { decodeAgUiSse, encodeAgUiSse, toAgUiStream } from '@agentix-e/microglia-server';
+
+const text = encodeAgUiSse(toAgUiStream(report));
+// … send `text` wherever you like, then check it came back unchanged:
+const same = JSON.stringify(decodeAgUiSse(text)) === JSON.stringify(toAgUiStream(report));
+```
+
+Both are deterministic: the run id is derived from the cycle and its sequence number, the proposal's hash
+is the hash of the proposal, and nothing reads a clock. Two processes asked for the same cycle produce the
+same bytes — which is what lets you cache the stream, diff two of them, or assert that a proxy did not
+rewrite one.

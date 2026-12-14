@@ -236,3 +236,70 @@ describe('the routes', () => {
     expect(((await response.json()) as { error: string }).error).toMatch(/dataset\.annihilate/);
   });
 });
+
+describe('the presentation face', () => {
+  /** A plane that has assessed one cycle, so the route has something to stream. */
+  async function assessed() {
+    const made = router();
+    const outcomes = (passed: number) =>
+      Array.from({ length: 4 }, (_, index) => ({ caseId: `c${String(index)}`, passed: index < passed }));
+    await made.plane.apply({
+      kind: 'dataset.create',
+      datasetId: 'ds_1',
+      name: 'authored',
+      revision: 'd1',
+      caseCount: 4,
+    });
+    await made.plane.apply({
+      kind: 'experiment.record',
+      runId: 'run_base',
+      datasetRevision: 'd1',
+      harnessHash: 'h1',
+      arm: 'baseline',
+      outcomes: outcomes(2),
+      costUsd: 0.01,
+    });
+    await made.plane.apply({
+      kind: 'experiment.record',
+      runId: 'run_cand',
+      datasetRevision: 'd1',
+      harnessHash: 'h1',
+      arm: 'candidate',
+      outcomes: outcomes(4),
+      costUsd: 0.02,
+    });
+    await made.plane.apply({
+      kind: 'cycle.assess',
+      cycleId: 'cyc_1',
+      suiteRevision: 's1',
+      baselineRunId: 'run_base',
+      candidateRunId: 'run_cand',
+      contaminationRate: 0,
+    });
+    return made;
+  }
+
+  it('streams one cycle as server-sent events', async () => {
+    const { app } = await assessed();
+    const response = await app.fetch(new Request('http://control.test/cycles/cyc_1/agui'));
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('text/event-stream');
+    const text = await response.text();
+    expect(text.split('\n\n').filter((frame) => frame !== '')).toHaveLength(13);
+    expect(text).toContain('event: RUN_STARTED');
+    expect(text).toContain('"threadId":"cycle:cyc_1"');
+  });
+
+  it('names the cycle it does not have, rather than streaming an empty report', async () => {
+    const { app } = await assessed();
+    const response = await app.fetch(new Request('http://control.test/cycles/cyc_9/agui'));
+    expect(response.status).toBe(404);
+    expect(await response.json()).toEqual({ error: 'no cycle cyc_9' });
+  });
+
+  it('is behind the same token as every other route', async () => {
+    const made = router({ token: 'secret' });
+    const refused = await made.app.fetch(new Request('http://control.test/cycles/cyc_1/agui'));
+    expect(refused.status).toBe(401);
+  });
+});

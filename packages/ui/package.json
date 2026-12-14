@@ -1,0 +1,38 @@
+{
+  "name": "@agentix-e/microglia-ui",
+  "version": "0.3.0",
+  "description": "Microglia's headless presentation half: a component catalogue, the line language a report is written in, two renderers that must agree, and the AG-UI decoder. No DOM, no framework, no runtime dependency beyond the SDK.",
+  "license": "MIT",
+  "author": "Lambertyan",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./agui": {
+      "types": "./dist/agui.d.ts",
+      "default": "./dist/agui.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "default": "./dist/catalog.js"
+    },
+    "./openui": {
+      "types": "./dist/openui.d.ts",
+      "default": "./dist/openui.js"
+    }
+  },
+  "dependencies": {
+    "@agentix-e/microglia": "workspace:*"
+  }
+}

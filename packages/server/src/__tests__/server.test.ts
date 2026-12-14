@@ -157,6 +157,7 @@ describe('the control-plane face', () => {
       '/commands',
       '/state',
       '/rehydrate',
+      '/cycles/:cycleId/agui',
     ]);
     expect(described.adapters.length).toBe(6);
 

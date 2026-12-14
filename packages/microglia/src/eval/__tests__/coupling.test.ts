@@ -354,10 +354,20 @@ describe('shares', () => {
     expect(coupledShare([])).toBe(0);
   });
 
-  it('declares the six layers in dependency order, and every one of them has a rank', () => {
+  it('declares the seven layers in dependency order, and every one of them has a rank', () => {
     // `protocol` first: it is the base and imports nothing. R296 folded `kernel` into it, which is what
-    // made that true — before the fold the base lived in a directory the manifest did not publish.
-    expect([...LAYER_ORDER]).toEqual(['protocol', 'core', 'sql', 'eval', 'browser', 'node']);
+    // made that true — before the fold the base lived in a directory the manifest did not publish. `ui`
+    // arrived in R305 and sits below `node`, because the server produces the stream the presentation unit
+    // decodes: a rank is a statement about the edges that are allowed, not about importance.
+    expect([...LAYER_ORDER]).toEqual([
+      'protocol',
+      'core',
+      'sql',
+      'eval',
+      'browser',
+      'ui',
+      'node',
+    ]);
     expect(SCENARIO_WORDS.length).toBe(6);
   });
 });

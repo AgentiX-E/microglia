@@ -67,6 +67,18 @@
       ],
       "@agentix-e/microglia-server/stores": [
         "packages/server/src/stores/index.ts"
+      ],
+      "@agentix-e/microglia-ui": [
+        "packages/ui/src/index.ts"
+      ],
+      "@agentix-e/microglia-ui/agui": [
+        "packages/ui/src/agui.ts"
+      ],
+      "@agentix-e/microglia-ui/catalog": [
+        "packages/ui/src/catalog.ts"
+      ],
+      "@agentix-e/microglia-ui/openui": [
+        "packages/ui/src/openui.ts"
       ]
     }
   }

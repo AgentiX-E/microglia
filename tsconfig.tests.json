@@ -6,5 +6,8 @@
     "incremental": false,
     "rootDir": "."
   },
-  "include": ["packages/server/src/**/*.ts"]
+  "include": [
+    "packages/server/src/**/*.ts",
+    "packages/ui/src/**/*.ts"
+  ]
 }
