@@ -9679,7 +9679,8 @@ against an empty database is enough; there is no migration file to apply and no 
 ```ts
 import { createControlRouter, forward } from '@agentix-e/microglia-server';
 
-const app = createControlRouter({ plane, token: process.env.CONTROL_TOKEN });
+const token = process.env.CONTROL_TOKEN;
+const app = createControlRouter({ plane, ...(token === undefined ? {} : { token }) });
 // GET /surface → { commands, effects, tables, routes, adapters }
 // POST /commands { "kind": "gate.evaluate", … } → the same receipt the SDK returns
 ```
@@ -9711,7 +9712,9 @@ import { verifyParity } from '@agentix-e/microglia-server';
 
 const report = await verifyParity({
   script: { clock: 1760000000000, seed: [], commands: myThirteenCommands },
-  makePlane: () => createControlPlane({ store: await openSqliteStore(':memory:'), clock: () => 1760000000000 }),
+  // `async` because a real store is opened rather than constructed; `makePlane` may return either.
+  makePlane: async () =>
+    createControlPlane({ store: await openSqliteStore(':memory:'), clock: () => 1760000000000 }),
 });
 // report.serverMatchesSdk === true
 ```
