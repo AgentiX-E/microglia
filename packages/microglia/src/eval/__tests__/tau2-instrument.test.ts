@@ -4,6 +4,7 @@ import {
   LEARNING_FIELDS,
   PROJECTION,
   armRecordFromDriver,
+  samplingOf,
   storeCensus,
   type Tau2Raw,
 } from '../tau2-instrument.js';
@@ -158,6 +159,39 @@ describe('storeCensus', () => {
         supportOnly: 0,
       },
     });
+  });
+});
+
+describe('samplingOf and the sampling field', () => {
+  it('reads the phase summary sampling block, including null for the provider default', () => {
+    expect(samplingOf({ sampling: { temperature: 0, seed: 300 } })).toEqual({ temperature: 0, seed: 300 });
+    expect(samplingOf({ sampling: { temperature: null, seed: 300 } })).toEqual({ temperature: null, seed: 300 });
+  });
+
+  it('returns undefined for a summary that predates the block, and for no summary', () => {
+    expect(samplingOf({ phase: 'eval' })).toBeUndefined();
+    expect(samplingOf(undefined)).toBeUndefined();
+  });
+
+  it('refuses a malformed sampling block rather than dropping it', () => {
+    expect(() => samplingOf({ sampling: null })).toThrow('sampling must be an object');
+    expect(() => samplingOf({ sampling: [] })).toThrow('sampling must be an object');
+    expect(() => samplingOf({ sampling: { temperature: '0', seed: 300 } })).toThrow('sampling.temperature');
+    expect(() => samplingOf({ sampling: { temperature: -0.1, seed: 300 } })).toThrow('sampling.temperature');
+    expect(() => samplingOf({ sampling: { temperature: 2.1, seed: 300 } })).toThrow('sampling.temperature');
+    expect(() => samplingOf({ sampling: { temperature: 0.5, seed: 1.5 } })).toThrow('sampling.seed');
+    expect(() => samplingOf({ sampling: { temperature: 0.5, seed: -1 } })).toThrow('sampling.seed');
+    expect(() => samplingOf({ sampling: { temperature: 0.5 } })).toThrow('sampling.seed');
+  });
+
+  it('carries the sampling block through the projection and omits it when absent', () => {
+    const withSampling = armRecordFromDriver(raw({ sampling: { temperature: 0, seed: 300 } }));
+    expect(withSampling.sampling).toEqual({ temperature: 0, seed: 300 });
+    expect(armRecordFromDriver(raw()).sampling).toBeUndefined();
+  });
+
+  it('gives sampling a carried decision in the projection table', () => {
+    expect(PROJECTION.sampling).toBe('carried');
   });
 });
 
@@ -583,6 +617,7 @@ describe('the projection has a decision for every field, and keeps it', () => {
       // `carried` that the fixture never names is a decision nothing exercises, and the number that matters
       // is `asked = 1`: a held arm that asked seventy-five times is a live arm with a label.
       held: { asked: 1, replayed: 74, renderedChars: 812 },
+      sampling: { temperature: 0, seed: 300 },
       // R152's travel budget: the field that reached a paid dispatch without a decision, because it
       // entered the record through a spread and `Tau2Raw` never declared it. The fixture states it so
       // the `carried` decision is exercised rather than merely written down.

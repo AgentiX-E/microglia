@@ -787,14 +787,26 @@ export {
 } from './ledger.js';
 
 export {
+  noiseFloorLines,
+  noiseFloorOf,
+  noiseFloorSentence,
+  type NoiseFloorOptions,
+  type NoiseFloorReading,
+  type NoisePair,
+  type NoiseReplicate,
+} from './noise-floor.js';
+
+export {
   armRecordFromDriver,
   judgeOf,
   storeCensus,
   type AdmissionCensus,
   type RecallTally,
   type StoreCensus,
+  samplingOf,
   type Tau2PhaseUsage,
   type Tau2Raw,
+  type Tau2Sampling,
 } from './tau2-instrument.js';
 export { isGoldVerifiedCorrection, tau2EditSemantics } from './tau2-admission.js';
 export {

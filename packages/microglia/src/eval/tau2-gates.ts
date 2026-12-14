@@ -125,6 +125,17 @@ export type Tau2ArmRecord = {
   readonly tasks: number;
   /** Trials per task; a task with fewer than `k` is refused upstream, not here. */
   readonly trials: number;
+  /**
+   * R312: the temperature and seed the phase reported.
+   *
+   * `temperature: null` was the provider's default; absent on every artefact before the field.
+   * Carried so a reading quotes the sampling it was taken under rather than assuming the workflow
+   * that wrote it.
+   */
+  readonly sampling?: {
+    readonly temperature: number | null;
+    readonly seed: number;
+  };
   /** Tasks dropped from the denominator because a trial carried no verdict. */
   readonly unscored: number;
   /**

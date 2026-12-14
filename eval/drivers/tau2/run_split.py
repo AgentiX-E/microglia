@@ -799,7 +799,29 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def _llm_args(retries: int) -> dict:
+def sampling_temperature() -> float | None:
+    """R312: the sampling temperature every agent and simulator call is made at.
+
+    Unset means the provider's own default, which is what every arm before R312 ran at. Two
+    dispatches of one configuration then differ by the provider's sampling draw alone — R309 and
+    R310 shared one committed store, one task list, one seed and one model, and the memory-free
+    reference arm still flipped 9 of 40 returns. A value parses as a finite number in [0, 2]; an
+    invalid value is refused before the first paid call rather than passed through as no opinion,
+    because a dispatch that runs at an unknown temperature is not this experiment.
+    """
+    raw = os.environ.get("TAU_TEMPERATURE", "").strip()
+    if raw == "":
+        return None
+    try:
+        value = float(raw)
+    except ValueError:
+        raise SystemExit(f"tau2-temperature-invalid: '{raw}' is not a number") from None
+    if not (0.0 <= value <= 2.0):
+        raise SystemExit(f"tau2-temperature-invalid: '{raw}' is outside [0, 2]")
+    return value
+
+
+def _llm_args(retries: int, temperature: float | None = None) -> dict:
     """Per-call arguments, including the one that decides the output bill.
 
     `deepseek-flash` answers in thinking mode **by default** and bills reasoning tokens
@@ -813,11 +835,17 @@ def _llm_args(retries: int) -> dict:
     resolves, it resolves to a model whose defaults this repository does not control.
     Pinning the current name and the mode is the difference between a measurement and a
     measurement of whatever the provider changed last night.
+
+    R312: `temperature` is added only when the dispatch named one. The provider's default is
+    kept as "absent" rather than rendered as a number this lane guessed, so every arm before
+    R312 remains the same request it was.
     """
     args: dict = {"num_retries": retries}
     thinking = os.environ.get("TAU_THINKING", "disabled").strip().lower()
     if thinking in ("disabled", "enabled"):
         args["extra_body"] = {"thinking": {"type": thinking}}
+    if temperature is not None:
+        args["temperature"] = temperature
     return args
 
 
@@ -1375,7 +1403,12 @@ def main(argv: list[str]) -> int:
     # from the end (the first reference-arm attempt). `num_retries` is litellm's own
     # knob and is forwarded verbatim through `llm_args_*`.
     retries = int(os.environ.get("TAU_RETRIES", "4"))
-    llm_args = _llm_args(retries)
+    temperature = sampling_temperature()
+    llm_args = _llm_args(retries, temperature)
+    print(
+        f"[tau2] sampling: temperature={'provider-default' if temperature is None else temperature} seed={args.seed}",
+        file=sys.stderr,
+    )
     tasks = get_tasks(args.domain, wanted or None)
     if not tasks:
         raise SystemExit("tau2-no-tasks")
@@ -1552,6 +1585,7 @@ def main(argv: list[str]) -> int:
                     **({"memory": memory} if memory is not None else {}),
                 },
                 "usage": usage_stats(memory),
+                "sampling": {"temperature": temperature, "seed": args.seed},
                 "thinking": os.environ.get("TAU_THINKING", "disabled"),
                 "model": model,
                 "judge": judge_model,

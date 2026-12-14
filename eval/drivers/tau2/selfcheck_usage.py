@@ -255,6 +255,50 @@ def thinking_is_off_by_default_and_can_be_asked_for(checks):
 
 
 @case
+def sampling_temperature_is_opt_in_and_pinned_when_named(checks):
+    # R312: unset means the provider's default (the shape every arm before R312 ran at), a named
+    # value travels into both agent and simulator args, and an invalid value is refused before a
+    # paid call rather than silently passed as an opinion.
+    saved = os.environ.pop("TAU_TEMPERATURE", None)
+    try:
+        checks.equal(subject.sampling_temperature(), None, "unset is provider-default")
+        checks.equal("temperature" in subject._llm_args(2), False, "and sends no temperature key")
+        checks.equal(subject._llm_args(2, 0.0)["temperature"], 0.0, "a named zero is sent as zero")
+
+        os.environ["TAU_TEMPERATURE"] = "0"
+        checks.equal(subject.sampling_temperature(), 0.0, "zero parses to a float")
+        checks.equal(subject._llm_args(2, subject.sampling_temperature())["temperature"], 0.0, "in args")
+
+        os.environ["TAU_TEMPERATURE"] = " 0.7 "
+        checks.equal(subject.sampling_temperature(), 0.7, "whitespace is trimmed")
+
+        os.environ["TAU_TEMPERATURE"] = ""
+        checks.equal(subject.sampling_temperature(), None, "empty is unset")
+
+        for bad in ("hot", "-0.1", "2.01", "nan", "inf"):
+            os.environ["TAU_TEMPERATURE"] = bad
+            raised = ""
+            try:
+                subject.sampling_temperature()
+            except SystemExit as error:
+                raised = str(error)
+            checks.substring(raised, "tau2-temperature-invalid", f"{bad!r} is refused by name")
+    finally:
+        os.environ.pop("TAU_TEMPERATURE", None)
+        if saved is not None:
+            os.environ["TAU_TEMPERATURE"] = saved
+
+
+@case
+def the_summary_line_carries_the_sampling_that_was_run(checks):
+    # The artefact is the only survivor of a dispatch; a temperature that lives only in an
+    # environment variable is a configuration nobody can audit afterwards.
+    source = open(os.path.join(HERE, "run_split.py"), encoding="utf-8").read()
+    checks.substring(source, '"sampling": {"temperature": temperature, "seed": args.seed}', "the summary carries both")
+    checks.substring(source, "[tau2] sampling: temperature=", "and the log names it before the first call")
+
+
+@case
 def the_default_model_is_not_the_retired_name(checks):
     # `deepseek-chat` is scheduled for discontinuation; a run that resolves it is measuring
     # whatever the provider routes it to. The default in the source is what a dispatch with

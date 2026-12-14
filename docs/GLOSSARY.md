@@ -4370,3 +4370,18 @@ bar was not crossed" call for different next steps. R308 bought the floor: −8.
 interval was ±21 pp. R310 bought the interval requirement: one committed store served twice read
 `net +12.50 pp` then `−10.00 pp` with interval `[−22.50, +2.50]` on 40 tasks, while the reference arm alone
 flipped 9 of 40 tasks between runs — a count is not a resolution.
+
+
+## Noise-floor record (`poc-noise-floor.json`)
+
+The committed result of `pnpm eval:noise-floor`, added in R312. It is the reduction of two or more identical
+draws of the same arm — in practice the memory-free `reference` arm — into the lane's run-to-run noise: every
+pair of draws contributes its flip count, delta and interval, and the reading carries mean and maximum flip
+rate, mean and maximum absolute delta, how many tasks were unanimous across all draws and how many split, and
+(for an odd number of draws) the majority pass rate. The record embeds each draw's per-task rows, so
+`--check` recomputes the reading from the file alone and rejects a hand-edited number; draws that scored
+different task sets or ran under different `sampling` blocks are refused. The paired sampling block
+(`tau2.sampling = {temperature, seed}`) is what makes "identical" checkable: `temperature: null` means the
+provider default ran, a number is the temperature the dispatch named. R312 dispatched three draws at
+`temperature: 0`, seed 300, against one committed store to ask whether the 9/40 task flip R310 saw between two
+default-temperature dispatches is pinned by temperature.

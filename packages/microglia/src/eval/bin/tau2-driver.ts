@@ -202,7 +202,7 @@ import { speakLineOf } from "../tau2-speak.js";
 // R204: what the pack is made of at serve time, and the one variable the agent reads when it is a sentence.
 import { guidanceEnvOf, resolveServeBodyPlan } from "../serve-body.js";
 import { turnCensusLine, turnCensusOf, type TurnCensus } from "../tau2-turn.js";
-import type { Tau2PhaseUsage } from "../tau2-instrument.js";
+import { samplingOf, type Tau2PhaseUsage, type Tau2Sampling } from "../tau2-instrument.js";
 import { cacheCensusVerdict } from "../cache-census.js";
 import { shapeByTaskOf, tau2ShapeWithFallback } from "../tau2-shape.js";
 import { runDistillPreflight, type PreflightReading } from "../distill-preflight.js";
@@ -1220,6 +1220,7 @@ export function controlRaw(
   unscored: number,
 ): Tau2Raw {
   const diagnostics = (summary?.["diagnostics"] ?? {}) as Record<string, unknown>;
+  const sampling = samplingOf(summary);
   const usage = diagnostics["usage"] as Tau2PhaseUsage | undefined;
   const failures = diagnostics["failures"] as readonly Tau2EpisodeFailure[] | undefined;
   const simulations =
@@ -1255,6 +1256,7 @@ export function controlRaw(
     scenario: { learn: LEARN_DOMAIN, test: TEST_DOMAIN, recall: RECALL_DOMAIN },
     domains: { stored: 0, withoutDomain: 0, unscopedIn: 0, widenedIn: 0 },
     declaredEmptyStore: DECLARED_EMPTY,
+    ...(sampling === undefined ? {} : { sampling }),
     ...(usage === undefined ? {} : { usage }),
     ...(bill === undefined ? {} : { cost: bill }),
     ...(failures === undefined || failures === null ? {} : { failures }),
@@ -2315,6 +2317,8 @@ export async function run(): Promise<readonly PassAtKInput[]> {
     readonly treatment: FacadeTreatment;
     readonly scored: ReturnType<typeof scoredArm>;
     readonly diagnostics: Tau2PhaseDiagnostics | undefined;
+    /** R312: the sampling the phase reported, absent on a summary that predates the block. */
+    readonly sampling?: Tau2Sampling;
     readonly servedPackSizes: number[];
     /**
      * One reading per served pack, for the census that separates "nothing was relevant" from
@@ -2616,6 +2620,10 @@ export async function run(): Promise<readonly PassAtKInput[]> {
       },
       scored: scoredArm(out),
       diagnostics,
+      ...(() => {
+        const sampling = samplingOf(phaseSummary(evalStdout));
+        return sampling === undefined ? {} : { sampling };
+      })(),
       servedPackSizes,
       packReadings,
       recallRequests,
@@ -3084,6 +3092,7 @@ export async function run(): Promise<readonly PassAtKInput[]> {
       ? {}
       : { failures: primary.diagnostics.failures }),
     ...(cost === undefined ? {} : { cost }),
+    ...(primary.sampling === undefined ? {} : { sampling: primary.sampling }),
     ...(HELD_CENSUS === undefined ? {} : { held: HELD_CENSUS }),
     servedPackSizes: primary.servedPackSizes,
     learning: {

@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 82 | 22,842 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 208 | 62,209 | 34, each with a written reason |
+| `eval` | 209 | 62,525 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1547,6 +1547,17 @@ equal `8d3ae4e3…`, and the same store read `selection −5.00 pp`, `net −10.
 interval rule). Nine of forty task outcomes flipped on the reference arm alone between the two runs; the
 single-grid net is a sample of the agent, not a property of the memory.
 
+**The lane's noise floor, measured (R312).** Because the same store read opposite signs across two
+dispatches, the grid can be dispatched as a bundle of identical draws in one run: `replicates` repeats the
+three-arm grid back to back and `temperature` pins the sampling (empty keeps the provider default; when
+named, every arm records `tau2.sampling = {temperature, seed}` and the noise-floor command refuses to pair
+draws taken under different sampling). `pnpm eval:noise-floor --replicate a/poc-l4.json --replicate
+b/poc-l4.json --write` reduces the reference arm's repeated draws into `eval/results/poc-noise-floor.json`,
+a record that embeds every draw's per-task rows alongside the pairwise flip counts, mean/max flip rate,
+mean/max |delta|, unanimity or split, and (for odd replicate counts) the majority pass rate. `--check`
+re-derives the reading from the embedded rows alone, so a hand-edited number fails the gate. The
+register is `prereg/R312-noise-floor.md`: three draws at `temperature: 0`, seed 300, one committed store.
+
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
 numbers mean when they disagree, and for the two ways the grid can be served one store.
@@ -1588,7 +1599,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,459 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,480 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

@@ -9981,7 +9981,37 @@ while the reference arm alone flipped 9 of 40 tasks between runs. Where the bran
 too small to see the bar" is a third finding and naming it `clear` would read as a pass. The significant
 branch is unchanged: a p-value is already the sample's statement about its own precision.
 
+**Measure the noise floor before reading a delta.** A single grid is one draw of a sampled agent. R312 makes
+repetition a first-class dispatch input and turns the repeats into a checkable record:
+
+```bash
+# Three identical grids in one dispatch: same store, same 40 tasks, temperature pinned to 0.
+gh workflow run host-arms --repo AgentiX-E/microglia \
+  -f test_tasks=40 -f train_tasks=74 \
+  -f store_file=eval/stores/r309-retail.json \
+  -f temperature=0 -f replicates=3
+```
+
+Each arm records `tau2.sampling = {temperature, seed}` in its artefact (`temperature: null` when the dispatch
+named none and the provider default ran). The `replicates` loop writes one directory per draw and the new
+`eval:noise-floor` command reduces the memory-free reference arm's draws:
+
+```bash
+pnpm eval:noise-floor --replicate arms/replicate-1/reference/poc-l4.json \
+                      --replicate arms/replicate-2/reference/poc-l4.json \
+                      --replicate arms/replicate-3/reference/poc-l4.json --write
+pnpm eval:noise-floor --check     # recomputes the reading from the rows embedded in the record
+```
+
+The record stores every draw's per-task rows, so `--check` re-derives the pairwise flip counts, mean and max
+flip rate, mean and max absolute delta, the unanimous/split task counts and — for an odd number of draws —
+the majority pass rate without trusting the stored summary. It refuses fewer than two draws, duplicate task
+ids, draws that scored different task sets, and draws taken under different sampling configurations: noise
+measured across a configuration change is not noise, it is a treatment difference. Use the reading to decide
+whether a single-dispatch delta is worth reading at all before spending on a second arm.
+
 **Cost.** The grid is three arms over a capped population. A dispatch that serves a snapshot refuses more
-than 40 held-out tasks per arm, because no arm buys a learn half; a dispatch that builds its stores is capped
-at 24. At 40 tasks it is 120 episodes and roughly ¥4.5, which is what makes it affordable to run on a
+than 120 held-out tasks across all replicates (three repeats of the 40-task grid is ≈ ¥6), because no arm
+buys a learn half; a dispatch that builds its stores is capped at 24 in total and not normally replicated.
+At 40 tasks one grid is 120 episodes and roughly ¥4.5, which is what makes it affordable to run on a
 schedule rather than once a quarter.

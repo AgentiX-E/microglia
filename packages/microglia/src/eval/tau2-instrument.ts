@@ -171,6 +171,55 @@ export type Tau2PhaseUsage = {
   } | null;
 };
 
+/**
+ * R312: how the agent and simulator were sampled, read back from the phase's own summary.
+ *
+ * `temperature: null` means the dispatch named none and the provider's default ran — every arm
+ * before R312, and the control condition of the noise-floor experiment. `seed` is the seed the
+ * phase handed τ²'s runner. Both travel on every arm so two artefacts can be told apart by their
+ * sampling configuration without reading a workflow log that no longer exists.
+ */
+export type Tau2Sampling = {
+  readonly temperature: number | null;
+  readonly seed: number;
+};
+
+/**
+ * Parse the phase summary's `sampling` block, refusing a malformed one.
+ *
+ * Absent is a pre-R312 summary and returns `undefined` (the record omits the field, matching an
+ * artefact that never measured it). Present but malformed throws: a dispatch whose temperature is
+ * unreadable is not a dispatch whose temperature was anything in particular, and silently dropping
+ * it would let the noise-floor gate treat two different configurations as one.
+ */
+export function samplingOf(
+  summary: Record<string, unknown> | undefined,
+): Tau2Sampling | undefined {
+  const block = summary?.["sampling"];
+  if (block === undefined) return undefined;
+  if (block === null || typeof block !== "object" || Array.isArray(block)) {
+    throw new Error("sampling must be an object");
+  }
+  const record = block as Record<string, unknown>;
+  const temperature = record["temperature"];
+  if (
+    temperature !== null &&
+    (typeof temperature !== "number" ||
+      !Number.isFinite(temperature) ||
+      temperature < 0 ||
+      temperature > 2)
+  ) {
+    throw new Error(
+      `sampling.temperature must be null or a finite number in [0, 2], got ${String(temperature)}`,
+    );
+  }
+  const seed = record["seed"];
+  if (typeof seed !== "number" || !Number.isInteger(seed) || seed < 0) {
+    throw new Error(`sampling.seed must be a non-negative integer, got ${String(seed)}`);
+  }
+  return { temperature: temperature as number | null, seed };
+}
+
 export type Tau2Raw = {
   /** Task ids the store learned from. */
   readonly train: readonly string[];
@@ -178,6 +227,14 @@ export type Tau2Raw = {
   readonly test: readonly string[];
   /** Trials per task the grid was scored at. */
   readonly trials: number;
+  /**
+   * R312: the sampling configuration this arm's phase reported.
+   *
+   * Absent on every artefact before R312, and on a phase whose summary carried no block. It is
+   * what lets the noise-floor command refuse to compare draws taken under different temperatures
+   * instead of attributing their difference to memory.
+   */
+  readonly sampling?: Tau2Sampling;
   /**
    * How many tasks each scenario holds, from the listing.
    *
@@ -968,6 +1025,7 @@ export const PROJECTION: {
   train: "reduced",
   test: "reduced",
   trials: "carried",
+  sampling: "carried",
   scenarioTasks: "carried",
   unscored: "carried",
   // Carried verbatim: the count says a quarter of the sample left, and only these rows say why.
@@ -1141,6 +1199,7 @@ export function armRecordFromDriver(
     tasks: distinct.size,
     ...(unprojected.length === 0 ? {} : { unprojected }),
     trials: raw.trials,
+    ...(raw.sampling === undefined ? {} : { sampling: raw.sampling }),
     unscored: raw.unscored,
     // Absent rather than empty when the driver collected none: an empty list is a run that looked and
     // found nothing, and a driver that never asked must not be able to say that.

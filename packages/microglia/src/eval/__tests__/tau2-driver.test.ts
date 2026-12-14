@@ -94,6 +94,10 @@ if (phase === 'selftest') {
   process.stdout.write(
     JSON.stringify({
       phase,
+      sampling: {
+        temperature: process.env.TAU_TEMPERATURE === undefined ? null : Number(process.env.TAU_TEMPERATURE),
+        seed: 300,
+      },
       diagnostics: {
         usage: { calls: simulations.length, cost: { usd: 4, band: 'off_peak' } },
       },
@@ -127,6 +131,8 @@ describe('the L4 driver', () => {
       // Imported after the environment is set: the module reads it at load time.
       const driver = await import('../bin/tau2-driver.js');
       const tasks = await driver.run();
+      // R312: the phase summary's sampling block reaches the arm record, null for provider-default.
+      expect(driver.instrument()?.sampling).toEqual({ temperature: null, seed: 300 });
       // The held-out half is t3 and t4. Both alternate pass/fail across four
       // trials, so pass^4 is 0 for each - the estimator's answer, not an average
       // that would read 50%.
@@ -178,6 +184,7 @@ describe('the L4 driver', () => {
     // refused earlier, by the no-measurement guard, which is a different test's subject.
     process.env['TAU_DISTILL_UNIT'] = 'raw';
     process.env['TAU_WORKDIR'] = dir;
+    process.env['TAU_TEMPERATURE'] = '0';
     process.env['DEEPSEEK_API_KEY'] = 'test-key';
     process.env['TAU_DISTILL_MODEL'] = 'deepseek/deepseek-chat';
     vi.stubGlobal('fetch', async () => {
@@ -201,6 +208,7 @@ describe('the L4 driver', () => {
         conversations: 8,
         perConversation: 0.5,
       });
+      expect(driver.instrument()?.sampling).toEqual({ temperature: 0, seed: 300 });
       expect(said.join('')).toContain('cost: $4.0000 over 8 conversation(s) = $0.5000 each');
       // And the served census is on the log, not only in the artefact. This facade kept no id list, so the
       // line says so rather than printing `0 of 0` — an uninstrumented reading is not an empty store.
@@ -218,6 +226,7 @@ describe('the L4 driver', () => {
       delete process.env['TAU_TRAIN_SHARE'];
       delete process.env['TAU_DISTILL_UNIT'];
       delete process.env['TAU_WORKDIR'];
+      delete process.env['TAU_TEMPERATURE'];
       delete process.env['DEEPSEEK_API_KEY'];
       delete process.env['TAU_DISTILL_MODEL'];
     }

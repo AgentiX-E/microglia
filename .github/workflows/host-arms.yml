@@ -47,6 +47,14 @@ on:
         description: 'A snapshot under eval/stores/ that BOTH memory arms are served from, so neither builds a store. Empty means the held arm writes one and the memory arm restores it'
         required: false
         default: ''
+      temperature:
+        description: 'Sampling temperature passed to the agent and simulator (0..2). Empty means the provider default — the control condition of R312'
+        required: false
+        default: ''
+      replicates:
+        description: 'Identical three-arm grids to run back to back (1..5), reduced by eval:noise-floor. 3 at 40 tasks is the R312 registration'
+        required: false
+        default: '1'
 
 permissions:
   contents: read
@@ -99,6 +107,7 @@ jobs:
             --coverage.include='packages/microglia/src/eval/store-source.ts' \
             --coverage.include='packages/microglia/src/eval/l4-revert.ts' \
             --coverage.include='packages/microglia/src/eval/paired-verdict.ts' \
+            --coverage.include='packages/microglia/src/eval/noise-floor.ts' \
             --coverage.thresholds.lines=95 \
             --coverage.thresholds.branches=95 \
             --coverage.thresholds.functions=95 \
@@ -110,6 +119,7 @@ jobs:
             packages/microglia/src/eval/__tests__/store-source.test.ts \
             packages/microglia/src/eval/__tests__/l4-revert.test.ts \
             packages/microglia/src/eval/__tests__/paired-verdict.test.ts \
+            packages/microglia/src/eval/__tests__/noise-floor.test.ts \
             packages/microglia/src/eval/__tests__/three-arm-bin.test.ts \
             packages/ui/src/__tests__/three-arm-state.test.ts
 
@@ -144,6 +154,27 @@ jobs:
           grep -q 'additive: residue 0.00e+0pp' "$DIR/reading.txt"
           # And the check reads the file it just wrote, which is the only direction that catches a hand edit.
           POC_RESULT_DIR="$DIR" npx tsx packages/microglia/src/eval/bin/three-arm.ts --check
+
+      - name: The noise floor, as a command, on two draws whose difference is known
+        # R312: two fixture draws over five tasks with one flip; the record written must recompute to
+        # itself from its own embedded rows, and a hand-edited number must not.
+        run: |
+          set -euo pipefail
+          DIR="$(mktemp -d)"
+          python3 - "$DIR" <<'PY'
+          import json, sys
+          out = sys.argv[1]
+          for name, passes in (("a", "11110"), ("b", "11100")):
+              rows = [{"id": f"t{i + 1}", "passed_all": mark == "1", "successes": 1 if mark == "1" else 0, "trials": 1}
+                      for i, mark in enumerate(passes)]
+              doc = {"id": "poc-l4", "model": "fixture", "metrics": {"pass4": 0.6, "k": 1, "tasks": len(rows)},
+                     "tau2": {"sampling": {"temperature": 0, "seed": 300}}, "per_task": rows}
+              with open(f"{out}/{name}.json", "w") as handle:
+                  json.dump(doc, handle)
+          PY
+          POC_RESULT_DIR="$DIR" npx tsx packages/microglia/src/eval/bin/noise-floor.ts             --replicate "$DIR/a.json" --replicate "$DIR/b.json" --write | tee "$DIR/reading.txt"
+          grep -q 'flips=1/5' "$DIR/reading.txt"
+          POC_RESULT_DIR="$DIR" npx tsx packages/microglia/src/eval/bin/noise-floor.ts --check
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they
@@ -231,15 +262,37 @@ jobs:
           TRAIN="${{ github.event.inputs.train_tasks || '8' }}"
           PIN="${{ github.event.inputs.store_pin || '' }}"
           STORE="${{ github.event.inputs.store_file || '' }}"
+          REPLICATES="${{ github.event.inputs.replicates || '1' }}"
+          TEMP="${{ github.event.inputs.temperature || '' }}"
+          case "$REPLICATES" in ''|*[!0-9]*) echo "::error::replicates must be an integer in 1..5"; exit 15;; esac
+          if [ "$REPLICATES" -lt 1 ] || [ "$REPLICATES" -gt 5 ]; then
+            echo "::error::replicates=$REPLICATES is outside 1..5"; exit 15
+          fi
+          if [ -n "$TEMP" ]; then
+            python3 - "$TEMP" <<'PY' || exit 17
+          import math, sys
+          try:
+              value = float(sys.argv[1])
+          except ValueError:
+              print(f"::error::temperature '{sys.argv[1]}' is not a number")
+              sys.exit(1)
+          if not math.isfinite(value) or value < 0 or value > 2:
+              print(f"::error::temperature '{sys.argv[1]}' is outside [0, 2]")
+              sys.exit(1)
+          PY
+          fi
           # A pinned dispatch buys no learn episodes: the half is rebuilt from the id list. That is what
           # pays for the benchmark's own 40 held-out tasks inside the same round budget, and it is why the
           # ceiling is stated per shape rather than as one number that has to be re-derived by the caller.
           # R309: a snapshot buys the learn half twice over — the restoring arm distils nothing at all —
           # so a dispatch that names one is the cheapest shape the grid has, and the ceiling stays at the
           # benchmark's own held-out half.
-          if [ -n "$STORE" ]; then CEILING=40; LEDGER="three arms, one restored store, no learn half"; elif [ -n "$PIN" ]; then CEILING=40; LEDGER="three arms, no learn half"; else CEILING=24; LEDGER="plus a learn half on the two arms with a store"; fi
-          if [ "$TEST" -gt "$CEILING" ]; then
-            echo "::error::three arms at $TEST held-out tasks is above the round's budget ($CEILING is the ceiling for $LEDGER)"
+          # R312: the ceiling is over every grid the dispatch buys. A restored store grid measured $0.27
+          # (≈ ¥2.0) for 3 arms x 40 tasks, so 120 tasks across replicates is ≈ ¥6 and stays inside ¥40.
+          if [ -n "$STORE" ]; then CEILING=120; LEDGER="three arms, one restored store, no learn half"; elif [ -n "$PIN" ]; then CEILING=120; LEDGER="three arms, no learn half"; else CEILING=24; LEDGER="plus a learn half on the two arms with a store"; fi
+          BUDGET_TASKS=$((TEST * REPLICATES))
+          if [ "$BUDGET_TASKS" -gt "$CEILING" ]; then
+            echo "::error::$REPLICATES grid(s) x $TEST held-out tasks = $BUDGET_TASKS is above the round's budget ($CEILING is the ceiling for $LEDGER)"
             exit 11
           fi
           if [ -n "$PIN" ] && [ ! -f "${GITHUB_WORKSPACE}/${PIN}" ]; then
@@ -254,7 +307,7 @@ jobs:
             echo "::error::store_file and store_pin name two experiments: a restored store has no learn half, so the pin would be a variable that changed nothing"
             exit 14
           fi
-          echo "grid: 3 arms x $TEST test task(s), $LEDGER, pin='${PIN:-none}', store='${STORE:-none}', train cap $TRAIN" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "grid: 3 arms x $TEST test task(s) x $REPLICATES replicate(s), $LEDGER, pin='${PIN:-none}', store='${STORE:-none}', temperature='${TEMP:-provider-default}', train cap $TRAIN" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -322,24 +375,29 @@ jobs:
           TAU_TRIALS: ${{ github.event.inputs.trials || '1' }}
           TAU_CONCURRENCY: ${{ github.event.inputs.concurrency || '4' }}
           TAU_SEED: '300'
+          # R312: opt-in only. Empty is the provider default (the control condition); when named, the
+          # driver records it in every arm's `tau2.sampling` and the noise-floor command refuses to pair
+          # draws taken under different temperatures.
+          TAU_TEMPERATURE: ${{ github.event.inputs.temperature || '' }}
         run: |
           set -euo pipefail
           ARMS="${RUNNER_TEMP}/arms"
           mkdir -p "$ARMS"
+          REPLICATES="${{ github.event.inputs.replicates || '1' }}"
 
           # A run that reaches a `status_*` metric is not a run: `l4.ts` reports `not-run` and exits zero,
           # because an environment it could not reach is not a measurement that failed. A workflow that
           # took that zero for success would be green on nothing — the exact defect this repository has
           # caught in two other lanes — so every arm's artefact is read back before the next arm starts.
           run_arm () {
-            local arm="$1"; shift
-            echo "::group::arm ${arm}"
-            env "$@" POC_RESULT_DIR="$ARMS/${arm}" pnpm eval:l4 || {
-              echo "::error::the ${arm} arm did not finish"
+            local dir="$1"; local arm="$2"; shift 2
+            echo "::group::arm ${arm} ($(basename "$dir"))"
+            env "$@" POC_RESULT_DIR="$dir/${arm}" pnpm eval:l4 || {
+              echo "::error::the ${arm} arm did not finish in $(basename "$dir")"
               echo "::endgroup::"
               exit 30
             }
-            python3 - "$ARMS/${arm}/poc-l4.json" "$arm" <<'PY' || { echo "::endgroup::"; exit 31; }
+            python3 - "$dir/${arm}/poc-l4.json" "$arm" <<'PY' || { echo "::endgroup::"; exit 31; }
           import json, sys
           path, arm = sys.argv[1], sys.argv[2]
           document = json.load(open(path))
@@ -357,27 +415,33 @@ jobs:
             echo "::endgroup::"
           }
 
-          # The reference arm first: it is the cheapest and the only one that can fail without a store,
-          # so a dispatch that dies on the provider dies before the two arms that learn have paid for it.
-          run_arm reference TAU_MEMORY=false
-
-          # R309: one store, two arms, and the order is the treatment.
-          #
-          # A dispatch given a committed snapshot serves BOTH memory arms from it and neither builds a
-          # store. A dispatch without one has the held arm write the store it built and the memory arm
-          # restore exactly those bytes — so the two arms differ by how the store is *used* and by nothing
-          # about how it was *written*. Either way the memory arm runs no learn half, which is where the
-          # five-point run-to-run swing came from, and the pin is blanked because a restored store has no
-          # half for a pin to describe (the driver refuses the pair rather than leaving an inert variable).
-          SHARED="${ARMS}/store.json"
           STORE_FILE="${{ github.event.inputs.store_file || '' }}"
-          if [ -n "$STORE_FILE" ]; then
-            run_arm held TAU_HELD=first-pack TAU_PIN_FILE= TAU_STORE_FILE="$STORE_FILE"
-            run_arm memory TAU_PIN_FILE= TAU_STORE_FILE="$STORE_FILE"
-          else
-            run_arm held TAU_HELD=first-pack TAU_STORE_WRITE="$SHARED"
-            run_arm memory TAU_PIN_FILE= TAU_STORE_FILE="$SHARED"
-          fi
+          for r in $(seq 1 "$REPLICATES"); do
+            RDIR="$ARMS/replicate-$r"
+            mkdir -p "$RDIR"
+            echo "replicate $r of $REPLICATES"
+
+            # The reference arm first: it is the cheapest and the only one that can fail without a store,
+            # so a dispatch that dies on the provider dies before the two arms that learn have paid for it.
+            run_arm "$RDIR" reference TAU_MEMORY=false
+
+            # R309: one store, two arms, and the order is the treatment.
+            #
+            # A dispatch given a committed snapshot serves BOTH memory arms from it and neither builds a
+            # store. A dispatch without one has the held arm write the store it built and the memory arm
+            # restore exactly those bytes — so the two arms differ by how the store is *used* and by nothing
+            # about how it was *written*. Either way the memory arm runs no learn half, which is where the
+            # five-point run-to-run swing came from, and the pin is blanked because a restored store has no
+            # half for a pin to describe (the driver refuses the pair rather than leaving an inert variable).
+            SHARED="$RDIR/store.json"
+            if [ -n "$STORE_FILE" ]; then
+              run_arm "$RDIR" held TAU_HELD=first-pack TAU_PIN_FILE= TAU_STORE_FILE="$STORE_FILE"
+              run_arm "$RDIR" memory TAU_PIN_FILE= TAU_STORE_FILE="$STORE_FILE"
+            else
+              run_arm "$RDIR" held TAU_HELD=first-pack TAU_STORE_WRITE="$SHARED"
+              run_arm "$RDIR" memory TAU_PIN_FILE= TAU_STORE_FILE="$SHARED"
+            fi
+          done
 
       - name: What each arm's store held, before the reading is read
         # Two arms build a store each, from the same tasks and the same model. The distillation is a sampled
@@ -390,17 +454,21 @@ jobs:
           python3 - "$ARMS" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json, pathlib, sys
           arms = pathlib.Path(sys.argv[1])
-          for name in ("reference", "held", "memory"):
-              path = arms / name / "poc-l4.json"
-              if not path.exists():
-                  print(f"{name}: no artefact at {path}")
-                  continue
-              document = json.loads(path.read_text())
-              learning = (document.get("tau2") or {}).get("learning") or {}
-              metrics = document.get("metrics") or {}
-              served = ((document.get("tau2") or {}).get("recall") or {}).get("served")
-              print(f"{name}: pass4={metrics.get('pass4')} tasks={metrics.get('tasks')} "
-                    f"distilled={learning.get('distilled')} rows={learning.get('rows')} served={served}")
+          for replicate in sorted(arms.glob("replicate-*")):
+              print(f"### {replicate.name}")
+              for name in ("reference", "held", "memory"):
+                  path = replicate / name / "poc-l4.json"
+                  if not path.exists():
+                      print(f"{name}: no artefact at {path}")
+                      continue
+                  document = json.loads(path.read_text())
+                  learning = (document.get("tau2") or {}).get("learning") or {}
+                  metrics = document.get("metrics") or {}
+                  served = ((document.get("tau2") or {}).get("recall") or {}).get("served")
+                  sampling = (document.get("tau2") or {}).get("sampling")
+                  print(f"{name}: pass4={metrics.get('pass4')} tasks={metrics.get('tasks')} "
+                        f"distilled={learning.get('distilled')} rows={learning.get('rows')} served={served} "
+                        f"sampling={sampling}")
           PY
 
       - name: One store, three arms — what the pin fixes, and what it does not
@@ -419,20 +487,43 @@ jobs:
           # `--require-one-store` because from R309 on the two arms are served one store by construction:
           # the digests in their artefacts must be one string, and the samples beside them must agree. The
           # flag turns the second half of that from a measurement into a gate.
-          python3 scripts/check-arm-store.py "${RUNNER_TEMP}/arms" "${{ github.event.inputs.store_pin || github.event.inputs.store_file }}" \
-            --require-one-store | tee -a "$GITHUB_STEP_SUMMARY"
+          for RDIR in "${RUNNER_TEMP}/arms"/replicate-*; do
+            echo "checking $(basename "$RDIR")" | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 scripts/check-arm-store.py "$RDIR" "${{ github.event.inputs.store_pin || github.event.inputs.store_file }}" \
+              --require-one-store | tee -a "$GITHUB_STEP_SUMMARY"
+          done
 
       - name: The decomposition
         run: |
           set -euo pipefail
           ARMS="${RUNNER_TEMP}/arms"
+          FIRST="${ARMS}/replicate-1"
           POC_RESULT_DIR="${ARMS}/reading" \
             npx tsx packages/microglia/src/eval/bin/three-arm.ts \
-              --reference "${ARMS}/reference/poc-l4.json" \
-              --held "${ARMS}/held/poc-l4.json" \
-              --live "${ARMS}/memory/poc-l4.json" \
+              --reference "${FIRST}/reference/poc-l4.json" \
+              --held "${FIRST}/held/poc-l4.json" \
+              --live "${FIRST}/memory/poc-l4.json" \
               --write | tee "${GITHUB_STEP_SUMMARY}"
           POC_RESULT_DIR="${ARMS}/reading" npx tsx packages/microglia/src/eval/bin/three-arm.ts --check
+
+      - name: The noise floor across replicates
+        # R312: the reference arm carries no treatment, so its task rows across identical draws measure
+        # the lane's own run-to-run noise. The command embeds every draw's rows so --check re-derives
+        # the reading from the record alone.
+        if: github.event.inputs.replicates != '' && github.event.inputs.replicates != '1'
+        run: |
+          set -euo pipefail
+          ARMS="${RUNNER_TEMP}/arms"
+          REPLICATES="${{ github.event.inputs.replicates || '1' }}"
+          NOISE="${ARMS}/noise"
+          mkdir -p "$NOISE"
+          ARGS=()
+          for r in $(seq 1 "$REPLICATES"); do
+            ARGS+=(--replicate "${ARMS}/replicate-${r}/reference/poc-l4.json")
+          done
+          POC_RESULT_DIR="$NOISE" npx tsx packages/microglia/src/eval/bin/noise-floor.ts "${ARGS[@]}" --write \
+            | tee "$GITHUB_STEP_SUMMARY"
+          POC_RESULT_DIR="$NOISE" npx tsx packages/microglia/src/eval/bin/noise-floor.ts --check
 
       - name: Upload the arms and the reading
         if: always()
@@ -441,7 +532,8 @@ jobs:
           name: host-arms
           path: |
             ${{ runner.temp }}/arms/**/poc-l4.json
-            ${{ runner.temp }}/arms/store.json
+            ${{ runner.temp }}/arms/replicate-*/store.json
             ${{ runner.temp }}/arms/**/.volatile/*.json
             ${{ runner.temp }}/arms/reading/poc-three-arm.json
+            ${{ runner.temp }}/arms/noise/poc-noise-floor.json
           if-no-files-found: warn
