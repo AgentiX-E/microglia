@@ -76,3 +76,58 @@ recomputes its reading from them (`--check`).
 
 ¥0 for the code (temperature plumbing, sampling projection, noise-floor module, CLI, tests, self-check).
 The dispatch is three repeats of the three-arm grid, ≈ $0.81 (≈ ¥5.8), inside the round's ¥10 line.
+
+## Outcome — temperature 0 does not pin the provider; the 40-task floor is ±7.5pp (2026-12-14)
+
+Dispatch `49289342635`, three identical grids back to back, contract job green and every arm's
+artefact read back before the next arm started. **5,889 calls, $0.7725 (≈ ¥5.5)**; one drawn store
+restored into both memory arms in every replicate (`rows 0`, `distilled 0`, funnel
+`restored: 12 -> stored: 12 -> servable: 12`), digest `8d3ae4e3…` in all six memory artefacts.
+Every arm artefact carries `tau2.sampling = {temperature: 0, seed: 300}`.
+
+**The noise-floor record** (`eval/results/poc-noise-floor.json`, reference arm, 3 draws x 40 tasks):
+
+| pair | flips / 40 | delta | 95% interval | p | MDE |
+|---|---|---|---|---|---|
+| replicate-1 vs replicate-2 | **8 (20.0%)** | −5.00pp | [−17.50, +7.50] | 0.7266 | 19.81pp |
+| replicate-1 vs replicate-3 | 5 (12.5%) | +2.50pp | [−7.50, +12.50] | 1.0000 | 15.66pp |
+| replicate-2 vs replicate-3 | 5 (12.5%) | +7.50pp | [−2.50, +17.50] | 0.3750 | 15.66pp |
+
+Mean flips **6.00/40 (15.0%)**, max **8/40 (20.0%)**; mean |delta| **5.00pp**, max **7.50pp**;
+31 tasks unanimous (29 pass, 2 fail), **9 split** across the three draws; majority pass rate **85.0%**
+— identical to replicate-1's pass^4 (0.850) and above replicates 2 (0.800) and 3 (0.875).
+
+**The three-arm contrasts across the three replicates** (all `UNRESOLVED`; each recomputes from its
+own rows in `eval/results/poc-three-arm-r312{,-rep2,-rep3}.json`):
+
+| replicate | reference pass^4 | knowledge | selection | net |
+|---|---|---|---|---|
+| 1 | 0.850 | +7.50pp [−2.50, 17.50] | −2.50pp [−12.50, 5.00] | +5.00pp [0.00, 12.50] |
+| 2 | 0.800 | +5.00pp [−7.50, 17.50] | +2.50pp [−7.50, 12.50] | +7.50pp [−2.50, 17.50] |
+| 3 | 0.875 | +2.50pp [−5.00, 10.00] | −5.00pp [−17.50, 7.50] | −2.50pp [−15.00, 7.50] |
+
+### The predictions, scored
+
+| prediction | registered | measured | |
+|---|---|---|---|
+| one digest, 12 items, no distillation | every arm, every replicate | 3/3 replicates, both memory arms | holds |
+| sampling recorded | `{temperature: 0, seed: 300}` on every arm | 9/9 arm artefacts | holds |
+| reading reproducible from its own rows | `--check` passes on embedded rows | passes; reading identical to workflow record | holds |
+| cost ≈ $0.81 (≈ ¥5.8) | inside ¥10 | **$0.7725 (≈ ¥5.5)** | holds |
+
+### The branch
+
+- **Void** — no replicate distilled, every digest is `8d3ae4e3…`, every sampling is
+  `{temperature: 0, seed: 300}`. Not void.
+- **Pinned floor** (max pair flip rate ≤ 2/40 and mean |delta| ≤ 2.5pp) — **no**: max 8/40, mean 5.0pp.
+- **Unpinned floor** (max pair flip rate ≥ 5/40) — **applies**: 8/40 = 20.0%, 9 tasks split across three
+  identical draws at `temperature: 0` with the same seed. The provider does not pin sampling by
+  temperature and seed on this lane.
+
+**Consequences the branch mandates.** A single 40-task dispatches cannot grade HARM or BENEFIT: the
+lane's own run-to-run noise (max |delta| 7.5pp, MDE 15.7–19.8pp) is larger than the 5pp bar it is
+judged against. From R312 on, a per-dispatch three-arm verdict is reported with its replicate count
+and the noise-floor record beside it, and a cell whose alternative treatment fits inside the floor
+must be read as majority-over-replicates rather than a single draw. The remaining budget goes to a
+mechanism that reduces the floor (paired within-draw analysis / replicate aggregation), not to buying
+one more single dispatch at n=40.

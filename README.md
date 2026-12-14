@@ -1558,6 +1558,15 @@ mean/max |delta|, unanimity or split, and (for odd replicate counts) the majorit
 re-derives the reading from the embedded rows alone, so a hand-edited number fails the gate. The
 register is `prereg/R312-noise-floor.md`: three draws at `temperature: 0`, seed 300, one committed store.
 
+**What R312 measured.** Dispatch `49289342635` ran three identical grids (5,889 calls, $0.7725 ≈ ¥5.5);
+all six memory arms restored digest `8d3ae4e3…` (12 items, zero distillation) and every arm recorded
+`{temperature: 0, seed: 300}`. Temperature 0 did **not** pin the provider: the memory-free reference arm
+flipped **8 of 40 tasks** between two draws (20%; mean 6/40, 9 tasks split across the three draws),
+with mean |delta| 5.00pp and max 7.50pp against an MDE of 15.7–19.8pp. All nine three-arm contrasts
+stayed `UNRESOLVED` (selection −2.50 / +2.50 / −5.00pp, net +5.00 / +7.50 / −2.50pp across the three
+replicates). The lane's 40-task noise floor is therefore above the 5pp revert bar, and a single dispatch
+cannot grade HARM or BENEFIT without a flip count beside it.
+
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
 numbers mean when they disagree, and for the two ways the grid can be served one store.

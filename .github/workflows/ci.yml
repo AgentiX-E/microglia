@@ -1670,6 +1670,7 @@ jobs:
           pnpm eval:agui --check
           pnpm eval:cortex-memory -- --check
           pnpm eval:three-arm -- --check
+          pnpm eval:noise-floor -- --check
 
       - name: CPU scale and latency
         run: pnpm eval:scale

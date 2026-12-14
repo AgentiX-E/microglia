@@ -10010,6 +10010,15 @@ ids, draws that scored different task sets, and draws taken under different samp
 measured across a configuration change is not noise, it is a treatment difference. Use the reading to decide
 whether a single-dispatch delta is worth reading at all before spending on a second arm.
 
+**What the first measurement showed (R312).** Three identical draws at `temperature: 0`, seed 300 against
+`eval/stores/r309-retail.json` cost $0.7725 (≈ ¥5.5) and restored the same digest in all six memory arms.
+The reference arm still flipped 8 of 40 tasks between two draws (mean 6/40; 9 tasks split across the
+three), with mean |delta| 5.00pp and max 7.50pp — so temperature and seed do **not** pin the provider on
+this lane, and the 40-task noise floor is above the 5pp revert bar. All three replicates' three-arm
+contrasts were `UNRESOLVED` (selection −2.50 / +2.50 / −5.00pp, net +5.00 / +7.50 / −2.50pp). Treat a
+single-dispatch verdict as a draw, report its flip count, and prefer a mechanism that reduces the floor
+over buying another single grid at n=40.
+
 **Cost.** The grid is three arms over a capped population. A dispatch that serves a snapshot refuses more
 than 120 held-out tasks across all replicates (three repeats of the 40-task grid is ≈ ¥6), because no arm
 buys a learn half; a dispatch that builds its stores is capped at 24 in total and not normally replicated.

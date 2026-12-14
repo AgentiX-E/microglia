@@ -172,9 +172,10 @@ jobs:
               with open(f"{out}/{name}.json", "w") as handle:
                   json.dump(doc, handle)
           PY
-          POC_RESULT_DIR="$DIR" npx tsx packages/microglia/src/eval/bin/noise-floor.ts             --replicate "$DIR/a.json" --replicate "$DIR/b.json" --write | tee "$DIR/reading.txt"
+          POC_RESULT_DIR="$DIR" pnpm eval:noise-floor -- \
+            --replicate "$DIR/a.json" --replicate "$DIR/b.json" --write | tee "$DIR/reading.txt"
           grep -q 'flips=1/5' "$DIR/reading.txt"
-          POC_RESULT_DIR="$DIR" npx tsx packages/microglia/src/eval/bin/noise-floor.ts --check
+          POC_RESULT_DIR="$DIR" pnpm eval:noise-floor -- --check
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they
@@ -521,9 +522,9 @@ jobs:
           for r in $(seq 1 "$REPLICATES"); do
             ARGS+=(--replicate "${ARMS}/replicate-${r}/reference/poc-l4.json")
           done
-          POC_RESULT_DIR="$NOISE" npx tsx packages/microglia/src/eval/bin/noise-floor.ts "${ARGS[@]}" --write \
+          POC_RESULT_DIR="$NOISE" pnpm eval:noise-floor -- "${ARGS[@]}" --write \
             | tee "$GITHUB_STEP_SUMMARY"
-          POC_RESULT_DIR="$NOISE" npx tsx packages/microglia/src/eval/bin/noise-floor.ts --check
+          POC_RESULT_DIR="$NOISE" pnpm eval:noise-floor -- --check
 
       - name: Upload the arms and the reading
         if: always()

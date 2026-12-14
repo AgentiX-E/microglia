@@ -4384,4 +4384,6 @@ different task sets or ran under different `sampling` blocks are refused. The pa
 (`tau2.sampling = {temperature, seed}`) is what makes "identical" checkable: `temperature: null` means the
 provider default ran, a number is the temperature the dispatch named. R312 dispatched three draws at
 `temperature: 0`, seed 300, against one committed store to ask whether the 9/40 task flip R310 saw between two
-default-temperature dispatches is pinned by temperature.
+default-temperature dispatches is pinned by temperature. It was not: the three draws read max 8/40 flips
+(mean 6/40, 9 tasks split), mean |delta| 5.00pp, max 7.50pp, majority pass rate 85.0% — the floor at n=40 is
+above the 5pp revert bar.
