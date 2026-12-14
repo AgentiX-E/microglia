@@ -1501,6 +1501,14 @@ pnpm eval:three-arm --reference arms/reference/poc-l4.json \
 pnpm eval:three-arm --check     # recomputes the reading from its own rows
 ```
 
+**One store, two arms.** Left to itself the grid distils two stores: the learn half is run once per arm and
+a sampled distiller writes different words for the same lesson. `store_pin` rebuilds that half from a list of
+failures instead of running it — `eval/pins/r92-retail.json` is the benchmark's fifteen — so no arm samples
+*which* tasks taught, and a pinned dispatch buys no learn episodes at all. What the pin cannot fix is the
+distiller's wording, so the dispatch measures it: `storeIdentical`, the shared-statement count and both
+character totals are printed before the reading, and a difference is reported beside `selection` rather than
+left to be discovered inside it.
+
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
 numbers mean when they disagree, and for the one thing the grid cannot tell you: two arms distil two stores,

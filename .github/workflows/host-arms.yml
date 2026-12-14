@@ -39,6 +39,10 @@ on:
         description: 'The model both the agent and the simulator speak through, in litellm''s spelling (the lane that has run here before uses deepseek-flash with thinking off)'
         required: false
         default: 'deepseek/deepseek-flash'
+      store_pin:
+        description: 'A pin under eval/pins/ (its `failures` list). The learn half is rebuilt from it instead of run, so no arm samples which tasks taught — and the dispatch pays three arms and no learn episodes'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -183,11 +187,20 @@ jobs:
           set -euo pipefail
           TEST="${{ github.event.inputs.test_tasks || '12' }}"
           TRAIN="${{ github.event.inputs.train_tasks || '8' }}"
-          if [ "$TEST" -gt 24 ]; then
-            echo "::error::three arms at $TEST held-out tasks is above the round's budget (24 is the ceiling)"
+          PIN="${{ github.event.inputs.store_pin || '' }}"
+          # A pinned dispatch buys no learn episodes: the half is rebuilt from the id list. That is what
+          # pays for the benchmark's own 40 held-out tasks inside the same round budget, and it is why the
+          # ceiling is stated per shape rather than as one number that has to be re-derived by the caller.
+          if [ -n "$PIN" ]; then CEILING=40; LEDGER="three arms, no learn half"; else CEILING=24; LEDGER="plus a learn half on the two arms with a store"; fi
+          if [ "$TEST" -gt "$CEILING" ]; then
+            echo "::error::three arms at $TEST held-out tasks is above the round's budget ($CEILING is the ceiling for $LEDGER)"
             exit 11
           fi
-          echo "grid: 3 arms x $TEST test task(s), learn half $TRAIN on the two arms with a store" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -n "$PIN" ] && [ ! -f "${GITHUB_WORKSPACE}/${PIN}" ]; then
+            echo "::error::store_pin names '$PIN', which is not in this checkout"
+            exit 12
+          fi
+          echo "grid: 3 arms x $TEST test task(s), $LEDGER, pin='${PIN:-none}', train cap $TRAIN" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -246,6 +259,10 @@ jobs:
           # dispatch bought rather than a published cell it never ran.
           TAU_MIN_TASKS: ${{ github.event.inputs.test_tasks || '12' }}
           TAU_TASK_SPLIT: official
+          # The learn half, from a list rather than from episodes. Every arm reads the same list, so the
+          # three arms cannot differ by *which* tasks taught — the difference R307 could not rule out
+          # (3 distilled items on `held`, 4 on `memory`). Empty means learn as usual.
+          TAU_PIN_FILE: ${{ github.event.inputs.store_pin != '' && format('{0}/{1}', github.workspace, github.event.inputs.store_pin) || '' }}
           TAU_TRAIN_TASKS: ${{ github.event.inputs.train_tasks || '8' }}
           TAU_TEST_TASKS: ${{ github.event.inputs.test_tasks || '12' }}
           TAU_TRIALS: ${{ github.event.inputs.trials || '1' }}
@@ -314,6 +331,60 @@ jobs:
               served = ((document.get("tau2") or {}).get("recall") or {}).get("served")
               print(f"{name}: pass4={metrics.get('pass4')} tasks={metrics.get('tasks')} "
                     f"distilled={learning.get('distilled')} rows={learning.get('rows')} served={served}")
+          PY
+
+      - name: One store, three arms — what the pin fixes, and what it does not
+        # R308. The pin fixes *which tasks* taught: the correction text for a task is read from
+        # `evaluation_criteria.actions`, so the two memory arms distil the same corrections. What the pin
+        # cannot fix is the distiller — a sampled model refuses a claim it kept last time, and R307's two
+        # stores held 3 items against 4.
+        #
+        # So this step asserts the promise and measures the rest. The assertion is that every memory arm
+        # rebuilt its half from the same list (a run that ignored the pin would carry no `pin` block, and its
+        # store would be a second draw). The measurement is whether the two stores ended up identical, and
+        # it is printed as a number rather than a verdict: a gate that failed here would turn a measured
+        # boundary into a dispatch that can never be read.
+        if: github.event.inputs.store_pin != ''
+        run: |
+          set -euo pipefail
+          ARMS="${RUNNER_TEMP}/arms"
+          python3 - "$ARMS" "${{ github.event.inputs.store_pin }}" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, pathlib, sys
+          arms, pin = pathlib.Path(sys.argv[1]), sys.argv[2]
+
+          def store_of(name):
+              tau2 = (json.loads((arms / name / "poc-l4.json").read_text()).get("tau2")) or {}
+              items = ((tau2.get("storeItems") or {}).get("items")) or []
+              return tau2, items
+
+          held_tau2, held = store_of("held")
+          memory_tau2, memory = store_of("memory")
+          blocks = {"held": held_tau2.get("pin"), "memory": memory_tau2.get("pin")}
+          for name, block in blocks.items():
+              if not block or not block.get("source"):
+                  print(f"::error::the {name} arm carries no pin: its learn half was run, not rebuilt")
+                  sys.exit(1)
+          failures = {name: block.get("failures") for name, block in blocks.items()}
+          if failures["held"] != failures["memory"]:
+              print(f"::error::the arms rebuilt from different lists: {failures}")
+              sys.exit(1)
+          if not held or not memory:
+              print(f"::error::a memory arm served an empty store: held={len(held)} memory={len(memory)}")
+              sys.exit(1)
+
+          held_text = sorted(str(item.get("statement")) for item in held)
+          memory_text = sorted(str(item.get("statement")) for item in memory)
+          shared = len([text for text in held_text if text in memory_text])
+          held_chars = sum(len(text) for text in held_text)
+          memory_chars = sum(len(text) for text in memory_text)
+          print(f"pin: {pin} · {failures['held']} failure(s) taught both arms")
+          print(f"store: held {len(held_text)} item(s)/{held_chars} char(s), "
+                f"memory {len(memory_text)} item(s)/{memory_chars} char(s), identical={held_text == memory_text}, "
+                f"shared statements={shared}")
+          for text in [t for t in held_text if t not in memory_text][:3]:
+              print(f"only on held:   {text[:110]}")
+          for text in [t for t in memory_text if t not in held_text][:3]:
+              print(f"only on memory: {text[:110]}")
           PY
 
       - name: The decomposition
