@@ -1583,6 +1583,16 @@ stayed `UNRESOLVED` (selection −2.50 / +2.50 / −5.00pp, net +5.00 / +7.50 / 
 replicates). The lane's 40-task noise floor is therefore above the 5pp revert bar, and a single dispatch
 cannot grade HARM or BENEFIT without a flip count beside it.
 
+**What R313 measured.** Dispatch `49319894560` ran the grid with `memory_layer=cortex` (1,958 calls,
+$0.2523 ≈ ¥1.8): the arms job cloned `AgentiX-E/cortex` at HEAD, built `@agentix-e/cortex-storage` and
+imported its `SqliteStorage`. Both memory arms recorded `tau2.memoryLayer = {kind: cortex, storage:
+SqliteStorage, admit: 0.5}`, restored digest `8d3ae4e3…` (12 items, zero distillation) and served funnel
+`12 -> 12 -> 12` with all twelve items loaded back through cortex's `memories` table behind the 0.5 gate;
+the reference arm recorded no layer. Pass^4 was 0.900 / 0.925 / 0.850 for reference / held / memory, and
+all three contrasts stayed `UNRESOLVED` (knowledge +2.50pp [0.00, 7.50], selection −7.50pp [−17.50, 2.50],
+net −5.00pp [−15.00, 5.00]) — one draw at n=40 cannot clear the ±7.5pp floor R312 measured. Cortex is now
+the lane's registered memory layer.
+
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
 numbers mean when they disagree, and for the two ways the grid can be served one store.
@@ -1624,7 +1634,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,491 tests**; the branch arms that remain uncovered are
+**99.83 / 99.47 / 99.92 / 99.83** over **8,491 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

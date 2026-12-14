@@ -10037,6 +10037,13 @@ Locally, the same variables work with `pnpm eval:l4`; `TAU_CORTEX_STORAGE` optio
 (default is the in-memory engine). The snapshot format is unchanged and the embedded journal remains the
 default for reproducing artefacts written before R313.
 
+**What the cortex-backed grid showed (R313).** The dispatch restored the 12-item snapshot into
+`SqliteStorage` (`retail (pinned): 12 item(s), digest 8d3ae4e3…`) on both memory arms, served the funnel
+`12 -> 12 -> 12`, and recorded `memoryLayer = {kind: cortex, storage: SqliteStorage, admit: 0.5}` on each
+of them while the reference arm recorded none. Pass^4 was 0.900 / 0.925 / 0.850 with all three contrasts
+`UNRESOLVED` at 1,958 calls ($0.2523 ≈ ¥1.8) — the mechanism is in place; a verdict still waits on a
+reading that shrinks the 40-task noise floor.
+
 **Cost.** The grid is three arms over a capped population. A dispatch that serves a snapshot refuses more
 than 120 held-out tasks across all replicates (three repeats of the 40-task grid is ≈ ¥6), because no arm
 buys a learn half; a dispatch that builds its stores is capped at 24 in total and not normally replicated.
