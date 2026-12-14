@@ -122,19 +122,29 @@ function samplingKey(sampling: Tau2Sampling | null): string {
     : `${sampling.temperature === null ? 'default' : String(sampling.temperature)}|${String(sampling.seed)}`;
 }
 
-function stringList(value: unknown, where: string): string[] {
-  if (!Array.isArray(value) || value.length === 0 || value.some((entry) => typeof entry !== 'string' || entry === '')) {
-    fail(`${where} is not a non-empty list of task ids`);
+function stringList(value: unknown, where: string, allowEmpty = false): string[] {
+  if (
+    !Array.isArray(value) ||
+    (!allowEmpty && value.length === 0) ||
+    value.some((entry) => typeof entry !== 'string' || entry === '')
+  ) {
+    fail(`${where} is not a ${allowEmpty ? 'list' : 'non-empty list'} of task ids`);
   }
   return value as string[];
 }
 
-function splitOf(tau2: Record<string, unknown>, path: string): { learned: string[]; tested: string[] } {
+function splitOf(
+  tau2: Record<string, unknown>,
+  path: string,
+  allowEmptyTrain: boolean,
+): { learned: string[]; tested: string[] } {
   const split = tau2['split'];
   if (split === undefined) fail(`'${path}' carries no tau2.split, so the fold cannot say what it learned from`);
   const record = asObject(split, `'${path}': tau2.split`);
   return {
-    learned: stringList(record['train'], `'${path}': tau2.split.train`),
+    // The reference arm opens no store, so the driver writes an empty train half on it. The fold's
+    // learned half is the memory arms'; a reference that states a non-empty half must agree with it.
+    learned: stringList(record['train'], `'${path}': tau2.split.train`, allowEmptyTrain),
     tested: stringList(record['test'], `'${path}': tau2.split.test`),
   };
 }
@@ -172,7 +182,7 @@ function readDocument(path: string, name: ArmName, servesPacks: boolean): ArmDoc
     }
   }
   const layer = parseLayer(tau2['memoryLayer'], `'${path}'`);
-  const split = splitOf(tau2, path);
+  const split = splitOf(tau2, path, name === 'reference');
   const rowIds = new Set(rows.map((row) => row.id));
   const tested = new Set(split.tested);
   if (rowIds.size !== tested.size || [...rowIds].some((id) => !tested.has(id))) {
@@ -226,8 +236,11 @@ function buildFold(label: string, paths: Paths): Built {
   if (samplingKeys.size > 1) {
     fail(`fold '${label}': its arms ran different sampling configurations (temperature/seed)`);
   }
-  if (!sameList(reference.learned, held.learned) || !sameList(reference.learned, live.learned)) {
+  if (!sameList(held.learned, live.learned)) {
     fail(`fold '${label}': its arms state different learned halves: not one split`);
+  }
+  if (reference.learned.length > 0 && !sameList(reference.learned, held.learned)) {
+    fail(`fold '${label}': the reference arm states a different learned half than the memory arms: not one split`);
   }
   if (reference.layer !== null) {
     fail(
@@ -244,7 +257,7 @@ function buildFold(label: string, paths: Paths): Built {
   return {
     grid: {
       label,
-      learned: reference.learned,
+      learned: held.learned,
       reference: { name: 'reference', tasks: reference.rows.map((row) => ({ id: row.id, passedAll: row.passed_all })), servedPacks: reference.served ?? 0 },
       held: { name: 'held', tasks: held.rows.map((row) => ({ id: row.id, passedAll: row.passed_all })), servedPacks: held.served ?? 0 },
       live: { name: 'live', tasks: live.rows.map((row) => ({ id: row.id, passedAll: row.passed_all })), servedPacks: live.served ?? 0 },
@@ -255,7 +268,7 @@ function buildFold(label: string, paths: Paths): Built {
       model: held.model,
       sampling: held.sampling,
       layers: { reference: reference.layer, held: held.layer, live: live.layer },
-      learned: reference.learned,
+      learned: held.learned,
       arms: {
         reference: { servedPacks: reference.served ?? 0, tasks: reference.rows },
         held: { servedPacks: held.served ?? 0, tasks: held.rows },

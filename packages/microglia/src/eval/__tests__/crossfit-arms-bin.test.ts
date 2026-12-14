@@ -48,7 +48,8 @@ function doc(spec: FoldSpec, arm: 'reference' | 'held' | 'live', options: DocOpt
   if (options.layer !== undefined && options.layer !== null) tau2['memoryLayer'] = options.layer;
   const served = options.served === undefined ? (arm === 'reference' ? undefined : 1) : options.served;
   if (served !== undefined && served !== null) tau2['recall'] = { served };
-  if (options.split !== null) tau2['split'] = options.split ?? { train: spec.learned, test: spec.ids };
+  // The reference arm opens no store, so like the driver it records an empty train half.
+  if (options.split !== null) tau2['split'] = options.split ?? { train: arm === 'reference' ? [] : spec.learned, test: spec.ids };
   const document: Record<string, unknown> = {
     id: 'poc-l4',
     metrics: { pass4: 0.5, k: 4, tasks: rows.length },
@@ -316,6 +317,16 @@ describe('the crossfit-arms command', () => {
         'arms with different learned halves',
         (root) => writePair(root, { ...OFFICIAL, heldOptions: { split: { train: ['t3'], test: ['t1', 't2'] } } }, SWAPPED),
         /different learned halves/,
+      ],
+      [
+        'reference armed with a different learned half',
+        (root) =>
+          writePair(
+            root,
+            { ...OFFICIAL, referenceOptions: { split: { train: ['t3'], test: ['t1', 't2'] } } },
+            SWAPPED,
+          ),
+        /reference arm states a different learned half/,
       ],
       [
         'reference arm carrying a layer',
