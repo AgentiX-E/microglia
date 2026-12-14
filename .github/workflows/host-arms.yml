@@ -357,11 +357,18 @@ jobs:
               items = ((tau2.get("storeItems") or {}).get("items")) or []
               return tau2, items
 
+          # The pin lives under `learning`, because it is a property of how the half was built rather than of
+          # the store that came out. R308's first dispatch read `tau2.pin`, found nothing, and failed the
+          # guard on a grid whose arms were both pinned and valid — the same "two readers, two answers"
+          # shape as R307's `--check`, one nesting level down.
+          def pin_of(tau2):
+              return ((tau2.get("learning") or {}).get("pin")) or {}
+
           held_tau2, held = store_of("held")
           memory_tau2, memory = store_of("memory")
-          blocks = {"held": held_tau2.get("pin"), "memory": memory_tau2.get("pin")}
+          blocks = {"held": pin_of(held_tau2), "memory": pin_of(memory_tau2)}
           for name, block in blocks.items():
-              if not block or not block.get("source"):
+              if not block.get("source"):
                   print(f"::error::the {name} arm carries no pin: its learn half was run, not rebuilt")
                   sys.exit(1)
           failures = {name: block.get("failures") for name, block in blocks.items()}

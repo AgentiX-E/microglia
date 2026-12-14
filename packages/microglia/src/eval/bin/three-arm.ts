@@ -48,7 +48,21 @@ type Record_ = {
  * a file nobody had written — which is the "two readers, two answers" defect this repository has paid for
  * twice already (R303, R304). The suite caught exactly that here, on the first run of `--check`.
  */
-const RECORD = join(process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results'), 'poc-three-arm.json');
+const RESULT_DIR = process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
+
+/**
+ * The record's name, so that two grids can be checked rather than the last one overwriting the other.
+ *
+ * `poc-three-arm.json` was the only name, which was right while there was one grid. R308 runs the same
+ * decomposition on the benchmark's own forty held-out tasks with the learn half pinned, and both readings
+ * have to stay recomputable: a single file would mean the check chain validated whichever grid ran last
+ * while the other's numbers kept being quoted from `history/`.
+ */
+function recordPath(name: string): string {
+  return join(RESULT_DIR, `${name}.json`);
+}
+
+const RECORD_NAME = 'poc-three-arm';
 
 function fail(message: string): never {
   process.stderr.write(`[three-arm] ${message}\n`);
@@ -121,10 +135,16 @@ function lineOf(label: string, contrast: ThreeArmContrast): string {
   );
 }
 
-function claimOf(arms: { reference: ThreeArmArm; held: ThreeArmArm; live: ThreeArmArm }, paths: Paths): unknown {
+function claimOf(
+  arms: { reference: ThreeArmArm; held: ThreeArmArm; live: ThreeArmArm },
+  paths: Paths,
+  name: string,
+): unknown {
   const reading = threeArmReading(arms);
   return {
-    id: 'poc-three-arm',
+    // The record's name is the record's id. Two grids with one id would be two documents claiming to be
+    // the same object, and `--check` prints this line to say which one it validated.
+    id: name,
     title: 'Three arms of one grid: what the store knows, and what choosing per request is worth',
     source: { reference: paths.reference, held: paths.held, live: paths.live },
     // The three task lists, carried so `--check` re-derives every number below from the file alone.
@@ -154,13 +174,18 @@ async function main(): Promise<void> {
     return index === -1 ? '' : (argv[index + 1] ?? '');
   };
 
+  // The record this invocation is about. `--record` names a stem rather than a path so the directory stays
+  // `POC_RESULT_DIR`'s decision in both directions: the write and the check resolve it the same way.
+  const name = flag('--record') || RECORD_NAME;
+  const recordFile = recordPath(name);
+
   if (argv.includes('--check')) {
     let record: Record_;
     try {
-      record = JSON.parse(readFileSync(RECORD, 'utf8')) as Record_;
+      record = JSON.parse(readFileSync(recordFile, 'utf8')) as Record_;
     } catch {
       fail(
-        `no reading at ${RECORD}. A check with nothing to check is not a pass: run the grid, then ` +
+        `no reading at ${recordFile}. A check with nothing to check is not a pass: run the grid, then ` +
           '`pnpm eval:three-arm --write`.',
       );
     }
@@ -198,7 +223,7 @@ async function main(): Promise<void> {
           'and the other did not',
       );
     }
-    process.stdout.write('[three-arm] r307: the three-arm reading recomputes to itself\n');
+    process.stdout.write(`[three-arm] ${name}: the three-arm reading recomputes to itself\n`);
     return;
   }
 
@@ -221,12 +246,12 @@ async function main(): Promise<void> {
   }
   process.stdout.write(`[three-arm] additive: residue ${reading.additivityPp.toExponential(2)}pp\n`);
   if (argv.includes('--write')) {
-    await writeJson('poc-three-arm', claimOf(arms, paths));
+    await writeJson(name, claimOf(arms, paths, name));
     // The directory, not the repository-relative name: `POC_RESULT_DIR` redirects a self-check run, and a
     // line that named the committed path while the bytes went elsewhere would be the log disagreeing with
     // the file system.
     const dir = process.env['POC_RESULT_DIR'] ?? join('eval', 'results');
-    process.stdout.write(`[three-arm] wrote ${join(dir, 'poc-three-arm.json')}\n`);
+    process.stdout.write(`[three-arm] wrote ${join(dir, `${name}.json`)}\n`);
   }
 }
 

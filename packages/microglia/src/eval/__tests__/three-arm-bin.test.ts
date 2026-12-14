@@ -160,6 +160,43 @@ describe('the three-arm command', () => {
     expect(checked.out).toContain('does not recompute from its own rows');
   });
 
+  it('keeps two grids apart, so the second does not overwrite the reading of the first', () => {
+    // R308 runs the same decomposition on the benchmark's forty held-out tasks with the learn half pinned.
+    // One record name meant the check chain validated whichever grid ran last, while the other's numbers
+    // were still quoted from `history/`.
+    const dir = mkdtempSync(join(tmpdir(), 'three-arm-'));
+    const grid = {
+      'reference.json': arm(rows(100, 20), 0),
+      'held.json': arm(rows(100, 40), 100),
+      'live.json': arm(rows(100, 60), 100),
+    };
+    expect(run([...paths(dir), '--write'], dir, grid).code).toBe(0);
+    const named = run([...paths(dir), '--write', '--record', 'poc-three-arm-r308'], dir, grid);
+    expect(named.code).toBe(0);
+    expect(named.out).toContain(join(dir, 'poc-three-arm-r308.json'));
+
+    // Both files exist, and each check reads its own.
+    expect(run(['--check'], dir).code).toBe(0);
+    const second = run(['--check', '--record', 'poc-three-arm-r308'], dir);
+    expect(second.code).toBe(0);
+    expect(second.out).toContain('recomputes to itself');
+
+    // Editing the named record must not affect the default one: two names, two readers.
+    const path = join(dir, 'poc-three-arm-r308.json');
+    const record = JSON.parse(readFileSync(path, 'utf8')) as { reading: { selection: { deltaPp: number } } };
+    record.reading.selection.deltaPp = 0;
+    writeFileSync(path, JSON.stringify(record));
+    expect(run(['--check', '--record', 'poc-three-arm-r308'], dir).code).toBe(1);
+    expect(run(['--check'], dir).code).toBe(0);
+  });
+
+  it('refuses a record name it has never written, by path', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'three-arm-'));
+    const { code, out } = run(['--check', '--record', 'poc-three-arm-r999'], dir);
+    expect(code).toBe(1);
+    expect(out).toContain(join(dir, 'poc-three-arm-r999.json'));
+  });
+
   it('fails the check with nothing to check, rather than passing on an absent file', () => {
     const dir = mkdtempSync(join(tmpdir(), 'three-arm-'));
     const { code, out } = run(['--check'], dir);
