@@ -362,6 +362,15 @@ export type Tau2Raw = {
    */
   readonly storeGrowth?: { readonly before: number; readonly after: number; readonly grew: boolean };
   /**
+   * R307: what the held treatment fixed, and how much of the phase it fixed it for.
+   *
+   * The arm's claim is a mechanism — one retrieval, then replays — and a score cannot show whether the
+   * mechanism ran. `asked = 1, replayed = 74` is the arm working; `asked = 75` is a dispatch that set the
+   * variable and reached a facade that ignored it, which would publish a `frozen` row that is really a
+   * second live arm. Absent on every other arm, because absence is the identity here.
+   */
+  readonly held?: { readonly asked: number; readonly replayed: number; readonly renderedChars: number };
+  /**
    * What the pack served and what it refused, which `recall.empty` cannot separate.
    *
    * `recall.empty` counts one state. Two states produce it: a store with nothing relevant, and a
@@ -1007,6 +1016,8 @@ export const PROJECTION: {
   funnel: "carried",
   declaredEmptyStore: "carried",
   writeAdmission: "carried",
+  // Carried verbatim, for the reason the field states: it is the only record of whether the treatment ran.
+  held: "carried",
 };
 
 /**
@@ -1220,6 +1231,9 @@ export function armRecordFromDriver(
     ...(raw.declaredEmptyStore === undefined
       ? {}
       : { declaredEmptyStore: raw.declaredEmptyStore }),
+    // R307. Absent on every arm that holds nothing — including every artefact written before this round —
+    // so a reader can tell "this arm kept one answer" from "nobody counted".
+    ...(raw.held === undefined ? {} : { held: raw.held }),
     ...(raw.recall === undefined ? {} : { recall: raw.recall }),
     // R152: carried beside the recall for the same reason. Absent rather than `{ mode: 'off' }` on an arm that
     // declared nothing, so every artefact written before the switch keeps the shape it had.

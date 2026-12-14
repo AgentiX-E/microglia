@@ -1,0 +1,308 @@
+name: host-arms
+
+# R307 — the three arms, on one grid, at the host.
+#
+# The question this dispatch buys: of the difference between microglia's agent and τ²'s own, how much is
+# *what the store knows* and how much is *when it says it*? `reference` has no store, `held` has the store
+# and one fixed answer, `memory` re-ranks per request. The three contrasts are one change each, and
+# `held − reference` + `memory − held` = `memory − reference` on the same tasks.
+#
+# **Not a merge gate.** It calls a provider and it runs episodes; a red build here is a dispatch that could
+# not be read, not a repository that is broken. What it *does* enforce is that the grid is a grid: the three
+# arms must score the same tasks, or the pairing step refuses and no number is published.
+#
+# The cost ceiling is the population, not a meter: three arms over `test_tasks` at one trial, plus the learn
+# half on the two arms that have a store. At the defaults (12 test / 8 train) that is ~36 + 16 episodes, and
+# the dispatch is sized to sit inside the round's ¥40 even at the provider's peak-hour rate. The `contract`
+# job needs no key and runs first, so a dispatch that spends money starts from a green suite.
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_tasks:
+        description: 'Held-out tasks each arm scores (the official retail split holds 40). Refused above 24: three arms at 24 is ¥40 before the learn half'
+        required: false
+        default: '12'
+      train_tasks:
+        description: 'Tasks the store learns from, on the two arms that have one. Zero means the split allows all of them'
+        required: false
+        default: '8'
+      trials:
+        description: 'Attempts per task. One is the paired grid; anything else makes the pairing a best-of'
+        required: false
+        default: '1'
+      concurrency:
+        description: 'Episodes at a time inside one arm'
+        required: false
+        default: '4'
+      model:
+        description: 'The model both the agent and the simulator speak through'
+        required: false
+        default: 'deepseek-chat'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  # One dispatch at a time: two runs writing the same three artefact names would have the second reading
+  # the first's arms under its own name, which is the defect the arm label exists to prevent.
+  group: host-arms
+  cancel-in-progress: false
+
+env:
+  TAU_MODEL: ${{ github.event.inputs.model || 'deepseek-chat' }}
+
+jobs:
+  contract:
+    name: contract — the three-arm chain, without a provider
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: The held facade, the arm resolver and the decomposition, measured
+        # The four files this round added or changed, run against the coverage gate the repository applies to
+        # everything: 95% on every dimension, branches included. `tau2-held` and `three-arm` are new and are
+        # held to 100/100/100/100 by their own suites; the driver is not in this list because it needs a τ²
+        # checkout to import.
+        run: |
+          set -euo pipefail
+          npx vitest run --coverage \
+            --coverage.include='packages/microglia/src/eval/tau2-held.ts' \
+            --coverage.include='packages/microglia/src/eval/three-arm.ts' \
+            --coverage.include='packages/microglia/src/eval/tau2-arm-kind.ts' \
+            --coverage.thresholds.lines=95 \
+            --coverage.thresholds.branches=95 \
+            --coverage.thresholds.functions=95 \
+            --coverage.thresholds.statements=95 \
+            packages/microglia/src/eval/__tests__/tau2-held.test.ts \
+            packages/microglia/src/eval/__tests__/three-arm.test.ts \
+            packages/microglia/src/eval/__tests__/tau2-arm-kind.test.ts \
+            packages/microglia/src/eval/__tests__/three-arm-bin.test.ts \
+            packages/ui/src/__tests__/three-arm-state.test.ts
+
+      - name: The grid, as a command, on a fixture whose answer is known
+        # The whole chain a dispatch runs — three scored documents in, one reading out — with no provider and
+        # no episodes. The fixture is 100 questions with twenty passing per arm, so the three deltas are
+        # +20pp and +20pp and the residue is zero; a chain that mixed an arm's order would say so here,
+        # twenty minutes before a paid dispatch would have.
+        run: |
+          set -euo pipefail
+          DIR="$(mktemp -d)"
+          python3 - "$DIR" <<'PY'
+          import json, sys
+          out = sys.argv[1]
+          def rows(passes):
+              return [{"id": str(i + 1), "passed_all": i < passes, "successes": 1 if i < passes else 0, "trials": 1}
+                      for i in range(100)]
+          def doc(passes, served):
+              return {"id": "poc-l4", "model": "fixture", "metrics": {"pass4": passes / 100, "k": 1, "tasks": 100},
+                      "tau2": {"recall": {"served": served}}, "per_task": rows(passes)}
+          for name, passes, served in (("reference", 20, 0), ("held", 40, 100), ("live", 60, 100)):
+              with open(f"{out}/{name}.json", "w") as handle:
+                  json.dump(doc(passes, served), handle)
+          PY
+          POC_RESULT_DIR="$DIR" \
+            npx tsx packages/microglia/src/eval/bin/three-arm.ts \
+              --reference "$DIR/reference.json" --held "$DIR/held.json" --live "$DIR/live.json" --write \
+            | tee "$DIR/reading.txt"
+          grep -q 'knowledge: reference -> held delta=20.00pp' "$DIR/reading.txt"
+          grep -q 'selection: held -> live delta=20.00pp' "$DIR/reading.txt"
+          grep -q 'net: reference -> live delta=40.00pp' "$DIR/reading.txt"
+          grep -q 'additive: residue 0.00e+0pp' "$DIR/reading.txt"
+          # And the check reads the file it just wrote, which is the only direction that catches a hand edit.
+          POC_RESULT_DIR="$DIR" npx tsx packages/microglia/src/eval/bin/three-arm.ts --check
+
+      - name: Refuse a grid that is not three arms
+        # The resolver's refusals, asserted as the dispatch would hit them: a spelling it would otherwise
+        # resolve to the memory arm, and two arms named at once.
+        run: |
+          set -euo pipefail
+          node -e '
+            const { resolveArmKind } = require("./packages/microglia/dist/eval/tau2-arm-kind.js");
+            const bad = [
+              () => resolveArmKind({ TAU_HELD: "true" }),
+              () => resolveArmKind({ TAU_HELD: "first-pack", TAU_MEMORY: "false" }),
+              () => resolveArmKind({ TAU_HELD: "first-pack", TAU_SCAFFOLD: "empty-pack" }),
+            ];
+            for (const call of bad) {
+              let threw = false;
+              try { call(); } catch { threw = true; }
+              if (!threw) { console.error("a grid that is not three arms was accepted"); process.exit(1); }
+            }
+            console.log("the resolver refuses every two-arm spelling of the held arm");
+          '
+
+  arms:
+    name: arms — reference, held, memory on one grid
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Require the provider key before the first call
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+            echo "::error::DEEPSEEK_API_KEY is not configured for this repository"
+            exit 10
+          fi
+
+      - name: Size the grid before it is bought
+        # The ceiling is checked here rather than trusted to the inputs: a dispatch of three arms at thirty
+        # held-out tasks is ¥50 of episodes at the peak rate, and the round's budget is ¥40.
+        run: |
+          set -euo pipefail
+          TEST="${{ github.event.inputs.test_tasks || '12' }}"
+          TRAIN="${{ github.event.inputs.train_tasks || '8' }}"
+          if [ "$TEST" -gt 24 ]; then
+            echo "::error::three arms at $TEST held-out tasks is above the round's budget (24 is the ceiling)"
+            exit 11
+          fi
+          echo "grid: 3 arms x $TEST test task(s), learn half $TRAIN on the two arms with a store" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Cache the tau2 environment
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            .tau2-bench
+          key: tau2-${{ vars.TAU_VERSION }}-${{ runner.os }}
+
+      - name: Install tau2-bench at the pinned ref
+        run: |
+          set -euo pipefail
+          REF="${TAU_VERSION:-v1.0.1}"
+          if [ ! -d .tau2-bench/.git ]; then
+            git clone --depth 1 --branch "$REF" https://github.com/sierra-research/tau2-bench .tau2-bench \
+              || { echo "tau2-clone-failed:$REF"; exit 21; }
+          fi
+          cd .tau2-bench
+          python -m pip install --upgrade pip uv
+          uv sync || { echo "tau2-sync-failed:$REF"; exit 22; }
+          uv pip install mcp || { echo "tau2-mcp-missing:$REF"; exit 24; }
+          uv run tau2 check-data || { echo "tau2-data-missing:$REF"; exit 23; }
+
+      - name: One invocation per arm, the same split, the same seed
+        # The three arms differ in exactly one thing each, and this step is where that has to be true:
+        #
+        #   reference — `TAU_MEMORY=false`: τ²'s own agent, no facade, no store.
+        #   held      — `TAU_HELD=first-pack`: the wrapper, the store, and one answer held for the phase.
+        #   memory    — nothing set: the wrapper and the store, re-ranked on every request.
+        #
+        # The seed, the split and the model are arguments rather than defaults because a paired reading is
+        # only paired if all three match. `TAU_REQUIRE_OFF_PEAK` is deliberately **not** set: this dispatch
+        # may run at the provider's peak, and the budget already accounts for the doubled rate. Refusing it
+        # would be a lane that cannot run when a reader asks it to.
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          TAU_PYTHON: ${{ github.workspace }}/.tau2-bench/.venv/bin/python
+          TAU_DRIVER: packages/microglia/dist/eval/bin/tau2-driver.js
+          TAU_TASK_SPLIT: official
+          TAU_TRAIN_TASKS: ${{ github.event.inputs.train_tasks || '8' }}
+          TAU_TEST_TASKS: ${{ github.event.inputs.test_tasks || '12' }}
+          TAU_TRIALS: ${{ github.event.inputs.trials || '1' }}
+          TAU_CONCURRENCY: ${{ github.event.inputs.concurrency || '4' }}
+          TAU_SEED: '300'
+        run: |
+          set -euo pipefail
+          ARMS="${RUNNER_TEMP}/arms"
+          mkdir -p "$ARMS"
+
+          run_arm () {
+            local arm="$1"; shift
+            echo "::group::arm ${arm}"
+            env "$@" POC_RESULT_DIR="$ARMS/${arm}" pnpm eval:l4 || {
+              echo "::error::the ${arm} arm did not finish"
+              echo "::endgroup::"
+              exit 30
+            }
+            echo "::endgroup::"
+          }
+
+          # The reference arm first: it is the cheapest and the only one that can fail without a store,
+          # so a dispatch that dies on the provider dies before the two arms that learn have paid for it.
+          run_arm reference TAU_MEMORY=false
+          run_arm held TAU_HELD=first-pack
+          run_arm memory
+
+      - name: What each arm's store held, before the reading is read
+        # Two arms build a store each, from the same tasks and the same model. The distillation is a sampled
+        # model, so the two stores can differ in wording; what must not differ is their *population*. This
+        # step prints both, and the write-up reports the difference rather than leaving it to be discovered
+        # in a delta that has two candidate causes.
+        run: |
+          set -euo pipefail
+          ARMS="${RUNNER_TEMP}/arms"
+          python3 - "$ARMS" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, pathlib, sys
+          arms = pathlib.Path(sys.argv[1])
+          for name in ("reference", "held", "memory"):
+              path = arms / name / "poc-l4.json"
+              if not path.exists():
+                  print(f"{name}: no artefact at {path}")
+                  continue
+              document = json.loads(path.read_text())
+              learning = (document.get("tau2") or {}).get("learning") or {}
+              metrics = document.get("metrics") or {}
+              served = ((document.get("tau2") or {}).get("recall") or {}).get("served")
+              print(f"{name}: pass4={metrics.get('pass4')} tasks={metrics.get('tasks')} "
+                    f"distilled={learning.get('distilled')} rows={learning.get('rows')} served={served}")
+          PY
+
+      - name: The decomposition
+        run: |
+          set -euo pipefail
+          ARMS="${RUNNER_TEMP}/arms"
+          POC_RESULT_DIR="${ARMS}/reading" \
+            npx tsx packages/microglia/src/eval/bin/three-arm.ts \
+              --reference "${ARMS}/reference/poc-l4.json" \
+              --held "${ARMS}/held/poc-l4.json" \
+              --live "${ARMS}/memory/poc-l4.json" \
+              --write | tee "${GITHUB_STEP_SUMMARY}"
+          POC_RESULT_DIR="${ARMS}/reading" npx tsx packages/microglia/src/eval/bin/three-arm.ts --check
+
+      - name: Upload the arms and the reading
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: host-arms
+          path: |
+            ${{ runner.temp }}/arms/**/poc-l4.json
+            ${{ runner.temp }}/arms/**/.volatile/*.json
+            ${{ runner.temp }}/arms/reading/poc-three-arm.json
+          if-no-files-found: warn

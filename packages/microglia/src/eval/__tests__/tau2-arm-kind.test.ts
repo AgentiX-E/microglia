@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  HELD_FIRST_PACK,
   SCAFFOLD_EMPTY_PACK,
   TAU2_ARM_KINDS,
   declaresEmptyStore,
+  holdsAnswerFixed,
   resolveArmKind,
 } from '../tau2-arm-kind.js';
 
@@ -44,5 +46,35 @@ describe('which arm a dispatch is', () => {
 
   it('states which arms declare an empty store, and only that one does', () => {
     expect(TAU2_ARM_KINDS.filter(declaresEmptyStore)).toEqual(['scaffold']);
+  });
+
+  it('reads the held arm from the word, and nothing else resolves to it', () => {
+    // R307. `TAU_HELD=true` is what an operator will try first; read as "not first-pack" it would run the
+    // memory arm while the dispatch believed it had bought the one with a fixed pack.
+    expect(resolveArmKind({ TAU_HELD: HELD_FIRST_PACK })).toBe('held');
+    expect(resolveArmKind({ TAU_MEMORY: 'true', TAU_HELD: ` ${HELD_FIRST_PACK} ` })).toBe('held');
+    expect(() => resolveArmKind({ TAU_HELD: 'true' })).toThrow(/not 'true'/);
+    expect(() => resolveArmKind({ TAU_HELD: 'first' })).toThrow(/not 'first'/);
+    expect(TAU2_ARM_KINDS.filter(holdsAnswerFixed)).toEqual(['held']);
+  });
+
+  it('refuses the held arm beside the two arms that remove its store', () => {
+    // Three ways to be a different arm, all of them silent if resolved by precedence: no store
+    // (`reference`), an empty store (`scaffold`). The held arm's whole claim is which answer it holds, and
+    // an arm with nothing to answer cannot make it.
+    expect(() => resolveArmKind({ TAU_MEMORY: 'false', TAU_HELD: HELD_FIRST_PACK })).toThrow(
+      /TAU_HELD and TAU_MEMORY=false name two different arms/,
+    );
+    expect(() =>
+      resolveArmKind({ TAU_SCAFFOLD: SCAFFOLD_EMPTY_PACK, TAU_HELD: HELD_FIRST_PACK }),
+    ).toThrow(/TAU_SCAFFOLD and TAU_HELD name two different arms/);
+  });
+
+  it('orders the refusals so an unset variable cannot be read as a spelling', () => {
+    // The empty string is what a workflow variable renders as when it is not configured, so `''` must be
+    // the baseline and not "a spelling that is not first-pack".
+    expect(resolveArmKind({ TAU_HELD: '' })).toBe('memory');
+    expect(resolveArmKind({ TAU_HELD: '', TAU_MEMORY: 'false' })).toBe('reference');
+    expect(resolveArmKind({ TAU_HELD: '', TAU_SCAFFOLD: SCAFFOLD_EMPTY_PACK })).toBe('scaffold');
   });
 });

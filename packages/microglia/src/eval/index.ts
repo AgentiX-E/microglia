@@ -824,12 +824,23 @@ export {
   type ShapeGroup,
 } from './tau2-merge.js';
 export {
+  HELD_FIRST_PACK,
   SCAFFOLD_EMPTY_PACK,
   TAU2_ARM_KINDS,
   declaresEmptyStore,
+  holdsAnswerFixed,
   resolveArmKind,
   type Tau2ArmKind,
 } from './tau2-arm-kind.js';
+export { holdServe, type HeldCensus, type HeldServe } from './tau2-held.js';
+export {
+  threeArmReading,
+  type StateReading,
+  type ThreeArmArm,
+  type ThreeArmContrast,
+  type ThreeArmInput,
+  type ThreeArmReading,
+} from './three-arm.js';
 export {
   decideFloor,
   type CostWeights,

@@ -579,6 +579,10 @@ describe('the projection has a decision for every field, and keeps it', () => {
       // would let the table drop two fields the transient arm's whole reading depends on.
       serveBody: 'guidance',
       storeGrowth: { before: 14, after: 14, grew: false },
+      // R307: the held treatment's own record. Stated here for the table's reason — a field marked
+      // `carried` that the fixture never names is a decision nothing exercises, and the number that matters
+      // is `asked = 1`: a held arm that asked seventy-five times is a live arm with a label.
+      held: { asked: 1, replayed: 74, renderedChars: 812 },
       // R152's travel budget: the field that reached a paid dispatch without a decision, because it
       // entered the record through a spread and `Tau2Raw` never declared it. The fixture states it so
       // the `carried` decision is exercised rather than merely written down.

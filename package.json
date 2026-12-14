@@ -151,7 +151,8 @@
     "eval:ceiling": "tsx packages/microglia/src/eval/bin/ceiling.ts",
     "eval:aggregate-screen": "tsx packages/microglia/src/eval/bin/aggregate-screen.ts",
     "eval:agui": "tsx packages/server/src/bin/agui.ts",
-    "eval:cortex-memory": "tsx packages/microglia/src/eval/bin/cortex-memory.ts"
+    "eval:cortex-memory": "tsx packages/microglia/src/eval/bin/cortex-memory.ts",
+    "eval:three-arm": "tsx packages/microglia/src/eval/bin/three-arm.ts"
   },
   "devDependencies": {
     "@agentix-e/microglia": "workspace:*",

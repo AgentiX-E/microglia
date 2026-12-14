@@ -94,6 +94,7 @@ import {
   declaredEmptyVerdict,
   resolveArmKind,
   declaresEmptyStore,
+  holdsAnswerFixed,
   noMeasurementRefusal,
   guardAgainstToolNames,
   noteFacadeReading,
@@ -207,7 +208,8 @@ import { replyCensus, replyCensusLine } from "../distill-replies.js";
 import { writerOf } from "../distill-writer.js";
 import { learnOnlyReason, silenceOf } from "../learn-only.js";
 import { DISTILL_THINKING } from "../writer-probe.js";
-import { startRecallFacade } from "../tau2-facade.js";
+import { startRecallFacade, type FacadeRecall } from "../tau2-facade.js";
+import { holdServe } from "../tau2-held.js";
 import {
   resolveShapeArmPlan,
   shapeArmReading,
@@ -264,6 +266,11 @@ const ARM = resolveArmKind(process.env);
 const MEMORY = ARM !== "reference";
 /** Whether this arm declared its store empty before it ran, which two gates invert on. */
 const DECLARED_EMPTY = declaresEmptyStore(ARM);
+// R307. The arm that holds its first answer fixed. The flag lives on the arm rather than on a separate
+// variable because the two must not be able to disagree: a `TAU_HELD` that reached the facade without
+// reaching `arm` would produce an artefact labelled `memory` with a pack that never moved, which is the
+// disagreement `resolveArmKind` exists to refuse.
+const HELD = holdsAnswerFixed(ARM);
 /**
  * R132: whether this dispatch also replays the learn half's own cases with the store.
  *
@@ -278,6 +285,18 @@ if (REHEARSAL && !MEMORY) {
   throw new RangeError(
     `a rehearsal replays a store and this arm is '${ARM}': there is nothing to replay, and the phase would ` +
       "buy a reading about a memory the arm does not have",
+  );
+}
+// R307. A rehearsal asks the store the learn half's own questions and exists to price repair. The held arm
+// answers every question with the first pack it was asked for, so a rehearsal of it would price repair on a
+// phase whose answers are, by construction, one answer — a reading attributed to the store that is an
+// artefact of the treatment. Refused rather than silently skipped: a skip leaves an artefact whose
+// `rehearsal` block is absent, and absence is how this lane spells "not bought".
+if (REHEARSAL && HELD) {
+  throw new RangeError(
+    "a rehearsal and the held arm are two different phases: the rehearsal prices the store on its own " +
+      "cases, and this arm holds one answer for the whole evaluation, so the replay would measure the " +
+      "treatment rather than the store",
   );
 }
 /**
@@ -985,6 +1004,8 @@ function scoredArm(path: string): {
  * this one) is not a failure.
  */
 let observed: Tau2Raw | undefined;
+/** R307: the held arm's census, or `undefined` on every other arm. */
+let HELD_CENSUS: Tau2Raw["held"] | undefined;
 
 /** The last JSON line a phase printed, which is the channel its in-process diagnostics arrive on. */
 function diagnosticsOf(stdout: string): Tau2PhaseDiagnostics | undefined {
@@ -2327,7 +2348,9 @@ export async function run(): Promise<readonly PassAtKInput[]> {
           `(${String(rotationCap.requests)} request(s), ${String(rotationCap.servable)} servable item(s))\n`,
       );
     }
-    const facade = await startRecallFacade(async ({ text, query }) => {
+    // R307: the graded recall, named so the held arm can wrap it. The callback is unchanged; what moves is
+    // whether the facade calls it on every request or once.
+    const gradedRecall: FacadeRecall = async ({ text, query }) => {
       const index = recallInputs.length;
       // The pin replaces the *retrieval* query and not the user's message: the episode still reads the
       // phrasing the simulator wrote, and only what the pack is ranked on is held fixed.
@@ -2434,7 +2457,13 @@ export async function run(): Promise<readonly PassAtKInput[]> {
         ids: pack.ids,
       });
       return { ...pack, rendered: injection.rendered };
-    }, { task: TASK });
+    };
+    // One retrieval, then replays. The wrapper is around the *graded* facade and not around the rehearsal's:
+    // a rehearsal asks the store its own learn-half questions and exists to price repair, so holding one of
+    // its answers would measure replay on a population that is not the arm. A dispatch that asks for both is
+    // refused below rather than resolved by precedence.
+    const held = HELD ? holdServe(gradedRecall) : undefined;
+    const facade = await startRecallFacade(held === undefined ? gradedRecall : held.recall, { task: TASK });
     let evalStdout = "";
     try {
       evalStdout = await phase(
@@ -2456,6 +2485,13 @@ export async function run(): Promise<readonly PassAtKInput[]> {
       );
     } finally {
       await facade.close();
+    }
+    if (held !== undefined) {
+      HELD_CENSUS = held.census();
+      process.stdout.write(
+        `[tau2] held: ${String(HELD_CENSUS.asked)} asked, ${String(HELD_CENSUS.replayed)} replayed, ` +
+          `${String(HELD_CENSUS.renderedChars)} char(s) fixed\n`,
+      );
     }
     // R204: the store, counted again after the phase. The transient arm's claim is that nothing durable is
     // written — the sentence is used and discarded — and a claim about a file is settled by reading the file
@@ -2968,6 +3004,7 @@ export async function run(): Promise<readonly PassAtKInput[]> {
       ? {}
       : { failures: primary.diagnostics.failures }),
     ...(cost === undefined ? {} : { cost }),
+    ...(HELD_CENSUS === undefined ? {} : { held: HELD_CENSUS }),
     servedPackSizes: primary.servedPackSizes,
     learning: {
       // Zero on a declared-empty arm, because zero rows were read: the split still has `train.length`

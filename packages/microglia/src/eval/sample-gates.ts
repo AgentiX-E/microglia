@@ -37,8 +37,13 @@ export type SampleGateInput = {
    * is a statement about a wrapper with no rules — and it owes the pairing step the same complete
    * per-task record, so it is graded by the control gate with its own sentence rather than by the
    * treatment's bar.
+   *
+   * `held` (R307) is neither: it carries the same store as `memory` and the same wrapper, and differs
+   * in one thing — the pack does not move. It has no published row and must not be held to one, and it
+   * is not a control either: a sentence calling it "memory-free" would be the one place this table lies
+   * about what a phase measured.
    */
-  readonly arm: 'memory' | 'reference' | 'scaffold';
+  readonly arm: 'memory' | 'reference' | 'scaffold' | 'held';
   /**
    * The distractor this arm planted, when it planted one.
    *
@@ -130,7 +135,9 @@ export function sampleGates(input: SampleGateInput): readonly SampleGate[] {
             criterion:
               input.arm === 'scaffold'
                 ? 'the wrapper-only control scored every task it claims, so the pair separates the wrapper from the pack'
-                : 'the memory-free control scored every task it claims, so the pairing step joins on all of them',
+                : input.arm === 'held'
+                  ? 'the held treatment scored every task it claims, so the pair separates the ranking from the knowledge'
+                  : 'the memory-free control scored every task it claims, so the pairing step joins on all of them',
           },
         ]),
     {
