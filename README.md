@@ -1501,6 +1501,15 @@ pnpm eval:three-arm --reference arms/reference/poc-l4.json \
 pnpm eval:three-arm --check     # recomputes the reading from its own rows
 ```
 
+`--record <stem>` names the artefact, so two grids stay checkable side by side; `pnpm check` validates all
+three committed readings — the lane's own cut and two dispatches on the benchmark's forty held-out tasks.
+
+The grid is also where this repository measured its own instrument's variance. On 12 December two dispatches
+ran the same forty tasks with the learn half pinned to the same fifteen failures and read `selection` **0.00pp**
+and **−5.00pp**: same tasks, same teaching list, same model, one re-distilled store. A `pass^4` difference of
+five points between two draws of that size is the floor any claim on this lane has to clear, and R307's
+−8.33pp on twenty-four tasks did not clear it.
+
 **One store, two arms.** Left to itself the grid distils two stores: the learn half is run once per arm and
 a sampled distiller writes different words for the same lesson. `store_pin` rebuilds that half from a list of
 failures instead of running it — `eval/pins/r92-retail.json` is the benchmark's fifteen — so no arm samples
@@ -1551,7 +1560,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,396 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,402 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
