@@ -1,0 +1,321 @@
+{
+  "schema": "microglia.store-snapshot/1",
+  "source": {
+    "domain": "retail",
+    "arm": "held"
+  },
+  "count": 8,
+  "digest": "6f991323b5fa249e5faf020da81ff0b6dc31ad7322c2403905821d36a0afc46d",
+  "items": [
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq0l_6ph3w",
+      "namespace": "tau2",
+      "kind": "constraint",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "honor stated preference under mutual exclusivity",
+        "field": "actions",
+        "reasonCode": "edit"
+      },
+      "statement": "When a request states a preference between two mutually exclusive actions, the action sequence performs the preferred action rather than the alternative.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq02_028da",
+          "runId": "run_01hf7uaq00_cy73h",
+          "at": 1700000000002,
+          "weight": 0.9,
+          "taskId": "27"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000021,
+      "validUntil": null,
+      "systemFrom": 1700000000021,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000021,
+      "updatedAt": 1700000000021,
+      "when": "The request explicitly names a fallback preference for the case where only one of two requested actions can be completed.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq0m_5b3h4",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "resolve user identity before acting on orders",
+        "field": "actions",
+        "reasonCode": "edit"
+      },
+      "statement": "A user lookup by name and zip is followed by a user-details call using the returned user_id before any order-level calls are made.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq05_9jewz",
+          "runId": "run_01hf7uaq03_ca223",
+          "at": 1700000000005,
+          "weight": 0.9,
+          "taskId": "32"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000022,
+      "validUntil": null,
+      "systemFrom": 1700000000022,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000022,
+      "updatedAt": 1700000000022,
+      "when": "The request identifies the user only by first name, last name, and zip code and requires order or account actions.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq0n_5xmhj",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "resolve multi-step fallback request"
+      },
+      "statement": "When a request chains fallback options (split payment, then remove the most expensive item, then switch to cheapest options, then cancel), the agent resolves the user identity first, then evaluates each fallback in the stated order, and only invokes the terminal action (cancellation) once the earlier options are ruled out.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq08_fjphb",
+          "runId": "run_01hf7uaq06_27jga",
+          "at": 1700000000008,
+          "weight": 0.9,
+          "taskId": "38"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000023,
+      "validUntil": null,
+      "systemFrom": 1700000000023,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000023,
+      "updatedAt": 1700000000023,
+      "when": "The question presents a sequence of conditional fallbacks ending in an order cancellation.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq0o_ejz2m",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "update user address from order-derived data",
+        "field": "address modification",
+        "reasonCode": "address_grounding"
+      },
+      "statement": "An address update for a user whose current address is not stated directly is grounded by retrieving the user's recent order details and using the order's address as the source for the modification.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0b_7d5kx",
+          "runId": "run_01hf7uaq09_5szrh",
+          "at": 1700000000011,
+          "weight": 0.9,
+          "taskId": "39"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000024,
+      "validUntil": null,
+      "systemFrom": 1700000000024,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000024,
+      "updatedAt": 1700000000024,
+      "when": "The request asks to change a user's address while the current address is only available through a recent order.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq0p_dtzy8",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "multi-action order management"
+      },
+      "statement": "When a request combines cancelling a pending order with exchanging an item from a recent purchase, the cancellation action is emitted before the item-modification action.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0h_9hmy9",
+          "runId": "run_01hf7uaq0f_a1rc8",
+          "at": 1700000000017,
+          "weight": 0.9,
+          "taskId": "74"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000025,
+      "validUntil": null,
+      "systemFrom": 1700000000025,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000025,
+      "updatedAt": 1700000000025,
+      "when": "The request asks for both a pending-order cancellation and an exchange or modification of items in another order.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq0q_2qmdy",
+      "namespace": "tau2",
+      "kind": "constraint",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "order item modification"
+      },
+      "statement": "Item-exchange actions specify the original item IDs, the replacement item IDs, and the payment method ID alongside the order ID.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0h_9hmy9",
+          "runId": "run_01hf7uaq0f_a1rc8",
+          "at": 1700000000017,
+          "weight": 0.9,
+          "taskId": "74"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000026,
+      "validUntil": null,
+      "systemFrom": 1700000000026,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000026,
+      "updatedAt": 1700000000026,
+      "when": "The request asks to exchange or replace items in an existing order.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq0r_65702",
+      "namespace": "tau2",
+      "kind": "procedure",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "modify pending order address and items"
+      },
+      "statement": "When a request combines an item exchange with an address change on the same pending order, the address modification is applied before the item modification on that order.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0k_84aha",
+          "runId": "run_01hf7uaq0i_076sb",
+          "at": 1700000000020,
+          "weight": 0.9,
+          "taskId": "111"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000027,
+      "validUntil": null,
+      "systemFrom": 1700000000027,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000027,
+      "updatedAt": 1700000000027,
+      "when": "The request asks for both an address change and an item exchange on the same pending order.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    },
+    {
+      "schema": "microglia.knowledge/1",
+      "id": "k_01hf7uaq0s_dt2vk",
+      "namespace": "tau2",
+      "kind": "constraint",
+      "scope": {
+        "task": "tau2.act",
+        "domain": "retail",
+        "intent": "modify pending order address"
+      },
+      "statement": "An address modification for a pending order uses the address stored in the user's orders profile rather than an address supplied in the request.",
+      "evidence": [
+        {
+          "feedbackId": "fb_01hf7uaq0k_84aha",
+          "runId": "run_01hf7uaq0i_076sb",
+          "at": 1700000000020,
+          "weight": 0.9,
+          "taskId": "111"
+        }
+      ],
+      "support": 0.9,
+      "contradictions": 0,
+      "confidence": 0.6165200693786436,
+      "trust": 0.9,
+      "validFrom": 1700000000028,
+      "validUntil": null,
+      "systemFrom": 1700000000028,
+      "systemUntil": null,
+      "status": "active",
+      "applied": 0,
+      "succeeded": 0,
+      "createdAt": 1700000000028,
+      "updatedAt": 1700000000028,
+      "when": "The request asks to change an order's address to the user's own address without stating the address values.",
+      "tier": "structured-edit",
+      "polarity": "repair",
+      "statusReason": "confidence-cleared"
+    }
+  ]
+}

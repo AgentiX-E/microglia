@@ -10082,8 +10082,51 @@ knowledge +3.75pp [−1.25, 8.75], selection +1.25pp [−3.75, 6.25], net +5.00p
 The four reference draws' own noise floor is mean |delta| 3.33pp (max 5.00pp, max 6/40 flips). Averaging
 draws buys resolution, but a 5pp-resolvable grid on 40 tasks still needs R ≈ 9–16 grids (≈ ¥16–29).
 
+**Cross-fit the two split directions at four trials (R315).** τ² retail holds 114 tasks (74 train / 40
+test). Dispatch both folds at the board's own four trials and pool them:
+
+```bash
+gh workflow run host-arms --repo AgentiX-E/microglia \
+  -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 \
+  -f store_file=eval/stores/r309-retail.json -f temperature=0 -f memory_layer=cortex
+gh workflow run host-arms --repo AgentiX-E/microglia \
+  -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 \
+  -f temperature=0 -f memory_layer=cortex
+```
+
+The official fold uses the committed snapshot; the reversed fold has no snapshot, so its held arm writes
+`store.json` from the learn half's failures and the memory arm restores the same file. After downloading
+both artifacts (or committing the six arm files under `eval/results/history/r315-*-arm-*.json`):
+
+```bash
+pnpm eval:crossfit-arms -- \
+  --fold official=eval/results/history/r315-official-arm- \
+  --fold swapped=eval/results/history/r315-swapped-arm- \
+  --record poc-crossfit-arms-r315 --write
+pnpm eval:crossfit-arms -- --check --record poc-crossfit-arms-r315
+```
+
+The command reads each arm's `per_task` rows (`passed_all`, which at four trials means all four outcomes
+passed), `tau2.split.{train,test}`, `tau2.sampling`, `tau2.memoryLayer` and `tau2.recall.served`; it refuses
+a leaked task (a scored task in the fold's learned half), a task answered in two folds, a duplicate row,
+different models/sampling/layers across arms or folds, a reference arm with a layer, scored tasks that are
+not the split's test half, and a reference arm whose non-empty learned half disagrees with the memory arms'
+(the driver writes an empty train half on the store-free reference arm, which is accepted). The record
+reports each fold and the pool: knowledge (reference -> held), selection (held -> live), net (reference ->
+live), each with delta, task-clustered 95% interval, exact sign-flip p, MDE and verdict, plus the census
+(answered / universe / complete / learned / unseen), additivity residue and whether the folds agree in sign.
+
+**What the cross-fit showed (R315).** The official fold (40 tasks x 4 trials, 7,809 calls, $0.9992 ≈ ¥7.2)
+read pass^4 0.775 / 0.725 / 0.750 with contrasts −5.00 / +2.50 / −2.50 — all `UNRESOLVED`. The reversed
+fold (74 tasks x 4 trials plus a 40-task learn half, 14,838 calls, $2.0993 ≈ ¥15.1) built an 8-item store
+(digest `6f991323…`) served by both memory arms and read pass^4 0.6486 / 0.7432 / 0.7432 with contrasts
++9.46 / 0.00 / +9.46 — all `UNRESOLVED`. Pooled over 114/114 tasks: knowledge +4.39pp [−2.63, 11.40],
+selection +0.88pp [−7.02, 8.77], net +5.26pp [−3.51, 13.16] — all `UNRESOLVED`, MDE 10.13 / 10.71 /
+12.04pp. The folds disagree in sign on knowledge and net.
+
 **Cost.** The grid is three arms over a capped population. A dispatch that serves a snapshot refuses more
 than 120 held-out tasks across all replicates (three repeats of the 40-task grid is ≈ ¥6), because no arm
 buys a learn half; a dispatch that builds its stores is capped at 24 in total and not normally replicated.
+The reversed cross-fit fold is admitted at 74 x 4 = 296 against a ceiling of 320.
 At 40 tasks one grid is 120 episodes and roughly ¥4.5, which is what makes it affordable to run on a
 schedule rather than once a quarter.

@@ -4412,3 +4412,24 @@ for odd R (null for even R), and a `pairedVerdict`. The record embeds every grid
 `--check` recomputes the reading from the file alone; mixed models, sampling blocks or memory layers are
 refused. R314's paid grid is `poc-replicate-aggregate-r314.json`; the retrospective on R312's three
 embedded grids is `poc-replicate-aggregate-r312.json`.
+
+
+## Cross-fit arms (`poc-crossfit-arms.json`)
+
+The committed result of `pnpm eval:crossfit-arms`, added in R315. It takes two or more three-arm folds of a
+cross-fit (each fold a runner directory or a history prefix holding `reference` / `held` / `memory`
+documents) and pools them into one reading over the corpus the folds tile — τ² retail's 114 tasks in two
+directions: `official` (learn 74, answer 40) and `official-swapped` (learn 40, answer 74). Before any
+arithmetic it refuses folds with fewer than two members, duplicate labels, arms not named
+reference/held/live, a missing learned half, a task listed twice, a task evaluated in the fold it was
+learned from (the leak), a task answered in two folds, folds describing different corpora, mixed models /
+sampling blocks / memory layers, a reference arm carrying a layer, a reference arm stating a non-empty
+learned half that disagrees with the memory arms (the driver's empty reference train half is accepted),
+scored tasks that are not the split's test half, and a memory arm missing `tau2.recall.served`. Each fold
+and the pool are handed to the same `threeArmReading` every single grid uses, so pooled knowledge /
+selection / net carry delta, task-clustered interval, exact sign-flip p-value, MDE and verdict; beside them
+the record carries `tasks` / `universe` / `complete` / `learned` / `unseen`, the additivity residue
+`knowledge + selection - net`, and `agreeInSign` (whether all folds point the same way on each contrast —
+a pooled effect of two opposite folds is an average, not a finding). The record embeds every fold's rows
+and configuration, so `--check` recomputes the reading from the file alone. R315's record is
+`poc-crossfit-arms-r315.json` (114/114 complete, pooled MDE 10.13 / 10.71 / 12.04pp, all UNRESOLVED).

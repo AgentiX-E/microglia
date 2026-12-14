@@ -1614,6 +1614,31 @@ against mean single-draw 14.61 / 13.97 / 16.32pp (ratio 0.502 / 0.537 / 0.599), 
 give a 4-draw noise floor of mean |delta| 3.33pp (max 5.00pp, max 6/40 flips). A 5pp-resolvable grid on
 40 tasks prices at R ≈ 9–16 grids (≈ ¥16–29).
 
+**Cross-fitting the two halves of the 114-task corpus (R315).** τ² retail publishes 114 tasks (74 train /
+40 test). The official fold answers 40 from a store that learned 74; the reversed
+`task_split=official-swapped` fold answers 74 from a store that learned 40. Pooled, every task is answered
+once by a memory that never trained on it, at four trials (the board's pass^4 scale).
+`pnpm eval:crossfit-arms -- --fold official=<dir|prefix> --fold swapped=<dir|prefix> --record
+poc-crossfit-arms-r315 --write` checks each fold (a stated split, no learned/evaluated leak, no task
+answered twice, one model/sampling/memory layer, a reference arm with no layer and an empty train half,
+folds describing one corpus) and reports per-fold and pooled knowledge / selection / net contrasts,
+additivity residue, census completeness, unseen count and sign agreement. `--check` recomputes the
+reading from the record's embedded rows. Registers: `prereg/R315-crossfit-official.md` and
+`prereg/R315-crossfit-swapped.md`.
+
+**What R315 measured.** The official fold (dispatch `49402638202`, 40 tasks x 4 trials, 7,809 calls,
+$0.9992 ≈ ¥7.2) restored digest `8d3ae4e3…` (12 items) into cortex and read pass^4 0.775 / 0.725 / 0.750
+for reference / held / memory, with fold contrasts knowledge −5.00pp, selection +2.50pp, net −2.50pp — all
+`UNRESOLVED`. The reversed fold (dispatch `49408190538`, 74 tasks x 4 trials plus the 40-task learn half,
+14,838 calls, $2.0993 ≈ ¥15.1) built an 8-item store (digest `6f991323…`) that both memory arms served,
+read pass^4 0.6486 / 0.7432 / 0.7432, and gave fold contrasts +9.46 / 0.00 / +9.46 — all `UNRESOLVED`.
+Pooled over 114/114 complete tasks (learned 114, unseen 0) the cross-fit is knowledge +4.39pp [−2.63, 11.40]
+p=0.3323 MDE 10.13pp, selection +0.88pp [−7.02, 8.77] p=1.0000 MDE 10.71pp, net +5.26pp [−3.51, 13.16]
+p=0.3075 MDE 12.04pp — all `UNRESOLVED`, with the folds disagreeing in sign on knowledge and net. Two folds
+cost ≈ $3.10 (≈ ¥22.3). The first paid fold also caught a reader defect: the driver writes an empty
+`split.train` on the store-free reference arm, which `crossfit-arms` now accepts while still requiring the
+memory arms' learned half to agree (fixed in `930c5c7e`).
+
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
 numbers mean when they disagree, and for the two ways the grid can be served one store.
@@ -1655,7 +1680,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,510 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,532 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

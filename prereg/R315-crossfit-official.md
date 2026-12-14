@@ -73,3 +73,57 @@ shape is checked against its own ceiling and its own learn half.
 - **Pass** if the grid is the registered configuration at four trials, all refusals hold, the cost
   lands within the prediction, and the fold is admitted by `eval:crossfit-arms` so it can be pooled
   with the reversed fold into the 114-task reading.
+
+## Outcome — the official fold reads at four trials, all three contrasts UNRESOLVED (2026-12-15)
+
+Dispatch `49402638202` (contract green, arms green) ran the official fold at `temperature: 0`,
+`memory_layer=cortex`, restoring `eval/stores/r309-retail.json`: 40 tasks x 4 trials x 3 arms =
+480 evaluated episodes, **7,809 calls, $0.9992 (≈ ¥7.2)** (reference $0.3336, held $0.3308,
+memory $0.3348; 160 conversations per arm).
+
+| arm | pass^4 (all four) | successes/40 | R314 one-trial pass^4 |
+|---|---|---|---|
+| reference | 0.775 | 31 | 0.900 |
+| held | 0.725 | 29 | 0.875 |
+| memory | 0.750 | 30 | 0.925 |
+
+Every document recorded `trials: 4`, `sampling = {temperature: 0, seed: 300}`, model
+`deepseek/deepseek-flash`; every task row carries an `outcomes` list of four booleans and
+`passed_all` equals their conjunction (successes sum reconstructs pass^4); every memory arm
+recorded `memoryLayer = {kind: cortex, storage: SqliteStorage, admit: 0.5}` and restored digest
+`8d3ae4e35b3e76459bf212c9370ebf6281bb6e227f587e10d5656afb26288e25` (12 items, `rows 0`,
+`distilled 0`, funnel `12 -> 12 -> 12`); the reference recorded no layer.
+
+**The fold contrasts** (`eval/results/history/r315-official-arm-*.json`, three-arm reading):
+
+| contrast | delta | 95% interval | p | MDE | verdict |
+|---|---|---|---|---|---|
+| knowledge (reference -> held) | −5.00pp | −15.00, 5.00 | 0.6250 | 14.01pp | UNRESOLVED |
+| selection (held -> memory) | +2.50pp | −7.50, 12.50 | 1.0000 | 15.66pp | UNRESOLVED |
+| net (reference -> memory) | −2.50pp | −15.00, 10.00 | 1.0000 | 18.53pp | UNRESOLVED |
+
+**The first paid fold exposed a reader defect.** The driver writes an empty `tau2.split.train` on
+the reference arm (it opens no store); `crossfit-arms` first demanded a non-empty learned half on
+all three arms and would have refused this fold after paying for it. Fixed in `930c5c7e`: the
+reference arm's empty train is accepted, the fold's learned half is the memory arms' (held must
+equal live), and a reference arm stating a different non-empty half is still refused.
+
+### The predictions, scored
+
+| prediction | registered | measured | |
+|---|---|---|---|
+| configuration: cortex layer, same digest, funnel, four trials | 40 tasks, 3 arms | 40 tasks, 3 arms; digest `8d3ae4e3…`, 12 items, funnel `12 -> 12 -> 12`; cortex layer on both memory arms | holds |
+| pass^4 is all-four, at or below R314 one-trial pass^4 | all-four | 0.775 / 0.725 / 0.750 against 0.900 / 0.875 / 0.925; every row has four outcomes | holds |
+| crossfit-arms admits the fold and emits three contrasts with intervals | three contrasts | knowledge / selection / net with CI, p, SE, MDE; additivity 0 | holds |
+| cost $1.01 ± 0.25 | inside ¥40 allocation | **$0.9992 (≈ ¥7.2)** | holds |
+| single fold does not resolve 5pp (MDE 8–16pp) | MDE 8–16pp | MDE 14.01 / 15.66 / 18.53pp; all UNRESOLVED | holds (net above 16pp) |
+
+### The branch
+
+- **Void** — no: the registered digest, layer and split are all recorded; 40 scored tasks are the
+  official test half and none is in the learned half.
+- **Mechanism fails** — no: the CLI admits the fold after the reference-empty-train fix; the bill
+  is $0.9992, below the $2.50 bound.
+- **Partial** — no: all three contrasts carry intervals and p-values; every row has four outcomes.
+- **Pass** — applies. The official fold is admitted by `eval:crossfit-arms` and pooled with the
+  reversed fold in `eval/results/poc-crossfit-arms-r315.json`.

@@ -1,0 +1,1822 @@
+{
+  "schema": "microglia.crossfit-arms/1",
+  "id": "poc-crossfit-arms-r315",
+  "source": [
+    {
+      "reference": "eval/results/history/r315-official-arm-reference.json",
+      "held": "eval/results/history/r315-official-arm-held.json",
+      "live": "eval/results/history/r315-official-arm-memory.json"
+    },
+    {
+      "reference": "eval/results/history/r315-swapped-arm-reference.json",
+      "held": "eval/results/history/r315-swapped-arm-held.json",
+      "live": "eval/results/history/r315-swapped-arm-memory.json"
+    }
+  ],
+  "configuration": {
+    "model": "deepseek/deepseek-flash",
+    "sampling": {
+      "temperature": 0,
+      "seed": 300
+    },
+    "memoryLayer": {
+      "kind": "cortex",
+      "storage": "SqliteStorage",
+      "admit": 0.5
+    }
+  },
+  "folds": [
+    {
+      "label": "official",
+      "source": {
+        "reference": "eval/results/history/r315-official-arm-reference.json",
+        "held": "eval/results/history/r315-official-arm-held.json",
+        "live": "eval/results/history/r315-official-arm-memory.json"
+      },
+      "model": "deepseek/deepseek-flash",
+      "sampling": {
+        "temperature": 0,
+        "seed": 300
+      },
+      "layers": {
+        "reference": null,
+        "held": {
+          "kind": "cortex",
+          "storage": "SqliteStorage",
+          "admit": 0.5
+        },
+        "live": {
+          "kind": "cortex",
+          "storage": "SqliteStorage",
+          "admit": 0.5
+        }
+      },
+      "learned": [
+        "retail/0",
+        "retail/1",
+        "retail/10",
+        "retail/103",
+        "retail/104",
+        "retail/105",
+        "retail/106",
+        "retail/107",
+        "retail/109",
+        "retail/11",
+        "retail/110",
+        "retail/112",
+        "retail/113",
+        "retail/13",
+        "retail/14",
+        "retail/15",
+        "retail/16",
+        "retail/19",
+        "retail/2",
+        "retail/20",
+        "retail/21",
+        "retail/22",
+        "retail/23",
+        "retail/24",
+        "retail/25",
+        "retail/28",
+        "retail/29",
+        "retail/3",
+        "retail/30",
+        "retail/31",
+        "retail/34",
+        "retail/35",
+        "retail/37",
+        "retail/4",
+        "retail/41",
+        "retail/43",
+        "retail/44",
+        "retail/46",
+        "retail/47",
+        "retail/48",
+        "retail/50",
+        "retail/52",
+        "retail/54",
+        "retail/57",
+        "retail/58",
+        "retail/59",
+        "retail/6",
+        "retail/63",
+        "retail/66",
+        "retail/67",
+        "retail/69",
+        "retail/7",
+        "retail/72",
+        "retail/73",
+        "retail/75",
+        "retail/76",
+        "retail/78",
+        "retail/8",
+        "retail/80",
+        "retail/81",
+        "retail/82",
+        "retail/83",
+        "retail/84",
+        "retail/85",
+        "retail/87",
+        "retail/88",
+        "retail/89",
+        "retail/91",
+        "retail/92",
+        "retail/93",
+        "retail/95",
+        "retail/96",
+        "retail/98",
+        "retail/99"
+      ],
+      "arms": {
+        "reference": {
+          "servedPacks": 0,
+          "tasks": [
+            {
+              "id": "retail/5",
+              "passed_all": false
+            },
+            {
+              "id": "retail/9",
+              "passed_all": true
+            },
+            {
+              "id": "retail/12",
+              "passed_all": true
+            },
+            {
+              "id": "retail/17",
+              "passed_all": true
+            },
+            {
+              "id": "retail/18",
+              "passed_all": true
+            },
+            {
+              "id": "retail/26",
+              "passed_all": true
+            },
+            {
+              "id": "retail/27",
+              "passed_all": false
+            },
+            {
+              "id": "retail/32",
+              "passed_all": false
+            },
+            {
+              "id": "retail/33",
+              "passed_all": true
+            },
+            {
+              "id": "retail/36",
+              "passed_all": true
+            },
+            {
+              "id": "retail/38",
+              "passed_all": false
+            },
+            {
+              "id": "retail/39",
+              "passed_all": false
+            },
+            {
+              "id": "retail/40",
+              "passed_all": true
+            },
+            {
+              "id": "retail/42",
+              "passed_all": true
+            },
+            {
+              "id": "retail/45",
+              "passed_all": true
+            },
+            {
+              "id": "retail/49",
+              "passed_all": false
+            },
+            {
+              "id": "retail/51",
+              "passed_all": true
+            },
+            {
+              "id": "retail/53",
+              "passed_all": true
+            },
+            {
+              "id": "retail/55",
+              "passed_all": false
+            },
+            {
+              "id": "retail/56",
+              "passed_all": true
+            },
+            {
+              "id": "retail/60",
+              "passed_all": true
+            },
+            {
+              "id": "retail/61",
+              "passed_all": true
+            },
+            {
+              "id": "retail/62",
+              "passed_all": true
+            },
+            {
+              "id": "retail/64",
+              "passed_all": true
+            },
+            {
+              "id": "retail/65",
+              "passed_all": true
+            },
+            {
+              "id": "retail/68",
+              "passed_all": true
+            },
+            {
+              "id": "retail/70",
+              "passed_all": true
+            },
+            {
+              "id": "retail/71",
+              "passed_all": true
+            },
+            {
+              "id": "retail/74",
+              "passed_all": false
+            },
+            {
+              "id": "retail/77",
+              "passed_all": true
+            },
+            {
+              "id": "retail/79",
+              "passed_all": true
+            },
+            {
+              "id": "retail/86",
+              "passed_all": true
+            },
+            {
+              "id": "retail/90",
+              "passed_all": true
+            },
+            {
+              "id": "retail/94",
+              "passed_all": true
+            },
+            {
+              "id": "retail/97",
+              "passed_all": true
+            },
+            {
+              "id": "retail/100",
+              "passed_all": true
+            },
+            {
+              "id": "retail/101",
+              "passed_all": true
+            },
+            {
+              "id": "retail/102",
+              "passed_all": true
+            },
+            {
+              "id": "retail/108",
+              "passed_all": true
+            },
+            {
+              "id": "retail/111",
+              "passed_all": false
+            }
+          ]
+        },
+        "held": {
+          "servedPacks": 1,
+          "tasks": [
+            {
+              "id": "retail/5",
+              "passed_all": false
+            },
+            {
+              "id": "retail/9",
+              "passed_all": true
+            },
+            {
+              "id": "retail/12",
+              "passed_all": true
+            },
+            {
+              "id": "retail/17",
+              "passed_all": true
+            },
+            {
+              "id": "retail/18",
+              "passed_all": true
+            },
+            {
+              "id": "retail/26",
+              "passed_all": true
+            },
+            {
+              "id": "retail/27",
+              "passed_all": false
+            },
+            {
+              "id": "retail/32",
+              "passed_all": false
+            },
+            {
+              "id": "retail/33",
+              "passed_all": true
+            },
+            {
+              "id": "retail/36",
+              "passed_all": true
+            },
+            {
+              "id": "retail/38",
+              "passed_all": false
+            },
+            {
+              "id": "retail/39",
+              "passed_all": false
+            },
+            {
+              "id": "retail/40",
+              "passed_all": true
+            },
+            {
+              "id": "retail/42",
+              "passed_all": true
+            },
+            {
+              "id": "retail/45",
+              "passed_all": true
+            },
+            {
+              "id": "retail/49",
+              "passed_all": false
+            },
+            {
+              "id": "retail/51",
+              "passed_all": true
+            },
+            {
+              "id": "retail/53",
+              "passed_all": true
+            },
+            {
+              "id": "retail/55",
+              "passed_all": false
+            },
+            {
+              "id": "retail/56",
+              "passed_all": true
+            },
+            {
+              "id": "retail/60",
+              "passed_all": true
+            },
+            {
+              "id": "retail/61",
+              "passed_all": true
+            },
+            {
+              "id": "retail/62",
+              "passed_all": true
+            },
+            {
+              "id": "retail/64",
+              "passed_all": false
+            },
+            {
+              "id": "retail/65",
+              "passed_all": true
+            },
+            {
+              "id": "retail/68",
+              "passed_all": false
+            },
+            {
+              "id": "retail/70",
+              "passed_all": true
+            },
+            {
+              "id": "retail/71",
+              "passed_all": false
+            },
+            {
+              "id": "retail/74",
+              "passed_all": false
+            },
+            {
+              "id": "retail/77",
+              "passed_all": true
+            },
+            {
+              "id": "retail/79",
+              "passed_all": true
+            },
+            {
+              "id": "retail/86",
+              "passed_all": true
+            },
+            {
+              "id": "retail/90",
+              "passed_all": true
+            },
+            {
+              "id": "retail/94",
+              "passed_all": true
+            },
+            {
+              "id": "retail/97",
+              "passed_all": true
+            },
+            {
+              "id": "retail/100",
+              "passed_all": true
+            },
+            {
+              "id": "retail/101",
+              "passed_all": true
+            },
+            {
+              "id": "retail/102",
+              "passed_all": true
+            },
+            {
+              "id": "retail/108",
+              "passed_all": true
+            },
+            {
+              "id": "retail/111",
+              "passed_all": true
+            }
+          ]
+        },
+        "live": {
+          "servedPacks": 160,
+          "tasks": [
+            {
+              "id": "retail/5",
+              "passed_all": false
+            },
+            {
+              "id": "retail/9",
+              "passed_all": true
+            },
+            {
+              "id": "retail/12",
+              "passed_all": true
+            },
+            {
+              "id": "retail/17",
+              "passed_all": true
+            },
+            {
+              "id": "retail/18",
+              "passed_all": true
+            },
+            {
+              "id": "retail/26",
+              "passed_all": true
+            },
+            {
+              "id": "retail/27",
+              "passed_all": false
+            },
+            {
+              "id": "retail/32",
+              "passed_all": false
+            },
+            {
+              "id": "retail/33",
+              "passed_all": true
+            },
+            {
+              "id": "retail/36",
+              "passed_all": true
+            },
+            {
+              "id": "retail/38",
+              "passed_all": false
+            },
+            {
+              "id": "retail/39",
+              "passed_all": false
+            },
+            {
+              "id": "retail/40",
+              "passed_all": true
+            },
+            {
+              "id": "retail/42",
+              "passed_all": true
+            },
+            {
+              "id": "retail/45",
+              "passed_all": true
+            },
+            {
+              "id": "retail/49",
+              "passed_all": false
+            },
+            {
+              "id": "retail/51",
+              "passed_all": true
+            },
+            {
+              "id": "retail/53",
+              "passed_all": true
+            },
+            {
+              "id": "retail/55",
+              "passed_all": true
+            },
+            {
+              "id": "retail/56",
+              "passed_all": true
+            },
+            {
+              "id": "retail/60",
+              "passed_all": true
+            },
+            {
+              "id": "retail/61",
+              "passed_all": true
+            },
+            {
+              "id": "retail/62",
+              "passed_all": true
+            },
+            {
+              "id": "retail/64",
+              "passed_all": false
+            },
+            {
+              "id": "retail/65",
+              "passed_all": true
+            },
+            {
+              "id": "retail/68",
+              "passed_all": true
+            },
+            {
+              "id": "retail/70",
+              "passed_all": true
+            },
+            {
+              "id": "retail/71",
+              "passed_all": false
+            },
+            {
+              "id": "retail/74",
+              "passed_all": true
+            },
+            {
+              "id": "retail/77",
+              "passed_all": true
+            },
+            {
+              "id": "retail/79",
+              "passed_all": true
+            },
+            {
+              "id": "retail/86",
+              "passed_all": false
+            },
+            {
+              "id": "retail/90",
+              "passed_all": true
+            },
+            {
+              "id": "retail/94",
+              "passed_all": true
+            },
+            {
+              "id": "retail/97",
+              "passed_all": true
+            },
+            {
+              "id": "retail/100",
+              "passed_all": true
+            },
+            {
+              "id": "retail/101",
+              "passed_all": true
+            },
+            {
+              "id": "retail/102",
+              "passed_all": false
+            },
+            {
+              "id": "retail/108",
+              "passed_all": true
+            },
+            {
+              "id": "retail/111",
+              "passed_all": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "swapped",
+      "source": {
+        "reference": "eval/results/history/r315-swapped-arm-reference.json",
+        "held": "eval/results/history/r315-swapped-arm-held.json",
+        "live": "eval/results/history/r315-swapped-arm-memory.json"
+      },
+      "model": "deepseek/deepseek-flash",
+      "sampling": {
+        "temperature": 0,
+        "seed": 300
+      },
+      "layers": {
+        "reference": null,
+        "held": {
+          "kind": "cortex",
+          "storage": "SqliteStorage",
+          "admit": 0.5
+        },
+        "live": {
+          "kind": "cortex",
+          "storage": "SqliteStorage",
+          "admit": 0.5
+        }
+      },
+      "learned": [
+        "retail/100",
+        "retail/101",
+        "retail/102",
+        "retail/108",
+        "retail/111",
+        "retail/12",
+        "retail/17",
+        "retail/18",
+        "retail/26",
+        "retail/27",
+        "retail/32",
+        "retail/33",
+        "retail/36",
+        "retail/38",
+        "retail/39",
+        "retail/40",
+        "retail/42",
+        "retail/45",
+        "retail/49",
+        "retail/5",
+        "retail/51",
+        "retail/53",
+        "retail/55",
+        "retail/56",
+        "retail/60",
+        "retail/61",
+        "retail/62",
+        "retail/64",
+        "retail/65",
+        "retail/68",
+        "retail/70",
+        "retail/71",
+        "retail/74",
+        "retail/77",
+        "retail/79",
+        "retail/86",
+        "retail/9",
+        "retail/90",
+        "retail/94",
+        "retail/97"
+      ],
+      "arms": {
+        "reference": {
+          "servedPacks": 0,
+          "tasks": [
+            {
+              "id": "retail/0",
+              "passed_all": true
+            },
+            {
+              "id": "retail/1",
+              "passed_all": true
+            },
+            {
+              "id": "retail/2",
+              "passed_all": true
+            },
+            {
+              "id": "retail/3",
+              "passed_all": true
+            },
+            {
+              "id": "retail/4",
+              "passed_all": false
+            },
+            {
+              "id": "retail/6",
+              "passed_all": true
+            },
+            {
+              "id": "retail/7",
+              "passed_all": false
+            },
+            {
+              "id": "retail/8",
+              "passed_all": true
+            },
+            {
+              "id": "retail/10",
+              "passed_all": true
+            },
+            {
+              "id": "retail/11",
+              "passed_all": true
+            },
+            {
+              "id": "retail/13",
+              "passed_all": true
+            },
+            {
+              "id": "retail/14",
+              "passed_all": false
+            },
+            {
+              "id": "retail/15",
+              "passed_all": true
+            },
+            {
+              "id": "retail/16",
+              "passed_all": true
+            },
+            {
+              "id": "retail/19",
+              "passed_all": true
+            },
+            {
+              "id": "retail/20",
+              "passed_all": false
+            },
+            {
+              "id": "retail/21",
+              "passed_all": false
+            },
+            {
+              "id": "retail/22",
+              "passed_all": true
+            },
+            {
+              "id": "retail/23",
+              "passed_all": true
+            },
+            {
+              "id": "retail/24",
+              "passed_all": true
+            },
+            {
+              "id": "retail/25",
+              "passed_all": true
+            },
+            {
+              "id": "retail/28",
+              "passed_all": false
+            },
+            {
+              "id": "retail/29",
+              "passed_all": true
+            },
+            {
+              "id": "retail/30",
+              "passed_all": true
+            },
+            {
+              "id": "retail/31",
+              "passed_all": false
+            },
+            {
+              "id": "retail/34",
+              "passed_all": true
+            },
+            {
+              "id": "retail/35",
+              "passed_all": true
+            },
+            {
+              "id": "retail/37",
+              "passed_all": true
+            },
+            {
+              "id": "retail/41",
+              "passed_all": false
+            },
+            {
+              "id": "retail/43",
+              "passed_all": true
+            },
+            {
+              "id": "retail/44",
+              "passed_all": false
+            },
+            {
+              "id": "retail/46",
+              "passed_all": false
+            },
+            {
+              "id": "retail/47",
+              "passed_all": true
+            },
+            {
+              "id": "retail/48",
+              "passed_all": true
+            },
+            {
+              "id": "retail/50",
+              "passed_all": true
+            },
+            {
+              "id": "retail/52",
+              "passed_all": false
+            },
+            {
+              "id": "retail/54",
+              "passed_all": true
+            },
+            {
+              "id": "retail/57",
+              "passed_all": true
+            },
+            {
+              "id": "retail/58",
+              "passed_all": true
+            },
+            {
+              "id": "retail/59",
+              "passed_all": false
+            },
+            {
+              "id": "retail/63",
+              "passed_all": false
+            },
+            {
+              "id": "retail/66",
+              "passed_all": false
+            },
+            {
+              "id": "retail/67",
+              "passed_all": true
+            },
+            {
+              "id": "retail/69",
+              "passed_all": true
+            },
+            {
+              "id": "retail/72",
+              "passed_all": true
+            },
+            {
+              "id": "retail/73",
+              "passed_all": true
+            },
+            {
+              "id": "retail/75",
+              "passed_all": true
+            },
+            {
+              "id": "retail/76",
+              "passed_all": false
+            },
+            {
+              "id": "retail/78",
+              "passed_all": true
+            },
+            {
+              "id": "retail/80",
+              "passed_all": false
+            },
+            {
+              "id": "retail/81",
+              "passed_all": false
+            },
+            {
+              "id": "retail/82",
+              "passed_all": true
+            },
+            {
+              "id": "retail/83",
+              "passed_all": true
+            },
+            {
+              "id": "retail/84",
+              "passed_all": true
+            },
+            {
+              "id": "retail/85",
+              "passed_all": true
+            },
+            {
+              "id": "retail/87",
+              "passed_all": true
+            },
+            {
+              "id": "retail/88",
+              "passed_all": true
+            },
+            {
+              "id": "retail/89",
+              "passed_all": true
+            },
+            {
+              "id": "retail/91",
+              "passed_all": false
+            },
+            {
+              "id": "retail/92",
+              "passed_all": false
+            },
+            {
+              "id": "retail/93",
+              "passed_all": true
+            },
+            {
+              "id": "retail/95",
+              "passed_all": true
+            },
+            {
+              "id": "retail/96",
+              "passed_all": true
+            },
+            {
+              "id": "retail/98",
+              "passed_all": false
+            },
+            {
+              "id": "retail/99",
+              "passed_all": false
+            },
+            {
+              "id": "retail/103",
+              "passed_all": true
+            },
+            {
+              "id": "retail/104",
+              "passed_all": false
+            },
+            {
+              "id": "retail/105",
+              "passed_all": false
+            },
+            {
+              "id": "retail/106",
+              "passed_all": true
+            },
+            {
+              "id": "retail/107",
+              "passed_all": true
+            },
+            {
+              "id": "retail/109",
+              "passed_all": false
+            },
+            {
+              "id": "retail/110",
+              "passed_all": false
+            },
+            {
+              "id": "retail/112",
+              "passed_all": false
+            },
+            {
+              "id": "retail/113",
+              "passed_all": true
+            }
+          ]
+        },
+        "held": {
+          "servedPacks": 1,
+          "tasks": [
+            {
+              "id": "retail/0",
+              "passed_all": true
+            },
+            {
+              "id": "retail/1",
+              "passed_all": true
+            },
+            {
+              "id": "retail/2",
+              "passed_all": true
+            },
+            {
+              "id": "retail/3",
+              "passed_all": true
+            },
+            {
+              "id": "retail/4",
+              "passed_all": true
+            },
+            {
+              "id": "retail/6",
+              "passed_all": true
+            },
+            {
+              "id": "retail/7",
+              "passed_all": true
+            },
+            {
+              "id": "retail/8",
+              "passed_all": true
+            },
+            {
+              "id": "retail/10",
+              "passed_all": true
+            },
+            {
+              "id": "retail/11",
+              "passed_all": true
+            },
+            {
+              "id": "retail/13",
+              "passed_all": true
+            },
+            {
+              "id": "retail/14",
+              "passed_all": false
+            },
+            {
+              "id": "retail/15",
+              "passed_all": true
+            },
+            {
+              "id": "retail/16",
+              "passed_all": true
+            },
+            {
+              "id": "retail/19",
+              "passed_all": true
+            },
+            {
+              "id": "retail/20",
+              "passed_all": false
+            },
+            {
+              "id": "retail/21",
+              "passed_all": true
+            },
+            {
+              "id": "retail/22",
+              "passed_all": true
+            },
+            {
+              "id": "retail/23",
+              "passed_all": true
+            },
+            {
+              "id": "retail/24",
+              "passed_all": true
+            },
+            {
+              "id": "retail/25",
+              "passed_all": true
+            },
+            {
+              "id": "retail/28",
+              "passed_all": false
+            },
+            {
+              "id": "retail/29",
+              "passed_all": true
+            },
+            {
+              "id": "retail/30",
+              "passed_all": true
+            },
+            {
+              "id": "retail/31",
+              "passed_all": true
+            },
+            {
+              "id": "retail/34",
+              "passed_all": true
+            },
+            {
+              "id": "retail/35",
+              "passed_all": true
+            },
+            {
+              "id": "retail/37",
+              "passed_all": true
+            },
+            {
+              "id": "retail/41",
+              "passed_all": false
+            },
+            {
+              "id": "retail/43",
+              "passed_all": true
+            },
+            {
+              "id": "retail/44",
+              "passed_all": false
+            },
+            {
+              "id": "retail/46",
+              "passed_all": true
+            },
+            {
+              "id": "retail/47",
+              "passed_all": true
+            },
+            {
+              "id": "retail/48",
+              "passed_all": true
+            },
+            {
+              "id": "retail/50",
+              "passed_all": true
+            },
+            {
+              "id": "retail/52",
+              "passed_all": false
+            },
+            {
+              "id": "retail/54",
+              "passed_all": true
+            },
+            {
+              "id": "retail/57",
+              "passed_all": true
+            },
+            {
+              "id": "retail/58",
+              "passed_all": true
+            },
+            {
+              "id": "retail/59",
+              "passed_all": true
+            },
+            {
+              "id": "retail/63",
+              "passed_all": false
+            },
+            {
+              "id": "retail/66",
+              "passed_all": false
+            },
+            {
+              "id": "retail/67",
+              "passed_all": true
+            },
+            {
+              "id": "retail/69",
+              "passed_all": true
+            },
+            {
+              "id": "retail/72",
+              "passed_all": false
+            },
+            {
+              "id": "retail/73",
+              "passed_all": true
+            },
+            {
+              "id": "retail/75",
+              "passed_all": true
+            },
+            {
+              "id": "retail/76",
+              "passed_all": true
+            },
+            {
+              "id": "retail/78",
+              "passed_all": false
+            },
+            {
+              "id": "retail/80",
+              "passed_all": true
+            },
+            {
+              "id": "retail/81",
+              "passed_all": true
+            },
+            {
+              "id": "retail/82",
+              "passed_all": true
+            },
+            {
+              "id": "retail/83",
+              "passed_all": true
+            },
+            {
+              "id": "retail/84",
+              "passed_all": true
+            },
+            {
+              "id": "retail/85",
+              "passed_all": true
+            },
+            {
+              "id": "retail/87",
+              "passed_all": true
+            },
+            {
+              "id": "retail/88",
+              "passed_all": true
+            },
+            {
+              "id": "retail/89",
+              "passed_all": true
+            },
+            {
+              "id": "retail/91",
+              "passed_all": false
+            },
+            {
+              "id": "retail/92",
+              "passed_all": false
+            },
+            {
+              "id": "retail/93",
+              "passed_all": true
+            },
+            {
+              "id": "retail/95",
+              "passed_all": true
+            },
+            {
+              "id": "retail/96",
+              "passed_all": true
+            },
+            {
+              "id": "retail/98",
+              "passed_all": false
+            },
+            {
+              "id": "retail/99",
+              "passed_all": false
+            },
+            {
+              "id": "retail/103",
+              "passed_all": true
+            },
+            {
+              "id": "retail/104",
+              "passed_all": false
+            },
+            {
+              "id": "retail/105",
+              "passed_all": false
+            },
+            {
+              "id": "retail/106",
+              "passed_all": true
+            },
+            {
+              "id": "retail/107",
+              "passed_all": false
+            },
+            {
+              "id": "retail/109",
+              "passed_all": false
+            },
+            {
+              "id": "retail/110",
+              "passed_all": false
+            },
+            {
+              "id": "retail/112",
+              "passed_all": true
+            },
+            {
+              "id": "retail/113",
+              "passed_all": true
+            }
+          ]
+        },
+        "live": {
+          "servedPacks": 296,
+          "tasks": [
+            {
+              "id": "retail/0",
+              "passed_all": true
+            },
+            {
+              "id": "retail/1",
+              "passed_all": true
+            },
+            {
+              "id": "retail/2",
+              "passed_all": true
+            },
+            {
+              "id": "retail/3",
+              "passed_all": true
+            },
+            {
+              "id": "retail/4",
+              "passed_all": true
+            },
+            {
+              "id": "retail/6",
+              "passed_all": true
+            },
+            {
+              "id": "retail/7",
+              "passed_all": true
+            },
+            {
+              "id": "retail/8",
+              "passed_all": true
+            },
+            {
+              "id": "retail/10",
+              "passed_all": true
+            },
+            {
+              "id": "retail/11",
+              "passed_all": true
+            },
+            {
+              "id": "retail/13",
+              "passed_all": true
+            },
+            {
+              "id": "retail/14",
+              "passed_all": false
+            },
+            {
+              "id": "retail/15",
+              "passed_all": true
+            },
+            {
+              "id": "retail/16",
+              "passed_all": true
+            },
+            {
+              "id": "retail/19",
+              "passed_all": false
+            },
+            {
+              "id": "retail/20",
+              "passed_all": true
+            },
+            {
+              "id": "retail/21",
+              "passed_all": false
+            },
+            {
+              "id": "retail/22",
+              "passed_all": false
+            },
+            {
+              "id": "retail/23",
+              "passed_all": true
+            },
+            {
+              "id": "retail/24",
+              "passed_all": true
+            },
+            {
+              "id": "retail/25",
+              "passed_all": true
+            },
+            {
+              "id": "retail/28",
+              "passed_all": true
+            },
+            {
+              "id": "retail/29",
+              "passed_all": true
+            },
+            {
+              "id": "retail/30",
+              "passed_all": true
+            },
+            {
+              "id": "retail/31",
+              "passed_all": true
+            },
+            {
+              "id": "retail/34",
+              "passed_all": true
+            },
+            {
+              "id": "retail/35",
+              "passed_all": true
+            },
+            {
+              "id": "retail/37",
+              "passed_all": true
+            },
+            {
+              "id": "retail/41",
+              "passed_all": false
+            },
+            {
+              "id": "retail/43",
+              "passed_all": false
+            },
+            {
+              "id": "retail/44",
+              "passed_all": false
+            },
+            {
+              "id": "retail/46",
+              "passed_all": true
+            },
+            {
+              "id": "retail/47",
+              "passed_all": true
+            },
+            {
+              "id": "retail/48",
+              "passed_all": true
+            },
+            {
+              "id": "retail/50",
+              "passed_all": true
+            },
+            {
+              "id": "retail/52",
+              "passed_all": false
+            },
+            {
+              "id": "retail/54",
+              "passed_all": true
+            },
+            {
+              "id": "retail/57",
+              "passed_all": true
+            },
+            {
+              "id": "retail/58",
+              "passed_all": true
+            },
+            {
+              "id": "retail/59",
+              "passed_all": false
+            },
+            {
+              "id": "retail/63",
+              "passed_all": false
+            },
+            {
+              "id": "retail/66",
+              "passed_all": false
+            },
+            {
+              "id": "retail/67",
+              "passed_all": true
+            },
+            {
+              "id": "retail/69",
+              "passed_all": true
+            },
+            {
+              "id": "retail/72",
+              "passed_all": true
+            },
+            {
+              "id": "retail/73",
+              "passed_all": true
+            },
+            {
+              "id": "retail/75",
+              "passed_all": true
+            },
+            {
+              "id": "retail/76",
+              "passed_all": true
+            },
+            {
+              "id": "retail/78",
+              "passed_all": true
+            },
+            {
+              "id": "retail/80",
+              "passed_all": true
+            },
+            {
+              "id": "retail/81",
+              "passed_all": true
+            },
+            {
+              "id": "retail/82",
+              "passed_all": true
+            },
+            {
+              "id": "retail/83",
+              "passed_all": true
+            },
+            {
+              "id": "retail/84",
+              "passed_all": true
+            },
+            {
+              "id": "retail/85",
+              "passed_all": false
+            },
+            {
+              "id": "retail/87",
+              "passed_all": true
+            },
+            {
+              "id": "retail/88",
+              "passed_all": false
+            },
+            {
+              "id": "retail/89",
+              "passed_all": true
+            },
+            {
+              "id": "retail/91",
+              "passed_all": true
+            },
+            {
+              "id": "retail/92",
+              "passed_all": false
+            },
+            {
+              "id": "retail/93",
+              "passed_all": true
+            },
+            {
+              "id": "retail/95",
+              "passed_all": true
+            },
+            {
+              "id": "retail/96",
+              "passed_all": true
+            },
+            {
+              "id": "retail/98",
+              "passed_all": false
+            },
+            {
+              "id": "retail/99",
+              "passed_all": true
+            },
+            {
+              "id": "retail/103",
+              "passed_all": true
+            },
+            {
+              "id": "retail/104",
+              "passed_all": false
+            },
+            {
+              "id": "retail/105",
+              "passed_all": false
+            },
+            {
+              "id": "retail/106",
+              "passed_all": true
+            },
+            {
+              "id": "retail/107",
+              "passed_all": true
+            },
+            {
+              "id": "retail/109",
+              "passed_all": false
+            },
+            {
+              "id": "retail/110",
+              "passed_all": false
+            },
+            {
+              "id": "retail/112",
+              "passed_all": true
+            },
+            {
+              "id": "retail/113",
+              "passed_all": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reading": {
+    "folds": [
+      {
+        "label": "official",
+        "tasks": 40,
+        "served": {
+          "held": 1,
+          "live": 160
+        },
+        "knowledge": {
+          "deltaPp": -5,
+          "ciLowPp": -15,
+          "ciHighPp": 5,
+          "p": 0.6249999999999994,
+          "lost": 3,
+          "gained": 1,
+          "paired": 40,
+          "detectablePp": 14.01,
+          "verdict": {
+            "state": "UNRESOLVED",
+            "claim": null,
+            "reason": "-5.00pp at p=0.6250 with n=40 pairs does not clear the 14.01pp the sample can resolve; no effect larger than 14.01pp in either direction was shown",
+            "harm": {
+              "fires": false,
+              "branch": "clear",
+              "reason": "l4-paired -5.00pp (p=0.6250) with 1 served packs clears both revert branches"
+            },
+            "excludedAbovePp": 14.01
+          }
+        },
+        "selection": {
+          "deltaPp": 2.5,
+          "ciLowPp": -7.5,
+          "ciHighPp": 12.5,
+          "p": 1,
+          "lost": 2,
+          "gained": 3,
+          "paired": 40,
+          "detectablePp": 15.663656182386026,
+          "verdict": {
+            "state": "UNRESOLVED",
+            "claim": null,
+            "reason": "2.50pp at p=1.0000 with n=40 pairs does not clear the 15.66pp the sample can resolve; no effect larger than 15.66pp in either direction was shown",
+            "harm": {
+              "fires": false,
+              "branch": "clear",
+              "reason": "l4-paired 2.50pp (p=1.0000) with 160 served packs clears both revert branches"
+            },
+            "excludedAbovePp": 15.663656182386026
+          }
+        },
+        "net": {
+          "deltaPp": -2.5,
+          "ciLowPp": -15,
+          "ciHighPp": 10,
+          "p": 1,
+          "lost": 4,
+          "gained": 3,
+          "paired": 40,
+          "detectablePp": 18.533487934007457,
+          "verdict": {
+            "state": "UNRESOLVED",
+            "claim": null,
+            "reason": "-2.50pp at p=1.0000 with n=40 pairs does not clear the 18.53pp the sample can resolve; no effect larger than 18.53pp in either direction was shown",
+            "harm": {
+              "fires": false,
+              "branch": "clear",
+              "reason": "l4-paired -2.50pp (p=1.0000) with 160 served packs clears both revert branches"
+            },
+            "excludedAbovePp": 18.533487934007457
+          }
+        }
+      },
+      {
+        "label": "swapped",
+        "tasks": 74,
+        "served": {
+          "held": 1,
+          "live": 296
+        },
+        "knowledge": {
+          "deltaPp": 9.45945945945946,
+          "ciLowPp": 0,
+          "ciHighPp": 18.91891891891892,
+          "p": 0.09228515625,
+          "lost": 3,
+          "gained": 10,
+          "paired": 74,
+          "detectablePp": 13.65237118087851,
+          "verdict": {
+            "state": "UNRESOLVED",
+            "claim": null,
+            "reason": "9.46pp at p=0.0923 with n=74 pairs does not clear the 13.65pp the sample can resolve; no effect larger than 13.65pp in either direction was shown",
+            "harm": {
+              "fires": false,
+              "branch": "clear",
+              "reason": "l4-paired 9.46pp (p=0.0923) with 1 served packs clears both revert branches"
+            },
+            "excludedAbovePp": 13.65237118087851
+          }
+        },
+        "selection": {
+          "deltaPp": 0,
+          "ciLowPp": -9.45945945945946,
+          "ciHighPp": 9.45945945945946,
+          "p": 1,
+          "lost": 7,
+          "gained": 7,
+          "paired": 74,
+          "detectablePp": 14.167735132081871,
+          "verdict": {
+            "state": "UNRESOLVED",
+            "claim": null,
+            "reason": "0.00pp at p=1.0000 with n=74 pairs does not clear the 14.17pp the sample can resolve; no effect larger than 14.17pp in either direction was shown",
+            "harm": {
+              "fires": false,
+              "branch": "clear",
+              "reason": "l4-paired 0.00pp (p=1.0000) with 296 served packs clears both revert branches"
+            },
+            "excludedAbovePp": 14.167735132081871
+          }
+        },
+        "net": {
+          "deltaPp": 9.45945945945946,
+          "ciLowPp": -1.3513513513513513,
+          "ciHighPp": 20.27027027027027,
+          "p": 0.1434631347656262,
+          "lost": 5,
+          "gained": 12,
+          "paired": 74,
+          "detectablePp": 15.612083733757684,
+          "verdict": {
+            "state": "UNRESOLVED",
+            "claim": null,
+            "reason": "9.46pp at p=0.1435 with n=74 pairs does not clear the 15.61pp the sample can resolve; no effect larger than 15.61pp in either direction was shown",
+            "harm": {
+              "fires": false,
+              "branch": "clear",
+              "reason": "l4-paired 9.46pp (p=0.1435) with 296 served packs clears both revert branches"
+            },
+            "excludedAbovePp": 15.612083733757684
+          }
+        }
+      }
+    ],
+    "tasks": 114,
+    "universe": 114,
+    "complete": true,
+    "learned": 114,
+    "unseen": 0,
+    "knowledge": {
+      "deltaPp": 4.385964912280701,
+      "ciLowPp": -2.631578947368421,
+      "ciHighPp": 11.403508771929824,
+      "p": 0.3323059082031274,
+      "lost": 6,
+      "gained": 11,
+      "paired": 114,
+      "detectablePp": 10.134159616649724,
+      "verdict": {
+        "state": "UNRESOLVED",
+        "claim": null,
+        "reason": "4.39pp at p=0.3323 with n=114 pairs does not clear the 10.13pp the sample can resolve; no effect larger than 10.13pp in either direction was shown",
+        "harm": {
+          "fires": false,
+          "branch": "clear",
+          "reason": "l4-paired 4.39pp (p=0.3323) with 2 served packs clears both revert branches"
+        },
+        "excludedAbovePp": 10.134159616649724
+      }
+    },
+    "selection": {
+      "deltaPp": 0.8771929824561403,
+      "ciLowPp": -7.017543859649122,
+      "ciHighPp": 8.771929824561402,
+      "p": 0.999999999999997,
+      "lost": 9,
+      "gained": 10,
+      "paired": 114,
+      "detectablePp": 10.713714771755233,
+      "verdict": {
+        "state": "UNRESOLVED",
+        "claim": null,
+        "reason": "0.88pp at p=1.0000 with n=114 pairs does not clear the 10.71pp the sample can resolve; no effect larger than 10.71pp in either direction was shown",
+        "harm": {
+          "fires": false,
+          "branch": "clear",
+          "reason": "l4-paired 0.88pp (p=1.0000) with 456 served packs clears both revert branches"
+        },
+        "excludedAbovePp": 10.713714771755233
+      }
+    },
+    "net": {
+      "deltaPp": 5.263157894736842,
+      "ciLowPp": -3.508771929824561,
+      "ciHighPp": 13.157894736842104,
+      "p": 0.30745625495910117,
+      "lost": 9,
+      "gained": 15,
+      "paired": 114,
+      "detectablePp": 12.041175893470992,
+      "verdict": {
+        "state": "UNRESOLVED",
+        "claim": null,
+        "reason": "5.26pp at p=0.3075 with n=114 pairs does not clear the 12.04pp the sample can resolve; no effect larger than 12.04pp in either direction was shown",
+        "harm": {
+          "fires": false,
+          "branch": "clear",
+          "reason": "l4-paired 5.26pp (p=0.3075) with 456 served packs clears both revert branches"
+        },
+        "excludedAbovePp": 12.041175893470992
+      }
+    },
+    "additivityPp": 0,
+    "agreeInSign": {
+      "knowledge": false,
+      "selection": true,
+      "net": false
+    }
+  }
+}
