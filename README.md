@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 82 | 22,842 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 209 | 62,525 | 34, each with a written reason |
+| `eval` | 210 | 62,643 | 35, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -866,9 +866,9 @@ directory reachable only *around* the contract, because `/protocol` re-exported 
 **The adapter is 2.0% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
-render SQL. The 38 modules that keep a scenario word outside the adapter each carry a reason in the
+render SQL. The 39 modules that keep a scenario word outside the adapter each carry a reason in the
 source, from *the dataset loader* to *the lane that has not been split yet*, and the gate fails if a
-39th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
+40th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
 one: the specifier `../sql/sql-diff.js` names the layer exactly as `@agentix-e/microglia-sql` did, and
 eight modules that had always imported the differ had been missing from a ledger generated before they
 did. It rose again to 38 in R304, from the opposite direction: `node` had been the one layer required to
@@ -1478,6 +1478,15 @@ computes one pack per cycle, which makes that the right trade; a host that keeps
 needs a journal that re-reads, and `admit` is where it would say so. The boundary is written down here and
 pinned by a test rather than left to be discovered.
 
+**Serving the three-arm lane from cortex (R313).** The lane's driver can serve its store through
+`CortexJournal` rather than the in-process journal: set `TAU_MEMORY_LAYER=cortex` and point
+`CORTEX_STORAGE_DIST` at cortex-storage's sqlite module (the dispatch clones and builds
+`AgentiX-E/cortex` HEAD), with an optional `TAU_CORTEX_STORAGE` filename (default `:memory:`). A restored
+snapshot is written through the journal and the store is re-opened so cortex's `value >= 0.5` admission
+gate filters the rows before evaluation; every memory-side arm records
+`tau2.memoryLayer = {kind, storage, admit}` so the journal is part of the reading rather than a dispatch
+detail. The embedded journal stays the default so every pre-R313 artefact remains reproducible.
+
 ### What the memory is worth, split into knowing and choosing
 
 A memory helps for two reasons: it knows something, and it says it at the right moment. A "memory on vs
@@ -1558,6 +1567,13 @@ mean/max |delta|, unanimity or split, and (for odd replicate counts) the majorit
 re-derives the reading from the embedded rows alone, so a hand-edited number fails the gate. The
 register is `prereg/R312-noise-floor.md`: three draws at `temperature: 0`, seed 300, one committed store.
 
+**Cortex as the registered memory layer (R313).** `prereg/R313-cortex-journal-lane.md` registers one
+three-arm grid on the committed snapshot served through `CortexJournal` over cortex's `SqliteStorage`
+(`temperature: 0`). The prediction is the same digest and funnel `12 -> 12 -> 12` (the 12 items sit at
+confidence 0.617, above cortex's 0.5 gate), `memoryLayer = {kind: cortex, storage: SqliteStorage,
+admit: 0.5}` on both memory arms, and cost ≈ $0.26 (≈ ¥1.9) — with contrasts expected `UNRESOLVED` because
+R312 placed the 40-task noise floor above the 5pp bar.
+
 **What R312 measured.** Dispatch `49289342635` ran three identical grids (5,889 calls, $0.7725 ≈ ¥5.5);
 all six memory arms restored digest `8d3ae4e3…` (12 items, zero distillation) and every arm recorded
 `{temperature: 0, seed: 300}`. Temperature 0 did **not** pin the provider: the memory-free reference arm
@@ -1608,7 +1624,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,480 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,491 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

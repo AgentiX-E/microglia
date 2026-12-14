@@ -55,6 +55,14 @@ on:
         description: 'Identical three-arm grids to run back to back (1..5), reduced by eval:noise-floor. 3 at 40 tasks is the R312 registration'
         required: false
         default: '1'
+      memory_layer:
+        description: 'Journal serving the store: embedded (microglia MemoryJournal, default) or cortex (CortexJournal over cortex SqliteStorage, cloned and built from AgentiX-E/cortex HEAD). R313 registers cortex'
+        required: false
+        default: 'embedded'
+      cortex_storage:
+        description: 'Optional SQLite filename for the cortex layer (empty means cortex SqliteStorage in-memory). Only read when memory_layer=cortex'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -108,6 +116,7 @@ jobs:
             --coverage.include='packages/microglia/src/eval/l4-revert.ts' \
             --coverage.include='packages/microglia/src/eval/paired-verdict.ts' \
             --coverage.include='packages/microglia/src/eval/noise-floor.ts' \
+            --coverage.include='packages/microglia/src/eval/memory-layer.ts' \
             --coverage.thresholds.lines=95 \
             --coverage.thresholds.branches=95 \
             --coverage.thresholds.functions=95 \
@@ -120,6 +129,7 @@ jobs:
             packages/microglia/src/eval/__tests__/l4-revert.test.ts \
             packages/microglia/src/eval/__tests__/paired-verdict.test.ts \
             packages/microglia/src/eval/__tests__/noise-floor.test.ts \
+            packages/microglia/src/eval/__tests__/tau2-memory-layer.test.ts \
             packages/microglia/src/eval/__tests__/three-arm-bin.test.ts \
             packages/ui/src/__tests__/three-arm-state.test.ts
 
@@ -227,6 +237,27 @@ jobs:
             console.log("the resolver refuses every two-arm spelling of the held arm");
           '
 
+      - name: Refuse a memory layer that is not a journal
+        # R313: a misspelt layer would run microglia's journal under the treatment's name, and a cortex
+        # layer with no storage module would fail after a paid learn half. Both are refused by the resolver.
+        run: |
+          set -euo pipefail
+          node -e '
+            const { resolveMemoryLayer, cortexStorageDist } = require("./packages/microglia/dist/eval/memory-layer.js");
+            const bad = [
+              () => resolveMemoryLayer({ TAU_MEMORY_LAYER: "cortx" }),
+              () => cortexStorageDist({}),
+            ];
+            for (const call of bad) {
+              let threw = false;
+              try { call(); } catch { threw = true; }
+              if (!threw) { console.error("an unknown memory layer was accepted"); process.exit(1); }
+            }
+            if (resolveMemoryLayer({}) !== "embedded") { console.error("the default layer is not embedded"); process.exit(1); }
+            if (resolveMemoryLayer({ TAU_MEMORY_LAYER: "cortex" }) !== "cortex") { console.error("cortex was not accepted"); process.exit(1); }
+            console.log("the memory-layer resolver refuses unknown layers and names the default");
+          '
+
   arms:
     name: arms — reference, held, memory on one grid
     needs: contract
@@ -265,6 +296,11 @@ jobs:
           STORE="${{ github.event.inputs.store_file || '' }}"
           REPLICATES="${{ github.event.inputs.replicates || '1' }}"
           TEMP="${{ github.event.inputs.temperature || '' }}"
+          MEMORY_LAYER="${{ github.event.inputs.memory_layer || 'embedded' }}"
+          case "$MEMORY_LAYER" in
+            embedded|cortex) ;;
+            *) echo "::error::memory_layer '$MEMORY_LAYER' is neither embedded nor cortex"; exit 16 ;;
+          esac
           case "$REPLICATES" in ''|*[!0-9]*) echo "::error::replicates must be an integer in 1..5"; exit 15;; esac
           if [ "$REPLICATES" -lt 1 ] || [ "$REPLICATES" -gt 5 ]; then
             echo "::error::replicates=$REPLICATES is outside 1..5"; exit 15
@@ -308,13 +344,31 @@ jobs:
             echo "::error::store_file and store_pin name two experiments: a restored store has no learn half, so the pin would be a variable that changed nothing"
             exit 14
           fi
-          echo "grid: 3 arms x $TEST test task(s) x $REPLICATES replicate(s), $LEDGER, pin='${PIN:-none}', store='${STORE:-none}', temperature='${TEMP:-provider-default}', train cap $TRAIN" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "grid: 3 arms x $TEST test task(s) x $REPLICATES replicate(s), $LEDGER, pin='${PIN:-none}', store='${STORE:-none}', temperature='${TEMP:-provider-default}', memory_layer='$MEMORY_LAYER', train cap $TRAIN" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Install
         run: pnpm install --frozen-lockfile
 
       - name: Build
         run: pnpm build
+
+      - name: Clone cortex at HEAD for the memory layer
+        # R313: the cortex layer is cortex's own code, not a structural copy. The clone is the same one
+        # the weekly conformance lane uses, so a paid grid and the conformance check read one release.
+        if: github.event.inputs.memory_layer == 'cortex'
+        run: git clone --depth 1 https://github.com/AgentiX-E/cortex.git "${RUNNER_TEMP}/cortex"
+
+      - name: Install cortex
+        if: github.event.inputs.memory_layer == 'cortex'
+        working-directory: ${{ runner.temp }}/cortex
+        run: pnpm install --frozen-lockfile
+
+      - name: Build cortex-storage
+        if: github.event.inputs.memory_layer == 'cortex'
+        working-directory: ${{ runner.temp }}/cortex
+        run: |
+          set -euo pipefail
+          pnpm --filter @agentix-e/cortex-storage... build
 
       - name: Cache the tau2 environment
         uses: actions/cache@v4
@@ -380,6 +434,11 @@ jobs:
           # driver records it in every arm's `tau2.sampling` and the noise-floor command refuses to pair
           # draws taken under different temperatures.
           TAU_TEMPERATURE: ${{ github.event.inputs.temperature || '' }}
+          # R313: which journal serves the store. `cortex` requires the module built from the clone above,
+          # and the driver records `tau2.memoryLayer = {kind, storage, admit}` on every memory-side arm.
+          TAU_MEMORY_LAYER: ${{ github.event.inputs.memory_layer || 'embedded' }}
+          CORTEX_STORAGE_DIST: ${{ github.event.inputs.memory_layer == 'cortex' && format('{0}/cortex/packages/cortex-storage/dist/storage/sqlite.js', runner.temp) || '' }}
+          TAU_CORTEX_STORAGE: ${{ github.event.inputs.cortex_storage || '' }}
         run: |
           set -euo pipefail
           ARMS="${RUNNER_TEMP}/arms"
@@ -467,9 +526,10 @@ jobs:
                   metrics = document.get("metrics") or {}
                   served = ((document.get("tau2") or {}).get("recall") or {}).get("served")
                   sampling = (document.get("tau2") or {}).get("sampling")
+                  memory_layer = (document.get("tau2") or {}).get("memoryLayer")
                   print(f"{name}: pass4={metrics.get('pass4')} tasks={metrics.get('tasks')} "
                         f"distilled={learning.get('distilled')} rows={learning.get('rows')} served={served} "
-                        f"sampling={sampling}")
+                        f"sampling={sampling} memory_layer={memory_layer}")
           PY
 
       - name: One store, three arms — what the pin fixes, and what it does not

@@ -58,7 +58,9 @@ import type {
   DistillUnitRecord,
   InjectionNoteRecord,
   Tau2PhaseUsage,
+  Tau2Sampling,
 } from './tau2-instrument.js';
+import type { Tau2MemoryLayerRecord } from './memory-layer.js';
 import type { StoreItemSample } from './store-items.js';
 import type { QueryCensus } from './tau2-queries.js';
 import type { RehearsalRecord } from './tau2-rehearsal.js';
@@ -136,6 +138,8 @@ export type Tau2ArmRecord = {
     readonly temperature: number | null;
     readonly seed: number;
   };
+  /** R313: the journal the arm served from; absent on a reference arm or a pre-R313 artefact. */
+  readonly memoryLayer?: Tau2MemoryLayerRecord;
   /** Tasks dropped from the denominator because a trial carried no verdict. */
   readonly unscored: number;
   /**
@@ -882,6 +886,8 @@ export type Tau2ArmArtefact = {
   readonly metrics?: Readonly<Record<string, unknown>>;
   readonly tau2?: {
     readonly arm?: string;
+    readonly sampling?: Tau2Sampling;
+    readonly memoryLayer?: Tau2MemoryLayerRecord;
     readonly meanPackIds?: number;
     readonly turns?: { readonly total: number; readonly failures: number };
     /** The provider's own account of the phase; absent on every artefact written before R103. */
@@ -938,6 +944,8 @@ export function tau2ArmRecordOf(arm: string, artefact: Tau2ArmArtefact): Tau2Arm
     tasks,
     trials: countOf(metrics['k'], 0),
     unscored: countOf(metrics['unscored_tasks'], 0),
+    ...(artefact.tau2?.sampling === undefined ? {} : { sampling: artefact.tau2.sampling }),
+    ...(artefact.tau2?.memoryLayer === undefined ? {} : { memoryLayer: artefact.tau2.memoryLayer }),
     ...(artefact.tau2?.meanPackIds === undefined ? {} : { meanPackIds: artefact.tau2.meanPackIds }),
     ...(artefact.tau2?.turns === undefined ? {} : { turns: artefact.tau2.turns }),
     ...(artefact.tau2?.learning === undefined ? {} : { learning: artefact.tau2.learning }),

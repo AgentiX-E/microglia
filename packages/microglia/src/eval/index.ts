@@ -797,6 +797,16 @@ export {
 } from './noise-floor.js';
 
 export {
+  TAU2_MEMORY_LAYERS,
+  cortexMemoryLayerRecord,
+  cortexStorageDist,
+  cortexStorageFile,
+  embeddedMemoryLayerRecord,
+  resolveMemoryLayer,
+  type Tau2MemoryLayer,
+  type Tau2MemoryLayerRecord,
+} from './memory-layer.js';
+export {
   armRecordFromDriver,
   judgeOf,
   storeCensus,

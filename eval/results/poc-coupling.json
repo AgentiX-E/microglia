@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 338,
+  "scanned": 339,
   "totals": {
-    "modules": 338,
-    "lines": 97704,
+    "modules": 339,
+    "lines": 97822,
     "adapterLines": 1956,
-    "deferredLines": 13216,
-    "coupledShare": 0.154
+    "deferredLines": 13315,
+    "coupledShare": 0.1548
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 209,
-      "modules": 209,
-      "lines": 62525,
+      "productionModules": 210,
+      "modules": 210,
+      "lines": 62643,
       "adapterLines": 0,
-      "deferredLines": 12392,
-      "coupled": 34
+      "deferredLines": 12491,
+      "coupled": 35
     },
     {
       "layer": "browser",
@@ -226,7 +226,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 641,
+      "lines": 643,
       "words": [
         "sql",
         "sqlite",
@@ -347,6 +347,17 @@
       ],
       "verdict": "deferred",
       "reason": "links a table shape to the tokens of a question; the adapter supplies the shape, this module supplies the binding"
+    },
+    {
+      "pkg": "eval",
+      "module": "memory-layer",
+      "path": "packages/microglia/src/eval/memory-layer.ts",
+      "lines": 97,
+      "words": [
+        "sqlite"
+      ],
+      "verdict": "deferred",
+      "reason": "names cortex's SqliteStorage backend because the R313 driver imports that module; it opens no database and executes no SQL"
     },
     {
       "pkg": "eval",
@@ -954,7 +965,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "338 modules, 38 deferred with a reason"
+      "detail": "339 modules, 39 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -969,5 +980,5 @@
       "detail": "82 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 97704 production lines across 338 modules: 7 adapter modules in `sql`, 38 deferred with a reason, and `core` at 0 coupled modules of 82; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 97822 production lines across 339 modules: 7 adapter modules in `sql`, 39 deferred with a reason, and `core` at 0 coupled modules of 82; 9 package edges, 0 of them upward."
 }

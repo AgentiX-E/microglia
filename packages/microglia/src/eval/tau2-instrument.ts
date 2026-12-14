@@ -44,6 +44,7 @@ import type { RawLogCensus } from "./tau2-rawlog.js";
 import { defaultPolicy } from "@agentix-e/microglia/protocol";
 import type { FunnelInput } from "@agentix-e/microglia/protocol";
 import type { AdmissionCensus, Tau2ArmRecord, Tau2EpisodeFailure } from "./tau2-gates.js";
+import type { Tau2MemoryLayerRecord } from "./memory-layer.js";
 import type { RedundancyCensus } from './store-redundancy.js';
 import type { StoreItemSample } from "./store-items.js";
 import type { ConsolidationCensus } from "@agentix-e/microglia/distill";
@@ -235,6 +236,14 @@ export type Tau2Raw = {
    * instead of attributing their difference to memory.
    */
   readonly sampling?: Tau2Sampling;
+  /**
+   * R313: the journal this arm served its store from.
+   *
+   * Absent on the reference arm (it opens no store) and on every artefact before R313. A memory-side arm
+   * states `{kind, storage, admit}` so a reader can tell a cortex-backed arm from the embedded journal
+   * without a dispatch log; `admit` is `null` for the journal that has no gate.
+   */
+  readonly memoryLayer?: Tau2MemoryLayerRecord;
   /**
    * How many tasks each scenario holds, from the listing.
    *
@@ -1026,6 +1035,7 @@ export const PROJECTION: {
   test: "reduced",
   trials: "carried",
   sampling: "carried",
+  memoryLayer: "carried",
   scenarioTasks: "carried",
   unscored: "carried",
   // Carried verbatim: the count says a quarter of the sample left, and only these rows say why.
@@ -1200,6 +1210,7 @@ export function armRecordFromDriver(
     ...(unprojected.length === 0 ? {} : { unprojected }),
     trials: raw.trials,
     ...(raw.sampling === undefined ? {} : { sampling: raw.sampling }),
+    ...(raw.memoryLayer === undefined ? {} : { memoryLayer: raw.memoryLayer }),
     unscored: raw.unscored,
     // Absent rather than empty when the driver collected none: an empty list is a run that looked and
     // found nothing, and a driver that never asked must not be able to say that.

@@ -117,6 +117,8 @@ export const SCENARIO_WORDS = ['sql', 'sqlite', 'nl2sql', 'text-to-sql', 'bird',
  * this table is where the reader can see that the question was asked.
  */
 export const DEFERRALS: Readonly<Record<string, string>> = {
+  'memory-layer':
+    'names cortex\'s SqliteStorage backend because the R313 driver imports that module; it opens no database and executes no SQL',
   // Eight modules landed here in the merge that collapsed six packages into one. They had always
   // imported the differ or the shape reader; what changed is the specifier — `@agentix-e/microglia-sql`
   // and `../sql/sql-diff.js` both contain the word — so a scan that read specifiers always saw them,

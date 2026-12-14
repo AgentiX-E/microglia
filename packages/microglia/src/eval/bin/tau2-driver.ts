@@ -32,9 +32,14 @@ import { writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join } from "node:path";
 import { promisify } from "node:util";
+import { pathToFileURL } from "node:url";
 import {
+  CORTEX_ADMIT_THRESHOLD,
+  CortexJournal,
   EmbeddedMemory,
   MemoryJournal,
+  type CortexStorage,
+  type MemoryPort,
 } from "@agentix-e/microglia/memory";
 import { openMicroglia } from "@agentix-e/microglia/capture";
 import {
@@ -208,6 +213,14 @@ import { shapeByTaskOf, tau2ShapeWithFallback } from "../tau2-shape.js";
 import { runDistillPreflight, type PreflightReading } from "../distill-preflight.js";
 import { storeSourceOf } from "../store-source.js";
 import {
+  cortexMemoryLayerRecord,
+  cortexStorageDist,
+  cortexStorageFile,
+  embeddedMemoryLayerRecord,
+  resolveMemoryLayer,
+  type Tau2MemoryLayerRecord,
+} from "../memory-layer.js";
+import {
   readSnapshot,
   restoreInto,
   snapshotLine,
@@ -274,6 +287,22 @@ const RECALL_DOMAIN = process.env["TAU_RECALL_DOMAIN"] ?? LEARN_DOMAIN;
  */
 const ARM = resolveArmKind(process.env);
 const MEMORY = ARM !== "reference";
+/**
+ * R313: which journal the store is served from, resolved before the first episode is bought.
+ *
+ * `embedded` keeps every reading before R313 comparable; `cortex` serves the same snapshot through a
+ * `CortexJournal` over cortex's own `SqliteStorage`, so the three-arm contrast is measured with cortex as
+ * the memory layer rather than with microglia's in-process journal. The distribution path is required at
+ * module load for the cortex layer so a dispatch that forgot it fails on its first arm rather than after a
+ * paid learn half.
+ */
+const MEMORY_LAYER = resolveMemoryLayer(process.env);
+const CORTEX_DIST = MEMORY_LAYER === "cortex" ? cortexStorageDist(process.env) : "";
+const CORTEX_FILE = MEMORY_LAYER === "cortex" ? cortexStorageFile(process.env) : undefined;
+const MEMORY_LAYER_RECORD: Tau2MemoryLayerRecord =
+  MEMORY_LAYER === "cortex"
+    ? cortexMemoryLayerRecord(CORTEX_ADMIT_THRESHOLD)
+    : embeddedMemoryLayerRecord();
 /** Whether this arm declared its store empty before it ran, which two gates invert on. */
 const DECLARED_EMPTY = declaresEmptyStore(ARM);
 // R307. The arm that holds its first answer fixed. The flag lives on the arm rather than on a separate
@@ -1435,6 +1464,42 @@ async function learnHalf(learnPath: string, train: readonly string[]): Promise<L
   };
 }
 
+type CortexStorageModule = {
+  readonly SqliteStorage?: new (options?: {
+    readonly filename?: string;
+  }) => CortexStorage;
+};
+
+/**
+ * Open the store this arm serves from, and the handle that re-opens it through the journal's load gate.
+ *
+ * The reopen is what makes cortex's admission rule apply to a restored snapshot: `restoreInto` writes
+ * through the port, and a gate that is read only on `load()` would never see the rows it just wrote. The
+ * second open reads the same storage rows back through `CortexJournal.load()`, so an item below cortex's
+ * threshold is withheld and the funnel's restored stage says so instead of serving it.
+ */
+async function openStore(): Promise<{
+  readonly store: MemoryPort;
+  readonly reopen: () => Promise<MemoryPort>;
+}> {
+  if (MEMORY_LAYER === "embedded") {
+    const store = await EmbeddedMemory.open(new MemoryJournal());
+    return { store, reopen: () => Promise.resolve(store) };
+  }
+  const module = (await import(pathToFileURL(CORTEX_DIST).href)) as CortexStorageModule;
+  if (typeof module.SqliteStorage !== "function") {
+    throw new Error(
+      `CORTEX_STORAGE_DIST (${CORTEX_DIST}) exports no SqliteStorage: the cortex journal's store is cortex's own sqlite backend, not a stand-in`,
+    );
+  }
+  const storage = new module.SqliteStorage(
+    CORTEX_FILE === undefined ? {} : { filename: CORTEX_FILE },
+  );
+  const journal = (): CortexJournal => new CortexJournal({ storage });
+  const store = await EmbeddedMemory.open(journal());
+  return { store, reopen: () => EmbeddedMemory.open(journal()) };
+}
+
 export async function run(): Promise<readonly PassAtKInput[]> {
   const workdir =
     process.env["TAU_WORKDIR"] ??
@@ -1680,7 +1745,8 @@ export async function run(): Promise<readonly PassAtKInput[]> {
   // other way round.
   const unanswered = unansweredTasks(learnedTasks, rewards).length;
 
-  const store = await EmbeddedMemory.open(new MemoryJournal());
+  const opened = await openStore();
+  let store = opened.store;
   // R309: the items, before anything reads the store. The digest is checked before the first write (see
   // `restoreInto`), so a snapshot that was edited leaves an empty store rather than a half-populated one:
   // a partial restore would be served, and an arm served a subset of the store its pair was served is a
@@ -1690,6 +1756,12 @@ export async function run(): Promise<readonly PassAtKInput[]> {
     const path = isAbsolute(STORE_SOURCE.read) ? STORE_SOURCE.read : join(REPO, STORE_SOURCE.read);
     restored = await restoreInto(store, readSnapshot(readFileSync(path, "utf8"), STORE_SOURCE.read));
     process.stdout.write(`${snapshotLine("restored", restored)}\n`);
+    // R313: when cortex is the memory layer, close the writing journal and open a second one over the
+    // same storage so cortex's value gate is the filter the evaluation is served through.
+    if (MEMORY_LAYER === "cortex") {
+      await store.close();
+      store = await opened.reopen();
+    }
   }
   // The distillation client speaks the endpoint's own REST shape, and `TAU_MODEL` names the model
   // the way litellm does because τ²'s Python half is a litellm caller. `LlmClient` translates the
@@ -2319,6 +2391,8 @@ export async function run(): Promise<readonly PassAtKInput[]> {
     readonly diagnostics: Tau2PhaseDiagnostics | undefined;
     /** R312: the sampling the phase reported, absent on a summary that predates the block. */
     readonly sampling?: Tau2Sampling;
+    /** R313: which journal this phase served its store from. */
+    readonly memoryLayer: Tau2MemoryLayerRecord;
     readonly servedPackSizes: number[];
     /**
      * One reading per served pack, for the census that separates "nothing was relevant" from
@@ -2624,6 +2698,7 @@ export async function run(): Promise<readonly PassAtKInput[]> {
         const sampling = samplingOf(phaseSummary(evalStdout));
         return sampling === undefined ? {} : { sampling };
       })(),
+      memoryLayer: MEMORY_LAYER_RECORD,
       servedPackSizes,
       packReadings,
       recallRequests,
@@ -3093,6 +3168,7 @@ export async function run(): Promise<readonly PassAtKInput[]> {
       : { failures: primary.diagnostics.failures }),
     ...(cost === undefined ? {} : { cost }),
     ...(primary.sampling === undefined ? {} : { sampling: primary.sampling }),
+    memoryLayer: primary.memoryLayer,
     ...(HELD_CENSUS === undefined ? {} : { held: HELD_CENSUS }),
     servedPackSizes: primary.servedPackSizes,
     learning: {

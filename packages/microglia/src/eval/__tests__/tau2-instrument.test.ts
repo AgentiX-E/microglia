@@ -162,6 +162,14 @@ describe('storeCensus', () => {
   });
 });
 
+describe('the memoryLayer field', () => {
+  it('carries the journal an arm served from, and omits it on an arm that opened no store', () => {
+    const cortex = { kind: 'cortex' as const, storage: 'SqliteStorage' as const, admit: 0.5 };
+    expect(armRecordFromDriver(raw({ memoryLayer: cortex })).memoryLayer).toEqual(cortex);
+    expect(armRecordFromDriver(raw()).memoryLayer).toBeUndefined();
+  });
+});
+
 describe('samplingOf and the sampling field', () => {
   it('reads the phase summary sampling block, including null for the provider default', () => {
     expect(samplingOf({ sampling: { temperature: 0, seed: 300 } })).toEqual({ temperature: 0, seed: 300 });
@@ -618,6 +626,9 @@ describe('the projection has a decision for every field, and keeps it', () => {
       // is `asked = 1`: a held arm that asked seventy-five times is a live arm with a label.
       held: { asked: 1, replayed: 74, renderedChars: 812 },
       sampling: { temperature: 0, seed: 300 },
+      // R313: the journal the arm served from, stated here for the table's reason — a carried decision
+      // that the fixture never names is a decision nothing exercises.
+      memoryLayer: { kind: 'cortex', storage: 'SqliteStorage', admit: 0.5 },
       // R152's travel budget: the field that reached a paid dispatch without a decision, because it
       // entered the record through a spread and `Tau2Raw` never declared it. The fixture states it so
       // the `carried` decision is exercised rather than merely written down.

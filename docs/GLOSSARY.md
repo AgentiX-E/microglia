@@ -4387,3 +4387,13 @@ provider default ran, a number is the temperature the dispatch named. R312 dispa
 default-temperature dispatches is pinned by temperature. It was not: the three draws read max 8/40 flips
 (mean 6/40, 9 tasks split), mean |delta| 5.00pp, max 7.50pp, majority pass rate 85.0% — the floor at n=40 is
 above the 5pp revert bar.
+
+
+## Memory layer (`tau2.memoryLayer`)
+
+The journal a τ² arm serves its store from, recorded as `{kind, storage, admit}` on every memory-side arm
+(R313). `kind` is `embedded` (`MemoryJournal`, microglia's in-process journal, the default) or `cortex`
+(`CortexJournal` over cortex's own `SqliteStorage`, imported from `CORTEX_STORAGE_DIST` and selected with
+`TAU_MEMORY_LAYER=cortex`). `admit` is `null` for the embedded journal (it has no gate) and cortex's
+admission threshold (`0.5`) otherwise. A restored snapshot written through the cortex journal is re-opened
+before evaluation so the gate filters the rows; the reference arm opens no store and carries no memoryLayer.

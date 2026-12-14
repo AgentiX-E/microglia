@@ -107,6 +107,62 @@ if (phase === 'selftest') {
 }
 `;
 
+/**
+ * A stand-in for cortex's `SqliteStorage`: the real module is cortex's own vite-built dist and lives
+ * outside this package, so the driver's seam is exercised here with a storage that records every write
+ * and read it receives. The class implements the same six methods the journal calls; a driver that
+ * imported a stand-in's name without using the storage would leave the log empty and fail.
+ */
+const CORTEX_STUB = `import { appendFileSync } from 'node:fs';
+const tables = new Map();
+const log = (line) => {
+  if (process.env.CORTEX_STUB_LOG) appendFileSync(process.env.CORTEX_STUB_LOG, line + '\\n');
+};
+const table = (name) => {
+  if (!tables.has(name)) tables.set(name, new Map());
+  return tables.get(name);
+};
+export class SqliteStorage {
+  constructor(options = {}) {
+    this.filename = options.filename ?? ':memory:';
+    log('open ' + this.filename);
+  }
+  async put(name, key, value, opts = {}) {
+    table(name).set(key, { value, tags: opts.tags ?? [] });
+    log('put ' + name + ' ' + key);
+  }
+  async get(name, key) {
+    return table(name).get(key)?.value;
+  }
+  async del(name, key) {
+    table(name).delete(key);
+    log('del ' + name + ' ' + key);
+  }
+  async query(name, predicate = {}) {
+    log('query ' + name);
+    const rows = [...table(name).entries()]
+      .filter(([key]) => predicate.keyPrefix === undefined || key.startsWith(predicate.keyPrefix))
+      .filter(([, row]) => (predicate.tags ?? []).every((tag) => row.tags.includes(tag)))
+      .map(([, row]) => row.value);
+    const from = predicate.offset ?? 0;
+    return predicate.limit === undefined ? rows.slice(from) : rows.slice(from, from + predicate.limit);
+  }
+  async transaction(fn) {
+    return fn(this);
+  }
+  async close() {
+    log('close');
+  }
+}
+`;
+
+function stubCortex(dir: string): { modulePath: string; logPath: string } {
+  const modulePath = join(dir, 'cortex-storage-stub.mjs');
+  const logPath = join(dir, 'cortex.log');
+  writeFileSync(modulePath, CORTEX_STUB, 'utf8');
+  return { modulePath, logPath };
+}
+
 function stubRunner(): { dir: string; executable: string } {
   const dir = mkdtempSync(join(tmpdir(), 'tau2-stub-'));
   const executable = join(dir, 'stub-runner');
@@ -133,6 +189,8 @@ describe('the L4 driver', () => {
       const tasks = await driver.run();
       // R312: the phase summary's sampling block reaches the arm record, null for provider-default.
       expect(driver.instrument()?.sampling).toEqual({ temperature: null, seed: 300 });
+      // R313: a reference arm opens no store, so it names no memory layer.
+      expect(driver.instrument()?.memoryLayer).toBeUndefined();
       // The held-out half is t3 and t4. Both alternate pass/fail across four
       // trials, so pass^4 is 0 for each - the estimator's answer, not an average
       // that would read 50%.
@@ -301,6 +359,144 @@ describe('the L4 driver', () => {
       delete process.env['TAU_TRAIN_SHARE'];
       delete process.env['TAU_WORKDIR'];
       delete process.env['TAU_STORE_FILE'];
+      delete process.env['TAU_DISTILL_MODEL'];
+      delete process.env['DEEPSEEK_API_KEY'];
+    }
+  }, 60_000);
+
+  it('serves a restored snapshot through the cortex journal and records the layer it used', async () => {
+    // R313: the three-arm lane is measured on cortex's storage rather than on microglia's in-process
+    // journal. The restored snapshot is written through `CortexJournal` (both the journal row and cortex's
+    // `memories` row) and re-opened so cortex's admission gate is what the evaluation is served through.
+    const { dir, executable } = stubRunner();
+    const { modulePath, logPath } = stubCortex(dir);
+    const now = 1_700_000_000_000;
+    const item = createKnowledgeItem(
+      {
+        namespace: 'retail',
+        kind: 'constraint',
+        scope: { task: 'retail/exchange', domain: 'retail', intent: 'refund' },
+        statement: 'An exchange of a delivered item inside 30 days is a refund, not a return.',
+        evidence: { feedbackId: 'fb_1', runId: 'run_1', at: now, weight: 0.9 },
+        trust: 0.9,
+        dedupeKey: 'k1',
+      },
+      defaultPolicy,
+      now,
+      'k_1',
+    );
+    const snapshot = snapshotOf([item], { domain: 'retail', arm: 'held' });
+    const snapshotPath = join(dir, 'store.json');
+    writeFileSync(snapshotPath, JSON.stringify(snapshot), 'utf8');
+    process.env['TAU_PYTHON'] = executable;
+    process.env['TAU_MEMORY'] = 'true';
+    process.env['TAU_TRIALS'] = '1';
+    process.env['TAU_TRAIN_SHARE'] = '0.5';
+    process.env['TAU_WORKDIR'] = dir;
+    process.env['TAU_STORE_FILE'] = snapshotPath;
+    process.env['TAU_MEMORY_LAYER'] = 'cortex';
+    process.env['CORTEX_STORAGE_DIST'] = modulePath;
+    process.env['CORTEX_STUB_LOG'] = logPath;
+    process.env['TAU_DISTILL_MODEL'] = 'deepseek/deepseek-chat';
+    process.env['DEEPSEEK_API_KEY'] = 'test-key';
+    vi.stubGlobal('fetch', async () => {
+      throw new Error('a restored arm must not call a model');
+    });
+    try {
+      const driver = await import('../bin/tau2-driver.js?case=cortex-restore');
+      await driver.run();
+      const record = driver.instrument();
+      expect(record?.memoryLayer).toEqual({
+        kind: 'cortex',
+        storage: 'SqliteStorage',
+        admit: 0.5,
+      });
+      expect(record?.learning?.restored?.digest).toBe(snapshot.digest);
+      expect(record?.learning?.restored?.count).toBe(1);
+      expect(record?.funnel).toEqual(
+        expect.objectContaining({ restored: 1, stored: 1, servable: 1 }),
+      );
+      const log = readFileSync(logPath, 'utf8');
+      expect(log).toContain('open :memory:');
+      expect(log).toContain('put microglia_knowledge k:k_1');
+      expect(log).toContain('put memories k_1');
+      // The second open reads both tables back: this is where cortex's gate filters the snapshot.
+      expect(log.match(/query microglia_knowledge/g)?.length).toBeGreaterThanOrEqual(2);
+      expect(log.match(/query memories/g)?.length).toBeGreaterThanOrEqual(2);
+    } finally {
+      vi.unstubAllGlobals();
+      delete process.env['TAU_PYTHON'];
+      delete process.env['TAU_MEMORY'];
+      delete process.env['TAU_TRIALS'];
+      delete process.env['TAU_TRAIN_SHARE'];
+      delete process.env['TAU_WORKDIR'];
+      delete process.env['TAU_STORE_FILE'];
+      delete process.env['TAU_MEMORY_LAYER'];
+      delete process.env['CORTEX_STORAGE_DIST'];
+      delete process.env['CORTEX_STUB_LOG'];
+      delete process.env['TAU_DISTILL_MODEL'];
+      delete process.env['DEEPSEEK_API_KEY'];
+    }
+  }, 60_000);
+
+  it('refuses the cortex layer when CORTEX_STORAGE_DIST is unset or exports no SqliteStorage', async () => {
+    // The refusal happens before a paid episode: at module load for the missing path, and on the first
+    // store open for a module that is not cortex's sqlite backend.
+    process.env['TAU_MEMORY_LAYER'] = 'cortex';
+    try {
+      await expect(import('../bin/tau2-driver.js?case=cortex-missing-dist')).rejects.toThrow(
+        /requires CORTEX_STORAGE_DIST/,
+      );
+    } finally {
+      delete process.env['TAU_MEMORY_LAYER'];
+    }
+
+    const { dir, executable } = stubRunner();
+    const badModule = join(dir, 'not-cortex.mjs');
+    writeFileSync(badModule, 'export const meaningless = true;', 'utf8');
+    const now = 1_700_000_000_000;
+    const item = createKnowledgeItem(
+      {
+        namespace: 'retail',
+        kind: 'constraint',
+        scope: { task: 'retail/exchange', domain: 'retail', intent: 'refund' },
+        statement: 'An exchange of a delivered item inside 30 days is a refund, not a return.',
+        evidence: { feedbackId: 'fb_1', runId: 'run_1', at: now, weight: 0.9 },
+        trust: 0.9,
+        dedupeKey: 'k1',
+      },
+      defaultPolicy,
+      now,
+      'k_1',
+    );
+    const snapshotPath = join(dir, 'store.json');
+    writeFileSync(snapshotPath, JSON.stringify(snapshotOf([item], { domain: 'retail', arm: 'held' })), 'utf8');
+    process.env['TAU_PYTHON'] = executable;
+    process.env['TAU_MEMORY'] = 'true';
+    process.env['TAU_TRIALS'] = '1';
+    process.env['TAU_TRAIN_SHARE'] = '0.5';
+    process.env['TAU_WORKDIR'] = dir;
+    process.env['TAU_STORE_FILE'] = snapshotPath;
+    process.env['TAU_MEMORY_LAYER'] = 'cortex';
+    process.env['CORTEX_STORAGE_DIST'] = badModule;
+    process.env['TAU_DISTILL_MODEL'] = 'deepseek/deepseek-chat';
+    process.env['DEEPSEEK_API_KEY'] = 'test-key';
+    vi.stubGlobal('fetch', async () => {
+      throw new Error('a restored arm must not call a model');
+    });
+    try {
+      const driver = await import('../bin/tau2-driver.js?case=cortex-bad-module');
+      await expect(driver.run()).rejects.toThrow(/exports no SqliteStorage/);
+    } finally {
+      vi.unstubAllGlobals();
+      delete process.env['TAU_PYTHON'];
+      delete process.env['TAU_MEMORY'];
+      delete process.env['TAU_TRIALS'];
+      delete process.env['TAU_TRAIN_SHARE'];
+      delete process.env['TAU_WORKDIR'];
+      delete process.env['TAU_STORE_FILE'];
+      delete process.env['TAU_MEMORY_LAYER'];
+      delete process.env['CORTEX_STORAGE_DIST'];
       delete process.env['TAU_DISTILL_MODEL'];
       delete process.env['DEEPSEEK_API_KEY'];
     }

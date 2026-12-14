@@ -10019,6 +10019,24 @@ contrasts were `UNRESOLVED` (selection −2.50 / +2.50 / −5.00pp, net +5.00 / 
 single-dispatch verdict as a draw, report its flip count, and prefer a mechanism that reduces the floor
 over buying another single grid at n=40.
 
+**Serve the grid from cortex (R313).** To run the three-arm grid with cortex as the memory layer, select
+the journal at dispatch time:
+
+```bash
+gh workflow run host-arms --repo AgentiX-E/microglia \
+  -f test_tasks=40 -f train_tasks=74 \
+  -f store_file=eval/stores/r309-retail.json \
+  -f temperature=0 -f memory_layer=cortex
+```
+
+The workflow clones and builds `AgentiX-E/cortex` at HEAD, sets `TAU_MEMORY_LAYER=cortex` and
+`CORTEX_STORAGE_DIST`, and each memory-side arm records `tau2.memoryLayer = {kind: cortex, storage:
+SqliteStorage, admit: 0.5}`. The restore writes every item into cortex's storage (the journal row plus
+cortex's `memories` row) and re-opens the journal so cortex's admission gate filters what is evaluated.
+Locally, the same variables work with `pnpm eval:l4`; `TAU_CORTEX_STORAGE` optionally names a SQLite file
+(default is the in-memory engine). The snapshot format is unchanged and the embedded journal remains the
+default for reproducing artefacts written before R313.
+
 **Cost.** The grid is three arms over a capped population. A dispatch that serves a snapshot refuses more
 than 120 held-out tasks across all replicates (three repeats of the 40-task grid is ≈ ¥6), because no arm
 buys a learn half; a dispatch that builds its stores is capped at 24 in total and not normally replicated.
