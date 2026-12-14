@@ -409,6 +409,8 @@ const verdict = pairedVerdict({
   paired: comparison.paired,
   servedPacks: served,
   detectablePp: detectablePp ?? Number.POSITIVE_INFINITY,
+  // R309: the rule's below-bar branch reads the interval, so the pair hands it the one it printed.
+  ciHighPp: comparison.ciHighPp,
 });
 
 /**

@@ -386,6 +386,21 @@ export type Prereg = {
    */
   readonly storePin?: string;
   /**
+   * The store both memory arms are served from, R309.
+   *
+   * `storePin` fixed *which tasks* taught and left the distiller free; R308 measured what that leaves: two
+   * arms, one list, 16 items against 17, and `memory − held` moving five points between two runs of one
+   * grid. A snapshot fixes the items themselves, so a dispatch that names one is a grid whose two memory
+   * arms are served the same store by construction rather than by luck — which is the only form of the
+   * three-arm decomposition in which `selection` is a measurement of *choosing* rather than of *writing*.
+   *
+   * Restricted to `eval/stores/*.json` for the reason every pin is restricted to `eval/pins/`: a header a
+   * paid dispatch reads must not be able to name a file outside the repository, and a directory whose
+   * contents are a diff is what makes the treatment reviewable. Refused together with `storePin`: a
+   * restored store has no learn half for a pin to describe, and the driver refuses the pair outright.
+   */
+  readonly storeFile?: string;
+  /**
    * Whether this arm runs the split the benchmark publishes.
    *
    * R92. τ² ships `data/tau2/domains/<domain>/split_tasks.json` with **74 train and 40 test** tasks for
@@ -585,6 +600,7 @@ const HEADER_KEYS = [
   'packBudget',
   'packLimit',
   'storePin',
+  'storeFile',
   'taskSplit',
   'trainShare',
   'queryPin',
@@ -1493,6 +1509,33 @@ export function readPrereg(markdown: string, file: string): PreregReading {
   }
 
   /**
+   * The snapshot the memory arms are served from, held to the same rule as a pin.
+   *
+   * The regex and the directory are different and the reason is the same: one reviewable directory, no
+   * path that leaves the repository, and the file itself in the diff.
+   */
+  const storeFileText = values.get('storeFile');
+  let storeFile: string | undefined;
+  if (storeFileText !== undefined) {
+    if (!/^eval\/stores\/[A-Za-z0-9._-]+\.json$/.test(storeFileText)) {
+      collected.push({
+        where: `header 'storeFile'`,
+        problem: `'${storeFileText}' is not a snapshot under eval/stores/`,
+      });
+    } else {
+      storeFile = storeFileText;
+    }
+  }
+  if (storeFile !== undefined && storePin !== undefined) {
+    collected.push({
+      where: `headers 'storeFile' and 'storePin'`,
+      problem:
+        'a restored store has no learn half, so the pin would name a variable that changed nothing — ' +
+        'unset storePin rather than leave it to be credited with the result',
+    });
+  }
+
+  /**
    * The published split, and the values that name it.
    *
    * A header that could say `half` or `0.65` would be a share by another spelling, and the whole point of
@@ -1812,6 +1855,7 @@ export function readPrereg(markdown: string, file: string): PreregReading {
       ...(packBudget === undefined ? {} : { packBudget }),
       ...(packLimit === undefined ? {} : { packLimit }),
       ...(storePin === undefined ? {} : { storePin }),
+      ...(storeFile === undefined ? {} : { storeFile }),
       ...(taskSplit === undefined ? {} : { taskSplit }),
       ...(trainShare === undefined ? {} : { trainShare }),
       ...(queryPin === undefined ? {} : { queryPin }),

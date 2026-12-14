@@ -337,8 +337,8 @@
       "lost": 4,
       "gained": 2,
       "detectablePp": 28.597792746993605,
-      "verdict": "HARM",
-      "reason": "l4-paired -8.33pp is below the -5pp bar with 24 served packs; significance is not required on this branch; revert on the reading"
+      "verdict": "UNRESOLVED",
+      "reason": "-8.33pp at p=0.6875 with n=24 pairs does not clear the 28.60pp the sample can resolve; no effect larger than 28.60pp in either direction was shown"
     },
     "net": {
       "left": "reference",
@@ -368,7 +368,7 @@
         "selectionHalfWidthPp": 20.833333333333336,
         "netHalfWidthPp": 20.833333333333336,
         "knowledge": "UNRESOLVED",
-        "selection": "HARM",
+        "selection": "UNRESOLVED",
         "net": "UNRESOLVED",
         "paired": 24
       }

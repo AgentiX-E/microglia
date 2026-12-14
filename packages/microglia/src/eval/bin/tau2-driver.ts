@@ -28,6 +28,7 @@
 import { execFile } from "node:child_process";
 import { createServer, type Server } from "node:http";
 import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join } from "node:path";
 import { promisify } from "node:util";
@@ -204,6 +205,14 @@ import type { Tau2PhaseUsage } from "../tau2-instrument.js";
 import { cacheCensusVerdict } from "../cache-census.js";
 import { shapeByTaskOf, tau2ShapeWithFallback } from "../tau2-shape.js";
 import { runDistillPreflight, type PreflightReading } from "../distill-preflight.js";
+import { storeSourceOf } from "../store-source.js";
+import {
+  readSnapshot,
+  restoreInto,
+  snapshotLine,
+  snapshotOf,
+  type RestoreReading,
+} from "../store-snapshot.js";
 import { replyCensus, replyCensusLine } from "../distill-replies.js";
 import { writerOf } from "../distill-writer.js";
 import { learnOnlyReason, silenceOf } from "../learn-only.js";
@@ -769,6 +778,33 @@ const SERVE_SUPPORT = resolveServeSupport();
 
 /** Where the pass runs: the unit it has always run on, plus any unit a registration asked for. */
 const CONSOLIDATION_RUNS = CONSOLIDATE || DISTILL_UNIT === "trace";
+
+/**
+ * R309: the store this dispatch is served from -- built, or restored from a file.
+ *
+ * The read side of the R308 finding. Pinning the learn list fixed *which tasks* taught and left the
+ * distiller free, so two arms against one list still came back with 16 and 17 items and `memory − held`
+ * moved five points between two runs of the same grid. A restore removes that degree of freedom: the
+ * arm is served the snapshot's items, byte for byte, and the digest in its artefact says which snapshot.
+ *
+ * The resolver is a module rather than a block here for the reason `tau2-arm-kind.ts` is: its refusals
+ * are the shapes in which a dispatch would describe two experiments, and a rule that can only be
+ * exercised inside a paid run is a rule nobody exercises.
+ */
+const STORE_SOURCE = storeSourceOf({
+  storeFile: process.env["TAU_STORE_FILE"],
+  storeWrite: process.env["TAU_STORE_WRITE"],
+  pinFile: PIN_FILE,
+  consolidates: CONSOLIDATION_RUNS,
+  supportFloor: SERVE_SUPPORT > 1,
+  declaresEmptyStore: DECLARED_EMPTY,
+});
+
+/** Whether this dispatch is served from a snapshot, so nothing below builds a store. */
+const RESTORES = STORE_SOURCE.read !== "";
+
+/** Whether this dispatch writes the store it built, so a later arm can be served from it. */
+const WRITES_STORE = STORE_SOURCE.write !== "";
 
 /**
  * How far ahead of its runner-up the best candidate must be for a pack to be served, R123's one variable.
@@ -1575,7 +1611,10 @@ export async function run(): Promise<readonly PassAtKInput[]> {
   // Off by default, for the reason every added call is off by default here: a published arm's call
   // sequence is part of what it measured.
   let distillPreflight: PreflightReading | undefined;
-  if (DISTILL_PREFLIGHT && !DECLARED_EMPTY && DISTILL_UNIT !== "raw") {
+  // Not on a restored dispatch: the preflight asks whether the distiller answers, and a dispatch that
+  // distils nothing does not depend on the answer. Paying for the question would be a call whose result
+  // no number in the artefact can move.
+  if (DISTILL_PREFLIGHT && !DECLARED_EMPTY && !RESTORES && DISTILL_UNIT !== "raw") {
     const preflightLlm = distillClient(2);
     const preflightReplies: string[] = [];
     const preflightInterpreter = createLlmInterpreter({
@@ -1618,7 +1657,11 @@ export async function run(): Promise<readonly PassAtKInput[]> {
   // way it always did and the store that follows is empty by construction rather than by accident.
   // Paying for 74 learn episodes to obtain a store nobody reads would have cost the arm its own reason
   // for existing — it is the decomposition leg, and the decomposition is one held-out half wide.
-  const learned: Awaited<ReturnType<typeof learnHalf>> = DECLARED_EMPTY
+  // R309's third state, beside the two R101 named. A restored dispatch has no learn half *by
+  // definition*: the store it serves was learned by whichever dispatch wrote the snapshot, and running
+  // episodes here would buy a half whose corrections are then discarded. The empty half is therefore the
+  // honest value, and `learning.restored` below is what tells a reader this is not a declared-empty arm.
+  const learned: Awaited<ReturnType<typeof learnHalf>> = DECLARED_EMPTY || RESTORES
     ? { tasks: [], rewards: new Map<string, number>(), traces: new Map<string, TaskTrace>() }
     : await learnHalf(learnPath, train);
   const learnedTasks = learned.tasks;
@@ -1635,6 +1678,16 @@ export async function run(): Promise<readonly PassAtKInput[]> {
   const unanswered = unansweredTasks(learnedTasks, rewards).length;
 
   const store = await EmbeddedMemory.open(new MemoryJournal());
+  // R309: the items, before anything reads the store. The digest is checked before the first write (see
+  // `restoreInto`), so a snapshot that was edited leaves an empty store rather than a half-populated one:
+  // a partial restore would be served, and an arm served a subset of the store its pair was served is a
+  // grid whose halves differ by a variable nobody named.
+  let restored: RestoreReading | undefined;
+  if (RESTORES) {
+    const path = isAbsolute(STORE_SOURCE.read) ? STORE_SOURCE.read : join(REPO, STORE_SOURCE.read);
+    restored = await restoreInto(store, readSnapshot(readFileSync(path, "utf8"), STORE_SOURCE.read));
+    process.stdout.write(`${snapshotLine("restored", restored)}\n`);
+  }
   // The distillation client speaks the endpoint's own REST shape, and `TAU_MODEL` names the model
   // the way litellm does because τ²'s Python half is a litellm caller. `LlmClient` translates the
   // alias, and `TAU_DISTILL_MODEL` exists for a caller that wants to say the REST id outright.
@@ -1972,6 +2025,24 @@ export async function run(): Promise<readonly PassAtKInput[]> {
       if (item.statusReason === "support-floor") await store.putKnowledge(item);
     }
     process.stdout.write(`[tau2] ${supportFloorLine(supportFloor)}\n`);
+  }
+  // R309: the store as it will be served, written for whichever arm comes next.
+  //
+  // Here rather than after the episodes: the snapshot is the store the recall path opens, so the passes
+  // above have to have run and the evaluation below must not be able to change it. A write after the
+  // evaluation would be a file whose content depends on how the arm's episodes went, which is a
+  // treatment the next arm would inherit without the registration saying so.
+  let wrote: RestoreReading | undefined;
+  if (WRITES_STORE) {
+    const path = isAbsolute(STORE_SOURCE.write) ? STORE_SOURCE.write : join(REPO, STORE_SOURCE.write);
+    const snapshot = snapshotOf(await store.listKnowledge({}), {
+      domain: LEARN_DOMAIN,
+      ...(learned.pin === undefined ? {} : { pin: learned.pin.source }),
+      arm: ARM,
+    });
+    await writeFile(path, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
+    wrote = { count: snapshot.count, digest: snapshot.digest, source: snapshot.source };
+    process.stdout.write(`${snapshotLine("wrote", wrote)}\n`);
   }
   const faults = distiller.faults();
   // The reasons, not only the count: eleven of fifteen events answered by the fallback is a fact,
@@ -3010,7 +3081,7 @@ export async function run(): Promise<readonly PassAtKInput[]> {
       // Zero on a declared-empty arm, because zero rows were read: the split still has `train.length`
       // tasks in it, but nothing was learned from any of them, and a `74` here would be read as a learn
       // half that ran and produced nothing — the defect this arm is not.
-      rows: DECLARED_EMPTY ? 0 : train.length,
+      rows: DECLARED_EMPTY || RESTORES ? 0 : train.length,
       unanswered,
       // R91: whether this store was rebuilt or replayed. A pin is the treatment that makes two arms
       // differ by one variable, so the record states its source, its size and the corpus it was priced
@@ -3021,7 +3092,17 @@ export async function run(): Promise<readonly PassAtKInput[]> {
       // the same number -- the field's name and its value finally agree, and the population is read
       // from `provenance` instead.
       edited: provenance.edited,
-      distilled: knowledge.length,
+      // Zero on a restored arm: this dispatch wrote none of these items, and the count is read beside the
+      // funnel that explains it. R309 carries the file's own provenance in `restored` instead.
+      distilled: RESTORES ? 0 : knowledge.length,
+      // R309: which snapshot the arm was served, and its witness. Two arms comparing one store both
+      // carry this block with the same digest, so "one store, served two ways" is checked from the
+      // artefacts rather than asserted in a document.
+      ...(restored === undefined
+        ? {}
+        : { restored: { file: STORE_SOURCE.read, count: restored.count, digest: restored.digest, source: restored.source } }),
+      // R309: the store this dispatch wrote, so the pair (writer, reader) is two digests that must match.
+      ...(wrote === undefined ? {} : { storeDigest: wrote.digest, storeCount: wrote.count }),
       // Every count here is the distiller's own, including the one that explains an empty store.
       distillFailed: distillReport.failed,
       candidates: distillReport.candidates,

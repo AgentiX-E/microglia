@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import {
   REVERT_DELTA_BAR_PP,
   REVERT_P_BAR,
+  REVERT_SAMPLE_FLOOR,
   type PairedReading,
   revertRule,
 } from '../l4-revert.js';
@@ -140,5 +141,89 @@ describe('revertRule — the registered R45 invariant', () => {
 
   it('a zero paired count is not a reading', () => {
     expect(() => revertRule(within(-6, 0.4, 0), 965)).toThrow(/paired/i);
+  });
+});
+
+/**
+ * R309's amendment: the below-bar branch now needs a sample that could have resolved the bar.
+ *
+ * The reading that bought this is R308's: `selection` at -8.33pp over 24 paired tasks, whose own
+ * bootstrap interval was roughly ±21pp. The rule fired, so a mechanism whose interval straddled zero was
+ * recorded as a harm — and 0.01pp was the difference between that and a `clear`.
+ */
+describe('the below-bar branch and the sample it rests on', () => {
+  const withInterval = (deltaPp: number, ciHighPp: number, paired: number): PairedReading => ({
+    scope: 'within-run',
+    deltaPp,
+    p: 0.3,
+    paired,
+    ciHighPp,
+  });
+
+  it('exports the floor as part of the rule rather than as a number at a call site', () => {
+    expect(REVERT_SAMPLE_FLOOR).toBe(40);
+  });
+
+  it('withholds the revert on the R308 reading: below the bar, under the floor, interval over zero', () => {
+    const verdict = revertRule(withInterval(-8.33, 12.5, 24), 24);
+    expect(verdict.fires).toBe(false);
+    expect(verdict.branch).toBe('below-bar-under-powered');
+    // Both facts are in the sentence: an artefact that said only "did not fire" would be read as a pass.
+    expect(verdict.reason).toMatch(/n=24 is under the 40-task floor/);
+    expect(verdict.reason).toMatch(/the interval \(12.50pp\)/);
+    expect(verdict.reason).toMatch(/could not resolve the bar/);
+  });
+
+  it('fires on the same delta when the interval ends below zero, at any sample size', () => {
+    // A resolved interval is a statement about the effect; the sample floor is a proxy for one. The
+    // interval wins, because it is the number the pair actually measured.
+    const verdict = revertRule(withInterval(-8.33, -1.2, 24), 24);
+    expect(verdict.fires).toBe(true);
+    expect(verdict.branch).toBe('below-bar-with-served-pack');
+    expect(verdict.reason).toMatch(/ends at -1.20pp, below zero/);
+  });
+
+  it('fires at the floor without an interval, and says the floor is what decided it', () => {
+    const verdict = revertRule(within(-6, 0.45, REVERT_SAMPLE_FLOOR), 949);
+    expect(verdict.fires).toBe(true);
+    expect(verdict.branch).toBe('below-bar-with-served-pack');
+    expect(verdict.reason).toMatch(/n=40 is at or above the 40-task floor/);
+  });
+
+  it('does not fire one task under the floor with no interval to resolve it', () => {
+    const verdict = revertRule(within(-6, 0.45, REVERT_SAMPLE_FLOOR - 1), 949);
+    expect(verdict.fires).toBe(false);
+    expect(verdict.branch).toBe('below-bar-under-powered');
+    // An unmetered interval is named as unmetered rather than reported as zero: a zero would read as an
+    // interval that resolves the effect.
+    expect(verdict.reason).toMatch(/not estimated/);
+  });
+
+  it('names both resolutions when both hold', () => {
+    const verdict = revertRule(withInterval(-9, -3, 60), 949);
+    expect(verdict.fires).toBe(true);
+    expect(verdict.reason).toMatch(/ends at -3.00pp and n=60 is at the floor/);
+  });
+
+  it('leaves the significant branch untouched: a p-value is its own resolution', () => {
+    // n=10 would be under the floor, and the significant branch still fires — the amendment is about a
+    // branch that quotes a delta without a precision, not about lowering any bar.
+    const verdict = revertRule(within(-7, 0.001, 10), 0);
+    expect(verdict.fires).toBe(true);
+    expect(verdict.branch).toBe('significantly-negative');
+  });
+
+  it('refuses an interval it cannot read rather than treating it as resolved', () => {
+    expect(() => revertRule(withInterval(-8, Number.NaN, 24), 24)).toThrow(/upper bound must be finite/);
+    expect(() => revertRule(withInterval(-8, Number.POSITIVE_INFINITY, 24), 24)).toThrow(
+      /upper bound must be finite/,
+    );
+  });
+
+  it('says "clear" only when the bar was not crossed at all', () => {
+    // The distinction the name is for: -4pp on a small sample is clear, and -8.33pp on a small sample is
+    // not clear, it is unmeasured. Collapsing them is the defect the branch exists to prevent.
+    expect(revertRule(within(-4, 0.45, 12), 949).branch).toBe('clear');
+    expect(revertRule(within(-8, 0.45, 12), 949).branch).toBe('below-bar-under-powered');
   });
 });

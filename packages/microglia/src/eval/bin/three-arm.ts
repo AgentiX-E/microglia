@@ -36,6 +36,8 @@ type Paths = { readonly reference: string; readonly held: string; readonly live:
 
 type Record_ = {
   readonly arms?: Readonly<Record<string, { readonly servedPacks: number; readonly tasks: readonly Row[] }>>;
+  /** The three artefacts the rows came from, carried so a rewrite keeps the record's own provenance. */
+  readonly source?: Paths;
   readonly reading?: unknown;
   readonly stateDelta?: unknown;
 };
@@ -135,6 +137,40 @@ function lineOf(label: string, contrast: ThreeArmContrast): string {
   );
 }
 
+
+/**
+ * The three arms a record carries, so a reading can be re-derived from the file alone.
+ *
+ * Shared by `--check` and `--rewrite`: two readers of one record that disagreed about how to
+ * rebuild its arms would be the "two paragraphs, two answers" defect this repository has paid for
+ * more than once.
+ */
+function armsFromRecord(record: Record_): {
+  reference: ThreeArmArm;
+  held: ThreeArmArm;
+  live: ThreeArmArm;
+} {
+  const stored = record.arms ?? {};
+  const task = (row: Row): ArmTask => ({ id: row.id, passedAll: row.passed_all });
+  return {
+    reference: {
+      name: 'reference',
+      tasks: (stored['reference']?.tasks ?? []).map(task),
+      servedPacks: stored['reference']?.servedPacks ?? 0,
+    },
+    held: {
+      name: 'held',
+      tasks: (stored['held']?.tasks ?? []).map(task),
+      servedPacks: stored['held']?.servedPacks ?? 0,
+    },
+    live: {
+      name: 'live',
+      tasks: (stored['live']?.tasks ?? []).map(task),
+      servedPacks: stored['live']?.servedPacks ?? 0,
+    },
+  };
+}
+
 function claimOf(
   arms: { reference: ThreeArmArm; held: ThreeArmArm; live: ThreeArmArm },
   paths: Paths,
@@ -179,6 +215,25 @@ async function main(): Promise<void> {
   const name = flag('--record') || RECORD_NAME;
   const recordFile = recordPath(name);
 
+  // The reading is a function of the rows, and the rows are the evidence. So when the instrument moves —
+  // R309's revert rule gained a sample floor — a committed record is *recomputed* from its own rows rather
+  // than hand-edited to match. `--rewrite` is the only way that runs: `--check` still refuses any record
+  // whose stored numbers disagree with its rows, so a rewrite that was forgotten fails the same gate.
+  if (argv.includes('--rewrite')) {
+    let record: Record_;
+    try {
+      record = JSON.parse(readFileSync(recordFile, 'utf8')) as Record_;
+    } catch {
+      fail(`no reading at ${recordFile} to rewrite`);
+    }
+    const arms = armsFromRecord(record);
+    const paths = (record.source ?? { reference: '', held: '', live: '' }) as Paths;
+    await writeJson(name, claimOf(arms, paths, name));
+    const dir = process.env['POC_RESULT_DIR'] ?? join('eval', 'results');
+    process.stdout.write(`[three-arm] rewrote ${join(dir, `${name}.json`)} from its own rows\n`);
+    return;
+  }
+
   if (argv.includes('--check')) {
     let record: Record_;
     try {
@@ -189,25 +244,8 @@ async function main(): Promise<void> {
           '`pnpm eval:three-arm --write`.',
       );
     }
-    const stored = record.arms ?? {};
-    const task = (row: Row): ArmTask => ({ id: row.id, passedAll: row.passed_all });
-    const rebuilt = threeArmReading({
-      reference: {
-        name: 'reference',
-        tasks: (stored['reference']?.tasks ?? []).map(task),
-        servedPacks: stored['reference']?.servedPacks ?? 0,
-      },
-      held: {
-        name: 'held',
-        tasks: (stored['held']?.tasks ?? []).map(task),
-        servedPacks: stored['held']?.servedPacks ?? 0,
-      },
-      live: {
-        name: 'live',
-        tasks: (stored['live']?.tasks ?? []).map(task),
-        servedPacks: stored['live']?.servedPacks ?? 0,
-      },
-    });
+    const arms = armsFromRecord(record);
+    const rebuilt = threeArmReading(arms);
     const fresh = JSON.stringify({
       reading: {
         knowledge: contrastRecord(rebuilt.knowledge),

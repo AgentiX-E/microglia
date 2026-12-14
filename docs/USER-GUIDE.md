@@ -9940,11 +9940,39 @@ as zero: that count is the only guard on the "below −5 pp with a served pack" 
 silently disable it. Two arms that scored different task sets are refused too — three deltas over three
 denominators still add up, and mean nothing.
 
-**What it cannot tell you.** Two arms build a store each, from the same tasks and the same model, and
-distillation is a sampled model, so the two stores can differ in wording. The workflow prints both stores'
-sizes before the reading is read; a difference there is a caveat on the contrast, not on the direction.
-Pinning the learn half (`TAU_PIN_FILE`) is how a later dispatch removes even that.
+**Serve both arms one store.** Left to itself the grid builds a store per arm, and distillation is a sampled
+model: two arms against one pinned list of failures still came back with 16 items against 17, and `selection`
+moved five points between two runs of the same grid. A store can be written to a snapshot and served from it
+instead, which removes that degree of freedom:
 
-**Cost.** The grid is three arms over a capped population, and the dispatch refuses more than 24 held-out
-tasks per arm. At the defaults it is roughly fifty episodes, which is what makes it affordable to run on a
+```bash
+# One dispatch, no committed file: the held arm writes the store, the memory arm restores those exact bytes.
+gh workflow run host-arms --repo AgentiX-E/microglia -f test_tasks=40 -f store_pin=eval/pins/r92-retail.json
+
+# From a committed snapshot: neither memory arm builds a store, so neither distils anything.
+gh workflow run host-arms --repo AgentiX-E/microglia -f test_tasks=40 -f store_file=eval/stores/r309-retail.json
+```
+
+The snapshot is a JSON file of the items, with a `sha256` digest of their canonical form. The reading arm
+recomputes the digest from the items before it loads the first one and refuses a mismatch, so a file that was
+edited after it was written leaves an empty store rather than a half-populated one — a partial restore would
+be served, and an arm served a subset of the store its pair was served is a grid whose halves differ by a
+variable nobody named. The CI guard then asserts that the two arms' digests are the **same string**, which is
+the claim "one store, served two ways" read from two artefacts rather than inferred from a filename.
+
+**What the grid refuses about its own store.** A snapshot beside a pin, a snapshot on a declared-empty arm,
+and a snapshot followed by the recurrence pass or the support floor are all refused at startup, because each
+of them describes two experiments: a pin that changed nothing, a control holding the treatment, or a third
+store under a name that says it is the snapshot.
+
+**The revert rule, and the sample it rests on.** A below-−5 pp delta with a served pack still reverts the
+memory — but only when the pair could have resolved that bar: the interval's upper end below zero, or at
+least 40 paired tasks. Below that floor the verdict is `below-bar-under-powered` rather than `HARM` or
+`clear`, because "the delta is below the bar on a sample too small to see the bar" is a third finding and
+naming it `clear` would read as a pass. The significant branch is unchanged: a p-value is already the sample's
+statement about its own precision.
+
+**Cost.** The grid is three arms over a capped population. A dispatch that serves a snapshot refuses more
+than 40 held-out tasks per arm, because no arm buys a learn half; a dispatch that builds its stores is capped
+at 24. At 40 tasks it is 120 episodes and roughly ¥4.5, which is what makes it affordable to run on a
 schedule rather than once a quarter.

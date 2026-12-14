@@ -75,6 +75,15 @@ export type PairedVerdictInput = {
    * variance exists to estimate.
    */
   readonly detectablePp: number;
+  /**
+   * The upper end of the paired interval, when the caller has one.
+   *
+   * R309. The revert rule's below-bar branch is graded on this: an interval that ends below zero is a
+   * resolution at any sample size, and its absence leaves that branch resting on the sample floor. Not
+   * required, because a caller that never computed an interval must not be handed a default that reads as
+   * one — the rule treats absent as unresolved rather than as zero.
+   */
+  readonly ciHighPp?: number;
 };
 
 export type PairedVerdict = {
@@ -128,7 +137,13 @@ export function pairedVerdict(input: PairedVerdictInput): PairedVerdict {
   // second implementation of the same condition is a second answer to the same
   // question, and the one that drifts is always the one nobody graded.
   const harm = revertRule(
-    { scope: 'within-run', deltaPp: input.deltaPp, p: input.p, paired: input.paired },
+    {
+      scope: 'within-run',
+      deltaPp: input.deltaPp,
+      p: input.p,
+      paired: input.paired,
+      ...(input.ciHighPp === undefined ? {} : { ciHighPp: input.ciHighPp }),
+    },
     input.servedPacks,
   );
   if (harm.fires) {

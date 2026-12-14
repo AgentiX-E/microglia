@@ -197,6 +197,46 @@ describe('the three-arm command', () => {
     expect(out).toContain(join(dir, 'poc-three-arm-r999.json'));
   });
 
+  it('re-derives a stale record from its own rows instead of asking for a hand edit', () => {
+    // R309 changed the revert rule (a sample floor). R307's three-arm record was graded by the old rule,
+    // and `--check` refused it — correctly, because the reading no longer recomputed. The rows are the
+    // evidence and the reading is a function of them, so `--rewrite` recomputes rather than editing.
+    const dir = mkdtempSync(join(tmpdir(), 'three-arm-'));
+    const grid = {
+      'reference.json': arm(rows(100, 20), 0),
+      'held.json': arm(rows(100, 40), 100),
+      'live.json': arm(rows(100, 60), 100),
+    };
+    expect(run([...paths(dir), '--write'], dir, grid).code).toBe(0);
+    const path = join(dir, 'poc-three-arm.json');
+    const record = JSON.parse(readFileSync(path, 'utf8')) as {
+      reading: { net: { deltaPp: number; verdict: string } };
+      source: { reference: string };
+    };
+    // Break the stored reading the way a rule change does: the numbers stay, the verdict is re-graded.
+    record.reading.net.verdict = 'UNRESOLVED';
+    const stale = record.reading.net.deltaPp;
+    writeFileSync(path, JSON.stringify(record));
+    expect(run(['--check'], dir).code).toBe(1);
+
+    const rewritten = run(['--rewrite'], dir);
+    expect(rewritten.code).toBe(0);
+    expect(rewritten.out).toContain('rewrote');
+    // The rows were not touched: the same delta, re-graded to the verdict the rows imply.
+    const after = JSON.parse(readFileSync(path, 'utf8')) as typeof record;
+    expect(after.reading.net.deltaPp).toBeCloseTo(stale, 10);
+    expect(after.reading.net.verdict).toBe('BENEFIT');
+    expect(after.source.reference).toBe(record.source.reference);
+    expect(run(['--check'], dir).code).toBe(0);
+  });
+
+  it('refuses to rewrite a record that does not exist, by path', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'three-arm-'));
+    const { code, out } = run(['--rewrite', '--record', 'poc-three-arm-r999'], dir);
+    expect(code).toBe(1);
+    expect(out).toContain(join(dir, 'poc-three-arm-r999.json'));
+  });
+
   it('fails the check with nothing to check, rather than passing on an absent file', () => {
     const dir = mkdtempSync(join(tmpdir(), 'three-arm-'));
     const { code, out } = run(['--check'], dir);

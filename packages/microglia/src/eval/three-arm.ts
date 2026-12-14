@@ -143,6 +143,9 @@ function contrastOf(left: ThreeArmArm, right: ThreeArmArm, options: Required<Pic
       paired: comparison.paired,
       servedPacks: right.servedPacks,
       detectablePp,
+      // The interval travels into the verdict, because R309's amended revert rule reads it: a below-bar
+      // delta that the pair's own interval still straddles zero is a reading, not a revert.
+      ciHighPp: comparison.ciHighPp,
     }),
   };
 }

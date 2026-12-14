@@ -43,6 +43,10 @@ on:
         description: 'A pin under eval/pins/ (its `failures` list). The learn half is rebuilt from it instead of run, so no arm samples which tasks taught — and the dispatch pays three arms and no learn episodes'
         required: false
         default: ''
+      store_file:
+        description: 'A snapshot under eval/stores/ that BOTH memory arms are served from, so neither builds a store. Empty means the held arm writes one and the memory arm restores it'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -81,16 +85,20 @@ jobs:
         run: pnpm build
 
       - name: The held facade, the arm resolver and the decomposition, measured
-        # The four files this round added or changed, run against the coverage gate the repository applies to
-        # everything: 95% on every dimension, branches included. `tau2-held` and `three-arm` are new and are
-        # held to 100/100/100/100 by their own suites; the driver is not in this list because it needs a τ²
-        # checkout to import.
+        # Every file this round added or changed, run against the coverage gate the repository applies to
+        # everything: 95% on every dimension, branches included. R309's four — the snapshot, its resolver and
+        # the two verdict modules — are held to 100/100/100/100 by their own suites; the driver is not in this
+        # list because it needs a τ² checkout to import.
         run: |
           set -euo pipefail
           npx vitest run --coverage \
             --coverage.include='packages/microglia/src/eval/tau2-held.ts' \
             --coverage.include='packages/microglia/src/eval/three-arm.ts' \
             --coverage.include='packages/microglia/src/eval/tau2-arm-kind.ts' \
+            --coverage.include='packages/microglia/src/eval/store-snapshot.ts' \
+            --coverage.include='packages/microglia/src/eval/store-source.ts' \
+            --coverage.include='packages/microglia/src/eval/l4-revert.ts' \
+            --coverage.include='packages/microglia/src/eval/paired-verdict.ts' \
             --coverage.thresholds.lines=95 \
             --coverage.thresholds.branches=95 \
             --coverage.thresholds.functions=95 \
@@ -98,6 +106,10 @@ jobs:
             packages/microglia/src/eval/__tests__/tau2-held.test.ts \
             packages/microglia/src/eval/__tests__/three-arm.test.ts \
             packages/microglia/src/eval/__tests__/tau2-arm-kind.test.ts \
+            packages/microglia/src/eval/__tests__/store-snapshot.test.ts \
+            packages/microglia/src/eval/__tests__/store-source.test.ts \
+            packages/microglia/src/eval/__tests__/l4-revert.test.ts \
+            packages/microglia/src/eval/__tests__/paired-verdict.test.ts \
             packages/microglia/src/eval/__tests__/three-arm-bin.test.ts \
             packages/ui/src/__tests__/three-arm-state.test.ts
 
@@ -132,6 +144,36 @@ jobs:
           grep -q 'additive: residue 0.00e+0pp' "$DIR/reading.txt"
           # And the check reads the file it just wrote, which is the only direction that catches a hand edit.
           POC_RESULT_DIR="$DIR" npx tsx packages/microglia/src/eval/bin/three-arm.ts --check
+
+      - name: The store guard, on the shapes it will meet
+        # R309 moved this script's question from "did the two arms build the same store?" to "were they
+        # served one store?", so the shapes it must refuse grew: two digests, two files with one digest, a
+        # sample that disagrees with an asserted identity. The self-test is those shapes, and running it
+        # here means a guard that stopped refusing something fails before the dispatch spends anything.
+        run: python3 scripts/check-arm-store.py --self-test
+
+      - name: Refuse a dispatch that describes two stores
+        # The driver's own refusals, as a dispatch would hit them: a restore beside a write, a pin beside a
+        # restore, a pass or a floor over a restored store, and a restore on the declared-empty arm.
+        run: |
+          set -euo pipefail
+          node -e '
+            const { storeSourceOf } = require("./packages/microglia/dist/eval/store-source.js");
+            const base = { consolidates: false, supportFloor: false };
+            const bad = [
+              () => storeSourceOf({ ...base, storeFile: "/a.json", storeWrite: "/b.json" }),
+              () => storeSourceOf({ ...base, storeFile: "/a.json", pinFile: "eval/pins/r92-retail.json" }),
+              () => storeSourceOf({ ...base, storeFile: "/a.json", consolidates: true }),
+              () => storeSourceOf({ ...base, storeFile: "/a.json", supportFloor: true }),
+              () => storeSourceOf({ ...base, storeFile: "/a.json", declaresEmptyStore: true }),
+            ];
+            for (const call of bad) {
+              let threw = false;
+              try { call(); } catch { threw = true; }
+              if (!threw) { console.error("a store source describing two experiments was accepted"); process.exit(1); }
+            }
+            console.log("the resolver refuses every shape that names two stores");
+          '
 
       - name: Refuse a grid that is not three arms
         # The resolver's refusals, asserted as the dispatch would hit them: a spelling it would otherwise
@@ -188,10 +230,14 @@ jobs:
           TEST="${{ github.event.inputs.test_tasks || '12' }}"
           TRAIN="${{ github.event.inputs.train_tasks || '8' }}"
           PIN="${{ github.event.inputs.store_pin || '' }}"
+          STORE="${{ github.event.inputs.store_file || '' }}"
           # A pinned dispatch buys no learn episodes: the half is rebuilt from the id list. That is what
           # pays for the benchmark's own 40 held-out tasks inside the same round budget, and it is why the
           # ceiling is stated per shape rather than as one number that has to be re-derived by the caller.
-          if [ -n "$PIN" ]; then CEILING=40; LEDGER="three arms, no learn half"; else CEILING=24; LEDGER="plus a learn half on the two arms with a store"; fi
+          # R309: a snapshot buys the learn half twice over — the restoring arm distils nothing at all —
+          # so a dispatch that names one is the cheapest shape the grid has, and the ceiling stays at the
+          # benchmark's own held-out half.
+          if [ -n "$STORE" ]; then CEILING=40; LEDGER="three arms, one restored store, no learn half"; elif [ -n "$PIN" ]; then CEILING=40; LEDGER="three arms, no learn half"; else CEILING=24; LEDGER="plus a learn half on the two arms with a store"; fi
           if [ "$TEST" -gt "$CEILING" ]; then
             echo "::error::three arms at $TEST held-out tasks is above the round's budget ($CEILING is the ceiling for $LEDGER)"
             exit 11
@@ -200,7 +246,15 @@ jobs:
             echo "::error::store_pin names '$PIN', which is not in this checkout"
             exit 12
           fi
-          echo "grid: 3 arms x $TEST test task(s), $LEDGER, pin='${PIN:-none}', train cap $TRAIN" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -n "$STORE" ] && [ ! -f "${GITHUB_WORKSPACE}/${STORE}" ]; then
+            echo "::error::store_file names '$STORE', which is not in this checkout"
+            exit 13
+          fi
+          if [ -n "$STORE" ] && [ -n "$PIN" ]; then
+            echo "::error::store_file and store_pin name two experiments: a restored store has no learn half, so the pin would be a variable that changed nothing"
+            exit 14
+          fi
+          echo "grid: 3 arms x $TEST test task(s), $LEDGER, pin='${PIN:-none}', store='${STORE:-none}', train cap $TRAIN" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -306,8 +360,24 @@ jobs:
           # The reference arm first: it is the cheapest and the only one that can fail without a store,
           # so a dispatch that dies on the provider dies before the two arms that learn have paid for it.
           run_arm reference TAU_MEMORY=false
-          run_arm held TAU_HELD=first-pack
-          run_arm memory
+
+          # R309: one store, two arms, and the order is the treatment.
+          #
+          # A dispatch given a committed snapshot serves BOTH memory arms from it and neither builds a
+          # store. A dispatch without one has the held arm write the store it built and the memory arm
+          # restore exactly those bytes — so the two arms differ by how the store is *used* and by nothing
+          # about how it was *written*. Either way the memory arm runs no learn half, which is where the
+          # five-point run-to-run swing came from, and the pin is blanked because a restored store has no
+          # half for a pin to describe (the driver refuses the pair rather than leaving an inert variable).
+          SHARED="${ARMS}/store.json"
+          STORE_FILE="${{ github.event.inputs.store_file || '' }}"
+          if [ -n "$STORE_FILE" ]; then
+            run_arm held TAU_HELD=first-pack TAU_PIN_FILE= TAU_STORE_FILE="$STORE_FILE"
+            run_arm memory TAU_PIN_FILE= TAU_STORE_FILE="$STORE_FILE"
+          else
+            run_arm held TAU_HELD=first-pack TAU_STORE_WRITE="$SHARED"
+            run_arm memory TAU_PIN_FILE= TAU_STORE_FILE="$SHARED"
+          fi
 
       - name: What each arm's store held, before the reading is read
         # Two arms build a store each, from the same tasks and the same model. The distillation is a sampled
@@ -343,11 +413,14 @@ jobs:
         # so the contract job can run them against fixtures without a provider: this step's first version
         # read `tau2.pin` while the driver writes `learning.pin`, and it failed a grid whose arms were both
         # pinned after the episodes had been paid for.
-        if: github.event.inputs.store_pin != ''
+        if: github.event.inputs.store_pin != '' || github.event.inputs.store_file != ''
         run: |
           set -euo pipefail
-          python3 scripts/check-arm-store.py "${RUNNER_TEMP}/arms" "${{ github.event.inputs.store_pin }}" \
-            | tee -a "$GITHUB_STEP_SUMMARY"
+          # `--require-one-store` because from R309 on the two arms are served one store by construction:
+          # the digests in their artefacts must be one string, and the samples beside them must agree. The
+          # flag turns the second half of that from a measurement into a gate.
+          python3 scripts/check-arm-store.py "${RUNNER_TEMP}/arms" "${{ github.event.inputs.store_pin || github.event.inputs.store_file }}" \
+            --require-one-store | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: The decomposition
         run: |
@@ -368,6 +441,7 @@ jobs:
           name: host-arms
           path: |
             ${{ runner.temp }}/arms/**/poc-l4.json
+            ${{ runner.temp }}/arms/store.json
             ${{ runner.temp }}/arms/**/.volatile/*.json
             ${{ runner.temp }}/arms/reading/poc-three-arm.json
           if-no-files-found: warn

@@ -4341,3 +4341,21 @@ the product's actual claim, and it is the term a two-arm reading hides inside th
 The three-arm decomposition, with each contrast's interval, its verdict and the sample's resolution. It is
 written to `eval/results/poc-three-arm.json` and also emitted as a `STATE_DELTA` patch at `/hostArms`, so a
 presentation layer can show the measurement without a second pipeline.
+
+## Store snapshot (`TAU_STORE_FILE`, `TAU_STORE_WRITE`)
+
+A store written to a JSON file and served from it, so that two arms can be given the same one. The file holds
+the items and a `sha256` digest of their canonical form (keys sorted, `Infinity` written as `null` where JSON
+forces it and restored as `Infinity` on load). The reader recomputes the digest **before** writing the first
+item, so an edited or truncated file leaves an empty store rather than a half-populated one. Distinct from a
+`store_pin` — that fixes *which tasks* taught, and a sampled distiller still writes different words for them;
+a snapshot fixes the words.
+
+## Under-powered revert (`below-bar-under-powered`)
+
+A verdict branch, added in R309: the delta is below the −5 pp bar with a served pack, but the pair either has
+fewer than 40 tasks or carries an interval that still contains zero. It does **not** fire — nothing is
+reverted — and it is a branch of its own rather than `clear`, because "the bar was crossed on a sample that
+could not have measured it" and "the bar was not crossed" call for different next steps. R308 is the reading
+that bought it: −8.33 pp on 24 tasks whose own interval was ±21 pp, with 0.01 pp deciding whether the memory
+would be reverted.

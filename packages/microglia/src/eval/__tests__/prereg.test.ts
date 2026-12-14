@@ -2543,3 +2543,61 @@ describe('the serve rotation header', () => {
     expect(readPrereg(VALID, FILE).prereg?.serveRotation).toBeUndefined();
   });
 });
+
+describe('storeFile, the store as a file', () => {
+  const HEADER = [
+    '---',
+    'id: R309-the-store-as-a-file',
+    'step: R309',
+    'opened: 2026-12-14',
+    'arms: memory',
+    'sample: 120',
+    'gates: V1,V2',
+    '---',
+    '',
+  ].join('\n');
+  const BODY =
+    '## Prediction\n\n- both arms are served one store\n\n' +
+    '## Refutation\n\n- two digests prove the file did not fix the store\n';
+
+  function withHeader(extra: string): string {
+    return `${HEADER.replace(/^---\n/, `---\n${extra}\n`)}${BODY}`;
+  }
+
+  it('reads a snapshot under eval/stores', () => {
+    const reading = readPrereg(withHeader('storeFile: eval/stores/r309-retail.json'), 'R309-the-store-as-a-file.md');
+    expect(reading.problems).toEqual([]);
+    expect(reading.prereg?.storeFile).toBe('eval/stores/r309-retail.json');
+  });
+
+  it('refuses a path outside the stores directory', () => {
+    // Same rule as a pin and for the same reason: a header a paid dispatch reads must not be able to name
+    // a file this repository never reviewed.
+    expect(problemsOf(withHeader('storeFile: /etc/passwd'), 'R309-the-store-as-a-file.md')).toEqual([
+      "header 'storeFile': '/etc/passwd' is not a snapshot under eval/stores/",
+    ]);
+    for (const bad of ['stores/r309.json', 'eval/stores/../pins/r92-retail.json', 'eval/stores/x.txt']) {
+      expect(problemsOf(withHeader(`storeFile: ${bad}`), 'R309-the-store-as-a-file.md')).toHaveLength(1);
+    }
+  });
+
+  it('refuses a snapshot and a pin together, because one of the two names nothing', () => {
+    // The driver refuses this pair as well. Two refusals for one contradiction is deliberate: a
+    // registration is read at ¥0 and a dispatch is refused at ¥0, and neither should depend on the other
+    // having been run.
+    expect(
+      problemsOf(
+        withHeader('storeFile: eval/stores/r309-retail.json\nstorePin: eval/pins/r92-retail.json'),
+        'R309-the-store-as-a-file.md',
+      ),
+    ).toEqual([
+      "headers 'storeFile' and 'storePin': a restored store has no learn half, so the pin would name a variable that changed nothing — unset storePin rather than leave it to be credited with the result",
+    ]);
+  });
+
+  it('leaves the field absent when the registration restores nothing', () => {
+    const reading = readPrereg(withHeader('storePin: eval/pins/r92-retail.json'), 'R309-the-store-as-a-file.md');
+    expect(reading.problems).toEqual([]);
+    expect(reading.prereg?.storeFile).toBeUndefined();
+  });
+});

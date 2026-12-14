@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 5,960 | **0** |
 | `core` | 82 | 22,842 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 206 | 61,693 | 34, each with a written reason |
+| `eval` | 208 | 62,163 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1518,10 +1518,24 @@ distiller's wording, so the dispatch measures it: `storeIdentical`, the shared-s
 character totals are printed before the reading, and a difference is reported beside `selection` rather than
 left to be discovered inside it.
 
+**One store, served twice.** A pin fixes *which tasks* taught and nothing about the words, so R309 added the
+other half: a store written to a snapshot (`TAU_STORE_WRITE`) and served from it (`TAU_STORE_FILE`). The file
+carries the items and a `sha256` of their canonical form; the reading arm recomputes it before writing the
+first item, so an edited file leaves an empty store rather than a half-populated one. A dispatch either serves
+both memory arms from one committed snapshot under `eval/stores/`, or has the held arm write the store and the
+memory arm restore exactly those bytes — either way the two arms differ by how the store is *used* and by
+nothing about how it was *written*, and the memory arm buys no learn half at all. The CI guard asserts the two
+digests are one string, which turns "one store" from a measurement into a gate.
+
+The revert rule moved with it. A below-−5 pp delta with a served pack now also needs the pair to have resolved
+that bar — an interval whose upper end is below zero, or at least forty paired tasks. R308 is why: `−8.33 pp` on
+24 tasks whose own interval was ±21 pp fired the old rule, and 0.01 pp decided whether the memory would be
+reverted. Below the floor the verdict is `below-bar-under-powered` rather than `clear`, so the reading is kept
+and nothing is reverted on it.
+
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
-numbers mean when they disagree, and for the one thing the grid cannot tell you: two arms distil two stores,
-and a sampled model writes them in different words.
+numbers mean when they disagree, and for the two ways the grid can be served one store.
 
 ## Repository layout
 
@@ -1560,7 +1574,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,402 tests**; the branch arms that remain uncovered are
+**99.83 / 99.48 / 99.92 / 99.83** over **8,451 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 
