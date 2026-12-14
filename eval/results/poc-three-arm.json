@@ -1,0 +1,377 @@
+{
+  "id": "poc-three-arm",
+  "title": "Three arms of one grid: what the store knows, and what choosing per request is worth",
+  "source": {
+    "reference": "eval/results/history/r307-arm-reference.json",
+    "held": "eval/results/history/r307-arm-held.json",
+    "live": "eval/results/history/r307-arm-memory.json"
+  },
+  "arms": {
+    "reference": {
+      "servedPacks": 0,
+      "tasks": [
+        {
+          "id": "retail/5",
+          "passed_all": false
+        },
+        {
+          "id": "retail/12",
+          "passed_all": true
+        },
+        {
+          "id": "retail/17",
+          "passed_all": true
+        },
+        {
+          "id": "retail/18",
+          "passed_all": true
+        },
+        {
+          "id": "retail/26",
+          "passed_all": true
+        },
+        {
+          "id": "retail/27",
+          "passed_all": false
+        },
+        {
+          "id": "retail/32",
+          "passed_all": true
+        },
+        {
+          "id": "retail/33",
+          "passed_all": true
+        },
+        {
+          "id": "retail/36",
+          "passed_all": true
+        },
+        {
+          "id": "retail/38",
+          "passed_all": false
+        },
+        {
+          "id": "retail/39",
+          "passed_all": false
+        },
+        {
+          "id": "retail/40",
+          "passed_all": true
+        },
+        {
+          "id": "retail/42",
+          "passed_all": true
+        },
+        {
+          "id": "retail/45",
+          "passed_all": false
+        },
+        {
+          "id": "retail/49",
+          "passed_all": true
+        },
+        {
+          "id": "retail/51",
+          "passed_all": true
+        },
+        {
+          "id": "retail/53",
+          "passed_all": true
+        },
+        {
+          "id": "retail/55",
+          "passed_all": true
+        },
+        {
+          "id": "retail/56",
+          "passed_all": true
+        },
+        {
+          "id": "retail/100",
+          "passed_all": true
+        },
+        {
+          "id": "retail/101",
+          "passed_all": true
+        },
+        {
+          "id": "retail/102",
+          "passed_all": true
+        },
+        {
+          "id": "retail/108",
+          "passed_all": false
+        },
+        {
+          "id": "retail/111",
+          "passed_all": true
+        }
+      ]
+    },
+    "held": {
+      "servedPacks": 1,
+      "tasks": [
+        {
+          "id": "retail/5",
+          "passed_all": true
+        },
+        {
+          "id": "retail/12",
+          "passed_all": true
+        },
+        {
+          "id": "retail/17",
+          "passed_all": true
+        },
+        {
+          "id": "retail/18",
+          "passed_all": true
+        },
+        {
+          "id": "retail/26",
+          "passed_all": true
+        },
+        {
+          "id": "retail/27",
+          "passed_all": false
+        },
+        {
+          "id": "retail/32",
+          "passed_all": true
+        },
+        {
+          "id": "retail/33",
+          "passed_all": true
+        },
+        {
+          "id": "retail/36",
+          "passed_all": true
+        },
+        {
+          "id": "retail/38",
+          "passed_all": true
+        },
+        {
+          "id": "retail/39",
+          "passed_all": true
+        },
+        {
+          "id": "retail/40",
+          "passed_all": true
+        },
+        {
+          "id": "retail/42",
+          "passed_all": true
+        },
+        {
+          "id": "retail/45",
+          "passed_all": true
+        },
+        {
+          "id": "retail/49",
+          "passed_all": true
+        },
+        {
+          "id": "retail/51",
+          "passed_all": true
+        },
+        {
+          "id": "retail/53",
+          "passed_all": true
+        },
+        {
+          "id": "retail/55",
+          "passed_all": false
+        },
+        {
+          "id": "retail/56",
+          "passed_all": true
+        },
+        {
+          "id": "retail/100",
+          "passed_all": true
+        },
+        {
+          "id": "retail/101",
+          "passed_all": true
+        },
+        {
+          "id": "retail/102",
+          "passed_all": true
+        },
+        {
+          "id": "retail/108",
+          "passed_all": true
+        },
+        {
+          "id": "retail/111",
+          "passed_all": true
+        }
+      ]
+    },
+    "live": {
+      "servedPacks": 24,
+      "tasks": [
+        {
+          "id": "retail/5",
+          "passed_all": true
+        },
+        {
+          "id": "retail/12",
+          "passed_all": true
+        },
+        {
+          "id": "retail/17",
+          "passed_all": true
+        },
+        {
+          "id": "retail/18",
+          "passed_all": true
+        },
+        {
+          "id": "retail/26",
+          "passed_all": true
+        },
+        {
+          "id": "retail/27",
+          "passed_all": true
+        },
+        {
+          "id": "retail/32",
+          "passed_all": true
+        },
+        {
+          "id": "retail/33",
+          "passed_all": true
+        },
+        {
+          "id": "retail/36",
+          "passed_all": false
+        },
+        {
+          "id": "retail/38",
+          "passed_all": true
+        },
+        {
+          "id": "retail/39",
+          "passed_all": false
+        },
+        {
+          "id": "retail/40",
+          "passed_all": true
+        },
+        {
+          "id": "retail/42",
+          "passed_all": true
+        },
+        {
+          "id": "retail/45",
+          "passed_all": true
+        },
+        {
+          "id": "retail/49",
+          "passed_all": true
+        },
+        {
+          "id": "retail/51",
+          "passed_all": true
+        },
+        {
+          "id": "retail/53",
+          "passed_all": true
+        },
+        {
+          "id": "retail/55",
+          "passed_all": true
+        },
+        {
+          "id": "retail/56",
+          "passed_all": true
+        },
+        {
+          "id": "retail/100",
+          "passed_all": false
+        },
+        {
+          "id": "retail/101",
+          "passed_all": true
+        },
+        {
+          "id": "retail/102",
+          "passed_all": true
+        },
+        {
+          "id": "retail/108",
+          "passed_all": true
+        },
+        {
+          "id": "retail/111",
+          "passed_all": false
+        }
+      ]
+    }
+  },
+  "reading": {
+    "knowledge": {
+      "left": "reference",
+      "right": "held",
+      "paired": 24,
+      "deltaPp": 16.666666666666664,
+      "ciLowPp": 0,
+      "ciHighPp": 37.5,
+      "p": 0.21874999999999992,
+      "lost": 1,
+      "gained": 5,
+      "detectablePp": 28.597792746993605,
+      "verdict": "UNRESOLVED",
+      "reason": "16.67pp at p=0.2187 with n=24 pairs does not clear the 28.60pp the sample can resolve; no effect larger than 28.60pp in either direction was shown"
+    },
+    "selection": {
+      "left": "held",
+      "right": "live",
+      "paired": 24,
+      "deltaPp": -8.333333333333332,
+      "ciLowPp": -29.166666666666668,
+      "ciHighPp": 12.5,
+      "p": 0.6875000000000013,
+      "lost": 4,
+      "gained": 2,
+      "detectablePp": 28.597792746993605,
+      "verdict": "HARM",
+      "reason": "l4-paired -8.33pp is below the -5pp bar with 24 served packs; significance is not required on this branch; revert on the reading"
+    },
+    "net": {
+      "left": "reference",
+      "right": "live",
+      "paired": 24,
+      "deltaPp": 8.333333333333332,
+      "ciLowPp": -12.5,
+      "ciHighPp": 29.166666666666668,
+      "p": 0.7265624999999999,
+      "lost": 3,
+      "gained": 5,
+      "detectablePp": 33.021886681411765,
+      "verdict": "UNRESOLVED",
+      "reason": "8.33pp at p=0.7266 with n=24 pairs does not clear the 33.02pp the sample can resolve; no effect larger than 33.02pp in either direction was shown"
+    },
+    "additivityPp": 0
+  },
+  "stateDelta": [
+    {
+      "op": "add",
+      "path": "/hostArms",
+      "value": {
+        "knowledgePp": 16.666666666666664,
+        "selectionPp": -8.333333333333332,
+        "netPp": 8.333333333333332,
+        "knowledgeHalfWidthPp": 18.75,
+        "selectionHalfWidthPp": 20.833333333333336,
+        "netHalfWidthPp": 20.833333333333336,
+        "knowledge": "UNRESOLVED",
+        "selection": "HARM",
+        "net": "UNRESOLVED",
+        "paired": 24
+      }
+    }
+  ]
+}
