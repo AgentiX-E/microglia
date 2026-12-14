@@ -112,3 +112,23 @@ record, because the reading is recomputed from its own rows and the rule that gr
 check working — the record was not edited by hand, it was re-derived with `--rewrite` — and the prediction is
 stated here as what it can actually claim: the amendment moves the reading it was written for, and nothing
 else.
+
+## A second correction, made after the dispatch stopped before evaluation
+
+The first dispatch of this registration stopped on the memory arm before it ran any episode, on two mechanism
+defects, neither of which touches a result:
+
+- The workflow's `train_tasks` defaulted to 8, while this registration names 74. A pin intersects the split's
+  learn half, so the fifteen-failure list contributed `1 of 8` and the held arm wrote a one-item snapshot.
+  The prediction above reads `stored is 15` because the registration was written for 74; the re-dispatch passes
+  `train_tasks=74`.
+- The memory arm's store was restored correctly and then refused by `V0-instrument-ready`: `funnelVerdict`
+  reads a chain from a correction to a stored item, and a restored arm has none (`0 admitted -> 1 stored`).
+  The funnel now carries `restored: N` and `V0` grades it with `restoredVerdict` (no learning stage carried
+  anything, `stored` equals `restored`, at least one item servable). The same round found that `restored` and
+  `storeDigest` were dropped by the hand-written `learning` projection of the arm record; both are now declared
+  in `LEARNING_FIELDS` and carried.
+
+The reference and held arms of that stopped dispatch did run to completion and their logs print rates; no
+`selection` was computed from that partial grid and those rates are not read as a result. The re-dispatch under
+the corrected mechanism is the registered reading.

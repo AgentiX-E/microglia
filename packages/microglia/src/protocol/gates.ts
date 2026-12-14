@@ -713,6 +713,16 @@ export type FunnelInput = {
   readonly asked?: number;
   /** Claims the parser parsed and did not keep, by reason. */
   readonly dropped?: Readonly<Record<string, number>>;
+  /**
+   * R309: items loaded from a store snapshot, when the arm was served rather than learned.
+   *
+   * A restored arm has no learning chain by definition: the store it serves was written by whichever
+   * dispatch produced the file. Without this field its funnel is indistinguishable from a broken
+   * memory arm's, and `funnelVerdict` refuses it — `0 admitted -> N stored` — after the restore has
+   * already happened. Present, the counts above are required to be zero and the store's own count is
+   * the population the verdict grades.
+   */
+  readonly restored?: number;
 };
 
 
@@ -841,6 +851,59 @@ export function declaredEmptyVerdict(funnel: FunnelInput): FunnelVerdict {
 }
 
 /**
+ * The same question for an arm that was served from a snapshot rather than learned.
+ *
+ * A restored arm's store arrived whole from a file, so the chain from a correction to an admitted item
+ * did not run and requiring it to carry something would refuse every restored arm. The predicate is not
+ * waived but replaced with the two claims a restore actually makes: the arm distilled nothing of its
+ * own (otherwise its store is two stores and the digest names neither), and the snapshot is exactly the
+ * store that serves a reachable item.
+ */
+export function restoredVerdict(funnel: FunnelInput): FunnelVerdict {
+  if (funnel.restored === undefined) {
+    return {
+      ready: false,
+      reason:
+        'the arm carries no restored count: a funnel is a chain from a correction to a servable rule, ' +
+        'and this arm has no correction stage, so the population it was served has to be named',
+    };
+  }
+  const restored = funnel.restored;
+  const learned: readonly (readonly [string, number])[] = [
+    ['corrections', funnel.corrections],
+    ['asked', funnel.asked ?? 0],
+    ['candidates', funnel.candidates],
+    ['admitted', funnel.admitted],
+  ];
+  const carried = learned.find(([, count]) => count !== 0);
+  if (carried !== undefined) {
+    return {
+      ready: false,
+      reason:
+        `the arm restored ${String(restored)} item(s) and its ${carried[0]} stage carried ` +
+        `${String(carried[1])}: a restored arm must not also learn, because the store it serves is the file's`,
+    };
+  }
+  if (funnel.stored !== restored || funnel.servable > funnel.stored) {
+    return {
+      ready: false,
+      reason:
+        `the snapshot carried ${String(restored)} item(s), the store holds ${String(funnel.stored)} and ` +
+        `${String(funnel.servable)} are servable: a count was taken over a different population than the ` +
+        'snapshot it is used to explain',
+    };
+  }
+  if (funnel.servable === 0) {
+    return {
+      ready: false,
+      reason:
+        `the snapshot holds ${String(restored)} item(s) and none is reachable by the recall scope this arm asks in`,
+    };
+  }
+  return { ready: true, reason: 'every restored item is stored and a servable one is reachable' };
+}
+
+/**
  * `V0`'s sentence: the chain as it ran, and the stage that broke when one did.
  *
  * A funnel is read to answer one question — *where did it stop* — and a sentence that reported only
@@ -859,9 +922,12 @@ export function funnelReading(funnel: FunnelInput, verdict: FunnelVerdict): stri
   // rather than printed as a zero.
   const asked = funnel.asked === undefined ? '' : `${String(funnel.asked)} asked -> `;
   const chain =
-    `${String(funnel.corrections)} correction(s) -> ${asked}${String(funnel.candidates)} candidate(s) -> ` +
-    `${String(funnel.admitted)} admitted -> ${String(funnel.stored)} stored -> ` +
-    `${String(funnel.servable)} servable`;
+    funnel.restored === undefined
+      ? `${String(funnel.corrections)} correction(s) -> ${asked}${String(funnel.candidates)} candidate(s) -> ` +
+        `${String(funnel.admitted)} admitted -> ${String(funnel.stored)} stored -> ` +
+        `${String(funnel.servable)} servable`
+      : `restored ${String(funnel.restored)} item(s) -> ${String(funnel.stored)} stored -> ` +
+        `${String(funnel.servable)} servable`;
   const tail = refusals.length === 0 ? '' : ` (${refusals.join(', ')})`;
   return verdict.ready ? `${chain}${tail}` : `${chain}${tail}: ${verdict.reason}`;
 }
@@ -937,12 +1003,19 @@ function protocolGateList(input: ProtocolGateInput & ScenarioGateInput): readonl
     // declare it is the defect this gate exists to catch, and reading the emptiness as the
     // declaration would let it through.
     const declaredEmpty = input.declaredEmptyStore === true;
-    const verdict = declaredEmpty ? declaredEmptyVerdict(funnel) : funnelVerdict(funnel);
+    const restored = funnel.restored !== undefined;
+    const verdict = declaredEmpty
+      ? declaredEmptyVerdict(funnel)
+      : restored
+        ? restoredVerdict(funnel)
+        : funnelVerdict(funnel);
     gates.push({
       id: 'V0-instrument-ready',
       criterion: declaredEmpty
         ? 'a declared-empty arm carried nothing at every stage, which is what it declared'
-        : 'every stage from a correction to a servable rule carried something, and the stages reconcile',
+        : restored
+          ? 'a restored arm distilled nothing of its own, and its snapshot is the whole store with a servable item'
+          : 'every stage from a correction to a servable rule carried something, and the stages reconcile',
       actual: funnelReading(funnel, verdict),
       pass: verdict.ready,
       blocking: true,

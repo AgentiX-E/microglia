@@ -1018,6 +1018,17 @@ describe('the projection has a decision for every field, and keeps it', () => {
         tasks: 57,
         corpus: '/work/.tau2-bench/data/tau2/domains/retail/tasks.json',
       },
+      // R309: the two halves of "one store, served twice" — the file a restored arm read and the
+      // digest a writing arm produced. Both entered the record through spreads and were dropped by the
+      // hand-written `learning` projection until these fields were declared.
+      restored: {
+        file: 'eval/stores/r309-retail.json',
+        count: 1,
+        digest: '3fbd570f55b3d6e9',
+        source: { domain: 'retail', pin: 'R92', arm: 'held' },
+      },
+      storeDigest: '3fbd570f55b3d6e9',
+      storeCount: 1,
     };
     const record = armRecordFromDriver({ ...full(), learning });
     const out = record.learning as unknown as Record<string, unknown>;

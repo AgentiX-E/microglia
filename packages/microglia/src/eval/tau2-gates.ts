@@ -211,6 +211,20 @@ export type Tau2ArmRecord = {
     readonly candidates?: number;
     readonly events?: number;
     readonly llmFailed?: number;
+    /** R309: the snapshot a restored arm was served, and its digest. */
+    readonly restored?: {
+      readonly file: string;
+      readonly count: number;
+      readonly digest: string;
+      readonly source: {
+        readonly domain: string;
+        readonly pin?: string;
+        readonly arm?: string;
+      };
+    };
+    /** R309: the store a writing arm produced, so the pair is two digests that must match. */
+    readonly storeDigest?: string;
+    readonly storeCount?: number;
   };
   /**
    * R53: whether the agent acted at all in each episode, per task.

@@ -870,6 +870,7 @@ export {
   declaredEmptyVerdict,
   funnelReading,
   funnelVerdict,
+  restoredVerdict,
   type FunnelVerdict,
 } from '@agentix-e/microglia/protocol';
 

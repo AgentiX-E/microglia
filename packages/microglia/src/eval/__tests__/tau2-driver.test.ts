@@ -10,6 +10,8 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { createKnowledgeItem, defaultPolicy } from '../../protocol/index.js';
+import { snapshotOf } from '../store-snapshot.js';
 
 /**
  * The L4 driver's orchestration, against a stand-in for τ²-bench.
@@ -218,6 +220,80 @@ describe('the L4 driver', () => {
       delete process.env['TAU_WORKDIR'];
       delete process.env['DEEPSEEK_API_KEY'];
       delete process.env['TAU_DISTILL_MODEL'];
+    }
+  }, 60_000);
+
+  it('serves a restored snapshot with no learn half, and grades it by what the file carried', async () => {
+    // R309's dispatch failed here: the store was restored from the file, and the funnel gate then graded
+    // it by the learning chain the arm never ran — `0 admitted -> 1 stored` — and refused the arm before
+    // its evaluation. The mechanism had worked; the predicate had not been told what a restored arm is.
+    const { dir, executable } = stubRunner();
+    const now = 1_700_000_000_000;
+    const item = createKnowledgeItem(
+      {
+        namespace: 'retail',
+        kind: 'constraint',
+        scope: { task: 'retail/exchange', domain: 'retail', intent: 'refund' },
+        statement: 'An exchange of a delivered item inside 30 days is a refund, not a return.',
+        evidence: { feedbackId: 'fb_1', runId: 'run_1', at: now, weight: 0.9 },
+        trust: 0.9,
+        dedupeKey: 'k1',
+      },
+      defaultPolicy,
+      now,
+      'k_1',
+    );
+    const snapshot = snapshotOf([item], { domain: 'retail', arm: 'held' });
+    const snapshotPath = join(dir, 'store.json');
+    writeFileSync(snapshotPath, JSON.stringify(snapshot), 'utf8');
+    process.env['TAU_PYTHON'] = executable;
+    process.env['TAU_MEMORY'] = 'true';
+    process.env['TAU_TRIALS'] = '1';
+    process.env['TAU_TRAIN_SHARE'] = '0.5';
+    process.env['TAU_WORKDIR'] = dir;
+    process.env['TAU_STORE_FILE'] = snapshotPath;
+    process.env['TAU_DISTILL_MODEL'] = 'deepseek/deepseek-chat';
+    process.env['DEEPSEEK_API_KEY'] = 'test-key';
+    vi.stubGlobal('fetch', async () => {
+      throw new Error('a restored arm must not call a model');
+    });
+    try {
+      const driver = await import('../bin/tau2-driver.js?case=restore');
+      await driver.run();
+      const record = driver.instrument();
+      expect(record?.learning).toEqual(
+        expect.objectContaining({
+          rows: 0,
+          distilled: 0,
+          restored: {
+            file: snapshotPath,
+            count: 1,
+            digest: snapshot.digest,
+            source: { domain: 'retail', arm: 'held' },
+          },
+        }),
+      );
+      expect(record?.funnel).toEqual(
+        expect.objectContaining({
+          corrections: 0,
+          asked: 0,
+          candidates: 0,
+          admitted: 0,
+          stored: 1,
+          servable: 1,
+          restored: 1,
+        }),
+      );
+    } finally {
+      vi.unstubAllGlobals();
+      delete process.env['TAU_PYTHON'];
+      delete process.env['TAU_MEMORY'];
+      delete process.env['TAU_TRIALS'];
+      delete process.env['TAU_TRAIN_SHARE'];
+      delete process.env['TAU_WORKDIR'];
+      delete process.env['TAU_STORE_FILE'];
+      delete process.env['TAU_DISTILL_MODEL'];
+      delete process.env['DEEPSEEK_API_KEY'];
     }
   }, 60_000);
 

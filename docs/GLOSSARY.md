@@ -4351,6 +4351,15 @@ item, so an edited or truncated file leaves an empty store rather than a half-po
 `store_pin` — that fixes *which tasks* taught, and a sampled distiller still writes different words for them;
 a snapshot fixes the words.
 
+## Restored funnel (`restoredVerdict`)
+
+An arm's funnel (`corrections -> asked -> candidates -> admitted -> stored -> servable`) describes how the
+store was built. A restored arm was served a snapshot and built nothing, so its funnel carries `restored: N`
+and `V0` grades it with `restoredVerdict` instead of `funnelVerdict`: the learning stages must be zero, the
+store must hold exactly the `N` restored items, and at least one item must be servable in the recall scope.
+The first R309 dispatch restored its store correctly and was refused by the learning predicate on
+`0 admitted -> 1 stored`; this predicate is what tells a restored store from a broken one.
+
 ## Under-powered revert (`below-bar-under-powered`)
 
 A verdict branch, added in R309: the delta is below the −5 pp bar with a served pack, but the pair either has

@@ -93,6 +93,7 @@ import {
   funnelReading,
   funnelVerdict,
   declaredEmptyVerdict,
+  restoredVerdict,
   resolveArmKind,
   declaresEmptyStore,
   holdsAnswerFixed,
@@ -2076,6 +2077,9 @@ export async function run(): Promise<readonly PassAtKInput[]> {
     admitted: distillReport.created + distillReport.merged,
     stored: knowledge.length,
     servable: census.servable,
+    // R309: the population a restored arm was served, so the predicate grades the snapshot rather than
+    // the learning chain this arm never ran. Absent on a built store, where the chain is the population.
+    ...(restored === undefined ? {} : { restored: restored.count }),
     refused:
       distillReport.rejectedUnsafe +
       distillReport.rejectedBorrowed +
@@ -2156,7 +2160,12 @@ export async function run(): Promise<readonly PassAtKInput[]> {
       `the trace arm read 0 traces from ${String(corrections.length)} correction(s): the learning document carries no simulate messages, so the unit under test did not run`,
     );
   }
-  const funnelState = DECLARED_EMPTY ? declaredEmptyVerdict(funnel) : funnelVerdict(funnel);
+  const funnelState =
+    DECLARED_EMPTY
+      ? declaredEmptyVerdict(funnel)
+      : restored === undefined
+        ? funnelVerdict(funnel)
+        : restoredVerdict(funnel);
   if (!funnelState.ready) {
     // A run whose pipeline did not carry anything has no reading to publish, and evaluating it would
     // spend the expensive half of the dispatch producing a number about an empty store. Recorded as

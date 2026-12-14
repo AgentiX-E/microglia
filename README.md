@@ -851,10 +851,10 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `protocol` | 20 | 5,960 | **0** |
+| `protocol` | 20 | 6,033 | **0** |
 | `core` | 82 | 22,842 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 208 | 62,163 | 34, each with a written reason |
+| `eval` | 208 | 62,206 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1525,7 +1525,9 @@ first item, so an edited file leaves an empty store rather than a half-populated
 both memory arms from one committed snapshot under `eval/stores/`, or has the held arm write the store and the
 memory arm restore exactly those bytes — either way the two arms differ by how the store is *used* and by
 nothing about how it was *written*, and the memory arm buys no learn half at all. The CI guard asserts the two
-digests are one string, which turns "one store" from a measurement into a gate.
+digests are one string, which turns "one store" from a measurement into a gate. A restored arm carries
+`restored: N` in its funnel and is graded by `restoredVerdict` — no learning stages, exactly the snapshot's
+items stored, at least one servable — because grading it by the learning chain refuses a restore that worked.
 
 The revert rule moved with it. A below-−5 pp delta with a served pack now also needs the pair to have resolved
 that bar — an interval whose upper end is below zero, or at least forty paired tasks. R308 is why: `−8.33 pp` on

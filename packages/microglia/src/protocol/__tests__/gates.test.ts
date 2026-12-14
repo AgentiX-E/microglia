@@ -5,6 +5,8 @@ import {
   SUBSTRATE_FLOOR,
   buildProtocolGates,
   declaredEmptyVerdict,
+  funnelReading,
+  restoredVerdict,
   funnelVerdict,
   inGateOrder,
   transferGates,
@@ -866,5 +868,98 @@ describe('the funnel verdict', () => {
     for (const funnel of [healthy, { ...healthy, servable: 0 }, { ...healthy, stored: 25 }]) {
       expect(gateOf(funnel)?.pass).toBe(funnelVerdict(funnel).ready);
     }
+  });
+});
+
+/**
+ * R309: the arm served from a snapshot, which has no learn half.
+ *
+ * `funnelVerdict` reads the chain from a correction to a servable rule, and a restored arm begins after
+ * the chain: its store was written by another dispatch. Grading it by the learning predicate would
+ * refuse every restored arm with "a stage is larger than the one before it" — which is what the first
+ * dispatch of R309 did, after the store had already been restored from the file.
+ */
+describe('the restored-store arm', () => {
+  const served = {
+    corrections: 0,
+    asked: 0,
+    candidates: 0,
+    admitted: 0,
+    stored: 2,
+    servable: 2,
+    restored: 2,
+  };
+
+  it('is ready when the snapshot is the whole store and a servable item is reachable', () => {
+    expect(restoredVerdict(served)).toEqual({
+      ready: true,
+      reason: 'every restored item is stored and a servable one is reachable',
+    });
+    // `asked` absent is the same statement as zero: a restored arm asked nothing either way.
+    const { asked: _asked, ...withoutAsked } = served;
+    void _asked;
+    expect(restoredVerdict(withoutAsked).ready).toBe(true);
+  });
+
+  it('refuses a funnel that never said how many items were restored', () => {
+    const { restored: _restored, ...noCount } = served;
+    void _restored;
+    const verdict = restoredVerdict(noCount);
+    expect(verdict.ready).toBe(false);
+    expect(verdict.reason).toContain('carries no restored count');
+  });
+
+  it('refuses an arm that restored a snapshot and also distilled its own items', () => {
+    for (const stage of ['corrections', 'asked', 'candidates', 'admitted'] as const) {
+      const verdict = restoredVerdict({ ...served, [stage]: 1 });
+      expect(verdict.ready).toBe(false);
+      expect(verdict.reason).toContain(`its ${stage} stage carried 1`);
+      expect(verdict.reason).toContain('must not also learn');
+    }
+  });
+
+  it('refuses a store whose count differs from the snapshot, in either direction', () => {
+    for (const servedNow of [
+      { ...served, stored: 3, servable: 3 },
+      { ...served, stored: 1, servable: 1 },
+    ]) {
+      const verdict = restoredVerdict(servedNow);
+      expect(verdict.ready).toBe(false);
+      expect(verdict.reason).toContain('different population');
+    }
+  });
+
+  it('refuses a snapshot whose items are not reachable by the recall scope', () => {
+    const verdict = restoredVerdict({ ...served, servable: 0 });
+    expect(verdict.ready).toBe(false);
+    expect(verdict.reason).toContain('none is reachable by the recall scope');
+  });
+
+  it('refuses a store that is larger than its own snapshot at the servable stage', () => {
+    const verdict = restoredVerdict({ ...served, servable: 3 });
+    expect(verdict.ready).toBe(false);
+    expect(verdict.reason).toContain('different population');
+  });
+
+  it('reads the restored population instead of a chain that never ran', () => {
+    const verdict = restoredVerdict(served);
+    expect(funnelReading(served, verdict)).toBe('restored 2 item(s) -> 2 stored -> 2 servable');
+    const refused = funnelReading(
+      { ...served, servable: 2, refused: 0, failed: 1 },
+      { ready: false, reason: 'because' },
+    );
+    expect(refused).toContain('(0 refused, 1 failed)');
+  });
+
+  it('grades the gate it feeds, and names the restored population in the criterion', () => {
+    const gateOf = (funnel: Parameters<typeof restoredVerdict>[0]) =>
+      buildProtocolGates({ ...minimal, funnel }).find((entry) => entry.id === 'V0-instrument-ready');
+    const ready = gateOf(served);
+    expect(ready?.pass).toBe(true);
+    expect(ready?.criterion).toBe(
+      'a restored arm distilled nothing of its own, and its snapshot is the whole store with a servable item',
+    );
+    expect(ready?.actual).toBe('restored 2 item(s) -> 2 stored -> 2 servable');
+    expect(gateOf({ ...served, servable: 0 })?.pass).toBe(false);
   });
 });

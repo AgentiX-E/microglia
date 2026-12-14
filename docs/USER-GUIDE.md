@@ -9960,6 +9960,13 @@ be served, and an arm served a subset of the store its pair was served is a grid
 variable nobody named. The CI guard then asserts that the two arms' digests are the **same string**, which is
 the claim "one store, served two ways" read from two artefacts rather than inferred from a filename.
 
+**A restored arm has no learning chain, and is graded as such.** Its funnel carries `restored: N`, and `V0`
+reads it with `restoredVerdict`: the learn stages (`corrections`, `asked`, `candidates`, `admitted`) must all be
+zero, `stored` must equal `restored`, and at least one item must be servable. Grading it with the learning
+predicate refused the first R309 dispatch — `0 admitted -> 1 stored` — after the restore had already worked.
+Note also that a pin intersects the split's learn half: `train_tasks` defaults to 8, so `eval/pins/r92-retail.json`
+contributes only the failures among those 8 tasks (one) unless the dispatch also passes `train_tasks=74`.
+
 **What the grid refuses about its own store.** A snapshot beside a pin, a snapshot on a declared-empty arm,
 and a snapshot followed by the recurrence pass or the support floor are all refused at startup, because each
 of them describes two experiments: a pin that changed nothing, a control holding the treatment, or a third

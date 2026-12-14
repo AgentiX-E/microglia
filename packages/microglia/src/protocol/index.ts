@@ -53,6 +53,7 @@ export {
   declaredEmptyVerdict,
   funnelReading,
   funnelVerdict,
+  restoredVerdict,
   inGateOrder,
   GATE_ORDER,
   POWER_TARGET_PP,

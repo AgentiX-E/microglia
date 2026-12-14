@@ -274,6 +274,29 @@ export type Tau2Raw = {
       readonly tasks: number;
       readonly corpus: string;
     };
+    /**
+     * R309: the snapshot this arm was served from, when its store was restored rather than learned.
+     *
+     * The learning block is where a store's provenance lives, and a restored store's provenance is a
+     * file: the writing arm's `storeDigest` and this `digest` are the two halves of "one store, served
+     * twice". Both fields enter the driver's record through spreads, so the compiler does not check
+     * them against this type — `LEARNING_FIELDS` and the projection below are what keep them from being
+     * dropped the way `pin` and `dropped` were.
+     */
+    readonly restored?: {
+      readonly file: string;
+      readonly count: number;
+      readonly digest: string;
+      readonly source: {
+        readonly domain: string;
+        readonly pin?: string;
+        readonly arm?: string;
+      };
+    };
+    /** R309: the digest of the store this arm wrote, for the arm restoring it to match. */
+    readonly storeDigest?: string;
+    /** R309: the item count beside that digest. */
+    readonly storeCount?: number;
   };
   /**
    * The agent's **turns** on this run, and how many episodes failed.
@@ -1046,6 +1069,9 @@ export const LEARNING_FIELDS: {
   llmFailedReasons: "carried",
   llmFailedSamples: "carried",
   pin: "carried",
+  restored: "carried",
+  storeDigest: "carried",
+  storeCount: "carried",
 };
 
 /**
@@ -1165,6 +1191,9 @@ export function armRecordFromDriver(
       // say so. Both are carried, and `LEARNING_FIELDS` makes the next one a compile error.
       ...(raw.learning.dropped === undefined ? {} : { dropped: raw.learning.dropped }),
       ...(raw.learning.pin === undefined ? {} : { pin: raw.learning.pin }),
+      ...(raw.learning.restored === undefined ? {} : { restored: raw.learning.restored }),
+      ...(raw.learning.storeDigest === undefined ? {} : { storeDigest: raw.learning.storeDigest }),
+      ...(raw.learning.storeCount === undefined ? {} : { storeCount: raw.learning.storeCount }),
     },
     domainOrigin: {
       storedWithDomain: Math.max(
