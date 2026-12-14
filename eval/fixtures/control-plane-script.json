@@ -1,0 +1,197 @@
+{
+  "schema": "microglia/r304/parity-script/1",
+  "note": "The reference flywheel week: two commands of state that existed before the window (a baseline arm), then one of each of the thirteen commands. Read by eval:parity and by the server's parity test, so the two cannot disagree about what was run.",
+  "clock": 1760000000000,
+  "seed": [
+    {
+      "kind": "dataset.create",
+      "datasetId": "ds_refunds",
+      "name": "refunds",
+      "revision": "d1",
+      "caseCount": 10
+    },
+    {
+      "kind": "experiment.record",
+      "runId": "run_base",
+      "datasetRevision": "d1",
+      "harnessHash": "h1",
+      "arm": "baseline",
+      "outcomes": [
+        {
+          "caseId": "case-0",
+          "passed": true
+        },
+        {
+          "caseId": "case-1",
+          "passed": true
+        },
+        {
+          "caseId": "case-2",
+          "passed": true
+        },
+        {
+          "caseId": "case-3",
+          "passed": true
+        },
+        {
+          "caseId": "case-4",
+          "passed": true
+        },
+        {
+          "caseId": "case-5",
+          "passed": true
+        },
+        {
+          "caseId": "case-6",
+          "passed": true
+        },
+        {
+          "caseId": "case-7",
+          "passed": true
+        },
+        {
+          "caseId": "case-8",
+          "passed": true
+        },
+        {
+          "caseId": "case-9",
+          "passed": true
+        }
+      ],
+      "costUsd": 0.02
+    }
+  ],
+  "commands": [
+    {
+      "kind": "dataset.create",
+      "datasetId": "ds_authored",
+      "name": "authored",
+      "revision": "d7",
+      "caseCount": 6
+    },
+    {
+      "kind": "dataset.fromTraces",
+      "datasetId": "ds_traces",
+      "name": "traces",
+      "revision": "d8",
+      "traceIds": [
+        "t1",
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "kind": "evaluator.register",
+      "evaluatorId": "ev_rubric",
+      "name": "rubric",
+      "method": "rubric",
+      "version": "1.0.0",
+      "kappa": 0.82
+    },
+    {
+      "kind": "online.rule",
+      "ruleId": "rule_1",
+      "evaluatorId": "ev_rubric",
+      "sampleRate": 0.1,
+      "threshold": 0.8,
+      "enabled": true
+    },
+    {
+      "kind": "experiment.record",
+      "runId": "run_cand",
+      "datasetRevision": "d1",
+      "harnessHash": "h1",
+      "arm": "candidate",
+      "outcomes": [
+        {
+          "caseId": "case-0",
+          "passed": true
+        },
+        {
+          "caseId": "case-1",
+          "passed": true
+        },
+        {
+          "caseId": "case-2",
+          "passed": true
+        },
+        {
+          "caseId": "case-3",
+          "passed": true
+        },
+        {
+          "caseId": "case-4",
+          "passed": false
+        },
+        {
+          "caseId": "case-5",
+          "passed": false
+        },
+        {
+          "caseId": "case-6",
+          "passed": false
+        },
+        {
+          "caseId": "case-7",
+          "passed": false
+        },
+        {
+          "caseId": "case-8",
+          "passed": false
+        },
+        {
+          "caseId": "case-9",
+          "passed": false
+        }
+      ],
+      "costUsd": 0.03
+    },
+    {
+      "kind": "experiment.compare",
+      "baselineRunId": "run_base",
+      "candidateRunId": "run_cand"
+    },
+    {
+      "kind": "prompt.version",
+      "promptId": "p_1",
+      "family": "refunds",
+      "body": "Answer with the ledger row."
+    },
+    {
+      "kind": "prompt.promote",
+      "promptId": "p_1"
+    },
+    {
+      "kind": "label.attach",
+      "target": "run:run_cand",
+      "value": "regressed",
+      "actor": "lambertyan"
+    },
+    {
+      "kind": "ablation.record",
+      "ablationId": "abl_1",
+      "dimension": "proposer-gate",
+      "cases": 10,
+      "onPasses": 7,
+      "offPasses": 5
+    },
+    {
+      "kind": "cycle.assess",
+      "cycleId": "cyc_1",
+      "suiteRevision": "s1",
+      "baselineRunId": "run_base",
+      "candidateRunId": "run_cand",
+      "contaminationRate": 0.01
+    },
+    {
+      "kind": "rollback.prepare",
+      "cycleId": "cyc_1",
+      "reason": "candidate regressed on refunds"
+    },
+    {
+      "kind": "gate.evaluate",
+      "subject": "cycle",
+      "id": "cyc_1"
+    }
+  ]
+}

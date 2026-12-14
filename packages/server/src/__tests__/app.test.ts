@@ -431,6 +431,7 @@ describe('error mapping', () => {
       MG_E_PROVIDER_MISSING: 503,
       MG_E_PROVIDER_FAILED: 503,
       MG_E_NOT_OPEN: 503,
+      MG_E_DEADLINE: 503,
       MG_E_STORE_IO: 500,
       MG_E_STORE_CORRUPT: 500,
     };

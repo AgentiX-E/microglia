@@ -52,6 +52,18 @@ export type GateEmission = {
   readonly blockers: readonly string[];
 };
 
+/**
+ * The four kinds of effect a command may ask for, as data.
+ *
+ * The union below is the type; this tuple is the same four names in a form a host can read without a
+ * compiler — a description served over HTTP, a report that counts effects by kind, a dashboard that
+ * colours them. Kept beside the union so that adding a fifth kind to one and not the other is a change
+ * a reviewer sees in one hunk.
+ */
+export const EFFECT_KINDS = ['store.put', 'store.del', 'event', 'gate'] as const;
+
+export type EffectKind = (typeof EFFECT_KINDS)[number];
+
 export type Effect =
   | {
       readonly type: 'store.put';

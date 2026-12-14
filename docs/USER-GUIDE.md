@@ -9643,3 +9643,93 @@ is the same number.
 Nothing per command: no model is called, no network is touched, and the whole sequence is arithmetic over
 records you already had. The bootstrap is seeded from the two run ids, so the same two runs give the same
 interval today and after a restart.
+
+## Choosing where the plane's state lives
+
+The port is eight methods, and the SDK ships the two adapters that need nothing: `MemoryStore` for a
+process and `JsonlStore` for a file, given a two-method sink. Everything that needs a driver lives in
+`@agentix-e/microglia-server/stores`, so installing the SDK never installs a database.
+
+```ts
+import { openSqliteStore } from '@agentix-e/microglia-server/stores';
+
+const store = await openSqliteStore('./flywheel.db');   // creates the three tables if absent
+const plane = createControlPlane({ store, clock: () => Date.now() });
+```
+
+| you have | adapter | what you pass |
+|---|---|---|
+| nothing yet | `MemoryStore` *(SDK)* | — |
+| a file you can read | `JsonlStore` *(SDK)* | a `LineSink`; `fsSink({ file })` is shipped |
+| a SQLite file | `openSqliteStore(file)` | the path; the adapter opens and closes it |
+| a `node:sqlite` handle | `sqliteStore({ db })` | your handle; `ownsConnection: true` if it may close it |
+| a Postgres client | `pgStore({ client })` | anything with `query(text, values?)` |
+| a service on a socket | `remoteStore({ url, token? })` | the endpoint that mounts `handleStoreRpc` |
+| a Cortex installation | `cortexStore(storage)` | anything implementing cortex's `Storage` |
+
+**Only `openSqliteStore` opens its own handle.** Every other factory takes something the caller opened,
+because a library that closes a connection it did not open takes a host's database down with it.
+
+**Postgres needs its schema once.** The store issues `create table if not exists` on open, so a first run
+against an empty database is enough; there is no migration file to apply and no version table.
+
+**Putting the plane behind HTTP.** Four routes — `GET /surface`, `POST /commands`, `GET /state`,
+`POST /rehydrate` — and one optional bearer token:
+
+```ts
+import { createControlRouter, forward } from '@agentix-e/microglia-server';
+
+const app = createControlRouter({ plane, token: process.env.CONTROL_TOKEN });
+// GET /surface → { commands, effects, tables, routes, adapters }
+// POST /commands { "kind": "gate.evaluate", … } → the same receipt the SDK returns
+```
+
+`GET /surface` is worth calling once during integration: it lists the thirteen command kinds, the four
+effect kinds, the tables and the six adapters, generated from the library's own constants. If a host's
+client was built against a different list, that is where the disagreement shows up rather than at the
+first 400.
+
+If your transport is not HTTP — a queue, a gRPC gateway, an in-process call — call `forward(plane,
+command)` instead of mounting the router. It is the same function the route calls, so there is one
+implementation of "ask the plane" rather than two that agree today.
+
+### Checking that the server and the library agree
+
+```bash
+pnpm eval:parity --check     # recomputes eval/results/poc-server-parity.json
+```
+
+The check applies one command sequence twice — once by calling the plane, once by POSTing to
+`/commands` — and compares the receipt **as bytes**, because a field-by-field comparison passes a key the
+serialiser dropped, an object whose keys were reordered, and an `int8` column that arrived as a string.
+It also asserts both planes end on one `stateHash` and that each replays its own log to that state.
+
+The same function is exported, so you can run it against your own wrapper:
+
+```ts
+import { verifyParity } from '@agentix-e/microglia-server';
+
+const report = await verifyParity({
+  script: { clock: 1760000000000, seed: [], commands: myThirteenCommands },
+  makePlane: () => createControlPlane({ store: await openSqliteStore(':memory:'), clock: () => 1760000000000 }),
+});
+// report.serverMatchesSdk === true
+```
+
+Pass `makePlane` when the plane under test is not in memory. Two things it must not do: return the same
+plane twice (the second run would start from the first run's state and the check would compare a receipt
+to its own sequel), and read a wall clock (a receipt carries the state hash, the state hash carries the
+clock, and two planes that read different instants disagree for a reason that has nothing to do with the
+wire).
+
+### Serving one plane to several processes
+
+`remoteStore` is for a host that wants its state in one process and its commands in another. A
+transaction is a callback, and a callback cannot be sent over a socket, so the callback runs locally
+against a buffer and the buffer travels as one request the peer applies inside one transaction. A throw
+before the end sends nothing.
+
+Two limits, stated because they will surprise somebody otherwise: a read inside the callback sees your
+own writes plus the peer's committed state, but not a single consistent snapshot; and a retry re-sends a
+buffer the peer may already have applied, so writes must be idempotent per key. `put` is (`insert … on
+conflict`), and an identical event re-append is treated as a retry rather than an error.

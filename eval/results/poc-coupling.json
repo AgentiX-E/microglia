@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 317,
+  "scanned": 324,
   "totals": {
-    "modules": 317,
-    "lines": 92977,
+    "modules": 324,
+    "lines": 94680,
     "adapterLines": 1956,
-    "deferredLines": 12378,
-    "coupledShare": 0.1528
+    "deferredLines": 13185,
+    "coupledShare": 0.1586
   },
   "layers": [
     {
@@ -24,7 +24,7 @@
       "layer": "core",
       "productionModules": 80,
       "modules": 80,
-      "lines": 22374,
+      "lines": 22397,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -42,9 +42,9 @@
       "layer": "eval",
       "productionModules": 202,
       "modules": 202,
-      "lines": 61098,
+      "lines": 61105,
       "adapterLines": 0,
-      "deferredLines": 12378,
+      "deferredLines": 12385,
       "coupled": 34
     },
     {
@@ -58,12 +58,12 @@
     },
     {
       "layer": "node",
-      "productionModules": 6,
-      "modules": 6,
-      "lines": 1309,
+      "productionModules": 13,
+      "modules": 13,
+      "lines": 2982,
       "adapterLines": 0,
-      "deferredLines": 0,
-      "coupled": 0
+      "deferredLines": 800,
+      "coupled": 4
     }
   ],
   "edges": [
@@ -100,7 +100,13 @@
     {
       "from": "node",
       "to": "core",
-      "files": 6,
+      "files": 11,
+      "upward": false
+    },
+    {
+      "from": "node",
+      "to": "protocol",
+      "files": 3,
       "upward": false
     }
   ],
@@ -199,7 +205,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 627,
+      "lines": 634,
       "words": [
         "sql",
         "sqlite",
@@ -545,6 +551,52 @@
       ],
       "verdict": "adapter",
       "reason": null
+    },
+    {
+      "pkg": "node",
+      "module": "pg",
+      "path": "packages/server/src/stores/pg.ts",
+      "lines": 55,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "speaks the Postgres wire protocol for the same three tables; it renders placeholders and executes nothing a caller did not hand it"
+    },
+    {
+      "pkg": "node",
+      "module": "sql",
+      "path": "packages/server/src/stores/sql.ts",
+      "lines": 466,
+      "words": [
+        "sql",
+        "sqlite"
+      ],
+      "verdict": "deferred",
+      "reason": "the dialect-independent store: three tables for the control plane's rows and its log, driven by whatever connection the host passed in; it never sees a question, a schema or a column"
+    },
+    {
+      "pkg": "node",
+      "module": "sqlite",
+      "path": "packages/server/src/stores/sqlite.ts",
+      "lines": 102,
+      "words": [
+        "sql",
+        "sqlite"
+      ],
+      "verdict": "deferred",
+      "reason": "opens a `node:sqlite` handle for those three tables and closes it; the corpus it could read and the questions it never asks are the whole difference"
+    },
+    {
+      "pkg": "node",
+      "module": "surface",
+      "path": "packages/server/src/surface.ts",
+      "lines": 177,
+      "words": [
+        "sqlite"
+      ],
+      "verdict": "deferred",
+      "reason": "names the `sqlite` adapter among six this package ships, so a host can find the factory it advertises; the description lists stores, not lanes"
     }
   ],
   "commentOnly": [
@@ -598,6 +650,13 @@
       "module": "consolidated",
       "words": [
         "bird"
+      ]
+    },
+    {
+      "pkg": "node",
+      "module": "cortex",
+      "words": [
+        "sql"
       ]
     },
     {
@@ -860,13 +919,13 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "317 modules, 34 deferred with a reason"
+      "detail": "324 modules, 38 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
       "pass": true,
       "blocking": true,
-      "detail": "6 edges, every one downwards"
+      "detail": "7 edges, every one downwards"
     },
     {
       "id": "V74-core-is-scenario-free",
@@ -875,5 +934,5 @@
       "detail": "80 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 92977 production lines across 317 modules: 7 adapter modules in `sql`, 34 deferred with a reason, and `core` at 0 coupled modules of 80; 6 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 94680 production lines across 324 modules: 7 adapter modules in `sql`, 38 deferred with a reason, and `core` at 0 coupled modules of 80; 7 package edges, 0 of them upward."
 }

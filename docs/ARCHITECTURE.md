@@ -7540,3 +7540,86 @@ is convenient in a process is a build failure in a page.
 barrel advertises with `/([a-z]+)/`, and `coupling.ts` matched import specifiers with `([a-z/]+)`: neither
 could see a hyphen, so `./control-plane` was invisible to the gate that exists to check it and to the
 walker that counts cross-layer edges. Both patterns now admit `-`, and both carry the reason.
+
+## Six stores, one port, and a parity claim measured in bytes (R304)
+
+**The problem it answers.** R303 shipped a control plane whose only stores were memory and JSONL. That
+is enough to prove the state machine and not enough to run it: a team that wants the flywheel in
+production has a Postgres, or a SQLite file, or a service on the other side of a socket, or Cortex
+already holding its memory. Each of those is a chance to reimplement the port slightly differently and
+to disagree about what a transaction is.
+
+**The shape.** One port (`ControlPlaneStore`: `get`, `put`, `del`, `query`, `appendEvent`, `listEvents`,
+`transaction`, `close`), six adapters, and a conformance suite that is *the same suite* the SDK's two
+stores run — not a second one written against the adapters, because a second suite is a second
+definition of correct. `stores/index.ts` is the table a host reads: memory, `jsonl`, `sqlite`,
+`postgres`, `remote`, `cortex`.
+
+**`serverMatchesSdk` is a byte comparison, not a field comparison.** One command sequence is applied
+twice — once by calling the plane, once by POSTing the command to `/commands` — and the receipt is
+compared as `JSON.stringify(direct) === body`. A field-by-field comparison passes three failures this
+catches: a key the serialiser dropped because it was `undefined`, an ordering that changed, and an
+`int8` column that arrived as a string. The measurement is `eval:parity`: **13/13 receipts identical**, the smallest compared body **112 bytes** so
+the thirteen are not thirteen empty objects,
+effect census **`store.put` 10 / `store.del` 1 / `event` 13 / `gate` 2** folded from the script rather
+than quoted, and both planes on **`stateHash 8d9e99b0b99af232`**.
+
+**Two planes, not one.** The obvious implementation drives one plane twice and compares the second
+receipt to the first — which compares a receipt to its own sequel, because the second application starts
+from a state the first produced. So `verifyParity` builds two planes on **one constant clock**: a
+receipt carries the state hash, the state hash carries the clock reading, and two planes that read a
+real clock at different instants can disagree for a reason that has nothing to do with the wire. Two
+further claims come with the byte match, because two implementations can agree on every answer and
+leave different state behind: the planes end on the same `stateHash`, and `rehydrate` on each reproduces
+it from its own log.
+
+**One SQL implementation, two dialects.** SQLite and Postgres differ in one thing this store cares
+about — how a parameter is spelled, `?` versus `$n` — so `sql.ts` holds the statements once and a
+`SqlDialect` holds the placeholder. Two files would be two chances to disagree about whether a failed
+transaction rolls back, and each copy would pass its own tests. The stronger claim is that the Postgres
+spelling is *executed*: SQLite accepts `$1` as a named parameter, so every `POSTGRES` statement runs,
+unmodified, against a real engine. What that proves is syntax and binding. What it does not prove is
+Postgres' type system, its `C` collation, or concurrent `on conflict` — `pg.ts` says so where a reader
+will find it, because an untested line that is described as tested is worse than one that is described
+as untested.
+
+**Three details in the SQL that are not style.** A prefix predicate is `substr(k, 1, n) = p` and never
+`LIKE p || '%'`, because SQLite's `LIKE` folds ASCII case and Postgres' does not — one text, two
+predicates. `seq` and `at` are `bigint` columns read back through `Number`, because node-postgres
+returns an `int8` as a *string* and the first comparison against a number would fail with a message
+about nothing. And the unbounded page limit is `Number.MAX_SAFE_INTEGER` written as SQL text rather than
+2^63−1 bound as a parameter, because a value above 2^53 is not representable as a JavaScript number and
+binding one is how SQLite answers "datatype mismatch" to a page with an offset and no limit.
+
+**A transaction is connection state.** `BEGIN`/`COMMIT` belong to a connection, not to a statement, so
+units of work are queued and `depth` is tracked; a write that arrives *outside* the callback is refused
+with `use the handle the callback was given` rather than silently joined to somebody else's transaction.
+Every write opens one if it is not already inside one, because tags live in their own table and a `put`
+that wrote the row and then failed on its tags would leave a row listed under a name it no longer has.
+
+**A callback cannot be sent to another process.** That is the whole difficulty of `remote.ts`. The
+callback runs locally against a buffer that records the writes, and the buffer travels as one `ops`
+request the peer applies inside one transaction; a throw before the end sends nothing. Two consequences
+are written down rather than hidden: a read inside the callback sees the buffer plus the peer and
+cannot see another writer's uncommitted work — weaker than a local transaction's single snapshot — and
+a retry re-sends a buffer the peer may already have applied, so the peer's transaction must be
+idempotent per write. The tests mount `handleStoreRpc` on a real `node:http` server, so the client is
+exercised over a socket rather than over a stub.
+
+**Cortex is a table of rows and a table of tags, and its log is a row.** `{k, v}` under `cp:row`, tags
+under `t:<table>`/`g:<tag>`, events under `ev:<seq>` with the sequence zero-padded to twelve digits so
+that lexicographic order is numeric order. The log's head lives in `control_meta#log-head` and is
+written **in the same transaction** as the event: two rows that must agree, written separately, are two
+rows that will eventually disagree.
+
+**The defect this round found.** `normaliseCommand` ended with `default: return input as Command`, so a
+command with an unknown `kind` passed through to `applyCommand`'s exhaustive switch, returned
+`undefined`, and became a `TypeError` — an HTTP **500** for what is plainly a **400**. The fix is a
+preamble that tests `isCommandKind` and throws `MG_E_CONFIG: unknown command kind: …` before anything
+else looks at the input. It is the same class of bug as the layer table: a default branch that converts
+"this cannot happen" into "this happened and nobody named it".
+
+**What the round does not claim.** No Postgres server, no network partition, no concurrent writer, no
+migration story for an existing schema. The `sql` adapters are proven against a real engine for SQLite
+and against a real engine *with Postgres' syntax* for Postgres; the gap is named in `pg.ts` rather than
+papered over.

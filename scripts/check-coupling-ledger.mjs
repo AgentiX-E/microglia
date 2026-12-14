@@ -59,10 +59,12 @@ function checks(fresh, committed) {
   const deferred = coupled.filter((entry) => entry.verdict === 'deferred');
   const unclassified = coupled.filter((entry) => entry.verdict === 'general');
   const upward = (fresh.edges ?? []).filter((edge) => edge.upward);
-  // The set, not the count. A count is satisfied by six edges that are not these six, and the documents
-  // quote the direction of each one, so the check reads the pairs. `core -> protocol` arrived in R296:
-  // while the base lived in `kernel`, fifty-nine files in `core` importing it was an intra-layer import
-  // and never appeared as an edge at all.
+  // The set, not the count. A count is satisfied by seven edges that are not these seven, and the
+  // documents quote the direction of each one, so the check reads the pairs. `core -> protocol` arrived
+  // in R296: while the base lived in `kernel`, fifty-nine files in `core` importing it was an
+  // intra-layer import and never appeared as an edge at all. `node -> protocol` arrived in R304, when
+  // the server's parity check began hashing a state with the protocol's own `hashJson` rather than a
+  // second copy of it.
   const EXPECTED_EDGES = [
     'browser->core',
     'core->protocol',
@@ -70,6 +72,7 @@ function checks(fresh, committed) {
     'eval->protocol',
     'eval->sql',
     'node->core',
+    'node->protocol',
   ];
   const edgePairs = (fresh.edges ?? []).map((edge) => `${edge.from}->${edge.to}`).sort();
   const commentOnly = fresh.commentOnly ?? [];
@@ -121,12 +124,21 @@ function checks(fresh, committed) {
       deferred.slice().sort((a, b) => b.lines - a.lines)[0]?.module === 'sota',
     ],
     [
-      'the scenario is between a tenth and a third of the tree, and the library packages are clean',
+      'the scenario is between a tenth and a third of the tree, and the SDK carries none of it',
       fresh.totals?.coupledShare > 0.1 &&
         fresh.totals?.coupledShare < 0.33 &&
         layer('protocol').coupled === 0 &&
-        layer('node').coupled === 0 &&
         layer('browser').coupled === 0,
+    ],
+    [
+      // `node` used to be required to have zero coupled modules. It is the server package, and after
+      // R304 that package is where the adapters live — so the property worth asserting is not "no
+      // database here" but "every database here was examined and named". The SDK's own layers are the
+      // ones that must stay clean, and the check above says so.
+      'every scenario-worded module in the server package is a deferral with a written reason',
+      coupled
+        .filter((entry) => entry.pkg === 'node')
+        .every((entry) => entry.verdict === 'deferred' && typeof entry.reason === 'string' && entry.reason.length > 20),
     ],
     [
       'a comment is not a coupling: every prose-only hit names a word',

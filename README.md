@@ -147,6 +147,21 @@ const receipt = await plane.apply({ kind: 'gate.evaluate', subject: 'promotion',
 // receipt.result → { decision: 'withhold', verdict: 'REGRESSION', blockers: ['rollback-pending'] }
 ```
 
+**The port is eight methods and there are six adapters behind it.** `MemoryStore` and `JsonlStore` ship
+with the SDK because they need nothing; the other four live in `@agentix-e/microglia-server/stores` so
+that installing the SDK never installs a database: `openSqliteStore(file)` for a file, `pgStore({ client })`
+for Postgres, `remoteStore({ url })` for a peer process, `cortexStore(storage)` for a Cortex installation.
+All six run **the same conformance suite** — the one the SDK's two stores run, not a second one written
+against the adapters, because a second suite is a second definition of correct.
+
+`pnpm eval:parity` is the claim that the HTTP face and the library are one implementation, and it is
+measured in bytes: one command sequence applied twice — directly and through `POST /commands` — with
+`JSON.stringify(receipt)` compared to the response body, **13/13 identical** (bodies of 112–358 bytes, so
+the thirteen are answers rather than stubs), both planes ending on
+`stateHash 8d9e99b0b99af232` and each replaying its own log to it. A field-by-field comparison would pass
+a key the serialiser dropped, a reordered object, and an `int8` column that arrived as a string.
+
+
 The directory names are not a second vocabulary: every entry is one directory under
 `packages/microglia/src`, and `release-units.test.ts` fails if either side gains a name the other does
 not have. Before R296 the directories were still called `kernel`, `providers`, `delivery` and
@@ -830,11 +845,11 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
 | `protocol` | 20 | 5,960 | **0** |
-| `core` | 80 | 22,374 | **0** |
+| `core` | 80 | 22,397 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 202 | 61,098 | 34, each with a written reason |
+| `eval` | 202 | 61,105 | 34, each with a written reason |
 | `browser` | 2 | 280 | 0 |
-| `node` | 6 | 1,309 | 0 |
+| `node` | 13 | 2,982 | 4, each with a written reason |
 
 The order of the table is the order dependencies may point in, and it changed in R296: `protocol` is
 now the base — it imports nothing — and `core` sits above it. Before the fold the base was `kernel`, a
@@ -843,12 +858,19 @@ directory reachable only *around* the contract, because `/protocol` re-exported 
 **The adapter is 2.1% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
-render SQL. The 34 modules that keep a scenario word outside the adapter each carry a reason in the
+render SQL. The 38 modules that keep a scenario word outside the adapter each carry a reason in the
 source, from *the dataset loader* to *the lane that has not been split yet*, and the gate fails if a
-35th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
+39th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
 one: the specifier `../sql/sql-diff.js` names the layer exactly as `@agentix-e/microglia-sql` did, and
 eight modules that had always imported the differ had been missing from a ledger generated before they
-did.
+did. It rose again to 38 in R304, from the opposite direction: `node` had been the one layer required to
+hold **zero** coupled modules, and the four that arrived with `server/stores` name a database because
+they are the connection — `sql.ts` is the dialect-independent store driven by whatever handle the host
+passed in, `sqlite.ts` opens a `node:sqlite` handle for it, `pg.ts` renders placeholders at the Postgres
+wire protocol, and `surface.ts` lists the six factories a host may pick from. None of them ever sees a
+question, a schema or a column; that is the line `bird-data` draws too, and it is the line the gate
+checks: a fifth module in `node` that reached for `sqlite` *to answer a question* would have no reason
+to write and would fail the build.
 
 Three things make this a measurement rather than a claim:
 
@@ -856,8 +878,9 @@ Three things make this a measurement rather than a claim:
   counted as SQL-specific, so the scan strips comments — with a lexer that survives a `//` inside a URL,
   a quote inside a template literal, and a quote inside a regular expression, which is how the first
   version of the scan silently ate a module's body and reported it as coupled.
-- **The import graph is checked, not drawn.** Five package edges, every one downward; any edge that points
-  at an equal or higher layer fails the build.
+- **The import graph is checked, not drawn.** Seven package edges, every one downward; any edge that points
+  at an equal or higher layer fails the build. `node -> protocol` is the newest and the only one R304 added:
+  the store surface resolves command kinds against the protocol's own list rather than a copy of it.
 - **The classification is data, not a verdict.** A new module in `eval` with `sqlite` in it fails until
   somebody moves it into the adapter or writes down the dependency that keeps it out.
 

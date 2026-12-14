@@ -46,6 +46,13 @@ jobs:
         # here twice (`9f63398`), and the difference was this line.
         run: pnpm typecheck:lanes
 
+      - name: Typecheck the tests
+        # The suites are transpiled by vitest and never type-checked, so a test file can call a function
+        # with the wrong number of arguments and pass on the value `undefined` happens to produce. R304
+        # added this step and it found four such files on its first run, one of which was a hand-written
+        # fake store missing two methods of the port it claimed to implement.
+        run: pnpm typecheck:tests
+
       - name: Tests with coverage gates
         run: pnpm test
 

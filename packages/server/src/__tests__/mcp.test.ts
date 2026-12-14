@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { EmbeddedMemory, MemoryJournal } from '@agentix-e/microglia/memory';
-import { dedupeKeyOf, openMicroglia, type Interpreter, type Microglia } from '@agentix-e/microglia';
+import { dedupeKeyOf, openMicroglia, type Microglia } from '@agentix-e/microglia';
+// `Interpreter` lives in the distill entry, not the package root: the type-only import from the root was
+// erased at run time, so the test compiled, ran and passed while naming an export that does not exist.
+import type { Interpreter } from '@agentix-e/microglia/distill';
 import { createApp } from '../app.js';
 import {
   MCP_LATEST_PROTOCOL,

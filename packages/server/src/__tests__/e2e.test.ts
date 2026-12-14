@@ -118,7 +118,7 @@ describe('client against a real server', () => {
 
   it('retries a transient upstream failure before giving up', async () => {
     let calls = 0;
-    const flaky = createHttpServer((request, response) => {
+    const flaky = createHttpServer((_request, response) => {
       calls += 1;
       if (calls === 1) {
         response.writeHead(500);

@@ -4165,3 +4165,65 @@ A pending rollback withholds, no assessment at all is `unresolved`, and otherwis
 The two methods (`append`, `read`) a JSONL store needs from whatever holds its lines. Keeping the sink out
 of the adapter is what lets `./store` be bundled for the browser while the filesystem sink lives with the
 server.
+
+## Store port (`ControlPlaneStore`)
+
+The eight methods a control plane needs from persistence: `get`, `put`, `del`, `query`, `appendEvent`,
+`listEvents`, `transaction(fn)`, `close`. It is a structural copy of cortex's `Storage` with two
+additions — the log is part of the port, because a store that can write rows but not the log can commit
+half a command — and one deliberate difference: `query` returns rows that carry their own key.
+
+## Adapter (store)
+
+One implementation of the port, shipped with the server package: `sqliteStore`, `pgStore`, `remoteStore`,
+`cortexStore` (`MemoryStore` and `JsonlStore` live in the SDK). Every adapter runs the *same*
+conformance suite, so "supports the port" is a test result rather than a description.
+
+## Dialect
+
+The one thing SQLite and Postgres disagree about that the store cares about: how a parameter is spelled,
+`?` or `$n`. `sql.ts` holds the statements once and takes a `SqlDialect` for that spelling, so a failed
+transaction cannot roll back in one copy and commit in the other.
+
+## Bound
+
+The statement builder inside `sql.ts`: `b.add(value)` returns the dialect's placeholder for that value
+and records it, so no query counts `$1`/`$2` by hand and no query can pass the wrong parameter to the
+wrong hole.
+
+## Log head
+
+The row (`control_meta#log-head`) that names the last sequence number written. It is written in the same
+transaction as the event it names; a head that says event *N* while the log's last event is *N−1* means a
+half-committed command, and the store refuses to append on top of it.
+
+## Overlay (remote store)
+
+The local buffer a `remoteStore`'s transaction callback writes into. Reads inside the callback consult the
+overlay first, so a caller reads its own writes before the peer has seen them.
+
+## Surface (`describeSurface`)
+
+The description of what a running control plane serves: thirteen command kinds, four effect kinds, the
+tables, four routes, six adapters. It is generated from the SDK's own constants and the router registers
+from the same array, because a surface documented in prose drifts on the first commit that adds a command.
+
+## Forwarding handle (`forward`)
+
+`forward(plane, command)` — the call the `/commands` route makes, exported so a host with its own
+transport (a queue, a gRPC gateway, an in-process call) uses one implementation of "ask the plane" rather
+than a second one that agrees today.
+
+## `serverMatchesSdk`
+
+The claim that the HTTP face and the library are one implementation, checked as `JSON.stringify(receipt)`
+from a directly driven plane against the response body of the same command sent through the router, on two
+planes sharing one constant clock. A field-by-field comparison would pass a dropped key, a reordered
+object, and an `int8` that arrived as a string.
+
+## Deferral (coupling ledger)
+
+A module outside the SQL adapter that names a scenario word and carries a written reason in the source for
+why it is not an adapter. The count is published in the README and a gate fails if one arrives without a
+reason; `node` was the one layer required to hold zero of them until R304, when the store adapters made
+naming a language the whole job of four modules.

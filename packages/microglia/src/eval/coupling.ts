@@ -148,6 +148,13 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'measures how much of a question a pack\'s rendered text accounts for; it reads strings that were ' +
     'recorded before it ran and executes nothing',
   'bird-data': 'the dataset loader; opens SQLite to read a corpus rather than to answer a question',
+  // Four modules from R304, where the server package stopped being HTTP glue and became the adapter
+  // half. The word they carry is the language they write, not the task they serve — and the distinction
+  // is the same one `bird-data` makes above.
+  sql: 'the dialect-independent store: three tables for the control plane\'s rows and its log, driven by whatever connection the host passed in; it never sees a question, a schema or a column',
+  sqlite: 'opens a `node:sqlite` handle for those three tables and closes it; the corpus it could read and the questions it never asks are the whole difference',
+  pg: 'speaks the Postgres wire protocol for the same three tables; it renders placeholders and executes nothing a caller did not hand it',
+  surface: 'names the `sqlite` adapter among six this package ships, so a host can find the factory it advertises; the description lists stores, not lanes',
   'bird-rows': 'the corpus row shapes, not a query',
   coupling: 'the scanner itself: it defines the word list, so it necessarily contains every word on it',
   'empty-result': 'classifies an empty attempt against the gold query by table set and value; it reads shapes and writes no statement',

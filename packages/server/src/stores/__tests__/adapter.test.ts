@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createKnowledgeItem, defaultPolicy } from '@agentix-e/microglia';
 import type { DistillCandidate } from '@agentix-e/microglia';
-import type { CortexMemoryValue, CortexStorage } from '../cortex.js';
+import type { CortexMemoryValue, CortexQueryPredicate, CortexStorage } from '../cortex.js';
 import {
   CORTEX_FACT_TABLE,
   CORTEX_MEMORY_TABLE,
@@ -37,16 +37,44 @@ class FakeCortexStorage implements CortexStorage {
     return Promise.resolve();
   }
 
-  public query<T>(table: string, predicate?: { tags?: string[]; limit?: number }): Promise<T[]> {
+  public query<T>(table: string, predicate?: CortexQueryPredicate): Promise<T[]> {
     const required = predicate?.tags ?? [];
-    const rows = [...(this.tables.get(table)?.values() ?? [])]
-      .filter((row) => required.every((tag) => row.tags.includes(tag)))
-      .map((row) => row.value as T);
-    return Promise.resolve(predicate?.limit === undefined ? rows : rows.slice(0, predicate.limit));
+    const prefix = predicate?.keyPrefix;
+    const rows = [...(this.tables.get(table)?.entries() ?? [])]
+      .filter(([key]) => prefix === undefined || key.startsWith(prefix))
+      .filter(([, row]) => required.every((tag) => row.tags.includes(tag)))
+      .map(([, row]) => row.value as T);
+    const from = predicate?.offset ?? 0;
+    const page = predicate?.limit === undefined ? rows.slice(from) : rows.slice(from, from + predicate.limit);
+    return Promise.resolve(page);
+  }
+
+  /**
+   * The projection adapter never opens a transaction, but cortex's `Storage` has one, and a structural
+   * copy that omitted it would be a contract this fake satisfies and the real package does not.
+   */
+  public async transaction<T>(fn: (tx: CortexStorage) => Promise<T>): Promise<T> {
+    return fn(this);
+  }
+
+  public close(): Promise<void> {
+    this.tables.clear();
+    return Promise.resolve();
   }
 }
 
-function item(overrides: Partial<DistillCandidate> = {}, id = 'k_1') {
+/**
+ * A candidate, with `noPayload` as the way to say "a prose lesson" — an absent payload is a state the
+ * projector has to handle, and `payload: undefined` is not the same object under
+ * `exactOptionalPropertyTypes`: it is a key whose value is not a `Json`, which the compiler refuses.
+ */
+type ItemOverrides = Partial<Omit<DistillCandidate, 'payload'>> & {
+  readonly payload?: NonNullable<DistillCandidate['payload']>;
+  readonly noPayload?: true;
+};
+
+function item(overrides: ItemOverrides = {}, id = 'k_1') {
+  const { noPayload, ...rest } = overrides;
   const candidate: DistillCandidate = {
     namespace: 'acme',
     kind: 'constraint',
@@ -56,8 +84,9 @@ function item(overrides: Partial<DistillCandidate> = {}, id = 'k_1') {
     evidence: { feedbackId: 'fb_1', runId: 'run_1', at, weight: 0.9 },
     trust: 0.9,
     dedupeKey: id,
-    ...overrides,
+    ...rest,
   };
+  if (noPayload === true) delete (candidate as { payload?: unknown }).payload;
   return createKnowledgeItem(candidate, defaultPolicy, at, id);
 }
 
@@ -177,8 +206,10 @@ describe('a fact holds a statement as well as a payload', () => {
   it('uses the statement as the object when there is no payload', () => {
     // A prose lesson has no structured payload, and a fact whose object is the
     // string "undefined" would be worse than no projection at all.
-    const prose = item({ payload: undefined, statement: 'Deploy on Fridays is forbidden' });
-    const fact = toCortexFact(createKnowledgeItem(prose, defaultPolicy, at));
+    // `item()` already answers a `KnowledgeItem`: the projection takes one, so wrapping it in a second
+    // `createKnowledgeItem` — as this did — was a call the compiler refused and the runtime tolerated.
+    const prose = item({ noPayload: true, statement: 'Deploy on Fridays is forbidden' });
+    const fact = toCortexFact(prose);
     expect(fact.object).toBe('Deploy on Fridays is forbidden');
   });
 
@@ -186,11 +217,11 @@ describe('a fact holds a statement as well as a payload', () => {
     // The splitter reads `subject predicate.` out of prose; both boundaries are
     // absent in statements hosts actually write, and a crash on either would take
     // the whole projection down.
-    const noDot = toCortexFact(createKnowledgeItem(item({ statement: 'Prefer bars always' }), defaultPolicy, at));
+    const noDot = toCortexFact(item({ statement: 'Prefer bars always' }));
     expect(noDot.subject).toBe('Prefer');
     expect(noDot.predicate).toBe('bars always');
 
-    const oneWord = toCortexFact(createKnowledgeItem(item({ statement: 'Forbidden. Really.' }), defaultPolicy, at));
+    const oneWord = toCortexFact(item({ statement: 'Forbidden. Really.' }));
     expect(oneWord.subject).toBe('Forbidden');
     expect(oneWord.predicate).toBe('states');
   });

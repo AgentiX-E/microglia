@@ -195,10 +195,19 @@ export function labelIdOf(target: string, value: string, actor: string): string 
 /**
  * Fill every optional field with its default.
  *
- * The switch is exhaustive over `CommandKind`, so a fourteenth command cannot be added without landing
- * here — which is the only place that knows what a command means when its optional fields are absent.
+ * The switch below covers the commands that *have* optional fields and passes the rest through
+ * unchanged — which is why the kind is checked first. Before R304 it was not, and a command kind from
+ * outside the type system (a JSON body, a stored row, a hand-written script) reached `applyCommand`,
+ * whose switch is exhaustive by *type* and therefore fell through to `undefined`. The caller saw a
+ * `TypeError` about a property of nothing; over HTTP that became a 500 for what is a client mistake.
  */
 export function normaliseCommand(input: CommandInput): Command {
+  if (!isCommandKind((input as { readonly kind?: unknown }).kind)) {
+    throw new MicrogliaError(
+      'MG_E_CONFIG',
+      `unknown command kind: ${String((input as { readonly kind?: unknown }).kind)}`,
+    );
+  }
   switch (input.kind) {
     case 'dataset.fromTraces':
       return { ...input, dedupe: input.dedupe ?? true };
@@ -220,6 +229,8 @@ export function normaliseCommand(input: CommandInput): Command {
     case 'rollback.prepare':
       return { ...input, force: input.force ?? false };
     default:
+      // No optional field to fill: the command is already its own normal form. Every kind lands either
+      // here or in one of the six cases above, so a fourteenth command has one place to be considered.
       return input as Command;
   }
 }

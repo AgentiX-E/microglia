@@ -21,6 +21,18 @@ export {
   type McpTool,
 } from './mcp.js';
 export { createServer, listen, type Server, type ServerOptions } from './server.js';
+export { verifyParity, type ParityMismatch, type ParityReport, type ParityScript, type VerifyOptions } from './parity.js';
+export {
+  SURFACE_ADAPTERS,
+  SURFACE_ROUTES,
+  createControlRouter,
+  describeSurface,
+  forward,
+  type ControlRouterOptions,
+  type SurfaceAdapter,
+  type SurfaceDescription,
+  type SurfaceRoute,
+} from './surface.js';
 export { deepseekProvider, deepseekFactory, DEEPSEEK_BASE, type DeepSeekOptions } from './providers/deepseek.js';
 export { zhipuEmbeddings, zhipuFactory, ZHIPU_BASE, type ZhipuOptions } from './providers/zhipu.js';
 

@@ -49,9 +49,11 @@ export {
 } from './commands.js';
 export { commandOf, parseEvent, type ControlEvent } from './events.js';
 export {
+  EFFECT_KINDS,
   transition,
   type ControlContext,
   type Effect,
+  type EffectKind,
   type GateEmission,
   type Transition,
 } from './core.js';

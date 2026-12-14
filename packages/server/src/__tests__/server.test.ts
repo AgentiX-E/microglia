@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createKnowledgeItem, defaultPolicy, openMicroglia, serveOptions } from '@agentix-e/microglia';
+import { createControlPlane } from '@agentix-e/microglia/control-plane';
+import { MemoryStore } from '@agentix-e/microglia/store';
 import type { LlmProvider } from '@agentix-e/microglia/transport';
 import { createServer } from '../server.js';
 
@@ -120,5 +122,95 @@ describe('the shipping contract', () => {
     expect(product.budget).toBe(serveOptions().budget ?? defaultPolicy.defaultBudget);
     await twin.close();
     await server.close();
+  });
+});
+
+describe('the control-plane face', () => {
+  /**
+   * A plane on a constant clock, so a receipt is a value rather than a timestamp.
+   *
+   * `MemoryStore` rather than a file: this case is about the wiring a host gets back, and a store on
+   * disk would add a directory to clean up and nothing to the claim.
+   */
+  function makePlane() {
+    return createControlPlane({ store: new MemoryStore(), clock: () => 1_760_000_000_000 });
+  }
+
+  it('has no control face when no plane was supplied', async () => {
+    const server = await createServer({ dir: tempDir(), namespace: 'acme' });
+    expect(server.control).toBeUndefined();
+    await server.close();
+  });
+
+  it('advertises the surface and forwards a command when a plane is supplied', async () => {
+    const plane = makePlane();
+    const server = await createServer({ dir: tempDir(), namespace: 'acme', plane });
+    const control = server.control;
+    expect(control).toBeDefined();
+    if (control === undefined) throw new Error('unreachable: asserted above');
+
+    // The description is read from the library's constants, so this is the same list `/surface` serves.
+    const described = control.describe();
+    expect(described.commands.length).toBe(13);
+    expect(described.routes.map((route) => route.path)).toEqual([
+      '/surface',
+      '/commands',
+      '/state',
+      '/rehydrate',
+    ]);
+    expect(described.adapters.length).toBe(6);
+
+    // `forward` is the call the route makes. What it returns must be the receipt, not a promise of one.
+    const receipt = await control.forward({
+      kind: 'dataset.create',
+      datasetId: 'ds_authored',
+      name: 'authored',
+      revision: 'd1',
+      caseCount: 4,
+    });
+    expect(receipt.result).toEqual({ datasetId: 'ds_authored', caseCount: 4 });
+    expect(receipt.stateHash).toMatch(/^[0-9a-f]{16}$/);
+    await server.close();
+  });
+
+  it('mounts the control routes on their own app, behind their own token', async () => {
+    const plane = makePlane();
+    const server = await createServer({
+      dir: tempDir(),
+      namespace: 'acme',
+      plane,
+      controlToken: 'control-secret',
+    });
+    const control = server.control;
+    if (control === undefined) throw new Error('the control face is missing');
+
+    const refused = await control.app.fetch(new Request('http://control.test/state'));
+    expect(refused.status).toBe(401);
+
+    const allowed = await control.app.fetch(
+      new Request('http://control.test/state', {
+        headers: { authorization: 'Bearer control-secret' },
+      }),
+    );
+    expect(allowed.status).toBe(200);
+    expect(await allowed.json()).toEqual(plane.state());
+    await server.close();
+  });
+
+  it('leaves the plane store open on close, because it did not open it', async () => {
+    const plane = makePlane();
+    const server = await createServer({ dir: tempDir(), namespace: 'acme', plane });
+    await server.close();
+    // A store closed by a process that merely borrowed it is the mistake `stores/` warns about: the
+    // assertion is that the plane still answers after the server is gone.
+    const receipt = await plane.apply({
+      kind: 'dataset.create',
+      datasetId: 'ds_after',
+      name: 'after',
+      revision: 'd2',
+      caseCount: 1,
+    });
+    expect(receipt.result).toEqual({ datasetId: 'ds_after', caseCount: 1 });
+    await plane.close();
   });
 });

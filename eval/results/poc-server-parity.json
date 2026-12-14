@@ -1,0 +1,35 @@
+{
+  "schema": "microglia/r304/server-parity/1",
+  "note": "two planes on one constant clock: the receipt bytes of a command applied directly against the response body of the same command sent through the router. The effect census is counted by folding the script through the pure transition, not quoted from a document.",
+  "commands": {
+    "seeded": 2,
+    "counted": 13
+  },
+  "receipts": {
+    "compared": 13,
+    "identical_bytes": 13,
+    "bytes": {
+      "min": 112,
+      "max": 358,
+      "total": 2016
+    },
+    "mismatches": []
+  },
+  "effects": {
+    "store.put": 10,
+    "store.del": 1,
+    "event": 13,
+    "gate": 2
+  },
+  "state": {
+    "direct": "8d9e99b0b99af232",
+    "served": "8d9e99b0b99af232",
+    "equal": true,
+    "replay_equal": true
+  },
+  "serverMatchesSdk": true,
+  "cost": {
+    "model_calls": 0,
+    "cny": 0
+  }
+}
