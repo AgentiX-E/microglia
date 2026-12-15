@@ -10364,3 +10364,16 @@ pro +37.96pp [31.75, 44.16] at CNY 0.0469/game. The `--check` flag re-derives th
 stored row that no longer follows the sources; `pnpm check` and the workflow gate both run it. Because
 there is no pinned ALFWorld board schema in this repository, the package is board-agnostic: it publishes
 the metric, interval, cost and Harness Cards, not a leaderboard rank.
+
+**How do I see the gain and the regression behind one averaged delta? (R326).** Run
+`pnpm eval:gain-regression -- --record poc-gain-regression-r326 --write`. Like R325 it consumes only
+committed artefacts (the R324 public matrix and per-game audit), so it costs CNY 0 and calls no provider.
+The result `eval/results/poc-gain-regression-r326.json` (schema `microglia.gain-regression/1`) pairs the
+memory arm against the control on each of the 548 games and reports, per backbone, a **Gain** rate
+(control-fail games rescued by memory, over all control-fail games) and a **Regression** rate
+(control-win games broken by memory, over all control-win games), each with a Wilson interval. It also
+recomputes the anomaly-recovery curve of every broken game. Read the two rates together: flash shows
+Gain 93.51% (72/77) against Regression 2.54% (5/197) with 8/13 anomalies recovered within 10 steps, while
+pro shows Gain 42.25% (109/258) against a dangerous Regression 31.25% (5/16) with 0/4 recovered — a harm
+the +37.96pp headline average hides. The command refuses any trace, harm-block or certified-delta
+disagreement; `--check` re-derives every field and both `pnpm check` and CI run it.

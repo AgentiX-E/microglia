@@ -1,0 +1,177 @@
+{
+  "schema": "microglia.gain-regression/1",
+  "id": "poc-gain-regression-r326",
+  "command": "pnpm eval:gain-regression -- --record poc-gain-regression-r326 --write",
+  "sources": [
+    {
+      "path": "eval/results/history/alfworld-audit-r324.json",
+      "kind": "audit",
+      "sha256": "abbb4cea98aa022e6d542e3d9e8ee1f1e44bfe545a29efb185d00540cb3975ba"
+    },
+    {
+      "path": "eval/results/poc-public-matrix-r324.json",
+      "kind": "public-matrix",
+      "sha256": "fceaa698afbfae67fa4cfb03a4a4d568c91866f1ae355c322e0dcb7eeb205071"
+    }
+  ],
+  "metric": "gain-regression@success@1",
+  "recoveryKs": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "pairs": [
+    {
+      "model": "deepseek-flash",
+      "games": 274,
+      "metric": "gain-regression@success@1",
+      "contingency": {
+        "gain": 72,
+        "regression": 5,
+        "bothWin": 192,
+        "bothLose": 5,
+        "gainEligible": 77,
+        "regressionEligible": 197
+      },
+      "gain": {
+        "count": 72,
+        "eligible": 77,
+        "ratePct": 93.5065,
+        "ciLowPct": 85.6836,
+        "ciHighPct": 97.1947
+      },
+      "regression": {
+        "count": 5,
+        "eligible": 197,
+        "ratePct": 2.5381,
+        "ciLowPct": 1.0889,
+        "ciHighPct": 5.8029
+      },
+      "netDeltaPp": 24.4526,
+      "certifiedDeltaPp": 24.45,
+      "deltaGapPp": 0.0026,
+      "harmBlockHarmed": 5,
+      "harmBlockHelped": 72,
+      "recovery": {
+        "anomalyEpisodes": 13,
+        "perK": [
+          {
+            "k": 1,
+            "recovered": 0,
+            "ratePct": 0
+          },
+          {
+            "k": 3,
+            "recovered": 6,
+            "ratePct": 46.1538
+          },
+          {
+            "k": 5,
+            "recovered": 7,
+            "ratePct": 53.8462
+          },
+          {
+            "k": 10,
+            "recovered": 8,
+            "ratePct": 61.5385
+          }
+        ]
+      },
+      "harmEndState": {
+        "broken": 5,
+        "endedAtCap": 5,
+        "budgetExhausted": 4,
+        "envDone": 1
+      },
+      "regressionKinds": {
+        "cool": 1,
+        "examine": 2,
+        "heat": 2
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "games": 274,
+      "metric": "gain-regression@success@1",
+      "contingency": {
+        "gain": 109,
+        "regression": 5,
+        "bothWin": 11,
+        "bothLose": 149,
+        "gainEligible": 258,
+        "regressionEligible": 16
+      },
+      "gain": {
+        "count": 109,
+        "eligible": 258,
+        "ratePct": 42.2481,
+        "ciLowPct": 36.3778,
+        "ciHighPct": 48.3458
+      },
+      "regression": {
+        "count": 5,
+        "eligible": 16,
+        "ratePct": 31.25,
+        "ciLowPct": 14.1646,
+        "ciHighPct": 55.5956
+      },
+      "netDeltaPp": 37.9562,
+      "certifiedDeltaPp": 37.96,
+      "deltaGapPp": 0.0038,
+      "harmBlockHarmed": 5,
+      "harmBlockHelped": 109,
+      "recovery": {
+        "anomalyEpisodes": 4,
+        "perK": [
+          {
+            "k": 1,
+            "recovered": 0,
+            "ratePct": 0
+          },
+          {
+            "k": 3,
+            "recovered": 0,
+            "ratePct": 0
+          },
+          {
+            "k": 5,
+            "recovered": 0,
+            "ratePct": 0
+          },
+          {
+            "k": 10,
+            "recovered": 0,
+            "ratePct": 0
+          }
+        ]
+      },
+      "harmEndState": {
+        "broken": 5,
+        "endedAtCap": 5,
+        "budgetExhausted": 4,
+        "envDone": 1
+      },
+      "regressionKinds": {
+        "examine": 5
+      }
+    }
+  ],
+  "census": {
+    "models": 2,
+    "games": 548,
+    "gain": 181,
+    "regression": 10,
+    "discordant": 191
+  },
+  "notes": [
+    "Gain is the rescued share of control-fail tasks; Regression is the broken share of control-win tasks; each is a rate over its own eligible set, not over all games.",
+    "The net delta (gain - regression) / games is required to equal the certified public matrix delta within 0.01 pp, and each harm count is required to equal the audited harm block.",
+    "Recovery of every broken game recomputes the memory arm anomaly trace with the maximal-run semantics of the audit, so a regression row also reports whether the agent escaped the loop."
+  ],
+  "limitations": [
+    "Recovery uses the fixed step cap of 50 and the fixed window set 1,3,5,10; traces are archived, not re-simulated.",
+    "No model calls, no judge variance, and no second-team rerun; execution scoring makes judge variance zero on this lane but temperature-zero calls are not deterministic.",
+    "The projection consumes the audit schema microglia.alfworld-audit/1 and the public matrix schema microglia.public-matrix/1; a board rank is not claimed."
+  ]
+}

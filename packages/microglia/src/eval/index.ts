@@ -2260,6 +2260,28 @@ export {
 } from './alfworld-submission.js';
 
 export {
+  GAIN_REGRESSION_SCHEMA,
+  GAIN_REGRESSION_METRIC,
+  CONTROL_ARM as GAIN_REGRESSION_CONTROL_ARM,
+  TREATMENT_ARM as GAIN_REGRESSION_TREATMENT_ARM,
+  RECOVERY_KS as GAIN_REGRESSION_RECOVERY_KS,
+  buildGainRegression,
+  checkGainRegression,
+  gainRegressionLines,
+  type GainRegressionSource,
+  type AuditLike,
+  type CertifiedRow,
+  type GainRegressionInput,
+  type Contingency,
+  type RateWithInterval,
+  type RecoveryEntry,
+  type RecoveryBlock,
+  type HarmEndState,
+  type GainRegressionPair,
+  type GainRegressionRecord,
+} from './gain-regression.js';
+
+export {
   LANE_EVAL_SCHEMA,
   REQUIRED_LANES,
   evaluateLanes,

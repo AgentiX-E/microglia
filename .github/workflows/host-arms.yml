@@ -307,6 +307,10 @@ jobs:
           grep -qF '[alfworld-submission] poc-alfworld-submission-r325 models=deepseek-flash,deepseek-v4-pro arms=4 rows=2 qcri=6/6 cost=$5.2153 (CNY 37.5499) calls=35716' "$RUNNER_TEMP/submission.txt"
           grep -qF 'deepseek-flash 96.35% [93.41, 98.01] vs 71.90% delta=+24.45pp [18.98, 29.93] p=0.0000 mde=8.97pp BENEFIT $0.0008/game CNY 0.0055/game' "$RUNNER_TEMP/submission.txt"
           grep -qF 'deepseek-v4-pro 43.80% [38.05, 49.72] vs 5.84% delta=+37.96pp [31.75, 44.16] p=0.0000 mde=10.92pp BENEFIT $0.0065/game CNY 0.0469/game' "$RUNNER_TEMP/submission.txt"
+          pnpm eval:gain-regression -- --check --record poc-gain-regression-r326
+          pnpm eval:gain-regression -- --record poc-gain-regression-r326 | tee "$RUNNER_TEMP/gain-regression.txt"
+          grep -qF '[gain-regression] poc-gain-regression-r326 models=deepseek-flash,deepseek-v4-pro games=548 gain=181 regression=10 discordant=191' "$RUNNER_TEMP/gain-regression.txt"
+          grep -qF 'deepseek-v4-pro Gain=42.25% (109/258) [36.38, 48.35] Regression=31.25% (5/16) [14.16, 55.60] net=37.96pp gap=0.00pp recovery@10=0/4' "$RUNNER_TEMP/gain-regression.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

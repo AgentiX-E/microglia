@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 223 | 67,158 | 37, each with a written reason |
+| `eval` | 224 | 67,628 | 37, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1885,6 +1885,29 @@ different Harness Cards and different dispatch commands, and the package states
 `harness: open-source-self-hosted` plus `model: closed-source-api` separately. It claims no rank:
 there is no pinned ALFWorld submission schema here like the tau2 board, so a rank would be uncheckable.
 Zero model calls, CNY 0.
+
+**How do I see what a single averaged success rate hides? (R326).** The zero-call command
+`pnpm eval:gain-regression -- --record poc-gain-regression-r326 --write` reads only the certified
+`poc-public-matrix-r324.json` and the per-game `alfworld-audit-r324.json`. It pairs the memory arm
+`always-in@kind+anyline` against the control `none@anyline` on gamefile, and splits the net delta into
+two rates defined over their own eligible sets (WikiTrace, arXiv 2611.14320): **Gain** is the share of
+control-fail games the memory arm rescues, and **Regression** is the share of control-win games the
+memory arm breaks. It writes `eval/results/poc-gain-regression-r326.json` (schema
+`microglia.gain-regression/1`), refusing any trace/harm-block/certified-delta disagreement. Each pair
+also recomputes the anomaly-recovery curve of every broken game with the same maximal-run semantics as
+the audit. The two cross-model rows:
+
+| backbone | Gain (rescued / control-fail) | Regression (broken / control-win) | net delta | recovery @ k=10 |
+|---|---|---|---|---|
+| `deepseek-flash` | 93.51% (72/77) [85.68, 97.19] | 2.54% (5/197) [1.09, 5.80] | +24.45pp | 8/13 |
+| `deepseek-v4-pro` | 42.25% (109/258) [36.38, 48.35] | **31.25% (5/16)** [14.16, 55.60] | +37.96pp | 0/4 |
+
+The point of the projection is the second row: `deepseek-v4-pro` wins only 16 control games, and the
+memory arm breaks 5 of them — a 31.25% Regression that the headline +37.96pp BENEFIT completely
+masks. All five broken games end at the 50-step cap (four budget-exhausted), all are `examine` tasks,
+and none recovers from its anomaly run, so the harm is a capability-band-dependent failure loop, not
+random noise. `--check` rebuilds every count, interval, net delta, harm block and recovery curve from
+the two sources; the CI job runs the command and greps both rows. Zero model calls, CNY 0.
 
 ## Repository layout
 

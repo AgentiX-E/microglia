@@ -4613,3 +4613,24 @@ $5.21526 ≈ CNY 37.5499 and 35,716 calls across the four audited arms.
 always-in@kind+anyline, 274 games per backbone`, and `officialSubmission: false`. Since no pinned
 ALFWorld submission schema exists in this repository, no rank is claimed; the accuracy × cost row and
 its Harness Card are what an external board comparison must use.
+
+## R326 record (`poc-gain-regression-r326.json`)
+
+**Gain / Regression projection.** A zero-call record (`microglia.gain-regression/1`) that decomposes one
+paired success delta into two rates with different denominators (WikiTrace, arXiv 2611.14320). **Gain**
+= (control-fail games rescued by memory) / (all control-fail games); **Regression** = (control-win games
+broken by memory) / (all control-win games). Both carry Wilson intervals. The denominator split is the
+point: a backbone that wins only a handful of control games can show a high Regression even while its
+averaged net delta is a large BENEFIT. The R326 record covers 2 models / 548 games / 181 gains / 10
+regressions; flash Gain 93.51% (72/77) Regression 2.54% (5/197), pro Gain 42.25% (109/258) Regression
+31.25% (5/16).
+
+**Eligible set.** The denominator of a gain or regression rate: control-fail games for Gain, control-win
+games for Regression. This is distinct from the total game count used by a plain success rate; reporting
+a rate over its eligible set is what makes capability-band harm measurable instead of averaged away.
+
+**Harm end-state / recovery curve.** For every broken game, the record reports whether the memory arm
+ended at the step cap and whether it exhausted its budget, plus the count of anomaly runs recovered
+within k steps (k ∈ {1,3,5,10}) under the audit's maximal-run semantics. On R326 all ten broken games
+ended at the cap (eight budget-exhausted), and the pro backbone recovered 0/4 of its anomalies, evidence
+that its regressions are persistent failure loops rather than transient noise.
