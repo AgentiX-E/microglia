@@ -6,9 +6,10 @@
  *
  * It projects the four certified sources that already carry Harness-grade metadata:
  * the R315 114-task τ² retail cross-fit (three arms, two folds), the R300 BIRD dev run
- * (800 questions, deepseek-flash, three treatment arms against the no-memory baseline), the
- * R186/R188 ALFWorld readings (274 games each, paired bootstrap intervals and dispatch bills), and
- * the 63 ablation dimensions of the negative-effect replay. Missing lanes are named in `gaps`
+ * (800 questions, deepseek-flash, three treatment arms against the no-memory baseline), the R319
+ * BIRD full dev run (1,534 questions, deepseek-flash, two baselines with a recorded usage bill),
+ * the R186/R188 ALFWorld readings (274 games each, paired bootstrap intervals and dispatch bills),
+ * and the 63 ablation dimensions of the negative-effect replay. Missing lanes are named in `gaps`
  * rather than dropped. `--check` rebuilds the matrix from the source artefacts and refuses a record
  * that does not recompute.
  */
@@ -39,6 +40,7 @@ const SOURCE_ROOT = process.env['POC_MATRIX_SOURCE_ROOT'] ?? '';
 const RECORD_NAME = 'poc-public-matrix';
 const CROSSFIT_PATH = 'eval/results/poc-crossfit-arms-r315.json';
 const BIRD_PATH = 'eval/results/poc-sota-bird-dev-R300-aggregate-screen.json';
+const BIRD_FULL_PATH = 'eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json';
 const REPLAY_PATH = 'eval/results/negative-effect-replay.json';
 const ALFWORLD_R186 = 'eval/results/history/alfworld-r186-reading.json';
 const ALFWORLD_R188 = 'eval/results/history/alfworld-r188-reading.json';
@@ -52,6 +54,9 @@ const CROSSFIT_DISPATCH_COMMAND =
   'pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- ' +
   '--fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write';
 const BIRD_COMMAND = 'gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R300-aggregate-screen';
+const BIRD_FULL_COMMAND =
+  'gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R319-bird-dev-bill ' +
+  '-f deadline_min=200 -f ceiling_calls=12000';
 const ALFWORLD_COMMAND =
   'gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140; ' +
   'gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134; ' +
@@ -267,14 +272,6 @@ const GAPS: readonly GapInput[] = [
     detail:
       'the committed τ² lane runs retail solo at pass^4; the interactive mode has no adapter and no dispatch',
   },
-  {
-    id: 'gap/bird-full-dev',
-    lane: 'BIRD full dev (1,534)',
-    status: 'cost-missing',
-    detail:
-      'poc-sota-bird-dev.json (1,534 questions, deepseek-chat) records paired intervals but no token usage, so its ' +
-      'bill is not reconstructible; only the R300 800-question deepseek-flash run with a recorded bill is projected',
-  },
 ];
 
 function tauArmFiles(sources: readonly Record<ArmName, string>[], arm: ArmName, extra: readonly ArmName[] = []): string {
@@ -485,6 +482,74 @@ function buildBird(raw: unknown, sources: MatrixSource[]): ContrastInput[] {
   });
 }
 
+function buildBirdFull(raw: unknown, sources: MatrixSource[]): ContrastInput[] {
+  const doc = asObject(raw, BIRD_FULL_PATH) as unknown as BirdDoc;
+  if (doc.id !== 'poc-sota-bird-dev-R319-bird-dev-bill' || doc.dataset !== 'BIRD dev') {
+    fail(`${BIRD_FULL_PATH} is not the R319 BIRD full dev record`);
+  }
+  if (!doc.dataset_pinned) fail(`${BIRD_FULL_PATH} does not pin its dataset digest`);
+  if (doc.config.split !== 'dev') fail(`${BIRD_FULL_PATH} is not the dev split`);
+  if (doc.n.eval !== 1534) fail(`${BIRD_FULL_PATH} evaluates ${String(doc.n.eval)} questions, not the full 1,534 dev`);
+  if (typeof doc.usage !== 'object' || doc.usage === null) {
+    fail(`${BIRD_FULL_PATH} carries no usage block, so its bill is not reconstructible`);
+  }
+  const usd = finiteNum((doc.usage as { usd?: unknown }).usd, `${BIRD_FULL_PATH}: usage.usd`);
+  if (usd <= 0) fail(`${BIRD_FULL_PATH}: usage.usd must be positive`);
+  const calls = wholeNumber(doc.calls, `${BIRD_FULL_PATH}: calls`);
+  const sample = doc.n.eval;
+  const cost = costLine(usd, calls, sample);
+  sources.push({ path: BIRD_FULL_PATH, cost });
+  const card = harnessCard({
+    lane: 'bird-dev',
+    benchmark: 'BIRD dev',
+    datasetVersion: `${doc.dataset}@${doc.dataset_digest}`,
+    split: `dev (${String(doc.config.folds)}-fold cross-fit, full learning)`,
+    sample,
+    arms: doc.config.arms,
+    model: doc.model,
+    promptVersion: doc.prompt_version,
+    scorer: { kind: 'execution', version: doc.scored_by },
+    sampling: { temperature: null, seed: doc.config.seed, trials: 1, k: null },
+    memoryLayer: 'microglia sota rule store',
+    command: BIRD_FULL_COMMAND,
+  });
+  const rows = Array.isArray(doc.arms) ? doc.arms.filter((row) => row.arm === 'full') : [];
+  if (rows.length !== 1) fail(`${BIRD_FULL_PATH} must carry exactly one 'full' arm row`);
+  const arm = rows[0] as BirdDoc['arms'][number];
+  const discordance = (arm.gained + arm.lost) / arm.n;
+  const mdePp = detectableDelta(arm.n, discordance) * 100;
+  const verdict = pairedVerdict({
+    deltaPp: arm.delta_pp,
+    p: arm.p_value,
+    paired: arm.n,
+    servedPacks: Math.max(1, Math.round(arm.mean_pack_ids * arm.n)),
+    detectablePp: mdePp,
+    ciHighPp: arm.ci_high_pp,
+  }).state;
+  return [
+    {
+      id: 'bird-dev-full/full-vs-none',
+      lane: 'bird-dev',
+      model: doc.model,
+      contrast: 'full vs none',
+      metric: 'EX',
+      baselineArm: 'none',
+      candidateArm: 'full',
+      baselineAccuracy: doc.metrics.accuracy_without_memory,
+      candidateAccuracy: arm.accuracy,
+      deltaPp: arm.delta_pp,
+      ciLowPp: arm.ci_low_pp,
+      ciHighPp: arm.ci_high_pp,
+      p: arm.p_value,
+      mdePp,
+      verdict,
+      cost,
+      card,
+      rawTrajectoryRef: `${BIRD_FULL_PATH}#per_case`,
+    },
+  ];
+}
+
 const ALFWORLD_REQUIRED: Readonly<Record<string, readonly string[]>> = {
   [ALFWORLD_R186]: ['always-in@kind+anyline->none@anyline', 'always-in@kind+anyline->always-in@anyline'],
   [ALFWORLD_R188]: ['always-in@turn->always-in@turnplacebo'],
@@ -679,6 +744,8 @@ function buildRecord(name: string): PublicMatrixRecord {
   const tau = buildTau(crossfit, docs, sources);
   const birdRaw = readJson(BIRD_PATH);
   const birdContrasts = buildBird(birdRaw, sources);
+  const birdFullRaw = readJson(BIRD_FULL_PATH);
+  const birdFullContrasts = buildBirdFull(birdFullRaw, sources);
   const alfworldRaw = [
     { path: ALFWORLD_R186, raw: readJson(ALFWORLD_R186) },
     { path: ALFWORLD_R188, raw: readJson(ALFWORLD_R188) },
@@ -692,7 +759,7 @@ function buildRecord(name: string): PublicMatrixRecord {
       'pnpm eval:public-matrix -- --record ' + name + ' --write',
     sources,
     arms: tau.arms,
-    contrasts: [...tau.contrasts, ...birdContrasts, ...alfworldContrasts],
+    contrasts: [...tau.contrasts, ...birdContrasts, ...birdFullContrasts, ...alfworldContrasts],
     dimensions,
     gaps: GAPS,
   });

@@ -49,7 +49,22 @@ bill that can be recomputed from the artefact.
 - If the population is truncated (fewer than 1,534 evaluated rows or a partial record), the reading
   is a partial run and no lane row is added.
 
-## Readback
+## Readback — 2026-12-15, run 49471373835, `null`
 
-Pending dispatch. The readback records the artefact name, the exact `usage` block, the paired
-interval, the emitted gates and the call count.
+1,534 dev questions, 5 folds, 11 databases, 5,173 calls, 0 call failures, USD 0.4603 (CNY 3.3130 at
+7.2), 71.21% prompt-cache hit, all 13 gates pass. The artefact is
+`eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json`.
+
+| arm | accuracy | Δ vs `none` [95%] | p | gained / lost |
+|---|---|---|---|---|
+| `none` | 55.28% | — | — | — |
+| `full` | 55.08% | **−0.20pp [−1.83, +1.43]** | 0.876 | 81 / 84 |
+
+**P1–P4 all held.** P1: 1,534/1,534 evaluated once by a memory that never learned from them, parse
+100.00%, exec 99.22%. P2: every blocking gate passed; gold execution 100%; 0 statement deadlines;
+domain accounting reconciles; 1/1 bought arm reported. P3: `usage` carries prompt 5,128,461, cached
+3,651,977, completion 379,714, reasoning 0, USD 0.4603 — under the registered USD 2.00 ceiling and
+5,173 calls under the 12,000 ceiling. P4: the contrast is recorded with its interval and MDE
+2.35pp; no confirmatory accuracy claim is made, and the readback is a `resolved-null`
+(`|delta| < MDE`, MDE ≤ 5pp). This closes `gap/bird-full-dev` in the public matrix: a full 1,534-row
+BIRD dev cell whose bill can be recomputed from the artefact.

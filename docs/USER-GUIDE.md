@@ -10144,16 +10144,17 @@ dataset version, scorer version, judge heterogeneity, raw trajectory reference) 
 invalid item; an interval that does not contain its own magnitude is reported as an issue, not rounded over.
 
 ```bash
-pnpm eval:public-matrix -- --record poc-public-matrix-r317 --write
-pnpm eval:public-matrix -- --check --record poc-public-matrix-r317
-pnpm microglia eval --record poc-public-matrix-r317
+pnpm eval:public-matrix -- --record poc-public-matrix-r319 --write
+pnpm eval:public-matrix -- --check --record poc-public-matrix-r319
+pnpm microglia eval --record poc-public-matrix-r319
 ```
 
-The command reads the four certified sources that already carry harness-grade metadata — the R315 τ²
+The command reads the five certified sources that already carry harness-grade metadata — the R315 τ²
 retail cross-fit (three arms, 114 tasks, pass^4), the R300 BIRD dev run (800 questions, deepseek-flash,
-three treatment arms against the no-memory baseline), the R186/R188 ALFWorld readings (274 games each,
-paired bootstrap intervals and dispatch bills) and the negative-effect replay (63 ablation dimensions) —
-and projects them into one `microglia.public-matrix/1` record. Each arm row carries its
+three treatment arms against the no-memory baseline), the R319 BIRD full dev run (1,534 questions,
+deepseek-flash, two baselines with a recorded usage bill), the R186/R188 ALFWorld readings (274 games
+each, paired bootstrap intervals and dispatch bills) and the negative-effect replay (63 ablation
+dimensions) — and projects them into one `microglia.public-matrix/1` record. Each arm row carries its
 Wilson interval and a 9/9 QCRI report; each contrast row carries delta, interval, p, MDE, verdict and a
 noise mark (`significant` when the interval excludes zero, `unresolved` when the effect is below the
 sample's resolution, `resolved-null` when an unresolved contrast's MDE clears the 5pp bar); each ablation
@@ -10169,9 +10170,9 @@ bill of $3.4504 ≈ ¥24.84 over 26,895 calls (all previously paid dispatches). 
 MDE 10.13pp; selection +0.88pp [−7.02, 8.77] MDE 10.71pp; net +5.26pp [−3.51, 13.16] MDE 12.04pp). The
 three BIRD contrasts are `resolved-null` (full +0.50pp [−1.63, 2.63] MDE 2.97pp; full-one −1.25pp
 [−3.38, 0.75] MDE 2.89pp; full-declarative +0.25pp [−1.88, 2.25] MDE 2.93pp). Zero contrasts were
-significant; the absence of a demonstrated effect is written as absence. R317 supersedes that projection
-by adding the ALFWorld lane (the old record stays in history; the current projection is recomputed as
-`poc-public-matrix-r317.json`).
+significant; the absence of a demonstrated effect is written as absence. R317 superseded that projection
+by adding the ALFWorld lane, and R319 supersedes R317 by adding the full BIRD dev bill (old records stay
+in history; the current projection is recomputed as `poc-public-matrix-r319.json`).
 
 **Close the ALFWorld interval gap and run the three lanes offline (R317).** `microglia eval` is the
 offline gate-one command. It ships as the SDK's `microglia` binary (`bin` in
@@ -10179,7 +10180,7 @@ offline gate-one command. It ships as the SDK's `microglia` binary (`bin` in
 `pnpm microglia`:
 
 ```bash
-pnpm microglia eval --record poc-public-matrix-r317
+pnpm microglia eval --record poc-public-matrix-r319
 ```
 
 It reads the committed `microglia.public-matrix/1` record and audits it rather than trusting it: every
@@ -10196,7 +10197,7 @@ valid_unseen, `deepseek-flash`, temperature 0, seed 20261120). The R186 bank eff
 significant contrast: `alfworld/kind+anyline-vs-none-anyline` +24.45pp [18.98, 29.93] p=0.0000 MDE 8.97pp
 → `BENEFIT` / `significant`. Two ALFWorld contrasts are resolved nulls: `kind+anyline-vs-anyline`
 +2.55pp [0.00, 5.47] MDE 3.96pp and `turn-vs-turnplacebo` −0.73pp [−3.28, 1.82] MDE 3.54pp (both
-`UNRESOLVED` / `resolved-null`). `poc-public-matrix-r317.json` now carries 3 arms, 9 contrasts, 12/12
+`UNRESOLVED` / `resolved-null`). `poc-public-matrix-r317.json` carried 3 arms, 9 contrasts, 12/12
 QCRI rows, 63 dimensions (60 decisive), 7 explicit gaps and noise **1 significant / 3 unresolved /
 5 resolved-null**, with a total bill of $4.7288 ≈ ¥34.0475 over 53,794 calls (the R186 dispatch bill is
 counted once though both of its contrasts cite it).
@@ -10241,3 +10242,22 @@ expectation before writing. `microglia backflow --record poc-backflow-r318` prin
 The probe summary stored on the record is `dirty 16/16 intercepted, clean 16/16 admitted, 0 false
 rejects`. Both commands run offline with no provider key and no model call, and both are in `pnpm check`
 and the provider-free contract job.
+
+**Close the BIRD full-dev cost gap with a recorded usage bill (R319).** `gap/bird-full-dev` named the
+one cost-missing row: the historical 1,534-question dev cell had no token usage, so its bill could not
+be reconstructed. `prereg/R319-bird-dev-bill.md` registered a re-run before dispatch: `sota` workflow
+run 49471373835, `split=dev`, arms `none` and `full` (the two baselines), 5 folds, 11 databases. All
+1,534 questions were evaluated once by a memory that never learned from them; all 13 registered gates
+passed; 5,173 calls with 0 failures; the artefact's `usage` block records prompt 5,128,461, cached
+3,651,977, completion 379,714, reasoning 0, 71.21% cache hit, **USD 0.4603 ≈ CNY 3.3130** (off-peak).
+Accuracy: 55.08% with memory against 55.28% without, delta **−0.20pp [−1.83, 1.43] p=0.8763 MDE
+2.35pp** — an `UNRESOLVED` / `resolved-null` contrast, recorded without a confirmatory accuracy claim.
+
+`pnpm eval:public-matrix -- --record poc-public-matrix-r319 --write` projects
+`eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json` as `bird-dev-full/full-vs-none` beside the R300
+800-question cell and removes `gap/bird-full-dev` (gaps 7 → 6). The current record,
+`poc-public-matrix-r319.json`, carries **3 arms, 10 contrasts, 5 cards, 13/13 QCRI rows, 63 dimensions
+(60 decisive), 6 gaps, noise 1 significant / 3 unresolved / 6 resolved-null**, total bill **$5.1891 ≈
+¥37.3617 over 58,967 calls**. `microglia eval` defaults to this record (`DEFAULT_EVAL_RECORD =
+'poc-public-matrix-r319'`), and `pnpm check`, `ci.yml` and the `host-arms.yml` contract all run
+`--check` on it and grep the summary and `bird-dev-full/full-vs-none` lines.

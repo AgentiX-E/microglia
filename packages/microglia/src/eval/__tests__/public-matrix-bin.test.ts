@@ -13,6 +13,7 @@ import { describe, expect, it } from 'vitest';
 const BIN = 'packages/microglia/src/eval/bin/public-matrix.ts';
 const CROSSFIT = 'eval/results/poc-crossfit-arms-r315.json';
 const BIRD = 'eval/results/poc-sota-bird-dev-R300-aggregate-screen.json';
+const BIRD_FULL = 'eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json';
 const REPLAY = 'eval/results/negative-effect-replay.json';
 const ALF_R186 = 'eval/results/history/alfworld-r186-reading.json';
 const ALF_R188 = 'eval/results/history/alfworld-r188-reading.json';
@@ -50,6 +51,7 @@ type Fixture = {
   crossfit: Record<string, any>;
   arms: Record<string, Record<string, any>>;
   bird: Record<string, any>;
+  birdFull: Record<string, any>;
   replay: Record<string, any>;
   alfworld: Record<string, Record<string, any>>;
 };
@@ -89,6 +91,34 @@ function fixture(): Fixture {
       reading: { knowledge: unresolved, selection: unresolved, net: unresolved },
     },
     arms,
+    birdFull: {
+      id: 'poc-sota-bird-dev-R319-bird-dev-bill',
+      model: 'deepseek-flash',
+      dataset: 'BIRD dev',
+      dataset_digest: 'd98b0e3fd87106e9',
+      dataset_pinned: true,
+      prompt_version: 'sql-prompt/3',
+      scored_by: 'multiset',
+      n: { eval: 1534 },
+      calls: 200,
+      usage: { usd: 0.2 },
+      config: { split: 'dev', folds: 5, seed: 7, arms: ['none', 'full'] },
+      metrics: { accuracy_without_memory: 0.55 },
+      arms: [
+        {
+          arm: 'full',
+          n: 1534,
+          accuracy: 0.56,
+          delta_pp: 1,
+          ci_low_pp: -1,
+          ci_high_pp: 3,
+          p_value: 0.5,
+          gained: 40,
+          lost: 30,
+          mean_pack_ids: 1.2,
+        },
+      ],
+    },
     bird: {
       id: 'poc-sota-bird-dev-R300-aggregate-screen',
       model: 'deepseek-flash',
@@ -186,6 +216,7 @@ function writeTree(root: string, fx: Fixture): void {
   for (const [rel, doc] of Object.entries(fx.alfworld)) writeAt(root, rel, doc);
   writeAt(root, CROSSFIT, fx.crossfit);
   writeAt(root, BIRD, fx.bird);
+  writeAt(root, BIRD_FULL, fx.birdFull);
   writeAt(root, REPLAY, fx.replay);
 }
 
@@ -225,7 +256,7 @@ describe('the public-matrix command', () => {
     const written = run(['--record', name, '--write'], out, source);
     expect(written.code).toBe(0);
     expect(written.out).toContain(
-      `[matrix] ${name} arms=3 contrasts=7 qcri=10/10 noise=1/4/2 dimensions=2/3 gaps=7 cost=$1 (CNY 7.2) calls=1400`,
+      `[matrix] ${name} arms=3 contrasts=8 qcri=11/11 noise=1/4/3 dimensions=2/3 gaps=6 cost=$1.2 (CNY 8.64) calls=1600`,
     );
     expect(written.out).toContain('[matrix] tau2-crossfit/knowledge delta=0.00pp [-5.00, 5.00] p=1.0000 mde=10.00pp UNRESOLVED');
     expect(written.out).toContain('[matrix] bird-dev/full-vs-none delta=1.00pp [-2.00, 4.00] p=0.7000');
@@ -240,25 +271,34 @@ describe('the public-matrix command', () => {
     expect(record['schema']).toBe('microglia.public-matrix/1');
     expect(record['id']).toBe(name);
     expect(record['command']).toBe(`pnpm eval:public-matrix -- --record ${name} --write`);
-    expect(record['sources']).toHaveLength(9);
-    expect(record['census']['cost']).toEqual({ usd: 1, cny: 7.2, calls: 1400 });
-    expect(record['census']['qcri']).toEqual({ rows: 10, complete: 10, failed: 0 });
+    expect(record['sources']).toHaveLength(10);
+    expect(record['census']['cost']).toEqual({ usd: 1.2, cny: 8.64, calls: 1600 });
+    expect(record['census']['qcri']).toEqual({ rows: 11, complete: 11, failed: 0 });
     expect(record['census']['dimensions']).toBe(3);
     expect(record['census']['decisive']).toBe(2);
     expect(record['census']['declaredInert']).toBe(1);
-    expect(record['census']['gaps']).toBe(7);
+    expect(record['census']['gaps']).toBe(6);
     expect(record['contrasts'].map((row: { id: string }) => row.id)).toEqual([
       'tau2-crossfit/knowledge',
       'tau2-crossfit/selection',
       'tau2-crossfit/net',
       'bird-dev/full-vs-none',
+      'bird-dev-full/full-vs-none',
       'alfworld/kind+anyline-vs-none-anyline',
       'alfworld/kind+anyline-vs-anyline',
       'alfworld/turn-vs-turnplacebo',
     ]);
-    expect(record['contrasts'][4]['noise']).toMatchObject({ state: 'significant' });
-    expect(record['contrasts'][4]['card']['judge']).toEqual({ kind: 'none' });
-    expect(record['contrasts'][4]['card']['memoryLayer']).toBe(
+    expect(record['contrasts'][4]).toMatchObject({
+      id: 'bird-dev-full/full-vs-none',
+      deltaPp: 1,
+      noise: { state: 'resolved-null' },
+      cost: { usd: 0.2, cny: 1.44, calls: 200, tasks: 1534 },
+    });
+    expect(record['contrasts'][4]['card']['sample']).toBe(1534);
+    expect(record['contrasts'][4]['card']['split']).toBe('dev (5-fold cross-fit, full learning)');
+    expect(record['contrasts'][5]['noise']).toMatchObject({ state: 'significant' });
+    expect(record['contrasts'][5]['card']['judge']).toEqual({ kind: 'none' });
+    expect(record['contrasts'][5]['card']['memoryLayer']).toBe(
       'microglia rule bank (rendered whole per episode)',
     );
     expect(record['arms'][0]['rawTrajectoryRef']).toBe(
@@ -279,7 +319,7 @@ describe('the public-matrix command', () => {
     // No --write leaves the directory alone; no --record falls back to the default name.
     const dry = run(['--record', 'dry'], out, source);
     expect(dry.code).toBe(0);
-    expect(dry.out).toContain('[matrix] dry arms=3 contrasts=7');
+    expect(dry.out).toContain('[matrix] dry arms=3 contrasts=8');
     expect(existsSync(recordPath(out, 'dry'))).toBe(false);
     const bare = run(['--record'], out, source);
     expect(bare.code).toBe(0);
@@ -538,6 +578,76 @@ describe('the public-matrix command', () => {
           fx.bird['dataset_pinned'] = false;
         },
         /does not pin its dataset digest/,
+      ],
+      [
+        'wrong BIRD full id',
+        (fx) => {
+          fx.birdFull['id'] = 'other';
+        },
+        /is not the R319 BIRD full dev record/,
+      ],
+      [
+        'wrong BIRD full dataset',
+        (fx) => {
+          fx.birdFull['dataset'] = 'BIRD train';
+        },
+        /is not the R319 BIRD full dev record/,
+      ],
+      [
+        'unpinned BIRD full digest',
+        (fx) => {
+          fx.birdFull['dataset_pinned'] = false;
+        },
+        /does not pin its dataset digest/,
+      ],
+      [
+        'BIRD full is not the dev split',
+        (fx) => {
+          fx.birdFull['config']['split'] = 'minidev';
+        },
+        /is not the dev split/,
+      ],
+      [
+        'BIRD full is not 1,534 questions',
+        (fx) => {
+          fx.birdFull['n']['eval'] = 800;
+        },
+        /evaluates 800 questions, not the full 1,534 dev/,
+      ],
+      [
+        'BIRD full carries no usage block',
+        (fx) => {
+          delete fx.birdFull['usage'];
+        },
+        /carries no usage block/,
+      ],
+      [
+        'BIRD full usage is zero',
+        (fx) => {
+          fx.birdFull['usage']['usd'] = 0;
+        },
+        /usage\.usd must be positive/,
+      ],
+      [
+        'BIRD full calls is not an integer',
+        (fx) => {
+          fx.birdFull['calls'] = 1.5;
+        },
+        /calls must be a non-negative integer/,
+      ],
+      [
+        'BIRD full carries no full row',
+        (fx) => {
+          fx.birdFull['arms'] = [];
+        },
+        /must carry exactly one 'full' arm row/,
+      ],
+      [
+        'BIRD full carries two full rows',
+        (fx) => {
+          fx.birdFull['arms'].push({ ...fx.birdFull['arms'][0] });
+        },
+        /must carry exactly one 'full' arm row/,
       ],
       [
         'dimension count disagrees',

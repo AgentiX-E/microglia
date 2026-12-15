@@ -9,7 +9,7 @@ import {
   runCli,
 } from '../command.js';
 
-const MATRIX_RECORD = join(process.cwd(), 'eval', 'results', 'poc-public-matrix-r317.json');
+const MATRIX_RECORD = join(process.cwd(), 'eval', 'results', 'poc-public-matrix-r319.json');
 const BACKFLOW_RECORD = join(process.cwd(), 'eval', 'results', 'poc-backflow-r318.json');
 
 function matrix(): Record<string, any> {
@@ -97,9 +97,9 @@ describe('microglia command', () => {
     const named = harness(dir);
     expect(runCli(['eval', '--record', 'good'], named.io)).toBe(0);
     expect(named.err).toEqual([]);
-    expect(named.out[0]).toContain('[eval] poc-public-matrix-r317 lanes=3 arms=3 contrasts=9');
+    expect(named.out[0]).toContain('[eval] poc-public-matrix-r319 lanes=3 arms=3 contrasts=10');
 
-    expect(DEFAULT_EVAL_RECORD).toBe('poc-public-matrix-r317');
+    expect(DEFAULT_EVAL_RECORD).toBe('poc-public-matrix-r319');
     writeFileSync(join(dir, `${DEFAULT_EVAL_RECORD}.json`), JSON.stringify(record));
     const defaulted = harness(dir);
     expect(runCli(['eval'], defaulted.io)).toBe(0);

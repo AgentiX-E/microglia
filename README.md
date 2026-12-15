@@ -1652,7 +1652,7 @@ point estimate fails rather than passes as coarse. `public-matrix.ts` assembles 
 row carries its interval, p, MDE, verdict and a noise mark (`significant` / `unresolved` / `resolved-null`,
 with the 5pp resolution bar), each ablation dimension carries its flip share and Wilson interval and is
 marked deterministic, and lanes with no runnable reader are listed in `gaps` with the reason rather than
-dropped. `pnpm eval:public-matrix -- --record poc-public-matrix-r317 --write` projects the four sources
+dropped. `pnpm eval:public-matrix -- --record poc-public-matrix-r319 --write` projects the five sources
 that already carry harness-grade metadata and `--check` rebuilds the matrix from them byte for byte.
 
 **What R316 measured.** Zero model calls (all bills are the dispatches already paid for). The matrix
@@ -1686,12 +1686,13 @@ three lanes with at least one paired interval, checks the census against the row
 bills, and prints each lane's cards and intervals with zero network and zero provider key:
 
 ```text
-$ pnpm microglia eval --record poc-public-matrix-r317
-[eval] poc-public-matrix-r317 lanes=3 arms=3 contrasts=9 cards=4 qcri=12/12 cost=$4.7288 (CNY 34.0475) calls=53794
+$ pnpm microglia eval --record poc-public-matrix-r319
+[eval] poc-public-matrix-r319 lanes=3 arms=3 contrasts=10 cards=5 qcri=13/13 cost=$5.1891 (CNY 37.3617) calls=58967
+[eval] lane bird-dev arms=0 contrasts=4 cards=2 qcri=4/4
+[eval]   paired bird-dev-full/full-vs-none none->full delta=-0.20pp [-1.83, 1.43] p=0.8763 mde=2.35pp UNRESOLVED noise=resolved-null
 [eval] lane alfworld arms=0 contrasts=3 cards=1 qcri=3/3
 [eval]   card f00632a4ac65c562 ALFWorld json_2.1.1 dataset=json_2.1.1 sample=274 model=deepseek-flash ...
 [eval]   paired alfworld/kind+anyline-vs-none-anyline none@anyline->always-in@kind+anyline delta=+24.45pp [18.98, 29.93] p=0.0000 mde=8.97pp BENEFIT noise=significant
-[eval]   paired alfworld/turn-vs-turnplacebo always-in@turnplacebo->always-in@turn delta=-0.73pp [-3.28, 1.82] p=0.6550 mde=3.54pp UNRESOLVED noise=resolved-null
 ```
 
 The only significant contrast in the matrix is the ALFWorld memory-bank effect (+24.45pp [18.98, 29.93],
@@ -1740,6 +1741,21 @@ $ pnpm microglia backflow --record poc-backflow-r318
 
 The command is in the same `microglia` binary as `eval` and in `pnpm check` and the provider-free
 contract job, alongside the recompute that refuses any drift between the record and its source.
+
+**The full BIRD dev cell with an auditable bill (R319).** The matrix's only cost gap was
+`gap/bird-full-dev`: the 1,534-question `deepseek-chat` cell recorded paired intervals but predated
+token usage, so its bill could not be reconstructed. `prereg/R319-bird-dev-bill.md` registered a
+re-run on the current lane before dispatch (`sota` workflow run 49471373835, `split=dev`, arms
+`none` and `full`, 5 folds, 11 databases, 5,173 calls, 0 call failures): every one of the 13 gates
+passed, and the artefact carries `usage` — prompt 5,128,461, cached 3,651,977, completion 379,714,
+reasoning 0, 71.21% cache hit, **USD 0.4603 ≈ CNY 3.3130** (off-peak). Accuracy is 55.08% with
+memory against 55.28% without: **−0.20pp [−1.83, 1.43], p=0.8763, MDE 2.35pp**, a resolved null, and
+no confirmatory accuracy claim is made — the purpose was a cost-complete lane row. `public-matrix`
+now projects `poc-sota-bird-dev-R319-bird-dev-bill.json` as `bird-dev-full/full-vs-none` beside the
+R300 800-question cell and drops `gap/bird-full-dev`. The current record is
+`poc-public-matrix-r319.json`: **3 arms, 10 contrasts, 5 Harness Cards, 13/13 QCRI rows, 63
+dimensions (60 decisive), 6 explicit gaps, noise 1 significant / 3 unresolved / 6 resolved-null,
+total bill $5.1891 ≈ ¥37.3617 over 58,967 calls**. `microglia eval` defaults to this record.
 
 ## Repository layout
 

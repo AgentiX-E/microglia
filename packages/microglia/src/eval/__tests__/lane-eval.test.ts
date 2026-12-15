@@ -10,7 +10,7 @@ import {
 } from '../lane-eval.js';
 import type { PublicMatrixRecord } from '../public-matrix.js';
 
-const RECORD = join(process.cwd(), 'eval', 'results', 'poc-public-matrix-r317.json');
+const RECORD = join(process.cwd(), 'eval', 'results', 'poc-public-matrix-r319.json');
 
 function base(): Record<string, any> {
   return JSON.parse(readFileSync(RECORD, 'utf8')) as Record<string, any>;
@@ -20,14 +20,14 @@ describe('evaluateLanes', () => {
   it('audits the committed three-lane record into cards and paired intervals', () => {
     const report = evaluateLanes(base() as unknown as PublicMatrixRecord);
     expect(report.schema).toBe(LANE_EVAL_SCHEMA);
-    expect(report.id).toBe('poc-public-matrix-r317');
+    expect(report.id).toBe('poc-public-matrix-r319');
     expect(report.lanes.map((lane) => lane.lane)).toEqual([...REQUIRED_LANES]);
     const [tau, bird, alf] = report.lanes;
     expect(tau).toMatchObject({ arms: 3, contrasts: 3, rows: 6, qcri: { rows: 6, complete: 6 } });
     expect(tau?.cards).toHaveLength(2);
     expect(tau?.intervals).toHaveLength(3);
-    expect(bird).toMatchObject({ arms: 0, contrasts: 3, rows: 3, qcri: { rows: 3, complete: 3 } });
-    expect(bird?.cards).toHaveLength(1);
+    expect(bird).toMatchObject({ arms: 0, contrasts: 4, rows: 4, qcri: { rows: 4, complete: 4 } });
+    expect(bird?.cards).toHaveLength(2);
     expect(alf).toMatchObject({ arms: 0, contrasts: 3, rows: 3, qcri: { rows: 3, complete: 3 } });
     expect(alf?.cards[0]?.judge).toEqual({ kind: 'none' });
     expect(alf?.intervals[0]).toMatchObject({
@@ -39,22 +39,29 @@ describe('evaluateLanes', () => {
     expect(report.totals).toEqual({
       lanes: 3,
       arms: 3,
-      contrasts: 9,
-      cards: 4,
-      qcriRows: 12,
-      qcriComplete: 12,
+      contrasts: 10,
+      cards: 5,
+      qcriRows: 13,
+      qcriComplete: 13,
     });
-    expect(report.cost).toEqual({ usd: 4.7288, cny: 34.0475, calls: 53794 });
+    expect(report.cost).toEqual({ usd: 5.1891, cny: 37.3617, calls: 58967 });
   });
 
   it('renders the cards and paired intervals as deterministic lines', () => {
     const report = evaluateLanes(base() as unknown as PublicMatrixRecord);
     const lines = laneEvalLines(report);
     expect(lines[0]).toBe(
-      '[eval] poc-public-matrix-r317 lanes=3 arms=3 contrasts=9 cards=4 qcri=12/12 ' +
-        'cost=$4.7288 (CNY 34.0475) calls=53794',
+      '[eval] poc-public-matrix-r319 lanes=3 arms=3 contrasts=10 cards=5 qcri=13/13 ' +
+        'cost=$5.1891 (CNY 37.3617) calls=58967',
     );
     expect(lines).toContain('[eval] lane tau2-retail arms=3 contrasts=3 cards=2 qcri=6/6');
+    expect(lines).toContain('[eval] lane bird-dev arms=0 contrasts=4 cards=2 qcri=4/4');
+    expect(
+      lines.some((line) =>
+        line.includes('paired bird-dev-full/full-vs-none none->full delta=-0.20pp [-1.83, 1.43] p=0.8763 mde=2.35pp UNRESOLVED noise=resolved-null'),
+      ),
+    ).toBe(true);
+    expect(lines.some((line) => line.includes('sample=1534 model=deepseek-flash'))).toBe(true);
     expect(lines.some((line) => line.includes('memory=none'))).toBe(true);
     expect(lines.some((line) => line.includes('memory=cortex:SqliteStorage:admit=0.5'))).toBe(true);
     expect(lines).toContain(

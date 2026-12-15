@@ -2,15 +2,15 @@
   "id": "poc-resolution",
   "title": "Every published arm, beside the difference its own sample could resolve",
   "source": "eval/results",
-  "artefacts": 22,
+  "artefacts": 23,
   "ledger": {
-    "rows": 108,
+    "rows": 109,
     "decided": 18,
     "significant95": 28,
-    "reconciled": 108,
-    "undecided": 90,
-    "quiet": 39,
-    "published": 108,
+    "reconciled": 109,
+    "undecided": 91,
+    "quiet": 40,
+    "published": 109,
     "skipped": 0,
     "largest": {
       "artefact": "poc-sota-bird.json",
@@ -36,11 +36,11 @@
     }
   },
   "memory": {
-    "runs": 22,
+    "runs": 23,
     "decided": 1,
     "significant95": 6,
     "positive": 4,
-    "negative": 18,
+    "negative": 19,
     "decidedRows": [
       {
         "artefact": "poc-sota-bird-transfer.json",
@@ -773,6 +773,22 @@
       "decided": false,
       "significant95": true,
       "requiredN": 1346,
+      "reconciles": true
+    },
+    {
+      "artefact": "poc-sota-bird-dev-R319-bird-dev-bill.json",
+      "dataset": "BIRD dev",
+      "arm": "full",
+      "control": "none",
+      "n": 1534,
+      "helped": 81,
+      "harmed": 84,
+      "deltaPp": -0.1956,
+      "halfWidthPp": 1.6412,
+      "minDetectablePp": 2.3463,
+      "decided": false,
+      "significant95": false,
+      "requiredN": 220803,
       "reconciles": true
     },
     {
@@ -2157,6 +2173,22 @@
           "reconciles": true
         },
         {
+          "artefact": "poc-sota-bird-dev-R319-bird-dev-bill.json",
+          "dataset": "BIRD dev",
+          "arm": "full",
+          "control": "none",
+          "n": 1534,
+          "helped": 81,
+          "harmed": 84,
+          "deltaPp": -0.1956,
+          "halfWidthPp": 1.6412,
+          "minDetectablePp": 2.3463,
+          "decided": false,
+          "significant95": false,
+          "requiredN": 220803,
+          "reconciles": true
+        },
+        {
           "artefact": "poc-sota-bird-dev-R36-pack-assignment.json",
           "dataset": "BIRD dev",
           "arm": "full",
@@ -2223,7 +2255,7 @@
       ],
       "decided": 1,
       "positive": 4,
-      "negative": 18,
+      "negative": 19,
       "decidedAgree": null,
       "allUndecided": false
     },
@@ -4262,7 +4294,7 @@
         },
         {
           "n": 1534,
-          "rows": 6,
+          "rows": 7,
           "medianAbsPp": 0.3259,
           "medianPp": -0.1304
         },
@@ -4473,10 +4505,10 @@
     },
     {
       "n": 1534,
-      "rows": 22,
+      "rows": 23,
       "bestPp": 1.0333,
       "worstPp": 3.6578,
-      "medianPp": 2.0746
+      "medianPp": 2.0986
     },
     {
       "n": 7000,
@@ -5226,6 +5258,15 @@
       "requiredN": 164598
     },
     {
+      "artefact": "poc-sota-bird-dev-R319-bird-dev-bill.json",
+      "arm": "full",
+      "control": "none",
+      "n": 1534,
+      "deltaPp": -0.1956,
+      "minDetectablePp": 2.3463,
+      "requiredN": 220803
+    },
+    {
       "artefact": "poc-sota-bird-dev-R36-pack-assignment.json",
       "arm": "full",
       "control": "none",
@@ -5348,6 +5389,12 @@
       "decided": 0
     },
     {
+      "artefact": "poc-sota-bird-dev-R319-bird-dev-bill.json",
+      "dataset": "BIRD dev",
+      "rows": 1,
+      "decided": 0
+    },
+    {
       "artefact": "poc-sota-bird-dev-R36-pack-assignment.json",
       "dataset": "BIRD dev",
       "rows": 3,
@@ -5437,20 +5484,20 @@
       "id": "V69-every-arm-is-a-row",
       "pass": true,
       "blocking": true,
-      "detail": "108 rows over 22 artefacts, none dropped"
+      "detail": "109 rows over 23 artefacts, none dropped"
     },
     {
       "id": "V70-the-ledger-reconciles",
       "pass": true,
       "blocking": true,
-      "detail": "108 rows: every printed delta is its own discordant counts"
+      "detail": "109 rows: every printed delta is its own discordant counts"
     },
     {
       "id": "V71-the-price-is-not-below-its-own-sample",
       "pass": true,
       "blocking": false,
-      "detail": "108 rows: decided ⟺ the price is at or below the sample"
+      "detail": "109 rows: decided ⟺ the price is at or below the sample"
     }
   ],
-  "statement": "108 arm rows over 22 artefacts, 18 decided at 80% power and 28 at a 95% interval, 108 reconciled; the largest claim was oracle − full at +32.5714pp on a design resolving 8.6224pp and the sharpest design resolved 0.8242pp; `full − none` has been measured 22 times, 1 could decide and 6 cleared a 95% interval, 4 of them positive; 39 rows sit under 1pp and were never decided."
+  "statement": "109 arm rows over 23 artefacts, 18 decided at 80% power and 28 at a 95% interval, 109 reconciled; the largest claim was oracle − full at +32.5714pp on a design resolving 8.6224pp and the sharpest design resolved 0.8242pp; `full − none` has been measured 23 times, 1 could decide and 6 cleared a 95% interval, 4 of them positive; 40 rows sit under 1pp and were never decided."
 }

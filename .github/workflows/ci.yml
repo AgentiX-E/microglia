@@ -1671,7 +1671,7 @@ jobs:
           pnpm eval:cortex-memory -- --check
           pnpm eval:three-arm -- --check
           pnpm eval:noise-floor -- --check
-          pnpm microglia eval --record poc-public-matrix-r317
+          pnpm microglia eval --record poc-public-matrix-r319
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
 

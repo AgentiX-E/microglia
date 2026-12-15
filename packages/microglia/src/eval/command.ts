@@ -24,7 +24,7 @@ export type CliIo = {
 };
 
 export const MICROGLIA_CLI_USAGE = 'usage: microglia <eval|backflow> [--record <name>]';
-export const DEFAULT_EVAL_RECORD = 'poc-public-matrix-r317';
+export const DEFAULT_EVAL_RECORD = 'poc-public-matrix-r319';
 export const DEFAULT_BACKFLOW_RECORD = 'poc-backflow-r318';
 
 /** The `microglia` command: parse the subcommand, read one record, audit it, print the lines. */

@@ -40,10 +40,10 @@ function claimsOf(a) {
   return [
     ['the reading executes the registration it names',
       a.title.includes('resolve') && a.gates.length === 3 && a.prereg === undefined],
-    ['108 rows over 22 artefacts, and nothing was dropped between the scan and the table',
+    ['109 rows over 23 artefacts, and nothing was dropped between the scan and the table',
       l.rows === l.published && l.skipped === 0 && l.rows === l.reconciled &&
         g['V69-every-arm-is-a-row'] === true],
-    ['every printed delta is its own discordant counts, on all 108',
+    ['every printed delta is its own discordant counts, on all 109',
       l.reconciled === l.rows && g['V70-the-ledger-reconciles'] === true],
     ['18 rows decided at 80% power, 28 at a 95% interval',
       l.decided + l.undecided === l.rows && l.significant95 >= l.decided &&
@@ -58,11 +58,11 @@ function claimsOf(a) {
         l.sharpest.deltaPp === -0.7143 &&
         a.readings.filter((x) => x.artefact === l.sharpest.artefact)[0].significant95 === true &&
         a.readings.filter((x) => x.artefact === l.sharpest.artefact)[0].decided === false],
-    ['four design sizes impose floors of 4.38, 2.89, 2.07 and 0.82pp',
+    ['four design sizes impose floors of 4.38, 2.89, 2.10 and 0.82pp',
       floor(350).medianPp === 4.3849 && floor(350).rows > 0 && floor(800).medianPp === 2.8882 &&
-        floor(800).rows === 5 && floor(1534).medianPp === 2.0746 && floor(1534).rows === 22 &&
+        floor(800).rows === 5 && floor(1534).medianPp === 2.0986 && floor(1534).rows === 23 &&
         floor(7000).medianPp === 0.8242 && a.floors.length === 4],
-    ['full - none was measured 22 times: 18 negative, 4 positive, 1 decided, 6 inside a 95% interval',
+    ['full - none was measured 23 times: 19 negative, 4 positive, 1 decided, 6 inside a 95% interval',
       m.runs === m.negative + m.positive && m.negative > m.positive &&
         m.runs === rowsOf('full', 'none')],
     ['its median magnitude falls from 2.57pp to 0.33pp when the sample grows 4.4x',
@@ -75,7 +75,7 @@ function claimsOf(a) {
       linked[0]?.deltaPp === -7.7143 && linked[1]?.deltaPp === -9.2568 &&
         linked.every((x) => x.decided) &&
         a.shrinkage.find((x) => x.contrast === 'linked \u2212 none').direction === 'rose'],
-    ['90 undecided rows are priced, five zero effects are not, and the dearest costs 1,457,294 questions',
+    ['91 undecided rows are priced, five zero effects are not, and the dearest costs 1,457,294 questions',
       a.priceList.length === l.undecided &&
         priced.length === a.priceList.length - a.priceList.filter((x) => x.deltaPp === 0).length &&
         Math.max(...priced.map((x) => x.requiredN)) === 1457294],
@@ -84,7 +84,7 @@ function claimsOf(a) {
         a.gates.find((x) => x.id.startsWith('V71')).blocking === false &&
         a.gates.filter((x) => x.id !== 'V71-the-price-is-not-below-its-own-sample').every((x) => x.blocking)],
     ['the statement quotes the arithmetic rather than a verdict',
-      a.statement.includes('108 arm rows') && a.statement.includes('18 decided') &&
+      a.statement.includes('109 arm rows') && a.statement.includes('18 decided') &&
         a.statement.includes('underpowered') === false &&
         a.statement.includes('inconclusive') === false],
   ];
@@ -95,7 +95,7 @@ function claimsOf(a) {
  * file — they are exactly the edits a hand-fix would make.
  */
 const MUTATIONS = [
-  ['108 rows over 22 artefacts', (a) => { a.ledger.rows += 1; }],
+  ['109 rows over 23 artefacts', (a) => { a.ledger.rows += 1; }],
   ['every printed delta is its own discordant counts', (a) => {
     a.gates.find((x) => x.id === 'V70-the-ledger-reconciles').pass = false;
   }],
@@ -104,9 +104,9 @@ const MUTATIONS = [
     a.ledger.decided -= 1;
   }],
   ['four design sizes impose floors', (a) => { a.floors[1].medianPp = 2.5; }],
-  ['full - none was measured 22 times', (a) => { a.memory.positive += 1; }],
+  ['full - none was measured 23 times', (a) => { a.memory.positive += 1; }],
   ['its median magnitude falls', (a) => { a.shrinkage[0].direction = 'rose'; }],
-  ['90 undecided rows are priced', (a) => { a.priceList.pop(); }],
+  ['91 undecided rows are priced', (a) => { a.priceList.pop(); }],
   ['the statement quotes the arithmetic', (a) => { a.statement += ' this reading is underpowered'; }],
 ];
 

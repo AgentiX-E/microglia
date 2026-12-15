@@ -4456,16 +4456,20 @@ point estimate. A reading that cannot state all nine is not promoted into the pu
 ## Public matrix (`poc-public-matrix.json`)
 
 The committed result of `pnpm eval:public-matrix`, added in R316 (`microglia.public-matrix/1`). It projects
-the certified sources (R315 τ² cross-fit, R300 BIRD dev, R186/R188 ALFWorld readings and the 63-dimension
-negative-effect replay) onto one accuracy x cost table where every arm row carries a Wilson interval and
+the certified sources (R315 τ² cross-fit, R300 BIRD dev, R319 BIRD full dev, R186/R188 ALFWorld readings
+and the 63-dimension negative-effect replay) onto one accuracy x cost table where every arm row carries a Wilson interval and
 a 9/9 QCRI report, every contrast row carries delta, interval, p, MDE, verdict and a noise mark, every
 ablation dimension carries its flip share and deterministic mark, and each missing lane is listed in `gaps`
 with `not-implemented`, `interval-missing` or `cost-missing` and a reason. Costs are reported in USD and
 CNY at the planning rate 7.2; `--check` rebuilds the matrix from the sources and refuses a record that
 does not recompute. R316's record (`poc-public-matrix-r316.json`) held 3 arms, 6 contrasts, 9/9 QCRI,
-60/63 decisive dimensions, 8 gaps, noise 0/3/3 and $3.4504 over 26,895 calls; R317 supersedes it with
+60/63 decisive dimensions, 8 gaps, noise 0/3/3 and $3.4504 over 26,895 calls; R317 followed with
 `poc-public-matrix-r317.json` (3 arms, 9 contrasts, 12/12 QCRI, 60/63 decisive dimensions, 7 gaps, noise
-1 significant / 3 unresolved / 5 resolved-null, $4.7288 ≈ ¥34.0475 over 53,794 calls).
+1 significant / 3 unresolved / 5 resolved-null, $4.7288 ≈ ¥34.0475 over 53,794 calls), and R319 closes
+`gap/bird-full-dev` with the 1,534-question usage-billed cell (`poc-sota-bird-dev-R319-bird-dev-bill.json`,
+$0.4603, 5,173 calls) in the current `poc-public-matrix-r319.json`: 3 arms, 10 contrasts, 5 cards,
+13/13 QCRI, 60/63 decisive dimensions, 6 gaps, noise 1 significant / 3 unresolved / 6 resolved-null,
+$5.1891 ≈ ¥37.3617 over 58,967 calls.
 
 ## Offline three-lane evaluation (`microglia eval`)
 
