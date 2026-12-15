@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 350,
+  "scanned": 351,
   "totals": {
-    "modules": 350,
-    "lines": 101171,
+    "modules": 351,
+    "lines": 101758,
     "adapterLines": 1956,
-    "deferredLines": 13649,
-    "coupledShare": 0.153
+    "deferredLines": 14235,
+    "coupledShare": 0.1579
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 220,
-      "modules": 220,
-      "lines": 65632,
+      "productionModules": 221,
+      "modules": 221,
+      "lines": 66219,
       "adapterLines": 0,
-      "deferredLines": 12825,
-      "coupled": 36
+      "deferredLines": 13411,
+      "coupled": 37
     },
     {
       "layer": "browser",
@@ -103,7 +103,7 @@
     {
       "from": "eval",
       "to": "sql",
-      "files": 13,
+      "files": 14,
       "upward": false
     },
     {
@@ -202,6 +202,17 @@
     },
     {
       "pkg": "eval",
+      "module": "content-audit",
+      "path": "packages/microglia/src/eval/content-audit.ts",
+      "lines": 584,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "reads the gold SQL recorded in a finished run only to name the tables, columns and literals a rule might mention; it opens no database and executes nothing"
+    },
+    {
+      "pkg": "eval",
       "module": "content-signal",
       "path": "packages/microglia/src/eval/content-signal.ts",
       "lines": 219,
@@ -226,7 +237,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 645,
+      "lines": 647,
       "words": [
         "sql",
         "sqlite",
@@ -983,7 +994,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "350 modules, 40 deferred with a reason"
+      "detail": "351 modules, 41 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -998,5 +1009,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 101171 production lines across 350 modules: 7 adapter modules in `sql`, 40 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 101758 production lines across 351 modules: 7 adapter modules in `sql`, 41 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

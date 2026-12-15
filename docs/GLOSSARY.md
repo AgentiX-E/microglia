@@ -4532,3 +4532,17 @@ rows with a Holm correction: coverage 0.5585, pack-chars 0.4572, rule-count 0.46
 clears (all adjusted p = 1.0000). Cross-fitted thresholds recover at most +0.46pp (when-overlap ≤
 0.263, 1,029 kept, 8.64% of the ceiling); the record's verdict is `no-gate`. `--check` rebuilds the
 record byte for byte.
+
+## Content audit (`poc-content-audit-r322.json`)
+
+The committed result of `pnpm eval:content-audit`, added in R322 (`microglia.content-audit/1`). It asks
+whether the served rules' text names the schema the answer needs, with no model call: eight deployable
+features (named-db-table, named-question-table, named-off-question-table, asked-table-share,
+prescriptive, sql-term, rule-chars, when-present) are scored by Mann-Whitney AUC over the flipped rows
+with Holm adjustment and five-fold cross-fitted thresholds; four oracle diagnostics (gold-table-hit,
+gold-column-hit, gold-literal-hit, grounded-share) read the gold query and are never gate-eligible.
+R322's record: 1,534 rows; deployable AUCs 0.4268-0.5463, none clears; oracle grounded-share 0.5873
+(Holm 0.2114), gold-table-hit 0.5752 (Holm 0.2864); best policy named-db-table +0.33pp (1,382 kept,
+6.17% of the ceiling); strata: gold-table-hit=yes n=1,280 +0.78pp UNRESOLVED, =no n=254 -5.12pp
+[-9.55, -0.69] raw p 0.0351 (one of six descriptive cells); verdict `no-gate`. `--check` rebuilds the
+record byte for byte.

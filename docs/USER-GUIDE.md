@@ -10292,3 +10292,19 @@ Holm-adjusted p is 1.0000. Thresholds fitted on four folds and applied to the fi
 buy back the negative effect, so the next paid step must create new information. Item ids collide
 across folds (5,055 rows, 2,141 distinct ids), so the command joins served rules by `(fold, id)` and
 cross-fold credit by statement text; `--check` rebuilds the record byte for byte.
+
+**Is the stored content wrong? The content-grounding audit (R322).** `prereg/R322-content-grounding.md`
+registers, before the command existed, an audit of whether the rules a question was served name the
+tables, columns or literals its answer needs. Running
+`pnpm eval:content-audit -- --record poc-content-audit-r322 --write` dispatches nothing. All eight
+deployable content features rank gained rows above lost rows at chance — named-db-table 0.5463,
+named-question-table 0.5150, named-off-question-table 0.4888, asked-table-share 0.5184, prescriptive
+0.5165, sql-term 0.5196, rule-chars 0.4268, when-present 0.5000 — and the four oracle diagnostics that
+read the gold query do not clear either (grounded-share 0.5873, Holm 0.2114; gold-table-hit 0.5752,
+Holm 0.2864). The best cross-fitted content gate keeps 1,382 of 1,534 rows for +0.33pp (6.17% of the
++5.28pp ceiling). The descriptive strata show where content mismatch lives: 1,280 rows (83.44%) whose
+rules name a gold table read +0.78pp [−0.98, +2.54] UNRESOLVED, while the 254 rows (16.56%) whose
+rules name none read −5.12pp [−9.55, −0.69] MDE 6.34 (raw p 0.0351, one of six unadjusted cells).
+Verdict `no-gate`; the command refuses a non-integer fold, an empty database id, an empty gold
+statement and a repeated case id, and `--check` rebuilds the record byte for byte.
+

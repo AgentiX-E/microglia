@@ -195,16 +195,17 @@ export function nullAucSe(n1: number, n0: number): number | null {
   return Math.sqrt((n1 + n0 + 1) / (12 * n1 * n0));
 }
 
-type Candidate = { readonly direction: 'ge' | 'le'; readonly threshold: number; readonly score: number };
+/** One fitted threshold and the training-fold score that selected it. */
+export type ThresholdCandidate = { readonly direction: 'ge' | 'le'; readonly threshold: number; readonly score: number };
 
-function better(candidate: Candidate, incumbent: Candidate): boolean {
+function better(candidate: ThresholdCandidate, incumbent: ThresholdCandidate): boolean {
   if (candidate.score !== incumbent.score) return candidate.score > incumbent.score;
   if (candidate.direction !== incumbent.direction) return candidate.direction === 'ge';
   return candidate.threshold < incumbent.threshold;
 }
 
 /** Fit one feature's threshold on the training rows: maximise kept gained minus kept lost. */
-function fitThreshold(train: readonly { readonly value: number; readonly delta: number }[]): Candidate {
+export function fitThreshold(train: readonly { readonly value: number; readonly delta: number }[]): ThresholdCandidate {
   if (train.length === 0) throw new Error('a policy cannot be fitted on an empty training set');
   const groups = new Map<number, number>();
   for (const row of train) groups.set(row.value, (groups.get(row.value) ?? 0) + row.delta);
@@ -221,15 +222,15 @@ function fitThreshold(train: readonly { readonly value: number; readonly delta: 
     running += groups.get(value) as number;
     leScores.set(value, running);
   }
-  let best: Candidate | null = null;
+  let best: ThresholdCandidate | null = null;
   for (const direction of ['ge', 'le'] as const) {
     const scores = direction === 'ge' ? geScores : leScores;
     for (const value of values) {
-      const candidate: Candidate = { direction, threshold: value, score: scores.get(value) as number };
+      const candidate: ThresholdCandidate = { direction, threshold: value, score: scores.get(value) as number };
       if (best === null || better(candidate, best)) best = candidate;
     }
   }
-  return best as Candidate;
+  return best as ThresholdCandidate;
 }
 
 function featureValues(cases: readonly GateHeadroomCase[]): readonly Record<GateFeature, number>[] {

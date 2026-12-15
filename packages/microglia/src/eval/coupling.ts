@@ -166,6 +166,8 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
   coupling: 'the scanner itself: it defines the word list, so it necessarily contains every word on it',
   'empty-result': 'classifies an empty attempt against the gold query by table set and value; it reads shapes and writes no statement',
   exemplars: 'renders a training row\'s stored query text beside its question; it executes nothing and holds no adapter',
+  'content-audit':
+    'reads the gold SQL recorded in a finished run only to name the tables, columns and literals a rule might mention; it opens no database and executes nothing',
   'gate-matrix': 'the matrix names the artefact it was rendered against; the dataset name is an argument, not a query',
   'harm-audit':
     'reads the two SQL strings and the execution flags recorded in a finished run to decide whether memory rewrote the answer; it opens no database and executes nothing',

@@ -2292,3 +2292,25 @@ export {
   type GateHeadroomThreshold,
   type GatePolicyReading,
 } from './gate-headroom.js';
+
+export {
+  CONTENT_AUDIT_SCHEMA,
+  CONTENT_FEATURES,
+  ORACLE_FEATURES,
+  contentAuditLines,
+  contentAuditOf,
+  mentionsPhrase,
+  wordTokens,
+  type ContentAuditCase,
+  type ContentAuditReport,
+  type ContentAuditRule,
+  type ContentCellReading,
+  type ContentFeature,
+  type ContentFeatureReading,
+  type ContentOracleReading,
+  type ContentPolicyReading,
+  type ContentStratumName,
+  type ContentStratumReading,
+  type ContentThreshold,
+  type OracleFeature,
+} from './content-audit.js';

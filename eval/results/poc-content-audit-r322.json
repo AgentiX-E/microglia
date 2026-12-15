@@ -1,0 +1,506 @@
+{
+  "schema": "microglia.content-audit/1",
+  "id": "poc-content-audit-r322",
+  "source": "eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json",
+  "prereg": "prereg/R322-content-grounding.md",
+  "command": "pnpm eval:content-audit -- --record poc-content-audit-r322 --write",
+  "report": {
+    "schema": "microglia.content-audit/1",
+    "n": 1534,
+    "classes": {
+      "stableCorrect": 764,
+      "stableWrong": 605,
+      "gained": 81,
+      "lost": 84
+    },
+    "accuracy": {
+      "none": 0.5528,
+      "memory": 0.5508,
+      "deltaPp": -0.1956
+    },
+    "ceiling": {
+      "gained": 81,
+      "oracleAccuracy": 0.6056,
+      "oracleDeltaPp": 5.2803
+    },
+    "flipped": {
+      "n": 165,
+      "gained": 81,
+      "lost": 84
+    },
+    "mdePp": 2.3463,
+    "nullSe": 0.04509,
+    "features": [
+      {
+        "name": "named-db-table",
+        "auc": 0.546296,
+        "z": 1.026751,
+        "p": 0.304538,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "named-question-table",
+        "auc": 0.514991,
+        "z": 0.332472,
+        "p": 0.739533,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "named-off-question-table",
+        "auc": 0.488757,
+        "z": -0.249354,
+        "p": 0.803087,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "asked-table-share",
+        "auc": 0.518445,
+        "z": 0.40907,
+        "p": 0.682488,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "prescriptive",
+        "auc": 0.516534,
+        "z": 0.366697,
+        "p": 0.713845,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "sql-term",
+        "auc": 0.519621,
+        "z": 0.435147,
+        "p": 0.663456,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "rule-chars",
+        "auc": 0.426808,
+        "z": -1.623244,
+        "p": 0.104537,
+        "holm": 0.836296,
+        "clears": false
+      },
+      {
+        "name": "when-present",
+        "auc": 0.5,
+        "z": 0,
+        "p": 1,
+        "holm": 1,
+        "clears": false
+      }
+    ],
+    "oracle": [
+      {
+        "name": "gold-table-hit",
+        "auc": 0.575176,
+        "z": 1.667247,
+        "p": 0.095465,
+        "holm": 0.286395
+      },
+      {
+        "name": "gold-column-hit",
+        "auc": 0.512346,
+        "z": 0.2738,
+        "p": 0.784238,
+        "holm": 1
+      },
+      {
+        "name": "gold-literal-hit",
+        "auc": 0.500661,
+        "z": 0.014668,
+        "p": 0.988297,
+        "holm": 1
+      },
+      {
+        "name": "grounded-share",
+        "auc": 0.587302,
+        "z": 1.936158,
+        "p": 0.052848,
+        "holm": 0.211392
+      }
+    ],
+    "policies": [
+      {
+        "feature": "named-db-table",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 2,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 4,
+            "direction": "ge",
+            "threshold": 1
+          }
+        ],
+        "kept": 1382,
+        "gained": 75,
+        "lost": 70,
+        "deltaPp": 0.3259,
+        "shareOfCeiling": 0.0617
+      },
+      {
+        "feature": "named-question-table",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": 0
+          },
+          {
+            "fold": 2,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 0
+          },
+          {
+            "fold": 4,
+            "direction": "ge",
+            "threshold": 1
+          }
+        ],
+        "kept": 1077,
+        "gained": 49,
+        "lost": 57,
+        "deltaPp": -0.5215,
+        "shareOfCeiling": -0.0988
+      },
+      {
+        "feature": "named-off-question-table",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "le",
+            "threshold": 0
+          },
+          {
+            "fold": 1,
+            "direction": "le",
+            "threshold": 0
+          },
+          {
+            "fold": 2,
+            "direction": "le",
+            "threshold": 0
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 4,
+            "direction": "le",
+            "threshold": 0
+          }
+        ],
+        "kept": 577,
+        "gained": 24,
+        "lost": 32,
+        "deltaPp": -0.5215,
+        "shareOfCeiling": -0.0988
+      },
+      {
+        "feature": "asked-table-share",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 2,
+            "direction": "ge",
+            "threshold": 0.5
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 4,
+            "direction": "ge",
+            "threshold": 0.5
+          }
+        ],
+        "kept": 730,
+        "gained": 37,
+        "lost": 38,
+        "deltaPp": -0.0652,
+        "shareOfCeiling": -0.0123
+      },
+      {
+        "feature": "prescriptive",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 2,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 0
+          },
+          {
+            "fold": 4,
+            "direction": "ge",
+            "threshold": 1
+          }
+        ],
+        "kept": 643,
+        "gained": 28,
+        "lost": 31,
+        "deltaPp": -0.1956,
+        "shareOfCeiling": -0.037
+      },
+      {
+        "feature": "sql-term",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 2,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 4,
+            "direction": "ge",
+            "threshold": 1
+          }
+        ],
+        "kept": 651,
+        "gained": 35,
+        "lost": 33,
+        "deltaPp": 0.1304,
+        "shareOfCeiling": 0.0247
+      },
+      {
+        "feature": "rule-chars",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "le",
+            "threshold": 197
+          },
+          {
+            "fold": 1,
+            "direction": "le",
+            "threshold": 169
+          },
+          {
+            "fold": 2,
+            "direction": "le",
+            "threshold": 161.5
+          },
+          {
+            "fold": 3,
+            "direction": "le",
+            "threshold": 169
+          },
+          {
+            "fold": 4,
+            "direction": "le",
+            "threshold": 197
+          }
+        ],
+        "kept": 828,
+        "gained": 46,
+        "lost": 42,
+        "deltaPp": 0.2608,
+        "shareOfCeiling": 0.0494
+      },
+      {
+        "feature": "when-present",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 2,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 4,
+            "direction": "ge",
+            "threshold": 1
+          }
+        ],
+        "kept": 1534,
+        "gained": 81,
+        "lost": 84,
+        "deltaPp": -0.1956,
+        "shareOfCeiling": -0.037
+      }
+    ],
+    "strata": [
+      {
+        "name": "gold-table-hit",
+        "value": "yes",
+        "cell": {
+          "n": 1280,
+          "gained": 71,
+          "lost": 61,
+          "deltaPp": 0.7813,
+          "ciLowPp": -0.978,
+          "ciHighPp": 2.5405,
+          "mdePp": 2.515,
+          "p": 0.433537,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "name": "gold-table-hit",
+        "value": "no",
+        "cell": {
+          "n": 254,
+          "gained": 10,
+          "lost": 23,
+          "deltaPp": -5.1181,
+          "ciLowPp": -9.5509,
+          "ciHighPp": -0.6853,
+          "mdePp": 6.3371,
+          "p": 0.035082,
+          "verdict": "HARM"
+        }
+      },
+      {
+        "name": "named-db-table",
+        "value": "yes",
+        "cell": {
+          "n": 1382,
+          "gained": 75,
+          "lost": 70,
+          "deltaPp": 0.3618,
+          "ciLowPp": -1.346,
+          "ciHighPp": 2.0696,
+          "mdePp": 2.4414,
+          "p": 0.739882,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "name": "named-db-table",
+        "value": "no",
+        "cell": {
+          "n": 152,
+          "gained": 6,
+          "lost": 14,
+          "deltaPp": -5.2632,
+          "ciLowPp": -11.0299,
+          "ciHighPp": 0.5035,
+          "mdePp": 8.244,
+          "p": 0.115318,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "name": "prescriptive",
+        "value": "yes",
+        "cell": {
+          "n": 437,
+          "gained": 21,
+          "lost": 19,
+          "deltaPp": 0.4577,
+          "ciLowPp": -2.379,
+          "ciHighPp": 3.2943,
+          "mdePp": 4.0552,
+          "p": 0.874629,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "name": "prescriptive",
+        "value": "no",
+        "cell": {
+          "n": 1097,
+          "gained": 60,
+          "lost": 65,
+          "deltaPp": -0.4558,
+          "ciLowPp": -2.4534,
+          "ciHighPp": 1.5418,
+          "mdePp": 2.8557,
+          "p": 0.720673,
+          "verdict": "UNRESOLVED"
+        }
+      }
+    ],
+    "verdict": "no-gate",
+    "actionable": []
+  }
+}

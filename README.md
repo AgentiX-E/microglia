@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 220 | 65,632 | 36, each with a written reason |
+| `eval` | 221 | 66,219 | 37, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -866,9 +866,9 @@ directory reachable only *around* the contract, because `/protocol` re-exported 
 **The adapter is 1.9% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
-render SQL. The 40 modules that keep a scenario word outside the adapter each carry a reason in the
+render SQL. The 41 modules that keep a scenario word outside the adapter each carry a reason in the
 source, from *the dataset loader* to *the lane that has not been split yet*, and the gate fails if a
-41th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
+42th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
 one: the specifier `../sql/sql-diff.js` names the layer exactly as `@agentix-e/microglia-sql` did, and
 eight modules that had always imported the differ had been missing from a ledger generated before they
 did. It rose again to 38 in R304, from the opposite direction: `node` had been the one layer required to
@@ -1785,6 +1785,24 @@ one-rule-at-most +0.20pp, and the out-of-fold rule-credit gate is negative (−0
 reads **`no-gate`**: no threshold on these observables moves BIRD dev by a detectable amount, so the
 next spend has to buy new information rather than a filter. `--check` rebuilds the record byte for
 byte and runs in `pnpm check`, `ci.yml` and `host-arms.yml`.
+
+**Is the stored content wrong? Only where a rule never names the table the answer needs (R322).**
+`pnpm eval:content-audit -- --record poc-content-audit-r322 --write`
+(`prereg/R322-content-grounding.md`, zero calls) reads the same 1,534 paired rows and measures
+whether the served rules talk about the schema the question needs. Eight deployable content features
+were scored over the 165 flipped rows and all sit at chance: named-db-table AUC 0.5463 (z +1.03,
+p 0.3045), named-question-table 0.5150, named-off-question-table 0.4888, asked-table-share 0.5184,
+prescriptive 0.5165, sql-term 0.5196, rule-chars 0.4268 (z −1.62), when-present 0.5000; no Holm
+adjustment falls below 0.8363. Four oracle diagnostics that read the gold query do no better:
+grounded-share 0.5873 (Holm 0.2114), gold-table-hit 0.5752 (Holm 0.2864), gold-column-hit 0.5123,
+gold-literal-hit 0.5007. The best cross-fitted content gate keeps 1,382 rows for **+0.33pp** (6.17%
+of the +5.28pp ceiling). Where the content misses the schema, the harm concentrates: 1,280 rows
+(83.44%) carry a rule naming a gold table and read +0.78pp [−0.98, +2.54] `UNRESOLVED`, while the
+254 rows (16.56%) whose rules name no gold table read **−5.12pp** [−9.55, −0.69] MDE 6.34 (raw
+p 0.0351, one of six descriptive strata, not multiplicity-corrected). The verdict is **`no-gate`**:
+"the rule is about an unrelated table" is a real but small corner, not the explanation of the
+aggregate, and no deployable content signal separates the rest. `--check` rebuilds the record byte
+for byte and runs in `pnpm check`, `ci.yml` and `host-arms.yml`.
 
 ## Repository layout
 

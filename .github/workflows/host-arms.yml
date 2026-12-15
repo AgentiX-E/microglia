@@ -312,6 +312,12 @@ jobs:
           grep -q 'feature coverage auc=0.5585 z=+1.30 p=0.1945 holm=1.0000 clears=false' "$RUNNER_TEMP/headroom.txt"
           grep -q 'policy when-overlap kept=1029 gained=58 lost=51 delta=+0.46pp share=0.0864' "$RUNNER_TEMP/headroom.txt"
           grep -q 'verdict no-gate actionable=0' "$RUNNER_TEMP/headroom.txt"
+          pnpm eval:content-audit -- --check --record poc-content-audit-r322
+          pnpm eval:content-audit -- --record poc-content-audit-r322 | tee "$RUNNER_TEMP/content.txt"
+          grep -q '^\[content-audit\] n=1534 ceiling=+5.28pp none=0.5528 memory=0.5508 delta=-0.20pp mde=2.35pp' "$RUNNER_TEMP/content.txt"
+          grep -q 'oracle gold-table-hit auc=0.5752 z=+1.67 p=0.0955 holm=0.2864' "$RUNNER_TEMP/content.txt"
+          grep -q 'stratum gold-table-hit=no n=254 gained=10 lost=23 delta=-5.12pp' "$RUNNER_TEMP/content.txt"
+          grep -q 'verdict no-gate actionable=0' "$RUNNER_TEMP/content.txt"
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they
