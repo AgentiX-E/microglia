@@ -1,0 +1,384 @@
+{
+  "schema": "microglia.gate-headroom/1",
+  "id": "poc-gate-headroom-r321",
+  "source": "eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json",
+  "prereg": "prereg/R321-gate-headroom.md",
+  "command": "pnpm eval:gate-headroom -- --record poc-gate-headroom-r321 --write",
+  "report": {
+    "schema": "microglia.gate-headroom/1",
+    "n": 1534,
+    "classes": {
+      "stableCorrect": 764,
+      "stableWrong": 605,
+      "gained": 81,
+      "lost": 84
+    },
+    "accuracy": {
+      "none": 0.5528,
+      "memory": 0.5508,
+      "deltaPp": -0.1956
+    },
+    "ceiling": {
+      "gained": 81,
+      "oracleAccuracy": 0.6056,
+      "oracleDeltaPp": 5.2803
+    },
+    "flipped": {
+      "n": 165,
+      "gained": 81,
+      "lost": 84
+    },
+    "mdePp": 2.3463,
+    "nullSe": 0.04509,
+    "features": [
+      {
+        "name": "coverage",
+        "auc": 0.558495,
+        "z": 1.297291,
+        "p": 0.194531,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "pack-chars",
+        "auc": 0.457158,
+        "z": -0.950152,
+        "p": 0.342035,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "rule-count",
+        "auc": 0.469356,
+        "z": -0.679611,
+        "p": 0.496751,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "when-overlap",
+        "auc": 0.460832,
+        "z": -0.868664,
+        "p": 0.385031,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "statement-overlap",
+        "auc": 0.54468,
+        "z": 0.990896,
+        "p": 0.321736,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "domain-match",
+        "auc": 0.511684,
+        "z": 0.259132,
+        "p": 0.795533,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "rule-credit",
+        "auc": 0.55269,
+        "z": 1.16854,
+        "p": 0.242589,
+        "holm": 1,
+        "clears": false
+      },
+      {
+        "name": "difficulty",
+        "auc": 0.461346,
+        "z": -0.857255,
+        "p": 0.391304,
+        "holm": 1,
+        "clears": false
+      }
+    ],
+    "policies": [
+      {
+        "feature": "coverage",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "ge",
+            "threshold": 0.176
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": 0.176
+          },
+          {
+            "fold": 2,
+            "direction": "ge",
+            "threshold": 0.308
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 0.176
+          },
+          {
+            "fold": 4,
+            "direction": "ge",
+            "threshold": 0.176
+          }
+        ],
+        "kept": 1028,
+        "gained": 54,
+        "lost": 53,
+        "deltaPp": 0.0652,
+        "shareOfCeiling": 0.0123
+      },
+      {
+        "feature": "pack-chars",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "le",
+            "threshold": 875
+          },
+          {
+            "fold": 1,
+            "direction": "le",
+            "threshold": 848
+          },
+          {
+            "fold": 2,
+            "direction": "le",
+            "threshold": 870
+          },
+          {
+            "fold": 3,
+            "direction": "le",
+            "threshold": 875
+          },
+          {
+            "fold": 4,
+            "direction": "le",
+            "threshold": 801
+          }
+        ],
+        "kept": 715,
+        "gained": 35,
+        "lost": 35,
+        "deltaPp": 0,
+        "shareOfCeiling": 0
+      },
+      {
+        "feature": "rule-count",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "le",
+            "threshold": 1
+          },
+          {
+            "fold": 1,
+            "direction": "le",
+            "threshold": 1
+          },
+          {
+            "fold": 2,
+            "direction": "le",
+            "threshold": 1
+          },
+          {
+            "fold": 3,
+            "direction": "le",
+            "threshold": 1
+          },
+          {
+            "fold": 4,
+            "direction": "le",
+            "threshold": 1
+          }
+        ],
+        "kept": 1026,
+        "gained": 58,
+        "lost": 55,
+        "deltaPp": 0.1956,
+        "shareOfCeiling": 0.037
+      },
+      {
+        "feature": "when-overlap",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "le",
+            "threshold": 0.263158
+          },
+          {
+            "fold": 1,
+            "direction": "le",
+            "threshold": 0.263158
+          },
+          {
+            "fold": 2,
+            "direction": "le",
+            "threshold": 0.263158
+          },
+          {
+            "fold": 3,
+            "direction": "le",
+            "threshold": 0.263158
+          },
+          {
+            "fold": 4,
+            "direction": "le",
+            "threshold": 0.263158
+          }
+        ],
+        "kept": 1029,
+        "gained": 58,
+        "lost": 51,
+        "deltaPp": 0.4563,
+        "shareOfCeiling": 0.0864
+      },
+      {
+        "feature": "statement-overlap",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "ge",
+            "threshold": 0.179487
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": 0.217391
+          },
+          {
+            "fold": 2,
+            "direction": "ge",
+            "threshold": 0.166667
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 0.214286
+          },
+          {
+            "fold": 4,
+            "direction": "ge",
+            "threshold": 0.217391
+          }
+        ],
+        "kept": 557,
+        "gained": 37,
+        "lost": 35,
+        "deltaPp": 0.1304,
+        "shareOfCeiling": 0.0247
+      },
+      {
+        "feature": "domain-match",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "le",
+            "threshold": 0
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 2,
+            "direction": "le",
+            "threshold": 0
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": 1
+          },
+          {
+            "fold": 4,
+            "direction": "ge",
+            "threshold": 1
+          }
+        ],
+        "kept": 918,
+        "gained": 38,
+        "lost": 48,
+        "deltaPp": -0.6519,
+        "shareOfCeiling": -0.1235
+      },
+      {
+        "feature": "rule-credit",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "le",
+            "threshold": -0.333333
+          },
+          {
+            "fold": 1,
+            "direction": "ge",
+            "threshold": -0.142857
+          },
+          {
+            "fold": 2,
+            "direction": "ge",
+            "threshold": -0.142857
+          },
+          {
+            "fold": 3,
+            "direction": "ge",
+            "threshold": -0.181818
+          },
+          {
+            "fold": 4,
+            "direction": "le",
+            "threshold": -0.333333
+          }
+        ],
+        "kept": 887,
+        "gained": 38,
+        "lost": 43,
+        "deltaPp": -0.3259,
+        "shareOfCeiling": -0.0617
+      },
+      {
+        "feature": "difficulty",
+        "thresholds": [
+          {
+            "fold": 0,
+            "direction": "ge",
+            "threshold": 2
+          },
+          {
+            "fold": 1,
+            "direction": "le",
+            "threshold": 0
+          },
+          {
+            "fold": 2,
+            "direction": "le",
+            "threshold": 0
+          },
+          {
+            "fold": 3,
+            "direction": "le",
+            "threshold": 0
+          },
+          {
+            "fold": 4,
+            "direction": "le",
+            "threshold": 0
+          }
+        ],
+        "kept": 752,
+        "gained": 39,
+        "lost": 39,
+        "deltaPp": 0,
+        "shareOfCeiling": 0
+      }
+    ],
+    "verdict": "no-gate",
+    "actionable": []
+  }
+}

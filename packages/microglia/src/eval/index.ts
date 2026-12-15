@@ -2276,3 +2276,19 @@ export {
   type HarmDatabase,
   type HarmRuleCount,
 } from './harm-audit.js';
+
+export {
+  GATE_FEATURES,
+  GATE_HEADROOM_SCHEMA,
+  aucOf,
+  gateHeadroomLines,
+  gateHeadroomOf,
+  nullAucSe,
+  type GateFeature,
+  type GateFeatureReading,
+  type GateHeadroomCase,
+  type GateHeadroomReport,
+  type GateHeadroomRule,
+  type GateHeadroomThreshold,
+  type GatePolicyReading,
+} from './gate-headroom.js';

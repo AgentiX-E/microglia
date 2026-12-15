@@ -10276,3 +10276,19 @@ help at least once, 92 hurt only, 5 both, and the ten worst rules cover 19.47% o
 The per-database scan is descriptive only — eleven unadjusted intervals expect about half a false
 positive, so no cell there is a claim. `--check` rebuilds the record byte for byte; both the check and the
 print run in `pnpm check`, `ci.yml` and the `host-arms.yml` contract.
+
+**Can a usage-side gate recover it? The observable ceiling (R321).** `prereg/R321-gate-headroom.md`
+registered, before the command existed, the audit of whether any pre-call observable separates a
+helpful rewrite from a harmful one on the same 1,534 paired rows. Running
+`pnpm eval:gate-headroom -- --record poc-gate-headroom-r321 --write` dispatches nothing. The oracle
+ceiling over `none` is
+**+5.28pp** (81 gained of 1,534; none 55.28%, memory 55.08%, MDE 2.35pp). For eight features — coverage,
+pack-chars, rule-count, when-overlap, statement-overlap, domain-match, cross-fitted out-of-fold
+rule-credit and difficulty — the Mann-Whitney AUC over the 165 flipped rows is 0.5585, 0.4572,
+0.4694, 0.4608, 0.5447, 0.5117, 0.5527 and 0.4613; none clears its null standard error by two, every
+Holm-adjusted p is 1.0000. Thresholds fitted on four folds and applied to the fifth recover at most
+**+0.46pp** (when-overlap ≤ 0.263, 1,029 kept, 8.64% of the ceiling), coverage +0.07pp, one-rule
++0.20pp, out-of-fold credit −0.33pp, domain-match −0.65pp. Verdict: `no-gate` — a threshold cannot
+buy back the negative effect, so the next paid step must create new information. Item ids collide
+across folds (5,055 rows, 2,141 distinct ids), so the command joins served rules by `(fold, id)` and
+cross-fold credit by statement text; `--check` rebuilds the record byte for byte.

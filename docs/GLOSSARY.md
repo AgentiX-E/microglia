@@ -4520,3 +4520,15 @@ precision 49.09% [41.57%, 56.65%], one-rule +0.29pp vs two-rule −1.18pp (both 
 [0, 0.20) −2.24pp [−5.21, +0.74], 3/84 losses are execution breakages (3.57% [1.22%, 9.98%]), 919 rules
 served, 97 hurt, 99 helped, 92 hurt-only, 5 both, top-ten share 19.47% of 113 loss links. `--check`
 rebuilds the record byte for byte.
+
+## Gate headroom (`poc-gate-headroom-r321.json`)
+
+The committed result of `pnpm eval:gate-headroom`, added in R321 (`microglia.gate-headroom/1`). It
+reads the R319 full BIRD dev record and asks whether any observable available before the call
+separates a gained rewrite from a lost one, with zero model calls. The oracle ceiling over `none` is
+gained/n = +5.28pp (81 of 1,534). Eight features are scored by Mann-Whitney AUC over the 165 flipped
+rows with a Holm correction: coverage 0.5585, pack-chars 0.4572, rule-count 0.4694, when-overlap
+0.4608, statement-overlap 0.5447, domain-match 0.5117, rule-credit 0.5527, difficulty 0.4613; none
+clears (all adjusted p = 1.0000). Cross-fitted thresholds recover at most +0.46pp (when-overlap ≤
+0.263, 1,029 kept, 8.64% of the ceiling); the record's verdict is `no-gate`. `--check` rebuilds the
+record byte for byte.

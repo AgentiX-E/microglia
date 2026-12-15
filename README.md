@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 219 | 65,174 | 36, each with a written reason |
+| `eval` | 220 | 65,632 | 36, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1770,6 +1770,21 @@ Only **3 of 84 losses (3.57% [1.22%, 9.98%])** fail execution — harm is semant
 The store is not a few toxic rules: 919 rules are served, 97 hurt at least once, 99 help at least once,
 92 hurt only and 5 both, and the ten worst rules cover 19.47% of the 113 loss links. `--check` rebuilds
 the record byte for byte, and `pnpm check`, `ci.yml` and `host-arms.yml` run it.
+
+**Can a usage-side gate recover it? No — the observable ceiling (R321).** The question left open by
+R320 is whether any quantity the lane already observes before the call separates a helpful rewrite
+from a harmful one. `pnpm eval:gate-headroom -- --record poc-gate-headroom-r321 --write`
+(`prereg/R321-gate-headroom.md`, zero calls) recounts the same 1,534 paired rows and fixes the
+oracle ceiling at **+5.28pp** (81 gained of 1,534; none 55.28%, memory 55.08%, MDE 2.35pp). Over the
+165 flipped rows, eight pre-call features rank gains above losses at **chance**: coverage AUC 0.5585
+(z +1.30, p 0.1945), statement-overlap 0.5447, rule-credit 0.5527, domain-match 0.5117, pack-chars
+0.4572, rule-count 0.4694, when-overlap 0.4608, difficulty 0.4613; every Holm-adjusted p is 1.0000
+and no feature clears the gate. Cross-fitted thresholds recover at most **+0.46pp** (when-overlap
+≤ 0.263, 1,029 rows kept, 8.64% of the ceiling); coverage ≥ a fitted floor recovers +0.07pp,
+one-rule-at-most +0.20pp, and the out-of-fold rule-credit gate is negative (−0.33pp). The record
+reads **`no-gate`**: no threshold on these observables moves BIRD dev by a detectable amount, so the
+next spend has to buy new information rather than a filter. `--check` rebuilds the record byte for
+byte and runs in `pnpm check`, `ci.yml` and `host-arms.yml`.
 
 ## Repository layout
 
