@@ -2261,3 +2261,18 @@ export {
   runCli,
 } from './command.js';
 export type { CliIo } from './command.js';
+
+export {
+  COVERAGE_BANDS,
+  HARM_AUDIT_SCHEMA,
+  harmAuditLines,
+  harmAuditOf,
+  normalizedSql,
+  type HarmAuditCase,
+  type HarmAuditReport,
+  type HarmBand,
+  type HarmCell,
+  type HarmClass,
+  type HarmDatabase,
+  type HarmRuleCount,
+} from './harm-audit.js';

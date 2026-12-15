@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 348,
+  "scanned": 349,
   "totals": {
-    "modules": 348,
-    "lines": 100379,
+    "modules": 349,
+    "lines": 100713,
     "adapterLines": 1956,
-    "deferredLines": 13315,
-    "coupledShare": 0.1509
+    "deferredLines": 13649,
+    "coupledShare": 0.1537
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 218,
-      "modules": 218,
-      "lines": 64840,
+      "productionModules": 219,
+      "modules": 219,
+      "lines": 65174,
       "adapterLines": 0,
-      "deferredLines": 12491,
-      "coupled": 35
+      "deferredLines": 12825,
+      "coupled": 36
     },
     {
       "layer": "browser",
@@ -226,7 +226,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 643,
+      "lines": 645,
       "words": [
         "sql",
         "sqlite",
@@ -314,6 +314,17 @@
       ],
       "verdict": "deferred",
       "reason": "applies a published correction to the gold a run is scored against; the statements are labels it replaces as strings, and it opens no database"
+    },
+    {
+      "pkg": "eval",
+      "module": "harm-audit",
+      "path": "packages/microglia/src/eval/harm-audit.ts",
+      "lines": 332,
+      "words": [
+        "sql"
+      ],
+      "verdict": "deferred",
+      "reason": "reads the two SQL strings and the execution flags recorded in a finished run to decide whether memory rewrote the answer; it opens no database and executes nothing"
     },
     {
       "pkg": "eval",
@@ -972,7 +983,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "348 modules, 39 deferred with a reason"
+      "detail": "349 modules, 40 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -987,5 +998,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 100379 production lines across 348 modules: 7 adapter modules in `sql`, 39 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 100713 production lines across 349 modules: 7 adapter modules in `sql`, 40 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

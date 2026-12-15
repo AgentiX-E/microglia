@@ -1674,6 +1674,8 @@ jobs:
           pnpm microglia eval --record poc-public-matrix-r319
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
+          pnpm eval:harm-audit -- --check --record poc-harm-audit-r320
+          pnpm eval:harm-audit -- --record poc-harm-audit-r320
 
       - name: CPU scale and latency
         run: pnpm eval:scale

@@ -1,0 +1,309 @@
+{
+  "schema": "microglia.harm-audit/1",
+  "id": "poc-harm-audit-r320",
+  "source": "eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json",
+  "prereg": "prereg/R320-harm-audit.md",
+  "command": "pnpm eval:harm-audit -- --record poc-harm-audit-r320 --write",
+  "report": {
+    "schema": "microglia.harm-audit/1",
+    "n": 1534,
+    "classes": {
+      "stable-correct": 764,
+      "stable-wrong": 605,
+      "gained": 81,
+      "lost": 84
+    },
+    "mutation": {
+      "mutated": 902,
+      "unchanged": 632,
+      "rate": 0.588,
+      "flipped": 165,
+      "precision": 0.4909,
+      "precisionLow": 0.4157,
+      "precisionHigh": 0.5665
+    },
+    "byServedRules": [
+      {
+        "rules": 1,
+        "cell": {
+          "n": 1026,
+          "mutated": 598,
+          "gained": 58,
+          "lost": 55,
+          "deltaPp": 0.2924,
+          "ciLowPp": -1.7383,
+          "ciHighPp": 2.3231,
+          "mdePp": 2.9031,
+          "p": 0.85087,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "rules": 2,
+        "cell": {
+          "n": 508,
+          "mutated": 304,
+          "gained": 23,
+          "lost": 29,
+          "deltaPp": -1.1811,
+          "ciLowPp": -3.9633,
+          "ciHighPp": 1.6011,
+          "mdePp": 3.9775,
+          "p": 0.488456,
+          "verdict": "UNRESOLVED"
+        }
+      }
+    ],
+    "byCoverage": [
+      {
+        "low": 0,
+        "high": 0.2,
+        "cell": {
+          "n": 447,
+          "mutated": 272,
+          "gained": 18,
+          "lost": 28,
+          "deltaPp": -2.2371,
+          "ciLowPp": -5.211,
+          "ciHighPp": 0.7368,
+          "mdePp": 4.2515,
+          "p": 0.183925,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "low": 0.2,
+        "high": 0.33,
+        "cell": {
+          "n": 566,
+          "mutated": 345,
+          "gained": 38,
+          "lost": 31,
+          "deltaPp": 1.2367,
+          "ciLowPp": -1.6397,
+          "ciHighPp": 4.1132,
+          "mdePp": 4.1122,
+          "p": 0.470369,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "low": 0.33,
+        "high": 0.5,
+        "cell": {
+          "n": 372,
+          "mutated": 205,
+          "gained": 19,
+          "lost": 18,
+          "deltaPp": 0.2688,
+          "ciLowPp": -2.9361,
+          "ciHighPp": 3.4737,
+          "mdePp": 4.5817,
+          "p": 1,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "low": 0.5,
+        "high": null,
+        "cell": {
+          "n": 149,
+          "mutated": 80,
+          "gained": 6,
+          "lost": 7,
+          "deltaPp": -0.6711,
+          "ciLowPp": -5.414,
+          "ciHighPp": 4.0717,
+          "mdePp": 6.7804,
+          "p": 1,
+          "verdict": "UNRESOLVED"
+        }
+      }
+    ],
+    "execution": {
+      "lost": 84,
+      "parseFailures": 0,
+      "execFailures": 3,
+      "breakages": 3,
+      "share": 0.0357,
+      "shareLow": 0.0122,
+      "shareHigh": 0.0998
+    },
+    "byDatabase": [
+      {
+        "dbId": "california_schools",
+        "cell": {
+          "n": 89,
+          "mutated": 64,
+          "gained": 8,
+          "lost": 4,
+          "deltaPp": 4.4944,
+          "ciLowPp": -3.1344,
+          "ciHighPp": 12.1232,
+          "mdePp": 10.9061,
+          "p": 0.387695,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "dbId": "card_games",
+        "cell": {
+          "n": 191,
+          "mutated": 120,
+          "gained": 9,
+          "lost": 7,
+          "deltaPp": 1.0471,
+          "ciLowPp": -3.0576,
+          "ciHighPp": 5.1518,
+          "mdePp": 5.8681,
+          "p": 0.803619,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "dbId": "codebase_community",
+        "cell": {
+          "n": 186,
+          "mutated": 95,
+          "gained": 9,
+          "lost": 4,
+          "deltaPp": 2.6882,
+          "ciLowPp": -1.1112,
+          "ciHighPp": 6.4876,
+          "mdePp": 5.4316,
+          "p": 0.266846,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "dbId": "debit_card_specializing",
+        "cell": {
+          "n": 64,
+          "mutated": 41,
+          "gained": 2,
+          "lost": 6,
+          "deltaPp": -6.25,
+          "ciLowPp": -14.9121,
+          "ciHighPp": 2.4121,
+          "mdePp": 12.3832,
+          "p": 0.289063,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "dbId": "european_football_2",
+        "cell": {
+          "n": 129,
+          "mutated": 65,
+          "gained": 2,
+          "lost": 7,
+          "deltaPp": -3.876,
+          "ciLowPp": -8.4341,
+          "ciHighPp": 0.6822,
+          "mdePp": 6.5163,
+          "p": 0.179688,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "dbId": "financial",
+        "cell": {
+          "n": 106,
+          "mutated": 62,
+          "gained": 5,
+          "lost": 10,
+          "deltaPp": -4.717,
+          "ciLowPp": -11.8783,
+          "ciHighPp": 2.4444,
+          "mdePp": 10.2378,
+          "p": 0.301758,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "dbId": "formula_1",
+        "cell": {
+          "n": 174,
+          "mutated": 117,
+          "gained": 16,
+          "lost": 8,
+          "deltaPp": 4.5977,
+          "ciLowPp": -0.9207,
+          "ciHighPp": 10.1161,
+          "mdePp": 7.889,
+          "p": 0.15159,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "dbId": "student_club",
+        "cell": {
+          "n": 158,
+          "mutated": 75,
+          "gained": 8,
+          "lost": 9,
+          "deltaPp": -0.6329,
+          "ciLowPp": -5.7477,
+          "ciHighPp": 4.4818,
+          "mdePp": 7.312,
+          "p": 1,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "dbId": "superhero",
+        "cell": {
+          "n": 129,
+          "mutated": 55,
+          "gained": 2,
+          "lost": 11,
+          "deltaPp": -6.9767,
+          "ciLowPp": -12.4549,
+          "ciHighPp": -1.4985,
+          "mdePp": 7.8316,
+          "p": 0.022461,
+          "verdict": "HARM"
+        }
+      },
+      {
+        "dbId": "thrombosis_prediction",
+        "cell": {
+          "n": 163,
+          "mutated": 116,
+          "gained": 13,
+          "lost": 13,
+          "deltaPp": 0,
+          "ciLowPp": -6.1313,
+          "ciHighPp": 6.1313,
+          "mdePp": 8.7653,
+          "p": 1,
+          "verdict": "UNRESOLVED"
+        }
+      },
+      {
+        "dbId": "toxicology",
+        "cell": {
+          "n": 145,
+          "mutated": 92,
+          "gained": 7,
+          "lost": 5,
+          "deltaPp": 1.3793,
+          "ciLowPp": -3.3032,
+          "ciHighPp": 6.0618,
+          "mdePp": 6.6941,
+          "p": 0.774414,
+          "verdict": "UNRESOLVED"
+        }
+      }
+    ],
+    "rules": {
+      "served": 919,
+      "hurt": 97,
+      "helped": 99,
+      "hurtOnly": 92,
+      "hurtAndHelped": 5,
+      "lossLinks": 113,
+      "topTenShare": 0.1947
+    }
+  }
+}

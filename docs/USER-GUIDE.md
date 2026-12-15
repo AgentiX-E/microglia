@@ -10261,3 +10261,18 @@ Accuracy: 55.08% with memory against 55.28% without, delta **−0.20pp [−1.83,
 ¥37.3617 over 58,967 calls**. `microglia eval` defaults to this record (`DEFAULT_EVAL_RECORD =
 'poc-public-matrix-r319'`), and `pnpm check`, `ci.yml` and the `host-arms.yml` contract all run
 `--check` on it and grep the summary and `bird-dev-full/full-vs-none` lines.
+
+**Where the harm is: a mutation audit of the full dev cell (R320).** The R319 aggregate cannot say whether
+the negative effect comes from what is stored or from how it is used, because it averages four outcomes
+into one number. `prereg/R320-harm-audit.md` registered a recount of the committed R319 rows before the
+command existed; `pnpm eval:harm-audit -- --record poc-harm-audit-r320 --write` dispatches nothing and
+calls no model. Result: of 1,534 rows, **902 (58.80%) carry a rewritten SQL** and the 632 unchanged rows
+flip no outcome by construction; among the 165 flipped rows the share of rewrites that end correct is
+**49.09% [41.57%, 56.65%]**, a coin flip. Serving two rules instead of one moves the net delta from
++0.29pp to −1.18pp, both `UNRESOLVED` (MDE 2.90pp and 3.98pp); the weakest coverage band [0, 0.20) reads
+−2.24pp [−5.21, +0.74] (MDE 4.25pp). Execution breakage accounts for **3 of 84 losses (3.57% [1.22%,
+9.98%]; parse 0, exec 3)**. Rule-level harm is diffuse: 919 rules are served, 97 hurt at least once, 99
+help at least once, 92 hurt only, 5 both, and the ten worst rules cover 19.47% of the 113 loss links.
+The per-database scan is descriptive only — eleven unadjusted intervals expect about half a false
+positive, so no cell there is a claim. `--check` rebuilds the record byte for byte; both the check and the
+print run in `pnpm check`, `ci.yml` and the `host-arms.yml` contract.

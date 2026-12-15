@@ -4507,3 +4507,16 @@ The committed record `poc-backflow-r318.json` carries a 16-case slice of the R30
 probes: 32 candidates, 16 admitted, 16 intercepted (0.5000 [0.3363, 0.6637]), dirty 16/16 intercepted,
 clean 16/16 admitted, 0 false rejects. `pnpm eval:backflow -- --check --record poc-backflow-r318`
 rebuilds it; `microglia backflow --record poc-backflow-r318` prints it; both are offline and free.
+
+## Harm audit (`poc-harm-audit-r320.json`)
+
+The committed result of `pnpm eval:harm-audit`, added in R320 (`microglia.harm-audit/1`). It recounts the
+R319 full BIRD dev record row by row with no model call: a row is **mutated** when its `predictedSql` and
+`baselineSql` differ after whitespace normalisation; **change precision** is the share of flipped mutated
+rows that end correct; served-rule-count strata, four pre-registered coverage bands and an execution
+breakage share test where the harm concentrates; and the per-rule ledger counts how many served rules hurt
+only, help only or both. R320's record: 1,534 rows, 902 mutated (58.80%), 632 unchanged with zero flips,
+precision 49.09% [41.57%, 56.65%], one-rule +0.29pp vs two-rule −1.18pp (both `UNRESOLVED`), coverage
+[0, 0.20) −2.24pp [−5.21, +0.74], 3/84 losses are execution breakages (3.57% [1.22%, 9.98%]), 919 rules
+served, 97 hurt, 99 helped, 92 hurt-only, 5 both, top-ten share 19.47% of 113 loss links. `--check`
+rebuilds the record byte for byte.

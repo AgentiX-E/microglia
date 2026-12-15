@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 218 | 64,840 | 35, each with a written reason |
+| `eval` | 219 | 65,174 | 36, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -866,9 +866,9 @@ directory reachable only *around* the contract, because `/protocol` re-exported 
 **The adapter is 1.9% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
-render SQL. The 39 modules that keep a scenario word outside the adapter each carry a reason in the
+render SQL. The 40 modules that keep a scenario word outside the adapter each carry a reason in the
 source, from *the dataset loader* to *the lane that has not been split yet*, and the gate fails if a
-40th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
+41th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
 one: the specifier `../sql/sql-diff.js` names the layer exactly as `@agentix-e/microglia-sql` did, and
 eight modules that had always imported the differ had been missing from a ledger generated before they
 did. It rose again to 38 in R304, from the opposite direction: `node` had been the one layer required to
@@ -1756,6 +1756,20 @@ R300 800-question cell and drops `gap/bird-full-dev`. The current record is
 `poc-public-matrix-r319.json`: **3 arms, 10 contrasts, 5 Harness Cards, 13/13 QCRI rows, 63
 dimensions (60 decisive), 6 explicit gaps, noise 1 significant / 3 unresolved / 6 resolved-null,
 total bill $5.1891 ≈ ¥37.3617 over 58,967 calls**. `microglia eval` defaults to this record.
+
+**Where the harm is in the full dev cell (R320).** The R319 aggregate averages four outcomes into one
+number and cannot say whether memory is wrong because of *what it stores* or *how it applies it*. The
+committed record carries both SQL texts, the served rule ids, the coverage and the execution flags, so
+`pnpm eval:harm-audit -- --record poc-harm-audit-r320 --write` recounts them with zero model calls
+(`prereg/R320-harm-audit.md`): memory rewrote the SQL in **902 of 1,534 rows (58.80%)**; the 632
+unchanged rows flip no outcome; among the 165 rows that flipped, the share of rewrites that end correct
+is **49.09% [41.57%, 56.65%]** — a coin flip. A second served rule does not measurably change the net
+effect (+0.29pp for one rule, −1.18pp for two; both `UNRESOLVED`, MDE 2.90 / 3.98pp), and the weakest
+retrieval band is negative but inside its interval ([0, 0.20): −2.24pp [−5.21, +0.74], MDE 4.25pp).
+Only **3 of 84 losses (3.57% [1.22%, 9.98%])** fail execution — harm is semantic, not a broken query.
+The store is not a few toxic rules: 919 rules are served, 97 hurt at least once, 99 help at least once,
+92 hurt only and 5 both, and the ten worst rules cover 19.47% of the 113 loss links. `--check` rebuilds
+the record byte for byte, and `pnpm check`, `ci.yml` and `host-arms.yml` run it.
 
 ## Repository layout
 
