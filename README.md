@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 222 | 66,658 | 37, each with a written reason |
+| `eval` | 223 | 67,158 | 37, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1869,6 +1869,22 @@ deepseek-v4-pro Harness Card; `poc-public-matrix-r319.json` remains byte-reprodu
 the audit module (99% lines/branches), the factorial module (100% across all four dimensions) and the
 CLI refusal paths; `pnpm check` runs both `--check` gates and CI runs `audit.py check`. Zero model calls
 were made and CNY 0 was spent.
+
+
+**How do I publish an ALFWorld claim without a model call? (R325).** The zero-call command
+`pnpm eval:alfworld-submission -- --record poc-alfworld-submission-r325 --write` reads only the certified
+`poc-public-matrix-r324.json` and `alfworld-audit-r324.json`. It recounts wins from the 1,096 audited
+episodes, rebuilds each arm's Wilson interval and per-game bill, refuses any card/bill/trace disagreement,
+and writes `eval/results/poc-alfworld-submission-r325.json` (schema `microglia.alfworld-submission/1`).
+`--check` rebuilds every field from those two sources; the CI job runs the command and greps the two
+published rows. The package carries 2 models / 4 arms / 2 cross-model BENEFIT rows with QCRI 6/6:
+`deepseek-flash` 96.35% [93.41, 98.01] vs 71.90%, delta +24.45pp [18.98, 29.93], p = 0.0000, MDE 8.97pp,
+at $0.000761 ≈ CNY 0.0055 per game; `deepseek-v4-pro` 43.80% [38.05, 49.72] vs 5.84%, delta +37.96pp
+[31.75, 44.16], p = 0.0000, MDE 10.92pp, at $0.006517 ≈ CNY 0.0469 per game. The two backbones carry
+different Harness Cards and different dispatch commands, and the package states
+`harness: open-source-self-hosted` plus `model: closed-source-api` separately. It claims no rank:
+there is no pinned ALFWorld submission schema here like the tau2 board, so a rank would be uncheckable.
+Zero model calls, CNY 0.
 
 ## Repository layout
 

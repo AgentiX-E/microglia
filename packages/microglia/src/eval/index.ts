@@ -2243,6 +2243,23 @@ export {
 } from './public-matrix.js';
 
 export {
+  ALFWORLD_SUBMISSION_SCHEMA,
+  SUBMISSION_ROWS,
+  CONTROL_ARM,
+  TREATMENT_ARM,
+  SUBMISSION_METRIC,
+  buildAlfworldSubmission,
+  checkAlfworldSubmission,
+  submissionLines,
+  type SubmissionSource,
+  type PerGameCost,
+  type SubmissionArm,
+  type SubmissionRow,
+  type AlfworldSubmissionInput,
+  type AlfworldSubmissionRecord,
+} from './alfworld-submission.js';
+
+export {
   LANE_EVAL_SCHEMA,
   REQUIRED_LANES,
   evaluateLanes,

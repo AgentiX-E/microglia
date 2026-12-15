@@ -10352,3 +10352,15 @@ one run per cell), max residual 3.3759 pp. The public matrix refresh `poc-public
 81,624 calls and includes R323 as the fourth ALFWorld contrast under its own deepseek-v4-pro card, while
 `poc-public-matrix-r319.json` still recomputes to itself. Both `--check` gates are in `pnpm check`; zero
 model calls, CNY 0.
+
+
+**How do I publish the ALFWorld memory-gain row? (R325).** Run
+`pnpm eval:alfworld-submission -- --record poc-alfworld-submission-r325 --write`. It consumes only the
+committed R324 public matrix and audit record, so it never calls a provider and costs CNY 0. The
+result `eval/results/poc-alfworld-submission-r325.json` lists four audited arms (treatment and control on
+two backbones) with 274 games each, Wilson intervals, QCRI 9/9 on every row, each arm's own audited
+cost divided by 274 games, and the two paired deltas: flash +24.45pp [18.98, 29.93] at CNY 0.0055/game,
+pro +37.96pp [31.75, 44.16] at CNY 0.0469/game. The `--check` flag re-derives the package and refuses a
+stored row that no longer follows the sources; `pnpm check` and the workflow gate both run it. Because
+there is no pinned ALFWorld board schema in this repository, the package is board-agnostic: it publishes
+the metric, interval, cost and Harness Cards, not a leaderboard rank.

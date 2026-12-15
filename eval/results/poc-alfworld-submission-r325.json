@@ -1,0 +1,249 @@
+{
+  "schema": "microglia.alfworld-submission/1",
+  "id": "poc-alfworld-submission-r325",
+  "command": "pnpm eval:alfworld-submission -- --record poc-alfworld-submission-r325 --write",
+  "sources": [
+    {
+      "path": "eval/results/poc-public-matrix-r324.json",
+      "kind": "public-matrix",
+      "sha256": "fceaa698afbfae67fa4cfb03a4a4d568c91866f1ae355c322e0dcb7eeb205071"
+    },
+    {
+      "path": "eval/results/history/alfworld-audit-r324.json",
+      "kind": "audit",
+      "sha256": "abbb4cea98aa022e6d542e3d9e8ee1f1e44bfe545a29efb185d00540cb3975ba"
+    }
+  ],
+  "board": {
+    "name": "alfworld/json_2.1.1 task success",
+    "metric": "success@1",
+    "scope": "paired none@anyline -> always-in@kind+anyline, 274 games per backbone",
+    "officialSubmission": false
+  },
+  "arms": [
+    {
+      "id": "deepseek-flash/always-in@kind+anyline",
+      "model": "deepseek-flash",
+      "arm": "always-in@kind+anyline",
+      "wins": 264,
+      "games": 274,
+      "successRatePct": 96.35,
+      "intervalPp": {
+        "low": 93.41,
+        "high": 98.01
+      },
+      "cost": {
+        "usd": 0.208476,
+        "cny": 1.501,
+        "calls": 4605,
+        "tasks": 274,
+        "usdPerGame": 0.000761,
+        "cnyPerGame": 0.005478,
+        "callsPerGame": 16.8066
+      },
+      "cardHash": "f00632a4ac65c562",
+      "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R186 reading-r186.json, R188 reading-r188.json)",
+      "rawTrajectoryRef": "eval/results/history/alfworld-r186-reading.json",
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "deepseek-flash/none@anyline",
+      "model": "deepseek-flash",
+      "arm": "none@anyline",
+      "wins": 197,
+      "games": 274,
+      "successRatePct": 71.9,
+      "intervalPp": {
+        "low": 66.3,
+        "high": 76.89
+      },
+      "cost": {
+        "usd": 0.424436,
+        "cny": 3.0559,
+        "calls": 8454,
+        "tasks": 274,
+        "usdPerGame": 0.001549,
+        "cnyPerGame": 0.011153,
+        "callsPerGame": 30.854
+      },
+      "cardHash": "f00632a4ac65c562",
+      "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R186 reading-r186.json, R188 reading-r188.json)",
+      "rawTrajectoryRef": "eval/results/history/alfworld-r186-reading.json",
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "deepseek-v4-pro/always-in@kind+anyline",
+      "model": "deepseek-v4-pro",
+      "arm": "always-in@kind+anyline",
+      "wins": 120,
+      "games": 274,
+      "successRatePct": 43.8,
+      "intervalPp": {
+        "low": 38.05,
+        "high": 49.72
+      },
+      "cost": {
+        "usd": 1.78569,
+        "cny": 12.857,
+        "calls": 9558,
+        "tasks": 274,
+        "usdPerGame": 0.006517,
+        "cnyPerGame": 0.046923,
+        "callsPerGame": 34.8832
+      },
+      "cardHash": "43a2b68722a81f0d",
+      "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140 -f backbone=deepseek-v4-pro; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134 -f backbone=deepseek-v4-pro; python3 eval/drivers/alfworld/aggregate.py (R323 reading-r323.json)",
+      "rawTrajectoryRef": "eval/results/history/alfworld-r323-reading.json",
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "deepseek-v4-pro/none@anyline",
+      "model": "deepseek-v4-pro",
+      "arm": "none@anyline",
+      "wins": 16,
+      "games": 274,
+      "successRatePct": 5.84,
+      "intervalPp": {
+        "low": 3.63,
+        "high": 9.27
+      },
+      "cost": {
+        "usd": 2.796658,
+        "cny": 20.1359,
+        "calls": 13099,
+        "tasks": 274,
+        "usdPerGame": 0.010207,
+        "cnyPerGame": 0.073489,
+        "callsPerGame": 47.8066
+      },
+      "cardHash": "43a2b68722a81f0d",
+      "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140 -f backbone=deepseek-v4-pro; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134 -f backbone=deepseek-v4-pro; python3 eval/drivers/alfworld/aggregate.py (R323 reading-r323.json)",
+      "rawTrajectoryRef": "eval/results/history/alfworld-r323-reading.json",
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "alfworld/kind+anyline-vs-none-anyline",
+      "model": "deepseek-flash",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@kind+anyline",
+      "baselineSuccessRatePct": 71.9,
+      "candidateSuccessRatePct": 96.35,
+      "deltaPp": 24.45,
+      "ciLowPp": 18.98,
+      "ciHighPp": 29.93,
+      "p": 0,
+      "mdePp": 8.97,
+      "verdict": "BENEFIT",
+      "noise": {
+        "state": "significant",
+        "mdePp": 8.97,
+        "effectToMde": 2.7258,
+        "fivePpResolvable": false
+      },
+      "perGame": {
+        "baselineUsdPerGame": 0.001549,
+        "baselineCnyPerGame": 0.011153,
+        "candidateUsdPerGame": 0.000761,
+        "candidateCnyPerGame": 0.005478
+      },
+      "cardHash": "f00632a4ac65c562",
+      "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R186 reading-r186.json, R188 reading-r188.json)",
+      "deployment": {
+        "harness": "open-source-self-hosted",
+        "model": "closed-source-api"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r186-reading.json",
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/kind+anyline-vs-none-anyline@deepseek-v4-pro",
+      "model": "deepseek-v4-pro",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@kind+anyline",
+      "baselineSuccessRatePct": 5.84,
+      "candidateSuccessRatePct": 43.8,
+      "deltaPp": 37.96,
+      "ciLowPp": 31.75,
+      "ciHighPp": 44.16,
+      "p": 0,
+      "mdePp": 10.92,
+      "verdict": "BENEFIT",
+      "noise": {
+        "state": "significant",
+        "mdePp": 10.92,
+        "effectToMde": 3.4762,
+        "fivePpResolvable": false
+      },
+      "perGame": {
+        "baselineUsdPerGame": 0.010207,
+        "baselineCnyPerGame": 0.073489,
+        "candidateUsdPerGame": 0.006517,
+        "candidateCnyPerGame": 0.046923
+      },
+      "cardHash": "43a2b68722a81f0d",
+      "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140 -f backbone=deepseek-v4-pro; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134 -f backbone=deepseek-v4-pro; python3 eval/drivers/alfworld/aggregate.py (R323 reading-r323.json)",
+      "deployment": {
+        "harness": "open-source-self-hosted",
+        "model": "closed-source-api"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r323-reading.json",
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    }
+  ],
+  "census": {
+    "models": 2,
+    "arms": 4,
+    "rows": 2,
+    "qcri": {
+      "rows": 6,
+      "complete": 6
+    },
+    "usd": 5.21526,
+    "cny": 37.5499,
+    "calls": 35716
+  },
+  "notes": [
+    "The interval, p-value, MDE and verdict are the paired readings of the certified public matrix.",
+    "Per-game cost is the audited arm bill divided by its 274 games; the flash reading also paid for a third arm that is not part of this package.",
+    "Open-source self-hosted harness and closed-source DeepSeek API model are stated separately; no rank is claimed against a different harness."
+  ],
+  "limitations": [
+    "No pinned ALFWorld board submission schema exists in this repository; the package is board-agnostic and not an official board entry.",
+    "Temperature-zero model calls are not deterministic; one paired run per cell is reported without a repeated-seed variance estimate.",
+    "No judge variance decomposition and no second-team rerun is included; execution scoring makes the judge variance zero on this lane."
+  ]
+}

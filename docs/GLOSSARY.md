@@ -4597,3 +4597,19 @@ one run per cell leaves zero residual degrees of freedom. The public matrix refr
 `poc-public-matrix-r324.json` has 3 arms, 11 contrasts, QCRI 14/14, noise 2/3/6, 60/63 dimensions, 6 gaps,
 $9.7714 ≈ CNY 70.3543, 81,624 calls, with R323 as the fourth ALFWorld contrast under its own
 deepseek-v4-pro Harness Card; R319's record remains unchanged and recomputes to itself.
+
+
+## R325 record (`poc-alfworld-submission-r325.json`)
+
+**Public submission package.** A board-agnostic, zero-call record (`microglia.alfworld-submission/1`)
+built from a certified public matrix and a per-game audit. It publishes only rows whose wins are counted
+from audited episode traces, whose paired interval and verdict come from the matrix, whose Harness Card
+hash recomputes, and whose QCRI report is 9/9 on both arms and contrasts. Its per-game price is the arm's
+own audited bill divided by its games, not the whole reading bill; a reading with a third arm is therefore
+not silently charged to the claim. The R325 package has 2 models, 4 arms, 2 BENEFIT contrasts, QCRI 6/6,
+$5.21526 ≈ CNY 37.5499 and 35,716 calls across the four audited arms.
+
+**Board-agnostic claim.** The package states `metric: success@1`, `scope: paired none@anyline ->
+always-in@kind+anyline, 274 games per backbone`, and `officialSubmission: false`. Since no pinned
+ALFWorld submission schema exists in this repository, no rank is claimed; the accuracy × cost row and
+its Harness Card are what an external board comparison must use.
