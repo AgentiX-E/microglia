@@ -124,6 +124,8 @@ jobs:
             --coverage.include='packages/microglia/src/eval/grid-budget.ts' \
             --coverage.include='packages/microglia/src/eval/crossfit-arms.ts' \
             --coverage.include='packages/microglia/src/eval/memory-layer.ts' \
+            --coverage.include='packages/microglia/src/eval/harness-card.ts' \
+            --coverage.include='packages/microglia/src/eval/public-matrix.ts' \
             --coverage.thresholds.lines=95 \
             --coverage.thresholds.branches=95 \
             --coverage.thresholds.functions=95 \
@@ -142,6 +144,9 @@ jobs:
             packages/microglia/src/eval/__tests__/crossfit-arms-bin.test.ts \
             packages/microglia/src/eval/__tests__/tau2-memory-layer.test.ts \
             packages/microglia/src/eval/__tests__/three-arm-bin.test.ts \
+            packages/microglia/src/eval/__tests__/harness-card.test.ts \
+            packages/microglia/src/eval/__tests__/public-matrix.test.ts \
+            packages/microglia/src/eval/__tests__/public-matrix-bin.test.ts \
             packages/ui/src/__tests__/three-arm-state.test.ts
 
       - name: The grid, as a command, on a fixture whose answer is known
@@ -268,6 +273,12 @@ jobs:
           grep -q 'pooled knowledge (reference -> held): delta=25.00pp' "$DIR/reading.txt"
           grep -q 'pooled net (reference -> live): delta=50.00pp' "$DIR/reading.txt"
           POC_RESULT_DIR="$DIR" pnpm eval:crossfit-arms -- --check --record smoke
+
+      - name: The public matrix, as a command, recomputes from its certified sources
+        # The committed R316 record names three certified sources, six contrasts and the 63 replay
+        # dimensions; `--check` rebuilds every row from those sources and refuses any drift between
+        # the record and an artefact. Zero model calls and zero provider keys.
+        run: pnpm eval:public-matrix -- --check --record poc-public-matrix-r316
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they

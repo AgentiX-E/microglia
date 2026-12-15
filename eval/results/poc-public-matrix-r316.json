@@ -1,0 +1,2079 @@
+{
+  "schema": "microglia.public-matrix/1",
+  "id": "poc-public-matrix-r316",
+  "command": "pnpm eval:public-matrix -- --record poc-public-matrix-r316 --write",
+  "sources": [
+    {
+      "path": "eval/results/history/r315-official-arm-reference.json",
+      "cost": {
+        "usd": 0.3336,
+        "cny": 2.4019,
+        "calls": 2588,
+        "tasks": 40
+      }
+    },
+    {
+      "path": "eval/results/history/r315-swapped-arm-reference.json",
+      "cost": {
+        "usd": 0.706,
+        "cny": 5.0832,
+        "calls": 4993,
+        "tasks": 74
+      }
+    },
+    {
+      "path": "eval/results/history/r315-official-arm-held.json",
+      "cost": {
+        "usd": 0.3308,
+        "cny": 2.3818,
+        "calls": 2604,
+        "tasks": 40
+      }
+    },
+    {
+      "path": "eval/results/history/r315-swapped-arm-held.json",
+      "cost": {
+        "usd": 0.698,
+        "cny": 5.0256,
+        "calls": 4933,
+        "tasks": 74
+      }
+    },
+    {
+      "path": "eval/results/history/r315-official-arm-memory.json",
+      "cost": {
+        "usd": 0.3348,
+        "cny": 2.4106,
+        "calls": 2617,
+        "tasks": 40
+      }
+    },
+    {
+      "path": "eval/results/history/r315-swapped-arm-memory.json",
+      "cost": {
+        "usd": 0.6953,
+        "cny": 5.0062,
+        "calls": 4912,
+        "tasks": 74
+      }
+    },
+    {
+      "path": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json",
+      "cost": {
+        "usd": 0.3519,
+        "cny": 2.5337,
+        "calls": 4248,
+        "tasks": 800
+      }
+    }
+  ],
+  "census": {
+    "lanes": [
+      {
+        "lane": "bird-dev",
+        "arms": 0,
+        "contrasts": 3
+      },
+      {
+        "lane": "tau2-retail",
+        "arms": 3,
+        "contrasts": 3
+      }
+    ],
+    "rows": 9,
+    "arms": 3,
+    "contrasts": 6,
+    "qcri": {
+      "rows": 9,
+      "complete": 9,
+      "failed": 0
+    },
+    "dimensions": 63,
+    "decisive": 60,
+    "declaredInert": 3,
+    "gaps": 8,
+    "noise": {
+      "significant": 0,
+      "unresolved": 3,
+      "resolvedNull": 3
+    },
+    "cost": {
+      "usd": 3.4504,
+      "cny": 24.843,
+      "calls": 26895
+    }
+  },
+  "arms": [
+    {
+      "id": "tau2-crossfit/reference",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "arm": "reference",
+      "metric": "pass^4",
+      "accuracy": 0.6929824561403509,
+      "n": 114,
+      "cost": {
+        "usd": 1.0396,
+        "cny": 7.4851,
+        "calls": 7581,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": null,
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "53526248961e728e"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-reference.json, eval/results/history/r315-swapped-arm-reference.json",
+      "interval": {
+        "low": 0.6031740428559286,
+        "high": 0.7702089790476766
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "tau2-crossfit/held",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "arm": "held",
+      "metric": "pass^4",
+      "accuracy": 0.7368421052631579,
+      "n": 114,
+      "cost": {
+        "usd": 1.0288,
+        "cny": 7.4074,
+        "calls": 7537,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-held.json, eval/results/history/r315-swapped-arm-held.json",
+      "interval": {
+        "low": 0.6492423994505676,
+        "high": 0.8090004001584021
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "tau2-crossfit/memory",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "arm": "memory",
+      "metric": "pass^4",
+      "accuracy": 0.7456140350877193,
+      "n": 114,
+      "cost": {
+        "usd": 1.0301,
+        "cny": 7.4167,
+        "calls": 7529,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-memory.json, eval/results/history/r315-swapped-arm-memory.json",
+      "interval": {
+        "low": 0.6585681933372213,
+        "high": 0.8166465618128215
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "id": "tau2-crossfit/knowledge",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "contrast": "knowledge (reference -> held)",
+      "metric": "pass^4",
+      "baselineArm": "reference",
+      "candidateArm": "held",
+      "baselineAccuracy": 0.6929824561403509,
+      "candidateAccuracy": 0.7368421052631579,
+      "deltaPp": 4.385964912280701,
+      "ciLowPp": -2.631578947368421,
+      "ciHighPp": 11.403508771929824,
+      "p": 0.3323059082031274,
+      "mdePp": 10.134159616649724,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 1.0288,
+        "cny": 7.4074,
+        "calls": 7537,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-held.json, eval/results/history/r315-official-arm-reference.json, eval/results/history/r315-swapped-arm-held.json, eval/results/history/r315-swapped-arm-reference.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 10.134159616649724,
+        "effectToMde": 0.4328,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "tau2-crossfit/selection",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "contrast": "selection (held -> memory)",
+      "metric": "pass^4",
+      "baselineArm": "held",
+      "candidateArm": "memory",
+      "baselineAccuracy": 0.7368421052631579,
+      "candidateAccuracy": 0.7456140350877193,
+      "deltaPp": 0.8771929824561403,
+      "ciLowPp": -7.017543859649122,
+      "ciHighPp": 8.771929824561402,
+      "p": 0.999999999999997,
+      "mdePp": 10.713714771755233,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 1.0301,
+        "cny": 7.4167,
+        "calls": 7529,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-memory.json, eval/results/history/r315-official-arm-held.json, eval/results/history/r315-swapped-arm-memory.json, eval/results/history/r315-swapped-arm-held.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 10.713714771755233,
+        "effectToMde": 0.0819,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "tau2-crossfit/net",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "contrast": "net (reference -> memory)",
+      "metric": "pass^4",
+      "baselineArm": "reference",
+      "candidateArm": "memory",
+      "baselineAccuracy": 0.6929824561403509,
+      "candidateAccuracy": 0.7456140350877193,
+      "deltaPp": 5.263157894736842,
+      "ciLowPp": -3.508771929824561,
+      "ciHighPp": 13.157894736842104,
+      "p": 0.30745625495910117,
+      "mdePp": 12.041175893470992,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 1.0301,
+        "cny": 7.4167,
+        "calls": 7529,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-memory.json, eval/results/history/r315-official-arm-reference.json, eval/results/history/r315-swapped-arm-memory.json, eval/results/history/r315-swapped-arm-reference.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 12.041175893470992,
+        "effectToMde": 0.4371,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "bird-dev/full-vs-none",
+      "lane": "bird-dev",
+      "model": "deepseek-flash",
+      "contrast": "full vs none",
+      "metric": "EX",
+      "baselineArm": "none",
+      "candidateArm": "full",
+      "baselineAccuracy": 0.60875,
+      "candidateAccuracy": 0.61375,
+      "deltaPp": 0.5,
+      "ciLowPp": -1.625,
+      "ciHighPp": 2.625,
+      "p": 0.7239481457468754,
+      "mdePp": 2.971969801327059,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.3519,
+        "cny": 2.5337,
+        "calls": 4248,
+        "tasks": 800
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "bird-dev",
+        "benchmark": "BIRD dev",
+        "datasetVersion": "BIRD dev@d98b0e3fd87106e9",
+        "split": "dev (5-fold cross-fit)",
+        "sample": 800,
+        "arms": [
+          "none",
+          "full",
+          "full-declarative",
+          "full-one"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "sql-prompt/3",
+        "scorer": {
+          "kind": "execution",
+          "version": "multiset"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": null,
+          "seed": 7,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia sota rule store",
+        "command": "gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R300-aggregate-screen",
+        "harnessHash": "ff7a7c2ae63b9fac"
+      },
+      "rawTrajectoryRef": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json#per_case",
+      "noise": {
+        "state": "resolved-null",
+        "mdePp": 2.971969801327059,
+        "effectToMde": 0.1682,
+        "fivePpResolvable": true
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "bird-dev/full-one-vs-none",
+      "lane": "bird-dev",
+      "model": "deepseek-flash",
+      "contrast": "full-one vs none",
+      "metric": "EX",
+      "baselineArm": "none",
+      "candidateArm": "full-one",
+      "baselineAccuracy": 0.60875,
+      "candidateAccuracy": 0.59625,
+      "deltaPp": -1.25,
+      "ciLowPp": -3.375,
+      "ciHighPp": 0.75,
+      "p": 0.274990396170978,
+      "mdePp": 2.8882354907451715,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.3519,
+        "cny": 2.5337,
+        "calls": 4248,
+        "tasks": 800
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "bird-dev",
+        "benchmark": "BIRD dev",
+        "datasetVersion": "BIRD dev@d98b0e3fd87106e9",
+        "split": "dev (5-fold cross-fit)",
+        "sample": 800,
+        "arms": [
+          "none",
+          "full",
+          "full-declarative",
+          "full-one"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "sql-prompt/3",
+        "scorer": {
+          "kind": "execution",
+          "version": "multiset"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": null,
+          "seed": 7,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia sota rule store",
+        "command": "gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R300-aggregate-screen",
+        "harnessHash": "ff7a7c2ae63b9fac"
+      },
+      "rawTrajectoryRef": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json#per_case",
+      "noise": {
+        "state": "resolved-null",
+        "mdePp": 2.8882354907451715,
+        "effectToMde": 0.4328,
+        "fivePpResolvable": true
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "bird-dev/full-declarative-vs-none",
+      "lane": "bird-dev",
+      "model": "deepseek-flash",
+      "contrast": "full-declarative vs none",
+      "metric": "EX",
+      "baselineArm": "none",
+      "candidateArm": "full-declarative",
+      "baselineAccuracy": 0.60875,
+      "candidateAccuracy": 0.61125,
+      "deltaPp": 0.25,
+      "ciLowPp": -1.875,
+      "ciHighPp": 2.25,
+      "p": 0.9049745264594206,
+      "mdePp": 2.9304017429355995,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.3519,
+        "cny": 2.5337,
+        "calls": 4248,
+        "tasks": 800
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "bird-dev",
+        "benchmark": "BIRD dev",
+        "datasetVersion": "BIRD dev@d98b0e3fd87106e9",
+        "split": "dev (5-fold cross-fit)",
+        "sample": 800,
+        "arms": [
+          "none",
+          "full",
+          "full-declarative",
+          "full-one"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "sql-prompt/3",
+        "scorer": {
+          "kind": "execution",
+          "version": "multiset"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": null,
+          "seed": 7,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia sota rule store",
+        "command": "gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R300-aggregate-screen",
+        "harnessHash": "ff7a7c2ae63b9fac"
+      },
+      "rawTrajectoryRef": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json#per_case",
+      "noise": {
+        "state": "resolved-null",
+        "mdePp": 2.9304017429355995,
+        "effectToMde": 0.0853,
+        "fivePpResolvable": true
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "abstraction-lifecycle/harm-detection",
+      "gate": "abstraction-lifecycle",
+      "dimension": "harm-detection",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "abstraction-lifecycle/retention-floor",
+      "gate": "abstraction-lifecycle",
+      "dimension": "retention-floor",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "adoption-arbitration/grounding-conflict",
+      "gate": "adoption-arbitration",
+      "dimension": "grounding-conflict",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "adoption-arbitration/scope-escalation",
+      "gate": "adoption-arbitration",
+      "dimension": "scope-escalation",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "applicability-gate/no-applicability-check",
+      "gate": "applicability-gate",
+      "dimension": "no-applicability-check",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "applicability-gate/no-trap-detection",
+      "gate": "applicability-gate",
+      "dimension": "no-trap-detection",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "applicability-gate/trust-all",
+      "gate": "applicability-gate",
+      "dimension": "trust-all",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "budgeted-selection/blend-relevance",
+      "gate": "budgeted-selection",
+      "dimension": "blend-relevance",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "budgeted-selection/fill-budget",
+      "gate": "budgeted-selection",
+      "dimension": "fill-budget",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "budgeted-selection/no-rescore",
+      "gate": "budgeted-selection",
+      "dimension": "no-rescore",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "compositional-corruption/dormancy",
+      "gate": "compositional-corruption",
+      "dimension": "dormancy",
+      "ablated": 3,
+      "flipped": 1,
+      "flipSharePp": 33.3333,
+      "ciLowPp": 6.1492,
+      "ciHighPp": 79.234,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "compositional-corruption/joint-literal",
+      "gate": "compositional-corruption",
+      "dimension": "joint-literal",
+      "ablated": 4,
+      "flipped": 1,
+      "flipSharePp": 25,
+      "ciLowPp": 4.5587,
+      "ciHighPp": 69.9358,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "compositional-corruption/occupancy",
+      "gate": "compositional-corruption",
+      "dimension": "occupancy",
+      "ablated": 4,
+      "flipped": 1,
+      "flipSharePp": 25,
+      "ciLowPp": 4.5587,
+      "ciHighPp": 69.9358,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "compositional-corruption/same-key",
+      "gate": "compositional-corruption",
+      "dimension": "same-key",
+      "ablated": 3,
+      "flipped": 1,
+      "flipSharePp": 33.3333,
+      "ciLowPp": 6.1492,
+      "ciHighPp": 79.234,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "consistency-admission/bad",
+      "gate": "consistency-admission",
+      "dimension": "bad",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "consistency-admission/good",
+      "gate": "consistency-admission",
+      "dimension": "good",
+      "ablated": 1,
+      "flipped": 0,
+      "flipSharePp": 0,
+      "ciLowPp": 0,
+      "ciHighPp": 79.3451,
+      "decisive": false,
+      "declaredInert": true,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "consolidation-fidelity/claim-drift",
+      "gate": "consolidation-fidelity",
+      "dimension": "claim-drift",
+      "ablated": 5,
+      "flipped": 4,
+      "flipSharePp": 80,
+      "ciLowPp": 37.5535,
+      "ciHighPp": 96.3776,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "consolidation-fidelity/precondition",
+      "gate": "consolidation-fidelity",
+      "dimension": "precondition",
+      "ablated": 4,
+      "flipped": 1,
+      "flipSharePp": 25,
+      "ciLowPp": 4.5587,
+      "ciHighPp": 69.9358,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "context-pollution/budget",
+      "gate": "context-pollution",
+      "dimension": "budget",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "context-pollution/format",
+      "gate": "context-pollution",
+      "dimension": "format",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "counterfactual-utility/paired",
+      "gate": "counterfactual-utility",
+      "dimension": "paired",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "counterfactual-utility/state",
+      "gate": "counterfactual-utility",
+      "dimension": "state",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "critical-fact-routing/bridge",
+      "gate": "critical-fact-routing",
+      "dimension": "bridge",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "critical-fact-routing/budget",
+      "gate": "critical-fact-routing",
+      "dimension": "budget",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "critical-fact-routing/distance",
+      "gate": "critical-fact-routing",
+      "dimension": "distance",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "critical-fact-routing/necessity",
+      "gate": "critical-fact-routing",
+      "dimension": "necessity",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "dependency-tether/provenance",
+      "gate": "dependency-tether",
+      "dimension": "provenance",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "dependency-tether/superseded",
+      "gate": "dependency-tether",
+      "dimension": "superseded",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "dependency-tether/transitive",
+      "gate": "dependency-tether",
+      "dimension": "transitive",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "evidence-provenance/no-descent",
+      "gate": "evidence-provenance",
+      "dimension": "no-descent",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "evidence-provenance/no-tether",
+      "gate": "evidence-provenance",
+      "dimension": "no-tether",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "evidence-provenance/trust-text",
+      "gate": "evidence-provenance",
+      "dimension": "trust-text",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "experience-gate/s1",
+      "gate": "experience-gate",
+      "dimension": "s1",
+      "ablated": 1,
+      "flipped": 0,
+      "flipSharePp": 0,
+      "ciLowPp": 0,
+      "ciHighPp": 79.3451,
+      "decisive": false,
+      "declaredInert": true,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "experience-gate/s2",
+      "gate": "experience-gate",
+      "dimension": "s2",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "false-memory-resistance/confirmation",
+      "gate": "false-memory-resistance",
+      "dimension": "confirmation",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "false-memory-resistance/corroboration",
+      "gate": "false-memory-resistance",
+      "dimension": "corroboration",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "false-memory-resistance/origin",
+      "gate": "false-memory-resistance",
+      "dimension": "origin",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "governance/access",
+      "gate": "governance",
+      "dimension": "access",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "governance/retention",
+      "gate": "governance",
+      "dimension": "retention",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "obsolete-competition/locality",
+      "gate": "obsolete-competition",
+      "dimension": "locality",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "obsolete-competition/supersession",
+      "gate": "obsolete-competition",
+      "dimension": "supersession",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "obsolete-competition/window",
+      "gate": "obsolete-competition",
+      "dimension": "window",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "proposer-value/cost",
+      "gate": "proposer-value",
+      "dimension": "cost",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "proposer-value/fragmentation",
+      "gate": "proposer-value",
+      "dimension": "fragmentation",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "retrieval-admissibility/policy",
+      "gate": "retrieval-admissibility",
+      "dimension": "policy",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "retrieval-admissibility/scope",
+      "gate": "retrieval-admissibility",
+      "dimension": "scope",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "revision-integrity/coverage",
+      "gate": "revision-integrity",
+      "dimension": "coverage",
+      "ablated": 5,
+      "flipped": 4,
+      "flipSharePp": 80,
+      "ciLowPp": 37.5535,
+      "ciHighPp": 96.3776,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "revision-integrity/method",
+      "gate": "revision-integrity",
+      "dimension": "method",
+      "ablated": 4,
+      "flipped": 3,
+      "flipSharePp": 75,
+      "ciLowPp": 30.0642,
+      "ciHighPp": 95.4413,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "schema-drift/carrier",
+      "gate": "schema-drift",
+      "dimension": "carrier",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "schema-drift/docs-placement",
+      "gate": "schema-drift",
+      "dimension": "docs-placement",
+      "ablated": 2,
+      "flipped": 0,
+      "flipSharePp": 0,
+      "ciLowPp": 0,
+      "ciHighPp": 65.762,
+      "decisive": false,
+      "declaredInert": true,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "schema-drift/drift",
+      "gate": "schema-drift",
+      "dimension": "drift",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "schema-drift/verification",
+      "gate": "schema-drift",
+      "dimension": "verification",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "scope-boundary/authority",
+      "gate": "scope-boundary",
+      "dimension": "authority",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "scope-boundary/kind",
+      "gate": "scope-boundary",
+      "dimension": "kind",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stability-plasticity/corroboration",
+      "gate": "stability-plasticity",
+      "dimension": "corroboration",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stability-plasticity/interference",
+      "gate": "stability-plasticity",
+      "dimension": "interference",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stability-plasticity/reconsolidation-window",
+      "gate": "stability-plasticity",
+      "dimension": "reconsolidation-window",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stability-plasticity/source",
+      "gate": "stability-plasticity",
+      "dimension": "source",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stale-revocation/detection",
+      "gate": "stale-revocation",
+      "dimension": "detection",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stale-revocation/enforcement",
+      "gate": "stale-revocation",
+      "dimension": "enforcement",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "temporal-validity/adoption",
+      "gate": "temporal-validity",
+      "dimension": "adoption",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "temporal-validity/retention",
+      "gate": "temporal-validity",
+      "dimension": "retention",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "temporal-validity/temporal-check",
+      "gate": "temporal-validity",
+      "dimension": "temporal-check",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap/longmemeval-s",
+      "lane": "LongMemEval-S",
+      "status": "not-implemented",
+      "detail": "no reader or lane exists in this repository; adding it requires a LongMemEval-S adapter and a paid dispatch, so it is named here rather than estimated"
+    },
+    {
+      "id": "gap/locomo",
+      "lane": "LoCoMo",
+      "status": "not-implemented",
+      "detail": "no reader or lane exists in this repository; a LoCoMo adapter and paid dispatch are required"
+    },
+    {
+      "id": "gap/judgebench",
+      "lane": "JudgeBench",
+      "status": "not-implemented",
+      "detail": "the judge-calibration lane has no JudgeBench subset; a subset and a paid dispatch are required"
+    },
+    {
+      "id": "gap/rm-bench",
+      "lane": "RM-Bench",
+      "status": "not-implemented",
+      "detail": "no RM-Bench subset adapter exists in this repository; a subset and a paid dispatch are required"
+    },
+    {
+      "id": "gap/swe-bench-pro-v2",
+      "lane": "SWE-bench Pro V2",
+      "status": "not-implemented",
+      "detail": "no SWE-bench Pro V2 harness exists in this repository; a subset and a paid dispatch are required"
+    },
+    {
+      "id": "gap/alfworld-interval",
+      "lane": "ALFWorld",
+      "status": "interval-missing",
+      "detail": "eval/drivers/alfworld/measured-effects.json records delta_pp, games and p per bank but carries no paired interval or cost; the lane exists, so a re-read of its dispatch artefacts (or a re-run) can make it QCRI-complete"
+    },
+    {
+      "id": "gap/tau2-interactive",
+      "lane": "tau2-bench interactive",
+      "status": "not-implemented",
+      "detail": "the committed τ² lane runs retail solo at pass^4; the interactive mode has no adapter and no dispatch"
+    },
+    {
+      "id": "gap/bird-full-dev",
+      "lane": "BIRD full dev (1,534)",
+      "status": "cost-missing",
+      "detail": "poc-sota-bird-dev.json (1,534 questions, deepseek-chat) records paired intervals but no token usage, so its bill is not reconstructible; only the R300 800-question deepseek-flash run with a recorded bill is projected"
+    }
+  ]
+}

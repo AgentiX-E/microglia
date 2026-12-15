@@ -50,6 +50,7 @@ type Row = {
 
 type Artefact = {
   readonly id?: string;
+  readonly schema?: string;
   readonly dataset?: string;
   readonly arms?: readonly Row[];
   readonly arm_pairs?: readonly Row[];
@@ -76,6 +77,12 @@ for (const file of files) {
     // artefact and fails to parse would reduce it, and `V69` prints the count beside the rows.
     continue;
   }
+  // A public-matrix record (`microglia.public-matrix/1`) is a projection of artefacts already
+  // scanned here: its `arms` are absolute lane points (accuracy, n) with no memory-vs-control
+  // discordant counts, and its contrasts repeat readings the source artefacts already carry.
+  // Scanning it would double-count those rows and count its arm rows as dropped published arms,
+  // so the projection is skipped explicitly by schema rather than silently misfiled as an arm.
+  if (parsed.schema === 'microglia.public-matrix/1') continue;
   const arms = Array.isArray(parsed.arms) ? parsed.arms : [];
   if (arms.length === 0) continue;
   artefacts += 1;

@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 82 | 22,842 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 213 | 63,516 | 35, each with a written reason |
+| `eval` | 215 | 64,453 | 35, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1639,6 +1639,36 @@ cost ≈ $3.10 (≈ ¥22.3). The first paid fold also caught a reader defect: th
 `split.train` on the store-free reference arm, which `crossfit-arms` now accepts while still requiring the
 memory arms' learned half to agree (fixed in `930c5c7e`).
 
+**Projecting every certified source onto accuracy x cost with its noise marked (R316).** A reading is
+only publishable with its harness, its interval, its bill and its noise. `harness-card.ts` builds the
+**Harness Card** (`microglia.harness-card/1`) — lane, benchmark, dataset version, split, sample, arms,
+model, prompt version, scorer version, judge provenance, sampling, memory layer, command — and addresses it
+by its own content (`harnessHash`); `verifyHarnessCard` recomputes the hash and `harnessCardDrift` names
+every field two cards disagree on. `qcriCheck` grades a reading against the nine QCRI items (metric,
+magnitude, interval, cost, harness, dataset version, scorer version, judge heterogeneity mark, raw
+trajectory reference) and names every missing item; a reading whose interval does not contain its own
+point estimate fails rather than passes as coarse. `public-matrix.ts` assembles the **public matrix**
+(`microglia.public-matrix/1`): each arm row carries a Wilson interval and a 9/9 QCRI report, each contrast
+row carries its interval, p, MDE, verdict and a noise mark (`significant` / `unresolved` / `resolved-null`,
+with the 5pp resolution bar), each ablation dimension carries its flip share and Wilson interval and is
+marked deterministic, and lanes with no runnable reader are listed in `gaps` with the reason rather than
+dropped. `pnpm eval:public-matrix -- --record poc-public-matrix-r316 --write` projects the three sources
+that already carry harness-grade metadata and `--check` rebuilds the matrix from them byte for byte.
+
+**What R316 measured.** Zero model calls (all bills are the dispatches already paid for). The matrix
+projects the R315 τ² retail cross-fit (three arms, 114 tasks, pass^4; reference / held / memory at
+0.6930 / 0.7368 / 0.7456), the R300 BIRD dev run (800 questions, deepseek-flash, EX; three treatment arms
+against the 0.6088 no-memory baseline) and the negative-effect replay (63 ablation dimensions, 60
+decisive, 3 declared inert). Census: 3 arms, 6 contrasts, 9/9 rows QCRI 9/9, 60/63 decisive dimensions,
+8 explicit gaps (LongMemEval-S, LoCoMo, JudgeBench, RM-Bench, SWE-bench Pro V2, τ² interactive — no lane;
+ALFWorld — interval missing; BIRD full dev — cost missing), total bill $3.4504 ≈ ¥24.84 over 26,895 calls.
+Noise on the six contrasts: **0 significant, 3 unresolved, 3 resolved-null** — the three τ² contrasts
+(knowledge +4.39pp [−2.63, 11.40] p=0.3323 MDE 10.13pp; selection +0.88pp [−7.02, 8.77] p=1.0000 MDE
+10.71pp; net +5.26pp [−3.51, 13.16] p=0.3075 MDE 12.04pp) cannot resolve 5pp on 114 tasks, while the
+three BIRD contrasts (full +0.50pp [−1.63, 2.63] p=0.7239 MDE 2.97pp; full-one −1.25pp [−3.38, 0.75]
+p=0.2750 MDE 2.89pp; full-declarative +0.25pp [−1.88, 2.25] p=0.9050 MDE 2.93pp) are resolved nulls below
+the 5pp bar. The absence of a significant effect is written as absence, not as a win.
+
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
 numbers mean when they disagree, and for the two ways the grid can be served one store.
@@ -1680,7 +1710,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.83 / 99.48 / 99.92 / 99.83** over **8,532 tests**; the branch arms that remain uncovered are
+**99.84 / 99.49 / 99.92 / 99.84** over **8,560 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

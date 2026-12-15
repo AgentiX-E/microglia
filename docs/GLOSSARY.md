@@ -4433,3 +4433,42 @@ the record carries `tasks` / `universe` / `complete` / `learned` / `unseen`, the
 a pooled effect of two opposite folds is an average, not a finding). The record embeds every fold's rows
 and configuration, so `--check` recomputes the reading from the file alone. R315's record is
 `poc-crossfit-arms-r315.json` (114/114 complete, pooled MDE 10.13 / 10.71 / 12.04pp, all UNRESOLVED).
+
+## Harness Card (`harnessCard`)
+
+A content-addressed description of the harness that produced a benchmark number, added in R316
+(`microglia.harness-card/1`). It states the lane, benchmark, dataset version, split, sample size, arms,
+model, prompt version, scorer kind and version, judge provenance, sampling block (temperature, seed,
+trials, k), memory layer and the exact command that produced the reading, then addresses those fields by
+their content in `harnessHash`. `verifyHarnessCard` recomputes the hash; `harnessCardDrift` names every
+field two cards disagree on. The judge mark is `same-source` when the judge model resolves to the same
+provider as the model under test, `heterogeneous` when it does not, and `none` when the lane has no
+judge; `assertHeterogeneous` is the refusal for callers that require a disjoint judge.
+
+## QCRI nine-item gate (`qcriCheck`)
+
+The publication checklist from QCRI's *When the Benchmark Measures the Pipeline*, implemented in R316:
+metric, magnitude, interval, cost, harness, dataset version, scorer version, judge heterogeneity mark and
+raw trajectory reference. Every matrix row is graded against all nine; `qcriCheck` returns the count
+passed, the names of each missing or invalid item, and refuses an interval that does not contain its own
+point estimate. A reading that cannot state all nine is not promoted into the public matrix.
+
+## Public matrix (`poc-public-matrix.json`)
+
+The committed result of `pnpm eval:public-matrix`, added in R316 (`microglia.public-matrix/1`). It projects
+the certified sources (R315 τ² cross-fit, R300 BIRD dev and the 63-dimension negative-effect replay) onto
+one accuracy x cost table where every arm row carries a Wilson interval and a 9/9 QCRI report, every
+contrast row carries delta, interval, p, MDE, verdict and a noise mark, every ablation dimension carries
+its flip share and deterministic mark, and each missing lane is listed in `gaps` with `not-implemented`,
+`interval-missing` or `cost-missing` and a reason. Costs are reported in USD and CNY at the planning rate
+7.2; `--check` rebuilds the matrix from the sources and refuses a record that does not recompute. R316's
+record is `poc-public-matrix-r316.json` (3 arms, 6 contrasts, 9/9 QCRI, 60/63 decisive dimensions, 8 gaps,
+0 significant / 3 unresolved / 3 resolved-null contrasts, $3.4504 ≈ ¥24.84 over 26,895 calls).
+
+## Noise mark (`noise.state`)
+
+The resolution label a contrast carries in the public matrix, added in R316. `significant` means the
+verdict is `BENEFIT` or `HARM` with an interval excluding zero; `resolved-null` means an `UNRESOLVED`
+contrast whose minimum detectable effect is at or below the 5pp bar, so the sample could have resolved a
+5pp effect and did not; `unresolved` means the sample cannot resolve 5pp in either direction. Each noise
+mark also carries `mdePp`, `effectToMde` (|delta| / MDE) and `fivePpResolvable`.

@@ -10130,3 +10130,41 @@ buys a learn half; a dispatch that builds its stores is capped at 24 in total an
 The reversed cross-fit fold is admitted at 74 x 4 = 296 against a ceiling of 320.
 At 40 tasks one grid is 120 episodes and roughly ¥4.5, which is what makes it affordable to run on a
 schedule rather than once a quarter.
+
+**Publish the whole matrix with its harness and its noise (R316).** A single reading cannot be compared
+across lanes unless every row states the harness that produced it and the resolution it could actually
+reach. `harnessCard(input)` builds the canonical card (`lane`, `benchmark`, `datasetVersion`, `split`,
+`sample`, `arms`, `model`, `promptVersion`, `scorer`, `judge`, `sampling`, `memoryLayer`, `command`) and
+addresses it by content (`harnessHash`); `verifyHarnessCard` recomputes that hash, and
+`harnessCardDrift(left, right)` lists every field that differs between two cards. The judge mark is
+derived, not assumed: a scorer whose judge model resolves to the same provider as the model under test is
+marked `same-source`, a disjoint provider is `heterogeneous`, and a lane with no judge is `none`.
+`qcriCheck(reading)` grades a row against the nine QCRI items (metric, magnitude, interval, cost, harness,
+dataset version, scorer version, judge heterogeneity, raw trajectory reference) and names each missing or
+invalid item; an interval that does not contain its own magnitude is reported as an issue, not rounded over.
+
+```bash
+pnpm eval:public-matrix -- --record poc-public-matrix-r316 --write
+pnpm eval:public-matrix -- --check --record poc-public-matrix-r316
+```
+
+The command reads the three certified sources that already carry harness-grade metadata — the R315 τ²
+retail cross-fit (three arms, 114 tasks, pass^4), the R300 BIRD dev run (800 questions, deepseek-flash,
+three treatment arms against the no-memory baseline) and the negative-effect replay (63 ablation
+dimensions) — and projects them into one `microglia.public-matrix/1` record. Each arm row carries its
+Wilson interval and a 9/9 QCRI report; each contrast row carries delta, interval, p, MDE, verdict and a
+noise mark (`significant` when the interval excludes zero, `unresolved` when the effect is below the
+sample's resolution, `resolved-null` when an unresolved contrast's MDE clears the 5pp bar); each ablation
+dimension carries its flip share, Wilson interval and deterministic noise mark. Lanes without a runnable
+reader are not silently omitted: they appear in `gaps` with `not-implemented`, `interval-missing` or
+`cost-missing` and a sentence saying what is absent. `--check` rebuilds the matrix from the same sources
+and refuses a record that does not recompute byte for byte.
+
+**What R316 showed.** The record `poc-public-matrix-r316.json` projects 3 arms, 6 contrasts, 63
+dimensions (60 decisive, 3 declared inert) and 8 explicit gaps, with 9/9 rows QCRI-complete and a total
+bill of $3.4504 ≈ ¥24.84 over 26,895 calls (all previously paid dispatches). The τ² arms read pass^4
+0.6930 / 0.7368 / 0.7456 and their contrasts are all `unresolved` (knowledge +4.39pp [−2.63, 11.40]
+MDE 10.13pp; selection +0.88pp [−7.02, 8.77] MDE 10.71pp; net +5.26pp [−3.51, 13.16] MDE 12.04pp). The
+three BIRD contrasts are `resolved-null` (full +0.50pp [−1.63, 2.63] MDE 2.97pp; full-one −1.25pp
+[−3.38, 0.75] MDE 2.89pp; full-declarative +0.25pp [−1.88, 2.25] MDE 2.93pp). Zero contrasts are
+significant; the absence of a demonstrated effect is written as absence.
