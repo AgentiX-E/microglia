@@ -1,0 +1,769 @@
+{
+  "schema": "microglia.backflow/1",
+  "id": "poc-backflow-r318",
+  "source": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json",
+  "command": "pnpm eval:backflow -- --record poc-backflow-r318 --write",
+  "release": {
+    "suiteRevision": "9286522191ce11e7",
+    "holdoutDigests": [
+      "dadf31a32c164ca9",
+      "634fbdf1989d50ef"
+    ],
+    "exposedDigests": [
+      "963bb14e67d4370c",
+      "64990fafb9c41215"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "bf-c01",
+      "task": "california_schools",
+      "input": "What is the highest eligible free rate for K-12 students in the schools in Alameda County?",
+      "expected": "SELECT `Free Meal Count (K-12)` / `Enrollment (K-12)` FROM frpm WHERE `County Name` = 'Alameda' ORDER BY (CAST(`Free Meal Count (K-12)` AS REAL) / `Enrollment (K-12)`) DESC LIMIT 1",
+      "oracle": "SELECT `Free Meal Count (K-12)` / `Enrollment (K-12)` FROM frpm WHERE `County Name` = 'Alameda' ORDER BY (CAST(`Free Meal Count (K-12)` AS REAL) / `Enrollment (K-12)`) DESC LIMIT 1",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "6d30b67de137fb87",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c02",
+      "task": "california_schools",
+      "input": "Please specify all of the schools and their related mailing zip codes that are under Avetik Atoian's administration.",
+      "expected": "SELECT School, MailZip FROM schools WHERE AdmFName1 = 'Avetik' AND AdmLName1 = 'Atoian'",
+      "oracle": "SELECT School, MailZip FROM schools WHERE AdmFName1 = 'Avetik' AND AdmLName1 = 'Atoian'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "97a692316a735437",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c03",
+      "task": "card_games",
+      "input": "What is the rule of playing card \"Benalish Knight\"?",
+      "expected": "SELECT T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Benalish Knight'",
+      "oracle": "SELECT T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Benalish Knight'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "49ce826308388c31",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c04",
+      "task": "codebase_community",
+      "input": "How many users last accessed the website after 2014/9/1?",
+      "expected": "SELECT COUNT(Id) FROM users WHERE date(LastAccessDate) > '2014-09-01'",
+      "oracle": "SELECT COUNT(Id) FROM users WHERE date(LastAccessDate) > '2014-09-01'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "29df87f361e98899",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c05",
+      "task": "codebase_community",
+      "input": "What is the total score of the posts edited by Yevgeny and include the user's website URL.",
+      "expected": "SELECT SUM(T1.Score), T2.WebsiteUrl FROM posts AS T1 INNER JOIN users AS T2 ON T1.LastEditorUserId = T2.Id WHERE T2.DisplayName = 'Yevgeny' GROUP BY T2.WebsiteUrl",
+      "oracle": "SELECT SUM(T1.Score), T2.WebsiteUrl FROM posts AS T1 INNER JOIN users AS T2 ON T1.LastEditorUserId = T2.Id WHERE T2.DisplayName = 'Yevgeny' GROUP BY T2.WebsiteUrl",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "0851cad303f03281",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c06",
+      "task": "debit_card_specializing",
+      "input": "What is the highest monthly consumption in the year 2012?",
+      "expected": "SELECT SUM(Consumption) FROM yearmonth WHERE SUBSTR(Date, 1, 4) = '2012' GROUP BY SUBSTR(Date, 5, 2) ORDER BY SUM(Consumption) DESC LIMIT 1",
+      "oracle": "SELECT SUM(Consumption) FROM yearmonth WHERE SUBSTR(Date, 1, 4) = '2012' GROUP BY SUBSTR(Date, 5, 2) ORDER BY SUM(Consumption) DESC LIMIT 1",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "0cca0393833e849d",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c07",
+      "task": "european_football_2",
+      "input": "List the players' api id who had the highest above average overall ratings in 2010.",
+      "expected": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1",
+      "oracle": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "ed11ce470094ad15",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c08",
+      "task": "european_football_2",
+      "input": "Among the players born before the year 1986, how many of them would remain in his position and defense while the team attacked?",
+      "expected": "SELECT COUNT(DISTINCT t1.player_name) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE STRFTIME('%Y',t1.birthday) < '1986' AND t2.defensive_work_rate = 'high'",
+      "oracle": "SELECT COUNT(DISTINCT t1.player_name) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE STRFTIME('%Y',t1.birthday) < '1986' AND t2.defensive_work_rate = 'high'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "7690429d6f07d2d3",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c09",
+      "task": "financial",
+      "input": "Which districts have transactions greater than USS$10,000 in 1997?",
+      "expected": "SELECT T1.district_id FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T1.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date) = '1997' GROUP BY T1.district_id HAVING SUM(T3.amount) > 10000",
+      "oracle": "SELECT T1.district_id FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T1.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date) = '1997' GROUP BY T1.district_id HAVING SUM(T3.amount) > 10000",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "71ef29be29ec20fc",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c10",
+      "task": "formula_1",
+      "input": "Show me the season page of year when the race No. 901 took place.",
+      "expected": "SELECT T2.url FROM races AS T1 INNER JOIN seasons AS T2 ON T2.year = T1.year WHERE T1.raceId = 901",
+      "oracle": "SELECT T2.url FROM races AS T1 INNER JOIN seasons AS T2 ON T2.year = T1.year WHERE T1.raceId = 901",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "1c2a8750c809b952",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c11",
+      "task": "formula_1",
+      "input": "In which country can I find the circuit with the highest altitude?",
+      "expected": "SELECT country FROM circuits ORDER BY alt DESC LIMIT 1",
+      "oracle": "SELECT country FROM circuits ORDER BY alt DESC LIMIT 1",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "edc5dc3f42fcbad1",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c12",
+      "task": "student_club",
+      "input": "Which department was the President of the club in?",
+      "expected": "SELECT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.position = 'President'",
+      "oracle": "SELECT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.position = 'President'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "3f92edcc35ba3522",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c13",
+      "task": "superhero",
+      "input": "Which superheroes have a durability attribute value of less than 50?",
+      "expected": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_attribute AS T2 INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Durability' AND T2.attribute_value < 50 AND T1.id = T2.hero_id)",
+      "oracle": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_attribute AS T2 INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Durability' AND T2.attribute_value < 50 AND T1.id = T2.hero_id)",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "87a024b2f3f27ae8",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c14",
+      "task": "superhero",
+      "input": "How many percent of female heroes were published by Marvel Comics?",
+      "expected": "SELECT CAST(COUNT(CASE WHEN T2.publisher_name = 'Marvel Comics' THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T3.gender = 'Female'",
+      "oracle": "SELECT CAST(COUNT(CASE WHEN T2.publisher_name = 'Marvel Comics' THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T3.gender = 'Female'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "893b9b93f0415e75",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c15",
+      "task": "thrombosis_prediction",
+      "input": "What is the most common sign of patients with SLE disease?",
+      "expected": "SELECT Symptoms FROM Examination WHERE Diagnosis = 'SLE' GROUP BY Symptoms ORDER BY COUNT(Symptoms) DESC LIMIT 1",
+      "oracle": "SELECT Symptoms FROM Examination WHERE Diagnosis = 'SLE' GROUP BY Symptoms ORDER BY COUNT(Symptoms) DESC LIMIT 1",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "c1ead9affd705e1d",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-c16",
+      "task": "toxicology",
+      "input": "What is the percentage of carcinogenic molecules in triple type bonds?",
+      "expected": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.label = '+' THEN T2.molecule_id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '#'",
+      "oracle": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.label = '+' THEN T2.molecule_id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '#'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "77c934ec093644e6",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p01",
+      "task": "california_schools",
+      "input": "What is the highest eligible free rate for K-12 students in the schools in Alameda County?",
+      "expected": "SELECT `Free Meal Count (K-12)` / `Enrollment (K-12)` FROM frpm WHERE `County Name` = 'Alameda' ORDER BY (CAST(`Free Meal Count (K-12)` AS REAL) / `Enrollment (K-12)`) DESC LIMIT 1",
+      "oracle": "SELECT `Free Meal Count (K-12)` / `Enrollment (K-12)` FROM frpm WHERE `County Name` = 'Alameda' ORDER BY (CAST(`Free Meal Count (K-12)` AS REAL) / `Enrollment (K-12)`) DESC LIMIT 1",
+      "emptyPatch": "",
+      "holdout": true,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "6d30b67de137fb87",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p02",
+      "task": "california_schools",
+      "input": "Please list the lowest three eligible free rates for students aged 5-17 in continuation schools.",
+      "expected": "SELECT `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` FROM frpm WHERE `Educational Option Type` = 'Continuation School' AND `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` IS NOT NULL ORDER BY `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` ASC LIMIT 3",
+      "oracle": "SELECT `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` FROM frpm WHERE `Educational Option Type` = 'Continuation School' AND `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` IS NOT NULL ORDER BY `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` ASC LIMIT 3",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "dadf31a32c164ca9",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p03",
+      "task": "card_games",
+      "input": "What is the rule of playing card \"Benalish Knight\"?",
+      "expected": "SELECT T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Benalish Knight'",
+      "oracle": "SELECT T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Benalish Knight'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "49ce826308388c31",
+        "exposedInEval": true
+      }
+    },
+    {
+      "id": "bf-p04",
+      "task": "california_schools",
+      "input": "Please list the codes of the schools with a total enrollment of over 500.",
+      "expected": "SELECT T2.CDSCode FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Enrollment (K-12)` + T2.`Enrollment (Ages 5-17)` > 500",
+      "oracle": "SELECT T2.CDSCode FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Enrollment (K-12)` + T2.`Enrollment (Ages 5-17)` > 500",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "963bb14e67d4370c",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p05",
+      "task": "codebase_community",
+      "input": "What is the total score of the posts edited by Yevgeny and include the user's website URL.",
+      "expected": "SELECT SUM(T1.Score), T2.WebsiteUrl FROM posts AS T1 INNER JOIN users AS T2 ON T1.LastEditorUserId = T2.Id WHERE T2.DisplayName = 'Yevgeny' GROUP BY T2.WebsiteUrl -- revised",
+      "oracle": "SELECT SUM(T1.Score), T2.WebsiteUrl FROM posts AS T1 INNER JOIN users AS T2 ON T1.LastEditorUserId = T2.Id WHERE T2.DisplayName = 'Yevgeny' GROUP BY T2.WebsiteUrl",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "0851cad303f03281",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p06",
+      "task": "debit_card_specializing",
+      "input": "What is the highest monthly consumption in the year 2012?",
+      "expected": "SELECT SUM(Consumption) FROM yearmonth WHERE SUBSTR(Date, 1, 4) = '2012' GROUP BY SUBSTR(Date, 5, 2) ORDER BY SUM(Consumption) DESC LIMIT 1",
+      "oracle": "SELECT SUM(Consumption) FROM yearmonth WHERE SUBSTR(Date, 1, 4) = '2012' GROUP BY SUBSTR(Date, 5, 2) ORDER BY SUM(Consumption) DESC LIMIT 1",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "5c29a7bdaf20ad07",
+        "contentDigest": "0cca0393833e849d",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p07",
+      "task": "european_football_2",
+      "input": "List the players' api id who had the highest above average overall ratings in 2010.",
+      "expected": "SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1",
+      "oracle": "not the expected answer",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "a6248c89575412cb",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p08",
+      "task": "european_football_2",
+      "input": "Among the players born before the year 1986, how many of them would remain in his position and defense while the team attacked?",
+      "expected": "SELECT COUNT(DISTINCT t1.player_name) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE STRFTIME('%Y',t1.birthday) < '1986' AND t2.defensive_work_rate = 'high'",
+      "oracle": "SELECT COUNT(DISTINCT t1.player_name) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE STRFTIME('%Y',t1.birthday) < '1986' AND t2.defensive_work_rate = 'high'",
+      "emptyPatch": "SELECT COUNT(DISTINCT t1.player_name) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE STRFTIME('%Y',t1.birthday) < '1986' AND t2.defensive_work_rate = 'high'",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "399345c7667fe1bd",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p09",
+      "task": "financial",
+      "input": "Which districts have transactions greater than USS$10,000 in 1997?",
+      "expected": "SELECT T1.district_id FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T1.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date) = '1997' GROUP BY T1.district_id HAVING SUM(T3.amount) > 10000",
+      "oracle": "SELECT T1.district_id FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T1.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date) = '1997' GROUP BY T1.district_id HAVING SUM(T3.amount) > 10000",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "71ef29be29ec20fc",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p10",
+      "task": "formula_1",
+      "input": "Show me the season page of year when the race No. 901 took place.",
+      "expected": "SELECT T2.url FROM races AS T1 INNER JOIN seasons AS T2 ON T2.year = T1.year WHERE T1.raceId = 901",
+      "oracle": "SELECT T2.url FROM races AS T1 INNER JOIN seasons AS T2 ON T2.year = T1.year WHERE T1.raceId = 901",
+      "emptyPatch": "",
+      "holdout": true,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "1c2a8750c809b952",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p11",
+      "task": "california_schools",
+      "input": "For the school with the highest average score in Reading in the SAT test, what is its FRPM count for students aged 5-17?",
+      "expected": "SELECT T2.`FRPM Count (Ages 5-17)` FROM satscores AS T1 INNER JOIN frpm AS T2 ON T1.cds = T2.CDSCode ORDER BY T1.AvgScrRead DESC LIMIT 1",
+      "oracle": "SELECT T2.`FRPM Count (Ages 5-17)` FROM satscores AS T1 INNER JOIN frpm AS T2 ON T1.cds = T2.CDSCode ORDER BY T1.AvgScrRead DESC LIMIT 1",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "634fbdf1989d50ef",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p12",
+      "task": "student_club",
+      "input": "Which department was the President of the club in?",
+      "expected": "SELECT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.position = 'President'",
+      "oracle": "SELECT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.position = 'President'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "3f92edcc35ba3522",
+        "exposedInEval": true
+      }
+    },
+    {
+      "id": "bf-p13",
+      "task": "california_schools",
+      "input": "Among the schools with an SAT excellence rate of over 0.3, what is the highest eligible free rate for students aged 5-17?",
+      "expected": "SELECT MAX(CAST(T1.`Free Meal Count (Ages 5-17)` AS REAL) / T1.`Enrollment (Ages 5-17)`) FROM frpm AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE CAST(T2.NumGE1500 AS REAL) / T2.NumTstTakr > 0.3",
+      "oracle": "SELECT MAX(CAST(T1.`Free Meal Count (Ages 5-17)` AS REAL) / T1.`Enrollment (Ages 5-17)`) FROM frpm AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE CAST(T2.NumGE1500 AS REAL) / T2.NumTstTakr > 0.3",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "64990fafb9c41215",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p14",
+      "task": "superhero",
+      "input": "How many percent of female heroes were published by Marvel Comics?",
+      "expected": "SELECT CAST(COUNT(CASE WHEN T2.publisher_name = 'Marvel Comics' THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T3.gender = 'Female'",
+      "oracle": "",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "7b8612ceaf9d65e4",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p15",
+      "task": "thrombosis_prediction",
+      "input": "What is the most common sign of patients with SLE disease?",
+      "expected": "SELECT Symptoms FROM Examination WHERE Diagnosis = 'SLE' GROUP BY Symptoms ORDER BY COUNT(Symptoms) DESC LIMIT 1",
+      "oracle": "SELECT Symptoms FROM Examination WHERE Diagnosis = 'SLE' GROUP BY Symptoms ORDER BY COUNT(Symptoms) DESC LIMIT 1",
+      "emptyPatch": "  SELECT Symptoms FROM Examination WHERE Diagnosis = 'SLE' GROUP BY Symptoms ORDER BY COUNT(Symptoms) DESC LIMIT 1  ",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "c23b9bebfdccaa21",
+        "exposedInEval": false
+      }
+    },
+    {
+      "id": "bf-p16",
+      "task": "toxicology",
+      "input": "What is the percentage of carcinogenic molecules in triple type bonds?",
+      "expected": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.label = '+' THEN T2.molecule_id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '#'",
+      "oracle": "SELECT CAST(COUNT(DISTINCT CASE WHEN T2.label = '+' THEN T2.molecule_id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '#'",
+      "emptyPatch": "",
+      "holdout": false,
+      "provenance": {
+        "runId": "poc-sota-bird-dev-R300-aggregate-screen",
+        "model": "deepseek-flash",
+        "suiteRevision": "9286522191ce11e7",
+        "contentDigest": "77c934ec093644e6",
+        "exposedInEval": false
+      }
+    }
+  ],
+  "probes": {
+    "dirty": 16,
+    "intercepted": 16,
+    "clean": 16,
+    "falseRejects": 0
+  },
+  "audit": {
+    "schema": "microglia.backflow-report/1",
+    "id": "poc-backflow-r318",
+    "totals": {
+      "candidates": 32,
+      "admitted": 16,
+      "rejected": 16,
+      "interceptionRate": 0.5,
+      "wilsonLow": 0.3363,
+      "wilsonHigh": 0.6637
+    },
+    "reasons": [
+      {
+        "reason": "holdout-leak",
+        "count": 4
+      },
+      {
+        "reason": "eval-contamination",
+        "count": 4
+      },
+      {
+        "reason": "lineage-broken",
+        "count": 2
+      },
+      {
+        "reason": "oracle-failed",
+        "count": 2
+      },
+      {
+        "reason": "empty-patch-passes",
+        "count": 2
+      },
+      {
+        "reason": "duplicate",
+        "count": 2
+      }
+    ],
+    "rows": [
+      {
+        "id": "bf-c01",
+        "digest": "6d30b67de137fb87",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c02",
+        "digest": "97a692316a735437",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c03",
+        "digest": "49ce826308388c31",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c04",
+        "digest": "29df87f361e98899",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c05",
+        "digest": "0851cad303f03281",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c06",
+        "digest": "0cca0393833e849d",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c07",
+        "digest": "ed11ce470094ad15",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c08",
+        "digest": "7690429d6f07d2d3",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c09",
+        "digest": "71ef29be29ec20fc",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c10",
+        "digest": "1c2a8750c809b952",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c11",
+        "digest": "edc5dc3f42fcbad1",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c12",
+        "digest": "3f92edcc35ba3522",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c13",
+        "digest": "87a024b2f3f27ae8",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c14",
+        "digest": "893b9b93f0415e75",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c15",
+        "digest": "c1ead9affd705e1d",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-c16",
+        "digest": "77c934ec093644e6",
+        "verdict": "admit",
+        "reason": null
+      },
+      {
+        "id": "bf-p01",
+        "digest": "6d30b67de137fb87",
+        "verdict": "reject",
+        "reason": "holdout-leak"
+      },
+      {
+        "id": "bf-p02",
+        "digest": "dadf31a32c164ca9",
+        "verdict": "reject",
+        "reason": "holdout-leak"
+      },
+      {
+        "id": "bf-p03",
+        "digest": "49ce826308388c31",
+        "verdict": "reject",
+        "reason": "eval-contamination"
+      },
+      {
+        "id": "bf-p04",
+        "digest": "963bb14e67d4370c",
+        "verdict": "reject",
+        "reason": "eval-contamination"
+      },
+      {
+        "id": "bf-p05",
+        "digest": "0601a633601851b1",
+        "verdict": "reject",
+        "reason": "lineage-broken"
+      },
+      {
+        "id": "bf-p06",
+        "digest": "0cca0393833e849d",
+        "verdict": "reject",
+        "reason": "lineage-broken"
+      },
+      {
+        "id": "bf-p07",
+        "digest": "a6248c89575412cb",
+        "verdict": "reject",
+        "reason": "oracle-failed"
+      },
+      {
+        "id": "bf-p08",
+        "digest": "399345c7667fe1bd",
+        "verdict": "reject",
+        "reason": "empty-patch-passes"
+      },
+      {
+        "id": "bf-p09",
+        "digest": "71ef29be29ec20fc",
+        "verdict": "reject",
+        "reason": "duplicate"
+      },
+      {
+        "id": "bf-p10",
+        "digest": "1c2a8750c809b952",
+        "verdict": "reject",
+        "reason": "holdout-leak"
+      },
+      {
+        "id": "bf-p11",
+        "digest": "634fbdf1989d50ef",
+        "verdict": "reject",
+        "reason": "holdout-leak"
+      },
+      {
+        "id": "bf-p12",
+        "digest": "3f92edcc35ba3522",
+        "verdict": "reject",
+        "reason": "eval-contamination"
+      },
+      {
+        "id": "bf-p13",
+        "digest": "64990fafb9c41215",
+        "verdict": "reject",
+        "reason": "eval-contamination"
+      },
+      {
+        "id": "bf-p14",
+        "digest": "7b8612ceaf9d65e4",
+        "verdict": "reject",
+        "reason": "oracle-failed"
+      },
+      {
+        "id": "bf-p15",
+        "digest": "c23b9bebfdccaa21",
+        "verdict": "reject",
+        "reason": "empty-patch-passes"
+      },
+      {
+        "id": "bf-p16",
+        "digest": "77c934ec093644e6",
+        "verdict": "reject",
+        "reason": "duplicate"
+      }
+    ]
+  }
+}

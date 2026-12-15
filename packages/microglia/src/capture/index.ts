@@ -21,6 +21,25 @@ export { diagnose, type DoctorOptions } from './doctor.js';
 export { buildDataset, toJsonl, type ExportOptions } from './export.js';
 export { buildFeedbackEvent, assertJsonOutput, type BuildEventArgs } from './normalize.js';
 export { normaliseReasons, trustFor } from './trust.js';
+export {
+  BACKFLOW_SCHEMA,
+  BACKFLOW_REPORT_SCHEMA,
+  BACKFLOW_REASONS,
+  BACKFLOW_VERDICTS,
+  adjudicateBackflow,
+  backflowDigestOf,
+  backflowLines,
+} from './backflow.js';
+
+export type {
+  BackflowAudit,
+  BackflowCandidate,
+  BackflowInput,
+  BackflowReason,
+  BackflowRelease,
+  BackflowRow,
+  BackflowVerdict,
+} from './backflow.js';
 
 export type {
   DatasetRow,

@@ -852,9 +852,9 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
 | `protocol` | 20 | 6,033 | **0** |
-| `core` | 82 | 22,842 | **0** |
+| `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 217 | 64,808 | 35, each with a written reason |
+| `eval` | 218 | 64,840 | 35, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -863,7 +863,7 @@ The order of the table is the order dependencies may point in, and it changed in
 now the base — it imports nothing — and `core` sits above it. Before the fold the base was `kernel`, a
 directory reachable only *around* the contract, because `/protocol` re-exported it.
 
-**The adapter is 2.0% of the production tree and none of it is in the core.** `core` names no
+**The adapter is 1.9% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 39 modules that keep a scenario word outside the adapter each carry a reason in the
@@ -1079,7 +1079,7 @@ moves all three — `backbone=zhipu:MODEL` — because a menu that can move the 
 menu that can spend the wrong account's money on a refusal.
 
 `pnpm bundle:size` bundles both published entry points for the browser and holds them to a ceiling:
-**3,009 B raw / 1,411 B gzipped** for the client and **53,788 B / 18,389 B gzipped** for the core. The
+**3,009 B raw / 1,411 B gzipped** for the client and **71,740 B / 24,175 B gzipped** for the core. The
 build would fail if either stopped bundling without Node builtins, which is the "no runtime dependency"
 promise measured rather than asserted. `pnpm bundle:size -- --probe` halves a ceiling and must be
 rejected — a budget that cannot be exceeded is not a gate.
@@ -1706,6 +1706,41 @@ The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
 numbers mean when they disagree, and for the two ways the grid can be served one store.
 
+**The backflow gate: bidirectional case gate and contamination audit, with the rate on the record (R318).**
+Gate two asks whether data flowing back from an evaluation run into the suite can be intercepted
+automatically by a bidirectional gate and a contamination audit, with the interception rate queryable.
+`capture/backflow.ts` adds `adjudicateBackflow` (stored document schema `microglia.backflow/1`, audit
+schema `microglia.backflow-report/1`): every candidate is checked against a strict six-rung ladder —
+`holdout-leak` (flagged or digest in the frozen holdout set), `eval-contamination` (exposed to evaluation
+feedback or digest in the exposed set), `lineage-broken` (recomputed content digest differs from
+`provenance.contentDigest` or the suite revision is not the release's), `oracle-failed` (the oracle does
+not match the expected answer under whitespace normalisation), `empty-patch-passes` (the empty patch
+does match it — a vacuous case), and `duplicate` (identical content was already admitted). The audit
+reports admitted/rejected totals, the interception rate with a Wilson 95% interval, a count per reason
+and one row per candidate; a stored audit that does not recompute is refused rather than printed.
+
+`pnpm eval:backflow -- --check --record poc-backflow-r318` rebuilds the record from the committed R300
+run's per-case rows — a 16-case slice spread across all 11 databases, each expected and oracle answer
+being the run's verified gold answer, the empty patch being the empty string — plus sixteen injected
+probes (two per ladder rung where the rung is contamination, one each for digest tamper and suite drift,
+empty oracle and whitespace-equal patch). The gate sees no labels; the command asserts every verdict
+against the registered expectation and fails the build if a probe slips through. Result: **32 candidates,
+16 admitted, 16 intercepted, interception rate 0.5000 [0.3363, 0.6637]; holdout-leak 4,
+eval-contamination 4, lineage-broken 2, oracle-failed 2, empty-patch-passes 2, duplicate 2; dirty
+16/16 intercepted, clean 16/16 admitted, 0 false rejects**. Zero model calls, zero provider keys.
+
+```text
+$ pnpm microglia backflow --record poc-backflow-r318
+[backflow] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000 [0.3363, 0.6637]
+[backflow]   reasons holdout-leak=4 eval-contamination=4 lineage-broken=2 oracle-failed=2 empty-patch-passes=2 duplicate=2
+[backflow]   admit bf-c01 digest=6d30b67de137fb87
+[backflow]   reject bf-p01 holdout-leak digest=6d30b67de137fb87
+[backflow]   reject bf-p16 duplicate digest=77c934ec093644e6
+```
+
+The command is in the same `microglia` binary as `eval` and in `pnpm check` and the provider-free
+contract job, alongside the recompute that refuses any drift between the record and its source.
+
 ## Repository layout
 
 ```
@@ -1743,7 +1778,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.84 / 99.49 / 99.92 / 99.84** over **8,571 tests**; the branch arms that remain uncovered are
+**99.84 / 99.49 / 99.92 / 99.84** over **8,598 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

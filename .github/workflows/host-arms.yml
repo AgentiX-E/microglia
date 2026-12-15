@@ -127,6 +127,8 @@ jobs:
             --coverage.include='packages/microglia/src/eval/harness-card.ts' \
             --coverage.include='packages/microglia/src/eval/public-matrix.ts' \
             --coverage.include='packages/microglia/src/eval/lane-eval.ts' \
+            --coverage.include='packages/microglia/src/capture/backflow.ts' \
+            --coverage.include='packages/microglia/src/eval/command.ts' \
             --coverage.thresholds.lines=95 \
             --coverage.thresholds.branches=95 \
             --coverage.thresholds.functions=95 \
@@ -149,6 +151,8 @@ jobs:
             packages/microglia/src/eval/__tests__/public-matrix.test.ts \
             packages/microglia/src/eval/__tests__/public-matrix-bin.test.ts \
             packages/microglia/src/eval/__tests__/lane-eval.test.ts \
+            packages/microglia/src/capture/__tests__/backflow.test.ts \
+            packages/microglia/src/eval/__tests__/command.test.ts \
             packages/ui/src/__tests__/three-arm-state.test.ts
 
       - name: The grid, as a command, on a fixture whose answer is known
@@ -276,12 +280,14 @@ jobs:
           grep -q 'pooled net (reference -> live): delta=50.00pp' "$DIR/reading.txt"
           POC_RESULT_DIR="$DIR" pnpm eval:crossfit-arms -- --check --record smoke
 
-      - name: The public matrix and the offline three-lane eval, as commands
+      - name: The public matrix, the offline three-lane eval and the backflow gate, as commands
         # The committed R317 record names four certified sources (tau2 cross-fit, BIRD dev, ALFWorld
         # R186/R188 readings, the 63 replay dimensions), nine contrasts and seven explicit gaps;
         # `--check` rebuilds every row from those sources and refuses any drift between the record and
         # an artefact. `microglia eval` then audits the record offline and prints each lane's Harness
-        # Cards and paired intervals. Zero model calls, zero provider keys, zero network.
+        # Cards and paired intervals. The R318 backflow record is a 16-case slice of the R300 run plus
+        # sixteen injected probes; `--check` rebuilds it and `microglia backflow` re-adjudicates it
+        # against the bidirectional case gate and contamination audit. Zero model calls, zero keys.
         run: |
           set -euo pipefail
           pnpm eval:public-matrix -- --check --record poc-public-matrix-r317
@@ -289,6 +295,11 @@ jobs:
           grep -q '^\[eval\] poc-public-matrix-r317 lanes=3 arms=3 contrasts=9' "$RUNNER_TEMP/eval.txt"
           grep -q 'alfworld/kind+anyline-vs-none-anyline' "$RUNNER_TEMP/eval.txt"
           grep -q 'BENEFIT noise=significant' "$RUNNER_TEMP/eval.txt"
+          pnpm eval:backflow -- --check --record poc-backflow-r318
+          pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
+          grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"
+          grep -q 'reasons holdout-leak=4 eval-contamination=4 lineage-broken=2 oracle-failed=2' "$RUNNER_TEMP/backflow.txt"
+          grep -q 'reject bf-p01 holdout-leak' "$RUNNER_TEMP/backflow.txt"
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they

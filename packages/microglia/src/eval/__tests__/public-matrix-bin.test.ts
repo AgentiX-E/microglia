@@ -191,7 +191,7 @@ function writeTree(root: string, fx: Fixture): void {
 
 function run(args: readonly string[], out: string, source: string): { code: number; out: string } {
   try {
-    const stdout = execFileSync('npx', ['tsx', BIN, ...args], {
+    const stdout = execFileSync(join(process.cwd(), 'node_modules', '.bin', 'tsx'), [BIN, ...args], {
       encoding: 'utf8',
       env: { ...process.env, POC_RESULT_DIR: out, POC_MATRIX_SOURCE_ROOT: source },
       stdio: ['ignore', 'pipe', 'pipe'],

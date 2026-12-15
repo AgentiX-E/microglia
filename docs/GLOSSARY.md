@@ -4469,8 +4469,8 @@ does not recompute. R316's record (`poc-public-matrix-r316.json`) held 3 arms, 6
 
 ## Offline three-lane evaluation (`microglia eval`)
 
-The `microglia` CLI subcommand added in R317 (entry `packages/microglia/src/eval/cli.ts`, logic in
-`eval/lane-eval.ts`). `microglia eval --record <name>` reads the committed public-matrix record, re-audits
+The `microglia` CLI subcommand added in R317 (entry `packages/microglia/src/eval/cli.ts`, argument
+parsing in `eval/command.ts`, logic in `eval/lane-eval.ts`). `microglia eval --record <name>` reads the committed public-matrix record, re-audits
 each row (Harness Card hash, QCRI nine items, row field ranges), requires the three lanes
 `tau2-retail`, `bird-dev` and `alfworld` each with at least one paired interval, checks the census rows and
 bills against the record's rows and `sources`, and prints each lane's Harness Cards and paired intervals
@@ -4484,3 +4484,22 @@ verdict is `BENEFIT` or `HARM` with an interval excluding zero; `resolved-null` 
 contrast whose minimum detectable effect is at or below the 5pp bar, so the sample could have resolved a
 5pp effect and did not; `unresolved` means the sample cannot resolve 5pp in either direction. Each noise
 mark also carries `mdePp`, `effectToMde` (|delta| / MDE) and `fivePpResolvable`.
+
+## Backflow admission gate (`microglia backflow`)
+
+The return-path gate added in R318 (`capture/backflow.ts`, exported from `@agentix-e/microglia/capture`,
+stored document schema `microglia.backflow/1`, audit schema `microglia.backflow-report/1`). It answers
+gate two: backflow data returning from a run is intercepted automatically by a bidirectional case gate
+and a contamination audit, with the rate on the record. The bidirectional direction is the factory's
+G4/G5 pair — the oracle answer must match the expected answer and the empty patch must not — and the
+contamination audit is the strict ladder `holdout-leak`, `eval-contamination`, `lineage-broken`,
+`oracle-failed`, `empty-patch-passes`, `duplicate`. Answers compare trim-and-collapse-whitespace,
+case-sensitively; the content digest is `backflowDigestOf` over task, input, expected, oracle and empty
+patch. `adjudicateBackflow(document)` validates the release and every candidate, recomputes the digest,
+walks the ladder in priority order, and returns totals (admitted, rejected, interception rate with a
+Wilson 95% interval), per-reason counts and one row per candidate; a stored audit that does not
+recompute is refused. `backflowLines` renders the summary, the reason line and one line per candidate.
+The committed record `poc-backflow-r318.json` carries a 16-case slice of the R300 run plus 16 injected
+probes: 32 candidates, 16 admitted, 16 intercepted (0.5000 [0.3363, 0.6637]), dirty 16/16 intercepted,
+clean 16/16 admitted, 0 false rejects. `pnpm eval:backflow -- --check --record poc-backflow-r318`
+rebuilds it; `microglia backflow --record poc-backflow-r318` prints it; both are offline and free.

@@ -1,15 +1,11 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  DEFAULT_EVAL_RECORD,
   LANE_EVAL_SCHEMA,
-  MICROGLIA_CLI_USAGE,
   REQUIRED_LANES,
   evaluateLanes,
   laneEvalLines,
-  runCli,
   type LaneEvalReport,
 } from '../lane-eval.js';
 import type { PublicMatrixRecord } from '../public-matrix.js';
@@ -18,10 +14,6 @@ const RECORD = join(process.cwd(), 'eval', 'results', 'poc-public-matrix-r317.js
 
 function base(): Record<string, any> {
   return JSON.parse(readFileSync(RECORD, 'utf8')) as Record<string, any>;
-}
-
-function clone<T>(value: T): T {
-  return JSON.parse(JSON.stringify(value)) as T;
 }
 
 describe('evaluateLanes', () => {
@@ -201,87 +193,5 @@ describe('evaluateLanes', () => {
     expect(() => evaluateLanes(noIntervals as unknown as PublicMatrixRecord)).toThrow(
       /lane 'tau2-retail' has no paired interval/,
     );
-  });
-});
-
-describe('microglia eval', () => {
-  function harness(dir: string): {
-    out: string[];
-    err: string[];
-    io: { out: (line: string) => void; err: (line: string) => void; resultDir: string };
-  } {
-    const out: string[] = [];
-    const err: string[] = [];
-    return {
-      out,
-      err,
-      io: { out: (line) => out.push(line), err: (line) => err.push(line), resultDir: dir },
-    };
-  }
-
-  it('prints usage for a missing or unknown command and for --help', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'microglia-cli-'));
-    const empty = harness(dir);
-    expect(runCli([], empty.io)).toBe(1);
-    expect(empty.err).toEqual([MICROGLIA_CLI_USAGE]);
-    const wrong = harness(dir);
-    expect(runCli(['build'], wrong.io)).toBe(1);
-    expect(wrong.err).toEqual([MICROGLIA_CLI_USAGE]);
-    const help = harness(dir);
-    expect(runCli(['eval', '--help'], help.io)).toBe(0);
-    expect(help.out).toEqual([MICROGLIA_CLI_USAGE]);
-    const short = harness(dir);
-    expect(runCli(['eval', '-h'], short.io)).toBe(0);
-    expect(short.out).toEqual([MICROGLIA_CLI_USAGE]);
-  });
-
-  it('refuses unknown flags and a missing --record value', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'microglia-cli-'));
-    const unknown = harness(dir);
-    expect(runCli(['eval', '--wat'], unknown.io)).toBe(1);
-    expect(unknown.err).toEqual([`microglia eval: unknown argument '--wat'`, MICROGLIA_CLI_USAGE]);
-    const bare = harness(dir);
-    expect(runCli(['eval', '--record'], bare.io)).toBe(1);
-    expect(bare.err).toEqual(['microglia eval: --record needs a name']);
-    const emptyName = harness(dir);
-    expect(runCli(['eval', '--record', ''], emptyName.io)).toBe(1);
-    expect(emptyName.err).toEqual(['microglia eval: --record needs a name']);
-    const flagNext = harness(dir);
-    expect(runCli(['eval', '--record', '--other'], flagNext.io)).toBe(1);
-    expect(flagNext.err).toEqual(['microglia eval: --record needs a name']);
-  });
-
-  it('refuses a missing file, non-JSON text and a record that fails its audit', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'microglia-cli-'));
-    const missing = harness(dir);
-    expect(runCli(['eval', '--record', 'absent'], missing.io)).toBe(1);
-    expect(missing.err).toEqual([`microglia eval: no record at ${join(dir, 'absent.json')}`]);
-
-    writeFileSync(join(dir, 'broken.json'), '{not json');
-    const broken = harness(dir);
-    expect(runCli(['eval', '--record', 'broken'], broken.io)).toBe(1);
-    expect(broken.err).toEqual([`microglia eval: '${join(dir, 'broken.json')}' is not JSON`]);
-
-    writeFileSync(join(dir, 'wrong.json'), JSON.stringify({ schema: 'other/1' }));
-    const wrong = harness(dir);
-    expect(runCli(['eval', '--record', 'wrong'], wrong.io)).toBe(1);
-    expect(wrong.err).toEqual(['microglia eval: not a microglia.public-matrix/1 record']);
-  });
-
-  it('prints the three-lane report for a valid record and defaults to the committed name', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'microglia-cli-'));
-    const record = base();
-    writeFileSync(join(dir, 'good.json'), JSON.stringify(record));
-    const named = harness(dir);
-    expect(runCli(['eval', '--record', 'good'], named.io)).toBe(0);
-    expect(named.err).toEqual([]);
-    expect(named.out[0]).toContain('[eval] poc-public-matrix-r317 lanes=3 arms=3 contrasts=9');
-
-    expect(DEFAULT_EVAL_RECORD).toBe('poc-public-matrix-r317');
-    writeFileSync(join(dir, `${DEFAULT_EVAL_RECORD}.json`), JSON.stringify(record));
-    const defaulted = harness(dir);
-    expect(runCli(['eval'], defaulted.io)).toBe(0);
-    expect(defaulted.out).toHaveLength(named.out.length);
-    expect(clone(defaulted.out)).toEqual(named.out);
   });
 });

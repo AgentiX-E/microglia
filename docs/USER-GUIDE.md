@@ -10200,3 +10200,44 @@ significant contrast: `alfworld/kind+anyline-vs-none-anyline` +24.45pp [18.98, 2
 QCRI rows, 63 dimensions (60 decisive), 7 explicit gaps and noise **1 significant / 3 unresolved /
 5 resolved-null**, with a total bill of $4.7288 ≈ ¥34.0475 over 53,794 calls (the R186 dispatch bill is
 counted once though both of its contrasts cite it).
+
+**Intercept data returning from a run with a bidirectional case gate and a contamination audit (R318).**
+Gate two asks whether backflow data can be intercepted automatically by a bidirectional gate and a
+contamination audit, with the interception rate queryable. `adjudicateBackflow` in
+`@agentix-e/microglia/capture` audits a `microglia.backflow/1` document: every candidate carries a task,
+the question (`input`), the verified answer (`expected`), an oracle answer, an empty patch, a holdout
+flag and a provenance block (`runId`, `model`, `suiteRevision`, `contentDigest`, `exposedInEval`). The
+gate recomputes each candidate's content digest over its five content fields and walks a strict ladder:
+`holdout-leak` (flagged holdout, or digest in the release's frozen `holdoutDigests`), `eval-contamination`
+(`exposedInEval`, or digest in `exposedDigests`), `lineage-broken` (digest mismatch or a foreign suite
+revision), `oracle-failed` (oracle does not match the expected answer after whitespace normalisation),
+`empty-patch-passes` (the empty patch does match it), and `duplicate` (identical content was already
+admitted). Answers are compared trim-and-collapse-whitespace, case-sensitively. The audit reports totals
+with the interception rate and its Wilson 95% interval, a count per reason in fixed order, and one row
+per candidate; a stored `audit` that no longer recomputes is refused.
+
+```bash
+pnpm eval:backflow -- --record poc-backflow-r318 --write
+pnpm eval:backflow -- --check --record poc-backflow-r318
+pnpm microglia backflow --record poc-backflow-r318
+```
+
+The record is rebuilt from a deterministic slice of the committed R300 run's 800 per-case rows: 16 cases
+spread across every participating database, each with the run's verified gold answer as both expected
+and oracle and the empty string as its empty patch. Sixteen pollution probes are derived from the same
+rows (holdout flag, holdout digest on off-slice content, exposure flag, exposed digest, content-digest
+tamper, suite drift, wrong oracle, empty oracle, exact and whitespace-equal empty patches, and two
+duplicates). The gate sees no labels; the command asserts every verdict against the registered
+expectation before writing. `microglia backflow --record poc-backflow-r318` prints:
+
+```text
+[backflow] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000 [0.3363, 0.6637]
+[backflow]   reasons holdout-leak=4 eval-contamination=4 lineage-broken=2 oracle-failed=2 empty-patch-passes=2 duplicate=2
+[backflow]   admit bf-c01 digest=6d30b67de137fb87
+[backflow]   reject bf-p01 holdout-leak digest=6d30b67de137fb87
+[backflow]   reject bf-p16 duplicate digest=77c934ec093644e6
+```
+
+The probe summary stored on the record is `dirty 16/16 intercepted, clean 16/16 admitted, 0 false
+rejects`. Both commands run offline with no provider key and no model call, and both are in `pnpm check`
+and the provider-free contract job.

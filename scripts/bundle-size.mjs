@@ -335,10 +335,18 @@ import { build } from 'esbuild';
  * budget-only gate on its own traffic before switching it on. Measured 67,317 raw (283 under the 67,600
  * ceiling) and 22,646 gzip (146 over the 22,500 ceiling). Only gzip crossed, so only gzip is raised
  * deliberately, to 22,800 (154 headroom).
+ *
+ * R318 shipped the backflow admission gate (`capture/backflow.ts`) in the capture barrel: the pure
+ * bidirectional case gate and contamination audit, including the strict-precedence adjudicator, its
+ * full document validation, the Wilson interval and the `[backflow]` audit printer. Measured 71,740 raw
+ * (4,140 over the 67,600 ceiling) and 24,175 gzip (1,375 over the 22,800 ceiling). Both crossed, so both
+ * are raised deliberately to 71,900 (160 headroom) and 24,300 (125 headroom). It ships in core rather
+ * than behind a host hook because it is the mechanism that decides which returned data is admissible;
+ * a gate that only existed in a script would leave the product able to admit what the audit rejects.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/microglia/dist/browser/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 67600, gzip: 22800 },
+  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 71900, gzip: 24300 },
 ];
 
 const probe = process.argv.includes('--probe');

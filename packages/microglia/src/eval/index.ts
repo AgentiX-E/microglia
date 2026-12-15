@@ -2254,3 +2254,10 @@ export type {
   LaneEvalLane,
   LaneEvalReport,
 } from './lane-eval.js';
+export {
+  MICROGLIA_CLI_USAGE,
+  DEFAULT_EVAL_RECORD,
+  DEFAULT_BACKFLOW_RECORD,
+  runCli,
+} from './command.js';
+export type { CliIo } from './command.js';

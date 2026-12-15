@@ -14,8 +14,6 @@
  * summed from the source list. A record that was hand-edited after it was written fails here, and
  * the exit code is the report.
  */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { qcriCheck, verifyHarnessCard, type HarnessCard } from './harness-card.js';
 import {
   PUBLIC_MATRIX_SCHEMA,
@@ -266,68 +264,4 @@ export function laneEvalLines(report: LaneEvalReport): string[] {
     }
   }
   return lines;
-}
-
-export type CliIo = {
-  readonly out: (line: string) => void;
-  readonly err: (line: string) => void;
-  readonly resultDir: string;
-};
-
-export const MICROGLIA_CLI_USAGE = 'usage: microglia eval [--record <name>]';
-export const DEFAULT_EVAL_RECORD = 'poc-public-matrix-r317';
-
-/** The `microglia eval` command: read one record, audit it, print the lanes. */
-export function runCli(argv: readonly string[], io: CliIo): number {
-  const command = argv[0];
-  if (command !== 'eval') {
-    io.err(MICROGLIA_CLI_USAGE);
-    return 1;
-  }
-  let name = DEFAULT_EVAL_RECORD;
-  const rest = argv.slice(1);
-  for (let index = 0; index < rest.length; index += 1) {
-    const arg = rest[index] as string;
-    if (arg === '--help' || arg === '-h') {
-      io.out(MICROGLIA_CLI_USAGE);
-      return 0;
-    }
-    if (arg === '--record') {
-      const value = rest[index + 1];
-      if (value === undefined || value === '' || value.startsWith('--')) {
-        io.err('microglia eval: --record needs a name');
-        return 1;
-      }
-      name = value;
-      index += 1;
-      continue;
-    }
-    io.err(`microglia eval: unknown argument '${arg}'`);
-    io.err(MICROGLIA_CLI_USAGE);
-    return 1;
-  }
-  const path = join(io.resultDir, `${name}.json`);
-  let text: string;
-  try {
-    text = readFileSync(path, 'utf8');
-  } catch {
-    io.err(`microglia eval: no record at ${path}`);
-    return 1;
-  }
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    io.err(`microglia eval: '${path}' is not JSON`);
-    return 1;
-  }
-  let report: LaneEvalReport;
-  try {
-    report = evaluateLanes(parsed as PublicMatrixRecord);
-  } catch (error) {
-    io.err(`microglia eval: ${(error as Error).message}`);
-    return 1;
-  }
-  for (const line of laneEvalLines(report)) io.out(line);
-  return 0;
 }
