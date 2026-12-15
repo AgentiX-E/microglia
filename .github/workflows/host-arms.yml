@@ -297,6 +297,11 @@ jobs:
           grep -q 'bird-dev-full/full-vs-none' "$RUNNER_TEMP/eval.txt"
           grep -q 'alfworld/kind+anyline-vs-none-anyline' "$RUNNER_TEMP/eval.txt"
           grep -q 'BENEFIT noise=significant' "$RUNNER_TEMP/eval.txt"
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r324
+          pnpm microglia eval --record poc-public-matrix-r324 | tee "$RUNNER_TEMP/eval-r324.txt"
+          grep -qF '[eval] poc-public-matrix-r324 lanes=3 arms=3 contrasts=11 cards=6 qcri=14/14 cost=$9.7714 (CNY 70.3543) calls=81624' "$RUNNER_TEMP/eval-r324.txt"
+          grep -qF 'alfworld/kind+anyline-vs-none-anyline@deepseek-v4-pro none@anyline->always-in@kind+anyline delta=+37.96pp [31.75, 44.16] p=0.0000 mde=10.92pp BENEFIT noise=significant' "$RUNNER_TEMP/eval-r324.txt"
+          pnpm eval:factorial-matrix -- --check --record poc-factorial-matrix-r324
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

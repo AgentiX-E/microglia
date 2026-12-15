@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 221 | 66,219 | 37, each with a written reason |
+| `eval` | 222 | 66,658 | 37, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1829,8 +1829,9 @@ economics at: BIRD full dev $0.4603 for 1,534 tasks (~$0.00030/task, ~CNY 0.0022
 $0.3336 for 40 tasks (~CNY 0.060/task), ALFWorld flash pack arm $0.2085 for 274 games (~CNY 0.0055/game),
 ALFWorld flash three-arm round $0.8575 (~CNY 6.17), and ALFWorld `deepseek-v4-pro` two-arm round $4.5823
 (~CNY 32.99, 7.24x flash per game while 52.55pp lower in absolute accuracy). A zero-call audit of the paired
-R323/R186 episodes shows all five harms on each backbone are `steps=50`/`budget_exhausted` games (pro: 5/5
-`examine`; flash: examine 2, heat 2, cool 1), so the previously planned CNY 20 easy-harm diagnosis is
+R323/R186 episodes shows all ten harms across the two backbones end at the 50-turn cap; 8/10 carry
+`budget_exhausted: true` and 2/10 end at step 50 on the environment's own `done` flag (R324 correction;
+pro: 5/5 `examine`; flash: examine 2, heat 2, cool 1), so the previously planned CNY 20 easy-harm diagnosis is
 cancelled and the harm is recorded as a known budget-loop limitation. The cost-optimal path is: P0 zero
 calls (offline matrix projection, harm audit, public ALFWorld QCRI 9/9 + cross-model package; 1-2 rounds,
 CNY 0); P1 only if a public comparison needs a new cell, one flash arm with a pre-registered sequential
@@ -1839,6 +1840,35 @@ environment-blocked lane adapters are deferred and then screened at <=CNY 3/lane
 2-4 rounds, CNY 0-10, hard cap CNY 25 (full checklist with external lanes expected CNY 40-60, cap <=CNY 100).
 Rules: no silent cap increases; every paid step registers P50, hard cap and stop rule before dispatch;
 `deepseek-v4-pro` new paid calls are frozen.
+
+**What does the zero-call audit and factorial projection say? (R324).** Two committed zero-call artefacts
+and one command turn the R186/R323 grid into the four quantities the harness-variance paper asks for.
+`eval/results/history/alfworld-audit-r324.json` (built by `python3 eval/drivers/alfworld/audit.py build
+--dir ... --out ...` and re-derived in CI by `audit.py check`) embeds all 1,096 episode rows (4 cells x
+274 games) and verifies the invariant `count(observation length 16) == invalid_actions` in every game.
+It corrects the R323.1 harm summary: all 10 harms end at step 50/calls 50, but 8/10 are
+`budget_exhausted: true` and 2/10 (one per backbone) end at step 50 on the environment's own `done` flag;
+pro harm kinds are examine 5, flash examine 2 / heat 2 / cool 1. It also measures **RR(k)**, the
+probability a trajectory returns from a `Nothing happens.` anomaly to an advancing observation within k
+steps: flash none 57.90 / 90.97 / 95.09 / 96.57% at k = 1/3/5/10; flash pack 83.58 / 96.48 / 97.36 /
+97.95%; pro none 46.85 / 71.76 / 76.39 / 77.87%; pro pack 54.71 / 70.13 / 74.84 / 76.79%. The pack
+accelerates recovery most at k=1 on flash (+25.68 pp) and far less on pro (+7.86 pp), whose recovery
+saturates near 77% by k=10.
+
+`pnpm eval:factorial-matrix -- --record poc-factorial-matrix-r324 --write` reads the two readings and
+the audit record and commits `eval/results/poc-factorial-matrix-r324.json`: HV = 254.8251 pp2 (flash
+149.4819, pro 360.1684), MV = 890.7141 pp2 (none 1090.9279, pack 690.5003), **HV/MV = 0.2861x**, ranking
+reversals **0/1**, descriptive sum-of-squares shares model 77.53% / harness 21.46% / interaction 1.00%
+(one run per cell, so `inferential: false` and no partial eta-squared is claimed), max additive residual
+3.3759 pp. On this grid the two backbones are far apart, so model variance dominates harness variance
+3.5x — the opposite of the paper's 7.80x harness dominance among near-frontier models — and the model
+ranking does not flip (flash > pro under both arms). The public matrix is refreshed as
+`poc-public-matrix-r324.json` (3 arms, 11 contrasts, QCRI 14/14, noise 2/3/6, 60/63 dimensions, 6 gaps,
+$9.7714 ≈ CNY 70.3543, 81,624 calls), adding R323 as the fourth ALFWorld contrast with its own
+deepseek-v4-pro Harness Card; `poc-public-matrix-r319.json` remains byte-reproducible. New tests cover
+the audit module (99% lines/branches), the factorial module (100% across all four dimensions) and the
+CLI refusal paths; `pnpm check` runs both `--check` gates and CI runs `audit.py check`. Zero model calls
+were made and CNY 0 was spent.
 
 ## Repository layout
 

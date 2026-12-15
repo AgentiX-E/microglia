@@ -17,6 +17,7 @@ const BIRD_FULL = 'eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json';
 const REPLAY = 'eval/results/negative-effect-replay.json';
 const ALF_R186 = 'eval/results/history/alfworld-r186-reading.json';
 const ALF_R188 = 'eval/results/history/alfworld-r188-reading.json';
+const ALF_R323 = 'eval/results/history/alfworld-r323-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -861,4 +862,84 @@ describe('the public-matrix command', () => {
       if (!expected.test(result.out)) throw new Error(`${label}: unexpected message: ${result.out}`);
     });
   });
+  it('projects the R323 cross-backbone reading as a fourth ALFWorld contrast with its own card', () => {
+    const fx = fixture();
+    fx.alfworld[ALF_R323] = {
+      bill: { usd: 0.5, calls: 300 },
+      readings: [
+        {
+          model: 'deepseek-v4-pro',
+          treatment: 'always-in@kind+anyline',
+          control: 'none@anyline',
+          games: 10,
+          wins: { 'always-in@kind+anyline': 4, 'none@anyline': 1 },
+          rate: { 'always-in@kind+anyline': 0.4, 'none@anyline': 0.1 },
+          paired: { delta: 0.3, ci_low: 0.1, ci_high: 0.5, p_two_sided: 0.01, seed: 20261120 },
+          mde: 0.1,
+          discordant: { total: 4, treatment_only: 3, control_only: 1 },
+        },
+      ],
+    };
+    const { out, source } = workspace(fx);
+    const name = 'poc-public-matrix-r324';
+    const written = run(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    expect(written.out).toContain(
+      `[matrix] ${name} arms=3 contrasts=9 qcri=12/12 noise=2/4/3 dimensions=2/3 gaps=6 cost=$1.7 (CNY 12.24) calls=1900`,
+    );
+    expect(written.out).toContain(
+      '[matrix] alfworld/kind+anyline-vs-none-anyline@deepseek-v4-pro delta=30.00pp [10.00, 50.00] p=0.0100 mde=10.00pp BENEFIT noise=significant',
+    );
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    expect(record['sources']).toHaveLength(11);
+    const pro = record['contrasts'].find((row: { id: string }) =>
+      row.id === 'alfworld/kind+anyline-vs-none-anyline@deepseek-v4-pro');
+    expect(pro.model).toBe('deepseek-v4-pro');
+    expect(pro.card.model).toBe('deepseek-v4-pro');
+    expect(pro.card.command).toContain('backbone=deepseek-v4-pro');
+    expect(pro.qcri.ok).toBe(true);
+    const flash = record['contrasts'].find((row: { id: string }) => row.id === 'alfworld/kind+anyline-vs-none-anyline');
+    expect(flash.model).toBe('deepseek-flash');
+    expect(flash.card.model).toBe('deepseek-flash');
+    expect(run(['--check', '--record', name], out, source).code).toBe(0);
+  });
+
+  it('refuses a model-less R323 reading and a reading whose model conflicts with its sibling', () => {
+    for (const mutate of [
+      (doc: Record<string, any>) => {
+        delete doc['readings'][0]['model'];
+      },
+      (doc: Record<string, any>) => {
+        doc['readings'][0]['model'] = '';
+      },
+      (doc: Record<string, any>) => {
+        doc['readings'].push({ ...doc['readings'][0], model: 'other' });
+      },
+    ]) {
+      const fx = fixture();
+      const doc: Record<string, any> = {
+        bill: { usd: 0.5, calls: 300 },
+        readings: [
+          {
+            model: 'deepseek-v4-pro',
+            treatment: 'always-in@kind+anyline',
+            control: 'none@anyline',
+            games: 10,
+            wins: { 'always-in@kind+anyline': 4, 'none@anyline': 1 },
+            rate: { 'always-in@kind+anyline': 0.4, 'none@anyline': 0.1 },
+            paired: { delta: 0.3, ci_low: 0.1, ci_high: 0.5, p_two_sided: 0.01, seed: 20261120 },
+            mde: 0.1,
+            discordant: { total: 4, treatment_only: 3, control_only: 1 },
+          },
+        ],
+      };
+      mutate(doc);
+      fx.alfworld[ALF_R323] = doc;
+      const { out, source } = workspace(fx);
+      const result = run(['--record', 'poc-public-matrix-r324', '--write'], out, source);
+      expect(result.code).toBe(1);
+      expect(result.out).toMatch(/model/);
+    }
+  });
+
 });

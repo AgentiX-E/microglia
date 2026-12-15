@@ -10329,10 +10329,26 @@ from committed bills: BIRD full dev $0.4603 / 1,534 tasks (~CNY 0.0022/task), ta
 40 tasks (~CNY 0.060/task), ALFWorld flash pack arm $0.2085 / 274 games (~CNY 0.0055/game), ALFWorld flash
 three-arm round $0.8575 (~CNY 6.17), and the `deepseek-v4-pro` cross-backbone round $4.5823 (~CNY 32.99,
 7.24x per game and 52.55pp lower absolute accuracy). Treating each stage's stop-loss cap as expected spend
-is what produced the earlier CNY 200-280 total; the expected-cost method plus a zero-call audit (all five
-harms per backbone are 50-step budget-exhausted games) cuts the next package to 2-4 rounds, CNY 0-10
+is what produced the earlier CNY 200-280 total; the expected-cost method plus a zero-call audit (all ten
+harms end at the 50-turn cap; 8/10 are budget-exhausted and 2/10 end at step 50 on the environment's done
+flag — corrected in R324) cuts the next package to 2-4 rounds, CNY 0-10
 expected, hard cap CNY 25: P0 offline matrix projection + public package at CNY 0, then only if a specific
 comparison needs a cell, one flash arm screened sequentially under a pre-registered stop rule (CNY 3-5
 expected, cap CNY 10), confirmation cap CNY 15. Environment-blocked lanes are deferred and screened at
 <=CNY 3 each once reachable. Hard caps may not be raised silently; `deepseek-v4-pro` new paid calls are
 frozen.
+
+**What do the R324 zero-call audit, RR(k) and the factorial projection say?** `eval/drivers/alfworld/audit.py`
+builds `eval/results/history/alfworld-audit-r324.json` from archived slices and checks it in CI: 4 cells x
+274 games, 1,096 episode rows, the invariant `count(len(observation)==16) == invalid_actions` holds in every
+game, all 10 harms end at step 50/calls 50 (8/10 `budget_exhausted: true`, 2/10 environment `done` at step
+50; pro examine 5, flash examine 2 / heat 2 / cool 1). RR(k) at k = 1/3/5/10: flash none 57.90 / 90.97 /
+95.09 / 96.57%, flash pack 83.58 / 96.48 / 97.36 / 97.95%, pro none 46.85 / 71.76 / 76.39 / 77.87%, pro
+pack 54.71 / 70.13 / 74.84 / 76.79%. `pnpm eval:factorial-matrix -- --record poc-factorial-matrix-r324
+--write` commits the 2x2 projection: HV 254.8251 pp2, MV 890.7141 pp2, HV/MV 0.2861x, 0/1 ranking
+reversals, descriptive shares model 77.53% / harness 21.46% / interaction 1.00% (no inferential eta^2 with
+one run per cell), max residual 3.3759 pp. The public matrix refresh `poc-public-matrix-r324.json` carries
+3 arms / 11 contrasts / QCRI 14/14 / noise 2-3-6 / 60 of 63 dimensions / 6 gaps / $9.7714 ≈ CNY 70.3543 /
+81,624 calls and includes R323 as the fourth ALFWorld contrast under its own deepseek-v4-pro card, while
+`poc-public-matrix-r319.json` still recomputes to itself. Both `--check` gates are in `pnpm check`; zero
+model calls, CNY 0.

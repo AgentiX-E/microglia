@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 351,
+  "scanned": 352,
   "totals": {
-    "modules": 351,
-    "lines": 101758,
+    "modules": 352,
+    "lines": 102197,
     "adapterLines": 1956,
     "deferredLines": 14235,
-    "coupledShare": 0.1579
+    "coupledShare": 0.1572
   },
   "layers": [
     {
@@ -40,9 +40,9 @@
     },
     {
       "layer": "eval",
-      "productionModules": 221,
-      "modules": 221,
-      "lines": 66219,
+      "productionModules": 222,
+      "modules": 222,
+      "lines": 66658,
       "adapterLines": 0,
       "deferredLines": 13411,
       "coupled": 37
@@ -994,7 +994,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "351 modules, 41 deferred with a reason"
+      "detail": "352 modules, 41 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1009,5 +1009,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 101758 production lines across 351 modules: 7 adapter modules in `sql`, 41 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 102197 production lines across 352 modules: 7 adapter modules in `sql`, 41 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

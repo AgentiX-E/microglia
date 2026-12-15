@@ -1,0 +1,274 @@
+{
+  "schema": "microglia.factorial-matrix/1",
+  "id": "poc-factorial-matrix-r324",
+  "lane": "alfworld",
+  "metric": "success@1",
+  "command": "pnpm eval:factorial-matrix -- --record poc-factorial-matrix-r324 --write",
+  "design": {
+    "models": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ],
+    "harnesses": [
+      "always-in@kind+anyline",
+      "none@anyline"
+    ],
+    "cells": 4,
+    "replicatesPerCell": 1,
+    "harness": "memory-pack arm on the ALFWorld any-line harness (none@anyline vs always-in@kind+anyline)"
+  },
+  "cells": [
+    {
+      "model": "deepseek-flash",
+      "harness": "always-in@kind+anyline",
+      "wins": 264,
+      "n": 274,
+      "accuracy": 0.9635036496350365,
+      "ratePp": 96.3504,
+      "interval": {
+        "low": 0.9341332084866302,
+        "high": 0.9800572117555834
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "harness": "none@anyline",
+      "wins": 197,
+      "n": 274,
+      "accuracy": 0.718978102189781,
+      "ratePp": 71.8978,
+      "interval": {
+        "low": 0.6630098958656793,
+        "high": 0.7688910900755238
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "harness": "always-in@kind+anyline",
+      "wins": 120,
+      "n": 274,
+      "accuracy": 0.43795620437956206,
+      "ratePp": 43.7956,
+      "interval": {
+        "low": 0.3804699286265335,
+        "high": 0.4971581253567924
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "harness": "none@anyline",
+      "wins": 16,
+      "n": 274,
+      "accuracy": 0.058394160583941604,
+      "ratePp": 5.8394,
+      "interval": {
+        "low": 0.03625985836029515,
+        "high": 0.09273981999161175
+      }
+    }
+  ],
+  "variance": {
+    "hvPp2": {
+      "deepseek-flash": 149.4819,
+      "deepseek-v4-pro": 360.1684
+    },
+    "mvPp2": {
+      "always-in@kind+anyline": 690.5003,
+      "none@anyline": 1090.9279
+    },
+    "meanHvPp2": 254.8251,
+    "meanMvPp2": 890.7141,
+    "hvOverMv": 0.2861,
+    "definition": "HV(M) = population variance of model M accuracy in pp^2 across harnesses; MV(H) = population variance of harness H accuracy across models; hvOverMv = mean(HV) / mean(MV)."
+  },
+  "sumOfSquares": {
+    "modelPp2": 3517.2692,
+    "harnessPp2": 973.7133,
+    "interactionPp2": 45.5871,
+    "totalPp2": 4536.5696,
+    "shares": {
+      "model": 0.7753,
+      "harness": 0.2146,
+      "interaction": 0.01
+    },
+    "maxAbsResidualPp": 3.3759,
+    "inferential": false,
+    "definition": "Descriptive additive sum-of-squares composition over the cell rates (pp^2). One run per cell leaves zero residual degrees of freedom, so this is not an inferential partial eta-squared."
+  },
+  "reversals": {
+    "comparisons": [
+      {
+        "models": [
+          "deepseek-flash",
+          "deepseek-v4-pro"
+        ],
+        "harnesses": [
+          "always-in@kind+anyline",
+          "none@anyline"
+        ],
+        "firstDifferencePp": 52.5547,
+        "secondDifferencePp": 66.0584,
+        "firstSign": 1,
+        "secondSign": 1,
+        "reversed": false,
+        "tie": false
+      }
+    ],
+    "count": 0,
+    "ties": 0,
+    "total": 1,
+    "definition": "A comparison is one unordered model pair crossed with one unordered harness pair. It is reversed when the strict ordering of the two models differs between the two harnesses; any zero difference is a tie and is not counted as a reversal."
+  },
+  "recovery": {
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "cells": [
+      {
+        "model": "deepseek-flash",
+        "harness": "always-in@kind+anyline",
+        "anomalyEpisodes": 341,
+        "perK": {
+          "1": {
+            "recovered": 285,
+            "rate": 0.8357771260997068,
+            "low": 0.792756012951584,
+            "high": 0.8713172709950319
+          },
+          "3": {
+            "recovered": 329,
+            "rate": 0.9648093841642229,
+            "low": 0.939506128765946,
+            "high": 0.9797568887496749
+          },
+          "5": {
+            "recovered": 332,
+            "rate": 0.9736070381231672,
+            "low": 0.9506086614219988,
+            "high": 0.9860536561096906
+          },
+          "10": {
+            "recovered": 334,
+            "rate": 0.9794721407624634,
+            "low": 0.9582403546421812,
+            "high": 0.9900214962335541
+          }
+        }
+      },
+      {
+        "model": "deepseek-flash",
+        "harness": "none@anyline",
+        "anomalyEpisodes": 1019,
+        "perK": {
+          "1": {
+            "recovered": 590,
+            "rate": 0.5789990186457311,
+            "low": 0.5484439717304694,
+            "high": 0.6089606764792621
+          },
+          "3": {
+            "recovered": 927,
+            "rate": 0.9097154072620216,
+            "low": 0.8905461763195235,
+            "high": 0.9258071234017551
+          },
+          "5": {
+            "recovered": 969,
+            "rate": 0.9509322865554465,
+            "low": 0.9358930158993797,
+            "high": 0.962584448105237
+          },
+          "10": {
+            "recovered": 984,
+            "rate": 0.9656526005888125,
+            "low": 0.9526066231086521,
+            "high": 0.9752008995685855
+          }
+        }
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "harness": "always-in@kind+anyline",
+        "anomalyEpisodes": 616,
+        "perK": {
+          "1": {
+            "recovered": 337,
+            "rate": 0.547077922077922,
+            "low": 0.5075978813742469,
+            "high": 0.5859744332468989
+          },
+          "3": {
+            "recovered": 432,
+            "rate": 0.7012987012987013,
+            "low": 0.6639984367185173,
+            "high": 0.7361038740753477
+          },
+          "5": {
+            "recovered": 461,
+            "rate": 0.7483766233766234,
+            "low": 0.7126406430717436,
+            "high": 0.7810339823432673
+          },
+          "10": {
+            "recovered": 473,
+            "rate": 0.7678571428571429,
+            "low": 0.7329183783795379,
+            "high": 0.7994758254993954
+          }
+        }
+      },
+      {
+        "model": "deepseek-v4-pro",
+        "harness": "none@anyline",
+        "anomalyEpisodes": 1080,
+        "perK": {
+          "1": {
+            "recovered": 506,
+            "rate": 0.4685185185185185,
+            "low": 0.4389219404153919,
+            "high": 0.4983382562244475
+          },
+          "3": {
+            "recovered": 775,
+            "rate": 0.7175925925925926,
+            "low": 0.6900098266212129,
+            "high": 0.7436329318975445
+          },
+          "5": {
+            "recovered": 825,
+            "rate": 0.7638888888888888,
+            "low": 0.7376527167314082,
+            "high": 0.7882544584934676
+          },
+          "10": {
+            "recovered": 841,
+            "rate": 0.7787037037037037,
+            "low": 0.7529824247047711,
+            "high": 0.8024493638660629
+          }
+        }
+      }
+    ],
+    "definition": "Anomaly = an executed action answered with the environment \"Nothing happens.\" reply; recovery at k = the first later non-NO_OP observation within k steps of the first anomalous step of the run."
+  },
+  "sources": [
+    {
+      "path": "eval/results/history/alfworld-audit-r324.json",
+      "kind": "audit",
+      "sha256": "abbb4cea98aa022e6d542e3d9e8ee1f1e44bfe545a29efb185d00540cb3975ba"
+    },
+    {
+      "path": "eval/results/history/alfworld-r186-reading.json",
+      "kind": "reading",
+      "sha256": "735fcf0e6259260f8bfcaa7dd23052c5e5b7f5b5b7e47f7157074035ff59f028"
+    },
+    {
+      "path": "eval/results/history/alfworld-r323-reading.json",
+      "kind": "reading",
+      "sha256": "418f880dc00b9c4f36b33887b270bed850ef68f065a6afa253e0d37d5448cd90"
+    }
+  ]
+}

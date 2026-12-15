@@ -4568,10 +4568,32 @@ travels on a second backbone while the weaker backbone stays 52.55 pp below flas
 Unit costs measured from committed bills: BIRD full dev $0.4603 / 1,534 tasks; tau2 official arm $0.3336 /
 40 tasks; ALFWorld flash pack arm $0.2085 / 274 games; ALFWorld flash three-arm round $0.8575; ALFWorld
 deepseek-v4-pro two-arm round $4.5823 (7.24x flash per game, 52.55pp lower absolute accuracy, so pro paid
-calls are frozen). Zero-call audit: all 5 harms per backbone are `steps=50`/`budget_exhausted` (pro all
-`examine`; flash examine 2, heat 2, cool 1); the easy-harm paid diagnosis is cancelled. Cost-optimal next
+calls are frozen). Zero-call audit (R324 correction): all 10 harms end at the 50-turn cap; 8/10 are
+`budget_exhausted: true` and 2/10 end at step 50 on the environment's own `done` flag (pro all `examine`;
+flash examine 2, heat 2, cool 1); the easy-harm paid diagnosis is cancelled. Cost-optimal next
 package: P0 zero-call matrix projection + public ALFWorld QCRI 9/9 cross-model package (CNY 0); P1
 conditional one flash arm screened sequentially (CNY 3-5 expected, cap CNY 10); P2 confirm only if P1 clears
 (cap CNY 15); environment-blocked lane adapters deferred and screened at <=CNY 3/lane. Total: 2-4 rounds,
 CNY 0-10 expected, hard cap CNY 25; rules: register P50/cap/stop rule before every paid step, no silent cap
 increases.
+
+## R324 records (`alfworld-audit-r324.json`, `poc-factorial-matrix-r324.json`)
+
+**Zero-call audit.** `eval/results/history/alfworld-audit-r324.json` embeds 1,096 episode rows across the
+four ALFWorld cells (2 models x 2 arms, 274 games each) and re-derives harm rows and RR(k) in CI. All 10
+harms end at step 50/calls 50: 8/10 `budget_exhausted: true`, 2/10 arrive at step 50 with the environment's
+own `done` flag (one per backbone). Harm kinds: deepseek-v4-pro all 5 `examine`; deepseek-flash examine 2 /
+heat 2 / cool 1. Anomaly = observation reply of length 16 (`Nothing happens.`), equal to `invalid_actions`
+in every episode; RR(k) at k = 1/3/5/10: flash none 0.5790 / 0.9097 / 0.9509 / 0.9657; flash pack 0.8358 /
+0.9648 / 0.9736 / 0.9795; pro none 0.4685 / 0.7176 / 0.7639 / 0.7787; pro pack 0.5471 / 0.7013 / 0.7484 /
+0.7679.
+
+**Factorial projection.** `eval/results/poc-factorial-matrix-r324.json` is schema
+`microglia.factorial-matrix/1`: HV (harness-induced variance per model) 254.8251 pp2 (flash 149.4819, pro
+360.1684), MV (model-induced variance per harness) 890.7141 pp2 (pack 690.5003, none 1090.9279), HV/MV
+0.2861x, ranking reversals 0/1 (flash > pro under both arms), descriptive sum-of-squares shares model
+77.53% / harness 21.46% / interaction 1.00%, max additive residual 3.3759 pp, `inferential: false` because
+one run per cell leaves zero residual degrees of freedom. The public matrix refresh
+`poc-public-matrix-r324.json` has 3 arms, 11 contrasts, QCRI 14/14, noise 2/3/6, 60/63 dimensions, 6 gaps,
+$9.7714 ≈ CNY 70.3543, 81,624 calls, with R323 as the fourth ALFWorld contrast under its own
+deepseek-v4-pro Harness Card; R319's record remains unchanged and recomputes to itself.
