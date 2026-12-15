@@ -4,12 +4,13 @@
  *   pnpm eval:public-matrix -- --record poc-public-matrix-r316 --write
  *   pnpm eval:public-matrix -- --check --record poc-public-matrix-r316
  *
- * It projects the three certified sources that already carry Harness-grade metadata:
+ * It projects the four certified sources that already carry Harness-grade metadata:
  * the R315 114-task τ² retail cross-fit (three arms, two folds), the R300 BIRD dev run
- * (800 questions, deepseek-flash, three treatment arms against the no-memory baseline), and the
- * 63 ablation dimensions of the negative-effect replay. Missing lanes are named in `gaps` rather
- * than dropped. `--check` rebuilds the matrix from the source artefacts and refuses a record that
- * does not recompute.
+ * (800 questions, deepseek-flash, three treatment arms against the no-memory baseline), the
+ * R186/R188 ALFWorld readings (274 games each, paired bootstrap intervals and dispatch bills), and
+ * the 63 ablation dimensions of the negative-effect replay. Missing lanes are named in `gaps`
+ * rather than dropped. `--check` rebuilds the matrix from the source artefacts and refuses a record
+ * that does not recompute.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,6 +40,8 @@ const RECORD_NAME = 'poc-public-matrix';
 const CROSSFIT_PATH = 'eval/results/poc-crossfit-arms-r315.json';
 const BIRD_PATH = 'eval/results/poc-sota-bird-dev-R300-aggregate-screen.json';
 const REPLAY_PATH = 'eval/results/negative-effect-replay.json';
+const ALFWORLD_R186 = 'eval/results/history/alfworld-r186-reading.json';
+const ALFWORLD_R188 = 'eval/results/history/alfworld-r188-reading.json';
 
 const RETAIL_RELEASE = 'v1.0.1';
 const CROSSFIT_DISPATCH_COMMAND =
@@ -49,6 +52,10 @@ const CROSSFIT_DISPATCH_COMMAND =
   'pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- ' +
   '--fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write';
 const BIRD_COMMAND = 'gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R300-aggregate-screen';
+const ALFWORLD_COMMAND =
+  'gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140; ' +
+  'gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134; ' +
+  'python3 eval/drivers/alfworld/aggregate.py (R186 reading-r186.json, R188 reading-r188.json)';
 
 type ArmName = 'reference' | 'held' | 'live';
 
@@ -121,6 +128,34 @@ type BirdDoc = {
   }[];
 };
 
+type AlfReading = {
+  readonly treatment: string;
+  readonly control: string;
+  readonly games: number;
+  readonly wins: Readonly<Record<string, number>>;
+  readonly rate: Readonly<Record<string, number>>;
+  readonly paired: {
+    readonly delta: number;
+    readonly ci_low: number;
+    readonly ci_high: number;
+    readonly p_two_sided: number;
+    readonly seed: number;
+  };
+  readonly mde: number;
+  readonly discordant: { readonly total: number; readonly treatment_only: number; readonly control_only: number };
+};
+
+type AlfDoc = {
+  readonly bill: { readonly usd: number; readonly calls: number };
+  readonly readings: readonly AlfReading[];
+};
+
+type AlfEntry = {
+  readonly path: string;
+  readonly cost: CostLine;
+  readonly readings: readonly AlfReading[];
+};
+
 type ReplayDoc = {
   readonly signals: Readonly<Record<string, Readonly<Record<string, { readonly ablated: number; readonly flipped: number }>>>>;
   readonly hypotheses: {
@@ -142,6 +177,30 @@ function asObject(value: unknown, what: string): Record<string, unknown> {
     fail(`${what} is not an object`);
   }
   return value as Record<string, unknown>;
+}
+
+function finiteNum(value: unknown, what: string): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) fail(`${what} must be a finite number`);
+  return value;
+}
+
+function positiveInt(value: unknown, what: string): number {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) {
+    fail(`${what} must be a positive integer`);
+  }
+  return value;
+}
+
+function wholeNumber(value: unknown, what: string): number {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+    fail(`${what} must be a non-negative integer`);
+  }
+  return value;
+}
+
+/** A fraction as percentage points, four decimals, the unit every contrast row reports. */
+function pp(fraction: number): number {
+  return Math.round(fraction * 1000000) / 10000;
 }
 
 function sourcePath(path: string): string {
@@ -200,14 +259,6 @@ const GAPS: readonly GapInput[] = [
     lane: 'SWE-bench Pro V2',
     status: 'not-implemented',
     detail: 'no SWE-bench Pro V2 harness exists in this repository; a subset and a paid dispatch are required',
-  },
-  {
-    id: 'gap/alfworld-interval',
-    lane: 'ALFWorld',
-    status: 'interval-missing',
-    detail:
-      'eval/drivers/alfworld/measured-effects.json records delta_pp, games and p per bank but carries no paired ' +
-      'interval or cost; the lane exists, so a re-read of its dispatch artefacts (or a re-run) can make it QCRI-complete',
   },
   {
     id: 'gap/tau2-interactive',
@@ -434,6 +485,148 @@ function buildBird(raw: unknown, sources: MatrixSource[]): ContrastInput[] {
   });
 }
 
+const ALFWORLD_REQUIRED: Readonly<Record<string, readonly string[]>> = {
+  [ALFWORLD_R186]: ['always-in@kind+anyline->none@anyline', 'always-in@kind+anyline->always-in@anyline'],
+  [ALFWORLD_R188]: ['always-in@turn->always-in@turnplacebo'],
+};
+
+function buildAlfworld(entries: readonly { readonly path: string; readonly raw: unknown }[], sources: MatrixSource[]): ContrastInput[] {
+  const parsed: AlfEntry[] = [];
+  const arms = new Set<string>();
+  let sample = 0;
+  let seed = 0;
+  for (const entry of entries) {
+    const doc = asObject(entry.raw, entry.path) as unknown as AlfDoc;
+    const bill = asObject(doc.bill, `${entry.path}: bill`) as AlfDoc['bill'];
+    const usd = finiteNum(bill.usd, `${entry.path}: bill.usd`);
+    if (usd < 0) fail(`${entry.path}: bill.usd must be non-negative`);
+    const calls = wholeNumber(bill.calls, `${entry.path}: bill.calls`);
+    if (!Array.isArray(doc.readings) || doc.readings.length === 0) {
+      fail(`${entry.path}: readings must be a non-empty list`);
+    }
+    const readings: AlfReading[] = [];
+    const seenPairs = new Set<string>();
+    for (const item of doc.readings) {
+      const reading = asObject(item, `${entry.path}: reading`) as unknown as AlfReading;
+      const treatment = reading.treatment;
+      const control = reading.control;
+      if (typeof treatment !== 'string' || treatment.trim() === '') fail(`${entry.path}: treatment must be a non-empty string`);
+      if (typeof control !== 'string' || control.trim() === '') fail(`${entry.path}: control must be a non-empty string`);
+      if (treatment === control) fail(`${entry.path}: treatment and control must differ`);
+      const games = positiveInt(reading.games, `${entry.path}: games`);
+      if (sample === 0) sample = games;
+      if (games !== sample) fail(`${entry.path}: games ${String(games)} disagrees with ${String(sample)}`);
+      const wins = asObject(reading.wins, `${entry.path}: wins`) as Record<string, number>;
+      const rate = asObject(reading.rate, `${entry.path}: rate`) as Record<string, number>;
+      const winT = wholeNumber(wins[treatment], `${entry.path}: wins[treatment]`);
+      const winC = wholeNumber(wins[control], `${entry.path}: wins[control]`);
+      if (winT > games || winC > games) fail(`${entry.path}: wins exceed games`);
+      for (const [arm, winsCount] of [
+        [treatment, winT],
+        [control, winC],
+      ] as const) {
+        const stated = finiteNum(rate[arm], `${entry.path}: rate[${arm}]`);
+        if (stated < 0 || stated > 1) fail(`${entry.path}: rate[${arm}] must be in [0, 1]`);
+        if (Math.abs(stated - winsCount / games) > 0.00005) {
+          fail(`${entry.path}: rate[${arm}] disagrees with wins over games`);
+        }
+      }
+      const paired = asObject(reading.paired, `${entry.path}: paired`) as AlfReading['paired'] & Record<string, unknown>;
+      const delta = finiteNum(paired.delta, `${entry.path}: paired.delta`);
+      const ciLow = finiteNum(paired.ci_low, `${entry.path}: paired.ci_low`);
+      const ciHigh = finiteNum(paired.ci_high, `${entry.path}: paired.ci_high`);
+      const p = finiteNum(paired.p_two_sided, `${entry.path}: paired.p_two_sided`);
+      const pairedSeed = wholeNumber(paired.seed, `${entry.path}: paired.seed`);
+      if (seed === 0) seed = pairedSeed;
+      if (pairedSeed !== seed) fail(`${entry.path}: paired.seed ${String(pairedSeed)} disagrees with ${String(seed)}`);
+      if (p < 0 || p > 1) fail(`${entry.path}: paired.p_two_sided must be in [0, 1]`);
+      if (ciLow > ciHigh) fail(`${entry.path}: paired.ci_low exceeds paired.ci_high`);
+      if (delta < ciLow || delta > ciHigh) fail(`${entry.path}: paired interval does not contain its delta`);
+      if (Math.abs(delta - (winT / games - winC / games)) > 0.00005) {
+        fail(`${entry.path}: paired.delta disagrees with the win rates`);
+      }
+      const mde = finiteNum(reading.mde, `${entry.path}: mde`);
+      if (mde <= 0 || mde > 1) fail(`${entry.path}: mde must be in (0, 1]`);
+      const discordant = asObject(reading.discordant, `${entry.path}: discordant`) as AlfReading['discordant'];
+      const total = wholeNumber(discordant.total, `${entry.path}: discordant.total`);
+      const treatmentOnly = wholeNumber(discordant.treatment_only, `${entry.path}: discordant.treatment_only`);
+      const controlOnly = wholeNumber(discordant.control_only, `${entry.path}: discordant.control_only`);
+      if (treatmentOnly + controlOnly !== total) {
+        fail(`${entry.path}: discordant parts do not sum to total`);
+      }
+      if (total > games) fail(`${entry.path}: discordant total exceeds games`);
+      seenPairs.add(`${treatment}->${control}`);
+      arms.add(treatment);
+      arms.add(control);
+      readings.push({ ...reading, wins, rate, paired, discordant });
+    }
+    for (const required of ALFWORLD_REQUIRED[entry.path] ?? []) {
+      if (!seenPairs.has(required)) fail(`${entry.path}: missing registered comparison '${required}'`);
+    }
+    parsed.push({ path: entry.path, cost: costLine(usd, calls, sample), readings });
+  }
+  if (sample === 0) fail('ALFWorld readings carry no games');
+
+  const card = harnessCard({
+    lane: 'alfworld',
+    benchmark: 'ALFWorld json_2.1.1',
+    datasetVersion: 'json_2.1.1',
+    split: `valid_seen 140 + valid_unseen 134 (${String(sample)} games)`,
+    sample,
+    arms: [...arms].sort(),
+    model: 'deepseek-flash',
+    promptVersion: 'ExpeL prompts/alfworld.py@2b2093ef',
+    scorer: { kind: 'execution', version: 'json_2.1.1' },
+    sampling: { temperature: 0, seed, trials: 1, k: null },
+    memoryLayer: 'microglia rule bank (rendered whole per episode)',
+    command: ALFWORLD_COMMAND,
+  });
+
+  const slug = (arm: string): string => arm.replace(/^always-in@/, '').replace(/@/g, '-');
+  const contrasts: ContrastInput[] = [];
+  for (const entry of parsed) {
+    sources.push({ path: entry.path, cost: entry.cost });
+    for (const reading of entry.readings) {
+      const games = reading.games;
+      const winT = reading.wins[reading.treatment] as number;
+      const winC = reading.wins[reading.control] as number;
+      const deltaPp = pp(reading.paired.delta);
+      const ciLowPp = pp(reading.paired.ci_low);
+      const ciHighPp = pp(reading.paired.ci_high);
+      const mdePp = pp(reading.mde);
+      const verdict = pairedVerdict({
+        deltaPp,
+        p: reading.paired.p_two_sided,
+        paired: games,
+        servedPacks: games,
+        detectablePp: mdePp,
+        ciHighPp,
+      }).state;
+      contrasts.push({
+        id: `alfworld/${slug(reading.treatment)}-vs-${slug(reading.control)}`,
+        lane: 'alfworld',
+        model: 'deepseek-flash',
+        contrast: `${reading.treatment} vs ${reading.control}`,
+        metric: 'success@1',
+        baselineArm: reading.control,
+        candidateArm: reading.treatment,
+        baselineAccuracy: winC / games,
+        candidateAccuracy: winT / games,
+        deltaPp,
+        ciLowPp,
+        ciHighPp,
+        p: reading.paired.p_two_sided,
+        mdePp,
+        verdict,
+        cost: entry.cost,
+        card,
+        rawTrajectoryRef: entry.path,
+      });
+    }
+  }
+  return contrasts;
+}
+
 function buildDimensions(raw: unknown): DimensionInput[] {
   const doc = asObject(raw, REPLAY_PATH) as unknown as ReplayDoc;
   const h6 = doc.hypotheses.H6_ablation_dimensions;
@@ -486,6 +679,11 @@ function buildRecord(name: string): PublicMatrixRecord {
   const tau = buildTau(crossfit, docs, sources);
   const birdRaw = readJson(BIRD_PATH);
   const birdContrasts = buildBird(birdRaw, sources);
+  const alfworldRaw = [
+    { path: ALFWORLD_R186, raw: readJson(ALFWORLD_R186) },
+    { path: ALFWORLD_R188, raw: readJson(ALFWORLD_R188) },
+  ];
+  const alfworldContrasts = buildAlfworld(alfworldRaw, sources);
   const replayRaw = readJson(REPLAY_PATH);
   const dimensions = buildDimensions(replayRaw);
   return buildPublicMatrix({
@@ -494,7 +692,7 @@ function buildRecord(name: string): PublicMatrixRecord {
       'pnpm eval:public-matrix -- --record ' + name + ' --write',
     sources,
     arms: tau.arms,
-    contrasts: [...tau.contrasts, ...birdContrasts],
+    contrasts: [...tau.contrasts, ...birdContrasts, ...alfworldContrasts],
     dimensions,
     gaps: GAPS,
   });

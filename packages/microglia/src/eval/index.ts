@@ -2241,3 +2241,16 @@ export {
   type MatrixCensus,
   type PublicMatrixRecord,
 } from './public-matrix.js';
+
+export {
+  LANE_EVAL_SCHEMA,
+  REQUIRED_LANES,
+  evaluateLanes,
+  laneEvalLines,
+} from './lane-eval.js';
+export type {
+  RequiredLane,
+  LaneInterval,
+  LaneEvalLane,
+  LaneEvalReport,
+} from './lane-eval.js';

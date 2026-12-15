@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * The public-matrix command, run as a command: the three committed-shaped sources projected
+ * The public-matrix command, run as a command: the four committed-shaped sources projected
  * into one QCRI-complete matrix, the recompute, and every refusal a malformed source, an
  * incomplete arm document or a hand-edited record meets.
  */
@@ -14,6 +14,8 @@ const BIN = 'packages/microglia/src/eval/bin/public-matrix.ts';
 const CROSSFIT = 'eval/results/poc-crossfit-arms-r315.json';
 const BIRD = 'eval/results/poc-sota-bird-dev-R300-aggregate-screen.json';
 const REPLAY = 'eval/results/negative-effect-replay.json';
+const ALF_R186 = 'eval/results/history/alfworld-r186-reading.json';
+const ALF_R188 = 'eval/results/history/alfworld-r188-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -49,6 +51,7 @@ type Fixture = {
   arms: Record<string, Record<string, any>>;
   bird: Record<string, any>;
   replay: Record<string, any>;
+  alfworld: Record<string, Record<string, any>>;
 };
 
 function fixture(): Fixture {
@@ -127,6 +130,48 @@ function fixture(): Fixture {
         },
       },
     },
+    alfworld: {
+      [ALF_R186]: {
+        bill: { usd: 0.2, calls: 200 },
+        readings: [
+          {
+            treatment: 'always-in@kind+anyline',
+            control: 'none@anyline',
+            games: 10,
+            wins: { 'always-in@kind+anyline': 7, 'none@anyline': 4 },
+            rate: { 'always-in@kind+anyline': 0.7, 'none@anyline': 0.4 },
+            paired: { delta: 0.3, ci_low: 0.1, ci_high: 0.5, p_two_sided: 0.01, seed: 20261120 },
+            mde: 0.1,
+            discordant: { total: 4, treatment_only: 3, control_only: 1 },
+          },
+          {
+            treatment: 'always-in@kind+anyline',
+            control: 'always-in@anyline',
+            games: 10,
+            wins: { 'always-in@kind+anyline': 7, 'always-in@anyline': 6 },
+            rate: { 'always-in@kind+anyline': 0.7, 'always-in@anyline': 0.6 },
+            paired: { delta: 0.1, ci_low: 0, ci_high: 0.2, p_two_sided: 0.5, seed: 20261120 },
+            mde: 0.04,
+            discordant: { total: 2, treatment_only: 1, control_only: 1 },
+          },
+        ],
+      },
+      [ALF_R188]: {
+        bill: { usd: 0.1, calls: 100 },
+        readings: [
+          {
+            treatment: 'always-in@turn',
+            control: 'always-in@turnplacebo',
+            games: 10,
+            wins: { 'always-in@turn': 6, 'always-in@turnplacebo': 7 },
+            rate: { 'always-in@turn': 0.6, 'always-in@turnplacebo': 0.7 },
+            paired: { delta: -0.1, ci_low: -0.3, ci_high: 0.1, p_two_sided: 0.6, seed: 20261120 },
+            mde: 0.05,
+            discordant: { total: 2, treatment_only: 1, control_only: 1 },
+          },
+        ],
+      },
+    },
   };
 }
 
@@ -138,6 +183,7 @@ function writeAt(root: string, rel: string, value: unknown): void {
 
 function writeTree(root: string, fx: Fixture): void {
   for (const [rel, doc] of Object.entries(fx.arms)) writeAt(root, rel, doc);
+  for (const [rel, doc] of Object.entries(fx.alfworld)) writeAt(root, rel, doc);
   writeAt(root, CROSSFIT, fx.crossfit);
   writeAt(root, BIRD, fx.bird);
   writeAt(root, REPLAY, fx.replay);
@@ -179,28 +225,42 @@ describe('the public-matrix command', () => {
     const written = run(['--record', name, '--write'], out, source);
     expect(written.code).toBe(0);
     expect(written.out).toContain(
-      `[matrix] ${name} arms=3 contrasts=4 qcri=7/7 noise=0/4/0 dimensions=2/3 gaps=8 cost=$0.7 (CNY 5.04) calls=1100`,
+      `[matrix] ${name} arms=3 contrasts=7 qcri=10/10 noise=1/4/2 dimensions=2/3 gaps=7 cost=$1 (CNY 7.2) calls=1400`,
     );
     expect(written.out).toContain('[matrix] tau2-crossfit/knowledge delta=0.00pp [-5.00, 5.00] p=1.0000 mde=10.00pp UNRESOLVED');
     expect(written.out).toContain('[matrix] bird-dev/full-vs-none delta=1.00pp [-2.00, 4.00] p=0.7000');
+    expect(written.out).toContain(
+      '[matrix] alfworld/kind+anyline-vs-none-anyline delta=30.00pp [10.00, 50.00] p=0.0100 mde=10.00pp BENEFIT noise=significant',
+    );
+    expect(written.out).toContain(
+      '[matrix] alfworld/turn-vs-turnplacebo delta=-10.00pp [-30.00, 10.00] p=0.6000 mde=5.00pp UNRESOLVED noise=resolved-null',
+    );
     expect(written.out).toContain('[matrix] wrote');
     const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
     expect(record['schema']).toBe('microglia.public-matrix/1');
     expect(record['id']).toBe(name);
     expect(record['command']).toBe(`pnpm eval:public-matrix -- --record ${name} --write`);
-    expect(record['sources']).toHaveLength(7);
-    expect(record['census']['cost']).toEqual({ usd: 0.7, cny: 5.04, calls: 1100 });
-    expect(record['census']['qcri']).toEqual({ rows: 7, complete: 7, failed: 0 });
+    expect(record['sources']).toHaveLength(9);
+    expect(record['census']['cost']).toEqual({ usd: 1, cny: 7.2, calls: 1400 });
+    expect(record['census']['qcri']).toEqual({ rows: 10, complete: 10, failed: 0 });
     expect(record['census']['dimensions']).toBe(3);
     expect(record['census']['decisive']).toBe(2);
     expect(record['census']['declaredInert']).toBe(1);
-    expect(record['census']['gaps']).toBe(8);
+    expect(record['census']['gaps']).toBe(7);
     expect(record['contrasts'].map((row: { id: string }) => row.id)).toEqual([
       'tau2-crossfit/knowledge',
       'tau2-crossfit/selection',
       'tau2-crossfit/net',
       'bird-dev/full-vs-none',
+      'alfworld/kind+anyline-vs-none-anyline',
+      'alfworld/kind+anyline-vs-anyline',
+      'alfworld/turn-vs-turnplacebo',
     ]);
+    expect(record['contrasts'][4]['noise']).toMatchObject({ state: 'significant' });
+    expect(record['contrasts'][4]['card']['judge']).toEqual({ kind: 'none' });
+    expect(record['contrasts'][4]['card']['memoryLayer']).toBe(
+      'microglia rule bank (rendered whole per episode)',
+    );
     expect(record['arms'][0]['rawTrajectoryRef']).toBe(
       `${armPath('official', 'reference')}, ${armPath('swapped', 'reference')}`,
     );
@@ -219,7 +279,7 @@ describe('the public-matrix command', () => {
     // No --write leaves the directory alone; no --record falls back to the default name.
     const dry = run(['--record', 'dry'], out, source);
     expect(dry.code).toBe(0);
-    expect(dry.out).toContain('[matrix] dry arms=3 contrasts=4');
+    expect(dry.out).toContain('[matrix] dry arms=3 contrasts=7');
     expect(existsSync(recordPath(out, 'dry'))).toBe(false);
     const bare = run(['--record'], out, source);
     expect(bare.code).toBe(0);
@@ -531,5 +591,164 @@ describe('the public-matrix command', () => {
     const result = run(['--record', 'null-gate', '--write'], out, source);
     expect(result.code).toBe(0);
     expect(result.out).toContain('dimensions=1/1');
+  });
+
+  it('refuses corrupt ALFWorld readings: bills, rates, paired intervals, seeds and missing comparisons', () => {
+    type Case = [string, (fx: Fixture) => void, RegExp];
+    const first = (fx: Fixture): Record<string, any> => fx.alfworld[ALF_R186]['readings'][0];
+    const second = (fx: Fixture): Record<string, any> => fx.alfworld[ALF_R186]['readings'][1];
+    const r188 = (fx: Fixture): Record<string, any> => fx.alfworld[ALF_R188]['readings'][0];
+    const cases: Case[] = [
+      [
+        'missing reading file',
+        () => undefined,
+        /cannot read 'eval\/results\/history\/alfworld-r188-reading\.json'/,
+      ],
+      [
+        'negative bill',
+        (fx) => {
+          fx.alfworld[ALF_R188]['bill']['usd'] = -1;
+        },
+        /bill\.usd must be non-negative/,
+      ],
+      [
+        'non-integer calls',
+        (fx) => {
+          fx.alfworld[ALF_R188]['bill']['calls'] = 1.5;
+        },
+        /bill\.calls must be a non-negative integer/,
+      ],
+      [
+        'empty readings',
+        (fx) => {
+          fx.alfworld[ALF_R188]['readings'] = [];
+        },
+        /readings must be a non-empty list/,
+      ],
+      [
+        'missing treatment',
+        (fx) => {
+          first(fx)['treatment'] = '';
+        },
+        /treatment must be a non-empty string/,
+      ],
+      [
+        'missing control',
+        (fx) => {
+          first(fx)['control'] = ' ';
+        },
+        /control must be a non-empty string/,
+      ],
+      [
+        'same arm twice',
+        (fx) => {
+          first(fx)['control'] = first(fx)['treatment'];
+        },
+        /treatment and control must differ/,
+      ],
+      [
+        'games disagree across readings',
+        (fx) => {
+          r188(fx)['games'] = 11;
+          r188(fx)['wins'] = { 'always-in@turn': 6, 'always-in@turnplacebo': 7 };
+        },
+        /games 11 disagrees with 10/,
+      ],
+      [
+        'wins exceed games',
+        (fx) => {
+          first(fx)['wins']['none@anyline'] = 11;
+        },
+        /wins exceed games/,
+      ],
+      [
+        'rate outside [0, 1]',
+        (fx) => {
+          first(fx)['rate']['none@anyline'] = 1.5;
+        },
+        /rate\[none@anyline\] must be in \[0, 1\]/,
+      ],
+      [
+        'rate disagrees with wins over games',
+        (fx) => {
+          first(fx)['rate']['none@anyline'] = 0.3;
+        },
+        /rate\[none@anyline\] disagrees with wins over games/,
+      ],
+      [
+        'probability out of range',
+        (fx) => {
+          first(fx)['paired']['p_two_sided'] = 2;
+        },
+        /must be in \[0, 1\]/,
+      ],
+      [
+        'seed disagrees between readings',
+        (fx) => {
+          second(fx)['paired']['seed'] = 7;
+        },
+        /paired\.seed 7 disagrees with 20261120/,
+      ],
+      [
+        'reversed interval',
+        (fx) => {
+          first(fx)['paired']['ci_low'] = 0.6;
+        },
+        /paired\.ci_low exceeds paired\.ci_high/,
+      ],
+      [
+        'interval misses its delta',
+        (fx) => {
+          first(fx)['paired']['delta'] = 0.9;
+        },
+        /paired interval does not contain its delta/,
+      ],
+      [
+        'delta disagrees with win rates',
+        (fx) => {
+          first(fx)['paired']['delta'] = 0.05;
+          first(fx)['paired']['ci_low'] = -0.1;
+          first(fx)['paired']['ci_high'] = 0.2;
+        },
+        /paired\.delta disagrees with the win rates/,
+      ],
+      [
+        'mde out of range',
+        (fx) => {
+          first(fx)['mde'] = 0;
+        },
+        /mde must be in \(0, 1\]/,
+      ],
+      [
+        'discordant parts do not sum',
+        (fx) => {
+          first(fx)['discordant']['control_only'] = 2;
+        },
+        /discordant parts do not sum to total/,
+      ],
+      [
+        'discordant total exceeds games',
+        (fx) => {
+          first(fx)['discordant'] = { total: 11, treatment_only: 10, control_only: 1 };
+        },
+        /discordant total exceeds games/,
+      ],
+      [
+        'missing registered comparison',
+        (fx) => {
+          fx.alfworld[ALF_R186]['readings'] = [second(fx)];
+        },
+        /missing registered comparison 'always-in@kind\+anyline->none@anyline'/,
+      ],
+    ];
+    cases.forEach(([label, mutate, expected]) => {
+      const fx = fixture();
+      mutate(fx);
+      const { out, source } = workspace(fx);
+      if (label === 'missing reading file') rmSync(join(source, ALF_R188));
+      const result = run(['--record', 'case', '--write'], out, source);
+      if (result.code !== 1) throw new Error(`${label}: accepted (${result.out})`);
+      if (!expected.test(result.out)) throw new Error(`${label}: unexpected message: ${result.out}`);
+    });
   });
 });

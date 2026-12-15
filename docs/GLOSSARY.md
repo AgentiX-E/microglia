@@ -4456,14 +4456,26 @@ point estimate. A reading that cannot state all nine is not promoted into the pu
 ## Public matrix (`poc-public-matrix.json`)
 
 The committed result of `pnpm eval:public-matrix`, added in R316 (`microglia.public-matrix/1`). It projects
-the certified sources (R315 τ² cross-fit, R300 BIRD dev and the 63-dimension negative-effect replay) onto
-one accuracy x cost table where every arm row carries a Wilson interval and a 9/9 QCRI report, every
-contrast row carries delta, interval, p, MDE, verdict and a noise mark, every ablation dimension carries
-its flip share and deterministic mark, and each missing lane is listed in `gaps` with `not-implemented`,
-`interval-missing` or `cost-missing` and a reason. Costs are reported in USD and CNY at the planning rate
-7.2; `--check` rebuilds the matrix from the sources and refuses a record that does not recompute. R316's
-record is `poc-public-matrix-r316.json` (3 arms, 6 contrasts, 9/9 QCRI, 60/63 decisive dimensions, 8 gaps,
-0 significant / 3 unresolved / 3 resolved-null contrasts, $3.4504 ≈ ¥24.84 over 26,895 calls).
+the certified sources (R315 τ² cross-fit, R300 BIRD dev, R186/R188 ALFWorld readings and the 63-dimension
+negative-effect replay) onto one accuracy x cost table where every arm row carries a Wilson interval and
+a 9/9 QCRI report, every contrast row carries delta, interval, p, MDE, verdict and a noise mark, every
+ablation dimension carries its flip share and deterministic mark, and each missing lane is listed in `gaps`
+with `not-implemented`, `interval-missing` or `cost-missing` and a reason. Costs are reported in USD and
+CNY at the planning rate 7.2; `--check` rebuilds the matrix from the sources and refuses a record that
+does not recompute. R316's record (`poc-public-matrix-r316.json`) held 3 arms, 6 contrasts, 9/9 QCRI,
+60/63 decisive dimensions, 8 gaps, noise 0/3/3 and $3.4504 over 26,895 calls; R317 supersedes it with
+`poc-public-matrix-r317.json` (3 arms, 9 contrasts, 12/12 QCRI, 60/63 decisive dimensions, 7 gaps, noise
+1 significant / 3 unresolved / 5 resolved-null, $4.7288 ≈ ¥34.0475 over 53,794 calls).
+
+## Offline three-lane evaluation (`microglia eval`)
+
+The `microglia` CLI subcommand added in R317 (entry `packages/microglia/src/eval/cli.ts`, logic in
+`eval/lane-eval.ts`). `microglia eval --record <name>` reads the committed public-matrix record, re-audits
+each row (Harness Card hash, QCRI nine items, row field ranges), requires the three lanes
+`tau2-retail`, `bird-dev` and `alfworld` each with at least one paired interval, checks the census rows and
+bills against the record's rows and `sources`, and prints each lane's Harness Cards and paired intervals
+deterministically. It uses no network and no provider key. Exit code 0 is a complete offline report; exit
+code 1 names the failed command, file, JSON, schema, card, QCRI, lane, interval or census check.
 
 ## Noise mark (`noise.state`)
 

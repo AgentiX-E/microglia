@@ -10144,14 +10144,16 @@ dataset version, scorer version, judge heterogeneity, raw trajectory reference) 
 invalid item; an interval that does not contain its own magnitude is reported as an issue, not rounded over.
 
 ```bash
-pnpm eval:public-matrix -- --record poc-public-matrix-r316 --write
-pnpm eval:public-matrix -- --check --record poc-public-matrix-r316
+pnpm eval:public-matrix -- --record poc-public-matrix-r317 --write
+pnpm eval:public-matrix -- --check --record poc-public-matrix-r317
+pnpm microglia eval --record poc-public-matrix-r317
 ```
 
-The command reads the three certified sources that already carry harness-grade metadata — the R315 τ²
+The command reads the four certified sources that already carry harness-grade metadata — the R315 τ²
 retail cross-fit (three arms, 114 tasks, pass^4), the R300 BIRD dev run (800 questions, deepseek-flash,
-three treatment arms against the no-memory baseline) and the negative-effect replay (63 ablation
-dimensions) — and projects them into one `microglia.public-matrix/1` record. Each arm row carries its
+three treatment arms against the no-memory baseline), the R186/R188 ALFWorld readings (274 games each,
+paired bootstrap intervals and dispatch bills) and the negative-effect replay (63 ablation dimensions) —
+and projects them into one `microglia.public-matrix/1` record. Each arm row carries its
 Wilson interval and a 9/9 QCRI report; each contrast row carries delta, interval, p, MDE, verdict and a
 noise mark (`significant` when the interval excludes zero, `unresolved` when the effect is below the
 sample's resolution, `resolved-null` when an unresolved contrast's MDE clears the 5pp bar); each ablation
@@ -10160,11 +10162,41 @@ reader are not silently omitted: they appear in `gaps` with `not-implemented`, `
 `cost-missing` and a sentence saying what is absent. `--check` rebuilds the matrix from the same sources
 and refuses a record that does not recompute byte for byte.
 
-**What R316 showed.** The record `poc-public-matrix-r316.json` projects 3 arms, 6 contrasts, 63
+**What R316 showed.** The record `poc-public-matrix-r316.json` projected 3 arms, 6 contrasts, 63
 dimensions (60 decisive, 3 declared inert) and 8 explicit gaps, with 9/9 rows QCRI-complete and a total
 bill of $3.4504 ≈ ¥24.84 over 26,895 calls (all previously paid dispatches). The τ² arms read pass^4
 0.6930 / 0.7368 / 0.7456 and their contrasts are all `unresolved` (knowledge +4.39pp [−2.63, 11.40]
 MDE 10.13pp; selection +0.88pp [−7.02, 8.77] MDE 10.71pp; net +5.26pp [−3.51, 13.16] MDE 12.04pp). The
 three BIRD contrasts are `resolved-null` (full +0.50pp [−1.63, 2.63] MDE 2.97pp; full-one −1.25pp
-[−3.38, 0.75] MDE 2.89pp; full-declarative +0.25pp [−1.88, 2.25] MDE 2.93pp). Zero contrasts are
-significant; the absence of a demonstrated effect is written as absence.
+[−3.38, 0.75] MDE 2.89pp; full-declarative +0.25pp [−1.88, 2.25] MDE 2.93pp). Zero contrasts were
+significant; the absence of a demonstrated effect is written as absence. R317 supersedes that projection
+by adding the ALFWorld lane (the old record stays in history; the current projection is recomputed as
+`poc-public-matrix-r317.json`).
+
+**Close the ALFWorld interval gap and run the three lanes offline (R317).** `microglia eval` is the
+offline gate-one command. It ships as the SDK's `microglia` binary (`bin` in
+`packages/microglia/package.json`, source entry `src/eval/cli.ts`) and as the root script
+`pnpm microglia`:
+
+```bash
+pnpm microglia eval --record poc-public-matrix-r317
+```
+
+It reads the committed `microglia.public-matrix/1` record and audits it rather than trusting it: every
+Harness Card hash is recomputed, every row is graded again against the nine QCRI items from its own
+fields, all three lanes (`tau2-retail`, `bird-dev`, `alfworld`) must be present with at least one paired
+interval, and the census row counts and bills must equal the rows and the summed `sources` bills. It then
+prints, per lane, each distinct Harness Card and each paired contrast with delta, 95% interval, p, MDE,
+verdict and noise state. Exit code 0 means the three-lane report is complete; exit code 1 with a named
+reason means the command, file, JSON, schema, card, QCRI row, lane set, intervals or census did not pass.
+
+The ALFWorld source is the two committed readings `eval/results/history/alfworld-r186-reading.json` and
+`alfworld-r188-reading.json` (R186 and R188 dispatches, 274 games each, `json_2.1.1` valid_seen +
+valid_unseen, `deepseek-flash`, temperature 0, seed 20261120). The R186 bank effect is the matrix's one
+significant contrast: `alfworld/kind+anyline-vs-none-anyline` +24.45pp [18.98, 29.93] p=0.0000 MDE 8.97pp
+→ `BENEFIT` / `significant`. Two ALFWorld contrasts are resolved nulls: `kind+anyline-vs-anyline`
++2.55pp [0.00, 5.47] MDE 3.96pp and `turn-vs-turnplacebo` −0.73pp [−3.28, 1.82] MDE 3.54pp (both
+`UNRESOLVED` / `resolved-null`). `poc-public-matrix-r317.json` now carries 3 arms, 9 contrasts, 12/12
+QCRI rows, 63 dimensions (60 decisive), 7 explicit gaps and noise **1 significant / 3 unresolved /
+5 resolved-null**, with a total bill of $4.7288 ≈ ¥34.0475 over 53,794 calls (the R186 dispatch bill is
+counted once though both of its contrasts cite it).

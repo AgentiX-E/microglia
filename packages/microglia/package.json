@@ -11,6 +11,9 @@
   ],
   "license": "MIT",
   "author": "Lambertyan",
+  "bin": {
+    "microglia": "./dist/eval/cli.js"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {

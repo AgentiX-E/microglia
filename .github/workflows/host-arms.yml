@@ -126,6 +126,7 @@ jobs:
             --coverage.include='packages/microglia/src/eval/memory-layer.ts' \
             --coverage.include='packages/microglia/src/eval/harness-card.ts' \
             --coverage.include='packages/microglia/src/eval/public-matrix.ts' \
+            --coverage.include='packages/microglia/src/eval/lane-eval.ts' \
             --coverage.thresholds.lines=95 \
             --coverage.thresholds.branches=95 \
             --coverage.thresholds.functions=95 \
@@ -147,6 +148,7 @@ jobs:
             packages/microglia/src/eval/__tests__/harness-card.test.ts \
             packages/microglia/src/eval/__tests__/public-matrix.test.ts \
             packages/microglia/src/eval/__tests__/public-matrix-bin.test.ts \
+            packages/microglia/src/eval/__tests__/lane-eval.test.ts \
             packages/ui/src/__tests__/three-arm-state.test.ts
 
       - name: The grid, as a command, on a fixture whose answer is known
@@ -274,11 +276,19 @@ jobs:
           grep -q 'pooled net (reference -> live): delta=50.00pp' "$DIR/reading.txt"
           POC_RESULT_DIR="$DIR" pnpm eval:crossfit-arms -- --check --record smoke
 
-      - name: The public matrix, as a command, recomputes from its certified sources
-        # The committed R316 record names three certified sources, six contrasts and the 63 replay
-        # dimensions; `--check` rebuilds every row from those sources and refuses any drift between
-        # the record and an artefact. Zero model calls and zero provider keys.
-        run: pnpm eval:public-matrix -- --check --record poc-public-matrix-r316
+      - name: The public matrix and the offline three-lane eval, as commands
+        # The committed R317 record names four certified sources (tau2 cross-fit, BIRD dev, ALFWorld
+        # R186/R188 readings, the 63 replay dimensions), nine contrasts and seven explicit gaps;
+        # `--check` rebuilds every row from those sources and refuses any drift between the record and
+        # an artefact. `microglia eval` then audits the record offline and prints each lane's Harness
+        # Cards and paired intervals. Zero model calls, zero provider keys, zero network.
+        run: |
+          set -euo pipefail
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r317
+          pnpm microglia eval --record poc-public-matrix-r317 | tee "$RUNNER_TEMP/eval.txt"
+          grep -q '^\[eval\] poc-public-matrix-r317 lanes=3 arms=3 contrasts=9' "$RUNNER_TEMP/eval.txt"
+          grep -q 'alfworld/kind+anyline-vs-none-anyline' "$RUNNER_TEMP/eval.txt"
+          grep -q 'BENEFIT noise=significant' "$RUNNER_TEMP/eval.txt"
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they

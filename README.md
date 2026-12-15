@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 82 | 22,842 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 215 | 64,453 | 35, each with a written reason |
+| `eval` | 217 | 64,808 | 35, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1652,7 +1652,7 @@ point estimate fails rather than passes as coarse. `public-matrix.ts` assembles 
 row carries its interval, p, MDE, verdict and a noise mark (`significant` / `unresolved` / `resolved-null`,
 with the 5pp resolution bar), each ablation dimension carries its flip share and Wilson interval and is
 marked deterministic, and lanes with no runnable reader are listed in `gaps` with the reason rather than
-dropped. `pnpm eval:public-matrix -- --record poc-public-matrix-r316 --write` projects the three sources
+dropped. `pnpm eval:public-matrix -- --record poc-public-matrix-r317 --write` projects the four sources
 that already carry harness-grade metadata and `--check` rebuilds the matrix from them byte for byte.
 
 **What R316 measured.** Zero model calls (all bills are the dispatches already paid for). The matrix
@@ -1668,6 +1668,39 @@ Noise on the six contrasts: **0 significant, 3 unresolved, 3 resolved-null** —
 three BIRD contrasts (full +0.50pp [−1.63, 2.63] p=0.7239 MDE 2.97pp; full-one −1.25pp [−3.38, 0.75]
 p=0.2750 MDE 2.89pp; full-declarative +0.25pp [−1.88, 2.25] p=0.9050 MDE 2.93pp) are resolved nulls below
 the 5pp bar. The absence of a significant effect is written as absence, not as a win.
+
+**The offline three-lane eval and the closed ALFWorld lane (R317).** Gate one asks whether the three
+committed lanes (BIRD / τ² / ALFWorld) can be evaluated offline with a Harness Card and paired intervals
+on every reading. The two ALFWorld dispatch readings that were sitting in history — R186 (274 games,
+`always-in@kind+anyline` against `none@anyline` and `always-in@anyline`) and R188 (274 games, the
+turn-budget sentence against its word-permuted placebo) — already carry paired bootstrap intervals,
+discordance counts and whole-dispatch bills, so R317 commits them beside the other sources and projects
+them into the matrix: the `gap/alfworld-interval` gap is gone and 12/12 rows are QCRI 9/9. The matrix now
+carries **3 arms, 9 contrasts, 63 dimensions (60 decisive) and 7 explicit gaps**, with **1 significant,
+3 unresolved and 5 resolved-null** contrasts and a total bill of **$4.7288 ≈ ¥34.0475 over 53,794 calls**
+(the R186 dispatch bill is counted once even though both of its contrasts cite it).
+
+`microglia eval` (the SDK ships a `microglia` binary; locally `pnpm microglia eval`) reads the committed
+record, re-audits every Harness Card hash and every QCRI grade from the row's own fields, requires all
+three lanes with at least one paired interval, checks the census against the rows and the summed source
+bills, and prints each lane's cards and intervals with zero network and zero provider key:
+
+```text
+$ pnpm microglia eval --record poc-public-matrix-r317
+[eval] poc-public-matrix-r317 lanes=3 arms=3 contrasts=9 cards=4 qcri=12/12 cost=$4.7288 (CNY 34.0475) calls=53794
+[eval] lane alfworld arms=0 contrasts=3 cards=1 qcri=3/3
+[eval]   card f00632a4ac65c562 ALFWorld json_2.1.1 dataset=json_2.1.1 sample=274 model=deepseek-flash ...
+[eval]   paired alfworld/kind+anyline-vs-none-anyline none@anyline->always-in@kind+anyline delta=+24.45pp [18.98, 29.93] p=0.0000 mde=8.97pp BENEFIT noise=significant
+[eval]   paired alfworld/turn-vs-turnplacebo always-in@turnplacebo->always-in@turn delta=-0.73pp [-3.28, 1.82] p=0.6550 mde=3.54pp UNRESOLVED noise=resolved-null
+```
+
+The only significant contrast in the matrix is the ALFWorld memory-bank effect (+24.45pp [18.98, 29.93],
+MDE 8.97pp, BENEFIT): it clears its own resolution bar. The two other ALFWorld contrasts are resolved
+nulls (+2.55pp [0.00, 5.47] MDE 3.96pp for the kind-scoped bank over the whole bank; −0.73pp [−3.28, 1.82]
+MDE 3.54pp for the turn sentence against its placebo). `microglia eval` refuses a missing file, non-JSON
+text, a wrong schema, a tampered card hash, an incomplete QCRI row, a missing lane, a lane without paired
+intervals or a census whose bills disagree with the sources; the whole loop runs provider-free in the
+contract job and in `pnpm check`.
 
 The grid itself runs in CI (`.github/workflows/host-arms.yml`), because it calls a provider and belongs where
 the key and the budget cap are. See the user guide's *Measuring what the memory is worth* for what the three
@@ -1710,7 +1743,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.84 / 99.49 / 99.92 / 99.84** over **8,560 tests**; the branch arms that remain uncovered are
+**99.84 / 99.49 / 99.92 / 99.84** over **8,571 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

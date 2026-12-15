@@ -1671,6 +1671,7 @@ jobs:
           pnpm eval:cortex-memory -- --check
           pnpm eval:three-arm -- --check
           pnpm eval:noise-floor -- --check
+          pnpm microglia eval --record poc-public-matrix-r317
 
       - name: CPU scale and latency
         run: pnpm eval:scale

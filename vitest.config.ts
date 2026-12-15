@@ -61,6 +61,9 @@ export default defineConfig({
         // CLI entrypoints: top-level await that writes an artefact and exits. The
         // logic they call lives in the package and is covered there.
         '**/bin/**',
+        // The package's command entrypoint (`src/cli.ts`) is a process boundary; all of its logic is
+        // in `eval/lane-eval.ts`, which is covered to 100%.
+        '**/cli.ts',
       ],
       thresholds: {
         // Every dimension is held to the same bar. A branch that cannot be
