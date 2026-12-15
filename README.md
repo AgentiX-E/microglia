@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 224 | 67,628 | 37, each with a written reason |
+| `eval` | 225 | 68,036 | 37, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -1908,6 +1908,29 @@ masks. All five broken games end at the 50-step cap (four budget-exhausted), all
 and none recovers from its anomaly run, so the harm is a capability-band-dependent failure loop, not
 random noise. `--check` rebuilds every count, interval, net delta, harm block and recovery curve from
 the two sources; the CI job runs the command and greps both rows. Zero model calls, CNY 0.
+
+**How do I know whether that gain is stable across repeated runs? (R327).** The zero-call command
+`pnpm eval:cross-rep-variance -- --record poc-cross-rep-variance-r327 --write` reads only the archived
+tau2-bench arms: the same 40 tasks run under `reference` (control) and `memory` (treatment) across
+seven independent replicates (r312 ×3, r314 ×4). It writes
+`eval/results/poc-cross-rep-variance-r327.json` (schema `microglia.cross-rep-variance/1`). Each
+replicate gets its own Gain (rescued / control-fail) and Regression (broken / control-win) with Wilson
+intervals; the module then summarises the **spread across replicates**, using the replicate as the
+observation unit (not the game), the sample standard deviation (n−1) and a Student-t 95% interval on
+the mean. Replicates are grouped by store configuration so a configuration gap is not averaged away.
+
+| group | replicates | Gain (mean ± SE, t95) | Regression (mean ± SE) | Net (mean ± SE, t95) |
+|---|---|---|---|---|
+| `r312` | 3 | 41.11 ± 4.84pp [20.27, 61.95] | 3.90 ± 2.50pp | +3.33 ± 3.00pp [−9.60, 16.26] |
+| `r314` | 4 | 75.00 ± 3.40pp [64.17, 85.83] | 5.02 ± 1.42pp | +5.00 ± 1.02pp [1.75, 8.25] |
+| overall | 7 | 60.48 ± 7.32pp [42.57, 78.38] | 4.54 ± 1.23pp | +4.29 ± 1.30pp [1.09, 7.48] |
+
+The finding is the group gap: the older `r312` store rescues only 41.11% of control-fail tasks and
+even has one replicate with a negative net (−2.50pp), while `r314` rescues 75.00% — a 33.89pp
+difference that a pooled mean hides. Regression stays low (3.90–5.02%) in both groups, so the harm is
+not the driver; the *gain magnitude* depends on store configuration. `--check` rebuilds every flip,
+interval, group summary and sign flip from the 14 archived arms; the CI job greps both group rows and
+the overall row. Zero model calls, CNY 0.
 
 ## Repository layout
 

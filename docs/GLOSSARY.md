@@ -4634,3 +4634,22 @@ ended at the step cap and whether it exhausted its budget, plus the count of ano
 within k steps (k ∈ {1,3,5,10}) under the audit's maximal-run semantics. On R326 all ten broken games
 ended at the cap (eight budget-exhausted), and the pro backbone recovered 0/4 of its anomalies, evidence
 that its regressions are persistent failure loops rather than transient noise.
+
+## R327 record (`poc-cross-rep-variance-r327.json`)
+
+**Cross-replication variance.** A zero-call record (`microglia.cross-rep-variance/1`) that asks whether a
+Gain/Regression projection is stable across repeated runs. It reads seven archived tau2-bench replicates
+(the same 40 tasks under `reference` and `memory`) and gives each replicate its own Gain and Regression.
+The **observation unit is the replicate, not the game**: treating a 40-game arm's games as independent
+would inflate the sample and shrink the interval.
+
+**Sample SD and Student-t interval.** The spread of the replicate rates is summarised by the sample
+standard deviation (denominator n−1) and its standard error (sd/√n). The interval on the mean uses a
+Student-t critical value at df = n−1, not the normal z: at three or four replicates the z interval would
+report a precision the runs do not contain. R327 overall: Gain 60.48 ± 7.32pp, t95 [42.57, 78.38];
+Net +4.29 ± 1.30pp, t95 [1.09, 7.48].
+
+**Group / configuration gap.** Replicates are grouped by store configuration (r312 vs r314) so a
+configuration-dependent Gain gap is not averaged away. R327 finds a 33.89pp Gain gap (41.11% for r312
+vs 75.00% for r314) and one r312 replicate with a negative net (−2.50pp), while Regression stays low in
+both groups — the gain magnitude, not the harm rate, depends on the store configuration.

@@ -10377,3 +10377,17 @@ Gain 93.51% (72/77) against Regression 2.54% (5/197) with 8/13 anomalies recover
 pro shows Gain 42.25% (109/258) against a dangerous Regression 31.25% (5/16) with 0/4 recovered — a harm
 the +37.96pp headline average hides. The command refuses any trace, harm-block or certified-delta
 disagreement; `--check` re-derives every field and both `pnpm check` and CI run it.
+
+**How do I know whether a gain is stable across repeated runs? (R327).** Run
+`pnpm eval:cross-rep-variance -- --record poc-cross-rep-variance-r327 --write`. It consumes only archived
+tau2-bench arms (14 files, CNY 0, no provider calls): the same 40 tasks under `reference` (control) and
+`memory` (treatment) across seven independent replicates. The result
+`eval/results/poc-cross-rep-variance-r327.json` (schema `microglia.cross-rep-variance/1`) gives each
+replicate a Gain (rescued / control-fail) and Regression (broken / control-win) with Wilson intervals,
+then summarises the spread with the replicate — not the game — as the observation unit, a sample
+standard deviation (n−1) and a Student-t 95% interval on the mean. Read the group rows together: the
+older `r312` store rescues 41.11 ± 4.84pp of control-fail tasks (one replicate has a negative net,
+−2.50pp) while `r314` rescues 75.00 ± 3.40pp — a 33.89pp configuration gap a pooled mean would hide;
+Regression stays low (3.90–5.02%). The overall row is Gain 60.48 ± 7.32pp [42.57, 78.38] and Net
++4.29 ± 1.30pp [1.09, 7.48] across seven replicates. `--check` re-derives every field and both
+`pnpm check` and CI run it; no board rank is claimed.

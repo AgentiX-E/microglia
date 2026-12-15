@@ -2282,6 +2282,25 @@ export {
 } from './gain-regression.js';
 
 export {
+  CROSS_REP_VARIANCE_SCHEMA,
+  CROSS_REP_VARIANCE_METRIC,
+  buildCrossRepVariance,
+  checkCrossRepVariance,
+  crossRepVarianceLines,
+  type RepSource,
+  type RepInput,
+  type CrossRepVarianceInput,
+  type FlipCounts,
+  type CrossRepRate,
+  type RepReading,
+  type Summary,
+  type SummaryTriple,
+  type GroupReading,
+  type SignFlips,
+  type CrossRepVarianceRecord,
+} from './cross-rep-variance.js';
+
+export {
   LANE_EVAL_SCHEMA,
   REQUIRED_LANES,
   evaluateLanes,

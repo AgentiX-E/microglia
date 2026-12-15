@@ -1,0 +1,398 @@
+{
+  "schema": "microglia.cross-rep-variance/1",
+  "id": "poc-cross-rep-variance-r327",
+  "command": "pnpm eval:cross-rep-variance -- --record poc-cross-rep-variance-r327 --write",
+  "sources": [
+    {
+      "path": "eval/results/history/r312-rep1-arm-reference.json",
+      "sha256": "839837a3f93adf52f9093409d1aeb92c13e0caf645a63348ef6c302549ad5db5"
+    },
+    {
+      "path": "eval/results/history/r312-rep1-arm-memory.json",
+      "sha256": "54d9acbd2bf64a43e30af179517d30d34488ec2f10ecd6e7aa6ea8cf6899746b"
+    },
+    {
+      "path": "eval/results/history/r312-rep2-arm-reference.json",
+      "sha256": "5438955ef21d5367e9131521f74dda5d93d40968b5f4c75602971a7caeb95a25"
+    },
+    {
+      "path": "eval/results/history/r312-rep2-arm-memory.json",
+      "sha256": "de0db3920741164f47d6fb6e25d62f55d3d2c517b7f35dd7acd4ca2d36a91be2"
+    },
+    {
+      "path": "eval/results/history/r312-rep3-arm-reference.json",
+      "sha256": "11d56b8396cc6b6c4fb79f64ff28930bbf58742dd05a4104eb3769d273a9762f"
+    },
+    {
+      "path": "eval/results/history/r312-rep3-arm-memory.json",
+      "sha256": "8793ce2a3ed197f1eac79122afc70b8cf87c870bee0ca203c23336b26b213f88"
+    },
+    {
+      "path": "eval/results/history/r314-rep1-arm-reference.json",
+      "sha256": "5491763cd440812edafff09512b4c2e51224adba6614f34588b61b0f4484444b"
+    },
+    {
+      "path": "eval/results/history/r314-rep1-arm-memory.json",
+      "sha256": "a3f539a85524f5fdd4d8f07891488abb7517cc6e578556cd8e68f226a42973b8"
+    },
+    {
+      "path": "eval/results/history/r314-rep2-arm-reference.json",
+      "sha256": "8c11e6565e2a96b5709f583d1944391b9b69eeba156f98e3911783ca53d91ce1"
+    },
+    {
+      "path": "eval/results/history/r314-rep2-arm-memory.json",
+      "sha256": "be5495058e20dd249784abd317c03e2cc4ef9a32c102662b9278eccf900c3efd"
+    },
+    {
+      "path": "eval/results/history/r314-rep3-arm-reference.json",
+      "sha256": "8bb518edd916c77e9f23414ef221e4ca96d43157cb6b72f74ce73500d798cf2e"
+    },
+    {
+      "path": "eval/results/history/r314-rep3-arm-memory.json",
+      "sha256": "254108e9e25aa5fcb0d1b57c52cba9ac3624935dfd1dcaee3ff4b4b755de819d"
+    },
+    {
+      "path": "eval/results/history/r314-rep4-arm-reference.json",
+      "sha256": "58b8237fbf2539c33ab03735690c293966c40cc0854d92fcfccae9a7bd14086e"
+    },
+    {
+      "path": "eval/results/history/r314-rep4-arm-memory.json",
+      "sha256": "79253294cfec8b6f5bad2018f7494bd465c34c1d851a858d5ae489adc949d0a3"
+    }
+  ],
+  "metric": "gain-regression@cross-rep@success@1",
+  "controlArm": "reference",
+  "treatmentArm": "memory",
+  "reps": [
+    {
+      "id": "r312-rep1",
+      "group": "r312",
+      "games": 40,
+      "flips": {
+        "gain": 2,
+        "regression": 0,
+        "bothWin": 34,
+        "bothLose": 4,
+        "gainEligible": 6,
+        "regressionEligible": 34
+      },
+      "gain": {
+        "count": 2,
+        "eligible": 6,
+        "ratePct": 33.3333,
+        "ciLowPct": 9.6771,
+        "ciHighPct": 70.0007
+      },
+      "regression": {
+        "count": 0,
+        "eligible": 34,
+        "ratePct": 0,
+        "ciLowPct": 0,
+        "ciHighPct": 10.1515
+      },
+      "netDeltaPp": 5
+    },
+    {
+      "id": "r312-rep2",
+      "group": "r312",
+      "games": 40,
+      "flips": {
+        "gain": 4,
+        "regression": 1,
+        "bothWin": 31,
+        "bothLose": 4,
+        "gainEligible": 8,
+        "regressionEligible": 32
+      },
+      "gain": {
+        "count": 4,
+        "eligible": 8,
+        "ratePct": 50,
+        "ciLowPct": 21.5216,
+        "ciHighPct": 78.4784
+      },
+      "regression": {
+        "count": 1,
+        "eligible": 32,
+        "ratePct": 3.125,
+        "ciLowPct": 0.5538,
+        "ciHighPct": 15.7443
+      },
+      "netDeltaPp": 7.5
+    },
+    {
+      "id": "r312-rep3",
+      "group": "r312",
+      "games": 40,
+      "flips": {
+        "gain": 2,
+        "regression": 3,
+        "bothWin": 32,
+        "bothLose": 3,
+        "gainEligible": 5,
+        "regressionEligible": 35
+      },
+      "gain": {
+        "count": 2,
+        "eligible": 5,
+        "ratePct": 40,
+        "ciLowPct": 11.7621,
+        "ciHighPct": 76.9276
+      },
+      "regression": {
+        "count": 3,
+        "eligible": 35,
+        "ratePct": 8.5714,
+        "ciLowPct": 2.9582,
+        "ciHighPct": 22.3793
+      },
+      "netDeltaPp": -2.5
+    },
+    {
+      "id": "r314-rep1",
+      "group": "r314",
+      "games": 40,
+      "flips": {
+        "gain": 3,
+        "regression": 2,
+        "bothWin": 34,
+        "bothLose": 1,
+        "gainEligible": 4,
+        "regressionEligible": 36
+      },
+      "gain": {
+        "count": 3,
+        "eligible": 4,
+        "ratePct": 75,
+        "ciLowPct": 30.0642,
+        "ciHighPct": 95.4413
+      },
+      "regression": {
+        "count": 2,
+        "eligible": 36,
+        "ratePct": 5.5556,
+        "ciLowPct": 1.537,
+        "ciHighPct": 18.1447
+      },
+      "netDeltaPp": 2.5
+    },
+    {
+      "id": "r314-rep2",
+      "group": "r314",
+      "games": 40,
+      "flips": {
+        "gain": 3,
+        "regression": 1,
+        "bothWin": 35,
+        "bothLose": 1,
+        "gainEligible": 4,
+        "regressionEligible": 36
+      },
+      "gain": {
+        "count": 3,
+        "eligible": 4,
+        "ratePct": 75,
+        "ciLowPct": 30.0642,
+        "ciHighPct": 95.4413
+      },
+      "regression": {
+        "count": 1,
+        "eligible": 36,
+        "ratePct": 2.7778,
+        "ciLowPct": 0.492,
+        "ciHighPct": 14.1697
+      },
+      "netDeltaPp": 5
+    },
+    {
+      "id": "r314-rep3",
+      "group": "r314",
+      "games": 40,
+      "flips": {
+        "gain": 4,
+        "regression": 1,
+        "bothWin": 33,
+        "bothLose": 2,
+        "gainEligible": 6,
+        "regressionEligible": 34
+      },
+      "gain": {
+        "count": 4,
+        "eligible": 6,
+        "ratePct": 66.6667,
+        "ciLowPct": 29.9993,
+        "ciHighPct": 90.3229
+      },
+      "regression": {
+        "count": 1,
+        "eligible": 34,
+        "ratePct": 2.9412,
+        "ciLowPct": 0.5211,
+        "ciHighPct": 14.9156
+      },
+      "netDeltaPp": 7.5
+    },
+    {
+      "id": "r314-rep4",
+      "group": "r314",
+      "games": 40,
+      "flips": {
+        "gain": 5,
+        "regression": 3,
+        "bothWin": 31,
+        "bothLose": 1,
+        "gainEligible": 6,
+        "regressionEligible": 34
+      },
+      "gain": {
+        "count": 5,
+        "eligible": 6,
+        "ratePct": 83.3333,
+        "ciLowPct": 43.6497,
+        "ciHighPct": 96.9947
+      },
+      "regression": {
+        "count": 3,
+        "eligible": 34,
+        "ratePct": 8.8235,
+        "ciLowPct": 3.0466,
+        "ciHighPct": 22.9605
+      },
+      "netDeltaPp": 5
+    }
+  ],
+  "overall": {
+    "gain": {
+      "n": 7,
+      "meanPct": 60.4762,
+      "sdPct": 19.3581,
+      "sePct": 7.3167,
+      "tCritical": 2.447,
+      "ciLowPct": 42.5723,
+      "ciHighPct": 78.3801,
+      "minPct": 33.3333,
+      "maxPct": 83.3333
+    },
+    "regression": {
+      "n": 7,
+      "meanPct": 4.5421,
+      "sdPct": 3.2636,
+      "sePct": 1.2335,
+      "tCritical": 2.447,
+      "ciLowPct": 1.5236,
+      "ciHighPct": 7.5605,
+      "minPct": 0,
+      "maxPct": 8.8235
+    },
+    "net": {
+      "n": 7,
+      "meanPct": 4.2857,
+      "sdPct": 3.4503,
+      "sePct": 1.3041,
+      "tCritical": 2.447,
+      "ciLowPct": 1.0946,
+      "ciHighPct": 7.4769,
+      "minPct": -2.5,
+      "maxPct": 7.5
+    }
+  },
+  "byGroup": [
+    {
+      "group": "r312",
+      "reps": 3,
+      "gain": {
+        "n": 3,
+        "meanPct": 41.1111,
+        "sdPct": 8.3887,
+        "sePct": 4.8432,
+        "tCritical": 4.303,
+        "ciLowPct": 20.2707,
+        "ciHighPct": 61.9515,
+        "minPct": 33.3333,
+        "maxPct": 50
+      },
+      "regression": {
+        "n": 3,
+        "meanPct": 3.8988,
+        "sdPct": 4.3378,
+        "sePct": 2.5044,
+        "tCritical": 4.303,
+        "ciLowPct": -6.8777,
+        "ciHighPct": 14.6753,
+        "minPct": 0,
+        "maxPct": 8.5714
+      },
+      "net": {
+        "n": 3,
+        "meanPct": 3.3333,
+        "sdPct": 5.2042,
+        "sePct": 3.0046,
+        "tCritical": 4.303,
+        "ciLowPct": -9.5956,
+        "ciHighPct": 16.2622,
+        "minPct": -2.5,
+        "maxPct": 7.5
+      }
+    },
+    {
+      "group": "r314",
+      "reps": 4,
+      "gain": {
+        "n": 4,
+        "meanPct": 75,
+        "sdPct": 6.8041,
+        "sePct": 3.4021,
+        "tCritical": 3.182,
+        "ciLowPct": 64.1747,
+        "ciHighPct": 85.8253,
+        "minPct": 66.6667,
+        "maxPct": 83.3333
+      },
+      "regression": {
+        "n": 4,
+        "meanPct": 5.0245,
+        "sdPct": 2.8344,
+        "sePct": 1.4172,
+        "tCritical": 3.182,
+        "ciLowPct": 0.5149,
+        "ciHighPct": 9.5341,
+        "minPct": 2.7778,
+        "maxPct": 8.8235
+      },
+      "net": {
+        "n": 4,
+        "meanPct": 5,
+        "sdPct": 2.0412,
+        "sePct": 1.0206,
+        "tCritical": 3.182,
+        "ciLowPct": 1.7524,
+        "ciHighPct": 8.2476,
+        "minPct": 2.5,
+        "maxPct": 7.5
+      }
+    }
+  ],
+  "signFlips": {
+    "netNegative": 1,
+    "gainZero": 0,
+    "regressionZero": 1
+  },
+  "census": {
+    "reps": 7,
+    "groups": 2,
+    "games": 280,
+    "gains": 23,
+    "regressions": 11
+  },
+  "notes": [
+    "Each replicate is one observation of the rate; its games are not treated as independent samples.",
+    "The interval on the mean uses the sample standard deviation (n-1) and a Student-t critical value for df=n-1.",
+    "Gain is over control-fail games and Regression is over control-win games, matching the R326 WikiTrace definition.",
+    "Replicates are grouped by store configuration so a configuration-dependent Gain gap is not averaged away."
+  ],
+  "limitations": [
+    "The seven replicates share one task set and one backbone (deepseek-flash); no second backbone and no second team rerun.",
+    "Replicates are archived runs at temperature zero, which is not bit-deterministic; the spread is measured, not simulated.",
+    "No model calls, no judge variance (execution scoring), and no board rank are claimed."
+  ]
+}
