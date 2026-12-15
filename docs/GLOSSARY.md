@@ -4562,3 +4562,16 @@ Two registered readings missed and are recorded as misses: the point estimate is
 stratum is the only harm (−31.25 pp, 5 of 16 games lost where the control solves 16/16); hard stratum
 +42.25 pp (109/258 vs 0/258). Against R186 on `deepseek-flash` (96.35% vs 71.90%, +24.45 pp), the mechanism
 travels on a second backbone while the weaker backbone stays 52.55 pp below flash in absolute terms.
+
+## Cost ledger (`R323.1`)
+
+Unit costs measured from committed bills: BIRD full dev $0.4603 / 1,534 tasks; tau2 official arm $0.3336 /
+40 tasks; ALFWorld flash pack arm $0.2085 / 274 games; ALFWorld flash three-arm round $0.8575; ALFWorld
+deepseek-v4-pro two-arm round $4.5823 (7.24x flash per game, 52.55pp lower absolute accuracy, so pro paid
+calls are frozen). Zero-call audit: all 5 harms per backbone are `steps=50`/`budget_exhausted` (pro all
+`examine`; flash examine 2, heat 2, cool 1); the easy-harm paid diagnosis is cancelled. Cost-optimal next
+package: P0 zero-call matrix projection + public ALFWorld QCRI 9/9 cross-model package (CNY 0); P1
+conditional one flash arm screened sequentially (CNY 3-5 expected, cap CNY 10); P2 confirm only if P1 clears
+(cap CNY 15); environment-blocked lane adapters deferred and screened at <=CNY 3/lane. Total: 2-4 rounds,
+CNY 0-10 expected, hard cap CNY 25; rules: register P50/cap/stop rule before every paid step, no silent cap
+increases.

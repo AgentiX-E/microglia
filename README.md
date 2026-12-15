@@ -1824,6 +1824,22 @@ workflow input (provider prefixes refused before the API call), and `aggregate.p
 two models — is in the same lane and covered by tests. The 2×2 model × harness cell is now read on two
 backbones for this contrast; the remaining harness cells are named in the internal roadmap.
 
+**Cost economics and the cheapest path to the next claim (R323.1).** Measured bills put the lane's unit
+economics at: BIRD full dev $0.4603 for 1,534 tasks (~$0.00030/task, ~CNY 0.0022), tau2 one official arm
+$0.3336 for 40 tasks (~CNY 0.060/task), ALFWorld flash pack arm $0.2085 for 274 games (~CNY 0.0055/game),
+ALFWorld flash three-arm round $0.8575 (~CNY 6.17), and ALFWorld `deepseek-v4-pro` two-arm round $4.5823
+(~CNY 32.99, 7.24x flash per game while 52.55pp lower in absolute accuracy). A zero-call audit of the paired
+R323/R186 episodes shows all five harms on each backbone are `steps=50`/`budget_exhausted` games (pro: 5/5
+`examine`; flash: examine 2, heat 2, cool 1), so the previously planned CNY 20 easy-harm diagnosis is
+cancelled and the harm is recorded as a known budget-loop limitation. The cost-optimal path is: P0 zero
+calls (offline matrix projection, harm audit, public ALFWorld QCRI 9/9 + cross-model package; 1-2 rounds,
+CNY 0); P1 only if a public comparison needs a new cell, one flash arm with a pre-registered sequential
+screen (CNY 3-5 expected, hard cap CNY 10); P2 confirm only if P1 clears (hard cap CNY 15); the six
+environment-blocked lane adapters are deferred and then screened at <=CNY 3/lane. Expected next package:
+2-4 rounds, CNY 0-10, hard cap CNY 25 (full checklist with external lanes expected CNY 40-60, cap <=CNY 100).
+Rules: no silent cap increases; every paid step registers P50, hard cap and stop rule before dispatch;
+`deepseek-v4-pro` new paid calls are frozen.
+
 ## Repository layout
 
 ```

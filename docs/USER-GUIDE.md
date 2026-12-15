@@ -10323,3 +10323,16 @@ point estimate is above the [+9.8, +31.8] pp band (Held branch still holds), and
 16,000 cap because the pro control spends 47.8 calls a game against the treatment's 34.9. Spend
 **$4.5823 ≈ ¥32.99** off-peak against ¥40, 0 truncated episodes, `pricing.matches: true` in all 16 slices;
 the reading is committed at `eval/results/history/alfworld-r323-reading.json`.
+
+**What does a reading cost, and what is the cheapest path to the next claim? (R323.1).** Measured unit costs
+from committed bills: BIRD full dev $0.4603 / 1,534 tasks (~CNY 0.0022/task), tau2 one official arm $0.3336 /
+40 tasks (~CNY 0.060/task), ALFWorld flash pack arm $0.2085 / 274 games (~CNY 0.0055/game), ALFWorld flash
+three-arm round $0.8575 (~CNY 6.17), and the `deepseek-v4-pro` cross-backbone round $4.5823 (~CNY 32.99,
+7.24x per game and 52.55pp lower absolute accuracy). Treating each stage's stop-loss cap as expected spend
+is what produced the earlier CNY 200-280 total; the expected-cost method plus a zero-call audit (all five
+harms per backbone are 50-step budget-exhausted games) cuts the next package to 2-4 rounds, CNY 0-10
+expected, hard cap CNY 25: P0 offline matrix projection + public package at CNY 0, then only if a specific
+comparison needs a cell, one flash arm screened sequentially under a pre-registered stop rule (CNY 3-5
+expected, cap CNY 10), confirmation cap CNY 15. Environment-blocked lanes are deferred and screened at
+<=CNY 3 each once reachable. Hard caps may not be raised silently; `deepseek-v4-pro` new paid calls are
+frozen.
