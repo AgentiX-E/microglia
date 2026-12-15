@@ -3620,3 +3620,59 @@ it is bought.
 **The reusable clause.** Every registration from here states its **ceiling** — the fraction of the pool the mechanism can
 reach — beside its price, and a ceiling below the mde is a null by construction rather than a null to be discovered at
 ¥1.4 a round.
+
+## R323 — the forward arm on a second backbone: does the +24.45 pp travel to `deepseek-v4-pro`?
+
+**Registered** 2026-12-15, before any arm on this backbone has been driven. The board's only full-qualification gain is
+R186's +24.45 pp on `deepseek-flash` (274 games, 95% CI [18.98, 29.93], mde 8.97 pp). A gain measured on one backbone is a
+gain about one backbone until it is repeated on another, which is what the 2×2 model × harness cell asks for.
+
+**The instrument gap this registration closes first, at ¥0.00.** `agent.py`'s `bill_of` priced every run at the rate
+card's `defaultModel` whatever model the header named: invisible on the default model, and a 4.4× understatement on
+`deepseek-v4-pro` input (3.3× on output) in the very run a backbone comparison exists to buy. `bill_of` now reads the
+model's own row and returns `pricing: {card, pricedAs, matches}`, the shape `pricingFor` already gives the TypeScript
+lanes; a model with no row is priced at the default row and `matches: false` says so. `alfworld.yml` gains a `backbone`
+input (`''` = the lane's default, a bare `<model-id>` = that model on the same host; a provider prefix is refused until
+the lane holds a second credential), paid for at the 25-input cap by moving `trace` to `vars.ALFWORLD_TRACE`, and
+`alf_dispatch.py --backbone` refuses a prefix, whitespace or a backbone with no pass to drive before the API call.
+`aggregate.py` records the backbone in every reading and refuses a pair whose arms were driven by two models.
+
+**Design — R186's two arms and nothing else moved.** `always-in@kind+anyline` (`banks/bank-putscope-2.json`, sha256
+`a14b823476440f48a6ceff193b58d98085b17ca232509b05fec16d4c75158c0c`: two 354-character entries, the `put` entry gated to
+the `put` kind, rendered pack 551 characters) against `none@anyline`; `any-line` parser, cap 50, no guard, no ledger,
+seed 20261120, temperature 0, `max_tokens` 256, thinking disabled. Both corpus sections are bought (`134` held-out and
+`140` seen) as two sweeps so the 274-game pair is the same population R186 read; the backbone is `deepseek-v4-pro` on
+the same host and credential. Two sweeps × two arms × four shards = 16 jobs, 548 games.
+
+**Registered readings.**
+
+1. **Replication**: paired delta **≥ +10.0 pp** with 95% CI excluding zero, and the point estimate inside **[+9.8,
+   +31.8] pp** (0.4× to 1.3× of R186's +24.45 pp).
+2. **The stronger name is the weaker baseline**: `none@anyline` ≤ **70.0%** and `always-in@kind+anyline` ≤ **95.0%**
+   against R186's 71.90% and 96.35%. R82 measured `deepseek-v4-pro` 6.00 pp below `deepseek-flash` on BIRD at one
+   prompt; this reading says whether that ordering carries to this corpus.
+3. **Instrument**: every slice's summary names `deepseek-v4-pro`, its bill carries `pricing.matches: true` and band
+   `off_peak`; treatment carries 551 characters × 1 entry on all 274 games, control 0 × 0; zero truncated episodes;
+   calls ≤ **16,000**.
+4. **Cost**: spend ≤ **¥40.00**. Off-peak forecast ≈ **¥20**: R186's 17,916 calls cost $0.8575 on `deepseek-flash`;
+   `deepseek-v4-pro` off-peak rows are 4.4× the miss rate, 7.3× the hit rate and 3.3× the out rate, and the two arms
+   buy fewer calls than R186's three, which lands near $2.6–2.8 ≈ ¥19–20.
+5. **The pack engages and rarely harms**: engagement ≥ **50%** of 274 games, harm share ≤ **5.0%** (R186: 92.3%,
+   1.98%).
+
+**Refutation, in the order that decides the sentence.**
+
+- **Void** — any slice lacks a model or pricing record, the treatment's pack is not 551 characters × 1 entry, a slice
+  was billed in the peak band, or the arms do not tile 274 games. Then no sentence about the backbone is available.
+- **Does not travel** — the paired 95% interval includes zero, or the point estimate is below **+5.0 pp**. Then the
+  +24.45 pp is a property of the backbone it was measured on rather than of the memory mechanism; the next step is to
+  name the interaction, not to re-buy this cell.
+- **Attenuated** — point estimate in **[+5.0, +10.0) pp** with an interval excluding zero. The gain is positive and
+  smaller; it is reported as a scaling reading and supports no cross-model SOTA claim on its own.
+- **Held** — point estimate ≥ +10.0 pp with an interval excluding zero. The memory mechanism travels across backbones
+  and the 2×2 model × harness cell is complete on two models.
+
+**Ceiling and price.** The treatment's ceiling is bounded by the 1 − control failure share of the shared games: with a
+control near R186's 71.90% the split can hold at most +28.1 pp, above the +10 pp reading; at a control near 95% it could
+not, and reading 2 would fail before the delta did. Price ≤ **¥40.00** off-peak (forecast ¥20), 16 jobs, 0 model calls
+for the instrument work.

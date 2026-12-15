@@ -503,6 +503,27 @@ class BillTest(unittest.TestCase):
         bill = agent.bill_of(self.card, 10, 999, 0, self.monday_12)
         self.assertGreaterEqual(bill["usd"], 0)
 
+    def test_the_bill_reads_the_named_models_own_row(self):
+        # R323's instrument gap: the bill priced every run at the default row, so a stronger backbone's run
+        # would have reported the weaker model's cost while its header named the model it actually called.
+        off = agent.bill_of(self.card, 1_000_000, 0, 0, self.monday_12, model="deepseek-v4-pro")
+        peak = agent.bill_of(self.card, 1_000_000, 0, 0, self.monday_02, model="deepseek-v4-pro")
+        self.assertEqual(off["usd"], 0.66)
+        self.assertEqual(peak["usd"], 1.32)
+        self.assertEqual(off["pricing"], {"card": "deepseek-rate-card", "pricedAs": "deepseek-v4-pro", "matches": True})
+
+    def test_a_model_without_a_row_is_priced_at_the_default_and_says_so(self):
+        bill = agent.bill_of(self.card, 1_000_000, 0, 0, self.monday_12, model="mystery-model")
+        self.assertEqual(bill["usd"], 0.15)
+        self.assertEqual(
+            bill["pricing"],
+            {"card": "deepseek-rate-card", "pricedAs": "deepseek-flash", "matches": False},
+        )
+
+    def test_a_bill_that_names_no_model_is_the_default_row(self):
+        bill = agent.bill_of(self.card, 1_000_000, 0, 0, self.monday_12)
+        self.assertEqual(bill["pricing"], {"card": "deepseek-rate-card", "pricedAs": "deepseek-flash", "matches": True})
+
     def test_a_malformed_card_raises(self):
         path = HERE / "not-a-card.json"
         try:
@@ -1265,6 +1286,82 @@ class MainTest(unittest.TestCase):
         self.assertEqual(summary["calls"], 0)
         self.assertEqual(summary["bill"]["usd"], 0.0)
         self.assertEqual(summary["arm"], "none")
+
+    def test_a_named_backbone_is_named_in_the_summary_and_billed_from_its_own_row(self):
+        def chat(messages, model, api_key, timeout):
+            return (
+                "> take apple 1 from countertop 1",
+                {
+                    "prompt_tokens": 1_000_000,
+                    "completion_tokens": 1_000_000,
+                    "prompt_cache_hit_tokens": 0,
+                    "prompt_cache_miss_tokens": 1_000_000,
+                },
+                0,
+            )
+
+        agent.chat = chat
+        original_key = os.environ.get("DEEPSEEK_API_KEY")
+        os.environ["DEEPSEEK_API_KEY"] = "test-key"
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(
+                    self.run_main(
+                        [
+                            "--arm", "none", "--policy", "model", "--model", "deepseek-v4-pro",
+                            "--games", "1", "--out", str(self.out),
+                        ]
+                    ),
+                    0,
+                )
+        finally:
+            if original_key is None:
+                os.environ.pop("DEEPSEEK_API_KEY", None)
+            else:
+                os.environ["DEEPSEEK_API_KEY"] = original_key
+        summary = json.loads(self.out.read_text(encoding="utf-8"))["summary"]
+        self.assertEqual(summary["model"], "deepseek-v4-pro")
+        self.assertEqual(
+            summary["bill"]["pricing"],
+            {"card": "deepseek-rate-card", "pricedAs": "deepseek-v4-pro", "matches": True},
+        )
+        usage = summary["usage"]
+        rates = agent.load_rate_card()["prices"]["deepseek-v4-pro"][summary["bill"]["band"]]
+        expected = round(
+            usage["cache_hit_tokens"] / 1_000_000 * rates["hit"]
+            + usage["cache_miss_tokens"] / 1_000_000 * rates["miss"]
+            + usage["completion_tokens"] / 1_000_000 * rates["out"],
+            6,
+        )
+        self.assertGreater(usage["prompt_tokens"], 0)
+        self.assertAlmostEqual(summary["bill"]["usd"], expected, places=6)
+
+    def test_an_empty_backbone_variable_is_the_default_model(self):
+        def chat(messages, model, api_key, timeout):
+            return "> take apple 1 from countertop 1", {"prompt_tokens": 1, "completion_tokens": 1}, 0
+
+        agent.chat = chat
+        original_key = os.environ.get("DEEPSEEK_API_KEY")
+        original_model = os.environ.get("ALFWORLD_MODEL")
+        os.environ["DEEPSEEK_API_KEY"] = "test-key"
+        os.environ["ALFWORLD_MODEL"] = ""
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(
+                    self.run_main(["--arm", "none", "--policy", "model", "--games", "1", "--out", str(self.out)]),
+                    0,
+                )
+        finally:
+            if original_key is None:
+                os.environ.pop("DEEPSEEK_API_KEY", None)
+            else:
+                os.environ["DEEPSEEK_API_KEY"] = original_key
+            if original_model is None:
+                os.environ.pop("ALFWORLD_MODEL", None)
+            else:
+                os.environ["ALFWORLD_MODEL"] = original_model
+        summary = json.loads(self.out.read_text(encoding="utf-8"))["summary"]
+        self.assertEqual(summary["model"], "deepseek-flash")
 
     def test_a_seed_pass_reproduces_a_floor_that_agrees(self):
         self.assertEqual(self.run_main(["--arm", "none", "--policy", "first", "--games", "1", "--out", str(self.out)]), 0)

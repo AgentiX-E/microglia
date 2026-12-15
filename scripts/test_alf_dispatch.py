@@ -461,6 +461,36 @@ class SplitTest(unittest.TestCase):
         )
         self.assertEqual(named, ["none", "always-in"])
 
+    def test_the_payload_carries_a_named_backbone_and_leaves_the_default_unset(self):
+        inputs = lane.payload(arguments("--sweep", "true", "--rules", "b.json", "--backbone", "deepseek-v4-pro"))
+        self.assertEqual(inputs["backbone"], "deepseek-v4-pro")
+        default = lane.payload(arguments("--sweep", "true", "--rules", "b.json"))
+        self.assertNotIn("backbone", default)
+
+    def test_a_provider_prefix_is_refused_before_the_dispatch_is_bought(self):
+        message = self.refuse("--sweep", "true", "--rules", "b.json", "--backbone", "zhipu:glm-4.7-flashx")
+        self.assertIn("provider prefix", message)
+        self.assertIn("one host", message)
+
+    def test_a_blank_or_spaced_backbone_is_refused(self):
+        blank = self.refuse("--sweep", "true", "--rules", "b.json", "--backbone", "   ")
+        self.assertIn("blank", blank)
+        spaced = self.refuse("--sweep", "true", "--rules", "b.json", "--backbone", "deepseek v4")
+        self.assertIn("whitespace", spaced)
+
+    def test_a_backbone_with_no_pass_to_drive_is_refused(self):
+        message = self.refuse("--backbone", "deepseek-v4-pro")
+        self.assertIn("--sweep or --games", message)
+
+    def test_a_bare_model_id_on_a_driven_pass_is_accepted(self):
+        named = lane.check(
+            arguments("--sweep", "true", "--arms", '["none","always-in"]',
+                      "--rules", "eval/drivers/alfworld/banks/distilled.json",
+                      "--backbone", "deepseek-v4-pro", "--parser", "any-line"),
+            tree=self.root,
+        )
+        self.assertEqual(named, ["none", "always-in"])
+
     def test_the_payload_names_the_section_and_its_published_size(self):
         inputs = lane.payload(
             arguments("--sweep", "true", "--rules", "b.json", "--split", "eval_in_distribution")

@@ -130,6 +130,9 @@ def load_slices(
     caps: "dict[str, int]" = {}
     label_caps: "dict[str, set[int]]" = {}
     label_banks: "dict[str, set[str]]" = {}
+    # Which backbone drove each slice. A label is one harness, and two backbones under one label would pool two
+    # models into one rate; two arms of one pair on two backbones would call a model difference a treatment delta.
+    label_models: "dict[str, set[str | None]]" = {}
     for path in paths:
         payload = json.loads(path.read_text(encoding="utf-8"))
         summary = payload.get("summary") or {}
@@ -177,6 +180,10 @@ def load_slices(
         if not isinstance(bank, str):
             fail(f"{path}: summary.bank_digest is {bank!r}, which is not a bank digest")
         label_banks.setdefault(label, set()).add(bank)
+        model = summary.get("model")
+        if model is not None and (not isinstance(model, str) or model == ""):
+            fail(f"{path}: summary.model is {model!r}, which is not a model id")
+        label_models.setdefault(label, set()).add(model)
         channel = summary.get("parser") or REFERENCE_PARSER
         if channel not in PARSERS:
             fail(f"{path}: summary.parser is {channel!r}, which is not one of {PARSERS}")
@@ -207,6 +214,7 @@ def load_slices(
                 # reads a different entry, so grouping on the pack would refuse the very round the guard exists for.
                 episode.setdefault("bank_digest", bank)
                 episode.setdefault("max_steps", cap)
+                episode.setdefault("model", model)
         # The header's own claim about the guard, held to its episodes. Both are written by one flag in one process, so
         # a disagreement is a file that was merged, resumed across a change, or edited -- and joining it would report an
         # arm under a state its own games did not run in. The lane's precedent is a bank swapped under an unchanged
@@ -430,6 +438,18 @@ def load_slices(
         fail(
             f"one arm cannot span two banks ({listed}); a label is one pack, so re-drive the slice or give the new "
             "bank a label of its own rather than averaging two prompts into one rate"
+        )
+    # The backbone is the sixth knob and the largest: a label that spans two models averages two readers of the
+    # same prompt into one rate, and the pool would be reported as a treatment's when half of it was arithmetic.
+    model_span = sorted(label for label, seen in label_models.items() if len(seen) > 1)
+    if model_span:
+        listed = ", ".join(
+            f"{label}: {sorted(label_models[label], key=lambda value: '' if value is None else value)}"
+            for label in model_span
+        )
+        fail(
+            f"one arm cannot span two models ({listed}); a label is one backbone, so drive the backbone under its own "
+            "run rather than averaging two models into one rate"
         )
     return relabel(grouped, arm_specs)
 
@@ -762,6 +782,19 @@ def parsers(grouped: "dict[str, list[dict]]") -> "dict[str, str]":
     """
     return {
         arm: "+".join(sorted({str(episode.get("parser") or REFERENCE_PARSER) for episode in episodes}))
+        for arm, episodes in grouped.items()
+    }
+
+
+def models(grouped: "dict[str, list[dict]]") -> "dict[str, str]":
+    """Which backbone drove each arm, from the episodes rather than from the labels.
+
+    The sixth harness knob and the only one that changes the model itself: the reading carries the arm's model
+    so a delta is attributable to the backbone it was measured on, and an empty value is the artefact before the
+    field existed rather than a guess at a name.
+    """
+    return {
+        arm: "+".join(sorted({str(episode.get("model") or "") for episode in episodes}))
         for arm, episodes in grouped.items()
     }
 
@@ -1138,8 +1171,15 @@ def main() -> int:
 
     # The counters belong to the arm rather than to a pair, so they are computed once per arm over
     # everything the dispatch produced and printed beside the readings rather than inside one of them.
+    model_of = models(grouped)
     readings = []
     for treatment, control in pairs:
+        if model_of.get(treatment) != model_of.get(control):
+            fail(
+                f"the two arms were driven by different models ({treatment}: {model_of.get(treatment)!r}, "
+                f"{control}: {model_of.get(control)!r}); a delta across two backbones is a comparison of models "
+                "rather than of the treatment, so each backbone is joined on its own"
+            )
         left = tile(grouped[treatment], arguments.expect, treatment)
         right = tile(grouped[control], arguments.expect, control)
         shared = shared_games(left, right)
@@ -1159,6 +1199,7 @@ def main() -> int:
             {
                 "treatment": treatment,
                 "control": control,
+                "model": model_of[treatment] or None,
                 "games": len(shared),
                 "wins": {treatment: wins_left, control: wins_right},
                 "rate": {treatment: round(wins_left / len(shared), 4), control: round(wins_right / len(shared), 4)},

@@ -96,6 +96,31 @@ class SliceTest(unittest.TestCase):
         path = self.write("s-f.json", {"summary": summary("sham"), "episodes": [episode("g1", True)]})
         self.assertEqual(sorted(aggregate.load_slices([path])), ["sham"])
 
+    def test_a_model_that_is_not_an_id_is_refused(self):
+        # The backbone is read as a label rather than trusted: a number here would compare equal to nothing
+        # and pool two models under an unknown name instead of refusing the slice.
+        path = self.write("s-model-bad.json", {"summary": summary("none", model=7), "episodes": [episode("g1", True)]})
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed), self.assertRaises(SystemExit):
+            aggregate.load_slices([path])
+        self.assertIn("not a model id", printed.getvalue())
+
+    def test_one_arm_cannot_span_two_models(self):
+        # A label is one harness: two slices of the same arm on two backbones average two models into one
+        # rate, and the rate would read as a treatment's when half of it was a different model.
+        first = self.write(
+            "s-m1.json",
+            {"summary": summary("always-in", model="deepseek-flash"), "episodes": [episode("g1", True)]},
+        )
+        second = self.write(
+            "s-m2.json",
+            {"summary": summary("always-in", model="deepseek-v4-pro"), "episodes": [episode("g2", False)]},
+        )
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed), self.assertRaises(SystemExit):
+            aggregate.load_slices([first, second])
+        self.assertIn("cannot span two models", printed.getvalue())
+
     def test_an_unknown_arm_is_refused(self):
         path = self.write("s-c.json", {"summary": summary("placebo"), "episodes": [episode("g1", True)]})
         with self.assertRaises(SystemExit):
@@ -1146,6 +1171,40 @@ class MainTest(unittest.TestCase):
             self.run_main(
                 ["--input", str(treatment), "--input", str(control), "--compare", "always-in,none;placebo,none", "--rounds", "50"]
             )
+
+    def test_a_paired_reading_names_the_backbone_it_was_measured_on(self):
+        games = ["g1", "g2"]
+        treatment = self.write(
+            "m-a.json",
+            {"summary": summary("always-in", model="deepseek-v4-pro"),
+             "episodes": [episode(g, g == "g1", digest=f"a{g}") for g in games]},
+        )
+        control = self.write(
+            "m-b.json",
+            {"summary": summary("none", model="deepseek-v4-pro"),
+             "episodes": [episode(g, g == "g2", digest=f"b{g}") for g in games]},
+        )
+        out = HERE / "model-reading.json"
+        self.paths.append(out)
+        self.run_main(
+            ["--input", str(treatment), "--input", str(control), "--compare", "always-in,none",
+             "--rounds", "50", "--out", str(out)]
+        )
+        reading = json.loads(out.read_text(encoding="utf-8"))["readings"][0]
+        self.assertEqual(reading["model"], "deepseek-v4-pro")
+
+    def test_two_arms_on_two_models_are_not_a_paired_reading(self):
+        treatment, control = self.slices([True], [False])
+        for path, model in ((treatment, "deepseek-flash"), (control, "deepseek-v4-pro")):
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload["summary"]["model"] = model
+            path.write_text(json.dumps(payload), encoding="utf-8")
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed), self.assertRaises(SystemExit):
+            self.run_main(
+                ["--input", str(treatment), "--input", str(control), "--compare", "always-in,none", "--rounds", "50"]
+            )
+        self.assertIn("different models", printed.getvalue())
 
     def test_a_malformed_pair_is_refused_rather_than_unpacked(self):
         # `--compare always-in` names one arm where a pair was wanted. Unpacking it raises a ValueError

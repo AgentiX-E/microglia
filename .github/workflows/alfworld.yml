@@ -43,10 +43,10 @@ on:
         description: 'path to a rendered rule bank, relative to the repository root'
         required: false
         default: ''
-      trace:
-        description: 'print the first N replies; a calibration reads three before it reads its score'
+      backbone:
+        description: 'model this dispatch buys on the lane host: empty is the default, a bare <model-id> is another model on the same host (a provider prefix is refused until the lane holds a second credential)'
         required: false
-        default: '0'
+        default: ''
       train:
         description: 'games to drive on valid_seen for distillation; empty skips the rule-bank jobs'
         required: false
@@ -472,7 +472,10 @@ jobs:
           SHARD: ${{ inputs.shard }}
           MAX_STEPS: ${{ inputs.max_steps }}
           RULES: ${{ inputs.rules }}
-          TRACE: ${{ inputs.trace }}
+          # The trace knob moved to a repository variable when the backbone took its workflow_dispatch slot
+          # (R323): GitHub caps a dispatch at twenty-five inputs, and backbone is the one a dispatch must name.
+          TRACE: ${{ vars.ALFWORLD_TRACE || '0' }}
+          ALFWORLD_MODEL: ${{ inputs.backbone }}
           SPLIT: ${{ inputs.split }}
           PARSER: ${{ inputs.parser }}
           GUARD: ${{ inputs.guard_commandless }}
@@ -484,6 +487,13 @@ jobs:
           if [ -z "${DEEPSEEK_API_KEY}" ]; then
             echo "::error::a calibration needs DEEPSEEK_API_KEY"
             exit 1
+          fi
+          # The backbone's own refusal, in the job rather than only in the dispatcher: the workflow is also
+          # dispatchable from the web, and one credential serves one host.
+          if [ -n "${ALFWORLD_MODEL:-}" ]; then
+            case "${ALFWORLD_MODEL}" in
+              *:*) echo "::error::backbone=${ALFWORLD_MODEL} names a provider prefix this lane has no credential for"; exit 1 ;;
+            esac
           fi
           # An empty `arm` input is not an arm: it is a dispatch that forgot one, and defaulting it to
           # `none` would produce a control somebody believes is a treatment.
@@ -819,6 +829,7 @@ jobs:
           GATE_SHARE: ${{ inputs.gate_share }}
           GATE_KIND: ${{ inputs.gate_kind }}
           PARSER: ${{ inputs.parser }}
+          ALFWORLD_MODEL: ${{ inputs.backbone }}
           SPLIT: ${{ inputs.split }}
           SPLIT_GAMES: ${{ inputs.split_games }}
           GUARD: ${{ inputs.guard_commandless }}
@@ -830,6 +841,11 @@ jobs:
           if [ -z "${DEEPSEEK_API_KEY}" ]; then
             echo "::error::a sweep needs DEEPSEEK_API_KEY"
             exit 1
+          fi
+          if [ -n "${ALFWORLD_MODEL:-}" ]; then
+            case "${ALFWORLD_MODEL}" in
+              *:*) echo "::error::backbone=${ALFWORLD_MODEL} names a provider prefix this lane has no credential for"; exit 1 ;;
+            esac
           fi
           # The section and its own size arrive together, and a sweep may not name one without the other: twelve
           # jobs driving 134 games of a 140-game section produce a reading whose denominator is the default rather

@@ -71,7 +71,10 @@ def parser():
     result.add_argument("--shard", default="0/1")
     result.add_argument("--max-steps", dest="max_steps", default="50")
     result.add_argument("--rules", default="")
-    result.add_argument("--trace", default="0")
+    # The backbone this dispatch buys its pass on. Empty is the lane's default model; a bare `<model-id>` is
+    # another model on the same host, priced from its own row of the rate card. A provider prefix is refused
+    # here because the lane holds one credential and one endpoint: a prefix would move the name and not the host.
+    result.add_argument("--backbone", default="")
     result.add_argument("--train", default="")
     result.add_argument("--sweep", default="")
     result.add_argument("--chain", default="")
@@ -150,6 +153,24 @@ def check(arguments, tree=None):
         raise Refused("a dispatch with games but no arm is a calibration of nothing")
     if arguments.arm not in ("",) + ARMS:
         raise Refused(f"{arguments.arm} is not an arm this lane has; it has {list(ARMS)}")
+    if arguments.backbone:
+        # A backbone is one closed vocabulary like the parser's: a bare model id on this lane's host, or unset.
+        # A provider prefix is refused before the API call because the lane holds one credential and one host, so
+        # `zhipu:<model>` would send this host's key to a model it cannot serve and spend a dispatch learning it.
+        backbone = arguments.backbone.strip()
+        if not backbone:
+            raise Refused("--backbone is blank; leave it unset for the default model or name a model id")
+        if ":" in backbone:
+            raise Refused(
+                f"--backbone {arguments.backbone!r} names a provider prefix; this lane has one host and one credential, "
+                "so its vocabulary is a bare <model-id> on that host or unset"
+            )
+        if any(character.isspace() for character in backbone):
+            raise Refused(f"--backbone {arguments.backbone!r} is not one model id; it carries whitespace")
+        if not (arguments.sweep or arguments.games):
+            # A backbone swaps the model a driven pass calls; a dispatch with neither a sweep nor a calibration has
+            # no pass for it to reach, and a flag that travels to no job is a configuration nobody bought.
+            raise Refused("--backbone changes the model a pass calls, so it needs --sweep or --games to drive")
     named = sweep_arms(arguments.arms) if arguments.arms else []
     if arguments.control_run:
         # The flag used to be accepted and sent, and the workflow declared no such input, so it was dropped
@@ -338,7 +359,6 @@ def payload(arguments):
         "shard": arguments.shard,
         "max_steps": arguments.max_steps,
         "rules": arguments.rules,
-        "trace": arguments.trace,
         "train": arguments.train,
         "sweep": arguments.sweep,
         "chain": arguments.chain,
@@ -362,6 +382,7 @@ def payload(arguments):
         # The size travels with the section, because the workflow's join tiles to it and a section without its
         # published size is a sweep whose twelve jobs drive one number and whose reading checks another.
         ("split_games", str(SPLIT_SIZES[section]) if arguments.split else ""),
+        ("backbone", arguments.backbone.strip()),
     )
     for key, value in named:
         if value:

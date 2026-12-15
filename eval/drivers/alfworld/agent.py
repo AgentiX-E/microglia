@@ -266,11 +266,28 @@ def is_peak(card: dict, now: "datetime | None" = None) -> bool:
     )
 
 
-def bill_of(card: dict, prompt: int, cached: int, completion: int, now: "datetime | None" = None) -> dict:
-    """What the tokens cost, in the band they were spent in, with the other band beside it."""
+def bill_of(
+    card: dict,
+    prompt: int,
+    cached: int,
+    completion: int,
+    now: "datetime | None" = None,
+    model: "str | None" = None,
+) -> dict:
+    """What the tokens cost, in the band they were spent in, with the other band beside it.
+
+    The card holds one price row per model the host publishes, and the bill reads the row for the model
+    the run actually called. Until R323 this function priced every run at `defaultModel`: on the weaker
+    model the two rows agree, so no reading could see it, and on `deepseek-v4-pro` the same bill would
+    have understated input by 4.4x and output by 3.3x while naming the stronger model in the header.
+    A model with no row is billed at the default row and the returned `pricing` says so, the same
+    contract `pricingFor` gives the TypeScript lanes: a number with an assumption names the assumption.
+    """
     peak = is_peak(card, now)
-    rates = card["prices"][card["defaultModel"]]["peak" if peak else "off_peak"]
-    other = card["prices"][card["defaultModel"]]["off_peak" if peak else "peak"]
+    requested = model or card["defaultModel"]
+    priced = requested if requested in card["prices"] else card["defaultModel"]
+    rates = card["prices"][priced]["peak" if peak else "off_peak"]
+    other = card["prices"][priced]["off_peak" if peak else "peak"]
     uncached = max(0, prompt - cached)
 
     def price(rate: dict) -> float:
@@ -286,6 +303,11 @@ def bill_of(card: dict, prompt: int, cached: int, completion: int, now: "datetim
         "band": "peak" if peak else "off_peak",
         "rates": rates,
         "usd_in_other_band": price(other),
+        "pricing": {
+            "card": str(card.get("name", "")),
+            "pricedAs": priced,
+            "matches": priced == requested,
+        },
     }
 
 
@@ -1423,7 +1445,13 @@ def pass_summary(
         key: sum(episode["usage"][key] for episode in episodes)
         for key in ("prompt_tokens", "completion_tokens", "cache_hit_tokens", "cache_miss_tokens")
     }
-    bill = bill_of(card, usage["prompt_tokens"], usage["cache_hit_tokens"], usage["completion_tokens"])
+    bill = bill_of(
+        card,
+        usage["prompt_tokens"],
+        usage["cache_hit_tokens"],
+        usage["completion_tokens"],
+        model=header.get("model"),
+    )
     low, high = wilson(wins, len(episodes))
     prefix_chars = [episode["prefix_chars"] for episode in episodes if episode["prefix_chars"]]
     summary = dict(header)
@@ -1577,7 +1605,7 @@ def main() -> int:
         "other renderers use",
     )
     parser.add_argument("--seed", type=int, default=20261120)
-    parser.add_argument("--model", default=os.environ.get("ALFWORLD_MODEL", DEFAULT_MODEL))
+    parser.add_argument("--model", default=os.environ.get("ALFWORLD_MODEL") or DEFAULT_MODEL)
     parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--assert-floor", default="", help="a floor json the seed policy must reproduce")
     parser.add_argument(

@@ -193,7 +193,8 @@ class WorkflowTest(unittest.TestCase):
              "--train", "140", "--chain", "true", "--train-shards", '["0"]', "--train-run-ids", "1",
              "--bank-only", "true", "--distill-kinds", "put", "--top-k", "1", "--gate-share", "0.2",
              "--gate-kind", "true", "--not-before", "01:00"],
-            ["--arm", "none", "--games", "134", "--shard", "0/4", "--max-steps", "50", "--trace", "3"],
+            ["--arm", "none", "--games", "134", "--shard", "0/4", "--max-steps", "50",
+             "--backbone", "deepseek-v4-pro"],
         ):
             named |= set(lane.payload(lane.parser().parse_args(argv)))
         self.assertGreaterEqual(len(named), 20, "the payload builder stopped emitting the inputs it used to")

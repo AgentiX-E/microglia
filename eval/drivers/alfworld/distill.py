@@ -609,7 +609,11 @@ def main() -> int:
 
     card = driver.load_rate_card()
     bill = driver.bill_of(
-        card, result["usage"]["prompt_tokens"], result["usage"]["cache_hit_tokens"], result["usage"]["completion_tokens"]
+        card,
+        result["usage"]["prompt_tokens"],
+        result["usage"]["cache_hit_tokens"],
+        result["usage"]["completion_tokens"],
+        model=arguments.model,
     )
     payload = {
         "schema": SCHEMA,
