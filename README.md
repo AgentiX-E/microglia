@@ -1804,6 +1804,26 @@ p 0.0351, one of six descriptive strata, not multiplicity-corrected). The verdic
 aggregate, and no deployable content signal separates the rest. `--check` rebuilds the record byte
 for byte and runs in `pnpm check`, `ci.yml` and `host-arms.yml`.
 
+**Does the ALFWorld gain travel to a second backbone? Yes — and it grows where the backbone is weaker (R323).**
+`prereg`-style registration is in `eval/drivers/alfworld/REGISTRATION.md` (R323) and the committed reading is
+`eval/results/history/alfworld-r323-reading.json`. The same pack (`banks/bank-putscope-2.json`, 551 characters
+× 1 entry) against `none@anyline` was driven on `deepseek-v4-pro` over the same 274 games (134 held out +
+140 seen), `any-line`, cap 50, seed 20261120, temperature 0, two sweeps of two arms × four shards. Read:
+**120/274 (43.80%) vs 16/274 (5.84%)**, paired **+37.96 pp** [+31.75, +44.16], p = 0.0, discordant 109 + 5,
+mde 10.92 pp; held-out +33.58 pp, seen +42.14 pp; engagement 97.08%, harm share 1.88%. Against R186's
+`deepseek-flash` cell (264/274 = 96.35% vs 197/274 = 71.90%, +24.45 pp), the gain is positive on both
+backbones and larger on the weaker one, while the weaker backbone stays far below the stronger one in absolute
+terms (43.80% vs 96.35%). The control on `pro` solves **16/16 easy games** and the pack costs 5 of them
+(−31.25 pp easy stratum), the join's only harm. Two registered readings missed and are recorded as misses,
+not rounded into holds: R1's point estimate sits 6.16 pp above the [+9.8, +31.8] pp band (direction and CI
+hold the Held branch), and R3's call cap of 16,000 was exceeded at **22,657 calls** because the weaker
+control spends 47.8 calls a game against the treatment's 34.9. Spend **$4.5823 ≈ ¥32.99** off-peak against the
+¥40 ceiling (forecast ¥20), 0 truncated episodes, `pricing.matches: true` in all 16 slices. The instrument
+fix that preceded the dispatch — model-aware `bill_of` with `pricing: {card, pricedAs, matches}`, a `backbone`
+workflow input (provider prefixes refused before the API call), and `aggregate.py` refusing a pair driven by
+two models — is in the same lane and covered by tests. The 2×2 model × harness cell is now read on two
+backbones for this contrast; the remaining harness cells are named in the internal roadmap.
+
 ## Repository layout
 
 ```

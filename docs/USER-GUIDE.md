@@ -10308,3 +10308,18 @@ rules name none read −5.12pp [−9.55, −0.69] MDE 6.34 (raw p 0.0351, one of
 Verdict `no-gate`; the command refuses a non-integer fold, an empty database id, an empty gold
 statement and a repeated case id, and `--check` rebuilds the record byte for byte.
 
+
+**Does the ALFWorld gain travel to a second backbone? (R323).** The same 551-character rule pack was paired
+against `none@anyline` on `deepseek-v4-pro` over the same 274 games (134 held out + 140 seen), with the
+lane's first model-aware bill: `bill_of` now prices the model named in the header from its own rate-card row
+and returns `pricing: {card, pricedAs, matches}` (a model without a row is priced at the default and says
+`matches: false`), the workflow's `backbone` input passes a bare model id on the same host and refuses a
+provider prefix, and `aggregate.py` records the backbone in every reading and refuses a pair whose arms were
+driven by two models. Read: **120/274 (43.80%) vs 16/274 (5.84%)**, **+37.96 pp** [+31.75, +44.16], p = 0.0,
+mde 10.92 pp, engagement 97.08%, harm 1.88%; held-out +33.58 pp, seen +42.14 pp. The gain travels and is
+larger where the backbone is weaker, but the weaker backbone stays 52.55 pp below flash's absolute treatment
+rate (96.35%), and the pack loses 5 of 16 easy games the control solves. Two registered rows missed: the
+point estimate is above the [+9.8, +31.8] pp band (Held branch still holds), and **22,657 calls** exceed the
+16,000 cap because the pro control spends 47.8 calls a game against the treatment's 34.9. Spend
+**$4.5823 ≈ ¥32.99** off-peak against ¥40, 0 truncated episodes, `pricing.matches: true` in all 16 slices;
+the reading is committed at `eval/results/history/alfworld-r323-reading.json`.

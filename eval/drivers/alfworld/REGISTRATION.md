@@ -3676,3 +3676,73 @@ the same host and credential. Two sweeps × two arms × four shards = 16 jobs, 5
 control near R186's 71.90% the split can hold at most +28.1 pp, above the +10 pp reading; at a control near 95% it could
 not, and reading 2 would fail before the delta did. Price ≤ **¥40.00** off-peak (forecast ¥20), 16 jobs, 0 model calls
 for the instrument work.
+
+## R323, read back — the gain travels, twice its registered band, on a backbone that cannot solve this corpus alone
+
+Two sweeps, **274 games, two arms**, `any-line`, cap 50, `deepseek-v4-pro`, off-peak in all sixteen summaries: run
+`49547559938` (134 held out) and `49547615511` (140 seen), bank `a14b8234`, pack 551 characters × 1 entry. Nothing was
+re-bought and no control was shared with R186.
+
+| arm | wins | Wilson | held out | seen | paired against `none@anyline` | mde |
+| --- | --- | --- | --- | --- | --- | --- |
+| **`always-in@kind+anyline` (R323)** | **120/274 (43.80%)** | [38.0, 49.8] | **53/134 (39.55%)** | **67/140 (47.86%)** | **+37.96 pp** (109 gained, 5 lost) | 10.92 pp |
+| `none@anyline` (R323) | 16/274 (5.84%) | [3.6, 9.3] | 8/134 (5.97%) | 8/140 (5.71%) | — | — |
+| R186 on `deepseek-flash` | 264/274 (96.35%) | [93.41, 98.01] | 133/134 (99.25%) | 131/140 (93.57%) | +24.45 pp | 8.97 pp |
+| R186 control on flash | 197/274 (71.90%) | [66.3, 76.9] | 97/134 (72.39%) | 100/140 (71.43%) | — | — |
+
+Every other quantity the join printed: discordant **109 + 5 = 114**, bootstrap 95% CI **[+31.75, +44.16]**, p = 0.0,
+engagement **266/274 (97.08%)**, harm share **5/266 (1.88%)**, help share 109/266 (40.98%). Per section the held-out
+delta is **+33.58 pp** [+25.37, +42.54] (48 + 3 discordant, mde 14.93 pp) and the seen delta **+42.14 pp** (61 + 2,
+mde 15.89 pp): both sections lie above the registration's +10 pp floor, so the travel is not an average hiding a
+section that did not move. Refusals per call **0.417 vs 0.4573**; recovered **1,404 (0.1469/call) vs 1,171
+(0.0894/call)**; rumination **9.66 per game (54 heavy) vs 13.48 (95 heavy)**.
+
+| kind | `always-in@kind+anyline` | `none@anyline` | delta |
+| --- | --- | --- | --- |
+| `heat` | **28/39 (71.8%)** | 1/39 | **+69.23 pp** |
+| `cool` | **24/46 (52.2%)** | 1/46 | **+50.00 pp** |
+| `clean` | **29/58 (50.0%)** | 1/58 | **+48.28 pp** |
+| `put` | **14/59 (23.7%)** | 0/59 | **+23.73 pp** |
+| `puttwo` | **9/41 (22.0%)** | 0/41 | **+21.95 pp** |
+| `examine` | 16/31 (51.6%) | 13/31 (41.9%) | +9.68 pp |
+| easy stratum | 11/16 (68.8%) | **16/16 (100%)** | **−31.25 pp** |
+| hard stratum | **109/258 (42.2%)** | 0/258 | **+42.25 pp** |
+
+**The two costs of the weaker backbone are both in the table.** On the 16 easy games the pack hurts: the control solves
+all sixteen without a pack, the treatment five fewer, which is the only **harm** the join counts (5 of 266 diverged
+games, all easy, all lost). And the control spends vastly more calls to reach its 5.84%: **13,099** calls against the
+treatment's **9,558** (47.8 calls a game against 34.9), which is why R186's three-arm 17,916-call forecast
+(65.4 calls a game pooled) became 22,657 calls (82.7 pooled) for two arms.
+
+### Verdicts, one row each
+
+| # | registered | read | verdict |
+| --- | --- | --- | --- |
+| 1 | delta ≥ +10 pp, CI excludes 0, point inside [+9.8, +31.8] pp | **+37.96 pp** [+31.75, +44.16], p = 0.0 | **failed as banded**: point sits 6.16 pp above the upper bound; direction and CI hold the branch |
+| 2 | control ≤ 70.0%, treatment ≤ 95.0% | **5.84%** and **43.80%** | **held** — and both eight to thirteen times below flash |
+| 3 | model `deepseek-v4-pro`, `pricing.matches: true`, `off_peak`, 551 × 1, 0 truncated, calls ≤ 16,000 | all sixteen `deepseek-v4-pro`, `matches: true`, `off_peak`, 551 × 274 vs 0 × 274, 0 truncated, **22,657 calls** | **failed on calls**: 1.42× the cap, the miss predicted by the weaker control |
+| 4 | spend ≤ ¥40.00 | **$4.5823 ≈ ¥32.99** off-peak (1.65× the ¥20 forecast) | **held**, beneath the ceiling |
+| 5 | engagement ≥ 50%, harm share ≤ 5.0% | **97.08%**, **1.88%** | **held** |
+
+**Neither miss is a void.** All sixteen slices carry a model, `pricing.matches: true` and band `off_peak`; pack 551
+characters × 1 entry on 274 treatment games and 0 × 0 on 274 control games; 134 + 140 tile 274; `truncated` is zero in
+every episode. R1's miss is a band too narrow on the low side of the effect (the registered ceiling was derived from
+R186's 71.90% control, which the second backbone's 5.84% control makes arithmetic-different: 1 − 5.84% is not the
+control-failure ceiling the band was written against, and the branch's own ≥ +10 pp / CI clause is **Held**). R3's
+miss is a call forecast taken from a three-arm flash round (65.4 calls a game pooled) applied to a two-arm pro round
+on a backbone whose control alone spends **47.8 calls a game** against its treatment's 34.9 (82.7 pooled overall). Both are recorded as misses rather than rounded into holds.
+
+### Spend and what the cell now says
+
+Reservation was ¥40, forecast ¥20, read **$4.5823 ≈ ¥32.99** over **22,657 calls**, cache hit rate **0.9615**, the
+other-band counterfactual **$9.1647** (peak windows would have cost double; every slice fell in `off_peak`). Usage:
+63,553,343 prompt tokens, 61,109,120 cache-hit, 2,444,223 cache-miss, 820,587 completion.
+
+The 2×2 cell is now read on two backbones for this harness (`any-line`, 274 games, same bank, same seed):
+on `deepseek-flash` the pack adds **+24.45 pp** (71.90 → 96.35); on `deepseek-v4-pro` the same pack adds **+37.96 pp**
+(5.84 → 43.80). The mechanism travels, and it travels most where the backbone is weakest — but the stronger name
+(`deepseek-v4-pro`) is a much weaker backbone on this corpus, and its absolute treatment rate is **52.55 pp below**
+flash's. So the cross-model sentence is not "pro is better with memory"; it is **"the pack's gain is positive on both
+backbones and larger on the weaker one, while the weaker backbone stays far below the stronger one's absolute rate."**
+The easy-stratum harm (−5 games) is the first cross-backbone warning that the pack is scoped to failure modes and is
+read by games that already succeed; it is the next mechanism question, not a refutation of the pooled gain.

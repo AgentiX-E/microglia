@@ -4546,3 +4546,19 @@ R322's record: 1,534 rows; deployable AUCs 0.4268-0.5463, none clears; oracle gr
 6.17% of the ceiling); strata: gold-table-hit=yes n=1,280 +0.78pp UNRESOLVED, =no n=254 -5.12pp
 [-9.55, -0.69] raw p 0.0351 (one of six descriptive cells); verdict `no-gate`. `--check` rebuilds the
 record byte for byte.
+
+## R323 reading (`alfworld-r323-reading.json`)
+
+The ALFWorld forward arm on a second backbone, committed in R323. The same `always-in@kind+anyline` pack
+(bank `a14b8234`, 551 characters × 1 entry) against `none@anyline` was driven on `deepseek-v4-pro` over the
+274 games (134 held out + 140 seen), `any-line`, cap 50, seed 20261120, temperature 0: **120/274 (43.80%)
+vs 16/274 (5.84%)**, paired **+37.96 pp** [+31.75, +44.16], p = 0.0, discordant 109 + 5, mde 10.92 pp,
+engagement 97.08%, harm share 1.88%, held-out +33.58 pp, seen +42.14 pp. The reading carries `model:
+deepseek-v4-pro` and each of the 16 slices carries `bill.pricing: {card: deepseek-rate-card, pricedAs:
+deepseek-v4-pro, matches: true}` and band `off_peak`; bill **$4.5823 ≈ ¥32.99** over **22,657 calls**.
+Two registered readings missed and are recorded as misses: the point estimate is 6.16 pp above the [+9.8,
++31.8] pp replication band (direction and CI hold the Held branch), and the call cap of 16,000 was exceeded
+(1.42×) because the weaker pro control spends 47.8 calls a game against the treatment's 34.9. The easy
+stratum is the only harm (−31.25 pp, 5 of 16 games lost where the control solves 16/16); hard stratum
++42.25 pp (109/258 vs 0/258). Against R186 on `deepseek-flash` (96.35% vs 71.90%, +24.45 pp), the mechanism
+travels on a second backbone while the weaker backbone stays 52.55 pp below flash in absolute terms.
