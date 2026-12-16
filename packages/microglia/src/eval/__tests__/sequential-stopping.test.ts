@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import * as path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   STOPPER_STRATEGIES,
   buildSequentialStopping,
@@ -19,15 +21,13 @@ import {
   type Trial,
 } from '../sequential-stopping.js';
 
-const FIXTURE = '/workspace/microglia/eval/fixtures/sequential-stopping.json';
-
-function fixtureSha(): string {
-  return createHash('sha256').update(readFileSync(FIXTURE)).digest('hex');
-}
+const here = path.dirname(fileURLToPath(import.meta.url));
+const fixturePath = path.resolve(here, '../../../../../eval/fixtures/sequential-stopping.json');
 
 function loadFixture(): SequentialStoppingInput {
-  const parsed = JSON.parse(readFileSync(FIXTURE, 'utf8')) as Omit<SequentialStoppingInput, 'source'>;
-  return { ...parsed, source: { path: 'eval/fixtures/sequential-stopping.json', sha256: fixtureSha() } };
+  const bytes = readFileSync(fixturePath);
+  const parsed = JSON.parse(bytes.toString('utf8')) as Omit<SequentialStoppingInput, 'source'>;
+  return { ...parsed, source: { path: 'eval/fixtures/sequential-stopping.json', sha256: createHash('sha256').update(bytes).digest('hex') } };
 }
 
 // ---- pure math -------------------------------------------------------------
