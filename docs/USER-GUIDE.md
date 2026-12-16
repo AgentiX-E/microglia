@@ -10517,3 +10517,19 @@ pnpm eval:proactive-interference-gate -- --check --record poc-proactive-interfer
 ```
 
 This command audits a different way memory can hurt: **using it wrongly by only inserting new versions of the same key instead of updating or deleting**. On the committed fixture the per-key recall reliability is `R(d)=base−slope·log2(1+d)` in the same-key update depth `d`; the error-stage share is `sigmoid((d−midpoint)/temperature)`, which labels shallow keys RECENCY and deep keys PRIMACY. A maintenance mix of 41 inserts / 6 updates / 3 deletes gives insertion bias 0.82, above the 0.80 ceiling — the accumulation that causes interference. A "forget the old values" instruction has zero actual gain unless the `honorForgetInstruction` switch is on (matching the paper's finding that such instructions are inert); the real intervention is compaction — updating or deleting competing versions — which recovers reliability by 0.18/0.3253/0.4427 at increasing depth. Six verdicts are arithmetic over the fixture with four-dimension coverage at 100%. This is a memory-use audit with **0 model calls / CNY 0**, not a live memory-system run.
+
+
+### Causal memory selection (R338)
+
+**Why select memories by cause, not by similarity?** A retrieved memory can look topically relevant and still be stale, irrelevant or misleading. The Causal Memory Intervention (CMI) rule from arXiv 2605.17641 checks what a memory actually *does* to the answer. This command audits that rule with no API calls:
+
+```bash
+pnpm eval:causal-memory-selection -- --record poc-causal-memory-selection-r338 --write
+pnpm eval:causal-memory-selection -- --check --record poc-causal-memory-selection-r338
+```
+
+Each candidate memory carries three measured scores: the answer quality with no memory (`doNone`), with the memory injected (`doMemory`), and after a meaning-preserving perturbation (`doPerturbed`). A memory is selected only when its causal gain `doMemory − doNone` clears `tauGain` and its instability `|doMemory − doPerturbed|` stays below `tauInstability`. The rule never reads the memory's ground-truth label; labels are used only to grade the result.
+
+The teaching fixture encodes the trap the guide cares about: the two most semantically similar memories are actually **harmful** (they lower the answer score). Ranking by similarity puts both into the top 3; ranking by causal gain selects three useful memories and no harmful ones. Six verdicts — useful memories selected, harmful and irrelevant memories suppressed, similarity admits harm, causality excludes harm, and causal advantage — are all arithmetic over the fixture and are each flipped by a negative-case test. Four-dimension coverage is 100%. This is a **0 model calls / CNY 0** selection-rule audit, not a live memory-system run.
+
+**Related gates:** use the predictive-surprisal gate (R336) to decide *when* to update, the proactive-interference gate (R337) to avoid same-key version pile-up, and this gate to decide *which* retrieved memory is worth injecting. All three are general and independent of any single query language.

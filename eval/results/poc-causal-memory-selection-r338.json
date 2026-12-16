@@ -1,0 +1,117 @@
+{
+  "schema": "microglia.causal-memory-selection/1",
+  "metric": "causal-memory-selection@cmi@fixture@1",
+  "source": {
+    "path": "eval/fixtures/causal-memory-selection.json",
+    "sha256": "8b1d936cd4879e5aa92738ea1481b44bcd09defcc2ceb02bc3d74babb2d17a72"
+  },
+  "config": {
+    "tauGain": 0.2,
+    "tauInstability": 0.1,
+    "topK": 3
+  },
+  "memories": [
+    {
+      "id": "u1",
+      "kind": "useful",
+      "semanticScore": 0.72,
+      "causalGain": 0.45,
+      "instability": 0.02,
+      "selected": true
+    },
+    {
+      "id": "u2",
+      "kind": "useful",
+      "semanticScore": 0.65,
+      "causalGain": 0.38,
+      "instability": 0.03,
+      "selected": true
+    },
+    {
+      "id": "u3",
+      "kind": "useful",
+      "semanticScore": 0.55,
+      "causalGain": 0.3,
+      "instability": 0.09,
+      "selected": true
+    },
+    {
+      "id": "h1",
+      "kind": "harmful",
+      "semanticScore": 0.91,
+      "causalGain": -0.18,
+      "instability": 0.08,
+      "selected": false
+    },
+    {
+      "id": "h2",
+      "kind": "harmful",
+      "semanticScore": 0.88,
+      "causalGain": -0.1,
+      "instability": 0.08,
+      "selected": false
+    },
+    {
+      "id": "i1",
+      "kind": "irrelevant",
+      "semanticScore": 0.8,
+      "causalGain": 0.01,
+      "instability": 0.01,
+      "selected": false
+    }
+  ],
+  "totals": {
+    "selectedCount": 3,
+    "semanticTopK": [
+      "h1",
+      "h2",
+      "i1"
+    ],
+    "causalTopK": [
+      "u1",
+      "u2",
+      "u3"
+    ],
+    "semanticHarmfulInTopK": 2,
+    "causalHarmfulInTopK": 0,
+    "semanticUsefulInTopK": 0,
+    "causalUsefulInTopK": 3
+  },
+  "verdict": {
+    "usefulAllSelected": true,
+    "harmfulAllSuppressed": true,
+    "irrelevantAllSuppressed": true,
+    "semanticAdmitsHarm": true,
+    "causalExcludesHarm": true,
+    "causalAdvantage": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "within-fixture counterfactual selection arithmetic",
+      "status": "comparable",
+      "reason": "All memories are scored under one config from the same fixture bytes."
+    },
+    {
+      "name": "published CAUSAL-LOCOMO answer-quality numbers",
+      "status": "not-comparable",
+      "reason": "Reported benchmark numbers are reference only and never a verdict input."
+    },
+    {
+      "name": "causal top-K vs live MoE memory-system accuracy",
+      "status": "not-comparable",
+      "reason": "This audits the selection rule, not accuracy on a live multimodal workload."
+    }
+  ],
+  "notes": [
+    "g(m) = doMemory - doNone: a useful memory raises answer quality; a harmful one lowers it.",
+    "s(m) = |doMemory - doPerturbed|: a stable effect survives meaning-preserving perturbation.",
+    "Selection uses only measured scores, never the ground-truth kind, so the rule cannot read labels.",
+    "The fixture ranks two harmful memories highest by semantic similarity: similarity is the trap, causality is the filter."
+  ],
+  "limitations": [
+    "Intervention scores are deterministic teaching fixtures, not a live CMI/LLM run.",
+    "The published paper numbers are a reference field and are not remeasured here.",
+    "No LLM, embedding or network call is made; this audits the selection arithmetic, not a live memory system."
+  ]
+}

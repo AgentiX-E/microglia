@@ -2624,3 +2624,23 @@ export {
   type GateVerdict as ProactiveInterferenceGateVerdict,
   type ProactiveInterferenceGateRecord,
 } from './proactive-interference-gate.js';
+export {
+  CAUSAL_MEMORY_SELECTION_SCHEMA,
+  CAUSAL_MEMORY_SELECTION_METRIC,
+  round4 as causalSelectionRound4,
+  sha256Hex as causalSelectionSha256Hex,
+  causalGain,
+  instability,
+  isSelected,
+  buildCausalMemorySelection,
+  checkCausalMemorySelection,
+  causalMemorySelectionLines,
+  type MemoryKind,
+  type CandidateMemory,
+  type CausalMemorySelectionConfig,
+  type CausalMemorySelectionInput,
+  type MemoryReading,
+  type SelectionVerdict,
+  type SelectionTotals,
+  type CausalMemorySelectionRecord,
+} from './causal-memory-selection.js';
