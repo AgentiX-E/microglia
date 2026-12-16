@@ -1,0 +1,38 @@
+{
+  "schema": "microglia.judge-cost-cascade/1",
+  "metric": "judge-cost-cascade@3tier@fixture@1",
+  "source": { "path": "eval/fixtures/judge-cost-cascade.json", "sha256": "placeholder" },
+  "reference": {
+    "note": "Published field figures are reference only and never decide a verdict; all verdicts are arithmetic over this fixture.",
+    "papers": [
+      "kblip judge cascade practice (72% of checks skip the LLM judge, 0.4% verdict change)",
+      "Microsoft Foundry composite scoring (5-6 rubrics in one call, input tokens -61-71%)",
+      "opencontroller.lyzr.com TOON compact output (output tokens -30%)"
+    ],
+    "reportedPrefilterShare": 0.72,
+    "reportedVerdictChangePct": 0.4,
+    "reportedCompositeInputSavingPct": [61, 71],
+    "reportedToonOutputSavingPct": 30
+  },
+  "checks": [
+    { "id": "c01", "prefilterResolves": true, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 0, "cascadeInputTokens": 0, "cascadeOutputTokens": 0 },
+    { "id": "c02", "prefilterResolves": true, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 0, "cascadeInputTokens": 0, "cascadeOutputTokens": 0 },
+    { "id": "c03", "prefilterResolves": true, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 0, "cascadeInputTokens": 0, "cascadeOutputTokens": 0 },
+    { "id": "c04", "prefilterResolves": true, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 0, "cascadeInputTokens": 0, "cascadeOutputTokens": 0 },
+    { "id": "c05", "prefilterResolves": true, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 0, "cascadeInputTokens": 0, "cascadeOutputTokens": 0 },
+    { "id": "c06", "prefilterResolves": true, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 0, "cascadeInputTokens": 0, "cascadeOutputTokens": 0 },
+    { "id": "c07", "prefilterResolves": true, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 0, "cascadeInputTokens": 0, "cascadeOutputTokens": 0 },
+    { "id": "c08", "prefilterResolves": true, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 0, "cascadeInputTokens": 0, "cascadeOutputTokens": 0 },
+    { "id": "c09", "prefilterResolves": true, "prefilterAgrees": false, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 0, "cascadeInputTokens": 0, "cascadeOutputTokens": 0 },
+    { "id": "c10", "prefilterResolves": false, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 1, "cascadeInputTokens": 150, "cascadeOutputTokens": 40 },
+    { "id": "c11", "prefilterResolves": false, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 1, "cascadeInputTokens": 150, "cascadeOutputTokens": 40 },
+    { "id": "c12", "prefilterResolves": false, "prefilterAgrees": true, "baselineCalls": 6, "baselineInputTokens": 1000, "baselineOutputTokens": 100, "cascadeCalls": 1, "cascadeInputTokens": 150, "cascadeOutputTokens": 40 }
+  ],
+  "verdictThresholds": {
+    "minPrefilterShare": 0.7,
+    "maxVerdictChangePct": 10,
+    "minInputSavingPct": 90,
+    "minOutputSavingPct": 80,
+    "minCallsSavingPct": 90
+  }
+}

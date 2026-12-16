@@ -1,0 +1,233 @@
+{
+  "schema": "microglia.judge-cost-cascade/1",
+  "metric": "judge-cost-cascade@3tier@fixture@1",
+  "source": {
+    "path": "eval/fixtures/judge-cost-cascade.json",
+    "sha256": "07e9d1b50a1f88f2789a830a83781fe8cc09a186b87eeb215e85870a5334cf8c"
+  },
+  "tiers": [
+    {
+      "tier": "cheap-prefilter",
+      "isLlmCall": false,
+      "reportedEffect": "resolves ~72% of checks with no judge call (0.4% verdict change)"
+    },
+    {
+      "tier": "composite",
+      "isLlmCall": true,
+      "reportedEffect": "scores all rubrics in one call, cutting input tokens 61-71%"
+    },
+    {
+      "tier": "toon",
+      "isLlmCall": true,
+      "reportedEffect": "compact verdict payload, cutting output tokens ~30%"
+    }
+  ],
+  "checks": {
+    "readings": [
+      {
+        "id": "c01",
+        "prefilterResolves": true,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 0,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 0,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 0,
+        "inputSavingPct": 100,
+        "outputSavingPct": 100
+      },
+      {
+        "id": "c02",
+        "prefilterResolves": true,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 0,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 0,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 0,
+        "inputSavingPct": 100,
+        "outputSavingPct": 100
+      },
+      {
+        "id": "c03",
+        "prefilterResolves": true,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 0,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 0,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 0,
+        "inputSavingPct": 100,
+        "outputSavingPct": 100
+      },
+      {
+        "id": "c04",
+        "prefilterResolves": true,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 0,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 0,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 0,
+        "inputSavingPct": 100,
+        "outputSavingPct": 100
+      },
+      {
+        "id": "c05",
+        "prefilterResolves": true,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 0,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 0,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 0,
+        "inputSavingPct": 100,
+        "outputSavingPct": 100
+      },
+      {
+        "id": "c06",
+        "prefilterResolves": true,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 0,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 0,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 0,
+        "inputSavingPct": 100,
+        "outputSavingPct": 100
+      },
+      {
+        "id": "c07",
+        "prefilterResolves": true,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 0,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 0,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 0,
+        "inputSavingPct": 100,
+        "outputSavingPct": 100
+      },
+      {
+        "id": "c08",
+        "prefilterResolves": true,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 0,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 0,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 0,
+        "inputSavingPct": 100,
+        "outputSavingPct": 100
+      },
+      {
+        "id": "c09",
+        "prefilterResolves": true,
+        "prefilterAgrees": false,
+        "baselineCalls": 6,
+        "cascadeCalls": 0,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 0,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 0,
+        "inputSavingPct": 100,
+        "outputSavingPct": 100
+      },
+      {
+        "id": "c10",
+        "prefilterResolves": false,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 1,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 150,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 40,
+        "inputSavingPct": 85,
+        "outputSavingPct": 60
+      },
+      {
+        "id": "c11",
+        "prefilterResolves": false,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 1,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 150,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 40,
+        "inputSavingPct": 85,
+        "outputSavingPct": 60
+      },
+      {
+        "id": "c12",
+        "prefilterResolves": false,
+        "prefilterAgrees": true,
+        "baselineCalls": 6,
+        "cascadeCalls": 1,
+        "baselineInputTokens": 1000,
+        "cascadeInputTokens": 150,
+        "baselineOutputTokens": 100,
+        "cascadeOutputTokens": 40,
+        "inputSavingPct": 85,
+        "outputSavingPct": 60
+      }
+    ]
+  },
+  "totals": {
+    "prefilterShare": 0.75,
+    "verdictChangePct": 8.33,
+    "baselineCalls": 72,
+    "cascadeCalls": 3,
+    "callsSavingPct": 95.83,
+    "baselineInputTokens": 12000,
+    "cascadeInputTokens": 450,
+    "inputSavingPct": 96.25,
+    "baselineOutputTokens": 1200,
+    "cascadeOutputTokens": 120,
+    "outputSavingPct": 90
+  },
+  "verdict": {
+    "prefilterShareMeetsTarget": true,
+    "verdictDeltaWithinTolerance": true,
+    "inputSavingInRange": true,
+    "outputSavingInRange": true,
+    "callsReduce": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "within-fixture cascade comparison",
+      "status": "comparable",
+      "reason": "All checks are costed under one baseline and one cascade model from the same fixture bytes."
+    },
+    {
+      "name": "published 72/0.4/61-71/30 figures",
+      "status": "not-comparable",
+      "reason": "Reported field numbers come from other harnesses and are reference only, never a verdict input."
+    },
+    {
+      "name": "prefilter agreement vs model quality",
+      "status": "not-comparable",
+      "reason": "A fixture boolean records agreement; this audits cost accounting, not judge accuracy on real data."
+    }
+  ],
+  "notes": [
+    "cheap-prefilter resolves obvious checks with no LLM judge call; composite scores all rubrics in one call; toon compacts the verdict payload.",
+    "verdictChangePct counts prefilter-resolved checks whose prefilter verdict disagrees with the full judge.",
+    "All savings are arithmetic over per-check call and token counters; no model or network call is made."
+  ],
+  "limitations": [
+    "The checks are deterministic teaching fixtures, not a live judge run on JudgeBench or RM-Bench.",
+    "The published field figures are a reference field and are not remeasured here.",
+    "Cost is counted in calls and tokens, not currency; a rate card is applied downstream by cost.ts."
+  ]
+}

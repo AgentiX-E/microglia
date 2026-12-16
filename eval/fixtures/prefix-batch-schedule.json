@@ -1,0 +1,20 @@
+{
+  "schema": "microglia.prefix-batch-schedule/1",
+  "metric": "prefix-batch-schedule@cache+batch+offpeak@fixture@1",
+  "source": { "path": "eval/fixtures/prefix-batch-schedule.json", "sha256": "placeholder" },
+  "reference": {
+    "note": "Headline vendor discounts are reference only and never decide a verdict; all figures are arithmetic over this fixture's rate card and workload.",
+    "papers": [
+      "DeepSeek hard-disk cache: hit price ~1/10 of a miss, identical prefix from token 0",
+      "Batch API: standard price 50% off (official pricing)",
+      "Off-peak scheduling: 50% off (provider peak/off-peak bands)"
+    ],
+    "reportedCacheInputSavingPct": 90,
+    "reportedBatchDiscount": 0.5,
+    "reportedOffPeakDiscount": 0.5
+  },
+  "rateCard": { "inputPerM": 3, "cachedInputPerM": 0.3, "outputPerM": 9 },
+  "workload": { "prefixTokens": 600000, "variableTokens": 200000, "outputTokens": 100000 },
+  "levers": { "cache": true, "batch": true, "offpeak": true, "naiveStack": false },
+  "verdictThresholds": { "minSavingPct": 40, "maxSavingPct": 85 }
+}

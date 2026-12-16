@@ -10467,3 +10467,33 @@ pnpm eval:admission-recall-interaction -- --check --record poc-admission-recall-
 ```
 
 The report recomputes three falsifiable verdicts from a committed fixture: **admission dominance** (the write-side solved effect, +5, exceeds the use-side effect, +2), **super-additive harm** (the harm interaction contrast is +4 — writing loosely and injecting immediately damage more than the two policies add up), and **composite masking** (strict admission lifts the blended score while quietly lowering personalization — the overshoot effect). It also reports, honestly and outside the pass/fail verdict, that gating leaves residual harm in 3 of 4 conflict cases. Published numbers (arXiv 2610.11188, Zenodo 22124210, MemPoison 2607.14651) live only in a reference field and never decide a verdict. This is a mechanism audit on a teaching fixture with **0 model calls / CNY 0**, not a leaderboard claim.
+
+
+**How early can an evaluation stop without fooling itself? (R334).** A fixed sample size pays for every call even when the answer is already clear. R334 ships three stopping rules behind one runtime `strategy` switch: `wilson` (CI-width precision stopping — explicitly *not* anytime-valid), `msprt` (a Beta-mixture likelihood ratio against a point null — anytime-valid) and `eprocess` (an e-process against a composite null — anytime-valid and more conservative). A pure `selectStopper(scenario)` chooses the rule with no LLM in the control plane. Run:
+
+```bash
+pnpm eval:sequential-stopping -- --record poc-sequential-stopping-r334 --write
+pnpm eval:sequential-stopping -- --check --record poc-sequential-stopping-r334
+```
+
+A zero-call harness replays four committed 0/1 trajectories and recomputes four falsifiable verdicts: on an adversarial null a naive fixed-horizon z peek wrongly rejects at n=120 while both anytime-valid rules never reject; on the effect trajectory mSPRT stops at n=180 (55% fewer calls than the fixed 400); all four selector scenarios match. Published savings (IBM adaptive-eval 80%, Celeus 54-62%, Statsig mSPRT FPR<5%) are reference fields only and never decide a verdict. This is a stopping-arithmetic audit on teaching fixtures with **0 model calls / CNY 0**, not a leaderboard claim.
+
+
+**How cheap can a judge get without losing its verdict? (R335).** A judge that scores every rubric of every check with a full LLM call is the most expensive way to evaluate. R335 ships a cost cascade with three tiers: a cheap prefilter resolves obvious checks with no LLM call, a composite call scores all rubrics of the remaining checks at once, and a compact output encoding shortens the verdict payload. Run:
+
+```bash
+pnpm eval:judge-cost-cascade -- --record poc-judge-cost-cascade-r335 --write
+pnpm eval:judge-cost-cascade -- --check --record poc-judge-cost-cascade-r335
+```
+
+On the committed 12-check fixture the prefilter resolves 0.75 of checks (one disagreement, 8.33%, reported honestly), and the cascade cuts LLM calls 72→3 (−95.83%), input tokens 12,000→450 (−96.25%) and output tokens 1,200→120 (−90%). Five falsifiable verdicts (prefilter share, verdict delta, input/output saving, call reduction) are arithmetic over the fixture; published field figures (72% / 0.4% / 61-71% / 30%) are reference only. Four-dimension coverage is 100%. This is a cost-model audit on a teaching fixture with **0 model calls / CNY 0**, not a leaderboard claim.
+
+
+**When does stacking discounts become fiction? (R335).** Headline vendor discounts (cache hit ~1/10, batch 50% off, off-peak 50% off) invite a naive multiplication that implies ~1% of the original bill — a number no provider honours. R335 ships a conservative scheduler: only the fixed prefix is billed at the cache-hit rate, variable tokens still pay the peak rate, and two 0.5 schedule levers produce 0.5 (the better single lever), not 0.25. Run:
+
+```bash
+pnpm eval:prefix-batch-schedule -- --record poc-prefix-batch-schedule-r335 --write
+pnpm eval:prefix-batch-schedule -- --check --record poc-prefix-batch-schedule-r335
+```
+
+On the committed fixture the conservative bill is 3.3→0.84 (−74.55%); an explicit `naiveStack` switch reproduces the 0.25 factor (91.36% saving) as a *labelled counterexample*, never the claimed result. Four verdicts (prefix-cache effectiveness, schedule-factor cap, saving band, prefix monotonicity) are arithmetic over one rate card and workload. Four-dimension coverage is 100%. This is a billing-arithmetic audit with **0 model calls / CNY 0**, not a live invoice.

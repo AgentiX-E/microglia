@@ -2531,3 +2531,40 @@ export {
   type SelectorReading,
   type SequentialStoppingRecord,
 } from './sequential-stopping.js';
+
+export {
+  JUDGE_COST_CASCADE_SCHEMA,
+  JUDGE_COST_CASCADE_METRIC,
+  buildJudgeCostCascade,
+  checkJudgeCostCascade,
+  savingPct as judgeCascadeSavingPct,
+  sha256Hex as judgeCascadeSha256Hex,
+  judgeCostCascadeLines,
+  type TierId,
+  type Check,
+  type JudgeCostCascadeInput,
+  type TierMeta,
+  type CheckReading,
+  type CascadeTotals,
+  type CascadeVerdict,
+  type JudgeCostCascadeRecord,
+} from './judge-cost-cascade.js';
+
+export {
+  PREFIX_BATCH_SCHEDULE_SCHEMA,
+  PREFIX_BATCH_SCHEDULE_METRIC,
+  buildPrefixBatchSchedule,
+  checkPrefixBatchSchedule,
+  savingPct as scheduleSavingPct,
+  effectiveScheduleFactor,
+  inputCost,
+  sha256Hex as scheduleSha256Hex,
+  prefixBatchScheduleLines,
+  type RateCard,
+  type Workload,
+  type Levers,
+  type PrefixBatchScheduleInput,
+  type ScheduleCost,
+  type ScheduleVerdict,
+  type PrefixBatchScheduleRecord,
+} from './prefix-batch-schedule.js';

@@ -1,0 +1,59 @@
+{
+  "schema": "microglia.prefix-batch-schedule/1",
+  "metric": "prefix-batch-schedule@cache+batch+offpeak@fixture@1",
+  "source": {
+    "path": "eval/fixtures/prefix-batch-schedule.json",
+    "sha256": "e1bd0da646ec8359f340e041397f57a9530f0cd5ad143bcfa163ca6864eb3349"
+  },
+  "levers": {
+    "cache": true,
+    "batch": true,
+    "offpeak": true,
+    "naiveStack": false
+  },
+  "cost": {
+    "baselineCost": 3.3,
+    "optimizedCost": 0.84,
+    "conservativeSavingPct": 74.55,
+    "naiveStackedCost": 0.285,
+    "naiveStackedSavingPct": 91.36,
+    "scheduleFactor": 0.5,
+    "prefixInputCost": 0.78,
+    "uncachedInputCost": 2.4,
+    "outputCost": 0.9
+  },
+  "verdict": {
+    "prefixCacheEffective": true,
+    "scheduleDiscountCapped": true,
+    "savingInConservativeBand": true,
+    "monotoneInPrefix": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "within-fixture lever comparison",
+      "status": "comparable",
+      "reason": "Baseline, conservative and naive bills use one rate card and one workload from the same fixture."
+    },
+    {
+      "name": "published 90/50/50 discounts",
+      "status": "not-comparable",
+      "reason": "Headline vendor discounts are reference only and are not remeasured against a live bill."
+    },
+    {
+      "name": "naive stacked saving as an achievable rate",
+      "status": "not-comparable",
+      "reason": "The naive product is a labelled counterexample, not a bill a provider honours."
+    }
+  ],
+  "notes": [
+    "The prefix cache price applies only to stable prefix tokens; variable tokens pay the peak input rate.",
+    "Batch and off-peak do not stack by default: two 0.5 schedule levers give 0.5, not 0.25.",
+    "naiveStack is a labelled counterexample showing where the ~1% multiplication folklore comes from."
+  ],
+  "limitations": [
+    "The rate card and workload are teaching fixtures, not a live provider bill.",
+    "Cache-hit eligibility (a truly identical token-0 prefix) is assumed by the fixture boolean.",
+    "No model, embedding or network call is made; this audits billing arithmetic, not a real invoice."
+  ]
+}
