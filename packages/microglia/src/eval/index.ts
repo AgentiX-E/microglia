@@ -2644,3 +2644,20 @@ export {
   type SelectionTotals,
   type CausalMemorySelectionRecord,
 } from './causal-memory-selection.js';
+export {
+  CAUSAL_HARM_REPLAY_SCHEMA,
+  CAUSAL_HARM_REPLAY_METRIC,
+  round4 as round4HarmReplay,
+  sha256Hex as sha256HexHarmReplay,
+  passesGain,
+  buildCausalHarmReplay,
+  checkCausalHarmReplay,
+  causalHarmReplayLines,
+  type KindReading as CausalHarmReplayKindReading,
+  type CausalHarmReplayConfig,
+  type CausalHarmReplayInput,
+  type KindVerdict,
+  type ReplayVerdict,
+  type ReplayTotals,
+  type CausalHarmReplayRecord,
+} from './causal-harm-replay.js';

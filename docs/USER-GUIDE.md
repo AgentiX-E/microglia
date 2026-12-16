@@ -10533,3 +10533,17 @@ Each candidate memory carries three measured scores: the answer quality with no 
 The teaching fixture encodes the trap the guide cares about: the two most semantically similar memories are actually **harmful** (they lower the answer score). Ranking by similarity puts both into the top 3; ranking by causal gain selects three useful memories and no harmful ones. Six verdicts — useful memories selected, harmful and irrelevant memories suppressed, similarity admits harm, causality excludes harm, and causal advantage — are all arithmetic over the fixture and are each flipped by a negative-case test. Four-dimension coverage is 100%. This is a **0 model calls / CNY 0** selection-rule audit, not a live memory-system run.
 
 **Related gates:** use the predictive-surprisal gate (R336) to decide *when* to update, the proactive-interference gate (R337) to avoid same-key version pile-up, and this gate to decide *which* retrieved memory is worth injecting. All three are general and independent of any single query language.
+
+
+### Causal harm replay on real data (R339)
+
+**Does the memory-selection rule actually catch real harm, not just a teaching example?** This command replays the R338 causal gate over an already-paid ALFWorld reading (274 games), so it needs no API calls and buys no new episode:
+
+```bash
+pnpm eval:causal-harm-replay -- --record poc-causal-harm-replay-r339 --write
+pnpm eval:causal-harm-replay -- --check --record poc-causal-harm-replay-r339
+```
+
+The reading measured six task kinds. For each kind it recorded a **paired gain** (how much injecting memory helped, treatment minus control) and a **control-only harm count** (games the no-memory arm won but the memory arm lost). The result is sharp: the `examine` kind is the only kind with harm (5 games), and it is also the lowest-gain kind (0.0968); the other five kinds have no harm and much larger gains. Ranking kinds by gain and keeping the top five drops exactly `examine` — all five harms are filtered out while 2.1319 of summed gain is kept. The rule ranks by gain alone; it never looks at the harm label, which is used only to grade the result.
+
+Five verdicts — harm is low-gain, causality excludes harm, always-in admits harm, harm suppressed, and clean gain preserved — are arithmetic over the committed reading and are each flipped by a negative-case test. Four-dimension coverage is 100%. This is a **0 new model calls / CNY 0 new** replay of data that was already paid for; it is not a live benchmark run and claims no leaderboard rank. It is the clearest demonstration of the guide's central idea: *what* is remembered was fine — the harm came from *where* the memory was injected.

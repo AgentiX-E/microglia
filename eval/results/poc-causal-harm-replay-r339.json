@@ -1,0 +1,110 @@
+{
+  "schema": "microglia.causal-harm-replay/1",
+  "metric": "causal-harm-replay@r323-alfworld-real@1",
+  "source": {
+    "path": "eval/fixtures/causal-harm-replay.json",
+    "sha256": "b0f287f493b7e228c8e7c0271c597fb57001be580e325376b6b24c69ac2a442f"
+  },
+  "config": {
+    "tauGain": 0.15,
+    "topK": 5
+  },
+  "kinds": [
+    {
+      "id": "clean",
+      "pairedDelta": 0.4828,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    },
+    {
+      "id": "cool",
+      "pairedDelta": 0.5,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    },
+    {
+      "id": "examine",
+      "pairedDelta": 0.0968,
+      "controlOnly": 5,
+      "passedGain": false,
+      "selected": false
+    },
+    {
+      "id": "heat",
+      "pairedDelta": 0.6923,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    },
+    {
+      "id": "put",
+      "pairedDelta": 0.2373,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    },
+    {
+      "id": "puttwo",
+      "pairedDelta": 0.2195,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    }
+  ],
+  "totals": {
+    "selectedIds": [
+      "heat",
+      "cool",
+      "clean",
+      "put",
+      "puttwo"
+    ],
+    "droppedIds": [
+      "examine"
+    ],
+    "selectedGainSum": 2.1319,
+    "totalControlOnly": 5,
+    "selectedControlOnly": 0,
+    "harmKinds": [
+      "examine"
+    ]
+  },
+  "verdict": {
+    "harmIsLowGain": true,
+    "causalExcludesHarm": true,
+    "alwaysInAdmitsHarm": true,
+    "harmSuppressed": true,
+    "cleanGainPreserved": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "within-reading causal gate arithmetic over real per-kind gains",
+      "status": "comparable",
+      "reason": "All gains and harm labels come from one committed paid reading."
+    },
+    {
+      "name": "Live ALFWorld accuracy on a new backbone or new dispatch",
+      "status": "not-comparable",
+      "reason": "This replays a committed reading; it buys no new episodes and changes no prompt."
+    },
+    {
+      "name": "Published CAUSAL-LOCOMO or MemTrapBench numbers",
+      "status": "not-comparable",
+      "reason": "Reported numbers are reference only and never a verdict input."
+    }
+  ],
+  "notes": [
+    "Selection ranks kinds by measured paired gain only and never reads controlOnly.",
+    "controlOnly (no-memory win, memory loss) is the real harm label, used only to grade verdicts.",
+    "The dropped lowest-gain kind is the one carrying every real harm in the R323 reading.",
+    "always-in injects all kinds and therefore includes the harm; the causal gate excludes it."
+  ],
+  "limitations": [
+    "The six gains are one paid reading on one backbone (deepseek-v4-pro); no repeated-seed variance is included.",
+    "Harm is localised at kind granularity (31 examine games), not per game; the easy-stratum effect is reported as reference.",
+    "No LLM, embedding or network call is made; this replays committed real data, it is not a new dispatch."
+  ]
+}

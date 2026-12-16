@@ -1,0 +1,41 @@
+{
+  "schema": "microglia.causal-harm-replay/1",
+  "metric": "causal-harm-replay@r323-alfworld-real@1",
+  "source": {
+    "path": "eval/results/history/alfworld-r323-reading.json",
+    "note": "Real paid ALFWorld reading on deepseek-v4-pro over 274 paired games, $4.5823 off-peak. The six kind-level paired deltas and controlOnly harm counts below are transcribed from reading[0].kinds of that committed artefact. No new model call was made for this fixture."
+  },
+  "reference": {
+    "note": "MemTrapBench (arXiv 2608.20202) reports every evaluated memory strategy underperforms no-memory on cognitive traps (strongest drop >10pp); R323 real data localises the harm to the examine kind rather than to memory content. Published numbers are reference only and never decide a verdict.",
+    "papers": [
+      "arXiv 2608.20202 MemTrapBench: Benchmarking Cognitive Traps in LLM Memory Use",
+      "arXiv 2605.17641 Causal Intervention-Based Memory Selection for Long-Horizon LLM Agents",
+      "arXiv 2610.14431 MemForm: memory-formation poisoning (order and path effects)",
+      "arXiv 2610.11188 What to Admit and How to Present: governing persistent memory"
+    ],
+    "reported": {
+      "backbone": "deepseek-v4-pro",
+      "games": 274,
+      "pairedDeltaPp": 37.96,
+      "harmShare": 0.0188,
+      "harmedGames": 5,
+      "easyStratumDelta": -0.3125,
+      "usd": 4.5823
+    }
+  },
+  "config": {
+    "tauGain": 0.15,
+    "topK": 5
+  },
+  "kinds": [
+    { "id": "clean", "pairedDelta": 0.4828, "games": 58, "controlOnly": 0, "treatmentOnly": 28 },
+    { "id": "cool", "pairedDelta": 0.5, "games": 46, "controlOnly": 0, "treatmentOnly": 23 },
+    { "id": "examine", "pairedDelta": 0.0968, "games": 31, "controlOnly": 5, "treatmentOnly": 8 },
+    { "id": "heat", "pairedDelta": 0.6923, "games": 39, "controlOnly": 0, "treatmentOnly": 27 },
+    { "id": "put", "pairedDelta": 0.2373, "games": 59, "controlOnly": 0, "treatmentOnly": 14 },
+    { "id": "puttwo", "pairedDelta": 0.2195, "games": 41, "controlOnly": 0, "treatmentOnly": 9 }
+  ],
+  "verdictThresholds": {
+    "minCleanGainSum": 1.5
+  }
+}
