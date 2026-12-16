@@ -136,3 +136,24 @@ committed fixture and reports form coverage (phase doc 0.69 / summary 0.46 / raw
 to the paper's SWE-ContextBench Lite numbers. See `figures/r331-rem-lifecycle.png` for the three-panel audit.
 
 The R332 2x2 interaction audit (`pnpm eval:admission-recall-interaction -- --record poc-admission-recall-interaction-r332 --write`, schema `microglia.admission-recall-interaction/1`) is a zero-call mechanism projection, not a leaderboard entry: it reads a committed fixture of four cells (strict:gated solves 28/99 with harm 2; permissive:immediate solves 21/99 with harm 12), reports main effects (admission solved +5, recall solved +2), the harm interaction contrast (+4, super-additive), composite masking, and residual harm (3/4 conflict cases). It declares paper headline success rates and residual-harm counts **not comparable** to published benchmarks. See `figures/r332-admission-recall-interaction.png` for the three-panel audit. Cost: 0 model calls, CNY 0.
+
+
+### R333 — lowest-cost, fastest-path strategy (research note)
+
+The R333 strategy note (`docs/COST-OPTIMIZATION.md` in the docs repo, summarized here) answers a practical
+question: how do we reach SOTA in the "memory-experience flywheel" at the lowest API cost and the fastest
+pace? The finding is that lowest cost and fastest pace point the same way — avoid uninformative calls.
+Official unit prices (DeepSeek V4-Flash off-peak input CNY 1.5-3/M, cache hits about one tenth of misses,
+batch 50% off) were reconciled against committed bills in this repo (4,605 calls = CNY 1.50 on flash;
+9,558 = CNY 12.86 on pro). Seven cost levers are ranked; the largest is sequential testing / early stopping,
+which prior work reports cuts 80% of evaluation calls at a 2.5-point confidence width (arXiv 2607.08522)
+and 54-62% via e-processes (Celeus, NeurIPS 2026). The repo already has 11 wired cost modules and a
+forecast/ceiling double gate; the one gap is a production anytime-valid early-stop executor. Recommended
+order: finish the three zero-call preparations (early-stop harness, fixed-prefix + batch/off-peak, judge
+cost cascade) in parallel — they raise the efficiency of every later paid call 3-5x — then unlock each paid
+stage only after a statistical gate. Expected total drops from CNY 40-60 (cap 100) to CNY 15-25 (cap 45),
+with the first real sample still costing only CNY 3-5 (cap 10). `deepseek-v4-pro` calls stay frozen.
+See `figures/r333-cost-velocity-strategy.png` for the three-panel plan. This is a research note, not a
+benchmark entry; lever magnitudes are cited from prior work and must be replayed on this repo's committed
+trajectories before adoption. Cost: 0 model calls, CNY 0.
+
