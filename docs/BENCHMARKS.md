@@ -157,3 +157,20 @@ See `figures/r333-cost-velocity-strategy.png` for the three-panel plan. This is 
 benchmark entry; lever magnitudes are cited from prior work and must be replayed on this repo's committed
 trajectories before adoption. Cost: 0 model calls, CNY 0.
 
+
+### R334 — three sequential-stop strategies behind one switch (zero-call verified)
+
+The R334 module (`pnpm eval:sequential-stopping -- --record poc-sequential-stopping-r334 --write`,
+schema `microglia.sequential-stopping/1`) implements three stopping rules behind one runtime switch:
+`wilson` (single-score CI-width precision stopping, explicitly NOT anytime-valid), `msprt` (Beta-mixture
+likelihood ratio against a point null, anytime-valid) and `eprocess` (e-process against a composite
+null, anytime-valid, more conservative). A pure `selectStopper(scenario)` maps scenarios to strategies
+with no LLM in the control plane. A zero-call harness replays four committed 0/1 trajectories and
+checks four falsifiable verdicts: a naive fixed-horizon z peek falsely rejects the adversarial
+trajectory at n=120 while mSPRT and e-process never reject; on the effect trajectory mSPRT stops at
+n=180 (55% fewer calls than the fixed 400); all four selector scenarios match. Every number is
+arithmetic over the committed fixture — no model call, no embedding, no benchmark run. Published
+savings (IBM adaptive-eval 80%, Celeus 54-62%, Statsig mSPRT FPR<5%) are reference fields only and
+never decide a verdict. Coverage 100/100/100/100 over 51 tests, no mocks. See
+`figures/r334-sequential-stopping.png`. Cost: 0 model calls, CNY 0.
+

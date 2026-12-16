@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 230 | 70,203 | 38, each with a written reason |
+| `eval` | 231 | 70,645 | 38, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |

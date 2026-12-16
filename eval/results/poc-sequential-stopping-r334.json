@@ -1,0 +1,212 @@
+{
+  "schema": "microglia.sequential-stopping/1",
+  "metric": "sequential-stopping@3strategy@fixture@1",
+  "source": {
+    "path": "eval/fixtures/sequential-stopping.json",
+    "sha256": "5cb560229ac8d909ff953c02f3f8c4beb7f9a2066655873b1de28c2d0b20a940"
+  },
+  "alpha": 0.05,
+  "epsilonPp": 5,
+  "batch": 20,
+  "maxSamples": 400,
+  "strategies": [
+    {
+      "strategy": "wilson",
+      "anytimeValid": false,
+      "purpose": "single-score precision stopping",
+      "nullType": "none"
+    },
+    {
+      "strategy": "msprt",
+      "anytimeValid": true,
+      "purpose": "point-null efficacy stopping",
+      "nullType": "point"
+    },
+    {
+      "strategy": "eprocess",
+      "anytimeValid": true,
+      "purpose": "composite-null efficacy stopping",
+      "nullType": "composite"
+    }
+  ],
+  "trials": {
+    "null": {
+      "readings": [
+        {
+          "trial": "null",
+          "strategy": "wilson",
+          "stop": true,
+          "reason": "precision",
+          "n": 380,
+          "essSavingPct": 5
+        },
+        {
+          "trial": "null",
+          "strategy": "msprt",
+          "stop": false,
+          "reason": "exhausted",
+          "n": 400,
+          "essSavingPct": 0
+        },
+        {
+          "trial": "null",
+          "strategy": "eprocess",
+          "stop": false,
+          "reason": "exhausted",
+          "n": 400,
+          "essSavingPct": 0
+        }
+      ]
+    },
+    "effect": {
+      "readings": [
+        {
+          "trial": "effect",
+          "strategy": "wilson",
+          "stop": true,
+          "reason": "precision",
+          "n": 360,
+          "essSavingPct": 10
+        },
+        {
+          "trial": "effect",
+          "strategy": "msprt",
+          "stop": true,
+          "reason": "efficacy",
+          "n": 180,
+          "essSavingPct": 55
+        },
+        {
+          "trial": "effect",
+          "strategy": "eprocess",
+          "stop": true,
+          "reason": "efficacy",
+          "n": 360,
+          "essSavingPct": 10
+        }
+      ]
+    },
+    "mixed": {
+      "readings": [
+        {
+          "trial": "mixed",
+          "strategy": "wilson",
+          "stop": true,
+          "reason": "precision",
+          "n": 380,
+          "essSavingPct": 5
+        },
+        {
+          "trial": "mixed",
+          "strategy": "msprt",
+          "stop": false,
+          "reason": "exhausted",
+          "n": 400,
+          "essSavingPct": 0
+        },
+        {
+          "trial": "mixed",
+          "strategy": "eprocess",
+          "stop": false,
+          "reason": "exhausted",
+          "n": 400,
+          "essSavingPct": 0
+        }
+      ]
+    },
+    "peek": {
+      "readings": [
+        {
+          "trial": "peek",
+          "strategy": "wilson",
+          "stop": true,
+          "reason": "precision",
+          "n": 380,
+          "essSavingPct": 5
+        },
+        {
+          "trial": "peek",
+          "strategy": "msprt",
+          "stop": false,
+          "reason": "exhausted",
+          "n": 400,
+          "essSavingPct": 0
+        },
+        {
+          "trial": "peek",
+          "strategy": "eprocess",
+          "stop": false,
+          "reason": "exhausted",
+          "n": 400,
+          "essSavingPct": 0
+        }
+      ],
+      "naivePeekRejectAt": 120
+    }
+  },
+  "selector": [
+    {
+      "id": "single-score-ballpark",
+      "chosen": "wilson",
+      "expected": "wilson",
+      "correct": true,
+      "reason": "single-score precision stopping needs a CI width, not a hypothesis test"
+    },
+    {
+      "id": "ab-online-dashboard",
+      "chosen": "msprt",
+      "expected": "msprt",
+      "correct": true,
+      "reason": "a continuous point-null paired comparison is the mSPRT setting"
+    },
+    {
+      "id": "composite-null-audit",
+      "chosen": "eprocess",
+      "expected": "eprocess",
+      "correct": true,
+      "reason": "a composite null needs an anytime-valid e-process taking the infimum over the null"
+    },
+    {
+      "id": "scheduled-few-looks",
+      "chosen": "wilson",
+      "expected": "wilson",
+      "correct": true,
+      "reason": "few pre-registered looks make a group-style width rule appropriate"
+    }
+  ],
+  "verdict": {
+    "anytimeValidity": true,
+    "essSaving": true,
+    "naivePeekInflation": true,
+    "selectorCorrect": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "within-fixture strategy comparison",
+      "status": "comparable",
+      "reason": "All strategies replay the same committed trajectories under one alpha, batch and maxSamples."
+    },
+    {
+      "name": "published savings percentages",
+      "status": "not-comparable",
+      "reason": "Reported 80%/54-62% come from other harnesses and are reference only, never a verdict input."
+    },
+    {
+      "name": "wilson precision stop as type-I evidence",
+      "status": "not-comparable",
+      "reason": "Wilson is a CI-width rule, not anytime-valid; a precision stop on a null trajectory is not a false rejection."
+    }
+  ],
+  "notes": [
+    "msprt and eprocess are anytime-valid: repeated peeking does not inflate type-I error (Ville inequality).",
+    "wilson is a pre-registered precision rule and is honestly reported as not anytime-valid.",
+    "selectStopper is a pure deterministic map; there is no LLM in the runtime control plane.",
+    "The peek trajectory is a real adversarial null where naive z-peeking rejects but anytime-valid rules do not."
+  ],
+  "limitations": [
+    "The trajectories are deterministic teaching fixtures, not LoCoMo / SWE-bench runs.",
+    "The 80/54-62/70% literature savings are a reference field and are not remeasured here.",
+    "No model, embedding or network call is made; this audits the stopping arithmetic and selector, not a live model run."
+  ]
+}

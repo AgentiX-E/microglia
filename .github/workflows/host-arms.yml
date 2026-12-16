@@ -355,6 +355,16 @@ jobs:
           grep -qF 'cell permissive:immediate: solved 21/99' "$RUNNER_TEMP/admission-recall-interaction.txt"
           grep -qF 'gating residual harm: true (3/4)' "$RUNNER_TEMP/admission-recall-interaction.txt"
           grep -qF 'replication verified: true' "$RUNNER_TEMP/admission-recall-interaction.txt"
+          pnpm eval:sequential-stopping -- --check --record poc-sequential-stopping-r334
+          pnpm eval:sequential-stopping -- --record poc-sequential-stopping-r334 | tee "$RUNNER_TEMP/sequential-stopping.txt"
+          grep -qF 'metric: sequential-stopping@3strategy@fixture@1' "$RUNNER_TEMP/sequential-stopping.txt"
+          grep -qF 'anytime validity: true' "$RUNNER_TEMP/sequential-stopping.txt"
+          grep -qF 'ess saving: true' "$RUNNER_TEMP/sequential-stopping.txt"
+          grep -qF 'naive peek inflation: true' "$RUNNER_TEMP/sequential-stopping.txt"
+          grep -qF 'selector correct: true' "$RUNNER_TEMP/sequential-stopping.txt"
+          grep -qF 'msprt ESS saving: 55%' "$RUNNER_TEMP/sequential-stopping.txt"
+          grep -qF 'effect msprt: stop true at n=180 (efficacy)' "$RUNNER_TEMP/sequential-stopping.txt"
+          grep -qF 'replication verified: true' "$RUNNER_TEMP/sequential-stopping.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"
