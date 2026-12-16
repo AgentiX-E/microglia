@@ -344,6 +344,17 @@ jobs:
           grep -qF 'lifecycle dominance: true' "$RUNNER_TEMP/rem-lifecycle.txt"
           grep -qF 'misfit observed: true' "$RUNNER_TEMP/rem-lifecycle.txt"
           grep -qF 'replication verified: true' "$RUNNER_TEMP/rem-lifecycle.txt"
+          pnpm eval:admission-recall-interaction -- --check --record poc-admission-recall-interaction-r332
+          pnpm eval:admission-recall-interaction -- --record poc-admission-recall-interaction-r332 | tee "$RUNNER_TEMP/admission-recall-interaction.txt"
+          grep -qF 'metric: admission-recall-interaction@2x2@fixture@1' "$RUNNER_TEMP/admission-recall-interaction.txt"
+          grep -qF 'admission dominant: true' "$RUNNER_TEMP/admission-recall-interaction.txt"
+          grep -qF 'interaction superadditive: true' "$RUNNER_TEMP/admission-recall-interaction.txt"
+          grep -qF 'composite masks regression: true' "$RUNNER_TEMP/admission-recall-interaction.txt"
+          grep -qF 'harm interaction contrast: 4' "$RUNNER_TEMP/admission-recall-interaction.txt"
+          grep -qF 'cell strict:gated: solved 28/99' "$RUNNER_TEMP/admission-recall-interaction.txt"
+          grep -qF 'cell permissive:immediate: solved 21/99' "$RUNNER_TEMP/admission-recall-interaction.txt"
+          grep -qF 'gating residual harm: true (3/4)' "$RUNNER_TEMP/admission-recall-interaction.txt"
+          grep -qF 'replication verified: true' "$RUNNER_TEMP/admission-recall-interaction.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

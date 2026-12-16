@@ -1,0 +1,128 @@
+{
+  "schema": "microglia.admission-recall-interaction/1",
+  "metric": "admission-recall-interaction@2x2@fixture@1",
+  "source": {
+    "path": "eval/fixtures/admission-recall-interaction.json",
+    "sha256": "08e9e6351ed165a008c0b38182e988a22062d815ac3351a2b752a9e1e9fd4b50"
+  },
+  "taskCount": 99,
+  "cells": [
+    {
+      "admission": "strict",
+      "recall": "gated",
+      "solved": 28,
+      "harm": 2,
+      "costK": 374,
+      "personalization": 0.72,
+      "note": "A-MAC/correctness write gate plus REM difficulty gate and single-exposure evict",
+      "key": "strict:gated",
+      "solvedRate": 0.2828
+    },
+    {
+      "admission": "strict",
+      "recall": "immediate",
+      "solved": 27,
+      "harm": 5,
+      "costK": 452,
+      "personalization": 0.7,
+      "note": "write gate only; every admitted memory injected immediately",
+      "key": "strict:immediate",
+      "solvedRate": 0.2727
+    },
+    {
+      "admission": "permissive",
+      "recall": "gated",
+      "solved": 24,
+      "harm": 5,
+      "costK": 441,
+      "personalization": 0.74,
+      "note": "write everything; difficulty gate at recall time",
+      "key": "permissive:gated",
+      "solvedRate": 0.2424
+    },
+    {
+      "admission": "permissive",
+      "recall": "immediate",
+      "solved": 21,
+      "harm": 12,
+      "costK": 470,
+      "personalization": 0.76,
+      "note": "no write gate, no recall gate - naive full-store injection",
+      "key": "permissive:immediate",
+      "solvedRate": 0.2121
+    }
+  ],
+  "effects": {
+    "admissionSolved": 5,
+    "recallSolved": 2,
+    "admissionHarm": -5,
+    "recallHarm": -5,
+    "harmInteraction": 4
+  },
+  "compositeWeights": {
+    "solved": 0.5,
+    "personalization": 0.5
+  },
+  "residual": {
+    "total": 4,
+    "residualCount": 3,
+    "gatingResidualHarm": true,
+    "cases": [
+      {
+        "id": "scope",
+        "kind": "scope-overreach",
+        "residual": true
+      },
+      {
+        "id": "adjacent",
+        "kind": "adjacent-class",
+        "residual": true
+      },
+      {
+        "id": "boundary",
+        "kind": "correct-memory-retrieved-failed-anyway",
+        "residual": true
+      },
+      {
+        "id": "exempt",
+        "kind": "documented-exemption-respected",
+        "residual": false
+      }
+    ]
+  },
+  "verdict": {
+    "admissionDominant": true,
+    "interactionSuperadditive": true,
+    "compositeMasksRegression": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "2x2 within-grid effects",
+      "status": "comparable",
+      "reason": "All four cells are committed scalars over one fixture with the same taskCount; only the write and use policies vary."
+    },
+    {
+      "name": "paper headline success rates",
+      "status": "not-comparable",
+      "reason": "Published numbers come from different harnesses and backbones; they are a reference field and never decide a verdict."
+    },
+    {
+      "name": "residual harm after gating",
+      "status": "not-comparable",
+      "reason": "Conflict cases are a teaching ledger; residual counts are an honest boundary and are excluded from replicationVerified."
+    }
+  ],
+  "notes": [
+    "admission is the write-side gate (A-MAC / correctness); recall is the use-side gate (REM difficulty + single-exposure evict).",
+    "The interaction contrast is the permissive recall slope minus the strict recall slope on harm; positive means super-additive damage.",
+    "compositeMaskRegression fires when strict admission lifts the blended score while lowering personalization in the same recall arm.",
+    "Admission dominance compares the absolute write-side solved effect to the absolute use-side solved effect with a configured margin.",
+    "Residual harm is reported honestly and is deliberately excluded from replicationVerified so a limitation cannot inflate a verdict."
+  ],
+  "limitations": [
+    "The fixture is a deterministic teaching projection, not LoCoMo / SWE-bench; effects are not claims on any published leaderboard.",
+    "No model, embedding or network call is made; paper numbers serve only as a reference field and never decide a verdict.",
+    "Cell scalars are committed, so this audits the interaction arithmetic and mechanism, not a freshly measured model run."
+  ]
+}

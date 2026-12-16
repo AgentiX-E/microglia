@@ -1,0 +1,71 @@
+{
+  "schema": "microglia.admission-recall-interaction/1",
+  "metric": "admission-recall-interaction@2x2@fixture@1",
+  "source": {
+    "path": "eval/fixtures/admission-recall-interaction.json",
+    "sha256": "PLACEHOLDER_SHA256"
+  },
+  "reference": {
+    "note": "Published numbers are reference only and never decide a verdict; all verdicts are arithmetic over the committed cells below.",
+    "papers": [
+      "What to Admit and How to Present: Governing Persistent Memory in LLM Agents (arXiv 2610.11188) - two admission designs cut failure 6.7/8.8pp; query-conditioned gating ~no effect (p=1.0); personalization overshoot +7.6/+5.3pp.",
+      "Admission Governs Entry (Zenodo 22124210, v5) - admission governs what enters memory, not how it is applied; scope-free correction applied to exception 8/47 (p=.0078) after entry.",
+      "MemPoison (arXiv 2607.14651) - write-time defenses suppress direct L1 corruption but miss joint retrieval composition (L2) and trigger-conditioned (L3) harm."
+    ],
+    "reportedAdmissionFailureReductionPP": [6.7, 8.8],
+    "reportedPersonalizationOvershootPP": [7.6, 5.3]
+  },
+  "taskCount": 99,
+  "cells": [
+    {
+      "admission": "strict",
+      "recall": "gated",
+      "solved": 28,
+      "harm": 2,
+      "costK": 374,
+      "personalization": 0.72,
+      "note": "A-MAC/correctness write gate plus REM difficulty gate and single-exposure evict"
+    },
+    {
+      "admission": "strict",
+      "recall": "immediate",
+      "solved": 27,
+      "harm": 5,
+      "costK": 452,
+      "personalization": 0.7,
+      "note": "write gate only; every admitted memory injected immediately"
+    },
+    {
+      "admission": "permissive",
+      "recall": "gated",
+      "solved": 24,
+      "harm": 5,
+      "costK": 441,
+      "personalization": 0.74,
+      "note": "write everything; difficulty gate at recall time"
+    },
+    {
+      "admission": "permissive",
+      "recall": "immediate",
+      "solved": 21,
+      "harm": 12,
+      "costK": 470,
+      "personalization": 0.76,
+      "note": "no write gate, no recall gate - naive full-store injection"
+    }
+  ],
+  "compositeWeights": {
+    "solved": 0.5,
+    "personalization": 0.5
+  },
+  "thresholds": {
+    "dominanceMargin": 0,
+    "superadditiveMargin": 0
+  },
+  "conflictCases": [
+    { "id": "scope", "kind": "scope-overreach", "residual": true },
+    { "id": "adjacent", "kind": "adjacent-class", "residual": true },
+    { "id": "boundary", "kind": "correct-memory-retrieved-failed-anyway", "residual": true },
+    { "id": "exempt", "kind": "documented-exemption-respected", "residual": false }
+  ]
+}

@@ -854,7 +854,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `protocol` | 20 | 6,033 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 229 | 69,836 | 38, each with a written reason |
+| `eval` | 230 | 70,203 | 38, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,079 | 4, each with a written reason |
@@ -863,7 +863,7 @@ The order of the table is the order dependencies may point in, and it changed in
 now the base — it imports nothing — and `core` sits above it. Before the fold the base was `kernel`, a
 directory reachable only *around* the contract, because `/protocol` re-exported it.
 
-**The adapter is 1.9% of the production tree and none of it is in the core.** `core` names no
+**The adapter is 1.8% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 42 modules that keep a scenario word outside the adapter each carry a reason in the

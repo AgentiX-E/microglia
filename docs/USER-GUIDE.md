@@ -10457,3 +10457,13 @@ pnpm eval:rem-lifecycle -- --check --record poc-rem-lifecycle-r331
 ```
 
 The report recomputes three falsifiable verdicts from a committed fixture: form coverage orders phase doc (0.69) > summary (0.46) > raw trajectory (0.27) — matching the paper's 69.1/45.7/27.2% and showing that *form changes what is actually used*; the gated+evict policy solves at least as many tasks as every other policy while costing less than the no-memory baseline; and high-baseline recipients are degraded by memory (misfit). Paper-reported numbers live only in a reference field and never decide a verdict. This is a mechanism replication on a teaching fixture, not a leaderboard claim.
+
+
+**When does memory hurt — is it what we write or how we use it? (R332).** R330 asked *what* is worth writing (A-MAC admission) and R331 asked *how* a written lesson is used (REM lifecycle). R332 asks the question they could not answer alone: do a loose write policy and an always-on recall policy hurt *more together than either does alone*? It ships a zero-call 2x2 factorial audit crossing write-side admission (strict vs permissive) with use-side recall (gated vs immediate). Run:
+
+```bash
+pnpm eval:admission-recall-interaction -- --record poc-admission-recall-interaction-r332 --write
+pnpm eval:admission-recall-interaction -- --check --record poc-admission-recall-interaction-r332
+```
+
+The report recomputes three falsifiable verdicts from a committed fixture: **admission dominance** (the write-side solved effect, +5, exceeds the use-side effect, +2), **super-additive harm** (the harm interaction contrast is +4 — writing loosely and injecting immediately damage more than the two policies add up), and **composite masking** (strict admission lifts the blended score while quietly lowering personalization — the overshoot effect). It also reports, honestly and outside the pass/fail verdict, that gating leaves residual harm in 3 of 4 conflict cases. Published numbers (arXiv 2610.11188, Zenodo 22124210, MemPoison 2607.14651) live only in a reference field and never decide a verdict. This is a mechanism audit on a teaching fixture with **0 model calls / CNY 0**, not a leaderboard claim.

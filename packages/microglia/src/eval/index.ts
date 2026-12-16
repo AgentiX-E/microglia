@@ -2472,3 +2472,36 @@ export {
   type RemDimensionReading,
   type RemLifecycleRecord,
 } from './rem-lifecycle.js';
+
+// R332 — 2x2 write-side admission x use-side recall interaction audit (zero-call).
+// `fixtureSha256` is intentionally not re-exported here: it collides with the amac-admission
+// export of the same name; the CLI imports it directly from the module.
+export {
+  ADMISSION_RECALL_INTERACTION_SCHEMA,
+  ADMISSION_RECALL_INTERACTION_METRIC,
+  ADMISSION_LEVELS,
+  RECALL_LEVELS,
+  buildAdmissionRecallInteraction,
+  checkAdmissionRecallInteraction,
+  cellKey,
+  metricValue,
+  mainEffect,
+  interactionContrast,
+  superAdditiveHarm,
+  minMax,
+  residualHarmCount,
+  compositeMaskRegression,
+  admissionRecallInteractionLines,
+  type AdmissionLevel,
+  type RecallLevel,
+  type CellMetric,
+  type CellInput,
+  type ConflictCase,
+  type CompositeWeights,
+  type AdmissionRecallInteractionInput,
+  type InteractionCellReading,
+  type EffectReading,
+  type ResidualReading,
+  type InteractDimension,
+  type AdmissionRecallInteractionRecord,
+} from './admission-recall-interaction.js';
