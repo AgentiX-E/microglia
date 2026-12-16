@@ -2321,6 +2321,26 @@ export {
 } from './stall-mechanics.js';
 
 export {
+  CROSS_TASK_HARM_SCHEMA,
+  CROSS_TASK_HARM_METRIC,
+  BREAK_EVEN_EXCHANGE,
+  buildCrossTaskHarm,
+  checkCrossTaskHarm,
+  crossTaskHarmLines,
+  type HarmSource,
+  type MechanismClass,
+  type Comparability,
+  type Interval,
+  type CrossTaskGate,
+  type TaskInput,
+  type CrossTaskHarmInput,
+  type CrossTaskExchange,
+  type TaskReading,
+  type Dimension,
+  type CrossTaskHarmRecord,
+} from './cross-task-harm.js';
+
+export {
   LANE_EVAL_SCHEMA,
   REQUIRED_LANES,
   evaluateLanes,

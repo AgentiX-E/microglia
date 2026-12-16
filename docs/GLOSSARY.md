@@ -4676,3 +4676,25 @@ Overall at K=10: induced 3/10 = 30.00% [10.78, 60.32], broken 48/181 = 26.52% [2
 **Descriptive, not causal.** These are co-occurrences over archived temperature-zero runs. No
 counterfactual re-run removed a stall to isolate its cause, only ALFWorld is covered, and the record
 claims no leaderboard rank.
+
+
+## R329 record (`poc-cross-task-harm-r329.json`)
+
+**Exchange ratio.** Repairs per break: helps/(harms), where a **help** is a control-fail/memory-win
+flip and a **harm** is a control-win/memory-loss flip. Break-even is 1.0 (one repair per break);
+BIRD's rate-parity hurdle is ~1.393. ALFWorld scores 18.1 (memory pays), BIRD 0.789 (memory costs
+more than it returns). The **count exchange** is the net-amount comparison; the **rate exchange**
+divides each flip count by its own eligible set (repairable vs breakable) and can exceed 1.0 when
+those sets differ in size — it is reported for transparency, not as the pay decision.
+
+**Comparable vs not-comparable.** Only exchange ratio (dimensionless) and effect direction (sign
+relative to zero) are declared comparable across tasks. Accuracy level, interval width and gate
+recovery in percentage points are NOT comparable: ALFWorld uses success@1 over 274 games with a t
+interval over 7 replicates; BIRD uses execution accuracy over thousands of questions with a clustered
+interval over 58 databases. Only the recovery/ceiling share (0–1) is compared.
+
+**Homogeneous.** The cross-task verdict is true only when every task's net effect resolves to the
+same sign. R329 reads `homogeneous=false`: ALFWorld is positive (+4.29pp) and usage-side (a terminal
+no-op stall that co-occurs with flips), BIRD is negative (-0.71pp) and mixed (an imported identifier
+plus a gate recovering 19% of its ceiling). Memory harm is therefore not one mechanism, and a single
+gate tuned on one task is not assumed to transfer.

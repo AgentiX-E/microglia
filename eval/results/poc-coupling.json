@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 356,
+  "scanned": 357,
   "totals": {
-    "modules": 356,
-    "lines": 104084,
+    "modules": 357,
+    "lines": 104533,
     "adapterLines": 1956,
-    "deferredLines": 14235,
-    "coupledShare": 0.1543
+    "deferredLines": 14684,
+    "coupledShare": 0.158
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 226,
-      "modules": 226,
-      "lines": 68545,
+      "productionModules": 227,
+      "modules": 227,
+      "lines": 68994,
       "adapterLines": 0,
-      "deferredLines": 13411,
-      "coupled": 37
+      "deferredLines": 13860,
+      "coupled": 38
     },
     {
       "layer": "browser",
@@ -237,7 +237,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 647,
+      "lines": 651,
       "words": [
         "sql",
         "sqlite",
@@ -248,6 +248,17 @@
       ],
       "verdict": "deferred",
       "reason": "the scanner itself: it defines the word list, so it necessarily contains every word on it"
+    },
+    {
+      "pkg": "eval",
+      "module": "cross-task-harm",
+      "path": "packages/microglia/src/eval/cross-task-harm.ts",
+      "lines": 445,
+      "words": [
+        "bird"
+      ],
+      "verdict": "deferred",
+      "reason": "names the BIRD and ALFWorld benchmarks as task labels read from archived artefacts, so the cross-task exchange comparison can cite which projection each reading came from; it opens no database and executes no query"
     },
     {
       "pkg": "eval",
@@ -994,7 +1005,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "356 modules, 41 deferred with a reason"
+      "detail": "357 modules, 42 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1009,5 +1020,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 104084 production lines across 356 modules: 7 adapter modules in `sql`, 41 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 104533 production lines across 357 modules: 7 adapter modules in `sql`, 42 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

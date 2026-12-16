@@ -7868,3 +7868,27 @@ Readings are descriptive co-occurrences over archived temperature-zero runs, not
 | `eval/__tests__/stall-mechanics-bin.test.ts` | 10 cases: write+check, missing/drifted/wrong-schema record, bad JSON/cells/arms/sentinel/episodes/game-sets, real-archive smoke |
 
 `stall-mechanics.ts` is at 100 / 100 / 100 / 100.
+
+
+### R329 cross-task-harm module (zero-call harm comparability)
+
+`eval/cross-task-harm.ts` reorganises seven already-published harm artefacts — ALFWorld's
+gain-regression (R326), cross-replicate variance (R327) and terminal-stall (R328), plus BIRD's
+admission, out-of-sample, validity and ledger projections — under one cross-task vocabulary without
+calling a model. Per task it records the paired flips (helps/harms), the count and rate exchange
+ratios, the signed net effect with its published interval, a mechanism class, and the read-time
+gate's recovery against its ceiling. It declares two comparable dimensions (exchange ratio, effect
+direction) and three non-comparable ones, and emits a cross-task verdict (`homogeneous`) only on the
+comparable dimensions — refusing a cross-task accuracy rank. It is a pure module exporting
+`buildCrossTaskHarm` / `checkCrossTaskHarm` / `crossTaskHarmLines` through the `/eval` subpath; its
+only dependency is the eval-layer Wilson helper, so it adds no cross-layer coupling. The CLI
+`eval/bin/cross-task-harm.ts` extracts each published scalar by a fixed path with a sha256 per source,
+cross-checks that BIRD's out-of-sample net agrees with the admission exchange, and `--check` re-derives
+the record byte-for-byte; both `pnpm check` and the `host-arms` workflow gate run the check.
+
+| file | claim |
+|---|---|
+| `eval/__tests__/cross-task-harm.test.ts` | 24 cases: both exchange denominators, eligible-set divergence, null/zero division, Wilson flip interval, three direction states, recovery clamp, homogeneous/heterogeneous verdicts, five dimensions, byte check, nine validation branches, real-archive smoke |
+| `eval/__tests__/cross-task-harm-bin.test.ts` | 9 cases: write+check, missing/drifted/wrong-schema, bad JSON/cell, net disagreement, missing verdicts, non-finite scalar, real-archive smoke |
+
+`cross-task-harm.ts` is at 100 / 100 / 100 / 100.

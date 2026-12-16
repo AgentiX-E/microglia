@@ -117,6 +117,10 @@ export const SCENARIO_WORDS = ['sql', 'sqlite', 'nl2sql', 'text-to-sql', 'bird',
  * this table is where the reader can see that the question was asked.
  */
 export const DEFERRALS: Readonly<Record<string, string>> = {
+  'cross-task-harm':
+    'names the BIRD and ALFWorld benchmarks as task labels read from archived artefacts, so the ' +
+    'cross-task exchange comparison can cite which projection each reading came from; it opens no ' +
+    'database and executes no query',
   'memory-layer':
     'names cortex\'s SqliteStorage backend because the R313 driver imports that module; it opens no database and executes no SQL',
   // Eight modules landed here in the merge that collapsed six packages into one. They had always

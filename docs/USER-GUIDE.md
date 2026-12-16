@@ -10410,3 +10410,21 @@ memory at 0.0 — the same stall mechanism, in both directions. Overall at K=10:
 co-occurrences over archived temperature-zero runs, not causal replays: no counterfactual re-run
 removed a stall, only ALFWorld is covered, and no board rank is claimed. `--check` re-derives every
 field; both `pnpm check` and CI run it.
+
+
+**Is the harm from memory the same everywhere? (R329).** Run
+`pnpm eval:cross-task-harm -- --record poc-cross-task-harm-r329 --write`. It reads seven already-published
+artefacts (CNY 0, no provider calls) and places the ALFWorld (R324–R328) and BIRD (R319–R322) harm
+readings side by side under one vocabulary. The result `eval/results/poc-cross-task-harm-r329.json`
+(schema `microglia.cross-task-harm/1`) reports, per task, the paired flips (helps / harms), the
+**exchange ratio** (repairs per break), the signed net effect with its own interval, the mechanism
+class, and how much of the gate ceiling a read-time gate recovered. The headline: on ALFWorld memory
+pays — 181 repairs / 10 breaks = 18.1 repairs per break, net +4.29pp [1.09, 7.48]; on BIRD it does
+not — 187 / 237 = 0.789 repairs per break (below the 1.0 break-even and the 1.393 rate-parity
+hurdle), net -0.71pp [-1.27, -0.18], with a gate that recovered only 19% of its ceiling. The record
+declares two cross-task comparable dimensions (exchange ratio and effect direction) and three that
+are NOT comparable (accuracy level, interval width, gate recovery in percentage points), because
+success@1 and execution accuracy use different judges, denominators and interval constructions. The
+verdict is `homogeneous=false`: memory harm is not one mechanism, so a gate tuned on one task must
+not be assumed to transfer to another. These are reorganised published scalars, not a new experiment,
+a causal replay or a leaderboard rank. `--check` re-derives every field; `pnpm check` and CI run it.

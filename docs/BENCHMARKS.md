@@ -111,3 +111,12 @@ memory-driven regressions carry a mean terminal no-op run of 25.6 steps under me
 control, while memory-driven gains reverse it (control 13.82 steps, memory 0.0). If a future change
 raises the headline accuracy, this projection is the place to confirm that it did not simply move the
 stall — a net gain that hides an induced-regression rate climbing at K=10 is not an improvement.
+
+
+The R329 comparability projection (`pnpm eval:cross-task-harm -- --record poc-cross-task-harm-r329 --write`,
+CNY 0) is the guard against a specific mistake: treating memory harm as one mechanism. It shows
+memory paying on ALFWorld (18.1 repairs per break, net +4.29pp) but not on BIRD (0.789, net -0.71pp),
+so an accuracy gain on one lane is not evidence for another. When a future change improves a headline
+number, check this projection alongside the gain/regression and stall readings: the improvement must
+not simply move the exchange below break-even or raise the induced-regression rate on the other task.
+Only exchange ratio and effect direction are compared across tasks; accuracy levels are not.

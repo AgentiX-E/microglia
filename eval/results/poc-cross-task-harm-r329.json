@@ -1,0 +1,162 @@
+{
+  "schema": "microglia.cross-task-harm/1",
+  "id": "poc-cross-task-harm-r329",
+  "command": "pnpm eval:cross-task-harm -- --record poc-cross-task-harm-r329 --write",
+  "sources": [
+    {
+      "path": "eval/results/poc-gain-regression-r326.json",
+      "sha256": "03b470f1a2e1c7fe52e915c8e32edd944ed0510f6070f249f4dcefea0ebea448"
+    },
+    {
+      "path": "eval/results/poc-cross-rep-variance-r327.json",
+      "sha256": "c63a23b3c03d781380c799e20a7612b97d9f26a4787d984c429a6ca5ab3e43b4"
+    },
+    {
+      "path": "eval/results/poc-stall-mechanics-r328.json",
+      "sha256": "758d376b2e485cc7bc8be00fd7c4526224ba09fc354b27c732233359de99d5ac"
+    },
+    {
+      "path": "eval/results/poc-admission.json",
+      "sha256": "f4954d4d6dac075a3ffac0aa6453ec0b6545046a9fcf62cd65fe3268f4b1e6dc"
+    },
+    {
+      "path": "eval/results/poc-out-of-sample.json",
+      "sha256": "296d0e1754cda4d968a59c2fdeeaec62f5333b88029001a31b4cfcf9c5b80501"
+    },
+    {
+      "path": "eval/results/poc-validity.json",
+      "sha256": "6b4e667e11e41d0db10963628bed53f604f2596981a5e78e9e41798363555f35"
+    },
+    {
+      "path": "eval/results/poc-ledger.json",
+      "sha256": "c5679b10e3b746c4c0b8be03ae499faaa08c214a6880fc92c68080f8b08be2cf"
+    }
+  ],
+  "metric": "cross-task-harm@exchange@success-and-exec@1",
+  "breakEvenExchange": 1,
+  "tasks": [
+    {
+      "task": "alfworld",
+      "metric": "success@1",
+      "benchmark": "ALFWorld QCRI 274 games",
+      "exchange": {
+        "helps": 181,
+        "harms": 10,
+        "repairable": 335,
+        "breakable": 213,
+        "countExchange": 18.1,
+        "rateExchange": 11.5085,
+        "repairRatePct": 54.0299,
+        "breakRatePct": 4.6948,
+        "pays": true,
+        "exchangeInterval": {
+          "lowPct": 90.6321,
+          "highPct": 97.1316
+        }
+      },
+      "netPp": 4.2857,
+      "netInterval": {
+        "lowPct": 1.0946,
+        "highPct": 7.4769
+      },
+      "netResolves": true,
+      "direction": "positive",
+      "mechanism": "usage-side",
+      "gate": {
+        "bestRecoveryPp": 0,
+        "ceilingPp": 0,
+        "anyGateClears": false
+      },
+      "recoveryShare": 0
+    },
+    {
+      "task": "bird",
+      "metric": "execution accuracy",
+      "benchmark": "BIRD train 7000 / dev 1534",
+      "exchange": {
+        "helps": 187,
+        "harms": 237,
+        "repairable": 2925,
+        "breakable": 4075,
+        "countExchange": 0.789,
+        "rateExchange": 1.0992,
+        "repairRatePct": 6.3932,
+        "breakRatePct": 5.816,
+        "pays": false,
+        "exchangeInterval": {
+          "lowPct": 39.4517,
+          "highPct": 48.8618
+        }
+      },
+      "netPp": -0.7142857142857143,
+      "netInterval": {
+        "lowPct": -1.2731130645650197,
+        "highPct": -0.1793350807007863
+      },
+      "netResolves": true,
+      "direction": "negative",
+      "mechanism": "mixed",
+      "gate": {
+        "bestRecoveryPp": 0.5142857142857142,
+        "ceilingPp": 2.6714285714285713,
+        "anyGateClears": false
+      },
+      "recoveryShare": 0.1925
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "exchange ratio",
+      "status": "comparable",
+      "reason": "helps/harms is a dimensionless count ratio; both tasks publish the underlying flips."
+    },
+    {
+      "name": "effect direction",
+      "status": "comparable",
+      "reason": "sign of the paired net effect relative to zero is scale-free across harnesses."
+    },
+    {
+      "name": "accuracy level",
+      "status": "not-comparable",
+      "reason": "success@1 on ALFWorld and execution accuracy on BIRD use different judges and denominators."
+    },
+    {
+      "name": "interval width",
+      "status": "not-comparable",
+      "reason": "one is a t interval over 7 replicates, the other a clustered interval over 58 databases."
+    },
+    {
+      "name": "gate recovery (pp)",
+      "status": "not-comparable",
+      "reason": "percentage points are task-specific; only the recovery/ceiling share is compared."
+    }
+  ],
+  "verdict": {
+    "tasks": 2,
+    "positiveCount": 1,
+    "negativeCount": 1,
+    "exchangeGap": 17.311,
+    "homogeneous": false
+  },
+  "census": {
+    "tasks": 2,
+    "sources": 7,
+    "helps": 368,
+    "harms": 247,
+    "gatesCleared": 0
+  },
+  "notes": [
+    "helps/harms are paired flips: a help is control-fail/memory-win, a harm is control-win/memory-loss.",
+    "exchange ratio is repairs per break; 1.0 is break-even, the BIRD parity hurdle is ~1.393.",
+    "count exchange uses flip counts; rate exchange divides each by its own eligible set.",
+    "Only exchange ratio and effect direction are compared across tasks; see `dimensions`.",
+    "A sub-break-even exchange means the memory costs more than it returns on that task."
+  ],
+  "limitations": [
+    "This reorganises already-published scalars; it runs no model, judge or benchmark and adds no new evidence.",
+    "ALFWorld success@1 and BIRD execution accuracy are different metrics; no cross-task accuracy rank is claimed.",
+    "Mechanism class is the class each projection established, not a cause proven by this audit.",
+    "A single gate tuned on one task is not assumed to transfer; recovery shares are descriptive only.",
+    "No public leaderboard position or SOTA claim is made by this projection."
+  ]
+}
