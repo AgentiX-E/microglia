@@ -1,0 +1,119 @@
+{
+  "schema": "microglia.proactive-interference-gate/1",
+  "metric": "proactive-interference-gate@pi-llm@fixture@1",
+  "source": {
+    "path": "eval/fixtures/proactive-interference-gate.json",
+    "sha256": "8206f6fe07535c0bae25b963e36583cd063972d78032efe8b2fa647525f1b387"
+  },
+  "config": {
+    "baseReliability": 0.95,
+    "decaySlope": 0.18,
+    "stageMidpoint": 2.5,
+    "stageTemperature": 1,
+    "compactionTargetDepth": 1,
+    "honorForgetInstruction": false,
+    "ops": {
+      "inserts": 41,
+      "updates": 6,
+      "deletes": 3
+    }
+  },
+  "keys": [
+    {
+      "id": "k-shallow",
+      "updateDepth": 1,
+      "measuredReliability": 0.77,
+      "predictedReliability": 0.77,
+      "fitAbsDelta": 0,
+      "primacyShare": 0.1824,
+      "errorStage": "RECENCY",
+      "forgetClaimGain": 0.15,
+      "forgetActualGain": 0,
+      "compactedReliability": 0.77,
+      "compactionGain": 0
+    },
+    {
+      "id": "k-mid",
+      "updateDepth": 3,
+      "measuredReliability": 0.59,
+      "predictedReliability": 0.59,
+      "fitAbsDelta": 0,
+      "primacyShare": 0.6225,
+      "errorStage": "PRIMACY",
+      "forgetClaimGain": 0.2,
+      "forgetActualGain": 0,
+      "compactedReliability": 0.77,
+      "compactionGain": 0.18
+    },
+    {
+      "id": "k-deep",
+      "updateDepth": 6,
+      "measuredReliability": 0.4447,
+      "predictedReliability": 0.4447,
+      "fitAbsDelta": 0,
+      "primacyShare": 0.9707,
+      "errorStage": "PRIMACY",
+      "forgetClaimGain": 0.3,
+      "forgetActualGain": 0,
+      "compactedReliability": 0.77,
+      "compactionGain": 0.3253
+    },
+    {
+      "id": "k-deepest",
+      "updateDepth": 10,
+      "measuredReliability": 0.3273,
+      "predictedReliability": 0.3273,
+      "fitAbsDelta": 0,
+      "primacyShare": 0.9994,
+      "errorStage": "PRIMACY",
+      "forgetClaimGain": 0.25,
+      "forgetActualGain": 0,
+      "compactedReliability": 0.77,
+      "compactionGain": 0.4427
+    }
+  ],
+  "totals": {
+    "insertionBias": 0.82,
+    "insertionCeiling": 0.8,
+    "contrastReliabilityGap": 0.3253,
+    "minContrastGap": 0.2,
+    "deepKeyCount": 3
+  },
+  "verdict": {
+    "logLinearFit": true,
+    "errorStageShift": true,
+    "insertionBiasHoarding": true,
+    "forgetNoRescue": true,
+    "compactionGainMonotone": true,
+    "contrastReliabilityOrdering": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "within-fixture proactive-interference arithmetic",
+      "status": "comparable",
+      "reason": "All keys are computed under one config from the same fixture bytes."
+    },
+    {
+      "name": "published LoCoMo/MINTEval accuracies",
+      "status": "not-comparable",
+      "reason": "Reported benchmark numbers are reference only and never a verdict input."
+    },
+    {
+      "name": "reliability curve vs live memory-system accuracy",
+      "status": "not-comparable",
+      "reason": "This audits the interference arithmetic, not accuracy on a live workload."
+    }
+  ],
+  "notes": [
+    "R(d) = base - slope*log2(1+d): recall decays log-linearly with same-key update depth, independent of context length.",
+    "P_primacy = sigmoid((d-midpoint)/temperature): errors drift from the second-newest value toward the earliest value as interference grows.",
+    "b = inserts/(inserts+updates+deletes): insertion-heavy maintenance accumulates competing versions and is the harm source.",
+    "A natural-language \"forget the previous values\" gain is inert unless honorForgetInstruction is set; compaction (update/delete) is the intervention."
+  ],
+  "limitations": [
+    "Keys are deterministic teaching fixtures, not a live PI-LLM or MINTEval run.",
+    "The published paper numbers are a reference field and are not remeasured here.",
+    "No LLM, embedding or network call is made; reliability measurements are supplied by the fixture."
+  ]
+}

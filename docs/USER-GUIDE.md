@@ -10507,3 +10507,13 @@ pnpm eval:predictive-surprisal-gate -- --check --record poc-predictive-surprisal
 ```
 
 On the committed fixture, the reliability `rho` is 1−normalised entropy of the smoothed top-K scores; effective surprisal is `rho × (λ·semantic-deviation + (1−λ)·contradiction)`. Two turns share raw surprisal 0.8: the concentrated one (rho 0.89) is CORRECTed, the diffuse one (rho 0.32) is downgraded to PROFILE. PROFILE hypotheses are initialised below the 0.80 FACT promotion threshold, so one ambiguous turn cannot become a stable fact; CORRECT decays only contradicted beliefs (zeta>0), leaving others untouched. Six verdicts are arithmetic over the fixture, four-dimension coverage is 100%. This is an update-rule audit with **0 model calls / CNY 0**, not a live dialogue run.
+
+
+### Proactive-interference gate (R337)
+
+```bash
+pnpm eval:proactive-interference-gate -- --record poc-proactive-interference-gate-r337 --write
+pnpm eval:proactive-interference-gate -- --check --record poc-proactive-interference-gate-r337
+```
+
+This command audits a different way memory can hurt: **using it wrongly by only inserting new versions of the same key instead of updating or deleting**. On the committed fixture the per-key recall reliability is `R(d)=base−slope·log2(1+d)` in the same-key update depth `d`; the error-stage share is `sigmoid((d−midpoint)/temperature)`, which labels shallow keys RECENCY and deep keys PRIMACY. A maintenance mix of 41 inserts / 6 updates / 3 deletes gives insertion bias 0.82, above the 0.80 ceiling — the accumulation that causes interference. A "forget the old values" instruction has zero actual gain unless the `honorForgetInstruction` switch is on (matching the paper's finding that such instructions are inert); the real intervention is compaction — updating or deleting competing versions — which recovers reliability by 0.18/0.3253/0.4427 at increasing depth. Six verdicts are arithmetic over the fixture with four-dimension coverage at 100%. This is a memory-use audit with **0 model calls / CNY 0**, not a live memory-system run.

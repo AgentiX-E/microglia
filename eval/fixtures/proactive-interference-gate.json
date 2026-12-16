@@ -1,0 +1,50 @@
+{
+  "schema": "microglia.proactive-interference-gate/1",
+  "source": {
+    "path": "eval/fixtures/proactive-interference-gate.json",
+    "sha256": "placeholder"
+  },
+  "reference": {
+    "note": "Published numbers are reference only and never enter a verdict. The gate audits only the fixture arithmetic.",
+    "papers": [
+      "Unable to Forget: Proactive Interference Reveals Working Memory Limits in LLMs (ICML 2025)",
+      "MINTEval: Evaluating Memory under Multi-Target Interference (2026)",
+      "SleepGate: proactive interference as the harm source for stale memory (arXiv 2603.14517)"
+    ],
+    "reported": {
+      "pi_llm_high_interference_accuracy_gpt5": 0.717,
+      "minteval_mean_accuracy_seven_systems": 0.279,
+      "insertion_bias_systems": 0.876,
+      "sleepgate_pi_depth_5": 0.995
+    }
+  },
+  "config": {
+    "baseReliability": 0.95,
+    "decaySlope": 0.18,
+    "stageMidpoint": 2.5,
+    "stageTemperature": 1.0,
+    "compactionTargetDepth": 1,
+    "honorForgetInstruction": false,
+    "ops": {
+      "inserts": 41,
+      "updates": 6,
+      "deletes": 3
+    }
+  },
+  "keys": [
+    { "id": "k-shallow", "updateDepth": 1, "measuredReliability": 0.7700, "forgetClaimGain": 0.15 },
+    { "id": "k-mid", "updateDepth": 3, "measuredReliability": 0.5900, "forgetClaimGain": 0.20 },
+    { "id": "k-deep", "updateDepth": 6, "measuredReliability": 0.4447, "forgetClaimGain": 0.30 },
+    { "id": "k-deepest", "updateDepth": 10, "measuredReliability": 0.3273, "forgetClaimGain": 0.25 }
+  ],
+  "contrastPair": {
+    "shallow": "k-shallow",
+    "deep": "k-deep"
+  },
+  "verdictThresholds": {
+    "fitTolerance": 0.02,
+    "insertionCeiling": 0.80,
+    "minCompactionGain": 0.05,
+    "minContrastGap": 0.20
+  }
+}
