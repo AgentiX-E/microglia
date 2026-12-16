@@ -1,0 +1,437 @@
+{
+  "schema": "microglia.stall-mechanics/1",
+  "id": "poc-stall-mechanics-r328",
+  "command": "pnpm eval:stall-mechanics -- --record poc-stall-mechanics-r328 --write",
+  "sources": [
+    {
+      "path": "eval/results/history/alfworld-audit-r324.json",
+      "sha256": "abbb4cea98aa022e6d542e3d9e8ee1f1e44bfe545a29efb185d00540cb3975ba"
+    }
+  ],
+  "metric": "stall-mechanics@no-op@success@1",
+  "noOpChar": "1",
+  "thresholds": [
+    3,
+    5,
+    10
+  ],
+  "models": [
+    {
+      "model": "deepseek-flash",
+      "games": 274,
+      "classes": [
+        {
+          "key": "gain",
+          "games": 72,
+          "control": {
+            "games": 72,
+            "meanNoOps": 12.3472,
+            "meanNoOpRatePct": 35.6987,
+            "meanLongestRun": 3.2778,
+            "meanTerminalRun": 1.1111,
+            "stalled": [
+              9,
+              3,
+              2
+            ]
+          },
+          "treatment": {
+            "games": 72,
+            "meanNoOps": 1.6944,
+            "meanNoOpRatePct": 13.5005,
+            "meanLongestRun": 1.1944,
+            "meanTerminalRun": 0,
+            "stalled": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "key": "regression",
+          "games": 5,
+          "control": {
+            "games": 5,
+            "meanNoOps": 2.4,
+            "meanNoOpRatePct": 12.1481,
+            "meanLongestRun": 1,
+            "meanTerminalRun": 0,
+            "stalled": [
+              0,
+              0,
+              0
+            ]
+          },
+          "treatment": {
+            "games": 5,
+            "meanNoOps": 9,
+            "meanNoOpRatePct": 37.1506,
+            "meanLongestRun": 4.2,
+            "meanTerminalRun": 1.8,
+            "stalled": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "key": "bothWin",
+          "games": 192,
+          "control": {
+            "games": 192,
+            "meanNoOps": 4.0729,
+            "meanNoOpRatePct": 23.5884,
+            "meanLongestRun": 2.3542,
+            "meanTerminalRun": 0,
+            "stalled": [
+              0,
+              0,
+              0
+            ]
+          },
+          "treatment": {
+            "games": 192,
+            "meanNoOps": 1.2604,
+            "meanNoOpRatePct": 11.0872,
+            "meanLongestRun": 1.0313,
+            "meanTerminalRun": 0,
+            "stalled": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "key": "bothLose",
+          "games": 5,
+          "control": {
+            "games": 5,
+            "meanNoOps": 6.8,
+            "meanNoOpRatePct": 17.8912,
+            "meanLongestRun": 2,
+            "meanTerminalRun": 1,
+            "stalled": [
+              1,
+              0,
+              0
+            ]
+          },
+          "treatment": {
+            "games": 5,
+            "meanNoOps": 4.4,
+            "meanNoOpRatePct": 27.3469,
+            "meanLongestRun": 2,
+            "meanTerminalRun": 1,
+            "stalled": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "byThreshold": [
+        {
+          "threshold": 3,
+          "inducedRegression": {
+            "count": 1,
+            "eligible": 5,
+            "ratePct": 20,
+            "ciLowPct": 3.6224,
+            "ciHighPct": 62.4465
+          },
+          "brokenGain": {
+            "count": 9,
+            "eligible": 72,
+            "ratePct": 12.5,
+            "ciLowPct": 6.7178,
+            "ciHighPct": 22.0811
+          }
+        },
+        {
+          "threshold": 5,
+          "inducedRegression": {
+            "count": 1,
+            "eligible": 5,
+            "ratePct": 20,
+            "ciLowPct": 3.6224,
+            "ciHighPct": 62.4465
+          },
+          "brokenGain": {
+            "count": 3,
+            "eligible": 72,
+            "ratePct": 4.1667,
+            "ciLowPct": 1.4271,
+            "ciHighPct": 11.5493
+          }
+        },
+        {
+          "threshold": 10,
+          "inducedRegression": {
+            "count": 0,
+            "eligible": 5,
+            "ratePct": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 43.4482
+          },
+          "brokenGain": {
+            "count": 2,
+            "eligible": 72,
+            "ratePct": 2.7778,
+            "ciLowPct": 0.7651,
+            "ciHighPct": 9.5742
+          }
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "games": 274,
+      "classes": [
+        {
+          "key": "gain",
+          "games": 109,
+          "control": {
+            "games": 109,
+            "meanNoOps": 21.7523,
+            "meanNoOpRatePct": 59.0307,
+            "meanLongestRun": 15.1651,
+            "meanTerminalRun": 13.8165,
+            "stalled": [
+              68,
+              58,
+              46
+            ]
+          },
+          "treatment": {
+            "games": 109,
+            "meanNoOps": 2.4037,
+            "meanNoOpRatePct": 15.256,
+            "meanLongestRun": 1.8532,
+            "meanTerminalRun": 0,
+            "stalled": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "key": "regression",
+          "games": 5,
+          "control": {
+            "games": 5,
+            "meanNoOps": 1.2,
+            "meanNoOpRatePct": 9.8095,
+            "meanLongestRun": 1,
+            "meanTerminalRun": 0,
+            "stalled": [
+              0,
+              0,
+              0
+            ]
+          },
+          "treatment": {
+            "games": 5,
+            "meanNoOps": 34.4,
+            "meanNoOpRatePct": 76.7592,
+            "meanLongestRun": 34.4,
+            "meanTerminalRun": 25.6,
+            "stalled": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "key": "bothWin",
+          "games": 11,
+          "control": {
+            "games": 11,
+            "meanNoOps": 1.7273,
+            "meanNoOpRatePct": 7.5742,
+            "meanLongestRun": 0.4545,
+            "meanTerminalRun": 0,
+            "stalled": [
+              0,
+              0,
+              0
+            ]
+          },
+          "treatment": {
+            "games": 11,
+            "meanNoOps": 3.6364,
+            "meanNoOpRatePct": 14.6582,
+            "meanLongestRun": 2.4545,
+            "meanTerminalRun": 0,
+            "stalled": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "key": "bothLose",
+          "games": 149,
+          "control": {
+            "games": 149,
+            "meanNoOps": 24.1208,
+            "meanNoOpRatePct": 64.6408,
+            "meanLongestRun": 19.8456,
+            "meanTerminalRun": 18.3624,
+            "stalled": [
+              104,
+              94,
+              84
+            ]
+          },
+          "treatment": {
+            "games": 149,
+            "meanNoOps": 23.5705,
+            "meanNoOpRatePct": 65.3106,
+            "meanLongestRun": 20.4362,
+            "meanTerminalRun": 19.4899,
+            "stalled": [
+              104,
+              95,
+              85
+            ]
+          }
+        }
+      ],
+      "byThreshold": [
+        {
+          "threshold": 3,
+          "inducedRegression": {
+            "count": 3,
+            "eligible": 5,
+            "ratePct": 60,
+            "ciLowPct": 23.0724,
+            "ciHighPct": 88.2379
+          },
+          "brokenGain": {
+            "count": 68,
+            "eligible": 109,
+            "ratePct": 62.3853,
+            "ciLowPct": 53.0159,
+            "ciHighPct": 70.9115
+          }
+        },
+        {
+          "threshold": 5,
+          "inducedRegression": {
+            "count": 3,
+            "eligible": 5,
+            "ratePct": 60,
+            "ciLowPct": 23.0724,
+            "ciHighPct": 88.2379
+          },
+          "brokenGain": {
+            "count": 58,
+            "eligible": 109,
+            "ratePct": 53.211,
+            "ciLowPct": 43.8947,
+            "ciHighPct": 62.3087
+          }
+        },
+        {
+          "threshold": 10,
+          "inducedRegression": {
+            "count": 3,
+            "eligible": 5,
+            "ratePct": 60,
+            "ciLowPct": 23.0724,
+            "ciHighPct": 88.2379
+          },
+          "brokenGain": {
+            "count": 46,
+            "eligible": 109,
+            "ratePct": 42.2018,
+            "ciLowPct": 33.351,
+            "ciHighPct": 51.5837
+          }
+        }
+      ]
+    }
+  ],
+  "overall": [
+    {
+      "threshold": 3,
+      "inducedRegression": {
+        "count": 4,
+        "eligible": 10,
+        "ratePct": 40,
+        "ciLowPct": 16.818,
+        "ciHighPct": 68.7326
+      },
+      "brokenGain": {
+        "count": 77,
+        "eligible": 181,
+        "ratePct": 42.5414,
+        "ciLowPct": 35.5673,
+        "ciHighPct": 49.8255
+      }
+    },
+    {
+      "threshold": 5,
+      "inducedRegression": {
+        "count": 4,
+        "eligible": 10,
+        "ratePct": 40,
+        "ciLowPct": 16.818,
+        "ciHighPct": 68.7326
+      },
+      "brokenGain": {
+        "count": 61,
+        "eligible": 181,
+        "ratePct": 33.7017,
+        "ciLowPct": 27.2176,
+        "ciHighPct": 40.8632
+      }
+    },
+    {
+      "threshold": 10,
+      "inducedRegression": {
+        "count": 3,
+        "eligible": 10,
+        "ratePct": 30,
+        "ciLowPct": 10.7791,
+        "ciHighPct": 60.3222
+      },
+      "brokenGain": {
+        "count": 48,
+        "eligible": 181,
+        "ratePct": 26.5193,
+        "ciLowPct": 20.6248,
+        "ciHighPct": 33.3898
+      }
+    }
+  ],
+  "census": {
+    "models": 2,
+    "games": 548,
+    "gains": 181,
+    "regressions": 10,
+    "bothWin": 203,
+    "bothLose": 154,
+    "emptyTraces": 5
+  },
+  "notes": [
+    "A no-op is an action whose observation is the fixed no-op sentinel; a run of no-ops is a stall.",
+    "The terminal run is the trailing no-op run: a stall the game never escaped before its cap.",
+    "Induced regression = treatment terminal run >= K and control < K; broken gain is the mirror.",
+    "Rates use the eligible outcome set (regressions or gains), never all games, with Wilson intervals.",
+    "Readings are paired by game id across the two arms of the same model; models are never pooled in per-model rows."
+  ],
+  "limitations": [
+    "Archived runs at temperature zero are not bit-deterministic; this is a co-occurrence, not a causal replay.",
+    "No counterfactual run re-executed a flipped game with the stall removed, so no mechanism is claimed to be the sole cause.",
+    "The finding covers ALFWorld only; no other benchmark and no board rank are claimed.",
+    "No model calls, no judge variance and no product-side rank are claimed by this projection."
+  ]
+}

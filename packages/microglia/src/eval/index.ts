@@ -2301,6 +2301,26 @@ export {
 } from './cross-rep-variance.js';
 
 export {
+  STALL_MECHANICS_SCHEMA,
+  STALL_MECHANICS_METRIC,
+  DEFAULT_THRESHOLDS,
+  buildStallMechanics,
+  checkStallMechanics,
+  stallMechanicsLines,
+  type StallSource,
+  type GameInput,
+  type ModelInput,
+  type StallMechanicsInput,
+  type StallRate,
+  type ArmTraceStats,
+  type ClassKey,
+  type ClassReading,
+  type MechanismReading,
+  type ModelReading,
+  type StallMechanicsRecord,
+} from './stall-mechanics.js';
+
+export {
   LANE_EVAL_SCHEMA,
   REQUIRED_LANES,
   evaluateLanes,

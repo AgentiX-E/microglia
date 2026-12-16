@@ -4653,3 +4653,26 @@ Net +4.29 ± 1.30pp, t95 [1.09, 7.48].
 configuration-dependent Gain gap is not averaged away. R327 finds a 33.89pp Gain gap (41.11% for r312
 vs 75.00% for r314) and one r312 replicate with a negative net (−2.50pp), while Regression stays low in
 both groups — the gain magnitude, not the harm rate, depends on the store configuration.
+
+
+## R328 record (`poc-stall-mechanics-r328.json`)
+
+**No-op and stall.** In an ALFWorld trace, `1` marks an action whose observation is the fixed no-op
+sentinel ("Nothing happened") and `0` an effective action. Consecutive `1`s are a **stall** — the agent
+repeats an action the environment keeps refusing. A **terminal run** is the trailing streak of `1`s: a
+stall the game never escaped before hitting its 50-step cap.
+
+**Terminal no-op run.** The length of that trailing streak, averaged per outcome class and arm. On
+`deepseek-v4-pro`, regression games average 25.6 terminal no-op steps under memory versus 0.0 without
+it; gain games average 13.82 under control versus 0.0 under memory. Harm and gain are therefore the two
+directions of one stall mechanism, not independent effects.
+
+**Induced regression / broken gain.** At a threshold K, an induced regression is a game where the
+memory arm's terminal run reached K while the control arm's did not (memory and harm co-occur); a broken
+gain is the mirror (memory and benefit co-occur). Each rate uses the eligible outcome set — all
+regressions or all gains — as its denominator, never all games, and carries a Wilson 95% interval.
+Overall at K=10: induced 3/10 = 30.00% [10.78, 60.32], broken 48/181 = 26.52% [20.62, 33.39].
+
+**Descriptive, not causal.** These are co-occurrences over archived temperature-zero runs. No
+counterfactual re-run removed a stall to isolate its cause, only ALFWorld is covered, and the record
+claims no leaderboard rank.

@@ -10391,3 +10391,22 @@ older `r312` store rescues 41.11 ± 4.84pp of control-fail tasks (one replicate 
 Regression stays low (3.90–5.02%). The overall row is Gain 60.48 ± 7.32pp [42.57, 78.38] and Net
 +4.29 ± 1.30pp [1.09, 7.48] across seven replicates. `--check` re-derives every field and both
 `pnpm check` and CI run it; no board rank is claimed.
+
+
+**How do I see *how* memory harms or helps — not just whether it does? (R328).** Run
+`pnpm eval:stall-mechanics -- --record poc-stall-mechanics-r328 --write`. It reads one archived ALFWorld
+audit (CNY 0, no provider calls) in which every game carries a per-step trace: `1` is an action the
+environment answered with its fixed no-op sentinel ("Nothing happened"), `0` is an effective action.
+A run of `1`s is the agent repeating a refused action — a **stall**; a *terminal* run is one the game
+never escaped before its step cap. The result `eval/results/poc-stall-mechanics-r328.json`
+(schema `microglia.stall-mechanics/1`) pairs the memory and control arms by game id and, for each
+outcome class, reports the mean no-op count, the longest run and the terminal run on both arms. It then
+measures two mirror rates with Wilson intervals at each threshold K (3, 5, 10): an **induced
+regression** is a game where memory stalled (terminal run ≥ K) but control did not, and a **broken
+gain** is the reverse. On `deepseek-v4-pro`, regression games show a mean terminal run of 25.6 steps
+under memory against 0.0 without it, while gain games show the control arm stalling at 13.82 steps and
+memory at 0.0 — the same stall mechanism, in both directions. Overall at K=10: induced regression
+3/10 = 30.00% [10.78, 60.32], broken gain 48/181 = 26.52% [20.62, 33.39]. These are descriptive
+co-occurrences over archived temperature-zero runs, not causal replays: no counterfactual re-run
+removed a stall, only ALFWorld is covered, and no board rank is claimed. `--check` re-derives every
+field; both `pnpm check` and CI run it.

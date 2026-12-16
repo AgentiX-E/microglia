@@ -7845,3 +7845,26 @@ patch and asserts the numbers survive.
 | `ui/src/__tests__/three-arm-state.test.ts` | 2 cases: the patch merges into a decoded state with its numbers, a flat grid carries no direction |
 
 `tau2-held.ts` and `three-arm.ts` are at 100 / 100 / 100 / 100.
+
+
+### R328 stall-mechanics module (zero-call harm/gain mechanism)
+
+`eval/stall-mechanics.ts` decomposes *how* a stored memory changes behaviour on the games it flips.
+It reads one archived ALFWorld audit whose per-game trace marks no-op observations (`1`) against
+effective actions (`0`), pairs control and memory arms by game id, and separates four outcome classes
+(gain, regression, bothWin, bothLose). For each class and arm it reports the mean no-op count, longest
+run and terminal run (the trailing streak a game never escaped before its cap). Two mirror Wilson rates
+at thresholds 3/5/10 quantify an **induced regression** (memory stalled, control did not) against a
+**broken gain** (control stalled, memory did not), each over its eligible outcome set. It is a pure
+module with no `node:` import, exporting `buildStallMechanics` / `checkStallMechanics` /
+`stallMechanicsLines` through the `/eval` subpath; its only dependency is the eval-layer Wilson helper,
+so it adds no cross-layer coupling. The CLI `eval/bin/stall-mechanics.ts` writes the record and
+`--check` re-derives it byte-for-byte; both `pnpm check` and the `host-arms` workflow gate run the check.
+Readings are descriptive co-occurrences over archived temperature-zero runs, not causal replays.
+
+| file | claim |
+|---|---|
+| `eval/__tests__/stall-mechanics.test.ts` | 23 cases: schema, four classes, no-op/longest/terminal runs, empty trace→0 not NaN, threshold stalls, Wilson induced/broken, eligible=0, byte check, drift, print lines, all validation branches, real-archive smoke |
+| `eval/__tests__/stall-mechanics-bin.test.ts` | 10 cases: write+check, missing/drifted/wrong-schema record, bad JSON/cells/arms/sentinel/episodes/game-sets, real-archive smoke |
+
+`stall-mechanics.ts` is at 100 / 100 / 100 / 100.

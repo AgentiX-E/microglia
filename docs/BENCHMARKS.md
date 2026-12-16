@@ -103,3 +103,11 @@ must not be placed on one axis.
    here — 34 of 40 episodes had nothing to say about the request.
 3. **The store's governance flags as a treatment**: same items, same text, one validity flag flipped. The published
    audit reports −40.54 points on LongMemEval from bookkeeping alone, and this store already carries the flag.
+
+
+The R328 mechanism projection (`pnpm eval:stall-mechanics -- --record poc-stall-mechanics-r328 --write`,
+CNY 0) adds a diagnostic lens to these benchmark notes without claiming a rank: on `deepseek-v4-pro`,
+memory-driven regressions carry a mean terminal no-op run of 25.6 steps under memory versus 0.0 in
+control, while memory-driven gains reverse it (control 13.82 steps, memory 0.0). If a future change
+raises the headline accuracy, this projection is the place to confirm that it did not simply move the
+stall — a net gain that hides an induced-regression rate climbing at K=10 is not an improvement.
