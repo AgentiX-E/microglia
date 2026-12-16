@@ -7906,3 +7906,8 @@ hash. Confidence uses token LCS-based ROUGE-L; recency uses a configurable half-
 uses token Jaccard and keeps the higher-scoring candidate. Leave-one-out ablations renormalise the
 remaining weights; a dominance verdict is emitted only when the largest drop is positive and that
 factor alone outclassifies every other alone. Four-dimension coverage is 100% over 40 cases.
+
+
+### R331 rem-lifecycle module (zero-call use-side gate)
+
+`packages/microglia/src/eval/rem-lifecycle.ts` replicates REM's three use-side decisions and emits a byte-recomputable record (schema `microglia.rem-lifecycle/1`). It lives in the eval layer, is exported through the `/eval` subpath, and depends only on `node:crypto` — no sql/core/cortex coupling. Coverage is the fraction of a form's identifiers later present in the agent's usage set; compression is trajectory/document tokens; the gate fires on the first genuine verification failure and evicts after one exposure. Four verdicts (form ordering, compression, lifecycle dominance, recipient misfit) are derived from the committed fixture — reported paper numbers are reference-only and never used to decide them — so a degraded fixture automatically flips `replicationVerified` to false. The CLI `eval/bin/rem-lifecycle.ts` derives the fixture sha256 from the file bytes (never trusts an inline field), and `--check` rebuilds the record to refuse drifted coverage, ablations or a stale hash. Four-dimension coverage is 100% over 53 cases plus 8 CLI cases.

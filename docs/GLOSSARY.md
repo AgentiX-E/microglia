@@ -4708,3 +4708,6 @@ injects Utility from a fixture in place of the paper's single LLM call. Its abla
 Prior as the highest-leverage factor: removing it is the only change that lowers admission F1
 (1 → 0.6667), and it alone reaches F1=1. Complements, and is orthogonal to, the evidence-chain gate
 (R251/R275/R322), which checks verifiability rather than value.
+
+
+**REM use-side lifecycle (R331).** A memory-governance model with three decisions: what to store (compact phase-structured documents — locate, understand, fix pattern, verify), when to recall (inject a costly detail record only when an in-loop gate detects struggle via a genuine verification failure, not a test-file edit), and what to forget (evict the detail record after one exposure). Its central claim is that the experience-reuse bottleneck is not retrieval fidelity but storage form and lifecycle governance. microglia's zero-call replication measures coverage — the share of a form's identifiers later seen in the agent's own text or tool inputs — and finds phase doc > summary > raw trajectory, plus recipient *misfit*: high-baseline agents can be harmed by injecting memory they would have solved without. Complements the write-side A-MAC gate (R330): A-MAC decides *what* enters memory; REM decides *how and when* a stored lesson is used.

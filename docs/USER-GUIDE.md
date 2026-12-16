@@ -10447,3 +10447,13 @@ full controller reaches F1=1; ablating Type Prior is the only removal that drops
 and Type Prior alone reproduces the full separation — matching the paper's finding that content
 type prior is the most influential factor. This is a methodology replication on a teaching fixture,
 not a leaderboard claim.
+
+
+**Why does the same memory help one agent and hurt another? (R331).** R330 asked *what* is worth writing; R331 asks *how a written lesson is used*. It ships a zero-call replication of REM (Reusable Experience Memory, arXiv 2610.27377), a leading use-side memory-lifecycle system. Three decisions are made explicit: what to store (a phase-structured document ~100x smaller than the raw trajectory), when to recall (a gate fires on the first genuine verification failure — test-file edits do not count — and injects the detail record once), and what to forget (the detail record is evicted after a single exposure while the document persists). Run:
+
+```bash
+pnpm eval:rem-lifecycle -- --record poc-rem-lifecycle-r331 --write
+pnpm eval:rem-lifecycle -- --check --record poc-rem-lifecycle-r331
+```
+
+The report recomputes three falsifiable verdicts from a committed fixture: form coverage orders phase doc (0.69) > summary (0.46) > raw trajectory (0.27) — matching the paper's 69.1/45.7/27.2% and showing that *form changes what is actually used*; the gated+evict policy solves at least as many tasks as every other policy while costing less than the no-memory baseline; and high-baseline recipients are degraded by memory (misfit). Paper-reported numbers live only in a reference field and never decide a verdict. This is a mechanism replication on a teaching fixture, not a leaderboard claim.

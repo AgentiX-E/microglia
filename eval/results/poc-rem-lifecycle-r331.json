@@ -1,0 +1,149 @@
+{
+  "schema": "microglia.rem-lifecycle/1",
+  "metric": "rem-lifecycle@use-side@fixture@1",
+  "source": {
+    "path": "eval/fixtures/rem-lifecycle.json",
+    "sha256": "8e6a94203fd7a1830e3a50b98452668e5fa9006fe35f8e6fe5e356a5720b30bf"
+  },
+  "taskCount": 99,
+  "forms": {
+    "phaseDoc": {
+      "name": "phaseDoc",
+      "identifierCount": 100,
+      "usedCount": 69,
+      "coverage": 0.69
+    },
+    "summary": {
+      "name": "summary",
+      "identifierCount": 100,
+      "usedCount": 46,
+      "coverage": 0.46
+    },
+    "rawTrajectory": {
+      "name": "rawTrajectory",
+      "identifierCount": 100,
+      "usedCount": 27,
+      "coverage": 0.27
+    }
+  },
+  "scale": {
+    "rawTrajectoryTokens": 84000,
+    "phaseDocTokens": 270,
+    "compressionRatio": 311.11
+  },
+  "lifecycle": {
+    "gateTriggerStep": 5,
+    "exposures": 1,
+    "evictedAfterStep": 5,
+    "detailNeverInjected": false
+  },
+  "configs": [
+    {
+      "name": "immediateInject",
+      "solved": 25,
+      "costK": 452,
+      "solveRate": 25.25,
+      "note": "detail record injected immediately"
+    },
+    {
+      "name": "gatedRetain",
+      "solved": 25,
+      "costK": 470,
+      "solveRate": 25.25,
+      "note": "gated but never evicted"
+    },
+    {
+      "name": "docOnly",
+      "solved": 27,
+      "costK": 390,
+      "solveRate": 27.27,
+      "note": "phase doc only, no detail record"
+    },
+    {
+      "name": "remGatedEvict",
+      "solved": 27,
+      "costK": 374,
+      "solveRate": 27.27,
+      "note": "gated + single-exposure evict"
+    }
+  ],
+  "noMemory": {
+    "solved": 25,
+    "costK": 452,
+    "solveRate": 25.25
+  },
+  "misfit": {
+    "threshold": 47,
+    "recipients": [
+      {
+        "model": "sonnet45",
+        "baseline": 24.9,
+        "withMemory": 27.6,
+        "delta": 2.7,
+        "misfit": false
+      },
+      {
+        "model": "haiku35",
+        "baseline": 31.3,
+        "withMemory": 31.3,
+        "delta": 0,
+        "misfit": false
+      },
+      {
+        "model": "opus48",
+        "baseline": 47.5,
+        "withMemory": 39.4,
+        "delta": -8.1,
+        "misfit": true
+      },
+      {
+        "model": "gptHigh",
+        "baseline": 52,
+        "withMemory": 46,
+        "delta": -6,
+        "misfit": true
+      }
+    ]
+  },
+  "dimensions": [
+    {
+      "name": "form coverage ordering",
+      "status": "comparable",
+      "reason": "All three forms share the same committed identifier universe and the same agent-usage set; only the injected form varies."
+    },
+    {
+      "name": "lifecycle ablation solve count",
+      "status": "comparable",
+      "reason": "All four configs solve the same fixed task set under the same fixture; only the detail-record policy varies."
+    },
+    {
+      "name": "oracle-vs-retrieved",
+      "status": "not-comparable",
+      "reason": "The paper oracle conditions use gold labels while this fixture projects forms over one universe; no shared rank is claimed."
+    },
+    {
+      "name": "cross-model resolution",
+      "status": "not-comparable",
+      "reason": "Recipient baseline/with-memory pairs come from different models and single replicates; deltas are descriptive, not a leaderboard."
+    }
+  ],
+  "verdict": {
+    "formOrdering": true,
+    "compressionVerified": true,
+    "lifecycleDominance": true,
+    "misfitObserved": true,
+    "replicationVerified": true
+  },
+  "notes": [
+    "Coverage is the share of a form identifiers later seen in the agent own text or tool inputs; it is recomputed from the fixture, not read from the paper prose.",
+    "The gate fires on the first genuine verification failure; test-file edits and reformatting do not count as struggle signals.",
+    "The detail record is injected once at the gate and evicted after that single exposure; the phase document persists for the whole run.",
+    "Lifecycle dominance requires the gated+evict config to solve at least as many tasks as every other config, strictly beat immediate injection, and cost no more than no-memory.",
+    "A recipient shows misfit only when its baseline exceeds the threshold and injecting memory degrades its resolution."
+  ],
+  "limitations": [
+    "The fixture is a deterministic teaching projection of the paper mechanism, not SWE-ContextBench Lite; solve counts and costs are committed scalars, not fresh model measurements.",
+    "No model, embedding or network call is made; paper numbers serve only as a reference field and never decide a verdict.",
+    "Coverage proves the agent mentioned an identifier, not that the memory caused the subsequent action; the paper makes the same caveat."
+  ]
+}

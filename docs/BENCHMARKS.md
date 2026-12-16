@@ -127,3 +127,10 @@ reads a committed 12-candidate fixture, reports a leave-one-out and single-facto
 Type Prior removal is the only drop, -0.3333; Type Prior alone F1=1), and deliberately declares
 cross-gate F1, LoCoMo latency and token cost **not comparable** to the paper's LLM-backed LoCoMo
 numbers. See `figures/r330-amac-admission.png` for the ablation panel.
+
+The R331 use-side lifecycle replication (`pnpm eval:rem-lifecycle -- --record poc-rem-lifecycle-r331 --write`,
+schema `microglia.rem-lifecycle/1`) is a zero-call mechanism projection, not a leaderboard entry: it reads a
+committed fixture and reports form coverage (phase doc 0.69 / summary 0.46 / raw 0.27), a lifecycle ablation
+(gated+evict solves 27/99 at 374K cost vs no-memory 25/99 at 452K), compression (311x) and recipient misfit
+(opus48 47.5->39.4). It deliberately declares oracle-vs-retrieved and cross-model resolution **not comparable**
+to the paper's SWE-ContextBench Lite numbers. See `figures/r331-rem-lifecycle.png` for the three-panel audit.

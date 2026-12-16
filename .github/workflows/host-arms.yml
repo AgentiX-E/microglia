@@ -335,6 +335,15 @@ jobs:
           grep -qF 'dominant factor: typePrior, dominance verified: true' "$RUNNER_TEMP/amac-admission.txt"
           grep -qF 'leave-one-out typePrior: F1 0.6667, drop 0.3333' "$RUNNER_TEMP/amac-admission.txt"
           grep -qF 'single-factor typePrior: F1 1' "$RUNNER_TEMP/amac-admission.txt"
+          pnpm eval:rem-lifecycle -- --check --record poc-rem-lifecycle-r331
+          pnpm eval:rem-lifecycle -- --record poc-rem-lifecycle-r331 | tee "$RUNNER_TEMP/rem-lifecycle.txt"
+          grep -qF 'metric: rem-lifecycle@use-side@fixture@1' "$RUNNER_TEMP/rem-lifecycle.txt"
+          grep -qF 'form ordering: true' "$RUNNER_TEMP/rem-lifecycle.txt"
+          grep -qF 'compression ratio: 311.11x, verified: true' "$RUNNER_TEMP/rem-lifecycle.txt"
+          grep -qF 'gate trigger step: 5, exposures: 1, evicted after step: 5' "$RUNNER_TEMP/rem-lifecycle.txt"
+          grep -qF 'lifecycle dominance: true' "$RUNNER_TEMP/rem-lifecycle.txt"
+          grep -qF 'misfit observed: true' "$RUNNER_TEMP/rem-lifecycle.txt"
+          grep -qF 'replication verified: true' "$RUNNER_TEMP/rem-lifecycle.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"
