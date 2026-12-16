@@ -1,0 +1,158 @@
+{
+  "schema": "microglia.predictive-surprisal-gate/1",
+  "metric": "predictive-surprisal-gate@precomem@fixture@1",
+  "source": {
+    "path": "eval/fixtures/predictive-surprisal-gate.json",
+    "sha256": "8858d124ff5043eb6e922ca989d8867ec8dc6084764dd0b2b02c29deda3ecc7c"
+  },
+  "config": {
+    "thetaLow": 0.2,
+    "thetaHigh": 0.6,
+    "lambda": 0.5,
+    "beta": 1,
+    "gamma": 0.05,
+    "epsilon": 1e-9,
+    "promote": 0.8,
+    "explicitInterval": [
+      0.6,
+      0.7
+    ],
+    "latentInterval": [
+      0.5,
+      0.59
+    ]
+  },
+  "contrastPair": {
+    "concentrated": "correct_concentrated",
+    "diffuse": "correct_diffuse"
+  },
+  "turns": [
+    {
+      "id": "maintain",
+      "reliability": 0.8094,
+      "rawSurprisal": 0.075,
+      "effectiveSurprisal": 0.0607,
+      "action": "MAINTAIN",
+      "maintainUpdates": [
+        {
+          "id": "b1",
+          "before": 0.6,
+          "after": 0.8,
+          "delta": 0.2
+        },
+        {
+          "id": "b2",
+          "before": 0.85,
+          "after": 0.88,
+          "delta": 0.03
+        }
+      ],
+      "hypothesisWeights": [],
+      "correctUpdates": []
+    },
+    {
+      "id": "profile",
+      "reliability": 0.6708,
+      "rawSurprisal": 0.5,
+      "effectiveSurprisal": 0.3354,
+      "action": "PROFILE",
+      "maintainUpdates": [],
+      "hypothesisWeights": [
+        {
+          "id": "h1",
+          "category": "explicit",
+          "weight": 0.6792
+        }
+      ],
+      "correctUpdates": []
+    },
+    {
+      "id": "correct_concentrated",
+      "reliability": 0.8915,
+      "rawSurprisal": 0.8,
+      "effectiveSurprisal": 0.7132,
+      "action": "CORRECT",
+      "maintainUpdates": [],
+      "hypothesisWeights": [],
+      "correctUpdates": [
+        {
+          "id": "b3",
+          "before": 0.9,
+          "after": 0.5087,
+          "delta": -0.3913,
+          "contradictionSeverity": 0.8
+        },
+        {
+          "id": "b4",
+          "before": 0.75,
+          "after": 0.75,
+          "delta": 0,
+          "contradictionSeverity": 0
+        }
+      ]
+    },
+    {
+      "id": "correct_diffuse",
+      "reliability": 0.3213,
+      "rawSurprisal": 0.8,
+      "effectiveSurprisal": 0.257,
+      "action": "PROFILE",
+      "maintainUpdates": [],
+      "hypothesisWeights": [],
+      "correctUpdates": [
+        {
+          "id": "b5",
+          "before": 0.9,
+          "after": 0.7327,
+          "delta": -0.1673,
+          "contradictionSeverity": 0.8
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "reliabilityGap": 0.5702,
+    "minReliabilityGap": 0.2,
+    "regimeCounts": {
+      "MAINTAIN": 1,
+      "PROFILE": 2,
+      "CORRECT": 1
+    }
+  },
+  "verdict": {
+    "reliabilityOrdering": true,
+    "threeRegimesPresent": true,
+    "diffuseDowngradesCorrect": true,
+    "hypothesisBelowPromotion": true,
+    "correctTargetsOnlyContradicted": true,
+    "maintainStaysBounded": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "within-fixture PreCoMem update rule",
+      "status": "comparable",
+      "reason": "All turns are computed under one config and one gate from the same fixture bytes."
+    },
+    {
+      "name": "published LoCoMo/DiMoBench accuracies",
+      "status": "not-comparable",
+      "reason": "Reported benchmark numbers are reference only and never a verdict input."
+    },
+    {
+      "name": "effective-surprisal vs live dialogue quality",
+      "status": "not-comparable",
+      "reason": "This audits the update arithmetic, not answer accuracy on a live workload."
+    }
+  ],
+  "notes": [
+    "rho = 1 - normalised entropy of the smoothed top-K retrieval scores; diffuse retrieval lowers the update signal.",
+    "x = rho * (lambda*dSem + (1-lambda)*dConf) gates MAINTAIN/PROFILE/CORRECT at theta_low=0.2, theta_high=0.6.",
+    "The contrast pair shares raw surprisal; only retrieval reliability differs, so the downgrade isolates the harm-avoidance mechanism."
+  ],
+  "limitations": [
+    "Turns are deterministic teaching fixtures, not a live PreCoMem run on LoCoMo or DiMoBench.",
+    "The published paper numbers are a reference field and are not remeasured here.",
+    "No LLM, embedding or network call is made; hypothesis generation and NLI scores are supplied by the fixture."
+  ]
+}

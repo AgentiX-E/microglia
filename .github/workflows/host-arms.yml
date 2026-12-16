@@ -387,6 +387,18 @@ jobs:
           grep -qF 'conservative saving: 74.55%' "$RUNNER_TEMP/prefix-batch-schedule.txt"
           grep -qF 'naive stacked saving: 91.36%' "$RUNNER_TEMP/prefix-batch-schedule.txt"
           grep -qF 'replication verified: true' "$RUNNER_TEMP/prefix-batch-schedule.txt"
+          pnpm eval:predictive-surprisal-gate -- --check --record poc-predictive-surprisal-gate-r336
+          pnpm eval:predictive-surprisal-gate -- --record poc-predictive-surprisal-gate-r336 | tee "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'metric: predictive-surprisal-gate@precomem@fixture@1' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'reliability ordering: true' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'three regimes present: true' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'diffuse downgrades correct: true' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'hypothesis below promotion: true' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'correct targets only contradicted: true' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'maintain stays bounded: true' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'reliability gap: 0.5702 (min 0.2)' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'regimes: MAINTAIN=1 PROFILE=2 CORRECT=1' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
+          grep -qF 'replication verified: true' "$RUNNER_TEMP/predictive-surprisal-gate.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

@@ -1,0 +1,85 @@
+{
+  "schema": "microglia.predictive-surprisal-gate/1",
+  "metric": "predictive-surprisal-gate@precomem@fixture@1",
+  "source": { "path": "eval/fixtures/predictive-surprisal-gate.json", "sha256": "placeholder" },
+  "reference": {
+    "note": "PreCoMem (NeurIPS 2026, arXiv 2610.29467) predictive-coding memory consolidation. Published numbers are reference only; every verdict is arithmetic over this fixture.",
+    "paper": "PreCoMem: Predictive Cognitive Memory for Self-Evolving Long-Term Dialogue Agents",
+    "reported": {
+      "thetaLow": 0.2,
+      "thetaHigh": 0.6,
+      "lambda": 0.5,
+      "beta": 1.0,
+      "gamma": 0.05,
+      "k": 10,
+      "promote": 0.8,
+      "explicitInterval": [0.6, 0.7],
+      "latentInterval": [0.5, 0.59],
+      "locomoAccuracy": "best overall among compared memory systems",
+      "dimobench": "adapts to non-stationary belief drift without over-reacting to noise"
+    }
+  },
+  "config": {
+    "thetaLow": 0.2,
+    "thetaHigh": 0.6,
+    "lambda": 0.5,
+    "beta": 1.0,
+    "gamma": 0.05,
+    "epsilon": 1e-9,
+    "promote": 0.8,
+    "explicitInterval": [0.6, 0.7],
+    "latentInterval": [0.5, 0.59]
+  },
+  "contrastPair": { "concentrated": "correct_concentrated", "diffuse": "correct_diffuse" },
+  "turns": [
+    {
+      "id": "maintain",
+      "scores": [0.94, 0.02, 0.02, 0.01, 0.01],
+      "dSem": 0.1,
+      "dConf": 0.05,
+      "maintainBeliefs": [
+        { "id": "b1", "weight": 0.6, "evidenceStrength": 0.5 },
+        { "id": "b2", "weight": 0.85, "evidenceStrength": 0.2 }
+      ],
+      "hypotheses": [],
+      "correctBeliefs": []
+    },
+    {
+      "id": "profile",
+      "scores": [0.88, 0.04, 0.03, 0.03, 0.02],
+      "dSem": 0.4,
+      "dConf": 0.6,
+      "maintainBeliefs": [],
+      "hypotheses": [
+        { "id": "h1", "category": "explicit", "initialConfidence": 0.72 }
+      ],
+      "correctBeliefs": []
+    },
+    {
+      "id": "correct_concentrated",
+      "scores": [0.97, 0.01, 0.01, 0.005, 0.005],
+      "dSem": 0.6,
+      "dConf": 1.0,
+      "maintainBeliefs": [],
+      "hypotheses": [],
+      "correctBeliefs": [
+        { "id": "b3", "weight": 0.9, "contradictionSeverity": 0.8 },
+        { "id": "b4", "weight": 0.75, "contradictionSeverity": 0.0 }
+      ]
+    },
+    {
+      "id": "correct_diffuse",
+      "scores": [0.65, 0.15, 0.1, 0.06, 0.04],
+      "dSem": 0.6,
+      "dConf": 1.0,
+      "maintainBeliefs": [],
+      "hypotheses": [],
+      "correctBeliefs": [
+        { "id": "b5", "weight": 0.9, "contradictionSeverity": 0.8 }
+      ]
+    }
+  ],
+  "verdictThresholds": {
+    "minReliabilityGap": 0.2
+  }
+}

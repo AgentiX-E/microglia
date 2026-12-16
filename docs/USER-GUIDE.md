@@ -10497,3 +10497,13 @@ pnpm eval:prefix-batch-schedule -- --check --record poc-prefix-batch-schedule-r3
 ```
 
 On the committed fixture the conservative bill is 3.3→0.84 (−74.55%); an explicit `naiveStack` switch reproduces the 0.25 factor (91.36% saving) as a *labelled counterexample*, never the claimed result. Four verdicts (prefix-cache effectiveness, schedule-factor cap, saving band, prefix monotonicity) are arithmetic over one rate card and workload. Four-dimension coverage is 100%. This is a billing-arithmetic audit with **0 model calls / CNY 0**, not a live invoice.
+
+
+**How does microglia avoid over-reacting to unreliable memory? (R336).** Long-horizon agents can be damaged by updating beliefs from diffuse, unreliable retrieval. R336 ships the Predictive-Surprisal Gate, a replication of PreCoMem's update rule that down-weights the update signal when retrieval is diffuse and routes each turn to MAINTAIN (reinforce), PROFILE (hold as a low-confidence hypothesis) or CORRECT (softly decay contradicted facts). Run:
+
+```bash
+pnpm eval:predictive-surprisal-gate -- --record poc-predictive-surprisal-gate-r336 --write
+pnpm eval:predictive-surprisal-gate -- --check --record poc-predictive-surprisal-gate-r336
+```
+
+On the committed fixture, the reliability `rho` is 1−normalised entropy of the smoothed top-K scores; effective surprisal is `rho × (λ·semantic-deviation + (1−λ)·contradiction)`. Two turns share raw surprisal 0.8: the concentrated one (rho 0.89) is CORRECTed, the diffuse one (rho 0.32) is downgraded to PROFILE. PROFILE hypotheses are initialised below the 0.80 FACT promotion threshold, so one ambiguous turn cannot become a stable fact; CORRECT decays only contradicted beliefs (zeta>0), leaving others untouched. Six verdicts are arithmetic over the fixture, four-dimension coverage is 100%. This is an update-rule audit with **0 model calls / CNY 0**, not a live dialogue run.
