@@ -120,3 +120,10 @@ so an accuracy gain on one lane is not evidence for another. When a future chang
 number, check this projection alongside the gain/regression and stall readings: the improvement must
 not simply move the exchange below break-even or raise the induced-regression rate on the other task.
 Only exchange ratio and effect direction are compared across tasks; accuracy levels are not.
+
+The R330 write-side admission replication (`pnpm eval:amac-admission -- --record poc-amac-admission-r330 --write`,
+schema `microglia.amac-admission/1`) is a zero-call methodology projection, not a leaderboard entry: it
+reads a committed 12-candidate fixture, reports a leave-one-out and single-factor ablation (full F1=1;
+Type Prior removal is the only drop, -0.3333; Type Prior alone F1=1), and deliberately declares
+cross-gate F1, LoCoMo latency and token cost **not comparable** to the paper's LLM-backed LoCoMo
+numbers. See `figures/r330-amac-admission.png` for the ablation panel.

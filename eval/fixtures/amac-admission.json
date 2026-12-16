@@ -1,0 +1,35 @@
+{
+  "schema": "microglia.amac-admission/1",
+  "source": {
+    "path": "eval/fixtures/amac-admission.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "weights": {
+    "utility": 0.2,
+    "confidence": 0.15,
+    "novelty": 0.1,
+    "recency": 0.1,
+    "typePrior": 0.45
+  },
+  "theta": 0.5,
+  "halfLifeDays": 30,
+  "conflictThreshold": 0.85,
+  "candidates": [
+    { "id": "p1", "text": "the assistant prefers concise final answers", "utility": 0.7, "alignment": 0.7, "storedSimilarity": 0.2, "age": 3, "kind": "preference", "label": "admit" },
+    { "id": "p2", "text": "the user identity is a data engineer", "utility": 0.7, "alignment": 0.7, "storedSimilarity": 0.2, "age": 3, "kind": "identity", "label": "admit" },
+    { "id": "p3", "text": "a hard constraint is to never drop production tables", "utility": 0.65, "alignment": 0.65, "storedSimilarity": 0.25, "age": 5, "kind": "constraint", "label": "admit" },
+    { "id": "p4", "text": "the skill to retry with exponential backoff", "utility": 0.6, "alignment": 0.6, "storedSimilarity": 0.3, "age": 8, "kind": "skill", "label": "admit" },
+    { "id": "p5", "text": "a fact about the reporting timezone", "utility": 0.55, "alignment": 0.55, "storedSimilarity": 0.4, "age": 12, "kind": "fact", "label": "admit" },
+    { "id": "p6", "text": "a lesson about checking schema before join", "utility": 0.5, "alignment": 0.5, "storedSimilarity": 0.3, "age": 18, "kind": "lesson", "label": "admit" },
+    { "id": "n1", "text": "a transient reminder to refresh the token", "utility": 0.8, "alignment": 0.75, "storedSimilarity": 0.05, "age": 2, "kind": "transient", "label": "reject" },
+    { "id": "n2", "text": "trivia about a conference mascot", "utility": 0.75, "alignment": 0.7, "storedSimilarity": 0.1, "age": 2, "kind": "trivia", "label": "reject" },
+    { "id": "n3", "text": "an emotion of frustration in a past session", "utility": 0.7, "alignment": 0.65, "storedSimilarity": 0.15, "age": 4, "kind": "emotion", "label": "reject" },
+    { "id": "n4", "text": "another transient cache note", "utility": 0.6, "alignment": 0.6, "storedSimilarity": 0.2, "age": 8, "kind": "transient", "label": "reject" },
+    { "id": "n5", "text": "trivia about a lunch menu", "utility": 0.55, "alignment": 0.5, "storedSimilarity": 0.25, "age": 12, "kind": "trivia", "label": "reject" },
+    { "id": "n6", "text": "an emotion of delight in a past session", "utility": 0.5, "alignment": 0.45, "storedSimilarity": 0.3, "age": 18, "kind": "emotion", "label": "reject" }
+  ],
+  "conflictCandidates": [
+    { "id": "k1", "text": "the assistant prefers concise final answers", "utility": 0.9, "alignment": 0.8, "storedSimilarity": 0.1, "age": 1, "kind": "preference", "label": "admit" },
+    { "id": "k2", "text": "the assistant prefers concise final answers today", "utility": 0.3, "alignment": 0.4, "storedSimilarity": 0.7, "age": 90, "kind": "trivia", "label": "reject" }
+  ]
+}

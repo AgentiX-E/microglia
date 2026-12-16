@@ -2341,6 +2341,38 @@ export {
 } from './cross-task-harm.js';
 
 export {
+  AMAC_ADMISSION_SCHEMA,
+  AMAC_ADMISSION_METRIC,
+  FACTORS,
+  TYPE_PRIOR,
+  buildAmacAdmission,
+  checkAmacAdmission,
+  amacAdmissionLines,
+  rougeL,
+  recencyScore,
+  noveltyScore,
+  typePriorFromKind,
+  extractFactors,
+  scoreCandidate,
+  evaluateAdmission,
+  fixtureSha256,
+  type FactorName,
+  type Weights,
+  type FactorVector,
+  type AdmissionLabel,
+  type CandidateInput,
+  type AmacSource,
+  type AmacAdmissionInput,
+  type AmacConfusion,
+  type ConflictPair,
+  type ConflictReading,
+  type CandidateReading,
+  type AblationReading,
+  type DimensionReading,
+  type AmacAdmissionRecord,
+} from './amac-admission.js';
+
+export {
   LANE_EVAL_SCHEMA,
   REQUIRED_LANES,
   evaluateLanes,

@@ -1,0 +1,362 @@
+{
+  "schema": "microglia.amac-admission/1",
+  "metric": "amac-admission@five-factor@fixture@1",
+  "source": {
+    "path": "eval/fixtures/amac-admission.json",
+    "sha256": "b2dba3982cfaa957d75e1058d2685fa24febea0526a0a6c1bee54419ce960fa1"
+  },
+  "config": {
+    "weights": {
+      "utility": 0.2,
+      "confidence": 0.15,
+      "novelty": 0.1,
+      "recency": 0.1,
+      "typePrior": 0.45
+    },
+    "theta": 0.5,
+    "halfLifeDays": 30,
+    "conflictThreshold": 0.85
+  },
+  "candidates": [
+    {
+      "id": "p1",
+      "factors": {
+        "utility": 0.7,
+        "confidence": 0.7,
+        "novelty": 0.8,
+        "recency": 0.933,
+        "typePrior": 0.9
+      },
+      "score": 0.8233,
+      "prediction": "admit",
+      "label": "admit",
+      "correct": true
+    },
+    {
+      "id": "p2",
+      "factors": {
+        "utility": 0.7,
+        "confidence": 0.7,
+        "novelty": 0.8,
+        "recency": 0.933,
+        "typePrior": 0.95
+      },
+      "score": 0.8458,
+      "prediction": "admit",
+      "label": "admit",
+      "correct": true
+    },
+    {
+      "id": "p3",
+      "factors": {
+        "utility": 0.65,
+        "confidence": 0.65,
+        "novelty": 0.75,
+        "recency": 0.8909,
+        "typePrior": 0.85
+      },
+      "score": 0.7741,
+      "prediction": "admit",
+      "label": "admit",
+      "correct": true
+    },
+    {
+      "id": "p4",
+      "factors": {
+        "utility": 0.6,
+        "confidence": 0.6,
+        "novelty": 0.7,
+        "recency": 0.8312,
+        "typePrior": 0.8
+      },
+      "score": 0.7231,
+      "prediction": "admit",
+      "label": "admit",
+      "correct": true
+    },
+    {
+      "id": "p5",
+      "factors": {
+        "utility": 0.55,
+        "confidence": 0.55,
+        "novelty": 0.6,
+        "recency": 0.7579,
+        "typePrior": 0.55
+      },
+      "score": 0.5758,
+      "prediction": "admit",
+      "label": "admit",
+      "correct": true
+    },
+    {
+      "id": "p6",
+      "factors": {
+        "utility": 0.5,
+        "confidence": 0.5,
+        "novelty": 0.7,
+        "recency": 0.6598,
+        "typePrior": 0.5
+      },
+      "score": 0.536,
+      "prediction": "admit",
+      "label": "admit",
+      "correct": true
+    },
+    {
+      "id": "n1",
+      "factors": {
+        "utility": 0.8,
+        "confidence": 0.75,
+        "novelty": 0.95,
+        "recency": 0.9548,
+        "typePrior": 0.05
+      },
+      "score": 0.4855,
+      "prediction": "reject",
+      "label": "reject",
+      "correct": true
+    },
+    {
+      "id": "n2",
+      "factors": {
+        "utility": 0.75,
+        "confidence": 0.7,
+        "novelty": 0.9,
+        "recency": 0.9548,
+        "typePrior": 0.1
+      },
+      "score": 0.4855,
+      "prediction": "reject",
+      "label": "reject",
+      "correct": true
+    },
+    {
+      "id": "n3",
+      "factors": {
+        "utility": 0.7,
+        "confidence": 0.65,
+        "novelty": 0.85,
+        "recency": 0.9117,
+        "typePrior": 0.15
+      },
+      "score": 0.4812,
+      "prediction": "reject",
+      "label": "reject",
+      "correct": true
+    },
+    {
+      "id": "n4",
+      "factors": {
+        "utility": 0.6,
+        "confidence": 0.6,
+        "novelty": 0.8,
+        "recency": 0.8312,
+        "typePrior": 0.05
+      },
+      "score": 0.3956,
+      "prediction": "reject",
+      "label": "reject",
+      "correct": true
+    },
+    {
+      "id": "n5",
+      "factors": {
+        "utility": 0.55,
+        "confidence": 0.5,
+        "novelty": 0.75,
+        "recency": 0.7579,
+        "typePrior": 0.1
+      },
+      "score": 0.3808,
+      "prediction": "reject",
+      "label": "reject",
+      "correct": true
+    },
+    {
+      "id": "n6",
+      "factors": {
+        "utility": 0.5,
+        "confidence": 0.45,
+        "novelty": 0.7,
+        "recency": 0.6598,
+        "typePrior": 0.15
+      },
+      "score": 0.371,
+      "prediction": "reject",
+      "label": "reject",
+      "correct": true
+    }
+  ],
+  "census": {
+    "candidates": 12,
+    "admits": 6,
+    "rejects": 6,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "tn": 6
+  },
+  "ablation": {
+    "full": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 6,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "leaveOneOut": {
+      "utility": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "confidence": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "novelty": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "recency": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "typePrior": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+      }
+    },
+    "singleFactor": {
+      "utility": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+      },
+      "confidence": {
+        "tp": 6,
+        "fp": 5,
+        "fn": 0,
+        "tn": 1,
+        "precision": 0.5455,
+        "recall": 1,
+        "f1": 0.7059
+      },
+      "novelty": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+      },
+      "recency": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+      },
+      "typePrior": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "dominantFactor": "typePrior",
+    "dominanceVerified": true,
+    "drops": {
+      "utility": 0,
+      "confidence": 0,
+      "novelty": 0,
+      "recency": 0,
+      "typePrior": 0.3333
+    }
+  },
+  "conflict": {
+    "retained": [
+      "k1"
+    ],
+    "merged": [
+      "k2"
+    ],
+    "pairs": [
+      {
+        "keep": "k1",
+        "drop": "k2",
+        "jaccard": 0.8571
+      }
+    ]
+  },
+  "dimensions": [
+    {
+      "name": "factor ablation F1",
+      "status": "comparable",
+      "reason": "All five factors are scored on the same committed fixture with the same labels and theta."
+    },
+    {
+      "name": "cross-gate F1",
+      "status": "not-comparable",
+      "reason": "A-MAC admission (value scoring) and the evidence-chain gate (verifiability rules) use different fixtures and labels; no shared rank is claimed."
+    },
+    {
+      "name": "latency / token cost",
+      "status": "not-comparable",
+      "reason": "The paper latency was measured on LoCoMo with an LLM Utility call; this replication is zero-call and injects Utility."
+    }
+  ],
+  "verdict": {
+    "dominantFactor": "typePrior",
+    "dominanceVerified": true,
+    "fullF1": 1
+  },
+  "notes": [
+    "Candidate utility is injected from the fixture in place of the paper single LLM Utility call, so the replication is zero-call.",
+    "Confidence is the ROUGE-L alignment of the candidate text to its support span; novelty is 1 minus store similarity.",
+    "Recency is exponential decay with the configured half-life; type prior is a stable lookup with a transient floor.",
+    "Leave-one-out renormalises the remaining weights to one; single-factor gives the sole factor weight one.",
+    "Dominance is asserted only when the largest leave-one-out drop is positive and that factor alone outclassifies every other alone."
+  ],
+  "limitations": [
+    "The fixture is a deterministic teaching corpus, not the LoCoMo benchmark; F1 here is not a claim on the paper numbers.",
+    "No model call means Utility quality is inherited from the fixture, not re-measured.",
+    "Conflict merge uses token Jaccard rather than the paper sentence-embedding similarity."
+  ]
+}

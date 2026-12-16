@@ -4698,3 +4698,13 @@ same sign. R329 reads `homogeneous=false`: ALFWorld is positive (+4.29pp) and us
 no-op stall that co-occurs with flips), BIRD is negative (-0.71pp) and mixed (an imported identifier
 plus a gate recovering 19% of its ceiling). Memory harm is therefore not one mechanism, and a single
 gate tuned on one task is not assumed to transfer.
+
+
+**A-MAC five-factor admission (R330).** A write-side memory gate that scores a candidate lesson by
+Utility (expected future use), Confidence (ROUGE-L alignment to its evidence), Novelty (one minus
+store similarity), Recency (exponential half-life decay) and Type Prior (a stable-vs-transient
+lookup), admitting it when the weighted sum meets a threshold. microglia's zero-call replication
+injects Utility from a fixture in place of the paper's single LLM call. Its ablation supports Type
+Prior as the highest-leverage factor: removing it is the only change that lowers admission F1
+(1 → 0.6667), and it alone reaches F1=1. Complements, and is orthogonal to, the evidence-chain gate
+(R251/R275/R322), which checks verifiability rather than value.

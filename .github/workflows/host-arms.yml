@@ -327,6 +327,14 @@ jobs:
           grep -qF 'alfworld/ALFWorld QCRI 274 games helps=181 harms=10 exchange=18.1000 rate=11.5085 pays=true' "$RUNNER_TEMP/cross-task-harm.txt"
           grep -qF 'bird/BIRD train 7000 / dev 1534 helps=187 harms=237 exchange=0.7890 rate=1.0992 pays=false' "$RUNNER_TEMP/cross-task-harm.txt"
           grep -qF 'verdict tasks=2 positive=1 negative=1 exchangeGap=17.3110 homogeneous=false' "$RUNNER_TEMP/cross-task-harm.txt"
+          pnpm eval:amac-admission -- --check --record poc-amac-admission-r330
+          pnpm eval:amac-admission -- --record poc-amac-admission-r330 | tee "$RUNNER_TEMP/amac-admission.txt"
+          grep -qF 'metric: amac-admission@five-factor@fixture@1' "$RUNNER_TEMP/amac-admission.txt"
+          grep -qF 'candidates: 12, admits: 6, rejects: 6' "$RUNNER_TEMP/amac-admission.txt"
+          grep -qF 'full F1: 1 (tp 6, fp 0, fn 0, tn 6)' "$RUNNER_TEMP/amac-admission.txt"
+          grep -qF 'dominant factor: typePrior, dominance verified: true' "$RUNNER_TEMP/amac-admission.txt"
+          grep -qF 'leave-one-out typePrior: F1 0.6667, drop 0.3333' "$RUNNER_TEMP/amac-admission.txt"
+          grep -qF 'single-factor typePrior: F1 1' "$RUNNER_TEMP/amac-admission.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

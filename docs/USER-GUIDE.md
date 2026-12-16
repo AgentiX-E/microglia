@@ -10428,3 +10428,22 @@ success@1 and execution accuracy use different judges, denominators and interval
 verdict is `homogeneous=false`: memory harm is not one mechanism, so a gate tuned on one task must
 not be assumed to transfer to another. These are reorganised published scalars, not a new experiment,
 a causal replay or a leaderboard rank. `--check` re-derives every field; `pnpm check` and CI run it.
+
+
+**How is a lesson judged worth writing at all? (R330).** Memory can hurt when low-value or
+transient lessons are written and later replayed (directive #8). R330 ships a zero-call replication
+of A-MAC (EMNLP 2025), a leading five-factor write-side admission controller. Each candidate is
+scored `S(m)= Σ wᵢ·fᵢ` over Utility, Confidence (ROUGE-L), Novelty, Recency (half-life decay) and
+Type Prior (a stable lookup), and admitted only when `S ≥ θ`. Run:
+
+```bash
+pnpm eval:amac-admission -- --record poc-amac-admission-r330 --write
+pnpm eval:amac-admission -- --check --record poc-amac-admission-r330
+```
+
+The single LLM Utility call of the paper is replaced by an injected scalar from the committed
+fixture, so the whole decision is reproducible at zero model cost. On the 12-candidate fixture the
+full controller reaches F1=1; ablating Type Prior is the only removal that drops F1 (to 0.6667),
+and Type Prior alone reproduces the full separation — matching the paper's finding that content
+type prior is the most influential factor. This is a methodology replication on a teaching fixture,
+not a leaderboard claim.

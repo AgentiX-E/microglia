@@ -7892,3 +7892,17 @@ the record byte-for-byte; both `pnpm check` and the `host-arms` workflow gate ru
 | `eval/__tests__/cross-task-harm-bin.test.ts` | 9 cases: write+check, missing/drifted/wrong-schema, bad JSON/cell, net disagreement, missing verdicts, non-finite scalar, real-archive smoke |
 
 `cross-task-harm.ts` is at 100 / 100 / 100 / 100.
+
+
+### R330 amac-admission module (zero-call write-side gate)
+
+`packages/microglia/src/eval/amac-admission.ts` replicates A-MAC's linear admission score
+`S(m)=Σ wᵢ fᵢ` over five interpretable factors and emits a byte-recomputable record
+(schema `microglia.amac-admission/1`). It lives in the eval layer, is exported through the `/eval`
+subpath, and depends only on `node:crypto` — no sql/core/cortex coupling. The CLI
+`eval/bin/amac-admission.ts` derives the fixture sha256 from the file bytes (never trusts an inline
+field), builds the record, and `--check` rebuilds it to refuse drifted scores, ablations or a stale
+hash. Confidence uses token LCS-based ROUGE-L; recency uses a configurable half-life; conflict merge
+uses token Jaccard and keeps the higher-scoring candidate. Leave-one-out ablations renormalise the
+remaining weights; a dominance verdict is emitted only when the largest drop is positive and that
+factor alone outclassifies every other alone. Four-dimension coverage is 100% over 40 cases.
