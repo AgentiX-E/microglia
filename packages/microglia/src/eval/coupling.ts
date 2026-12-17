@@ -205,6 +205,10 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
   'falsification-write-gate':
     'the generic write gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled ' +
     'input at runtime; it replays FGSE Eq.6-8 arithmetic over committed paired-win counts and opens nothing',
+  'judge-variance-decomposition':
+    'the generic judge-variance gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
+    'coupled input at runtime; it decomposes MVP-protocol agreement arithmetic over a neutral demonstration ' +
+    'matrix and opens nothing',
 };
 
 /** One production module, as the walker found it. */

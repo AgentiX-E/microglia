@@ -1,0 +1,195 @@
+{
+  "schema": "microglia.judge-variance-decomposition/1",
+  "metric": "judge-variance-decomposition@mvp-protocol-noise-floor@1",
+  "source": {
+    "path": "eval/results/history/alfworld-r323-reading.json + eval/results/poc-noise-floor-r314.json",
+    "sha256": "418f880dc00b9c4f36b33887b270bed850ef68f065a6afa253e0d37d5448cd90",
+    "note": "Two committed real artefacts. R323 is the paid ALFWorld paired reading (274 games, deepseek-v4-pro, $4.5823) whose kind-level paired gains and harm/help labels ground the ranking-signal margin. R314 is the four-replicate noise floor (mean detectable 15.5843pp, mean flip rate 12.5%). The rater matrices below are a DOMAIN-NEUTRAL PROTOCOL DEMONSTRATION on item ids m01..m12 — they are not a measured LLM judge on microglia's own workload and carry no model call. Published judge numbers live only in reference and never decide a verdict."
+  },
+  "reference": {
+    "note": "Minimum Viable Validation Protocol from arXiv 2606.19544 (Norman et al., 2026) plus prediction-powered inference (Angelopoulos et al., 2023). All reported figures are reference only and never enter a local verdict.",
+    "papers": [
+      "arXiv:2606.19544 Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models",
+      "arXiv:2301.09633 Prediction-Powered Inference",
+      "arXiv:2406.12624 Judging the Judges (Thakur et al.)",
+      "arXiv:2410.12784 JudgeBench (Tan et al.)"
+    ],
+    "reported": {
+      "judges": 21,
+      "benchmarks": 3,
+      "judgments": 541000,
+      "mtbenchKappaDeflationMeanPp": 38.6,
+      "mtbenchKappaDeflationRangePp": [
+        33.8,
+        41.3
+      ],
+      "alphaParadoxThreshold": 0.95,
+      "positionBiasParadoxThreshold": 0.1,
+      "judgesShiftingFourPlusRanks": 11,
+      "maxCrossBenchmarkRankShift": 14,
+      "verbosityBiasMax": 0.0103
+    }
+  },
+  "thresholds": {
+    "maxKappaDeflationPp": 45,
+    "minTestRetestAlpha": 0.8,
+    "maxPositionFlipRate": 0.1,
+    "maxRankShift": 3,
+    "minSignalMarginNoise": 1.2,
+    "minCommitteeKappa": 0.7
+  },
+  "positionBiasThreshold": 0.1,
+  "ppi": {
+    "judgeMean": 0.72,
+    "expertResidualMean": 0.03,
+    "expertDisagreement": 0.2,
+    "nJudge": 1200,
+    "nExpert": 400
+  },
+  "agreement": {
+    "exactMatch": 0.84,
+    "kappa": 0.61,
+    "n": 12
+  },
+  "raterMatrices": [
+    {
+      "rater": "judge-run-1",
+      "labels": {
+        "m01": true,
+        "m02": true,
+        "m03": false,
+        "m04": true,
+        "m05": false,
+        "m06": true,
+        "m07": true,
+        "m08": false,
+        "m09": true,
+        "m10": false,
+        "m11": true,
+        "m12": false
+      }
+    },
+    {
+      "rater": "judge-run-2",
+      "labels": {
+        "m01": true,
+        "m02": true,
+        "m03": false,
+        "m04": true,
+        "m05": false,
+        "m06": true,
+        "m07": true,
+        "m08": false,
+        "m09": true,
+        "m10": true,
+        "m11": true,
+        "m12": false
+      }
+    },
+    {
+      "rater": "committee",
+      "labels": {
+        "m01": true,
+        "m02": true,
+        "m03": false,
+        "m04": true,
+        "m05": false,
+        "m06": true,
+        "m07": true,
+        "m08": false,
+        "m09": true,
+        "m10": false,
+        "m11": true,
+        "m12": true
+      }
+    }
+  ],
+  "positionPairs": [
+    {
+      "item": "m01",
+      "ab": true,
+      "ba": true
+    },
+    {
+      "item": "m02",
+      "ab": true,
+      "ba": true
+    },
+    {
+      "item": "m03",
+      "ab": false,
+      "ba": false
+    },
+    {
+      "item": "m04",
+      "ab": true,
+      "ba": true
+    },
+    {
+      "item": "m05",
+      "ab": false,
+      "ba": false
+    },
+    {
+      "item": "m06",
+      "ab": true,
+      "ba": true
+    },
+    {
+      "item": "m07",
+      "ab": true,
+      "ba": true
+    },
+    {
+      "item": "m08",
+      "ab": false,
+      "ba": false
+    },
+    {
+      "item": "m09",
+      "ab": true,
+      "ba": true
+    },
+    {
+      "item": "m10",
+      "ab": false,
+      "ba": false
+    },
+    {
+      "item": "m11",
+      "ab": true,
+      "ba": true
+    },
+    {
+      "item": "m12",
+      "ab": false,
+      "ba": true
+    }
+  ],
+  "rankLists": {
+    "protocolA": [
+      "judge-1",
+      "judge-2",
+      "judge-3",
+      "judge-4",
+      "judge-5"
+    ],
+    "protocolB": [
+      "judge-1",
+      "judge-3",
+      "judge-2",
+      "judge-4",
+      "judge-5"
+    ]
+  },
+  "signal": {
+    "netGainPp": 24.4526,
+    "meanDetectablePp": 15.5843,
+    "regressionRate": 0.025381,
+    "meanFlipRate": 0.125
+  },
+  "verdictThresholds": {
+    "minDeflationEpsilon": 0.5,
+    "maxPpiHalfWidth": 0.1
+  }
+}

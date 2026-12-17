@@ -4745,3 +4745,14 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
 **Recalibrated beta.** The regression-damage tolerance of the write gate, set equal to the lane's measured flip-noise floor rather than a published default. R342 pins `beta = meanFlipRate = 0.125` (from the four-replicate noise study); damage must exceed this noise before it blocks a commit. It is counted as recalibrated only when `betaSource = noise-floor-recalibrated` and `beta` matches the fixture's flip rate — a hard-coded paper default flips the verdict. This operationalises WikiTrace's regression-to-noise discipline (arXiv 2611.14320).
 
 **Gain-only writer (ablation control).** A counterfactual writer that commits on target-transfer gain alone, ignoring falsification and regression probes. In R342 it commits all six lessons including the harmful `examine` one, while the full Eq.8 gate commits zero harmful lessons (`harmful admitted (gain-only / full): 1/0`). This is the local demonstration that the extra probes are load-bearing, not decoration.
+
+
+**Kappa deflation (R343).** The gap between raw exact-match agreement and chance-corrected Cohen's kappa, `EM - kappa`. Raw agreement can be high while discrimination is poor; the MVP protocol refuses to equate the two. On the R343 demonstration matrix it is 0.84 - 0.61 = 23 points; published cohorts report 33.8-41.3 points on MT-Bench (reference only).
+
+**Test-retest alpha (MVP protocol).** Chance-corrected agreement between two independent runs of the same judge over the items both scored; the binary form of Krippendorff's alpha. R343 requires alpha >= 0.80. High alpha alone is not enough: the consistency-bias paradox fires when alpha > 0.95 coexists with a position bias > 0.10.
+
+**Position flip rate / position bias.** The flip rate is the fraction of items whose verdict changes when the two candidates swap presentation order (AB vs BA); position bias is `|P(AB correct) - 0.5|`. Balanced position calibration (running both orderings) bounds the first, and R343 caps flip rate at 0.10.
+
+**Prediction-powered inference (PPI) correction.** Given a large pool of judge labels and a small expert-labelled sample, the calibrated estimate is `judge_mean - expert_residual`, with error bounded by `1.96 * sqrt(disagreement / n_expert)`. R343 uses this so a judge's systematic residual is subtracted rather than trusted.
+
+**Signal-to-noise margin (R343).** The measured net gain divided by the run-to-run detectable floor. R343 divides the real R323 net gain (24.4526pp) by the R314 noise floor (15.5843pp) = 1.57x; a judge-routed ranking decision must clear this margin, not merely be positive.

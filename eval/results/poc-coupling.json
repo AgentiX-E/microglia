@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 370,
+  "scanned": 371,
   "totals": {
-    "modules": 370,
-    "lines": 109268,
+    "modules": 371,
+    "lines": 109699,
     "adapterLines": 1956,
-    "deferredLines": 15508,
-    "coupledShare": 0.1587
+    "deferredLines": 15939,
+    "coupledShare": 0.162
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 240,
-      "modules": 240,
-      "lines": 73729,
+      "productionModules": 241,
+      "modules": 241,
+      "lines": 74160,
       "adapterLines": 0,
-      "deferredLines": 14684,
-      "coupled": 40
+      "deferredLines": 15115,
+      "coupled": 41
     },
     {
       "layer": "browser",
@@ -97,7 +97,7 @@
     {
       "from": "eval",
       "to": "protocol",
-      "files": 17,
+      "files": 18,
       "upward": false
     },
     {
@@ -249,7 +249,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 657,
+      "lines": 661,
       "words": [
         "sql",
         "sqlite",
@@ -371,6 +371,18 @@
       ],
       "verdict": "deferred",
       "reason": "reads the two SQL strings and the execution flags recorded in a finished run to decide whether memory rewrote the answer; it opens no database and executes nothing"
+    },
+    {
+      "pkg": "eval",
+      "module": "judge-variance-decomposition",
+      "path": "packages/microglia/src/eval/judge-variance-decomposition.ts",
+      "lines": 427,
+      "words": [
+        "sql",
+        "nl2sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the generic judge-variance gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it decomposes MVP-protocol agreement arithmetic over a neutral demonstration matrix and opens nothing"
     },
     {
       "pkg": "eval",
@@ -1036,7 +1048,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "370 modules, 44 deferred with a reason"
+      "detail": "371 modules, 45 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1051,5 +1063,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 109268 production lines across 370 modules: 7 adapter modules in `sql`, 44 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 109699 production lines across 371 modules: 7 adapter modules in `sql`, 45 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

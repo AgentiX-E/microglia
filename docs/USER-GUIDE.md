@@ -10595,3 +10595,17 @@ The regression tolerance `beta` is not a hard-coded paper number — it is recal
 Change any measurement and the matching verdict flips with `replication verified`. This is a **0 model calls / CNY 0** replay of already-paid data; it buys no new episodes and claims no leaderboard rank. Four-dimension coverage is 100% over 55 tests, no mocks.
 
 A note on the published ablation, reported faithfully: removing falsification probes raises the falsification-failure rate from 5.0% to 18.6% and harmful committed updates from 3.6% to 10.6%. The 18.6% figure is the failure rate, not the harmful-update rate.
+
+
+### Checking whether a judge can be trusted at all (R343)
+
+**How do I know a scoring signal is real and not judge noise?** The `judge-variance-decomposition` command computes how much a raw agreement score overstates real discrimination, and whether a measured gain survives the noise floor it would inherit if a model judge were routing the decision. It implements the Minimum Viable Validation Protocol (MVP, arXiv 2606.19544) as zero-call arithmetic, so the reliability bound is visible before a judge is ever paid for.
+
+```bash
+pnpm eval:judge-variance-decomposition -- --record poc-judge-variance-decomposition-r343 --write
+pnpm eval:judge-variance-decomposition -- --check --record poc-judge-variance-decomposition-r343
+```
+
+Four numbers decide trust. **Kappa deflation** is exact-match agreement minus Cohen's kappa: on the demonstration matrix 0.84 - 0.61 = 23 points, and the protocol refuses to treat raw agreement as if it were kappa (the published cohort shows 33.8-41.3 points of deflation on MT-Bench). **Test-retest alpha** is chance-corrected agreement over items both runs scored (0.8235 here, floor 0.80). **Position flip rate** is the share of items whose verdict changed when the two candidates swapped order (0.0833 here, ceiling 0.10), with a consistency-bias paradox guard that fails when alpha exceeds 0.95 while position bias exceeds 0.10. **Rank shift** is the largest judge displacement across protocols (1 here, ceiling 3). A prediction-powered-inference correction subtracts the expert-estimated residual from the judge mean (0.72 - 0.03 = 0.69) and bounds it with a 1.96-sqrt(d/n) interval (half width 0.0438).
+
+The final signal check divides the real R323 net gain by the R314 detectable floor: 24.45 / 15.58 = 1.57x, above the 1.2x requirement. Every published figure lives in a reference field and never decides a verdict. The rater matrix is a **domain-neutral protocol demonstration**, not a measured judge on this workload. Change any measurement and the matching verdict flips with `replication verified`. This is **0 model calls / CNY 0**, fully pure, 100% four-dimension coverage over 54 tests, no mocks.

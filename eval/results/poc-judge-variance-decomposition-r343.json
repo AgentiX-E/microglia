@@ -1,0 +1,97 @@
+{
+  "schema": "microglia.judge-variance-decomposition/1",
+  "metric": "judge-variance-decomposition@mvp-protocol-noise-floor@1",
+  "source": {
+    "path": "eval/fixtures/judge-variance-decomposition.json",
+    "sha256": "f35cafbbc9f937be5da1bfa30696178ba5083aed819bc4c14dae632ee6c3b1a4"
+  },
+  "protocol": {
+    "deflationPp": 23,
+    "testRetestAlpha": 0.8235,
+    "committeeKappa": 0.8235,
+    "positionFlipRate": 0.0833,
+    "positionBias": 0.0833,
+    "maxRankShift": 1,
+    "paradox": false,
+    "ppiCorrected": 0.69,
+    "ppiHalfWidth": 0.0438,
+    "ppiCiLow": 0.6462,
+    "ppiCiHigh": 0.7338
+  },
+  "signal": {
+    "margin": 1.5691,
+    "netGainPp": 24.4526,
+    "meanDetectablePp": 15.5843
+  },
+  "verdict": {
+    "deflationDetected": true,
+    "deflationWithinBudget": true,
+    "testRetestReliable": true,
+    "committeeReliable": true,
+    "positionStable": true,
+    "rankStable": true,
+    "noConsistencyBiasParadox": true,
+    "ppiIntervalTight": true,
+    "signalExceedsNoise": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "note": "Minimum Viable Validation Protocol from arXiv 2606.19544 (Norman et al., 2026) plus prediction-powered inference (Angelopoulos et al., 2023). All reported figures are reference only and never enter a local verdict.",
+    "papers": [
+      "arXiv:2606.19544 Reliability without Validity: A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models",
+      "arXiv:2301.09633 Prediction-Powered Inference",
+      "arXiv:2406.12624 Judging the Judges (Thakur et al.)",
+      "arXiv:2410.12784 JudgeBench (Tan et al.)"
+    ],
+    "reported": {
+      "judges": 21,
+      "benchmarks": 3,
+      "judgments": 541000,
+      "mtbenchKappaDeflationMeanPp": 38.6,
+      "mtbenchKappaDeflationRangePp": [
+        33.8,
+        41.3
+      ],
+      "alphaParadoxThreshold": 0.95,
+      "positionBiasParadoxThreshold": 0.1,
+      "judgesShiftingFourPlusRanks": 11,
+      "maxCrossBenchmarkRankShift": 14,
+      "verbosityBiasMax": 0.0103
+    }
+  },
+  "dimensions": [
+    {
+      "name": "MVP protocol over a domain-neutral rater matrix",
+      "status": "comparable",
+      "reason": "All four protocol statistics and the PPI correction are computed by pure arithmetic on the fixture."
+    },
+    {
+      "name": "real R323 signal against R314 noise floor",
+      "status": "comparable",
+      "reason": "The signal margin uses the committed paid net gain and the four-replicate detectable floor; no new dispatch."
+    },
+    {
+      "name": "published 2606.19544 judge figures",
+      "status": "not-comparable",
+      "reason": "Reported deflation, paradox and rank-shift numbers are reference only, never deciding a verdict."
+    },
+    {
+      "name": "a measured LLM judge on microglia workload",
+      "status": "not-comparable",
+      "reason": "The rater matrix is a protocol demonstration, not a paid judge run on this workload."
+    }
+  ],
+  "notes": [
+    "Exact-match agreement is not kappa; the deflation verdict refuses to equate them.",
+    "Test-retest alpha is chance-corrected agreement over items both runs scored.",
+    "Position flip rate and bias come from AB/BA swapped verdicts; a paradox fires at alpha>0.95 and bias>0.10.",
+    "PPI subtracts the expert-estimated residual from the judge mean and bounds it with a 1.96-sqrt(d/n) interval.",
+    "The signal margin divides the real R323 net gain by the R314 detectable floor; a judge-routed decision must clear both."
+  ],
+  "limitations": [
+    "The rater matrices are a DOMAIN-NEUTRAL PROTOCOL DEMONSTRATION, not a measured LLM judge on microglia workload.",
+    "Published judge numbers are reference only and never enter a verdict.",
+    "No LLM, embedding or network call is made; this is pure arithmetic over committed data plus a demonstration matrix.",
+    "A real judge-routed decision still needs a paid, on-policy validation against expert labels before deployment."
+  ]
+}
