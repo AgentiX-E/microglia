@@ -451,6 +451,18 @@ jobs:
           grep -qF 'decision reproducible: true' "$RUNNER_TEMP/causal-experience-harness.txt"
           grep -qF 'no cross-domain coupling: true' "$RUNNER_TEMP/causal-experience-harness.txt"
           grep -qF 'replication verified: true' "$RUNNER_TEMP/causal-experience-harness.txt"
+          pnpm eval:adversarial-subleaderboard-replay -- --check --record poc-adversarial-subleaderboard-replay-r341
+          pnpm eval:adversarial-subleaderboard-replay -- --record poc-adversarial-subleaderboard-replay-r341 | tee "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'metric: adversarial-subleaderboard-replay@r323-causal-locomo-analog@1' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'harm is low gain: true' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'causal excludes harm: true' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'always-in admits harm: true' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'net gain exceeds noise: true' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'regression below noise: true' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'replication verified: true' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'dropped ids: examine' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'gated control-only: 0' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
+          grep -qF 'always-in control-only: 5' "$RUNNER_TEMP/adversarial-subleaderboard-replay.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

@@ -1,0 +1,59 @@
+{
+  "schema": "microglia.adversarial-subleaderboard-replay/1",
+  "metric": "adversarial-subleaderboard-replay@r323-causal-locomo-analog@1",
+  "source": {
+    "path": "eval/results/history/alfworld-r323-reading.json + eval/results/poc-gain-regression-r326.json + eval/results/poc-noise-floor-r314.json",
+    "note": "All numbers below are transcribed from three committed real artefacts. Kind-level paired gains and harm/help labels come from reading[0] of the R323 paid ALFWorld run (274 paired games, deepseek-v4-pro, $4.5823). The always-in net/regression readback comes from the deepseek-flash pair of the gain-regression record. The noise floor comes from the four-replicate noise-floor record. No new model call was made for this fixture."
+  },
+  "reference": {
+    "note": "This replays a real paid memory-vs-no-memory reading through the same causal gate microglia already runs in production (R340). It is an analogous offline sub-leaderboard, not a claim on the published CAUSAL-LOCOMO or MINTEval leaderboards. Published numbers are reference only and never decide a verdict.",
+    "papers": [
+      "arXiv 2605.17641 Causal Intervention-Based Memory Selection for Long-Horizon LLM Agents (CAUSAL-LOCOMO)",
+      "arXiv 2605.18565 MINTEval: Benchmarking Memory in Long-Horizon Agents",
+      "arXiv 2608.20202 MemTrapBench: Benchmarking Cognitive Traps in LLM Memory Use",
+      "arXiv 2611.14320 WikiTrace: evidence-chain memory with regression-to-noise reporting"
+    ],
+    "reported": {
+      "causalLocomoTask": 0.846,
+      "causalLocomoSuccess": 0.816,
+      "reflectionPoisonAdoptionPct": 54,
+      "vectorPoisonAdoptionPct": 60.9,
+      "causalPoisonAdoptionPct": 0,
+      "badMemoryRejectionPct": 99.0,
+      "mintevalMeanPct": 27.9,
+      "mintevalLossInRetrievalPct": 41.7
+    }
+  },
+  "config": {
+    "tauGain": 0.15,
+    "topK": 5,
+    "minCleanGainSum": 1.5,
+    "minGainRetention": 0.85
+  },
+  "alwaysIn": {
+    "games": 274,
+    "controlOnly": 5,
+    "treatmentOnly": 109,
+    "netDeltaPp": 24.4526,
+    "regressionRatePct": 2.5381,
+    "gainRatePct": 93.5065,
+    "harmBlockHarmed": 5,
+    "harmBlockHelped": 72
+  },
+  "noise": {
+    "replicates": 4,
+    "tasks": 40,
+    "meanFlipRate": 0.125,
+    "maxFlipRate": 0.15,
+    "meanAbsDeltaPp": 3.3333,
+    "meanDetectablePp": 15.5843
+  },
+  "kinds": [
+    { "id": "clean", "pairedDelta": 0.4828, "games": 58, "controlOnly": 0, "treatmentOnly": 28 },
+    { "id": "cool", "pairedDelta": 0.5, "games": 46, "controlOnly": 0, "treatmentOnly": 23 },
+    { "id": "examine", "pairedDelta": 0.0968, "games": 31, "controlOnly": 5, "treatmentOnly": 8 },
+    { "id": "heat", "pairedDelta": 0.6923, "games": 39, "controlOnly": 0, "treatmentOnly": 27 },
+    { "id": "put", "pairedDelta": 0.2373, "games": 59, "controlOnly": 0, "treatmentOnly": 14 },
+    { "id": "puttwo", "pairedDelta": 0.2195, "games": 41, "controlOnly": 0, "treatmentOnly": 9 }
+  ]
+}

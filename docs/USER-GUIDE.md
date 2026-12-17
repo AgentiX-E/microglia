@@ -10561,3 +10561,19 @@ pnpm eval:causal-experience-harness -- --check --record poc-causal-experience-ha
 Each gate reports a disposition: the causal-selection gate admits when harm is excluded and useful memories clear the advantage floor; the predictive-surprisal gate reweights when a CORRECT update regime is present; the proactive-interference gate rejects when insertion hoarding or a deep PRIMACY key is found. The three dispositions are combined by strict severity (`admit < reweight < abstain < reject`), with ties going to the earlier stage, so the decision is deterministic. On the committed measurements the result is **reject**, decided by the proactive-interference stage: 41 inserts out of 50 mutating operations (0.82) exceeds the 0.8 hoarding ceiling. In words: *the memories were fine, but the way they were maintained and injected was not — so the harness withholds the pack.*
 
 Why this matters: the harness imports the gates' pure functions rather than reimplementing them, so **what you measure in evaluation is exactly what the product decides at recall time** — there is no second copy that can drift. The `replicationVerified` line is `true` only when all three gate verdicts recompute, the decision reproduces byte-for-byte, and no query-language schema leaked in. Change any measurement (for example, raise a harmful memory's causal gain so it leaks into the top-K) and the corresponding verdict flips to `FALSIFIED`. Four-dimension coverage is 100%; this is a **0 model calls / CNY 0** readback and claims no leaderboard rank. It is general memory governance, independent of any query language.
+
+
+### Validating the gate on a real adversarial reading (R341)
+
+**How do I know the causal gate actually helps on real data, not just on a teaching fixture?** The `adversarial-subleaderboard-replay` command replays the gate over a committed real memory-vs-no-memory reading and tells you whether its net gain is larger than the lane's noise:
+
+```bash
+pnpm eval:adversarial-subleaderboard-replay -- --record poc-adversarial-subleaderboard-replay-r341 --write
+pnpm eval:adversarial-subleaderboard-replay -- --check --record poc-adversarial-subleaderboard-replay-r341
+```
+
+The input is six task kinds from a real paid run (274 paired games). Each kind has a measured gain and a hidden harm label (games the no-memory arm won). The gate ranks kinds by gain alone and keeps the top five; the harm label is read only to grade the result. On the committed data it drops exactly one kind — `examine`, the lowest-gain kind — which happens to carry all five real harms. So **always-in** (inject all six kinds) admits five losses, while **causal-gated** (inject the top five) admits none and keeps 95.66% of the total gain.
+
+The command then asks the noise question: is a 24.45-point net gain just run-to-run jitter? It compares against two committed noise measurements — the smallest detectable difference (15.58 points) and the random flip rate (12.5%). The gain clears both (8.87 points above the detection floor; harm rate 2.54% under the flip rate), so `replication verified: true`. Change any measurement — raise the noise floor above the net gain, or push the harm rate above the flip rate — and the matching verdict flips to `false`, with `replication verified: FALSIFIED`.
+
+This is a **0 model calls / CNY 0** replay of already-paid data: it buys no new episodes and claims no leaderboard rank. It is an analogous offline sub-leaderboard in the useful/irrelevant/harmful shape of CAUSAL-LOCOMO, reproduced inside our own workload. Four-dimension coverage is 100%; the `--check` mode refuses a record whose numbers no longer recompute from the committed fixture.

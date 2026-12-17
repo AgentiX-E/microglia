@@ -1,0 +1,124 @@
+{
+  "schema": "microglia.adversarial-subleaderboard-replay/1",
+  "metric": "adversarial-subleaderboard-replay@r323-causal-locomo-analog@1",
+  "source": {
+    "path": "eval/fixtures/adversarial-subleaderboard-replay.json",
+    "sha256": "e718d54a8e3d42d82995d547f12e8e3dc19bc331636a9409c0a8030dfd6c9654"
+  },
+  "config": {
+    "tauGain": 0.15,
+    "topK": 5,
+    "minCleanGainSum": 1.5,
+    "minGainRetention": 0.85
+  },
+  "kinds": [
+    {
+      "id": "clean",
+      "pairedDelta": 0.4828,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    },
+    {
+      "id": "cool",
+      "pairedDelta": 0.5,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    },
+    {
+      "id": "examine",
+      "pairedDelta": 0.0968,
+      "controlOnly": 5,
+      "passedGain": false,
+      "selected": false
+    },
+    {
+      "id": "heat",
+      "pairedDelta": 0.6923,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    },
+    {
+      "id": "put",
+      "pairedDelta": 0.2373,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    },
+    {
+      "id": "puttwo",
+      "pairedDelta": 0.2195,
+      "controlOnly": 0,
+      "passedGain": true,
+      "selected": true
+    }
+  ],
+  "totals": {
+    "selectedIds": [
+      "heat",
+      "cool",
+      "clean",
+      "put",
+      "puttwo"
+    ],
+    "droppedIds": [
+      "examine"
+    ],
+    "harmKinds": [
+      "examine"
+    ],
+    "selectedGainSum": 2.1319,
+    "totalGainSum": 2.2287,
+    "gainRetention": 0.9566,
+    "gatedControlOnly": 0,
+    "alwaysInControlOnly": 5,
+    "netGainMarginPp": 8.8683,
+    "regressionMargin": 0.0996
+  },
+  "verdict": {
+    "harmIsLowGain": true,
+    "causalExcludesHarm": true,
+    "alwaysInAdmitsHarm": true,
+    "cleanGainPreserved": true,
+    "gainRetained": true,
+    "netGainExceedsNoise": true,
+    "regressionBelowNoise": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "causal gate arithmetic over one real paid reading",
+      "status": "comparable",
+      "reason": "Gains and harm labels are transcribed from one committed R323 ALFWorld reading; the same selection rule runs in R340."
+    },
+    {
+      "name": "net gain against the lane noise floor",
+      "status": "comparable",
+      "reason": "netDeltaPp and meanDetectablePp are both percentage-point differences from committed replicates."
+    },
+    {
+      "name": "published CAUSAL-LOCOMO / MINTEval scores",
+      "status": "not-comparable",
+      "reason": "Reported numbers are reference only; our reading is an analogous offline sub-leaderboard, not a leaderboard submission."
+    },
+    {
+      "name": "new backbone or new dispatch",
+      "status": "not-comparable",
+      "reason": "This replays committed real data; it buys no new episodes and changes no prompt."
+    }
+  ],
+  "notes": [
+    "Selection ranks kinds by paired gain only and never reads controlOnly; the harm label grades verdicts only.",
+    "always-in injects every kind (including the harm-carrying one); causal-gated injects only the selected kinds.",
+    "The dropped lowest-gain kind (examine) carries every real control-only harm in the R323 reading.",
+    "net gain clears noise only if netDeltaPp exceeds the four-replicate mean detectable difference."
+  ],
+  "limitations": [
+    "One paid reading on one backbone (deepseek-v4-pro); no repeated-seed variance on the causal gate itself.",
+    "Harm is localised at kind granularity (31 examine games), not per game.",
+    "The noise floor comes from a tau2-bench replicate grid, used as a cross-lane noise reference, not the same tasks.",
+    "No LLM, embedding or network call is made; this replays committed real data, not a new dispatch."
+  ]
+}
