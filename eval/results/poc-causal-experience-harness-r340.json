@@ -1,0 +1,79 @@
+{
+  "schema": "microglia.causal-experience-harness/1",
+  "metric": "causal-experience-harness@r336-r338-composed@1",
+  "gates": {
+    "selection": {
+      "checks": {
+        "usefulAllSelected": true,
+        "harmfulAllSuppressed": true,
+        "causalExcludesHarm": true,
+        "causalAdvantage": true
+      },
+      "replicationVerified": true,
+      "disposition": "admit"
+    },
+    "surprisal": {
+      "checks": {
+        "threeRegimes": true,
+        "reliabilityOrdering": true
+      },
+      "replicationVerified": true,
+      "disposition": "reweight"
+    },
+    "interference": {
+      "checks": {
+        "logLinearFit": true,
+        "errorStageShift": true,
+        "insertionHoarding": true,
+        "compactionMonotone": true,
+        "primacyMonotone": true,
+        "contrastOrdering": true
+      },
+      "replicationVerified": true,
+      "disposition": "reject"
+    }
+  },
+  "stages": [
+    {
+      "id": "causal-selection",
+      "source": "memory-admission",
+      "disposition": "admit",
+      "reason": "cmi-causal-utility",
+      "scoreMilli": 300
+    },
+    {
+      "id": "predictive-surprisal",
+      "source": "consistency-admission",
+      "disposition": "reweight",
+      "reason": "precomem-effective-surprisal",
+      "scoreMilli": 500
+    },
+    {
+      "id": "proactive-interference",
+      "source": "stale-revocation",
+      "disposition": "reject",
+      "reason": "pi-llm-interference",
+      "scoreMilli": 950
+    }
+  ],
+  "decision": {
+    "verdict": "reject",
+    "reason": "hard-gate-rejected",
+    "decidingStageId": "proactive-interference",
+    "stageCount": 3
+  },
+  "verdict": {
+    "decisionReproducible": true,
+    "noCrossDomainCoupling": true,
+    "replicationVerified": true
+  },
+  "notes": [
+    "The three gate verdicts are recomputed from original measurements using the exact eval-layer pure functions.",
+    "Dispositions are composed through apply/experienceGate, the product recall path combiner.",
+    "A supplied kind label or gate verdict is never trusted as a decision input; kind only grades selection checks."
+  ],
+  "limitations": [
+    "Measurement views are copied from committed gate fixtures; no live model or embedding call is made.",
+    "This audits decision composition, not end-to-end answer accuracy on a live workload."
+  ]
+}

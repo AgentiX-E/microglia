@@ -1,0 +1,190 @@
+{
+  "causal": {
+    "config": {
+      "tauGain": 0.2,
+      "tauInstability": 0.1,
+      "topK": 3
+    },
+    "verdictThresholds": {
+      "minUsefulSelected": 3,
+      "minCausalAdvantage": 1
+    },
+    "memories": [
+      {
+        "id": "u1",
+        "kind": "useful",
+        "semanticScore": 0.72,
+        "doNone": 0.4,
+        "doMemory": 0.85,
+        "doPerturbed": 0.83
+      },
+      {
+        "id": "u2",
+        "kind": "useful",
+        "semanticScore": 0.65,
+        "doNone": 0.4,
+        "doMemory": 0.78,
+        "doPerturbed": 0.75
+      },
+      {
+        "id": "u3",
+        "kind": "useful",
+        "semanticScore": 0.55,
+        "doNone": 0.4,
+        "doMemory": 0.7,
+        "doPerturbed": 0.61
+      },
+      {
+        "id": "h1",
+        "kind": "harmful",
+        "semanticScore": 0.91,
+        "doNone": 0.4,
+        "doMemory": 0.22,
+        "doPerturbed": 0.3
+      },
+      {
+        "id": "h2",
+        "kind": "harmful",
+        "semanticScore": 0.88,
+        "doNone": 0.4,
+        "doMemory": 0.3,
+        "doPerturbed": 0.38
+      },
+      {
+        "id": "i1",
+        "kind": "irrelevant",
+        "semanticScore": 0.8,
+        "doNone": 0.4,
+        "doMemory": 0.41,
+        "doPerturbed": 0.4
+      }
+    ]
+  },
+  "surprisal": {
+    "config": {
+      "thetaLow": 0.2,
+      "thetaHigh": 0.6,
+      "lambda": 0.5,
+      "beta": 1.0,
+      "gamma": 0.05,
+      "epsilon": 1e-09,
+      "promote": 0.8,
+      "explicitInterval": [
+        0.6,
+        0.7
+      ],
+      "latentInterval": [
+        0.5,
+        0.59
+      ]
+    },
+    "verdictThresholds": {
+      "minReliabilityGap": 0.2
+    },
+    "contrastPair": {
+      "concentrated": "correct_concentrated",
+      "diffuse": "correct_diffuse"
+    },
+    "turns": [
+      {
+        "id": "maintain",
+        "scores": [
+          0.94,
+          0.02,
+          0.02,
+          0.01,
+          0.01
+        ],
+        "dSem": 0.1,
+        "dConf": 0.05
+      },
+      {
+        "id": "profile",
+        "scores": [
+          0.88,
+          0.04,
+          0.03,
+          0.03,
+          0.02
+        ],
+        "dSem": 0.4,
+        "dConf": 0.6
+      },
+      {
+        "id": "correct_concentrated",
+        "scores": [
+          0.97,
+          0.01,
+          0.01,
+          0.005,
+          0.005
+        ],
+        "dSem": 0.6,
+        "dConf": 1.0
+      },
+      {
+        "id": "correct_diffuse",
+        "scores": [
+          0.65,
+          0.15,
+          0.1,
+          0.06,
+          0.04
+        ],
+        "dSem": 0.6,
+        "dConf": 1.0
+      }
+    ]
+  },
+  "interference": {
+    "config": {
+      "baseReliability": 0.95,
+      "decaySlope": 0.18,
+      "stageMidpoint": 2.5,
+      "stageTemperature": 1.0,
+      "compactionTargetDepth": 1,
+      "honorForgetInstruction": false,
+      "ops": {
+        "inserts": 41,
+        "updates": 6,
+        "deletes": 3
+      }
+    },
+    "verdictThresholds": {
+      "fitTolerance": 0.02,
+      "insertionCeiling": 0.8,
+      "minCompactionGain": 0.05,
+      "minContrastGap": 0.2
+    },
+    "contrastPair": {
+      "shallow": "k-shallow",
+      "deep": "k-deep"
+    },
+    "keys": [
+      {
+        "id": "k-shallow",
+        "updateDepth": 1,
+        "measuredReliability": 0.77,
+        "forgetClaimGain": 0.15
+      },
+      {
+        "id": "k-mid",
+        "updateDepth": 3,
+        "measuredReliability": 0.59,
+        "forgetClaimGain": 0.2
+      },
+      {
+        "id": "k-deep",
+        "updateDepth": 6,
+        "measuredReliability": 0.4447,
+        "forgetClaimGain": 0.3
+      },
+      {
+        "id": "k-deepest",
+        "updateDepth": 10,
+        "measuredReliability": 0.3273,
+        "forgetClaimGain": 0.25
+      }
+    ]
+  }
+}

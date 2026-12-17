@@ -440,6 +440,17 @@ jobs:
           grep -qF 'total control-only: 5' "$RUNNER_TEMP/causal-harm-replay.txt"
           grep -qF 'selected control-only: 0' "$RUNNER_TEMP/causal-harm-replay.txt"
           grep -qF 'replication verified: true' "$RUNNER_TEMP/causal-harm-replay.txt"
+          pnpm eval:causal-experience-harness -- --check --record poc-causal-experience-harness-r340
+          pnpm eval:causal-experience-harness -- --record poc-causal-experience-harness-r340 | tee "$RUNNER_TEMP/causal-experience-harness.txt"
+          grep -qF 'metric: causal-experience-harness@r336-r338-composed@1' "$RUNNER_TEMP/causal-experience-harness.txt"
+          grep -qF 'selection gate: admit (true)' "$RUNNER_TEMP/causal-experience-harness.txt"
+          grep -qF 'surprisal gate: reweight (true)' "$RUNNER_TEMP/causal-experience-harness.txt"
+          grep -qF 'interference gate: reject (true)' "$RUNNER_TEMP/causal-experience-harness.txt"
+          grep -qF 'decision: reject' "$RUNNER_TEMP/causal-experience-harness.txt"
+          grep -qF 'deciding stage: proactive-interference' "$RUNNER_TEMP/causal-experience-harness.txt"
+          grep -qF 'decision reproducible: true' "$RUNNER_TEMP/causal-experience-harness.txt"
+          grep -qF 'no cross-domain coupling: true' "$RUNNER_TEMP/causal-experience-harness.txt"
+          grep -qF 'replication verified: true' "$RUNNER_TEMP/causal-experience-harness.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

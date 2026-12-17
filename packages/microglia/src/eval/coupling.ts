@@ -199,6 +199,9 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the only scenario word in it is the `--bird` flag name, which is what every reading in this ' +
     'package calls "the artefact to read"; it parses three arguments and divides a difference of ' +
     'marks it was handed, and it opens nothing',
+  'causal-experience-harness':
+    'the generic decision combiner carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
+    'coupled input at runtime; it reads three gate measurement views, composes dispositions and opens nothing',
 };
 
 /** One production module, as the walker found it. */
