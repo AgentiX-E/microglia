@@ -4756,3 +4756,19 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
 **Prediction-powered inference (PPI) correction.** Given a large pool of judge labels and a small expert-labelled sample, the calibrated estimate is `judge_mean - expert_residual`, with error bounded by `1.96 * sqrt(disagreement / n_expert)`. R343 uses this so a judge's systematic residual is subtracted rather than trusted.
 
 **Signal-to-noise margin (R343).** The measured net gain divided by the run-to-run detectable floor. R343 divides the real R323 net gain (24.4526pp) by the R314 noise floor (15.5843pp) = 1.57x; a judge-routed ranking decision must clear this margin, not merely be positive.
+
+
+### R344 terms
+
+- **Retention score** — `s = w · feature(m)`, a small linear function over seven interpretable
+  features (success, recency, log access frequency, specificity, low redundancy, similarity,
+  downstream utility). The capacity-bounded eviction rule drops the lowest scores first.
+- **Similarity ≠ Utility** — the observation that an unbounded bank can have the highest mean
+  embedding similarity and the lowest retrieval precision at once, because failed distractors sit
+  near the query in embedding space. Similarity is not a proxy for whether a memory helps.
+- **Noisy-write stress** — a controlled diagnostic that, for each genuine memory write, adds three
+  failed same-task distractors (75% synthetic noise), used to make pollution appear on demand.
+- **Exact two-sided sign test** — `p = 2 · P[X ≤ min(g,l)]` for `X ~ Binom(g+l, ½)`, used here to
+  decide whether a retention policy's paired gains over no memory are significant.
+- **Capacity ratio** — unbounded bank size divided by bounded capacity K (400/50 = 8x here), a
+  proxy for prompt-token and retrieval-footprint reduction.

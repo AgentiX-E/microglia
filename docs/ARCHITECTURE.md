@@ -7991,3 +7991,19 @@ Nine verdicts are derived from the fixture and each has a dedicated perturbing i
 The module computes, all from the fixture: `deflation = EM - kappa` (percentage points); `alpha = kappa` over items two runs both scored (Krippendorff alpha's binary form); `flipRate = mean[ab != ba]` over AB/BA swapped verdicts; `bias = |mean[ab] - 0.5|`; `rankShift = max_x |pos_A(x) - pos_B(x)|`; the paradox condition `alpha > 0.95 AND bias > 0.10`; a PPI correction `theta_hat = judgeMean - expertResidual` with `halfWidth = 1.96 sqrt(d / n_expert)`; and `margin = netGainPp / meanDetectablePp` over the real committed R323/R314 readings.
 
 Ten verdicts derive from the fixture and each has a dedicated perturbing input that flips it and `replicationVerified` with it: deflation detected, deflation within budget, test-retest reliable, committee reliable, position stable, rank stable, no consistency-bias paradox, PPI interval tight, signal exceeds noise, and the composite. The module carries a domain-keyword deny-list (sql/nl2sql/text2charts/data2charts) that refuses a coupled input at runtime; the coupling ledger records a written deferral and `core` stays coupled=0. `buildJudgeVarianceDecomposition` is pure; `checkJudgeVarianceDecomposition` rebuilds the record from the fixture's own bytes and refuses drift. Four-dimension coverage is 100% over 54 cases, no mocks, zero model/embedding calls. This is general evaluation governance, not tied to any domain, and makes no leaderboard claim.
+
+
+### R344 — capacity-bound eviction as a pure decision layer
+
+`bounded-retention-gate` adds the one decision the earlier gates do not make: which memory to drop
+when the bank is full. It is deliberately a pure arithmetic layer, not a storage implementation.
+The pipeline is: (1) map each memory to a seven-feature vector; (2) compute the TraceRetain-Linear
+score `s = w · feature`; (3) partition the bank into retained/evicted at capacity K, breaking score
+ties by id; (4) contrast against FIFO retention over the insertion order; (5) derive nine verdicts —
+similarity trap proven, retention evicts distractors, FIFO keeps distractors, cache collapse exceeds
+retention, unbounded degrades, retention precision stable, significance only for retention, bounded
+cuts footprint, held-out transfer — from committed measurements. `replicationVerified` is the
+conjunction. An exact two-sided binomial sign test and a Wilson 95% interval provide the statistical
+gates; no judge or embedding call is made. The module carries a domain-keyword deny-list so a
+coupled nl2sql/text2charts/data2charts schema is refused at runtime, keeping the layer generic and
+future-proof as a cortex-backed memory amplifier.

@@ -209,6 +209,9 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the generic judge-variance gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
     'coupled input at runtime; it decomposes MVP-protocol agreement arithmetic over a neutral demonstration ' +
     'matrix and opens nothing',
+  'bounded-retention-gate':
+    'the generic bounded-retention gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
+    'coupled input at runtime; it scores domain-neutral memory features and evicts the lowest at capacity',
 };
 
 /** One production module, as the walker found it. */

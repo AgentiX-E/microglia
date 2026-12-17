@@ -200,3 +200,18 @@ R338 through R341 built a zero-call library of negative-effect mechanisms and va
 ### R343 - judge variance decomposition (is the signal judge noise?)
 
 R343 adds the evaluation-method audit: a zero-call implementation of the Minimum Viable Validation Protocol (MVP, arXiv 2606.19544, 21 judges / 541k judgments) plus prediction-powered inference (arXiv 2301.09633). `pnpm eval:judge-variance-decomposition -- --record poc-judge-variance-decomposition-r343 --write` (schema `microglia.judge-variance-decomposition/1`) computes kappa deflation (raw agreement minus Cohen's kappa = 23pp here, versus the 38.6pp MT-Bench cohort mean held in reference only), test-retest alpha (0.8235), position flip rate (0.0833) and bias (0.0833), cross-protocol rank shift (1), a consistency-bias paradox guard, a PPI-corrected interval (0.69 +/- 0.0438), and the real signal-to-noise margin (R323 net gain 24.4526pp / R314 floor 15.5843pp = 1.5691x) that decides whether a judge-routed ranking is distinguishable from noise. Ten verdicts are arithmetic over the fixture, each with a perturbing negative case; every published figure is quarantined in a reference field and never decides a verdict. The rater matrices are an explicitly labelled DOMAIN-NEUTRAL PROTOCOL DEMONSTRATION, not a measured judge on microglia's workload. 54 tests, 100/100/100/100 coverage, no mocks, wired into `pnpm check` and `host-arms.yml`. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. See `figures/r343-judge-variance-decomposition.png` (three panels: kappa deflation, four MVP pillars against their gates, accuracy x cost frontier with product types and the judge-variance niche).
+
+
+### R344 — bounded-retention diagnostic (arXiv 2606.29178)
+
+| Policy | Precision@5 clean | Precision@5 noisy (75%) | sign-test p vs no memory | capacity |
+|---|---|---|---|---|
+| Unbounded | 20.2% | 12.4% | 0.065 (n.s.) | 400 at episode 100 |
+| FIFO-K50 | 15.8% | 3.8% | 0.109 (n.s.) | K=50 |
+| TraceRetain-Linear-K50 | 16.1% | 15.4% | 0.022 (sig.) | K=50 |
+| TraceRetain-CEM-K50 | 16.9% | 16.6% | 0.012 (sig.) | K=50 |
+
+microglia does not claim a public rank on this diagnostic. It replays the arithmetic as a zero-call
+gate and adds the capacity-eviction dimension missing from the earlier write/recall/select/judge
+gates. Published figures are reference only; the local verdict is recomputed from the committed
+fixture. Held-out eval-seen: memory policies 47–49/50 vs no memory 39/50 (Wilson 95% intervals).

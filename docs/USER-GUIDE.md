@@ -10609,3 +10609,26 @@ pnpm eval:judge-variance-decomposition -- --check --record poc-judge-variance-de
 Four numbers decide trust. **Kappa deflation** is exact-match agreement minus Cohen's kappa: on the demonstration matrix 0.84 - 0.61 = 23 points, and the protocol refuses to treat raw agreement as if it were kappa (the published cohort shows 33.8-41.3 points of deflation on MT-Bench). **Test-retest alpha** is chance-corrected agreement over items both runs scored (0.8235 here, floor 0.80). **Position flip rate** is the share of items whose verdict changed when the two candidates swapped order (0.0833 here, ceiling 0.10), with a consistency-bias paradox guard that fails when alpha exceeds 0.95 while position bias exceeds 0.10. **Rank shift** is the largest judge displacement across protocols (1 here, ceiling 3). A prediction-powered-inference correction subtracts the expert-estimated residual from the judge mean (0.72 - 0.03 = 0.69) and bounds it with a 1.96-sqrt(d/n) interval (half width 0.0438).
 
 The final signal check divides the real R323 net gain by the R314 detectable floor: 24.45 / 15.58 = 1.57x, above the 1.2x requirement. Every published figure lives in a reference field and never decides a verdict. The rater matrix is a **domain-neutral protocol demonstration**, not a measured judge on this workload. Change any measurement and the matching verdict flips with `replication verified`. This is **0 model calls / CNY 0**, fully pure, 100% four-dimension coverage over 54 tests, no mocks.
+
+
+## R344 — Bounded memory retention: why similarity is not utility
+
+When an agent's external memory bank fills up, something has to go. The tempting rule — keep the
+entries most similar to the current query, or evict the oldest — is exactly what fails under
+polluted writes. The `bounded-retention-gate` replays the TraceRetain result (arXiv 2606.29178,
+Reddy, ICML 2026 CATS) as zero-call arithmetic. Under a controlled 75% failed-distractor write
+stress, an unbounded bank reaches the **highest mean embedding similarity (0.87) but the lowest
+Precision@5 (12.4%)**: failed trajectories sit closest to the query in embedding space, so
+similarity-ranked retrieval keeps precisely the entries that must be removed. FIFO-K50 collapses
+from 15.8% to 3.8% precision because insertion order is blind to pollution.
+
+The alternative is a small linear retention score over seven interpretable features — success,
+recency, log access frequency, specificity, low redundancy, similarity and downstream utility —
+with the lowest-scoring entries evicted at capacity. On the committed domain-neutral demo bank the
+two highest-similarity memories (0.95, 0.93) are failed distractors with the two lowest retention
+scores (0.2225, 0.1781); score-ranked eviction removes them while FIFO keeps them. Precision stays
+flat (16.9% → 16.6%) and only the retention-aware scorers reach significance in an exact two-sided
+sign test against no memory (TraceRetain-CEM p=0.012, FIFO p=0.109). A capacity ratio of 400/50 = 8x
+quantifies the footprint reduction. Every published paper figure lives in a reference field and
+never decides a verdict; the demo bank is a protocol demonstration, not a measured on-policy run.
+This is **0 model calls / CNY 0**, fully pure, 100% four-dimension coverage, no mocks.

@@ -494,6 +494,18 @@ jobs:
           grep -qF 'signal/noise margin: 1.5691' "$RUNNER_TEMP/judge-variance-decomposition.txt"
           grep -qF 'signal exceeds noise: true' "$RUNNER_TEMP/judge-variance-decomposition.txt"
           grep -qF 'replication verified: true' "$RUNNER_TEMP/judge-variance-decomposition.txt"
+          pnpm eval:bounded-retention-gate -- --check --record poc-bounded-retention-gate-r344
+          pnpm eval:bounded-retention-gate -- --record poc-bounded-retention-gate-r344 | tee "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'metric: bounded-retention@traceretain-similarity-not-utility@1' "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'similarity leader: m3' "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'score leader: m2' "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'retention evicts distractors: true' "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'fifo keeps distractors: true' "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'cache collapse exceeds retention: true' "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'significance only for retention: true' "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'similarity trap proven: true' "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'held-out transfer: true' "$RUNNER_TEMP/bounded-retention-gate.txt"
+          grep -qF 'replication verified: true' "$RUNNER_TEMP/bounded-retention-gate.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

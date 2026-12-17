@@ -1,0 +1,184 @@
+{
+  "schema": "microglia.bounded-retention-gate/1",
+  "metric": "bounded-retention@traceretain-similarity-not-utility@1",
+  "source": {
+    "path": "eval/fixtures/bounded-retention-gate.json",
+    "sha256": "a001165cd0b1cf0268643443f27a51687370da908611106edad86b3887f41bd6"
+  },
+  "eviction": {
+    "retained": [
+      "m2",
+      "m1"
+    ],
+    "evicted": [
+      "m3",
+      "m4"
+    ],
+    "fifoRetained": [
+      "m3",
+      "m4"
+    ],
+    "scores": [
+      {
+        "id": "m2",
+        "score": 0.8925,
+        "success": true,
+        "similarity": 0.55
+      },
+      {
+        "id": "m1",
+        "score": 0.8033,
+        "success": true,
+        "similarity": 0.6
+      },
+      {
+        "id": "m3",
+        "score": 0.2225,
+        "success": false,
+        "similarity": 0.95
+      },
+      {
+        "id": "m4",
+        "score": 0.1781,
+        "success": false,
+        "similarity": 0.93
+      }
+    ],
+    "similarityLeader": "m3",
+    "scoreLeader": "m2",
+    "similarityLeaderScore": 0.2225,
+    "similarityFloorScore": 0.8925
+  },
+  "retrieval": {
+    "dropPp": {
+      "unbounded": 7.8,
+      "fifoK50": 12,
+      "traceLinearK50": 0.7,
+      "traceCemK50": 0.3
+    },
+    "meanSimilarity": {
+      "unbounded": 0.87,
+      "traceCemK50": 0.82,
+      "fifoK50": 0.81
+    }
+  },
+  "significance": {
+    "p": {
+      "unbounded": 0.0654,
+      "fifoK50": 0.1094,
+      "traceLinearK50": 0.0225,
+      "traceCemK50": 0.0117
+    },
+    "alpha": 0.05
+  },
+  "efficiency": {
+    "capacityRatio": 8
+  },
+  "heldOut": {
+    "noMemory": {
+      "low": 0.6476,
+      "high": 0.8725
+    },
+    "traceCemK50": {
+      "low": 0.895,
+      "high": 0.9965
+    }
+  },
+  "verdict": {
+    "similarityTrapProven": true,
+    "retentionEvictsDistractors": true,
+    "fifoKeepsDistractors": true,
+    "cacheCollapseExceedsRetention": true,
+    "unboundedDegrades": true,
+    "retentionPrecisionStable": true,
+    "significanceOnlyForRetention": true,
+    "boundedCutsFootprint": true,
+    "heldOutTransfer": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "note": "arXiv 2606.29178 (Reddy, ICML 2026 CATS workshop). All paper figures below are reference only and never decide a local verdict; the module replays the arithmetic over committed fixture measurements.",
+    "paper": "Selective Memory Retention for Long-Horizon LLM Agents (TraceRetain), arXiv:2606.29178",
+    "reported": {
+      "meanSimilarityUnbounded": 0.87,
+      "precisionUnboundedClean": 20.2,
+      "precisionUnboundedNoisy": 12.4,
+      "precisionFifoK50Clean": 15.8,
+      "precisionFifoK50Noisy": 3.8,
+      "precisionTraceLinearK50Clean": 16.1,
+      "precisionTraceLinearK50Noisy": 15.4,
+      "precisionTraceCemK50Clean": 16.9,
+      "precisionTraceCemK50Noisy": 16.6,
+      "traceCemSuccessNoisy": 97,
+      "capacityK": 50,
+      "unboundedBankAtEpisode100": 400,
+      "signTestsNoisyVsNoMemory": {
+        "unbounded": {
+          "gained": 9,
+          "lost": 2,
+          "p": 0.065
+        },
+        "fifoK50": {
+          "gained": 8,
+          "lost": 2,
+          "p": 0.109
+        },
+        "traceLinearK50": {
+          "gained": 11,
+          "lost": 2,
+          "p": 0.021
+        },
+        "traceCemK50": {
+          "gained": 10,
+          "lost": 1,
+          "p": 0.012
+        }
+      },
+      "heldOutEvalSeen": {
+        "noMemory": {
+          "solved": 39,
+          "of": 50
+        },
+        "traceCemK50": {
+          "solved": 49,
+          "of": 50
+        }
+      }
+    }
+  },
+  "dimensions": [
+    {
+      "name": "TraceRetain linear retention arithmetic over a domain-neutral bank",
+      "status": "comparable",
+      "reason": "The seven-feature score, capacity eviction and FIFO contrast are computed by pure arithmetic on the fixture; no LLM or embedding call."
+    },
+    {
+      "name": "published 2606.29178 Precision@5 / sign-test / capacity figures",
+      "status": "not-comparable",
+      "reason": "Paper numbers are reference only and never decide a local verdict."
+    },
+    {
+      "name": "real R323 paid run",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed real paid artefact; the gate itself is a zero-call protocol replay, not a new paid dispatch."
+    },
+    {
+      "name": "a measured retention policy on microglia own workload",
+      "status": "not-comparable",
+      "reason": "The demo bank is domain-neutral; an on-policy paid retention run is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "Similarity is not utility: the highest-similarity memory can be a failed distractor with the lowest retention score.",
+    "Score-ranked eviction removes failed distractors at capacity; insertion-order (FIFO) keeps them.",
+    "dropP5 = clean - noisy; sign p is the exact two-sided binomial over the paired gains/losses.",
+    "Only retention-aware scorers reach sign-test significance against no memory under noise.",
+    "Held-out transfer requires the Memory-CEM Wilson lower bound to exceed the no-memory upper bound."
+  ],
+  "limitations": [
+    "The demo memory bank is DOMAIN-NEUTRAL and its measurements are committed, not a paid on-policy agent run.",
+    "Published paper figures are reference only and never enter a verdict.",
+    "No LLM, embedding or network call is made; this is pure arithmetic over committed data.",
+    "A production retention policy still needs on-policy noisy-write validation against the real cortex memory layer."
+  ]
+}

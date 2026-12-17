@@ -1,0 +1,79 @@
+{
+  "schema": "microglia.bounded-retention-gate/1",
+  "metric": "bounded-retention@traceretain-similarity-not-utility@1",
+  "source": {
+    "path": "eval/results/history/alfworld-r323-reading.json",
+    "sha256": "418f880dc00b9c4f36b33887b270bed850ef68f065a6afa253e0d37d5448cd90"
+  },
+  "reference": {
+    "note": "arXiv 2606.29178 (Reddy, ICML 2026 CATS workshop). All paper figures below are reference only and never decide a local verdict; the module replays the arithmetic over committed fixture measurements.",
+    "paper": "Selective Memory Retention for Long-Horizon LLM Agents (TraceRetain), arXiv:2606.29178",
+    "reported": {
+      "meanSimilarityUnbounded": 0.87,
+      "precisionUnboundedClean": 20.2,
+      "precisionUnboundedNoisy": 12.4,
+      "precisionFifoK50Clean": 15.8,
+      "precisionFifoK50Noisy": 3.8,
+      "precisionTraceLinearK50Clean": 16.1,
+      "precisionTraceLinearK50Noisy": 15.4,
+      "precisionTraceCemK50Clean": 16.9,
+      "precisionTraceCemK50Noisy": 16.6,
+      "traceCemSuccessNoisy": 97,
+      "capacityK": 50,
+      "unboundedBankAtEpisode100": 400,
+      "signTestsNoisyVsNoMemory": {
+        "unbounded": { "gained": 9, "lost": 2, "p": 0.065 },
+        "fifoK50": { "gained": 8, "lost": 2, "p": 0.109 },
+        "traceLinearK50": { "gained": 11, "lost": 2, "p": 0.021 },
+        "traceCemK50": { "gained": 10, "lost": 1, "p": 0.012 }
+      },
+      "heldOutEvalSeen": {
+        "noMemory": { "solved": 39, "of": 50 },
+        "traceCemK50": { "solved": 49, "of": 50 }
+      }
+    }
+  },
+  "weights": [0.30, 0.10, 0.10, 0.15, 0.15, 0.05, 0.15],
+  "capacity": 2,
+  "memories": [
+    { "id": "m1", "success": true, "age": 0.9, "accessCount": 4, "specificity": 0.90, "redundancy": 0.10, "similarity": 0.60, "utility": 0.80 },
+    { "id": "m2", "success": true, "age": 0.1, "accessCount": 8, "specificity": 0.80, "redundancy": 0.15, "similarity": 0.55, "utility": 0.85 },
+    { "id": "m3", "success": false, "age": 0.2, "accessCount": 2, "specificity": 0.20, "redundancy": 0.90, "similarity": 0.95, "utility": 0.00 },
+    { "id": "m4", "success": false, "age": 0.3, "accessCount": 1, "specificity": 0.15, "redundancy": 0.95, "similarity": 0.93, "utility": 0.00 }
+  ],
+  "insertionOrder": ["m3", "m4", "m1", "m2"],
+  "measurement": {
+    "precisionP5": {
+      "unbounded": { "clean": 20.2, "noisy": 12.4 },
+      "fifoK50": { "clean": 15.8, "noisy": 3.8 },
+      "traceLinearK50": { "clean": 16.1, "noisy": 15.4 },
+      "traceCemK50": { "clean": 16.9, "noisy": 16.6 }
+    },
+    "signTests": {
+      "unbounded": { "gained": 9, "lost": 2 },
+      "fifoK50": { "gained": 8, "lost": 2 },
+      "traceLinearK50": { "gained": 11, "lost": 2 },
+      "traceCemK50": { "gained": 10, "lost": 1 }
+    },
+    "heldOut": {
+      "noMemory": { "solved": 39, "of": 50 },
+      "traceCemK50": { "solved": 49, "of": 50 }
+    },
+    "meanSimilarity": { "unbounded": 0.87, "traceCemK50": 0.82, "fifoK50": 0.81 },
+    "capacity": { "boundedK": 50, "unboundedAt100": 400 }
+  },
+  "thresholds": {
+    "maxRetentionDropPp": 1.0,
+    "minCacheCollapseGapPp": 6.0,
+    "minUnboundedDropPp": 5.0,
+    "significanceAlpha": 0.05,
+    "minCapacityRatio": 4.0,
+    "minHeldOutSolvedGap": 5,
+    "maxSimilarityUtilityInversionPp": 1.0
+  },
+  "notes": [
+    "This is zero-call arithmetic replay over committed fixture measurements plus the paper protocol; no LLM, embedding or network call is made.",
+    "The demo memory bank is domain-neutral: m3/m4 are failed distractors with the highest similarity but the lowest retention score.",
+    "Published paper figures live only in reference and never decide a local verdict."
+  ]
+}
