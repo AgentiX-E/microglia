@@ -10577,3 +10577,21 @@ The input is six task kinds from a real paid run (274 paired games). Each kind h
 The command then asks the noise question: is a 24.45-point net gain just run-to-run jitter? It compares against two committed noise measurements — the smallest detectable difference (15.58 points) and the random flip rate (12.5%). The gain clears both (8.87 points above the detection floor; harm rate 2.54% under the flip rate), so `replication verified: true`. Change any measurement — raise the noise floor above the net gain, or push the harm rate above the flip rate — and the matching verdict flips to `false`, with `replication verified: FALSIFIED`.
 
 This is a **0 model calls / CNY 0** replay of already-paid data: it buys no new episodes and claims no leaderboard rank. It is an analogous offline sub-leaderboard in the useful/irrelevant/harmful shape of CAUSAL-LOCOMO, reproduced inside our own workload. Four-dimension coverage is 100%; the `--check` mode refuses a record whose numbers no longer recompute from the committed fixture.
+
+
+### Deciding whether a lesson should be written at all (R342)
+
+**How do I stop a plausible-looking lesson from being written into memory and later hurting me?** The `falsification-write-gate` command treats each candidate lesson as a falsifiable hypothesis and writes it only if it survives three probes. It answers the earlier question the read-side gates never ask: should this experience enter persistent memory in the first place?
+
+```bash
+pnpm eval:falsification-write-gate -- --record poc-falsification-write-gate-r342 --write
+pnpm eval:falsification-write-gate -- --check --record poc-falsification-write-gate-r342
+```
+
+Each lesson is `h = (precondition, behavior change, expected effect, verifier)`. Applying `h` temporarily, a probe's score change is `delta = score_with_h - score_without_h`. Three numbers decide the write, following FGSE (arXiv 2611.14326) Eq.6-8: `G` = mean gain on target-transfer probes, `P_fail` = fraction of falsification probes that fail (score dropped below tolerance, or the expected effect did not hold), and `D_reg` = mean damage on archived cases the agent already solves. The lesson is committed only when `G >= eta` **and** `P_fail <= delta` **and** `D_reg <= beta`. If gain is high but exactly one risk probe fails, the gate returns `refine` (tighten the precondition); a low-gain lesson or one failing both risks is `reject`.
+
+The regression tolerance `beta` is not a hard-coded paper number — it is recalibrated to the lane's measured flip-noise floor (0.125, from the four-replicate noise study), so damage must exceed noise before it blocks a commit. On the committed real paid reading (274 paired games), five clean lessons commit, while the `examine` lesson — the one carrying all five control-only losses — is rejected: its `P_fail` (0.1613) and `D_reg` (0.1613) both exceed their limits. The readback makes the mechanism concrete: a gain-only writer would commit all six (`gain-only admits harm: true`), whereas the full gate admits zero harmful lessons (`harmful admitted (gain-only / full): 1/0`).
+
+Change any measurement and the matching verdict flips with `replication verified`. This is a **0 model calls / CNY 0** replay of already-paid data; it buys no new episodes and claims no leaderboard rank. Four-dimension coverage is 100% over 55 tests, no mocks.
+
+A note on the published ablation, reported faithfully: removing falsification probes raises the falsification-failure rate from 5.0% to 18.6% and harmful committed updates from 3.6% to 10.6%. The 18.6% figure is the failure rate, not the harmful-update rate.

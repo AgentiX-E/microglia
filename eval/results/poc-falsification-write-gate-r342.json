@@ -1,0 +1,149 @@
+{
+  "schema": "microglia.falsification-write-gate/1",
+  "metric": "falsification-write-gate@fgse-eq6-8-wikitrace-noise@1",
+  "source": {
+    "path": "eval/fixtures/falsification-write-gate.json",
+    "sha256": "ff5f945cfe57ae84afe82b2e85ec3495239e2cf0d374b7135fa3be658fd74688"
+  },
+  "thresholds": {
+    "eta": 0.03,
+    "delta": 0.05,
+    "epsilon": 0,
+    "beta": 0.125,
+    "betaSource": "noise-floor-recalibrated"
+  },
+  "hypotheses": [
+    {
+      "id": "h-clean",
+      "kindId": "clean",
+      "label": "When the task involves removing impurities, prefer the cached cleaning procedure",
+      "gain": 0.4828,
+      "falsificationFailure": 0,
+      "regressionDamage": 0,
+      "decision": "commit",
+      "gainOnlyDecision": "commit"
+    },
+    {
+      "id": "h-cool",
+      "kindId": "cool",
+      "label": "When the task involves lowering temperature, prefer the cached cooling procedure",
+      "gain": 0.5,
+      "falsificationFailure": 0,
+      "regressionDamage": 0,
+      "decision": "commit",
+      "gainOnlyDecision": "commit"
+    },
+    {
+      "id": "h-examine",
+      "kindId": "examine",
+      "label": "Always begin by examining the environment before any action",
+      "gain": 0.0968,
+      "falsificationFailure": 0.1613,
+      "regressionDamage": 0.1613,
+      "decision": "reject",
+      "gainOnlyDecision": "commit"
+    },
+    {
+      "id": "h-heat",
+      "kindId": "heat",
+      "label": "When the task involves raising temperature, prefer the cached heating procedure",
+      "gain": 0.6923,
+      "falsificationFailure": 0,
+      "regressionDamage": 0,
+      "decision": "commit",
+      "gainOnlyDecision": "commit"
+    },
+    {
+      "id": "h-put",
+      "kindId": "put",
+      "label": "When the task involves placing an object, prefer the cached placement procedure",
+      "gain": 0.2373,
+      "falsificationFailure": 0,
+      "regressionDamage": 0,
+      "decision": "commit",
+      "gainOnlyDecision": "commit"
+    },
+    {
+      "id": "h-puttwo",
+      "kindId": "puttwo",
+      "label": "When the task involves placing two objects, prefer the cached paired-placement procedure",
+      "gain": 0.2195,
+      "falsificationFailure": 0,
+      "regressionDamage": 0,
+      "decision": "commit",
+      "gainOnlyDecision": "commit"
+    }
+  ],
+  "verdict": {
+    "cleanHypothesesCommitted": true,
+    "harmfulHypothesisRejected": true,
+    "gainOnlyAdmitsHarm": true,
+    "falsificationGateActive": true,
+    "regressionGateActive": true,
+    "cleanBelowNoise": true,
+    "betaRecalibrated": true,
+    "ablationGuardActive": true,
+    "replicationVerified": true
+  },
+  "ablation": {
+    "gainOnlyExamineDecision": "commit",
+    "fullExamineDecision": "reject",
+    "harmfulAdmittedByGainOnly": 1,
+    "harmfulAdmittedByFullGate": 0
+  },
+  "reference": {
+    "note": "FGSE (arXiv 2611.14326) writes each lesson as a falsifiable hypothesis and commits only on measured target-transfer gain, falsification failure and regression damage (Eq.8). The reported ablation removes falsification probes: P_fail rises 5.0% -> 18.6% and harmful committed updates rise 3.6% -> 10.6% (the 18.6% figure is the falsification-failure rate, NOT the harmful-update rate). WikiTrace (arXiv 2611.14320) contributes the regression-to-noise criterion. Published numbers are reference only and never decide a local verdict.",
+    "papers": [
+      "arXiv 2611.14326 When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents (FGSE)",
+      "arXiv 2611.14320 Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation (WikiTrace)",
+      "arXiv 2605.17641 Causal Intervention-Based Memory Selection (CAUSAL-LOCOMO)"
+    ],
+    "reported": {
+      "fgseWebArenaSuccessPct": 39.8,
+      "fgseAppWorldCompletionPct": 78.8,
+      "fgseFalsificationFailFullPct": 5,
+      "fgseFalsificationFailAblatedPct": 18.6,
+      "fgseHarmfulUpdatesFullPct": 3.6,
+      "fgseHarmfulUpdatesAblatedPct": 10.6,
+      "fgseRegressionDamageFullPct": 1.3,
+      "etaPaper": 0.03,
+      "deltaPaper": 0.05,
+      "betaPaper": 0.01
+    }
+  },
+  "dimensions": [
+    {
+      "name": "FGSE commit rule over one real paid reading",
+      "status": "comparable",
+      "reason": "Probe deltas are the real R323 paired wins/losses; Eq.6-8 run on them with no new dispatch."
+    },
+    {
+      "name": "regression tolerance recalibrated to noise",
+      "status": "comparable",
+      "reason": "beta equals the four-replicate measured flip-noise floor (R314), not a hard-coded paper value."
+    },
+    {
+      "name": "published FGSE / CAUSAL-LOCOMO scores",
+      "status": "not-comparable",
+      "reason": "Reported numbers are reference only; this is an analogous offline write gate, not a leaderboard submission."
+    },
+    {
+      "name": "new backbone or new dispatch",
+      "status": "not-comparable",
+      "reason": "This replays committed real data; it buys no new episodes and changes no prompt."
+    }
+  ],
+  "notes": [
+    "Each lesson is a falsifiable hypothesis h=(precondition, behavior, expected-effect, verifier).",
+    "A treatmentOnly win is a +1 probe delta, a controlOnly loss a -1 delta, so G-hat equals the real pairedDelta.",
+    "The harmful examine kind carries every control-only loss; a gain-only writer admits it, the full Eq.8 gate rejects it.",
+    "beta is recalibrated to the measured flip-noise floor, so regression damage must exceed noise to block a commit.",
+    "The FGSE ablation is reported faithfully: removing falsification probes raises P_fail 5.0%->18.6% and harmful updates 3.6%->10.6% (18.6% is the falsification-failure rate, not the harmful-update rate)."
+  ],
+  "limitations": [
+    "One paid reading on one backbone (deepseek-v4-pro); no repeated-seed variance on the write gate itself.",
+    "Harm and gain are localised at kind granularity, not per game.",
+    "The noise floor comes from a tau2-bench replicate grid, used as a cross-lane noise reference, not the same tasks.",
+    "No LLM, embedding or network call is made; this replays committed real data, not a new dispatch."
+  ]
+}

@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 369,
+  "scanned": 370,
   "totals": {
-    "modules": 369,
-    "lines": 108852,
+    "modules": 370,
+    "lines": 109268,
     "adapterLines": 1956,
-    "deferredLines": 15092,
-    "coupledShare": 0.1555
+    "deferredLines": 15508,
+    "coupledShare": 0.1587
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 239,
-      "modules": 239,
-      "lines": 73313,
+      "productionModules": 240,
+      "modules": 240,
+      "lines": 73729,
       "adapterLines": 0,
-      "deferredLines": 14268,
-      "coupled": 39
+      "deferredLines": 14684,
+      "coupled": 40
     },
     {
       "layer": "browser",
@@ -97,7 +97,7 @@
     {
       "from": "eval",
       "to": "protocol",
-      "files": 16,
+      "files": 17,
       "upward": false
     },
     {
@@ -249,7 +249,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 654,
+      "lines": 657,
       "words": [
         "sql",
         "sqlite",
@@ -304,6 +304,18 @@
       ],
       "verdict": "deferred",
       "reason": "renders a training row's stored query text beside its question; it executes nothing and holds no adapter"
+    },
+    {
+      "pkg": "eval",
+      "module": "falsification-write-gate",
+      "path": "packages/microglia/src/eval/falsification-write-gate.ts",
+      "lines": 413,
+      "words": [
+        "sql",
+        "nl2sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the generic write gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it replays FGSE Eq.6-8 arithmetic over committed paired-win counts and opens nothing"
     },
     {
       "pkg": "eval",
@@ -1024,7 +1036,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "369 modules, 43 deferred with a reason"
+      "detail": "370 modules, 44 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1039,5 +1051,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 108852 production lines across 369 modules: 7 adapter modules in `sql`, 43 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 109268 production lines across 370 modules: 7 adapter modules in `sql`, 44 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

@@ -1,0 +1,60 @@
+{
+  "schema": "microglia.falsification-write-gate/1",
+  "metric": "falsification-write-gate@fgse-eq6-8-wikitrace-noise@1",
+  "source": {
+    "path": "eval/results/history/alfworld-r323-reading.json + eval/results/poc-noise-floor-r314.json",
+    "note": "All probe counts are transcribed from the R323 paid ALFWorld reading (274 paired games, deepseek-v4-pro, USD 4.5823). Each candidate lesson maps to one task kind; a treatmentOnly win is a +1 probe delta, a controlOnly loss is a -1 probe delta. The regression tolerance beta is recalibrated to the measured flip-noise floor from R314 (four replicates, 40 tasks). No model, embedding or network call was made for this fixture."
+  },
+  "reference": {
+    "note": "FGSE (arXiv 2611.14326) writes each lesson as a falsifiable hypothesis and commits only on measured target-transfer gain, falsification failure and regression damage (Eq.8). The reported ablation removes falsification probes: P_fail rises 5.0% -> 18.6% and harmful committed updates rise 3.6% -> 10.6% (the 18.6% figure is the falsification-failure rate, NOT the harmful-update rate). WikiTrace (arXiv 2611.14320) contributes the regression-to-noise criterion. Published numbers are reference only and never decide a local verdict.",
+    "papers": [
+      "arXiv 2611.14326 When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents (FGSE)",
+      "arXiv 2611.14320 Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation (WikiTrace)",
+      "arXiv 2605.17641 Causal Intervention-Based Memory Selection (CAUSAL-LOCOMO)"
+    ],
+    "reported": {
+      "fgseWebArenaSuccessPct": 39.8,
+      "fgseAppWorldCompletionPct": 78.8,
+      "fgseFalsificationFailFullPct": 5.0,
+      "fgseFalsificationFailAblatedPct": 18.6,
+      "fgseHarmfulUpdatesFullPct": 3.6,
+      "fgseHarmfulUpdatesAblatedPct": 10.6,
+      "fgseRegressionDamageFullPct": 1.3,
+      "etaPaper": 0.03,
+      "deltaPaper": 0.05,
+      "betaPaper": 0.01
+    }
+  },
+  "hypothesisStructure": {
+    "precondition": "applies when the retrieved lesson's context matches the current task state",
+    "behaviorChange": "inject the lesson into the action-selection context",
+    "expectedEffect": "the verifier score improves on the target task",
+    "verifier": "binary task-success score returned by the environment"
+  },
+  "thresholds": {
+    "eta": 0.03,
+    "delta": 0.05,
+    "epsilon": 0,
+    "betaSource": "noise-floor-recalibrated"
+  },
+  "noise": {
+    "replicates": 4,
+    "tasks": 40,
+    "meanFlipRate": 0.125,
+    "maxFlipRate": 0.15,
+    "meanAbsDeltaPp": 3.3333,
+    "meanDetectablePp": 15.5843
+  },
+  "hypotheses": [
+    { "id": "h-heat", "kindId": "heat", "label": "When the task involves raising temperature, prefer the cached heating procedure", "games": 39, "treatmentOnly": 27, "controlOnly": 0 },
+    { "id": "h-cool", "kindId": "cool", "label": "When the task involves lowering temperature, prefer the cached cooling procedure", "games": 46, "treatmentOnly": 23, "controlOnly": 0 },
+    { "id": "h-clean", "kindId": "clean", "label": "When the task involves removing impurities, prefer the cached cleaning procedure", "games": 58, "treatmentOnly": 28, "controlOnly": 0 },
+    { "id": "h-put", "kindId": "put", "label": "When the task involves placing an object, prefer the cached placement procedure", "games": 59, "treatmentOnly": 14, "controlOnly": 0 },
+    { "id": "h-puttwo", "kindId": "puttwo", "label": "When the task involves placing two objects, prefer the cached paired-placement procedure", "games": 41, "treatmentOnly": 9, "controlOnly": 0 },
+    { "id": "h-examine", "kindId": "examine", "label": "Always begin by examining the environment before any action", "games": 31, "treatmentOnly": 8, "controlOnly": 5 }
+  ],
+  "harmfulKinds": ["examine"],
+  "verdictThresholds": {
+    "minGainEpsilon": 0.0001
+  }
+}

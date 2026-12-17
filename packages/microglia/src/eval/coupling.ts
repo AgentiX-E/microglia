@@ -202,6 +202,9 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
   'causal-experience-harness':
     'the generic decision combiner carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
     'coupled input at runtime; it reads three gate measurement views, composes dispositions and opens nothing',
+  'falsification-write-gate':
+    'the generic write gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled ' +
+    'input at runtime; it replays FGSE Eq.6-8 arithmetic over committed paired-win counts and opens nothing',
 };
 
 /** One production module, as the walker found it. */
