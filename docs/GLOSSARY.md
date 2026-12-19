@@ -4788,3 +4788,15 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
 - **Diminishing history return** — full history buys a small paired-accuracy gain at a much larger
   token cost; the verdict fails if the paired gap exceeds its margin or the history token ratio
   falls below the registered floor.
+
+
+- **Corroboration identity** — the key `scoreKnowledge` groups evidence by, `taskId ?? run:${runId}`;
+  within one identity only the strongest observation counts, so attempts of one task never corroborate
+  and a session id used as `taskId` learns nothing.
+- **Candidate ceiling** — the cap the default rule interpreter applies to a distilled candidate's trust
+  and weight (`distill/rules.ts`): 0.55 for an explicit rating reason, 0.60 for an outcome code, 0.80
+  for a clarification or abstention; distinct from the signal's event trust in `capture/trust.ts`.
+- **Reason reach gap** — the situation where a rule learned from a host-side rating reason cannot be
+  recalled by a failure hook whose scope carries a different present `reasonCode`; closed by mapping
+  the host reason to the failure-class vocabulary at record time or by pre-recalling without
+  `reasonCode`.

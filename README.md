@@ -170,6 +170,12 @@ not have. Before R296 the directories were still called `kernel`, `providers`, `
 `retrospect` — four aliases a reader had to learn, and four second doors to a surface the manifest
 already names.
 
+The generic host-integration contract — one `openTask` per trace, one `begin` per attempt, the
+corroboration arithmetic under the default policy (an outcome code activates on the 8th distinct task,
+a reasoned down-rating on the 17th) and the scope-matching asymmetry — lives in the user guide's
+[host integration section](docs/USER-GUIDE.md#44-host-integration-the-whole-lifecycle-generic-and-domain-neutral),
+and is executed as a regression test in `packages/microglia/src/capture/__tests__/host-integration.test.ts`.
+
 ## Install
 
 ```bash
@@ -182,7 +188,8 @@ The three are one library with three surfaces and a one-way dependency between t
 `server → ui → sdk`. A host that only embeds the library installs neither of the other two, and a host that
 only renders installs `ui` alone.
 
-Node 20 or newer. ESM only. No native modules.
+Node 20.11 or newer (the declared `engines.node` floor), ESM only, no native modules. CI runs the full
+suite on Node 22.x; `/memory/node` is the only entry that imports `node:` builtins.
 
 ## Three ways to run it
 

@@ -8025,3 +8025,25 @@ unresolved fields tracked, event log lifts recovery not use — and their conjun
 schema at runtime, coupling is recorded as a written deferral, and `core` stays at zero coupled
 modules. `checkDecisionCriticalMemoryGate` rebuilds the record from the fixture bytes and rejects
 any drift.
+
+
+## R346 — host integration contract as enforced behaviour
+
+No core module changed in R346: the round aligns the shipped documents with `capture/trust.ts`,
+`distill/rules.ts` and `protocol/knowledge.ts`, and turns the contract into an executable test. The
+facts the architecture relies on are unchanged and now pinned:
+
+- **Corroboration identity.** `scoreKnowledge` keeps only the strongest weight per
+  `taskId ?? run:${runId}`; with the default policy (`BASE_PRIOR 0.35`, `activationThreshold 0.60`,
+  `minSupport 0.80`, untested empirical 0.5) an outcome code activates on the 8th distinct task, a
+  reasoned down-rating on the 17th, a clarification or abstention on the 2nd.
+- **Two trust numbers.** Event trust (`capture/trust.ts`) is capped by the default rule interpreter
+  (`distill/rules.ts`): explicit reason 0.55, outcome code 0.60, clarification 0.80, abstention 0.80.
+- **Asymmetric scope matching.** `scopeMatches` rejects only when a field is present on both the stored
+  scope and the query filter and differs; a stored rule without `schemaDigest` matches a query carrying
+  one, and a query carrying a present, different `reasonCode` cannot reach a rule keyed by another
+  reason (the host-reason reach gap; closed by mapping at record time or pre-recalling without
+  `reasonCode`).
+
+Evidence: `packages/microglia/src/capture/__tests__/host-integration.test.ts`, 7 cases, real stores, no
+mocks, zero model calls. Module and line counts are unchanged (no production file edited).

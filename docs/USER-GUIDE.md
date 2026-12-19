@@ -23,11 +23,11 @@ every decision the library makes on your behalf. It is ordered by what you need 
 ## 1. The five-minute integration
 
 **One package, zero runtime dependencies.** Installing `@agentix-e/microglia` is the whole install: no
-peer to wire, no service to run, no native module to compile. It publishes eleven entries — the package
+peer to wire, no service to run, no native module to compile. It publishes thirteen entries — the package
 root plus `protocol`, `capture`, `apply`, `distill`, `memory`, `memory/node`, `transport`, `browser`,
-`eval` and `sql` — so a host that only retrieves can take `/apply` and `/memory` and leave the
-distiller, the delivery signer and the benchmark instrument out of its bundle. `/memory/node` is the
-only entry that touches the filesystem; everything else runs in a browser or an edge worker.
+`eval`, `sql`, `store` and `control-plane` — so a host that only retrieves can take `/apply` and `/memory`
+and leave the distiller, the delivery signer and the benchmark instrument out of its bundle. `/memory/node`
+is the only entry that touches the filesystem; everything else runs in a browser or an edge worker.
 
 The HTTP and MCP surface is a second package, `@agentix-e/microglia-server`, and it depends on this one
 rather than the other way round. You do not need it to use the library.
@@ -59,7 +59,9 @@ Then, off the request path (a cron, a queue, or the end of a session):
 await mg.distill();   // evidence → knowledge
 ```
 
-If you do nothing else, this works. The rest of this guide is about doing it well.
+If you do nothing else, this works. The rest of this guide is about doing it well; the whole
+domain-neutral host contract — task identity, activation arithmetic, scope matching and timing — is
+collected in [§4.4](#44-host-integration-the-whole-lifecycle-generic-and-domain-neutral).
 
 ## 2. What the host owns, and what the library owns
 
@@ -503,7 +505,7 @@ await run.abstain('user closed the panel');                    // no signal
 | `rating` with reasons | clicked down and said why | **0.60** | a claim about a category |
 | `edit` | rewrote the output | **0.50–0.90** | scales with how much changed |
 | `rating` bare | clicked down | **0.45** | often a mood, not a diagnosis |
-| `abstain` | dismissed without judging | **0.40** | recorded, never credited |
+| `abstain` | dismissed without judging | **0.80** | as strong as a clarification; the lesson speaks only when no positive rule is active (§5.2) |
 
 The edit range is the interesting one. Trust is `0.5 + 0.4 × distance`, where `distance` is the share
 of the document that changed, so a formatting fix does not carry the authority of a rewrite. A domain
@@ -558,6 +560,87 @@ recall → begin → complete → feedback → distill → curate
 `curate` is cheap and deterministic: same store, same options, same decision. Run it after `distill`, or
 on a schedule your host controls — the library starts no timers.
 
+### 4.4 Host integration: the whole lifecycle, generic and domain-neutral
+
+Everything above in one place, with no domain pack and no scenario vocabulary. The same sequence is
+executed end to end by `packages/microglia/src/capture/__tests__/host-integration.test.ts`, so the
+numbers below are a regression test rather than prose.
+
+```ts
+import { openMicroglia } from '@agentix-e/microglia';
+import { EmbeddedMemory } from '@agentix-e/microglia/memory';
+import { JsonlJournal } from '@agentix-e/microglia/memory/node';
+
+const store = await EmbeddedMemory.open(new JsonlJournal({ dir: './.microglia' }));
+const mg = await openMicroglia({
+  app: 'my-app',
+  namespace: 'tenant-42',
+  store,
+  // interpreter defaults to the generic rule interpreter; a domain pack is optional
+});
+
+// --- one trace of one request ------------------------------------------------
+const task = mg.openTask({ taskId: 'trace-4711', taskType: 'ticket.classify' });
+
+// attempt 1: recall only after a failure that leaves a repair turn to run
+const pack = await mg.recall({
+  task: 'ticket.classify',
+  text: question,
+  scope: { reasonCode: 'E_TIMEOUT' }, // omit reasonCode to reach a task-only rule
+});
+const run = task.begin({ attempt: 1, input: { question }, pack });
+await run.complete({ answer });                 // always complete before feedback
+
+await run.outcome(false, 'E_TIMEOUT');          // execution result, event trust 0.95
+await run.rate('down', ['too_narrow']);         // rating with a reason, event trust 0.60
+await run.abstain('no source covers this');     // event trust 0.80
+await run.clarify('what is active?', 'ordered in the last 90 days');
+await run.feedback({ type: 'preference', chosenRunId: run.id, rejectedRunId: otherRunId, criterion: 'accuracy' });
+
+await task.complete({ status: 'escalated' });   // accepted writes a positive outcome; abandoned/escalated do not
+await mg.distill();                             // evidence → knowledge; idempotent over the log
+await mg.close();
+```
+
+The rules a host must get right, each enforced by code rather than convention:
+
+1. **One `taskId` per trace, stable across its attempts, distinct across traces.** The corroboration
+   identity in `scoreKnowledge` is `taskId ?? run:${runId}`, and within one identity only the
+   strongest observation counts. A host that passes a session id as `taskId` gives every question in
+   that session one identity, so however many attempts fail the store never activates a rule.
+2. **Activation arithmetic under the default policy** (`base prior 0.35`, `activationThreshold 0.60`,
+   `minSupport 0.80`, an untested rule scored with empirical 0.5): a negative `outcome(false, code)`
+   rule acts on the **8th distinct task** (candidate trust capped at 0.60, weight 0.60); a down-rating
+   with a reason acts on the **17th distinct task** (candidate trust capped at 0.55, weight 0.55); a
+   clarification or abstention (candidate trust 0.80, weight 0.80) acts on the **2nd distinct task**.
+   Fewer tasks leave the candidate stored and injectable by nothing. `task.complete` writes its
+   decision as an outcome event on the final attempt, so acceptance is positive evidence and
+   `abandoned` is not.
+3. **`complete` precedes every feedback call.** Feedback against a run without an output throws
+   `MG_E_NO_OUTPUT`; a second `complete` throws `MG_E_RUN_COMMITTED`.
+4. **Scope matching is asymmetric.** An absent field on the *stored* scope matches any filter value a
+   query carries; two *present* fields that disagree reject. A stored rule scoped `{task, reasonCode}`
+   (no `schemaDigest`) therefore matches a recall carrying `schemaDigest`; a recall query that omits
+   `reasonCode` matches a rule that carries one; a query carrying a *different* present `reasonCode`
+   does not.
+5. **A host reason outside your failure-class vocabulary is a reach gap.** A rating reason and an
+   outcome code both become the rule's `reasonCode`. If a host records a grader bucket as the reason
+   and later recalls with a failure class as the filter, the two present values disagree and the rule
+   is unreachable. Close it at record time by mapping host reasons to the closed failure-class
+   vocabulary you already pass to `outcome`, or pre-recall without a `reasonCode` filter. No host
+   vocabulary needs to enter the library.
+6. **Recall after a failure, before the repair turn.** Measured on the live lanes, packing before the
+   first answer cost −3.7pp while packing after a failed answer gained 0.0pp; an empty `rendered`
+   leaves the repair prompt byte-identical.
+7. **Stop the loop.** `mg.close()` closes the store and is idempotent; the library starts no timers,
+   opens no sockets and calls no model.
+8. **Runtime.** `engines.node >=20.11.0`, ESM only, `node:` builtins only in `/memory/node`. CI runs
+   the full suite on Node 22.x; the declared floor is 20.11.
+9. **Stable structural surface.** A host that talks to the library through shapes rather than imports
+   needs only `openTask({ taskId, taskType, sessionId? })` and `recall(query)` returning
+   `KnowledgePack.rendered` (plus `run.complete`, `run.outcome`, `run.rate`, `task.complete`,
+   `distill`, `close`). Changes to these are called out in release notes across 0.x.
+
 ## 5. Trust: why your edit counts less than an execution result
 
 Trust is derived from the *signal*, never from the person. A host cannot make every click
@@ -590,6 +673,26 @@ Thresholds (`Policy`, all overridable):
 | `maxContradictions` | 1 | contradictions tolerated before `conflicted` |
 | `minApplicationsForRetirement` | 3 | cited-and-failed count before forced retirement |
 | `defaultBudget` | 1200 | characters of knowledge per pack |
+
+### Event trust and the learned-rule ceiling
+
+The trust a signal carries (§4) is not always the trust a rule distilled from it receives. The default
+rule interpreter (`distill/rules.ts`) caps the candidate it writes, and `ruleBasedCandidates` sets the
+candidate's weight to that ceiling:
+
+| Signal | Event trust (`capture/trust.ts`) | Candidate ceiling (`distill/rules.ts`) |
+|---|---|---|
+| `outcome(false, code)` | 0.95 | **0.60** (`outcomeCode`) |
+| `rating('down', [reason])` | 0.60 | **0.55** (`explicitReason`) |
+| `clarification` | 0.85 | **0.80** (`clarification`) |
+| `abstain` | 0.80 | **0.80** (`abstention`) |
+
+`candidate.trust = Math.min(event.trust, ceiling)`. That gap is why a single failed execution or
+reasoned thumbs-down does not activate a negative rule on its own: at trust 0.60 with weight 0.60, or
+0.55 with weight 0.55, one task's evidence leaves confidence below the 0.60 line, so those lessons need
+the **8** and **17** distinct tasks described in §4.4. A substantive structured edit (trust 0.90, weight
+0.90) clears the line on its own, and a domain pack's interpreter is not capped this way: its candidates
+carry the trust the pack assigns.
 
 ### 5.1 Provenance tiers: why prose cannot promote itself
 
@@ -10656,3 +10759,30 @@ DC-Bench figures live only in the record's reference block and never decide a ve
 **0 model calls / CNY 0**, pure, 100% four-dimension coverage, no mocks. Run it with
 `pnpm eval:decision-critical-memory-gate -- --record poc-decision-critical-memory-gate-r345 --write`
 and verify with `--check`.
+
+
+## R346 — The generic host integration contract, stated once and tested
+
+Three things a host integrator needed were spread across code or stale in the documents that shipped
+with `@agentix-e/microglia@0.3.0`; an external host wiring the package into a query pipeline reported
+them against the package and these documents. R346 fixes both sides.
+
+- **Exports.** §1 said "eleven entries"; the package publishes **thirteen** (root plus twelve subpaths,
+  adding `store` and `control-plane`). The list now matches `packages/microglia/package.json`.
+- **Trust.** The feedback table now matches `capture/trust.ts` (`abstain` 0.80, not 0.40), and the guide
+  separates event trust from the **candidate ceiling** the default rule interpreter applies
+  (`distill/rules.ts`: explicit reason 0.55, outcome code 0.60, clarification 0.80, abstention 0.80,
+  `candidate.trust = min(event.trust, ceiling)`, weight = ceiling).
+- **Host integration.** §4.4 gives the whole lifecycle in one domain-neutral snippet and the rules that
+  are enforced by code: one `taskId` per trace (the corroboration identity is `taskId ?? run:${runId}`,
+  so a session id as `taskId` learns nothing), the activation arithmetic under the default policy
+  (outcome code on the **8th** distinct task, reasoned down-rating on the **17th**, clarification or
+  abstention on the **2nd**), asymmetric scope matching (an absent stored field matches any query value,
+  conflicting present fields reject), the host-reason reach gap and its two closures, the timing
+  measurement (−3.7pp packing before the first answer, 0.0pp after a failed answer), and the Node
+  matrix (`engines >=20.11.0`, CI on 22.x).
+
+The arithmetic and the lifecycle are executed as a regression test in
+`packages/microglia/src/capture/__tests__/host-integration.test.ts` (7 cases, real `EmbeddedMemory`,
+no mocks, zero model calls, CNY 0). The figure is
+`figures/r346-host-corroboration-arithmetic.png`.

@@ -234,3 +234,13 @@ similarity-recall 0.3333 vs ledger 1.0, precision 1.0 while baselines keep non-c
 Long-distance (>20 steps) paired: ledger 35% vs best baseline 12.5%. Event-log ablation:
 recoverability +15pp, decision use +1.25pp. Tokens: ledger/full = 0.3239 (history/full = 3.0877x).
 microglia makes no public rank claim here; all paper figures are isolated in reference.
+
+
+## R346 — host integration contract round (no new benchmark claims)
+
+R346 corrects the shipped documentation against the package and adds an executable contract test; it
+carries no accuracy or cost claim and makes no model call (CNY 0). The activation counts it states
+(outcome code 8 distinct tasks, reasoned down-rating 17, clarification or abstention 2; a constant
+session id as `taskId` never corroborates) are arithmetic over the default policy verified by
+`packages/microglia/src/capture/__tests__/host-integration.test.ts`, not a benchmark reading. The
+figure is `figures/r346-host-corroboration-arithmetic.png`.
