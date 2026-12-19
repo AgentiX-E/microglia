@@ -215,6 +215,10 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
   'decision-critical-memory-gate':
     'the generic decision-critical gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
     'coupled input at runtime; it selects ledger fields by counterfactual action change and opens nothing',
+  'scope-governance-gate':
+    'the generic scope-governance gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
+    'coupled input at runtime; it scores write-scope preservation and use-side evidence arithmetic over a ' +
+    'neutral demonstration fixture and opens nothing',
 };
 
 /** One production module, as the walker found it. */

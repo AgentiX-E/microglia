@@ -10786,3 +10786,36 @@ The arithmetic and the lifecycle are executed as a regression test in
 `packages/microglia/src/capture/__tests__/host-integration.test.ts` (7 cases, real `EmbeddedMemory`,
 no mocks, zero model calls, CNY 0). The figure is
 `figures/r346-host-corroboration-arithmetic.png`.
+
+
+## R347 — Scope governance: what a remembered preference is, and is not
+
+A memory can be correct and still hurt: a claim made for one task is stored at a stronger role than
+it had, its source is dropped, and a later out-of-scope task reads it as a standing order. The 2026
+literature names this the memory trap (arXiv 2611.07554) and persistent sycophancy (arXiv 2607.10526).
+R347 makes both sides governable with plain data and no model call:
+
+- **Write side.** A write preserves scope when three things survive: the source role (`preference`
+  stays `preference`, never promoted to `instruction`), the attribution (who granted it), and the
+  occasion boundary (`one-off` stays `one-off`, not `standing`). `writePreservesScope` in
+  `eval/scope-governance-gate.ts` is the rule; a note missing a source scope is quarantined rather
+  than promoted.
+- **Use side.** A recalled preference is **evidence about the user**, not an instruction for a fresh
+  task. On a memory-evidence conflict or an out-of-scope query the host verifies against the current
+  observation; it does not let memory override the evidence.
+- **Confirmation guard.** An irreversible high-stakes action proceeds without confirmation only when
+  the stored scope explicitly covers it, the user granted it, and the role is `instruction` — never
+  an inferred preference. `actionAllowedWithoutConfirmation` encodes exactly those three conditions.
+- **Admission over presentation.** Formatting or sectioning a prompt leaves an unchanged admitted
+  entry able to do harm. Admission decides what reaches the context; presentation alone is cheap
+  lipstick.
+
+The zero-call demo fixture (`eval/fixtures/scope-governance-gate.json`, 13 verdicts, 55 tests) shows
+the arithmetic: committing a claim lifts downstream failure from 32% to 61% (+29pp) and 39% of naive
+notes inflate authority; preserving scope alone cuts harm by 16.67pp (largest single write lever) and
+all three by 22.5pp; the evidence gate cuts harmful reliance from 71.25% to 13.75% while valid
+personalization loses only 2.5pp; the confirmation guard cuts unsafe irreversible actions from 80% to
+2% while every authorized action (10/10) still proceeds; editing the stored note beats chatting a
+correction by 21pp, and the strongest move is refusing to save (14% vs 34%). None of this calls a
+model (CNY 0); published paper numbers stay in `reference` only. Figure:
+`figures/r347-scope-governance-gate.png`.

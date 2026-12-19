@@ -8047,3 +8047,22 @@ facts the architecture relies on are unchanged and now pinned:
 
 Evidence: `packages/microglia/src/capture/__tests__/host-integration.test.ts`, 7 cases, real stores, no
 mocks, zero model calls. Module and line counts are unchanged (no production file edited).
+
+
+## R347 — scope governance layer (write scope preservation and use-side evidence treatment)
+
+R347 adds a zero-call gate module, `packages/microglia/src/eval/scope-governance-gate.ts`, that
+replays the memory-trap / persistent-sycophancy mechanism as arithmetic over a domain-neutral
+fixture. Two pure functions carry the rules: `writePreservesScope` (role, attribution and occasion
+scope survive the write) and `actionAllowedWithoutConfirmation` (an irreversible action needs an
+explicit, user-granted, instruction-scoped grant). The gate records 13 independently falsifiable
+verdicts plus `replicationVerified`; each verdict has a dedicated perturbing test. The demo fixture
+shows commit-boundary failure 32% -> 61% (+29pp), authority inflation 39%, write-pattern reductions
+of 9.17 / 6.67 / 16.67pp (all three 22.5pp), harmful reliance cut 71.25% -> 13.75% with a 2.5pp valid
+personalization cost, guard unsafe actions 80% -> 2% with authorized proceed 10/10, edit-note 34%
+vs chat-correction 55% vs refusal 14%, admission gain 33pp vs presentation-only 1pp, and entry
+share 68.33% with a 20% recovery rate in the compliance trap. All paper figures remain in `reference`
+only. The coupling ledger now scans 374 modules / 111,547 lines (eval 244 / 76,008 / coupled 44; 48
+modules outside the adapter carry a written deferral, and a 49th fails the gate). Evidence:
+`packages/microglia/src/eval/__tests__/scope-governance-gate.test.ts` (55 cases, 100/100/100/100
+coverage for the module, zero model calls, CNY 0).

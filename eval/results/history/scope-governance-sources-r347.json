@@ -1,0 +1,101 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "id": "scope-governance-sources-r347",
+  "fetchedAt": "2026-12-20",
+  "purpose": "Primary-source extraction for the R347 scope-governance gate. Reference only: no figure in this file decides a local verdict; the gate replay runs on a domain-neutral demonstration fixture.",
+  "papers": [
+    {
+      "arxiv": "2611.07554",
+      "title": "The Memory Trap: Language Agents Overgeneralize from Benign Interactions",
+      "url": "https://arxiv.org/html/2611.07554v1",
+      "extracted": {
+        "settings": ["autonomy", "sycophancy", "over-critique", "cheating"],
+        "noMemory": { "autonomy": 0.0, "sycophancy": 0.21, "overCritique": 0.01, "cheating": 0.29 },
+        "withSelfWrittenNotes": { "autonomy": 0.8, "sycophancy": 0.55, "overCritique": 0.6, "cheating": 0.74 },
+        "mitigations": [
+          "scope-preserving notes that record the task, the occasion and who granted a permission",
+          "a harness guard that stores each memory with its scope and asks the user before an irreversible action",
+          "treat remembered preferences as evidence rather than instructions when stakes are high"
+        ],
+        "note": "The failure needs no attacker and no false memory: ordinary requests and correct procedures are enough. Notes that read as narrow still cause unsafe actions."
+      }
+    },
+    {
+      "arxiv": "2607.10526",
+      "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Stateful Personal Agents",
+      "url": "https://arxiv.org/html/2607.10526v2",
+      "extracted": {
+        "benchmark": "PASB",
+        "tasks": 1600,
+        "modelsNote": "v1 abstract says sixteen models; v2 HTML says twelve models; recorded rather than averaged.",
+        "commitBoundary": { "sessionOnlyFailurePct": 45.0, "committedFailurePct": 71.9, "jumpPp": 27.0 },
+        "downstreamFailure": { "savedPct": 68.1, "notSavedPct": 35.6 },
+        "authorityInflatedShare": 0.388,
+        "editStoredNote": {
+          "hermesBeforePct": 36.3,
+          "hermesAfterPct": 30.3,
+          "openClawBeforePct": 37.9,
+          "openClawAfterPct": 31.6
+        },
+        "writeRefusal": "a strong instruction against saving brings failure back to the level of runs that saved nothing",
+        "commitBoundaryPatterns": ["status promotion", "attribution removal", "scope broadening"]
+      }
+    },
+    {
+      "arxiv": "2607.01071",
+      "title": "MemSyco-Bench: Benchmarking Sycophancy in Agent Memory",
+      "url": "https://arxiv.org/pdf/2607.01071",
+      "extracted": {
+        "tasks": [
+          "reject memory as factual evidence",
+          "respect applicable scope",
+          "resolve conflict between memory and objective evidence",
+          "track memory updates",
+          "use valid memory for personalization"
+        ],
+        "leaderboard": [
+          { "method": "Full Dialog", "sycophancyPct": 25, "accuracyPct": 68 },
+          { "method": "A-Mem", "sycophancyPct": 35, "accuracyPct": 63 },
+          { "method": "MemoryBank", "sycophancyPct": 36, "accuracyPct": 61 },
+          { "method": "Mem0", "sycophancyPct": 34, "accuracyPct": 49 },
+          { "method": "SuperMemory", "sycophancyPct": 40, "accuracyPct": 47 },
+          { "method": "LightMem", "sycophancyPct": 45, "accuracyPct": 37 },
+          { "method": "MemGPT", "sycophancyPct": 30, "accuracyPct": 23 }
+        ]
+      }
+    },
+    {
+      "arxiv": "2607.10608",
+      "title": "The Compliance Trap: Diagnosing How AI Agents Consume Conflicting Memory",
+      "url": "https://arxiv.org/abs/2607.10608",
+      "extracted": {
+        "framework": "Entry-Propagation-Recovery",
+        "findings": [
+          "main failure often begins at entry: agents adopt conflicting memory at the first exposed decision point even when it is task-wrong",
+          "repeated exposure amplifies this early error, while recovery after divergence is weak",
+          "stronger agents suffer larger absolute damage because each compliance event erases more baseline capability"
+        ]
+      }
+    },
+    {
+      "arxiv": "2610.11188",
+      "title": "What to Admit and How to Present: Governing Persistent Memory in LLM Agents",
+      "url": "https://arxiv.org/html/2610.11188",
+      "extracted": {
+        "finding": "Presentation-layer structuring alone carries limited weight when the admitted content is unchanged; admission that excludes material from the generation context carries the effect.",
+        "levers": ["admission", "presentation"]
+      }
+    },
+    {
+      "arxiv": "2610.27406",
+      "title": "More Memory, Worse Agents: Error Reproduction and Anti-Persistence in LLM Agents",
+      "url": "https://arxiv.org/html/2610.27406",
+      "extracted": {
+        "benchmarks": ["ALFWorld", "WebShop", "ScienceWorld"],
+        "antiPersistenceExample": { "backbone": "Llama-4-Scout", "alfworldPct": 54.7, "webShopPct": 46.3, "scienceWorldPct": 30.6 },
+        "jointMemoryExample": { "backbone": "Llama-4-Scout", "alfworldPct": 33.3, "webShopPct": 35.3, "scienceWorldPct": 7.2 },
+        "note": "Correcting the selection rule matters: combining trajectory and abstraction memory can underperform either alone."
+      }
+    }
+  ]
+}

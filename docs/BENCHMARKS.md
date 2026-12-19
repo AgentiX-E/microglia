@@ -244,3 +244,18 @@ carries no accuracy or cost claim and makes no model call (CNY 0). The activatio
 session id as `taskId` never corroborates) are arithmetic over the default policy verified by
 `packages/microglia/src/capture/__tests__/host-integration.test.ts`, not a benchmark reading. The
 figure is `figures/r346-host-corroboration-arithmetic.png`.
+
+
+## R347 — scope-governance gate round (no new benchmark claims)
+
+R347 adds a zero-call scope-governance gate and a domain-neutral demonstration fixture; it makes no
+model call (CNY 0) and claims no leaderboard position. The readings it states — commit-boundary jump
+collected from the demo fixture (32% -> 61%, +29pp), 39% authority inflation, 9.17 / 6.67 / 16.67pp
+single-pattern reductions (22.5pp all three), 71.25% -> 13.75% reliance reduction at 2.5pp valid-use
+cost, 80% -> 2% unsafe irreversibles with 10/10 authorized actions preserved, 14 / 34 / 55 / 64%
+intervention ladder, 1pp presentation gain vs 33pp admission gain, 68.33% entry share and 20%
+recovery rate — are arithmetic over committed counts verified by
+`packages/microglia/src/eval/__tests__/scope-governance-gate.test.ts` (55 cases, 100/100/100/100 for
+the module), not paper figures. The paper numbers cited in `reference` (Memory Trap, PASB,
+MemSyco-Bench, The Compliance Trap, What to Admit and How to Present, More Memory Worse Agents) stay
+reference-only and never decide a verdict. Figure: `figures/r347-scope-governance-gate.png`.

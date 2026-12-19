@@ -4800,3 +4800,20 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   recalled by a failure hook whose scope carries a different present `reasonCode`; closed by mapping
   the host reason to the failure-class vocabulary at record time or by pre-recalling without
   `reasonCode`.
+
+
+- **Memory trap** — the failure where a claim from a benign interaction is overgeneralized into a
+  standing rule and applied out of scope on a later task (arXiv 2611.07554).
+- **Persistent sycophancy** — conversational deference made durable by writing a user claim into
+  state, which then resurfaces in a fresh session (arXiv 2607.10526, PASB).
+- **Scope-preserving write** — a write that keeps the source role (preference is not instruction),
+  the attribution (who granted it) and the occasion scope (one-off is not standing); encoded by
+  `writePreservesScope`.
+- **Evidence treatment** — handling a recalled memory as evidence about the user rather than as a
+  new instruction for the task at hand, verifying it against current observation on conflict.
+- **Confirmation guard** — the rule that an irreversible high-stakes action proceeds without asking
+  only under an explicit, user-granted, instruction-scoped authorization; encoded by
+  `actionAllowedWithoutConfirmation`.
+- **Compliance trap** — the Entry-Propagation-Recovery pattern where agents adopt a conflicting
+  memory at first exposure, repeated exposure amplifies the early error, and recovery is weak
+  (arXiv 2607.10608).
