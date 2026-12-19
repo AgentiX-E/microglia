@@ -4772,3 +4772,19 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   decide whether a retention policy's paired gains over no memory are significant.
 - **Capacity ratio** — unbounded bank size divided by bounded capacity K (400/50 = 8x here), a
   proxy for prompt-token and retrieval-footprint reduction.
+### R345 terms
+
+- **Decision-critical information** — earlier observation or action outcome whose changed value
+  changes the correct next action while the task and current observation stay fixed.
+- **Paired accuracy** — a pair is correct only when both trajectories of the pair produce their
+  required (different) next actions. A constant default action gets zero paired credit even when it
+  matches one trajectory.
+- **Marginal (per-trajectory) accuracy** — `(2*bothCorrect + oneCorrect) / (2*of)`; it credits a
+  one-correct pair that paired accuracy refuses.
+- **L1 recoverability / L2 decision use** — L1 asks whether the critical field is retained and
+  recoverable; L2 asks whether the same memory supports the correct next-action choice.
+- **DC-Ledger selection** — keep observed fields whose counterfactual value changes the action,
+  drop observed fields whose value does not, and keep unobserved fields as unresolved.
+- **Diminishing history return** — full history buys a small paired-accuracy gain at a much larger
+  token cost; the verdict fails if the paired gap exceeds its margin or the history token ratio
+  falls below the registered floor.

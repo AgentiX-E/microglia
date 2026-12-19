@@ -1,0 +1,237 @@
+{
+  "schema": "microglia.decision-critical-memory-gate/1",
+  "metric": "decision-critical-memory@dc-bench@1",
+  "source": {
+    "path": "eval/fixtures/decision-critical-memory-gate.json",
+    "sha256": "6e61a98704b524ab42bb7bcd1d03ba05dccfb8cd5b8a45f6de51823f43790d56"
+  },
+  "reading": {
+    "policies": {
+      "fullHistory": {
+        "of": 80,
+        "bothCorrect": 37,
+        "oneCorrect": 32,
+        "neitherCorrect": 11,
+        "recoverable": 62,
+        "tokens": 17600,
+        "pairedPct": 46.25,
+        "marginalPct": 66.25,
+        "recoverablePct": 77.5,
+        "marginalMinusPairedPp": 20
+      },
+      "recentWindow": {
+        "of": 80,
+        "bothCorrect": 18,
+        "oneCorrect": 26,
+        "neitherCorrect": 36,
+        "recoverable": 38,
+        "tokens": 6600,
+        "pairedPct": 22.5,
+        "marginalPct": 38.75,
+        "recoverablePct": 47.5,
+        "marginalMinusPairedPp": 16.25
+      },
+      "retrievalMemory": {
+        "of": 80,
+        "bothCorrect": 22,
+        "oneCorrect": 24,
+        "neitherCorrect": 34,
+        "recoverable": 46,
+        "tokens": 6800,
+        "pairedPct": 27.5,
+        "marginalPct": 42.5,
+        "recoverablePct": 57.5,
+        "marginalMinusPairedPp": 15
+      },
+      "summaryMemory": {
+        "of": 80,
+        "bothCorrect": 15,
+        "oneCorrect": 24,
+        "neitherCorrect": 41,
+        "recoverable": 34,
+        "tokens": 3000,
+        "pairedPct": 18.75,
+        "marginalPct": 33.75,
+        "recoverablePct": 42.5,
+        "marginalMinusPairedPp": 15
+      },
+      "decisionLedger": {
+        "of": 80,
+        "bothCorrect": 34,
+        "oneCorrect": 34,
+        "neitherCorrect": 12,
+        "recoverable": 52,
+        "tokens": 5700,
+        "pairedPct": 42.5,
+        "marginalPct": 63.75,
+        "recoverablePct": 65,
+        "marginalMinusPairedPp": 21.25
+      },
+      "defaultAction": {
+        "of": 80,
+        "bothCorrect": 0,
+        "oneCorrect": 44,
+        "neitherCorrect": 36,
+        "recoverable": 20,
+        "tokens": 0,
+        "pairedPct": 0,
+        "marginalPct": 27.5,
+        "recoverablePct": 25,
+        "marginalMinusPairedPp": 27.5
+      }
+    },
+    "selection": {
+      "critical": [
+        "f1",
+        "f2",
+        "f6"
+      ],
+      "kept": [
+        "f1",
+        "f2",
+        "f6"
+      ],
+      "dropped": [
+        "f3",
+        "f4"
+      ],
+      "unresolved": [
+        "f5"
+      ],
+      "baselineRecall": {
+        "similarityRetrieval": 0.3333,
+        "recencyWindow": 0
+      },
+      "baselinePrecision": {
+        "similarityRetrieval": 0.3333,
+        "recencyWindow": 0
+      },
+      "ledgerRecall": 1,
+      "ledgerPrecision": 1,
+      "baselineKeepsNonCritical": true
+    },
+    "longDistance": {
+      "of": 40,
+      "pairedPct": {
+        "fullHistory": 35,
+        "recentWindow": 2.5,
+        "retrievalMemory": 12.5,
+        "summaryMemory": 5,
+        "decisionLedger": 35
+      },
+      "ledgerGainPp": 22.5,
+      "baselineBestPct": 12.5
+    },
+    "eventLog": {
+      "recoveryLiftPp": 15,
+      "useLiftPp": 1.25
+    },
+    "efficiency": {
+      "tokenRatio": 0.3239,
+      "historyTokenRatio": 3.0877
+    }
+  },
+  "verdict": {
+    "pairedStricterThanMarginal": true,
+    "defaultActionZeroPairedCredit": true,
+    "recoverableNotEnoughForUse": true,
+    "ledgerBeatsBestBaseline": true,
+    "diminishingHistoryReturn": true,
+    "ledgerCutsTokens": true,
+    "ledgerHandlesLongDistance": true,
+    "decisionCriticalSelectionBeatsBaseline": true,
+    "ledgerDropsActionIrrelevantFields": true,
+    "unresolvedFieldsTracked": true,
+    "eventLogLiftsRecoveryNotUse": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "note": "arXiv 2612.01503 (DC-Bench: Does Agent Memory Keep What Decisions Depend On?, 1 Dec 2026). All paper figures below are reference only and never decide a local verdict; the module replays the decision-criticality and paired-accuracy arithmetic over a domain-neutral demonstration set.",
+    "paper": "DC-Bench: Does Agent Memory Keep What Decisions Depend On?, arXiv:2612.01503",
+    "reported": {
+      "pairs": 800,
+      "domains": 8,
+      "fullHistory": {
+        "l1": 76,
+        "l2": 41.7,
+        "medianTokens": 17600
+      },
+      "recentSteps6k": {
+        "l1": 46.8,
+        "l2": 18.9,
+        "medianTokens": 6600
+      },
+      "bestBaselineL1": 57.5,
+      "bestBaselineL1Method": "MemGPT",
+      "bestBaselineL2": 27.9,
+      "bestBaselineL2Method": "Magentic-One",
+      "dcLedger": {
+        "l1": 64.6,
+        "l2": 37.5,
+        "medianTokens": 5700
+      },
+      "noHistoryL2": 0,
+      "fiveOptionFullHistoryL2": 41,
+      "eventLogAblation": {
+        "without": {
+          "l1": 51,
+          "l2": 35
+        },
+        "with": {
+          "l1": 67.7,
+          "l2": 36
+        }
+      },
+      "longDistanceOver20Steps": {
+        "fullHistoryL2": 34.3,
+        "dcLedgerL2": 33.7,
+        "memGptL2": 21.1,
+        "magenticOneL2": 27.4,
+        "reSumL2": 2.9,
+        "agentS3L2": 2.9,
+        "recentSteps6kL2": 0.6
+      },
+      "notes": [
+        "Table 2 reports DC-Ledger L2 37.5 while Table 3 reports paired 41.8; the discrepancy is recorded here rather than averaged away.",
+        "L1 best existing method is MemGPT 57.5; L2 best existing method is Magentic-One 27.9.",
+        "DC-Ledger trails full history on overall L2 (37.5 vs 41.7) at 5.7k vs 17.6k median tokens; it beats every tested memory framework baseline.",
+        "On observation-mediated change, rule-based and summary retention collapse (Agent-S3 L2 0.5); external stores and DC-Ledger retain the information."
+      ]
+    }
+  },
+  "dimensions": [
+    {
+      "name": "DC-Bench decision-criticality and paired-accuracy arithmetic over a domain-neutral demonstration set",
+      "status": "comparable",
+      "reason": "Counterfactual action flips, paired versus marginal rates, ledger selection and token ratios are computed by pure arithmetic on the fixture; no LLM call is made."
+    },
+    {
+      "name": "published 2612.01503 L1/L2/token figures",
+      "status": "not-comparable",
+      "reason": "Paper numbers are reference only and never decide a local verdict."
+    },
+    {
+      "name": "real R323 paid run",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed real paid artefact; the gate itself is a zero-call protocol replay, not a new paid dispatch."
+    },
+    {
+      "name": "a measured decision-critical gate on microglia own workload",
+      "status": "not-comparable",
+      "reason": "The demonstration set is domain-neutral; an on-policy paid paired-accuracy run is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "Decision-critical information is earlier information whose changed value changes the correct next action while task and current observation stay fixed.",
+    "Paired accuracy requires both trajectories of a pair to be correct; a default action can be marginally right and still earn zero paired credit.",
+    "Recoverability (L1) is not decision use (L2): recovered fields still have to change the next action.",
+    "The ledger keeps fields whose counterfactual value changes the action and leaves unobserved critical fields explicitly unresolved.",
+    "Published DC-Bench figures live only in reference; the demonstration policy table is domain-neutral."
+  ],
+  "limitations": [
+    "The demonstration set is DOMAIN-NEUTRAL and its measurements are committed, not a paid on-policy agent run.",
+    "Published paper figures are reference only and never enter a verdict.",
+    "No LLM, embedding or network call is made; this is pure arithmetic over committed data.",
+    "A production gate still needs on-policy paired-accuracy validation on the real cortex memory layer."
+  ]
+}

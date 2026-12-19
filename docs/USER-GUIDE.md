@@ -10632,3 +10632,27 @@ sign test against no memory (TraceRetain-CEM p=0.012, FIFO p=0.109). A capacity 
 quantifies the footprint reduction. Every published paper figure lives in a reference field and
 never decides a verdict; the demo bank is a protocol demonstration, not a measured on-policy run.
 This is **0 model calls / CNY 0**, fully pure, 100% four-dimension coverage, no mocks.
+## R345 — Decision-critical memory: keeping what the next action depends on
+
+Paired accuracy asks a stricter question than single-trajectory accuracy: when two trajectories
+differ only in earlier information and require different next actions, a memory earns credit only
+when BOTH trajectories produce the correct next action. A constant default answer can look
+partially right on one trajectory and still score zero paired. The `decision-critical-memory-gate`
+replays DC-Bench (arXiv 2612.01503, 1 Dec 2026) as zero-call arithmetic over a domain-neutral
+demonstration set.
+
+Earlier information is **decision-critical** when changing its value changes the correct next
+action while the task and current observation stay fixed. The ledger keeps observed fields whose
+counterfactual value flips the action, drops fields whose differing value does not flip the action,
+and leaves unobserved decision-critical fields explicitly unresolved. On the committed
+demonstration set the ledger recovers 65% of critical fields and turns 42.5% of pairs into two
+correct decisions, while the best memory framework baseline gets 27.5% paired; full history still
+leads at 46.25% paired but costs 3.09x the ledger's median tokens. A constant default action posts
+27.5% marginal accuracy and exactly 0% paired accuracy. Recoverability is not use: the ledger's
+65% recoverability minus 42.5% paired use is a 22.5pp gap. On pairs whose critical change sits more
+than twenty steps back, the ledger holds 35% paired accuracy against 12.5% for the best baseline.
+Adding an event log lifts recoverability by 15pp but paired use by only 1.25pp. The published
+DC-Bench figures live only in the record's reference block and never decide a verdict; this is
+**0 model calls / CNY 0**, pure, 100% four-dimension coverage, no mocks. Run it with
+`pnpm eval:decision-critical-memory-gate -- --record poc-decision-critical-memory-gate-r345 --write`
+and verify with `--check`.

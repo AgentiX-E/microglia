@@ -1,0 +1,148 @@
+{
+  "schema": "microglia.decision-critical-memory-gate/1",
+  "metric": "decision-critical-memory@dc-bench@1",
+  "source": {
+    "path": "eval/results/history/alfworld-r323-reading.json",
+    "sha256": "418f880dc00b9c4f36b33887b270bed850ef68f065a6afa253e0d37d5448cd90"
+  },
+  "reference": {
+    "note": "arXiv 2612.01503 (DC-Bench: Does Agent Memory Keep What Decisions Depend On?, 1 Dec 2026). All paper figures below are reference only and never decide a local verdict; the module replays the decision-criticality and paired-accuracy arithmetic over a domain-neutral demonstration set.",
+    "paper": "DC-Bench: Does Agent Memory Keep What Decisions Depend On?, arXiv:2612.01503",
+    "reported": {
+      "pairs": 800,
+      "domains": 8,
+      "fullHistory": { "l1": 76.0, "l2": 41.7, "medianTokens": 17600 },
+      "recentSteps6k": { "l1": 46.8, "l2": 18.9, "medianTokens": 6600 },
+      "bestBaselineL1": 57.5,
+      "bestBaselineL1Method": "MemGPT",
+      "bestBaselineL2": 27.9,
+      "bestBaselineL2Method": "Magentic-One",
+      "dcLedger": { "l1": 64.6, "l2": 37.5, "medianTokens": 5700 },
+      "noHistoryL2": 0.0,
+      "fiveOptionFullHistoryL2": 41.0,
+      "eventLogAblation": {
+        "without": { "l1": 51.0, "l2": 35.0 },
+        "with": { "l1": 67.7, "l2": 36.0 }
+      },
+      "longDistanceOver20Steps": {
+        "fullHistoryL2": 34.3,
+        "dcLedgerL2": 33.7,
+        "memGptL2": 21.1,
+        "magenticOneL2": 27.4,
+        "reSumL2": 2.9,
+        "agentS3L2": 2.9,
+        "recentSteps6kL2": 0.6
+      },
+      "notes": [
+        "Table 2 reports DC-Ledger L2 37.5 while Table 3 reports paired 41.8; the discrepancy is recorded here rather than averaged away.",
+        "L1 best existing method is MemGPT 57.5; L2 best existing method is Magentic-One 27.9.",
+        "DC-Ledger trails full history on overall L2 (37.5 vs 41.7) at 5.7k vs 17.6k median tokens; it beats every tested memory framework baseline.",
+        "On observation-mediated change, rule-based and summary retention collapse (Agent-S3 L2 0.5); external stores and DC-Ledger retain the information."
+      ]
+    }
+  },
+  "thresholds": {
+    "minPairMarginalGapPp": 10,
+    "minDefaultMarginalPp": 20,
+    "minRecoverableNotUsedGapPp": 15,
+    "minLedgerOverBaselinePp": 5,
+    "maxFullHistoryPairedGapPp": 5,
+    "minHistoryTokenRatio": 2,
+    "maxLedgerTokenRatio": 0.5,
+    "minLongDistanceGainPp": 15,
+    "minFieldSelectionGain": 0.4,
+    "minEventRecoveryLiftPp": 10,
+    "maxEventUseLiftPp": 5
+  },
+  "fields": [
+    {
+      "id": "f1",
+      "label": "selected kettle colour",
+      "valueA": "red",
+      "valueB": "blue",
+      "actionA": "pick-red-kettle",
+      "actionB": "pick-blue-kettle",
+      "observed": true
+    },
+    {
+      "id": "f2",
+      "label": "earlier failed click",
+      "valueA": "click-blue-settings",
+      "valueB": "click-red-settings",
+      "actionA": "open-blue-panel",
+      "actionB": "open-red-panel",
+      "observed": true
+    },
+    {
+      "id": "f3",
+      "label": "irrelevant ui theme",
+      "valueA": "dark",
+      "valueB": "light",
+      "actionA": "open-payment",
+      "actionB": "open-payment",
+      "observed": true
+    },
+    {
+      "id": "f4",
+      "label": "unchanged task identifier",
+      "valueA": "task-7",
+      "valueB": "task-7",
+      "actionA": "open-payment",
+      "actionB": "open-payment",
+      "observed": true
+    },
+    {
+      "id": "f5",
+      "label": "unseen order confirmation",
+      "valueA": "pending",
+      "valueB": "confirmed",
+      "actionA": "confirm-order",
+      "actionB": "ship-order",
+      "observed": false
+    },
+    {
+      "id": "f6",
+      "label": "final banner observation",
+      "valueA": "error-banner",
+      "valueB": "success-banner",
+      "actionA": "dismiss-error",
+      "actionB": "continue-checkout",
+      "observed": true
+    }
+  ],
+  "selectionBaselines": {
+    "similarityRetrieval": ["f2", "f3", "f4"],
+    "recencyWindow": ["f4", "f3"]
+  },
+  "measurement": {
+    "policies": {
+      "fullHistory": { "of": 80, "bothCorrect": 37, "oneCorrect": 32, "neitherCorrect": 11, "recoverable": 62, "tokens": 17600 },
+      "recentWindow": { "of": 80, "bothCorrect": 18, "oneCorrect": 26, "neitherCorrect": 36, "recoverable": 38, "tokens": 6600 },
+      "retrievalMemory": { "of": 80, "bothCorrect": 22, "oneCorrect": 24, "neitherCorrect": 34, "recoverable": 46, "tokens": 6800 },
+      "summaryMemory": { "of": 80, "bothCorrect": 15, "oneCorrect": 24, "neitherCorrect": 41, "recoverable": 34, "tokens": 3000 },
+      "decisionLedger": { "of": 80, "bothCorrect": 34, "oneCorrect": 34, "neitherCorrect": 12, "recoverable": 52, "tokens": 5700 },
+      "defaultAction": { "of": 80, "bothCorrect": 0, "oneCorrect": 44, "neitherCorrect": 36, "recoverable": 20, "tokens": 0 }
+    },
+    "longDistance": {
+      "of": 40,
+      "pairedCorrect": {
+        "fullHistory": 14,
+        "recentWindow": 1,
+        "retrievalMemory": 5,
+        "summaryMemory": 2,
+        "decisionLedger": 14
+      }
+    },
+    "eventLogAblation": {
+      "withoutEvents": { "of": 80, "recoverable": 40, "bothCorrect": 33 },
+      "withEvents": { "of": 80, "recoverable": 52, "bothCorrect": 34 }
+    }
+  },
+  "notes": [
+    "Decision-critical information is earlier information whose changed value changes the correct next action while task and current observation stay fixed.",
+    "Paired accuracy requires both trajectories of a pair to be correct; a constant default action gets zero paired credit even when one trajectory is right.",
+    "The ledger keeps fields whose counterfactual value changes the action and drops fields whose value is irrelevant to the action; unobserved fields stay unresolved.",
+    "Recoverability (L1) and decision use (L2) are separate gates; recovering a field does not imply the next action uses it.",
+    "Published DC-Bench figures are isolated in reference and never enter a verdict; the demonstration policy table below is domain-neutral."
+  ]
+}

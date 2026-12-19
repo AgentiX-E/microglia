@@ -8007,3 +8007,21 @@ conjunction. An exact two-sided binomial sign test and a Wilson 95% interval pro
 gates; no judge or embedding call is made. The module carries a domain-keyword deny-list so a
 coupled nl2sql/text2charts/data2charts schema is refused at runtime, keeping the layer generic and
 future-proof as a cortex-backed memory amplifier.
+### R345 — decision-critical memory as a pure selection and paired-accuracy layer
+
+`decision-critical-memory-gate` asks the question the earlier gates do not: does the memory retain
+the earlier field that a decision depends on, and does the evaluation refuse to reward a default
+answer? It is a pure arithmetic layer over a committed fixture. Pipeline: (1) test each field's
+counterfactual — differing value and differing required action under the same task and observation
+makes it decision-critical; (2) select the ledger as observed-critical kept, observed-irrelevant
+dropped, unobserved unresolved; (3) recompute paired accuracy (`bothCorrect / of`), marginal
+accuracy (`(2*bothCorrect + oneCorrect) / (2*of)`), recoverability (`recoverable / of`), baseline
+recall/precision, long-distance paired accuracy and event-log lift; (4) derive eleven verdicts —
+paired stricter than marginal, default action zero paired credit, recoverable not enough for use,
+ledger beats best baseline, diminishing history return, ledger cuts tokens, ledger handles long
+distance, decision-critical selection beats baseline, ledger drops action-irrelevant fields,
+unresolved fields tracked, event log lifts recovery not use — and their conjunction
+`replicationVerified`. A domain-keyword deny-list refuses a coupled nl2sql/text2charts/data2charts
+schema at runtime, coupling is recorded as a written deferral, and `core` stays at zero coupled
+modules. `checkDecisionCriticalMemoryGate` rebuilds the record from the fixture bytes and rejects
+any drift.

@@ -215,3 +215,22 @@ microglia does not claim a public rank on this diagnostic. It replays the arithm
 gate and adds the capacity-eviction dimension missing from the earlier write/recall/select/judge
 gates. Published figures are reference only; the local verdict is recomputed from the committed
 fixture. Held-out eval-seen: memory policies 47–49/50 vs no memory 39/50 (Wilson 95% intervals).
+### R345 — decision-critical memory diagnostic (arXiv 2612.01503)
+
+Domain-neutral demonstration set: 80 pairs, median-token budget shown per policy. Published
+DC-Bench figures are reference only and live in the record's `reference` block.
+
+| Policy | paired accuracy | marginal accuracy | recoverable | median tokens |
+|---|---|---|---|---|
+| Full history | 46.25% | 66.25% | 77.5% | 17,600 |
+| Recent window (6k) | 22.5% | 38.75% | 47.5% | 6,600 |
+| Retrieval memory | 27.5% | 42.5% | 57.5% | 6,800 |
+| Summary memory | 18.75% | 33.75% | 42.5% | 3,000 |
+| Decision ledger (kept fields) | 42.5% | 63.75% | 65.0% | 5,700 |
+| Constant default action | 0.0% | 27.5% | 25.0% | 0 |
+
+Selection over six demo fields: ledger keeps f1/f2/f6, drops f3/f4, leaves f5 unresolved;
+similarity-recall 0.3333 vs ledger 1.0, precision 1.0 while baselines keep non-critical fields.
+Long-distance (>20 steps) paired: ledger 35% vs best baseline 12.5%. Event-log ablation:
+recoverability +15pp, decision use +1.25pp. Tokens: ledger/full = 0.3239 (history/full = 3.0877x).
+microglia makes no public rank claim here; all paper figures are isolated in reference.

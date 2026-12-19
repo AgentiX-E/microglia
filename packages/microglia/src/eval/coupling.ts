@@ -212,6 +212,9 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
   'bounded-retention-gate':
     'the generic bounded-retention gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
     'coupled input at runtime; it scores domain-neutral memory features and evicts the lowest at capacity',
+  'decision-critical-memory-gate':
+    'the generic decision-critical gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
+    'coupled input at runtime; it selects ledger fields by counterfactual action change and opens nothing',
 };
 
 /** One production module, as the walker found it. */
