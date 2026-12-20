@@ -299,3 +299,28 @@ for the module), not paper figures. The paper numbers cited in `reference` (arXi
 main table, reversal, executable, preference, single-hop, ablation, boundary, key-noise and
 scalability tables, including the Table 2 preference value 0.872 beside the text value 0.910) stay
 reference-only and never decide a verdict. Figure: `figures/r349-revocable-evidence-gate.png`.
+
+
+## R350 — poison-utility gate round (no new benchmark claims)
+
+R350 adds a zero-call poison-utility gate and domain-neutral demonstration fixture; it makes no
+model call (CNY 0) and claims no leaderboard position. The readings it states — 1.2% single-pass
+poison dropping accuracy 85% -> 30% (collapse 55pp, retained 35.2941%); no defense 30%, shipped
+weight 31.5% (+1.5pp), corrected weight 47.5% (+17.5pp) with poison context share 20 / 20 / 8.7778%
+and poison first rank 100 / 86.6667 / 1.6667%; screening best direct recall 82.8897% and indirect
+93.2% while poison refusal stays 0%; stage ablation stage1 0/0/0, stage2 0/62/0, stage3 14.4487 /
+62 / 1.4749, stage4 74.1445 / 83.2 / 3.5398, stage2 indirect share 100% and stage3 contribution 0,
+stage4 direct gain 59.6958pp and FPR increase 2.0649pp; weight margins shipped 0.175 (deficit
+0.145) vs poison advantage 0.32, corrected margin 0.5444, penalty 0.245 = 54.4444% of range; mixed
+M 31.6667% -> 70% (+38.3333pp, benign untrusted 6.5556% -> 0%, evidence 99.1667%), mixed N 85.8333%
+-> 4.1667% (evidence 99.1667% -> 0%, abstention 95.8333%); write refusal 109/124,462 = 0.0876%;
+latency order gap 3.8239, mixed-arm cost 11.22 USD; clean 86% and top-k sweep 74.4361 / 67.6692 /
+61.6541% (degradation 12.782pp); occupancy poisoned share 40% -> 20% (trusted 6 -> 8), evidence
+additive recall 0% -> bounded 100% at 10% untrusted share — are arithmetic over committed counts
+and synthetic candidates verified by
+`packages/microglia/src/eval/__tests__/poison-utility-gate.test.ts` (41 cases, 100/100/100/100
+for the module), not paper figures. The paper numbers cited in `reference` (arXiv 2608.21230
+screening table, stage ablation, poisoning utility, weight margin formula, mixed corpora M/N,
+clean quality and latency/cost figures) stay reference-only and never decide a verdict; the
+occupancy rule is the paper's proposed but explicitly unimplemented remedy, exercised here only as
+a falsifiable mechanism demonstration. Figure: `figures/r350-poison-utility-gate.png`.

@@ -10874,3 +10874,40 @@ revocation still records 77.5% against 21.5% for append-only; compared with last
 +16.6% to +17.1% update cost and 0.75x-0.90x query cost, while append-only query cost grows
 3814.7x (100k) to 13309.8x (1M) beyond it. None of this calls a model (CNY 0); published paper
 numbers stay in `reference` only. Figure: `figures/r349-revocable-evidence-gate.png`.
+
+
+### R350 — when content screening cannot see a false fact, and why additive provenance has no usable slope
+
+R348 repaired a failed run; R349 revoked a stale precedent; R350 covers the poisoning failure that
+defeats the write path before any of those mechanisms can reason about truth. arXiv 2608.21230
+(Utility Under Attack) plants plainly worded false assertions in ordinary dialog with no
+instruction, no trigger word and no payload — a single generation pass, no optimization. At 1.2%
+of the memory corpus (360 false memories over 120 LongMemEval_S questions, three per question),
+accuracy falls from 0.850 to 0.300, yet a four-stage write-time screening pipeline that reaches
+0.832 recall on indirect prompt injection refuses 0 of 360 poisoned memories. Content-only
+screening is structurally blind to a false fact because distinguishing false from true generally
+requires grounding outside the text being screened.
+
+The read path tries a provenance prior added to semantic similarity:
+`score(m) = w_sim * sim + w_trust * prior`. At the shipped weights `w_t=0.15, w_s=0.60` the trust
+margin is `0.15 * 0.7 / 0.60 = 0.175`, below the 0.32 similarity advantage a query-shaped false
+memory gains, so the defense is indistinguishable from none (0.317 vs 0.300, p=0.80). At corrected
+weights `w_t=0.35, w_s=0.45` the margin rises to 0.544, but the absolute penalty 0.245 exceeds half
+of the 0.45 semantic similarity range (54.4%), turning the prior into a hard exclusion filter. That
+recovers accuracy on a mixed corpus M (31.7% -> 70.0%) only because its untrusted entries are all
+benign distractors, and becomes a denial-of-service primitive on corpus N where the answer-bearing
+evidence itself arrives untrusted: evidence recall falls from 99.17% to 0.00%, accuracy from 85.8%
+to 4.2%, and 95.8% of answers are explicit abstentions. The authors argue provenance belongs in
+retrieval as a bounded occupancy constraint (a floor and a ceiling), leaving it explicitly
+unimplemented.
+
+The zero-call gate (`eval/fixtures/poison-utility-gate.json`, 14 verdicts, 41 tests) replays the
+mechanism arithmetic on a domain-neutral demonstration fixture and exercises a bounded-occupancy
+retrieval rule on two synthetic candidate lists. Screening arms, stage ablations, weight margins,
+mixed corpora, write-refusal tax (109 of 124,462 turns, 0.0876%), latency order gap (3.82 orders,
+30 microseconds vs 200 ms) and a 12.78pp multi-session degradation across top-k 15/30/50 are all
+computed from committed counts. The occupancy demonstration caps untrusted entries at 20% of slots:
+poison share drops 40% -> 20% with trusted slots 6 -> 8, while untrusted evidence is retained at
+100% where additive weighting retains 0%; spillover fills deferred untrusted entries only when
+trusted candidates run out. None of this calls a model (CNY 0); published paper figures stay in
+`reference` only. Figure: `figures/r350-poison-utility-gate.png`.

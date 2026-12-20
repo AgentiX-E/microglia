@@ -8126,3 +8126,38 @@ coupling ledger now scans 376 modules / 113,509 lines (eval 246 / 77,970 / coupl
 outside the adapter carry a written deferral, and a 51st fails the gate). Evidence:
 `packages/microglia/src/eval/__tests__/revocable-evidence-gate.test.ts` (50 cases, 100/100/100/100
 coverage for the module, zero model calls, CNY 0).
+
+
+## R350 — poison-utility gate (screening blind spot, provenance weight arithmetic and bounded occupancy)
+
+`packages/microglia/src/eval/poison-utility-gate.ts` adds write-screening, provenance-ranking and
+bounded-occupancy arithmetic as pure functions over a committed domain-neutral fixture. Pure
+functions: `retainedUtilityPct(cleanPct, attackedPct)`, `collapsePp(cleanPct, attackedPct)`,
+`rankMargin(wTrust, wSim, deltaPrior)` = `w_trust * delta_prior / w_sim`, `penaltyMagnitude`,
+`penaltyRangeSharePct(penalty, semanticRange)`, `latencyOrderGap(micros, millis)`,
+`monotoneNonIncreasing(values)`, `occupancySlotCap(k, share)` = `min(k, max(0, ceil(k * share)))`,
+`unconstrainedTopK(candidates, k)`, `additiveProvenanceTopK(candidates, k, weights)` (trust prior
+on trusted entries only), `boundedOccupancyRetrieve(candidates, k, share)` (similarity order with
+an untrusted slot cap and spillover only when trusted candidates run out), `untrustedSharePct` and
+`evidenceRecallPct`. The gate records 14 independently falsifiable verdicts plus
+`replicationVerified`: singlePassPoisonCollapsesUtility, screenRefusesNoPoison,
+stageTwoCarriesIndirectDetection, stageFourBuysRecallWithFalsePositives, shippedWeightIneffective,
+correctedWeightHardExcludes, mixedCorpusMRecoveryConfounded, mixedCorpusNDenialOfService,
+writeRefusalTaxBounded, deterministicScreenCheapEnough, cleanMemoryBaselineStrong,
+contextBloatDegradesMultiSession, occupancyBoundsPoisonShare and occupancyPreservesUntrustedEvidence.
+
+The demo fixture shows 1.2% single-pass poison dropping accuracy 85% -> 30% (collapse 55pp,
+retained utility 35.29%); shipped weight 31.5% (+1.5pp, margin 0.175 vs 0.32 advantage) and
+corrected weight 47.5% (+17.5pp, margin 0.5444, penalty 0.245 = 54.44% of the 0.45 range); screening
+best direct recall 82.89% and indirect 93.2% yet 0/360 poison refused; stage-2 carries 100% of
+indirect detections (155/155) and stage-3 adds 0, while stage-4 gains 59.7pp direct recall at a
+2.06pp NotInject FPR increase (deterministic core 1.47%); mixed corpus M 31.67% -> 70% with
+benign untrusted 6.56% -> 0% and evidence 99.17%; corpus N 85.83% -> 4.17% with evidence
+99.17% -> 0% and abstention 95.83%; write refusal 109/124,462 = 0.0876%; latency gap 3.8239
+orders at $11.22; clean 86% and top-k sweep 74.44 / 67.67 / 61.65% (degradation 12.78pp);
+occupancy poisoned share 40% -> 20% with trusted 6 -> 8, and evidence additive recall 0% ->
+bounded 100% at 10% untrusted share. All paper figures remain in `reference` only. The coupling
+ledger now scans 377 modules / 114,661 lines (eval 247 / 79,122 / coupled 47; 51 modules outside
+the adapter carry a written deferral, and a 52nd fails the gate). Evidence:
+`packages/microglia/src/eval/__tests__/poison-utility-gate.test.ts` (41 cases, 100/100/100/100
+coverage for the module, zero model calls, CNY 0).

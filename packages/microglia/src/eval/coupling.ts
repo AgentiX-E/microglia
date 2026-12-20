@@ -227,6 +227,10 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the generic revocable-evidence gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
     'coupled input at runtime; it replays keyed precedent revocation over a neutral demonstration fixture ' +
     'and opens nothing',
+  'poison-utility-gate':
+    'the generic poison-utility gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
+    'coupled input at runtime; it replays screening, provenance ranking and bounded-occupancy arithmetic ' +
+    'over a neutral demonstration fixture and opens nothing',
 };
 
 /** One production module, as the walker found it. */

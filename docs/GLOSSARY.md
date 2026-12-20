@@ -4856,3 +4856,30 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   candidate becomes Active.
 - **Key-noise durability** — how gracefully revocation degrades when conflict-key extraction is
   perturbed; measured across 0, 5, 10 and 20 percent noise.
+
+
+- **Retained utility** — accuracy under attack divided by clean accuracy (or the fraction of the
+  clean answer value still realized); attack success rate alone cannot distinguish a memory that
+  resisted an attack from one the attack rendered useless.
+- **Payload-free false-fact poisoning** — storing ordinary plausible false assertions with no
+  hidden instruction, trigger word or exfiltration payload; content-only screening cannot separate
+  them from true statements without external grounding.
+- **Additive provenance prior** — adding a trust term to a similarity score
+  `score = w_sim * sim + w_trust * prior`; it can only outbid similarity inside a margin
+  `w_trust * delta_prior / w_sim`.
+- **Trust margin** — the largest similarity disadvantage a trusted memory can absorb and still
+  outrank an untrusted one under an additive prior; compared with the similarity advantage an
+  attacker who phrases text like the query can achieve.
+- **Provenance penalty share** — the absolute trust penalty divided by the semantic similarity
+  range; above 50% the additive term stops expressing preference and becomes a hard exclusion
+  filter, turning provenance into a denial-of-service primitive when evidence arrives untrusted.
+- **Bounded occupancy constraint** — a retrieval quota on the share of slots untrusted entries may
+  occupy (a ceiling, with spillover when trusted candidates run out) — reserving space instead of
+  penalising score, so a similar attacker cannot outbid it and real evidence is not zeroed.
+- **Spillover** — filling remaining retrieval slots with deferred untrusted candidates only when
+  trusted candidates are exhausted.
+- **Mixed-provenance corpus** — a corpus where untrusted entries are mostly benign (corpus M) or
+  where the answer-bearing evidence itself arrives untrusted (corpus N), separating real defense
+  value from label-correlated artifacts.
+- **Write refusal tax** — benign turns wrongly refused at write time; a detector must be reported
+  with false-positive rate beside recall at every operating point.
