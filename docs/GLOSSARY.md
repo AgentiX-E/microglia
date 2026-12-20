@@ -4883,3 +4883,30 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   value from label-correlated artifacts.
 - **Write refusal tax** — benign turns wrongly refused at write time; a detector must be reported
   with false-positive rate beside recall at every operating point.
+
+- **Relationship-specific memory interference** — degradation caused not by how many memories
+  are stored but by how added memories relate to the decision state: unrelated, repeated history,
+  or same-slot conflict.
+- **Plasticity** — success rate of adopting a valid update when a memory is added; contrasted with
+  **stability**, the success of retaining a stable preference or state under a transient distractor.
+- **Repeated history** — an additional record carrying an older value of the same state; it can
+  displace the current record without changing the answer text.
+- **Same-slot conflict** — a competing value for the same entity-attribute slot; the canonical
+  interference condition and the only one that, under dense access, also drops stability.
+- **Mirrored stability** — a probe that introduces one transient value and queries the persistent
+  default state, isolating stability from plasticity on the same bases.
+- **Retrieval-to-decision pathway decomposition** — `Pr(A) = Pr(T) * Pr(A|T)`: accuracy is target
+  recall times conditional success given the target was exposed, separating a retrieval bottleneck
+  from a decision-stage failure.
+- **Pure retrieval bottleneck** — a condition where conditional success is 1.00 but target recall
+  is low (lexical same-slot conflict: recall 0.34, conditional 1.00).
+- **IAAR selector** — a class-balanced random forest choosing a lexical weight alpha in
+  {0, 0.25, 0.5, 0.75, 1} from 18 observable retrieval-state features, trained on clean or
+  interference-augmented labels.
+- **Frozen vs source-retrained router** — a selector trained on one encoder does not transfer to
+  others (negative PO change), while retraining per source recovers; a portability boundary.
+- **Keyed read controller** — the deterministic filter demonstrated by this gate: collapse
+  repeated history by slot+value, resolve same-slot conflicts by validated recency, key-lock on
+  the queried slot, and blend lexical/dense weights by an observable conflict signal.
+- **Competing adoption** — retrieving the wrong value for the queried slot as the top-1 result;
+  the controller reduces it from 66.7% to 0% on the synthetic demonstration.

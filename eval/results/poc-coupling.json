@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 377,
+  "scanned": 378,
   "totals": {
-    "modules": 377,
-    "lines": 114661,
+    "modules": 378,
+    "lines": 116042,
     "adapterLines": 1956,
-    "deferredLines": 20901,
-    "coupledShare": 0.1982
+    "deferredLines": 22282,
+    "coupledShare": 0.2078
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 247,
-      "modules": 247,
-      "lines": 79122,
+      "productionModules": 248,
+      "modules": 248,
+      "lines": 80503,
       "adapterLines": 0,
-      "deferredLines": 20077,
-      "coupled": 47
+      "deferredLines": 21458,
+      "coupled": 48
     },
     {
       "layer": "browser",
@@ -97,7 +97,7 @@
     {
       "from": "eval",
       "to": "protocol",
-      "files": 24,
+      "files": 25,
       "upward": false
     },
     {
@@ -261,7 +261,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 683,
+      "lines": 687,
       "words": [
         "sql",
         "sqlite",
@@ -440,6 +440,18 @@
       ],
       "verdict": "deferred",
       "reason": "links a table shape to the tokens of a question; the adapter supplies the shape, this module supplies the binding"
+    },
+    {
+      "pkg": "eval",
+      "module": "memory-interference-gate",
+      "path": "packages/microglia/src/eval/memory-interference-gate.ts",
+      "lines": 1377,
+      "words": [
+        "sql",
+        "nl2sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the generic memory-interference gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it replays relationship-specific interference arithmetic and a keyed read controller over a neutral demonstration fixture and opens nothing"
     },
     {
       "pkg": "eval",
@@ -1120,7 +1132,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "377 modules, 51 deferred with a reason"
+      "detail": "378 modules, 52 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1135,5 +1147,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 114661 production lines across 377 modules: 7 adapter modules in `sql`, 51 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 116042 production lines across 378 modules: 7 adapter modules in `sql`, 52 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

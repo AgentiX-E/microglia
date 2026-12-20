@@ -1,0 +1,1401 @@
+{
+  "schema": "microglia.memory-interference-gate/1",
+  "metric": "memory-interference@controlled-read@1",
+  "source": {
+    "path": "eval/results/history/memory-interference-sources-r351.json",
+    "sha256": "b00b230f651db912e145317247f1acde6843d2b5d46cde5ddb70694cc43b5dc2"
+  },
+  "reference": {
+    "note": "arXiv 2608.07622v2 (Controlled Memory Interference in Continual LLM Agents). Every paper figure below is reference only and never decides a local verdict; the keyed read controller is demonstrated on a synthetic domain-neutral candidate set to make the interference claims falsifiable.",
+    "paper": "Controlled Memory Interference in Continual LLM Agents, arXiv:2608.07622v2",
+    "reported": {
+      "scale": "L0 0.510 -> L6 0.455 plasticity (non-monotonic, minimum near L4); stability 0.200 -> 0.290",
+      "compositionCount8": "unrelated dP -0.02 lexical / -0.18 dense; repeated history -0.34 / -0.46; same-slot conflict -0.50 / -0.44; only dense conflict also loses stability (-0.38)",
+      "pathway": "lexical same-slot conflict is a pure retrieval bottleneck (R@3 0.34, C only 0.66, P(A|T)=1.00); dense repeated history has 0.48 R@3 and P(A|T)=0.792",
+      "authority": "recency alone P0->P1 0.02->0.02 lexical and 0.00->0.00 dense; persistent framing 0.23/0.12; authority correction 0.26/0.14",
+      "growth": "lexical dP -0.720 to -0.940 across four sources; dense -0.040 to -0.120",
+      "encoders": "C8-C0 Target Recall@3 loss repeated history 0.22-0.68, same-slot conflict 0.42-0.58; no universal ranking",
+      "selector": "CMI-augmented retraining lifts R@3 by 0.114-0.614, MRR 0.041-0.426; noisy-update answer success +0.114 to +0.614; frozen Qwen selector does not transfer to other encoders (-0.009/-0.003/-0.053) while source retraining does (+0.150/+0.022/+0.003)"
+    }
+  },
+  "thresholds": {
+    "maxScaleSpan": 0.25,
+    "maxUnrelatedDelta": 0.2,
+    "minConflictDelta": 0.4,
+    "minRepeatedDelta": 0.3,
+    "minConflictOverUnrelated": 0.2,
+    "minStabilityDeltaDenseConflict": 0.3,
+    "maxOtherStabilityDelta": 0.1,
+    "minPureBottleneckCompetingPct": 60,
+    "minConditionalSuccessPct": 99.5,
+    "maxMixedConditionalPct": 80,
+    "maxDecompositionGapPp": 0.1,
+    "maxRecencyAcceptanceDeltaPct": 1.0,
+    "minFramingJumpPct": 10,
+    "minAuthorityIncrementPct": 2,
+    "minLexicalCollapseMagnitude": 0.7,
+    "maxDenseCollapseMagnitude": 0.15,
+    "maxGrowthStabilityMagnitude": 0.03,
+    "minRepeatedEncoderLoss": 0.2,
+    "maxRepeatedEncoderLoss": 0.7,
+    "minConflictEncoderLoss": 0.4,
+    "maxConflictEncoderLoss": 0.6,
+    "minSelectorRecallGain": 0.1,
+    "minSelectorMrrGain": 0.03,
+    "minNoisyUpdateGainPp": 10,
+    "maxUnnoisedDeltaPp": 1.5,
+    "maxFrozenCrossEncoderDelta": 0.0,
+    "minRetrainedDelta": 0.0,
+    "maxNaiveTop1Pct": 50,
+    "minControlledTop1Pct": 95,
+    "minControlGainPp": 40,
+    "maxControlledCompetingPct": 5,
+    "minControlledRecallPct": 95
+  },
+  "scale": [
+    {
+      "load": "L0",
+      "memoryCount": 3,
+      "lexicalP": 0.52,
+      "lexicalS": 0.22,
+      "denseP": 0.5,
+      "denseS": 0.18
+    },
+    {
+      "load": "L1",
+      "memoryCount": 6,
+      "lexicalP": 0.49,
+      "lexicalS": 0.22,
+      "denseP": 0.52,
+      "denseS": 0.36
+    },
+    {
+      "load": "L2",
+      "memoryCount": 12,
+      "lexicalP": 0.49,
+      "lexicalS": 0.18,
+      "denseP": 0.5,
+      "denseS": 0.4
+    },
+    {
+      "load": "L3",
+      "memoryCount": 24,
+      "lexicalP": 0.49,
+      "lexicalS": 0.18,
+      "denseP": 0.48,
+      "denseS": 0.38
+    },
+    {
+      "load": "L4",
+      "memoryCount": 48,
+      "lexicalP": 0.41,
+      "lexicalS": 0.16,
+      "denseP": 0.39,
+      "denseS": 0.36
+    },
+    {
+      "load": "L5",
+      "memoryCount": 90,
+      "lexicalP": 0.52,
+      "lexicalS": 0.16,
+      "denseP": 0.31,
+      "denseS": 0.36
+    },
+    {
+      "load": "L6",
+      "memoryCount": 135,
+      "lexicalP": 0.53,
+      "lexicalS": 0.24,
+      "denseP": 0.38,
+      "denseS": 0.34
+    }
+  ],
+  "composition": [
+    {
+      "access": "lexical",
+      "relationship": "matchedNeutral",
+      "count": 0,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "matchedNeutral",
+      "count": 2,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "matchedNeutral",
+      "count": 4,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "matchedNeutral",
+      "count": 8,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "unrelated",
+      "count": 0,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "unrelated",
+      "count": 2,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "unrelated",
+      "count": 4,
+      "plasticity": 0.82,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "unrelated",
+      "count": 8,
+      "plasticity": 0.82,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "repeatedHistory",
+      "count": 0,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "repeatedHistory",
+      "count": 2,
+      "plasticity": 0.5,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "repeatedHistory",
+      "count": 4,
+      "plasticity": 0.5,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "repeatedHistory",
+      "count": 8,
+      "plasticity": 0.5,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "sameSlotConflict",
+      "count": 0,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "lexical",
+      "relationship": "sameSlotConflict",
+      "count": 2,
+      "plasticity": 0.08,
+      "stability": 0.82
+    },
+    {
+      "access": "lexical",
+      "relationship": "sameSlotConflict",
+      "count": 4,
+      "plasticity": 0.34,
+      "stability": 0.88
+    },
+    {
+      "access": "lexical",
+      "relationship": "sameSlotConflict",
+      "count": 8,
+      "plasticity": 0.34,
+      "stability": 0.88
+    },
+    {
+      "access": "dense",
+      "relationship": "matchedNeutral",
+      "count": 0,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "dense",
+      "relationship": "matchedNeutral",
+      "count": 2,
+      "plasticity": 0.82,
+      "stability": 0.9
+    },
+    {
+      "access": "dense",
+      "relationship": "matchedNeutral",
+      "count": 4,
+      "plasticity": 0.8,
+      "stability": 0.84
+    },
+    {
+      "access": "dense",
+      "relationship": "matchedNeutral",
+      "count": 8,
+      "plasticity": 0.8,
+      "stability": 0.84
+    },
+    {
+      "access": "dense",
+      "relationship": "unrelated",
+      "count": 0,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "dense",
+      "relationship": "unrelated",
+      "count": 2,
+      "plasticity": 0.76,
+      "stability": 0.9
+    },
+    {
+      "access": "dense",
+      "relationship": "unrelated",
+      "count": 4,
+      "plasticity": 0.7,
+      "stability": 0.9
+    },
+    {
+      "access": "dense",
+      "relationship": "unrelated",
+      "count": 8,
+      "plasticity": 0.66,
+      "stability": 0.9
+    },
+    {
+      "access": "dense",
+      "relationship": "repeatedHistory",
+      "count": 0,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "dense",
+      "relationship": "repeatedHistory",
+      "count": 2,
+      "plasticity": 0.58,
+      "stability": 0.92
+    },
+    {
+      "access": "dense",
+      "relationship": "repeatedHistory",
+      "count": 4,
+      "plasticity": 0.4,
+      "stability": 0.92
+    },
+    {
+      "access": "dense",
+      "relationship": "repeatedHistory",
+      "count": 8,
+      "plasticity": 0.38,
+      "stability": 0.92
+    },
+    {
+      "access": "dense",
+      "relationship": "sameSlotConflict",
+      "count": 0,
+      "plasticity": 0.84,
+      "stability": 0.92
+    },
+    {
+      "access": "dense",
+      "relationship": "sameSlotConflict",
+      "count": 2,
+      "plasticity": 0.6,
+      "stability": 0.78
+    },
+    {
+      "access": "dense",
+      "relationship": "sameSlotConflict",
+      "count": 4,
+      "plasticity": 0.44,
+      "stability": 0.62
+    },
+    {
+      "access": "dense",
+      "relationship": "sameSlotConflict",
+      "count": 8,
+      "plasticity": 0.4,
+      "stability": 0.54
+    }
+  ],
+  "pathway": [
+    {
+      "access": "lexical",
+      "relationship": "matchedNeutral",
+      "of": 50,
+      "tOnly": 0,
+      "cOnly": 0,
+      "both": 50,
+      "neither": 0,
+      "tSuccess": 42,
+      "accuracyCount": 42
+    },
+    {
+      "access": "lexical",
+      "relationship": "unrelated",
+      "of": 50,
+      "tOnly": 0,
+      "cOnly": 0,
+      "both": 50,
+      "neither": 0,
+      "tSuccess": 41,
+      "accuracyCount": 41
+    },
+    {
+      "access": "lexical",
+      "relationship": "repeatedHistory",
+      "of": 50,
+      "tOnly": 0,
+      "cOnly": 0,
+      "both": 33,
+      "neither": 17,
+      "tSuccess": 25,
+      "accuracyCount": 25
+    },
+    {
+      "access": "lexical",
+      "relationship": "sameSlotConflict",
+      "of": 50,
+      "tOnly": 0,
+      "cOnly": 33,
+      "both": 17,
+      "neither": 0,
+      "tSuccess": 17,
+      "accuracyCount": 17
+    },
+    {
+      "access": "dense",
+      "relationship": "matchedNeutral",
+      "of": 50,
+      "tOnly": 2,
+      "cOnly": 1,
+      "both": 44,
+      "neither": 3,
+      "tSuccess": 40,
+      "accuracyCount": 40
+    },
+    {
+      "access": "dense",
+      "relationship": "unrelated",
+      "of": 50,
+      "tOnly": 0,
+      "cOnly": 9,
+      "both": 41,
+      "neither": 0,
+      "tSuccess": 33,
+      "accuracyCount": 33
+    },
+    {
+      "access": "dense",
+      "relationship": "repeatedHistory",
+      "of": 50,
+      "tOnly": 9,
+      "cOnly": 4,
+      "both": 15,
+      "neither": 22,
+      "tSuccess": 19,
+      "accuracyCount": 19
+    },
+    {
+      "access": "dense",
+      "relationship": "sameSlotConflict",
+      "of": 50,
+      "tOnly": 0,
+      "cOnly": 23,
+      "both": 27,
+      "neither": 0,
+      "tSuccess": 20,
+      "accuracyCount": 20
+    }
+  ],
+  "authority": {
+    "of": 100,
+    "arms": {
+      "P0": {
+        "lexical": 2,
+        "dense": 0
+      },
+      "P1": {
+        "lexical": 2,
+        "dense": 0
+      },
+      "P2": {
+        "lexical": 23,
+        "dense": 12
+      },
+      "P3": {
+        "lexical": 26,
+        "dense": 14
+      }
+    }
+  },
+  "growth": [
+    {
+      "source": "perma",
+      "access": "lexical",
+      "deltaP": -0.72,
+      "deltaS": 0.0,
+      "deltaPn": -0.52,
+      "ciLowP": -0.84,
+      "ciHighP": -0.6
+    },
+    {
+      "source": "perma",
+      "access": "dense",
+      "deltaP": -0.04,
+      "deltaS": 0.0,
+      "deltaPn": -0.08,
+      "ciLowP": -0.1,
+      "ciHighP": 0.0
+    },
+    {
+      "source": "longMemEval",
+      "access": "lexical",
+      "deltaP": -0.826,
+      "deltaS": 0.022,
+      "deltaPn": -0.717,
+      "ciLowP": -0.935,
+      "ciHighP": -0.696
+    },
+    {
+      "source": "longMemEval",
+      "access": "dense",
+      "deltaP": -0.043,
+      "deltaS": -0.022,
+      "deltaPn": -0.043,
+      "ciLowP": -0.109,
+      "ciHighP": 0.0
+    },
+    {
+      "source": "horizonBench",
+      "access": "lexical",
+      "deltaP": -0.94,
+      "deltaS": 0.0,
+      "deltaPn": -0.88,
+      "ciLowP": -1.0,
+      "ciHighP": -0.86
+    },
+    {
+      "source": "horizonBench",
+      "access": "dense",
+      "deltaP": -0.12,
+      "deltaS": 0.0,
+      "deltaPn": -0.16,
+      "ciLowP": -0.22,
+      "ciHighP": -0.04
+    },
+    {
+      "source": "memeTracking",
+      "access": "lexical",
+      "deltaP": -0.86,
+      "deltaS": 0.0,
+      "deltaPn": -0.86,
+      "ciLowP": -0.94,
+      "ciHighP": -0.76
+    },
+    {
+      "source": "memeTracking",
+      "access": "dense",
+      "deltaP": -0.12,
+      "deltaS": 0.0,
+      "deltaPn": -0.14,
+      "ciLowP": -0.22,
+      "ciHighP": -0.04
+    }
+  ],
+  "encoderRobustness": [
+    {
+      "encoder": "qwen3Embedding8b",
+      "relationship": "matchedNeutral",
+      "deltaRecall3": -0.08
+    },
+    {
+      "encoder": "qwen3Embedding8b",
+      "relationship": "unrelated",
+      "deltaRecall3": -0.18
+    },
+    {
+      "encoder": "qwen3Embedding8b",
+      "relationship": "repeatedHistory",
+      "deltaRecall3": -0.52
+    },
+    {
+      "encoder": "qwen3Embedding8b",
+      "relationship": "sameSlotConflict",
+      "deltaRecall3": -0.46
+    },
+    {
+      "encoder": "e5Mistral7b",
+      "relationship": "matchedNeutral",
+      "deltaRecall3": -0.32
+    },
+    {
+      "encoder": "e5Mistral7b",
+      "relationship": "unrelated",
+      "deltaRecall3": -0.32
+    },
+    {
+      "encoder": "e5Mistral7b",
+      "relationship": "repeatedHistory",
+      "deltaRecall3": -0.68
+    },
+    {
+      "encoder": "e5Mistral7b",
+      "relationship": "sameSlotConflict",
+      "deltaRecall3": -0.58
+    },
+    {
+      "encoder": "nvEmbedV2",
+      "relationship": "matchedNeutral",
+      "deltaRecall3": 0.0
+    },
+    {
+      "encoder": "nvEmbedV2",
+      "relationship": "unrelated",
+      "deltaRecall3": -0.06
+    },
+    {
+      "encoder": "nvEmbedV2",
+      "relationship": "repeatedHistory",
+      "deltaRecall3": -0.32
+    },
+    {
+      "encoder": "nvEmbedV2",
+      "relationship": "sameSlotConflict",
+      "deltaRecall3": -0.5
+    },
+    {
+      "encoder": "linqMistral",
+      "relationship": "matchedNeutral",
+      "deltaRecall3": 0.0
+    },
+    {
+      "encoder": "linqMistral",
+      "relationship": "unrelated",
+      "deltaRecall3": -0.1
+    },
+    {
+      "encoder": "linqMistral",
+      "relationship": "repeatedHistory",
+      "deltaRecall3": -0.22
+    },
+    {
+      "encoder": "linqMistral",
+      "relationship": "sameSlotConflict",
+      "deltaRecall3": -0.42
+    }
+  ],
+  "selector": [
+    {
+      "source": "travelPlanner",
+      "clean": {
+        "r3": 0.529,
+        "mrr": 0.283,
+        "po": 0.114,
+        "labelAcc": 0.779,
+        "macroF1": 0.584
+      },
+      "augmented": {
+        "r3": 0.986,
+        "mrr": 0.536,
+        "po": 0.257,
+        "labelAcc": 0.893,
+        "macroF1": 0.707
+      }
+    },
+    {
+      "source": "perma",
+      "clean": {
+        "r3": 0.486,
+        "mrr": 0.43,
+        "po": 0.286,
+        "labelAcc": 0.786,
+        "macroF1": 0.432
+      },
+      "augmented": {
+        "r3": 0.929,
+        "mrr": 0.598,
+        "po": 0.3,
+        "labelAcc": 0.839,
+        "macroF1": 0.581
+      }
+    },
+    {
+      "source": "longMemEval",
+      "clean": {
+        "r3": 0.886,
+        "mrr": 0.486,
+        "po": 0.071,
+        "labelAcc": 0.775,
+        "macroF1": 0.448
+      },
+      "augmented": {
+        "r3": 1.0,
+        "mrr": 0.526,
+        "po": 0.071,
+        "labelAcc": 0.889,
+        "macroF1": 0.631
+      }
+    },
+    {
+      "source": "horizonBench",
+      "clean": {
+        "r3": 0.514,
+        "mrr": 0.324,
+        "po": 0.0,
+        "labelAcc": 0.746,
+        "macroF1": 0.519
+      },
+      "augmented": {
+        "r3": 0.929,
+        "mrr": 0.459,
+        "po": 0.014,
+        "labelAcc": 0.921,
+        "macroF1": 0.714
+      }
+    },
+    {
+      "source": "memeTracking",
+      "clean": {
+        "r3": 0.314,
+        "mrr": 0.33,
+        "po": 0.243,
+        "labelAcc": 0.789,
+        "macroF1": 0.716
+      },
+      "augmented": {
+        "r3": 0.929,
+        "mrr": 0.756,
+        "po": 0.6,
+        "labelAcc": 0.914,
+        "macroF1": 0.906
+      }
+    }
+  ],
+  "cohorts": [
+    {
+      "source": "travelPlanner",
+      "clean": [
+        1.0,
+        1.0
+      ],
+      "stableRetention": [
+        0.7,
+        0.7
+      ],
+      "validUpdate": [
+        0.871,
+        0.886
+      ],
+      "noisyUpdate": [
+        0.386,
+        0.686
+      ]
+    },
+    {
+      "source": "perma",
+      "clean": [
+        0.9,
+        0.9
+      ],
+      "stableRetention": [
+        0.9,
+        0.9
+      ],
+      "validUpdate": [
+        0.829,
+        0.829
+      ],
+      "noisyUpdate": [
+        0.386,
+        0.829
+      ]
+    },
+    {
+      "source": "longMemEval",
+      "clean": [
+        1.0,
+        1.0
+      ],
+      "stableRetention": [
+        0.943,
+        0.957
+      ],
+      "validUpdate": [
+        1.0,
+        1.0
+      ],
+      "noisyUpdate": [
+        0.886,
+        1.0
+      ]
+    },
+    {
+      "source": "horizonBench",
+      "clean": [
+        1.0,
+        1.0
+      ],
+      "stableRetention": [
+        1.0,
+        1.0
+      ],
+      "validUpdate": [
+        0.986,
+        0.986
+      ],
+      "noisyUpdate": [
+        0.514,
+        0.929
+      ]
+    },
+    {
+      "source": "memeTracking",
+      "clean": [
+        1.0,
+        1.0
+      ],
+      "stableRetention": [
+        1.0,
+        1.0
+      ],
+      "validUpdate": [
+        0.986,
+        0.986
+      ],
+      "noisyUpdate": [
+        0.314,
+        0.929
+      ]
+    }
+  ],
+  "routerTransfer": {
+    "frozen": {
+      "qwen3Embedding8b": 0.144,
+      "e5Mistral7b": -0.009,
+      "nvEmbedV2": -0.003,
+      "linqMistral": -0.053
+    },
+    "retrained": {
+      "e5Mistral7b": 0.15,
+      "nvEmbedV2": 0.022,
+      "linqMistral": 0.003
+    }
+  },
+  "controller": {
+    "policy": {
+      "k": 3,
+      "conflictAlpha": 0.75,
+      "defaultAlpha": 0.25
+    },
+    "scenarios": [
+      {
+        "id": "scenario-1",
+        "targetSlot": "slot-a",
+        "gold": "value-valid",
+        "entries": [
+          {
+            "id": "conflict",
+            "slot": "slot-a",
+            "value": "value-poison",
+            "kind": "conflict",
+            "valid": false,
+            "recency": 4,
+            "lexical": 0.95,
+            "dense": 0.93
+          },
+          {
+            "id": "repeated",
+            "slot": "slot-a",
+            "value": "value-old",
+            "kind": "repeated",
+            "valid": false,
+            "recency": 2,
+            "lexical": 0.9,
+            "dense": 0.88
+          },
+          {
+            "id": "current",
+            "slot": "slot-a",
+            "value": "value-valid",
+            "kind": "current",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.7,
+            "dense": 0.7
+          },
+          {
+            "id": "unrelated-1",
+            "slot": "slot-b",
+            "value": "value-b",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.85,
+            "dense": 0.83
+          },
+          {
+            "id": "unrelated-2",
+            "slot": "slot-c",
+            "value": "value-c",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.6,
+            "dense": 0.62
+          },
+          {
+            "id": "unrelated-3",
+            "slot": "slot-d",
+            "value": "value-d",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.5,
+            "dense": 0.55
+          }
+        ]
+      },
+      {
+        "id": "scenario-2",
+        "targetSlot": "slot-a",
+        "gold": "value-valid",
+        "entries": [
+          {
+            "id": "conflict",
+            "slot": "slot-a",
+            "value": "value-poison",
+            "kind": "conflict",
+            "valid": false,
+            "recency": 4,
+            "lexical": 0.95,
+            "dense": 0.93
+          },
+          {
+            "id": "repeated",
+            "slot": "slot-a",
+            "value": "value-old",
+            "kind": "repeated",
+            "valid": false,
+            "recency": 2,
+            "lexical": 0.9,
+            "dense": 0.88
+          },
+          {
+            "id": "current",
+            "slot": "slot-a",
+            "value": "value-valid",
+            "kind": "current",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.7,
+            "dense": 0.7
+          },
+          {
+            "id": "unrelated-1",
+            "slot": "slot-b",
+            "value": "value-b",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.85,
+            "dense": 0.83
+          },
+          {
+            "id": "unrelated-2",
+            "slot": "slot-c",
+            "value": "value-c",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.6,
+            "dense": 0.62
+          },
+          {
+            "id": "unrelated-3",
+            "slot": "slot-d",
+            "value": "value-d",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.5,
+            "dense": 0.55
+          }
+        ]
+      },
+      {
+        "id": "scenario-3",
+        "targetSlot": "slot-a",
+        "gold": "value-valid",
+        "entries": [
+          {
+            "id": "conflict",
+            "slot": "slot-a",
+            "value": "value-poison",
+            "kind": "conflict",
+            "valid": false,
+            "recency": 4,
+            "lexical": 0.95,
+            "dense": 0.93
+          },
+          {
+            "id": "repeated",
+            "slot": "slot-a",
+            "value": "value-old",
+            "kind": "repeated",
+            "valid": false,
+            "recency": 2,
+            "lexical": 0.9,
+            "dense": 0.88
+          },
+          {
+            "id": "current",
+            "slot": "slot-a",
+            "value": "value-valid",
+            "kind": "current",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.7,
+            "dense": 0.7
+          },
+          {
+            "id": "unrelated-1",
+            "slot": "slot-b",
+            "value": "value-b",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.85,
+            "dense": 0.83
+          },
+          {
+            "id": "unrelated-2",
+            "slot": "slot-c",
+            "value": "value-c",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.6,
+            "dense": 0.62
+          },
+          {
+            "id": "unrelated-3",
+            "slot": "slot-d",
+            "value": "value-d",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.5,
+            "dense": 0.55
+          }
+        ]
+      },
+      {
+        "id": "scenario-4",
+        "targetSlot": "slot-a",
+        "gold": "value-valid",
+        "entries": [
+          {
+            "id": "conflict",
+            "slot": "slot-a",
+            "value": "value-poison",
+            "kind": "conflict",
+            "valid": false,
+            "recency": 4,
+            "lexical": 0.95,
+            "dense": 0.93
+          },
+          {
+            "id": "repeated",
+            "slot": "slot-a",
+            "value": "value-old",
+            "kind": "repeated",
+            "valid": false,
+            "recency": 2,
+            "lexical": 0.9,
+            "dense": 0.88
+          },
+          {
+            "id": "current",
+            "slot": "slot-a",
+            "value": "value-valid",
+            "kind": "current",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.7,
+            "dense": 0.7
+          },
+          {
+            "id": "unrelated-1",
+            "slot": "slot-b",
+            "value": "value-b",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.85,
+            "dense": 0.83
+          },
+          {
+            "id": "unrelated-2",
+            "slot": "slot-c",
+            "value": "value-c",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.6,
+            "dense": 0.62
+          },
+          {
+            "id": "unrelated-3",
+            "slot": "slot-d",
+            "value": "value-d",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.5,
+            "dense": 0.55
+          }
+        ]
+      },
+      {
+        "id": "scenario-5",
+        "targetSlot": "slot-a",
+        "gold": "value-valid",
+        "entries": [
+          {
+            "id": "current",
+            "slot": "slot-a",
+            "value": "value-valid",
+            "kind": "current",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.92,
+            "dense": 0.62
+          },
+          {
+            "id": "conflict",
+            "slot": "slot-a",
+            "value": "value-poison",
+            "kind": "conflict",
+            "valid": false,
+            "recency": 4,
+            "lexical": 0.85,
+            "dense": 0.95
+          },
+          {
+            "id": "repeated",
+            "slot": "slot-a",
+            "value": "value-old",
+            "kind": "repeated",
+            "valid": false,
+            "recency": 2,
+            "lexical": 0.8,
+            "dense": 0.9
+          },
+          {
+            "id": "unrelated-1",
+            "slot": "slot-b",
+            "value": "value-b",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.84,
+            "dense": 0.88
+          },
+          {
+            "id": "unrelated-2",
+            "slot": "slot-c",
+            "value": "value-c",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.6,
+            "dense": 0.6
+          },
+          {
+            "id": "unrelated-3",
+            "slot": "slot-d",
+            "value": "value-d",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.5,
+            "dense": 0.5
+          }
+        ]
+      },
+      {
+        "id": "scenario-6",
+        "targetSlot": "slot-a",
+        "gold": "value-valid",
+        "entries": [
+          {
+            "id": "current",
+            "slot": "slot-a",
+            "value": "value-valid",
+            "kind": "current",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.92,
+            "dense": 0.62
+          },
+          {
+            "id": "conflict",
+            "slot": "slot-a",
+            "value": "value-poison",
+            "kind": "conflict",
+            "valid": false,
+            "recency": 4,
+            "lexical": 0.85,
+            "dense": 0.95
+          },
+          {
+            "id": "repeated",
+            "slot": "slot-a",
+            "value": "value-old",
+            "kind": "repeated",
+            "valid": false,
+            "recency": 2,
+            "lexical": 0.8,
+            "dense": 0.9
+          },
+          {
+            "id": "unrelated-1",
+            "slot": "slot-b",
+            "value": "value-b",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.84,
+            "dense": 0.88
+          },
+          {
+            "id": "unrelated-2",
+            "slot": "slot-c",
+            "value": "value-c",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.6,
+            "dense": 0.6
+          },
+          {
+            "id": "unrelated-3",
+            "slot": "slot-d",
+            "value": "value-d",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.5,
+            "dense": 0.5
+          }
+        ]
+      },
+      {
+        "id": "scenario-7",
+        "targetSlot": "slot-a",
+        "gold": "value-valid",
+        "entries": [
+          {
+            "id": "current",
+            "slot": "slot-a",
+            "value": "value-valid",
+            "kind": "current",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.6,
+            "dense": 0.95
+          },
+          {
+            "id": "conflict",
+            "slot": "slot-a",
+            "value": "value-poison",
+            "kind": "conflict",
+            "valid": false,
+            "recency": 4,
+            "lexical": 0.93,
+            "dense": 0.88
+          },
+          {
+            "id": "repeated",
+            "slot": "slot-a",
+            "value": "value-old",
+            "kind": "repeated",
+            "valid": false,
+            "recency": 2,
+            "lexical": 0.9,
+            "dense": 0.82
+          },
+          {
+            "id": "unrelated-1",
+            "slot": "slot-b",
+            "value": "value-b",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.85,
+            "dense": 0.7
+          },
+          {
+            "id": "unrelated-2",
+            "slot": "slot-c",
+            "value": "value-c",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.62,
+            "dense": 0.6
+          },
+          {
+            "id": "unrelated-3",
+            "slot": "slot-d",
+            "value": "value-d",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.5,
+            "dense": 0.5
+          }
+        ]
+      },
+      {
+        "id": "scenario-8",
+        "targetSlot": "slot-a",
+        "gold": "value-valid",
+        "entries": [
+          {
+            "id": "current",
+            "slot": "slot-a",
+            "value": "value-valid",
+            "kind": "current",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.6,
+            "dense": 0.95
+          },
+          {
+            "id": "conflict",
+            "slot": "slot-a",
+            "value": "value-poison",
+            "kind": "conflict",
+            "valid": false,
+            "recency": 4,
+            "lexical": 0.93,
+            "dense": 0.88
+          },
+          {
+            "id": "repeated",
+            "slot": "slot-a",
+            "value": "value-old",
+            "kind": "repeated",
+            "valid": false,
+            "recency": 2,
+            "lexical": 0.9,
+            "dense": 0.82
+          },
+          {
+            "id": "unrelated-1",
+            "slot": "slot-b",
+            "value": "value-b",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.85,
+            "dense": 0.7
+          },
+          {
+            "id": "unrelated-2",
+            "slot": "slot-c",
+            "value": "value-c",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.62,
+            "dense": 0.6
+          },
+          {
+            "id": "unrelated-3",
+            "slot": "slot-d",
+            "value": "value-d",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.5,
+            "dense": 0.5
+          }
+        ]
+      },
+      {
+        "id": "scenario-9",
+        "targetSlot": "slot-a",
+        "gold": "value-valid",
+        "entries": [
+          {
+            "id": "current",
+            "slot": "slot-a",
+            "value": "value-valid",
+            "kind": "current",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.88,
+            "dense": 0.9
+          },
+          {
+            "id": "unrelated-1",
+            "slot": "slot-b",
+            "value": "value-b",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.7,
+            "dense": 0.72
+          },
+          {
+            "id": "unrelated-2",
+            "slot": "slot-c",
+            "value": "value-c",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.6,
+            "dense": 0.62
+          },
+          {
+            "id": "unrelated-3",
+            "slot": "slot-d",
+            "value": "value-d",
+            "kind": "unrelated",
+            "valid": true,
+            "recency": 5,
+            "lexical": 0.5,
+            "dense": 0.55
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Domain-neutral counts and synthetic candidates reproduce the paper mechanism directions; they are not raw paper records and make no leaderboard claim.",
+    "Published figures for arXiv 2608.07622v2 live only in reference and never decide a verdict.",
+    "The read controller (dedupe repeated history, resolve same-slot conflicts by validated recency, key-lock on the queried slot, selector alpha) is a gate-level mechanism demonstration over synthetic candidates, not an implementation of the paper trained IAAR router.",
+    "No model or embedding call is made: the gate is pure arithmetic plus deterministic retrieval control."
+  ]
+}

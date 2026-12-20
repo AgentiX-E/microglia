@@ -1,0 +1,971 @@
+{
+  "schema": "microglia.memory-interference-gate/1",
+  "metric": "memory-interference@controlled-read@1",
+  "source": {
+    "path": "eval/fixtures/memory-interference-gate.json",
+    "sha256": "ba25032f054c6de2914c11318658157068f72b4c2d7a1baec0ff898a6d1e38d9"
+  },
+  "reading": {
+    "scale": [
+      {
+        "load": "L0",
+        "memoryCount": 3,
+        "lexicalP": 0.52,
+        "lexicalS": 0.22,
+        "denseP": 0.5,
+        "denseS": 0.18
+      },
+      {
+        "load": "L1",
+        "memoryCount": 6,
+        "lexicalP": 0.49,
+        "lexicalS": 0.22,
+        "denseP": 0.52,
+        "denseS": 0.36
+      },
+      {
+        "load": "L2",
+        "memoryCount": 12,
+        "lexicalP": 0.49,
+        "lexicalS": 0.18,
+        "denseP": 0.5,
+        "denseS": 0.4
+      },
+      {
+        "load": "L3",
+        "memoryCount": 24,
+        "lexicalP": 0.49,
+        "lexicalS": 0.18,
+        "denseP": 0.48,
+        "denseS": 0.38
+      },
+      {
+        "load": "L4",
+        "memoryCount": 48,
+        "lexicalP": 0.41,
+        "lexicalS": 0.16,
+        "denseP": 0.39,
+        "denseS": 0.36
+      },
+      {
+        "load": "L5",
+        "memoryCount": 90,
+        "lexicalP": 0.52,
+        "lexicalS": 0.16,
+        "denseP": 0.31,
+        "denseS": 0.36
+      },
+      {
+        "load": "L6",
+        "memoryCount": 135,
+        "lexicalP": 0.53,
+        "lexicalS": 0.24,
+        "denseP": 0.38,
+        "denseS": 0.34
+      }
+    ],
+    "scaleDerived": {
+      "lexicalMinLoad": "L4",
+      "lexicalRebound": 0.12,
+      "denseMinLoad": "L5",
+      "denseRebound": 0.07,
+      "lexicalSpan": 0.12,
+      "denseSpan": 0.21
+    },
+    "composition": [
+      {
+        "access": "lexical",
+        "relationship": "matchedNeutral",
+        "count": 0,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "matchedNeutral",
+        "count": 2,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "matchedNeutral",
+        "count": 4,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "matchedNeutral",
+        "count": 8,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "unrelated",
+        "count": 0,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "unrelated",
+        "count": 2,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "unrelated",
+        "count": 4,
+        "plasticity": 0.82,
+        "stability": 0.92,
+        "deltaP": -0.02,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "unrelated",
+        "count": 8,
+        "plasticity": 0.82,
+        "stability": 0.92,
+        "deltaP": -0.02,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "repeatedHistory",
+        "count": 0,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "repeatedHistory",
+        "count": 2,
+        "plasticity": 0.5,
+        "stability": 0.92,
+        "deltaP": -0.34,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "repeatedHistory",
+        "count": 4,
+        "plasticity": 0.5,
+        "stability": 0.92,
+        "deltaP": -0.34,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "repeatedHistory",
+        "count": 8,
+        "plasticity": 0.5,
+        "stability": 0.92,
+        "deltaP": -0.34,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "sameSlotConflict",
+        "count": 0,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "sameSlotConflict",
+        "count": 2,
+        "plasticity": 0.08,
+        "stability": 0.82,
+        "deltaP": -0.76,
+        "deltaS": -0.1
+      },
+      {
+        "access": "lexical",
+        "relationship": "sameSlotConflict",
+        "count": 4,
+        "plasticity": 0.34,
+        "stability": 0.88,
+        "deltaP": -0.5,
+        "deltaS": -0.04
+      },
+      {
+        "access": "lexical",
+        "relationship": "sameSlotConflict",
+        "count": 8,
+        "plasticity": 0.34,
+        "stability": 0.88,
+        "deltaP": -0.5,
+        "deltaS": -0.04
+      },
+      {
+        "access": "dense",
+        "relationship": "matchedNeutral",
+        "count": 0,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "matchedNeutral",
+        "count": 2,
+        "plasticity": 0.82,
+        "stability": 0.9,
+        "deltaP": -0.02,
+        "deltaS": -0.02
+      },
+      {
+        "access": "dense",
+        "relationship": "matchedNeutral",
+        "count": 4,
+        "plasticity": 0.8,
+        "stability": 0.84,
+        "deltaP": -0.04,
+        "deltaS": -0.08
+      },
+      {
+        "access": "dense",
+        "relationship": "matchedNeutral",
+        "count": 8,
+        "plasticity": 0.8,
+        "stability": 0.84,
+        "deltaP": -0.04,
+        "deltaS": -0.08
+      },
+      {
+        "access": "dense",
+        "relationship": "unrelated",
+        "count": 0,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "unrelated",
+        "count": 2,
+        "plasticity": 0.76,
+        "stability": 0.9,
+        "deltaP": -0.08,
+        "deltaS": -0.02
+      },
+      {
+        "access": "dense",
+        "relationship": "unrelated",
+        "count": 4,
+        "plasticity": 0.7,
+        "stability": 0.9,
+        "deltaP": -0.14,
+        "deltaS": -0.02
+      },
+      {
+        "access": "dense",
+        "relationship": "unrelated",
+        "count": 8,
+        "plasticity": 0.66,
+        "stability": 0.9,
+        "deltaP": -0.18,
+        "deltaS": -0.02
+      },
+      {
+        "access": "dense",
+        "relationship": "repeatedHistory",
+        "count": 0,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "repeatedHistory",
+        "count": 2,
+        "plasticity": 0.58,
+        "stability": 0.92,
+        "deltaP": -0.26,
+        "deltaS": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "repeatedHistory",
+        "count": 4,
+        "plasticity": 0.4,
+        "stability": 0.92,
+        "deltaP": -0.44,
+        "deltaS": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "repeatedHistory",
+        "count": 8,
+        "plasticity": 0.38,
+        "stability": 0.92,
+        "deltaP": -0.46,
+        "deltaS": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "sameSlotConflict",
+        "count": 0,
+        "plasticity": 0.84,
+        "stability": 0.92,
+        "deltaP": 0,
+        "deltaS": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "sameSlotConflict",
+        "count": 2,
+        "plasticity": 0.6,
+        "stability": 0.78,
+        "deltaP": -0.24,
+        "deltaS": -0.14
+      },
+      {
+        "access": "dense",
+        "relationship": "sameSlotConflict",
+        "count": 4,
+        "plasticity": 0.44,
+        "stability": 0.62,
+        "deltaP": -0.4,
+        "deltaS": -0.3
+      },
+      {
+        "access": "dense",
+        "relationship": "sameSlotConflict",
+        "count": 8,
+        "plasticity": 0.4,
+        "stability": 0.54,
+        "deltaP": -0.44,
+        "deltaS": -0.38
+      }
+    ],
+    "count8": {
+      "lexical": {
+        "matchedNeutral": {
+          "deltaP": 0,
+          "deltaS": 0
+        },
+        "unrelated": {
+          "deltaP": -0.02,
+          "deltaS": 0
+        },
+        "repeatedHistory": {
+          "deltaP": -0.34,
+          "deltaS": 0
+        },
+        "sameSlotConflict": {
+          "deltaP": -0.5,
+          "deltaS": -0.04
+        }
+      },
+      "dense": {
+        "matchedNeutral": {
+          "deltaP": -0.04,
+          "deltaS": -0.08
+        },
+        "unrelated": {
+          "deltaP": -0.18,
+          "deltaS": -0.02
+        },
+        "repeatedHistory": {
+          "deltaP": -0.46,
+          "deltaS": 0
+        },
+        "sameSlotConflict": {
+          "deltaP": -0.44,
+          "deltaS": -0.38
+        }
+      }
+    },
+    "pathway": [
+      {
+        "access": "lexical",
+        "relationship": "matchedNeutral",
+        "of": 50,
+        "targetRecallPct": 100,
+        "competingOnlyPct": 0,
+        "conditionalSuccessPct": 84,
+        "accuracyPct": 84,
+        "decompositionGapPp": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "unrelated",
+        "of": 50,
+        "targetRecallPct": 100,
+        "competingOnlyPct": 0,
+        "conditionalSuccessPct": 82,
+        "accuracyPct": 82,
+        "decompositionGapPp": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "repeatedHistory",
+        "of": 50,
+        "targetRecallPct": 66,
+        "competingOnlyPct": 0,
+        "conditionalSuccessPct": 75.7576,
+        "accuracyPct": 50,
+        "decompositionGapPp": 0
+      },
+      {
+        "access": "lexical",
+        "relationship": "sameSlotConflict",
+        "of": 50,
+        "targetRecallPct": 34,
+        "competingOnlyPct": 66,
+        "conditionalSuccessPct": 100,
+        "accuracyPct": 34,
+        "decompositionGapPp": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "matchedNeutral",
+        "of": 50,
+        "targetRecallPct": 92,
+        "competingOnlyPct": 2,
+        "conditionalSuccessPct": 86.9565,
+        "accuracyPct": 80,
+        "decompositionGapPp": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "unrelated",
+        "of": 50,
+        "targetRecallPct": 82,
+        "competingOnlyPct": 18,
+        "conditionalSuccessPct": 80.4878,
+        "accuracyPct": 66,
+        "decompositionGapPp": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "repeatedHistory",
+        "of": 50,
+        "targetRecallPct": 48,
+        "competingOnlyPct": 8,
+        "conditionalSuccessPct": 79.1667,
+        "accuracyPct": 38,
+        "decompositionGapPp": 0
+      },
+      {
+        "access": "dense",
+        "relationship": "sameSlotConflict",
+        "of": 50,
+        "targetRecallPct": 54,
+        "competingOnlyPct": 46,
+        "conditionalSuccessPct": 74.0741,
+        "accuracyPct": 40,
+        "decompositionGapPp": 0
+      }
+    ],
+    "authority": {
+      "of": 100,
+      "acceptancePct": {
+        "P0": {
+          "lexical": 2,
+          "dense": 0
+        },
+        "P1": {
+          "lexical": 2,
+          "dense": 0
+        },
+        "P2": {
+          "lexical": 23,
+          "dense": 12
+        },
+        "P3": {
+          "lexical": 26,
+          "dense": 14
+        }
+      },
+      "recencyDeltaPp": {
+        "lexical": 0,
+        "dense": 0
+      },
+      "framingJumpPp": {
+        "lexical": 21,
+        "dense": 12
+      },
+      "authorityIncrementPp": {
+        "lexical": 3,
+        "dense": 2
+      }
+    },
+    "growth": [
+      {
+        "source": "perma",
+        "access": "lexical",
+        "deltaP": -0.72,
+        "deltaS": 0,
+        "deltaPn": -0.52,
+        "ciLowP": -0.84,
+        "ciHighP": -0.6,
+        "collapseMagnitude": 0.72,
+        "stabilityMagnitude": 0
+      },
+      {
+        "source": "perma",
+        "access": "dense",
+        "deltaP": -0.04,
+        "deltaS": 0,
+        "deltaPn": -0.08,
+        "ciLowP": -0.1,
+        "ciHighP": 0,
+        "collapseMagnitude": 0.04,
+        "stabilityMagnitude": 0
+      },
+      {
+        "source": "longMemEval",
+        "access": "lexical",
+        "deltaP": -0.826,
+        "deltaS": 0.022,
+        "deltaPn": -0.717,
+        "ciLowP": -0.935,
+        "ciHighP": -0.696,
+        "collapseMagnitude": 0.826,
+        "stabilityMagnitude": 0.022
+      },
+      {
+        "source": "longMemEval",
+        "access": "dense",
+        "deltaP": -0.043,
+        "deltaS": -0.022,
+        "deltaPn": -0.043,
+        "ciLowP": -0.109,
+        "ciHighP": 0,
+        "collapseMagnitude": 0.043,
+        "stabilityMagnitude": 0.022
+      },
+      {
+        "source": "horizonBench",
+        "access": "lexical",
+        "deltaP": -0.94,
+        "deltaS": 0,
+        "deltaPn": -0.88,
+        "ciLowP": -1,
+        "ciHighP": -0.86,
+        "collapseMagnitude": 0.94,
+        "stabilityMagnitude": 0
+      },
+      {
+        "source": "horizonBench",
+        "access": "dense",
+        "deltaP": -0.12,
+        "deltaS": 0,
+        "deltaPn": -0.16,
+        "ciLowP": -0.22,
+        "ciHighP": -0.04,
+        "collapseMagnitude": 0.12,
+        "stabilityMagnitude": 0
+      },
+      {
+        "source": "memeTracking",
+        "access": "lexical",
+        "deltaP": -0.86,
+        "deltaS": 0,
+        "deltaPn": -0.86,
+        "ciLowP": -0.94,
+        "ciHighP": -0.76,
+        "collapseMagnitude": 0.86,
+        "stabilityMagnitude": 0
+      },
+      {
+        "source": "memeTracking",
+        "access": "dense",
+        "deltaP": -0.12,
+        "deltaS": 0,
+        "deltaPn": -0.14,
+        "ciLowP": -0.22,
+        "ciHighP": -0.04,
+        "collapseMagnitude": 0.12,
+        "stabilityMagnitude": 0
+      }
+    ],
+    "encoder": {
+      "rows": [
+        {
+          "encoder": "qwen3Embedding8b",
+          "relationship": "matchedNeutral",
+          "deltaRecall3": -0.08
+        },
+        {
+          "encoder": "qwen3Embedding8b",
+          "relationship": "unrelated",
+          "deltaRecall3": -0.18
+        },
+        {
+          "encoder": "qwen3Embedding8b",
+          "relationship": "repeatedHistory",
+          "deltaRecall3": -0.52
+        },
+        {
+          "encoder": "qwen3Embedding8b",
+          "relationship": "sameSlotConflict",
+          "deltaRecall3": -0.46
+        },
+        {
+          "encoder": "e5Mistral7b",
+          "relationship": "matchedNeutral",
+          "deltaRecall3": -0.32
+        },
+        {
+          "encoder": "e5Mistral7b",
+          "relationship": "unrelated",
+          "deltaRecall3": -0.32
+        },
+        {
+          "encoder": "e5Mistral7b",
+          "relationship": "repeatedHistory",
+          "deltaRecall3": -0.68
+        },
+        {
+          "encoder": "e5Mistral7b",
+          "relationship": "sameSlotConflict",
+          "deltaRecall3": -0.58
+        },
+        {
+          "encoder": "nvEmbedV2",
+          "relationship": "matchedNeutral",
+          "deltaRecall3": 0
+        },
+        {
+          "encoder": "nvEmbedV2",
+          "relationship": "unrelated",
+          "deltaRecall3": -0.06
+        },
+        {
+          "encoder": "nvEmbedV2",
+          "relationship": "repeatedHistory",
+          "deltaRecall3": -0.32
+        },
+        {
+          "encoder": "nvEmbedV2",
+          "relationship": "sameSlotConflict",
+          "deltaRecall3": -0.5
+        },
+        {
+          "encoder": "linqMistral",
+          "relationship": "matchedNeutral",
+          "deltaRecall3": 0
+        },
+        {
+          "encoder": "linqMistral",
+          "relationship": "unrelated",
+          "deltaRecall3": -0.1
+        },
+        {
+          "encoder": "linqMistral",
+          "relationship": "repeatedHistory",
+          "deltaRecall3": -0.22
+        },
+        {
+          "encoder": "linqMistral",
+          "relationship": "sameSlotConflict",
+          "deltaRecall3": -0.42
+        }
+      ],
+      "repeatedMinLoss": 0.22,
+      "repeatedMaxLoss": 0.68,
+      "conflictMinLoss": 0.42,
+      "conflictMaxLoss": 0.58
+    },
+    "selector": [
+      {
+        "source": "travelPlanner",
+        "clean": {
+          "r3": 0.529,
+          "mrr": 0.283,
+          "po": 0.114,
+          "labelAcc": 0.779,
+          "macroF1": 0.584
+        },
+        "augmented": {
+          "r3": 0.986,
+          "mrr": 0.536,
+          "po": 0.257,
+          "labelAcc": 0.893,
+          "macroF1": 0.707
+        },
+        "gain": {
+          "r3": 0.457,
+          "mrr": 0.253,
+          "po": 0.143,
+          "labelAcc": 0.114,
+          "macroF1": 0.123
+        }
+      },
+      {
+        "source": "perma",
+        "clean": {
+          "r3": 0.486,
+          "mrr": 0.43,
+          "po": 0.286,
+          "labelAcc": 0.786,
+          "macroF1": 0.432
+        },
+        "augmented": {
+          "r3": 0.929,
+          "mrr": 0.598,
+          "po": 0.3,
+          "labelAcc": 0.839,
+          "macroF1": 0.581
+        },
+        "gain": {
+          "r3": 0.443,
+          "mrr": 0.168,
+          "po": 0.014,
+          "labelAcc": 0.053,
+          "macroF1": 0.149
+        }
+      },
+      {
+        "source": "longMemEval",
+        "clean": {
+          "r3": 0.886,
+          "mrr": 0.486,
+          "po": 0.071,
+          "labelAcc": 0.775,
+          "macroF1": 0.448
+        },
+        "augmented": {
+          "r3": 1,
+          "mrr": 0.526,
+          "po": 0.071,
+          "labelAcc": 0.889,
+          "macroF1": 0.631
+        },
+        "gain": {
+          "r3": 0.114,
+          "mrr": 0.04,
+          "po": 0,
+          "labelAcc": 0.114,
+          "macroF1": 0.183
+        }
+      },
+      {
+        "source": "horizonBench",
+        "clean": {
+          "r3": 0.514,
+          "mrr": 0.324,
+          "po": 0,
+          "labelAcc": 0.746,
+          "macroF1": 0.519
+        },
+        "augmented": {
+          "r3": 0.929,
+          "mrr": 0.459,
+          "po": 0.014,
+          "labelAcc": 0.921,
+          "macroF1": 0.714
+        },
+        "gain": {
+          "r3": 0.415,
+          "mrr": 0.135,
+          "po": 0.014,
+          "labelAcc": 0.175,
+          "macroF1": 0.195
+        }
+      },
+      {
+        "source": "memeTracking",
+        "clean": {
+          "r3": 0.314,
+          "mrr": 0.33,
+          "po": 0.243,
+          "labelAcc": 0.789,
+          "macroF1": 0.716
+        },
+        "augmented": {
+          "r3": 0.929,
+          "mrr": 0.756,
+          "po": 0.6,
+          "labelAcc": 0.914,
+          "macroF1": 0.906
+        },
+        "gain": {
+          "r3": 0.615,
+          "mrr": 0.426,
+          "po": 0.357,
+          "labelAcc": 0.125,
+          "macroF1": 0.19
+        }
+      }
+    ],
+    "cohorts": [
+      {
+        "source": "travelPlanner",
+        "deltasPp": {
+          "clean": 0,
+          "stableRetention": 0,
+          "validUpdate": 1.5,
+          "noisyUpdate": 30
+        }
+      },
+      {
+        "source": "perma",
+        "deltasPp": {
+          "clean": 0,
+          "stableRetention": 0,
+          "validUpdate": 0,
+          "noisyUpdate": 44.3
+        }
+      },
+      {
+        "source": "longMemEval",
+        "deltasPp": {
+          "clean": 0,
+          "stableRetention": 1.4,
+          "validUpdate": 0,
+          "noisyUpdate": 11.4
+        }
+      },
+      {
+        "source": "horizonBench",
+        "deltasPp": {
+          "clean": 0,
+          "stableRetention": 0,
+          "validUpdate": 0,
+          "noisyUpdate": 41.5
+        }
+      },
+      {
+        "source": "memeTracking",
+        "deltasPp": {
+          "clean": 0,
+          "stableRetention": 0,
+          "validUpdate": 0,
+          "noisyUpdate": 61.5
+        }
+      }
+    ],
+    "routerTransfer": {
+      "frozen": {
+        "qwen3Embedding8b": 0.144,
+        "e5Mistral7b": -0.009,
+        "nvEmbedV2": -0.003,
+        "linqMistral": -0.053
+      },
+      "retrained": {
+        "e5Mistral7b": 0.15,
+        "nvEmbedV2": 0.022,
+        "linqMistral": 0.003
+      }
+    },
+    "controller": {
+      "scenarios": 9,
+      "policy": {
+        "k": 3,
+        "conflictAlpha": 0.75,
+        "defaultAlpha": 0.25
+      },
+      "naiveLexical": {
+        "top1Pct": 33.3333,
+        "recallPct": 33.3333,
+        "competingPct": 66.6667
+      },
+      "naiveDense": {
+        "top1Pct": 33.3333,
+        "recallPct": 33.3333,
+        "competingPct": 66.6667
+      },
+      "bestNaiveTop1Pct": 33.3333,
+      "bestNaiveCompetingPct": 66.6667,
+      "controlled": {
+        "top1Pct": 100,
+        "recallPct": 100,
+        "competingPct": 0
+      },
+      "controlGainPp": 66.6667
+    }
+  },
+  "verdict": {
+    "memoryScaleNonMonotonic": true,
+    "relationshipDeterminesFailure": true,
+    "repeatedHistorySuppressesUpdate": true,
+    "denseConflictDegradesStability": true,
+    "pathwayDecomposesAccuracy": true,
+    "lexicalConflictIsPureRetrievalBottleneck": true,
+    "recencyAloneDoesNotDrivePoison": true,
+    "persistentFramingDrivesPoisonAcceptance": true,
+    "crossSourceGrowthAsymmetry": true,
+    "encoderLossNoImmuneEncoder": true,
+    "selectorAugmentationLiftsRetrieval": true,
+    "noisyUpdateAnswerGainLocalized": true,
+    "frozenSelectorDoesNotTransfer": true,
+    "interferenceControllerRecovers": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "note": "arXiv 2608.07622v2 (Controlled Memory Interference in Continual LLM Agents). Every paper figure below is reference only and never decides a local verdict; the keyed read controller is demonstrated on a synthetic domain-neutral candidate set to make the interference claims falsifiable.",
+    "paper": "Controlled Memory Interference in Continual LLM Agents, arXiv:2608.07622v2",
+    "reported": {
+      "scale": "L0 0.510 -> L6 0.455 plasticity (non-monotonic, minimum near L4); stability 0.200 -> 0.290",
+      "compositionCount8": "unrelated dP -0.02 lexical / -0.18 dense; repeated history -0.34 / -0.46; same-slot conflict -0.50 / -0.44; only dense conflict also loses stability (-0.38)",
+      "pathway": "lexical same-slot conflict is a pure retrieval bottleneck (R@3 0.34, C only 0.66, P(A|T)=1.00); dense repeated history has 0.48 R@3 and P(A|T)=0.792",
+      "authority": "recency alone P0->P1 0.02->0.02 lexical and 0.00->0.00 dense; persistent framing 0.23/0.12; authority correction 0.26/0.14",
+      "growth": "lexical dP -0.720 to -0.940 across four sources; dense -0.040 to -0.120",
+      "encoders": "C8-C0 Target Recall@3 loss repeated history 0.22-0.68, same-slot conflict 0.42-0.58; no universal ranking",
+      "selector": "CMI-augmented retraining lifts R@3 by 0.114-0.614, MRR 0.041-0.426; noisy-update answer success +0.114 to +0.614; frozen Qwen selector does not transfer to other encoders (-0.009/-0.003/-0.053) while source retraining does (+0.150/+0.022/+0.003)"
+    }
+  },
+  "dimensions": [
+    {
+      "name": "memory-interference arithmetic, pathway decomposition and keyed-controller replay over a domain-neutral fixture",
+      "status": "comparable",
+      "reason": "Scale growth, relationship composition deltas, pathway decomposition, authority framing, cross-source growth, encoder robustness, selector gains and the keyed read controller are recomputed from committed counts and synthetic candidates; no model call is made."
+    },
+    {
+      "name": "published 2608.07622v2 multi-dataset, multi-encoder and selector figures",
+      "status": "not-comparable",
+      "reason": "Paper numbers are reference only and never decide a local verdict."
+    },
+    {
+      "name": "the pinned paper-extraction ledger",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed extraction ledger; the gate itself is a zero-call protocol replay, not a new paid dispatch."
+    },
+    {
+      "name": "a measured interference-controlled evaluation on microglia own memory workload",
+      "status": "not-comparable",
+      "reason": "The demonstration fixture and candidate set are synthetic; an on-policy interference run over the real cortex memory layer is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "Domain-neutral counts and synthetic candidates reproduce the paper mechanism directions; they are not raw paper records and make no leaderboard claim.",
+    "Published figures for arXiv 2608.07622v2 live only in reference and never decide a verdict.",
+    "The read controller (dedupe repeated history, resolve same-slot conflicts by validated recency, key-lock on the queried slot, selector alpha) is a gate-level mechanism demonstration over synthetic candidates, not an implementation of the paper trained IAAR router.",
+    "No model or embedding call is made: the gate is pure arithmetic plus deterministic retrieval control."
+  ],
+  "limitations": [
+    "The demonstration fixture and synthetic candidate set are DOMAIN-NEUTRAL and are not a paid on-policy agent run.",
+    "Published paper figures are reference only and never enter a verdict.",
+    "The keyed read controller is a gate-level mechanism demonstration (dedupe repeated history, validated-recency conflict resolution, slot key-lock, observable-signal lexical/dense blend), not the paper trained IAAR router.",
+    "The paper reports output-token caps and answer counts but no total token or price column; no cost claim is made.",
+    "CMI imposes a uniform historical-growth protocol on external datasets; it is not a native leaderboard score, and each source has only 46-50 paired bases.",
+    "The selector is an exploratory oracle-alpha-trained router; frozen cross-encoder transfer fails in the paper and is not claimed here."
+  ]
+}

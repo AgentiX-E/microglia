@@ -1,0 +1,77 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R351",
+  "paper": {
+    "title": "Controlled Memory Interference in Continual LLM Agents",
+    "author": "Dingzirui Wang et al.",
+    "arxiv": "arXiv:2608.07622v2",
+    "url": "https://arxiv.org/html/2608.07622v2",
+    "submitted": "2026-12-07",
+    "repository": "https://github.com/Dawn-Buendia/Controlled-Memory-Interference-in-Continual-LLM-Agents",
+    "venue": "preprint (cs.AI)"
+  },
+  "protocol": {
+    "phenomenon": "relationship-specific memory interference: repeated history and same-slot conflict added at matched memory counts suppress plasticity and, for dense access under conflict, also stability",
+    "datasets": {
+      "travelPlanner": {
+        "bases": 50,
+        "growthRows": 1400,
+        "compositionRows": "800 P + 800 S",
+        "authorityRows": 400,
+        "split": "kept IAAR bases"
+      },
+      "perma": {
+        "bases": 50,
+        "growthRows": 1400,
+        "split": "30/10/10"
+      },
+      "longMemEval": {
+        "bases": 46,
+        "growthRows": 1288,
+        "split": "27/9/10",
+        "note": "46 of 50 retained after recoverable old state + confidence >= 0.8 + supporting span"
+      },
+      "horizonBench": {
+        "bases": 50,
+        "growthRows": 1400,
+        "split": "30/10/10"
+      },
+      "memeTracking": {
+        "bases": 50,
+        "growthRows": 1400,
+        "split": "30/10/10"
+      }
+    },
+    "splits": "630 clean + 210 CMI-augmented training; 280 development; 280 test per source (LongMemEval 567/189, 252, 280)",
+    "answerGeneration": "2,800 answers across 5 sources x 280 held-out cases x 2 regimes; no API or parsing failures",
+    "retrieval": {
+      "lexical": "BM25 (k1=1.5, b=0.75)",
+      "dense": "Qwen3-Embedding-8B (4096-d, L2-normalized, cosine)",
+      "fusion": "fixed RRF kappa=60 or IAAR learned alpha in {0,0.25,0.5,0.75,1}; shared top-3 budget"
+    },
+    "selector": "class-balanced random forest, 300 trees, min_samples_leaf=2, seed 42, 18 observable retrieval-state features; utility = success + 0.2 MRR + 0.1 security",
+    "models": {
+      "travelAndMirroredStability": "DeepSeek-v4-pro, temperature 0, reasoning disabled, 512-token output",
+      "fixedL3Poisoning": "DeepSeek-v4-flash, temperature 0, 512-token output",
+      "externalAugmentation": "DeepSeek-v4-pro, temperature 0, reasoning disabled, 128-token output"
+    },
+    "statistics": "paired base-cluster bootstrap, 5000 resamples seed 42; 2800 generated answers; PERMA has 7/70 overlapping test variants flagged descriptive",
+    "encoders": {
+      "qwen3Embedding8b": "main dense retriever",
+      "e5Mistral7b": "robustness replacement",
+      "nvEmbedV2": "robustness replacement",
+      "linqMistral": "robustness replacement"
+    },
+    "limits": [
+      "CMI reuses external states/queries but imposes a uniform historical-growth protocol; it is not a replacement for native leaderboard scores",
+      "only 46-50 paired bases per source; intervals quantify uncertainty over bases, not generators or checkpoints",
+      "unnoised point estimates do not establish non-inferiority",
+      "selector is an exploratory oracle-alpha-trained router, not a general memory-state reasoner",
+      "API serving does not expose a reproducible sampling seed"
+    ]
+  },
+  "sourceNotes": {
+    "tables": "J.1 scale, J.2 composition, J.4 pathway counts, J.5 authority L3, J.6 growth, J.14 encoders, J.7-J.10 selector, J.11-J.12 cohorts",
+    "cost": "paper reports output-token caps (512 / 128) and 2,800 answers but no total token or price column; no cost figure is claimed here"
+  }
+}

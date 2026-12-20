@@ -10911,3 +10911,40 @@ poison share drops 40% -> 20% with trusted slots 6 -> 8, while untrusted evidenc
 100% where additive weighting retains 0%; spillover fills deferred untrusted entries only when
 trusted candidates run out. None of this calls a model (CNY 0); published paper figures stay in
 `reference` only. Figure: `figures/r350-poison-utility-gate.png`.
+
+### R351 — relationship-specific memory interference and the keyed read controller
+
+R348 repaired a failed run, R349 revoked a stale precedent and R350 exposed a write-time blind
+spot to a false fact. R351 moves one step earlier still: even when every stored item is true, the
+*relationship between items* and the *access path* can degrade an agent. arXiv 2608.07622v2
+(Controlled Memory Interference in Continual LLM Agents) holds memory count fixed and adds
+records of four kinds: a matched neutral record, an unrelated record, a repeated history of the
+same state, or a same-slot competing value. Unrelated additions cost almost nothing (-0.02
+lexical, -0.18 dense plasticity at count 8), while repeated history (-0.34 / -0.46) and
+same-slot conflict (-0.50 / -0.44) suppress update plasticity. Only dense access under
+same-slot conflict also loses stability (0.92 -> 0.54, dS -0.38). Memory scale alone is
+non-monotonic and does not collapse: across loads L0-L6 lexical plasticity spans 0.12 with a
+minimum at L4 and dense spans 0.21 with a minimum at L5.
+
+The pathway identity `Pr(A) = Pr(T) * Pr(A|T)` localises which half fails. Lexical same-slot
+conflict is a pure retrieval bottleneck: target recall is 0.34, competing-only exposure 0.66,
+and conditional success 1.00 whenever the target is reached. Dense repeated history loses both:
+target recall 0.48 and conditional success 0.792. Poison acceptance follows update framing
+rather than recency (P0 -> P1 stays 2% lexical / 0% dense, persistent framing jumps to 23% /
+12%, authority correction 26% / 14%). Across four external sources lexical growth collapses
+(-0.72 to -0.94) while dense growth is mild (-0.04 to -0.12), and across four encoders
+same-slot conflict losses stay between 0.42 and 0.58 with repeated-history between 0.22 and
+0.68 — no encoding is immune.
+
+The paper's remedy is a learned lexical/dense selector trained with interference-augmented
+examples. It lifts target recall by 0.114-0.614 and noisy-update answer success by +11.4 to
++61.5pp while unnoised cohorts move at most 1.5pp; a frozen selector does not transfer across
+encoders (+0.144 on its own encoder, -0.009 / -0.003 / -0.053 elsewhere; source-retrained
++0.150 / +0.022 / +0.003). The zero-call gate (`eval/fixtures/memory-interference-gate.json`,
+14 verdicts, 39 tests) recomputes all of these from committed counts and also exercises a
+deterministic keyed read controller over nine synthetic scenarios: dedupe repeated history,
+resolve same-slot conflicts by validated recency, key-lock to the queried slot and blend
+lexical/dense weights by an observable conflict signal. Naive lexical and dense retrieval each
+reach only 33.3% top-1 with 66.7% competing adoption; the controller reaches 100% top-1 and 0%
+competing adoption. No model or embedding is called (CNY 0); published figures stay in
+`reference`. Figure: `figures/r351-memory-interference-gate.png`.

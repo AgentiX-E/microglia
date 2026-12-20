@@ -8161,3 +8161,37 @@ ledger now scans 377 modules / 114,661 lines (eval 247 / 79,122 / coupled 47; 51
 the adapter carry a written deferral, and a 52nd fails the gate). Evidence:
 `packages/microglia/src/eval/__tests__/poison-utility-gate.test.ts` (41 cases, 100/100/100/100
 coverage for the module, zero model calls, CNY 0).
+
+## R351 — memory-interference gate (relationship composition, pathway decomposition and keyed controller)
+
+`packages/microglia/src/eval/memory-interference-gate.ts` adds relationship-specific interference
+arithmetic plus deterministic retrieval filters over a committed domain-neutral fixture. Pure
+functions: `delta4(after, before)`, `percentagePoint(delta)`, `span(values)`, `minIndex(values)`,
+`reboundAfterMin(values)`, `pathwayReading(row)` computing target recall, competing-only
+exposure, conditional success, accuracy and the decomposition gap from counts,
+`detectSlotConflict(entries, targetSlot)`, `routeAlpha(entries, targetSlot, policy)`,
+`dedupeRepeatedHistory(entries)` (keep newest by recency per slot+value, ties prefer current
+then id), `resolveSlotConflicts(entries)` (keep the latest validated entry per slot and drop
+non-valid entries of slots with a validated winner), `naiveTopK(entries, k, mode)`,
+`interferenceAwareSelect(entries, targetSlot, k, policy)` (dedupe, resolve, slot key-lock,
+conflict-signal lexical/dense blend) and `evaluateController(input)`. The gate records 14
+independently falsifiable verdicts plus `replicationVerified`: memoryScaleNonMonotonic,
+relationshipDeterminesFailure, repeatedHistorySuppressesUpdate, denseConflictDegradesStability,
+pathwayDecomposesAccuracy, lexicalConflictIsPureRetrievalBottleneck, recencyAloneDoesNotDrivePoison,
+persistentFramingDrivesPoisonAcceptance, crossSourceGrowthAsymmetry, encoderLossNoImmuneEncoder,
+selectorAugmentationLiftsRetrieval, noisyUpdateAnswerGainLocalized, frozenSelectorDoesNotTransfer
+and interferenceControllerRecovers.
+
+The committed demonstration fixture reads: count-8 deltas lexical neutral 0.00 / unrelated
+-0.02 / repeated -0.34 / conflict -0.50 and dense -0.04 / -0.18 / -0.46 / -0.44; sole significant
+stability drop dense conflict dS -0.38; authority acceptance 2/2/23/26% lexical and 0/0/12/14%
+dense; growth collapse 0.72-0.86 lexical vs 0.04-0.12 dense; encoder losses repeated 0.22-0.68
+and conflict 0.42-0.58; selector recall gains 0.457 / 0.443 / 0.114 / 0.415 / 0.615, MRR gains
+0.253 / 0.168 / 0.040 / 0.135 / 0.426; cohort noisy-update gains +30.0 / +44.3 / +11.4 / +41.5 /
++61.5pp with unnoised at most +1.5pp; frozen cross-encoder deltas -0.009 / -0.003 / -0.053
+against retrained +0.150 / +0.022 / +0.003; controller naive 33.3333% vs controlled 100% (gain
+66.6667pp, competing adoption 66.6667% -> 0%). Paper figures live in `reference` only. Coupling
+ledger now scans 378 modules / 116,042 lines (eval 248 / 80,503 / coupled 48; 52 modules outside
+the adapter carry a written deferral, and a 53rd fails the gate). Evidence:
+`packages/microglia/src/eval/__tests__/memory-interference-gate.test.ts` (39 cases,
+100/100/100/100 coverage for the module, zero model calls, CNY 0).

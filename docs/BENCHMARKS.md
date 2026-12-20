@@ -324,3 +324,24 @@ screening table, stage ablation, poisoning utility, weight margin formula, mixed
 clean quality and latency/cost figures) stay reference-only and never decide a verdict; the
 occupancy rule is the paper's proposed but explicitly unimplemented remedy, exercised here only as
 a falsifiable mechanism demonstration. Figure: `figures/r350-poison-utility-gate.png`.
+
+## R351 — memory-interference gate round (no new benchmark claims)
+
+R351 adds a zero-call memory-interference gate and domain-neutral fixture; it makes no model call
+(CNY 0) and claims no leaderboard position. Readings: scale plasticity lexical 0.52 / 0.49 / 0.49
+/ 0.49 / 0.41 / 0.52 / 0.53 (min L4, span 0.12, rebound 0.12), dense 0.50 / 0.52 / 0.50 / 0.48 /
+0.39 / 0.31 / 0.38 (min L5, span 0.21, rebound 0.07); count-8 dP lexical 0.00 / -0.02 / -0.34 /
+-0.50 and dense -0.04 / -0.18 / -0.46 / -0.44 with dS dense conflict -0.38; pathway rows lexical
+matched 100/0/84/84, unrelated 100/0/82/82, repeated 66/0/75.7576/50, conflict 34/66/100/34; dense
+matched 92/2/86.9565/80, unrelated 82/18/80.4878/66, repeated 48/8/79.1667/38, conflict 54/46/
+74.0741/40 (recall / competing-only / conditional / accuracy, gap 0pp); authority 2/2/23/26 vs
+0/0/12/14%; growth lexical collapse 0.72 / 0.826 / 0.94 / 0.86 vs dense 0.04 / 0.043 / 0.12 /
+0.12; encoder losses repeated 0.22-0.68, conflict 0.42-0.58; selector R@3 gains 0.457 / 0.443 /
+0.114 / 0.415 / 0.615, MRR gains 0.253 / 0.168 / 0.04 / 0.135 / 0.426, PO gains 0.143 / 0.014 /
+0 / 0.014 / 0.357, label accuracy gains 0.114 / 0.053 / 0.114 / 0.175 / 0.125, macro-F1 gains
+0.123 / 0.149 / 0.183 / 0.195 / 0.19; noisy-update answer gains +30.0 / +44.3 / +11.4 / +41.5 /
++61.5pp; unnoised cohort deltas 0 to +1.5pp; router frozen +0.144 / -0.009 / -0.003 / -0.053,
+retrained +0.150 / +0.022 / +0.003; controller naive 33.3333% top-1 (recall 33.3333%, competing
+66.6667%) vs controlled 100% top-1 (recall 100%, competing 0%, gain 66.6667pp). The paper reports
+output-token caps (512 / 128) and 2,800 answers but no total token or price column; no cost claim
+is made.
