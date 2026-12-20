@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 374,
+  "scanned": 375,
   "totals": {
-    "modules": 374,
-    "lines": 111547,
+    "modules": 375,
+    "lines": 112504,
     "adapterLines": 1956,
-    "deferredLines": 17787,
-    "coupledShare": 0.1759
+    "deferredLines": 18744,
+    "coupledShare": 0.1829
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 244,
-      "modules": 244,
-      "lines": 76008,
+      "productionModules": 245,
+      "modules": 245,
+      "lines": 76965,
       "adapterLines": 0,
-      "deferredLines": 16963,
-      "coupled": 44
+      "deferredLines": 17920,
+      "coupled": 45
     },
     {
       "layer": "browser",
@@ -97,7 +97,7 @@
     {
       "from": "eval",
       "to": "protocol",
-      "files": 21,
+      "files": 22,
       "upward": false
     },
     {
@@ -261,7 +261,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 671,
+      "lines": 675,
       "words": [
         "sql",
         "sqlite",
@@ -551,6 +551,18 @@
       ],
       "verdict": "deferred",
       "reason": "asks `sqlShapeOf` for the columns a statement names, so the ceiling it reports uses the adapter's definition of a column rather than a second one"
+    },
+    {
+      "pkg": "eval",
+      "module": "rollback-repair-gate",
+      "path": "packages/microglia/src/eval/rollback-repair-gate.ts",
+      "lines": 953,
+      "words": [
+        "sql",
+        "nl2sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the generic rollback-repair gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it plans selective replay over provenance graphs and scores recovery arithmetic on a neutral demonstration fixture and opens nothing"
     },
     {
       "pkg": "eval",
@@ -1084,7 +1096,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "374 modules, 48 deferred with a reason"
+      "detail": "375 modules, 49 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1099,5 +1111,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 111547 production lines across 374 modules: 7 adapter modules in `sql`, 48 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 112504 production lines across 375 modules: 7 adapter modules in `sql`, 49 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

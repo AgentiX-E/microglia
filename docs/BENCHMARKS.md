@@ -259,3 +259,22 @@ recovery rate — are arithmetic over committed counts verified by
 the module), not paper figures. The paper numbers cited in `reference` (Memory Trap, PASB,
 MemSyco-Bench, The Compliance Trap, What to Admit and How to Present, More Memory Worse Agents) stay
 reference-only and never decide a verdict. Figure: `figures/r347-scope-governance-gate.png`.
+
+
+## R348 — dependency-guided rollback repair gate round (no new benchmark claims)
+
+R348 adds a zero-call rollback-repair gate and a domain-neutral demonstration fixture; it makes no
+model call (CNY 0) and claims no leaderboard position. The readings it states — controlled 150 cases
+recovery rollback 85.33% vs LLM-judge 77.33% (gain 8pp), AgentTrace-style 60.67%, full reset 40.67%,
+delete-retrieved 34%, MemAudit-style 32%, no repair 0%; calls 5.7 vs 9.8 (ratio 0.5816), replay 0.123
+vs 0.217; faulty removal 1 and benign preservation 1 (full reset benign 0, delete-retrieved 0.789);
+claim-invalidation F1 0.566 vs 0.946 disclosed; recurrence 26.56% vs judge 12.07% (gap 14.49pp, stale
+78.13%, poisoned 0%); per-fault recovery poisoned 80.95 / stale 94.12 / wrong-user 70.59 / drift 95%;
+adapted 50 cases rollback 68% vs trace 54% vs judge 26%, calls 8.22 vs judge 10.64, replay 0.179;
+ablations w/o support check 88% (benign 0.986, replay 0.154), w/o planner 71.33% (recurrence 42.99%,
+9.19 calls), w/o selective replay 84% (recurrence 7.14%, replay 0.755, 24.01 calls); derived cleanup
+141/143 supported preserved, 0 quarantined controlled, 1 adapted — are arithmetic over committed
+counts verified by `packages/microglia/src/eval/__tests__/rollback-repair-gate.test.ts` (78 cases,
+100/100/100/100 for the module), not paper figures. The paper numbers cited in `reference` (arXiv
+2608.10502 controlled, adapted, ablation and fault tables) stay reference-only and never decide a
+verdict. Figure: `figures/r348-rollback-repair-gate.png`.

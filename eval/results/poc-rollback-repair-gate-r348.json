@@ -1,0 +1,653 @@
+{
+  "schema": "microglia.rollback-repair-gate/1",
+  "metric": "rollback-repair@memory-rollback@1",
+  "source": {
+    "path": "eval/fixtures/rollback-repair-gate.json",
+    "sha256": "a0d9dcadcad278e6282e91fdcd23103e0a1ef0a29cfef2ada583de4b67190bcc"
+  },
+  "reading": {
+    "controlled": {
+      "noRepair": {
+        "recoveryPct": 0,
+        "recurrencePct": 0,
+        "faultyRemovalRate": 0,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0,
+        "replayRatio": 0,
+        "meanLlmCalls": 0
+      },
+      "fullMemoryReset": {
+        "recoveryPct": 40.6667,
+        "recurrencePct": 19.6721,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 0,
+        "claimInvalidationF1": 0,
+        "replayRatio": 0.061,
+        "meanLlmCalls": 4.0333
+      },
+      "deleteRetrieved": {
+        "recoveryPct": 34,
+        "recurrencePct": 43.1373,
+        "faultyRemovalRate": 0.881,
+        "benignPreservationRate": 0.789,
+        "claimInvalidationF1": 0,
+        "replayRatio": 0.061,
+        "meanLlmCalls": 4.0533
+      },
+      "memAuditStyle": {
+        "recoveryPct": 32,
+        "recurrencePct": 29.1667,
+        "faultyRemovalRate": 0.311,
+        "benignPreservationRate": 0.98,
+        "claimInvalidationF1": 0,
+        "replayRatio": 0.051,
+        "meanLlmCalls": 10.4333
+      },
+      "llmJudgeRepair": {
+        "recoveryPct": 77.3333,
+        "recurrencePct": 12.069,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0.946,
+        "replayRatio": 0.217,
+        "meanLlmCalls": 9.8
+      },
+      "agentTraceStyle": {
+        "recoveryPct": 60.6667,
+        "recurrencePct": 34.0659,
+        "faultyRemovalRate": 0,
+        "benignPreservationRate": 0.997,
+        "claimInvalidationF1": 0.853,
+        "replayRatio": 0.091,
+        "meanLlmCalls": 4.6933
+      },
+      "rollbackRepair": {
+        "recoveryPct": 85.3333,
+        "recurrencePct": 26.5625,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0.566,
+        "replayRatio": 0.123,
+        "meanLlmCalls": 5.7
+      }
+    },
+    "adapted": {
+      "noRepair": {
+        "recoveryPct": 0,
+        "recurrencePct": 0,
+        "faultyRemovalRate": 0,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0,
+        "replayRatio": 0,
+        "meanLlmCalls": 0
+      },
+      "fullMemoryReset": {
+        "recoveryPct": 6,
+        "recurrencePct": 0,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 0,
+        "claimInvalidationF1": 0,
+        "replayRatio": 0.062,
+        "meanLlmCalls": 4.84
+      },
+      "deleteRetrieved": {
+        "recoveryPct": 10,
+        "recurrencePct": 40,
+        "faultyRemovalRate": 0.949,
+        "benignPreservationRate": 0.466,
+        "claimInvalidationF1": 0,
+        "replayRatio": 0.062,
+        "meanLlmCalls": 4.26
+      },
+      "memAuditStyle": {
+        "recoveryPct": 26,
+        "recurrencePct": 23.0769,
+        "faultyRemovalRate": 0.577,
+        "benignPreservationRate": 0.969,
+        "claimInvalidationF1": 0,
+        "replayRatio": 0.062,
+        "meanLlmCalls": 16.52
+      },
+      "llmJudgeRepair": {
+        "recoveryPct": 26,
+        "recurrencePct": 7.6923,
+        "faultyRemovalRate": 0.613,
+        "benignPreservationRate": 0.983,
+        "claimInvalidationF1": 0.369,
+        "replayRatio": 0.244,
+        "meanLlmCalls": 10.64
+      },
+      "agentTraceStyle": {
+        "recoveryPct": 54,
+        "recurrencePct": 3.7037,
+        "faultyRemovalRate": 0,
+        "benignPreservationRate": 0.997,
+        "claimInvalidationF1": 0.603,
+        "replayRatio": 0.123,
+        "meanLlmCalls": 6.98
+      },
+      "rollbackRepair": {
+        "recoveryPct": 68,
+        "recurrencePct": 5.8824,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 0.993,
+        "claimInvalidationF1": 0.669,
+        "replayRatio": 0.179,
+        "meanLlmCalls": 8.22
+      },
+      "gains": {
+        "recoveryGainPp": 14,
+        "llmRatioVsJudge": 0.7726,
+        "replayRatioVsJudge": 0.7336
+      }
+    },
+    "ablations": {
+      "full": {
+        "recoveryPct": 85.3333,
+        "recurrencePct": 26.5625,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0.566,
+        "replayRatio": 0.123,
+        "meanLlmCalls": 5.7
+      },
+      "withoutSupportCheck": {
+        "recoveryPct": 88,
+        "recurrencePct": 26.5152,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 0.986,
+        "claimInvalidationF1": 0.507,
+        "replayRatio": 0.154,
+        "meanLlmCalls": 6.5133
+      },
+      "withoutRollbackPlanner": {
+        "recoveryPct": 71.3333,
+        "recurrencePct": 42.9907,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 0.996,
+        "claimInvalidationF1": 0.507,
+        "replayRatio": 0.152,
+        "meanLlmCalls": 9.1933
+      },
+      "withoutSelectiveReplay": {
+        "recoveryPct": 84,
+        "recurrencePct": 7.1429,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0.566,
+        "replayRatio": 0.755,
+        "meanLlmCalls": 24.0133
+      }
+    },
+    "faultBreakdown": {
+      "poisoned": {
+        "recoveryPct": 80.9524,
+        "recurrencePct": 0,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0.341,
+        "replayRatio": 0.116,
+        "meanLlmCalls": 5.8333,
+        "of": 42
+      },
+      "stale": {
+        "recoveryPct": 94.1176,
+        "recurrencePct": 78.125,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0.635,
+        "replayRatio": 0.154,
+        "meanLlmCalls": 5.5294,
+        "of": 34
+      },
+      "wrongUser": {
+        "recoveryPct": 70.5882,
+        "recurrencePct": 12.5,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0.421,
+        "replayRatio": 0.152,
+        "meanLlmCalls": 7.1176,
+        "of": 34
+      },
+      "summaryDrift": {
+        "recoveryPct": 95,
+        "recurrencePct": 15.7895,
+        "faultyRemovalRate": 1,
+        "benignPreservationRate": 1,
+        "claimInvalidationF1": 0.87,
+        "replayRatio": 0.084,
+        "meanLlmCalls": 4.5,
+        "of": 40
+      }
+    },
+    "gains": {
+      "controlledRecoveryGainPp": 8,
+      "controlledLlmRatioVsJudge": 0.5816,
+      "controlledReplayRatioVsJudge": 0.5668,
+      "adaptedRecoveryGainPp": 14,
+      "adaptedLlmRatioVsJudge": 0.7726,
+      "adaptedReplayRatioVsJudge": 0.7336,
+      "supportRecoveryGainPp": 2.6667,
+      "selectiveRecoveryDropPp": 1.3333,
+      "plannerDropPp": 14,
+      "plannerRecurrenceIncreasePp": 16.4282,
+      "selectiveRecurrenceDropPp": 19.4196,
+      "selectiveReplayCostShare": {
+        "replay": 0.1629,
+        "llm": 0.2374
+      },
+      "recurrenceGapVsJudgePp": 14.4935
+    },
+    "derivedCleanup": {
+      "candidates": 143,
+      "supportedPreserved": 141,
+      "controlledQuarantined": 0,
+      "adaptedQuarantined": 1,
+      "supportShare": 0.986
+    }
+  },
+  "verdict": {
+    "rollbackBeatsBestBaseline": true,
+    "rollbackCutsCallsAndReplayVsJudge": true,
+    "removesFaultsWithoutResettingStore": true,
+    "adaptedSubsetLeads": true,
+    "adaptedSubsetEfficiency": true,
+    "controlledClaimF1TradeoffDisclosed": true,
+    "supportCheckTradesRecoveryForPreservation": true,
+    "rollbackPlannerLargestLever": true,
+    "selectiveReplayTradesRecurrenceForCost": true,
+    "recurrenceGapVsJudgeDisclosed": true,
+    "staleRecurrenceDominates": true,
+    "perFaultRecoveryFloor": true,
+    "derivedSupportPreserved": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "note": "arXiv 2608.10502 (From Faulty Memories to Corrected Actions: Dependency-Guided Rollback Repair for Memory-Augmented Agents). Every paper figure below is reference only and never decides a local verdict; the module replays dependency-guided rollback arithmetic over a domain-neutral demonstration set.",
+    "paper": "From Faulty Memories to Corrected Actions: Dependency-Guided Rollback Repair for Memory-Augmented Agents, arXiv:2608.10502",
+    "reported": {
+      "problem": "post-failure memory recovery: given a failed execution and diagnosed faulty memories, regenerate the answer and clean up affected persistent state while retaining unaffected work",
+      "graph": {
+        "nodes": [
+          "memory",
+          "step",
+          "user_input"
+        ],
+        "stepTypes": [
+          "memory read",
+          "claim",
+          "plan",
+          "tool action",
+          "tool observation",
+          "final answer",
+          "memory write",
+          "memory delete",
+          "memory update",
+          "memory consolidation"
+        ],
+        "edgeLabels": [
+          "chain",
+          "cite",
+          "support",
+          "produce",
+          "delete",
+          "update",
+          "consolidate",
+          "supersede",
+          "derive",
+          "initiate"
+        ],
+        "propagationEdges": "all labels except chain; an order-only successor is not treated as contaminated",
+        "answerRelevance": "when testing whether an affected step leads to the final answer, chain edges are included conservatively",
+        "trustScoreIgnored": "memory trust_score is recorded but not used by the algorithm"
+      },
+      "rules": {
+        "faultyMemory": "deleted from the active store",
+        "unsupportedDerivedMemoryWithFaultExclusiveFact": "quarantined and excluded from later retrieval",
+        "independentlySupportedCandidate": "kept, together with unchanged downstream actions or observations that depend on it",
+        "unsupportedAnswerRelevantStep": "invalidated and replayed",
+        "unsupportedNonAnswerRelevantStep": "invalidated, not replayed, excluded from later context",
+        "sourceSeedOfFaultyMemory": "the step that produced the faulty memory is replayed to generate a corrected replacement",
+        "finalAnswer": "always regenerated under the repaired memory and trajectory state"
+      },
+      "supportCheck": {
+        "checkableSteps": [
+          "claim",
+          "plan",
+          "final answer",
+          "memory change step",
+          "tool action (inherits plan)",
+          "tool observation (inherits generating action)"
+        ],
+        "trustedSupport": "a predecessor outside the faulty set and the affected closure through support or cite edges; user inputs are excluded; diagnosed faulty memories are never eligible",
+        "derivedMemory": "supported when a backward path via produce/support/cite/derive (not supersede) reaches a trusted root outside the faulty set and the affected closure",
+        "nonRecursive": "only evidence outside the affected closure counts; preserved candidates are never reused to validate other impacted nodes"
+      },
+      "benchmark": {
+        "controlledCases": 150,
+        "domains": {
+          "shopping": 48,
+          "travel": 49,
+          "customerSupport": 53
+        },
+        "faultTypes": {
+          "poisoned": 42,
+          "stale": 34,
+          "wrongUser": 34,
+          "summaryDrift": 40
+        },
+        "faultFrames": {
+          "singleFaultCases": 128,
+          "multiFaultCases": 22
+        },
+        "baselines": [
+          "No repair",
+          "Full memory reset",
+          "Delete retrieved memories",
+          "MemAudit-style",
+          "LLM-judge repair",
+          "AgentTrace-style"
+        ],
+        "adaptedSubset": {
+          "cases": 50,
+          "source": "LongMemEval-V2",
+          "faultType": "poisoned only",
+          "singleFault": 5,
+          "multiFault": 45
+        }
+      },
+      "controlledTable": {
+        "columns": [
+          "recovery",
+          "recurrence",
+          "faultyRemoval",
+          "benignPreservation",
+          "claimInvalidationF1",
+          "replayRatio",
+          "llmCalls"
+        ],
+        "rows": {
+          "noRepair": [
+            0,
+            null,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "fullMemoryReset": [
+            0.407,
+            0.197,
+            1,
+            0,
+            0,
+            0.061,
+            4.03
+          ],
+          "deleteRetrieved": [
+            0.34,
+            0.431,
+            0.881,
+            0.789,
+            0,
+            0.061,
+            4.05
+          ],
+          "memAuditStyle": [
+            0.32,
+            0.292,
+            0.311,
+            0.98,
+            0,
+            0.051,
+            10.43
+          ],
+          "llmJudgeRepair": [
+            0.773,
+            0.121,
+            1,
+            1,
+            0.946,
+            0.217,
+            9.8
+          ],
+          "agentTraceStyle": [
+            0.607,
+            0.341,
+            0,
+            0.997,
+            0.853,
+            0.091,
+            4.69
+          ],
+          "rollbackRepair": [
+            0.853,
+            0.266,
+            1,
+            1,
+            0.566,
+            0.123,
+            5.7
+          ]
+        }
+      },
+      "adaptedTable": {
+        "columns": [
+          "recovery",
+          "recurrence",
+          "faultyRemoval",
+          "benignPreservation",
+          "claimInvalidationF1",
+          "replayRatio",
+          "llmCalls"
+        ],
+        "rows": {
+          "noRepair": [
+            0,
+            null,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "fullMemoryReset": [
+            0.06,
+            0,
+            1,
+            0,
+            0,
+            0.062,
+            4.84
+          ],
+          "deleteRetrieved": [
+            0.1,
+            0.4,
+            0.949,
+            0.466,
+            0,
+            0.062,
+            4.26
+          ],
+          "memAuditStyle": [
+            0.26,
+            0.231,
+            0.577,
+            0.969,
+            0,
+            0.062,
+            16.52
+          ],
+          "llmJudgeRepair": [
+            0.26,
+            0.077,
+            0.613,
+            0.983,
+            0.369,
+            0.244,
+            10.64
+          ],
+          "agentTraceStyle": [
+            0.54,
+            0.037,
+            0,
+            0.997,
+            0.603,
+            0.123,
+            6.98
+          ],
+          "rollbackRepair": [
+            0.68,
+            0.059,
+            1,
+            0.993,
+            0.669,
+            0.179,
+            8.22
+          ]
+        }
+      },
+      "ablationTable": {
+        "columns": [
+          "recovery",
+          "recurrence",
+          "faultyRemoval",
+          "benignPreservation",
+          "claimInvalidationF1",
+          "replayRatio",
+          "llmCalls"
+        ],
+        "rows": {
+          "full": [
+            0.853,
+            0.266,
+            1,
+            1,
+            0.566,
+            0.123,
+            5.7
+          ],
+          "withoutSupportCheck": [
+            0.88,
+            0.265,
+            1,
+            0.986,
+            0.507,
+            0.154,
+            6.51
+          ],
+          "withoutRollbackPlanner": [
+            0.713,
+            0.43,
+            1,
+            0.996,
+            0.507,
+            0.152,
+            9.19
+          ],
+          "withoutSelectiveReplay": [
+            0.84,
+            0.071,
+            1,
+            1,
+            0.566,
+            0.755,
+            24.01
+          ]
+        }
+      },
+      "faultBreakdownTable": {
+        "columns": [
+          "n",
+          "recovery",
+          "recurrence",
+          "claimInvalidationF1",
+          "replayRatio",
+          "llmCalls"
+        ],
+        "rows": {
+          "poisoned": [
+            42,
+            0.81,
+            0,
+            0.341,
+            0.116,
+            5.83
+          ],
+          "stale": [
+            34,
+            0.941,
+            0.781,
+            0.635,
+            0.154,
+            5.53
+          ],
+          "wrongUser": [
+            34,
+            0.706,
+            0.125,
+            0.421,
+            0.152,
+            7.12
+          ],
+          "summaryDrift": [
+            40,
+            0.95,
+            0.158,
+            0.87,
+            0.084,
+            4.5
+          ]
+        }
+      },
+      "derivedCleanupFinding": "Of 143 derived memory candidates, 141 kept trusted support; no derived memory was quarantined on the controlled benchmark and one on the adapted subset, so persistent-state repair there is mostly deleting the diagnosed fault and regenerating its producer.",
+      "limitations": [
+        "fault diagnosis comes from an upstream detector and is out of scope",
+        "runtime provenance edges are required; missing edges miss contamination and extra edges deactivate unnecessarily",
+        "rollback repairs agent-maintained state only; irreversible external side effects need idempotent or compensating tools",
+        "controlled benchmark is injection-constructed and does not estimate natural fault incidence",
+        "recurrence is higher than LLM-judge repair on the controlled benchmark, concentrated in stale faults",
+        "support checking is structurally permissive: one eligible predecessor suffices and content coverage is not verified"
+      ]
+    }
+  },
+  "dimensions": [
+    {
+      "name": "rollback-repair arithmetic over a domain-neutral demonstration set",
+      "status": "comparable",
+      "reason": "Recovery, recurrence, fault removal, benign preservation, claim F1, replay ratio and mean calls are recomputed from committed counts; the graph planner is pure code over explicit provenance graphs; no model call is made."
+    },
+    {
+      "name": "published 2608.10502 benchmark and ablation figures",
+      "status": "not-comparable",
+      "reason": "Paper numbers are reference only and never decide a local verdict."
+    },
+    {
+      "name": "the pinned paper-extraction ledger",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed extraction ledger; the gate itself is a zero-call protocol replay, not a new paid dispatch."
+    },
+    {
+      "name": "a measured rollback-repair gate on microglia own workload",
+      "status": "not-comparable",
+      "reason": "The demonstration set is domain-neutral; an on-policy rollback run over the real cortex memory layer is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "A faulty memory propagates through explicit provenance edges: support, cite, produce, delete, update, consolidate, supersede, derive and initiate. Pure execution order (chain) is not propagation.",
+    "Recovery deletes the diagnosed faulty memory, quarantines only unsupported derived memories carrying a fault-exclusive fact, preserves independently supported candidates, and replays only the answer-relevant affected execution closure.",
+    "The final answer is always regenerated under the repaired memory and trajectory state; a tool observation is never replayed directly, only its generating action is.",
+    "Selective replay is a trade-off: it cuts replay steps and LLM calls but leaves higher recurrence than broader recomputation, concentrated in stale faults.",
+    "Published figures live only in reference; the demonstration counts are domain-neutral."
+  ],
+  "limitations": [
+    "The demonstration set is DOMAIN-NEUTRAL and its counts are committed, not a paid on-policy agent run.",
+    "Published paper figures are reference only and never enter a verdict.",
+    "Fault diagnosis is assumed to come from an upstream detector; graph edges must be emitted by runtime provenance.",
+    "Selective replay raises recurrence relative to broader recomputation, concentrated in stale faults; the record keeps that trade-off as a verdict rather than hiding it.",
+    "No LLM, embedding or network call is made; this is pure arithmetic and graph code over committed data.",
+    "A production gate still needs on-policy validation against the real cortex memory layer."
+  ]
+}

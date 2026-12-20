@@ -10819,3 +10819,29 @@ personalization loses only 2.5pp; the confirmation guard cuts unsafe irreversibl
 correction by 21pp, and the strongest move is refusing to save (14% vs 34%). None of this calls a
 model (CNY 0); published paper numbers stay in `reference` only. Figure:
 `figures/r347-scope-governance-gate.png`.
+
+
+### R348 — rollback repair after a failed run (zero model calls)
+
+R347 governed what a memory may say when it is written and how it is treated when used; R348 covers
+the question that only appears after a failure has already happened: **one diagnosis says some stored
+memories are wrong, so which actions and derived memories must be undone, which survive, and what is
+replayed?** The mechanism follows arXiv 2608.10502 (dependency-guided rollback repair): a typed
+provenance graph over memories, steps and user inputs, propagation along every edge except order-only
+`chain`, independent support checked outside the affected closure, and selective replay of only the
+answer-relevant invalidated steps plus the final answer. Full reset loses benign state, deleting the
+retrieved memories leaves active derivatives behind, and an LLM judge costs more calls.
+
+The zero-call gate (`eval/fixtures/rollback-repair-gate.json`, 13 verdicts, 78 tests) shows the
+arithmetic on a domain-neutral demonstration set: on 150 controlled fault cases rollback repair
+recovers 85.33% against an LLM-judge repair's 77.33% (+8.0pp), AgentTrace-style 60.67%, full reset
+40.67%, delete-retrieved 34%, MemAudit-style 32% and no repair 0%; it removes 100% of faulty memories
+while preserving 100% of benign state (full reset preserves 0%, delete-retrieved 78.9%) with 5.7
+LLM calls against 9.8 (-41.8%) and a 0.123 replay ratio against 0.217, disclosing a lower claim-
+invalidation F1 (0.566 vs 0.946) and a higher recurrence rate (26.6% vs 12.1%, concentrated in stale
+faults at 78.1%). On the 50-case adapted subset (LongMemEval-V2 poisoned faults) rollback recovers
+68% against trace 54% and judge 26%. Ablations: removing the rollback planner drops recovery 14pp and
+lifts recurrence to 43.0%; removing the support check recovers 2.7pp more but stops preserving 1.4%
+of benign state; removing selective replay cuts recurrence to 7.1% at a 0.755 replay ratio and 24.0
+calls. None of this calls a model (CNY 0); published paper numbers stay in `reference` only. Figure:
+`figures/r348-rollback-repair-gate.png`.

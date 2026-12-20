@@ -8066,3 +8066,30 @@ only. The coupling ledger now scans 374 modules / 111,547 lines (eval 244 / 76,0
 modules outside the adapter carry a written deferral, and a 49th fails the gate). Evidence:
 `packages/microglia/src/eval/__tests__/scope-governance-gate.test.ts` (55 cases, 100/100/100/100
 coverage for the module, zero model calls, CNY 0).
+
+
+## R348 — dependency-guided rollback repair gate
+
+`packages/microglia/src/eval/rollback-repair-gate.ts` adds the post-failure recovery layer as pure
+arithmetic over a committed domain-neutral fixture. `rollbackPlan(graph)` walks a provenance graph of
+memory, step and user-input nodes connected by `chain`, `cite`, `support`, `produce`, `delete`,
+`update`, `consolidate`, `supersede`, `derive` and `initiate` edges: propagation follows every label
+except `chain`; answer relevance keeps `chain` conservatively; seeds are the producing step of each
+faulty memory (or the memory itself when injected); independent support must sit outside the affected
+closure and excludes user input, with tool actions inheriting their cited plan and observations their
+generating action; derived memories need a backward path through produce/support/cite/derive (never
+supersede) to a trusted root; supported candidates are preserved and never reused to validate others;
+unsupported derived memories carrying a fault-exclusive fact are quarantined; the final answer is
+always regenerated. The gate records 13 independently falsifiable verdicts plus
+`replicationVerified`; each verdict has a dedicated perturbing test. The demo fixture shows controlled
+recovery 85.33% vs LLM-judge 77.33% (+8.0pp) and trace 60.67%, full reset 40.67% (benign 0), delete-
+retrieved 34% (benign 0.789), MemAudit-style 32%, with 5.7 vs 9.8 LLM calls and replay 0.123 vs 0.217;
+recurrence 26.56% vs judge 12.07% disclosed, stale 78.13%, poisoned 0%; per-fault recovery 80.95 /
+94.12 / 70.59 / 95%; adapted 50-case subset 68% vs trace 54% vs judge 26%; ablations w/o support check
+88% (benign 0.986), w/o planner 71.33% (recurrence 42.99%, 9.19 calls), w/o selective replay 84%
+(recurrence 7.14%, replay 0.755, 24.01 calls); derived memories 141/143 kept support, 0 quarantined
+controlled and 1 adapted. All paper figures remain in `reference` only. The coupling ledger now scans
+375 modules / 112,504 lines (eval 245 / 76,965 / coupled 45; 49 modules outside the adapter carry a
+written deferral, and a 50th fails the gate). Evidence:
+`packages/microglia/src/eval/__tests__/rollback-repair-gate.test.ts` (78 cases, 100/100/100/100
+coverage for the module, zero model calls, CNY 0).

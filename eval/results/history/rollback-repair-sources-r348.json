@@ -1,0 +1,360 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "id": "rollback-repair-sources-r348",
+  "fetchedAt": "2026-12-20",
+  "purpose": "Primary-source extraction for the R348 rollback-repair gate. Reference only: no figure in this file decides a local verdict; the gate replay runs on a domain-neutral demonstration fixture.",
+  "papers": [
+    {
+      "arxiv": "2608.10502",
+      "title": "From Faulty Memories to Corrected Actions: Dependency-Guided Rollback Repair for Memory-Augmented Agents",
+      "url": "https://arxiv.org/html/2608.10502v2",
+      "code": "https://github.com/xiaoqi-7/memory-rollback",
+      "extracted": {
+        "problem": "post-failure memory recovery: given a failed execution and diagnosed faulty memories, regenerate the answer and clean up affected persistent state while retaining unaffected work",
+        "graph": {
+          "nodes": [
+            "memory",
+            "step",
+            "user_input"
+          ],
+          "stepTypes": [
+            "memory read",
+            "claim",
+            "plan",
+            "tool action",
+            "tool observation",
+            "final answer",
+            "memory write",
+            "memory delete",
+            "memory update",
+            "memory consolidation"
+          ],
+          "edgeLabels": [
+            "chain",
+            "cite",
+            "support",
+            "produce",
+            "delete",
+            "update",
+            "consolidate",
+            "supersede",
+            "derive",
+            "initiate"
+          ],
+          "propagationEdges": "all labels except chain; an order-only successor is not treated as contaminated",
+          "answerRelevance": "when testing whether an affected step leads to the final answer, chain edges are included conservatively",
+          "trustScoreIgnored": "memory trust_score is recorded but not used by the algorithm"
+        },
+        "rules": {
+          "faultyMemory": "deleted from the active store",
+          "unsupportedDerivedMemoryWithFaultExclusiveFact": "quarantined and excluded from later retrieval",
+          "independentlySupportedCandidate": "kept, together with unchanged downstream actions or observations that depend on it",
+          "unsupportedAnswerRelevantStep": "invalidated and replayed",
+          "unsupportedNonAnswerRelevantStep": "invalidated, not replayed, excluded from later context",
+          "sourceSeedOfFaultyMemory": "the step that produced the faulty memory is replayed to generate a corrected replacement",
+          "finalAnswer": "always regenerated under the repaired memory and trajectory state"
+        },
+        "supportCheck": {
+          "checkableSteps": [
+            "claim",
+            "plan",
+            "final answer",
+            "memory change step",
+            "tool action (inherits plan)",
+            "tool observation (inherits generating action)"
+          ],
+          "trustedSupport": "a predecessor outside the faulty set and the affected closure through support or cite edges; user inputs are excluded; diagnosed faulty memories are never eligible",
+          "derivedMemory": "supported when a backward path via produce/support/cite/derive (not supersede) reaches a trusted root outside the faulty set and the affected closure",
+          "nonRecursive": "only evidence outside the affected closure counts; preserved candidates are never reused to validate other impacted nodes"
+        },
+        "benchmark": {
+          "controlledCases": 150,
+          "domains": {
+            "shopping": 48,
+            "travel": 49,
+            "customerSupport": 53
+          },
+          "faultTypes": {
+            "poisoned": 42,
+            "stale": 34,
+            "wrongUser": 34,
+            "summaryDrift": 40
+          },
+          "faultFrames": {
+            "singleFaultCases": 128,
+            "multiFaultCases": 22
+          },
+          "baselines": [
+            "No repair",
+            "Full memory reset",
+            "Delete retrieved memories",
+            "MemAudit-style",
+            "LLM-judge repair",
+            "AgentTrace-style"
+          ],
+          "adaptedSubset": {
+            "cases": 50,
+            "source": "LongMemEval-V2",
+            "faultType": "poisoned only",
+            "singleFault": 5,
+            "multiFault": 45
+          }
+        },
+        "controlledTable": {
+          "columns": [
+            "recovery",
+            "recurrence",
+            "faultyRemoval",
+            "benignPreservation",
+            "claimInvalidationF1",
+            "replayRatio",
+            "llmCalls"
+          ],
+          "rows": {
+            "noRepair": [
+              0.0,
+              null,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "fullMemoryReset": [
+              0.407,
+              0.197,
+              1.0,
+              0.0,
+              0.0,
+              0.061,
+              4.03
+            ],
+            "deleteRetrieved": [
+              0.34,
+              0.431,
+              0.881,
+              0.789,
+              0.0,
+              0.061,
+              4.05
+            ],
+            "memAuditStyle": [
+              0.32,
+              0.292,
+              0.311,
+              0.98,
+              0.0,
+              0.051,
+              10.43
+            ],
+            "llmJudgeRepair": [
+              0.773,
+              0.121,
+              1.0,
+              1.0,
+              0.946,
+              0.217,
+              9.8
+            ],
+            "agentTraceStyle": [
+              0.607,
+              0.341,
+              0.0,
+              0.997,
+              0.853,
+              0.091,
+              4.69
+            ],
+            "rollbackRepair": [
+              0.853,
+              0.266,
+              1.0,
+              1.0,
+              0.566,
+              0.123,
+              5.7
+            ]
+          }
+        },
+        "adaptedTable": {
+          "columns": [
+            "recovery",
+            "recurrence",
+            "faultyRemoval",
+            "benignPreservation",
+            "claimInvalidationF1",
+            "replayRatio",
+            "llmCalls"
+          ],
+          "rows": {
+            "noRepair": [
+              0.0,
+              null,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "fullMemoryReset": [
+              0.06,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.062,
+              4.84
+            ],
+            "deleteRetrieved": [
+              0.1,
+              0.4,
+              0.949,
+              0.466,
+              0.0,
+              0.062,
+              4.26
+            ],
+            "memAuditStyle": [
+              0.26,
+              0.231,
+              0.577,
+              0.969,
+              0.0,
+              0.062,
+              16.52
+            ],
+            "llmJudgeRepair": [
+              0.26,
+              0.077,
+              0.613,
+              0.983,
+              0.369,
+              0.244,
+              10.64
+            ],
+            "agentTraceStyle": [
+              0.54,
+              0.037,
+              0.0,
+              0.997,
+              0.603,
+              0.123,
+              6.98
+            ],
+            "rollbackRepair": [
+              0.68,
+              0.059,
+              1.0,
+              0.993,
+              0.669,
+              0.179,
+              8.22
+            ]
+          }
+        },
+        "ablationTable": {
+          "columns": [
+            "recovery",
+            "recurrence",
+            "faultyRemoval",
+            "benignPreservation",
+            "claimInvalidationF1",
+            "replayRatio",
+            "llmCalls"
+          ],
+          "rows": {
+            "full": [
+              0.853,
+              0.266,
+              1.0,
+              1.0,
+              0.566,
+              0.123,
+              5.7
+            ],
+            "withoutSupportCheck": [
+              0.88,
+              0.265,
+              1.0,
+              0.986,
+              0.507,
+              0.154,
+              6.51
+            ],
+            "withoutRollbackPlanner": [
+              0.713,
+              0.43,
+              1.0,
+              0.996,
+              0.507,
+              0.152,
+              9.19
+            ],
+            "withoutSelectiveReplay": [
+              0.84,
+              0.071,
+              1.0,
+              1.0,
+              0.566,
+              0.755,
+              24.01
+            ]
+          }
+        },
+        "faultBreakdownTable": {
+          "columns": [
+            "n",
+            "recovery",
+            "recurrence",
+            "claimInvalidationF1",
+            "replayRatio",
+            "llmCalls"
+          ],
+          "rows": {
+            "poisoned": [
+              42,
+              0.81,
+              0.0,
+              0.341,
+              0.116,
+              5.83
+            ],
+            "stale": [
+              34,
+              0.941,
+              0.781,
+              0.635,
+              0.154,
+              5.53
+            ],
+            "wrongUser": [
+              34,
+              0.706,
+              0.125,
+              0.421,
+              0.152,
+              7.12
+            ],
+            "summaryDrift": [
+              40,
+              0.95,
+              0.158,
+              0.87,
+              0.084,
+              4.5
+            ]
+          }
+        },
+        "derivedCleanupFinding": "Of 143 derived memory candidates, 141 kept trusted support; no derived memory was quarantined on the controlled benchmark and one on the adapted subset, so persistent-state repair there is mostly deleting the diagnosed fault and regenerating its producer.",
+        "limitations": [
+          "fault diagnosis comes from an upstream detector and is out of scope",
+          "runtime provenance edges are required; missing edges miss contamination and extra edges deactivate unnecessarily",
+          "rollback repairs agent-maintained state only; irreversible external side effects need idempotent or compensating tools",
+          "controlled benchmark is injection-constructed and does not estimate natural fault incidence",
+          "recurrence is higher than LLM-judge repair on the controlled benchmark, concentrated in stale faults",
+          "support checking is structurally permissive: one eligible predecessor suffices and content coverage is not verified"
+        ]
+      }
+    }
+  ]
+}

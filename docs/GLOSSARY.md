@@ -4817,3 +4817,22 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
 - **Compliance trap** — the Entry-Propagation-Recovery pattern where agents adopt a conflicting
   memory at first exposure, repeated exposure amplifies the early error, and recovery is weak
   (arXiv 2607.10608).
+
+
+- **Faulty memory** — a stored memory diagnosed as wrong after a failed execution; it is deleted from
+  the active store and its producing step becomes the seed of the repair.
+- **Provenance graph** — typed nodes (memory, step, user input) and labelled edges (chain, cite,
+  support, produce, delete, update, consolidate, supersede, derive, initiate) recording how a run
+  produced and consumed memory; order-only `chain` edges do not propagate contamination.
+- **Affected closure** — every node reachable from a fault seed along propagation edges (all labels
+  except `chain`).
+- **Independent support** — a checkable step's predecessor outside the faulty set and the affected
+  closure through support or cite edges, with user input excluded and diagnosed memories never
+  eligible; derived memories need a backward produce/support/cite/derive path (not supersede) to a
+  trusted root.
+- **Rollback plan** — the pure result of `rollbackPlan`: affected, supported, deleted, quarantined,
+  invalidated, answer-relevant, replay, preserved and suspicious node sets.
+- **Selective replay** — re-executing only the answer-relevant invalidated steps (observations are
+  never replayed directly; their generating action is) plus the always-regenerated final answer.
+- **Recurrence** — the rate at which a repaired case fails again later, the cost side of selective
+  replay; highest for stale memories in the published mechanism.
