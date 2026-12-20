@@ -4836,3 +4836,23 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   never replayed directly; their generating action is) plus the always-regenerated final answer.
 - **Recurrence** — the rate at which a repaired case fails again later, the cost side of selective
   replay; highest for stale memories in the published mechanism.
+
+
+- **Memory pollution** — degradation caused by stale active memories that newer conflicting evidence
+  has superseded; measured by the memory pollution index, which is positive when a memory method
+  scores below having no memory at all.
+- **Keyed precedent** — a memory unit `(key, value, support, conflict, state)` whose conflict key
+  identifies the slot or tool convention it speaks about; evidence on the same key with a different
+  value conflicts.
+- **Precedent lifecycle** — Hypothesis (candidate, never retrieved), Active (retrievable) and
+  Revoked (moved to an audit archive, removed from routine retrieval but not deleted).
+- **Posterior mean** — Beta-smoothed support estimate `(support + alpha) / (support + conflict +
+  alpha + beta)` with alpha = beta = 1; drives both revocation and promotion thresholds.
+- **Revocation clause** — retire an Active precedent when its posterior drops below theta_revoke
+  after at least n_min observations, or when fewer than theta_rec of its last n_rec outcomes
+  succeeded.
+- **Trial validation** — held-out promotion check (budget 3: support, counterfactual and
+  contamination trials) requiring a positive share and at least one support success before a
+  candidate becomes Active.
+- **Key-noise durability** — how gracefully revocation degrades when conflict-key extraction is
+  perturbed; measured across 0, 5, 10 and 20 percent noise.

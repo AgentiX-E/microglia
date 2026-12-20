@@ -223,6 +223,10 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the generic rollback-repair gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
     'coupled input at runtime; it plans selective replay over provenance graphs and scores recovery ' +
     'arithmetic on a neutral demonstration fixture and opens nothing',
+  'revocable-evidence-gate':
+    'the generic revocable-evidence gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
+    'coupled input at runtime; it replays keyed precedent revocation over a neutral demonstration fixture ' +
+    'and opens nothing',
 };
 
 /** One production module, as the walker found it. */

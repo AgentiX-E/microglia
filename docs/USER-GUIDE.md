@@ -10845,3 +10845,32 @@ lifts recurrence to 43.0%; removing the support check recovers 2.7pp more but st
 of benign state; removing selective replay cuts recurrence to 7.1% at a 0.755 replay ratio and 24.0
 calls. None of this calls a model (CNY 0); published paper numbers stay in `reference` only. Figure:
 `figures/r348-rollback-repair-gate.png`.
+
+
+### R349 — revoking stale memories under conflict (zero model calls)
+
+R348 repaired state after a failed run; R349 covers the failure that starts before any run fails:
+**the world changes and a stored precedent for the same key is now false, yet retrieval keeps
+serving it.** arXiv 2608.07429v2 (TEPA) reports that under a full regime reversal append-only and
+last-write-wins memory score 0.210 against 0.309 for an agent with no memory at all, because the
+stale active precedent still wins retrieval and the policy follows it. The mechanism lifts validity
+to an explicit lifecycle state: keyed precedents in Hypothesis, Active or Revoked states, a Beta
+posterior q = (support + 1) / (support + conflict + 2), revocation when the posterior falls below
+0.3 after at least 5 observations or when fewer than 0.34 of the last 3 outcomes succeed, and
+promotion only when support reaches 3 and either the posterior reaches 0.6 or a three-trial held-out
+check passes; revoked precedents move to an audit archive instead of being deleted.
+
+The zero-call gate (`eval/fixtures/revocable-evidence-gate.json`, 13 verdicts, 50 tests) shows the
+arithmetic on a domain-neutral demonstration set: after a controlled reversal append-only and
+last-write-wins recover 21% against 31% for no memory (pollution index +0.3226) while revocation
+holds 95%; the executable file/tool setting mirrors it (20.5% vs 30% vs 95%, index +0.3167); without
+the revocation clause the score collapses by 74pp to 21%, and selective revocation beats global
+reset by 15.5pp over reactive forgetting and 14pp over an oracle reset. Preference updates reach 91%
+with trial validation against 80% without it, 68.5% for last-write-wins and 83.5% for no memory;
+clean single-hop fact replacement ties last-write-wins at 89% while beating no-revocation by 26pp;
+multi-hop retrieval does not benefit (TEPA 4% vs append-only 8%) and 262k contexts collapse to 0%,
+so revocation is a memory-state operation, not a retrieval planner. Under 20% key-extraction noise
+revocation still records 77.5% against 21.5% for append-only; compared with last-write-wins it pays
++16.6% to +17.1% update cost and 0.75x-0.90x query cost, while append-only query cost grows
+3814.7x (100k) to 13309.8x (1M) beyond it. None of this calls a model (CNY 0); published paper
+numbers stay in `reference` only. Figure: `figures/r349-revocable-evidence-gate.png`.

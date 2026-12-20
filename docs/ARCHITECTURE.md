@@ -8093,3 +8093,36 @@ controlled and 1 adapted. All paper figures remain in `reference` only. The coup
 written deferral, and a 50th fails the gate). Evidence:
 `packages/microglia/src/eval/__tests__/rollback-repair-gate.test.ts` (78 cases, 100/100/100/100
 coverage for the module, zero model calls, CNY 0).
+
+
+## R349 — revocable-evidence gate (keyed precedent lifecycle under stale-memory drift)
+
+`packages/microglia/src/eval/revocable-evidence-gate.ts` adds the stale-memory revocation layer as
+pure keyed-precedent code and arithmetic over a committed domain-neutral fixture. Pure functions:
+`isKeyConflict(keyA, valueA, keyB, valueB)` (same key, different value), `posteriorMean(precedent,
+policy)` = (support + alpha) / (support + conflict + alpha + beta), `recentSuccessRate(recent)`,
+`shouldRevoke(precedent, recent, policy)` (posterior below theta after min observations, or recent
+window rate below the floor), `promotionReady(precedent, policy, trialPassed)` (support reaches the
+proposal threshold and posterior reaches theta or the held-out trial passed),
+`trialValidationPasses(trial, policy)` (positive share and support successes),
+`monotoneNonIncreasing(values)`, `memoryPollutionIndex(noMemoryRate, memoryRate)` (positive means
+worse than no memory), `retrieveActive(store, key)` (Active only, archive excluded) and
+`replayLifecycle(events, policy)` (precedent store with active, revoked, hypotheses and recent
+windows; conflicting observations increment conflict and can revoke, successful observations build
+candidate hypotheses and promote them through posterior or trial evidence). The gate records 13
+independently falsifiable verdicts plus `replicationVerified`: staleMemoryWorseThanNoMemory,
+revocationBeatsBaselines, revocationBeatsNoMemory, executableDriftReplicates,
+withoutRevocationCollapses, selectiveRevocationBeatsGlobalReset, freshMemoryRetainedValue,
+preferenceTrialValidationHelps, cleanSingleHopParity, keyNoiseDurability,
+boundaryMultiHopCeilingDisclosed, longContextDegradesDisclosed and lifecycleCostBounded. The demo
+fixture shows controlled reversal append-only 21%, last-write-wins 21%, no memory 31%, reactive
+forgetting 79.5%, oracle reset 81% and revocation 95% (pollution indices 0.3226 / 0.3167);
+preference 91% vs 80% without trial vs 68.5% LWW vs 83.5% no memory; clean single-hop 89% parity
+with LWW and 26pp over no-revocation; multi-hop 4% vs 8% append-only; 32k 68%; 262k 0%; key noise
+95 / 91 / 88.5 / 77.5% against append-only 21 / 21 / 21 / 21.5%; update premium 17.09% (100k) and
+16.59% (1M) over LWW with query ratios 0.8963 and 0.7544 and append query blowups 3814.68x and
+13309.80x; derived trial share 2/3 passes. All paper figures remain in `reference` only. The
+coupling ledger now scans 376 modules / 113,509 lines (eval 246 / 77,970 / coupled 46; 50 modules
+outside the adapter carry a written deferral, and a 51st fails the gate). Evidence:
+`packages/microglia/src/eval/__tests__/revocable-evidence-gate.test.ts` (50 cases, 100/100/100/100
+coverage for the module, zero model calls, CNY 0).

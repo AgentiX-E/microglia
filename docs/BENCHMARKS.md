@@ -278,3 +278,24 @@ counts verified by `packages/microglia/src/eval/__tests__/rollback-repair-gate.t
 100/100/100/100 for the module), not paper figures. The paper numbers cited in `reference` (arXiv
 2608.10502 controlled, adapted, ablation and fault tables) stay reference-only and never decide a
 verdict. Figure: `figures/r348-rollback-repair-gate.png`.
+
+
+## R349 — revocable-evidence gate round (no new benchmark claims)
+
+R349 adds a zero-call revocable-evidence gate and a domain-neutral demonstration fixture; it makes
+no model call (CNY 0) and claims no leaderboard position. The readings it states — controlled
+reversal append-only 21%, last-write-wins 21%, no memory 31%, reactive forgetting 79.5%, oracle
+reset 81%, revocation 95%, pollution index 0.3226 / 0.3167, gain 74pp over the best baseline and
+64pp over no memory; without revocation 21% (collapse 74pp, slack 0pp); executable reversal 20.5 /
+20.5 / 30 / 95% (gain 74.5pp); fresh stable phase 95 / 95 / 95 / 31% (advantage 64pp); preference
+14 / 68.5 / 83.5 / 80 / 91% with trial validation 2/3 share 0.6667 passing and trial gain 11pp;
+clean single-hop 89 / 89% parity, no-revocation 63%, append 58.3333%, gain 26pp; multi-hop TEPA 4%
+vs append 8% (delta -4pp); long context 32k 68% and 262k 0%; key noise TEPA 95 / 91 / 88.5 / 77.5%
+vs append-only 21 / 21 / 21 / 21.5% (advantage 56pp, degradation 17.5pp); scalability update premium
+17.0909% (100k) and 16.5909% (1M), query ratio 0.8963 and 0.7544, append query blowup 3814.6806x
+and 13309.8007x — are arithmetic over committed counts verified by
+`packages/microglia/src/eval/__tests__/revocable-evidence-gate.test.ts` (50 cases, 100/100/100/100
+for the module), not paper figures. The paper numbers cited in `reference` (arXiv 2608.07429v2
+main table, reversal, executable, preference, single-hop, ablation, boundary, key-noise and
+scalability tables, including the Table 2 preference value 0.872 beside the text value 0.910) stay
+reference-only and never decide a verdict. Figure: `figures/r349-revocable-evidence-gate.png`.

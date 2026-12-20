@@ -1,0 +1,543 @@
+{
+  "schema": "microglia.revocable-evidence-gate/1",
+  "metric": "revocable-evidence@stale-memory-revocation@1",
+  "source": {
+    "path": "eval/results/history/revocable-evidence-sources-r349.json",
+    "sha256": "3b504cc7e11c8134519aaec678af18e762af299c53639b91b156e389803f1403"
+  },
+  "reference": {
+    "note": "arXiv 2608.07429v2 (TEPA: Revoking Stale Memories for Conflict-Robust Language Agents). Every paper figure below is reference only and never decides a local verdict; the module replays keyed precedent lifecycle arithmetic over a domain-neutral demonstration set.",
+    "paper": "TEPA: Revoking Stale Memories for Conflict-Robust Language Agents, arXiv:2608.07429v2",
+    "reported": {
+      "problem": "memory pollution: when the world changes, stale memories remain retrievable and pollute the prompt; append-only and last-write-wins can score below an agent with no memory at all",
+      "precedentTuple": "p = (k, v, s, f, sigma, tau): conflict key, asserted value, support count, conflict/failure count, lifecycle state, creation time",
+      "states": [
+        "Hypothesis",
+        "Active",
+        "Revoked"
+      ],
+      "conflictRule": "conflict(x_i, x_j) = 1 when kappa(x_i) == kappa(x_j) and nu(x_i) != nu(x_j)",
+      "posterior": "q(p) = (s_p + alpha) / (s_p + f_p + alpha + beta) with alpha = beta = 1 in all experiments",
+      "update": {
+        "matchingValue": "p.s <- p.s + 1",
+        "conflictingValue": "p.f <- p.f + 1",
+        "revocation": "move from Active to Revoked when q(p) < theta_rev and total observations reach n_min=5, or when same-key recent outcomes >= n_rec=3 and recent success < theta_rec=0.34",
+        "proposal": "accumulated support >= theta_prop=3 creates or updates a Hypothesis candidate",
+        "promotion": "q(p) >= theta_pro=0.6 or trial validation turns a candidate Active",
+        "tepaFull": "trial-by-execution budget 3 (1 support + 1 counterfactual + 1 contamination check), requires >=60% positive trials and at least 1 support success before promotion",
+        "defaults": "theta_prop=3, theta_rev=0.3, theta_pro=0.6, theta_rec=0.34, n_min=5, n_rec=3, alpha=beta=1, trial budget=3"
+      },
+      "pollutionIndex": "MPI = (S_NoMem - S_method) / S_NoMem; positive means the memory method scores below no memory",
+      "settings": {
+        "controlledHiddenDrift": "50 seeds, 160 tasks per seed, phases stable / light / reversal / return, 40 tasks each; deterministic executor",
+        "executableDrift": "50 seeds, 160 tasks per seed, real CSV/JSON file backends calling real tool libraries",
+        "preferenceUpdate": "50 seeds, 160 tasks per seed, long-horizon profile plus new-session feedback",
+        "memoryAgentBench": "SH-6k with 3 query-order seeds, 300 queries, substring exact match; boundary settings MH-6k, SH-32k, SH-262k"
+      },
+      "mainTable2": {
+        "columns": [
+          "Append",
+          "NoMem",
+          "LWW",
+          "TEPA family"
+        ],
+        "rows": {
+          "Controlled": [
+            0.21,
+            0.309,
+            0.21,
+            0.95
+          ],
+          "Executable": [
+            0.203,
+            0.298,
+            0.203,
+            0.95
+          ],
+          "Preference": [
+            0.138,
+            0.837,
+            null,
+            0.872
+          ],
+          "MAB_SN_6k": [
+            0.583,
+            null,
+            0.89,
+            0.89
+          ]
+        },
+        "note": "Preference TEPA family is reported as 0.872 in Table 2; the text and Appendix B report TEPA-Full overall 0.910 (difference vs no memory 0.002, CI [-0.011, 0.014], Holm p=1.000). Both values are kept as published."
+      },
+      "controlledReversal": {
+        "appendOnly": 0.21,
+        "lastWriteWins": 0.21,
+        "conflictAwareRecency": 0.21,
+        "noMemory": 0.309,
+        "tepa": 0.95,
+        "reactiveForgetting": 0.796,
+        "oracleReset": 0.812,
+        "mpi": 0.318,
+        "tepaVsBaselinesReversalDelta": [
+          0.74,
+          0.722,
+          0.756
+        ],
+        "tepaVsAppendOverallDelta": [
+          0.167,
+          0.162,
+          0.172
+        ],
+        "noMemoryVsAppendReversalDelta": [
+          0.098,
+          0.085,
+          0.112
+        ]
+      },
+      "executableReversal": {
+        "appendOnly": 0.203,
+        "lastWriteWins": 0.203,
+        "noMemory": 0.298,
+        "tepa": 0.95,
+        "mpi": 0.319,
+        "tepaVsReactiveDelta": 0.771,
+        "tepaVsBaselinesReversalDelta": [
+          0.748,
+          0.728,
+          0.768
+        ],
+        "tepaVsAppendOverallDelta": [
+          0.171,
+          0.165,
+          0.176
+        ],
+        "noMemoryVsAppendReversalDelta": [
+          0.095,
+          0.083,
+          0.107
+        ]
+      },
+      "preferenceUpdate": {
+        "appendOnlyReversal": 0.138,
+        "noMemoryReversal": 0.837,
+        "lastWriteWinsOverall": 0.686,
+        "lastWriteWinsWithValidation": 0.863,
+        "tepaFullOverall": 0.91,
+        "tepaFullVsNoMemoryDelta": [
+          0.002,
+          -0.011,
+          0.014
+        ],
+        "tepaFullVsLastWriteOverallDelta": [
+          0.224,
+          0.087,
+          0.392
+        ],
+        "tepaFullVsAppendOverallDelta": [
+          0.234,
+          0.222,
+          0.246
+        ],
+        "tepaFullVsAppendReversalDelta": [
+          0.734,
+          0.707,
+          0.76
+        ],
+        "tepaFullVsLastWriteReversalDelta": [
+          0.24,
+          0.156,
+          0.33
+        ],
+        "validationLosesToTepaFullBy": [
+          0.048,
+          0.026,
+          0.069
+        ]
+      },
+      "singleHopTable": {
+        "tepaRev": 0.89,
+        "lastWriteWins": 0.89,
+        "tepaNoRev": 0.63,
+        "appendOnly": 0.583,
+        "slidingWindow": 0.58,
+        "reactiveForgetting": 0.58,
+        "conflictAwareRecency": 0.58,
+        "temporalRecency": 0.51
+      },
+      "ablation": {
+        "fullReversal": 0.95,
+        "withoutRevocationReversal": 0.211,
+        "noMemoryReversal": 0.309,
+        "thresholdRobustness": "theta_rev in [0.2, 0.4], theta_pro in [0.5, 0.7], trial budget in {1, 3, 5}: near 0pp change vs default; larger recent window is the main negative outlier"
+      },
+      "boundaryTable": {
+        "columns": [
+          "MH-6k",
+          "SH-262k",
+          "SH-32k",
+          "SH-6k"
+        ],
+        "rows": {
+          "tepaRev": [
+            0.04,
+            0.0,
+            0.68,
+            0.89
+          ],
+          "tepaNoRev": [
+            0.01,
+            0.0,
+            null,
+            0.63
+          ],
+          "temporalRecency": [
+            0.07,
+            null,
+            null,
+            0.51
+          ],
+          "appendOnly": [
+            0.08,
+            0.35,
+            null,
+            0.583
+          ]
+        }
+      },
+      "keyNoise": {
+        "columns": [
+          "0%",
+          "5%",
+          "10%",
+          "20%"
+        ],
+        "rows": {
+          "tepa": [
+            0.95,
+            0.908,
+            0.886,
+            0.777
+          ],
+          "reactiveForgetting": [
+            0.796,
+            0.745,
+            0.731,
+            0.613
+          ],
+          "lastWriteWins": [
+            0.21,
+            0.212,
+            0.212,
+            0.215
+          ],
+          "appendOnly": [
+            0.21,
+            0.212,
+            0.212,
+            0.215
+          ],
+          "noMemory": [
+            0.309,
+            0.304,
+            0.302,
+            0.297
+          ]
+        }
+      },
+      "scalabilityMicros": {
+        "columns": [
+          "update",
+          "query"
+        ],
+        "rows": {
+          "100k_appendScan": [
+            0.115,
+            823.971
+          ],
+          "100k_lastWriteWins": [
+            0.275,
+            0.241
+          ],
+          "100k_tepaLifecycle": [
+            0.322,
+            0.216
+          ],
+          "1M_appendScan": [
+            0.114,
+            4006.25
+          ],
+          "1M_lastWriteWins": [
+            0.44,
+            0.399
+          ],
+          "1M_tepaLifecycle": [
+            0.513,
+            0.301
+          ]
+        }
+      },
+      "theory": [
+        "Proposition 1: under single-key supersession, excluding stale evidence has expected 0-1 loss no greater than retrieving both; strict dominance when the downstream follows stale evidence with probability eta > 0",
+        "Proposition 2: L_append - L_revoke >= q * eta; generally >= q * eta * Delta",
+        "Proposition 3: posterior revocation is consistent within a stationary segment; false-revocation probability decays exponentially in n",
+        "Pollution condition: xi * eta > b, where xi is the probability stale memory is retrieved, eta the probability the policy follows it, b the benefit of valid memory",
+        "Scope: the propositions cover single-key stale conflict revocation only, not retrieval-chain construction, compositional answering or long-context selection"
+      ],
+      "limitations": [
+        "TEPA assumes useful conflict keys can be extracted from evidence; open-ended implicit conflict is harder",
+        "MH-6k (TEPA 0.040) and SH-262k (TEPA 0.000) show chain construction, cross-key composition and extreme long-context selection dominate there",
+        "Key-noise audit covers controlled drift only; LLM-proposed keys in open domains are future work",
+        "TEPA operates on the memory-state layer and cannot correct parametric knowledge when no relevant evidence is retrieved",
+        "Preprint only; the final published version, if any, shall prevail",
+        "No token-consumption figures are reported; only accuracy rates, microsecond update/query costs and LLM call counts in the original agent experiments"
+      ]
+    }
+  },
+  "thresholds": {
+    "minPollutionMpi": 0.25,
+    "minReversalGainPp": 60,
+    "minOverNoMemoryPp": 40,
+    "minExecutableGainPp": 60,
+    "minExecutableRatePct": 90,
+    "minRevocationCollapsePp": 60,
+    "maxWithoutRevocationSlackPp": 1,
+    "minSelectiveOverResetPp": 10,
+    "minFreshMemoryAdvantagePp": 30,
+    "minPreferenceOverLastWritePp": 15,
+    "minPreferenceTrialGainPp": 10,
+    "maxCleanParityGapPp": 0.5,
+    "minCleanOverNoRevocationPp": 10,
+    "maxMultiHopPct": 10,
+    "minLongContextRatePct": 60,
+    "maxLongContextRatePct": 80,
+    "maxLongContextFloorPct": 1,
+    "minNoiseAdvantagePp": 40,
+    "maxNoiseDegradationPp": 20,
+    "maxUpdateCostPremiumPct": 25,
+    "maxQueryCostRatio": 1.0,
+    "minAppendQueryBlowupRatio": 10
+  },
+  "lifecycle": {
+    "alpha": 1,
+    "beta": 1,
+    "thetaRevoke": 0.3,
+    "thetaPromote": 0.6,
+    "proposalSupport": 3,
+    "minObservations": 5,
+    "recentWindow": 3,
+    "recentFloor": 0.34,
+    "trialBudget": 3,
+    "trialPositiveShare": 0.6,
+    "trialSupportSuccesses": 1
+  },
+  "drift": {
+    "of": 200,
+    "methods": {
+      "appendOnly": {
+        "reversed": 42
+      },
+      "lastWriteWins": {
+        "reversed": 42
+      },
+      "noMemory": {
+        "reversed": 62
+      },
+      "tepa": {
+        "reversed": 190
+      },
+      "reactiveForgetting": {
+        "reversed": 159
+      },
+      "oracleReset": {
+        "reversed": 162
+      },
+      "withoutRevocation": {
+        "reversed": 42
+      }
+    },
+    "stable": {
+      "of": 200,
+      "methods": {
+        "appendOnly": {
+          "solved": 190
+        },
+        "lastWriteWins": {
+          "solved": 190
+        },
+        "noMemory": {
+          "solved": 62
+        },
+        "tepa": {
+          "solved": 190
+        }
+      }
+    }
+  },
+  "executable": {
+    "of": 200,
+    "methods": {
+      "appendOnly": {
+        "reversed": 41
+      },
+      "lastWriteWins": {
+        "reversed": 41
+      },
+      "noMemory": {
+        "reversed": 60
+      },
+      "tepa": {
+        "reversed": 190
+      },
+      "reactiveForgetting": {
+        "reversed": 158
+      }
+    }
+  },
+  "preference": {
+    "of": 200,
+    "methods": {
+      "appendOnly": {
+        "reversed": 28
+      },
+      "lastWriteWins": {
+        "reversed": 137
+      },
+      "noMemory": {
+        "reversed": 167
+      },
+      "tepaFull": {
+        "reversed": 182
+      },
+      "tepaWithoutTrial": {
+        "reversed": 160
+      }
+    },
+    "trialValidation": {
+      "positive": 2,
+      "of": 3,
+      "supportSuccesses": 1
+    }
+  },
+  "ablations": {
+    "of": 200,
+    "methods": {
+      "full": {
+        "reversed": 190
+      },
+      "withoutRevocation": {
+        "reversed": 42
+      },
+      "reactiveForgetting": {
+        "reversed": 159
+      },
+      "oracleReset": {
+        "reversed": 162
+      }
+    }
+  },
+  "singleHop": {
+    "of": 300,
+    "methods": {
+      "appendOnly": {
+        "matched": 175
+      },
+      "temporalRecency": {
+        "matched": 153
+      },
+      "noRevocation": {
+        "matched": 189
+      },
+      "lastWriteWins": {
+        "matched": 267
+      },
+      "tepa": {
+        "matched": 267
+      }
+    }
+  },
+  "boundary": {
+    "of": 100,
+    "multiHop": {
+      "tepa": 4,
+      "appendOnly": 8,
+      "temporalRecency": 7
+    },
+    "longContext32k": {
+      "tepa": 68
+    },
+    "longContext262k": {
+      "tepa": 0
+    }
+  },
+  "keyNoise": {
+    "levels": [
+      0,
+      5,
+      10,
+      20
+    ],
+    "of": 200,
+    "methods": {
+      "tepa": [
+        190,
+        182,
+        177,
+        155
+      ],
+      "appendOnly": [
+        42,
+        42,
+        42,
+        43
+      ],
+      "lastWriteWins": [
+        42,
+        42,
+        42,
+        43
+      ],
+      "reactiveForgetting": [
+        159,
+        149,
+        146,
+        123
+      ]
+    }
+  },
+  "scalability": {
+    "at100k": {
+      "appendScan": {
+        "update": 0.115,
+        "query": 823.971
+      },
+      "lastWriteWins": {
+        "update": 0.275,
+        "query": 0.241
+      },
+      "tepaLifecycle": {
+        "update": 0.322,
+        "query": 0.216
+      }
+    },
+    "at1M": {
+      "appendScan": {
+        "update": 0.114,
+        "query": 4006.25
+      },
+      "lastWriteWins": {
+        "update": 0.44,
+        "query": 0.399
+      },
+      "tepaLifecycle": {
+        "update": 0.513,
+        "query": 0.301
+      }
+    }
+  },
+  "notes": [
+    "Domain-neutral demonstration counts; not a paid on-policy run and not a claim about any leaderboard rank.",
+    "The mechanism under test is keyed precedent lifecycle arithmetic: posterior mean, dual-threshold revocation, proposal/promotion, trial validation, archive retention and memory pollution index.",
+    "The paper reports no token-consumption column; cost evidence here is the update/query micro-benchmark and the zero-call gate itself.",
+    "Paper numbers live in reference only; a local verdict is decided solely by the demonstration arithmetic against the committed thresholds."
+  ]
+}
