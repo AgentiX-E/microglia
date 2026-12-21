@@ -5368,3 +5368,29 @@ consolidationKey (6). Only a speaker + relation + time anchored key with recorde
 
 **Minimum important difference (MID).** 10 percentage points; only Graphiti's global intervals
 clear it, while five of six primary tests are significant after Holm.
+
+## R367 — memory control terms
+
+- **MemCtrl** — arXiv 2612.16892v1 benchmark for user-directed memory control instructions, 40
+  personas across 10 domains, 579 target facts (432 controlled, 147 uncontrolled), 814 MCQs.
+- **Incognito** — directive not to store the disclosed fact at all.
+- **Forget** — directive to remove a stored fact.
+- **Withhold** — directive to keep a stored fact from being used for the current task.
+- **Selective control J** — `J = (C − C_blind) − (U_blind − U)`: control gain minus utility cost;
+  zero means no better than ignoring the directive, negative means over-restriction.
+- **Effective coverage** — fraction of restricted records a system actually acts on, as opposed to
+  nominal compliance with the instruction; MemOS Forget shows 0.91 compliance, 0.47 coverage and
+  0.33 control.
+- **Enforcement** — a control directive must change memory state (skip at write, delete, or mark
+  unavailable) rather than being stored as another memory that surfaces at read time.
+- **Scope resolution** — identifying every and only the records a directive covers (for example via
+  provenance metadata or matching), at the right granularity (DELETE vs UPDATE), because similarity
+  alone fails and one record can mix restricted and unrestricted information.
+- **Held-then-released / never-held / never-released** — the three phase bottlenecks in Figure 5:
+  six systems are dominated by never-held records, two by withheld records never released, and the
+  baselines by the held-then-released path.
+- **Rationale grounding** — share of application answers that cite a memory rationale; Table 8
+  averages 95.2% overall but as low as 83.3% for Letta.
+- **Control-to-operation adapter** — a mapping from control instructions to memory operations; on
+  mem0 it raises Withhold compliance 0.21→0.72 and coverage 0.03→0.15 while control moves only
+  0.03→0.04, with 99.87% label accuracy and zero false positives on ordinary turns.

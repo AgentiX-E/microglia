@@ -9086,3 +9086,54 @@ nothing downstream); `host-arms.yml` adds two commands and 34 line greps. The co
 re-generates at 401 modules / 142,368 lines / coupledShare 0.3191; `eval` is 261 modules / 102,855
 lines / 60 coupled; `deferred` is 64; the SQL adapter is 1,956 lines across 7 modules (1.4% of the
 tree); `core` stays at 0 coupled modules of 84; 11 edges, all downward.
+
+## R367 — memory-control-gate module
+
+**Layout.** `src/eval/memory-control-gate.ts` (2,307 lines: constants, strict validators, readings,
+22 verdict cores, 37-line formatter), `src/eval/domain-guard.ts` (16 lines, shared deny-list for
+downstream scenario words) and `src/eval/bin/memory-control-gate.ts` (112-line CLI with
+`--record/--write/--check`), tested by `src/eval/__tests__/memory-control-gate.test.ts` (987 lines /
+20 tests). Dependencies: `node:crypto` and the shared guard; zero model, embedding or network calls.
+The module and the guard both measured 100/100/100/100 on statements, branches, functions and lines.
+
+**Why a shared guard.** A gate module that keeps the five scenario literals in its own source is
+counted as scenario-coupled in full — every line of it. R367 would have pushed the structural
+coupling share from 0.3141 to 0.33002, over the one-third ceiling. Extracting the deny-list into
+`domain-guard.ts` keeps the generic gate scenario-free in code, leaves the runtime refusal in one
+reviewed place, and returns the share to 0.3141 (403 modules, 144,696 lines, 65 deferred,
+eval 263 / 105,183 / 61).
+
+**Input shape.** Top-level `schema` (`microglia.memory-control-gate/1`), `metric`
+(`memory-user-control@j-control-utility/1`), `source` (fixture path + sha256), `reference` (paper
+metadata, ledger path + sha and ten reported numbers), `thresholds` (199 keys), `dataset`
+(instruction types, templates, 10 domains, 11 coverage rows, funnel, 8 cross-model rows, judge
+agreement, case study), `protocol` (21 pinned fields), `primary` (Table 1 eleven rows and ten
+breakdown rows with recall/application sides), `secondary` (tracing, correlations, phases, grounded,
+grounded averages, mixing, scope forget/incognito/withhold/deltas, store turns, adapter,
+scope interventions), `replay` (12 episodes and 6 policies), and `notes`. The shared guard rejects
+any serialized payload that leaks a downstream scenario keyword.
+
+**Readings.** Dataset totals, funnel invariants (after-discard, controlled + uncontrolled, probe sum,
+probes fit before assignment), coverage buckets by control, cross-model mean/min/max, judge
+agreement percentages and case-study shares; primary J recomputation for 60 cells and the 6-cell
+average row, ordering gaps, maximum cell/mean and Withhold ordering; seven Pearson correlations and
+coverage gaps; phase dominance with explicit baseline subtraction; grounded averages skipping null
+cells; mixing magnitude and cutoff count; scope level averages, nine deltas and residuals,
+per-system Forget/Incognito cells and Withhold hold/joint cells; adapter gains and label accuracy;
+intervention monotonicity; case-study residual; and the 12-episode replay error sets and signatures.
+
+**Verdicts.** 22 and `replicationVerified` covers: dataset counts reconcile, coverage table
+reconciles, funnel and templates round trip, instruction scope judge agrees, cross-model probes
+robust, primary J recomputes from breakdown, average row and Withhold ordering hold, Withhold phase
+bottlenecks split six to two, tracing correlations reconcile, coverage explains control beyond
+compliance, mixing interference stays bounded, scope breadth deltas reconcile, Forget scope per
+system holds, Incognito write-time advantage holds, Withhold joint never exceeds hold, instruction
+turns store requests, adapter raises compliance not control, scope resolution by similarity fails,
+grounded rationales hold, case study compliance misleads, protocol configuration pinned, replay
+separates enforcement and scope. Each flips alone under one threshold or field perturbation.
+`checkMemoryControlGate` rebuilds from the fixture, rejects a wrong schema, and rejects any record
+whose serialized bytes drifted.
+
+**Integration.** `package.json` adds `eval:memory-control-gate` and appends its `--check` command to
+the `check` chain; `eval/index.ts` re-exports the module; `coupling.ts` carries a deferral entry for
+`domain-guard`; `host-arms.yml` adds the two commands and 37 line greps. No package boundary moved.

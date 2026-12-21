@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 401,
+  "scanned": 403,
   "totals": {
-    "modules": 401,
-    "lines": 142368,
+    "modules": 403,
+    "lines": 144696,
     "adapterLines": 1956,
-    "deferredLines": 43602,
-    "coupledShare": 0.3191
+    "deferredLines": 43622,
+    "coupledShare": 0.3141
   },
   "layers": [
     {
@@ -49,12 +49,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 261,
-      "modules": 261,
-      "lines": 102855,
+      "productionModules": 263,
+      "modules": 263,
+      "lines": 105183,
       "adapterLines": 0,
-      "deferredLines": 42778,
-      "coupled": 60
+      "deferredLines": 42798,
+      "coupled": 61
     },
     {
       "layer": "browser",
@@ -294,7 +294,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 739,
+      "lines": 742,
       "words": [
         "sql",
         "sqlite",
@@ -339,6 +339,18 @@
       ],
       "verdict": "deferred",
       "reason": "the same differ over a pair of corpora; it reads two documents and computes a delta"
+    },
+    {
+      "pkg": "eval",
+      "module": "domain-guard",
+      "path": "packages/microglia/src/eval/domain-guard.ts",
+      "lines": 17,
+      "words": [
+        "sql",
+        "nl2sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the shared downstream-domain deny-list holds the scenario words in one place so generic gates can refuse a coupled input at runtime; it opens no database, runs no query and carries no domain logic"
     },
     {
       "pkg": "eval",
@@ -1297,7 +1309,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "401 modules, 64 deferred with a reason"
+      "detail": "403 modules, 65 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1312,5 +1324,5 @@
       "detail": "84 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 142368 production lines across 401 modules: 7 adapter modules in `sql`, 64 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 144696 production lines across 403 modules: 7 adapter modules in `sql`, 65 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
 }

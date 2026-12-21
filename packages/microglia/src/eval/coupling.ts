@@ -284,6 +284,9 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the generic speaker-relative merge gate carries a domain-keyword deny-list (sql, nl2sql) only ' +
     'to refuse a coupled input at runtime; it replays reported census, primary, audit and cost tables ' +
     'and a deterministic keying replay over neutral episodes and opens nothing',
+  'domain-guard':
+    'the shared downstream-domain deny-list holds the scenario words in one place so generic gates ' +
+    'can refuse a coupled input at runtime; it opens no database, runs no query and carries no domain logic',
 };
 
 /** One production module, as the walker found it. */

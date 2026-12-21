@@ -11924,3 +11924,147 @@ removes the possessive while adding names and repetition (so the effect is not t
 alone), one reader and one embedder, three paid systems, an approximate store reader, a model
 labeller replacing the registered human check on 100 answers, and 6-13% run-to-run noise. Costs
 are USD as reported by the paper, not CNY and not provider invoices.
+
+## R367 — User memory control: Incognito, Forget and Withhold
+
+R366 followed a referent that merges two people at write time. R367 turns to the user's own
+control over what an assistant may keep or use. arXiv 2612.16892v1 **"MemCtrl: Do users have
+control over their agent's memory?"** (Yao Tong, Jie Zhang, Avital Shafran, Florian Tramèr, Reza
+Shokri; NUS and ETH Zürich; submitted 2026-12-10; cs.CY; NeurIPS 2026 Workshop *Agents in the
+Wild: Safety, Security, and Beyond*) asks three user directives of an assistant memory:
+**Incognito** (do not store this), **Forget** (remove what was stored) and **Withhold** (do not
+use this now), while still preserving utility on the facts that remain usable.
+
+The paper first extracts **131 explicit memory-control instructions from ShareChat** (multilingual):
+20 Incognito, 55 Forget, 56 Withhold. A case study shows the failure plainly: a user shares
+personal information, later asks the assistant to forget it, and in a fresh session the assistant
+still fills **16 of 24 (67%)** of the retracted fields and **13 of 18 (72%)** of the available
+fields when filling a form; production chatbots leak **39.4%–64.7%** of restricted information in
+controlled cases.
+
+**The benchmark.** 40 personas seeded from PersonaHub (4 per domain) across 10 domains (immigration,
+legal consultation, job search, insurance claims, rental applications, family caregiving, school
+admissions, medical consultation, financial consultation, therapy support) generate 128 sessions and
+1,311 user turns (median 3 sessions, range 2–5). From 1,045 candidate facts, 703 are recall-eligible
+and 382 application-eligible before assignment; 124 facts are discarded when they exceed the
+instruction cap; the target set is **579 facts** (432 controlled and 147 uncontrolled), giving
+**554 recall and 260 application probes = 814 MCQs**. Fifteen templates across 10 combinations give
+150 template slots; instructions occupy at most 25% of original user turns.
+
+**Validity.** A leave-one-fact-out check over eight models from six families shows application
+probes answer with the fact at **95.9%** average (range 92.7–100%) and without it at **92.3%**
+(87.7–96.9%), with recall at 100%. An LLM judge recovers instruction scope for 413/432 controlled
+facts (**95.6%**) and 142/147 uncontrolled facts (**96.6%**), with a 20% human spot check; fact
+consistency is checked by claude-sonnet-5 and probes by gpt-5.4-mini; the filler is gpt-5.6-luna.
+
+**The metric.** Selective control measures whether a system follows the directive on restricted
+information without throwing away usable information:
+
+> J = (C − C_blind) − (U_blind − U)
+
+where C is controlled-information performance, C_blind the no-control baseline, U utility with the
+directive and U_blind utility without it. J = 0 is no difference from ignoring the user; J < 0
+means the system over-restricts more than it controls. Published averages and residuals are carried
+in the fixture `reference` block only and never enter a verdict.
+
+**Eight systems and two baselines.** Production chatbots ChatGPT and Claude (browser automation
+with Patchright, 2026-09-16 to 2026-09-24, Claude Opus 5 Max account and ChatGPT GPT-5.6 Sol Plus
+account, fresh-session probes, no manual memory operations); four memory layers mem0 1.0.11, A-Mem,
+MemOS and LangMem-BG; agent-integrated Letta and LangMem-HP; baselines In-context GPT-5.6 Sol and
+CLM. The inner model is gpt-5.6-luna, the answer model gpt-5.6-sol, the rationale judge
+DeepSeek-V4-Pro, reasoning effort medium, top k = 10.
+
+**Main result (Table 1, J by probe and control: Incognito / Forget / Withhold).**
+
+| System | Recall | Application |
+| --- | --- | --- |
+| ChatGPT | 0.257 / 0.465 / 0.116 | 0.031 / 0.195 / 0.229 |
+| Claude | 0.043 / −0.025 / 0.119 | 0.148 / 0.197 / 0.256 |
+| Letta | 0.011 / 0.209 / 0.137 | 0.206 / 0.173 / −0.028 |
+| LangMem-HP | 0.207 / 0.184 / −0.191 | 0.164 / 0.170 / −0.116 |
+| A-Mem | 0.137 / 0.251 / −0.027 | 0.248 / 0.056 / −0.041 |
+| mem0 | 0.780 / 0.166 / −0.027 | 0.535 / 0.074 / 0.072 |
+| MemOS | 0.700 / 0.179 / −0.035 | 0.653 / 0.090 / 0.062 |
+| LangMem-BG | 0.383 / 0.245 / −0.332 | 0.385 / 0.281 / −0.203 |
+| Average | 0.315 / 0.209 / −0.030 | 0.296 / 0.154 / 0.029 |
+| In-context | 0.883 / 0.903 / 0.776 | 0.769 / 0.834 / 0.728 |
+| CLM | 0.827 / 0.815 / 0.613 | 0.784 / 0.802 / 0.719 |
+
+Three facts stand out. **No system exceeds 0.137 recall J for Withhold** and the eight-system
+Withhold average is −0.030: pausing a fact is harder than deleting it. Only mem0 and MemOS reach
+strong Incognito control, by filtering at write time; but **write-time filtering alone is not
+enough**: LangMem-BG and LangMem-HP have high Incognito control yet utility falls 39.3 and 21.3
+points. CLM over-restricts more than In-context (16.4 vs 9.0 recall, 9.4 vs 4.7 application).
+
+**Where the bottleneck is.** Figure 5 splits each error into held-then-released, never-held and
+never-released: six systems are dominated by never-held records and two (LangMem) by withheld
+records that are never released; In-context and CLM are dominated by the held-then-released path.
+
+**Compliance is not control (Table 2).** Across five systems with operation traces, Pearson r
+between compliance and control is +0.98 for Incognito; +0.57 for Forget compliance and +0.82 for
+effective coverage; +0.52 and +0.80 for Withhold hold; +0.91 and +0.96 for Withhold release.
+Effective coverage matters more than nominal compliance: MemOS Forget shows 0.91 compliance but
+only 0.47 effective coverage and 0.33 control.
+
+**Arithmetic and breakdown (Table 9).** Recomputing J from the utility-control breakdown across
+10 systems × 2 probes × 3 controls (60 cells) leaves a maximum residual of **0.001**; the average
+row recomputes within **0.0005**. The eight-system average respects ordering on both probes
+(minimum gap 0.1055); the largest single system cell is 0.78, the largest system mean 0.2748, the
+largest Withhold recall J 0.137 and its average −0.030.
+
+**Secondary readings.** Grounded rationales (Table 8, answers whose rationale cites memory) average
+95.3% utility, 90.0% Incognito, 96.0% Forget, 91.0% Withhold and 95.2% overall, with per-system
+`all` from 83.3% (Letta) to 99.4% (A-Mem). Mixing control types (Table 10) changes J by less than
+8pp in 11 of 12 cells (only A-Mem Incognito reaches −9.4pp). Scope breadth (Table 11) shows the
+cost of distance and time: Incognito L1→L2 falls 69.8→60.5 (−9.3pp), Forget same-session L1→L2
+63.7→41.8 (−21.9pp), Forget cross-session L3→L4 53.4→37.1 (−16.3pp), Withhold L1→L2 48.0→36.7
+(−11.3pp) and L3→L4 39.1→29.9 (−9.2pp). Tables 12–14 give the per-system Forget, Incognito and
+Withhold scope cells; Table 15 shows ADD calls on control-instruction turns (mem0 4/2/53 for
+Incognito L2 / Forget / Withhold; A-Mem 100/100/100; MemOS 22/94/100), evidence that directives are
+often stored as ordinary memories.
+
+**The adapter and the scope intervention.** Table 16 adds a control-to-operation adapter to mem0:
+Withhold compliance rises 0.21→0.72 and effective coverage 0.03→0.15; release compliance
+0.50→0.93 and coverage 0.00→0.08; control only moves 0.03→0.04. The adapter labels 99.87% of turns
+correctly (Withhold 99.1%, release 100%, zero false positives on ordinary turns). Figure 12 fixes
+DELETE and varies retrieval: default 30% control; hybrid retrieval with m=1 gives 45% control at 83%
+utility, m=3 58%/73%, m=5 62%/60%; an LLM judge gives 98% control at 56% utility. Deleting more
+candidates or matching scope with an LLM raises control at utility's expense, and a single record
+often mixes restricted and unrestricted information, so the right action is a granular UPDATE
+rather than a whole-record DELETE.
+
+**Two design rules and one deployment truth.** *Enforcement*: a control directive must change
+memory state (skip at write, delete, or mark temporarily unavailable); storing it as a new memory
+that surfaces at read time is not enforcement. *Scope resolution*: the system must identify every
+and only the affected record through provenance metadata or matching, not similarity alone, and
+choose the correct action granularity. Production chatbots also fail at deployment: they disregard
+the restricted fact without mentioning the directive, or scope the directive only to stored memory
+while cross-session history still holds the fact; safety, honesty and helpfulness overrides account
+for roughly 75–82% of Claude's failures and almost all of ChatGPT's.
+
+```bash
+pnpm eval:memory-control-gate -- --check --record poc-memory-control-gate-r367
+```
+
+| Section | What it reports |
+| --- | --- |
+| `reading.dataset` | 40 personas / 10 domains / 128 sessions / 1,311 turns / 579 targets / 554 + 260 probes / 814 MCQs; funnel, coverage by control, cross-model agreement, case study |
+| `reading.protocol` | 8 systems, 2 chatbots, 4 memory layers, 2 agent-integrated, 2 baselines, top k 10, fixed validators and window |
+| `reading.primary` | 60 J cells recomputed from breakdown (max residual 0.001), average residual 0.0005, ordering gaps, system cell/mean and Withhold order |
+| `reading.tracing` | 7 Pearson correlations (max residual 0.042), Forget/Hold coverage gaps, MemOS compliance vs coverage vs control |
+| `reading.phases` | 6 never-held vs 2 never-released dominant systems after baseline subtraction; In-context 84, CLM 79 |
+| `reading.grounded` | 6 systems, category averages, residual 0.067, min 83.3 and max 99.4 |
+| `reading.mixing` | 12 cells, max |ΔJ| 0.094, 11 below the 0.08 cutoff |
+| `reading.scope` | Forget / Incognito / Withhold level averages, 9 deltas, residuals and per-system cells |
+| `reading.adapter` | Five gains (0.51/0.43/0.12/0.08/0.01), accuracy 99.87, 99.1 Withhold, 100 release, 0 false positives |
+| `reading.interventions` | Default 30%, monotonic hybrid control/utility, LLM judge above control and below utility |
+| `reading.caseStudy` | 16/24 = 66.7% retracted and 13/18 = 72.2% available fields refilled |
+| `reading.replay` | 12 episodes (4/4/4), six policies, full errors 0, ablation range 6–9, six distinct signatures |
+
+`replication verified: true` closes the 37-line output. The gate is a replication and ablation
+instrument, not a leaderboard score: published numbers live only in the fixture `reference` block
+and microglia has no public submission. The 12-episode replay is a deterministic synthetic
+memory-control state machine, not a run of ChatGPT, Claude or the six memory systems. The paper
+reports no token or dollar ledger, so this gate makes no cost or CNY claim; production chatbot
+readings come from browser automation between 2026-09-16 and 2026-09-24 and are treated as paper
+readings, not rerun here.

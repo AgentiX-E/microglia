@@ -3656,3 +3656,4 @@ export * from './speculation-contamination-gate.js';
 export * from './use-time-memory-hallucination-gate.js';
 export * from './operation-faithfulness-gate.js';
 export * from './speaker-relative-merge-gate.js';
+export * from './memory-control-gate.js';

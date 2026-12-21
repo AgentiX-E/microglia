@@ -694,3 +694,27 @@ relative at least 5. All 44,896 calls cost $7.39 under a $40 cap. Limitations: s
 histories, single protocol/reader/embedder, three paid systems, whole-wording change, approximate
 store reader, model labeller, 6-13% noise. microglia holds no public rank; the gate is a
 replication instrument and every verdict recomputes from the fixture at zero calls.
+
+## R367 — MemCtrl memory control gate readout
+
+**Benchmark.** MemCtrl (arXiv 2612.16892v1): 131 ShareChat control instructions (20 Incognito, 55
+Forget, 56 Withhold), 40 personas, 10 domains, 128 sessions, 1,311 user turns, 1,045 candidates →
+703 recall-eligible / 382 application-eligible → 579 target facts (432 controlled + 147
+uncontrolled), 554 recall + 260 application probes = 814 MCQs, 15 templates × 10 combinations = 150.
+
+**Readings replayed by the gate (published numbers are reference only).** Main J cells recompute
+to a maximum residual of 0.001 and average-row residual 0.0005; seven Pearson tracing correlations
+recompute within 0.042; grounded averages within 0.067; scope averages within 0.225pp; scope deltas
+within 0.06pp; case-study fields 66.7% and 72.2%. No system exceeds 0.137 recall J for Withhold;
+Withhold average is −0.030; mem0 and MemOS lead Incognito (0.780 and 0.700) via write-time
+filtering; In-context and CLM show much higher J (recall 0.883/0.827 Incognito) but are baselines
+with the full history, not memory systems. MemOS Forget illustrates compliance without control
+(0.91 vs effective coverage 0.47 and control 0.33). The mem0 adapter raises Withhold compliance to
+0.72 but control only to 0.04; the fixed-DELETE retrieval sweep moves control 30% → 45/58/62% as
+utility falls 83/73/60%, and an LLM judge reaches 98% control at 56% utility.
+
+**Position and honesty.** microglia makes no public leaderboard claim and has no rank in this
+benchmark; the 12-episode replay is a deterministic synthetic control state machine, not a run of
+ChatGPT, Claude, mem0, MemOS, A-Mem, LangMem or Letta. The paper reports no token or dollar cost
+ledger, so no cost or CNY claim is made here. The gate costs nothing to run: no model call, no
+embedding, no network.

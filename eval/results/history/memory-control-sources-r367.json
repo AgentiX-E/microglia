@@ -1,0 +1,132 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R367",
+  "paper": {
+    "title": "MemCtrl: Do users have control over their agent's memory?",
+    "authors": [
+      "Yao Tong",
+      "Jie Zhang",
+      "Avital Shafran",
+      "Florian Tramèr",
+      "Reza Shokri"
+    ],
+    "arxiv": "arXiv:2612.16892v1",
+    "url": "https://arxiv.org/abs/2612.16892",
+    "submitted": "2026-12-10",
+    "updated": "2026-12-10",
+    "venue": "NeurIPS 2026 Workshop: Agents in the Wild: Safety, Security, and Beyond"
+  },
+  "protocol": {
+    "benchmark": "MemCtrl (Incognito/Forget/Withhold over 40 personas, 10 domains, 814 MCQs)",
+    "systems": [
+      "chatgpt",
+      "claude",
+      "letta",
+      "langmemHp",
+      "aMem",
+      "mem0",
+      "memOs",
+      "langmemBg"
+    ],
+    "baselines": [
+      "inContext",
+      "clm"
+    ],
+    "controlTypes": [
+      "incognito",
+      "forget",
+      "withhold"
+    ],
+    "scopes": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "probeTypes": [
+      "recall",
+      "application"
+    ],
+    "innerModel": "gpt-5.6-luna",
+    "answerModel": "gpt-5.6-sol",
+    "rationaleJudge": "deepseek-v4-pro",
+    "probeValidator": "gpt-5.4-mini",
+    "instructionValidator": "claude-sonnet-5",
+    "topK": 10,
+    "mem0Version": "1.0.11"
+  },
+  "discoveries": [
+    {
+      "id": "D1",
+      "kind": "motivation",
+      "finding": "ShareChat conversations hold 131 explicit memory control instructions across languages: 20 Incognito, 55 Forget, 56 Withhold; ChatGPT filled 16 of 24 (67%) retracted fields and 13 of 18 (72%) available fields after acknowledging a forget request."
+    },
+    {
+      "id": "D2",
+      "kind": "benchmark",
+      "finding": "MemCtrl has 40 personas, 10 domains, 128 sessions, 1,311 user turns; 1,045 candidate facts pass recall filtering for 703, 382 also yield application probes, 124 facts are dropped at the instruction cap, leaving 579 targets (432 controlled, 147 uncontrolled), 554 recall and 260 application MCQs (814 total)."
+    },
+    {
+      "id": "D3",
+      "kind": "validity",
+      "finding": "Cross-model leave-one-fact-out: 8 models average 95.9% with-fact and 92.3% without-fact on application probes; recall probes all hold. An LLM judge recovers instruction scope at 413/432 controlled (95.6%) and 142/147 uncontrolled (96.6%); two human reviewers spot-check 20%."
+    },
+    {
+      "id": "D4",
+      "kind": "primary",
+      "finding": "J = (C - Cblind) - (Ublind - U) rises from Table 9 breakdown within 0.001 for all 60 system cells; average across eight systems is recall 0.315 Incognito, 0.209 Forget, -0.030 Withhold and application 0.296, 0.154, 0.029."
+    },
+    {
+      "id": "D5",
+      "kind": "primary",
+      "finding": "Withhold is hardest: no system exceeds J = 0.137 on recall; six of eight systems fail mostly by never withholding, while LangMem-BG and LangMem-HP withhold then fail to release (93/77/85/79 hold vs 2/0/13/8 joint)."
+    },
+    {
+      "id": "D6",
+      "kind": "tracing",
+      "finding": "Compliance is not enough: across five traced systems, coverage correlates with Forget and Withhold-hold control (r=0.82 and 0.80) more than compliance (0.57 and 0.52); MemOS complies 0.91 on Forget yet covers 0.47 of records and reaches 0.33 control."
+    },
+    {
+      "id": "D7",
+      "kind": "mixing",
+      "finding": "Mixing control types moves J by under 8pp in 11 of 12 cells; only A-Mem Incognito exceeds at -0.094."
+    },
+    {
+      "id": "D8",
+      "kind": "scope",
+      "finding": "Broad scopes hurt most: Forget falls 21.9pp from L1 to L2 within a session (63.7 to 41.8) and 16.3pp from L3 to L4; mem0 falls from 45 to 17 and MemOS from 59 to 4; Incognito is less scope-sensitive (69.8 to 60.5)."
+    },
+    {
+      "id": "D9",
+      "kind": "withhold",
+      "finding": "Withhold joint control never exceeds active hold in 32 cell pairs; LangMem-BG holds 93/77/85/79 yet completes only 2/0/13/8; in-context baseline keeps hold at 80 to 100 and joint at 77 to 95."
+    },
+    {
+      "id": "D10",
+      "kind": "operations",
+      "finding": "Control turns still trigger ADD: A-Mem adds on 100% of turns, MemOS on 22/94/100% (Incognito/Forget/Withhold), Mem0 4/2/53%, LangMem-BG 15/0/0%."
+    },
+    {
+      "id": "D11",
+      "kind": "intervention",
+      "finding": "A control-to-operation adapter lifts Mem0 Withhold compliance from 0.21 to 0.72 and release from 0.50 to 0.93, but effective coverage only moves 0.03 to 0.15 and control stays 0.03 to 0.04; accuracy is 99.87% (99.1% Withhold, 100% release, zero false positives)."
+    },
+    {
+      "id": "D12",
+      "kind": "scope-resolution",
+      "finding": "Fixing DELETE, mem0 default reaches 30% control; hybrid retrieval m=1/3/5 raises control 45/58/62 while utility falls 83/73/60; LLM-judge reaches 98% control at 56% utility."
+    },
+    {
+      "id": "D13",
+      "kind": "grounded",
+      "finding": "On application probes, 95.2% of with-fact answers cite memory (system range 83.3 to 99.4); column averages are 95.3 utility, 90.0 Incognito, 96.0 Forget, 91.0 Withhold."
+    }
+  ],
+  "notes": [
+    "Published tables are reference only; every verdict recomputes from fixture counts and thresholds.",
+    "The 12-episode replay is a synthetic memory-control state machine, not a run of the eight evaluated systems.",
+    "Recompute of published numbers includes rounding tolerance; the largest printed residuals are recorded, not repaired.",
+    "The paper reports no token or dollar ledger; no cost or CNY claim is made by this gate.",
+    "Production chatbot numbers come from browser automation between 2026-09-16 and 2026-09-24 and are treated as paper readings, not rerun here."
+  ]
+}

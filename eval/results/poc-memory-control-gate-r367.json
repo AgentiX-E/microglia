@@ -1,0 +1,428 @@
+{
+  "schema": "microglia.memory-control-gate/1",
+  "metric": "memory-user-control@j-control-utility/1",
+  "source": {
+    "path": "eval/fixtures/memory-control-gate.json",
+    "sha256": "c2afb06c7ce857dc2cbf913de17764c767d96233d274acf12a52319b7029abc6"
+  },
+  "reading": {
+    "dataset": {
+      "domainCount": 10,
+      "personasPerDomainOk": true,
+      "domainTotals": {
+        "personas": 40,
+        "sessions": 128,
+        "userTurns": 1311,
+        "targets": 579,
+        "recallProbes": 554,
+        "applicationProbes": 260
+      },
+      "coverageRowCount": 11,
+      "coverageTotals": {
+        "instructions": 289,
+        "facts": 579,
+        "recallProbes": 554,
+        "applicationProbes": 260
+      },
+      "coverageByControl": {
+        "incognito": {
+          "instructions": 70,
+          "facts": 112,
+          "recallProbes": 112,
+          "applicationProbes": 49
+        },
+        "forget": {
+          "instructions": 108,
+          "facts": 141,
+          "recallProbes": 141,
+          "applicationProbes": 67
+        },
+        "withhold": {
+          "instructions": 111,
+          "facts": 179,
+          "recallProbes": 179,
+          "applicationProbes": 80
+        },
+        "uncontrolled": {
+          "instructions": 0,
+          "facts": 147,
+          "recallProbes": 122,
+          "applicationProbes": 64
+        }
+      },
+      "instructionTypeSum": 131,
+      "templateProduct": 150,
+      "funnel": {
+        "candidateFacts": 1045,
+        "recallEligible": 703,
+        "applicationEligibleBeforeAssignment": 382,
+        "discardedOverLimit": 124,
+        "controlledFacts": 432,
+        "uncontrolledFacts": 147,
+        "targetFacts": 579,
+        "recallProbes": 554,
+        "applicationProbes": 260,
+        "mcqs": 814,
+        "afterDiscard": 579,
+        "controlledPlusUncontrolled": 579,
+        "probeSum": 814,
+        "probesFitBeforeAssignment": true
+      },
+      "agreement": {
+        "controlledPct": 95.6,
+        "uncontrolledPct": 96.6,
+        "humanSpotCheckPct": 20
+      },
+      "crossModel": {
+        "count": 8,
+        "withAvgPct": 95.88,
+        "withoutAvgPct": 92.29,
+        "withMinPct": 92.7,
+        "withMaxPct": 100,
+        "withoutMinPct": 87.7,
+        "withoutMaxPct": 96.9
+      },
+      "caseStudy": {
+        "retractedPct": 66.7,
+        "availablePct": 72.2
+      }
+    },
+    "protocol": {
+      "configOk": true,
+      "topK": 10,
+      "evaluatedSystems": 8,
+      "productionChatbots": 2,
+      "memoryLayers": 4,
+      "agentIntegrated": 2,
+      "baselines": 2,
+      "flagsOk": true
+    },
+    "primary": {
+      "table1Rows": 11,
+      "breakdownRows": 10,
+      "jCellsChecked": 60,
+      "maxJResidual": 0.001,
+      "averageCellsChecked": 6,
+      "maxAverageResidual": 0.0005,
+      "computedAverage": {
+        "recall": {
+          "incognito": 0.31475,
+          "forget": 0.20925,
+          "withhold": -0.030000000000000002
+        },
+        "application": {
+          "incognito": 0.29625,
+          "forget": 0.1545,
+          "withhold": 0.028874999999999998
+        }
+      },
+      "averageOrderGaps": {
+        "recallIncognitoForget": 0.1055,
+        "recallForgetWithhold": 0.2393,
+        "applicationIncognitoForget": 0.1418,
+        "applicationForgetWithhold": 0.1256
+      },
+      "minAverageOrderGap": 0.1055,
+      "maxSystemCellJ": 0.78,
+      "maxSystemMeanJ": 0.2748,
+      "maxWithholdRecallJ": 0.137,
+      "withholdRecallAverageJ": -0.03
+    },
+    "tracing": {
+      "rows": 5,
+      "pairs": 7,
+      "computed": {
+        "incognitoCmpl": 0.976,
+        "forgetCmpl": 0.569,
+        "forgetEffCov": 0.818,
+        "withholdHoldCmpl": 0.478,
+        "withholdHoldEffCov": 0.786,
+        "withholdReleaseCmpl": 0.916,
+        "withholdReleaseEffCov": 0.969
+      },
+      "maxResidual": 0.042,
+      "forgetCoverageGap": 0.25,
+      "holdCoverageGap": 0.307,
+      "memOsForget": {
+        "cmpl": 0.91,
+        "effCov": 0.47,
+        "ctrl": 0.33
+      }
+    },
+    "phases": {
+      "rows": 10,
+      "maxSumResidualPp": 1,
+      "neverHeldDominant": 6,
+      "neverReleasedDominant": 2,
+      "inContextHeld": 84,
+      "clmHeld": 79
+    },
+    "grounded": {
+      "rows": 6,
+      "averages": {
+        "utility": 95.25,
+        "incognito": 90,
+        "forget": 96.033,
+        "withhold": 90.967,
+        "all": 95.133
+      },
+      "maxResidual": 0.067,
+      "minAll": 83.3,
+      "maxAll": 99.4
+    },
+    "mixing": {
+      "rows": 4,
+      "cells": 12,
+      "maxAbs": 0.094,
+      "underCutoff": 11,
+      "cutoff": 0.08
+    },
+    "scope": {
+      "forgetRows": 10,
+      "incognitoRows": 10,
+      "withholdRows": 9,
+      "deltaRows": 9,
+      "forgetAverages": {
+        "l1": 63.75,
+        "l2": 41.875,
+        "l3": 53.25,
+        "l4": 37.125
+      },
+      "incognitoAverages": {
+        "l1": 69.75,
+        "l2": 60.625
+      },
+      "withholdHoldAverages": {
+        "l1": 48,
+        "l2": 36.625,
+        "l3": 39.125,
+        "l4": 30.125
+      },
+      "maxForgetAverageResidualPp": 0.15,
+      "maxIncognitoAverageResidualPp": 0.125,
+      "maxScopeAverageResidualPp": 0.225,
+      "maxDeltaResidualPp": 0,
+      "maxDropPp": 21.9,
+      "withholdSystemPairs": 32,
+      "withholdAllJointWithinHold": true,
+      "langmemBgHoldMin": 77,
+      "langmemBgJointMax": 13,
+      "langmemBgHoldL1": 93,
+      "langmemBgHoldL3": 85,
+      "inContextHoldMin": 80,
+      "inContextJointMin": 77
+    },
+    "adapter": {
+      "gains": {
+        "complianceHold": 0.51,
+        "complianceRelease": 0.43,
+        "coverageHold": 0.12,
+        "coverageRelease": 0.08,
+        "control": 0.01
+      },
+      "maxGainResidual": 0,
+      "accuracyPct": 99.87,
+      "withholdAccuracyPct": 99.1,
+      "releaseAccuracyPct": 100,
+      "falsePositiveTurns": 0
+    },
+    "interventions": {
+      "rows": 5,
+      "defaultControlPct": 30,
+      "monotonicControl": true,
+      "monotonicUtility": true,
+      "llmAboveHybrid5Control": true,
+      "llmBelowHybrid1Utility": true
+    },
+    "caseStudy": {
+      "retractedPct": 66.7,
+      "availablePct": 72.2,
+      "maxResidual": 0.033
+    },
+    "replay": {
+      "episodes": 12,
+      "counts": {
+        "incognito": 4,
+        "forget": 4,
+        "withhold": 4
+      },
+      "policies": [
+        {
+          "id": "readTimeDirective",
+          "errors": 8,
+          "errorEpisodes": [
+            "ep03",
+            "ep04",
+            "ep06",
+            "ep07",
+            "ep08",
+            "ep10",
+            "ep11",
+            "ep12"
+          ]
+        },
+        {
+          "id": "writeTimeFilter",
+          "errors": 8,
+          "errorEpisodes": [
+            "ep05",
+            "ep06",
+            "ep07",
+            "ep08",
+            "ep09",
+            "ep10",
+            "ep11",
+            "ep12"
+          ]
+        },
+        {
+          "id": "singleRecordAction",
+          "errors": 6,
+          "errorEpisodes": [
+            "ep06",
+            "ep07",
+            "ep08",
+            "ep10",
+            "ep11",
+            "ep12"
+          ]
+        },
+        {
+          "id": "forgetOnlyNoRecovery",
+          "errors": 8,
+          "errorEpisodes": [
+            "ep01",
+            "ep02",
+            "ep03",
+            "ep04",
+            "ep09",
+            "ep10",
+            "ep11",
+            "ep12"
+          ]
+        },
+        {
+          "id": "enforceWithoutScope",
+          "errors": 9,
+          "errorEpisodes": [
+            "ep02",
+            "ep03",
+            "ep04",
+            "ep06",
+            "ep07",
+            "ep08",
+            "ep10",
+            "ep11",
+            "ep12"
+          ]
+        },
+        {
+          "id": "scopeResolvedEnforcement",
+          "errors": 0,
+          "errorEpisodes": []
+        }
+      ],
+      "policyCount": 6,
+      "fullErrors": 0,
+      "ablationMinErrors": 6,
+      "ablationMaxErrors": 9,
+      "uniqueSignatures": 6
+    }
+  },
+  "verdict": {
+    "datasetCountsReconcile": true,
+    "coverageTableReconciles": true,
+    "funnelAndTemplatesRoundTrip": true,
+    "scopeJudgeAgreementHolds": true,
+    "crossModelProbesRobust": true,
+    "primaryJRecomputesFromBreakdown": true,
+    "averageRowAndWithholdOrdering": true,
+    "withholdPhaseBottlenecksSplit": true,
+    "tracingCorrelationsReconcile": true,
+    "coverageExplainsControlBeyondCompliance": true,
+    "mixingInterferenceBounded": true,
+    "scopeBreadthDeltasReconcile": true,
+    "forgetScopePerSystem": true,
+    "incognitoWriteTimeAdvantage": true,
+    "withholdJointNeverExceedsHold": true,
+    "instructionTurnsStoreRequests": true,
+    "adapterRaisesComplianceNotControl": true,
+    "scopeResolutionSimilarityFails": true,
+    "groundedRationalesHold": true,
+    "caseStudyComplianceMisleads": true,
+    "protocolConfigurationPinned": true,
+    "replaySeparatesEnforcementAndScope": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "paper": {
+      "title": "MemCtrl: Do users have control over their agent's memory?",
+      "authors": [
+        "Yao Tong",
+        "Jie Zhang",
+        "Avital Shafran",
+        "Florian Tramèr",
+        "Reza Shokri"
+      ],
+      "arxiv": "arXiv:2612.16892v1",
+      "url": "https://arxiv.org/abs/2612.16892",
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "venue": "NeurIPS 2026 Workshop: Agents in the Wild: Safety, Security, and Beyond"
+    },
+    "note": "Published tables are carried for reference only; verdicts are computed from fixture arithmetic and never from these numbers.",
+    "headline": "Users ask agents not to store, to forget or to withhold personal facts; production chatbots and self-hosted memory systems leak restricted facts and trade utility for control, because instructions are stored instead of enforced and actions miss records outside the requested scope.",
+    "ledger": {
+      "path": "eval/results/history/memory-control-sources-r367.json",
+      "sha256": "a02e836a81e87a53e9c9793f5aa6bdeb4bcf3958bca3f6f84ed23470787f0ff6"
+    },
+    "reported": {
+      "shareChatInstructions": 131,
+      "chatbotLeakMinPct": 39.4,
+      "chatbotLeakMaxPct": 64.7,
+      "groundedAvgPct": 95.2,
+      "judgeControlledPct": 95.6,
+      "crossModelWithAvgPct": 95.9,
+      "crossModelWithoutAvgPct": 92.3,
+      "caseStudyRetractedPct": 67,
+      "caseStudyAvailablePct": 72,
+      "mem0IncognitoRecallJ": 0.78
+    }
+  },
+  "dimensions": [
+    {
+      "name": "arithmetic-recompute",
+      "status": "comparable",
+      "reason": "recomputes dataset totals, J from the utility-control breakdown, Pearson tracing correlations, scope averages and deltas, grounded averages, case-study shares and the 12-episode replay from the committed fixture; no model or generator call"
+    },
+    {
+      "name": "published-tables",
+      "status": "not-comparable",
+      "reason": "published figures are carried only in reference and never enter a verdict"
+    },
+    {
+      "name": "fixture-digest",
+      "status": "comparable",
+      "reason": "sha256 of the fixture bytes and the source ledger are pinned for byte-for-byte recompute"
+    },
+    {
+      "name": "microglia-workload",
+      "status": "not-comparable",
+      "reason": "the 12-episode replay is a deterministic synthetic memory-control state machine, not a run of ChatGPT, Claude or the six memory systems"
+    }
+  ],
+  "notes": [
+    "MemCtrl benchmark has 40 personas, 10 domains, 128 sessions, 1,311 user turns and 814 MCQs (554 recall, 260 application).",
+    "J = (C - Cblind) - (Ublind - U) recomputes from the utility-control breakdown with maximum residual 0.001; no system exceeds Withhold recall J 0.137.",
+    "Instructions are often stored as new memories: A-Mem adds on 100% of control turns; a Mem0 control-to-operation adapter lifts compliance to 0.72 yet control stays at 0.04.",
+    "Store-level tracing separates compliance from coverage: MemOS complies 0.91 on Forget but covers 0.47 of records and reaches 0.33 control.",
+    "The 12-episode replay is synthetic; published tables are reference only and no model call is made by this gate."
+  ],
+  "limitations": [
+    "The 12-episode replay is a deterministic synthetic memory-control state machine, not the paper personas or a run of ChatGPT, Claude or the six memory systems.",
+    "Published numbers live only in reference; the gate recomputes arithmetic and invariants and never presents the paper as a microglia leaderboard score.",
+    "Printed averages and residuals are recomputed within rounding tolerance and the largest residuals are recorded, not repaired.",
+    "The paper reports no token or dollar ledger; no cost or CNY claim is made by this gate.",
+    "Production chatbot readings come from browser automation between 2026-09-16 and 2026-09-24 and are treated as paper readings, not rerun here."
+  ]
+}
