@@ -486,3 +486,32 @@ repair change; the replay reads none 0%, targetOnly 75%, selective 50% with a 25
 and a write-failure list with `defined=false`. The paper numbers (arXiv 2607.27080v1) remain
 reference-only. No new figure is produced; the latest measured gate remains R355
 (`figures/r355-anti-persistence-gate.png`).
+
+## R361 — stale-retrieval gate round (no new leaderboard claims)
+
+R361 adds a zero-call instrument for stale retrieval and metric inversion. It makes no model or
+embedding call (CNY 0), submits nothing to a public leaderboard and claims no leaderboard position.
+From the committed repository-owned fixture, as an arithmetic instrument only: over 892 changed
+facts (424 + 468 splits, 995 statements) anchored current@1 reads 0.464 for cosine with stale@1 0.530,
+and contamination@5 stays 0.936-0.991 across store-all policies while timestamp reranking lifts
+current@1 to 0.925 (cosine) and 0.936 (BM25); alias withdrawal drives the exact gazetteer keyer from
+0.972 to 0.169 (deficit 65.8 points vs oracle 0.827) and the threshold keyer from 0.859 to 0.513
+(31.4), while fuzzy linker 0.714 (11.3), alias-equipped linker 0.776 (5.1), read-path 0.831 (-0.4)
+and symmetric plus aliases 0.912 (-8.5) sit further up the ladder; on the reader track timestamp
+reranking gains 46.1 retrieval points yet moves qwen2.5:14b by -22.9 and glm-4.6 by +6.6, symmetric
+retention moves them by +42.5 and +36.8, and the controlled pair (identical rank-1 on all 468
+queries, contamination 0.998 vs 0.000) differs by 65.6 and 29.5 points; dating the context raises the
+reranked qwen reader to 0.957 and closes the pair to 0.983 vs 0.983; the census inverts 13 of 42
+policy pairs under current@1 against 2 under contamination@5 (3 of 24 vs 0 of 24 restricted to
+deployable policies); deployed systems read Graphiti 0.347 returned vs 0.833 with its validity flags
+(reader 0.593 to 0.893), Mem0 0.913 by id vs 0.573 by text for 0.1.118 (34.0 points), ERASE 0.953
+with contamination 0.060 and reader 0.980 (3.4 points from the oracle), and anchor-free drops of 24.0
+(ERASE), 19.3 (Graphiti), 8.0 (symmetric) and 32.7 (Mem0); treating three or more versions collapses
+timestamp reranking from 0.967 to 0.533 while lexical keying moves 0.974 to 0.956; late stale
+reports drop overwrite from 0.972 to 0.486 while timestamp-aware variants hold at 0.972; clock
+permutation drops timestamp reranking 0.925 to 0.484 while threshold keying stays 0.859, and arrival
+permutation drops overwrite 0.972 to 0.472 while timestamp reranking stays 0.925; inventory growth
+raises fuzzy deficit 11.3 to 28.6 and symmetric -0.4 to 19.7 with a 9.0-12.6 point advantage; the
+10-episode replay reads current@1 100/100 with contamination 60% vs 0% and reader gaps 60 and 30
+points. The paper numbers (arXiv 2611.19752v1) remain reference-only. No new figure is produced; the
+latest measured gate remains R355 (`figures/r355-anti-persistence-gate.png`).

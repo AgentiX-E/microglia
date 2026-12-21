@@ -11503,3 +11503,46 @@ Three properties are worth knowing when reading a result:
 The fixture is a repository-owned arithmetic instrument built from the published table; it is not
 a new paid run, makes no model, embedding or network call (CNY 0), and supports no leaderboard
 claim.
+
+## R361 — Stale retrieval: current versions, contamination and why retrieval metrics disagree
+
+R361 adds a zero-call gate for the plainest negative effect of an ordinary memory: the store holds
+several versions of the same fact, the query names only the subject ("Which team does X play for
+now?"), and whichever version reaches the context decides the answer. The gate follows StaleBench
+(arXiv 2611.19752v1): 892 real updating facts from TempLAMA / Wikidata with annual validity
+2010-2020 and currency labels taken from the source, never from a retrieval score.
+
+```bash
+pnpm eval:stale-retrieval-gate -- --check --record poc-stale-retrieval-gate-r361
+```
+
+What the gate recomputes from `eval/fixtures/stale-retrieval-gate.json`:
+
+| Section | What it reports |
+| --- | --- |
+| `dataset` | 892 changed facts over 424 + 468 splits, 995 statements, 472 anchor-free statements, 1,122 alias forms, corpus and inventory counts |
+| `anchored` | Eight policies: current@1, current@5, stale@1, miss@1, contamination@5, slots, triple-sum gap, store-all contamination range and rerank gains |
+| `anchorFree` | Thirteen policies across alias levels 0 to 1, recomputed keying deficits against the write-path oracle and gradient drops |
+| `reader` | Reader accuracy with and without dates, closed-book floor, controlled-pair gaps, inversion census and presentation-order effect |
+| `systems` | Mem0 (two releases), Graphiti (default and validity-aware), LangMem, ERASE and the ladder, anchored and anchor-free, plus pinned facts |
+| `versionCount` | Current@1 by number of versions per fact: reranking collapses on facts with three or more versions |
+| `lateReports` | A late stale report arriving after a newer timestamp breaks arrival-order overwrite while timestamp-aware variants hold |
+| `signalCorruption` | Each fix reads one time signal: permuting the clock or the arrival order collapses a different half of the table |
+| `inventoryScale` | Keying deficit grows with the inventory; read-path plus write-path keying keeps a roughly constant advantage |
+| `replay` | Deterministic ten-episode controlled pair: identical rank-1 on every query, different contamination, 60 and 30 point reader gaps |
+
+Three properties are worth knowing when reading a result:
+
+- **Top-1 freshness is not context freshness.** Timestamp reranking lifts current@1 from 0.464 to
+  0.925 but leaves contamination@5 at 0.974. On qwen2.5:14b the same rerank reads 0.329 against
+  0.558 for store-all: a higher retrieval score can be a worse reader context.
+- **A controlled pair shows what current@1 cannot see.** Read-path keying and symmetric keying return
+  the identical statement at rank 1 on all 468 queries (current@1 0.989 for both); only ranks 2-5
+  differ, contamination@5 is 0.998 vs 0.000, and reader accuracy differs by 65.6 points (qwen2.5:14b)
+  and 29.5 points (glm-4.6). Surfacing a per-memory date closes most of the gap.
+- **Which fix wins depends on which time signal you can trust.** Permuting timestamps collapses every
+  timestamp-aware fix to store-all level while keying is unaffected; permuting arrival order collapses
+  overwrite to 0.472 while timestamp reranking stays at 0.925. When both are corrupted nothing helps.
+
+The fixture is a repository-owned arithmetic instrument built from the published tables; it is not a
+new paid run, makes no model, embedding or network call (CNY 0), and supports no leaderboard claim.

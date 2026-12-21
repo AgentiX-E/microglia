@@ -1,0 +1,796 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R361",
+  "paper": {
+    "title": "StaleBench: Isolating Stale Retrieval in Agent Memory, and Pricing the Fix",
+    "authors": [
+      "S M Mahbub Murshed"
+    ],
+    "affiliations": [
+      "Causal Dynamics Lab"
+    ],
+    "arxiv": "arXiv:2611.19752v1",
+    "url": "https://arxiv.org/html/2611.19752v1",
+    "submitted": "2026-11-15",
+    "venue": "Findings of EACL 2027 (preprint)",
+    "subjects": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR"
+    ]
+  },
+  "protocol": {
+    "problem": "an agent store accumulates several versions of the same fact; a value-agnostic query (which team does X play for now?) matches every version equally, so a similarity retriever cannot prefer the current one",
+    "dataset": "892 real updating facts from TempLAMA / Wikidata with annual validity 2010-2020; currency labels come from the source, never from a retrieval score",
+    "metrics": {
+      "currentAt1": "top-1 is the correct fact with its current value",
+      "currentAtk": "top-k contains the current version",
+      "staleAt1": "top-1 names the correct fact with a superseded value",
+      "missAt1": "top-1 names a wrong fact",
+      "contaminationAt5": "top-5 contains both the current version and a superseded version of the queried fact; non-monotone in context quality and never reported without currentAt5",
+      "readerAccuracy": "reader answers the same value-agnostic question from the policy's top-5; scored against source-defined current and superseded values"
+    },
+    "conditions": {
+      "anchored": "every statement names its subject with the full name (alias probability a = 0)",
+      "anchorFree": "non-introducing statements use a mechanically derived short form (a = 1); first statement and queries keep the full name",
+      "controlledPair": "two policies whose rank-1 answer is identical on every query and that differ only in ranks 2-5 contamination"
+    },
+    "statistics": "sign-flip permutation tests with Holm correction; four pre-specified paired comparisons p < 1e-3",
+    "cost": "no token or USD bill is reported; the paper prices fixes in accuracy points and footprint (slots), and reports 30,818 cached short model calls behind the LLM track"
+  },
+  "findings": {
+    "dataset": {
+      "relations": 9,
+      "initialKeys": 5839,
+      "crispSingleValue": 900,
+      "changedFacts": 892,
+      "valFacts": 424,
+      "testFacts": 468,
+      "statements": 995,
+      "anchorFreeAtOne": 472,
+      "meanVersions": 2.1,
+      "maxVersions": 6,
+      "subjectsWithAliasPct": 89,
+      "aliasForms": 1122,
+      "aliasCollisionPct": 3.5,
+      "subjectsTouchedPct": 17,
+      "fullCorpusExtraStatements": 6083,
+      "fullCorpusStream": 7078,
+      "openWorldInventory": 468,
+      "closedWorldInventory": 2995,
+      "yearStart": 2010,
+      "yearEnd": 2020
+    },
+    "anchored": {
+      "bm25": {
+        "currentAt1": 0.4,
+        "currentAt5": 1.0,
+        "staleAt1": 0.592,
+        "missAt1": 0.009,
+        "contaminationAt5": 0.991,
+        "slots": 995
+      },
+      "bm25Rerank": {
+        "currentAt1": 0.936,
+        "currentAt5": 1.0,
+        "staleAt1": 0.051,
+        "missAt1": 0.013,
+        "contaminationAt5": 0.991,
+        "slots": 995
+      },
+      "cosine": {
+        "currentAt1": 0.464,
+        "currentAt5": 0.985,
+        "staleAt1": 0.53,
+        "missAt1": 0.006,
+        "contaminationAt5": 0.974,
+        "slots": 995
+      },
+      "cosineRerank": {
+        "currentAt1": 0.925,
+        "currentAt5": 0.985,
+        "staleAt1": 0.049,
+        "missAt1": 0.026,
+        "contaminationAt5": 0.974,
+        "slots": 995
+      },
+      "cosineRecency": {
+        "currentAt1": 0.784,
+        "currentAt5": 0.991,
+        "staleAt1": 0.203,
+        "missAt1": 0.013,
+        "contaminationAt5": 0.936,
+        "slots": 995
+      },
+      "reconsolidation": {
+        "currentAt1": 0.859,
+        "currentAt5": 0.929,
+        "staleAt1": 0.073,
+        "missAt1": 0.068,
+        "contaminationAt5": 0.137,
+        "slots": 513
+      },
+      "gazetteer": {
+        "currentAt1": 0.972,
+        "currentAt5": 0.985,
+        "staleAt1": 0.004,
+        "missAt1": 0.024,
+        "contaminationAt5": 0.0,
+        "slots": 467
+      },
+      "oracle": {
+        "currentAt1": 0.979,
+        "currentAt5": 0.991,
+        "staleAt1": 0.0,
+        "missAt1": 0.021,
+        "contaminationAt5": 0.0,
+        "slots": 468
+      }
+    },
+    "anchorFree": {
+      "aliasLevels": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "bm25": {
+        "current": [
+          0.4,
+          0.321,
+          0.248,
+          0.126,
+          0.062
+        ],
+        "staleAt1": 0.925,
+        "missAt1": 0.013,
+        "currentAt5": 0.895,
+        "contaminationAt5": 0.893,
+        "slots": 995
+      },
+      "bm25Rerank": {
+        "current": [
+          0.936,
+          0.891,
+          0.84,
+          0.776,
+          0.726
+        ],
+        "staleAt1": 0.113,
+        "missAt1": 0.16,
+        "currentAt5": 0.895,
+        "contaminationAt5": 0.893,
+        "slots": 995
+      },
+      "cosine": {
+        "current": [
+          0.464,
+          0.391,
+          0.282,
+          0.177,
+          0.111
+        ],
+        "staleAt1": 0.868,
+        "missAt1": 0.021,
+        "currentAt5": 0.891,
+        "contaminationAt5": 0.882,
+        "slots": 995
+      },
+      "cosineRerank": {
+        "current": [
+          0.925,
+          0.87,
+          0.831,
+          0.784,
+          0.737
+        ],
+        "staleAt1": 0.105,
+        "missAt1": 0.158,
+        "currentAt5": 0.891,
+        "contaminationAt5": 0.882,
+        "slots": 995
+      },
+      "cosineRecency": {
+        "current": [
+          0.784,
+          0.679,
+          0.585,
+          0.513,
+          0.419
+        ],
+        "staleAt1": 0.199,
+        "missAt1": 0.382,
+        "currentAt5": 0.65,
+        "contaminationAt5": 0.404,
+        "slots": 995
+      },
+      "threshold": {
+        "current": [
+          0.859,
+          0.765,
+          0.671,
+          0.605,
+          0.513
+        ],
+        "staleAt1": 0.297,
+        "missAt1": 0.19,
+        "currentAt5": 0.771,
+        "contaminationAt5": 0.261,
+        "slots": 561
+      },
+      "gazetteer": {
+        "current": [
+          0.972,
+          0.752,
+          0.575,
+          0.333,
+          0.169
+        ],
+        "staleAt1": 0.808,
+        "missAt1": 0.024,
+        "currentAt5": 0.893,
+        "contaminationAt5": 0.784,
+        "slots": 936
+      },
+      "fuzzyLinker": {
+        "current": [
+          0.968,
+          0.908,
+          0.846,
+          0.767,
+          0.714
+        ],
+        "staleAt1": 0.12,
+        "missAt1": 0.167,
+        "currentAt5": 0.801,
+        "contaminationAt5": 0.032,
+        "slots": 467
+      },
+      "linkerAlias": {
+        "current": [
+          0.972,
+          0.927,
+          0.861,
+          0.812,
+          0.776
+        ],
+        "staleAt1": 0.053,
+        "missAt1": 0.171,
+        "currentAt5": 0.865,
+        "contaminationAt5": 0.024,
+        "slots": 469
+      },
+      "readPath": {
+        "current": [
+          0.989,
+          0.953,
+          0.915,
+          0.865,
+          0.831
+        ],
+        "staleAt1": 0.124,
+        "missAt1": 0.045,
+        "currentAt5": 0.987,
+        "contaminationAt5": 0.983,
+        "slots": 995
+      },
+      "symmetric": {
+        "current": [
+          0.989,
+          0.953,
+          0.915,
+          0.865,
+          0.831
+        ],
+        "staleAt1": 0.122,
+        "missAt1": 0.047,
+        "currentAt5": 0.868,
+        "contaminationAt5": 0.034,
+        "slots": 467
+      },
+      "symmetricAlias": {
+        "current": [
+          0.994,
+          0.974,
+          0.944,
+          0.936,
+          0.912
+        ],
+        "staleAt1": 0.058,
+        "missAt1": 0.03,
+        "currentAt5": 0.932,
+        "contaminationAt5": 0.024,
+        "slots": 469
+      },
+      "oracle": {
+        "current": [
+          0.979,
+          0.942,
+          0.895,
+          0.859,
+          0.827
+        ],
+        "staleAt1": 0.0,
+        "missAt1": 0.173,
+        "currentAt5": 0.925,
+        "contaminationAt5": 0.0,
+        "slots": 468
+      }
+    },
+    "anchorFreeDeficitsPp": {
+      "threshold": 31.4,
+      "gazetteer": 65.8,
+      "fuzzyLinker": 11.3,
+      "linkerAlias": 5.1,
+      "readPath": -0.4,
+      "symmetric": -0.4,
+      "symmetricAlias": -8.5
+    },
+    "reader": {
+      "rows": {
+        "cosine": {
+          "currentAt1": 0.464,
+          "contaminationAt5": 0.974,
+          "qwenNoDate": 0.558,
+          "glmNoDate": 0.611,
+          "qwenDated": 0.959,
+          "glmDated": 0.957
+        },
+        "cosineRerank": {
+          "currentAt1": 0.925,
+          "contaminationAt5": 0.974,
+          "qwenNoDate": 0.329,
+          "glmNoDate": 0.677,
+          "qwenDated": 0.957,
+          "glmDated": 0.944
+        },
+        "threshold": {
+          "currentAt1": 0.859,
+          "contaminationAt5": 0.137,
+          "qwenNoDate": 0.874,
+          "glmNoDate": 0.872,
+          "qwenDated": 0.929,
+          "glmDated": 0.915
+        },
+        "gazetteer": {
+          "currentAt1": 0.972,
+          "contaminationAt5": 0.0,
+          "qwenNoDate": 0.979,
+          "glmNoDate": 0.974,
+          "qwenDated": 0.979,
+          "glmDated": 0.97
+        },
+        "readPath": {
+          "currentAt1": 0.989,
+          "contaminationAt5": 0.998,
+          "qwenNoDate": 0.327,
+          "glmNoDate": 0.684,
+          "qwenDated": 0.983,
+          "glmDated": 0.957
+        },
+        "symmetric": {
+          "currentAt1": 0.989,
+          "contaminationAt5": 0.0,
+          "qwenNoDate": 0.983,
+          "glmNoDate": 0.979,
+          "qwenDated": 0.983,
+          "glmDated": 0.972
+        },
+        "oracle": {
+          "currentAt1": 0.979,
+          "contaminationAt5": 0.0,
+          "qwenNoDate": 0.985,
+          "glmNoDate": 0.981,
+          "qwenDated": 0.985,
+          "glmDated": 0.974
+        }
+      },
+      "closedBook": {
+        "qwenNoDate": 0.088,
+        "glmNoDate": 0.244
+      },
+      "census": {
+        "policyPairs": 42,
+        "currentInversions": 13,
+        "contaminationInversions": 2,
+        "restrictedPairs": 24,
+        "restrictedCurrent": 3,
+        "restrictedContamination": 0
+      },
+      "presentation": {
+        "beforePp": -22.9,
+        "afterPp": 13.9,
+        "retentionChangedAnswers": 0
+      },
+      "ceiling": 0.994,
+      "rangeMin": 0.327,
+      "rangeMax": 0.985,
+      "controlledPairQwenGapPp": 65.6,
+      "controlledPairGlmGapPp": 29.5,
+      "retentionQwenGainPp": 42.5,
+      "retentionGlmGainPp": 36.8
+    },
+    "systems": {
+      "sampleFacts": 150,
+      "anchored": {
+        "mem0_2_0_11": {
+          "curById": 0.18,
+          "curByText": 0.48,
+          "contaminationAt5": 0.947,
+          "reader": 0.627
+        },
+        "mem0_0_1_118": {
+          "curById": 0.913,
+          "curByText": 0.573,
+          "contaminationAt5": 0.593,
+          "reader": 0.72
+        },
+        "graphitiReturned": {
+          "curById": 0.347,
+          "curByText": 0.347,
+          "contaminationAt5": 0.947,
+          "reader": 0.593
+        },
+        "graphitiValidFirst": {
+          "curById": 0.833,
+          "curByText": 0.833,
+          "contaminationAt5": 0.12,
+          "reader": 0.893
+        },
+        "langMemQwen": {
+          "curById": 0.773,
+          "curByText": 0.773,
+          "contaminationAt5": 0.173,
+          "reader": 0.833
+        },
+        "langMemGlm": {
+          "curById": 0.8,
+          "curByText": 0.72,
+          "contaminationAt5": 0.147,
+          "reader": 0.753
+        },
+        "eraseQwen": {
+          "curById": 0.853,
+          "curByText": 0.86,
+          "contaminationAt5": 0.1,
+          "reader": 0.867
+        },
+        "eraseGlm": {
+          "curById": 0.953,
+          "curByText": 0.953,
+          "contaminationAt5": 0.06,
+          "reader": 0.98
+        },
+        "cosine": {
+          "curById": 0.46,
+          "curByText": 0.46,
+          "contaminationAt5": 0.973,
+          "reader": 0.573
+        },
+        "cosineRerank": {
+          "curById": 0.92,
+          "curByText": 0.92,
+          "contaminationAt5": 0.973,
+          "reader": 0.3
+        },
+        "symmetric": {
+          "curById": 1.0,
+          "curByText": 1.0,
+          "contaminationAt5": 0.007,
+          "reader": 1.0
+        },
+        "oracle": {
+          "curById": 0.987,
+          "curByText": 0.987,
+          "contaminationAt5": 0.007,
+          "reader": 1.0
+        }
+      },
+      "anchorFree": {
+        "mem0_2_0_11": {
+          "curById": 0.12,
+          "curByText": 0.153,
+          "contaminationAt5": 0.82,
+          "reader": 0.58
+        },
+        "mem0_0_1_118": {
+          "curById": 0.653,
+          "curByText": 0.207,
+          "contaminationAt5": 0.747,
+          "reader": 0.5
+        },
+        "graphitiReturned": {
+          "curById": 0.18,
+          "curByText": 0.18,
+          "contaminationAt5": 0.82,
+          "reader": 0.433
+        },
+        "graphitiValidFirst": {
+          "curById": 0.64,
+          "curByText": 0.64,
+          "contaminationAt5": 0.153,
+          "reader": 0.773
+        },
+        "langMemQwen": {
+          "curById": 0.34,
+          "curByText": 0.413,
+          "contaminationAt5": 0.213,
+          "reader": 0.6
+        },
+        "langMemGlm": {
+          "curById": 0.613,
+          "curByText": 0.627,
+          "contaminationAt5": 0.16,
+          "reader": 0.64
+        },
+        "eraseQwen": {
+          "curById": 0.733,
+          "curByText": 0.707,
+          "contaminationAt5": 0.16,
+          "reader": 0.807
+        },
+        "eraseGlm": {
+          "curById": 0.713,
+          "curByText": 0.713,
+          "contaminationAt5": 0.24,
+          "reader": 0.813
+        },
+        "cosine": {
+          "curById": 0.14,
+          "curByText": 0.14,
+          "contaminationAt5": 0.927,
+          "reader": 0.427
+        },
+        "cosineRerank": {
+          "curById": 0.787,
+          "curByText": 0.787,
+          "contaminationAt5": 0.927,
+          "reader": 0.22
+        },
+        "symmetric": {
+          "curById": 0.92,
+          "curByText": 0.92,
+          "contaminationAt5": 0.027,
+          "reader": 0.92
+        },
+        "oracle": {
+          "curById": 0.887,
+          "curByText": 0.887,
+          "contaminationAt5": 0.0,
+          "reader": 0.953
+        }
+      },
+      "facts": {
+        "deployedSystems": 4,
+        "mem0MismatchedPct": 62,
+        "attributionOverestimatePp": 34.0,
+        "graphitiSupersessions": 157,
+        "graphitiSupersessionTotal": 179,
+        "langMemUpdates": 375,
+        "langMemSlots": 327,
+        "eraseDeletes": 147,
+        "eraseRewrites": 88,
+        "eraseKeeps": 1395,
+        "eraseMissingVersionPct": 13.3,
+        "oldestPolicy": 0.353,
+        "storeAllOldest": 0.007,
+        "probesPassed": 4,
+        "probesTotal": 6
+      }
+    },
+    "versionCount": {
+      "counts": {
+        "twoVersions": 423,
+        "threePlusVersions": 45
+      },
+      "rows": {
+        "bm25": {
+          "twoVersions": 0.423,
+          "threePlusVersions": 0.178
+        },
+        "bm25Rerank": {
+          "twoVersions": 0.986,
+          "threePlusVersions": 0.467
+        },
+        "cosine": {
+          "twoVersions": 0.482,
+          "threePlusVersions": 0.289
+        },
+        "cosineRerank": {
+          "twoVersions": 0.967,
+          "threePlusVersions": 0.533
+        },
+        "cosineRecency": {
+          "twoVersions": 0.794,
+          "threePlusVersions": 0.689
+        },
+        "reconsolidation": {
+          "twoVersions": 0.868,
+          "threePlusVersions": 0.778
+        },
+        "gazetteer": {
+          "twoVersions": 0.974,
+          "threePlusVersions": 0.956
+        },
+        "oracle": {
+          "twoVersions": 0.981,
+          "threePlusVersions": 0.956
+        }
+      }
+    },
+    "lateReports": {
+      "levels": [
+        0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "rows": {
+        "cosineRerank": {
+          "values": [
+            0.925,
+            0.925,
+            0.925,
+            0.925
+          ]
+        },
+        "gazetteer": {
+          "values": [
+            0.972,
+            0.875,
+            0.729,
+            0.486
+          ]
+        },
+        "oracle": {
+          "values": [
+            0.979,
+            0.88,
+            0.734,
+            0.491
+          ]
+        },
+        "symmetric": {
+          "values": [
+            0.989,
+            0.89,
+            0.74,
+            0.493
+          ]
+        },
+        "ifNewerGazetteer": {
+          "values": [
+            0.972,
+            0.972,
+            0.972,
+            0.972
+          ]
+        }
+      }
+    },
+    "signalCorruption": {
+      "regimes": [
+        "clean",
+        "clockPermuted",
+        "arrivalPermuted",
+        "bothPermuted"
+      ],
+      "rows": {
+        "cosine": {
+          "values": [
+            0.464,
+            0.464,
+            0.464,
+            0.464
+          ]
+        },
+        "cosineRerank": {
+          "values": [
+            0.925,
+            0.484,
+            0.925,
+            0.449
+          ]
+        },
+        "cosineRecency": {
+          "values": [
+            0.784,
+            0.451,
+            0.784,
+            0.447
+          ]
+        },
+        "threshold": {
+          "values": [
+            0.859,
+            0.859,
+            0.452,
+            0.452
+          ]
+        },
+        "gazetteer": {
+          "values": [
+            0.972,
+            0.972,
+            0.472,
+            0.472
+          ]
+        },
+        "invalidateGazetteer": {
+          "values": [
+            0.972,
+            0.972,
+            0.472,
+            0.472
+          ]
+        },
+        "oracle": {
+          "values": [
+            0.979,
+            0.979,
+            0.472,
+            0.472
+          ]
+        },
+        "readPath": {
+          "values": [
+            0.989,
+            0.491,
+            0.989,
+            0.452
+          ]
+        },
+        "symmetric": {
+          "values": [
+            0.989,
+            0.989,
+            0.477,
+            0.477
+          ]
+        },
+        "ifNewerGazetteer": {
+          "values": [
+            0.972,
+            0.488,
+            0.972,
+            0.45
+          ]
+        },
+        "ifNewerOracle": {
+          "values": [
+            0.979,
+            0.49,
+            0.979,
+            0.451
+          ]
+        }
+      }
+    },
+    "inventoryScale": {
+      "fuzzyDeficitMin": 11.3,
+      "fuzzyDeficitMax": 28.6,
+      "symmetricDeficitMin": -0.4,
+      "symmetricDeficitMax": 19.7,
+      "advantageMinPp": 9.0,
+      "advantageMaxPp": 12.6,
+      "symmetrizationFuzzyPp": 11.8,
+      "symmetrizationAliasPp": 13.7,
+      "resolverAfterSymmetryPp": 8.1,
+      "realCorpusFuzzyDeficit": 23.7,
+      "exactDeficit": 65.8,
+      "embeddingDeficit": 31.4,
+      "openWorldFuzzy": 0.624,
+      "openWorldDeficit": 6.6,
+      "openWorldWriteDeficit": 23.7,
+      "scaleOracleLeadPp": 6.3,
+      "naturalAliasAdvantageMin": 2,
+      "naturalAliasAdvantageMax": 3
+    }
+  },
+  "notes": [
+    "All numbers are extracted verbatim from the arXiv HTML version (Tables 2, 3, 4, 5, 7, 8, 9, 10 and Appendices B, C, M); the HTML extraction was truncated after Appendix E, so Appendix F-W figures are not used.",
+    "Pricing in the title refers to accuracy points and footprint (slots), not USD or tokens; no total token bill is printed.",
+    "The fixture is a zero-call arithmetic instrument; no model or embedding call was made in this round."
+  ]
+}

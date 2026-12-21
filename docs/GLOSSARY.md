@@ -5149,3 +5149,48 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   `memory-lifecycle@persist-execute-repair@1`) — the zero-call gate that recomputes the matrix,
   checkpoints, judge, corpus, contrasts, backends, replay and adjudication readings and their
   sixteen verdicts.
+
+## R361 — terms added with the stale-retrieval gate
+
+- **Stale retrieval** — the failure where a store holds several versions of one fact and a
+  value-agnostic query matches every version equally, so a similarity retriever can prefer a
+  superseded value.
+- **current@1 / current@k** — top-1, or top-k, is the correct fact with its current value.
+- **stale@1 / miss@1** — top-1 names the correct fact with a superseded value, or names a wrong fact;
+  current@1, stale@1 and miss@1 sum to one.
+- **contamination@5** — top-5 contains both the current version and a superseded version of the queried
+  fact. It is non-monotone in context quality (deleting the answer improves it), so it is never
+  reported without current@k.
+- **Anchored vs anchor-free** — anchored statements always name the subject in full (alias
+  probability `a = 0`); anchor-free lets non-introducing statements use a mechanically derived short
+  form (`a = 1`), while the first statement and all queries keep the full name.
+- **Alias level `a`** — probability that a non-introducing statement uses a short form; the gate sweeps
+  `a` over 0, 0.25, 0.5, 0.75 and 1.
+- **Keyer** — the component that decides whether an incoming (or queried) mention is the same fact as a
+  stored one; mechanisms are overwrite (destructive slot replacement) and invalidate-and-keep
+  (bi-temporal flagging, as in Graphiti).
+- **Read-path keying** — running the same resolver on the query, then sorting matched slots by
+  recency while retaining every statement; free compared with a write-path keyer and alone it removes
+  misses rather than contamination.
+- **Symmetric keying** — write-path and read-path keying together; it joins low contamination with low
+  miss rate at roughly half the footprint.
+- **Keying deficit** — current@1 points below the write-path true-key oracle at `a = 1`; negative
+  values mark read-path policies that beat that oracle.
+- **Controlled pair** — two policies whose rank-1 answer is identical on every query and that differ
+  only in ranks 2-5 contamination; the cleanest demonstration that current@k alone cannot measure
+  freshness.
+- **Reader track** — reader accuracy when a policy's own top-5 is placed in context; a per-memory date
+  in the context is a near-free alternative to destructive retention.
+- **Slot footprint** — the number of stored memory entries; retention and symmetric keying roughly halve
+  it (995 to 467).
+- **Two time signals** — clock time (validity timestamps carried by statements) and arrival order
+  (the order statements reach the store). Timestamp reranking reads the first, overwrite reads the
+  second, and each is blind to the other.
+- **Late stale report** — a superseded value that arrives after its successor; arrival-order overwrite
+  turns it into a confident stale memory, while timestamp-aware overwrite is unaffected.
+- **Inventory** — the set of candidate subjects a keyer may match against; its size controls how much
+  an exact or fuzzy matcher degrades under alias withdrawal (468 open-world to 2,995 closed-world).
+- **Stale-retrieval gate** (`microglia.stale-retrieval-gate/1`, metric
+  `stale-retrieval@current-vs-contamination@1`) — the zero-call gate that recomputes the anchored,
+  anchor-free, reader, system, version-count, late-report, signal-corruption and inventory readings,
+  the controlled-pair replay and their eighteen verdicts.

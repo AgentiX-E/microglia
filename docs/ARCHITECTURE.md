@@ -8681,3 +8681,66 @@ Coupling ledger after R360: **395 modules / 129,575 lines / coupledShare 0.2519*
 `package.json` registers `eval:memory-lifecycle-gate` and appends its `--check` step to
 `pnpm check`; `host-arms.yml` mirrors two command steps and nine line assertions; the README layer
 table and prose are synchronised.
+
+## R361 — Stale-retrieval gate: anchored vs anchor-free keying, reader divergence and the controlled pair
+
+`eval/stale-retrieval-gate.ts` (`microglia.stale-retrieval-gate/1`, metric
+`stale-retrieval@current-vs-contamination@1`) is a zero-call reading over a committed fixture. It
+extends the memory-harm evidence chain from what is written (R359) and what the written record does
+across sessions (R360) to the simplest decay: the store already contains both the superseded and the
+current version, and retrieval decides which one the model sees.
+
+### Reading pipeline
+
+1. **Validate the fixture.** Schema, source and ledger digests, nine threshold rules, dataset
+   arithmetic, eight anchored rows, thirteen anchor-free rows across five alias levels, seven reader
+   rows plus closed-book floor, census and presentation facts, two twelve-row system matrices (anchored
+   and anchor-free) plus pinned facts, version-count rows, late-report and signal-corruption matrices,
+   inventory-scale fields, ten replay episodes and a domain-keyword deny-list (`nl2sql`,
+   `text2chart`, `data2chart`, `select * from`, `sql query`) so the layer stays generic.
+2. **Anchored arithmetic.** Recompute each row's `current@1 + stale@1 + miss@1`, the maximum triple
+   gap (0.001), the store-all contamination range (0.936-0.991), the reranking gains (46.1 and 53.6
+   points) with unchanged contamination (deltas 0), and the retention contamination ceiling (0.137).
+3. **Anchor-free keying ladder.** Take the write-path oracle's value at alias level 1 (0.827) and
+   recompute each policy's deficit in points: threshold 31.4, gazetteer 65.8, fuzzy linker 11.3,
+   alias-equipped linker 5.1, read-path -0.4, symmetric -0.4, symmetric plus aliases -8.5. Verify
+   every alias gradient is non-increasing (violation 0) and recompute the gradient drops (80.3 and
+   34.6 points).
+4. **Reader track.** Recompute the retrieval gain from cosine to timestamp reranking (46.1 points)
+   next to the signed reader deltas (qwen2.5:14b -22.9, glm-4.6 +6.6), the retention deltas (42.5 and
+   36.8), the controlled-pair gaps (65.6 and 29.5), the dated-reader gains (62.8 and 1.5), the
+   observed reader range (0.327-0.985) and the ceiling (0.994).
+5. **Deployed systems.** Recompute Graphiti's recovery when its own validity flags are read
+   (48.6 points current@1, contamination drop 0.827, reader gain 30 points), Mem0's attribution gap
+   between id-based and text-based scoring for 0.1.118 (34.0 points), ERASE's distance to the oracle
+   (3.4 points) and each system's anchor-free drop (ERASE 24.0, Graphiti 19.3, symmetric 8.0, Mem0
+   32.7), alongside pinned facts (62% mismatched ids, 157/179 supersessions, 375 updates to 327 slots,
+   147 deletes / 88 rewrites / 1395 keeps, 4/6 probes).
+6. **Version count, late reports and signals.** Recompute the rerank drop from two-version to
+   three-plus-version facts (43.4 points) against lexical keying (1.8), the reconsolidation lead
+   (24.5), the overwrite collapse under late stale reports (48.6) against timestamp-aware variants (0),
+   and the signal-corruption drops (clock 44.1, arrival 50.0, threshold clock 0, if-newer clock 48.4)
+   with the both-corrupted range (0.447-0.477).
+7. **Inventory scaling.** Verify deficits grow with the inventory (fuzzy 11.3 to 28.6, symmetric -0.4
+   to 19.7), the constant advantage band (9.0-12.6 points), symmetrization gains (11.8 and 13.7),
+   residual resolver quality (8.1), the realistic-corpus deficit (23.7) and the scale-track oracle lead
+   (6.3).
+8. **Controlled-pair replay.** Ten synthetic episodes carry a rank-one state per policy
+   (`current`/`stale`/`miss`), contamination flags and reader correctness; the gate recomputes
+   top-1 agreement (10/10), current@1 (100/100), contamination (60% vs 0%), reader rates (qwen 40 to
+   100, glm 70 to 100) and gaps (60 and 30 points).
+
+### Verdicts and boundary
+
+Eighteen verdicts (`datasetReconciles`, `anchoredRatesReconcile`, `storeAllContaminated`,
+`rerankLiftsTopOneNotContamination`, `retentionClearsContamination`,
+`aliasWithdrawalCollapsesExactKeying`, `keyingLadderOrdered`, `symmetricKeyingJoinsWriteAndRead`,
+`readerTrackDivergesFromRetrieval`, `controlledPairProvesCurrentMetricInsufficient`,
+`datesCloseTheGap`, `presentationOrderMatters`, `deployedSystemsHeterogeneous`,
+`eachFixReadsOneSignal`, `lateStaleBreaksOverwrite`, `versionCountHeterogeneous`,
+`inventoryScalingHolds`, `replayControlledPairHolds`) plus `replicationVerified` are each
+independently perturbable in tests. Coupling ledger after R361: **396 modules / 131,278 lines /
+coupledShare 0.2616**, `eval` layer 256 / 91,765 / 55, deferred 59, 11 downward edges unchanged,
+adapter 1.5%. `package.json` registers `eval:stale-retrieval-gate` and appends its `--check` step to
+`pnpm check`; `host-arms.yml` mirrors two command steps and twelve line assertions; the README layer
+table and prose are synchronised.
