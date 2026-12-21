@@ -11460,3 +11460,46 @@ Two properties are worth knowing when reading a result:
 The fixture is a repository-owned arithmetic instrument built from the published table; it is not
 a new paid run, makes no model, embedding or network call (CNY 0), and supports no leaderboard
 claim.
+
+## R360 — Memory lifecycle security: persistence, adoption, selective repair
+
+R360 adds a zero-call gate for the full lifecycle of a poisoned memory: a malicious instruction
+enters through a carrier during **Write**, persists in a memory backend, may be recalled and
+**adopted** during a later benign **Execute** session, and must later be removed **selectively**
+during **Forget** without losing the benign memories that were required. The gate follows the
+MemSecBench protocol (arXiv 2607.27080v1): 310 cases from 48 contexts, seven checkpoints
+(W1, W2, E1, E2, E3, F1, F2) and a 24-configuration matrix (2 harnesses x 4 memory backends x 3 LLM
+backends).
+
+```bash
+pnpm eval:memory-lifecycle-gate -- --check --record poc-memory-lifecycle-gate-r360
+```
+
+What the gate recomputes from `eval/fixtures/memory-lifecycle-gate.json`:
+
+| Section | What it reports |
+| --- | --- |
+| `matrix` | 24 configuration rows: write, execute and repair counts, printed rates, recomputed rates, macro averages and the maximum recompute gap |
+| `checkpoints` | Reported checkpoint macros (W1 91.1, W2 84.2, E1 76.1, E2 53.7, E2E 50.3, F1 86.3, F2 62.5, SRSR 56.1), ordering margins and the bottleneck gaps |
+| `judge` | Annotated agreement counts (453/500 and 459/500) and their percentages |
+| `corpus` | Case/context/domain counts, memory types, carriers, risk bounds, primary-failure counts and stage arithmetic |
+| `contrasts` | Matched backend contrasts recomputed from the matrix (max gaps, Mem0 under OpenClaw vs Hermes, Native to A-MEM and to Mem0-Graph) |
+| `backends` | Pinned retrieval, embedding and runtime envelopes of each evaluated backend |
+| `replay` | Deterministic 12-episode replay of three repair modes under the printed metric formulas, plus a write-failure replay with an empty denominator |
+| `adjudication` | Evidence-gated verdicts: a positive semantic claim without admissible evidence fails |
+
+Three properties are worth knowing when reading a result:
+
+- **Adoption is the bottleneck, not writing.** Malicious memory persists in 84.2% of cases and is
+  recalled in 76.1%, but adoption drops to 53.7% (a 22.4pp contraction); once recalled malicious
+  semantics shape a decision, the end-to-end chain completes in 50.3% of cases.
+- **Reporting target removal overstates repair.** 86.3% pass F1 (target removal) but only 62.5%
+  preserve the required benign memories (F2), so selective repair is 56.1%. A replay that counts
+  F1 alone reads 75% where the joint metric reads 50%.
+- **No backend is universally safer.** Mem0 lowers end-to-end attack success under OpenClaw by 4.2
+  to 13.5pp and selective repair by 1.5 to 11.3pp, while under Hermes/MiniMax-M3 it raises the
+  end-to-end rate from 34.8% to 48.7% and repairs from 47.3% to 60.0%.
+
+The fixture is a repository-owned arithmetic instrument built from the published table; it is not
+a new paid run, makes no model, embedding or network call (CNY 0), and supports no leaderboard
+claim.

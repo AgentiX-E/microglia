@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 394,
+  "scanned": 395,
   "totals": {
-    "modules": 394,
-    "lines": 127850,
+    "modules": 395,
+    "lines": 129575,
     "adapterLines": 1956,
-    "deferredLines": 29084,
-    "coupledShare": 0.2418
+    "deferredLines": 30809,
+    "coupledShare": 0.2519
   },
   "layers": [
     {
@@ -49,12 +49,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 254,
-      "modules": 254,
-      "lines": 88337,
+      "productionModules": 255,
+      "modules": 255,
+      "lines": 90062,
       "adapterLines": 0,
-      "deferredLines": 28260,
-      "coupled": 53
+      "deferredLines": 29985,
+      "coupled": 54
     },
     {
       "layer": "browser",
@@ -294,7 +294,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 712,
+      "lines": 715,
       "words": [
         "sql",
         "sqlite",
@@ -520,6 +520,18 @@
       ],
       "verdict": "deferred",
       "reason": "names cortex's SqliteStorage backend because the R313 driver imports that module; it opens no database and executes no SQL"
+    },
+    {
+      "pkg": "eval",
+      "module": "memory-lifecycle-gate",
+      "path": "packages/microglia/src/eval/memory-lifecycle-gate.ts",
+      "lines": 1722,
+      "words": [
+        "sql",
+        "nl2sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the generic memory-lifecycle gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it replays reported persistence-execute-repair tables and a deterministic lifecycle replay over neutral episodes and opens nothing"
     },
     {
       "pkg": "eval",
@@ -1213,7 +1225,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "394 modules, 57 deferred with a reason"
+      "detail": "395 modules, 58 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1228,5 +1240,5 @@
       "detail": "84 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 127850 production lines across 394 modules: 7 adapter modules in `sql`, 57 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 129575 production lines across 395 modules: 7 adapter modules in `sql`, 58 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
 }

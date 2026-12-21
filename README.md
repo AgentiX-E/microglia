@@ -864,7 +864,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 84 | 23,322 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 254 | 88,337 | 53, each with a written reason |
+| `eval` | 255 | 90,062 | 54, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,081 | 4, each with a written reason |
@@ -878,9 +878,9 @@ re-exported it.
 **The adapter is 1.5% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
-render SQL. The 57 modules that keep a scenario word outside the adapter each carry a reason in the
+render SQL. The 58 modules that keep a scenario word outside the adapter each carry a reason in the
 source, from *the dataset loader* to *the lane that has not been split yet*, and the gate fails if a
-58th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
+59th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
 one: the specifier `../sql/sql-diff.js` names the layer exactly as `@agentix-e/microglia-sql` did, and
 eight modules that had always imported the differ had been missing from a ledger generated before they
 did. It rose again to 38 in R304, from the opposite direction: `node` had been the one layer required to
@@ -1982,7 +1982,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.87 / 99.57 / 99.94 / 99.87** over **10,271 tests**; the branch arms that remain uncovered are
+**99.87 / 99.58 / 99.94 / 99.87** over **10,308 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

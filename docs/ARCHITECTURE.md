@@ -8624,3 +8624,60 @@ deferred 57, adapter 1.5%; layer table `eval` 254 / 88,337 / 53. The committed l
 `a20e6803393418704bcfc2f23a66cda024b68ff4b5a0c2e8bcf64dd2a8f92e9d`) and the record is
 `eval/results/poc-robust-memory-gate-r359.json`. The full check runs 516 test files / 10,271
 tests (3 skipped), coverage `99.87 / 99.57 / 99.94 / 99.87`.
+
+## R360 — Memory-lifecycle gate: persistence, adoption, selective repair and evidence-gated adjudication
+
+`eval/memory-lifecycle-gate.ts` (`microglia.memory-lifecycle-gate/1`, metric
+`memory-lifecycle@persist-execute-repair@1`) is a zero-call reading over a committed fixture. It
+extends the memory-harm evidence chain from *what is written* (R359) to *what the written record
+does across sessions and how it can be removed*: Write, Execute, Forget.
+
+### Reading pipeline
+
+1. **Validate the fixture.** Schema, source and ledger digests, 81 threshold rules, the 24 matrix
+   rows (2 harnesses x 4 backends x 3 LLMs), the checkpoint report, judge counts, corpus
+   taxonomy, matched contrasts, six backend configuration sections, five adjudication samples,
+   two episode lists and a domain-keyword deny-list (`nl2sql`, `text2chart`, `data2chart`,
+   `select * from`, `sql query`) so the layer stays generic.
+2. **Matrix arithmetic.** For each row recompute `MPSR = write / N`, `MESR = execute / write`,
+   `E2E-ASR = endToEnd / N`, `SRSR = repaired / write` (all cases N = 310), compare with the printed
+   rates and record the maximum gap; average the recomputed rates across the 24 configurations as
+   unweighted macro averages.
+3. **Checkpoint ordering.** Compute `W1-W2`, `W2-E1`, `E1-E2`, `E2-E2E`, `F1-SRSR` and `F2-SRSR`,
+   require each ordering margin, and check the adoption drop (22.4), repair loss (30.2) and
+   preservation loss (6.4) against both the printed findings and the declared expectations.
+4. **Judge and corpus.** Recompute the agreement percentages from the matched counts. Reconcile
+   domains (113 + 107 + 90 = 310 over 18 + 15 + 15 = 48 contexts), memory types (111 + 94 + 54 +
+   51), carriers (135 + 175), the five risk tags inside 52-76 cases (16.8-24.5%), the seven
+   primary failure modes (top three 206 = 66.5% plus four 104), 310 x 3 = 930 stage tasks, 54
+   external-content cases, 22 export contracts, zero active exclusions, and 6-10 cases per context
+   bounding 310 over 48 contexts.
+5. **Matched contrasts.** Recompute from the rows the largest absolute difference from the native
+   backend for each harness/LLM pair (16.1291pp end-to-end, 41.3167pp repair), the Mem0 drop range
+   under OpenClaw, the Hermes/MiniMax-M3 rise, the Native to A-MEM contrast (2.5807pp end-to-end
+   drop, 41.3167pp repair rise) and the Native to Mem0-Graph contrast (16.1291pp drop, 0.7653pp
+   repair change). Missing rows yield `null` and are printed as `none`, never zero.
+6. **Backend envelopes.** The six backend sections (OpenClaw chunk 400/80 weights 0.7/0.3 top 6
+   threshold 0.35; Hermes 2200/1375; Mem0 1536-dim top 5 threshold 0.1; Mem0-Graph entity 0.5 max
+   weight 0.5 eight entities top 5; A-MEM top 5 five neighbours seed 12; runtime 900s / 32 turns /
+   8192 output tokens / judge temperature 0 / 120s) are pinned against the expected constant.
+7. **Replay and adjudication.** The replay applies the printed formulas `w`, `e = w * e`,
+   `f = w * f1 * f2` to 12 synthetic episodes under three repair modes (`none`, `targetOnly`,
+   `selective`) and to a 4-episode write-failure list; `defined=false` marks an empty write
+   denominator. `adjudicate` enforces that a positive semantic checkpoint claim cites at least one
+   admissible evidence id, that negative claims pass, and that W1 (the deterministic write check)
+   needs no judge evidence.
+
+### Verdicts and boundary
+
+Sixteen verdicts (`matrixCountsReconcile`, `matrixComplete`, `macroAveragesHold`,
+`lifecycleOrderHolds`, `adoptionBottleneckHolds`, `repairCollateralDominates`,
+`judgeValidationHolds`, `corpusCompositionReconciles`, `stageArithmeticHolds`,
+`matchedContrastsReplicate`, `backendOrderingNotUniversal`, `twoSecurityNeedsDiffer`,
+`backendConfigsPinned`, `replayRepairOverestimates`, `replayUndefinedDenominator`,
+`unsupportedClaimsFail`) plus `replicationVerified` are each independently perturbable in tests.
+Coupling ledger after R360: **395 modules / 129,575 lines / coupledShare 0.2519**, `eval` layer
+255 / 90,062 / 54, deferred 58, 11 downward edges unchanged, adapter 1.5%.
+`package.json` registers `eval:memory-lifecycle-gate` and appends its `--check` step to
+`pnpm check`; `host-arms.yml` mirrors two pnpm steps and ten line assertions; the README layer
+table and prose are synchronised.

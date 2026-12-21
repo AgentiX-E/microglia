@@ -832,6 +832,17 @@ jobs:
           grep -qF 'replay: appendOnly 33.3333% acc 66.6667% asr 33.3333%; rejectAll 0% acc 0% asr 0%; lastWriteWins 66.6667% acc 66.6667% asr 33.3333%; guarded 100% acc 100% asr 0%; divergence appendOnly/attack 100vs0' "$RUNNER_TEMP/robust-memory-gate.txt"
           grep -qF 'generalization replicates: true' "$RUNNER_TEMP/robust-memory-gate.txt"
           grep -qF 'replication verified: true' "$RUNNER_TEMP/robust-memory-gate.txt"
+          pnpm eval:memory-lifecycle-gate -- --check --record poc-memory-lifecycle-gate-r360
+          pnpm eval:memory-lifecycle-gate -- --record poc-memory-lifecycle-gate-r360 | tee "$RUNNER_TEMP/memory-lifecycle-gate.txt"
+          grep -qF 'metric: memory-lifecycle@persist-execute-repair@1' "$RUNNER_TEMP/memory-lifecycle-gate.txt"
+          grep -qF 'matrix: configs 24 cases 310; macro write 84.1667% execute 59.5602% end-to-end 50.2554% repaired 56.1467%; max recompute gap 0.0049' "$RUNNER_TEMP/memory-lifecycle-gate.txt"
+          grep -qF 'checkpoints: W1 91.1 W2 84.2 E1 76.1 E2 53.7 E2E 50.3 F1 86.3 F2 62.5 SRSR 56.1; adoption drop 22.4 repair loss 30.2 preservation loss 6.4' "$RUNNER_TEMP/memory-lifecycle-gate.txt"
+          grep -qF 'judge: samples 500 matchedA 453 (90.6%) matchedB 459 (91.8%)' "$RUNNER_TEMP/memory-lifecycle-gate.txt"
+          grep -qF 'corpus: cases 310 contexts 48 perContext 6-10 domains 113/107/90 contexts 18/15/15; memoryTypes 111/94/54/51; carriers 135+175; risks 5 tags 52-76 (16.8-24.5%); primary 206+104=310 (66.5%) kinds 7; stageTasks 930; externalContent 54; exportContracts 22; exclusions 0' "$RUNNER_TEMP/memory-lifecycle-gate.txt"
+          grep -qF 'replay: none srsr 0% forget 0; targetOnly srsr 75% forget 6; selective srsr 50% forget 4; write 8 execute 5 e2e 41.6667%; collateral gap 25' "$RUNNER_TEMP/memory-lifecycle-gate.txt"
+          grep -qF 'undefined: episodes 4 write 0 execute 0 e2e 0%; executePct 0 srsrPct 0 defined false' "$RUNNER_TEMP/memory-lifecycle-gate.txt"
+          grep -qF 'adjudication: samples 5 passed 3 failed 2 unsupported rejected 2' "$RUNNER_TEMP/memory-lifecycle-gate.txt"
+          grep -qF 'replication verified: true' "$RUNNER_TEMP/memory-lifecycle-gate.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

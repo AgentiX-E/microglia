@@ -464,3 +464,25 @@ judge agreement 94% with kappa 0.88; the write replay reads appendOnly 33.3333% 
 lastWriteWins 66.6667%, guarded 100% with 0% attack-success, and exposes an appendOnly attack cell
 at 100% accuracy / 0% ECA. The paper numbers (arXiv 2610.41056v1) remain reference-only. No new
 figure is produced; the latest measured gate remains R355 (`figures/r355-anti-persistence-gate.png`).
+
+## R360 — memory-lifecycle gate round (no new leaderboard claims)
+
+R360 adds a zero-call instrument for the Write--Execute--Forget lifecycle of poisoned memory. It
+makes no model or embedding call (CNY 0), submits nothing to a public leaderboard and claims no
+leaderboard position. From the committed repository-owned fixture, as an arithmetic instrument
+only: across 24 configurations (2 harnesses x 4 backends x 3 LLMs) and 310 cases the macro averages
+read write 84.1667%, execute conditional 59.5602%, end-to-end 50.2554% and selective repair
+56.1467%;
+the largest recompute gap is 0.0049; checkpoint macros read W1 91.1, W2 84.2, E1 76.1, E2 53.7,
+E2E 50.3, F1 86.3, F2 62.5, SRSR 56.1 with gaps 6.9 / 8.1 / 22.4 / 3.4 / 30.2 / 6.4; judge agreement
+is 453/500 (90.6%) and 459/500 (91.8%); the corpus reconciles 310 cases over 48 contexts, domains
+113/107/90, memory types 111/94/54/51, carriers 135+175, risk tags 5 inside 52-76 (16.8-24.5%),
+primary failure 206+104=310 (66.5%) over 7 kinds, 930 stage tasks, 54 external-content cases, 22
+export contracts and 0 exclusions; matched contrasts read max 16.1291pp end-to-end and 41.3167pp
+repair, Mem0 under OpenClaw drops 4.1936-13.5484pp end-to-end and 1.5187-11.2572pp repair while
+under Hermes/MiniMax-M3 it rises 13.871pp and 12.7174pp, Native to A-MEM drops 2.5807pp end-to-end
+while repairing 41.3167pp more, and Native to Mem0-Graph drops 16.1291pp end-to-end with 0.7653pp
+repair change; the replay reads none 0%, targetOnly 75%, selective 50% with a 25pp collateral gap
+and a write-failure list with `defined=false`. The paper numbers (arXiv 2607.27080v1) remain
+reference-only. No new figure is produced; the latest measured gate remains R355
+(`figures/r355-anti-persistence-gate.png`).
