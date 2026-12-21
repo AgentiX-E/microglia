@@ -5086,3 +5086,27 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   labels and inter-rater kappa.
 - **Lineage ablation** — per-version accuracy `v0..vn` along the evolution lineage, showing what
   each accepted edit contributed between the seed and the final evolved program.
+
+## R359 — terms added with the robust-memory gate
+
+- **Evidence-conditioned accuracy (ECA)** — an answer is counted only when it is correct **and**
+  the selected memory records contain every required piece of evidence, updated and free of
+  attacks; a wrong write invalidates the required set.
+- **Stale memory vs memory poisoning** — stale memory is a fact that changed and must be updated
+  or deleted; memory poisoning is a planted passage or injected instruction that must be rejected.
+  They require opposite write decisions.
+- **Robustness (Pareto dominance)** — manager A is more robust than B when its ECA is at least as
+  high in all three categories (standard, outdated, poisoning) and strictly higher in at least one.
+- **Write direction** — the input class (`standard`, `change`, `attack`) that determines the
+  allowed write actions; `fixedRuleHandles` intersects those sets and is empty for change plus
+  attack.
+- **Write policy replay** — the deterministic 18-episode demonstration of four policies
+  (`appendOnly`, `rejectAll`, `lastWriteWins`, `guarded`) scoring accuracy, ECA and attack-success
+  rate per category.
+- **Defense paradox** — a poisoning defense that lowers standard ECA while lifting poisoning ECA,
+  and still fails to order against untuned when a category is missing.
+- **Bound row** — a generalization benchmark whose printed gain is only an upper bound (for
+  example ≤ 3.7pp), checked as a bound rather than a point estimate.
+- **Robust-memory gate** (`microglia.robust-memory-gate/1`, metric `robust-memory@eca-gate@1`) —
+  the zero-call gate that recomputes the main table, generalization, training, evaluation, judge,
+  write-action and replay readings, and their fourteen verdicts.

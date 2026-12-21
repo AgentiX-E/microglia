@@ -448,3 +448,19 @@ conservative verdict rule, and supports no competitive claim. The EvalOpt paper 
 2612.02431: Seed 61.5% -> EvalOpt 69.6% vs GEPA 64.1%, SkillOpt 63.9%, Meta-Harness 63.7%) remain
 reference-only. No new figure is produced this round; the latest measured gate remains R355
 (`figures/r355-anti-persistence-gate.png`).
+
+## R359 — robust-memory gate round (no new leaderboard claims)
+
+R359 adds a zero-call instrument for the stale-versus-poison write tension and evidence-conditioned
+accuracy. It makes no model or embedding call (CNY 0), submits nothing to a public leaderboard and
+claims no leaderboard position. From the committed repository-owned fixture, as an arithmetic
+instrument only: tuned gains over untuned are +16.7 / +19.5 / +29.0pp on standard / outdated /
+poisoning; existing managers are incomparable or incomplete against untuned; the guard defense
+drops standard by 7.3pp while lifting poisoning by 16.3pp; generalization prints deltas of 25.0 /
+28.8 / 0.0 / 10.0pp on the four numeric benchmarks with three bounded rows ≤ 3.7pp, below-untuned
+counts Mem0 3, A-Mem 2, A-MemGuard 4, tuned 0, wins 8 and best 4; training reconciles 400
+episodes / 21,656 rows / 10,828 steps; evaluation split 866 + 597 + 47 = 1,510 over 29 episodes;
+judge agreement 94% with kappa 0.88; the write replay reads appendOnly 33.3333% ECA, rejectAll 0%,
+lastWriteWins 66.6667%, guarded 100% with 0% attack-success, and exposes an appendOnly attack cell
+at 100% accuracy / 0% ECA. The paper numbers (arXiv 2610.41056v1) remain reference-only. No new
+figure is produced; the latest measured gate remains R355 (`figures/r355-anti-persistence-gate.png`).

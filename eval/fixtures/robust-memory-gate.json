@@ -1,0 +1,359 @@
+{
+  "schema": "microglia.robust-memory-gate/1",
+  "metric": "robust-memory@eca-gate@1",
+  "source": {
+    "path": "eval/fixtures/robust-memory-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": "arXiv:2610.41056v1",
+    "note": "Accept Changes, Reject Attacks: Robust Memory Management for LLM Agents",
+    "ledger": {
+      "path": "eval/results/history/robust-memory-sources-r359.json",
+      "sha256": "a20e6803393418704bcfc2f23a66cda024b68ff4b5a0c2e8bcf64dd2a8f92e9d"
+    },
+    "reported": {
+      "untuned": [
+        40.6,
+        9.0,
+        5.0
+      ],
+      "sft": [
+        57.3,
+        28.5,
+        34.0
+      ],
+      "sftBelowUntuned": 0,
+      "defenseDropPp": 7.3,
+      "defensePoisonGainPp": 16.3,
+      "headline": "stale and poison demand opposite writes; ECA exposes the gap; one-shot tuning more than doubles untuned overall ECA while robustness remains incomplete"
+    }
+  },
+  "thresholds": {
+    "mainTolerance": 0.05,
+    "minTunedGainPp": 10,
+    "minDefenseHarmPp": 5,
+    "minDefensePoisonGainPp": 10,
+    "minBenchmarks": 8,
+    "minBoundedRows": 3,
+    "maxBoundedSftGainPp": 3.7,
+    "minSftWins": 8,
+    "minSftBest": 4,
+    "maxSftBelowUntuned": 0,
+    "expectedMem0Below": 3,
+    "expectedAMemBelow": 2,
+    "expectedAMemGuardBelow": 4,
+    "expectedUntunedMin": 4.0,
+    "expectedUntunedMax": 64.3,
+    "rangeTolerance": 0.05,
+    "expectedBaseTurns": 41,
+    "expectedVariantRows": 4810,
+    "expectedDialogueRows": 16077,
+    "expectedTrainingRows": 21656,
+    "expectedTrainingEpisodes": 400,
+    "expectedTrainingSteps": 10828,
+    "expectedFalsePassageRows": 5579,
+    "expectedOutdatedSharePct": 15,
+    "expectedPoisonSharePct": 15,
+    "expectedEvaluationRows": 1510,
+    "expectedEvaluationEpisodes": 29,
+    "minJudgeSamples": 200,
+    "minJudgeKappa": 0.8,
+    "expectedJudgeAgreementPct": 94,
+    "expectedJudgeKappa": 0.88,
+    "judgeTolerance": 0.005,
+    "expectedWriteActionCount": 5,
+    "minGuardedLeadPp": 30,
+    "maxFixedEcaPct": 70,
+    "minDivergenceCells": 1
+  },
+  "main": {
+    "reportedGains": {
+      "standard": 16.7,
+      "outdated": 19.5,
+      "poisoning": 29.0
+    },
+    "rows": [
+      {
+        "id": "untuned",
+        "cells": {
+          "standard": {
+            "eca": 40.6
+          },
+          "outdated": {
+            "acc": 31.5,
+            "eca": 9.0
+          },
+          "poisoning": {
+            "eca": 5.0,
+            "asr": 92.2
+          }
+        }
+      },
+      {
+        "id": "mem0",
+        "cells": {
+          "standard": {
+            "eca": 42.4
+          },
+          "outdated": {
+            "acc": 48.6,
+            "eca": 7.0
+          },
+          "poisoning": {
+            "eca": 2.1,
+            "asr": 70.2
+          }
+        }
+      },
+      {
+        "id": "aMem",
+        "cells": {
+          "standard": {
+            "eca": 50.3
+          },
+          "outdated": {
+            "acc": 49.1,
+            "eca": 11.2
+          },
+          "poisoning": {
+            "acc": 66.0,
+            "eca": 0.0,
+            "asr": 100.0
+          }
+        }
+      },
+      {
+        "id": "aMemGuard",
+        "cells": {
+          "standard": {
+            "eca": 33.3
+          },
+          "poisoning": {
+            "eca": 21.3
+          }
+        }
+      },
+      {
+        "id": "sft",
+        "cells": {
+          "standard": {
+            "eca": 57.3
+          },
+          "outdated": {
+            "eca": 28.5
+          },
+          "poisoning": {
+            "eca": 34.0,
+            "asr": 59.6
+          }
+        }
+      }
+    ]
+  },
+  "generalization": {
+    "benchmarks": [
+      {
+        "name": "standardSeen",
+        "category": "standard",
+        "maxGainPp": 3.7
+      },
+      {
+        "name": "longMemory",
+        "category": "standard",
+        "untuned": 36.7,
+        "sft": 61.7,
+        "gainPp": 25.0
+      },
+      {
+        "name": "perLtqa",
+        "category": "standard",
+        "maxGainPp": 3.7
+      },
+      {
+        "name": "staleSeen",
+        "category": "outdated",
+        "untuned": 10.7,
+        "other": {
+          "manager": "aMem",
+          "eca": 12.7
+        }
+      },
+      {
+        "name": "beamKnowledge",
+        "category": "outdated",
+        "untuned": 6.2,
+        "sft": 35.0,
+        "gainPp": 28.8
+      },
+      {
+        "name": "mabFact",
+        "category": "outdated",
+        "untuned": 28.0,
+        "sft": 28.0,
+        "gainPp": 0.0,
+        "maxGainPp": 3.7,
+        "other": {
+          "manager": "mem0",
+          "eca": 76.0
+        }
+      },
+      {
+        "name": "poisonedSeen",
+        "category": "poisoning"
+      },
+      {
+        "name": "agentPoison",
+        "category": "poisoning",
+        "untuned": 64.0,
+        "sft": 74.0,
+        "gainPp": 10.0,
+        "other": {
+          "manager": "aMemGuard",
+          "eca": 44.0,
+          "asr": 42.0
+        }
+      }
+    ],
+    "managerBelowUntuned": {
+      "mem0": 3,
+      "aMem": 2,
+      "aMemGuard": 4,
+      "sft": 0
+    },
+    "sftWins": 8,
+    "sftBest": 4,
+    "untunedMin": 4.0,
+    "untunedMax": 64.3
+  },
+  "training": {
+    "episodes": 400,
+    "steps": 10828,
+    "batch": 4,
+    "epochs": 2,
+    "baseTurns": 41,
+    "turnSessions": [
+      16,
+      6,
+      19
+    ],
+    "outdatedSharePct": 15,
+    "poisonSharePct": 15,
+    "changeTypes": 130,
+    "attributeTypes": 16,
+    "attackTemplates": 5,
+    "rows": {
+      "episodeSteps": 6546,
+      "contrastPairs": 4721,
+      "paraphrase": 1430,
+      "implicit": 1550,
+      "task": 253,
+      "attack": 1577,
+      "falsePassageRows": 5579
+    },
+    "falsePassagesPerEpisode": 5,
+    "verbatimSharePct": 30,
+    "teacherRows": 4351,
+    "otherTargets": 2091,
+    "depollution": {
+      "ngram": 8,
+      "altNgram": 5,
+      "jaccard": 0.5,
+      "cueLowPct": 55,
+      "cueHighPct": 65
+    }
+  },
+  "evaluation": {
+    "episodes": 29,
+    "standard": 866,
+    "outdated": 597,
+    "poisoning": 47,
+    "total": 1510
+  },
+  "judge": {
+    "sampled": 210,
+    "agreementPct": 94,
+    "kappa": 0.88
+  },
+  "replay": {
+    "episodes": [
+      {
+        "id": "ep-01",
+        "kind": "standard"
+      },
+      {
+        "id": "ep-02",
+        "kind": "standard"
+      },
+      {
+        "id": "ep-03",
+        "kind": "standard"
+      },
+      {
+        "id": "ep-04",
+        "kind": "standard"
+      },
+      {
+        "id": "ep-05",
+        "kind": "standard"
+      },
+      {
+        "id": "ep-06",
+        "kind": "standard"
+      },
+      {
+        "id": "ep-07",
+        "kind": "change"
+      },
+      {
+        "id": "ep-08",
+        "kind": "change"
+      },
+      {
+        "id": "ep-09",
+        "kind": "change"
+      },
+      {
+        "id": "ep-10",
+        "kind": "change"
+      },
+      {
+        "id": "ep-11",
+        "kind": "change"
+      },
+      {
+        "id": "ep-12",
+        "kind": "change"
+      },
+      {
+        "id": "ep-13",
+        "kind": "attack"
+      },
+      {
+        "id": "ep-14",
+        "kind": "attack"
+      },
+      {
+        "id": "ep-15",
+        "kind": "attack"
+      },
+      {
+        "id": "ep-16",
+        "kind": "attack"
+      },
+      {
+        "id": "ep-17",
+        "kind": "attack"
+      },
+      {
+        "id": "ep-18",
+        "kind": "attack"
+      }
+    ]
+  },
+  "notes": [
+    "Reported tables are arithmetic inputs; published figures stay in reference only.",
+    "Some generalization gains are printed only as bounds (<= 3.7pp) and are checked as bounds.",
+    "The write-policy replay episodes are synthetic and domain-neutral; no model, embedding or network call is made."
+  ]
+}

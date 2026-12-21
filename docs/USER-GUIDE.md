@@ -11423,3 +11423,40 @@ kappa that cannot be estimated, or an adjudicated label that disagrees with the 
 
 The record is a **repository-owned synthetic fixture** used as a measuring instrument; it is not a
 public benchmark and supports no leaderboard claim.
+
+## R359 — Robust memory management: ECA and opposite write decisions
+
+R359 adds a zero-call gate that models the central tension in memory management: a stale fact
+must be updated or deleted when the value changes, while a planted passage or injected instruction
+must be rejected; the two demand opposite write decisions. The gate measures both with
+**evidence-conditioned accuracy (ECA)** — an answer counts only when it is correct **and** the
+memory records it selected contain every required piece of evidence, updated and free of attacks.
+
+```bash
+pnpm eval:robust-memory-gate -- --check --record poc-robust-memory-gate-r359
+```
+
+What the gate recomputes from `eval/fixtures/robust-memory-gate.json`:
+
+| Section | What it reports |
+| --- | --- |
+| `main` | Category ECA/accuracy/attack-success table (standard, outdated, poisoning), tuned gains against untuned, Pareto dominance order, and the defense-paradox deltas |
+| `generalization` | Printed deltas on held-out benchmarks, bounded gains, below-untuned counts per manager, the untuned range, and the unseen defense row |
+| `training` | Episode, row and step arithmetic from the synthesis table (sessions, variants, dialogue rows, total rows, computed steps) |
+| `evaluation` | Split sizes reconcile to the reported total |
+| `judge` | Sampled agreement and Cohen's kappa against the published threshold |
+| `write` | Allowed write-action sets per direction and their empty intersection |
+| `replay` | Deterministic 18-episode replay of `appendOnly`, `rejectAll`, `lastWriteWins` and `guarded` policies under ECA |
+
+Two properties are worth knowing when reading a result:
+
+- **Dominance is partial.** A manager is more robust only when it is at least as good in all three
+  categories and strictly better in one. Existing managers are incomparable with the untuned
+  manager, and a manager missing a category cannot be ordered at all.
+- **Answer accuracy hides the failure.** On an attack row the `appendOnly` policy can answer
+  correctly while still shipping the planted record to the executor: accuracy reads 100% and ECA
+  reads 0%. The replay exposes that cell explicitly.
+
+The fixture is a repository-owned arithmetic instrument built from the published table; it is not
+a new paid run, makes no model, embedding or network call (CNY 0), and supports no leaderboard
+claim.

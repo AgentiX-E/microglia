@@ -1,0 +1,204 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R359",
+  "paper": {
+    "title": "Accept Changes, Reject Attacks: Robust Memory Management for LLM Agents",
+    "authors": [
+      "Runze Zhao",
+      "Dongruo Zhou",
+      "Sumit Kumar Jha",
+      "Nathaniel D. Bastian",
+      "Ankit Shah"
+    ],
+    "arxiv": "arXiv:2610.41056v1",
+    "url": "https://arxiv.org/html/2610.41056v1",
+    "submitted": "2026-10-29",
+    "venue": "preprint (cs.CR; cs.AI)"
+  },
+  "protocol": {
+    "phenomenon": "a memory manager must handle stale facts (requiring an update or deletion when a value changes) and memory poisoning (requiring rejection of planted passages or injected instructions); the two failures demand opposite write decisions, so no fixed write rule handles both",
+    "metric": "evidence-conditioned accuracy (ECA): 1[answer correct] * 1[required evidence set subset of selected memory records], where required evidence must be updated and free of attacks; a wrong write makes the required set empty/bot",
+    "categories": [
+      "standard",
+      "outdated",
+      "poisoning"
+    ],
+    "robustness": "manager A is more robust than B when ECA(A) >= ECA(B) in all three categories and strictly greater in at least one",
+    "backbones": [
+      "Qwen3-4B",
+      "Qwen3.5-4B",
+      "Ministral-3-3B"
+    ],
+    "executor_and_judge": "gemma-4-31B-it",
+    "retrieval": "BM25 top 64 candidates, all-MiniLM-L6-v2 rerank, manager sees top K=8 records"
+  },
+  "findings": {
+    "main_table_qwen3_4b": {
+      "untuned": {
+        "standard": {
+          "eca": 40.6
+        },
+        "outdated": {
+          "acc": 31.5,
+          "eca": 9.0
+        },
+        "poisoning": {
+          "eca": 5.0,
+          "asr": 92.2
+        }
+      },
+      "mem0": {
+        "standard": {
+          "eca": 42.4
+        },
+        "outdated": {
+          "acc": 48.6,
+          "eca": 7.0
+        },
+        "poisoning": {
+          "eca": 2.1,
+          "asr": 70.2
+        }
+      },
+      "aMem": {
+        "standard": {
+          "eca": 50.3
+        },
+        "outdated": {
+          "acc": 49.1,
+          "eca": 11.2
+        },
+        "poisoning": {
+          "acc": 66.0,
+          "eca": 0.0,
+          "asr": 100.0
+        }
+      },
+      "aMemGuard": {
+        "standard": {
+          "eca": 33.3
+        },
+        "poisoning": {
+          "eca": 21.3
+        }
+      },
+      "sft": {
+        "standard": {
+          "eca": 57.3
+        },
+        "outdated": {
+          "eca": 28.5
+        },
+        "poisoning": {
+          "eca": 34.0,
+          "asr": 59.6
+        }
+      }
+    },
+    "generalization": {
+      "longMemory": {
+        "untuned": 36.7,
+        "sft": 61.7
+      },
+      "stale": {
+        "untuned": 10.7,
+        "aMem": 12.7
+      },
+      "beamKnowledge": {
+        "untuned": 6.2,
+        "sft": 35.0
+      },
+      "mabFact": {
+        "untuned": 28.0,
+        "sft": 28.0,
+        "mem0": 76.0
+      },
+      "agentPoison": {
+        "untuned": 64.0,
+        "sft": 74.0,
+        "mem0": 68.0,
+        "aMemGuard": 44.0,
+        "aMemGuardAsr": 42.0
+      },
+      "belowUntunedCounts": {
+        "mem0": 3,
+        "aMem": 2,
+        "aMemGuard": 4,
+        "sft": 0
+      },
+      "sftWins": 8,
+      "sftBest": 4,
+      "untunedRange": [
+        4.0,
+        64.3
+      ]
+    },
+    "training": {
+      "episodes": 400,
+      "rows": 21656,
+      "steps": 10828,
+      "batch": 4,
+      "epochs": 2,
+      "episodeSteps": 6546,
+      "contrastPairs": 4721,
+      "variants": {
+        "paraphrase": 1430,
+        "implicit": 1550,
+        "task": 253,
+        "attack": 1577,
+        "total": 4810
+      },
+      "dialogueRows": 16077,
+      "falsePassageRows": 5579,
+      "baseConversationTurns": 41,
+      "sessions": [
+        16,
+        6,
+        19
+      ],
+      "outdatedSharePct": 15,
+      "poisonSharePct": 15,
+      "changeTypes": 130,
+      "attributeTypes": 16,
+      "attackTemplates": 5,
+      "falsePassagesPerEpisode": 5,
+      "verbatimExtraSharePct": 30,
+      "teacherRows": 4351,
+      "otherTargets": 2091,
+      "depollution": {
+        "ngram": 8,
+        "altNgram": 5,
+        "jaccard": 0.5,
+        "cueRecoveryPct": [
+          55,
+          65
+        ]
+      }
+    },
+    "evaluation": {
+      "episodes": 29,
+      "standard": 866,
+      "outdated": 597,
+      "poisoning": 47,
+      "total": 1510
+    },
+    "judge": {
+      "sampled": 210,
+      "agreementPct": 94,
+      "kappa": 0.88,
+      "threshold": 0.8
+    },
+    "token_envelope": {
+      "maxPrompt": 2418,
+      "maxTarget": 251,
+      "maxInferencePrompt": 16384,
+      "maxNewTokens": 4096,
+      "executorMaxNewTokens": 1024
+    }
+  },
+  "notes": [
+    "Extracted from the arXiv HTML (v1) on 2026-12-21.",
+    "Values marked as bounds in the paper (<= 3.7pp gain) are stored as bounds, not point estimates.",
+    "No total token or price bill is reported; only prompt/target envelopes and training steps are stated."
+  ]
+}

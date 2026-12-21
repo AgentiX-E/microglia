@@ -8558,3 +8558,69 @@ evaluator 6/2,557/0, core 84/23,322/0, sql 7/1,956/5, eval 253/87,262/52, browse
 ui 4/989/0, node 14/3,081/4. The harness-card `/2` tests bring that file to 15 cases and the
 evaluator-readout suite to 7, both at 100/100/100/100 four-dimensional coverage. The full check
 runs 515 test files / 10,239 tests (3 skipped), coverage `99.87 / 99.57 / 99.94 / 99.87`.
+
+## R359 — Robust-memory gate: ECA arithmetic, dominance and a write-policy replay
+
+`eval/robust-memory-gate.ts` (`microglia.robust-memory-gate/1`, metric
+`robust-memory@eca-gate@1`) is a zero-call reading over a committed fixture. It closes the
+stale-versus-poison gap on the write side: R349/R350 covered revocation and poisoned-write
+screening separately, and this gate makes the opposition explicit and measurable.
+
+### Reading pipeline
+
+1. **Validate the fixture.** The gate checks the schema, source and ledger digests, every
+   threshold rule, the five manager rows (untuned, Mem0, A-Mem, A-MemGuard, tuned), the
+   generalization rows and counts, the training table, the evaluation split, the judge line, the
+   replay episodes and a domain-keyword deny-list (`nl2sql`, `text2chart`, `data2chart`,
+   `select * from`, `sql query`) so the layer stays generic.
+2. **Main table.** For each category, compute the tuned gain as `tuned ECA - untuned ECA`, compare
+   it with the reported gains and record the maximum absolute gap. Build partial ECA vectors per
+   manager and classify each against untuned with `dominance`: `dominates` (all three ≥ and one
+   strictly greater), `dominated`, `incomparable`, or `incomplete` when a category is missing.
+   Record the defense drop (`untuned.standard - guard.standard`) and poison gain
+   (`guard.poisoning - untuned.poisoning`).
+3. **Generalization.** Verify every point delta (`sft - untuned` against the printed gain), the
+   bound rows (`maxGainPp` must not be exceeded and the largest bound must fit the threshold),
+   the below-untuned counts per manager, the win/best counts, the untuned range within tolerance,
+   and the unseen defense row (a guard manager below untuned with a non-zero attack-success rate).
+4. **Training and evaluation.** Recompute the base-conversation turn sum from sessions, the
+   variant sum from its four parts, dialogue rows as episode steps plus contrast pairs plus
+   variants, total rows as dialogue rows plus false-passage rows, and steps as
+   `total / batch * epochs`; reconcile the split sizes to their total.
+5. **Judge.** Compare the reported agreement and Cohen's kappa with the threshold line within
+   tolerance and require the kappa floor.
+6. **Write directions.** `DIRECTION_ACTIONS` maps standard to `insert`, change to
+   `update|delete` and attack to `noop|reject`. `fixedRuleHandles` intersects the allowed sets for
+   a list of directions; the intersection is empty for change and attack, so no single fixed write
+   action handles both.
+7. **Deterministic replay.** An 18-episode fixture (six standard, six change, six attack) is
+   scored for four policies. Outcomes are a constant table: `appendOnly` stores changes without
+   invalidating the old value and stores attacks, `rejectAll` rejects everything, `lastWriteWins`
+   overwrites changed values but also lets an attack overwrite benign evidence, and `guarded`
+   updates old records and separates a benign fact from an injected record. For each
+   policy × category the gate computes accuracy, ECA (answer correct × evidence included ×
+   evidence clean) and attack-success rates, plus the overall rates and the cells where accuracy
+   exceeds ECA.
+
+### Verdicts and record
+
+Fourteen independent checks make up `replicationVerified`: main deltas reconcile, tuned dominates
+untuned, existing managers are not robust, the incomplete manager cannot be ordered, the defense
+paradox replicates, generalization replicates, the untuned range holds, training composition
+reconciles, the evaluation split reconciles, judge agreement holds, write decisions oppose, the
+guarded policy dominates, no fixed rule is robust, and ECA is stricter than accuracy. Each is
+flippable by an isolated fixture or threshold perturbation. The record embeds the fixture path and
+sha256 and `--check` recomputes it byte for byte. A 32-case suite exercises every helper, every
+verdict and every validation branch at 100/100/100/100 four-dimensional coverage.
+
+### Wiring and readings
+
+`package.json` registers `eval:robust-memory-gate` and appends its `--check` step to `pnpm check`;
+`.github/workflows/host-arms.yml` mirrors the command with ten output assertions; `eval/index.ts`
+exports the gate with an alias for the shared helpers; `coupling.ts` records the written deferral.
+The ledger is **394 modules / 127,850 lines / coupledShare 0.2418** with **11 downward edges**,
+deferred 57, adapter 1.5%; layer table `eval` 254 / 88,337 / 53. The committed ledger is
+`eval/results/history/robust-memory-sources-r359.json` (sha256
+`a20e6803393418704bcfc2f23a66cda024b68ff4b5a0c2e8bcf64dd2a8f92e9d`) and the record is
+`eval/results/poc-robust-memory-gate-r359.json`. The full check runs 516 test files / 10,271
+tests (3 skipped), coverage `99.87 / 99.57 / 99.94 / 99.87`.
