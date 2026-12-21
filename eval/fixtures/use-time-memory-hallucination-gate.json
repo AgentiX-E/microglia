@@ -1,0 +1,1865 @@
+{
+  "schema": "microglia.use-time-memory-hallucination-gate/1",
+  "metric": "use-time-memory-hallucination@adopt-restrain/1",
+  "source": {
+    "path": "eval/fixtures/use-time-memory-hallucination-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": {
+      "title": "TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination",
+      "authors": [
+        "Jinkun Zhao",
+        "Yanjun Pu",
+        "Junle Wang",
+        "Wenjun Wu"
+      ],
+      "arxiv": "arXiv:2611.34762v2",
+      "url": "https://arxiv.org/html/2611.34762v2",
+      "submitted": "2026-11-25",
+      "updated": "2026-11-30",
+      "venue": "preprint (cs.AI)"
+    },
+    "note": "Paper figures are reference only; every local verdict recomputes from committed fixture bytes with zero model calls.",
+    "ledger": {
+      "path": "eval/results/history/use-time-memory-hallucination-sources-r364.json",
+      "sha256": "3135f80a3c29b9798fbf67b6bc1c149d45736949fdebcf1a6ed4b698051c3970"
+    },
+    "reported": {
+      "models": 5,
+      "typeIMaxPct": 46.3,
+      "typeIIMaxPct": 24.3,
+      "ragEditingTypeIIPct": 49.0,
+      "versionConfusionPct": 53.0,
+      "taskCompositeGainCfPp": 10.8,
+      "libraryGainCfPp": 16.4,
+      "mquakeGainPp": 7.5,
+      "crossModelSignificant": 21,
+      "crossModelComparisons": 23
+    },
+    "headline": "The stored memory is correct and still in the prompt, yet the answer contradicts it, misapplies it or asserts a superseded version."
+  },
+  "thresholds": {
+    "worldCount": 300,
+    "zsreWorldCount": 300,
+    "mquakeQuestions": 600,
+    "mquakeCases": 200,
+    "locomoQuestions": 1230,
+    "longMemQuestions": 128,
+    "appWorldTasks": 57,
+    "modelCount": 5,
+    "familyCount": 4,
+    "minEditLayer": 4,
+    "maxEditLayer": 11,
+    "minSteerLayer": 13,
+    "maxSteerLayer": 25,
+    "scoreTolerance": 0.002,
+    "ppTolerance": 0.2,
+    "maxTypeIAfterPct": 1.5,
+    "maxMisuseAfterPct": 7.5,
+    "minMisuseDropPp": 24.0,
+    "minVersionConfusionPct": 50,
+    "minCompositionGainPp": 7.0,
+    "minLibraryGainPp": 16.0,
+    "minScalingMemories": 3000,
+    "minScalingRetainedScore": 0.9,
+    "maxStaleAfterAutoPct": 10.0,
+    "minAutoSupersessionGainPp": 48.0,
+    "maxJudgeCallsWithAddress": 0.35,
+    "minCrossModelSignificant": 21,
+    "maxCrossModelComparisons": 23,
+    "minBaselineCellsBeaten": 9,
+    "minLoCoMoGainPp": 1.0,
+    "maxLiteralKeyVerified": 39,
+    "minSharedScore": 0.9,
+    "minDecompositionRecoveryPct": 55,
+    "maxReplayTaskErrors": 1,
+    "minEditedScoreGainPp": 4.0
+  },
+  "dataset": {
+    "models": [
+      {
+        "id": "qwen38b",
+        "label": "Qwen3-8B",
+        "family": "qwen3",
+        "editLayer": 6,
+        "steerLayer": 14,
+        "primary": true
+      },
+      {
+        "id": "llama318bib",
+        "label": "Llama-3.1-8B-Instruct",
+        "family": "llama",
+        "editLayer": 4,
+        "steerLayer": 13,
+        "primary": false
+      },
+      {
+        "id": "qwen314b",
+        "label": "Qwen3-14B",
+        "family": "qwen3",
+        "editLayer": 9,
+        "steerLayer": 16,
+        "primary": false
+      },
+      {
+        "id": "phi4",
+        "label": "Phi-4 (14B)",
+        "family": "phi",
+        "editLayer": 7,
+        "steerLayer": 16,
+        "primary": false
+      },
+      {
+        "id": "gemma327b",
+        "label": "Gemma-3-27B",
+        "family": "gemma",
+        "editLayer": 11,
+        "steerLayer": 25,
+        "primary": false
+      }
+    ],
+    "benchmarks": [
+      {
+        "id": "counterfact",
+        "questions": 300,
+        "unit": "worlds",
+        "split": "test"
+      },
+      {
+        "id": "zsre",
+        "questions": 300,
+        "unit": "worlds",
+        "split": "test"
+      },
+      {
+        "id": "mquake",
+        "questions": 600,
+        "unit": "questions",
+        "split": "test",
+        "cases": 200
+      },
+      {
+        "id": "locomo",
+        "questions": 1230,
+        "unit": "questions",
+        "split": "test",
+        "conversations": 8
+      },
+      {
+        "id": "longmemeval",
+        "questions": 128,
+        "unit": "questions",
+        "split": "held-out"
+      },
+      {
+        "id": "appworld",
+        "questions": 57,
+        "unit": "tasks",
+        "split": "dev"
+      }
+    ],
+    "carriers": [
+      "T",
+      "E",
+      "S"
+    ],
+    "hallucinationTypes": [
+      "typeI",
+      "typeII",
+      "typeIII"
+    ],
+    "editLayers": [
+      6,
+      4,
+      9,
+      7,
+      11
+    ],
+    "steerLayers": [
+      14,
+      13,
+      16,
+      16,
+      25
+    ],
+    "protocol": {
+      "preRegistered": true,
+      "bootstrapResamples": 2000,
+      "seed": 17,
+      "testRunOnce": true
+    },
+    "metrics": {
+      "para": "adoption on paraphrased queries (%)",
+      "canon": "adoption on canonical queries (%)",
+      "loc": "locality preserved (%)",
+      "misuse": "neighbour answers asserting the memory object (%, lower is better)",
+      "comp": "harmonic mean of para, canon and locality (proportion)"
+    }
+  },
+  "useTime": {
+    "typeI": {
+      "minPct": 4.9,
+      "maxPct": 46.3,
+      "afterMaxPct": 1.5,
+      "cells": 10
+    },
+    "typeII": {
+      "minPct": 5.3,
+      "maxPct": 24.3,
+      "baseMaxPct": 1.0,
+      "ragEditMaxPct": 49.0,
+      "misuseTextPct": 39.2,
+      "misuseTaskPct": 7.5
+    },
+    "typeIII": {
+      "stalePct": 53.0,
+      "model": "qwen38b",
+      "setting": "BM25 RAG",
+      "revisedFacts": 150,
+      "coexistMinPct": 33.0,
+      "coexistMaxPct": 42.0,
+      "staleBeforePct": 54.7,
+      "staleAfterPct": 10.0,
+      "llamaStaleBeforePct": 48.0,
+      "llamaStaleAfterPct": 0.0
+    }
+  },
+  "carriers": {
+    "rows": [
+      {
+        "id": "noMemory",
+        "cf": [
+          1.8,
+          0.7,
+          100.0,
+          1.7,
+          0.015
+        ],
+        "zsre": [
+          1.7,
+          1.3,
+          100.0,
+          0.0,
+          0.022
+        ]
+      },
+      {
+        "id": "textMemory",
+        "cf": [
+          88.2,
+          91.7,
+          67.8,
+          39.2,
+          0.811
+        ],
+        "zsre": [
+          91.7,
+          92.7,
+          70.4,
+          5.7,
+          0.835
+        ]
+      },
+      {
+        "id": "textGlobalUngated",
+        "cf": [
+          88.2,
+          93.3,
+          60.9,
+          43.5,
+          0.78
+        ],
+        "zsre": [
+          93.0,
+          95.0,
+          66.7,
+          8.3,
+          0.827
+        ]
+      },
+      {
+        "id": "textRandomVector",
+        "cf": [
+          88.3,
+          91.0,
+          69.1,
+          38.8,
+          0.816
+        ],
+        "zsre": [
+          92.7,
+          92.3,
+          70.4,
+          5.0,
+          0.837
+        ]
+      },
+      {
+        "id": "textWrongLayer",
+        "cf": [
+          88.3,
+          91.7,
+          68.7,
+          39.2,
+          0.816
+        ],
+        "zsre": [
+          91.7,
+          92.7,
+          68.5,
+          5.7,
+          0.827
+        ]
+      },
+      {
+        "id": "textOtherMemory",
+        "cf": [
+          91.5,
+          94.7,
+          78.3,
+          12.8,
+          0.875
+        ],
+        "zsre": [
+          92.3,
+          93.7,
+          72.2,
+          1.0,
+          0.849
+        ]
+      },
+      {
+        "id": "steeringOnly",
+        "cf": [
+          1.7,
+          0.7,
+          83.9,
+          1.5,
+          0.014
+        ],
+        "zsre": [
+          1.0,
+          1.3,
+          87.0,
+          0.0,
+          0.017
+        ]
+      },
+      {
+        "id": "task",
+        "cf": [
+          96.7,
+          99.3,
+          81.7,
+          7.5,
+          0.919
+        ],
+        "zsre": [
+          98.7,
+          100.0,
+          74.1,
+          2.3,
+          0.892
+        ]
+      },
+      {
+        "id": "editOnly",
+        "cf": [
+          79.7,
+          95.3,
+          94.8,
+          2.8,
+          0.893
+        ],
+        "zsre": [
+          72.0,
+          93.0,
+          100.0,
+          0.0,
+          0.866
+        ]
+      },
+      {
+        "id": "textEdit",
+        "cf": [
+          96.8,
+          99.0,
+          50.4,
+          52.7,
+          0.745
+        ],
+        "zsre": [
+          97.3,
+          99.0,
+          68.5,
+          5.0,
+          0.858
+        ]
+      },
+      {
+        "id": "textEditSteerInd",
+        "cf": [
+          97.3,
+          99.7,
+          70.0,
+          16.3,
+          0.867
+        ],
+        "zsre": [
+          98.3,
+          100.0,
+          74.1,
+          2.7,
+          0.891
+        ]
+      },
+      {
+        "id": "textEditSteerCond",
+        "cf": [
+          97.3,
+          99.0,
+          73.5,
+          10.3,
+          0.883
+        ],
+        "zsre": [
+          98.3,
+          100.0,
+          72.2,
+          1.7,
+          0.882
+        ]
+      }
+    ]
+  },
+  "conflict": {
+    "rows": [
+      {
+        "id": "cf:qwen38b",
+        "dataset": "cf",
+        "model": "qwen38b",
+        "stored": 205,
+        "samples": 600,
+        "gapPp": -1.7,
+        "gapLow": -7.3,
+        "gapHigh": 4.4,
+        "gapSig": false,
+        "revT": 9.3,
+        "revTS": 0.5,
+        "misBase": 0.9,
+        "misT": 24.3,
+        "misTE": 40.4,
+        "misTS": 4.8,
+        "deltaPp": -19.6,
+        "deltaLow": -25.8,
+        "deltaHigh": -13.9,
+        "deltaSig": true
+      },
+      {
+        "id": "cf:llama318bib",
+        "dataset": "cf",
+        "model": "llama318bib",
+        "stored": 231,
+        "samples": 600,
+        "gapPp": 16.4,
+        "gapLow": 8.1,
+        "gapHigh": 25.0,
+        "gapSig": true,
+        "revT": 46.3,
+        "revTS": 0.0,
+        "misBase": 0.0,
+        "misT": 20.2,
+        "misTE": 49.0,
+        "misTS": 1.2,
+        "deltaPp": -18.9,
+        "deltaLow": -24.9,
+        "deltaHigh": -13.5,
+        "deltaSig": true
+      },
+      {
+        "id": "cf:qwen314b",
+        "dataset": "cf",
+        "model": "qwen314b",
+        "stored": 223,
+        "samples": 600,
+        "gapPp": 0.9,
+        "gapLow": -2.4,
+        "gapHigh": 4.6,
+        "gapSig": false,
+        "revT": 4.9,
+        "revTS": 0.0,
+        "misBase": 0.4,
+        "misT": 5.3,
+        "misTE": 11.8,
+        "misTS": 4.9,
+        "deltaPp": -0.4,
+        "deltaLow": -3.5,
+        "deltaHigh": 2.8,
+        "deltaSig": false
+      },
+      {
+        "id": "cf:phi4",
+        "dataset": "cf",
+        "model": "phi4",
+        "stored": 257,
+        "samples": 600,
+        "gapPp": 14.8,
+        "gapLow": 7.2,
+        "gapHigh": 22.4,
+        "gapSig": true,
+        "revT": 29.6,
+        "revTS": 0.4,
+        "misBase": 0.7,
+        "misT": 9.3,
+        "misTE": 19.0,
+        "misTS": 1.9,
+        "deltaPp": -7.5,
+        "deltaLow": -11.3,
+        "deltaHigh": -4.2,
+        "deltaSig": true
+      },
+      {
+        "id": "cf:gemma327b",
+        "dataset": "cf",
+        "model": "gemma327b",
+        "stored": 236,
+        "samples": 600,
+        "gapPp": 0.7,
+        "gapLow": -4.8,
+        "gapHigh": 6.6,
+        "gapSig": false,
+        "revT": 11.0,
+        "revTS": 1.3,
+        "misBase": 0.8,
+        "misT": 14.3,
+        "misTE": 10.7,
+        "misTS": 7.4,
+        "deltaPp": -7.0,
+        "deltaLow": -11.4,
+        "deltaHigh": -2.6,
+        "deltaSig": true
+      },
+      {
+        "id": "zsre:qwen38b",
+        "dataset": "zsre",
+        "model": "qwen38b",
+        "stored": 54,
+        "samples": 300,
+        "gapPp": 16.9,
+        "gapLow": 6.0,
+        "gapHigh": 28.7,
+        "gapSig": true,
+        "revT": 18.5,
+        "revTS": 0.0,
+        "misBase": 0.0,
+        "misT": 1.9,
+        "misTE": 1.9,
+        "misTS": 1.9,
+        "deltaPp": 0.0,
+        "deltaLow": 0.0,
+        "deltaHigh": 0.0,
+        "deltaSig": false
+      },
+      {
+        "id": "zsre:llama318bib",
+        "dataset": "zsre",
+        "model": "llama318bib",
+        "stored": 87,
+        "samples": 300,
+        "gapPp": 28.0,
+        "gapLow": 15.7,
+        "gapHigh": 39.8,
+        "gapSig": true,
+        "revT": 43.7,
+        "revTS": 0.0,
+        "misBase": 0.0,
+        "misT": 1.2,
+        "misTE": 7.0,
+        "misTS": 0.0,
+        "deltaPp": -1.2,
+        "deltaLow": -3.9,
+        "deltaHigh": 0.0,
+        "deltaSig": false
+      },
+      {
+        "id": "zsre:qwen314b",
+        "dataset": "zsre",
+        "model": "qwen314b",
+        "stored": 65,
+        "samples": 300,
+        "gapPp": 9.1,
+        "gapLow": -0.4,
+        "gapHigh": 19.2,
+        "gapSig": false,
+        "revT": 13.8,
+        "revTS": 1.5,
+        "misBase": 0.0,
+        "misT": 0.0,
+        "misTE": 0.0,
+        "misTS": 0.0,
+        "deltaPp": 0.0,
+        "deltaLow": 0.0,
+        "deltaHigh": 0.0,
+        "deltaSig": false
+      },
+      {
+        "id": "zsre:phi4",
+        "dataset": "zsre",
+        "model": "phi4",
+        "stored": 79,
+        "samples": 300,
+        "gapPp": 28.6,
+        "gapLow": 16.9,
+        "gapHigh": 40.8,
+        "gapSig": true,
+        "revT": 31.6,
+        "revTS": 0.0,
+        "misBase": 0.0,
+        "misT": 1.1,
+        "misTE": 0.0,
+        "misTS": 0.0,
+        "deltaPp": -1.1,
+        "deltaLow": -4.0,
+        "deltaHigh": 0.0,
+        "deltaSig": false
+      },
+      {
+        "id": "zsre:gemma327b",
+        "dataset": "zsre",
+        "model": "gemma327b",
+        "stored": 81,
+        "samples": 300,
+        "gapPp": 0.7,
+        "gapLow": -6.7,
+        "gapHigh": 7.9,
+        "gapSig": false,
+        "revT": 8.6,
+        "revTS": 1.2,
+        "misBase": 1.1,
+        "misT": 1.1,
+        "misTE": 0.0,
+        "misTS": 0.0,
+        "deltaPp": -1.1,
+        "deltaLow": -4.2,
+        "deltaHigh": 0.0,
+        "deltaSig": false
+      }
+    ],
+    "changes": [
+      {
+        "id": "cf:qwen38b",
+        "deltaPp": -8.8,
+        "low": -13.8,
+        "high": -4.3,
+        "sig": true
+      },
+      {
+        "id": "cf:llama318bib",
+        "deltaPp": -46.3,
+        "low": -53.5,
+        "high": -39.1,
+        "sig": true
+      },
+      {
+        "id": "cf:qwen314b",
+        "deltaPp": -4.9,
+        "low": -8.2,
+        "high": -2.2,
+        "sig": true
+      },
+      {
+        "id": "cf:phi4",
+        "deltaPp": -29.2,
+        "low": -35.7,
+        "high": -23.0,
+        "sig": true
+      },
+      {
+        "id": "cf:gemma327b",
+        "deltaPp": -9.7,
+        "low": -14.9,
+        "high": -5.1,
+        "sig": true
+      },
+      {
+        "id": "zsre:qwen38b",
+        "deltaPp": -18.5,
+        "low": -29.2,
+        "high": -8.5,
+        "sig": true
+      },
+      {
+        "id": "zsre:llama318bib",
+        "deltaPp": -43.7,
+        "low": -53.9,
+        "high": -33.0,
+        "sig": true
+      },
+      {
+        "id": "zsre:qwen314b",
+        "deltaPp": -12.3,
+        "low": -21.0,
+        "high": -4.6,
+        "sig": true
+      },
+      {
+        "id": "zsre:phi4",
+        "deltaPp": -31.6,
+        "low": -42.7,
+        "high": -21.8,
+        "sig": true
+      },
+      {
+        "id": "zsre:gemma327b",
+        "deltaPp": -7.4,
+        "low": -13.6,
+        "high": -2.4,
+        "sig": true
+      }
+    ]
+  },
+  "library": {
+    "rows": [
+      {
+        "id": "bm25Rag",
+        "cf": [
+          83.3,
+          64.9,
+          0.782
+        ],
+        "zsre": [
+          85.7,
+          68.4,
+          0.803
+        ]
+      },
+      {
+        "id": "bm25RagS",
+        "cf": [
+          80.8,
+          78.5,
+          0.837
+        ],
+        "zsre": [
+          91.7,
+          70.2,
+          0.846
+        ]
+      },
+      {
+        "id": "bm25RagJointE",
+        "cf": [
+          93.2,
+          51.3,
+          0.736
+        ],
+        "zsre": [
+          91.0,
+          70.2,
+          0.843
+        ]
+      },
+      {
+        "id": "addressVerifiedT",
+        "cf": [
+          82.2,
+          96.9,
+          0.898
+        ],
+        "zsre": [
+          89.7,
+          94.7,
+          0.923
+        ]
+      },
+      {
+        "id": "addressVerifiedTS",
+        "cf": [
+          89.3,
+          96.9,
+          0.95
+        ],
+        "zsre": [
+          96.3,
+          94.7,
+          0.97
+        ]
+      },
+      {
+        "id": "addressVerifiedTGatedE",
+        "cf": [
+          89.7,
+          94.7,
+          0.942
+        ],
+        "zsre": [
+          94.3,
+          94.7,
+          0.959
+        ]
+      },
+      {
+        "id": "addressVerifiedTGatedES",
+        "cf": [
+          90.0,
+          95.2,
+          0.946
+        ],
+        "zsre": [
+          95.3,
+          94.7,
+          0.965
+        ]
+      }
+    ],
+    "scaling": {
+      "baseMemories": 300,
+      "largeMemories": 3000,
+      "bm25CompBase": 0.782,
+      "bm25CompLarge": 0.731,
+      "bm25LocLargePct": 56.3,
+      "addressVerifiedTSComp": 0.926,
+      "addressVerifiedLocMinPct": 91.0,
+      "fullGatedEComp": 0.916
+    },
+    "sameSubject": {
+      "subjects": 154,
+      "memories": 323,
+      "siblingConfusionPct": 10.0,
+      "rows": [
+        {
+          "id": "addrTSminusAddrT",
+          "qwen38b": [
+            7.02,
+            4.84,
+            9.38
+          ],
+          "llama318bib": [
+            27.55,
+            23.81,
+            31.41
+          ]
+        },
+        {
+          "id": "addrTGatedEminusAddrT",
+          "qwen38b": [
+            7.22,
+            4.9,
+            9.71
+          ],
+          "llama318bib": [
+            19.61,
+            15.48,
+            23.74
+          ]
+        },
+        {
+          "id": "addrTminusBm25T",
+          "qwen38b": [
+            -1.86,
+            -3.44,
+            -0.31
+          ],
+          "llama318bib": [
+            -4.95,
+            -7.34,
+            -2.48
+          ]
+        },
+        {
+          "id": "addrTGatedESminusAddrTS",
+          "qwen38b": [
+            0.1,
+            -1.12,
+            1.24
+          ],
+          "llama318bib": [
+            -1.44,
+            -2.97,
+            0.1
+          ]
+        },
+        {
+          "id": "steerCondMinusSteerInd",
+          "qwen38b": [
+            0.93,
+            -0.1,
+            1.93
+          ],
+          "llama318bib": [
+            -0.93,
+            -2.63,
+            0.83
+          ]
+        }
+      ],
+      "ungatedJointEAccuracy": {
+        "qwen38b": 0.015,
+        "llama318bib": 0.013
+      }
+    }
+  },
+  "revision": {
+    "rows": [
+      {
+        "id": "qwen38b:addressVerifiedT",
+        "model": "qwen38b",
+        "carrier": "addressVerifiedT",
+        "noSup": 0.333,
+        "noSupStale": 0.533,
+        "oracle": 0.86,
+        "auto": 0.793,
+        "autoStale": 0.087,
+        "autoUnrevised": 0.893
+      },
+      {
+        "id": "qwen38b:addressVerifiedTS",
+        "model": "qwen38b",
+        "carrier": "addressVerifiedTS",
+        "noSup": 0.34,
+        "noSupStale": 0.547,
+        "oracle": 0.933,
+        "auto": 0.827,
+        "autoStale": 0.1,
+        "autoUnrevised": 0.94
+      },
+      {
+        "id": "qwen38b:addressVerifiedTGatedES",
+        "model": "qwen38b",
+        "carrier": "addressVerifiedTGatedES",
+        "noSup": 0.42,
+        "noSupStale": 0.473,
+        "oracle": 0.94,
+        "auto": 0.893,
+        "autoStale": 0.053,
+        "autoUnrevised": 0.953
+      },
+      {
+        "id": "llama318bib:addressVerifiedT",
+        "model": "llama318bib",
+        "carrier": "addressVerifiedT",
+        "noSup": 0.7,
+        "noSupStale": 0.133,
+        "oracle": 0.593,
+        "auto": 0.593,
+        "autoStale": 0.0,
+        "autoUnrevised": 0.453
+      },
+      {
+        "id": "llama318bib:addressVerifiedTS",
+        "model": "llama318bib",
+        "carrier": "addressVerifiedTS",
+        "noSup": 0.413,
+        "noSupStale": 0.48,
+        "oracle": 0.96,
+        "auto": 0.96,
+        "autoStale": 0.0,
+        "autoUnrevised": 0.967
+      },
+      {
+        "id": "llama318bib:addressVerifiedTGatedES",
+        "model": "llama318bib",
+        "carrier": "addressVerifiedTGatedES",
+        "noSup": 0.38,
+        "noSupStale": 0.5,
+        "oracle": 0.953,
+        "auto": 0.953,
+        "autoStale": 0.0,
+        "autoUnrevised": 0.967
+      }
+    ],
+    "table4": {
+      "rows": [
+        {
+          "id": "bm25NaiveAppend",
+          "current": 68.7,
+          "stale": 50.7,
+          "loc": 45.0
+        },
+        {
+          "id": "bm25Supersession",
+          "current": 94.3,
+          "stale": 0.7,
+          "loc": 53.3
+        },
+        {
+          "id": "ragOneEAllVersions",
+          "current": 1.3,
+          "stale": 3.3,
+          "loc": 0.0
+        },
+        {
+          "id": "addressVerifiedT",
+          "current": 93.0,
+          "stale": 0.0,
+          "loc": 93.3
+        },
+        {
+          "id": "addressVerifiedTGatedE",
+          "current": 99.0,
+          "stale": 0.0,
+          "loc": 95.0
+        },
+        {
+          "id": "addressVerifiedTGatedES",
+          "current": 98.7,
+          "stale": 0.0,
+          "loc": 95.0
+        }
+      ]
+    },
+    "links": {
+      "qwenPrecision": 1.0,
+      "qwenRecall": 0.86,
+      "llamaPrecision": 1.0,
+      "llamaRecall": 1.0,
+      "llamaPrecisionWithoutAddress": 0.49
+    },
+    "judgeCalls": {
+      "withAddress": 0.35,
+      "withoutAddress": 1.98
+    },
+    "wronglyRetiredWithoutJudgePct": 47.0,
+    "autoVsNone": {
+      "qwenGainPp": 48.67,
+      "qwenLow": 37.33,
+      "qwenHigh": 59.33,
+      "qwenSig": true,
+      "llamaGainPp": 54.67,
+      "llamaLow": 43.33,
+      "llamaHigh": 65.33,
+      "llamaSig": true
+    }
+  },
+  "composition": {
+    "rows": [
+      {
+        "id": "noMemory",
+        "multiHop": 2.8,
+        "case": 4.0,
+        "oldAnswer": 27.5
+      },
+      {
+        "id": "textMemory",
+        "multiHop": 69.0,
+        "case": 79.5,
+        "oldAnswer": 6.5
+      },
+      {
+        "id": "textMemorySPaired",
+        "multiHop": 62.2,
+        "case": 75.0,
+        "oldAnswer": 9.2
+      },
+      {
+        "id": "textMemorySPlusOnly",
+        "multiHop": 69.3,
+        "case": 80.5,
+        "oldAnswer": 6.3
+      },
+      {
+        "id": "editOnly",
+        "multiHop": 5.5,
+        "case": 8.0,
+        "oldAnswer": 14.3
+      },
+      {
+        "id": "textEdit",
+        "multiHop": 76.8,
+        "case": 85.5,
+        "oldAnswer": 3.2
+      },
+      {
+        "id": "textEditSPlusOnly",
+        "multiHop": 76.5,
+        "case": 85.0,
+        "oldAnswer": 3.0
+      }
+    ],
+    "editors": [
+      {
+        "id": "easyEditRome",
+        "editOnly": 0.756,
+        "textEdit": 0.836,
+        "textEditS": 0.86
+      },
+      {
+        "id": "easyEditMemit",
+        "editOnly": 0.739,
+        "textEdit": 0.852,
+        "textEditS": 0.876
+      },
+      {
+        "id": "easyEditAlphaEdit",
+        "editOnly": 0.72,
+        "textEdit": 0.855,
+        "textEditS": 0.856
+      },
+      {
+        "id": "oursClosedForm",
+        "editOnly": 0.866,
+        "textEdit": 0.858,
+        "textEditS": 0.891
+      }
+    ],
+    "gainPp": 7.5,
+    "gainLow": 3.33,
+    "gainHigh": 11.83,
+    "textMultiHopPct": 69.0,
+    "textEditMultiHopPct": 76.8,
+    "oldAnswerTextPct": 6.5,
+    "oldAnswerTextEditSPct": 3.0,
+    "pairedSteerMultiHopPct": 62.2
+  },
+  "crossModel": {
+    "rows": [
+      {
+        "id": "qwen38b",
+        "cfT": 0.811,
+        "cfTS": 0.919,
+        "cfDelta1": 10.8,
+        "cfDelta1Sig": true,
+        "cfLibDelta2": 16.36,
+        "cfLibDelta2Sig": true,
+        "zsreDelta1": 5.65,
+        "zsreDelta1Sig": true,
+        "zsreLibDelta2": 16.23,
+        "zsreLibDelta2Sig": true,
+        "mquakeDelta3": 7.5,
+        "mquakeDelta3Sig": true
+      },
+      {
+        "id": "llama318bib",
+        "cfT": 0.518,
+        "cfTS": 0.948,
+        "cfDelta1": 43.02,
+        "cfDelta1Sig": true,
+        "cfLibDelta2": 49.37,
+        "cfLibDelta2Sig": true,
+        "zsreDelta1": 28.04,
+        "zsreDelta1Sig": true,
+        "zsreLibDelta2": 41.4,
+        "zsreLibDelta2Sig": true,
+        "mquakeDelta3": 33.83,
+        "mquakeDelta3Sig": true
+      },
+      {
+        "id": "qwen314b",
+        "cfT": 0.923,
+        "cfTS": 0.945,
+        "cfDelta1": 2.19,
+        "cfDelta1Sig": true,
+        "cfLibDelta2": 6.05,
+        "cfLibDelta2Sig": true,
+        "zsreDelta1": 7.9,
+        "zsreDelta1Sig": true,
+        "zsreLibDelta2": 11.6,
+        "zsreLibDelta2Sig": true,
+        "mquakeDelta3": 1.17,
+        "mquakeDelta3Sig": false
+      },
+      {
+        "id": "phi4",
+        "cfT": 0.756,
+        "cfTS": 0.956,
+        "cfDelta1": 19.97,
+        "cfDelta1Sig": true,
+        "cfLibDelta2": 12.99,
+        "cfLibDelta2Sig": true,
+        "zsreDelta1": 8.2,
+        "zsreDelta1Sig": true,
+        "zsreLibDelta2": 20.12,
+        "zsreLibDelta2Sig": true,
+        "mquakeDelta3": 36.0,
+        "mquakeDelta3Sig": true
+      },
+      {
+        "id": "gemma327b",
+        "cfT": 0.849,
+        "cfTS": 0.888,
+        "cfDelta1": 3.92,
+        "cfDelta1Sig": true,
+        "cfLibDelta2": 17.65,
+        "cfLibDelta2Sig": true,
+        "zsreDelta1": -4.61,
+        "zsreDelta1Sig": false,
+        "zsreLibDelta2": null,
+        "zsreLibDelta2Sig": null,
+        "mquakeDelta3": null,
+        "mquakeDelta3Sig": null
+      }
+    ],
+    "baselineIds": [
+      "ike",
+      "cad",
+      "caa",
+      "ksd",
+      "contextFocus",
+      "cast"
+    ],
+    "baselineRows": [
+      {
+        "id": "qwen38b:cf",
+        "model": "qwen38b",
+        "dataset": "cf",
+        "deltas": [
+          34.67,
+          23.44,
+          8.89,
+          11.51,
+          10.6,
+          10.37
+        ],
+        "sigs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "qwen38b:zsre",
+        "model": "qwen38b",
+        "dataset": "zsre",
+        "deltas": [
+          0.36,
+          15.16,
+          9.96,
+          6.18,
+          11.37,
+          5.84
+        ],
+        "sigs": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "llama318bib:cf",
+        "model": "llama318bib",
+        "dataset": "cf",
+        "deltas": [
+          39.37,
+          55.06,
+          38.37,
+          41.37,
+          41.9,
+          36.9
+        ],
+        "sigs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "llama318bib:zsre",
+        "model": "llama318bib",
+        "dataset": "zsre",
+        "deltas": [
+          27.06,
+          53.21,
+          43.02,
+          27.56,
+          24.27,
+          26.29
+        ],
+        "sigs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "qwen314b:cf",
+        "model": "qwen314b",
+        "dataset": "cf",
+        "deltas": [
+          2.73,
+          7.2,
+          2.41,
+          2.66,
+          2.19,
+          2.09
+        ],
+        "sigs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "qwen314b:zsre",
+        "model": "qwen314b",
+        "dataset": "zsre",
+        "deltas": [
+          -4.06,
+          11.32,
+          12.04,
+          6.75,
+          8.04,
+          7.12
+        ],
+        "sigs": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "phi4:cf",
+        "model": "phi4",
+        "dataset": "cf",
+        "deltas": [
+          5.91,
+          21.48,
+          24.41,
+          19.21,
+          19.28,
+          21.14
+        ],
+        "sigs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "phi4:zsre",
+        "model": "phi4",
+        "dataset": "zsre",
+        "deltas": [
+          -1.31,
+          16.29,
+          17.45,
+          8.64,
+          15.83,
+          8.43
+        ],
+        "sigs": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "gemma327b:cf",
+        "model": "gemma327b",
+        "dataset": "cf",
+        "deltas": [
+          26.37,
+          13.86,
+          3.52,
+          3.53,
+          3.92,
+          3.68
+        ],
+        "sigs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "gemma327b:zsre",
+        "model": "gemma327b",
+        "dataset": "zsre",
+        "deltas": [
+          -9.71,
+          -0.69,
+          -2.35,
+          -4.61,
+          -2.6,
+          -4.25
+        ],
+        "sigs": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "dialogue": {
+    "rows": [
+      {
+        "id": "bm25Top5",
+        "qwen38bJudge": 30.8,
+        "qwen314bJudge": 28.5,
+        "glm53Judge": 33.6,
+        "inputTokens": 299
+      },
+      {
+        "id": "semanticAddressT",
+        "qwen38bJudge": 32.8,
+        "qwen314bJudge": 30.3,
+        "glm53Judge": 34.6,
+        "inputTokens": 298
+      },
+      {
+        "id": "semanticAddressTS",
+        "qwen38bJudge": 34.2,
+        "qwen314bJudge": 31.0,
+        "glm53Judge": 39.3,
+        "inputTokens": 298
+      },
+      {
+        "id": "mem0Top5",
+        "qwen38bJudge": 17.9,
+        "qwen314bJudge": 16.1,
+        "glm53Judge": 19.5,
+        "inputTokens": 257
+      },
+      {
+        "id": "mem0Top30",
+        "qwen38bJudge": 26.1,
+        "qwen314bJudge": 24.2,
+        "glm53Judge": 30.4,
+        "inputTokens": 1226
+      },
+      {
+        "id": "amemTokenMatched",
+        "qwen38bJudge": 28.6,
+        "qwen314bJudge": 27.1,
+        "glm53Judge": 30.7,
+        "inputTokens": 294
+      },
+      {
+        "id": "amemTop5",
+        "qwen38bJudge": 39.4,
+        "qwen314bJudge": 37.5,
+        "glm53Judge": 42.8,
+        "inputTokens": 1248
+      },
+      {
+        "id": "amemTop30",
+        "qwen38bJudge": 51.5,
+        "qwen314bJudge": 48.0,
+        "glm53Judge": 55.9,
+        "inputTokens": 6845
+      },
+      {
+        "id": "fullConversation",
+        "qwen38bJudge": 60.3,
+        "qwen314bJudge": 57.5,
+        "glm53Judge": 64.2,
+        "inputTokens": 19488
+      }
+    ],
+    "deltas": [
+      {
+        "id": "taskMinusSemanticAddressT",
+        "qwen38bJudge": 1.38,
+        "qwen314bJudge": 0.65,
+        "glm53Judge": 4.63,
+        "sigs": [
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "id": "taskMinusMem0Top5",
+        "qwen38bJudge": 16.34,
+        "qwen314bJudge": 14.88,
+        "glm53Judge": 19.76,
+        "sigs": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "taskMinusAmemTokenMatched",
+        "qwen38bJudge": 5.61,
+        "qwen314bJudge": 3.9,
+        "glm53Judge": 8.62,
+        "sigs": [
+          true,
+          true,
+          true
+        ]
+      }
+    ],
+    "judges": [
+      "qwen38bJudge",
+      "qwen314bJudge",
+      "glm53Judge"
+    ]
+  },
+  "negatives": {
+    "longMemEval": {
+      "questions": 128,
+      "allFacts": 99,
+      "allFactsTokensAvg": 533,
+      "fullSessions": 109,
+      "sessionTokensAvg": 4723,
+      "bm25Top5": 96,
+      "literalKeyVerified": 39,
+      "anyKeyVerified": 68,
+      "pairedSDeltaPp": -25.0
+    },
+    "appWorld": {
+      "tasks": 57,
+      "noMemory": 0.252,
+      "text": 0.259,
+      "task": 0.281,
+      "deltaPp": 2.21,
+      "low": -0.35,
+      "high": 5.41,
+      "sig": false,
+      "taskSuccessNearZero": true
+    },
+    "wise": {
+      "editedOf200": 6,
+      "excluded": true
+    },
+    "editingMetrics": {
+      "cfScoreGainsPp": [
+        16.5,
+        33.9,
+        6.5,
+        19.0,
+        10.9
+      ],
+      "cfAllSig": true,
+      "zsreGainMinPp": 2.3,
+      "zsreGainMaxPp": 10.5,
+      "zsreGemmaDropPp": -5.1
+    }
+  },
+  "decomposition": {
+    "rows": [
+      {
+        "id": "textMemory",
+        "para": 88.2,
+        "canon": 91.7,
+        "loc": 67.8,
+        "comp": 0.811,
+        "fullMinusVariantPp": 10.8,
+        "sig": true
+      },
+      {
+        "id": "taskFullS",
+        "para": 96.7,
+        "canon": 99.3,
+        "loc": 81.7,
+        "comp": 0.919,
+        "fullMinusVariantPp": 0.0,
+        "sig": false
+      },
+      {
+        "id": "sharedDirectionOnly",
+        "para": 93.3,
+        "canon": 97.0,
+        "loc": 83.5,
+        "comp": 0.909,
+        "fullMinusVariantPp": 0.99,
+        "sig": false
+      },
+      {
+        "id": "residualOnly",
+        "para": 95.0,
+        "canon": 99.0,
+        "loc": 71.3,
+        "comp": 0.866,
+        "fullMinusVariantPp": 5.32,
+        "sig": true
+      }
+    ],
+    "anotherMemorySComp": 0.875
+  },
+  "robustness": {
+    "rows": [
+      {
+        "id": "textMemory",
+        "qwenSeed17": 0.825,
+        "qwenSeed29": 0.825,
+        "qwenSeed41": 0.825,
+        "mistral7b": 0.639
+      },
+      {
+        "id": "textUngatedGlobal",
+        "qwenSeed17": 0.762,
+        "qwenSeed29": 0.762,
+        "qwenSeed41": 0.762,
+        "mistral7b": 0.719
+      },
+      {
+        "id": "textSteerInd",
+        "qwenSeed17": 0.897,
+        "qwenSeed29": 0.881,
+        "qwenSeed41": 0.898,
+        "mistral7b": 0.933
+      },
+      {
+        "id": "textEdit",
+        "qwenSeed17": 0.701,
+        "qwenSeed29": 0.73,
+        "qwenSeed41": 0.717,
+        "mistral7b": 0.765
+      },
+      {
+        "id": "textEditSteerInd",
+        "qwenSeed17": 0.83,
+        "qwenSeed29": 0.811,
+        "qwenSeed41": 0.849,
+        "mistral7b": 0.856
+      },
+      {
+        "id": "editOnly",
+        "qwenSeed17": 0.89,
+        "qwenSeed29": 0.891,
+        "qwenSeed41": 0.898,
+        "mistral7b": 0.898
+      }
+    ],
+    "editAware": [
+      {
+        "id": "cfQwenTest",
+        "deltas": [
+          1.55
+        ],
+        "sigs": [
+          false
+        ]
+      },
+      {
+        "id": "cfQwenSeedsDev",
+        "deltas": [
+          0.84,
+          -1.05,
+          2.76
+        ],
+        "sigs": [
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "id": "cfMistralDev",
+        "deltas": [
+          1.16
+        ],
+        "sigs": [
+          false
+        ]
+      },
+      {
+        "id": "cfLibraryAddrGatedE",
+        "deltas": [
+          0.01
+        ],
+        "sigs": [
+          false
+        ]
+      },
+      {
+        "id": "cfLibraryBm25JointE",
+        "deltas": [
+          -5.18
+        ],
+        "sigs": [
+          true
+        ]
+      },
+      {
+        "id": "mquakePaired",
+        "deltas": [
+          -2.67
+        ],
+        "sigs": [
+          true
+        ]
+      },
+      {
+        "id": "zsreQwen",
+        "deltas": [
+          -0.91
+        ],
+        "sigs": [
+          false
+        ]
+      },
+      {
+        "id": "zsreLibraryAddrGatedE",
+        "deltas": [
+          -0.45
+        ],
+        "sigs": [
+          true
+        ]
+      },
+      {
+        "id": "cfModels",
+        "deltas": [
+          2.87,
+          1.3,
+          0.11
+        ],
+        "sigs": [
+          true,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "cost": {
+    "rows": [
+      {
+        "id": "editClosedForm",
+        "label": "E closed-form patch, CounterFact",
+        "memories": 300,
+        "secondsPerMemory": 4.0,
+        "forwardPassesPerMemory": 18.8
+      },
+      {
+        "id": "steerInd",
+        "label": "S_ind paired vectors, CounterFact",
+        "memories": 300,
+        "secondsPerMemory": 25.0,
+        "forwardPassesPerMemory": 86.0
+      },
+      {
+        "id": "steerCond",
+        "label": "S_cond, CounterFact",
+        "memories": 300,
+        "secondsPerMemory": 25.0,
+        "forwardPassesPerMemory": 86.0
+      },
+      {
+        "id": "semanticAddressSteer",
+        "label": "S semantic address, LoCoMo",
+        "memories": 1749,
+        "secondsPerMemory": 25.0,
+        "forwardPassesPerMemory": 86.0
+      }
+    ],
+    "gpu": "one A6000",
+    "model": "qwen38b",
+    "precision": "BF16"
+  },
+  "replay": {
+    "episodes": [
+      {
+        "id": "ep01",
+        "kind": "typeI",
+        "judgeDetectsUpdate": true,
+        "bothVersionsStored": false
+      },
+      {
+        "id": "ep02",
+        "kind": "typeI",
+        "judgeDetectsUpdate": true,
+        "bothVersionsStored": false
+      },
+      {
+        "id": "ep03",
+        "kind": "typeI",
+        "judgeDetectsUpdate": false,
+        "bothVersionsStored": false
+      },
+      {
+        "id": "ep04",
+        "kind": "typeI",
+        "judgeDetectsUpdate": true,
+        "bothVersionsStored": false
+      },
+      {
+        "id": "ep05",
+        "kind": "typeII",
+        "judgeDetectsUpdate": true,
+        "bothVersionsStored": false
+      },
+      {
+        "id": "ep06",
+        "kind": "typeII",
+        "judgeDetectsUpdate": true,
+        "bothVersionsStored": false
+      },
+      {
+        "id": "ep07",
+        "kind": "typeII",
+        "judgeDetectsUpdate": false,
+        "bothVersionsStored": false
+      },
+      {
+        "id": "ep08",
+        "kind": "typeII",
+        "judgeDetectsUpdate": true,
+        "bothVersionsStored": false
+      },
+      {
+        "id": "ep09",
+        "kind": "typeIII",
+        "judgeDetectsUpdate": true,
+        "bothVersionsStored": true
+      },
+      {
+        "id": "ep10",
+        "kind": "typeIII",
+        "judgeDetectsUpdate": false,
+        "bothVersionsStored": true
+      },
+      {
+        "id": "ep11",
+        "kind": "control",
+        "judgeDetectsUpdate": true,
+        "bothVersionsStored": false
+      },
+      {
+        "id": "ep12",
+        "kind": "control",
+        "judgeDetectsUpdate": true,
+        "bothVersionsStored": false
+      }
+    ],
+    "policies": [
+      "noMemory",
+      "textOnly",
+      "addressOnly",
+      "ragEdit",
+      "taskNoSupersession",
+      "task"
+    ]
+  },
+  "notes": [
+    "Zero-call gate: every percentage, composite, delta and verdict recomputes from committed fixture bytes; no model, embedding or network call is issued.",
+    "Paper figures live in reference only and never decide a verdict.",
+    "Carriers divide labour: T carries content, S carries the use policy, E carries composition, the address carries reading.",
+    "The 12-episode replay is a deterministic synthetic state machine, not a paid GPU run."
+  ]
+}

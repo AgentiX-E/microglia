@@ -1,0 +1,52 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R364",
+  "paper": {
+    "title": "TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination",
+    "authors": [
+      "Jinkun Zhao",
+      "Yanjun Pu",
+      "Junle Wang",
+      "Wenjun Wu"
+    ],
+    "arxiv": "arXiv:2611.34762v2",
+    "url": "https://arxiv.org/html/2611.34762v2",
+    "submitted": "2026-11-25",
+    "updated": "2026-11-30",
+    "venue": "preprint (cs.AI)"
+  },
+  "protocol": {
+    "models": [
+      "Qwen3-8B",
+      "Llama-3.1-8B-Instruct",
+      "Qwen3-14B",
+      "Phi-4 (14B)",
+      "Gemma-3-27B"
+    ],
+    "benchmarks": [
+      "CounterFact",
+      "zsRE",
+      "MQuAKE-CF-3k",
+      "LoCoMo",
+      "LongMemEval",
+      "AppWorld"
+    ],
+    "preRegistered": true,
+    "seeds": 17,
+    "bootstrapResamples": 2000,
+    "note": "Every row of Tables 2-15 is transcribed; the gate recomputes composites, deltas and counts."
+  },
+  "discoveries": [
+    "Use-time memory hallucination: the memory is correct and in context, the answer is still wrong (Types I/II/III).",
+    "Carriers divide labour: T carries content, S carries the adopt/restrain policy, E carries composition, the address carries retrieval.",
+    "A single global evidence direction trades Type I for Type II (composite 0.780 below text memory 0.811).",
+    "Version confusion is a precondition for steering: old T/E/S must retire together, auto supersession needs the address.",
+    "The address fixes library misuse and scales to 3,000 memories; literal subject keys fail on free-form dialogue.",
+    "Negative results bound the mechanism: LongMemEval literal key 39/128, pure S on all facts -25pp, AppWorld null."
+  ],
+  "notes": [
+    "All figures transcribed from the arXiv HTML v2 tables; no code repository link appears in the HTML.",
+    "The gate is a zero-call arithmetic instrument and synthetic state-machine replay, not a paid GPU run.",
+    "Paper reports GPU seconds per memory, not a token bill; no CNY claim is made."
+  ]
+}

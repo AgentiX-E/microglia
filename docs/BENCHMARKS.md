@@ -581,3 +581,40 @@ ablation instrument, not a new score. The twelve-episode replay is synthetic. Pr
 paper's own measurements of Mem0 and Graphiti, not a run of those products here. The measured gate
 remains R355 (`figures/r355-anti-persistence-gate.png`); the same-board accuracy x cost chart is at
 `docs/benchmarks/accuracy-cost.svg`.
+
+## R364 — use-time memory hallucination gate round (no new leaderboard claims)
+
+R364 adds a zero-call gate over TASK Memory (arXiv 2611.34762v2, 2026-11-25, revised 2026-11-30),
+which measures why a stored, retrieved memory still loses to stale parameters, the wrong entity or a
+superseded version: **use-time memory hallucination** (Type I neglect, Type II misuse, Type III
+version confusion). The gate is a repository-owned arithmetic instrument replaying the published
+tables; it is not a leaderboard submission, makes no model, embedding or network call (CNY 0), and
+the paper reports GPU seconds and forward passes rather than a token or price bill.
+
+| Reading | Value |
+| --- | --- |
+| Dataset | 5 models / 4 families (Qwen3-8B, Llama-3.1-8B, Qwen3-14B, Phi-4, Gemma-3-27B); 6 benchmarks; pre-registered; 2,000 bootstrap resamples |
+| Use-time types | Type I 4.9-46.3% (1.5% after steering); Type II 5.3-24.3% (RAG+editing 49%; 39.2% to 7.5% with TASK); Type III 53% stale on Qwen3-8B (10% after, 0% Llama) |
+| Carriers (CounterFact / zsRE) | no memory 0.015 / 0.022; T 0.811 / 0.835; T+S TASK 0.919 / 0.892; ungated global 0.780 / 0.827 (misuse 43.5); E only 0.893 / 0.866; T+E 0.745 / 0.858 (misuse 52.7); S only 0.014 / 0.017 |
+| 300-memory library | BM25 RAG 0.782 (loc 64.9) to address-verified T+gated E+S 0.946 (loc 95.2); zsRE 0.803 to 0.965; locality lift 32 points |
+| Scaling to 3,000 memories | BM25 0.731 (loc 56.3%); address-verified T+S 0.926 (loc >=91%); full gated E 0.916 |
+| Revision (100 insert + 50 revise) | BM25 naive append 68.7 current / 50.7 stale / 45.0 loc; supersession 94.3 / 0.7 / 53.3; one E over all versions 1.3 / 3.3 / 0; address-verified T 93.0 / 0 / 93.3; +gated E 99.0 / 0 / 95.0 |
+| Auto revision linking | Qwen3-8B T+S 0.340 to 0.827; Llama 0.413 to 0.960; precision 1.00; recall 0.86 / 1.00; judge calls 1.98 to 0.35 per write; without judge 47% wrongly retired |
+| MQuAKE composition (200 cases) | no memory 2.8; T 69.0; T+S 69.3; E only 5.5; T+E 76.8; T+E+S 76.5 (+7.50pp [3.33, 11.83]), old-answer 3.0% |
+| Editors | ROME 0.756 / MEMIT 0.739 / AlphaEdit 0.720 / ours closed-form 0.866 |
+| Cross-model transfer | T to T+S: Qwen3-8B +10.80, Llama-3.1-8B +43.02, Qwen3-14B +2.19, Phi-4 +19.97, Gemma-3-27B +3.92; 21 of 23 comparisons significant |
+| Steering baselines (10 cells) | IKE beaten 6, CAD 9, CAA 9, KSD 9, ContextFocus 9, CAST 9 |
+| LoCoMo (1,230 questions) | TASK 34.2 / 31.0 / 39.3 across three judges at 298 tokens; semantic-address T 32.8 / 30.3 / 34.6 at 298; BM25 top-5 30.8 / 28.5 / 33.6 at 299; Mem0 top-5 17.9 / 16.1 / 19.5; A-Mem token-matched 28.6 / 27.1 / 30.7 at 294; A-Mem top-30 51.5 / 48.0 / 55.9 at 6,845; full context 60.3 / 57.5 / 64.2 at 19,488 |
+| Negatives | LongMemEval 128: all facts 99, oracle sessions 109, BM25 top-5 96, literal key only 39/128 (30.5%), paired S -25pp; AppWorld 57 tasks test-pass 0.252 / 0.259 / 0.281 (T+S +2.21pp not significant); WISE 6/200 excluded |
+| Decomposition | T 0.811; full S 0.919; shared direction only 0.909 (+0.99 [-1.07, 3.00]); residual 0.866; another memory's vectors 0.875 (59.3% recovered) |
+| Robustness | Dev seeds: T+S_ind 0.897 / 0.881 / 0.898; Mistral-7B steer 0.933 (text 0.639); ungated max Qwen 0.762; edit-aware 13 cells, 2 positive / 3 negative significant |
+| Cost (one A6000, BF16) | E closed-form 4 s/mem and 18.8 fwd/mem over 300 memories; S 25 s/mem and 86 fwd/mem; up to 1,749 memories |
+| Replay (12 synthetic episodes) | no memory 6/12, text only 2/12, address only 6/12, RAG+edit 6/12, TASK without supersession 10/12, TASK 11/12 (one Type III error) |
+
+What this round does **not** claim: microglia has no public leaderboard submission and no rank (the
+board submission is the external step still open); the gate is a mechanism replication and an
+ablation instrument, not a new score. The twelve-episode replay is synthetic. The paper reports GPU
+seconds and forward passes, not a token or price bill, so no CNY cost is claimed. The coded artifact
+was not executed; the gate replays published arithmetic. The measured gate remains R355
+(`figures/r355-anti-persistence-gate.png`); the same-board accuracy x cost chart is at
+`docs/benchmarks/accuracy-cost.svg`.

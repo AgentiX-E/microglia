@@ -5274,3 +5274,43 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
 - **Over-commit** — the dominant classifier error: `other` labelled `completedEvent` (35/68, 51.5%).
 - **AUROC vs argmax accuracy** — the evidence classifier scores 69.9% argmax accuracy but 0.93 AUROC,
   separating commit from hold better than direct truth probing (0.69) or the store baseline (0.62).
+
+## R364 — terms added with the use-time memory hallucination gate
+
+- **Use-time memory hallucination** — a wrong answer produced although the correct memory is stored
+  and present in the prompt. It is a failure of use, not of storage or retrieval.
+- **Type I — memory neglect** — the retrieved memory is ignored and a stale parametric fact wins
+  (4.9-46.3% of cells; 1.5% after steering).
+- **Type II — memory misuse** — the retrieved note is attached to the wrong entity (5.3-24.3%;
+  up to 49% with RAG plus knowledge editing).
+- **Type III — version confusion** — the old and revised values are both stored and the superseded
+  one is asserted (53% on Qwen3-8B BM25 RAG; 0% after supersession).
+- **Carrier T** — text content of a memory (prompt note). Carries content, not use policy.
+- **Carrier E** — closed-form weight patch; its subject key doubles as an in-model address. Carries
+  composition across edited weights; needs the address gate to avoid misfire.
+- **Carrier S** — a pair of adopt/restrain activation vectors at one layer. Carries the use policy:
+  the adopt vector pulls the response toward the memory, the restrain vector suppresses the stale
+  parametric answer.
+- **Address gate** — per-query gating that applies E and S only when the query matches the memory's
+  subject/address. Without it, a global vector swaps Type I for Type II.
+- **Ungated global vector** — a single steering direction applied to every query. It lowers
+  composite to 0.780 and raises misuse to 43.5%.
+- **Composite** — harmonic mean of paraphrasability (para), canonical accuracy (canon) and locality
+  (loc), so a method fails if any one of the three is weak.
+- **Locality** — the fraction of queries for which memory use does not disturb unrelated facts.
+- **Version confusion** — the Type III overlap where both old and revised facts are stored; resolved
+  by supersession, not by more retrieval.
+- **Supersession** — explicit retirement of a replaced fact on revision. Naive append leaves 50.7%
+  stale; supersession cuts that to 0.7% but only 53.3% locality; address-verified T reaches 93.0%
+  current / 0% stale / 93.3% locality.
+- **Edit-aware steering** — restricting steering vectors so that a weight edit itself tells the
+  gate which memory to adopt; tested across thirteen settings (two positive and three negative
+  significant deltas).
+- **Closed-form E** — a rank-one edit computed in closed form from the subject key and value,
+  replacing gradient-based editors (ROME, MEMIT, AlphaEdit); 0.866 editing composite and 4 s per
+  memory on one A6000.
+- **Same-subject sibling** — distinct memories that share a subject key (154 subjects, 323 memories,
+  ~10% sibling confusion); the hard case for address-gated retrieval.
+- **Token-matched comparison** — comparing at equal input-token budgets: TASK uses 298 tokens on
+  LoCoMo against A-Mem token-matched 294 (ratio 1.014), not against A-Mem top-30 (6,845 tokens) or
+  full context (19,488).

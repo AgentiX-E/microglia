@@ -3653,3 +3653,4 @@ export {
 } from './memory-use-calibration-gate.js';
 
 export * from './speculation-contamination-gate.js';
+export * from './use-time-memory-hallucination-gate.js';

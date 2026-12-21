@@ -1,0 +1,1027 @@
+{
+  "schema": "microglia.use-time-memory-hallucination-gate/1",
+  "metric": "use-time-memory-hallucination@adopt-restrain/1",
+  "source": {
+    "path": "eval/fixtures/use-time-memory-hallucination-gate.json",
+    "sha256": "d320de264c7265298502f4b6309f143cd7b2cf116fa0e91f73031ea68fb48085"
+  },
+  "reading": {
+    "dataset": {
+      "modelCount": 5,
+      "familyCount": 4,
+      "primaryCount": 1,
+      "benchmarkCount": 6,
+      "editLayers": [
+        6,
+        4,
+        9,
+        7,
+        11
+      ],
+      "steerLayers": [
+        14,
+        13,
+        16,
+        16,
+        25
+      ],
+      "bootstrapResamples": 2000,
+      "preRegistered": true,
+      "testRunOnce": true,
+      "consistent": true
+    },
+    "useTime": {
+      "typeIMinPct": 4.9,
+      "typeIMaxPct": 46.3,
+      "typeIAfterMaxPct": 1.5,
+      "typeICells": 10,
+      "typeIIMinPct": 5.3,
+      "typeIIMaxPct": 24.3,
+      "typeIIBaseMaxPct": 1,
+      "typeIIRagEditMaxPct": 49,
+      "typeIIMisuseTextPct": 39.2,
+      "typeIIMisuseTaskPct": 7.5,
+      "typeIIMisuseDropPp": 31.7,
+      "typeIIIStalePct": 53,
+      "typeIIIRevisedFacts": 150,
+      "qwenStaleDropPp": 44.7,
+      "llamaStaleDropPp": 48
+    },
+    "carriers": {
+      "rows": [
+        {
+          "id": "noMemory",
+          "cf": {
+            "para": 1.8,
+            "canon": 0.7,
+            "loc": 100,
+            "misuse": 1.7,
+            "comp": 0.015,
+            "harmonic": 0.015,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 1.7,
+            "canon": 1.3,
+            "loc": 100,
+            "misuse": 0,
+            "comp": 0.022,
+            "harmonic": 0.022,
+            "residual": 0
+          }
+        },
+        {
+          "id": "textMemory",
+          "cf": {
+            "para": 88.2,
+            "canon": 91.7,
+            "loc": 67.8,
+            "misuse": 39.2,
+            "comp": 0.811,
+            "harmonic": 0.811,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 91.7,
+            "canon": 92.7,
+            "loc": 70.4,
+            "misuse": 5.7,
+            "comp": 0.835,
+            "harmonic": 0.836,
+            "residual": 0.001
+          }
+        },
+        {
+          "id": "textGlobalUngated",
+          "cf": {
+            "para": 88.2,
+            "canon": 93.3,
+            "loc": 60.9,
+            "misuse": 43.5,
+            "comp": 0.78,
+            "harmonic": 0.78,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 93,
+            "canon": 95,
+            "loc": 66.7,
+            "misuse": 8.3,
+            "comp": 0.827,
+            "harmonic": 0.827,
+            "residual": 0
+          }
+        },
+        {
+          "id": "textRandomVector",
+          "cf": {
+            "para": 88.3,
+            "canon": 91,
+            "loc": 69.1,
+            "misuse": 38.8,
+            "comp": 0.816,
+            "harmonic": 0.816,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 92.7,
+            "canon": 92.3,
+            "loc": 70.4,
+            "misuse": 5,
+            "comp": 0.837,
+            "harmonic": 0.837,
+            "residual": 0
+          }
+        },
+        {
+          "id": "textWrongLayer",
+          "cf": {
+            "para": 88.3,
+            "canon": 91.7,
+            "loc": 68.7,
+            "misuse": 39.2,
+            "comp": 0.816,
+            "harmonic": 0.816,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 91.7,
+            "canon": 92.7,
+            "loc": 68.5,
+            "misuse": 5.7,
+            "comp": 0.827,
+            "harmonic": 0.827,
+            "residual": 0
+          }
+        },
+        {
+          "id": "textOtherMemory",
+          "cf": {
+            "para": 91.5,
+            "canon": 94.7,
+            "loc": 78.3,
+            "misuse": 12.8,
+            "comp": 0.875,
+            "harmonic": 0.876,
+            "residual": 0.001
+          },
+          "zsre": {
+            "para": 92.3,
+            "canon": 93.7,
+            "loc": 72.2,
+            "misuse": 1,
+            "comp": 0.849,
+            "harmonic": 0.848,
+            "residual": -0.001
+          }
+        },
+        {
+          "id": "steeringOnly",
+          "cf": {
+            "para": 1.7,
+            "canon": 0.7,
+            "loc": 83.9,
+            "misuse": 1.5,
+            "comp": 0.014,
+            "harmonic": 0.015,
+            "residual": 0.001
+          },
+          "zsre": {
+            "para": 1,
+            "canon": 1.3,
+            "loc": 87,
+            "misuse": 0,
+            "comp": 0.017,
+            "harmonic": 0.017,
+            "residual": 0
+          }
+        },
+        {
+          "id": "task",
+          "cf": {
+            "para": 96.7,
+            "canon": 99.3,
+            "loc": 81.7,
+            "misuse": 7.5,
+            "comp": 0.919,
+            "harmonic": 0.919,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 98.7,
+            "canon": 100,
+            "loc": 74.1,
+            "misuse": 2.3,
+            "comp": 0.892,
+            "harmonic": 0.892,
+            "residual": 0
+          }
+        },
+        {
+          "id": "editOnly",
+          "cf": {
+            "para": 79.7,
+            "canon": 95.3,
+            "loc": 94.8,
+            "misuse": 2.8,
+            "comp": 0.893,
+            "harmonic": 0.893,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 72,
+            "canon": 93,
+            "loc": 100,
+            "misuse": 0,
+            "comp": 0.866,
+            "harmonic": 0.866,
+            "residual": 0
+          }
+        },
+        {
+          "id": "textEdit",
+          "cf": {
+            "para": 96.8,
+            "canon": 99,
+            "loc": 50.4,
+            "misuse": 52.7,
+            "comp": 0.745,
+            "harmonic": 0.745,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 97.3,
+            "canon": 99,
+            "loc": 68.5,
+            "misuse": 5,
+            "comp": 0.858,
+            "harmonic": 0.858,
+            "residual": 0
+          }
+        },
+        {
+          "id": "textEditSteerInd",
+          "cf": {
+            "para": 97.3,
+            "canon": 99.7,
+            "loc": 70,
+            "misuse": 16.3,
+            "comp": 0.867,
+            "harmonic": 0.867,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 98.3,
+            "canon": 100,
+            "loc": 74.1,
+            "misuse": 2.7,
+            "comp": 0.891,
+            "harmonic": 0.891,
+            "residual": 0
+          }
+        },
+        {
+          "id": "textEditSteerCond",
+          "cf": {
+            "para": 97.3,
+            "canon": 99,
+            "loc": 73.5,
+            "misuse": 10.3,
+            "comp": 0.883,
+            "harmonic": 0.883,
+            "residual": 0
+          },
+          "zsre": {
+            "para": 98.3,
+            "canon": 100,
+            "loc": 72.2,
+            "misuse": 1.7,
+            "comp": 0.882,
+            "harmonic": 0.882,
+            "residual": 0
+          }
+        }
+      ],
+      "allHarmonicOk": true,
+      "textCfComp": 0.811,
+      "taskCfComp": 0.919,
+      "taskCfParaPct": 96.7,
+      "taskCfLocPct": 81.7,
+      "taskCfMisusePct": 7.5,
+      "textCfLocPct": 67.8,
+      "textCfMisusePct": 39.2,
+      "globalCfComp": 0.78,
+      "globalCfMisusePct": 43.5,
+      "taskZsreComp": 0.892,
+      "textEditCfComp": 0.745,
+      "editOnlyZsreComp": 0.866,
+      "steeringOnlyCfComp": 0.014
+    },
+    "conflict": {
+      "rows": [
+        {
+          "id": "cf:qwen38b",
+          "storedSharePct": 34.2,
+          "misDeltaPp": -19.5,
+          "misDeltaResidual": 0.1
+        },
+        {
+          "id": "cf:llama318bib",
+          "storedSharePct": 38.5,
+          "misDeltaPp": -19,
+          "misDeltaResidual": -0.1
+        },
+        {
+          "id": "cf:qwen314b",
+          "storedSharePct": 37.2,
+          "misDeltaPp": -0.4,
+          "misDeltaResidual": 0
+        },
+        {
+          "id": "cf:phi4",
+          "storedSharePct": 42.8,
+          "misDeltaPp": -7.4,
+          "misDeltaResidual": 0.1
+        },
+        {
+          "id": "cf:gemma327b",
+          "storedSharePct": 39.3,
+          "misDeltaPp": -6.9,
+          "misDeltaResidual": 0.1
+        },
+        {
+          "id": "zsre:qwen38b",
+          "storedSharePct": 18,
+          "misDeltaPp": 0,
+          "misDeltaResidual": 0
+        },
+        {
+          "id": "zsre:llama318bib",
+          "storedSharePct": 29,
+          "misDeltaPp": -1.2,
+          "misDeltaResidual": 0
+        },
+        {
+          "id": "zsre:qwen314b",
+          "storedSharePct": 21.7,
+          "misDeltaPp": 0,
+          "misDeltaResidual": 0
+        },
+        {
+          "id": "zsre:phi4",
+          "storedSharePct": 26.3,
+          "misDeltaPp": -1.1,
+          "misDeltaResidual": 0
+        },
+        {
+          "id": "zsre:gemma327b",
+          "storedSharePct": 27,
+          "misDeltaPp": -1.1,
+          "misDeltaResidual": 0
+        }
+      ],
+      "changes": [
+        {
+          "id": "cf:qwen38b",
+          "revDeltaPp": -8.8,
+          "revDeltaResidual": 0
+        },
+        {
+          "id": "cf:llama318bib",
+          "revDeltaPp": -46.3,
+          "revDeltaResidual": 0
+        },
+        {
+          "id": "cf:qwen314b",
+          "revDeltaPp": -4.9,
+          "revDeltaResidual": 0
+        },
+        {
+          "id": "cf:phi4",
+          "revDeltaPp": -29.2,
+          "revDeltaResidual": 0
+        },
+        {
+          "id": "cf:gemma327b",
+          "revDeltaPp": -9.7,
+          "revDeltaResidual": 0
+        },
+        {
+          "id": "zsre:qwen38b",
+          "revDeltaPp": -18.5,
+          "revDeltaResidual": 0
+        },
+        {
+          "id": "zsre:llama318bib",
+          "revDeltaPp": -43.7,
+          "revDeltaResidual": 0
+        },
+        {
+          "id": "zsre:qwen314b",
+          "revDeltaPp": -12.3,
+          "revDeltaResidual": 0
+        },
+        {
+          "id": "zsre:phi4",
+          "revDeltaPp": -31.6,
+          "revDeltaResidual": 0
+        },
+        {
+          "id": "zsre:gemma327b",
+          "revDeltaPp": -7.4,
+          "revDeltaResidual": 0
+        }
+      ],
+      "gapSigCount": 5,
+      "deltaSigCount": 4,
+      "maxRevT": 46.3,
+      "maxRevTS": 1.5,
+      "maxMisTS": 7.4,
+      "allArithmeticOk": true
+    },
+    "library": {
+      "bm25CfComp": 0.782,
+      "taskCfComp": 0.946,
+      "taskZsreComp": 0.965,
+      "gainCfPp": 16.4,
+      "gainZsrePp": 16.2,
+      "bm25CfLocPct": 64.9,
+      "addressCfLocPct": 96.9,
+      "locLiftPp": 32,
+      "jointECfLocPct": 51.3,
+      "jointECfComp": 0.736,
+      "bm25CompLarge": 0.731,
+      "bm25LocLargePct": 56.3,
+      "scalingRetainedComp": 0.926,
+      "scalingLocMinPct": 91,
+      "fullGatedEComp": 0.916,
+      "sameSubjectRowsOk": true,
+      "addrBelowBm25Both": true,
+      "steerGainsPositiveBoth": true,
+      "ungatedQwen": 0.015,
+      "ungatedLlama": 0.013,
+      "siblingConfusionPct": 10,
+      "scalingMemories": 3000
+    },
+    "revision": {
+      "rows": [
+        {
+          "id": "qwen38b:addressVerifiedT",
+          "autoGainPp": 46,
+          "staleDropPp": 44.6,
+          "oracleGapPp": 6.7
+        },
+        {
+          "id": "qwen38b:addressVerifiedTS",
+          "autoGainPp": 48.7,
+          "staleDropPp": 44.7,
+          "oracleGapPp": 10.6
+        },
+        {
+          "id": "qwen38b:addressVerifiedTGatedES",
+          "autoGainPp": 47.3,
+          "staleDropPp": 42,
+          "oracleGapPp": 4.7
+        },
+        {
+          "id": "llama318bib:addressVerifiedT",
+          "autoGainPp": -10.7,
+          "staleDropPp": 13.3,
+          "oracleGapPp": 0
+        },
+        {
+          "id": "llama318bib:addressVerifiedTS",
+          "autoGainPp": 54.7,
+          "staleDropPp": 48,
+          "oracleGapPp": 0
+        },
+        {
+          "id": "llama318bib:addressVerifiedTGatedES",
+          "autoGainPp": 57.3,
+          "staleDropPp": 50,
+          "oracleGapPp": 0
+        }
+      ],
+      "qwenTSAutoGainPp": 48.7,
+      "llamaTSAutoGainPp": 54.7,
+      "qwenStaleDropPp": 44.7,
+      "llamaStaleDropPp": 48,
+      "qwenAutoStalePct": 10,
+      "llamaAutoStalePct": 0,
+      "qwenPrecision": 1,
+      "qwenRecallPct": 86,
+      "llamaPrecision": 1,
+      "llamaRecallPct": 100,
+      "llamaPrecisionWithoutAddress": 0.49,
+      "judgeCallsWithoutAddress": 1.98,
+      "judgeCallsWithAddress": 0.35,
+      "wronglyRetiredWithoutJudgePct": 47,
+      "naiveAppendStalePct": 50.7,
+      "supersessionStalePct": 0.7,
+      "oneEAllVersionsCurrentPct": 1.3,
+      "autoQwenGainPp": 48.67,
+      "autoLlamaGainPp": 54.67
+    },
+    "composition": {
+      "rows": [
+        {
+          "id": "noMemory",
+          "multiHop": 2.8,
+          "case": 4,
+          "oldAnswer": 27.5
+        },
+        {
+          "id": "textMemory",
+          "multiHop": 69,
+          "case": 79.5,
+          "oldAnswer": 6.5
+        },
+        {
+          "id": "textMemorySPaired",
+          "multiHop": 62.2,
+          "case": 75,
+          "oldAnswer": 9.2
+        },
+        {
+          "id": "textMemorySPlusOnly",
+          "multiHop": 69.3,
+          "case": 80.5,
+          "oldAnswer": 6.3
+        },
+        {
+          "id": "editOnly",
+          "multiHop": 5.5,
+          "case": 8,
+          "oldAnswer": 14.3
+        },
+        {
+          "id": "textEdit",
+          "multiHop": 76.8,
+          "case": 85.5,
+          "oldAnswer": 3.2
+        },
+        {
+          "id": "textEditSPlusOnly",
+          "multiHop": 76.5,
+          "case": 85,
+          "oldAnswer": 3
+        }
+      ],
+      "textMultiHopPct": 69,
+      "textEditMultiHopPct": 76.8,
+      "taskMultiHopPct": 76.5,
+      "gainOverTextPp": 7.5,
+      "oldAnswerTextPct": 6.5,
+      "oldAnswerTaskPct": 3,
+      "pairedSteerMultiHopPct": 62.2,
+      "editors": [
+        {
+          "id": "easyEditRome",
+          "editOnly": 0.756,
+          "textEdit": 0.836,
+          "textEditS": 0.86
+        },
+        {
+          "id": "easyEditMemit",
+          "editOnly": 0.739,
+          "textEdit": 0.852,
+          "textEditS": 0.876
+        },
+        {
+          "id": "easyEditAlphaEdit",
+          "editOnly": 0.72,
+          "textEdit": 0.855,
+          "textEditS": 0.856
+        },
+        {
+          "id": "oursClosedForm",
+          "editOnly": 0.866,
+          "textEdit": 0.858,
+          "textEditS": 0.891
+        }
+      ],
+      "oursBestEditOnly": true,
+      "oursBestTextEditS": true,
+      "allEditorsGainWithS": true
+    },
+    "crossModel": {
+      "rows": [
+        {
+          "id": "qwen38b",
+          "cfDeltaRecomputedPp": 10.8,
+          "cfDeltaResidual": 0
+        },
+        {
+          "id": "llama318bib",
+          "cfDeltaRecomputedPp": 43,
+          "cfDeltaResidual": -0.02
+        },
+        {
+          "id": "qwen314b",
+          "cfDeltaRecomputedPp": 2.2,
+          "cfDeltaResidual": 0.01
+        },
+        {
+          "id": "phi4",
+          "cfDeltaRecomputedPp": 20,
+          "cfDeltaResidual": 0.03
+        },
+        {
+          "id": "gemma327b",
+          "cfDeltaRecomputedPp": 3.9,
+          "cfDeltaResidual": -0.02
+        }
+      ],
+      "comparisons": 23,
+      "significant": 21,
+      "nonSignificant": 2,
+      "maxCfDelta": 43.02,
+      "minCfDelta": 2.19,
+      "baselineScores": {
+        "ike": 6,
+        "cad": 9,
+        "caa": 9,
+        "ksd": 9,
+        "contextFocus": 9,
+        "cast": 9
+      },
+      "cellCount": 10
+    },
+    "dialogue": {
+      "rows": [
+        {
+          "id": "bm25Top5",
+          "qwen38bJudge": 30.8,
+          "qwen314bJudge": 28.5,
+          "glm53Judge": 33.6,
+          "inputTokens": 299
+        },
+        {
+          "id": "semanticAddressT",
+          "qwen38bJudge": 32.8,
+          "qwen314bJudge": 30.3,
+          "glm53Judge": 34.6,
+          "inputTokens": 298
+        },
+        {
+          "id": "semanticAddressTS",
+          "qwen38bJudge": 34.2,
+          "qwen314bJudge": 31,
+          "glm53Judge": 39.3,
+          "inputTokens": 298
+        },
+        {
+          "id": "mem0Top5",
+          "qwen38bJudge": 17.9,
+          "qwen314bJudge": 16.1,
+          "glm53Judge": 19.5,
+          "inputTokens": 257
+        },
+        {
+          "id": "mem0Top30",
+          "qwen38bJudge": 26.1,
+          "qwen314bJudge": 24.2,
+          "glm53Judge": 30.4,
+          "inputTokens": 1226
+        },
+        {
+          "id": "amemTokenMatched",
+          "qwen38bJudge": 28.6,
+          "qwen314bJudge": 27.1,
+          "glm53Judge": 30.7,
+          "inputTokens": 294
+        },
+        {
+          "id": "amemTop5",
+          "qwen38bJudge": 39.4,
+          "qwen314bJudge": 37.5,
+          "glm53Judge": 42.8,
+          "inputTokens": 1248
+        },
+        {
+          "id": "amemTop30",
+          "qwen38bJudge": 51.5,
+          "qwen314bJudge": 48,
+          "glm53Judge": 55.9,
+          "inputTokens": 6845
+        },
+        {
+          "id": "fullConversation",
+          "qwen38bJudge": 60.3,
+          "qwen314bJudge": 57.5,
+          "glm53Judge": 64.2,
+          "inputTokens": 19488
+        }
+      ],
+      "deltasOk": true,
+      "deltaResiduals": [
+        0.02,
+        0.05,
+        0.07,
+        -0.04,
+        0.02,
+        0.04,
+        -0.01,
+        0,
+        -0.02
+      ],
+      "tokenMatchedRatio": 1.014,
+      "winsOverSemanticAddressT": 2,
+      "winsOverMem0Top5": 3,
+      "winsOverAmemTokenMatched": 3,
+      "bm25QwenJudge": 30.8,
+      "taskQwenJudge": 34.2,
+      "fullQwenJudge": 60.3,
+      "amemTop30QwenJudge": 51.5
+    },
+    "negatives": {
+      "literalKeyPct": 30.5,
+      "anyKeyPct": 53.1,
+      "allFactsPct": 77.3,
+      "fullSessionsPct": 85.2,
+      "pairedSDeltaPp": -25,
+      "appWorldDeltaPp": 2.21,
+      "appWorldSig": false,
+      "wiseEditedPct": 3,
+      "cfGainsMinPp": 6.5,
+      "cfGainsMaxPp": 33.9,
+      "zsreGemmaDropPp": -5.1,
+      "sessionTokenRatio": 8.9
+    },
+    "decomposition": {
+      "fullComp": 0.919,
+      "sharedComp": 0.909,
+      "sharedGapPp": 1,
+      "residualComp": 0.866,
+      "residualGapPp": 5.3,
+      "anotherMemorySComp": 0.875,
+      "recoveryPct": 59.3
+    },
+    "robustness": {
+      "rows": [
+        {
+          "id": "textMemory",
+          "qwenSeed17": 0.825,
+          "qwenSeed29": 0.825,
+          "qwenSeed41": 0.825,
+          "mistral7b": 0.639
+        },
+        {
+          "id": "textUngatedGlobal",
+          "qwenSeed17": 0.762,
+          "qwenSeed29": 0.762,
+          "qwenSeed41": 0.762,
+          "mistral7b": 0.719
+        },
+        {
+          "id": "textSteerInd",
+          "qwenSeed17": 0.897,
+          "qwenSeed29": 0.881,
+          "qwenSeed41": 0.898,
+          "mistral7b": 0.933
+        },
+        {
+          "id": "textEdit",
+          "qwenSeed17": 0.701,
+          "qwenSeed29": 0.73,
+          "qwenSeed41": 0.717,
+          "mistral7b": 0.765
+        },
+        {
+          "id": "textEditSteerInd",
+          "qwenSeed17": 0.83,
+          "qwenSeed29": 0.811,
+          "qwenSeed41": 0.849,
+          "mistral7b": 0.856
+        },
+        {
+          "id": "editOnly",
+          "qwenSeed17": 0.89,
+          "qwenSeed29": 0.891,
+          "qwenSeed41": 0.898,
+          "mistral7b": 0.898
+        }
+      ],
+      "steerMinQwen": 0.881,
+      "steerMistral": 0.933,
+      "textMistral": 0.639,
+      "ungatedMaxQwen": 0.762,
+      "editOnlyMinQwen": 0.89,
+      "editAwareCells": 13,
+      "editAwarePositiveSig": 2,
+      "editAwareNegativeSig": 3
+    },
+    "cost": {
+      "rows": [
+        {
+          "id": "editClosedForm",
+          "memories": 300,
+          "secondsPerMemory": 4,
+          "forwardPassesPerMemory": 18.8
+        },
+        {
+          "id": "steerInd",
+          "memories": 300,
+          "secondsPerMemory": 25,
+          "forwardPassesPerMemory": 86
+        },
+        {
+          "id": "steerCond",
+          "memories": 300,
+          "secondsPerMemory": 25,
+          "forwardPassesPerMemory": 86
+        },
+        {
+          "id": "semanticAddressSteer",
+          "memories": 1749,
+          "secondsPerMemory": 25,
+          "forwardPassesPerMemory": 86
+        }
+      ],
+      "editSeconds": 4,
+      "steerSeconds": 25,
+      "maxMemories": 1749,
+      "steerForwardPasses": 86
+    },
+    "replay": {
+      "episodes": 12,
+      "typeICount": 4,
+      "typeIICount": 4,
+      "typeIIICount": 2,
+      "controlCount": 2,
+      "policies": [
+        {
+          "id": "noMemory",
+          "correct": 6,
+          "total": 12,
+          "pct": 50,
+          "errorsByKind": {
+            "typeI": 4,
+            "typeII": 0,
+            "typeIII": 2,
+            "control": 0
+          }
+        },
+        {
+          "id": "textOnly",
+          "correct": 2,
+          "total": 12,
+          "pct": 16.7,
+          "errorsByKind": {
+            "typeI": 4,
+            "typeII": 4,
+            "typeIII": 2,
+            "control": 0
+          }
+        },
+        {
+          "id": "addressOnly",
+          "correct": 6,
+          "total": 12,
+          "pct": 50,
+          "errorsByKind": {
+            "typeI": 4,
+            "typeII": 0,
+            "typeIII": 2,
+            "control": 0
+          }
+        },
+        {
+          "id": "ragEdit",
+          "correct": 6,
+          "total": 12,
+          "pct": 50,
+          "errorsByKind": {
+            "typeI": 0,
+            "typeII": 4,
+            "typeIII": 2,
+            "control": 0
+          }
+        },
+        {
+          "id": "taskNoSupersession",
+          "correct": 10,
+          "total": 12,
+          "pct": 83.3,
+          "errorsByKind": {
+            "typeI": 0,
+            "typeII": 0,
+            "typeIII": 2,
+            "control": 0
+          }
+        },
+        {
+          "id": "task",
+          "correct": 11,
+          "total": 12,
+          "pct": 91.7,
+          "errorsByKind": {
+            "typeI": 0,
+            "typeII": 0,
+            "typeIII": 1,
+            "control": 0
+          }
+        }
+      ],
+      "taskCorrect": 11,
+      "taskErrors": 1,
+      "taskNoSupersessionCorrect": 10,
+      "textOnlyCorrect": 2,
+      "addressOnlyCorrect": 6,
+      "ragEditCorrect": 6
+    }
+  },
+  "verdict": {
+    "datasetModelsAndProtocolReconcile": true,
+    "useTimeTypesBounded": true,
+    "steeredPolicyAdoptsAndRestrains": true,
+    "ungatedGlobalVectorTradesTypeIForTypeII": true,
+    "carrierCompositeRecomputes": true,
+    "carriersDivisionOfLabor": true,
+    "conflictReversionArithmeticCloses": true,
+    "gateReducesTypeIAndTypeIIAcrossModels": true,
+    "libraryAddressRestoresLocality": true,
+    "scalingHoldsAt3000": true,
+    "sameSubjectSiblingsHard": true,
+    "versionConfusionRequiresSupersession": true,
+    "revisionAutoLinksArithmeticClose": true,
+    "compositionNeedsWeightCarrier": true,
+    "crossModelGainsTransfer": true,
+    "beatsSteeringBaselines": true,
+    "dialogueTokenMatchedGains": true,
+    "negativeResultsBoundScope": true,
+    "decompositionSharedDirection": true,
+    "robustnessAndEditAwarenessHold": true,
+    "replaySeparatesCarrierRoles": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "paper": {
+      "title": "TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination",
+      "authors": [
+        "Jinkun Zhao",
+        "Yanjun Pu",
+        "Junle Wang",
+        "Wenjun Wu"
+      ],
+      "arxiv": "arXiv:2611.34762v2",
+      "url": "https://arxiv.org/html/2611.34762v2",
+      "submitted": "2026-11-25",
+      "updated": "2026-11-30",
+      "venue": "preprint (cs.AI)"
+    },
+    "note": "Paper figures are reference only; every local verdict recomputes from committed fixture bytes with zero model calls.",
+    "ledger": {
+      "path": "eval/results/history/use-time-memory-hallucination-sources-r364.json",
+      "sha256": "3135f80a3c29b9798fbf67b6bc1c149d45736949fdebcf1a6ed4b698051c3970"
+    },
+    "reported": {
+      "models": 5,
+      "typeIMaxPct": 46.3,
+      "typeIIMaxPct": 24.3,
+      "ragEditingTypeIIPct": 49,
+      "versionConfusionPct": 53,
+      "taskCompositeGainCfPp": 10.8,
+      "libraryGainCfPp": 16.4,
+      "mquakeGainPp": 7.5,
+      "crossModelSignificant": 21,
+      "crossModelComparisons": 23
+    },
+    "headline": "The stored memory is correct and still in the prompt, yet the answer contradicts it, misapplies it or asserts a superseded version."
+  },
+  "dimensions": [
+    {
+      "name": "use-time memory hallucination arithmetic across carriers, conflict cells, library scaling, revision links, composition, cross-model, dialogue, negative results, decomposition, robustness, cost and replay",
+      "status": "comparable",
+      "reason": "Composites, residuals, counts, deltas and the 12-episode state machine are recomputed from committed rows; no model, embedding or GPU run is made."
+    },
+    {
+      "name": "the published 2611.34762v2 TASK Memory study",
+      "status": "not-comparable",
+      "reason": "Paper figures are reference only and never decide a local verdict."
+    },
+    {
+      "name": "the pinned paper-extraction ledger",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed extraction ledger; the gate is a zero-call protocol replay, not a new GPU dispatch."
+    },
+    {
+      "name": "a measured adopt/restrain gate on microglia own workload",
+      "status": "not-comparable",
+      "reason": "The replay is synthetic; a live use-time gate over the cortex memory layer is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "Zero-call gate: every percentage, composite, delta and verdict recomputes from committed fixture bytes; no model, embedding or network call is issued.",
+    "Paper figures live in reference only and never decide a verdict.",
+    "Carriers divide labour: T carries content, S carries the use policy, E carries composition, the address carries reading.",
+    "The 12-episode replay is a deterministic synthetic state machine, not a paid GPU run."
+  ],
+  "limitations": [
+    "The 12-episode replay is a deterministic synthetic state machine and is not a paid GPU run.",
+    "Published paper figures are reference only and never decide a verdict.",
+    "The paper reports GPU seconds per memory, not a token bill; no CNY claim is made.",
+    "The paper measures frozen open models on synthetic counterfactual updates with non-official scorers; the gate inherits those bounds, including negative results on LongMemEval and AppWorld.",
+    "The coded artifact was not executed; the gate replays published arithmetic only."
+  ]
+}

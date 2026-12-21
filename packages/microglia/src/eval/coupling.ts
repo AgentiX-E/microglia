@@ -272,6 +272,10 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the generic speculation-contamination gate carries a domain-keyword deny-list (sql, nl2sql) only ' +
     'to refuse a coupled input at runtime; it replays reported write-time evidence-classification ' +
     'tables and a deterministic staged-promotion replay over neutral episodes and opens nothing',
+  'use-time-memory-hallucination-gate':
+    'the generic use-time memory hallucination gate carries a domain-keyword deny-list (sql, nl2sql) only ' +
+    'to refuse a coupled input at runtime; it replays reported text/edit/steering carrier tables and a ' +
+    'deterministic adopt-restrain replay over neutral episodes and opens nothing',
 };
 
 /** One production module, as the walker found it. */

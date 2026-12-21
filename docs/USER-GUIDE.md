@@ -11676,3 +11676,89 @@ twelve-episode replay is a synthetic state machine (four came true, four abandon
 paid conversational run. It makes no model, embedding or network call (CNY 0), and supports no
 leaderboard claim. The paper reports no token or price bill; the gate claims only added calls per
 message. The coded artifact repository was not executed; the gate replays published arithmetic.
+
+## R364 — Use-time memory hallucination: the stored memory is correct and the answer is still wrong
+
+A memory system can store the right fact, put it in the prompt, and still get the wrong answer. That is
+the phenomenon TASK Memory (arXiv 2611.34762v2, Jinkun Zhao / Yanjun Pu / Junle Wang / Wenjun Wu,
+submitted 2026-11-25, revised 2026-11-30) isolates and names: **use-time memory hallucination**. It
+comes in three types. **Type I — memory neglect**: the retrieval hit is in the prompt, but stale
+parametric weights win (4.9-46.3% across model x benchmark cells; 1.5% after steering). **Type II —
+memory misuse**: the note is attached to the wrong entity (5.3-24.3%, and up to 49% for RAG plus
+knowledge editing). **Type III — version confusion**: both the old and the revised value are stored
+and the model asserts the superseded one (53% on Qwen3-8B with BM25 RAG). R364 adds a zero-call gate
+that replays every published table, arithmetic identity and a deterministic twelve-episode replay.
+
+The paper's answer is a three-carrier memory object plus an address gate: **T** is the text content,
+**E** is a closed-form weight patch whose subject key doubles as an in-model address, **S** is a pair
+of adopt/restrain activation vectors, and an address gate decides per query which carriers speak.
+R364 is the read-time twin of R363 (write-time speculation contamination), R362 (memory-use
+calibration) and R361 (stale retrieval): here the store is right and the **use** of it is wrong.
+
+```bash
+pnpm eval:use-time-memory-hallucination-gate -- --check --record poc-use-time-memory-hallucination-r364
+```
+
+What the gate recomputes from `eval/fixtures/use-time-memory-hallucination-gate.json`:
+
+| Section | What it reports |
+| --- | --- |
+| `dataset` | Five models across four families (Qwen3-8B edit layer 6 / steer 14 primary, Llama-3.1-8B 4/13, Qwen3-14B 9/16, Phi-4 7/16, Gemma-3-27B 11/25), six benchmarks, pre-registered, 2,000 bootstrap resamples, each test set run once |
+| `useTime` | Type I 4.9-46.3% and 1.5% after steering (10 cells); Type II 5.3-24.3% (base max 1%, RAG+editing 49%, text 39.2% to task 7.5%, a 31.7-point drop); Type III 53% stale before, 10% after on Qwen3-8B and 0% on Llama (150 revised facts) |
+| `carriers` | Twelve carrier ablations on CounterFact and zsRE: no memory, T, T+ungated global vector, random vector, wrong layer, another memory's S, S only, TASK (T+S), E only, T+E, T+E+S_ind, T+E+S_cond, plus harmonic-mean identities |
+| `conflict` | Ten model x dataset cells of conflict between stored memory and parametric knowledge: stored share, misuse before/after the gate, revision before/after, Wilson significance counts (5 gaps, 4 drops) |
+| `library` | 300-memory library BM25 RAG vs address-verified T, T+S, T+gated E and T+gated E+S; scaling to 3,000 memories; same-subject sibling confusion (154 subjects, 323 memories, ~10%) and ungated joint E |
+| `revision` | Continual revision (100 inserts + 50 revisions): naive append, supersession, one E over all versions, address-verified T, +gated E, +S; auto-linking driver on revised facts (Qwen3-8B and Llama-3.1-8B) with oracle/auto/stale rates, precision/recall, judge calls and wrongly retired updates |
+| `composition` | MQuAKE-CF-3k 200 cases / 600 questions across seven memory compositions, and four knowledge editors (ROME, MEMIT, AlphaEdit, ours closed-form) |
+| `crossModel` | Five-model transfer of T to T+S on CounterFact and zsRE (23 comparisons, 21 significant), and ten model x dataset cells against six activation-steering baselines |
+| `dialogue` | LoCoMo 1,230 questions under three judges (Qwen3-8B, Qwen3-14B, GLM-5.3): nine memory systems, token counts, token-matched ratios and three paired deltas |
+| `negatives` | LongMemEval 128 questions (all-facts vs oracle sessions, literal-key vs any-key verification, paired S loss), AppWorld 57 tasks, WISE 6/200 excluded, and editing-metric gains |
+| `decomposition` | Full steering vs shared-direction only vs memory-specific residual vs another memory's vectors, and the recovered fraction |
+| `robustness` | Development-seed stability across three Qwen3-8B seeds and Mistral-7B, and edit-aware steering across nine settings |
+| `cost` | Closed-form E edits and steering adoption on one A6000 (BF16): 4 s vs 25 s per memory, 18.8 vs 86 forward passes, up to 1,749 memories |
+| `replay` | Twelve synthetic episodes (4 Type I, 4 Type II, 2 Type III, 2 controls) under six policies (no memory, text only, address only, RAG+edit, TASK without supersession, TASK) |
+
+Five properties are worth knowing when reading a result:
+
+- **The same text is right and the answer is still wrong.** Qwen3-8B with text memory alone scores
+  0.811 on CounterFact and 0.835 on zsRE, but its misuse rate is 39.2% and 5.7%: the note is retrieved
+  and assigned to the wrong entity. Adding an **ungated global steering vector** *lowers* the
+  composite to 0.780 (CounterFact) and raises misuse to 43.5%: it trades Type I neglect for Type II
+  misuse. A random vector (0.816) or the wrong layer (0.816) proves the effect is not any vector; the
+  matched adopt/restrain pair with its address gate reaches **0.919 / 0.892** on CounterFact / zsRE.
+- **The carriers divide labour.** T alone carries content (0.811), S only carries almost nothing
+  (0.014), E only carries 0.893 on CounterFact but T+E drops to 0.745 with misuse 52.7; the full
+  T+E+S reaches 0.919 only when E and S are gated by the address. In a 300-memory library, BM25 RAG
+  scores 0.782 with locality 64.9% while address-verified T+gated E+S scores 0.946 with locality
+  95.2% (a 16.4-point gain); scaled to 3,000 memories BM25 falls to 0.731 / 56.3% while address-
+  verified T+S holds 0.926 at >=91% locality.
+- **Revision needs supersession, not more retrieval.** With 100 inserts and 50 revisions, naive BM25
+  append has a current rate of 68.7%, a stale rate of 50.7% and locality 45.0%; BM25 with supersession
+  reaches 94.3% current but still 0.7% stale and 53.3% locality; one closed-form E over all versions
+  collapses to 1.3% current. Address-verified T reaches 93.0% current / 0% stale / 93.3% locality;
+  adding gated E reaches 99.0% / 0% / 95.0%. An automatic revision linker raises Qwen3-8B with T+S
+  from 0.340 to 0.827 and Llama from 0.413 to 0.960, spending 0.35 judge calls per write instead of
+  1.98; without the judge 47% of updates are wrongly retired.
+- **Composition still needs the weight carrier.** On multi-hop MQuAKE-TASKS (200 cases, 600
+  questions), text T reaches 69.0% multi-hop; adding S reaches 69.3%; E alone is 5.5%; the full
+  T+E+S (value-plus only) reaches 76.5% with old-answer rate 3.0% (a 7.5-point gain [3.33, 11.83]).
+  Our closed-form E beats ROME (0.756), MEMIT (0.739) and AlphaEdit (0.720) on CounterFact editing
+  metrics at 0.866, while all editors gain when S is added.
+- **Dialogue gains are token-matched, and negatives bound the claim.** On LoCoMo, TASK reaches 34.2%
+  with 298 input tokens against A-Mem token-matched at 28.6% (294 tokens), a 5.6-point gain; against
+  Mem0 top-5 (17.9%) it is +16.3 points. Against uncompressed A-Mem top-30 (6,845 tokens, 51.5%) and
+  full context (19,488 tokens, 60.3%) it does not claim to win. The gate records the negatives: on
+  LongMemEval, all extracted facts answer 99/128 but literal-key verification finds a usable key in
+  only 39/128 (30.5%); adding paired S to all facts loses 25 points. AppWorld task success is near
+  zero with test-pass 0.252 / 0.259 / 0.281 (T+S +2.21 points, not significant). WISE has only 6/200
+  editable facts and is excluded.
+
+The gate is a zero-call mechanism replication: it replays published arithmetic, checks 21 independently
+perturbable verdicts and runs a twelve-episode synthetic state machine. TASK wins 11/12 episodes
+(91.7%, one Type III error) against text-only 2/12, no-memory / address-only / RAG+edit 6/12 and TASK
+without supersession 10/12. The fixture is repository-owned, makes no model, embedding or network call
+(CNY 0), and supports no leaderboard claim. The paper reports GPU seconds and forward passes, not a
+token or price bill, so the gate claims no CNY cost. The paper's code repository was not executed; the
+gate replays published arithmetic. The measured gate remains R355
+(`figures/r355-anti-persistence-gate.png`); the same-board accuracy x cost chart is at
+`docs/benchmarks/accuracy-cost.svg`.

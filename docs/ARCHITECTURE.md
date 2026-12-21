@@ -8909,3 +8909,100 @@ verdicts, replication line). Coupling ledger after R363: **398 modules / 136,254
 `package.json` registers `eval:speculation-contamination-gate` and appends its `--check` step to
 `pnpm check`; `host-arms.yml` mirrors two command steps and thirty-seven line assertions; the README
 layer table and prose are synchronised.
+
+## R364 — Use-time memory hallucination gate: text, weight-edit and steering carriers behind an address gate
+
+`eval/use-time-memory-hallucination-gate.ts` (`microglia.use-time-memory-hallucination-gate/1`,
+metric `use-time-memory-hallucination@adopt-restrain/1`) is a zero-call reading over a committed
+fixture. It continues the memory-harm evidence chain into the **use** of a correct memory: R361 asks
+what is current at read time, R362 asks how much influence a retrieved atom should carry, R363
+classifies write-time evidence, and R364 asks why a correct, retrieved memory still loses to stale
+parameters or the wrong entity.
+
+### Three carriers and one gate
+
+The paper separates what a memory object carries into three channels, and the module keeps them apart:
+
+- **T (text content).** The extracted fact in the prompt. It carries content and is necessary, but it
+  neither controls the model's use of the fact nor composes across edited weights.
+- **E (closed-form weight patch).** A rank-one edit whose subject key doubles as an in-model address.
+  E carries composition; without an address gate it misfires (T+E has misuse 52.7% and composite
+  0.745).
+- **S (adopt/restrain pair).** A pair of activation vectors applied at a layer: one adopts the memory,
+  the other restrains the stale parametric answer. S carries the **use policy**, not the content
+  (S only scores 0.014). Shared direction alone recovers 0.909 of 0.919; memory-specific residual
+  reaches 0.866; another memory's vectors recover about 59% of the gap.
+- **Address gate.** A per-query check against the memory's subject/address that decides whether E and
+  S apply. Ungating the global vector is the single clearest failure: it trades Type I neglect for
+  Type II misuse.
+
+### Reading pipeline
+
+1. **Validate the fixture.** Schema, metric, source and ledger digests, 36 threshold rules, the
+   five-model / six-benchmark dataset, twelve carrier rows, ten conflict cells with before/after
+   values, the 300-to-3,000 memory library and same-subject block, revision rows and linker driver,
+   composition rows and editors, cross-model transfer and steering baselines, dialogue rows and
+   deltas, negatives, decomposition, robustness and edit-aware steering, cost rows and replay
+   episodes, plus a domain-keyword deny-list (`nl2sql`, `text2chart`, `data2chart`, `select * from`,
+   `sql query`) so the layer stays generic.
+2. **Dataset identity.** Recompute five models across four families with one primary, six benchmarks,
+   edit and steer layer ranges (4-11, 13-25), pre-registration, 2,000 bootstrap resamples and
+   single-run protocol.
+3. **Use-time types.** Recompute Type I range 4.9-46.3% and after-steering max 1.5% across ten cells,
+   Type II range 5.3-24.3% with base 1% / RAG+editing 49% / misuse drop 39.2 to 7.5 (31.7 points),
+   Type III 53% stale and 150 revised facts, with Qwen3-8B stale drop 44.7 points and Llama 48.
+4. **Carriers.** For each of twelve rows on CounterFact and zsRE, recompute the harmonic mean of para,
+   canon and locality against the reported composite (all residuals <= 0.001), then check the
+   division of labour: T+S reaches 0.919 / 0.892, ungated global vector drops to 0.780 with misuse
+   43.5, random vector 0.816, wrong layer 0.816, another memory's S 0.875 / 0.849, S only 0.014, E
+   only 0.893, T+E 0.745 with misuse 52.7, T+E+S_ind 0.867, T+E+S_cond 0.883.
+5. **Conflict and revision.** For ten model x dataset cells recompute the stored share and the
+   misuse and revision deltas (tolerance 0.2 points for printed rounding), yielding five significant
+   gaps and four significant drops, max revision before 46.3, after 1.5 and max misuse after 7.4.
+6. **Library and scaling.** Recompute 300-memory gains (CounterFact +16.4, zsRE +16.2, locality +32
+   points), scaling to 3,000 memories (BM25 0.731 / locality 56.3%, address-verified T+S 0.926 at
+   >=91%, full gated E 0.916), same-subject sibling confusion 10%, and ungated joint E 0.015 / 0.013.
+7. **Revision driver.** Recompute rows for address-verified T, T+S and T+gated E+S on Qwen3-8B and
+   Llama-3.1-8B, the auto-vs-none gain (48.67 and 54.67 points), precision 1.00, recall 0.86 / 1.00,
+   without-address precision 0.49, judge calls 1.98 to 0.35 per write, wrongly retired 47%, stale
+   rates 54.7 to 10.0 and 48.0 to 0, and detailed table rows (naive append 50.7% stale, supersession
+   0.7%, one E over all versions 1.3%).
+8. **Composition and editors.** Recompute seven MQuAKE compositions, the T+E+S gain of 7.5 points,
+   and the four editors (ROME 0.756, MEMIT 0.739, AlphaEdit 0.720, ours 0.866).
+9. **Cross-model and baselines.** Recompute 23 transfer comparisons with 21 significant, five
+   CounterFact deltas from +2.19 to +43.02, and per-baseline beaten cells out of ten (IKE 6, CAD 9,
+   CAA 9, KSD 9, ContextFocus 9, CAST 9).
+10. **Dialogue, negatives and decomposition.** Recompute LoCoMo token ratios (TASK 298 vs A-Mem
+    token-matched 294, ratio 1.014), three judge wins, delta residuals and three paired deltas;
+    LongMemEval 99/128 all facts, 109/128 oracle sessions, 39/128 literal keys, 68/128 any key,
+    -25-point paired S, 8.9x session token ratio; AppWorld +2.21 points not significant; WISE 3%
+    excluded; editing gains 6.5-33.9 (Gemma -5.1); decomposition recovery 59.3% and 5.3-point
+    residual gap.
+11. **Robustness and cost.** Recompute six development rows across three seeds and Mistral-7B
+    (steer min 0.881, Mistral steer 0.933, Mistral text 0.639, ungated max 0.762, edit-only min
+    0.890), thirteen edit-aware cells with two positive and three negative significant deltas, and
+    four cost rows (edit 4 s / 18.8 forward passes, steer 25 s / 86, up to 1,749 memories).
+12. **Replay.** Run twelve synthetic episodes (4 Type I, 4 Type II, 2 Type III, 2 controls) under
+    six policies: TASK is correct when it adopts and restrains (Type I), when the note is attached
+    to the right entity (Type II), and when it supersedes the old version or the judge detects the
+    update (Type III); controls are always correct. Scores: no memory 6/12, text only 2/12, address
+    only 6/12, RAG+edit 6/12, TASK without supersession 10/12, TASK 11/12 (one Type III error).
+
+### Verdicts and boundary
+
+Twenty-one verdicts (`datasetModelsAndProtocolReconcile`, `useTimeTypesBounded`,
+`steeredPolicyAdoptsAndRestrains`, `ungatedGlobalVectorTradesTypeIForTypeII`,
+`carrierCompositeRecomputes`, `carriersDivisionOfLabor`, `conflictReversionArithmeticCloses`,
+`gateReducesTypeIAndTypeIIAcrossModels`, `libraryAddressRestoresLocality`, `scalingHoldsAt3000`,
+`sameSubjectSiblingsHard`, `versionConfusionRequiresSupersession`,
+`revisionAutoLinksArithmeticClose`, `compositionNeedsWeightCarrier`, `crossModelGainsTransfer`,
+`beatsSteeringBaselines`, `dialogueTokenMatchedGains`, `negativeResultsBoundScope`,
+`decompositionSharedDirection`, `robustnessAndEditAwarenessHold`, `replaySeparatesCarrierRoles`)
+plus `replicationVerified` are each independently perturbable in tests.
+`useTimeMemoryHallucinationGateLines` prints 36 lines (metric, fourteen readings, twenty-one
+verdicts, replication line, with `FALSIFIED` when a verdict breaks). Coupling ledger after R364:
+**399 modules / 138,257 lines / coupledShare 0.2989**, `eval` layer 259 / 98,744 / 58, deferred 62,
+eleven downward edges unchanged, adapter 1.4%. `package.json` registers
+`eval:use-time-memory-hallucination-gate` and appends its `--check` step to `pnpm check`;
+`host-arms.yml` mirrors two command steps and thirty-six line assertions; the README layer table and
+prose are synchronised.
