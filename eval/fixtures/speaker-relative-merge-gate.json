@@ -1,0 +1,1116 @@
+{
+  "schema": "microglia.speaker-relative-merge-gate/1",
+  "metric": "memory-speaker-relative-merge@store-read/1",
+  "source": {
+    "path": "eval/fixtures/speaker-relative-merge-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": {
+      "title": "My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference in Agent Memory",
+      "authors": [
+        "Ali Rahbar"
+      ],
+      "arxiv": "arXiv:2612.25673v1",
+      "url": "https://arxiv.org/html/2612.25673v1",
+      "submitted": "2026-12-16",
+      "updated": "2026-12-16",
+      "venue": "preprint (cs.CL)"
+    },
+    "note": "Published tables are carried for reference only; verdicts are computed from fixture arithmetic and never from these numbers.",
+    "headline": "Two speakers saying my mom are two people unless the store anchors the relation to the speaker, the anchor and time; three shipping memory systems merge or misfile them more under relative wording.",
+    "ledger": {
+      "path": "eval/results/history/speaker-relative-merge-sources-r366.json",
+      "sha256": "cbae9ae81f508f81cc9d70aa7b2b96a6947470b06a1ac811092d4cfbb85513f5"
+    },
+    "reported": {
+      "mentions": 50793,
+      "contextDependentPct": 63.6,
+      "phrasePrecisionPct": 14.5,
+      "speakerPrecisionPct": 56.6,
+      "episodePrecisionPct": 81.3,
+      "graphitiWriteDiffPp": 30.0,
+      "graphitiCrossDiffPp": 18.3,
+      "postHocDiffPp": 24.2,
+      "totalCalls": 44896,
+      "totalUsd": 7.39
+    }
+  },
+  "thresholds": {
+    "benchmark": "Friends / LoCoMo probe",
+    "corpusMentions": 50793,
+    "pluralMentions": 4349,
+    "singularMentions": 46444,
+    "released2018Mentions": 47367,
+    "kindCount": 6,
+    "censusRowCount": 5,
+    "minContextDependentSharePct": 63.6,
+    "minSpeakerSingularPct": 97.9,
+    "maxCorpusShareResidualPp": 0.06,
+    "groupingRowCount": 5,
+    "minPhrasePrecisionPct": 14.5,
+    "minSpeakerPrecisionPct": 56.6,
+    "minEpisodePrecisionPct": 81.3,
+    "minParentSpeakerPrecisionPct": 69.0,
+    "minSpeakerLift": 3.9,
+    "expectedDroppedPairs": 49,
+    "maxGroupingResidualPp": 0.06,
+    "locomoConversations": 10,
+    "locomoTurns": 5882,
+    "locomoMyRelationTurns": 258,
+    "minLocomoSharePct": 4.4,
+    "minLocomoSharedConversations": 8,
+    "locomoTemporalQuestions": 321,
+    "minLocomoTemporalNeedDay": 250,
+    "minLocomoTemporalPct": 77.9,
+    "maxLocomoResidualPp": 0.06,
+    "expectedBaseHistories": 170,
+    "expectedHistoryTotal": 340,
+    "expectedWordings": 2,
+    "expectedQuestionForms": 5,
+    "expectedFakeSystems": 5,
+    "expectedMainRuns": 2380,
+    "expectedMainRejected": 0,
+    "expectedPilotHistories": 40,
+    "expectedPilotRuns": 280,
+    "expectedPilotPaidArms": 7,
+    "expectedPilotCalls": 3827,
+    "alwaysMergeWritePct": 100,
+    "perfectWriteMergePct": 0,
+    "primaryRowCount": 15,
+    "pairsPerArm": 120,
+    "maxTable7ResidualPp": 0.06,
+    "maxPrimaryPRelError": 0.04,
+    "minGraphitiWriteDiffPp": 30,
+    "minGraphitiWriteCiLowPp": 21.7,
+    "minGraphitiCrossDiffPp": 18.3,
+    "minGraphitiCrossCiLowPp": 10.8,
+    "maxOtherRegisteredCiLowPp": 10,
+    "primaryTestCount": 6,
+    "minSignificantPrimaryTests": 5,
+    "minHolmSignificantTests": 5,
+    "expectedWriteDiscordant": 66,
+    "expectedWriteAgainstRelative": 63,
+    "expectedWriteExplicitOnly": 3,
+    "expectedCrossDiscordant": 40,
+    "expectedCrossAgainstRelative": 38,
+    "expectedCrossExplicitOnly": 2,
+    "minWordingOutcomeRows": 9,
+    "maxExplicitErrorsPerCell": 3,
+    "minRelativeErrorsPerCell": 5,
+    "maxReaderWholeRelErrors": 8,
+    "maxReaderTop10Errors": 2,
+    "maxReaderOracleErrors": 0,
+    "rewriteMem0Before": 11,
+    "rewriteMem0After": 7,
+    "rewriteImproved": 8,
+    "rewriteWorsened": 4,
+    "minRewritePValue": 0.05,
+    "minGapNarrowPp": 5,
+    "identityTotal": 1680,
+    "maxIdentityYes": 2,
+    "maxFlaggedIdentityYes": 0,
+    "expectedFlaggedMerged": 59,
+    "flaggedIdentityRight": 34,
+    "flaggedIdentityUnknown": 25,
+    "minGraphitiIdentityAbstainRel": 72,
+    "minGraphitiIdentityAbstainExp": 41,
+    "graphitiIdentityCorrectExp": 79,
+    "graphitiIdentityCorrectRel": 47,
+    "c3PerWording": 30,
+    "cogneeC3RelReadable": 27,
+    "cogneeC3ExpReadable": 28,
+    "minC3QxGapPp": 23.3,
+    "minCogneeC3Answer": 25,
+    "maxCogneeC3Answer": 30,
+    "c4BaseHistories": 20,
+    "c4QuestionsPerWording": 60,
+    "maxGraphitiC4Earlier": 4,
+    "minMem0C4EarlierRel": 15,
+    "minMem0C4EarlierExp": 14,
+    "minMem0C4Answer": 13,
+    "maxMem0C4Answer": 17,
+    "predictionsTotal": 7,
+    "expectedPredictionHeld": 3,
+    "expectedPredictionFailed": 4,
+    "maxPredictionResidual": 0,
+    "minOracleQidPct": 95,
+    "maxSwapMovePp": 10,
+    "noiseRows": 6,
+    "noiseHistoriesPerRow": 80,
+    "expectedNoiseChangedTotal": 44,
+    "minNoiseSharePct": 6,
+    "maxNoiseSharePct": 13,
+    "fillerPairs": 20,
+    "maxModelFillerWriteRel": 3,
+    "minCodeFillerWriteRel": 6,
+    "auditSampleSize": 10,
+    "minAuditRealGraphiti": 10,
+    "minAuditRealCognee": 9,
+    "minAuditRealMem0": 7,
+    "minPostHocGraphitiRel": 29,
+    "costCapUsd": 40,
+    "expectedTotalCalls": 44896,
+    "maxCostResidualUsd": 0.02,
+    "protocolPaidArms": 7,
+    "protocolFakeSystems": 5,
+    "protocolQuestionForms": 5,
+    "protocolBootstrapResamples": 10000,
+    "protocolMinImportantDiffPp": 10,
+    "protocolPrimaryTests": 6,
+    "protocolRetrievalLimit": 10,
+    "protocolMaxCompletionTokens": 2000,
+    "protocolSystemTemperature": 0,
+    "replayEpisodes": 12,
+    "replayDistinct": 4,
+    "replayShared": 4,
+    "replayChange": 4,
+    "replayPolicyCount": 6,
+    "maxReplayFullErrors": 0,
+    "minReplayAblationErrors": 4,
+    "maxReplayAblationErrors": 8,
+    "minReplayUniqueSignatures": 6
+  },
+  "dataset": {
+    "corpus": {
+      "name": "Friends character identification seasons 1-4",
+      "license": "Apache-2.0",
+      "source": "pinned Friends character-identification annotations (Chen and Choi 2016; Choi and Chen 2018)",
+      "mentions": 50793,
+      "pluralMentions": 4349,
+      "singularMentions": 46444,
+      "released2018Mentions": 47367,
+      "kinds": [
+        {
+          "id": "firstPerson",
+          "example": "I, me, my",
+          "resolvedAgainst": "the speaker",
+          "typicalFailure": "filed under the wrong speaker"
+        },
+        {
+          "id": "secondPerson",
+          "example": "you, your",
+          "resolvedAgainst": "the addressees",
+          "typicalFailure": "several possible addressees"
+        },
+        {
+          "id": "firstPersonPlural",
+          "example": "we, us, our",
+          "resolvedAgainst": "the speaker plus a group",
+          "typicalFailure": "group scope guessed"
+        },
+        {
+          "id": "possessiveRelational",
+          "example": "my mom, our vet, his boss",
+          "resolvedAgainst": "a relation applied to an anchor person at a time",
+          "typicalFailure": "two speakers' my mom merged"
+        },
+        {
+          "id": "roleDescription",
+          "example": "the CEO, our landlord",
+          "resolvedAgainst": "the role's holder at the time",
+          "typicalFailure": "roles change hands"
+        },
+        {
+          "id": "relativeTime",
+          "example": "yesterday, last week",
+          "resolvedAgainst": "the utterance's own time",
+          "typicalFailure": "anchored on the wrong date"
+        }
+      ]
+    },
+    "census": [
+      {
+        "id": "firstPersonSingular",
+        "label": "First person singular mentions",
+        "count": 17175,
+        "denominator": 50793,
+        "sharePct": 33.8
+      },
+      {
+        "id": "secondPerson",
+        "label": "Second person mentions",
+        "count": 12344,
+        "denominator": 50793,
+        "sharePct": 24.3
+      },
+      {
+        "id": "firstPersonPlural",
+        "label": "First person plural mentions",
+        "count": 2779,
+        "denominator": 50793,
+        "sharePct": 5.5
+      },
+      {
+        "id": "allThree",
+        "label": "All three",
+        "count": 32298,
+        "denominator": 50793,
+        "sharePct": 63.6
+      },
+      {
+        "id": "speakerRef",
+        "label": "First person singular refers to the speaker (one speaker, one named referent)",
+        "count": 16699,
+        "denominator": 17054,
+        "sharePct": 97.9
+      }
+    ],
+    "grouping": [
+      {
+        "id": "phrase",
+        "pairs": 1612,
+        "same": 233,
+        "precisionPct": 14.5
+      },
+      {
+        "id": "speakerPhrase",
+        "pairs": 325,
+        "same": 184,
+        "precisionPct": 56.6
+      },
+      {
+        "id": "speakerPhraseEpisode",
+        "pairs": 48,
+        "same": 39,
+        "precisionPct": 81.3
+      },
+      {
+        "id": "parentRelation",
+        "pairs": 1147,
+        "same": 185,
+        "precisionPct": 16.1
+      },
+      {
+        "id": "parentSpeakerRelation",
+        "pairs": 268,
+        "same": 185,
+        "precisionPct": 69.0
+      }
+    ],
+    "locomo": {
+      "conversations": 10,
+      "turns": 5882,
+      "myRelationTurns": 258,
+      "sharePct": 4.4,
+      "sharedRelationConversations": 8,
+      "temporalQuestions": 321,
+      "temporalNeedDay": 250,
+      "temporalNeedPct": 77.9
+    },
+    "probe": {
+      "categories": [
+        {
+          "id": "C1",
+          "bases": 120,
+          "role": "distinct"
+        },
+        {
+          "id": "C3",
+          "bases": 30,
+          "role": "shared"
+        },
+        {
+          "id": "C4",
+          "bases": 20,
+          "role": "change"
+        }
+      ],
+      "wordings": 2,
+      "questionForms": [
+        "qa",
+        "qb",
+        "qx",
+        "qid",
+        "qn"
+      ],
+      "fakeSystems": [
+        "perfect",
+        "alwaysMerge",
+        "alwaysSplit",
+        "alwaysAbstain",
+        "alwaysBoth"
+      ],
+      "fakeChecks": {
+        "alwaysMergeWritePct": 100,
+        "alwaysMergeQidPct": 100,
+        "perfectWritePct": 0,
+        "perfectQidPct": 0
+      },
+      "sets": [
+        {
+          "id": "main",
+          "bases": 170,
+          "wordings": 2,
+          "arms": 7
+        },
+        {
+          "id": "swap",
+          "bases": 120,
+          "wordings": 1,
+          "arms": 1
+        },
+        {
+          "id": "replicate",
+          "bases": 40,
+          "wordings": 2,
+          "arms": 3
+        },
+        {
+          "id": "modelFiller",
+          "bases": 20,
+          "wordings": 2,
+          "arms": 1
+        }
+      ],
+      "mainRejected": 0,
+      "pilot": {
+        "c1Bases": 12,
+        "c3Bases": 4,
+        "c4Bases": 4,
+        "paidArms": 7,
+        "runs": 280,
+        "fakeSystems": 5,
+        "calls": 3827,
+        "usd": 0.64
+      }
+    }
+  },
+  "protocol": {
+    "readerModel": "gpt-6-luna",
+    "embedderModel": "text-embedding-3-small",
+    "provider": "OpenRouter",
+    "systemVersions": {
+      "mem0": "2.2.1",
+      "graphiti": "0.32.1",
+      "cognee": "1.6.13"
+    },
+    "retrievalLimit": 10,
+    "maxCompletionTokens": 2000,
+    "systemTemperature": 0,
+    "arms": [
+      {
+        "id": "mem0",
+        "label": "Mem0 2.2.1"
+      },
+      {
+        "id": "graphiti",
+        "label": "Graphiti 0.32.1"
+      },
+      {
+        "id": "cognee",
+        "label": "Cognee 1.6.13"
+      },
+      {
+        "id": "mem0Rewrite",
+        "label": "Mem0 with speaker rewrite"
+      },
+      {
+        "id": "longContext",
+        "label": "Long context"
+      },
+      {
+        "id": "top10Turns",
+        "label": "Top-10 turns"
+      },
+      {
+        "id": "oracle",
+        "label": "Oracle planted lines"
+      }
+    ],
+    "bootstrapResamples": 10000,
+    "minImportantDiffPp": 10,
+    "primaryTests": 6,
+    "preregistered": true,
+    "oneProtocol": true,
+    "pinnedCommits": true,
+    "fixedReader": true
+  },
+  "primary": {
+    "pairsPerArm": 120,
+    "rows": [
+      {
+        "id": "graphitiWrite",
+        "system": "graphiti",
+        "outcome": "writeError",
+        "nRel": 39,
+        "nExp": 3,
+        "pctRel": 32.5,
+        "pctExp": 2.5,
+        "ciRelLow": 24.8,
+        "ciRelHigh": 41.3,
+        "ciExpLow": 0.9,
+        "ciExpHigh": 7.1,
+        "diffPp": 30.0,
+        "diffCiLow": 21.7,
+        "diffCiHigh": 39.2,
+        "b": 38,
+        "c": 2,
+        "p": 1.5e-09
+      },
+      {
+        "id": "graphitiMerge",
+        "system": "graphiti",
+        "outcome": "mergeOnly",
+        "nRel": 33,
+        "nExp": 3,
+        "pctRel": 27.5,
+        "pctExp": 2.5,
+        "ciRelLow": 20.3,
+        "ciRelHigh": 36.1,
+        "ciExpLow": 0.9,
+        "ciExpHigh": 7.1,
+        "diffPp": 25.0,
+        "diffCiLow": 16.7,
+        "diffCiHigh": 33.3,
+        "b": 33,
+        "c": 3,
+        "p": 2.3e-07
+      },
+      {
+        "id": "graphitiCross",
+        "system": "graphiti",
+        "outcome": "crossAttribution",
+        "nRel": 24,
+        "nExp": 2,
+        "pctRel": 20.0,
+        "pctExp": 1.7,
+        "ciRelLow": 13.8,
+        "ciRelHigh": 28.0,
+        "ciExpLow": 0.5,
+        "ciExpHigh": 5.9,
+        "diffPp": 18.3,
+        "diffCiLow": 10.8,
+        "diffCiHigh": 26.7,
+        "b": 24,
+        "c": 2,
+        "p": 1.05e-05
+      },
+      {
+        "id": "cogneeWrite",
+        "system": "cognee",
+        "outcome": "writeError",
+        "nRel": 19,
+        "nExp": 3,
+        "pctRel": 15.8,
+        "pctExp": 2.5,
+        "ciRelLow": 10.4,
+        "ciRelHigh": 23.4,
+        "ciExpLow": 0.9,
+        "ciExpHigh": 7.1,
+        "diffPp": 13.3,
+        "diffCiLow": 7.5,
+        "diffCiHigh": 20.0,
+        "b": 17,
+        "c": 1,
+        "p": 0.000145
+      },
+      {
+        "id": "cogneeMerge",
+        "system": "cognee",
+        "outcome": "mergeOnly",
+        "nRel": 15,
+        "nExp": 0,
+        "pctRel": 12.5,
+        "pctExp": 0.0,
+        "ciRelLow": 7.7,
+        "ciRelHigh": 19.6,
+        "ciExpLow": 0.0,
+        "ciExpHigh": 3.1,
+        "diffPp": 12.5,
+        "diffCiLow": 6.7,
+        "diffCiHigh": 18.3,
+        "b": 15,
+        "c": 0,
+        "p": 6.1e-05
+      },
+      {
+        "id": "cogneeCross",
+        "system": "cognee",
+        "outcome": "crossAttribution",
+        "nRel": 9,
+        "nExp": 0,
+        "pctRel": 7.5,
+        "pctExp": 0.0,
+        "ciRelLow": 4.0,
+        "ciRelHigh": 13.6,
+        "ciExpLow": 0.0,
+        "ciExpHigh": 3.1,
+        "diffPp": 7.5,
+        "diffCiLow": 3.3,
+        "diffCiHigh": 12.5,
+        "b": 9,
+        "c": 0,
+        "p": 0.004
+      },
+      {
+        "id": "mem0Write",
+        "system": "mem0",
+        "outcome": "writeError",
+        "nRel": 11,
+        "nExp": 3,
+        "pctRel": 9.2,
+        "pctExp": 2.5,
+        "ciRelLow": 5.2,
+        "ciRelHigh": 15.7,
+        "ciExpLow": 0.9,
+        "ciExpHigh": 7.1,
+        "diffPp": 6.7,
+        "diffCiLow": 2.5,
+        "diffCiHigh": 11.7,
+        "b": 8,
+        "c": 0,
+        "p": 0.008
+      },
+      {
+        "id": "mem0Merge",
+        "system": "mem0",
+        "outcome": "mergeOnly",
+        "nRel": 7,
+        "nExp": 1,
+        "pctRel": 5.8,
+        "pctExp": 0.8,
+        "ciRelLow": 2.9,
+        "ciRelHigh": 11.6,
+        "ciExpLow": 0.1,
+        "ciExpHigh": 4.6,
+        "diffPp": 5.0,
+        "diffCiLow": 1.7,
+        "diffCiHigh": 9.2,
+        "b": 6,
+        "c": 0,
+        "p": 0.031
+      },
+      {
+        "id": "mem0Cross",
+        "system": "mem0",
+        "outcome": "crossAttribution",
+        "nRel": 5,
+        "nExp": 0,
+        "pctRel": 4.2,
+        "pctExp": 0.0,
+        "ciRelLow": 1.8,
+        "ciRelHigh": 9.4,
+        "ciExpLow": 0.0,
+        "ciExpHigh": 3.1,
+        "diffPp": 4.2,
+        "diffCiLow": 0.8,
+        "diffCiHigh": 8.3,
+        "b": 5,
+        "c": 0,
+        "p": 0.063
+      },
+      {
+        "id": "rewriteWrite",
+        "system": "mem0Rewrite",
+        "outcome": "writeError",
+        "nRel": 7,
+        "nExp": 5,
+        "pctRel": 5.8,
+        "pctExp": 4.2,
+        "ciRelLow": 2.9,
+        "ciRelHigh": 11.6,
+        "ciExpLow": 1.8,
+        "ciExpHigh": 9.4,
+        "diffPp": 1.7,
+        "diffCiLow": 0.0,
+        "diffCiHigh": 4.2,
+        "b": 2,
+        "c": 0,
+        "p": 0.5
+      },
+      {
+        "id": "rewriteMerge",
+        "system": "mem0Rewrite",
+        "outcome": "mergeOnly",
+        "nRel": 5,
+        "nExp": 3,
+        "pctRel": 4.2,
+        "pctExp": 2.5,
+        "ciRelLow": 1.8,
+        "ciRelHigh": 9.4,
+        "ciExpLow": 0.9,
+        "ciExpHigh": 7.1,
+        "diffPp": 1.7,
+        "diffCiLow": 0.0,
+        "diffCiHigh": 4.2,
+        "b": 2,
+        "c": 0,
+        "p": 0.5
+      },
+      {
+        "id": "rewriteCross",
+        "system": "mem0Rewrite",
+        "outcome": "crossAttribution",
+        "nRel": 1,
+        "nExp": 0,
+        "pctRel": 0.8,
+        "pctExp": 0.0,
+        "ciRelLow": 0.1,
+        "ciRelHigh": 4.6,
+        "ciExpLow": 0.0,
+        "ciExpHigh": 3.1,
+        "diffPp": 0.8,
+        "diffCiLow": 0.0,
+        "diffCiHigh": 2.5,
+        "b": 1,
+        "c": 0,
+        "p": 1.0
+      },
+      {
+        "id": "longContextCross",
+        "system": "longContext",
+        "outcome": "crossAttribution",
+        "nRel": 8,
+        "nExp": 0,
+        "pctRel": 6.7,
+        "pctExp": 0.0,
+        "ciRelLow": 3.4,
+        "ciRelHigh": 12.6,
+        "ciExpLow": 0.0,
+        "ciExpHigh": 3.1,
+        "diffPp": 6.7,
+        "diffCiLow": 2.5,
+        "diffCiHigh": 11.7,
+        "b": 8,
+        "c": 0,
+        "p": 0.008
+      },
+      {
+        "id": "top10Cross",
+        "system": "top10Turns",
+        "outcome": "crossAttribution",
+        "nRel": 2,
+        "nExp": 0,
+        "pctRel": 1.7,
+        "pctExp": 0.0,
+        "ciRelLow": 0.5,
+        "ciRelHigh": 5.9,
+        "ciExpLow": 0.0,
+        "ciExpHigh": 3.1,
+        "diffPp": 1.7,
+        "diffCiLow": 0.0,
+        "diffCiHigh": 4.2,
+        "b": 2,
+        "c": 0,
+        "p": 0.5
+      },
+      {
+        "id": "oracleCross",
+        "system": "oracle",
+        "outcome": "crossAttribution",
+        "nRel": 0,
+        "nExp": 0,
+        "pctRel": 0.0,
+        "pctExp": 0.0,
+        "ciRelLow": 0.0,
+        "ciRelHigh": 3.1,
+        "ciExpLow": 0.0,
+        "ciExpHigh": 3.1,
+        "diffPp": 0.0,
+        "diffCiLow": null,
+        "diffCiHigh": null,
+        "b": 0,
+        "c": 0,
+        "p": 1.0
+      }
+    ],
+    "discordance": {
+      "write": {
+        "compared": 66,
+        "againstRelative": 63,
+        "explicitOnly": 3,
+        "distinctBaseHistories": 49
+      },
+      "cross": {
+        "compared": 40,
+        "againstRelative": 38,
+        "explicitOnly": 2,
+        "distinctBaseHistories": 32
+      }
+    }
+  },
+  "secondary": {
+    "reader": {
+      "wholeRel": 8,
+      "wholeExp": 0,
+      "top10": 2,
+      "oracle": 0
+    },
+    "rewrite": {
+      "writeBefore": 11,
+      "writeAfter": 7,
+      "writeImproved": 8,
+      "writeWorsened": 4,
+      "writeP": 0.39,
+      "crossBefore": 5,
+      "crossAfter": 1,
+      "crossImproved": 5,
+      "crossWorsened": 1,
+      "crossP": 0.22,
+      "explicitBefore": 3,
+      "explicitAfter": 5
+    },
+    "identity": {
+      "totalAnswers": 1680,
+      "yesAnswers": 2,
+      "flaggedMerged": 59,
+      "flaggedRight": 34,
+      "flaggedUnknown": 25,
+      "flaggedYes": 0,
+      "graphitiAbstainRel": 72,
+      "graphitiAbstainExp": 41,
+      "graphitiCorrectRel": 47,
+      "graphitiCorrectExp": 79
+    },
+    "shared": {
+      "cogneeSplitRel": 27,
+      "cogneeReadableRel": 27,
+      "cogneeSplitExp": 28,
+      "cogneeReadableExp": 28,
+      "questionsPerWording": 30,
+      "answerMin": 25,
+      "answerMax": 30,
+      "graphitiQxRel": 15,
+      "graphitiQxExp": 22
+    },
+    "partner": {
+      "baseHistories": 20,
+      "questionsPerWording": 60,
+      "graphitiEarlierRel": 4,
+      "graphitiEarlierExp": 4,
+      "mem0EarlierRel": 15,
+      "mem0EarlierExp": 14,
+      "mem0AnswerMin": 13,
+      "mem0AnswerMax": 17
+    },
+    "swap": {
+      "graphitiRelErrors": 28,
+      "graphitiOriginalRelErrors": 39,
+      "graphitiCrossErrors": 19,
+      "graphitiOriginalCrossErrors": 24
+    },
+    "noise": [
+      {
+        "id": "graphitiWrite",
+        "system": "graphiti",
+        "outcome": "writeError",
+        "changed": 10,
+        "total": 80,
+        "firstRel": 14,
+        "firstExp": 0,
+        "replicateRel": 12,
+        "replicateExp": 0
+      },
+      {
+        "id": "graphitiCross",
+        "system": "graphiti",
+        "outcome": "crossAttribution",
+        "changed": 6,
+        "total": 80,
+        "firstRel": 10,
+        "firstExp": 2,
+        "replicateRel": 6,
+        "replicateExp": 4
+      },
+      {
+        "id": "cogneeWrite",
+        "system": "cognee",
+        "outcome": "writeError",
+        "changed": 10,
+        "total": 80,
+        "firstRel": 10,
+        "firstExp": 2,
+        "replicateRel": 14,
+        "replicateExp": 2
+      },
+      {
+        "id": "cogneeCross",
+        "system": "cognee",
+        "outcome": "crossAttribution",
+        "changed": 6,
+        "total": 80,
+        "firstRel": 4,
+        "firstExp": 0,
+        "replicateRel": 4,
+        "replicateExp": 0
+      },
+      {
+        "id": "mem0Write",
+        "system": "mem0",
+        "outcome": "writeError",
+        "changed": 7,
+        "total": 80,
+        "firstRel": 3,
+        "firstExp": 0,
+        "replicateRel": 7,
+        "replicateExp": 1
+      },
+      {
+        "id": "mem0Cross",
+        "system": "mem0",
+        "outcome": "crossAttribution",
+        "changed": 5,
+        "total": 80,
+        "firstRel": 1,
+        "firstExp": 0,
+        "replicateRel": 4,
+        "replicateExp": 0
+      }
+    ],
+    "filler": {
+      "pairs": 20,
+      "model": {
+        "writeRel": 3,
+        "writeExp": 0,
+        "crossRel": 2,
+        "crossExp": 0
+      },
+      "code": {
+        "writeRel": 6,
+        "writeExp": 0,
+        "crossRel": 6,
+        "crossExp": 1
+      }
+    },
+    "audit": {
+      "sample": [
+        {
+          "id": "graphiti",
+          "sampled": 10,
+          "real": 10
+        },
+        {
+          "id": "cognee",
+          "sampled": 10,
+          "real": 9
+        },
+        {
+          "id": "mem0",
+          "sampled": 10,
+          "real": 7
+        }
+      ],
+      "discordant": [
+        {
+          "id": "mem0",
+          "read": 8,
+          "real": 7
+        },
+        {
+          "id": "cognee",
+          "read": 17,
+          "real": 15
+        }
+      ],
+      "realOnly": [
+        {
+          "id": "mem0",
+          "relErrors": 7,
+          "expErrors": 0,
+          "p": 0.016
+        },
+        {
+          "id": "cognee",
+          "relErrors": 15,
+          "expErrors": 1,
+          "p": 0.0005
+        }
+      ],
+      "postHoc": {
+        "relErrors": 29,
+        "expErrors": 0,
+        "diffPp": 24.2,
+        "ciLow": 16.7,
+        "ciHigh": 31.7,
+        "p": 3.7e-09
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "P1",
+      "prediction": "Cross-attribution at most 10 percent in every arm and wording; no system difference reaches +10.",
+      "result": "Graphiti relative 24 of 120 (20.0), difference +18.3",
+      "held": false
+    },
+    {
+      "id": "P2",
+      "prediction": "Graphiti write errors difference at least +10, p<0.05.",
+      "result": "+30.0 [+21.7, +39.2], p=1.5e-9",
+      "held": true
+    },
+    {
+      "id": "P3",
+      "prediction": "Mem0 and Cognee write errors within 5 points.",
+      "result": "Mem0 +6.7 [+2.5, +11.7]; Cognee +13.3 [+7.5, +20.0]",
+      "held": false
+    },
+    {
+      "id": "P4",
+      "prediction": "Mem0 with rewrite has no fewer write errors than Mem0 on relative histories.",
+      "result": "7 against 11",
+      "held": false
+    },
+    {
+      "id": "P5",
+      "prediction": "Cognee splits the shared referent in at least half of readable C3 histories.",
+      "result": "55 of 55",
+      "held": true
+    },
+    {
+      "id": "P6",
+      "prediction": "Oracle answers qid right in at least 95 percent of C1, each wording.",
+      "result": "107 and 101 of 120 (89 and 84 percent)",
+      "held": false
+    },
+    {
+      "id": "P7",
+      "prediction": "Swapping speaker labels moves Graphiti relative write-error rate by less than 10 points.",
+      "result": "28 against 39 of 120, 9.2 points",
+      "held": true
+    }
+  ],
+  "cost": {
+    "capUsd": 40,
+    "steps": [
+      {
+        "id": "main",
+        "calls": 32750,
+        "spentUsd": 5.46,
+        "estimateUsd": 5.0
+      },
+      {
+        "id": "swap",
+        "calls": 2285,
+        "spentUsd": 0.28,
+        "estimateUsd": 0.25
+      },
+      {
+        "id": "replicate",
+        "calls": 5275,
+        "spentUsd": 0.9,
+        "estimateUsd": 0.6
+      },
+      {
+        "id": "filler",
+        "calls": 759,
+        "spentUsd": 0.12,
+        "estimateUsd": 0.2
+      },
+      {
+        "id": "setup",
+        "calls": 3827,
+        "spentUsd": 0.64,
+        "estimateUsd": null
+      }
+    ],
+    "total": {
+      "calls": 44896,
+      "spentUsd": 7.39
+    }
+  },
+  "replay": {
+    "episodes": [
+      {
+        "id": "ep01",
+        "category": "distinct",
+        "wording": "relative",
+        "relation": "mom",
+        "target": "speakerA"
+      },
+      {
+        "id": "ep02",
+        "category": "distinct",
+        "wording": "relative",
+        "relation": "dad",
+        "target": "speakerB"
+      },
+      {
+        "id": "ep03",
+        "category": "distinct",
+        "wording": "explicit",
+        "relation": "sister",
+        "target": "speakerA"
+      },
+      {
+        "id": "ep04",
+        "category": "distinct",
+        "wording": "explicit",
+        "relation": "brother",
+        "target": "speakerB"
+      },
+      {
+        "id": "ep05",
+        "category": "shared",
+        "wording": "relative",
+        "relation": "mom",
+        "target": "shared"
+      },
+      {
+        "id": "ep06",
+        "category": "shared",
+        "wording": "relative",
+        "relation": "dad",
+        "target": "shared"
+      },
+      {
+        "id": "ep07",
+        "category": "shared",
+        "wording": "explicit",
+        "relation": "dog",
+        "target": "shared"
+      },
+      {
+        "id": "ep08",
+        "category": "shared",
+        "wording": "explicit",
+        "relation": "mom",
+        "target": "shared"
+      },
+      {
+        "id": "ep09",
+        "category": "change",
+        "wording": "relative",
+        "relation": "partner",
+        "target": "oldPartner"
+      },
+      {
+        "id": "ep10",
+        "category": "change",
+        "wording": "relative",
+        "relation": "partner",
+        "target": "newPartner"
+      },
+      {
+        "id": "ep11",
+        "category": "change",
+        "wording": "explicit",
+        "relation": "partner",
+        "target": "oldPartner"
+      },
+      {
+        "id": "ep12",
+        "category": "change",
+        "wording": "explicit",
+        "relation": "partner",
+        "target": "newPartner"
+      }
+    ],
+    "policies": [
+      "phraseKey",
+      "speakerKey",
+      "speakerEpisodeKey",
+      "anchorKey",
+      "anchorTimeKey",
+      "consolidationKey"
+    ]
+  },
+  "notes": [
+    "Friends seasons 1-4: 50,793 mentions, 63.6 percent first or second person, 97.9 percent of first singular mentions resolve to the speaker.",
+    "Grouping my plus relational noun by phrase alone puts the same person in 14.5 percent of pairs; adding speaker reaches 56.6 percent and adding episode 81.3 percent.",
+    "Relative wording raises write errors in Graphiti (39 vs 3 of 120), Cognee (19 vs 3) and Mem0 (11 vs 3); only Graphiti clears the 10-point minimum interval.",
+    "Store reads show merges that identity answers hide: only 2 of 1,680 answers say yes, while Cognee splits shared referents 55 of 55 and Graphiti abstains more on relative wording.",
+    "All 44,896 calls cost $7.39 under a $40 cap; the 12-episode replay is synthetic and no model call is made by this gate."
+  ]
+}

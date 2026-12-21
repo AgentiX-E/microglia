@@ -9041,3 +9041,48 @@ module only carries a domain deny-list to refuse a coupled input at runtime and 
 capability; `host-arms.yml` runs two commands and greps all 32 printed lines. The new module is
 1,627 lines and raises the coupling ledger to 400 modules / 139,889 lines / coupledShare 0.3071,
 with eval at 260 modules / 100,376 lines / 59 coupled, deferred 63, adapter 1.4%.
+
+## R366 — speaker-relative-merge-gate module
+
+**Layout.** `src/eval/speaker-relative-merge-gate.ts` (2,474 lines: constants, strict validators, readings,
+21 verdict cores, 34-line formatter) and `src/eval/bin/speaker-relative-merge-gate.ts` (112-line CLI with
+`--record/--write/--check`), tested by `src/eval/__tests__/speaker-relative-merge-gate.test.ts` (1,077
+lines / 28 tests). Dependencies: only `node:crypto`; zero model, embedding or network calls. The module
+measured 100/100/100/100 on statements, branches, functions and lines.
+
+**Input shape.** Top-level `schema` (exactly `microglia.speaker-relative-merge-gate/1`), `metric`
+(exactly `memory-speaker-relative-merge@store-read/1`), `source` (ledger path + sha256),
+`reference` (paper metadata and ten reported numbers), `thresholds` (120+ keys), `dataset`
+(corpus, kinds, census, grouping, locomo, probe, fakeChecks, sets, pilot), `protocol` (reader,
+embedder, provider, versions, seven arms, bootstrap 10,000, MID 10pp, six primary tests, five flags),
+`primary` (15 rows with three outcomes and p-values, summary, discordance), `secondary` (reader,
+rewrite, identity, shared, partner, swap, noise, filler, audit with post-hoc), `predictions` (P1-P7
+with derived flags), `cost` (five steps and cap), `replay` (12 episodes x 6 policies), and `notes`.
+
+**Readings and invariants.** Corpus census sums and shares; grouping precision per key family plus
+lift and dropped pairs; LoCoMo turn share, shared conversations, temporal need; probe arithmetic and
+fake-system extremes (alwaysMerge 100% write and qid, perfect 0%); primary rows recomputed as
+Wilson 95% intervals (unrounded internally, rounded once by the caller), exact two-sided McNemar p,
+percent residuals, diff and CI brackets, b-c concordance, discordance aggregates and per-system
+counts, six p-values with Holm correction, wording row maxima and minima; secondary reader,
+rewrite McNemar, identity, C3 split, C4 earlier-partner, swap move, six noise rows, filler direction,
+audit discount and post-hoc; predictions derived from counts with zero mismatch; cost sums and cap;
+replay policy error sets.
+
+**Verdict.** 21 cores - corpusCensusReconciles, groupingPrecisionRisesWithSpeaker,
+locomoRelativePatternHolds, probeSetsRoundTrip, primaryTableCountsRoundTrip, graphitiEffectExceedsMid,
+primarySignificancePattern, wordingTwinsAllRaiseMerges, readerShareIsMeasured,
+rewriteNarrowsGapExploratory, identityUnderstatesMerges, sharedReferentSplitsInStore,
+partnerChangeHandled, registeredPredictionsSplit, noiseBoundsHold, fillerStyleDirectionHolds,
+auditDiscountsReaderFalsePositives, discordantComparisonsConsistent, protocolConfigurationPinned,
+costLedgerCloses, replaySeparatesMergePolicies - plus `replicationVerified`, the conjunction of all
+21. Every core flips alone under one targeted threshold perturbation; `checkSpeakerRelativeMergeGate`
+recomputes and rejects schema mismatch or byte drift.
+
+**Wiring.** `package.json` adds `eval:speaker-relative-merge-gate` and appends it to the `check`
+chain; `eval/index.ts` exports the module; `coupling.ts` records a written deferral (the gate
+replays reported tables and a deterministic keying state machine over neutral episodes and opens
+nothing downstream); `host-arms.yml` adds two commands and 34 line greps. The coupling ledger
+re-generates at 401 modules / 142,368 lines / coupledShare 0.3191; `eval` is 261 modules / 102,855
+lines / 60 coupled; `deferred` is 64; the SQL adapter is 1,956 lines across 7 modules (1.4% of the
+tree); `core` stays at 0 coupled modules of 84; 11 edges, all downward.

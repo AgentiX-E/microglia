@@ -1,0 +1,109 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R366",
+  "paper": {
+    "title": "My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference in Agent Memory",
+    "authors": [
+      "Ali Rahbar"
+    ],
+    "arxiv": "arXiv:2612.25673v1",
+    "url": "https://arxiv.org/html/2612.25673v1",
+    "submitted": "2026-12-16",
+    "updated": "2026-12-16",
+    "venue": "preprint (cs.CL)"
+  },
+  "protocol": {
+    "benchmark": "Friends seasons 1-4 census, LoCoMo pattern count and preregistered 120-pair relative/explicit twin probe",
+    "armCount": 7,
+    "systemCount": 3,
+    "fakeSystemCount": 5,
+    "questionForms": [
+      "qa",
+      "qb",
+      "qx",
+      "qid",
+      "qn"
+    ],
+    "categories": {
+      "C1": 120,
+      "C3": 30,
+      "C4": 20
+    },
+    "wordings": 2,
+    "readerModel": "gpt-6-luna",
+    "embedderModel": "text-embedding-3-small",
+    "provider": "OpenRouter",
+    "bootstrapResamples": 10000,
+    "minimumImportantDifferencePp": 10,
+    "preregistered": true
+  },
+  "discoveries": [
+    {
+      "id": "D1",
+      "kind": "census",
+      "finding": "Friends seasons 1-4 hold 50,793 mentions: 17,175 first singular (33.8%), 12,344 second person (24.3%), 2,779 first plural (5.5%), 32,298 first or second (63.6%), and 16,699 of 17,054 first singular resolve to the speaker (97.9%)."
+    },
+    {
+      "id": "D2",
+      "kind": "grouping",
+      "finding": "Grouping my + relational noun by phrase alone puts the same person in 233 of 1,612 pairs (14.5%); adding the speaker raises it to 184 of 325 (56.6%) and drops 49 same-person pairs; adding episode reaches 39 of 48 (81.3%), not a usable key."
+    },
+    {
+      "id": "D3",
+      "kind": "locomo",
+      "finding": "In LoCoMo ten conversations and 5,882 turns, my + relation appears in 258 turns (4.4%); 8 of 10 conversations have both speakers using my with the same relation, and 250 of 321 temporal questions need the turn day."
+    },
+    {
+      "id": "D4",
+      "kind": "design",
+      "finding": "The confirmatory probe has 170 base histories (120 C1, 30 C3, 20 C4) rendered in relative and explicit wordings for 340 histories and 2,380 main runs; the pilot has 20 bases, 40 histories, 280 runs and 3,827 calls for $0.64."
+    },
+    {
+      "id": "D5",
+      "kind": "primary",
+      "finding": "Graphiti write error rises from 3 to 39 of 120 (+30.0pp, CI +21.7 to +39.2, p=1.5e-9) and cross-attribution from 2 to 24 (+18.3pp, CI +10.8 to +26.7); only Graphiti intervals clear the 10-point minimum important difference."
+    },
+    {
+      "id": "D6",
+      "kind": "primary",
+      "finding": "Cognee write error rises from 3 to 19 (+13.3pp) and Mem0 from 3 to 11 (+6.7pp); five of six primary tests have p<0.05 and five stay significant under Holm."
+    },
+    {
+      "id": "D7",
+      "kind": "discordance",
+      "finding": "Sixty-six write-error discordant pairs (63 against relative) come from 49 base histories; forty cross-attribution discordant pairs (38 against relative) come from 32 histories."
+    },
+    {
+      "id": "D8",
+      "kind": "identity",
+      "finding": "Only 2 of 1,680 C1 identity answers say yes; among 59 histories the store reader flagged as merged, 34 answered no and 25 unknown, so identity questions understate merges."
+    },
+    {
+      "id": "D9",
+      "kind": "store",
+      "finding": "Cognee splits the shared C3 referent in 27 of 27 and 28 of 28 readable histories (55 of 55) yet answers each C3 question correctly 25 to 30 times of 30; Graphiti qx is right 15 versus 22 of 30."
+    },
+    {
+      "id": "D10",
+      "kind": "audit",
+      "finding": "The audit finds 10/10 Graphiti, 9/10 Cognee and 7/10 Mem0 flagged histories real; reading all discordant pairs leaves 7 of 8 for Mem0 and 15 of 17 for Cognee; dropping one reader pattern leaves Graphiti 29 versus 0 (p=3.7e-9)."
+    },
+    {
+      "id": "D11",
+      "kind": "robustness",
+      "finding": "On 40 repeated pairs 6 to 13 percent of histories change outcome but every replicate keeps the direction; model filler on 20 pairs keeps direction with smaller counts (3 versus 0 write, 2 versus 0 cross)."
+    },
+    {
+      "id": "D12",
+      "kind": "cost",
+      "finding": "All 44,896 calls cost $7.39 under a $40 cap; the largest step is 32,750 calls for $5.46 and the setup including the pilot is 3,827 calls for $0.64."
+    }
+  ],
+  "notes": [
+    "Published tables are reference only; every verdict recomputes from fixture counts and thresholds.",
+    "The 12-episode replay is a synthetic keying state machine, not a run of Graphiti, Cognee or Mem0.",
+    "The explicit twin adds owner names and repetition, so the measured effect belongs to the whole wording change.",
+    "The registered human scorer check is replaced in v1 by agreement with a model labeller on 100 answers.",
+    "The paper reports USD from a proxy over token counts, not provider invoices; no CNY conversion is claimed."
+  ]
+}

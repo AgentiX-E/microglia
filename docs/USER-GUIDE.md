@@ -11824,3 +11824,103 @@ update omission (51.12 vs 66.52) and Mem-T on QA omission (13.98 vs 18.34), and 
 evidence is mixed: only the pooled difference is marginal (z -2.011), no individual category is
 significant. The measured gate remains R355 (`figures/r355-anti-persistence-gate.png`); the
 same-board accuracy x cost chart is at `docs/benchmarks/accuracy-cost.svg`.
+
+## R366 — Speaker-relative reference: "my mom" is not your mom
+
+R365 followed a memory that is wrong from the moment it is written. R366 narrows to one concrete
+way a write turns wrong before any policy is applied: **the extractor drops who said "my mom"**.
+arXiv 2612.25673v1 "My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference
+in Agent Memory" (Ali Rahbar, Jar; submitted 2026-12-16; cs.CL) shows how a per-user assistant
+memory that stores facts about people extracts "my mom is a nurse" from two different speakers and
+merges two different women under one `my + relational noun` key. The opposite failure is just as
+real: keying every mention by speaker fixes the first collision but splits a referent two siblings
+genuinely share, and cannot follow a partner who changes.
+
+The paper measures three things in order. A **census** of Friends seasons 1-4 finds 50,793 person
+mentions: 17,175 first-person singular (33.8%), 12,344 second-person (24.3%), 2,779 first-person
+plural (5.5%) - 32,298 or 63.6% are first- or second-person; 16,699 of 17,054 first-singular
+mentions resolve to the speaker (97.9%). A **grouping study** on 191 "my + relational noun"
+mentions shows phrase-only grouping puts the same person together in 233 of 1,612 pairs (14.5%),
+adding the speaker lifts that to 184 of 325 (56.6%) while dropping 49 same-person pairs, and adding
+the episode reaches 39 of 48 (81.3%) - not a usable key. In LoCoMo, `my + relation` appears in 258
+of 5,882 turns (4.4%), 8 of 10 conversations have both speakers using `my` with the same relation,
+and 250 of 321 temporal questions (77.9%) need the turn day.
+
+The **confirmatory probe** is 170 base histories - C1 distinct (120), C3 shared (30), C4 partner
+change (20) - rendered in a relative wording and an explicit twin wording (340 histories), answered
+in five question forms (qa, qb, qx, qid, qn), across seven paid arms (Mem0 2.2.1, Graphiti 0.32.1,
+Cognee 1.6.13, Mem0 with speaker rewrite, long context, top-10 turns, oracle planted lines) and five
+fake systems. The main set is 2,380 runs with 0 rejected; the pilot is 20 bases, 40 histories, 280
+runs, 3,827 calls and $0.64. The reader model is `gpt-6-luna`, the embedder
+`text-embedding-3-small`, the provider OpenRouter, with 10,000 bootstrap resamples, a 10-point
+minimum important difference, six primary tests, and one pre-registered protocol.
+
+What the store actually does (Table 7, relative vs explicit, 120 pairs per arm):
+
+| Arm | Write error rel / exp | Merge-only rel / exp | Cross-attribution rel / exp |
+| --- | --- | --- | --- |
+| Graphiti | 39 / 3 (diff +30.0pp, CI +21.7..+39.2, p=1.5e-9) | 33 / 3 (+25.0pp, p=2.3e-7) | 24 / 2 (+18.3pp, CI +10.8..+26.7, p=1.05e-5) |
+| Cognee | 19 / 3 (+13.3pp, p=1.45e-4) | 15 / 0 (+12.5pp, p=6.1e-5) | 9 / 0 (+7.5pp, p=0.004) |
+| Mem0 | 11 / 3 (+6.7pp, p=0.008) | 7 / 1 (+5.0pp, p=0.031) | 5 / 0 (+4.2pp, p=0.063) |
+| Mem0 + speaker rewrite | 7 / 5 (+1.7pp) | 5 / 3 (+1.7pp) | 1 / 0 (+0.8pp) |
+| Long context | - | - | 8 / 0 (+6.7pp) |
+| Top-10 turns | - | - | 2 / 0 (+1.7pp) |
+| Oracle | - | - | 0 / 0 |
+
+Five of six primary tests have p<0.05 and five stay significant under Holm; only Graphiti's
+absolute intervals clear the 10-point minimum important difference. Discordant pairs: 66 write-error
+pairs (63 favour relative, 3 explicit-only, from 49 base histories; Graphiti 38, Cognee 17, Mem0 8)
+and 40 cross-attribution pairs (38 / 2, from 32 histories; 24 / 9 / 5). All nine wording outcome
+rows have relative higher, explicit at most 3 errors and relative at least 5. The reader sees more
+errors on the whole history than on top-10 turns (8 vs 0, +6.7pp; top-10 2 vs 0; oracle 0).
+
+Three findings matter more than the headline. **Identity questions hide merges**: only 2 of 1,680
+C1 identity answers say yes, and among the 59 histories the store reader flagged as merged, 34
+answered no and 25 unknown - zero yes. **Inspect the store, not only the answers**: Cognee splits
+the shared C3 referent in 27 of 27 and 28 of 28 readable histories (55 of 55) yet still answers
+each C3 question correctly 25 to 30 times of 30, and Graphiti's qx is right 15 of 30 on relative
+versus 22 on explicit. **A rewrite helps weakly**: Mem0's speaker rewrite takes write error from 11
+to 7 (8 improved, 4 worsened, p=0.39) and cross-attribution from 5 to 1 (p=0.22), narrowing the
+gap from 6.7pp to 1.7pp without significance. On C4, Graphiti names the earlier partner 4 of 20 in
+both wordings, while Mem0 does so 15 of 20 (rel) and 14 of 20 (exp). Swapping speaker labels moves
+Graphiti from 39 to 28 write errors (9.2pp), showing part of the effect is label placement.
+
+Robustness: on 40 repeated pairs, 6.3-12.5% of histories change outcome (44 of 704 changed across
+six rows) but every replicate keeps the direction. Model-written filler on 20 pairs keeps the
+direction with smaller counts (3 vs 0 write, 2 vs 0 cross; code filler 6 vs 0, 6 vs 1). The audit
+samples 10 flagged histories per system: 10/10 Graphiti, 9/10 Cognee, 7/10 Mem0 are real;
+re-reading all discordant pairs leaves 7 of 8 for Mem0 and 15 of 17 for Cognee; dropping one known
+false-positive reader pattern (post-hoc) leaves Graphiti at 29 versus 0 (+24.2pp, CI 16.7..31.7,
+p=3.7e-9). Real-only Mem0 is 7 vs 0 (p=0.016), Cognee 15 vs 1 (p=0.0005). Of the seven
+pre-registered predictions, three hold (P2, P5, P7) and four fail (P1, P3, P4, P6); the oracle qid
+is 89.2% relative and 84.2% explicit.
+
+Cost: all 44,896 calls cost $7.39 under a $40 cap (main 32,750 calls / $5.46; swap 2,285 / $0.28;
+replicate 5,275 / $0.90; filler 759 / $0.12; setup and pilot 3,827 / $0.64).
+
+```bash
+pnpm eval:speaker-relative-merge-gate -- --check --record poc-speaker-relative-merge-gate-r366
+```
+
+| Section | What it reports |
+| --- | --- |
+| `reading.corpus` | Friends census 50,793 mentions, 46,444 singular and 4,349 plural, six kinds, five rows with zero residual |
+| `reading.grouping` | Phrase 14.5% -> speaker 56.6% -> episode 81.3%, parent relation 16.1% -> 69.0%, lift 3.9, 49 dropped pairs |
+| `reading.locomo` | 10 conversations, 5,882 turns, 258 relative turns (4.4%), 8 shared conversations, 250 of 321 temporal (77.9%) |
+| `reading.probe` | 170 bases (120/30/20), 5 question forms, 340 histories, 2,380 main runs, 0 rejected, pilot 280 runs / 3,827 calls |
+| `reading.primary` | 15 rows, three outcomes, Wilson intervals, exact McNemar p, Holm, discordant 66/40 and per-system split |
+| `reading.secondary` | Reader 8/2/0, rewrite 11->7 and 5->1, identity 2/1,680 and 59 flagged, C3 55/55 split, C4, swap 9.2pp, noise, filler |
+| `reading.audit` | Sample residual 3, discordant re-read, real-only p, post-hoc Graphiti 29 vs 0 |
+| `reading.predictions` | Seven rows, three held, four failed, zero mismatch, oracle qid 89.2 / 84.2 |
+| `reading.cost` | Five steps sum to 44,896 calls and $7.39 against the $40 cap, $0.01 rounding residual |
+| `reading.replay` | 12 synthetic episodes (4/4/4) across six keying policies, full errors 0, ablation range 4-8 |
+
+`replication verified: true` closes the 34-line output. The gate is a replication and ablation
+instrument, not a leaderboard score: published numbers live only in the fixture `reference` block,
+and microglia has no public submission. The 12-episode keying replay is a deterministic synthetic
+state machine, not a run of Graphiti, Cognee or Mem0. Limitations stated by the paper stay in the
+record: synthetic short histories, a single protocol and configuration, a wording change that
+removes the possessive while adding names and repetition (so the effect is not the possessive
+alone), one reader and one embedder, three paid systems, an approximate store reader, a model
+labeller replacing the registered human check on 100 answers, and 6-13% run-to-run noise. Costs
+are USD as reported by the paper, not CNY and not provider invoices.

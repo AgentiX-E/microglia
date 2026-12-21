@@ -668,3 +668,29 @@ the p=100 implied-precision boundary.
 Replay: axisFaithful rejects or writes all 12 synthetic episodes correctly, while ruleWriteAll
 makes 5 errors and 5 polluted memories, outcomeScalar makes 6 errors split 3 polluted / 3 stale,
 and each single-check ablation leaves 2 to 3 errors. These are synthetic state-machine readings.
+
+## R366 — speaker-relative merge gate readout
+
+No new leaderboard was entered; these are the paper's measured arms replayed by the local gate at
+zero cost. Relative vs explicit wording, 120 pairs per arm (120 for write error, 120 for merge-only,
+120 for cross-attribution), Friends/LoCoMo probe, reader `gpt-6-luna`, embedder
+`text-embedding-3-small`, provider OpenRouter, 10,000 bootstrap resamples, MID 10pp.
+
+| System | Write error rel/exp | Merge-only rel/exp | Cross rel/exp | Note |
+| --- | --- | --- | --- | --- |
+| Graphiti 0.32.1 | 39/3 | 33/3 | 24/2 | Only arm clearing MID in both outcomes |
+| Cognee 1.6.13 | 19/3 | 15/0 | 9/0 | Splits shared C3 referent 55/55 |
+| Mem0 2.2.1 | 11/3 | 7/1 | 5/0 | Smallest effect |
+| Mem0 + speaker rewrite | 7/5 | 5/3 | 1/0 | Gap 6.7 -> 1.7pp, not significant |
+| Long context | - | - | 8/0 | Reader sees the whole history |
+| Top-10 turns | - | - | 2/0 | Retrieval window |
+| Oracle planted lines | - | - | 0/0 | Upper bound |
+| Fake perfect | 0 | 0 | 0 | Reference extreme |
+| Fake always-merge | 100% | - | qid 100% | Reference extreme |
+
+Five of six primary tests have p<0.05, five remain after Holm; discordant pairs 66 write (63 rel)
+and 40 cross (38 rel); wording rows all nine relative-higher with explicit at most 3 errors and
+relative at least 5. All 44,896 calls cost $7.39 under a $40 cap. Limitations: synthetic short
+histories, single protocol/reader/embedder, three paid systems, whole-wording change, approximate
+store reader, model labeller, 6-13% noise. microglia holds no public rank; the gate is a
+replication instrument and every verdict recomputes from the fixture at zero calls.

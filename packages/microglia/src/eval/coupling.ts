@@ -280,6 +280,10 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the generic operation-faithfulness gate carries a domain-keyword deny-list (sql, nl2sql) only ' +
     'to refuse a coupled input at runtime; it replays reported extraction, update and reject ' +
     'faithfulness tables and a deterministic per-axis credit replay over neutral operations and opens nothing',
+  'speaker-relative-merge-gate':
+    'the generic speaker-relative merge gate carries a domain-keyword deny-list (sql, nl2sql) only ' +
+    'to refuse a coupled input at runtime; it replays reported census, primary, audit and cost tables ' +
+    'and a deterministic keying replay over neutral episodes and opens nothing',
 };
 
 /** One production module, as the walker found it. */

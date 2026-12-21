@@ -5336,3 +5336,35 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   two-proportion z test.
 - **Implied precision**: precision recovered from recall and F1 by `P = F1 * R / (2R - F1)`, with a
   boundary `P = 100` when `2R - F1 <= 0`.
+
+## R366 — speaker-relative merge terms
+
+**Context-dependent reference.** A mention whose referent shifts with who is speaking or when:
+"my mom is a nurse" said by two people names two women. Friends census: 63.6% of 50,793 mentions
+are first- or second-person, and 97.9% of first-singular mentions resolve to the speaker.
+
+**False merge.** Two distinct people collapsed under one phrase key ("my mom" -> one person).
+Measured as a write error in the store, not as a wrong answer.
+
+**Split referent.** The opposite error: a shared referent (two siblings' mother) written as two
+entities. Cognee splits the C3 shared referent in 55 of 55 readable histories yet still answers.
+
+**Relative vs explicit twin wording.** The probe renders each base history twice: the relative
+form ("my mom") and an explicit twin that removes the possessive and adds owner names and
+repetition. The measured effect belongs to the whole wording change, not the possessive alone.
+
+**Store reader.** An approximate reader over the actor's memory store that flags merges. Its
+false positives are discounted by a 10-per-system audit (10/10 Graphiti, 9/10 Cognee, 7/10 Mem0).
+
+**Identity understatement.** Asking "are these two the same person?" hides merges: only 2 of
+1,680 C1 identity answers say yes, and 0 of 59 flagged merged histories answer yes.
+
+**Discordant pair.** One base history whose relative and explicit runs disagree on an outcome.
+Sixty-six for write error (63 against relative) and 40 for cross-attribution (38 against relative).
+
+**Keying policies (replay).** Six deterministic keys over 12 episodes: phraseKey (phrase alone,
+8 errors), speakerKey (8), speakerEpisodeKey (4), anchorKey (4), anchorTimeKey (0), and
+consolidationKey (6). Only a speaker + relation + time anchored key with recorded merges is safe.
+
+**Minimum important difference (MID).** 10 percentage points; only Graphiti's global intervals
+clear it, while five of six primary tests are significant after Holm.
