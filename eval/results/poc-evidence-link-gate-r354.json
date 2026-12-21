@@ -1,0 +1,765 @@
+{
+  "schema": "microglia.evidence-link-gate/1",
+  "metric": "evidence-link@wikitrace@1",
+  "source": {
+    "path": "eval/fixtures/evidence-link-gate.json",
+    "sha256": "91496211900c159e7f5cc41551a3164c66f81b1f42630fe6c0a712c9db593098"
+  },
+  "reading": {
+    "main": {
+      "rows": {
+        "noMemory": {
+          "computedAvg": 79.4875,
+          "reportedAvg": 79.5,
+          "gap": -0.0125
+        },
+        "awm": {
+          "computedAvg": 81.5875,
+          "reportedAvg": 81.6,
+          "gap": -0.0125
+        },
+        "reasoningBank": {
+          "computedAvg": 81.725,
+          "reportedAvg": 81.7,
+          "gap": 0.025
+        },
+        "expeL": {
+          "computedAvg": 80.2875,
+          "reportedAvg": 80.3,
+          "gap": -0.0125
+        },
+        "insightsOnly": {
+          "computedAvg": 87.025,
+          "reportedAvg": 87,
+          "gap": 0.025
+        },
+        "wikiTrace": {
+          "computedAvg": 90.2125,
+          "reportedAvg": 90.2,
+          "gap": 0.0125
+        }
+      },
+      "maxAbsGap": 0.025,
+      "suiteWinners": {
+        "ALF-seen": "wikiTrace",
+        "ALF-unseen": "wikiTrace",
+        "Sci-seen": "wikiTrace",
+        "Sci-unseen": "wikiTrace",
+        "PC-normal": "wikiTrace",
+        "PC-challenge": "wikiTrace",
+        "Tau-retail": "wikiTrace",
+        "AppWorld": "wikiTrace"
+      },
+      "wikiTraceBestOnAllSuites": true,
+      "gainOverNoMemory": 10.725,
+      "gainOverInsights": 3.1875,
+      "gainOverBestBaseline": 8.4875
+    },
+    "gainReg": {
+      "rows": {
+        "awm": {
+          "ALF": {
+            "gainCount": 7,
+            "gainRatePct": 70,
+            "recomputedGainRatePct": 70,
+            "gainGapPp": 0,
+            "regCount": 6,
+            "regRatePct": 3,
+            "recomputedRegRatePct": 2.6667,
+            "regGapPp": 0.3333
+          },
+          "Sci": {
+            "gainCount": 13.3,
+            "gainRatePct": 46,
+            "recomputedGainRatePct": 45.8621,
+            "gainGapPp": 0.1379,
+            "regCount": 12.3,
+            "regRatePct": 17,
+            "recomputedRegRatePct": 17.3239,
+            "regGapPp": 0.3239
+          },
+          "PC": {
+            "gainCount": 21.7,
+            "gainRatePct": 29,
+            "recomputedGainRatePct": 28.9333,
+            "gainGapPp": 0.0667,
+            "regCount": 13,
+            "regRatePct": 10,
+            "recomputedRegRatePct": 10.4,
+            "regGapPp": 0.4
+          },
+          "Tau": {
+            "gainCount": 2.3,
+            "gainRatePct": 39,
+            "recomputedGainRatePct": 38.3333,
+            "gainGapPp": 0.6667,
+            "regCount": 7.3,
+            "regRatePct": 10,
+            "recomputedRegRatePct": 10.4286,
+            "regGapPp": 0.4286
+          },
+          "AppWorld": {
+            "gainCount": 17,
+            "gainRatePct": 33,
+            "recomputedGainRatePct": 32.6923,
+            "gainGapPp": 0.3077,
+            "regCount": 14.3,
+            "regRatePct": 9,
+            "recomputedRegRatePct": 9.0506,
+            "regGapPp": 0.0506
+          }
+        },
+        "reasoningBank": {
+          "ALF": {
+            "gainCount": 4.7,
+            "gainRatePct": 47,
+            "recomputedGainRatePct": 47,
+            "gainGapPp": 0,
+            "regCount": 12.3,
+            "regRatePct": 5,
+            "recomputedRegRatePct": 5.4667,
+            "regGapPp": 0.4667
+          },
+          "Sci": {
+            "gainCount": 11,
+            "gainRatePct": 38,
+            "recomputedGainRatePct": 37.931,
+            "gainGapPp": 0.069,
+            "regCount": 9,
+            "regRatePct": 13,
+            "recomputedRegRatePct": 12.6761,
+            "regGapPp": 0.3239
+          },
+          "PC": {
+            "gainCount": 30.3,
+            "gainRatePct": 40,
+            "recomputedGainRatePct": 40.4,
+            "gainGapPp": 0.4,
+            "regCount": 9.3,
+            "regRatePct": 7,
+            "recomputedRegRatePct": 7.44,
+            "regGapPp": 0.44
+          },
+          "Tau": {
+            "gainCount": 2,
+            "gainRatePct": 33,
+            "recomputedGainRatePct": 33.3333,
+            "gainGapPp": 0.3333,
+            "regCount": 6.3,
+            "regRatePct": 9,
+            "recomputedRegRatePct": 9,
+            "regGapPp": 0
+          },
+          "AppWorld": {
+            "gainCount": 18,
+            "gainRatePct": 35,
+            "recomputedGainRatePct": 34.6154,
+            "gainGapPp": 0.3846,
+            "regCount": 16.3,
+            "regRatePct": 10,
+            "recomputedRegRatePct": 10.3165,
+            "regGapPp": 0.3165
+          }
+        },
+        "expeL": {
+          "ALF": {
+            "gainCount": 8,
+            "gainRatePct": 80,
+            "recomputedGainRatePct": 80,
+            "gainGapPp": 0,
+            "regCount": 6.3,
+            "regRatePct": 3,
+            "recomputedRegRatePct": 2.8,
+            "regGapPp": 0.2
+          },
+          "Sci": {
+            "gainCount": 14.7,
+            "gainRatePct": 51,
+            "recomputedGainRatePct": 50.6897,
+            "gainGapPp": 0.3103,
+            "regCount": 11.7,
+            "regRatePct": 16,
+            "recomputedRegRatePct": 16.4789,
+            "regGapPp": 0.4789
+          },
+          "PC": {
+            "gainCount": 16,
+            "gainRatePct": 21,
+            "recomputedGainRatePct": 21.3333,
+            "gainGapPp": 0.3333,
+            "regCount": 16,
+            "regRatePct": 13,
+            "recomputedRegRatePct": 12.8,
+            "regGapPp": 0.2
+          },
+          "Tau": {
+            "gainCount": 2,
+            "gainRatePct": 33,
+            "recomputedGainRatePct": 33.3333,
+            "gainGapPp": 0.3333,
+            "regCount": 9.3,
+            "regRatePct": 13,
+            "recomputedRegRatePct": 13.2857,
+            "regGapPp": 0.2857
+          },
+          "AppWorld": {
+            "gainCount": 21,
+            "gainRatePct": 40,
+            "recomputedGainRatePct": 40.3846,
+            "gainGapPp": 0.3846,
+            "regCount": 20.3,
+            "regRatePct": 13,
+            "recomputedRegRatePct": 12.8481,
+            "regGapPp": 0.1519
+          }
+        },
+        "insightsOnly": {
+          "ALF": {
+            "gainCount": 8,
+            "gainRatePct": 80,
+            "recomputedGainRatePct": 80,
+            "gainGapPp": 0,
+            "regCount": 5,
+            "regRatePct": 2,
+            "recomputedRegRatePct": 2.2222,
+            "regGapPp": 0.2222
+          },
+          "Sci": {
+            "gainCount": 18.7,
+            "gainRatePct": 64,
+            "recomputedGainRatePct": 64.4828,
+            "gainGapPp": 0.4828,
+            "regCount": 5.3,
+            "regRatePct": 8,
+            "recomputedRegRatePct": 7.4648,
+            "regGapPp": 0.5352
+          },
+          "PC": {
+            "gainCount": 43.3,
+            "gainRatePct": 58,
+            "recomputedGainRatePct": 57.7333,
+            "gainGapPp": 0.2667,
+            "regCount": 6.7,
+            "regRatePct": 5,
+            "recomputedRegRatePct": 5.36,
+            "regGapPp": 0.36
+          },
+          "Tau": {
+            "gainCount": 2.7,
+            "gainRatePct": 44,
+            "recomputedGainRatePct": 45,
+            "gainGapPp": 1,
+            "regCount": 8,
+            "regRatePct": 11,
+            "recomputedRegRatePct": 11.4286,
+            "regGapPp": 0.4286
+          },
+          "AppWorld": {
+            "gainCount": 25.3,
+            "gainRatePct": 49,
+            "recomputedGainRatePct": 48.6538,
+            "gainGapPp": 0.3462,
+            "regCount": 14,
+            "regRatePct": 9,
+            "recomputedRegRatePct": 8.8608,
+            "regGapPp": 0.1392
+          }
+        },
+        "wikiTrace": {
+          "ALF": {
+            "gainCount": 8.7,
+            "gainRatePct": 87,
+            "recomputedGainRatePct": 87,
+            "gainGapPp": 0,
+            "regCount": 1.7,
+            "regRatePct": 1,
+            "recomputedRegRatePct": 0.7556,
+            "regGapPp": 0.2444
+          },
+          "Sci": {
+            "gainCount": 20,
+            "gainRatePct": 69,
+            "recomputedGainRatePct": 68.9655,
+            "gainGapPp": 0.0345,
+            "regCount": 3.3,
+            "regRatePct": 5,
+            "recomputedRegRatePct": 4.6479,
+            "regGapPp": 0.3521
+          },
+          "PC": {
+            "gainCount": 52.7,
+            "gainRatePct": 70,
+            "recomputedGainRatePct": 70.2667,
+            "gainGapPp": 0.2667,
+            "regCount": 3,
+            "regRatePct": 2,
+            "recomputedRegRatePct": 2.4,
+            "regGapPp": 0.4
+          },
+          "Tau": {
+            "gainCount": 2.3,
+            "gainRatePct": 39,
+            "recomputedGainRatePct": 38.3333,
+            "gainGapPp": 0.6667,
+            "regCount": 5.3,
+            "regRatePct": 8,
+            "recomputedRegRatePct": 7.5714,
+            "regGapPp": 0.4286
+          },
+          "AppWorld": {
+            "gainCount": 29,
+            "gainRatePct": 56,
+            "recomputedGainRatePct": 55.7692,
+            "gainGapPp": 0.2308,
+            "regCount": 12.7,
+            "regRatePct": 8,
+            "recomputedRegRatePct": 8.038,
+            "regGapPp": 0.038
+          }
+        }
+      },
+      "maxRateGapPp": 1,
+      "gainWinners": {
+        "ALF": "wikiTrace",
+        "Sci": "wikiTrace",
+        "PC": "wikiTrace",
+        "Tau": "insightsOnly",
+        "AppWorld": "wikiTrace"
+      },
+      "regWinners": {
+        "ALF": "wikiTrace",
+        "Sci": "wikiTrace",
+        "PC": "wikiTrace",
+        "Tau": "wikiTrace",
+        "AppWorld": "wikiTrace"
+      },
+      "gainBenchmarksWon": 4,
+      "regBenchmarksWon": 5,
+      "totals": {
+        "awm": {
+          "gain": 61.3,
+          "reg": 52.9
+        },
+        "reasoningBank": {
+          "gain": 66,
+          "reg": 53.2
+        },
+        "expeL": {
+          "gain": 61.7,
+          "reg": 63.6
+        },
+        "insightsOnly": {
+          "gain": 98,
+          "reg": 39
+        },
+        "wikiTrace": {
+          "gain": 112.7,
+          "reg": 26
+        }
+      },
+      "overall": {
+        "rerunRegressionPct": 9.7,
+        "insightsRegressionPct": 6.5,
+        "wikiTraceRegressionPct": 4.5,
+        "suitesLowerThanInsights": 7,
+        "suitesTotal": 8,
+        "gainOverRerunPp": {
+          "existingMin": 7,
+          "existingMax": 14,
+          "insightsOnly": 27,
+          "wikiTrace": 35
+        },
+        "errorRegressionRatio": 0.5
+      }
+    },
+    "degradation": {
+      "failureAttribution": {
+        "attributedPct": 52,
+        "wrongItemPct": 20,
+        "otherLinkedPct": 32,
+        "unlinkedPct": 48
+      },
+      "descent": {
+        "easyDescendPct": 22,
+        "hardDescendPct": 44,
+        "advantageMinPp": 1.6,
+        "advantageMaxPp": 4.7,
+        "descentVsStayPp": {
+          "easy": 1.8,
+          "medium": 3.7,
+          "hard": 4.1
+        },
+        "stayAdvantageMinPp": 0.6,
+        "stayAdvantageMaxPp": 12.4,
+        "stayUsedInsightsPct": [
+          19,
+          28
+        ],
+        "descentUsedInsightsPct": [
+          38,
+          57
+        ],
+        "hardOverEasyRatio": 2,
+        "descentVsStayMonotone": true,
+        "insightGapMinPp": 10,
+        "insightGapMaxPp": 38
+      },
+      "triggers": {
+        "triggeredByBlockOrSuspicionPct": 36,
+        "triggerLeadPp": 10.4,
+        "noErrorDescentLeadPp": 3.7,
+        "bestBlockedAttemptLeadPp": 17.3,
+        "routineCheckPct": 38,
+        "routineCheckSimilarRunPct": 90,
+        "routineLeadPp": 3.4,
+        "changedPlanPct": 43,
+        "reviseInsightPct": 24,
+        "addDetailPct": 14,
+        "uncoveredFactPct": 4,
+        "changedPlanLeadPp": 8.3,
+        "confirmOnlyLeadPp": 4.4,
+        "kappaTrigger": 0.77,
+        "kappaTarget": 0.63,
+        "planPartsSumPct": 42,
+        "planPartsGapPp": 1
+      }
+    },
+    "subsets": {
+      "failureOnlyRegressionPct": {
+        "PC": {
+          "insightsOnly": 9.3,
+          "wikiTrace": 7.1
+        },
+        "Sci": {
+          "insightsOnly": 9.4,
+          "wikiTrace": 8.9
+        }
+      },
+      "ranks": {
+        "PC": {
+          "insightsOnly": {
+            "successOnly": 3,
+            "failureOnly": 2,
+            "mixed": 1
+          },
+          "wikiTrace": {
+            "successOnly": 3,
+            "failureOnly": 2,
+            "mixed": 1
+          }
+        },
+        "Sci": {
+          "insightsOnly": {
+            "successOnly": 3,
+            "failureOnly": 2,
+            "mixed": 1
+          },
+          "wikiTrace": {
+            "successOnly": 3,
+            "failureOnly": 2,
+            "mixed": 1
+          }
+        }
+      },
+      "orderingHolds": true,
+      "failureOnlyLowersWikiTrace": true,
+      "failureOnlyDropPp": {
+        "PC": 2.2,
+        "Sci": 0.5
+      }
+    },
+    "cost": {
+      "testTime": {
+        "multiplier": 1.17,
+        "gainPp": 3.2,
+        "extraCostPct": 17,
+        "extraPerGainPp": 5.3125
+      },
+      "build": {
+        "rows": [
+          {
+            "id": "noMemory",
+            "multiplier": 1,
+            "avg": 79.5
+          },
+          {
+            "id": "awm",
+            "multiplier": 9,
+            "avg": 83.8
+          },
+          {
+            "id": "reasoningBank",
+            "multiplier": 3,
+            "avg": 82.8
+          },
+          {
+            "id": "expeL",
+            "multiplier": 3,
+            "avg": 83.3
+          },
+          {
+            "id": "insightsOnly",
+            "multiplier": 1,
+            "avg": 87
+          },
+          {
+            "id": "wikiTrace",
+            "multiplier": 1,
+            "avg": 90.2
+          }
+        ],
+        "wikiTraceAvg": 90.2,
+        "maxBaselineAvg": 87,
+        "bestAugmentedAvg": 83.8,
+        "wikiTraceMultiplier": 1,
+        "allRowsBelow": true
+      },
+      "crossModel": {
+        "suites": [
+          "Craft-seen",
+          "Craft-unseen",
+          "Sci"
+        ],
+        "rows": {
+          "noMemory": {
+            "computedAvg": 71.2,
+            "reportedAvg": 71.2,
+            "gap": 0
+          },
+          "awm": {
+            "computedAvg": 68.2333,
+            "reportedAvg": 68.2,
+            "gap": 0.0333
+          },
+          "reasoningBank": {
+            "computedAvg": 72.9667,
+            "reportedAvg": 73,
+            "gap": -0.0333
+          },
+          "expeL": {
+            "computedAvg": 78.2,
+            "reportedAvg": 78.2,
+            "gap": 0
+          },
+          "insightsOnly": {
+            "computedAvg": 90.8667,
+            "reportedAvg": 90.9,
+            "gap": -0.0333
+          },
+          "wikiTrace": {
+            "computedAvg": 92.6667,
+            "reportedAvg": 92.7,
+            "gap": -0.0333
+          }
+        },
+        "maxAbsGap": 0.0333,
+        "wikiTraceBestOnAllSuites": true,
+        "gainOverNoMemory": 21.4667,
+        "gainOverInsights": 1.8
+      }
+    },
+    "demo": {
+      "policies": {
+        "insightsOnly": {
+          "successPct": 16.6667,
+          "meanReads": 0,
+          "totalReads": 0
+        },
+        "alwaysDescend": {
+          "successPct": 58.3333,
+          "meanReads": 1.1667,
+          "totalReads": 14
+        },
+        "triggeredDescend": {
+          "successPct": 58.3333,
+          "meanReads": 0.9167,
+          "totalReads": 11
+        },
+        "evidenceGate": {
+          "successPct": 91.6667,
+          "meanReads": 0.9167,
+          "totalReads": 11
+        }
+      },
+      "byKind": {
+        "insightsOnly": {
+          "correct": {
+            "successes": 2,
+            "total": 4
+          },
+          "wrong": {
+            "successes": 0,
+            "total": 3
+          },
+          "outOfScope": {
+            "successes": 0,
+            "total": 2
+          },
+          "conflicting": {
+            "successes": 0,
+            "total": 1
+          },
+          "failedSource": {
+            "successes": 0,
+            "total": 2
+          }
+        },
+        "alwaysDescend": {
+          "correct": {
+            "successes": 3,
+            "total": 4
+          },
+          "wrong": {
+            "successes": 2,
+            "total": 3
+          },
+          "outOfScope": {
+            "successes": 1,
+            "total": 2
+          },
+          "conflicting": {
+            "successes": 1,
+            "total": 1
+          },
+          "failedSource": {
+            "successes": 0,
+            "total": 2
+          }
+        },
+        "triggeredDescend": {
+          "correct": {
+            "successes": 3,
+            "total": 4
+          },
+          "wrong": {
+            "successes": 2,
+            "total": 3
+          },
+          "outOfScope": {
+            "successes": 1,
+            "total": 2
+          },
+          "conflicting": {
+            "successes": 1,
+            "total": 1
+          },
+          "failedSource": {
+            "successes": 0,
+            "total": 2
+          }
+        },
+        "evidenceGate": {
+          "correct": {
+            "successes": 4,
+            "total": 4
+          },
+          "wrong": {
+            "successes": 3,
+            "total": 3
+          },
+          "outOfScope": {
+            "successes": 1,
+            "total": 2
+          },
+          "conflicting": {
+            "successes": 1,
+            "total": 1
+          },
+          "failedSource": {
+            "successes": 2,
+            "total": 2
+          }
+        }
+      },
+      "gateGainPp": 75,
+      "triggeredReadSaving": 0.25,
+      "gateVsTriggeredGainPp": 33.3334,
+      "gateFailedIds": [
+        "e09"
+      ],
+      "gateWorseThanInsightsIds": []
+    }
+  },
+  "verdict": {
+    "averageArithmeticReconciles": true,
+    "evidenceLinkedMemoryBestOnEverySuite": true,
+    "evidenceLinkBeatsAverages": true,
+    "gainRateArithmeticHolds": true,
+    "evidenceLinkHighestGain": true,
+    "evidenceLinkLowestRegression": true,
+    "linkedEvidenceCutsRegressions": true,
+    "memoryFailuresTraceToFollowedItems": true,
+    "descentConcentratesOnHard": true,
+    "descentPaysOff": true,
+    "descentReducesInsightReliance": true,
+    "evidenceConsultationChangesPlans": true,
+    "failureDerivedMemoryHelpsMost": true,
+    "evidenceLinkCostIsBounded": true,
+    "evidenceGateReplayRecoversDegradation": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "paper": "arXiv:2611.14320v1",
+    "note": "Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents",
+    "ledger": {
+      "path": "eval/results/history/evidence-link-sources-r354.json",
+      "sha256": "258bfe3bb2e58650a9dd01a693f70b1d3563b4f6601d30c879d039c8aeb9adfd"
+    },
+    "reported": {
+      "avg": {
+        "noMemory": 79.5,
+        "insightsOnly": 87,
+        "wikiTrace": 90.2
+      },
+      "regression": {
+        "rerun": 9.7,
+        "insightsOnly": 6.5,
+        "wikiTrace": 4.5
+      },
+      "gainOverRerunPp": {
+        "wikiTrace": 35,
+        "insightsOnly": 27
+      },
+      "testTimeMultiplier": 1.17,
+      "crossModelAvg": {
+        "noMemory": 71.2,
+        "insightsOnly": 90.9,
+        "wikiTrace": 92.7
+      }
+    }
+  },
+  "dimensions": [
+    {
+      "name": "evidence-link arithmetic and descent replay over a committed fixture",
+      "status": "comparable",
+      "reason": "Main-table averages, gain/regression recomputation, attribution and trigger readings, subset ordering, cost/budget/cross-model margins and the deterministic evidence-descent replay are recomputed from committed rows; no model call is made."
+    },
+    {
+      "name": "the published 2611.14320v1 eight-suite study",
+      "status": "not-comparable",
+      "reason": "Paper figures are reference only and never decide a local verdict."
+    },
+    {
+      "name": "the pinned paper-extraction ledger",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed extraction ledger; the gate itself is a zero-call protocol replay, not a new paid dispatch."
+    },
+    {
+      "name": "a measured evidence-link run on microglia own memory workload",
+      "status": "not-comparable",
+      "reason": "The descent replay is synthetic; an on-policy evidence-link run over the real cortex memory layer is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "Reported tables are arithmetic inputs; published figures stay in reference only.",
+    "Printed gain/regression percentages differ from count/eligible by at most 1 point and are checked with a 1.5-point tolerance.",
+    "Demo episodes are synthetic and domain-neutral; no model, embedding or network call is made."
+  ],
+  "limitations": [
+    "The evidence-descent replay is a deterministic 12-episode synthetic demonstration and is not a paid on-policy model run.",
+    "Published paper figures are reference only and never decide a verdict.",
+    "Printed gain and regression percentages can differ from count/eligible by at most one point because trial averages are rounded; the gate enforces a 1.5-point tolerance and discloses it.",
+    "No token or price column is reported; the 1.17x test-time multiplier and build-budget multipliers are the reported cost anchors and no CNY claim is made.",
+    "The paper does not number failure categories B-D separately, does not report per-layer or per-tool ablations, and relies on LLM judges for attribution and descent labels."
+  ]
+}

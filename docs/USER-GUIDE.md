@@ -11006,3 +11006,35 @@ domain-neutral episodes: naive reuse 60%, interface check 80% (fails hidden-mean
 before reply 100% at 2.0 calls, and version-gated reuse 100% at 1.8 calls with zero lookups on
 fresh valid experience. No model or embedding is called (CNY 0); published figures stay in
 `reference`. Figure: `figures/r353-experience-rot-gate.png`.
+
+### R354 — evidence-linked memory: lessons that carry their source run recover memory-induced degradation
+
+R348–R353 covered post-failure repair, stale-precedent revocation, poisoning utility, relational
+interference, substrate routing and silent interface drift. R354 adds the *evidence provenance*
+axis from arXiv 2611.14320v1 (Don't Just Trust Your Memory): a distilled lesson is inferred from a
+trajectory labelled only with success or failure, and is usually injected without the trajectory it
+came from, so the agent has no way to check it. WikiTrace stores each insight linked to a
+compilation of why the run succeeded or failed and to the raw trajectory; the agent starts from all
+insights and descends to the linked evidence only when an insight lacks detail, conflicts with
+another or comes from a failed run.
+
+Across eight suites, evidence-linked memory is the only method that matches or beats no memory
+everywhere: average 90.2 vs 79.5 for no memory (+10.7) and 87.0 for the same insights without links
+(+3.2), and it is best on all eight suites. It has the highest gain count in four of five
+benchmarks and the lowest regression count in all five, with overall regression 4.5% vs 6.5% for
+insights-only and 9.7% for the no-memory rerun; gain over the rerun baseline is +35 points vs +27
+for insights-only and 7–14 for prior memory methods. When regression happens, 52% of strong
+degradation cases trace to a followed memory item and 20% to a wrong item alone. Descent is
+triggered on 36% of runs, concentrates on hard tasks (44% vs 22%), and when it opens the source run
+43% of runs change plan (24% revise the insight, 14% add missing detail, 4% surface an uncovered
+fact). Test time costs 1.17x for +3.2 points; scaling baseline builders 9x/3x/3x only reaches
+83.8/82.8/83.3, still below 87.0 for the same insights alone. On GLM-5.3-flash the ordering
+replicates: 92.7 vs 90.9 insights-only and 71.2 no memory.
+
+The zero-call gate (`eval/fixtures/evidence-link-gate.json`, 15 verdicts, 39 tests) recomputes
+these readings and replays four policies over 12 synthetic domain-neutral episodes: insights-only
+16.7%, always-descend 58.3% at 1.17 reads/episode, triggered-descend 58.3% at 0.92 reads, and an
+evidence gate that requires the source layer before acting on a wrong/out-of-scope/conflicting
+lesson: 91.7% at 0.92 reads. Its one failure is an unlinked, untriggered out-of-scope episode, and
+it is never worse than insights-only on any episode. No model or embedding is called (CNY 0).
+Figure: `figures/r354-evidence-link-gate.png`.

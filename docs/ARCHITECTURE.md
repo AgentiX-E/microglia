@@ -8264,3 +8264,47 @@ pathway rows (sum + 6 unclassified = 350), 7 remedy rows, stored-return and vali
 250 / 82,955 / coupled 50; 54 modules outside the adapter carry a written deferral, and a 55th
 fails the gate). Evidence: `packages/microglia/src/eval/__tests__/experience-rot-gate.test.ts`
 (39 cases, 100/100/100/100 coverage for the module, zero model calls, CNY 0).
+
+## R354 — evidence-link gate (gain/regression arithmetic, descent statistics, evidence replay)
+
+`packages/microglia/src/eval/evidence-link-gate.ts` adds evidence-link arithmetic and a
+deterministic evidence-descent replay over a committed domain-neutral fixture. Pure functions:
+`simulateEvidenceEpisode(episode, policy)` returns `{success, reads}` for four policies
+(`insightsOnly`, `alwaysDescend`, `triggeredDescend`, `evidenceGate`) over episodes with `kind`
+(`correct`/`wrong`/`outOfScope`/`conflicting`/`failedSource`), `detailMissing`, `linkDepth` (0–2),
+`evidenceCatches`, `withoutMemoryWorks`, `blocked` and `difficulty`. Descent is triggered by
+blocked attempts, missing detail, failed source or conflict; plain descent stops at the first
+linked layer, while the evidence gate requires two layers for any non-correct insight and abstains
+to the no-memory path when the required depth is unavailable.
+`evaluateEvidencePolicy(episodes, policy)` aggregates `{successPct, meanReads, totalReads}` and
+`evaluateEvidenceKinds` returns per-kind `{successes, total}`.
+
+The gate records 15 independently falsifiable verdicts plus `replicationVerified`:
+averageArithmeticReconciles (main max gap 0.025, cross-model max gap 0.0333),
+evidenceLinkedMemoryBestOnEverySuite (winners on all 8 suites), evidenceLinkBeatsAverages
+(+10.725 over no memory, +3.1875 over same insights, +8.4875 over best prior baseline),
+gainRateArithmeticHolds (recomputed rates within 1 point of printed rates, tolerance 1.5),
+evidenceLinkHighestGain (gain winner in 4/5 benchmarks; totals 112.7 vs 98.0 next best),
+evidenceLinkLowestRegression (regression winner in 5/5; totals 26.0 vs 39.0 next best),
+linkedEvidenceCutsRegressions (4.5 <= 6.5 < 9.7; 7/8 suites lower; gain 35 > 27 > 14; error ratio
+0.5), memoryFailuresTraceToFollowedItems (52% attributed, 20% wrong item, 32% other linked, 48%
+unlinked), descentConcentratesOnHard (44% vs 22%, ratio 2.0), descentPaysOff (advantage 1.6–4.7;
+vs stay 1.8/3.7/4.1 monotone; stay advantage 0.6–12.4), descentReducesInsightReliance (stay
+19–28% vs descent 38–57%, gap 10–38), evidenceConsultationChangesPlans (triggered 36%, lead 10.4;
+best blocked 17.3; routine 38%, similar-run 90%; changed plan 43% with parts 24/14/4, gap 1;
+lead 8.3 vs confirm-only 4.4; kappa 0.77/0.63), failureDerivedMemoryHelpsMost (mixed <
+failure-only < success-only; failure-only regression lower on both benchmarks: 7.1 vs 9.3 and 8.9
+vs 9.4), evidenceLinkCostIsBounded (1.17x for +3.2, ~5.31% per point; build rows all below 90.2;
+cross-model 92.6667 vs 90.8667 vs 71.2) and evidenceGateReplayRecoversDegradation (insights-only
+16.6667%, gate 91.6667%, gain 75pp; triggered 58.3333% at 0.9167 reads vs always 1.1667;
+gate fails only e09, never worse than insights-only; kinds recovered wrong 0->3, outOfScope 0->1,
+conflicting 0->1, failedSource 0->2).
+
+The committed fixture keeps the 6x8 main table with SDs, 5 methods x 5 benchmarks x gain/reg
+counts and rates, overall regression/gain block, attribution, descent and trigger readings, subset
+ordering and failure-only rows, test-time/build-budget/cross-model cost rows and 12 demo episodes;
+the extraction ledger pins the eight-suite, three-trial protocol. Coupling ledger now scans
+381 modules / 120,095 lines (eval 251 / 84,556 / coupled 51; 55 modules outside the adapter carry a
+written deferral, and a 56th fails the gate; adapter 1.6%). Evidence:
+`packages/microglia/src/eval/__tests__/evidence-link-gate.test.ts` (39 cases, 100/100/100/100
+coverage for the module, zero model calls, CNY 0).

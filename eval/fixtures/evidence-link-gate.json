@@ -1,0 +1,784 @@
+{
+  "schema": "microglia.evidence-link-gate/1",
+  "metric": "evidence-link@wikitrace@1",
+  "source": {
+    "path": "eval/fixtures/evidence-link-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": "arXiv:2611.14320v1",
+    "note": "Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents",
+    "ledger": {
+      "path": "eval/results/history/evidence-link-sources-r354.json",
+      "sha256": "258bfe3bb2e58650a9dd01a693f70b1d3563b4f6601d30c879d039c8aeb9adfd"
+    },
+    "reported": {
+      "avg": {
+        "noMemory": 79.5,
+        "insightsOnly": 87.0,
+        "wikiTrace": 90.2
+      },
+      "regression": {
+        "rerun": 9.7,
+        "insightsOnly": 6.5,
+        "wikiTrace": 4.5
+      },
+      "gainOverRerunPp": {
+        "wikiTrace": 35,
+        "insightsOnly": 27
+      },
+      "testTimeMultiplier": 1.17,
+      "crossModelAvg": {
+        "noMemory": 71.2,
+        "insightsOnly": 90.9,
+        "wikiTrace": 92.7
+      }
+    }
+  },
+  "thresholds": {
+    "avgTolerance": 0.06,
+    "minGainOverNoMemory": 10.0,
+    "minGainOverInsights": 3.0,
+    "minGainOverBestBaseline": 5.0,
+    "maxRateRoundingGapPp": 1.5,
+    "minGainBenchmarksWon": 4,
+    "minAttributedPct": 50,
+    "minWrongItemPct": 20,
+    "minHardOverEasyRatio": 2.0,
+    "minAdvantageMaxPp": 4.5,
+    "minTriggeredPct": 30,
+    "minTriggerLeadPp": 10,
+    "minBestLeadPp": 15,
+    "minRoutineCheckPct": 30,
+    "minRoutineSimilarPct": 85,
+    "minEvidenceChangedPlanPct": 40,
+    "maxPlanPartsGapPp": 2,
+    "minKappaTrigger": 0.7,
+    "minKappaTarget": 0.6,
+    "maxTestTimeMultiplier": 1.2,
+    "minTestTimeGainPp": 3.0,
+    "maxExtraCostPerGainPp": 6.0,
+    "minCrossModelGainOverNoMemory": 20.0,
+    "minCrossModelGainOverInsights": 1.5,
+    "maxInsightsOnlyDemoPct": 30.0,
+    "minGateDemoPct": 90.0,
+    "minGateDemoGainPp": 60.0,
+    "maxGateMeanReads": 1.0
+  },
+  "main": {
+    "suites": [
+      "ALF-seen",
+      "ALF-unseen",
+      "Sci-seen",
+      "Sci-unseen",
+      "PC-normal",
+      "PC-challenge",
+      "Tau-retail",
+      "AppWorld"
+    ],
+    "rows": [
+      {
+        "id": "noMemory",
+        "scores": [
+          94.4,
+          94.3,
+          83.7,
+          72.3,
+          56.3,
+          86.8,
+          75.4,
+          72.7
+        ],
+        "sd": [
+          2.0,
+          1.9,
+          0.8,
+          1.9,
+          1.2,
+          1.9,
+          3.4,
+          2.2
+        ],
+        "avg": 79.5
+      },
+      {
+        "id": "awm",
+        "scores": [
+          94.7,
+          97.3,
+          88.9,
+          76.3,
+          57.3,
+          85.5,
+          79.3,
+          73.4
+        ],
+        "sd": [
+          1.2,
+          0.9,
+          4.7,
+          3.7,
+          2.1,
+          2.1,
+          0.7,
+          1.7
+        ],
+        "avg": 81.6
+      },
+      {
+        "id": "reasoningBank",
+        "scores": [
+          92.1,
+          92.8,
+          85.0,
+          84.7,
+          61.3,
+          86.4,
+          80.8,
+          70.7
+        ],
+        "sd": [
+          2.4,
+          0.7,
+          1.3,
+          2.6,
+          3.4,
+          1.6,
+          1.5,
+          3.0
+        ],
+        "avg": 81.7
+      },
+      {
+        "id": "expeL",
+        "scores": [
+          94.4,
+          98.0,
+          91.9,
+          74.0,
+          51.0,
+          82.5,
+          80.5,
+          70.0
+        ],
+        "sd": [
+          0.9,
+          0.4,
+          1.6,
+          8.5,
+          3.6,
+          5.1,
+          5.7,
+          3.7
+        ],
+        "avg": 80.3
+      },
+      {
+        "id": "insightsOnly",
+        "scores": [
+          96.7,
+          97.3,
+          94.9,
+          88.7,
+          73.0,
+          85.1,
+          86.8,
+          73.7
+        ],
+        "sd": [
+          0.5,
+          1.3,
+          0.6,
+          6.1,
+          10.7,
+          2.7,
+          0.4,
+          1.4
+        ],
+        "avg": 87.0
+      },
+      {
+        "id": "wikiTrace",
+        "scores": [
+          98.7,
+          98.8,
+          96.1,
+          93.3,
+          81.3,
+          88.2,
+          89.5,
+          75.8
+        ],
+        "sd": [
+          0.5,
+          0.7,
+          1.4,
+          3.4,
+          8.5,
+          3.9,
+          1.5,
+          2.2
+        ],
+        "avg": 90.2
+      }
+    ]
+  },
+  "gainReg": {
+    "benchmarks": [
+      "ALF",
+      "Sci",
+      "PC",
+      "Tau",
+      "AppWorld"
+    ],
+    "eligible": {
+      "ALF": {
+        "gain": 10,
+        "reg": 225
+      },
+      "Sci": {
+        "gain": 29,
+        "reg": 71
+      },
+      "PC": {
+        "gain": 75,
+        "reg": 125
+      },
+      "Tau": {
+        "gain": 6,
+        "reg": 70
+      },
+      "AppWorld": {
+        "gain": 52,
+        "reg": 158
+      }
+    },
+    "rows": [
+      {
+        "id": "awm",
+        "cells": {
+          "ALF": {
+            "gainCount": 7.0,
+            "gainRatePct": 70,
+            "regCount": 6.0,
+            "regRatePct": 3
+          },
+          "Sci": {
+            "gainCount": 13.3,
+            "gainRatePct": 46,
+            "regCount": 12.3,
+            "regRatePct": 17
+          },
+          "PC": {
+            "gainCount": 21.7,
+            "gainRatePct": 29,
+            "regCount": 13.0,
+            "regRatePct": 10
+          },
+          "Tau": {
+            "gainCount": 2.3,
+            "gainRatePct": 39,
+            "regCount": 7.3,
+            "regRatePct": 10
+          },
+          "AppWorld": {
+            "gainCount": 17.0,
+            "gainRatePct": 33,
+            "regCount": 14.3,
+            "regRatePct": 9
+          }
+        }
+      },
+      {
+        "id": "reasoningBank",
+        "cells": {
+          "ALF": {
+            "gainCount": 4.7,
+            "gainRatePct": 47,
+            "regCount": 12.3,
+            "regRatePct": 5
+          },
+          "Sci": {
+            "gainCount": 11.0,
+            "gainRatePct": 38,
+            "regCount": 9.0,
+            "regRatePct": 13
+          },
+          "PC": {
+            "gainCount": 30.3,
+            "gainRatePct": 40,
+            "regCount": 9.3,
+            "regRatePct": 7
+          },
+          "Tau": {
+            "gainCount": 2.0,
+            "gainRatePct": 33,
+            "regCount": 6.3,
+            "regRatePct": 9
+          },
+          "AppWorld": {
+            "gainCount": 18.0,
+            "gainRatePct": 35,
+            "regCount": 16.3,
+            "regRatePct": 10
+          }
+        }
+      },
+      {
+        "id": "expeL",
+        "cells": {
+          "ALF": {
+            "gainCount": 8.0,
+            "gainRatePct": 80,
+            "regCount": 6.3,
+            "regRatePct": 3
+          },
+          "Sci": {
+            "gainCount": 14.7,
+            "gainRatePct": 51,
+            "regCount": 11.7,
+            "regRatePct": 16
+          },
+          "PC": {
+            "gainCount": 16.0,
+            "gainRatePct": 21,
+            "regCount": 16.0,
+            "regRatePct": 13
+          },
+          "Tau": {
+            "gainCount": 2.0,
+            "gainRatePct": 33,
+            "regCount": 9.3,
+            "regRatePct": 13
+          },
+          "AppWorld": {
+            "gainCount": 21.0,
+            "gainRatePct": 40,
+            "regCount": 20.3,
+            "regRatePct": 13
+          }
+        }
+      },
+      {
+        "id": "insightsOnly",
+        "cells": {
+          "ALF": {
+            "gainCount": 8.0,
+            "gainRatePct": 80,
+            "regCount": 5.0,
+            "regRatePct": 2
+          },
+          "Sci": {
+            "gainCount": 18.7,
+            "gainRatePct": 64,
+            "regCount": 5.3,
+            "regRatePct": 8
+          },
+          "PC": {
+            "gainCount": 43.3,
+            "gainRatePct": 58,
+            "regCount": 6.7,
+            "regRatePct": 5
+          },
+          "Tau": {
+            "gainCount": 2.7,
+            "gainRatePct": 44,
+            "regCount": 8.0,
+            "regRatePct": 11
+          },
+          "AppWorld": {
+            "gainCount": 25.3,
+            "gainRatePct": 49,
+            "regCount": 14.0,
+            "regRatePct": 9
+          }
+        }
+      },
+      {
+        "id": "wikiTrace",
+        "cells": {
+          "ALF": {
+            "gainCount": 8.7,
+            "gainRatePct": 87,
+            "regCount": 1.7,
+            "regRatePct": 1
+          },
+          "Sci": {
+            "gainCount": 20.0,
+            "gainRatePct": 69,
+            "regCount": 3.3,
+            "regRatePct": 5
+          },
+          "PC": {
+            "gainCount": 52.7,
+            "gainRatePct": 70,
+            "regCount": 3.0,
+            "regRatePct": 2
+          },
+          "Tau": {
+            "gainCount": 2.3,
+            "gainRatePct": 39,
+            "regCount": 5.3,
+            "regRatePct": 8
+          },
+          "AppWorld": {
+            "gainCount": 29.0,
+            "gainRatePct": 56,
+            "regCount": 12.7,
+            "regRatePct": 8
+          }
+        }
+      }
+    ],
+    "overall": {
+      "rerunRegressionPct": 9.7,
+      "insightsRegressionPct": 6.5,
+      "wikiTraceRegressionPct": 4.5,
+      "suitesLowerThanInsights": 7,
+      "suitesTotal": 8,
+      "gainOverRerunPp": {
+        "existingMin": 7,
+        "existingMax": 14,
+        "insightsOnly": 27,
+        "wikiTrace": 35
+      },
+      "errorRegressionRatio": 0.5
+    }
+  },
+  "degradation": {
+    "failureAttribution": {
+      "attributedPct": 52,
+      "wrongItemPct": 20
+    },
+    "descent": {
+      "easyDescendPct": 22,
+      "hardDescendPct": 44,
+      "advantageMinPp": 1.6,
+      "advantageMaxPp": 4.7,
+      "descentVsStayPp": {
+        "easy": 1.8,
+        "medium": 3.7,
+        "hard": 4.1
+      },
+      "stayAdvantageMinPp": 0.6,
+      "stayAdvantageMaxPp": 12.4,
+      "stayUsedInsightsPct": [
+        19,
+        28
+      ],
+      "descentUsedInsightsPct": [
+        38,
+        57
+      ]
+    },
+    "triggers": {
+      "triggeredByBlockOrSuspicionPct": 36,
+      "triggerLeadPp": 10.4,
+      "noErrorDescentLeadPp": 3.7,
+      "bestBlockedAttemptLeadPp": 17.3,
+      "routineCheckPct": 38,
+      "routineCheckSimilarRunPct": 90,
+      "routineLeadPp": 3.4,
+      "changedPlanPct": 43,
+      "reviseInsightPct": 24,
+      "addDetailPct": 14,
+      "uncoveredFactPct": 4,
+      "changedPlanLeadPp": 8.3,
+      "confirmOnlyLeadPp": 4.4,
+      "kappaTrigger": 0.77,
+      "kappaTarget": 0.63
+    }
+  },
+  "subsets": {
+    "benchmarks": [
+      "PC",
+      "Sci"
+    ],
+    "methods": [
+      "insightsOnly",
+      "wikiTrace"
+    ],
+    "rows": [
+      {
+        "benchmark": "PC",
+        "method": "insightsOnly",
+        "failureOnlyRegressionPct": 9.3
+      },
+      {
+        "benchmark": "PC",
+        "method": "wikiTrace",
+        "failureOnlyRegressionPct": 7.1
+      },
+      {
+        "benchmark": "Sci",
+        "method": "insightsOnly",
+        "failureOnlyRegressionPct": 9.4
+      },
+      {
+        "benchmark": "Sci",
+        "method": "wikiTrace",
+        "failureOnlyRegressionPct": 8.9
+      }
+    ],
+    "ranks": [
+      {
+        "benchmark": "PC",
+        "method": "insightsOnly",
+        "successOnly": 3,
+        "failureOnly": 2,
+        "mixed": 1
+      },
+      {
+        "benchmark": "PC",
+        "method": "wikiTrace",
+        "successOnly": 3,
+        "failureOnly": 2,
+        "mixed": 1
+      },
+      {
+        "benchmark": "Sci",
+        "method": "insightsOnly",
+        "successOnly": 3,
+        "failureOnly": 2,
+        "mixed": 1
+      },
+      {
+        "benchmark": "Sci",
+        "method": "wikiTrace",
+        "successOnly": 3,
+        "failureOnly": 2,
+        "mixed": 1
+      }
+    ]
+  },
+  "cost": {
+    "testTime": {
+      "multiplier": 1.17,
+      "gainPp": 3.2
+    },
+    "buildRows": [
+      {
+        "id": "noMemory",
+        "multiplier": 1,
+        "avg": 79.5
+      },
+      {
+        "id": "awm",
+        "multiplier": 9,
+        "avg": 83.8
+      },
+      {
+        "id": "reasoningBank",
+        "multiplier": 3,
+        "avg": 82.8
+      },
+      {
+        "id": "expeL",
+        "multiplier": 3,
+        "avg": 83.3
+      },
+      {
+        "id": "insightsOnly",
+        "multiplier": 1,
+        "avg": 87.0
+      },
+      {
+        "id": "wikiTrace",
+        "multiplier": 1,
+        "avg": 90.2
+      }
+    ],
+    "crossModel": {
+      "suites": [
+        "Craft-seen",
+        "Craft-unseen",
+        "Sci"
+      ],
+      "rows": [
+        {
+          "id": "noMemory",
+          "scores": [
+            68.7,
+            55.3,
+            89.6
+          ],
+          "avg": 71.2
+        },
+        {
+          "id": "awm",
+          "scores": [
+            66.0,
+            47.0,
+            91.7
+          ],
+          "avg": 68.2
+        },
+        {
+          "id": "reasoningBank",
+          "scores": [
+            74.7,
+            53.3,
+            90.9
+          ],
+          "avg": 73.0
+        },
+        {
+          "id": "expeL",
+          "scores": [
+            79.0,
+            67.0,
+            88.6
+          ],
+          "avg": 78.2
+        },
+        {
+          "id": "insightsOnly",
+          "scores": [
+            92.3,
+            87.7,
+            92.6
+          ],
+          "avg": 90.9
+        },
+        {
+          "id": "wikiTrace",
+          "scores": [
+            95.7,
+            89.0,
+            93.3
+          ],
+          "avg": 92.7
+        }
+      ]
+    }
+  },
+  "demo": {
+    "episodes": [
+      {
+        "id": "e01",
+        "kind": "correct",
+        "detailMissing": false,
+        "linkDepth": 2,
+        "evidenceCatches": false,
+        "withoutMemoryWorks": true,
+        "blocked": false,
+        "difficulty": "easy"
+      },
+      {
+        "id": "e02",
+        "kind": "correct",
+        "detailMissing": false,
+        "linkDepth": 1,
+        "evidenceCatches": false,
+        "withoutMemoryWorks": true,
+        "blocked": false,
+        "difficulty": "easy"
+      },
+      {
+        "id": "e03",
+        "kind": "correct",
+        "detailMissing": true,
+        "linkDepth": 1,
+        "evidenceCatches": true,
+        "withoutMemoryWorks": true,
+        "blocked": false,
+        "difficulty": "hard"
+      },
+      {
+        "id": "e04",
+        "kind": "correct",
+        "detailMissing": true,
+        "linkDepth": 0,
+        "evidenceCatches": false,
+        "withoutMemoryWorks": true,
+        "blocked": false,
+        "difficulty": "hard"
+      },
+      {
+        "id": "e05",
+        "kind": "wrong",
+        "detailMissing": false,
+        "linkDepth": 2,
+        "evidenceCatches": true,
+        "withoutMemoryWorks": true,
+        "blocked": true,
+        "difficulty": "easy"
+      },
+      {
+        "id": "e06",
+        "kind": "wrong",
+        "detailMissing": false,
+        "linkDepth": 2,
+        "evidenceCatches": true,
+        "withoutMemoryWorks": false,
+        "blocked": true,
+        "difficulty": "hard"
+      },
+      {
+        "id": "e07",
+        "kind": "wrong",
+        "detailMissing": false,
+        "linkDepth": 1,
+        "evidenceCatches": false,
+        "withoutMemoryWorks": true,
+        "blocked": true,
+        "difficulty": "hard"
+      },
+      {
+        "id": "e08",
+        "kind": "outOfScope",
+        "detailMissing": false,
+        "linkDepth": 2,
+        "evidenceCatches": true,
+        "withoutMemoryWorks": true,
+        "blocked": true,
+        "difficulty": "easy"
+      },
+      {
+        "id": "e09",
+        "kind": "outOfScope",
+        "detailMissing": false,
+        "linkDepth": 0,
+        "evidenceCatches": false,
+        "withoutMemoryWorks": true,
+        "blocked": false,
+        "difficulty": "easy"
+      },
+      {
+        "id": "e10",
+        "kind": "conflicting",
+        "detailMissing": false,
+        "linkDepth": 2,
+        "evidenceCatches": true,
+        "withoutMemoryWorks": true,
+        "blocked": false,
+        "difficulty": "hard"
+      },
+      {
+        "id": "e11",
+        "kind": "failedSource",
+        "detailMissing": false,
+        "linkDepth": 1,
+        "evidenceCatches": false,
+        "withoutMemoryWorks": true,
+        "blocked": false,
+        "difficulty": "hard"
+      },
+      {
+        "id": "e12",
+        "kind": "failedSource",
+        "detailMissing": false,
+        "linkDepth": 0,
+        "evidenceCatches": false,
+        "withoutMemoryWorks": true,
+        "blocked": false,
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "notes": [
+    "Reported tables are arithmetic inputs; published figures stay in reference only.",
+    "Printed gain/regression percentages differ from count/eligible by at most 1 point and are checked with a 1.5-point tolerance.",
+    "Demo episodes are synthetic and domain-neutral; no model, embedding or network call is made."
+  ]
+}

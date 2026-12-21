@@ -4940,3 +4940,19 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   returning the stored object; each costs a measured call premium.
 - **Version-gated reuse** — reuse fresh experience without lookup when its stamped interface
   version matches; verify on mismatch; in the synthetic replay 100% at 1.8 calls.
+
+- **Evidence-linked memory** — a memory system that stores each distilled insight together with a
+  compilation summary of its source run and the raw trajectory, so the insight can be checked
+  rather than trusted.
+- **Evidence descent** — following links from an insight to its compilation and raw trajectory when
+  the insight lacks detail, conflicts with another, comes from a failed run or the agent is blocked.
+- **Insight-only baseline** — the same insights injected without source links and without a
+  descent prompt; the clean ablation separating evidence access from lesson content.
+- **Gain / regression** — task-level fraction turned from failure to success / success to failure
+  by memory; strong degradation compares against tasks where all no-memory reruns succeed.
+- **Build-budget scaling** — repeating the memory builder multiple times (AWM x9, ReasoningBank
+  x3, ExpeL x3) to test whether more memory construction closes the gap to evidence links.
+- **Test-time multiplier** — reported cost ratio of evidence-linked memory to insight-only memory:
+  1.17x for +3.2 average points.
+- **Evidence gate** — the synthetic policy that triggers descent on suspicion and requires two
+  linked layers before acting on a non-correct insight, otherwise abstaining to no memory.

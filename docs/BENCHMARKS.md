@@ -375,3 +375,19 @@ meaning 0.42; lookup before first write 0.06 experienced vs 0.25-1.00 novice; fa
 task-message docs 0.99 @2.9 calls, verify 0.91 @6.5, stored-object return 0.79 @4.6, system prompt
 0.54, version notice 0.50, instruct read docs 0.29 (baseline 0.46 @4.0); drift replay: naive 60%,
 interface 80%, verify 100% @2.0 calls, version gate 100% @1.8 calls with 0% fresh lookup.
+
+## R354 — evidence-link gate round (no new benchmark claims)
+
+R354 adds a zero-call evidence-link gate and domain-neutral fixture; it makes no model call
+(CNY 0) and claims no leaderboard position. Readings (fixture arithmetic; no token or price column
+reported): main averages no memory 79.5 / AWM 81.6 / ReasoningBank 81.7 / ExpeL 80.3 / same
+insights 87.0 / evidence-linked 90.2, best on all 8 suites; deltas +10.7 over no memory, +3.2 over
+same insights, +8.5 over best prior baseline; gain counts 8.7/20.0/52.7/2.3/29.0 and regression
+counts 1.7/3.3/3.0/5.3/12.7 across ALFWorld/ScienceWorld/PlanCraft/Tau3/AppWorld; overall
+regression 4.5% vs 6.5% vs 9.7% rerun, 7/8 suites lower, gain over rerun +35 vs +27 vs 7–14,
+error regressions halved; attribution 52% traced, 20% wrong item; descent easy 22% / hard 44%,
+advantage 1.6–4.7, vs stay 1.8/3.7/4.1; triggered 36%, changed plan 43% (24/14/4), kappa 0.77/0.63;
+failure-only regression 7.1 vs 9.3 (PlanCraft) and 8.9 vs 9.4 (ScienceWorld); test multiplier 1.17x
+for +3.2; build budget AWM x9 83.8, ReasoningBank x3 82.8, ExpeL x3 83.3; cross-model 92.7 vs
+90.9 vs 71.2; replay insights-only 16.7%, always-descend 58.3% @1.17 reads, triggered 58.3% @0.92,
+evidence gate 91.7% @0.92 reads.
