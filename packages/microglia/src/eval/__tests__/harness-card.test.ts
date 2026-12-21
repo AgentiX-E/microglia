@@ -1,14 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import {
+  EVALUATOR_EVOLUTION_SCORER,
   HARNESS_CARD_SCHEMA,
+  HARNESS_CARD_SCHEMA_V2,
   QCRI_FIELDS,
   assertHeterogeneous,
   harnessCard,
+  harnessCardV2,
   harnessCardDrift,
+  parseHarnessCard,
   qcriCheck,
   qcriLine,
   verifyHarnessCard,
+  type HarnessCalibration,
   type HarnessCardInput,
+  type HarnessCardV2Input,
   type QcriReading,
 } from '../harness-card.js';
 
@@ -285,5 +291,160 @@ describe('qcriCheck and qcriLine', () => {
     expect(qcriCheck(reading({ metric: 4 as unknown as string })).issues.map((issue) => issue.field)).toEqual([
       'metric',
     ]);
+  });
+});
+
+describe('harness-card /2', () => {
+  function v2Input(overrides: Partial<HarnessCardV2Input> = {}): HarnessCardV2Input {
+    return {
+      ...input(),
+      scorer: { kind: 'evaluator-program', version: EVALUATOR_EVOLUTION_SCORER },
+      evaluatorDigest: '0123456789abcdef',
+      ...overrides,
+    };
+  }
+
+  it('builds a canonical /2 card whose hash covers digest, prompt version and calibration', () => {
+    const card = harnessCardV2({
+      ...v2Input(),
+      evaluatorPromptVersion: 'prompt/eval/2',
+      calibration: { kappa: 0.8, positionFlipRate: 0.02, n: 60 },
+    });
+    expect(card.schema).toBe(HARNESS_CARD_SCHEMA_V2);
+    expect(card.evaluatorDigest).toBe('0123456789abcdef');
+    expect(card.evaluatorPromptVersion).toBe('prompt/eval/2');
+    expect(card.calibration).toEqual({ kappa: 0.8, positionFlipRate: 0.02, n: 60 });
+    expect(verifyHarnessCard(card)).toBe(true);
+    expect(verifyHarnessCard(BASE)).toBe(true);
+    const plain = harnessCardV2({
+      ...input(),
+    });
+    expect(plain.schema).toBe(HARNESS_CARD_SCHEMA_V2);
+    expect(plain.evaluatorDigest).toBeNull();
+    expect(plain.evaluatorPromptVersion).toBeNull();
+    expect(plain.calibration).toBeNull();
+    expect(verifyHarnessCard(plain)).toBe(true);
+    expect(harnessCard(input()).schema).toBe(HARNESS_CARD_SCHEMA);
+    expect(card.harnessHash).not.toBe(plain.harnessHash);
+    const otherDigest = harnessCardV2(v2Input({ evaluatorDigest: 'fedcba9876543210' }));
+    expect(otherDigest.harnessHash).not.toBe(harnessCardV2(v2Input()).harnessHash);
+    const otherPrompt = harnessCardV2({ ...v2Input(), evaluatorPromptVersion: 'prompt/eval/3' });
+    expect(otherPrompt.harnessHash).not.toBe(harnessCardV2(v2Input()).harnessHash);
+    const otherCalibration = harnessCardV2({
+      ...v2Input(),
+      calibration: { kappa: 0.7, positionFlipRate: 0.02, n: 60 },
+    });
+    expect(otherCalibration.harnessHash).not.toBe(
+      harnessCardV2({ ...v2Input(), calibration: { kappa: 0.8, positionFlipRate: 0.02, n: 60 } }).harnessHash,
+    );
+    // Two /2 cards whose hashes collide only if every included field matches.
+    expect(harnessCardV2({ ...v2Input(), calibration: { kappa: 0.8, positionFlipRate: 0, n: 1 } })).toEqual(
+      harnessCardV2({ ...v2Input(), calibration: { kappa: 0.8, positionFlipRate: 0, n: 1 } }),
+    );
+  });
+
+  it('requires the evaluator digest under the evolution scorer and validates optional fields', () => {
+    expect(() => harnessCardV2({ ...v2Input(), evaluatorDigest: undefined })).toThrow(/evaluatorDigest is required/);
+    expect(() => harnessCardV2({ ...v2Input(), evaluatorDigest: '' })).toThrow(/evaluatorDigest must be a non-empty string/);
+    expect(() => harnessCardV2({ ...v2Input(), evaluatorPromptVersion: ' ' })).toThrow(
+      /evaluatorPromptVersion must be a non-empty string/,
+    );
+    expect(() => harnessCardV2({ ...v2Input(), calibration: null as unknown as HarnessCalibration })).toThrow(
+      /calibration must be an object/,
+    );
+    expect(() => harnessCardV2({ ...v2Input(), calibration: [] as unknown as HarnessCalibration })).toThrow(
+      /calibration must be an object/,
+    );
+    expect(() =>
+      harnessCardV2({ ...v2Input(), calibration: { kappa: 1.2, positionFlipRate: 0, n: 1 } }),
+    ).toThrow(/calibration.kappa/);
+    expect(() =>
+      harnessCardV2({ ...v2Input(), calibration: { kappa: Number.NaN, positionFlipRate: 0, n: 1 } }),
+    ).toThrow(/calibration.kappa/);
+    expect(() =>
+      harnessCardV2({ ...v2Input(), calibration: { kappa: 0, positionFlipRate: -0.1, n: 1 } }),
+    ).toThrow(/calibration.positionFlipRate/);
+    expect(() =>
+      harnessCardV2({ ...v2Input(), calibration: { kappa: 0, positionFlipRate: 1.1, n: 1 } }),
+    ).toThrow(/calibration.positionFlipRate/);
+    expect(() =>
+      harnessCardV2({ ...v2Input(), calibration: { kappa: 0, positionFlipRate: 0, n: 0 } }),
+    ).toThrow(/calibration.n/);
+    expect(() =>
+      harnessCardV2({ ...v2Input(), calibration: { kappa: 0, positionFlipRate: 0, n: 1.5 } }),
+    ).toThrow(/calibration.n/);
+    expect(
+      harnessCardV2({ ...v2Input(), calibration: { kappa: -1, positionFlipRate: 1, n: 1 } }).calibration,
+    ).toEqual({ kappa: -1, positionFlipRate: 1, n: 1 });
+  });
+
+  it('verifies and drifts /2 cards across every extra field and the schema', () => {
+    const full = harnessCardV2({
+      ...v2Input(),
+      evaluatorPromptVersion: 'prompt/eval/2',
+      calibration: { kappa: 0.8, positionFlipRate: 0.02, n: 60 },
+    });
+    const plain = harnessCardV2(input());
+    expect(harnessCardDrift(plain, full).fields).toEqual([
+      'scorer.kind',
+      'scorer.version',
+      'evaluatorDigest',
+      'evaluatorPromptVersion',
+      'calibration.kappa',
+      'calibration.positionFlipRate',
+      'calibration.n',
+    ]);
+    expect(harnessCardDrift(full, harnessCardV2({
+      ...v2Input(),
+      evaluatorPromptVersion: 'prompt/eval/2',
+      calibration: { kappa: 0.8, positionFlipRate: 0.02, n: 60 },
+    })).same).toBe(true);
+    expect(harnessCardDrift(BASE, plain).fields).toEqual(['schema']);
+    expect(verifyHarnessCard({ ...full, evaluatorDigest: 'tampered' })).toBe(false);
+    expect(verifyHarnessCard({ ...full, schema: 'microglia.harness-card/9' })).toBe(false);
+    const missingDigest = { ...harnessCardV2(input()), scorer: { kind: 'evaluator-program', version: EVALUATOR_EVOLUTION_SCORER }, evaluatorDigest: null };
+    expect(verifyHarnessCard(missingDigest)).toBe(false);
+    expect(verifyHarnessCard({ ...plain, judge: undefined })).toBe(false);
+  });
+
+  it('parses /1 and /2 cards, normalises omitted optional fields, and refuses malformed cards', () => {
+    expect(parseHarnessCard(JSON.stringify(BASE))).toEqual(BASE);
+    const noMemory = harnessCard(input({ memoryLayer: null }));
+    expect(parseHarnessCard(noMemory)).toEqual(noMemory);
+    const judged = harnessCard(input({ judge: { model: 'openai/gpt-4o', promptVersion: 'judge/1' } }));
+    expect(parseHarnessCard(judged)).toEqual(judged);
+    const noPromptJudge = harnessCard(input({ model: 'deepseek/deepseek-chat', judge: { model: 'openai/gpt-4o' } }));
+    expect(parseHarnessCard(noPromptJudge)).toEqual(noPromptJudge);
+    const full = harnessCardV2({
+      ...v2Input(),
+      evaluatorPromptVersion: 'prompt/eval/2',
+      calibration: { kappa: 0.8, positionFlipRate: 0.02, n: 60 },
+    });
+    expect(parseHarnessCard(full)).toEqual(full);
+    const plainV2 = harnessCardV2(input());
+    const sparse = { ...plainV2 } as Record<string, unknown>;
+    delete sparse['evaluatorDigest'];
+    delete sparse['evaluatorPromptVersion'];
+    delete sparse['calibration'];
+    expect(parseHarnessCard(sparse)).toEqual(plainV2);
+    const nullFields = harnessCardV2({ ...v2Input(), evaluatorDigest: '0123456789abcdef' });
+    expect(parseHarnessCard(JSON.parse(JSON.stringify(nullFields)))).toEqual(nullFields);
+    expect(() => parseHarnessCard('{')).toThrow(/not valid JSON/);
+    expect(() => parseHarnessCard(null)).toThrow(/must be an object/);
+    expect(() => parseHarnessCard([])).toThrow(/must be an object/);
+    expect(() => parseHarnessCard({ ...BASE, schema: 'x' })).toThrow(/unsupported harness card schema/);
+    expect(() => parseHarnessCard({ ...BASE, judge: null })).toThrow(/judge must be an object/);
+    expect(() => parseHarnessCard({ ...BASE, judge: [] })).toThrow(/judge must be an object/);
+    expect(() => parseHarnessCard({ ...BASE, lane: '' })).toThrow(/lane must be a non-empty string/);
+    expect(() => parseHarnessCard({ ...BASE, harnessHash: '0'.repeat(16) })).toThrow(/hash does not match/);
+    const noDigest = { ...harnessCardV2(input()), scorer: { kind: 'evaluator-program', version: EVALUATOR_EVOLUTION_SCORER }, evaluatorDigest: null };
+    expect(() => parseHarnessCard(noDigest)).toThrow(/evaluatorDigest is required/);
+    const badJudgeModel = { ...BASE, judge: { kind: 'heterogeneous', judgeModel: '' } };
+    expect(() => parseHarnessCard(badJudgeModel)).toThrow(/judge.judgeModel must be a non-empty string/);
+  });
+
+  it('grades a /2 card as 9/9 in QCRI', () => {
+    const card = harnessCardV2({ ...v2Input(), calibration: { kappa: 0.8, positionFlipRate: 0, n: 60 } });
+    expect(qcriCheck(reading({ card }))).toEqual({ passed: 9, of: 9, ok: true, issues: [] });
   });
 });

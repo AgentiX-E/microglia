@@ -11340,3 +11340,86 @@ pays only its own configured calls, and every call is counted against `maxCalls`
 are pure deterministic functions of the inputs and seed. The P4 offline evidence readings and the
 optional harness-card `/2` linkage are not part of this round; no EvalOpt paper number is claimed as
 a microglia reading.
+
+## R358 — EvaluatorOpt P4 readout and the `/2` harness card
+
+R358 closes the EvaluatorOpt arc: it adds the offline P4 evidence readout that replays a committed
+evolution fixture end to end and compares the seed and evolved evaluators on a disjoint evaluation
+split, and it extends the harness card to a `/2` schema that binds an evolved evaluator digest and
+its calibration statistics. Neither path calls a model or an embedding; the proposer in the readout
+is a scripted zero-call port and the record is checked byte for byte (CNY 0).
+
+### Harness card `/2`
+
+`harnessCard` keeps emitting `microglia.harness-card/1`. Use `harnessCardV2` when an arm's scorer is
+the evolved evaluator or when calibration belongs on the card:
+
+```ts
+import {
+  harnessCardV2,
+  parseHarnessCard,
+  verifyHarnessCard,
+  harnessCardDrift,
+} from '@agentix-e/microglia/eval';
+
+const card = harnessCardV2({
+  schema: 'microglia.harness-card/2',
+  scorer: { version: 'microglia.evaluator-evolution/1', kind: 'none' },
+  evaluatorDigest: '6ea8295a36d6295c',
+  evaluatorPromptVersion: 'v2',
+  calibration: { kappa: 1, positionFlipRate: 0, n: 60 },
+  // ...the same arm, memory layer, judge and cost fields as `/1`
+});
+
+const parsed = parseHarnessCard(JSON.stringify(card)); // re-hashes and rejects tampering
+verifyHarnessCard(parsed);                               // accepts `/1` and `/2`
+harnessCardDrift(olderCard, parsed);                     // reports schema and new fields too
+```
+
+Rules:
+
+- `evaluatorDigest` is required when `scorer.version === 'microglia.evaluator-evolution/1'`;
+  omitting it throws rather than silently issuing a card that cannot be tied to the evaluator.
+- `calibration.kappa` must lie in `[-1, 1]`, `positionFlipRate` in `[0, 1]`, and `n` is a positive
+  integer. Pass `null` explicitly when a calibration was not measured.
+- `harnessHash` covers the new fields, so an added digest or a changed kappa changes the hash.
+- `parseHarnessCard` accepts a JSON string or an object, normalises missing optional fields,
+  re-derives the canonical payload and throws `harness card hash does not match its recomputed
+  content` when the hash disagrees. A `/1` card still parses and verifies unchanged.
+- `harnessCardDrift` now reports `schema`, `evaluatorDigest`, `evaluatorPromptVersion`,
+  `calibration.kappa`, `calibration.positionFlipRate` and `calibration.n`; on a `/1` card the new
+  fields read as `null` rather than being skipped.
+
+### Offline evaluator readout (P4)
+
+Run the committed readout with:
+
+```bash
+pnpm eval:evaluator-readout -- --check --record poc-evaluator-readout-r358
+```
+
+The command lives in `eval/fixtures/evaluator-readout.json` (120 evolution pairs across FIT, CHECK
+and CONFIRM, 60 evaluation pairs over 12 tasks with two independent raters and an adjudicator) and
+`--check` rebuilds the record byte for byte. `POC_EVALUATOR_READOUT_FIXTURE` and
+`POC_EVALUATOR_READOUT_RESULT_DIR` override the fixture and record directory if you keep your own.
+
+What the readout computes, all from committed data:
+
+| Section | What it reports |
+| --- | --- |
+| `evaluation` | seed vs evolved accuracy, delta in pp, task-cluster bootstrap interval, exact one-sided sign p, verdict |
+| `evolution` | versions, accepted edits, proposer calls, prefilter hits, V52–V56 gate pass count |
+| `calibration` | Cohen's kappa for seed and evolved (with CI and MCC), AB/BA position flip rate, adjudication counts and inter-rater kappa |
+| `ablation` | per-version accuracy `v0..vn` along the lineage |
+| `harness` | the `/2` harness card bound to the evolved digest, QCRI reading and `paid: false` |
+
+The verdict is deliberately conservative: `improved` requires the lower bound of the clustered
+bootstrap interval for the paired delta to be above zero **and** the delta to reach the
+preregistered minimum detectable effect (`mdePp`). Otherwise the verdict is `no-improvement`, even
+when the point estimate moved. The readout fails loudly on malformed input instead of returning a
+partial reading: overlapping FIT/CHECK/CONFIRM and evaluation tasks, fewer than `minTasks`
+evaluation tasks, duplicate pair ids, missing candidate observations, scoring failures, an evolved
+kappa that cannot be estimated, or an adjudicated label that disagrees with the annotation protocol.
+
+The record is a **repository-owned synthetic fixture** used as a measuring instrument; it is not a
+public benchmark and supports no leaderboard claim.

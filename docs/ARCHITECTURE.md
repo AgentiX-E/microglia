@@ -8490,3 +8490,71 @@ fixture suite updates protocol gate order 40→45; `tau2-lane` assertions move f
 step asserts the new counts. Vocabulary gate targets three protocol modules plus the evaluator layer
 (16 files, 0 hits, positive control flagged). `pnpm audit:vocabulary`, `pnpm typecheck`,
 `pnpm typecheck:tests`, `pnpm audit:repo` and the README layer table test pass.
+
+## R358 — Harness-card `/2` binding and the offline evaluator readout
+
+R358 finishes EvaluatorOpt P4 with two additions: a versioned `/2` harness card that binds the
+evolved evaluator identity and calibration to the arm, and `eval/readout` — the offline evidence
+readout that turns a committed fixture into a reproducible accuracy, calibration and ablation
+record. Both are zero-call: the readout injects a scripted proposer and calls no provider.
+
+### Harness card `/2`
+
+`protocol`-free code in `eval/harness-card.ts` keeps `harnessCard` (`microglia.harness-card/1`)
+byte-identical and adds `harnessCardV2` (`microglia.harness-card/2`). The `/2` input adds three
+optional blocks — `evaluatorDigest`, `evaluatorPromptVersion` and `calibration` — and the canonical
+`payloadOfV2` hashes them with the same field order as `/1` so `harnessHash` changes whenever any of
+them changes. `EVALUATOR_EVOLUTION_SCORER` names `microglia.evaluator-evolution/1`; when that
+scorer is used the digest is mandatory and its absence is a thrown error, not a warning. The
+canonicaliser `calibrationOf` clamps nothing: `kappa ∈ [-1,1]`, `positionFlipRate ∈ [0,1]` and
+`n ≥ 1` are validated before hashing.
+
+`parseHarnessCard` is the inverse: it accepts a JSON string or a plain object, dispatches on
+`schema`, normalises absent optional fields, computes the canonical payload for the declared schema
+and compares the result with the stored `harnessHash`; any mismatch throws. `verifyHarnessCard`
+accepts both schemas, and `harnessCardDrift` compares the union of `/1` and `/2` fields, reporting
+`schema` and the three new blocks while returning `null` for fields a `/1` card does not carry.
+`QcriReading.card` is typed as `AnyHarnessCard | null` so the existing nine-point QCRI check runs
+unchanged over either version.
+
+### Offline readout pipeline
+
+`eval/evaluator-readout.ts` (`microglia.evaluator-readout/1`, metric
+`seed-vs-evolved@evaluator-readout@1`) is a pure pipeline over a validated fixture:
+
+1. Parse and validate the fixture: evolution pairs and evaluation pairs must use disjoint task ids,
+   evaluation must carry at least `minTasks` tasks, pair ids must be unique and each pair must carry
+   observations for both candidates.
+2. Replay evolution through the real `EvaluatorEvolver` with a `fixedClock(0)` and a scripted
+   zero-call proposer, so the versions, accepted edits, call counts and prefilter hits are the
+   library's own outputs rather than fixture copies.
+3. Score the seed and the evolved program on the evaluation split with `compareCandidates`. A
+   scoring failure aborts the readout.
+4. Estimate the paired delta with a task-cluster bootstrap: resample tasks (not pairs) with
+   `mulberry32` seeded from the preregistration, so the interval respects within-task correlation.
+   The interval is exact percentile at `alpha`, and the verdict is `improved` only when the lower
+   bound exceeds zero and the delta reaches `mdePp`; otherwise `no-improvement`.
+5. Calibration: `agreementReport` yields Cohen's kappa with bootstrap CI and MCC for seed and
+   evolved; the AB/BA position flip rate measures order sensitivity; `resolveAnnotation` enforces
+   the two-rater-plus-adjudicator protocol, counts disputes and adjudications, and computes
+   inter-rater kappa when annotations exist. An evolved kappa that cannot be estimated fails the
+   readout.
+6. Ablation: accuracy at every lineage version `v0..vn`, so the contribution of each accepted edit
+   is visible next to the final delta.
+7. Gates and card: the V52–V56 gate results are carried into the record, and `harnessCardV2` binds
+   the evolved digest and calibration into a `/2` card that `qcriCheck` reads. The record embeds
+   the fixture path and sha256 so `--check` can rebuild and compare byte for byte.
+
+The CLI in `eval/bin/evaluator-readout.ts` wraps the pipeline with `--record`, `--write` and
+`--check`; `pnpm check` runs `--check --record poc-evaluator-readout-r358`. The module imports
+`evaluator` (`EvaluatorEvolver`, `agreementReport`, `compareCandidates`, ...), which is the new
+`eval -> evaluator` downward edge recorded in the coupling ledger.
+
+### Coupling and size readings
+
+After R358 the ledger is **393 modules / 126,775 lines / coupledShare 0.2354** with **11 downward
+edges** (`eval -> evaluator` added), deferred 56, adapter 1.5%. Layer table: protocol 23/7,328/0,
+evaluator 6/2,557/0, core 84/23,322/0, sql 7/1,956/5, eval 253/87,262/52, browser 2/280/0,
+ui 4/989/0, node 14/3,081/4. The harness-card `/2` tests bring that file to 15 cases and the
+evaluator-readout suite to 7, both at 100/100/100/100 four-dimensional coverage. The full check
+runs 515 test files / 10,239 tests (3 skipped), coverage `99.87 / 99.57 / 99.94 / 99.87`.

@@ -432,3 +432,19 @@ reference implementation; 19 held-out domains: Seed 61.5% -> EvalOpt 69.6% decis
 GEPA 64.1%, SkillOpt 63.9%, Meta-Harness 63.7%, learned signal fusion 63.0%); those paper numbers are
 reference-only, not microglia readings. P4 offline evidence readings and the optional harness-card
 /2 linkage remain open. The latest measured gate remains R355: `figures/r355-anti-persistence-gate.png`.
+
+## R358 — evaluator-readout fixture round (no new leaderboard claims)
+
+R358 implements the EvaluatorOpt P4 offline evidence readout and the optional `/2` harness-card
+binding. It calls no model or embedding (CNY 0), submits nothing to a public leaderboard and claims
+no leaderboard position. The committed repository-owned synthetic fixture yields, as a measuring
+instrument only: 60 evaluation pairs over 12 tasks, seed 48.33% -> evolved 88.33% (delta +40.00pp),
+task-cluster bootstrap CI [23.33, 56.67]pp, exact one-sided sign p = 0.000058, verdict `improved`;
+evolution versions 2, accepted 1, proposer calls 3, prefilter hits 0, V52–V56 gates 5/5; seed kappa
+0.5210, evolved kappa 1.0000, position flip 0/0, inter-rater kappa 0.8337, disputes 5; ablation
+v0 48.33% -> v1 88.33%; `/2` card digest `6ea8295a36d6295c`, QCRI 9/9, `paid=false`. This is a
+repository-owned synthetic fixture, not a public benchmark: it demonstrates the instrument and its
+conservative verdict rule, and supports no competitive claim. The EvalOpt paper numbers (arXiv
+2612.02431: Seed 61.5% -> EvalOpt 69.6% vs GEPA 64.1%, SkillOpt 63.9%, Meta-Harness 63.7%) remain
+reference-only. No new figure is produced this round; the latest measured gate remains R355
+(`figures/r355-anti-persistence-gate.png`).

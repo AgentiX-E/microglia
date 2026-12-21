@@ -38,6 +38,10 @@ export const QCRI_FIELDS = [
 export type QcriField = (typeof QCRI_FIELDS)[number];
 
 export const HARNESS_CARD_SCHEMA = 'microglia.harness-card/1';
+export const HARNESS_CARD_SCHEMA_V2 = 'microglia.harness-card/2';
+
+/** The scorer version that makes an evaluator digest mandatory on a `/2` card. */
+export const EVALUATOR_EVOLUTION_SCORER = 'microglia.evaluator-evolution/1';
 
 export type ScorerRef = {
   readonly kind: string;
@@ -96,6 +100,46 @@ export type HarnessCard = {
   readonly command: string;
   readonly harnessHash: string;
 };
+
+export type HarnessCalibration = {
+  /** Chance-corrected agreement of the evolved evaluator with the reference labels. */
+  readonly kappa: number;
+  /** Fraction of pairs whose verdict changed when the two candidates swapped position. */
+  readonly positionFlipRate: number;
+  /** Number of pairs the two calibration figures were computed over. */
+  readonly n: number;
+};
+
+export type HarnessCardV2Input = HarnessCardInput & {
+  readonly evaluatorDigest?: string;
+  readonly evaluatorPromptVersion?: string;
+  readonly calibration?: HarnessCalibration;
+};
+
+export type HarnessCardV2 = {
+  readonly schema: typeof HARNESS_CARD_SCHEMA_V2;
+  readonly lane: string;
+  readonly benchmark: string;
+  readonly datasetVersion: string;
+  readonly split: string;
+  readonly sample: number;
+  readonly arms: readonly string[];
+  readonly model: string;
+  readonly promptVersion: string;
+  readonly scorer: ScorerRef;
+  readonly judge: JudgeMark;
+  readonly sampling: SamplingSpec;
+  readonly memoryLayer: string | null;
+  readonly command: string;
+  readonly evaluatorDigest: string | null;
+  readonly evaluatorPromptVersion: string | null;
+  readonly calibration: HarnessCalibration | null;
+  readonly harnessHash: string;
+};
+
+export type AnyHarnessCard = HarnessCard | HarnessCardV2;
+
+type CardBody = Omit<HarnessCard, 'schema' | 'harnessHash'>;
 
 /** A non-empty, trimmed string, or a refusal that names the field. */
 function text(value: unknown, what: string): string {
@@ -177,7 +221,7 @@ function samplingOf(value: unknown): SamplingSpec {
   return { temperature: temperature as number | null, seed: seed as number | null, trials, k: k as number | null };
 }
 
-function payloadOf(card: Omit<HarnessCard, 'schema' | 'harnessHash'>): Json {
+function payloadOf(card: CardBody): Json {
   const judge = card.judge;
   const judgePayload: Json =
     judge.kind === 'none'
@@ -210,8 +254,7 @@ function payloadOf(card: Omit<HarnessCard, 'schema' | 'harnessHash'>): Json {
   } as Json;
 }
 
-/** Build a canonical Harness Card and address it by its own content. */
-export function harnessCard(input: HarnessCardInput): HarnessCard {
+function bodyOf(input: HarnessCardInput): CardBody {
   const lane = text(input.lane, 'lane');
   const benchmark = text(input.benchmark, 'benchmark');
   const datasetVersion = text(input.datasetVersion, 'datasetVersion');
@@ -227,7 +270,7 @@ export function harnessCard(input: HarnessCardInput): HarnessCard {
   const sampling = samplingOf(input.sampling);
   const memoryLayer = input.memoryLayer === null ? null : text(input.memoryLayer, 'memoryLayer');
   const command = text(input.command, 'command');
-  const body = {
+  return {
     lane,
     benchmark,
     datasetVersion,
@@ -242,6 +285,11 @@ export function harnessCard(input: HarnessCardInput): HarnessCard {
     memoryLayer,
     command,
   };
+}
+
+/** Build a canonical Harness Card and address it by its own content. */
+export function harnessCard(input: HarnessCardInput): HarnessCard {
+  const body = bodyOf(input);
   return {
     schema: HARNESS_CARD_SCHEMA,
     ...body,
@@ -249,18 +297,109 @@ export function harnessCard(input: HarnessCardInput): HarnessCard {
   };
 }
 
-/** Recompute the content address; a hand-edited card fails here. */
-export function verifyHarnessCard(card: HarnessCard): boolean {
+function calibrationOf(value: unknown): HarnessCalibration | null {
+  if (value === undefined) return null;
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new RangeError('calibration must be an object with kappa, positionFlipRate and n');
+  }
+  const record = value as Record<string, unknown>;
+  const kappa = record['kappa'];
+  if (typeof kappa !== 'number' || !Number.isFinite(kappa) || kappa < -1 || kappa > 1) {
+    throw new RangeError('calibration.kappa must be a finite number in [-1, 1]');
+  }
+  const flip = record['positionFlipRate'];
+  if (typeof flip !== 'number' || !Number.isFinite(flip) || flip < 0 || flip > 1) {
+    throw new RangeError('calibration.positionFlipRate must be a finite number in [0, 1]');
+  }
+  const n = record['n'];
+  if (typeof n !== 'number' || !Number.isInteger(n) || n < 1) {
+    throw new RangeError('calibration.n must be a positive integer');
+  }
+  return { kappa, positionFlipRate: flip, n };
+}
+
+function payloadOfV2(card: CardBody & {
+  readonly evaluatorDigest: string | null;
+  readonly evaluatorPromptVersion: string | null;
+  readonly calibration: HarnessCalibration | null;
+}): Json {
+  const calibration: Json =
+    card.calibration === null
+      ? null
+      : {
+          kappa: card.calibration.kappa,
+          positionFlipRate: card.calibration.positionFlipRate,
+          n: card.calibration.n,
+        };
+  return {
+    ...(payloadOf(card) as Record<string, Json>),
+    evaluatorDigest: card.evaluatorDigest,
+    evaluatorPromptVersion: card.evaluatorPromptVersion,
+    calibration,
+  };
+}
+
+/**
+ * Build a `/2` card, which additionally binds the scorer to an evolved evaluator digest and
+ * calibration reading. The `/1` builder and `/1` hashes are untouched; a `/2` card with none of
+ * the optional fields is still valid unless its scorer is an evolved evaluator, in which case the
+ * digest is required.
+ */
+export function harnessCardV2(input: HarnessCardV2Input): HarnessCardV2 {
+  const body = bodyOf(input);
+  const evaluatorDigest =
+    input.evaluatorDigest === undefined ? null : text(input.evaluatorDigest, 'evaluatorDigest');
+  const evaluatorPromptVersion =
+    input.evaluatorPromptVersion === undefined
+      ? null
+      : text(input.evaluatorPromptVersion, 'evaluatorPromptVersion');
+  const calibration = calibrationOf(input.calibration);
+  if (body.scorer.version === EVALUATOR_EVOLUTION_SCORER && evaluatorDigest === null) {
+    throw new RangeError(
+      `evaluatorDigest is required when scorer.version is ${EVALUATOR_EVOLUTION_SCORER}`,
+    );
+  }
+  const v2 = {
+    ...body,
+    evaluatorDigest,
+    evaluatorPromptVersion,
+    calibration,
+  };
+  return {
+    schema: HARNESS_CARD_SCHEMA_V2,
+    ...v2,
+    harnessHash: hashJson(payloadOfV2(v2)),
+  };
+}
+
+/** Recompute the content address; a hand-edited card fails here. Accepts `/1` and `/2`. */
+export function verifyHarnessCard(card: AnyHarnessCard | unknown): boolean {
   if (card === null || typeof card !== 'object') return false;
-  if (card.schema !== HARNESS_CARD_SCHEMA) return false;
+  const record = card as Record<string, unknown>;
   try {
-    return hashJson(payloadOf(card)) === card.harnessHash;
+    if (record['schema'] === HARNESS_CARD_SCHEMA) {
+      return hashJson(payloadOf(card as HarnessCard)) === (record['harnessHash'] as string);
+    }
+    if (record['schema'] === HARNESS_CARD_SCHEMA_V2) {
+      const v2 = card as HarnessCardV2;
+      const evaluatorDigest = v2.evaluatorDigest ?? null;
+      if (
+        typeof v2.scorer?.version === 'string' &&
+        v2.scorer.version === EVALUATOR_EVOLUTION_SCORER &&
+        evaluatorDigest === null
+      ) {
+        return false;
+      }
+      return hashJson(payloadOfV2({ ...v2, evaluatorDigest })) === v2.harnessHash;
+    }
+    return false;
   } catch {
     return false;
   }
 }
 
 const DRIFT_FIELDS = [
+  'schema',
   'lane',
   'benchmark',
   'datasetVersion',
@@ -281,10 +420,19 @@ const DRIFT_FIELDS = [
   'sampling.k',
   'memoryLayer',
   'command',
+  'evaluatorDigest',
+  'evaluatorPromptVersion',
+  'calibration.kappa',
+  'calibration.positionFlipRate',
+  'calibration.n',
 ] as const;
 
-function flatField(card: HarnessCard, field: (typeof DRIFT_FIELDS)[number]): Json {
+function flatField(card: AnyHarnessCard, field: (typeof DRIFT_FIELDS)[number]): Json {
+  const v2 = card.schema === HARNESS_CARD_SCHEMA_V2 ? card : null;
+  const calibration = v2 === null ? null : v2.calibration;
   switch (field) {
+    case 'schema':
+      return card.schema;
     case 'lane':
       return card.lane;
     case 'benchmark':
@@ -325,6 +473,16 @@ function flatField(card: HarnessCard, field: (typeof DRIFT_FIELDS)[number]): Jso
       return card.memoryLayer;
     case 'command':
       return card.command;
+    case 'evaluatorDigest':
+      return v2 === null ? null : v2.evaluatorDigest;
+    case 'evaluatorPromptVersion':
+      return v2 === null ? null : v2.evaluatorPromptVersion;
+    case 'calibration.kappa':
+      return calibration === null ? null : calibration.kappa;
+    case 'calibration.positionFlipRate':
+      return calibration === null ? null : calibration.positionFlipRate;
+    case 'calibration.n':
+      return calibration === null ? null : calibration.n;
   }
 }
 
@@ -334,11 +492,86 @@ export type CardDrift = {
 };
 
 /** Every card field that differs, named so a reader sees which knob moved. */
-export function harnessCardDrift(left: HarnessCard, right: HarnessCard): CardDrift {
+export function harnessCardDrift(left: AnyHarnessCard, right: AnyHarnessCard): CardDrift {
   const fields = DRIFT_FIELDS.filter(
     (field) => hashJson(flatField(left, field)) !== hashJson(flatField(right, field)),
   );
   return { same: fields.length === 0, fields };
+}
+
+/**
+ * Read a serialized or parsed card, accepting both `/1` and `/2`.
+ *
+ * A parsed card is normalised through the same builder that wrote it and then compared by hash,
+ * so a card that was hand-edited, has a missing required field or declares a schema it does not
+ * honour is refused by name instead of being silently coerced.
+ */
+export function parseHarnessCard(raw: unknown): AnyHarnessCard {
+  let value: unknown = raw;
+  if (typeof raw === 'string') {
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      throw new RangeError('harness card is not valid JSON');
+    }
+  }
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new RangeError('harness card must be an object');
+  }
+  const record = value as Record<string, unknown>;
+  const schema = record['schema'];
+  if (schema !== HARNESS_CARD_SCHEMA && schema !== HARNESS_CARD_SCHEMA_V2) {
+    throw new RangeError(`unsupported harness card schema ${String(schema)}`);
+  }
+  const judgeRaw = record['judge'];
+  let judgeInput: HarnessCardInput['judge'];
+  if (judgeRaw !== undefined) {
+    if (judgeRaw === null || typeof judgeRaw !== 'object' || Array.isArray(judgeRaw)) {
+      throw new RangeError('judge must be an object with a model');
+    }
+    const judge = judgeRaw as Record<string, unknown>;
+    if (judge['kind'] !== 'none') {
+      const promptVersion = judge['judgePromptVersion'];
+      judgeInput = {
+        model: text(judge['judgeModel'], 'judge.judgeModel'),
+        ...(typeof promptVersion === 'string' ? { promptVersion } : {}),
+      };
+    }
+  }
+  const base: HarnessCardInput = {
+    lane: text(record['lane'], 'lane'),
+    benchmark: text(record['benchmark'], 'benchmark'),
+    datasetVersion: text(record['datasetVersion'], 'datasetVersion'),
+    split: text(record['split'], 'split'),
+    sample: record['sample'] as number,
+    arms: armsOf(record['arms']),
+    model: text(record['model'], 'model'),
+    promptVersion: text(record['promptVersion'], 'promptVersion'),
+    scorer: scorerOf(record['scorer']),
+    ...(judgeInput === undefined ? {} : { judge: judgeInput }),
+    sampling: samplingOf(record['sampling']),
+    memoryLayer: record['memoryLayer'] === null ? null : text(record['memoryLayer'], 'memoryLayer'),
+    command: text(record['command'], 'command'),
+  };
+  const canonical: AnyHarnessCard =
+    schema === HARNESS_CARD_SCHEMA
+      ? harnessCard(base)
+      : harnessCardV2({
+          ...base,
+          ...(record['evaluatorDigest'] === undefined || record['evaluatorDigest'] === null
+            ? {}
+            : { evaluatorDigest: text(record['evaluatorDigest'], 'evaluatorDigest') }),
+          ...(record['evaluatorPromptVersion'] === undefined || record['evaluatorPromptVersion'] === null
+            ? {}
+            : { evaluatorPromptVersion: text(record['evaluatorPromptVersion'], 'evaluatorPromptVersion') }),
+          ...(record['calibration'] === undefined || record['calibration'] === null
+            ? {}
+            : { calibration: record['calibration'] as HarnessCalibration }),
+        });
+  if (canonical.harnessHash !== record['harnessHash']) {
+    throw new RangeError('harness card hash does not match its recomputed content');
+  }
+  return canonical;
 }
 
 /** The refusal a caller with a disjoint-judge requirement needs. */
@@ -365,7 +598,7 @@ export type QcriReading = {
   readonly magnitude: number;
   readonly interval: { readonly low: number; readonly high: number } | null;
   readonly cost: QcriCost | null;
-  readonly card: HarnessCard | null;
+  readonly card: AnyHarnessCard | null;
   readonly rawTrajectoryRef: string | null;
 };
 
@@ -419,7 +652,10 @@ export function qcriCheck(reading: QcriReading): QcriReport {
   const card = reading.card;
   if (card === null) {
     issues.push({ field: 'harness', reason: 'no Harness Card is attached' });
-  } else if (card.schema !== HARNESS_CARD_SCHEMA || !verifyHarnessCard(card)) {
+  } else if (
+    (card.schema !== HARNESS_CARD_SCHEMA && card.schema !== HARNESS_CARD_SCHEMA_V2) ||
+    !verifyHarnessCard(card)
+  ) {
     issues.push({ field: 'harness', reason: 'the Harness Card is malformed or its hash does not recompute' });
   }
   if (card === null || typeof card.datasetVersion !== 'string' || card.datasetVersion.trim() === '') {

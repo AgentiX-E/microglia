@@ -812,6 +812,14 @@ jobs:
           grep -qF 'anti-persistence replay beats persistent abstractions: true' "$RUNNER_TEMP/anti-persistence-gate.txt"
           grep -qF 'exploration bonus changes selection: true' "$RUNNER_TEMP/anti-persistence-gate.txt"
           grep -qF 'replication verified: true' "$RUNNER_TEMP/anti-persistence-gate.txt"
+          pnpm eval:evaluator-readout -- --check --record poc-evaluator-readout-r358
+          pnpm eval:evaluator-readout -- --record poc-evaluator-readout-r358 | tee "$RUNNER_TEMP/evaluator-readout.txt"
+          grep -qF 'seed-vs-evolved@evaluator-readout@1: n=60 tasks=12 seed=48.33% evolved=88.33% delta=+40.00pp CI=[23.33, 56.67]pp signP=0.000058 verdict=improved' "$RUNNER_TEMP/evaluator-readout.txt"
+          grep -qF 'evolution: versions=2 accepted=1 calls=3 prefilterHits=0 gates=5/5' "$RUNNER_TEMP/evaluator-readout.txt"
+          grep -qF 'calibration: seedKappa=0.5210 evolvedKappa=1.0000 seedFlip=0.0000 evolvedFlip=0.0000 interRaterKappa=0.8337 disputes=5' "$RUNNER_TEMP/evaluator-readout.txt"
+          grep -qF 'ablation: v0=48.33% v1=88.33%' "$RUNNER_TEMP/evaluator-readout.txt"
+          grep -qF 'harness: card=microglia.harness-card/2 evaluatorDigest=6ea8295a36d6295c qcri=9/9 paid=false' "$RUNNER_TEMP/evaluator-readout.txt"
+          grep -qF 'byte-for-byte recompute: ok' "$RUNNER_TEMP/evaluator-readout.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

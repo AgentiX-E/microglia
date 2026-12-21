@@ -1,0 +1,236 @@
+{
+  "schema": "microglia.evaluator-readout/1",
+  "metric": "seed-vs-evolved@evaluator-readout@1",
+  "description": "Repo-owned synthetic preference fixture with a known true scorer: the seed evaluator omits the evidence field, and the scripted discover edit adds it. Offered as an instrument fixture, not a public benchmark claim.",
+  "source": {
+    "path": "eval/fixtures/evaluator-readout.json",
+    "sha256": "d271a3bee2422f7b8b09d5cf4414bf4a93af31ba008d1a3a648441c5bdfea73a"
+  },
+  "prereg": {
+    "alpha": 0.05,
+    "mdePp": 5,
+    "resamples": 10000,
+    "seed": 20261221,
+    "minTasks": 10
+  },
+  "provider": {
+    "kind": "offline-fixture",
+    "model": "none (scripted fixture proposer)",
+    "paid": false
+  },
+  "evolution": {
+    "seedDigest": "feefb20d5524d633",
+    "evolvedDigest": "6ea8295a36d6295c",
+    "promptVersion": "prompt/readout-seed/1",
+    "acceptedEdits": 1,
+    "versions": 2,
+    "report": {
+      "proposals": 3,
+      "edits": 1,
+      "mFailed": 0,
+      "prefilterRejected": 0,
+      "gFailed": 0,
+      "validationFailed": 0,
+      "accepted": 1
+    },
+    "budget": {
+      "maxCalls": 8,
+      "calls": 3,
+      "prefilterHits": 0,
+      "stopped": false
+    },
+    "splits": {
+      "fit": 40,
+      "check": 40,
+      "confirm": 40,
+      "unused": 0,
+      "seed": 17,
+      "confirmDigest": "2bd6aa99cd774a47"
+    },
+    "gates": [
+      {
+        "id": "V52-evaluator-program-valid",
+        "pass": true,
+        "actual": "program evaluator-readout-seed: digest 6ea8295a36d6295c, recorded 6ea8295a36d6295c"
+      },
+      {
+        "id": "V53-evaluator-mg-separated",
+        "pass": true,
+        "actual": "1 accepted edit(s): M and G separated and addressed"
+      },
+      {
+        "id": "V54-evaluator-confirm-heldout",
+        "pass": true,
+        "actual": "1 accepted edit(s) validated on disjoint CONFIRM pairs"
+      },
+      {
+        "id": "V55-evaluator-retirement-complete",
+        "pass": true,
+        "actual": "0 retirement(s), none live"
+      },
+      {
+        "id": "V56-evaluator-cost-budget",
+        "pass": true,
+        "actual": "3/8 call(s), 0 prefilter hit(s), stopped=false"
+      }
+    ],
+    "gatesAllPass": true
+  },
+  "evaluation": {
+    "n": 60,
+    "tasks": 12,
+    "seed": {
+      "n": 60,
+      "correct": 29,
+      "accuracy": 0.483333,
+      "abstain": 0,
+      "tie": 22,
+      "interval": {
+        "low": 0.35,
+        "high": 0.6,
+        "point": 0.483333
+      }
+    },
+    "evolved": {
+      "n": 60,
+      "correct": 53,
+      "accuracy": 0.883333,
+      "abstain": 0,
+      "tie": 7,
+      "interval": {
+        "low": 0.816667,
+        "high": 0.95,
+        "point": 0.883333
+      }
+    },
+    "delta": {
+      "point": 0.4,
+      "interval": {
+        "low": 0.233333,
+        "high": 0.566667,
+        "point": 0.4
+      },
+      "improvedPairs": 31,
+      "regressedPairs": 7,
+      "movedPairs": 38,
+      "signP": 0.000058
+    },
+    "kappa": {
+      "seed": {
+        "n": 60,
+        "decisive": 38,
+        "accuracy": 0.763158,
+        "kappa": 0.521008,
+        "kappaCI": {
+          "low": 0.232323,
+          "high": 0.780347,
+          "point": 0.521008
+        },
+        "mcc": 0.527779,
+        "notEstimable": null
+      },
+      "evolved": {
+        "n": 60,
+        "decisive": 53,
+        "accuracy": 1,
+        "kappa": 1,
+        "kappaCI": {
+          "low": 1,
+          "high": 1,
+          "point": 1
+        },
+        "mcc": 1,
+        "notEstimable": null
+      }
+    },
+    "position": {
+      "seed": {
+        "pairs": 60,
+        "flips": 0,
+        "flipRate": 0
+      },
+      "evolved": {
+        "pairs": 60,
+        "flips": 0,
+        "flipRate": 0
+      }
+    },
+    "adjudication": {
+      "annotatedPairs": 60,
+      "disputes": 5,
+      "adjudicated": 5,
+      "raterN": 60,
+      "interRaterKappa": 0.833703
+    },
+    "ablation": [
+      {
+        "versionId": "v0",
+        "parent": null,
+        "split": "B",
+        "digest": "feefb20d5524d633",
+        "correct": 29,
+        "accuracy": 0.483333
+      },
+      {
+        "versionId": "v1",
+        "parent": "v0",
+        "split": "R",
+        "digest": "6ea8295a36d6295c",
+        "correct": 53,
+        "accuracy": 0.883333
+      }
+    ]
+  },
+  "verdict": {
+    "label": "improved",
+    "deltaPp": 40,
+    "ciLowPp": 23.33,
+    "ciHighPp": 56.67,
+    "mdePp": 5,
+    "mdeMet": true,
+    "ciExcludesZero": true
+  },
+  "harnessCard": {
+    "schema": "microglia.harness-card/2",
+    "lane": "evaluator-readout",
+    "benchmark": "repo-owned offline preference fixture",
+    "datasetVersion": "sha256:d271a3bee2422f7b",
+    "split": "independent evaluation pairs (task-disjoint from evolution)",
+    "sample": 60,
+    "arms": [
+      "seed",
+      "evolved"
+    ],
+    "model": "none (deterministic evaluator)",
+    "promptVersion": "prompt/readout-seed/1",
+    "scorer": {
+      "kind": "evaluator-program",
+      "version": "microglia.evaluator-evolution/1"
+    },
+    "judge": {
+      "kind": "none"
+    },
+    "sampling": {
+      "temperature": 0,
+      "seed": 20261221,
+      "trials": 1,
+      "k": null
+    },
+    "memoryLayer": null,
+    "command": "pnpm eval:evaluator-readout -- --check --record poc-evaluator-readout-r358",
+    "evaluatorDigest": "6ea8295a36d6295c",
+    "evaluatorPromptVersion": "prompt/readout-seed/1",
+    "calibration": {
+      "kappa": 1,
+      "positionFlipRate": 0,
+      "n": 60
+    },
+    "harnessHash": "4b12063ce275cba6"
+  },
+  "qcri": {
+    "passed": 9,
+    "of": 9,
+    "ok": true,
+    "issues": []
+  }
+}

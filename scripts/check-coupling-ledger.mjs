@@ -33,6 +33,7 @@ const EXPECTED_EDGES = [
   'browser->core',
   'core->protocol',
   'eval->core',
+  'eval->evaluator',
   'evaluator->protocol',
   'eval->protocol',
   'eval->sql',

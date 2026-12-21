@@ -5052,3 +5052,37 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
 - **Evaluator intake** — opt-in `FeedbackOptions.evaluatorIntake = { programId, criterionOf? }` that
   stores a normalised `PreferencePair` under `provenance.metadata.evaluatorIntake`; read back by
   `preferencePairsOf(events, programId)`.
+
+## R358 — terms added with harness-card `/2` and the evaluator readout
+
+- **Harness card `/2`** (`microglia.harness-card/2`) — versioned harness card that adds
+  `evaluatorDigest`, `evaluatorPromptVersion` and `calibration` to the `/1` arm/memory/judge/cost
+  record; `harnessHash` covers the new fields and `/1` remains readable.
+- **Evaluator digest** — `evaluatorDigest` of the evolved `EvaluatorProgram`; required on a `/2`
+  card whenever the scorer version is `microglia.evaluator-evolution/1`.
+- **Evaluator evolution scorer** — the scorer version string `microglia.evaluator-evolution/1`
+  that tells the card the scorer is a program evolved by `EvaluatorEvolver`.
+- **Calibration block** — the `calibration` object on a `/2` card: `kappa ∈ [-1,1]`,
+  `positionFlipRate ∈ [0,1]`, `n ≥ 1`; `null` states that calibration was not measured.
+- **Position flip rate** — share of paired comparisons whose winner changes when the two candidates
+  are presented in swapped AB/BA order; a measure of order sensitivity, reported for seed and
+  evolved scorers.
+- **`parseHarnessCard`** — parser for a JSON string or object that dispatches on schema,
+  normalises missing optional fields, recomputes the canonical hash and rejects a mismatch.
+- **`harnessCardDrift`** — field-by-field comparison of two cards over the union of `/1` and `/2`
+  fields; fields absent from a `/1` card read as `null`.
+- **Evaluator readout** (`microglia.evaluator-readout/1`) — the P4 offline evidence record built
+  from a committed fixture by replaying evolution, scoring seed vs evolved on a disjoint
+  evaluation split, and reporting accuracy, calibration, ablation, gates and the `/2` card.
+- **Seed vs evolved metric** (`seed-vs-evolved@evaluator-readout@1`) — the readout's single-line
+  summary: sample size, task count, both accuracies, delta in percentage points, clustered
+  bootstrap CI, exact one-sided sign p and verdict.
+- **Minimum detectable effect (MDE)** — the smallest paired delta (in pp) preregistered as
+  meaningful; `improved` requires the clustered CI lower bound above zero and `delta >= mdePp`.
+- **Task-cluster bootstrap** — percentile interval that resamples tasks rather than pairs, so
+  pairs from one task move together and the interval reflects within-task correlation.
+- **Adjudication** — the two-independent-rater protocol: disagreement is resolved by a third
+  adjudicator, never by majority; `resolveAnnotation` enforces it and records disputes, resolved
+  labels and inter-rater kappa.
+- **Lineage ablation** — per-version accuracy `v0..vn` along the evolution lineage, showing what
+  each accepted edit contributed between the seed and the final evolved program.
