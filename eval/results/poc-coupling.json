@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 396,
+  "scanned": 397,
   "totals": {
-    "modules": 396,
-    "lines": 131278,
+    "modules": 397,
+    "lines": 133698,
     "adapterLines": 1956,
-    "deferredLines": 32512,
-    "coupledShare": 0.2616
+    "deferredLines": 34932,
+    "coupledShare": 0.275
   },
   "layers": [
     {
@@ -49,12 +49,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 256,
-      "modules": 256,
-      "lines": 91765,
+      "productionModules": 257,
+      "modules": 257,
+      "lines": 94185,
       "adapterLines": 0,
-      "deferredLines": 31688,
-      "coupled": 55
+      "deferredLines": 34108,
+      "coupled": 56
     },
     {
       "layer": "browser",
@@ -294,7 +294,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 719,
+      "lines": 723,
       "words": [
         "sql",
         "sqlite",
@@ -532,6 +532,18 @@
       ],
       "verdict": "deferred",
       "reason": "the generic memory-lifecycle gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it replays reported persistence-execute-repair tables and a deterministic lifecycle replay over neutral episodes and opens nothing"
+    },
+    {
+      "pkg": "eval",
+      "module": "memory-use-calibration-gate",
+      "path": "packages/microglia/src/eval/memory-use-calibration-gate.ts",
+      "lines": 2416,
+      "words": [
+        "sql",
+        "nl2sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the generic memory-use calibration gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it replays reported memory-use calibration tables and a deterministic controlled-pair replay over neutral episodes and opens nothing"
     },
     {
       "pkg": "eval",
@@ -1237,7 +1249,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "396 modules, 59 deferred with a reason"
+      "detail": "397 modules, 60 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1252,5 +1264,5 @@
       "detail": "84 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 131278 production lines across 396 modules: 7 adapter modules in `sql`, 59 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 133698 production lines across 397 modules: 7 adapter modules in `sql`, 60 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
 }

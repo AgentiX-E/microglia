@@ -515,3 +515,39 @@ raises fuzzy deficit 11.3 to 28.6 and symmetric -0.4 to 19.7 with a 9.0-12.6 poi
 10-episode replay reads current@1 100/100 with contamination 60% vs 0% and reader gaps 60 and 30
 points. The paper numbers (arXiv 2611.19752v1) remain reference-only. No new figure is produced; the
 latest measured gate remains R355 (`figures/r355-anti-persistence-gate.png`).
+
+## R362 — memory-use calibration gate round (no new leaderboard claims)
+
+R362 adds a zero-call instrument for memory-use calibration. It makes no model or embedding call
+(CNY 0), submits nothing to a public leaderboard and claims no leaderboard position. From the
+committed repository-owned fixture, as an arithmetic instrument only: over 15,000 examples (74,800
+blocks, 234,220 atoms) the ideal distribution is Ignore 84.3%, Bound 8.1%, Control 7.6%, and 99.66%
+of examples contain a mixed-target block; on nine frontier models the best SCS is 46.25 and best Exact
+28.40 (both gpt56Sol), eight of nine rows skew toward over-use, severity minima split across Qwen3-8B
+(sMOS 37.19, AOR 50.24) and Qwen3.5-35B-A3B (sMUS 19.93, AUR 31.11), and the smaller Qwen3-8B beats
+the larger Qwen3.5-35B-A3B (31.17 / 15.29 vs 26.54 / 12.24). Across three models and eight
+post-training methods, MemCalib-RL ranks first on both metrics for all three (79.54 / 67.89, 79.00 /
+66.31, 81.12 / 70.16) with SCS gains 1.73-7.29 and Exact gains 0.87-9.98 against each model's
+strongest baseline; its mean SCS is 79.89 against 76.21 for the best baseline method (GDPO). Nine
+in-domain method rows show the calibration seesaw while MemCalib-RL shows none and reduces both
+directions on all three models; the token-level ordered signal gains 4.84 SCS and 6.76 Exact over
+absolute scoring (sentence: 1.59 / 1.80), is the strongest composite variant (79.54 / 67.89) and the
+worst on over-use severity (sMOS 14.98, AOR 23.49); the eta sweep peaks at 0.75 (79.54 / 67.89) with
+all six metrics turning afterwards and eta 0 equal to GDPO; an alternative judge (Qwen3.8-Max) keeps
+MemCalib-RL first on SCS / Exact / sMUS / AUR (72.19 / 57.61) with Spearman minima 0.905 and Pearson
+minima 0.998 and atom agreement 95.6-97.9%; human agreement is 145/150 = 96.7% (Wilson 92.4-98.6,
+kappa 0.872, five disagreements, three on the Bound/Control boundary) on the natural subset and
+111/150 = 74.0% (Wilson 66.4-80.4, kappa 0.610) on the stratified subset; the nine reward channels
+have macro average 77.94 to 94.75 (+16.81), six error channels total 66.18 to 15.76 (down 50.42),
+five of six error channels fall and BC- rises 0.09, with BA- the largest drop and BC- the smallest
+absolute change; credit is concentrated on Key tokens (share 34.6% against 24.7% Irrelevant and
+13.3% Partial, enrichment 1.79 against 0.51 and 0.76), token localization drops 21.5pp in the correct
+group against 4.4pp in the corrective group (4.89x), and top-3 hits are 99.0% vs 96.7% over 160
+sampled pairs; on RPEval transfer MemCalib-RL is first on all five metrics (macro 33.78, micro 78.12,
+OPB 3.40, UPB 8.84, RII 9.63), the partition residual is at most 0.01, seven trained rows sit above
+baseline UPB (+5.31), and the decomposition OPB -3.82 + RII -17.64 - UPB +5.31 = 16.15 matches the
+16.14 micro gain; the ten-episode replay scores over-skewed and under-skewed policies at 18.13% SCS
+and 0% Exact with opposite error directions (same composite on all ten pairs), while the calibrated
+policy scores 85% SCS and 70% Exact with strictly fewer errors on all ten (66.87-point SCS gap). The
+paper numbers (arXiv 2609.24259v3) remain reference-only. No new figure is produced; the latest
+measured gate remains R355 (`figures/r355-anti-persistence-gate.png`).

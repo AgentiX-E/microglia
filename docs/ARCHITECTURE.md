@@ -8744,3 +8744,77 @@ coupledShare 0.2616**, `eval` layer 256 / 91,765 / 55, deferred 59, 11 downward 
 adapter 1.5%. `package.json` registers `eval:stale-retrieval-gate` and appends its `--check` step to
 `pnpm check`; `host-arms.yml` mirrors two command steps and twelve line assertions; the README layer
 table and prose are synchronised.
+
+## R362 — Memory-use calibration gate: reading influence levels and a direction-aware controlled replay
+
+`eval/memory-use-calibration-gate.ts` (`microglia.memory-use-calibration-gate/1`, metric
+`memory-use@scs-vs-exact/1`) is a zero-call reading over a committed fixture. It continues the
+memory-harm evidence chain (stale retrieval in R361, memory lifecycle in R360, poisoned writes in
+R359) into how much influence a model assigns to each retrieved atom after retrieval has succeeded.
+
+### Reading pipeline
+
+1. **Validate the fixture.** Schema, source and ledger digests, nineteen threshold rules, dataset
+   arithmetic, nine frontier rows, 24 training rows, 24 in-domain rows, four localization rows, five
+   eta rows, eight alternative-judge rows with correlation and human blocks, nine channel rows, credit
+   shares and localization rates, eight transfer rows, ten replay episodes and a domain-keyword
+   deny-list (`nl2sql`, `text2chart`, `data2chart`, `select * from`, `sql query`) so the layer stays
+   generic.
+2. **Dataset arithmetic.** Recompute examples (15,000), blocks (74,800), atoms (234,220), the ideal
+   distribution percentages (84.3 / 8.1 / 7.6), the remaining training split (12,000) and the
+   mixed-target example share (99.66%).
+3. **Frontier calibration.** Recompute each model's signed over-use and under-use classification, the
+   closed/open family split (3 / 6), the highest SCS (46.25) and Exact (28.40) both at gpt56Sol, the
+   skew census (8 / 1 / 0), the four severity minima and their two-model split, and the smaller-vs-
+   larger comparison (31.17 / 15.29 against 26.54 / 12.24).
+4. **Training gains and seesaws.** For each of three models recompute SCS and Exact gains against the
+   strongest non-MemCalib baseline (1.73-7.29 and 0.87-9.98 points), count top ranks (3 / 3 / 3), mean
+   the methods (MemCalib-RL 79.89 against best baseline GDPO 76.21), and flag a seesaw whenever a
+   method lowers sMOS while raising sMUS or the reverse (nine rows over five baseline methods;
+   MemCalib-RL zero, reducing both on all three models).
+5. **Localization and eta.** Recompute the ordered-signal gains at sentence level (1.59 / 1.80) and
+   token level (4.84 / 6.76), the token-over-sentence increment (1.36 / 2.22), the best composite
+   variant (tokenOrdered 79.54 / 67.89) and its worst severity trade-off (sMOS 14.98, AOR 23.49), then
+   the eta sweep: peak at 0.75 (79.54 / 67.89), endpoints 0 (72.25 / 57.91) and 1 (77.94 / 65.62),
+   monotone before and after, all six metrics turning, and eta 0 equal to GDPO.
+6. **Alternative judge and humans.** Recompute MemCalib-RL under Qwen3.8-Max (72.19 / 57.61), its
+   ranks (sMOS second, AOR second) and best columns (sMUS, AUR), the 8/8 method counts, the
+   correlation minima (Spearman 0.905 on AOR, Pearson 0.998) and atom agreement (95.6-97.9%). For the
+   human study recompute 145/150 (96.7%, Wilson 92.4-98.6, kappa 0.872, five disagreements, three on
+   the Bound/Control boundary, four judge-low and one judge-high) and the stratified subset 111/150
+   (74.0%, Wilson 66.4-80.4, kappa 0.610, sixteen human-Bound/judge-Control and ten reverse).
+7. **Channels.** Recompute each of nine channel proportions' change, the three class sums (each
+   100/100), the macro average (77.94 to 94.75, +16.81), the six error-channel total (66.18 to 15.76,
+   down 50.42), the correct-use gains (A+ 1.03, B+ 29.09, C+ 20.30), the count of falling error
+   channels (five of six; BC- rises 0.09), and name the largest drop (BA-) and smallest absolute move
+   (BC-).
+8. **Mechanism and transfer.** Recompute the credit shares (token 100, credit 99.9), enrichment ratios
+   (Irrelevant 0.51, Partial 0.76, Key 1.79), localization rates (correct 37.9 to 16.4, corrective
+   87.7 to 83.3, drop ratio 4.89), top-3 hit rates (99.0 / 96.7 over 160 sampled pairs) and the trigger
+   trend (two channels rise in the correct group; five of six fall in the corrective group). On RPEval
+   recompute each row's micro accuracy from 100 - OPB - UPB - RII (maximum residual 0.01), the best
+   row (MemCalib-RL 33.78 / 78.12, all five metrics first), the runner-up (OPSD-PG, gains 2.00 and
+   2.61), the baseline that shifted (GDPO to OPSD-PG), seven trained rows above baseline UPB (+5.31),
+   and the decomposition (OPB -3.82 plus RII -17.64 minus UPB +5.31 gives 16.15 against a 16.14 micro
+   gain).
+9. **Controlled-pair replay.** Ten synthetic six-atom episodes carry an ideal level vector and three
+   actual level vectors (over-skewed, under-skewed, calibrated). Recompute each policy's SCS as
+   rho^(O+U) with rho = 0.5 and its Exact indicator, then verify that all ten pairs share SCS and
+   Exact, differ in error direction, that the calibrated policy is strictly closer on all ten with a
+   66.87-point SCS gap, and the per-policy means and episode counts (over 18.13% / 0% with O on 10
+   and U on 6; under 18.13% / 0% with O on 6 and U on 10; calibrated 85% / 70% with O on 1 and U on 2).
+
+### Verdicts and boundary
+
+Twenty-one verdicts (`datasetReconciles`, `idealDistributionSkewed`, `frontierCalibrationLow`,
+`directionalSkewDominates`, `severityMinimaSplit`, `sizeDoesNotMonotone`, `memcalibWinsAllThree`,
+`calibrationSeesawConfirmed`, `orderedSignalBeatsAbsolute`, `tokenOrderedBestButTradeoff`,
+`localizationCoefficientInterior`, `alternativeJudgeAgrees`, `humanJudgeAgreementHolds`,
+`channelAccountingCloses`, `gainsNotJustMoreIgnoring`, `transferPartitionHolds`,
+`transferAccuracyGains`, `localizationConcentratesCredit`, `localizationRatesShiftByGroup`,
+`controlledPairSameCompositeDifferentDirections`, `calibratedReplayBeatsSkew`) plus
+`replicationVerified` are each independently perturbable in tests. Coupling ledger after R362: **397
+modules / 133,698 lines / coupledShare 0.275**, `eval` layer 257 / 94,185 / 56, deferred 60, 11
+downward edges unchanged, adapter 1.5%. `package.json` registers `eval:memory-use-calibration-gate`
+and appends its `--check` step to `pnpm check`; `host-arms.yml` mirrors two command steps and
+thirty-five line assertions; the README layer table and prose are synchronised.

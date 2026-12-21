@@ -124,6 +124,8 @@ describe('the README layer table', () => {
     expect(flat).toContain(`The ${coupled} modules that keep a scenario word outside the adapter`);
     // The count and the ordinal both have to move with the tree: "if a 26th arrives" is a claim about
     // 25, and a gate that keeps saying 25 after a 26th lands is a gate nobody re-read.
-    expect(flat).toContain(`a ${coupled + 1}th arrives`);
+    const next = coupled + 1;
+    const suffix = next % 100 >= 11 && next % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[next % 10] ?? 'th');
+    expect(flat).toContain(`a ${next}${suffix} arrives`);
   });
 });

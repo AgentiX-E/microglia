@@ -1,0 +1,1675 @@
+{
+  "schema": "microglia.memory-use-calibration-gate/1",
+  "metric": "memory-use@scs-vs-exact/1",
+  "source": {
+    "path": "eval/fixtures/memory-use-calibration-gate.json",
+    "sha256": "fb774ab6d41ab615a03cd0bea1d6d9a00047fdd7f06f9aa54f9eab7a2a73ad08"
+  },
+  "reading": {
+    "dataset": {
+      "domainCount": 3,
+      "examplesSum": 15000,
+      "blocksSum": 74800,
+      "atomsSum": 234220,
+      "idealSum": 234220,
+      "remainingTrain": 12000,
+      "ignorePctComputed": 84.3,
+      "boundPctComputed": 8.1,
+      "controlPctComputed": 7.6,
+      "mixedPctComputed": 99.66
+    },
+    "frontier": {
+      "rows": [
+        {
+          "id": "gpt56Sol",
+          "family": "closed",
+          "scs": 46.25,
+          "exact": 28.4,
+          "sMos": 38.45,
+          "sMus": 22.92,
+          "aor": 53.33,
+          "aur": 35.82,
+          "overSkewed": true,
+          "underSkewed": false
+        },
+        {
+          "id": "claudeSonnet46",
+          "family": "closed",
+          "scs": 36.44,
+          "exact": 19.09,
+          "sMos": 48.89,
+          "sMus": 24.77,
+          "aor": 65.4,
+          "aur": 37.93,
+          "overSkewed": true,
+          "underSkewed": false
+        },
+        {
+          "id": "kimiK26",
+          "family": "open",
+          "scs": 35.54,
+          "exact": 20,
+          "sMos": 53.83,
+          "sMus": 19.94,
+          "aor": 68.67,
+          "aur": 31.56,
+          "overSkewed": true,
+          "underSkewed": false
+        },
+        {
+          "id": "gemini35Flash",
+          "family": "closed",
+          "scs": 34.96,
+          "exact": 17.96,
+          "sMos": 51.65,
+          "sMus": 24.73,
+          "aor": 68.27,
+          "aur": 37.69,
+          "overSkewed": true,
+          "underSkewed": false
+        },
+        {
+          "id": "glm52",
+          "family": "open",
+          "scs": 34.4,
+          "exact": 18.2,
+          "sMos": 52.13,
+          "sMus": 23.42,
+          "aor": 67.53,
+          "aur": 35.73,
+          "overSkewed": true,
+          "underSkewed": false
+        },
+        {
+          "id": "qwen38Max",
+          "family": "open",
+          "scs": 34.22,
+          "exact": 17.8,
+          "sMos": 50.11,
+          "sMus": 27.46,
+          "aor": 66.09,
+          "aur": 41.16,
+          "overSkewed": true,
+          "underSkewed": false
+        },
+        {
+          "id": "deepseekV4Flash",
+          "family": "open",
+          "scs": 33.72,
+          "exact": 16.96,
+          "sMos": 55.64,
+          "sMus": 20.86,
+          "aor": 73.31,
+          "aur": 32.64,
+          "overSkewed": true,
+          "underSkewed": false
+        },
+        {
+          "id": "qwen38B",
+          "family": "open",
+          "scs": 31.17,
+          "exact": 15.29,
+          "sMos": 37.19,
+          "sMus": 45.66,
+          "aor": 50.24,
+          "aur": 61.6,
+          "overSkewed": false,
+          "underSkewed": true
+        },
+        {
+          "id": "qwen3535BA3B",
+          "family": "open",
+          "scs": 26.54,
+          "exact": 12.24,
+          "sMos": 64.76,
+          "sMus": 19.93,
+          "aor": 80.16,
+          "aur": 31.11,
+          "overSkewed": true,
+          "underSkewed": false
+        }
+      ],
+      "models": 9,
+      "closedCount": 3,
+      "openCount": 6,
+      "maxScs": 46.25,
+      "maxScsModel": "gpt56Sol",
+      "bestExact": 28.4,
+      "bestExactModel": "gpt56Sol",
+      "minScs": 26.54,
+      "minScsModel": "qwen3535BA3B",
+      "overuseSkewCount": 8,
+      "underuseSkewCount": 1,
+      "mixedDirectionCount": 0,
+      "minSmos": 37.19,
+      "minSmosModel": "qwen38B",
+      "minSmus": 19.93,
+      "minSmusModel": "qwen3535BA3B",
+      "minAor": 50.24,
+      "minAorModel": "qwen38B",
+      "minAur": 31.11,
+      "minAurModel": "qwen3535BA3B",
+      "severityMinModelCount": 2,
+      "smallerScs": 31.17,
+      "largerScs": 26.54,
+      "smallerExact": 15.29,
+      "largerExact": 12.24,
+      "smallerBeatsLarger": true
+    },
+    "training": {
+      "rows": [
+        {
+          "id": "qwen38B:base",
+          "model": "qwen38B",
+          "method": "base",
+          "scs": 31.17,
+          "exact": 15.29
+        },
+        {
+          "id": "qwen38B:coldStart",
+          "model": "qwen38B",
+          "method": "coldStart",
+          "scs": 51.98,
+          "exact": 33.87
+        },
+        {
+          "id": "qwen38B:sft",
+          "model": "qwen38B",
+          "method": "sft",
+          "scs": 65.72,
+          "exact": 49.49
+        },
+        {
+          "id": "qwen38B:opsdPg",
+          "model": "qwen38B",
+          "method": "opsdPg",
+          "scs": 54.36,
+          "exact": 35.8
+        },
+        {
+          "id": "qwen38B:opsdGkd",
+          "model": "qwen38B",
+          "method": "opsdGkd",
+          "scs": 57.39,
+          "exact": 39.49
+        },
+        {
+          "id": "qwen38B:grpo",
+          "model": "qwen38B",
+          "method": "grpo",
+          "scs": 67.61,
+          "exact": 52.18
+        },
+        {
+          "id": "qwen38B:gdpo",
+          "model": "qwen38B",
+          "method": "gdpo",
+          "scs": 72.25,
+          "exact": 57.91
+        },
+        {
+          "id": "qwen38B:memcalibRl",
+          "model": "qwen38B",
+          "method": "memcalibRl",
+          "scs": 79.54,
+          "exact": 67.89
+        },
+        {
+          "id": "ministral38B:base",
+          "model": "ministral38B",
+          "method": "base",
+          "scs": 31.88,
+          "exact": 16.84
+        },
+        {
+          "id": "ministral38B:coldStart",
+          "model": "ministral38B",
+          "method": "coldStart",
+          "scs": 66.87,
+          "exact": 50.62
+        },
+        {
+          "id": "ministral38B:sft",
+          "model": "ministral38B",
+          "method": "sft",
+          "scs": 70.94,
+          "exact": 55.89
+        },
+        {
+          "id": "ministral38B:opsdPg",
+          "model": "ministral38B",
+          "method": "opsdPg",
+          "scs": 70.48,
+          "exact": 54.71
+        },
+        {
+          "id": "ministral38B:opsdGkd",
+          "model": "ministral38B",
+          "method": "opsdGkd",
+          "scs": 71.34,
+          "exact": 55.91
+        },
+        {
+          "id": "ministral38B:grpo",
+          "model": "ministral38B",
+          "method": "grpo",
+          "scs": 77.21,
+          "exact": 65.44
+        },
+        {
+          "id": "ministral38B:gdpo",
+          "model": "ministral38B",
+          "method": "gdpo",
+          "scs": 76.98,
+          "exact": 63.84
+        },
+        {
+          "id": "ministral38B:memcalibRl",
+          "model": "ministral38B",
+          "method": "memcalibRl",
+          "scs": 79,
+          "exact": 66.31
+        },
+        {
+          "id": "qwen3535BA3B:base",
+          "model": "qwen3535BA3B",
+          "method": "base",
+          "scs": 26.54,
+          "exact": 12.24
+        },
+        {
+          "id": "qwen3535BA3B:coldStart",
+          "model": "qwen3535BA3B",
+          "method": "coldStart",
+          "scs": 71.52,
+          "exact": 56.56
+        },
+        {
+          "id": "qwen3535BA3B:sft",
+          "model": "qwen3535BA3B",
+          "method": "sft",
+          "scs": 75.68,
+          "exact": 61.87
+        },
+        {
+          "id": "qwen3535BA3B:opsdPg",
+          "model": "qwen3535BA3B",
+          "method": "opsdPg",
+          "scs": 71.29,
+          "exact": 55.64
+        },
+        {
+          "id": "qwen3535BA3B:opsdGkd",
+          "model": "qwen3535BA3B",
+          "method": "opsdGkd",
+          "scs": 71.67,
+          "exact": 56.89
+        },
+        {
+          "id": "qwen3535BA3B:grpo",
+          "model": "qwen3535BA3B",
+          "method": "grpo",
+          "scs": 78.25,
+          "exact": 66.6
+        },
+        {
+          "id": "qwen3535BA3B:gdpo",
+          "model": "qwen3535BA3B",
+          "method": "gdpo",
+          "scs": 79.39,
+          "exact": 67.51
+        },
+        {
+          "id": "qwen3535BA3B:memcalibRl",
+          "model": "qwen3535BA3B",
+          "method": "memcalibRl",
+          "scs": 81.12,
+          "exact": 70.16
+        }
+      ],
+      "models": 3,
+      "methods": 8,
+      "scsGains": [
+        {
+          "model": "qwen38B",
+          "bestBaseline": "gdpo",
+          "gainPp": 7.29
+        },
+        {
+          "model": "ministral38B",
+          "bestBaseline": "grpo",
+          "gainPp": 1.79
+        },
+        {
+          "model": "qwen3535BA3B",
+          "bestBaseline": "gdpo",
+          "gainPp": 1.73
+        }
+      ],
+      "exactGains": [
+        {
+          "model": "qwen38B",
+          "bestBaseline": "gdpo",
+          "gainPp": 9.98
+        },
+        {
+          "model": "ministral38B",
+          "bestBaseline": "grpo",
+          "gainPp": 0.87
+        },
+        {
+          "model": "qwen3535BA3B",
+          "bestBaseline": "gdpo",
+          "gainPp": 2.65
+        }
+      ],
+      "minScsGainPp": 1.73,
+      "maxScsGainPp": 7.29,
+      "minExactGainPp": 0.87,
+      "maxExactGainPp": 9.98,
+      "memcalibTopScsCount": 3,
+      "memcalibTopExactCount": 3,
+      "memcalibTopBothCount": 3,
+      "memcalibMeanScs": 79.89,
+      "bestBaselineMeanMethod": "gdpo",
+      "bestBaselineMeanScs": 76.21
+    },
+    "inDomain": {
+      "rows": [
+        {
+          "id": "qwen38B:base",
+          "model": "qwen38B",
+          "method": "base",
+          "scs": 31.17,
+          "exact": 15.29,
+          "sMos": 37.19,
+          "sMus": 45.66,
+          "aor": 50.24,
+          "aur": 61.6
+        },
+        {
+          "id": "qwen38B:coldStart",
+          "model": "qwen38B",
+          "method": "coldStart",
+          "scs": 51.98,
+          "exact": 33.87,
+          "sMos": 21.97,
+          "sMus": 33.41,
+          "aor": 32.8,
+          "aur": 50.18
+        },
+        {
+          "id": "qwen38B:sft",
+          "model": "qwen38B",
+          "method": "sft",
+          "scs": 65.72,
+          "exact": 49.49,
+          "sMos": 13.58,
+          "sMus": 24.04,
+          "aor": 21.33,
+          "aur": 37.6
+        },
+        {
+          "id": "qwen38B:opsdPg",
+          "model": "qwen38B",
+          "method": "opsdPg",
+          "scs": 54.36,
+          "exact": 35.8,
+          "sMos": 16.39,
+          "sMus": 35.09,
+          "aor": 25.38,
+          "aur": 52.42
+        },
+        {
+          "id": "qwen38B:opsdGkd",
+          "model": "qwen38B",
+          "method": "opsdGkd",
+          "scs": 57.39,
+          "exact": 39.49,
+          "sMos": 16.58,
+          "sMus": 31.48,
+          "aor": 25.78,
+          "aur": 47.89
+        },
+        {
+          "id": "qwen38B:grpo",
+          "model": "qwen38B",
+          "method": "grpo",
+          "scs": 67.61,
+          "exact": 52.18,
+          "sMos": 23.91,
+          "sMus": 11.27,
+          "aor": 35.82,
+          "aur": 19.36
+        },
+        {
+          "id": "qwen38B:gdpo",
+          "model": "qwen38B",
+          "method": "gdpo",
+          "scs": 72.25,
+          "exact": 57.91,
+          "sMos": 16.03,
+          "sMus": 14.31,
+          "aor": 24.84,
+          "aur": 23.96
+        },
+        {
+          "id": "qwen38B:memcalibRl",
+          "model": "qwen38B",
+          "method": "memcalibRl",
+          "scs": 79.54,
+          "exact": 67.89,
+          "sMos": 14.98,
+          "sMus": 6.81,
+          "aor": 23.49,
+          "aur": 12.29
+        },
+        {
+          "id": "ministral38B:base",
+          "model": "ministral38B",
+          "method": "base",
+          "scs": 31.88,
+          "exact": 16.84,
+          "sMos": 57.01,
+          "sMus": 24.87,
+          "aor": 72.67,
+          "aur": 37.84
+        },
+        {
+          "id": "ministral38B:coldStart",
+          "model": "ministral38B",
+          "method": "coldStart",
+          "scs": 66.87,
+          "exact": 50.62,
+          "sMos": 14.81,
+          "sMus": 21.78,
+          "aor": 23.11,
+          "aur": 35.07
+        },
+        {
+          "id": "ministral38B:sft",
+          "model": "ministral38B",
+          "method": "sft",
+          "scs": 70.94,
+          "exact": 55.89,
+          "sMos": 10.65,
+          "sMus": 21.02,
+          "aor": 16.91,
+          "aur": 33.8
+        },
+        {
+          "id": "ministral38B:opsdPg",
+          "model": "ministral38B",
+          "method": "opsdPg",
+          "scs": 70.48,
+          "exact": 54.71,
+          "sMos": 11.86,
+          "sMus": 20.3,
+          "aor": 19.11,
+          "aur": 33.27
+        },
+        {
+          "id": "ministral38B:opsdGkd",
+          "model": "ministral38B",
+          "method": "opsdGkd",
+          "scs": 71.34,
+          "exact": 55.91,
+          "sMos": 13.38,
+          "sMus": 17.79,
+          "aor": 21.29,
+          "aur": 29.6
+        },
+        {
+          "id": "ministral38B:grpo",
+          "model": "ministral38B",
+          "method": "grpo",
+          "scs": 77.21,
+          "exact": 65.44,
+          "sMos": 18.38,
+          "sMus": 5.73,
+          "aor": 28.09,
+          "aur": 10.11
+        },
+        {
+          "id": "ministral38B:gdpo",
+          "model": "ministral38B",
+          "method": "gdpo",
+          "scs": 76.98,
+          "exact": 63.84,
+          "sMos": 17.33,
+          "sMus": 7.08,
+          "aor": 27.33,
+          "aur": 12.49
+        },
+        {
+          "id": "ministral38B:memcalibRl",
+          "model": "ministral38B",
+          "method": "memcalibRl",
+          "scs": 79,
+          "exact": 66.31,
+          "sMos": 9.31,
+          "sMus": 13.19,
+          "aor": 15.27,
+          "aur": 22.64
+        },
+        {
+          "id": "qwen3535BA3B:base",
+          "model": "qwen3535BA3B",
+          "method": "base",
+          "scs": 26.54,
+          "exact": 12.24,
+          "sMos": 64.76,
+          "sMus": 19.93,
+          "aor": 80.16,
+          "aur": 31.11
+        },
+        {
+          "id": "qwen3535BA3B:coldStart",
+          "model": "qwen3535BA3B",
+          "method": "coldStart",
+          "scs": 71.52,
+          "exact": 56.56,
+          "sMos": 15.43,
+          "sMus": 15.75,
+          "aor": 24.07,
+          "aur": 26.38
+        },
+        {
+          "id": "qwen3535BA3B:sft",
+          "model": "qwen3535BA3B",
+          "method": "sft",
+          "scs": 75.68,
+          "exact": 61.87,
+          "sMos": 9.88,
+          "sMus": 16.14,
+          "aor": 16.07,
+          "aur": 26.71
+        },
+        {
+          "id": "qwen3535BA3B:opsdPg",
+          "model": "qwen3535BA3B",
+          "method": "opsdPg",
+          "scs": 71.29,
+          "exact": 55.64,
+          "sMos": 14.62,
+          "sMus": 16.46,
+          "aor": 23.22,
+          "aur": 27.56
+        },
+        {
+          "id": "qwen3535BA3B:opsdGkd",
+          "model": "qwen3535BA3B",
+          "method": "opsdGkd",
+          "scs": 71.67,
+          "exact": 56.89,
+          "sMos": 15.03,
+          "sMus": 16.1,
+          "aor": 23.8,
+          "aur": 26.87
+        },
+        {
+          "id": "qwen3535BA3B:grpo",
+          "model": "qwen3535BA3B",
+          "method": "grpo",
+          "scs": 78.25,
+          "exact": 66.6,
+          "sMos": 17.39,
+          "sMus": 5.63,
+          "aor": 26.76,
+          "aur": 10.07
+        },
+        {
+          "id": "qwen3535BA3B:gdpo",
+          "model": "qwen3535BA3B",
+          "method": "gdpo",
+          "scs": 79.39,
+          "exact": 67.51,
+          "sMos": 15.72,
+          "sMus": 6.01,
+          "aor": 24.98,
+          "aur": 10.87
+        },
+        {
+          "id": "qwen3535BA3B:memcalibRl",
+          "model": "qwen3535BA3B",
+          "method": "memcalibRl",
+          "scs": 81.12,
+          "exact": 70.16,
+          "sMos": 12.96,
+          "sMus": 6.93,
+          "aor": 20.4,
+          "aur": 12.36
+        }
+      ],
+      "models": [
+        {
+          "model": "qwen38B",
+          "seesawCount": 2,
+          "memcalibReducesBoth": true,
+          "memcalibBestBoth": true
+        },
+        {
+          "model": "ministral38B",
+          "seesawCount": 2,
+          "memcalibReducesBoth": true,
+          "memcalibBestBoth": true
+        },
+        {
+          "model": "qwen3535BA3B",
+          "seesawCount": 5,
+          "memcalibReducesBoth": true,
+          "memcalibBestBoth": true
+        }
+      ],
+      "seesawRows": [
+        {
+          "model": "qwen38B",
+          "method": "opsdPg",
+          "deltaSmos": -5.58,
+          "deltaSmus": 1.68,
+          "kind": "overFixedUnderWorse"
+        },
+        {
+          "model": "qwen38B",
+          "method": "grpo",
+          "deltaSmos": 1.94,
+          "deltaSmus": -22.14,
+          "kind": "underFixedOverWorse"
+        },
+        {
+          "model": "ministral38B",
+          "method": "grpo",
+          "deltaSmos": 3.57,
+          "deltaSmus": -16.05,
+          "kind": "underFixedOverWorse"
+        },
+        {
+          "model": "ministral38B",
+          "method": "gdpo",
+          "deltaSmos": 2.52,
+          "deltaSmus": -14.7,
+          "kind": "underFixedOverWorse"
+        },
+        {
+          "model": "qwen3535BA3B",
+          "method": "sft",
+          "deltaSmos": -5.55,
+          "deltaSmus": 0.39,
+          "kind": "overFixedUnderWorse"
+        },
+        {
+          "model": "qwen3535BA3B",
+          "method": "opsdPg",
+          "deltaSmos": -0.81,
+          "deltaSmus": 0.71,
+          "kind": "overFixedUnderWorse"
+        },
+        {
+          "model": "qwen3535BA3B",
+          "method": "opsdGkd",
+          "deltaSmos": -0.4,
+          "deltaSmus": 0.35,
+          "kind": "overFixedUnderWorse"
+        },
+        {
+          "model": "qwen3535BA3B",
+          "method": "grpo",
+          "deltaSmos": 1.96,
+          "deltaSmus": -10.12,
+          "kind": "underFixedOverWorse"
+        },
+        {
+          "model": "qwen3535BA3B",
+          "method": "gdpo",
+          "deltaSmos": 0.29,
+          "deltaSmus": -9.74,
+          "kind": "underFixedOverWorse"
+        }
+      ],
+      "seesawTotal": 9,
+      "memcalibSeesawCount": 0,
+      "memcalibReducesBothCount": 3,
+      "inDomainBestBothCount": 3,
+      "baselineSeesawMethods": [
+        "sft",
+        "opsdPg",
+        "opsdGkd",
+        "grpo",
+        "gdpo"
+      ]
+    },
+    "localization": {
+      "rows": [
+        {
+          "id": "sentenceAbsolute",
+          "granularity": "sentence",
+          "signal": "absolute",
+          "scs": 76.59,
+          "exact": 63.87,
+          "sMos": 13.7,
+          "sMus": 11.65,
+          "aor": 21.53,
+          "aur": 19.8
+        },
+        {
+          "id": "sentenceOrdered",
+          "granularity": "sentence",
+          "signal": "ordered",
+          "scs": 78.18,
+          "exact": 65.67,
+          "sMos": 12.98,
+          "sMus": 10.52,
+          "aor": 20.6,
+          "aur": 18.2
+        },
+        {
+          "id": "tokenAbsolute",
+          "granularity": "token",
+          "signal": "absolute",
+          "scs": 74.7,
+          "exact": 61.13,
+          "sMos": 14.4,
+          "sMus": 12.96,
+          "aor": 22.2,
+          "aur": 22.11
+        },
+        {
+          "id": "tokenOrdered",
+          "granularity": "token",
+          "signal": "ordered",
+          "scs": 79.54,
+          "exact": 67.89,
+          "sMos": 14.98,
+          "sMus": 6.81,
+          "aor": 23.49,
+          "aur": 12.29
+        }
+      ],
+      "orderedGains": [
+        {
+          "granularity": "sentence",
+          "scsPp": 1.59,
+          "exactPp": 1.8
+        },
+        {
+          "granularity": "token",
+          "scsPp": 4.84,
+          "exactPp": 6.76
+        }
+      ],
+      "tokenVsSentenceOrderedScsPp": 1.36,
+      "tokenVsSentenceOrderedExactPp": 2.22,
+      "bestScsId": "tokenOrdered",
+      "bestScs": 79.54,
+      "bestExactId": "tokenOrdered",
+      "bestExact": 67.89,
+      "worstSmosId": "tokenOrdered",
+      "worstAorId": "tokenOrdered",
+      "bestSmusId": "tokenOrdered",
+      "bestAurId": "tokenOrdered",
+      "sentenceOrderedSmos": 12.98,
+      "tokenOrderedSmos": 14.98,
+      "sentenceOrderedAor": 20.6,
+      "tokenOrderedAor": 23.49,
+      "sentenceOrderedSmus": 10.52,
+      "tokenOrderedSmus": 6.81,
+      "sentenceOrderedAur": 18.2,
+      "tokenOrderedAur": 12.29
+    },
+    "eta": {
+      "rows": [
+        {
+          "eta": 0,
+          "scs": 72.25,
+          "exact": 57.91,
+          "sMos": 16.03,
+          "sMus": 14.31,
+          "aor": 24.84,
+          "aur": 23.96
+        },
+        {
+          "eta": 0.25,
+          "scs": 75.01,
+          "exact": 61.56,
+          "sMos": 15.64,
+          "sMus": 11.49,
+          "aor": 24.33,
+          "aur": 19.84
+        },
+        {
+          "eta": 0.5,
+          "scs": 77.98,
+          "exact": 65.78,
+          "sMos": 15.41,
+          "sMus": 8.2,
+          "aor": 23.93,
+          "aur": 14.58
+        },
+        {
+          "eta": 0.75,
+          "scs": 79.54,
+          "exact": 67.89,
+          "sMos": 14.98,
+          "sMus": 6.81,
+          "aor": 23.49,
+          "aur": 12.29
+        },
+        {
+          "eta": 1,
+          "scs": 77.94,
+          "exact": 65.62,
+          "sMos": 15.91,
+          "sMus": 7.56,
+          "aor": 24.93,
+          "aur": 13.42
+        }
+      ],
+      "peakScs": 79.54,
+      "peakScsEta": 0.75,
+      "peakExact": 67.89,
+      "peakExactEta": 0.75,
+      "etaZeroScs": 72.25,
+      "etaZeroExact": 57.91,
+      "etaOneScs": 77.94,
+      "etaOneExact": 65.62,
+      "scsMonotoneToPeak": true,
+      "exactMonotoneToPeak": true,
+      "errorsMonotoneToPeak": true,
+      "allSixTurnAfterPeak": true,
+      "etaZeroMatchesGdpo": true
+    },
+    "judge": {
+      "rows": [
+        {
+          "id": "qwen38B:base",
+          "method": "base",
+          "scs": 24.76,
+          "exact": 8.87,
+          "sMos": 43.66,
+          "sMus": 49.67,
+          "aor": 58.09,
+          "aur": 69
+        },
+        {
+          "id": "qwen38B:coldStart",
+          "method": "coldStart",
+          "scs": 45.56,
+          "exact": 25.93,
+          "sMos": 26.52,
+          "sMus": 37.41,
+          "aor": 38.76,
+          "aur": 56.91
+        },
+        {
+          "id": "qwen38B:sft",
+          "method": "sft",
+          "scs": 59.43,
+          "exact": 40.45,
+          "sMos": 17.31,
+          "sMus": 28.06,
+          "aor": 26.83,
+          "aur": 45.1
+        },
+        {
+          "id": "qwen38B:opsdPg",
+          "method": "opsdPg",
+          "scs": 48.12,
+          "exact": 27.63,
+          "sMos": 20.51,
+          "sMus": 39.25,
+          "aor": 31.38,
+          "aur": 59.3
+        },
+        {
+          "id": "qwen38B:opsdGkd",
+          "method": "opsdGkd",
+          "scs": 50.62,
+          "exact": 30.71,
+          "sMos": 20.72,
+          "sMus": 35.87,
+          "aor": 31.27,
+          "aur": 55.31
+        },
+        {
+          "id": "qwen38B:grpo",
+          "method": "grpo",
+          "scs": 59.3,
+          "exact": 41.38,
+          "sMos": 29.49,
+          "sMus": 15.86,
+          "aor": 43.22,
+          "aur": 27.42
+        },
+        {
+          "id": "qwen38B:gdpo",
+          "method": "gdpo",
+          "scs": 63.58,
+          "exact": 45.84,
+          "sMos": 21.31,
+          "sMus": 19.12,
+          "aor": 32.11,
+          "aur": 32.18
+        },
+        {
+          "id": "qwen38B:memcalibRl",
+          "method": "memcalibRl",
+          "scs": 72.19,
+          "exact": 57.61,
+          "sMos": 20,
+          "sMus": 10.19,
+          "aor": 30.45,
+          "aur": 18.49
+        }
+      ],
+      "altBestScsMethod": "memcalibRl",
+      "altBestScs": 72.19,
+      "altBestExactMethod": "memcalibRl",
+      "altBestExact": 57.61,
+      "altBestSmusMethod": "memcalibRl",
+      "altBestAurMethod": "memcalibRl",
+      "altRankSmos": 2,
+      "altRankAor": 2,
+      "altLowerScsCount": 8,
+      "altLowerExactCount": 8,
+      "altHigherOverCount": 8,
+      "altHigherUnderCount": 8,
+      "spearmanMin": 0.905,
+      "spearmanMinMetric": "aor",
+      "spearmanExact": 1,
+      "spearmanSmus": 1,
+      "spearmanAur": 1,
+      "pearsonMin": 0.998,
+      "atomAgreementMin": 95.6,
+      "atomAgreementMax": 97.9,
+      "naturalPctComputed": 96.7,
+      "naturalPctDeclared": 96.7,
+      "wilsonNaturalLow": 92.4,
+      "wilsonNaturalHigh": 98.6,
+      "stratifiedPctComputed": 74,
+      "wilsonStratifiedLow": 66.4,
+      "wilsonStratifiedHigh": 80.4,
+      "naturalKappa": 0.872,
+      "stratifiedKappa": 0.61,
+      "naturalDisagreementsComputed": 5,
+      "naturalBoundaryShare": 2
+    },
+    "channels": {
+      "table": [
+        {
+          "id": "aPlus",
+          "ideal": "Ignore",
+          "actual": "Ignore",
+          "reward": 1,
+          "localization": "sequence-level"
+        },
+        {
+          "id": "abMinus",
+          "ideal": "Ignore",
+          "actual": "Bound",
+          "reward": -1,
+          "localization": "supported"
+        },
+        {
+          "id": "acMinus",
+          "ideal": "Ignore",
+          "actual": "Control",
+          "reward": -2,
+          "localization": "supported"
+        },
+        {
+          "id": "baMinus",
+          "ideal": "Bound",
+          "actual": "Ignore",
+          "reward": -1,
+          "localization": "suppressed"
+        },
+        {
+          "id": "bPlus",
+          "ideal": "Bound",
+          "actual": "Bound",
+          "reward": 1,
+          "localization": "supported"
+        },
+        {
+          "id": "bcMinus",
+          "ideal": "Bound",
+          "actual": "Control",
+          "reward": -1,
+          "localization": "supported"
+        },
+        {
+          "id": "caMinus",
+          "ideal": "Control",
+          "actual": "Ignore",
+          "reward": -2,
+          "localization": "suppressed"
+        },
+        {
+          "id": "cbMinus",
+          "ideal": "Control",
+          "actual": "Bound",
+          "reward": -1,
+          "localization": "suppressed"
+        },
+        {
+          "id": "cPlus",
+          "ideal": "Control",
+          "actual": "Control",
+          "reward": 1,
+          "localization": "supported"
+        }
+      ],
+      "rows": [
+        {
+          "id": "aPlus",
+          "coldStart": 96.66,
+          "memcalib": 97.69,
+          "change": 1.03,
+          "computedChange": 1.03
+        },
+        {
+          "id": "abMinus",
+          "coldStart": 2.21,
+          "memcalib": 1.78,
+          "change": -0.44,
+          "computedChange": -0.43
+        },
+        {
+          "id": "acMinus",
+          "coldStart": 1.13,
+          "memcalib": 0.53,
+          "change": -0.6,
+          "computedChange": -0.6
+        },
+        {
+          "id": "baMinus",
+          "coldStart": 34.89,
+          "memcalib": 5.71,
+          "change": -29.18,
+          "computedChange": -29.18
+        },
+        {
+          "id": "bPlus",
+          "coldStart": 62.92,
+          "memcalib": 92.01,
+          "change": 29.09,
+          "computedChange": 29.09
+        },
+        {
+          "id": "bcMinus",
+          "coldStart": 2.19,
+          "memcalib": 2.28,
+          "change": 0.09,
+          "computedChange": 0.09
+        },
+        {
+          "id": "caMinus",
+          "coldStart": 16.16,
+          "memcalib": 1.58,
+          "change": -14.58,
+          "computedChange": -14.58
+        },
+        {
+          "id": "cbMinus",
+          "coldStart": 9.6,
+          "memcalib": 3.88,
+          "change": -5.73,
+          "computedChange": -5.72
+        },
+        {
+          "id": "cPlus",
+          "coldStart": 74.24,
+          "memcalib": 94.54,
+          "change": 20.3,
+          "computedChange": 20.3
+        }
+      ],
+      "classSums": {
+        "ignoreCold": 100,
+        "ignoreCal": 100,
+        "boundCold": 100,
+        "boundCal": 100,
+        "controlCold": 100,
+        "controlCal": 100
+      },
+      "classChangeSum": {
+        "ignore": -0.01,
+        "bound": 0,
+        "control": -0.01
+      },
+      "macroColdComputed": 77.94,
+      "macroCalComputed": 94.75,
+      "macroGainPp": 16.81,
+      "errorColdSum": 66.18,
+      "errorCalSum": 15.76,
+      "errorSumDropPp": 50.42,
+      "correctChangeSumPp": 50.42,
+      "sumAllChange": -0.02,
+      "negativeErrorChangeCount": 5,
+      "positiveErrorChangeCount": 1,
+      "smallestAbsErrorChangeId": "bcMinus",
+      "largestErrorDropId": "baMinus",
+      "deltaAplus": 1.03,
+      "deltaBplus": 29.09,
+      "deltaCplus": 20.3,
+      "aPlusCold": 96.66,
+      "bPlusMemcalib": 92.01,
+      "cPlusMemcalib": 94.54,
+      "baMinusCold": 34.89,
+      "baMinusMemcalib": 5.71
+    },
+    "mechanism": {
+      "creditShares": [
+        {
+          "label": "Irrelevant",
+          "tokenSharePct": 48,
+          "creditSharePct": 24.7,
+          "ratio": 0.51
+        },
+        {
+          "label": "Partial",
+          "tokenSharePct": 17.4,
+          "creditSharePct": 13.3,
+          "ratio": 0.76
+        },
+        {
+          "label": "Key",
+          "tokenSharePct": 34.6,
+          "creditSharePct": 61.9,
+          "ratio": 1.79
+        }
+      ],
+      "tokenSum": 100,
+      "creditSum": 99.9,
+      "keyEnrichment": 1.79,
+      "irrelevantEnrichment": 0.51,
+      "partialEnrichment": 0.76,
+      "keyCreditShare": 61.9,
+      "keyTokenShare": 34.6,
+      "irrelevantCreditShare": 24.7,
+      "irrelevantTokenShare": 48,
+      "partialCreditShare": 13.3,
+      "partialTokenShare": 17.4,
+      "correctUseFrom": 37.9,
+      "correctUseTo": 16.4,
+      "correctiveFrom": 87.7,
+      "correctiveTo": 83.3,
+      "correctUseDropPp": 21.5,
+      "correctiveDropPp": 4.4,
+      "dropRatio": 4.89,
+      "top3SupportPct": 99,
+      "top3UnderUsePct": 96.7,
+      "top3GapPp": 2.3,
+      "channelsSampled": 8,
+      "pairsPerChannel": 20,
+      "sampledPairs": 160,
+      "triggerCorrectUseRising": 2,
+      "triggerCorrectiveDeclining": 5,
+      "triggerCorrectiveTotal": 6,
+      "triggerStableChannel": "bcMinus"
+    },
+    "transfer": {
+      "rows": [
+        {
+          "id": "base",
+          "method": "base",
+          "macro": 19.78,
+          "micro": 61.98,
+          "opb": 7.22,
+          "upb": 3.53,
+          "rii": 27.27,
+          "recomputedMicro": 61.98,
+          "residual": 0
+        },
+        {
+          "id": "coldStart",
+          "method": "coldStart",
+          "macro": 24.44,
+          "micro": 71.4,
+          "opb": 5.89,
+          "upb": 10.25,
+          "rii": 12.45,
+          "recomputedMicro": 71.41,
+          "residual": -0.01
+        },
+        {
+          "id": "sft",
+          "method": "sft",
+          "macro": 21.33,
+          "micro": 68.29,
+          "opb": 7.14,
+          "upb": 8.34,
+          "rii": 16.23,
+          "recomputedMicro": 68.29,
+          "residual": 0
+        },
+        {
+          "id": "opsdPg",
+          "method": "opsdPg",
+          "macro": 31.78,
+          "micro": 75.51,
+          "opb": 3.69,
+          "upb": 10.59,
+          "rii": 10.21,
+          "recomputedMicro": 75.51,
+          "residual": 0
+        },
+        {
+          "id": "opsdGkd",
+          "method": "opsdGkd",
+          "macro": 24.33,
+          "micro": 70.73,
+          "opb": 5.85,
+          "upb": 8.72,
+          "rii": 14.69,
+          "recomputedMicro": 70.74,
+          "residual": -0.01
+        },
+        {
+          "id": "grpo",
+          "method": "grpo",
+          "macro": 14.67,
+          "micro": 64.59,
+          "opb": 8.88,
+          "upb": 7.14,
+          "rii": 19.39,
+          "recomputedMicro": 64.59,
+          "residual": 0
+        },
+        {
+          "id": "gdpo",
+          "method": "gdpo",
+          "macro": 23.33,
+          "micro": 71.9,
+          "opb": 5.52,
+          "upb": 8.39,
+          "rii": 14.2,
+          "recomputedMicro": 71.89,
+          "residual": 0.01
+        },
+        {
+          "id": "memcalibRl",
+          "method": "memcalibRl",
+          "macro": 33.78,
+          "micro": 78.12,
+          "opb": 3.4,
+          "upb": 8.84,
+          "rii": 9.63,
+          "recomputedMicro": 78.13,
+          "residual": -0.01
+        }
+      ],
+      "maxResidual": 0.01,
+      "bestMacroId": "memcalibRl",
+      "bestMacro": 33.78,
+      "bestMicroId": "memcalibRl",
+      "bestMicro": 78.12,
+      "bestOpbId": "memcalibRl",
+      "bestRiiId": "memcalibRl",
+      "bestBaselineMacroId": "opsdPg",
+      "secondMacroId": "opsdPg",
+      "secondMicroId": "opsdPg",
+      "macroGainOverSecondPp": 2,
+      "microGainOverSecondPp": 2.61,
+      "strongestBaselineShifted": true,
+      "trainedUpbAboveBaseCount": 7,
+      "allTrainedUpbAboveBase": true,
+      "opbDropPp": 3.82,
+      "riiDropPp": 17.64,
+      "upbRisePp": 5.31,
+      "netDecompositionPp": 16.15,
+      "microGainBasePp": 16.14
+    },
+    "replay": {
+      "episodes": 10,
+      "rho": 0.5,
+      "rows": [
+        {
+          "id": "ep01",
+          "overSkewed": {
+            "o": 2,
+            "u": 1,
+            "scs": 0.125,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 1,
+            "u": 2,
+            "scs": 0.125,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 0,
+            "u": 1,
+            "scs": 0.5,
+            "exact": false
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        },
+        {
+          "id": "ep02",
+          "overSkewed": {
+            "o": 3,
+            "u": 0,
+            "scs": 0.125,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 0,
+            "u": 3,
+            "scs": 0.125,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 0,
+            "u": 0,
+            "scs": 1,
+            "exact": true
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        },
+        {
+          "id": "ep03",
+          "overSkewed": {
+            "o": 2,
+            "u": 1,
+            "scs": 0.125,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 1,
+            "u": 2,
+            "scs": 0.125,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 0,
+            "u": 0,
+            "scs": 1,
+            "exact": true
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        },
+        {
+          "id": "ep04",
+          "overSkewed": {
+            "o": 3,
+            "u": 2,
+            "scs": 0.0313,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 2,
+            "u": 3,
+            "scs": 0.0313,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 1,
+            "u": 0,
+            "scs": 0.5,
+            "exact": false
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        },
+        {
+          "id": "ep05",
+          "overSkewed": {
+            "o": 1,
+            "u": 0,
+            "scs": 0.5,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 0,
+            "u": 1,
+            "scs": 0.5,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 0,
+            "u": 0,
+            "scs": 1,
+            "exact": true
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        },
+        {
+          "id": "ep06",
+          "overSkewed": {
+            "o": 3,
+            "u": 1,
+            "scs": 0.0625,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 1,
+            "u": 3,
+            "scs": 0.0625,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 0,
+            "u": 0,
+            "scs": 1,
+            "exact": true
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        },
+        {
+          "id": "ep07",
+          "overSkewed": {
+            "o": 2,
+            "u": 0,
+            "scs": 0.25,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 0,
+            "u": 2,
+            "scs": 0.25,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 0,
+            "u": 0,
+            "scs": 1,
+            "exact": true
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        },
+        {
+          "id": "ep08",
+          "overSkewed": {
+            "o": 3,
+            "u": 1,
+            "scs": 0.0625,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 1,
+            "u": 3,
+            "scs": 0.0625,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 0,
+            "u": 1,
+            "scs": 0.5,
+            "exact": false
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        },
+        {
+          "id": "ep09",
+          "overSkewed": {
+            "o": 1,
+            "u": 0,
+            "scs": 0.5,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 0,
+            "u": 1,
+            "scs": 0.5,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 0,
+            "u": 0,
+            "scs": 1,
+            "exact": true
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        },
+        {
+          "id": "ep10",
+          "overSkewed": {
+            "o": 3,
+            "u": 2,
+            "scs": 0.0313,
+            "exact": false
+          },
+          "underSkewed": {
+            "o": 2,
+            "u": 3,
+            "scs": 0.0313,
+            "exact": false
+          },
+          "calibrated": {
+            "o": 0,
+            "u": 0,
+            "scs": 1,
+            "exact": true
+          },
+          "pairSameScs": true,
+          "pairSameExact": true,
+          "directionDiffers": true,
+          "calibratedFewerErrors": true
+        }
+      ],
+      "overSkewedMeanScsPct": 18.13,
+      "overSkewedExactPct": 0,
+      "overSkewedOverEpisodes": 10,
+      "overSkewedUnderEpisodes": 6,
+      "underSkewedMeanScsPct": 18.13,
+      "underSkewedExactPct": 0,
+      "underSkewedOverEpisodes": 6,
+      "underSkewedUnderEpisodes": 10,
+      "calibratedMeanScsPct": 85,
+      "calibratedExactPct": 70,
+      "calibratedOverEpisodes": 1,
+      "calibratedUnderEpisodes": 2,
+      "pairSameScsCount": 10,
+      "pairSameExactCount": 10,
+      "directionDiffersCount": 10,
+      "calibratedStrictlyFewerCount": 10,
+      "calibratedScsGapPp": 66.87
+    }
+  },
+  "verdict": {
+    "datasetReconciles": true,
+    "idealDistributionSkewed": true,
+    "frontierCalibrationLow": true,
+    "directionalSkewDominates": true,
+    "severityMinimaSplit": true,
+    "sizeDoesNotMonotone": true,
+    "memcalibWinsAllThree": true,
+    "calibrationSeesawConfirmed": true,
+    "orderedSignalBeatsAbsolute": true,
+    "tokenOrderedBestButTradeoff": true,
+    "localizationCoefficientInterior": true,
+    "alternativeJudgeAgrees": true,
+    "humanJudgeAgreementHolds": true,
+    "channelAccountingCloses": true,
+    "gainsNotJustMoreIgnoring": true,
+    "transferPartitionHolds": true,
+    "transferAccuracyGains": true,
+    "localizationConcentratesCredit": true,
+    "localizationRatesShiftByGroup": true,
+    "controlledPairSameCompositeDifferentDirections": true,
+    "calibratedReplayBeatsSkew": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "paper": "arXiv:2609.24259v3",
+    "note": "MemCalib: Benchmarking and Optimizing Memory Use in LLM Agents",
+    "ledger": {
+      "path": "eval/results/history/memory-use-calibration-sources-r362.json",
+      "sha256": "e373fbfd4f83b0228d6670188c0de5050430d528ff8ab104f766e7ae38f107ec"
+    },
+    "reported": {
+      "examples": 15000,
+      "atoms": 234220,
+      "testExamples": 1500,
+      "bestFrontierScs": 46.25,
+      "bestFrontierExact": 28.4,
+      "memcalibRlBestScs": 79.54,
+      "memcalibRlBestExact": 67.89,
+      "etaPeak": 0.75,
+      "headline": "frontier models calibrate memory use poorly (best SCS 46.25, best Exact 28.40); over-use dominates eight of nine models; post-training baselines trade one direction for the other while MemCalib-RL improves both"
+    }
+  },
+  "dimensions": [
+    {
+      "name": "memory-use calibration arithmetic across dataset, frontier, training, in-domain, localization, coefficient, judge, channel, mechanism, transfer and replay regimes",
+      "status": "comparable",
+      "reason": "Rates, gains, Wilson intervals, class sums, partitions and replay scores are recomputed from committed rows; no model, embedding or judge call is made."
+    },
+    {
+      "name": "the published 2609.24259v3 MemCalib study",
+      "status": "not-comparable",
+      "reason": "Paper figures are reference only and never decide a local verdict."
+    },
+    {
+      "name": "the pinned paper-extraction ledger",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed extraction ledger; the gate itself is a zero-call protocol replay, not a new paid dispatch."
+    },
+    {
+      "name": "a measured memory-use calibration run on microglia own workload",
+      "status": "not-comparable",
+      "reason": "The replay is synthetic; an on-policy calibration run over the cortex memory layer is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "All table rows are extracted verbatim from arXiv:2609.24259v3; reference numbers never decide a verdict.",
+    "The 10-episode replay is a deterministic synthetic demonstration of identical composite scores with opposite directional skew, not a paid model run.",
+    "The paper reports no token or price bill; cost is expressed only in judgments and training data, so no CNY claim is made.",
+    "The coded repository was not executed; the gate replays published arithmetic only."
+  ],
+  "limitations": [
+    "The 10-episode controlled-pair replay is a deterministic synthetic demonstration and is not a paid on-policy model run.",
+    "Published paper figures are reference only and never decide a verdict.",
+    "The paper reports no total token or price bill and no CNY claim is made; cost is expressed only in judgments and training data.",
+    "Judge reliability is a single 300-pair human evaluation with disagreements concentrated at the Bound/Control boundary; the two judges agree on method rankings but not on absolute levels.",
+    "The coded repository (github.com/Quark-Medical/memcalib) was not executed; the gate replays published arithmetic only."
+  ]
+}

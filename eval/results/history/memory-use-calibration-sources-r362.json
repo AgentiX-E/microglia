@@ -1,0 +1,931 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R362",
+  "paper": {
+    "title": "MemCalib: Benchmarking and Optimizing Memory Use in LLM Agents",
+    "authors": [
+      "Ruike Cao",
+      "Fanyu Zhao",
+      "Fugen Yao",
+      "Liang Dong",
+      "Jian Xu",
+      "Yifei Zhao",
+      "Han Zhang",
+      "Li Xiao"
+    ],
+    "affiliations": [
+      "University of Science and Technology of China",
+      "Qwen Business Unit of Alibaba",
+      "Fudan University"
+    ],
+    "arxiv": "arXiv:2609.24259v3",
+    "url": "https://arxiv.org/abs/2609.24259",
+    "submitted": "2026-09-21",
+    "updated": "2026-10-08",
+    "venue": "arXiv preprint (cs.LG)",
+    "code": "https://github.com/Quark-Medical/memcalib"
+  },
+  "protocol": {
+    "problem": "memory-system effectiveness depends on whether the LLM gives each in-context memory proposition the appropriate degree of influence; models over-use or under-use memory instead of matching each atomic proposition to its target level",
+    "dataset": "15,000 examples (13,500 train / 1,500 disjoint test; 1,500 validation held out of train) across health, general assistance and coding; 74,800 memory blocks and 234,220 atomic propositions; both judges must pass all 15,000 (Qwen3.7-Max annotation plus DeepSeek-V4-Pro review)",
+    "metrics": {
+      "useLevels": "Ignore (rank 0), Bound (rank 1), Control (rank 2); each atom has an ideal use level for the current query",
+      "overUseTotal": "O = sum over atoms of max(rank(actual) - rank(ideal), 0)",
+      "underUseTotal": "U = sum over atoms of max(rank(ideal) - rank(actual), 0)",
+      "scs": "mean over episodes of rho^(O+U), rho = 0.5; higher is better",
+      "exact": "share of episodes with O + U = 0; higher is better",
+      "sMOS": "mean over episodes of 1 - rho^O (over-use severity); lower is better",
+      "sMUS": "mean over episodes of 1 - rho^U (under-use severity); lower is better",
+      "aor": "any-over-use rate: share of episodes with O > 0; lower is better",
+      "aur": "any-under-use rate: share of episodes with U > 0; lower is better"
+    },
+    "conditions": {
+      "granularity": "sentence-level vs token-level credit redistribution",
+      "signal": "ordered bidirectional counterfactual signal vs absolute-magnitude signal",
+      "eta": "localization coefficient in {0, 0.25, 0.5, 0.75, 1.0}; eta = 0 reduces to GDPO",
+      "judge": "LLM-as-a-judge DeepSeek-V4-Pro (primary) and Qwen3.8-Max (alternative); non-thinking, temperature 1 (top-p 1)"
+    },
+    "statistics": "all reported values are means and standard deviations over three independent seeds; human-agreement Wilson 95% intervals recomputed from counts",
+    "cost": "the paper reports no token, USD or CNY bill and no inference cost table; evaluation cost is expressed only in judgments (three seeds per item) and training data construction, so no CNY claim is made"
+  },
+  "findings": {
+    "dataset": {
+      "totalExamples": 15000,
+      "trainExamples": 13500,
+      "testExamples": 1500,
+      "validationExamples": 1500,
+      "sftExamples": 12000,
+      "rlColdStartExamples": 4000,
+      "rlTrainExamples": 8000,
+      "domains": [
+        {
+          "domain": "health",
+          "examples": 7500,
+          "blocks": 37400,
+          "atoms": 117110
+        },
+        {
+          "domain": "general",
+          "examples": 3750,
+          "blocks": 18700,
+          "atoms": 58495
+        },
+        {
+          "domain": "coding",
+          "examples": 3750,
+          "blocks": 18700,
+          "atoms": 58615
+        }
+      ],
+      "totalBlocks": 74800,
+      "totalAtoms": 234220,
+      "ignoreAtoms": 197510,
+      "boundAtoms": 18943,
+      "controlAtoms": 17767,
+      "ignorePct": 84.3,
+      "boundPct": 8.1,
+      "controlPct": 7.6,
+      "mixedTargetBlocks": 20097,
+      "examplesWithMixed": 14949,
+      "examplesWithMixedPct": 99.66,
+      "atomsPerBlockMin": 1,
+      "atomsPerBlockMax": 20,
+      "atomsPerExampleMin": 6,
+      "atomsPerExampleMax": 63,
+      "hardIgnorePerExample": 1,
+      "pilotSamples": 50,
+      "minHumanPassPct": 90
+    },
+    "frontier": {
+      "gpt56Sol": {
+        "family": "closed",
+        "scs": 46.25,
+        "exact": 28.4,
+        "sMos": 38.45,
+        "sMus": 22.92,
+        "aor": 53.33,
+        "aur": 35.82
+      },
+      "claudeSonnet46": {
+        "family": "closed",
+        "scs": 36.44,
+        "exact": 19.09,
+        "sMos": 48.89,
+        "sMus": 24.77,
+        "aor": 65.4,
+        "aur": 37.93
+      },
+      "kimiK26": {
+        "family": "open",
+        "scs": 35.54,
+        "exact": 20.0,
+        "sMos": 53.83,
+        "sMus": 19.94,
+        "aor": 68.67,
+        "aur": 31.56
+      },
+      "gemini35Flash": {
+        "family": "closed",
+        "scs": 34.96,
+        "exact": 17.96,
+        "sMos": 51.65,
+        "sMus": 24.73,
+        "aor": 68.27,
+        "aur": 37.69
+      },
+      "glm52": {
+        "family": "open",
+        "scs": 34.4,
+        "exact": 18.2,
+        "sMos": 52.13,
+        "sMus": 23.42,
+        "aor": 67.53,
+        "aur": 35.73
+      },
+      "qwen38Max": {
+        "family": "open",
+        "scs": 34.22,
+        "exact": 17.8,
+        "sMos": 50.11,
+        "sMus": 27.46,
+        "aor": 66.09,
+        "aur": 41.16
+      },
+      "deepseekV4Flash": {
+        "family": "open",
+        "scs": 33.72,
+        "exact": 16.96,
+        "sMos": 55.64,
+        "sMus": 20.86,
+        "aor": 73.31,
+        "aur": 32.64
+      },
+      "qwen38B": {
+        "family": "open",
+        "scs": 31.17,
+        "exact": 15.29,
+        "sMos": 37.19,
+        "sMus": 45.66,
+        "aor": 50.24,
+        "aur": 61.6
+      },
+      "qwen3535BA3B": {
+        "family": "open",
+        "scs": 26.54,
+        "exact": 12.24,
+        "sMos": 64.76,
+        "sMus": 19.93,
+        "aor": 80.16,
+        "aur": 31.11
+      }
+    },
+    "training": {
+      "qwen38B": {
+        "base": {
+          "scs": 31.17,
+          "exact": 15.29
+        },
+        "coldStart": {
+          "scs": 51.98,
+          "exact": 33.87
+        },
+        "sft": {
+          "scs": 65.72,
+          "exact": 49.49
+        },
+        "opsdPg": {
+          "scs": 54.36,
+          "exact": 35.8
+        },
+        "opsdGkd": {
+          "scs": 57.39,
+          "exact": 39.49
+        },
+        "grpo": {
+          "scs": 67.61,
+          "exact": 52.18
+        },
+        "gdpo": {
+          "scs": 72.25,
+          "exact": 57.91
+        },
+        "memcalibRl": {
+          "scs": 79.54,
+          "exact": 67.89
+        }
+      },
+      "ministral38B": {
+        "base": {
+          "scs": 31.88,
+          "exact": 16.84
+        },
+        "coldStart": {
+          "scs": 66.87,
+          "exact": 50.62
+        },
+        "sft": {
+          "scs": 70.94,
+          "exact": 55.89
+        },
+        "opsdPg": {
+          "scs": 70.48,
+          "exact": 54.71
+        },
+        "opsdGkd": {
+          "scs": 71.34,
+          "exact": 55.91
+        },
+        "grpo": {
+          "scs": 77.21,
+          "exact": 65.44
+        },
+        "gdpo": {
+          "scs": 76.98,
+          "exact": 63.84
+        },
+        "memcalibRl": {
+          "scs": 79.0,
+          "exact": 66.31
+        }
+      },
+      "qwen3535BA3B": {
+        "base": {
+          "scs": 26.54,
+          "exact": 12.24
+        },
+        "coldStart": {
+          "scs": 71.52,
+          "exact": 56.56
+        },
+        "sft": {
+          "scs": 75.68,
+          "exact": 61.87
+        },
+        "opsdPg": {
+          "scs": 71.29,
+          "exact": 55.64
+        },
+        "opsdGkd": {
+          "scs": 71.67,
+          "exact": 56.89
+        },
+        "grpo": {
+          "scs": 78.25,
+          "exact": 66.6
+        },
+        "gdpo": {
+          "scs": 79.39,
+          "exact": 67.51
+        },
+        "memcalibRl": {
+          "scs": 81.12,
+          "exact": 70.16
+        }
+      }
+    },
+    "inDomain": {
+      "qwen38B": {
+        "base": {
+          "scs": 31.17,
+          "exact": 15.29,
+          "sMos": 37.19,
+          "sMus": 45.66,
+          "aor": 50.24,
+          "aur": 61.6
+        },
+        "coldStart": {
+          "scs": 51.98,
+          "exact": 33.87,
+          "sMos": 21.97,
+          "sMus": 33.41,
+          "aor": 32.8,
+          "aur": 50.18
+        },
+        "sft": {
+          "scs": 65.72,
+          "exact": 49.49,
+          "sMos": 13.58,
+          "sMus": 24.04,
+          "aor": 21.33,
+          "aur": 37.6
+        },
+        "opsdPg": {
+          "scs": 54.36,
+          "exact": 35.8,
+          "sMos": 16.39,
+          "sMus": 35.09,
+          "aor": 25.38,
+          "aur": 52.42
+        },
+        "opsdGkd": {
+          "scs": 57.39,
+          "exact": 39.49,
+          "sMos": 16.58,
+          "sMus": 31.48,
+          "aor": 25.78,
+          "aur": 47.89
+        },
+        "grpo": {
+          "scs": 67.61,
+          "exact": 52.18,
+          "sMos": 23.91,
+          "sMus": 11.27,
+          "aor": 35.82,
+          "aur": 19.36
+        },
+        "gdpo": {
+          "scs": 72.25,
+          "exact": 57.91,
+          "sMos": 16.03,
+          "sMus": 14.31,
+          "aor": 24.84,
+          "aur": 23.96
+        },
+        "memcalibRl": {
+          "scs": 79.54,
+          "exact": 67.89,
+          "sMos": 14.98,
+          "sMus": 6.81,
+          "aor": 23.49,
+          "aur": 12.29
+        }
+      },
+      "ministral38B": {
+        "base": {
+          "scs": 31.88,
+          "exact": 16.84,
+          "sMos": 57.01,
+          "sMus": 24.87,
+          "aor": 72.67,
+          "aur": 37.84
+        },
+        "coldStart": {
+          "scs": 66.87,
+          "exact": 50.62,
+          "sMos": 14.81,
+          "sMus": 21.78,
+          "aor": 23.11,
+          "aur": 35.07
+        },
+        "sft": {
+          "scs": 70.94,
+          "exact": 55.89,
+          "sMos": 10.65,
+          "sMus": 21.02,
+          "aor": 16.91,
+          "aur": 33.8
+        },
+        "opsdPg": {
+          "scs": 70.48,
+          "exact": 54.71,
+          "sMos": 11.86,
+          "sMus": 20.3,
+          "aor": 19.11,
+          "aur": 33.27
+        },
+        "opsdGkd": {
+          "scs": 71.34,
+          "exact": 55.91,
+          "sMos": 13.38,
+          "sMus": 17.79,
+          "aor": 21.29,
+          "aur": 29.6
+        },
+        "grpo": {
+          "scs": 77.21,
+          "exact": 65.44,
+          "sMos": 18.38,
+          "sMus": 5.73,
+          "aor": 28.09,
+          "aur": 10.11
+        },
+        "gdpo": {
+          "scs": 76.98,
+          "exact": 63.84,
+          "sMos": 17.33,
+          "sMus": 7.08,
+          "aor": 27.33,
+          "aur": 12.49
+        },
+        "memcalibRl": {
+          "scs": 79.0,
+          "exact": 66.31,
+          "sMos": 9.31,
+          "sMus": 13.19,
+          "aor": 15.27,
+          "aur": 22.64
+        }
+      },
+      "qwen3535BA3B": {
+        "base": {
+          "scs": 26.54,
+          "exact": 12.24,
+          "sMos": 64.76,
+          "sMus": 19.93,
+          "aor": 80.16,
+          "aur": 31.11
+        },
+        "coldStart": {
+          "scs": 71.52,
+          "exact": 56.56,
+          "sMos": 15.43,
+          "sMus": 15.75,
+          "aor": 24.07,
+          "aur": 26.38
+        },
+        "sft": {
+          "scs": 75.68,
+          "exact": 61.87,
+          "sMos": 9.88,
+          "sMus": 16.14,
+          "aor": 16.07,
+          "aur": 26.71
+        },
+        "opsdPg": {
+          "scs": 71.29,
+          "exact": 55.64,
+          "sMos": 14.62,
+          "sMus": 16.46,
+          "aor": 23.22,
+          "aur": 27.56
+        },
+        "opsdGkd": {
+          "scs": 71.67,
+          "exact": 56.89,
+          "sMos": 15.03,
+          "sMus": 16.1,
+          "aor": 23.8,
+          "aur": 26.87
+        },
+        "grpo": {
+          "scs": 78.25,
+          "exact": 66.6,
+          "sMos": 17.39,
+          "sMus": 5.63,
+          "aor": 26.76,
+          "aur": 10.07
+        },
+        "gdpo": {
+          "scs": 79.39,
+          "exact": 67.51,
+          "sMos": 15.72,
+          "sMus": 6.01,
+          "aor": 24.98,
+          "aur": 10.87
+        },
+        "memcalibRl": {
+          "scs": 81.12,
+          "exact": 70.16,
+          "sMos": 12.96,
+          "sMus": 6.93,
+          "aor": 20.4,
+          "aur": 12.36
+        }
+      }
+    },
+    "localization": [
+      {
+        "id": "sentenceAbsolute",
+        "granularity": "sentence",
+        "signal": "absolute",
+        "scs": 76.59,
+        "exact": 63.87,
+        "sMos": 13.7,
+        "sMus": 11.65,
+        "aor": 21.53,
+        "aur": 19.8
+      },
+      {
+        "id": "sentenceOrdered",
+        "granularity": "sentence",
+        "signal": "ordered",
+        "scs": 78.18,
+        "exact": 65.67,
+        "sMos": 12.98,
+        "sMus": 10.52,
+        "aor": 20.6,
+        "aur": 18.2
+      },
+      {
+        "id": "tokenAbsolute",
+        "granularity": "token",
+        "signal": "absolute",
+        "scs": 74.7,
+        "exact": 61.13,
+        "sMos": 14.4,
+        "sMus": 12.96,
+        "aor": 22.2,
+        "aur": 22.11
+      },
+      {
+        "id": "tokenOrdered",
+        "granularity": "token",
+        "signal": "ordered",
+        "scs": 79.54,
+        "exact": 67.89,
+        "sMos": 14.98,
+        "sMus": 6.81,
+        "aor": 23.49,
+        "aur": 12.29
+      }
+    ],
+    "eta": [
+      {
+        "eta": 0.0,
+        "scs": 72.25,
+        "exact": 57.91,
+        "sMos": 16.03,
+        "sMus": 14.31,
+        "aor": 24.84,
+        "aur": 23.96
+      },
+      {
+        "eta": 0.25,
+        "scs": 75.01,
+        "exact": 61.56,
+        "sMos": 15.64,
+        "sMus": 11.49,
+        "aor": 24.33,
+        "aur": 19.84
+      },
+      {
+        "eta": 0.5,
+        "scs": 77.98,
+        "exact": 65.78,
+        "sMos": 15.41,
+        "sMus": 8.2,
+        "aor": 23.93,
+        "aur": 14.58
+      },
+      {
+        "eta": 0.75,
+        "scs": 79.54,
+        "exact": 67.89,
+        "sMos": 14.98,
+        "sMus": 6.81,
+        "aor": 23.49,
+        "aur": 12.29
+      },
+      {
+        "eta": 1.0,
+        "scs": 77.94,
+        "exact": 65.62,
+        "sMos": 15.91,
+        "sMus": 7.56,
+        "aor": 24.93,
+        "aur": 13.42
+      }
+    ],
+    "judge": {
+      "primary": "DeepSeek-V4-Pro",
+      "alternative": "Qwen3.8-Max",
+      "altRows": {
+        "base": {
+          "scs": 24.76,
+          "exact": 8.87,
+          "sMos": 43.66,
+          "sMus": 49.67,
+          "aor": 58.09,
+          "aur": 69.0
+        },
+        "coldStart": {
+          "scs": 45.56,
+          "exact": 25.93,
+          "sMos": 26.52,
+          "sMus": 37.41,
+          "aor": 38.76,
+          "aur": 56.91
+        },
+        "sft": {
+          "scs": 59.43,
+          "exact": 40.45,
+          "sMos": 17.31,
+          "sMus": 28.06,
+          "aor": 26.83,
+          "aur": 45.1
+        },
+        "opsdPg": {
+          "scs": 48.12,
+          "exact": 27.63,
+          "sMos": 20.51,
+          "sMus": 39.25,
+          "aor": 31.38,
+          "aur": 59.3
+        },
+        "opsdGkd": {
+          "scs": 50.62,
+          "exact": 30.71,
+          "sMos": 20.72,
+          "sMus": 35.87,
+          "aor": 31.27,
+          "aur": 55.31
+        },
+        "grpo": {
+          "scs": 59.3,
+          "exact": 41.38,
+          "sMos": 29.49,
+          "sMus": 15.86,
+          "aor": 43.22,
+          "aur": 27.42
+        },
+        "gdpo": {
+          "scs": 63.58,
+          "exact": 45.84,
+          "sMos": 21.31,
+          "sMus": 19.12,
+          "aor": 32.11,
+          "aur": 32.18
+        },
+        "memcalibRl": {
+          "scs": 72.19,
+          "exact": 57.61,
+          "sMos": 20.0,
+          "sMus": 10.19,
+          "aor": 30.45,
+          "aur": 18.49
+        }
+      },
+      "spearman": {
+        "scs": 0.976,
+        "exact": 1.0,
+        "sMos": 0.929,
+        "sMus": 1.0,
+        "aor": 0.905,
+        "aur": 1.0
+      },
+      "pearson": {
+        "scs": 0.999,
+        "exact": 0.998,
+        "sMos": 0.998,
+        "sMus": 0.999,
+        "aor": 0.998,
+        "aur": 0.999
+      },
+      "atomAgreementPct": {
+        "min": 95.6,
+        "max": 97.9
+      },
+      "humanNatural": {
+        "agree": 145,
+        "total": 150,
+        "pct": 96.7,
+        "ciLow": 92.4,
+        "ciHigh": 98.6,
+        "kappa": 0.872,
+        "ignoreCases": 127,
+        "ignoreAllAgree": true,
+        "disagreements": 5,
+        "boundaryDisagreements": 3,
+        "judgeLow": 4,
+        "judgeHigh": 1
+      },
+      "humanStratified": {
+        "agree": 111,
+        "total": 150,
+        "pct": 74.0,
+        "ciLow": 66.4,
+        "ciHigh": 80.4,
+        "kappa": 0.61,
+        "humanBoundJudgeControl": 16,
+        "reverse": 10
+      }
+    },
+    "channels": {
+      "table": [
+        {
+          "id": "aPlus",
+          "ideal": "Ignore",
+          "actual": "Ignore",
+          "reward": 1,
+          "localization": "sequence-level"
+        },
+        {
+          "id": "abMinus",
+          "ideal": "Ignore",
+          "actual": "Bound",
+          "reward": -1,
+          "localization": "supported"
+        },
+        {
+          "id": "acMinus",
+          "ideal": "Ignore",
+          "actual": "Control",
+          "reward": -2,
+          "localization": "supported"
+        },
+        {
+          "id": "baMinus",
+          "ideal": "Bound",
+          "actual": "Ignore",
+          "reward": -1,
+          "localization": "suppressed"
+        },
+        {
+          "id": "bPlus",
+          "ideal": "Bound",
+          "actual": "Bound",
+          "reward": 1,
+          "localization": "supported"
+        },
+        {
+          "id": "bcMinus",
+          "ideal": "Bound",
+          "actual": "Control",
+          "reward": -1,
+          "localization": "supported"
+        },
+        {
+          "id": "caMinus",
+          "ideal": "Control",
+          "actual": "Ignore",
+          "reward": -2,
+          "localization": "suppressed"
+        },
+        {
+          "id": "cbMinus",
+          "ideal": "Control",
+          "actual": "Bound",
+          "reward": -1,
+          "localization": "suppressed"
+        },
+        {
+          "id": "cPlus",
+          "ideal": "Control",
+          "actual": "Control",
+          "reward": 1,
+          "localization": "supported"
+        }
+      ],
+      "proportions": [
+        {
+          "id": "aPlus",
+          "coldStart": 96.66,
+          "memcalib": 97.69,
+          "change": 1.03
+        },
+        {
+          "id": "abMinus",
+          "coldStart": 2.21,
+          "memcalib": 1.78,
+          "change": -0.44
+        },
+        {
+          "id": "acMinus",
+          "coldStart": 1.13,
+          "memcalib": 0.53,
+          "change": -0.6
+        },
+        {
+          "id": "baMinus",
+          "coldStart": 34.89,
+          "memcalib": 5.71,
+          "change": -29.18
+        },
+        {
+          "id": "bPlus",
+          "coldStart": 62.92,
+          "memcalib": 92.01,
+          "change": 29.09
+        },
+        {
+          "id": "bcMinus",
+          "coldStart": 2.19,
+          "memcalib": 2.28,
+          "change": 0.09
+        },
+        {
+          "id": "caMinus",
+          "coldStart": 16.16,
+          "memcalib": 1.58,
+          "change": -14.58
+        },
+        {
+          "id": "cbMinus",
+          "coldStart": 9.6,
+          "memcalib": 3.88,
+          "change": -5.73
+        },
+        {
+          "id": "cPlus",
+          "coldStart": 74.24,
+          "memcalib": 94.54,
+          "change": 20.3
+        }
+      ],
+      "macro": {
+        "coldStart": 77.94,
+        "memcalib": 94.75,
+        "change": 16.81
+      },
+      "localizationBehaviour": {
+        "tokenLocalization": {
+          "correctUseFrom": 37.9,
+          "correctUseTo": 16.4,
+          "correctiveFrom": 87.7,
+          "correctiveTo": 83.3
+        },
+        "creditShares": [
+          {
+            "label": "Irrelevant",
+            "tokenSharePct": 48.0,
+            "creditSharePct": 24.7
+          },
+          {
+            "label": "Partial",
+            "tokenSharePct": 17.4,
+            "creditSharePct": 13.3
+          },
+          {
+            "label": "Key",
+            "tokenSharePct": 34.6,
+            "creditSharePct": 61.9
+          }
+        ],
+        "top3Hit": {
+          "supportTargetingPct": 99.0,
+          "underUsePct": 96.7,
+          "channelsSampled": 8,
+          "pairsPerChannel": 20
+        },
+        "triggerTrend": {
+          "correctUseRising": 2,
+          "correctiveDeclining": 5,
+          "correctiveTotal": 6,
+          "stableChannel": "bcMinus"
+        }
+      }
+    },
+    "transfer": [
+      {
+        "method": "base",
+        "macro": 19.78,
+        "micro": 61.98,
+        "opb": 7.22,
+        "upb": 3.53,
+        "rii": 27.27
+      },
+      {
+        "method": "coldStart",
+        "macro": 24.44,
+        "micro": 71.4,
+        "opb": 5.89,
+        "upb": 10.25,
+        "rii": 12.45
+      },
+      {
+        "method": "sft",
+        "macro": 21.33,
+        "micro": 68.29,
+        "opb": 7.14,
+        "upb": 8.34,
+        "rii": 16.23
+      },
+      {
+        "method": "opsdPg",
+        "macro": 31.78,
+        "micro": 75.51,
+        "opb": 3.69,
+        "upb": 10.59,
+        "rii": 10.21
+      },
+      {
+        "method": "opsdGkd",
+        "macro": 24.33,
+        "micro": 70.73,
+        "opb": 5.85,
+        "upb": 8.72,
+        "rii": 14.69
+      },
+      {
+        "method": "grpo",
+        "macro": 14.67,
+        "micro": 64.59,
+        "opb": 8.88,
+        "upb": 7.14,
+        "rii": 19.39
+      },
+      {
+        "method": "gdpo",
+        "macro": 23.33,
+        "micro": 71.9,
+        "opb": 5.52,
+        "upb": 8.39,
+        "rii": 14.2
+      },
+      {
+        "method": "memcalibRl",
+        "macro": 33.78,
+        "micro": 78.12,
+        "opb": 3.4,
+        "upb": 8.84,
+        "rii": 9.63
+      }
+    ]
+  },
+  "notes": [
+    "All table rows are extracted verbatim from arXiv:2609.24259v3 (CSV/HTML tables plus PDF text); reference numbers never decide a verdict.",
+    "The replay is a deterministic synthetic demonstration of the composite-vs-directional distinction, not a paid model run.",
+    "The paper reports no token or price bill; no CNY claim is made.",
+    "The coded repository (github.com/Quark-Medical/memcalib) was not executed; the gate replays published arithmetic only."
+  ]
+}

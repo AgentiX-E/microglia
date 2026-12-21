@@ -11546,3 +11546,52 @@ Three properties are worth knowing when reading a result:
 
 The fixture is a repository-owned arithmetic instrument built from the published tables; it is not a
 new paid run, makes no model, embedding or network call (CNY 0), and supports no leaderboard claim.
+
+## R362 — Memory-use calibration: Ignore / Bound / Control, and why one composite score hides two errors
+
+R362 adds a zero-call gate for the step after retrieval: given a context of atomic propositions, each
+atom should receive the influence level it deserves — **Ignore** (0), **Bound** (1) or **Control** (2).
+Over-use promotes noise or stale memory into a conclusion; under-use lets a preference or constraint
+that should bind the answer be ignored. Both errors can leave the same composite score, which is why
+the gate reads directional metrics next to it. The gate follows MemCalib (arXiv 2609.24259v3, USTC /
+Qwen Business Unit of Alibaba / Fudan).
+
+```bash
+pnpm eval:memory-use-calibration-gate -- --check --record poc-memory-use-calibration-gate-r362
+```
+
+What the gate recomputes from `eval/fixtures/memory-use-calibration-gate.json`:
+
+| Section | What it reports |
+| --- | --- |
+| `dataset` | 15,000 examples, 74,800 blocks and 234,220 atoms; ideal distribution Ignore 84.3 / Bound 8.1 / Control 7.6; splits and mixed-target share |
+| `frontier` | Nine frontier models: SCS, Exact, signed over/under-use rates, severity minima and the smaller-vs-larger model comparison |
+| `training` | Three models x eight post-training methods: SCS and Exact gains against each model's strongest baseline, mean method scores |
+| `inDomain` | A calibration seesaw: a method lowers sMOS while raising sMUS (or the reverse), counted across baselines and MemCalib-RL |
+| `localization` | Sentence-level vs token-level credit, absolute ranks vs ordered signals, and the trade-off the best ordered variant buys |
+| `eta` | The reward-mixing sweep from 0 to 1 in steps of 0.25 and whether all six metrics turn after the peak |
+| `judge` | An alternative judge (Qwen3.8-Max) over all eight methods: ranks, direction of every metric, correlations and atom agreement |
+| `human` | Human agreement on the natural and stratified subsets with Wilson intervals and Cohen's kappa |
+| `channels` | Nine per-channel reward proportions from cold start to MemCalib-RL, class sums and the six error channels |
+| `mechanism` | Credit shares for Irrelevant / Partial / Key tokens, enrichment ratios, token localization rates and top-3 hit rates |
+| `transfer` | Transfer to RPEval: eight methods on five metrics, the memory-partition identity and the decomposition of the gain |
+| `replay` | Ten synthetic episodes scored under the published formula: an over-skewed, an under-skewed and a calibrated policy |
+
+Three properties are worth knowing when reading a result:
+
+- **A composite metric is blind to direction.** The over-skewed and under-skewed policies in the replay
+  have the same mean SCS (18.13%) and the same Exact (0%), yet one answers with too much influence on
+  all ten episodes and the other with too little on six and too much on none; the calibrated policy
+  scores 85% SCS and 70% Exact with strictly fewer errors on every episode.
+- **Frontier models over-use memory.** Eight of nine frontier rows skew toward over-use; the best row
+  reaches SCS 46.25 and Exact 28.40. Severity minima split across two models (Qwen3-8B on sMOS 37.19
+  and AOR 50.24, Qwen3.5-35B-A3B on sMUS 19.93 and AUR 31.11), and the smaller Qwen3-8B beats the
+  larger Qwen3.5-35B-A3B on both headline metrics (31.17 / 15.29 vs 26.54 / 12.24).
+- **Calibration needs both directions.** Five baseline methods show the seesaw on at least one model
+  (nine rows in total); MemCalib-RL shows none and lowers both directions on all three models. The
+  token-level ordered signal is the strongest composite variant (79.54 / 67.89) but also the worst on
+  over-use severity (sMOS 14.98, AOR 23.49).
+
+The fixture is a repository-owned arithmetic instrument built from the published tables; the
+ten-episode replay is a synthetic demonstration, not a paid model run. It makes no model, embedding or
+network call (CNY 0), and supports no leaderboard claim. The paper reports no token or price bill.

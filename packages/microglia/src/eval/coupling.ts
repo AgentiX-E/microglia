@@ -264,6 +264,10 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the generic stale-retrieval gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
     'coupled input at runtime; it replays reported stale-vs-current retrieval tables and a deterministic ' +
     'controlled-pair replay over neutral episodes and opens nothing',
+  'memory-use-calibration-gate':
+    'the generic memory-use calibration gate carries a domain-keyword deny-list (sql, nl2sql) only to ' +
+    'refuse a coupled input at runtime; it replays reported memory-use calibration tables and a ' +
+    'deterministic controlled-pair replay over neutral episodes and opens nothing',
 };
 
 /** One production module, as the walker found it. */

@@ -5194,3 +5194,49 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   `stale-retrieval@current-vs-contamination@1`) — the zero-call gate that recomputes the anchored,
   anchor-free, reader, system, version-count, late-report, signal-corruption and inventory readings,
   the controlled-pair replay and their eighteen verdicts.
+
+## R362 — terms added with the memory-use calibration gate
+
+- **Memory-use calibration** — assigning each retrieved atom its deserved influence level (Ignore,
+  Bound, Control) rather than treating retrieval as sufficient. The benchmark's two failure modes are
+  over-use and under-use.
+- **Influence level** — `Ignore` (0): the atom should not affect the answer; `Bound` (1): it may
+  inform but not dictate; `Control` (2): it should constrain the answer.
+- **Atom / block / example** — an example is one task with 6-63 atoms; atoms are grouped into blocks
+  (1-20 atoms per block, 74,800 blocks over 15,000 examples, 234,220 atoms in total); each example
+  contains one hard Ignore atom. A mixed-target block contains atoms with different ideal levels.
+- **SCS (soft calibration score)** — for one answer with total over-use `O` and under-use `U`,
+  `rho^(O+U)` with `rho = 0.5`, averaged over answers and reported on [0, 100]. Higher is better.
+- **Exact** — share of answers with `O + U = 0` (every atom at its ideal level).
+- **O and U** — summed rank distance from the ideal level in the over direction (actual rank above
+  ideal) and the under direction (actual rank below ideal); `Ignore` = 0, `Bound` = 1, `Control` = 2.
+- **sMOS / sMUS** — severity of over-use (`mean(1 - rho^O)`) and of under-use (`mean(1 - rho^U)`).
+  Unlike SCS, higher sMOS means worse over-use, higher sMUS worse under-use.
+- **AOR / AUR** — share of answers with any over-use (`O > 0`) or any under-use (`U > 0`).
+- **Calibration seesaw** — a post-training method that lowers one directional severity while raising
+  the other (sMOS down and sMUS up, or the reverse); SCS can rise while the seesaw worsens.
+- **Ordered signal vs absolute rank** — a credit signal can score atoms against their absolute ideal
+  level or only against their relative order; ordered scoring is weaker at sentence level (+1.59 SCS)
+  and stronger at token level (+4.84 SCS).
+- **Eta** — weight of the ordered signal mixed into the reward; the sweep peaks at 0.75 and all six
+  metrics reverse beyond it.
+- **Credit share / enrichment ratio** — how low-probability tokens are credited by outcome; a token
+  class whose share of credit exceeds its share of tokens (ratio > 1) is enriched. Key tokens are
+  enriched (1.79), Irrelevant and Partial tokens are not (0.51, 0.76).
+- **Channel** — a per-fact reward channel combining an atom class (A/B/C) and a direction (over or
+  under); the benchmark reports nine channels, three of which reward correct use and six of which
+  penalise errors.
+- **Trigger rate** — share of answers on which a channel fires; a calibrated model lowers error
+  triggers without raising correct-use triggers.
+- **Top-3 hit** — share of answers whose three highest-support tokens match the reference;
+  used to check that localization is not simply dropping support.
+- **RPEval transfer** — a held-out reasoning dataset where memory use is scored by macro accuracy,
+  micro accuracy and OPB / UPB / RII; the partition identity
+  `micro = 100 - OPB - UPB - RII` lets the gate check residuals (at most 0.01).
+- **Controlled-pair replay** — ten synthetic episodes where an over-skewed and an under-skewed policy
+  have the same composite SCS and Exact but opposite error direction; a calibrated policy scores
+  higher with strictly fewer errors on every episode.
+- **Memory-use calibration gate** (`microglia.memory-use-calibration-gate/1`, metric
+  `memory-use@scs-vs-exact/1`) — the zero-call gate that recomputes the dataset, frontier, training,
+  in-domain seesaw, localization, eta, judge, human, channel, mechanism, transfer and replay
+  readings with their twenty-one verdicts.
