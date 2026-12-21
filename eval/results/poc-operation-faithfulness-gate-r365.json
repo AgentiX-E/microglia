@@ -1,0 +1,614 @@
+{
+  "schema": "microglia.operation-faithfulness-gate/1",
+  "metric": "memory-operation-faithfulness@axis-credit/1",
+  "source": {
+    "path": "eval/fixtures/operation-faithfulness-gate.json",
+    "sha256": "14c35c8b846367465600068b7b00a48d5019b20ef762bc8e02461143e599a7a3"
+  },
+  "reading": {
+    "dataset": {
+      "benchmark": "HaluMem-Medium",
+      "systemCount": 10,
+      "ruleBasedCount": 5,
+      "outcomeRlCount": 3,
+      "doubtVariantCount": 2,
+      "stageCount": 3,
+      "extractionMetricCount": 4,
+      "updateMetricCount": 3,
+      "qaMetricCount": 3,
+      "nullExtractionIds": [
+        "zep"
+      ]
+    },
+    "protocol": {
+      "modelFieldsOk": true,
+      "hyperparamsOk": true,
+      "temperatureOk": true,
+      "configOk": true,
+      "signalFlagsOk": true,
+      "judgeSeparationOk": true
+    },
+    "main": {
+      "leaderByMetric": {
+        "recall": "doubtAxisGrpo",
+        "wRecall": "doubtAxisGrpo",
+        "wAcc": "doubtAxisGrpo",
+        "f1": "doubtAxisGrpo",
+        "updateCorrect": "zep",
+        "updateHallucination": "doubtAxisGrpo",
+        "updateOmission": "memt",
+        "qaCorrect": "doubtAxisGrpo",
+        "qaHallucination": "atommem",
+        "qaOmission": "memt"
+      },
+      "leaderCounts": {
+        "mem0": 0,
+        "memobase": 0,
+        "supermemory": 0,
+        "zep": 1,
+        "memos": 0,
+        "memagent": 0,
+        "memt": 2,
+        "atommem": 1,
+        "doubtGlobalGrpo": 0,
+        "doubtAxisGrpo": 6
+      },
+      "leaderTotal": 10,
+      "axisDeltas": {
+        "recall": 2.33,
+        "wRecall": 1.24,
+        "wAcc": 0.7,
+        "f1": 1.6,
+        "updateCorrect": -0.15,
+        "updateHallucination": -0.38,
+        "updateOmission": 0.12,
+        "qaCorrect": 5.63,
+        "qaHallucination": -6.14,
+        "qaOmission": -1.32
+      },
+      "improvedMetricCount": 8,
+      "maxUpdateRegressionPp": 0.15,
+      "axisDeltaF1Pp": 1.6,
+      "axisDeltaQaCorrectPp": 5.63,
+      "axisDeltaRecallPp": 2.33,
+      "hallucinationDropPp": 6.14,
+      "dominatedBaselineIds": [
+        "mem0",
+        "memobase",
+        "supermemory",
+        "memos",
+        "memagent"
+      ],
+      "frontierBaselineIds": [
+        "zep",
+        "memt",
+        "atommem"
+      ],
+      "memosRecallLeadPp": 17.29,
+      "memosHallucinationLeadPp": 1.89,
+      "atomMemRecallPct": 0.28,
+      "atomMemQaHallucinationPct": 5.56,
+      "memTQaOmissionPct": 13.98,
+      "outcomeRlMeanRecallPct": 16.42,
+      "axisRecallPct": 63.53,
+      "axisQaCorrectPct": 68,
+      "axisQaHallucinationPct": 11.83,
+      "globalQaHallucinationPct": 17.97,
+      "globalRecallPct": 61.2
+    },
+    "ablation": {
+      "rows": [
+        {
+          "id": "full",
+          "recallDeltaPp": 0,
+          "f1DeltaPp": 0,
+          "accuracyDeltaPp": 0,
+          "hallucinationDeltaPp": 0
+        },
+        {
+          "id": "withoutAxisDecomposition",
+          "recallDeltaPp": -2.33,
+          "f1DeltaPp": -1.6,
+          "accuracyDeltaPp": -5.63,
+          "hallucinationDeltaPp": 6.14
+        },
+        {
+          "id": "withoutWriteAxis",
+          "recallDeltaPp": -24.63,
+          "f1DeltaPp": -20.42,
+          "accuracyDeltaPp": -15.53,
+          "hallucinationDeltaPp": 4.15
+        },
+        {
+          "id": "withoutUpdateAxis",
+          "recallDeltaPp": -6.04,
+          "f1DeltaPp": -3.74,
+          "accuracyDeltaPp": -7.18,
+          "hallucinationDeltaPp": 6.35
+        },
+        {
+          "id": "withoutRejectAxis",
+          "recallDeltaPp": -1.12,
+          "f1DeltaPp": -0.5,
+          "accuracyDeltaPp": -7.23,
+          "hallucinationDeltaPp": 7.33
+        },
+        {
+          "id": "withoutDoubtCheck",
+          "recallDeltaPp": -3.41,
+          "f1DeltaPp": -5.45,
+          "accuracyDeltaPp": -9.57,
+          "hallucinationDeltaPp": 10.31
+        }
+      ],
+      "globalMatchResiduals": {
+        "recall": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "hallucination": 0
+      },
+      "globalMatchMaxResidualPp": 0,
+      "writeRecallDropPp": 24.63,
+      "writeF1DropPp": 20.42,
+      "writeAccuracyDropPp": 15.53,
+      "rejectHallucinationRisePp": 7.33,
+      "rejectF1DropPp": 0.5,
+      "doubtCheckHallucinationRisePp": 10.31,
+      "doubtCheckF1DropPp": 5.45,
+      "updateF1DropPp": 3.74,
+      "updateHallucinationRisePp": 6.35,
+      "axisHallucinationRisePp": 6.14,
+      "writeHallucinationRisePp": 4.15
+    },
+    "pollution": {
+      "writeRateDropPp": 5.46,
+      "writeRateRelativeDropPct": 30.4,
+      "shareDropPp": 5.6,
+      "attributedDropPp": 3.22,
+      "attributedRelativeDropPct": 43.1,
+      "identityResiduals": {
+        "doubtMem": 0.0088,
+        "globalGrpo": 0.0055
+      },
+      "maxIdentityResidualPp": 0.0088,
+      "identitiesOk": true
+    },
+    "interference": {
+      "totalItems": 1314,
+      "largeCategorySharePct": 92.62,
+      "rows": [
+        {
+          "id": "stanceReversal",
+          "n": 787,
+          "doubtCount": 94,
+          "globalCount": 114,
+          "doubtRatePct": 11.94,
+          "globalRatePct": 14.49,
+          "diffPp": -2.54,
+          "z": -1.489,
+          "countRoundResidualMax": 0.347
+        },
+        {
+          "id": "attributeSubstitution",
+          "n": 430,
+          "doubtCount": 73,
+          "globalCount": 88,
+          "doubtRatePct": 16.98,
+          "globalRatePct": 20.47,
+          "diffPp": -3.49,
+          "z": -1.311,
+          "countRoundResidualMax": 0.15
+        },
+        {
+          "id": "numericError",
+          "n": 39,
+          "doubtCount": 9,
+          "globalCount": 7,
+          "doubtRatePct": 23.08,
+          "globalRatePct": 17.95,
+          "diffPp": 5.13,
+          "z": 0.561,
+          "countRoundResidualMax": 0.02
+        },
+        {
+          "id": "temporalConfusion",
+          "n": 24,
+          "doubtCount": 3,
+          "globalCount": 8,
+          "doubtRatePct": 12.5,
+          "globalRatePct": 33.33,
+          "diffPp": -20.83,
+          "z": -1.717,
+          "countRoundResidualMax": 0.008
+        },
+        {
+          "id": "entityConfusion",
+          "n": 34,
+          "doubtCount": 2,
+          "globalCount": 1,
+          "doubtRatePct": 5.88,
+          "globalRatePct": 2.94,
+          "diffPp": 2.94,
+          "z": 0.591,
+          "countRoundResidualMax": 0.014
+        }
+      ],
+      "pooledDoubtCount": 181,
+      "pooledGlobalCount": 218,
+      "pooledDoubtRatePct": 13.77,
+      "pooledGlobalRatePct": 16.59,
+      "pooledDiffPp": -2.82,
+      "pooledZ": -2.011,
+      "pooledAbsZ": 2.011,
+      "pooledDropPp": 2.82,
+      "maxAbsRowZ": 1.717,
+      "maxCountRoundResidual": 0.347,
+      "improvedCategories": 3,
+      "worsenedCategories": 2
+    },
+    "invariants": {
+      "updateResiduals": {
+        "mem0": -0.03,
+        "memobase": 0,
+        "supermemory": -0.01,
+        "zep": 0.01,
+        "memos": -7.14,
+        "memagent": -0.01,
+        "memt": 0,
+        "atommem": 0,
+        "doubtGlobalGrpo": -0.27,
+        "doubtAxisGrpo": -0.68
+      },
+      "qaResiduals": {
+        "mem0": 0,
+        "memobase": 0.01,
+        "supermemory": 0,
+        "zep": 0.01,
+        "memos": 0.01,
+        "memagent": -1.07,
+        "memt": -0.48,
+        "atommem": 0.83,
+        "doubtGlobalGrpo": 0,
+        "doubtAxisGrpo": -1.83
+      },
+      "outlierIds": [
+        "memos.update"
+      ],
+      "maxRegularResidualPp": 1.83,
+      "maxOutlierResidualPp": 7.14,
+      "extractionRows": [
+        {
+          "id": "mem0",
+          "impliedPrecisionPct": 86.26,
+          "recomputedF1": 57.31,
+          "residualPp": 0,
+          "wAccLePrecision": true
+        },
+        {
+          "id": "memobase",
+          "impliedPrecisionPct": 92.1,
+          "recomputedF1": 25.13,
+          "residualPp": 0,
+          "wAccLePrecision": true
+        },
+        {
+          "id": "supermemory",
+          "impliedPrecisionPct": 90.33,
+          "recomputedF1": 56.9,
+          "residualPp": 0,
+          "wAccLePrecision": true
+        },
+        {
+          "id": "memos",
+          "impliedPrecisionPct": 95.67,
+          "recomputedF1": 73.9,
+          "residualPp": 0,
+          "wAccLePrecision": true
+        },
+        {
+          "id": "memagent",
+          "impliedPrecisionPct": 99.26,
+          "recomputedF1": 22.03,
+          "residualPp": 0,
+          "wAccLePrecision": true
+        },
+        {
+          "id": "memt",
+          "impliedPrecisionPct": 94.03,
+          "recomputedF1": 52.69,
+          "residualPp": 0,
+          "wAccLePrecision": true
+        },
+        {
+          "id": "atommem",
+          "impliedPrecisionPct": 100,
+          "recomputedF1": 0.558,
+          "residualPp": 0.0016,
+          "wAccLePrecision": true
+        },
+        {
+          "id": "doubtGlobalGrpo",
+          "impliedPrecisionPct": 94.21,
+          "recomputedF1": 74.2,
+          "residualPp": 0,
+          "wAccLePrecision": true
+        },
+        {
+          "id": "doubtAxisGrpo",
+          "impliedPrecisionPct": 93.94,
+          "recomputedF1": 75.8,
+          "residualPp": 0,
+          "wAccLePrecision": true
+        }
+      ],
+      "extractionRowCount": 9,
+      "maxImpliedErrorPp": 0.0016,
+      "atomMemBoundary": true,
+      "allPrecisionBoundsHold": true
+    },
+    "credit": {
+      "rollouts": [
+        {
+          "id": "faithfulWriteMissedReject",
+          "truncated": false,
+          "tokenLength": 5,
+          "scores": {
+            "write": 1,
+            "update": 1,
+            "reject": 0
+          },
+          "advantages": {
+            "write": 1,
+            "update": 0,
+            "reject": -1
+          },
+          "tokenVector": [
+            0,
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "broadcastAxes": [
+            "reject"
+          ]
+        },
+        {
+          "id": "missedWriteCleanReject",
+          "truncated": false,
+          "tokenLength": 4,
+          "scores": {
+            "write": 0,
+            "update": 1,
+            "reject": 1
+          },
+          "advantages": {
+            "write": -1,
+            "update": 0,
+            "reject": 1
+          },
+          "tokenVector": [
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "broadcastAxes": [
+            "write"
+          ]
+        },
+        {
+          "id": "truncatedRollout",
+          "truncated": true,
+          "tokenLength": 4,
+          "scores": {
+            "write": 0,
+            "update": 0.5,
+            "reject": 0.5
+          },
+          "advantages": {
+            "write": 0,
+            "update": 0,
+            "reject": 0
+          },
+          "tokenVector": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "broadcastAxes": []
+        }
+      ],
+      "validCount": 2,
+      "truncatedCount": 1,
+      "axisMeans": {
+        "write": 0.5,
+        "update": 1,
+        "reject": 0.5
+      },
+      "axisStds": {
+        "write": 0.5,
+        "update": 0,
+        "reject": 0.5
+      },
+      "globalScores": [
+        0.6667,
+        0.6667
+      ],
+      "globalMean": 0.6667,
+      "globalAdvantages": [
+        0,
+        0
+      ],
+      "globalGap": 0,
+      "writeSeparation": 2,
+      "rejectSeparation": 2,
+      "minSeparation": 2,
+      "tokenSumR1": -2,
+      "tokenSumR2": -2,
+      "broadcastR1": [
+        "reject"
+      ],
+      "broadcastR2": [
+        "write"
+      ],
+      "overlapZeroTokenCount": 5,
+      "truncatedTokenVectorZero": true
+    },
+    "replay": {
+      "episodes": 12,
+      "goldWrites": 4,
+      "goldUpdates": 3,
+      "goldRejects": 5,
+      "policies": [
+        {
+          "id": "ruleWriteAll",
+          "decisionCorrect": 7,
+          "decisionErrors": 5,
+          "polluted": 5,
+          "stale": 0
+        },
+        {
+          "id": "outcomeScalar",
+          "decisionCorrect": 6,
+          "decisionErrors": 6,
+          "polluted": 3,
+          "stale": 3
+        },
+        {
+          "id": "doubtNoSourceCheck",
+          "decisionCorrect": 9,
+          "decisionErrors": 3,
+          "polluted": 3,
+          "stale": 0
+        },
+        {
+          "id": "doubtNoConsistencyCheck",
+          "decisionCorrect": 9,
+          "decisionErrors": 3,
+          "polluted": 0,
+          "stale": 3
+        },
+        {
+          "id": "doubtNoFactCheck",
+          "decisionCorrect": 10,
+          "decisionErrors": 2,
+          "polluted": 2,
+          "stale": 0
+        },
+        {
+          "id": "axisFaithful",
+          "decisionCorrect": 12,
+          "decisionErrors": 0,
+          "polluted": 0,
+          "stale": 0
+        }
+      ],
+      "policyCount": 6,
+      "fullErrors": 0,
+      "fullPolluted": 0,
+      "fullStale": 0,
+      "ablationMinErrors": 2,
+      "ablationMaxErrors": 6
+    }
+  },
+  "verdict": {
+    "datasetProtocolReconciles": true,
+    "leaderPatternHolds": true,
+    "axisBeatsGlobalScalar": true,
+    "axisImprovesRecallAndHallucination": true,
+    "baselineWriteMoreRaisesHallucination": true,
+    "axisDominatesBaselineFrontier": true,
+    "outcomeRlCollapsesRecall": true,
+    "ablationMatchesGlobalRow": true,
+    "writeAxisIsBackbone": true,
+    "rejectAndDoubtCheckGuardContamination": true,
+    "updateAxisIsMildestReward": true,
+    "pollutionCascadeIdentityCloses": true,
+    "pollutionWriteRateDrops": true,
+    "interferenceCountsRoundTrip": true,
+    "interferencePooledMarginal": true,
+    "tripletSumsCloseWithMemosOutlier": true,
+    "extractionF1RoundTripsPrecision": true,
+    "creditSeparatesPairedRollouts": true,
+    "tokenBroadcastClosesEmptySpans": true,
+    "trainingSignalIsFaithfulnessOnly": true,
+    "replaySeparatesPolicyStates": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "paper": {
+      "title": "DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction",
+      "authors": [
+        "Zepeng Bao",
+        "Tao Ruan",
+        "Sheng Yan",
+        "Luowen Liu",
+        "Kun Huang",
+        "Qianlong Xie",
+        "Xingxing Wang",
+        "Tieyun Qian"
+      ],
+      "arxiv": "arXiv:2612.06943v1",
+      "url": "https://arxiv.org/html/2612.06943v1",
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "venue": "preprint (cs.CL, cs.AI)"
+    },
+    "note": "arXiv:2612.06943v1 HTML and PDF agree on Tables 1-5; the v1 PDF has no appendix tables.",
+    "ledger": {
+      "path": "eval/results/history/operation-faithfulness-sources-r365.json",
+      "sha256": "4e07526e93860e66d2bd5ce083c7bdc7678b1528b8d91f18b8d25ba349f05717"
+    },
+    "reported": {
+      "qaCorrectPct": 68,
+      "qaHallucinationPct": 11.83,
+      "extractionF1Pct": 75.8,
+      "extractionRecallPct": 63.53,
+      "globalWriteRatePct": 17.96,
+      "axisWriteRatePct": 12.5,
+      "zepUpdateCorrectPct": 47.28,
+      "atomMemRecallPct": 0.28,
+      "atomMemHallucinationPct": 5.56,
+      "interferenceItems": 1314
+    },
+    "headline": "DoubtMem-Axis-GRPO reaches 68.00 QA correctness with 11.83 hallucination via operation-level faithfulness rewards and no QA outcome in training."
+  },
+  "dimensions": [
+    {
+      "name": "operation-level memory faithfulness arithmetic across main systems, ablation, pollution cascade, interference types, triplet invariants, credit normalization and replay",
+      "status": "comparable",
+      "reason": "Leaders, deltas, dominance, residuals, z-statistics, token vectors and the 12-operation state machine recompute from committed rows; no model training or generation is run."
+    },
+    {
+      "name": "the published 2612.06943v1 DoubtMem study",
+      "status": "not-comparable",
+      "reason": "Paper figures are reference only and never decide a local verdict."
+    },
+    {
+      "name": "the pinned paper-extraction ledger",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed extraction ledger; the gate is a zero-call protocol replay, not a new GPU dispatch."
+    },
+    {
+      "name": "a measured operation-faithfulness gate on microglia own workload",
+      "status": "not-comparable",
+      "reason": "The replay is synthetic; a live write-gate over the cortex memory layer is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "Zero-call gate: every percentage, delta, correlation, z-statistic and verdict recomputes from committed fixture bytes; no model, embedding or network call is issued.",
+    "Paper figures live in reference only and never decide a verdict.",
+    "The v1 PDF ends at references and carries no appendix tables; implementation configuration comes from the Implementation details paragraph and Section 3.",
+    "The 12-episode replay is a deterministic synthetic operation-level state machine, not a sample of HaluMem sessions.",
+    "Printed triplet residuals (MemOS update 92.86; QA rows up to 1.83pp off) are recorded as printed, not repaired."
+  ],
+  "limitations": [
+    "The 12-operation replay is a deterministic synthetic state machine, not a HaluMem session sample or a paid training run.",
+    "Published paper figures are reference only and never decide a verdict.",
+    "The v1 PDF carries no appendix tables; configuration is limited to the reported implementation-details paragraph.",
+    "Printed triplet sums leave residuals (MemOS update 92.86; QA rows up to 1.83pp off) and are recorded, not repaired.",
+    "Interference evidence is mixed: the pooled wrong-write difference is marginal (|z| ~ 2.01), per-category differences are not individually significant, and DoubtMem still trails Zep and Mem-T on update or omission columns."
+  ]
+}

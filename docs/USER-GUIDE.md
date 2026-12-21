@@ -11762,3 +11762,65 @@ token or price bill, so the gate claims no CNY cost. The paper's code repository
 gate replays published arithmetic. The measured gate remains R355
 (`figures/r355-anti-persistence-gate.png`); the same-board accuracy x cost chart is at
 `docs/benchmarks/accuracy-cost.svg`.
+
+## R365 — Operation-level faithfulness: reward the memory write, not just the answer
+
+R364 showed how a correct stored memory can still be used wrongly. R365 tackles the other end of the
+pipeline: a memory can be **wrong the moment it is extracted**. arXiv 2612.06943v1 "DoubtMem:
+Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction" (Zepeng Bao /
+Tao Ruan / Sheng Yan / Luowen Liu / Kun Huang / Qianlong Xie / Xingxing Wang / Tieyun Qian, Wuhan
+University and Meituan, submitted 2026-12-04, cs.CL / cs.AI) names the failure: an extractor
+invents facts the user never stated, promotes assistant advice into a user preference, or writes
+speculation into the bank. Once written, that memory contaminates updates and answers. Existing RL
+memory agents reward only final QA correctness, so a hallucinated memory that happens to support a
+right answer earns the same reward as a faithful one.
+
+DoubtMem moves supervision to **where each memory operation happens**. The policy first produces a
+structured **doubt-check** `z(c) = (z_src, z_con, z_fact, z_dec)` over the candidate operation -
+whether the source is the user or the assistant, whether it conflicts with the bank, whether the
+dialogue actually grounds it, and what operation is intended - and only then executes write, update
+or reject. Each operation is scored on its own **faithfulness axis** (write, update, reject), with
+precision, recall and `F_a = 2 P_a R_a / (P_a + R_a)` (F is 0 when R is 0, and sessions without gold
+targets for an axis do not enter that axis). The axis-level group-relative advantage divides each
+rollout's axis score by the group mean and standard deviation, `A_{i,a} = (F_{i,a} - mu_a) / (sigma_a
++ eps)`, and broadcasts it only to tokens that produced that operation type; a rollout that has a
+gold target on an axis but emitted nothing tolerates no safe escape and receives the negative
+advantage across the whole response, while truncated rollouts are zeroed and dropped from group
+statistics. The objective is `J(theta) = E[min(rho * A_hat, clip(rho, 1-eps, 1+eps) * A_hat)] -
+beta * D_KL[pi_theta || pi_ref]`. No QA outcome is a training signal.
+
+The reference configuration: Qwen3-4B-Instruct-2507 extractor, LoRA rank 16 / alpha 32 cold start
+on the doubt-check supervision, GRPO with 8 rollouts per session, clip 0.2, KL 0.05, actor lr 1e-6;
+Qwen3-32B at temperature 0 as the faithfulness reward verifier; GPT-4o-mini as QA judge;
+text-embedding-3-small for semantic matching; vLLM + FSDP on 8 x A100-80G. Online per-user memory
+state evolves across sessions by committing the canonical rollout's writes and updates
+(`M_{t+1} = F(M_t, A_t^canon)`); rejected candidates never enter the bank.
+
+```bash
+pnpm eval:operation-faithfulness-gate -- --check --record poc-operation-faithfulness-gate-r365
+```
+
+What the gate recomputes from `eval/fixtures/operation-faithfulness-gate.json`:
+
+| Section | What it reports |
+| --- | --- |
+| `dataset` | HaluMem-Medium, 10 systems in 3 kinds (5 rule-based, 3 outcome-RL, 2 doubt variants), 3 stages, 4 extraction / 3 update / 3 QA metrics; Zep extraction cells are absent |
+| `protocol` | 5 model fields, 20 hyperparameter fields, verifier temperature 0, 5 signal and judge-separation flags |
+| `main` | Leader counts 6 / 1 / 2 / 1 across the 10 metrics, 5 baselines dominated and 3 frontier holdouts, axis-vs-global deltas (+2.33 recall, +1.24 wRecall, +0.70 wAcc, +1.60 F1, -0.38 update hallucination, +5.63 QA correct, -6.14 QA hallucination, -1.32 QA omission; two regressions capped at 0.15pp) |
+| `ablation` | Six rows; full vs global match residual 0; write axis is the backbone (-24.63 recall, -20.42 F1, -15.53 QA, +4.15 hallucination); update is mildest; reject guards contamination (+7.33); no doubt-check raises QA hallucination by 10.31 |
+| `pollution` | Write rate 12.50 vs 17.96 (-5.46pp, -30.4% relative); share among hallucinations 36.0 vs 41.6; attributed QA hallucination 4.25 vs 7.47 (-43.1%); both identities close within 0.0088pp |
+| `interference` | 1,314 items across 5 categories; implied counts Doubt 181 vs Global 218; pooled wrong-write rate 13.77% vs 16.59% (-2.82pp, z = -2.011); per-category z all within 1.717; 3 improved, 2 worsened; rounding residual at most 0.347 |
+| `invariants` | Update triplet sums close within 0.01pp for 9 systems with MemOS the single 7.14pp outlier; QA triplet residual max 1.83pp (1.83 on DoubtMem-Axis); implied extraction precision round-trips F1 within 0.0016pp on 9 systems with AtomMem the p=100 boundary |
+| `credit` | Per-axis vs global credit on 3 synthetic rollouts: axis means 0.5 / 1 / 0.5, stds 0.5 / 0 / 0.5, forked advantages (+1, 0, -1) and (-1, 0, +1) against global advantages [0, 0] and gap 0; token vectors [0,0,0,-1,-1] and [-1,-1,0,0] sum to -2 each with 5 overlap-zero tokens |
+| `replay` | 12 episodes (4 gold writes, 3 gold updates, 5 gold rejects) x 6 policies: ruleWriteAll 7/12 (5 polluted, 0 stale), outcomeScalar 6/12 (3 polluted, 3 stale), no source 9/12 (3 polluted), no consistency 9/12 (3 stale), no fact 10/12 (2 polluted), axisFaithful 12/12 |
+
+What this round does **not** claim: microglia has no public leaderboard submission and no rank;
+the gate is a mechanism replication and an ablation instrument, not a new score. Reviewer-visible
+published numbers stay in the fixture `reference` block and never enter a verdict. The 12-episode
+replay is a deterministic synthetic state machine, not HaluMem session data. The v1 PDF carries no
+appendix, so configuration comes from the implementation-details paragraph only. The paper reports
+GPU hardware, not token prices, so no CNY cost is claimed. The DoubtMem variant still trails Zep on
+update omission (51.12 vs 66.52) and Mem-T on QA omission (13.98 vs 18.34), and the interference
+evidence is mixed: only the pooled difference is marginal (z -2.011), no individual category is
+significant. The measured gate remains R355 (`figures/r355-anti-persistence-gate.png`); the
+same-board accuracy x cost chart is at `docs/benchmarks/accuracy-cost.svg`.

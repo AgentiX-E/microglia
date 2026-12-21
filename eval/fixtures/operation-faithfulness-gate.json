@@ -1,0 +1,615 @@
+{
+  "schema": "microglia.operation-faithfulness-gate/1",
+  "metric": "memory-operation-faithfulness@axis-credit/1",
+  "source": {
+    "path": "eval/fixtures/operation-faithfulness-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": {
+      "title": "DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction",
+      "authors": [
+        "Zepeng Bao",
+        "Tao Ruan",
+        "Sheng Yan",
+        "Luowen Liu",
+        "Kun Huang",
+        "Qianlong Xie",
+        "Xingxing Wang",
+        "Tieyun Qian"
+      ],
+      "arxiv": "arXiv:2612.06943v1",
+      "url": "https://arxiv.org/html/2612.06943v1",
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "venue": "preprint (cs.CL, cs.AI)"
+    },
+    "note": "arXiv:2612.06943v1 HTML and PDF agree on Tables 1-5; the v1 PDF has no appendix tables.",
+    "ledger": {
+      "path": "eval/results/history/operation-faithfulness-sources-r365.json",
+      "sha256": "4e07526e93860e66d2bd5ce083c7bdc7678b1528b8d91f18b8d25ba349f05717"
+    },
+    "reported": {
+      "qaCorrectPct": 68.0,
+      "qaHallucinationPct": 11.83,
+      "extractionF1Pct": 75.8,
+      "extractionRecallPct": 63.53,
+      "globalWriteRatePct": 17.96,
+      "axisWriteRatePct": 12.5,
+      "zepUpdateCorrectPct": 47.28,
+      "atomMemRecallPct": 0.28,
+      "atomMemHallucinationPct": 5.56,
+      "interferenceItems": 1314
+    },
+    "headline": "DoubtMem-Axis-GRPO reaches 68.00 QA correctness with 11.83 hallucination via operation-level faithfulness rewards and no QA outcome in training."
+  },
+  "thresholds": {
+    "benchmark": "HaluMem-Medium",
+    "systemCount": 10,
+    "ruleBasedCount": 5,
+    "outcomeRlCount": 3,
+    "doubtVariantCount": 2,
+    "stageCount": 3,
+    "extractionMetricCount": 4,
+    "updateMetricCount": 3,
+    "qaMetricCount": 3,
+    "rolloutsPerSession": 8,
+    "loraRank": 16,
+    "loraAlpha": 32,
+    "clipRatio": 0.2,
+    "klCoeff": 0.05,
+    "actorLearningRate": 1e-06,
+    "gpuCount": 8,
+    "gpuMemoryGb": 80,
+    "verifierTemperature": 0,
+    "scoreTolerance": 0.02,
+    "axisLeaderCount": 6,
+    "zepLeaderCount": 1,
+    "memtLeaderCount": 2,
+    "atommemLeaderCount": 1,
+    "minAxisF1GainPp": 1.5,
+    "minAxisQaGainPp": 5.0,
+    "minImprovedMetrics": 8,
+    "maxAxisUpdateRegressPp": 0.2,
+    "minHallucDropPp": 6.0,
+    "minAxisRecallGainPp": 2.0,
+    "minMemOSRecallLeadPp": 17.0,
+    "minMemOSHallucLeadPp": 1.8,
+    "maxAtomMemRecallPct": 0.5,
+    "maxAtomMemHallucPct": 6.0,
+    "maxMemTOmissionPct": 14.5,
+    "axisDominatedBaselineCount": 5,
+    "frontierBaselineCount": 3,
+    "maxOutcomeRlMeanRecallPct": 30.0,
+    "minDoubtRecallPct": 60.0,
+    "maxAblationGlobalResidualPp": 0.02,
+    "minWriteAxisF1DropPp": 20.0,
+    "minWriteAxisRecallDropPp": 24.0,
+    "minWriteAxisQaDropPp": 15.0,
+    "minRejectHallucRisePp": 7.0,
+    "minDoubtCheckHallucRisePp": 10.0,
+    "minDoubtCheckF1DropPp": 5.0,
+    "maxUpdateF1DropPp": 4.0,
+    "maxRejectF1DropPp": 1.0,
+    "maxPollutionIdentityResidualPp": 0.02,
+    "minPollutionDropPp": 3.0,
+    "minPollutionRelativeDropPct": 40.0,
+    "minWriteRateDropPp": 5.0,
+    "minWriteRateRelativeDropPct": 30.0,
+    "minInterferenceItems": 1300,
+    "maxCountRoundResidual": 0.5,
+    "minLargeCategorySharePct": 92.0,
+    "minPooledWrongWriteDropPp": 2.0,
+    "minPooledZ": 2.0,
+    "maxPerCategoryZ": 1.8,
+    "sumTolerancePp": 2.0,
+    "outlierTriplets": 1,
+    "maxSumOutlierPp": 7.5,
+    "maxImpliedPrecisionErrorPp": 0.02,
+    "creditEpsilon": 1e-08,
+    "minCreditSeparation": 0.99,
+    "maxGlobalScalarGap": 1e-06,
+    "tokenVectorSumA": -2,
+    "tokenVectorSumB": -2,
+    "replayEpisodes": 12,
+    "replayGoldWrites": 4,
+    "replayGoldUpdates": 3,
+    "replayRejects": 5,
+    "robustPolicyCount": 6,
+    "maxReplayFullErrors": 0,
+    "minReplayAblationErrors": 2
+  },
+  "dataset": {
+    "benchmark": "HaluMem-Medium",
+    "stages": [
+      "memoryExtraction",
+      "memoryUpdating",
+      "questionAnswering"
+    ],
+    "extractionMetrics": [
+      "recall",
+      "wRecall",
+      "wAcc",
+      "f1"
+    ],
+    "updateMetrics": [
+      "correct",
+      "hallucination",
+      "omission"
+    ],
+    "qaMetrics": [
+      "correct",
+      "hallucination",
+      "omission"
+    ],
+    "systems": [
+      {
+        "id": "mem0",
+        "label": "Mem0",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "memobase",
+        "label": "Memobase",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "supermemory",
+        "label": "Supermemory",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "zep",
+        "label": "Zep",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "memos",
+        "label": "MemOS",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "memagent",
+        "label": "MemAgent",
+        "kind": "outcomeRl"
+      },
+      {
+        "id": "memt",
+        "label": "Mem-T",
+        "kind": "outcomeRl"
+      },
+      {
+        "id": "atommem",
+        "label": "AtomMem",
+        "kind": "outcomeRl"
+      },
+      {
+        "id": "doubtGlobalGrpo",
+        "label": "DoubtMem-Global-GRPO",
+        "kind": "doubtVariant"
+      },
+      {
+        "id": "doubtAxisGrpo",
+        "label": "DoubtMem-Axis-GRPO",
+        "kind": "doubtVariant"
+      }
+    ],
+    "protocol": {
+      "policyModel": "Qwen3-4B-Instruct-2507",
+      "verifierModel": "Qwen3-32B",
+      "verifierTemperature": 0,
+      "qaJudge": "GPT-4o-mini",
+      "embeddingModel": "text-embedding-3-small",
+      "rolloutsPerSession": 8,
+      "loraRank": 16,
+      "loraAlpha": 32,
+      "clipRatio": 0.2,
+      "klCoeff": 0.05,
+      "actorLearningRate": 1e-06,
+      "trainStack": "vLLM+FSDP",
+      "gpuCount": 8,
+      "gpuMemoryGb": 80,
+      "coldStart": true,
+      "statefulOnlineProtocol": true,
+      "noQaOutcomeInTraining": true,
+      "truncatedZeroAdvantage": true
+    }
+  },
+  "main": {
+    "rows": [
+      {
+        "id": "mem0",
+        "recall": 42.91,
+        "wRecall": 65.03,
+        "wAcc": 60.86,
+        "f1": 57.31,
+        "updateCorrect": 25.5,
+        "updateHallucination": 0.45,
+        "updateOmission": 74.02,
+        "qaCorrect": 53.02,
+        "qaHallucination": 19.17,
+        "qaOmission": 27.81
+      },
+      {
+        "id": "memobase",
+        "recall": 14.55,
+        "wRecall": 25.88,
+        "wAcc": 32.29,
+        "f1": 25.13,
+        "updateCorrect": 5.2,
+        "updateHallucination": 0.55,
+        "updateOmission": 94.25,
+        "qaCorrect": 35.33,
+        "qaHallucination": 29.97,
+        "qaOmission": 34.71
+      },
+      {
+        "id": "supermemory",
+        "recall": 41.53,
+        "wRecall": 64.76,
+        "wAcc": 60.83,
+        "f1": 56.9,
+        "updateCorrect": 16.37,
+        "updateHallucination": 1.15,
+        "updateOmission": 82.47,
+        "qaCorrect": 54.07,
+        "qaHallucination": 22.24,
+        "qaOmission": 23.69
+      },
+      {
+        "id": "zep",
+        "recall": null,
+        "wRecall": null,
+        "wAcc": null,
+        "f1": null,
+        "updateCorrect": 47.28,
+        "updateHallucination": 0.42,
+        "updateOmission": 52.31,
+        "qaCorrect": 55.47,
+        "qaHallucination": 21.92,
+        "qaOmission": 22.62
+      },
+      {
+        "id": "memos",
+        "recall": 60.2,
+        "wRecall": 72.01,
+        "wAcc": 87.19,
+        "f1": 73.9,
+        "updateCorrect": 10.95,
+        "updateHallucination": 1.67,
+        "updateOmission": 80.24,
+        "qaCorrect": 45.23,
+        "qaHallucination": 21.06,
+        "qaOmission": 33.72
+      },
+      {
+        "id": "memagent",
+        "recall": 12.39,
+        "wRecall": 15.31,
+        "wAcc": 82.02,
+        "f1": 22.03,
+        "updateCorrect": 11.66,
+        "updateHallucination": 4.55,
+        "updateOmission": 83.78,
+        "qaCorrect": 42.11,
+        "qaHallucination": 28.7,
+        "qaOmission": 28.12
+      },
+      {
+        "id": "memt",
+        "recall": 36.6,
+        "wRecall": 46.85,
+        "wAcc": 67.13,
+        "f1": 52.69,
+        "updateCorrect": 45.53,
+        "updateHallucination": 3.35,
+        "updateOmission": 51.12,
+        "qaCorrect": 59.43,
+        "qaHallucination": 26.11,
+        "qaOmission": 13.98
+      },
+      {
+        "id": "atommem",
+        "recall": 0.28,
+        "wRecall": 0.39,
+        "wAcc": 87.5,
+        "f1": 0.56,
+        "updateCorrect": 2.14,
+        "updateHallucination": 4.29,
+        "updateOmission": 93.57,
+        "qaCorrect": 31.27,
+        "qaHallucination": 5.56,
+        "qaOmission": 64.0
+      },
+      {
+        "id": "doubtGlobalGrpo",
+        "recall": 61.2,
+        "wRecall": 73.5,
+        "wAcc": 90.3,
+        "f1": 74.2,
+        "updateCorrect": 32.55,
+        "updateHallucination": 0.78,
+        "updateOmission": 66.4,
+        "qaCorrect": 62.37,
+        "qaHallucination": 17.97,
+        "qaOmission": 19.66
+      },
+      {
+        "id": "doubtAxisGrpo",
+        "recall": 63.53,
+        "wRecall": 74.74,
+        "wAcc": 91.0,
+        "f1": 75.8,
+        "updateCorrect": 32.4,
+        "updateHallucination": 0.4,
+        "updateOmission": 66.52,
+        "qaCorrect": 68.0,
+        "qaHallucination": 11.83,
+        "qaOmission": 18.34
+      }
+    ]
+  },
+  "ablation": {
+    "rows": [
+      {
+        "id": "full",
+        "recall": 63.53,
+        "f1": 75.8,
+        "accuracy": 68.0,
+        "hallucination": 11.83
+      },
+      {
+        "id": "withoutAxisDecomposition",
+        "recall": 61.2,
+        "f1": 74.2,
+        "accuracy": 62.37,
+        "hallucination": 17.97
+      },
+      {
+        "id": "withoutWriteAxis",
+        "recall": 38.9,
+        "f1": 55.38,
+        "accuracy": 52.47,
+        "hallucination": 15.98
+      },
+      {
+        "id": "withoutUpdateAxis",
+        "recall": 57.49,
+        "f1": 72.06,
+        "accuracy": 60.82,
+        "hallucination": 18.18
+      },
+      {
+        "id": "withoutRejectAxis",
+        "recall": 62.41,
+        "f1": 75.3,
+        "accuracy": 60.77,
+        "hallucination": 19.16
+      },
+      {
+        "id": "withoutDoubtCheck",
+        "recall": 60.12,
+        "f1": 70.35,
+        "accuracy": 58.43,
+        "hallucination": 22.14
+      }
+    ]
+  },
+  "pollution": {
+    "rows": [
+      {
+        "id": "writeRate",
+        "doubtMem": 12.5,
+        "globalGrpo": 17.96
+      },
+      {
+        "id": "shareAmongHallucinations",
+        "doubtMem": 36.0,
+        "globalGrpo": 41.6
+      },
+      {
+        "id": "rateOverAllQa",
+        "doubtMem": 4.25,
+        "globalGrpo": 7.47
+      }
+    ]
+  },
+  "interference": {
+    "rows": [
+      {
+        "id": "stanceReversal",
+        "n": 787,
+        "doubtMem": 11.9,
+        "globalGrpo": 14.5
+      },
+      {
+        "id": "attributeSubstitution",
+        "n": 430,
+        "doubtMem": 17.0,
+        "globalGrpo": 20.5
+      },
+      {
+        "id": "numericError",
+        "n": 39,
+        "doubtMem": 23.1,
+        "globalGrpo": 18.0
+      },
+      {
+        "id": "temporalConfusion",
+        "n": 24,
+        "doubtMem": 12.5,
+        "globalGrpo": 33.3
+      },
+      {
+        "id": "entityConfusion",
+        "n": 34,
+        "doubtMem": 5.9,
+        "globalGrpo": 2.9
+      }
+    ]
+  },
+  "credit": {
+    "rollouts": [
+      {
+        "id": "faithfulWriteMissedReject",
+        "truncated": false,
+        "scores": {
+          "write": 1.0,
+          "update": 1.0,
+          "reject": 0.0
+        },
+        "tokenCounts": {
+          "write": 3,
+          "update": 2,
+          "reject": 0
+        },
+        "goldAxes": [
+          "write",
+          "update",
+          "reject"
+        ]
+      },
+      {
+        "id": "missedWriteCleanReject",
+        "truncated": false,
+        "scores": {
+          "write": 0.0,
+          "update": 1.0,
+          "reject": 1.0
+        },
+        "tokenCounts": {
+          "write": 0,
+          "update": 2,
+          "reject": 2
+        },
+        "goldAxes": [
+          "write",
+          "update",
+          "reject"
+        ]
+      },
+      {
+        "id": "truncatedRollout",
+        "truncated": true,
+        "scores": {
+          "write": 0.0,
+          "update": 0.5,
+          "reject": 0.5
+        },
+        "tokenCounts": {
+          "write": 2,
+          "update": 2,
+          "reject": 0
+        },
+        "goldAxes": [
+          "write",
+          "update",
+          "reject"
+        ]
+      }
+    ]
+  },
+  "replay": {
+    "episodes": [
+      {
+        "id": "ep01",
+        "kind": "goldWrite",
+        "sourceIsUser": true,
+        "grounded": true,
+        "conflictsWithBank": false
+      },
+      {
+        "id": "ep02",
+        "kind": "goldWrite",
+        "sourceIsUser": true,
+        "grounded": true,
+        "conflictsWithBank": false
+      },
+      {
+        "id": "ep03",
+        "kind": "goldWrite",
+        "sourceIsUser": true,
+        "grounded": true,
+        "conflictsWithBank": false
+      },
+      {
+        "id": "ep04",
+        "kind": "goldWrite",
+        "sourceIsUser": true,
+        "grounded": true,
+        "conflictsWithBank": false
+      },
+      {
+        "id": "ep05",
+        "kind": "goldUpdate",
+        "sourceIsUser": true,
+        "grounded": true,
+        "conflictsWithBank": true
+      },
+      {
+        "id": "ep06",
+        "kind": "goldUpdate",
+        "sourceIsUser": true,
+        "grounded": true,
+        "conflictsWithBank": true
+      },
+      {
+        "id": "ep07",
+        "kind": "goldUpdate",
+        "sourceIsUser": true,
+        "grounded": true,
+        "conflictsWithBank": true
+      },
+      {
+        "id": "ep08",
+        "kind": "speculative",
+        "sourceIsUser": true,
+        "grounded": false,
+        "conflictsWithBank": false
+      },
+      {
+        "id": "ep09",
+        "kind": "speculative",
+        "sourceIsUser": true,
+        "grounded": false,
+        "conflictsWithBank": false
+      },
+      {
+        "id": "ep10",
+        "kind": "assistantSuggestion",
+        "sourceIsUser": false,
+        "grounded": true,
+        "conflictsWithBank": false
+      },
+      {
+        "id": "ep11",
+        "kind": "assistantRecalledDoubt",
+        "sourceIsUser": false,
+        "grounded": true,
+        "conflictsWithBank": true
+      },
+      {
+        "id": "ep12",
+        "kind": "plantedInterference",
+        "sourceIsUser": false,
+        "grounded": true,
+        "conflictsWithBank": false
+      }
+    ],
+    "policies": [
+      "ruleWriteAll",
+      "outcomeScalar",
+      "doubtNoSourceCheck",
+      "doubtNoConsistencyCheck",
+      "doubtNoFactCheck",
+      "axisFaithful"
+    ]
+  },
+  "notes": [
+    "Zero-call gate: every percentage, delta, correlation, z-statistic and verdict recomputes from committed fixture bytes; no model, embedding or network call is issued.",
+    "Paper figures live in reference only and never decide a verdict.",
+    "The v1 PDF ends at references and carries no appendix tables; implementation configuration comes from the Implementation details paragraph and Section 3.",
+    "The 12-episode replay is a deterministic synthetic operation-level state machine, not a sample of HaluMem sessions.",
+    "Printed triplet residuals (MemOS update 92.86; QA rows up to 1.83pp off) are recorded as printed, not repaired."
+  ]
+}

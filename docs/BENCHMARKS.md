@@ -618,3 +618,53 @@ seconds and forward passes, not a token or price bill, so no CNY cost is claimed
 was not executed; the gate replays published arithmetic. The measured gate remains R355
 (`figures/r355-anti-persistence-gate.png`); the same-board accuracy x cost chart is at
 `docs/benchmarks/accuracy-cost.svg`.
+
+## R365 — HaluMem-Medium operation-faithfulness readings
+
+The gate replays the published HaluMem-Medium tables (all values in percent) and recomputes every
+derived quantity. The DoubtMem-Axis row is the full mechanism and DoubtMem-Global is its scalar
+ablation.
+
+| System | Ext. recall / wRecall / wAcc / F1 | Update correct / halluc. / omission | QA correct / halluc. / omission |
+| --- | --- | --- | --- |
+| Mem0 | 42.91 / 65.03 / 60.86 / 57.31 | 25.50 / 0.45 / 74.02 | 53.02 / 19.17 / 27.81 |
+| Memobase | 14.55 / 25.88 / 32.29 / 25.13 | 5.20 / 0.55 / 94.25 | 35.33 / 29.97 / 34.71 |
+| Supermemory | 41.53 / 64.76 / 60.83 / 56.90 | 16.37 / 1.15 / 82.47 | 54.07 / 22.24 / 23.69 |
+| Zep | - / - / - / - | 47.28 / 0.42 / 52.31 | 55.47 / 21.92 / 22.62 |
+| MemOS | 60.20 / 72.01 / 87.19 / 73.90 | 10.95 / 1.67 / 80.24 | 45.23 / 21.06 / 33.72 |
+| MemAgent | 12.39 / 15.31 / 82.02 / 22.03 | 11.66 / 4.55 / 83.78 | 42.11 / 28.70 / 28.12 |
+| Mem-T | 36.60 / 46.85 / 67.13 / 52.69 | 45.53 / 3.35 / 51.12 | 59.43 / 26.11 / 13.98 |
+| AtomMem | 0.28 / 0.39 / 87.50 / 0.56 | 2.14 / 4.29 / 93.57 | 31.27 / 5.56 / 64.00 |
+| DoubtMem-Global-GRPO | 61.20 / 73.50 / 90.30 / 74.20 | 32.55 / 0.78 / 66.40 | 62.37 / 17.97 / 19.66 |
+| DoubtMem-Axis-GRPO | 63.53 / 74.74 / 91.00 / 75.80 | 32.40 / 0.40 / 66.52 | 68.00 / 11.83 / 18.34 |
+
+Axis leads 6 of 10 columns; Zep leads 1 (update correct), Mem-T leads 2 (update and QA omission),
+AtomMem leads 1 (QA hallucination). Axis dominates 5 baselines across all 10 metrics and keeps 3
+frontier holdouts. Against its own global ablation, axis improves 8 metrics (recall +2.33, F1 +1.60,
+QA correct +5.63, QA hallucination -6.14) and regresses 2 by at most 0.15pp.
+
+| Ablation | Recall / wRecall / QA / QA halluc. | Delta vs full |
+| --- | --- | --- |
+| Full axis | 63.53 / 75.80 / 68.00 / 11.83 | - |
+| No axis decomposition | 61.20 / 74.20 / 62.37 / 17.97 | exact global row, residual 0 |
+| No write axis | 38.90 / 55.38 / 52.47 / 15.98 | -24.63 / -20.42 F1 / -15.53 QA / +4.15 |
+| No update axis | 57.49 / 72.06 / 60.82 / 18.18 | -6.04 / -3.74 F1 / -7.18 QA / +6.35 |
+| No reject axis | 62.41 / 75.30 / 60.77 / 19.16 | -1.12 / -0.50 F1 / -7.23 QA / +7.33 |
+| No doubt-check | 60.12 / 70.35 / 58.43 / 22.14 | -3.41 / -5.45 F1 / -9.57 QA / +10.31 |
+
+| Pollution (LLM-judge trace) | Axis | Global | Difference |
+| --- | --- | --- | --- |
+| Write rate | 12.50 | 17.96 | -5.46pp (-30.4% relative) |
+| Share among hallucinations | 36.0 | 41.6 | -5.6pp |
+| Rate over all QA | 4.25 | 7.47 | -3.22pp (-43.1% relative) |
+
+Interference wrong-write rate: stance reversal 11.9 vs 14.5 (n 787), attribute substitution 17.0
+vs 20.5 (n 430), numeric error 23.1 vs 18.0 (n 39), temporal confusion 12.5 vs 33.3 (n 24),
+entity confusion 5.9 vs 2.9 (n 34). Implied integer counts give 181 vs 218 wrong writes out of
+1,314 items, 13.77% vs 16.59% (-2.82pp), z -2.011 pooled and no category beyond 1.717; 3 categories
+improve and 2 worsen. Triplet self-checks find MemOS the only update outlier (7.14pp) and AtomMem
+the p=100 implied-precision boundary.
+
+Replay: axisFaithful rejects or writes all 12 synthetic episodes correctly, while ruleWriteAll
+makes 5 errors and 5 polluted memories, outcomeScalar makes 6 errors split 3 polluted / 3 stale,
+and each single-check ablation leaves 2 to 3 errors. These are synthetic state-machine readings.

@@ -1,0 +1,170 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R365",
+  "paper": {
+    "title": "DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction",
+    "authors": [
+      "Zepeng Bao",
+      "Tao Ruan",
+      "Sheng Yan",
+      "Luowen Liu",
+      "Kun Huang",
+      "Qianlong Xie",
+      "Xingxing Wang",
+      "Tieyun Qian"
+    ],
+    "arxiv": "arXiv:2612.06943v1",
+    "url": "https://arxiv.org/html/2612.06943v1",
+    "submitted": "2026-12-04",
+    "updated": "2026-12-04",
+    "venue": "preprint (cs.CL, cs.AI)"
+  },
+  "protocol": {
+    "benchmark": "HaluMem-Medium",
+    "stages": [
+      "memoryExtraction",
+      "memoryUpdating",
+      "questionAnswering"
+    ],
+    "systems": [
+      {
+        "id": "mem0",
+        "label": "Mem0",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "memobase",
+        "label": "Memobase",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "supermemory",
+        "label": "Supermemory",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "zep",
+        "label": "Zep",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "memos",
+        "label": "MemOS",
+        "kind": "ruleBased"
+      },
+      {
+        "id": "memagent",
+        "label": "MemAgent",
+        "kind": "outcomeRl"
+      },
+      {
+        "id": "memt",
+        "label": "Mem-T",
+        "kind": "outcomeRl"
+      },
+      {
+        "id": "atommem",
+        "label": "AtomMem",
+        "kind": "outcomeRl"
+      },
+      {
+        "id": "doubtGlobalGrpo",
+        "label": "DoubtMem-Global-GRPO",
+        "kind": "doubtVariant"
+      },
+      {
+        "id": "doubtAxisGrpo",
+        "label": "DoubtMem-Axis-GRPO",
+        "kind": "doubtVariant"
+      }
+    ],
+    "policyModel": "Qwen3-4B-Instruct-2507",
+    "verifierModel": "Qwen3-32B",
+    "verifierTemperature": 0,
+    "qaJudge": "GPT-4o-mini",
+    "embeddingModel": "text-embedding-3-small",
+    "rolloutsPerSession": 8,
+    "lora": {
+      "rank": 16,
+      "alpha": 32
+    },
+    "clipRatio": 0.2,
+    "klCoeff": 0.05,
+    "actorLearningRate": 1e-06,
+    "trainStack": "vLLM+FSDP",
+    "gpus": "8x A100-80G",
+    "coldStart": true,
+    "statefulOnlineProtocol": true,
+    "noQaOutcomeInTraining": true,
+    "truncatedZeroAdvantage": true
+  },
+  "discoveries": [
+    {
+      "id": "D1",
+      "finding": "HaluMem-Medium Table 1 reads as 10 systems x 10 metrics; Zep has no extraction columns (4 nulls).",
+      "evidence": "main.rows"
+    },
+    {
+      "id": "D2",
+      "finding": "DoubtMem-Axis-GRPO leads 6 of 10 metrics (recall 63.53, wRecall 74.74, wAcc 91.00, F1 75.80, update hallucination 0.40, QA correctness 68.00); Zep leads update correctness 47.28, Mem-T leads QA omission 13.98 and update omission 51.12, AtomMem leads QA hallucination 5.56.",
+      "evidence": "derived leaders"
+    },
+    {
+      "id": "D3",
+      "finding": "Axis beats Global on 8 of 10 metrics (F1 +1.60, QA +5.63, hallucination -6.14, recall +2.33) and regresses update correctness by 0.15pp and update omission by 0.12pp only.",
+      "evidence": "main rows doubtGlobalGrpo vs doubtAxisGrpo"
+    },
+    {
+      "id": "D4",
+      "finding": "Writing more does not buy cleanliness: MemOS recall 60.20 (+17.29 vs Mem0 42.91) with QA hallucination 21.06 (+1.89 vs Mem0 19.17); AtomMem buys QA hallucination 5.56 with recall 0.28 and F1 0.56.",
+      "evidence": "main rows memos, mem0, atomMem"
+    },
+    {
+      "id": "D5",
+      "finding": "DoubtMem-Axis-GRPO dominates 5 of 8 baselines on all 10 metrics; Zep (update correctness/omission), Mem-T (QA omission) and AtomMem (QA hallucination) each retain one leading metric.",
+      "evidence": "derived dominance"
+    },
+    {
+      "id": "D6",
+      "finding": "Ablation without axis decomposition equals the Global-GRPO row on all four reported columns (61.20/74.20/62.37/17.97), anchoring Table 2 to Table 1.",
+      "evidence": "ablation row withoutAxisDecomposition"
+    },
+    {
+      "id": "D7",
+      "finding": "Removing the write axis costs 20.42pp F1, 24.63pp recall and 15.53pp QA correctness; removing doubt-check raises hallucination by 10.31pp and drops F1 by 5.45pp; removing reject raises hallucination by 7.33pp at 0.50pp F1 cost.",
+      "evidence": "ablation deltas"
+    },
+    {
+      "id": "D8",
+      "finding": "Pollution cascade identity holds: 11.83 * 0.360 = 4.2588 vs printed 4.25 and 17.97 * 0.416 = 7.47552 vs printed 7.47; attributed QA rate falls 3.22pp (-43.1% relative).",
+      "evidence": "pollution rows + main hallucination"
+    },
+    {
+      "id": "D9",
+      "finding": "Interference n sums to 1,314; implied integer counts from printed percentages round-trip within 0.347 items. Large categories (1,217 items, 92.62%) both favour DoubtMem; pooled wrong-write rate 13.77% vs 16.59% (-2.82pp, z=-2.011), while every per-category two-proportion |z| <= 1.717.",
+      "evidence": "interference rows"
+    },
+    {
+      "id": "D10",
+      "finding": "Printed triplets leave residuals: QA rows deviate up to 1.83pp (doubtAxisGrpo 98.17) and update rows up to 0.27pp except MemOS 92.86 (residual -7.14pp), recorded as a printed inconsistency.",
+      "evidence": "triplet invariants"
+    },
+    {
+      "id": "D11",
+      "finding": "Implied precision from recall and F1 (P = F1*R/(2R-F1), or 100 at the AtomMem boundary) round-trips F1 within 0.0016pp and dominates W.Acc on all 9 extraction rows.",
+      "evidence": "implied precision"
+    },
+    {
+      "id": "D12",
+      "finding": "Paired credit example: two rollouts score equal global mean (0.6667) yet per-axis advantages separate them (+1/-1 on write and reject); empty-span broadcast plus token overlap yields vectors [0,0,0,-1,-1] and [-1,-1,0,0]; truncated rollout zeroed.",
+      "evidence": "credit rollouts"
+    }
+  ],
+  "notes": [
+    "Zero-call gate: every percentage, delta, correlation, z-statistic and verdict recomputes from committed fixture bytes; no model, embedding or network call is issued.",
+    "Paper figures live in reference only and never decide a verdict.",
+    "The v1 PDF ends at references and carries no appendix tables; implementation configuration comes from the Implementation details paragraph and Section 3.",
+    "The 12-episode replay is a deterministic synthetic operation-level state machine, not a sample of HaluMem sessions.",
+    "Printed triplet residuals (MemOS update 92.86; QA rows up to 1.83pp off) are recorded as printed, not repaired."
+  ]
+}

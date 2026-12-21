@@ -5314,3 +5314,25 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
 - **Token-matched comparison** — comparing at equal input-token budgets: TASK uses 298 tokens on
   LoCoMo against A-Mem token-matched 294 (ratio 1.014), not against A-Mem top-30 (6,845 tokens) or
   full context (19,488).
+
+## R365 — operation-level faithfulness terms
+
+- **Doubt-check** (`z_src, z_con, z_fact, z_dec`): a structured decision produced before a memory
+  operation; it names the source (user or assistant), whether the candidate conflicts with the
+  bank, whether the dialogue grounds it, and the intended operation (write, update, reject).
+- **Faithfulness axis**: one of three independent operation types (write, update, reject) scored
+  separately; per axis `F_a = 2 P_a R_a / (P_a + R_a)` with `F_a = 0` when `R_a = 0`.
+- **Axis-level group-relative advantage**: `A_{i,a} = (F_{i,a} - mu_a) / (sigma_a + eps)` grouped
+  within one session's rollouts, then broadcast to tokens of operation `a`; multi-axis tokens sum.
+- **Empty-span broadcast**: when a rollout has a gold target on an axis but produced no operation
+  of that type, the negative advantage is broadcast to the whole response so "do nothing" is not a
+  safe escape.
+- **Global GRPO**: the ablation twin that collapses the three axes into one scalar advantage, so a
+  hallucinated memory that supports a right answer is rewarded like a faithful one.
+- **Pollution cascade**: the path from a wrong write to later QA hallucination; measured as write
+  rate, share among hallucinations and attributed QA hallucination, and checked for identity closure.
+- **Interference category**: stance reversal, attribute substitution, numeric error, temporal
+  confusion or entity confusion; counts are checked against published rates and pooled with a
+  two-proportion z test.
+- **Implied precision**: precision recovered from recall and F1 by `P = F1 * R / (2R - F1)`, with a
+  boundary `P = 100` when `2R - F1 <= 0`.

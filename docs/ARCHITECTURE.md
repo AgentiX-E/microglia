@@ -9006,3 +9006,38 @@ eleven downward edges unchanged, adapter 1.4%. `package.json` registers
 `eval:use-time-memory-hallucination-gate` and appends its `--check` step to `pnpm check`;
 `host-arms.yml` mirrors two command steps and thirty-six line assertions; the README layer table and
 prose are synchronised.
+
+## R365 — Operation-faithfulness gate and per-axis credit replay
+
+`operation-faithfulness-gate.ts` is a zero-call module: it validates a fixture, recomputes every
+published HaluMem-Medium table (10 x 10 main matrix, 6 ablation rows, 3 pollution rows, 5
+interference rows, 9 implied-precision rows, 3 credit rollouts, 12 replay episodes x 6 policies),
+and derives 21 independently flippable verdicts plus `replicationVerified`. It calls no model, no
+embedding and no network.
+
+The reward model it encodes has three parts. First, a **structured doubt-check** precedes each
+operation: source identity, bank consistency, dialogue grounding and intended operation. Second,
+each operation type is scored on an **independent faithfulness axis** (write, update, reject) so a
+session with no reject tokens cannot hide behind a good write score. Third, the **credit allocator**
+computes group-relative advantages per axis over the rollouts of one session and broadcasts each
+axis advantage only to the tokens that produced that axis's operation; when a rollout has a gold
+target on an axis but produced no such operation, the negative advantage is broadcast across the
+whole response, and truncated rollouts are zeroed and excluded from the mean and standard
+deviation. The fixture's three-rollout example shows the separation: global scalar scores tie at
+0.6667 (gap 0, advantages [0, 0]) while the write and reject axes separate by 2.0 each. The token
+vectors close by construction: write advantage +1 and empty-span reject broadcast -1 cancel on the
+three write tokens, leaving reject -1 on the two update tokens, so each rollout sums to -2 and five
+tokens are overlap-zero.
+
+`mainReadingOf` tracks regressions on the update axis by comparing `updateCorrect` and
+`updateOmission` separately rather than by the sign of a single delta, because lower omission is
+better while higher correct is better. `ofImpliedPrecision` returns a boundary `100` when the
+denominator `2R - F1` is non-positive, which is how AtomMem's recall 0.28 / F1 0.56 cell is read
+without dividing by zero.
+
+Wiring: `package.json` registers `eval:operation-faithfulness-gate` and appends it to the `check`
+chain; `eval/index.ts` re-exports the module; `coupling.ts` records a written deferral because the
+module only carries a domain deny-list to refuse a coupled input at runtime and opens no downstream
+capability; `host-arms.yml` runs two commands and greps all 32 printed lines. The new module is
+1,627 lines and raises the coupling ledger to 400 modules / 139,889 lines / coupledShare 0.3071,
+with eval at 260 modules / 100,376 lines / 59 coupled, deferred 63, adapter 1.4%.
