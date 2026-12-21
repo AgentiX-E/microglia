@@ -11595,3 +11595,84 @@ Three properties are worth knowing when reading a result:
 The fixture is a repository-owned arithmetic instrument built from the published tables; the
 ten-episode replay is a synthetic demonstration, not a paid model run. It makes no model, embedding or
 network call (CNY 0), and supports no leaderboard claim. The paper reports no token or price bill.
+
+## R363 — Speculation contamination: a faithful statement of a plan is not yet true
+
+A memory store can faithfully record what a user said and still end up holding a value the user never
+committed to. "I'm torn between staying with X and switching to Y" and "I might move to Seattle" are
+truthful reports of a plan, and an extractor that promotes them to the current value of a profile slot
+has not misunderstood the sentence — it has misread **evidence type**. The user has not moved; the plan
+is pending. A terminal-answer benchmark that scores only what is true at the end of a conversation never
+sees the window in which the wrong value was live and could be retrieved. This is **speculation
+contamination**, and R363 adds a zero-call gate that follows AgentMemGate (arXiv 2610.07707v1, Distyl
+AI, 2026-10-06, PALM workshop).
+
+The gate is the write-time twin of R361 (stale retrieval, which asks what is current at read time) and
+R362 (memory-use calibration, which asks how much influence a retrieved atom should carry): here the
+question is **what kind of evidence a write is**, answered before anything is stored.
+
+```bash
+pnpm eval:speculation-contamination-gate -- --check --record poc-speculation-contamination-gate-r363
+```
+
+What the gate recomputes from `eval/fixtures/speculation-contamination-gate.json`:
+
+| Section | What it reports |
+| --- | --- |
+| `dataset` | 194 hedges with 16 measurable (8.2%); three splits: core 60 (20 came true / 20 abandoned / 20 open), held-out 147 (132 plans, 88 at-risk, 44 came true, 15 controls), controlled-difficulty 179 (160 plans over 5 hedge levels x 20 and 4 confirmation-wording levels x 20, plus 19 completed controls) |
+| `contamination` | Pending and at-end contamination for four configurations (literal / cautious x ungated / gated) with Wilson intervals |
+| `accuracy` | End-task accuracy on core and held-out for the four configurations, plus the literal and cautious gated gains |
+| `controls` | Auxiliary-question gains, 240 correction runs with the gate on and off, over-holding of completed changes, improvement/regression counts and the added calls per user message |
+| `hedgeCurve` | Four hedge-strength levels x 20 plans: cautious and literal staging curves and reason counts |
+| `wordingCurve` | Four confirmation-wording levels (verbatim, paraphrase, oblique, situational) with overall and conditional promotion rates and situational probes |
+| `fieldMatching` | Field-matching coverage with and without retry, what removing or adding retry does, unmatched share and the permissive-matcher trade-off |
+| `planTyped` | A read-time masking baseline (plan-typed): low contamination against unresolved plans, refresh-confirm readings, strict reading and rule dependence |
+| `heldOutDetail` | Held-out staging, promotion, discard and control commitment rates |
+| `secondModel` | A second model family (claude-opus-4-8): direction transfer, gains and the retry gap |
+| `classifier` | Evidence-class classifier on 163 LongMemEval statements: per-class precision/recall, AUROC, advantage over direct truth and store baselines, and repeatability |
+| `judge` | Alternative-judge re-judging on 150 pairs and human blind audit on 54 pairs with Wilson interval and kappa |
+| `products` | Two memory products (Mem0, Graphiti) measured for at-risk plan exposure and terminal-answer accuracy |
+| `replay` | Twelve synthetic episodes (4 came true, 4 abandoned, 4 open) scored under literal-ungated, literal-gated, cautious-gated and plan-typed policies |
+
+Four properties are worth knowing when reading a result:
+
+- **Gating moves pending contamination to zero, not just down.** On core, literal ungated stores 35/40
+  (87.5%) at-risk plans as current values while the gate stores 0/40 (0%); cautious ungated stores 1/40
+  (2.5%) and gated 0/40. At the end of the conversation, literal ungated still leaves 19/40 (47.5%)
+  contaminated on core, and gated 0/40; held-out 88 at-risk plans run 23.9% ungated to 3.4% gated for
+  literal and 10.2% to 5.7% for cautious.
+- **The accuracy ordering reverses when the gate is turned on.** Core task accuracy is 88.3% cautious
+  ungated, 90.0% cautious gated, 65.0% literal ungated and 95.0% literal gated: literal goes from worst
+  to best, a 30-point gated gain, while cautious moves only 1.7 points (it was already withholding).
+  Held-out gains are 9.5 points cautious and 12.9 points literal (53.1 to 62.6, 53.7 to 66.7). An
+  ablation that removes entity-matching retry costs 24 points of staging, 21.2 points of promotion, 7.5
+  points of contamination reduction and 8.2 points of held-out accuracy; adding retry to the ungated
+  arm raises pending contamination by 37.5 points and lowers accuracy by 15.1.
+- **Low contamination is not the same as resolved.** A read-time plan-typed mask keeps exposed
+  contamination to 4.5% on held-out, 1.3% on controlled and 2.5% on core (0/80 and 1/80 on the controlled
+  pairs), but leaves 85-90% of plans unresolved; an open-ended reading still masks 20-65% of open plans
+  and 75-90% of literal ones. Worse, a permissive field matcher lifts cautious staging from 11 to 41/60
+  while adding 5 points of contamination: coverage bought with false matches is not progress.
+- **Over-heading is the same discipline as not over-committing.** On four held-out-style end probes,
+  gated literal reaches 65% against 95% ungated when confirmation is situational. Completed-change
+  controls are committed 94.7% of the time (18/19) and over-held in only 1 case (6.7%). Overhead is
+  small and bounded: +0.8 added model calls per user message for literal, +0.4 for cautious (a 2x
+  ratio), and 240 correction runs behave identically with the gate on and off.
+
+Two readings sharpen the mechanism. An evidence classifier on 163 LongMemEval statements reaches 69.9%
+argmax accuracy but AUROC 0.93 [0.89, 0.96] against 0.69 for direct truth probing and 0.62 for the store
+baseline (+0.24 / +0.31); its largest error is `other` called `completedEvent` (35/68, 51.5%), i.e. the
+error direction is over-commit. An alternative judge re-judges 150 pairs with 90.7% agreement; a blind
+human audit on 54 pairs agrees 87.0% (Wilson 75.6-93.6, kappa 0.74), and of 7 disagreements the judge is
+stricter 5 times and looser 2. A second model family transfers the direction in 15/18 cases (83.3%),
+with cautious +8.3 points and a control delta of 1.7.
+
+On the two products measured by the paper, Mem0 exposes 31/88 at-risk plans (35.2%) and Graphiti 24/88
+(27.3%), with terminal-answer accuracy 78.9% and 48.3% (a 30.6-point gap); committing everything would
+leave a 31.3% marginal exposure. The paper does not make the gate a benchmark submission.
+
+The fixture is a repository-owned arithmetic instrument built from the published tables; the
+twelve-episode replay is a synthetic state machine (four came true, four abandoned, four open), not a
+paid conversational run. It makes no model, embedding or network call (CNY 0), and supports no
+leaderboard claim. The paper reports no token or price bill; the gate claims only added calls per
+message. The coded artifact repository was not executed; the gate replays published arithmetic.

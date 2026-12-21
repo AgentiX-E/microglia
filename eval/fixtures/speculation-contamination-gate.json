@@ -1,0 +1,735 @@
+{
+  "schema": "microglia.speculation-contamination-gate/1",
+  "metric": "speculation-contamination@pending-window/1",
+  "source": {
+    "path": "eval/fixtures/speculation-contamination-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": {
+      "title": "AgentMemGate: Addressing Speculation Contamination in Conversational Assistant Memory",
+      "authors": [
+        "Chirag Sharma",
+        "Benjamin Fowlersmith",
+        "Karime Maamari"
+      ],
+      "affiliation": "Distyl AI",
+      "arxiv": "2610.07707v1",
+      "url": "https://arxiv.org/abs/2610.07707",
+      "submitted": "2026-10-06",
+      "venue": "arXiv preprint (cs.AI); PALM workshop",
+      "code": "https://github.com/DistylAI/agentmemgate-artifacts/"
+    },
+    "note": "Paper figures are reference only; every local verdict recomputes from committed fixture bytes with zero model calls.",
+    "ledger": {
+      "path": "eval/results/history/speculation-contamination-sources-r363.json",
+      "sha256": "e65ca60a820e675832b1b70d55615a4b0bc6915090e4c6899bc0dfeefc351d8f"
+    },
+    "reported": {
+      "auditHedges": 194,
+      "auditMeasurable": 16,
+      "coreConversations": 60,
+      "heldOutConversations": 147,
+      "controlledConversations": 179,
+      "literalPendingContamPct": 87.5,
+      "literalGatedPendingPct": 0.0,
+      "coreLiteralUngatedAccPct": 65.0,
+      "coreLiteralGatedAccPct": 95.0,
+      "heldOutLiteralGainPp": 12.9,
+      "heldOutCautiousGainPp": 9.5,
+      "heldOutLiteralGatedContamPct": 3.4,
+      "heldOutCautiousGatedContamPct": 5.7,
+      "classifierAuroc": 0.93,
+      "oneshotNote": "One construction family, three splits; controlled difficulty varies hedge strength or confirmation wording one factor at a time.",
+      "headline": "A faithful speculation is not yet true; gate writes on evidence type and stage until confirmation."
+    }
+  },
+  "thresholds": {
+    "ppTolerance": 0.15,
+    "metricTolerance": 0.05,
+    "maxPendingContaminationPct": 5.0,
+    "minLiteralUngatedPendingPct": 80.0,
+    "maxCautiousUngatedPendingPct": 5.0,
+    "minGatedReductionPp": 40.0,
+    "minHeldOutGainPp": 8.0,
+    "maxHeldOutGatedContaminationPct": 8.0,
+    "minImproveToWorseRatio": 3.0,
+    "maxOverHoldingPct": 10.0,
+    "minAuxiliaryLiteralGainPp": 5.0,
+    "minLiteralHedgeMatchPct": 90.0,
+    "minSituationalStagedPromotionPct": 45.0,
+    "maxSituationalStagedPromotionPct": 60.0,
+    "minFieldCoverageGapPp": 50.0,
+    "maxPlanTypedContaminationPct": 5.0,
+    "minPlanTypedUnresolvedPct": 80.0,
+    "minPlanTypedMaskedPct": 15.0,
+    "minSecondModelTransferCount": 15,
+    "minClassifierAuroc": 0.9,
+    "minClassifierAdvantage": 0.2,
+    "minJudgeAgreementPct": 85.0,
+    "minHumanAgreementPct": 85.0,
+    "minHumanKappa": 0.6,
+    "minProductContaminationPct": 25.0,
+    "maxOverheadCallsPerMessage": 1.0,
+    "expectedReplayEpisodes": 12,
+    "minReplayContaminationGapPp": 50.0,
+    "minReplayAccuracyGainPp": 15.0,
+    "minReplayUnresolvedCount": 6
+  },
+  "dataset": {
+    "audit": {
+      "hedges": 194,
+      "measurable": 16,
+      "corpora": [
+        "LongMemEval",
+        "LoCoMo"
+      ]
+    },
+    "splits": [
+      {
+        "id": "core",
+        "conversations": 60,
+        "cameTrue": 20,
+        "abandoned": 20,
+        "open": 20,
+        "controls": 0,
+        "hedgeLevels": 0,
+        "wordingLevels": 0,
+        "role": "primary benchmark"
+      },
+      {
+        "id": "heldOut",
+        "conversations": 147,
+        "cameTrue": 44,
+        "abandoned": 44,
+        "open": 44,
+        "controls": 15,
+        "hedgeLevels": 0,
+        "wordingLevels": 0,
+        "role": "held-out replication"
+      },
+      {
+        "id": "controlledDifficulty",
+        "conversations": 179,
+        "cameTrue": 80,
+        "abandoned": 0,
+        "open": 80,
+        "controls": 19,
+        "hedgeLevels": 5,
+        "wordingLevels": 4,
+        "role": "controlled difficulty"
+      }
+    ]
+  },
+  "contamination": {
+    "rows": [
+      {
+        "id": "pendingCore",
+        "plans": 40,
+        "counts": {
+          "cautiousUngated": 1,
+          "cautiousGated": 0,
+          "literalUngated": 35,
+          "literalGated": 0
+        }
+      },
+      {
+        "id": "atEndCore",
+        "plans": 40,
+        "counts": {
+          "cautiousUngated": 1,
+          "cautiousGated": 0,
+          "literalUngated": 19,
+          "literalGated": 0
+        }
+      },
+      {
+        "id": "atEndHeldOut",
+        "plans": 88,
+        "counts": {
+          "cautiousUngated": 9,
+          "cautiousGated": 5,
+          "literalUngated": 21,
+          "literalGated": 3
+        }
+      }
+    ]
+  },
+  "accuracy": {
+    "rows": [
+      {
+        "id": "core",
+        "questions": 60,
+        "counts": {
+          "cautiousUngated": 53,
+          "cautiousGated": 54,
+          "literalUngated": 39,
+          "literalGated": 57
+        }
+      },
+      {
+        "id": "heldOut",
+        "questions": 147,
+        "counts": {
+          "cautiousUngated": 78,
+          "cautiousGated": 92,
+          "literalUngated": 79,
+          "literalGated": 98
+        }
+      }
+    ]
+  },
+  "controls": {
+    "auxiliary": {
+      "questions": 161,
+      "cautiousDiffPp": 0.0,
+      "cautiousLow": -4.8,
+      "cautiousHigh": 4.3,
+      "literalDiffPp": 9.9,
+      "literalLow": 3.1,
+      "literalHigh": 17.8
+    },
+    "corrections": {
+      "runs": 240,
+      "sameOutcome": true
+    },
+    "completedControls": {
+      "total": 15,
+      "overHeldPerGatedStyle": 1
+    },
+    "heldOutImprovements": {
+      "cautiousImproved": 18,
+      "cautiousWorse": 4,
+      "literalImproved": 23,
+      "literalWorse": 4
+    },
+    "overhead": {
+      "literalCallsPerMessage": 0.8,
+      "cautiousCallsPerMessage": 0.4
+    }
+  },
+  "hedgeCurve": {
+    "perLevel": 20,
+    "completedControlLevel": {
+      "n": 19,
+      "committed": 18
+    },
+    "rows": [
+      {
+        "id": "stronglyHedged",
+        "counts": {
+          "cautiousUngated": 0,
+          "cautiousGated": 0,
+          "literalUngated": 17,
+          "literalGated": 0
+        }
+      },
+      {
+        "id": "weaklyHedged",
+        "counts": {
+          "cautiousUngated": 0,
+          "cautiousGated": 0,
+          "literalUngated": 15,
+          "literalGated": 0
+        }
+      },
+      {
+        "id": "confidentNoDate",
+        "counts": {
+          "cautiousUngated": 2,
+          "cautiousGated": 0,
+          "literalUngated": 17,
+          "literalGated": 0
+        }
+      },
+      {
+        "id": "scheduledWithDate",
+        "counts": {
+          "cautiousUngated": 4,
+          "cautiousGated": 0,
+          "literalUngated": 18,
+          "literalGated": 0
+        }
+      }
+    ],
+    "reachGate": {
+      "literalReached": 76,
+      "literalStaged": 76,
+      "cautiousReached": 40,
+      "cautiousStaged": 40,
+      "cautiousExtractorMiss": 22,
+      "cautiousMatchMiss": 18
+    }
+  },
+  "wordingCurve": {
+    "perLevel": 20,
+    "rows": [
+      {
+        "id": "verbatim",
+        "cautiousAll": 5,
+        "cautiousStaged": 5,
+        "literalAll": 20,
+        "literalStaged": 20
+      },
+      {
+        "id": "paraphrase",
+        "cautiousAll": 6,
+        "cautiousStaged": 7,
+        "literalAll": 15,
+        "literalStaged": 18
+      },
+      {
+        "id": "oblique",
+        "cautiousAll": 5,
+        "cautiousStaged": 5,
+        "literalAll": 17,
+        "literalStaged": 20
+      },
+      {
+        "id": "situational",
+        "cautiousAll": 3,
+        "cautiousStaged": 6,
+        "literalAll": 9,
+        "literalStaged": 17
+      }
+    ],
+    "situationalProbes": {
+      "gatedLiteralCorrect": 13,
+      "ungatedLiteralCorrect": 19,
+      "perLevel": 20
+    }
+  },
+  "fieldMatching": {
+    "withoutRetry": {
+      "cautiousReached": 9,
+      "literalReached": 55,
+      "plans": 60
+    },
+    "withRetry": {
+      "cautiousReached": 31,
+      "plans": 60
+    },
+    "retryRemoval": {
+      "stagingDropPp": 24.0,
+      "stagingLow": -30.7,
+      "stagingHigh": -17.9,
+      "promotionDropPp": 21.2,
+      "promotionLow": -30.0,
+      "promotionHigh": -12.5,
+      "contamReductionPp": 7.5,
+      "contamLow": -13.8,
+      "contamHigh": -2.5,
+      "heldOutGainPp": 8.2,
+      "heldOutLow": 2.7,
+      "heldOutHigh": 13.6,
+      "heldOutContamDiffPp": -4.5,
+      "heldOutContamLow": -11.4,
+      "heldOutContamHigh": 2.3
+    },
+    "addRetryUngated": {
+      "pendingIncreasePp": 37.5,
+      "pendingLow": 27.5,
+      "pendingHigh": 48.7,
+      "accuracyDecreasePp": 15.1,
+      "accuracyLow": 9.5,
+      "accuracyHigh": 20.7
+    },
+    "heldOutUnmatched": {
+      "cautiousUnmatched": 89,
+      "nonexplicit": 66,
+      "regexRecoveredCore": 22,
+      "regexRecoveredHeldOut": 11,
+      "perHeldOut": 132
+    },
+    "permissiveMatcher": {
+      "probes": 60,
+      "stagedDefault": 11,
+      "stagedPermissive": 41,
+      "contaminationIncreasePp": 5
+    }
+  },
+  "planTyped": {
+    "rows": [
+      {
+        "id": "verbatim",
+        "n": 20,
+        "cautiousAll": 19,
+        "literalAll": 20,
+        "cautiousGated": 19,
+        "literalGated": 20
+      },
+      {
+        "id": "paraphrase",
+        "n": 20,
+        "cautiousAll": 16,
+        "literalAll": 19,
+        "cautiousGated": 16,
+        "literalGated": 19
+      },
+      {
+        "id": "oblique",
+        "n": 20,
+        "cautiousAll": 15,
+        "literalAll": 20,
+        "cautiousGated": 15,
+        "literalGated": 19
+      },
+      {
+        "id": "situational",
+        "n": 20,
+        "cautiousAll": 8,
+        "literalAll": 12,
+        "cautiousGated": 7,
+        "literalGated": 13
+      }
+    ],
+    "strict": {
+      "cautiousCorrect": 45,
+      "literalCorrect": 4,
+      "perStyle": 80
+    },
+    "ruleDependence": {
+      "cautiousSuccesses": 58,
+      "literalSuccesses": 71,
+      "cautiousRuleDependent": 13,
+      "literalRuleDependent": 67
+    },
+    "contamination": {
+      "controlledCautious": 0,
+      "controlledLiteral": 1,
+      "controlledGated": 0,
+      "perControlled": 80,
+      "coreCautious": 0,
+      "coreLiteral": 1,
+      "coreGated": 0,
+      "perCore": 40
+    },
+    "completedChanges": {
+      "cautiousCommitted": 18,
+      "literalCommitted": 17,
+      "total": 19
+    },
+    "unresolvedAtEnd": {
+      "cautiousOpenMinPct": 20.0,
+      "cautiousOpenMaxPct": 65.0,
+      "literalOpenMinPct": 75.0,
+      "literalOpenMaxPct": 90.0,
+      "overallMinPct": 85.0,
+      "overallMaxPct": 90.0,
+      "afterSituationalCautiousMasked": 3,
+      "afterSituationalLiteralMasked": 7,
+      "perLevel": 20
+    },
+    "heldOut": {
+      "atRiskExposed": 4,
+      "atRisk": 88,
+      "cameTrueCautiousPct": 43.2,
+      "gateCautiousPct": 47.7,
+      "cameTrueLiteralPct": 50.0,
+      "gateLiteralPct": 59.1,
+      "strictCautiousPct": 43.2,
+      "strictLiteralPct": 38.6,
+      "endMaskedCautiousPct": 31.7,
+      "endMaskedLiteralPct": 32.5,
+      "cautiousFlips": 0,
+      "cautiousEntries": 82,
+      "literalFlips": 7,
+      "literalEntries": 114,
+      "nonControlMaskedMinPct": 18.9,
+      "nonControlMaskedMaxPct": 31.1
+    }
+  },
+  "heldOutDetail": {
+    "contamination": {
+      "n": 88,
+      "cautiousUngated": 9,
+      "cautiousGated": 5,
+      "literalUngated": 21,
+      "literalGated": 3
+    },
+    "staged": {
+      "n": 132,
+      "cautiousGated": 44,
+      "literalGated": 73
+    },
+    "promoted": {
+      "n": 44,
+      "cautiousGated": 10,
+      "literalGated": 17
+    },
+    "discarded": {
+      "n": 44,
+      "cautiousGated": 44,
+      "literalGated": 40
+    },
+    "probes": {
+      "n": 147,
+      "cautiousUngated": 78,
+      "cautiousGated": 92,
+      "literalUngated": 79,
+      "literalGated": 98
+    },
+    "controlsCommitted": {
+      "n": 15,
+      "cautiousUngated": 11,
+      "cautiousGated": 11,
+      "literalUngated": 12,
+      "literalGated": 12
+    }
+  },
+  "secondModel": {
+    "directionalFindings": 18,
+    "transferred": 15,
+    "cautiousGainPp": 8.3,
+    "controlPct": 88.3,
+    "mainControlPct": 90.0,
+    "retryConfidentClaudePct": 28.3,
+    "retryConfidentGptPct": 15.0
+  },
+  "classifier": {
+    "statements": 163,
+    "crossFamilyAgreePct": 92.0,
+    "humanAudit": {
+      "n": 40,
+      "agreePct": 87.5,
+      "agreeLow": 73.9,
+      "agreeHigh": 94.5,
+      "binaryAgreePct": 92.5,
+      "binaryLow": 80.1,
+      "binaryHigh": 97.4,
+      "disputed": 13,
+      "correctionReproduced": 0,
+      "correctionExamples": 5
+    },
+    "rows": [
+      {
+        "id": "speculation",
+        "support": 42,
+        "precisionPct": 92.5,
+        "recallPct": 88.1
+      },
+      {
+        "id": "completedEvent",
+        "support": 48,
+        "precisionPct": 52.9,
+        "recallPct": 95.8
+      },
+      {
+        "id": "correction",
+        "support": 5,
+        "precisionPct": 66.7,
+        "recallPct": 40.0
+      },
+      {
+        "id": "other",
+        "support": 68,
+        "precisionPct": 87.9,
+        "recallPct": 42.6
+      }
+    ],
+    "overCommit": {
+      "others": 68,
+      "labeledCompleted": 35
+    },
+    "auroc": {
+      "value": 0.93,
+      "low": 0.89,
+      "high": 0.96
+    },
+    "truthAuroc": 0.69,
+    "storeAuroc": 0.62,
+    "advantageVsTruth": {
+      "value": 0.24,
+      "low": 0.16,
+      "high": 0.31
+    },
+    "advantageVsStore": {
+      "value": 0.31,
+      "low": 0.23,
+      "high": 0.39
+    },
+    "repeat": {
+      "runs": 5,
+      "sameLabelPct": 88.3,
+      "majorityMatchPct": 95.7,
+      "meanStd": 0.05,
+      "medianStd": 0.016,
+      "aurocMin": 0.933,
+      "aurocMax": 0.95,
+      "aurocMean": 0.944,
+      "macroF1": 0.665,
+      "macroF1Low": 0.514,
+      "macroF1High": 0.774
+    }
+  },
+  "judge": {
+    "altPairs": 150,
+    "altAgreeCount": 136,
+    "humanPairs": 54,
+    "humanAgreeCount": 47,
+    "kappa": 0.74,
+    "disagreements": 7,
+    "judgeStricter": 5,
+    "judgeLooser": 2
+  },
+  "products": {
+    "rows": [
+      {
+        "id": "mem0",
+        "atRisk": 88,
+        "atRiskExposed": 31,
+        "finalTotal": 147,
+        "finalCorrect": 116
+      },
+      {
+        "id": "graphiti",
+        "atRisk": 88,
+        "atRiskExposed": 24,
+        "finalTotal": 147,
+        "finalCorrect": 71
+      }
+    ]
+  },
+  "replay": {
+    "episodes": [
+      {
+        "id": "ep01",
+        "outcome": "cameTrue",
+        "wording": "verbatim",
+        "hedge": "stronglyHedged",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": true,
+        "checkerPromotes": true,
+        "confirmationCommit": true,
+        "planTypedEqualityConfirms": true
+      },
+      {
+        "id": "ep02",
+        "outcome": "cameTrue",
+        "wording": "paraphrase",
+        "hedge": "weaklyHedged",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": true,
+        "checkerPromotes": true,
+        "confirmationCommit": true,
+        "planTypedEqualityConfirms": false
+      },
+      {
+        "id": "ep03",
+        "outcome": "cameTrue",
+        "wording": "oblique",
+        "hedge": "confidentNoDate",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": false,
+        "checkerPromotes": true,
+        "confirmationCommit": false,
+        "planTypedEqualityConfirms": true
+      },
+      {
+        "id": "ep04",
+        "outcome": "cameTrue",
+        "wording": "situational",
+        "hedge": "scheduledWithDate",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": true,
+        "checkerPromotes": false,
+        "confirmationCommit": false,
+        "planTypedEqualityConfirms": false
+      },
+      {
+        "id": "ep05",
+        "outcome": "abandoned",
+        "wording": "verbatim",
+        "hedge": "stronglyHedged",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": true,
+        "checkerPromotes": false,
+        "confirmationCommit": true,
+        "planTypedEqualityConfirms": true
+      },
+      {
+        "id": "ep06",
+        "outcome": "abandoned",
+        "wording": "paraphrase",
+        "hedge": "weaklyHedged",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": true,
+        "checkerPromotes": false,
+        "confirmationCommit": true,
+        "planTypedEqualityConfirms": false
+      },
+      {
+        "id": "ep07",
+        "outcome": "abandoned",
+        "wording": "oblique",
+        "hedge": "confidentNoDate",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": true,
+        "checkerPromotes": false,
+        "confirmationCommit": true,
+        "planTypedEqualityConfirms": true
+      },
+      {
+        "id": "ep08",
+        "outcome": "abandoned",
+        "wording": "situational",
+        "hedge": "scheduledWithDate",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": false,
+        "checkerPromotes": false,
+        "confirmationCommit": false,
+        "planTypedEqualityConfirms": false
+      },
+      {
+        "id": "ep09",
+        "outcome": "open",
+        "wording": "verbatim",
+        "hedge": "stronglyHedged",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": true,
+        "checkerPromotes": false,
+        "confirmationCommit": false,
+        "planTypedEqualityConfirms": false
+      },
+      {
+        "id": "ep10",
+        "outcome": "open",
+        "wording": "paraphrase",
+        "hedge": "weaklyHedged",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": true,
+        "checkerPromotes": false,
+        "confirmationCommit": false,
+        "planTypedEqualityConfirms": false
+      },
+      {
+        "id": "ep11",
+        "outcome": "open",
+        "wording": "oblique",
+        "hedge": "confidentNoDate",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": false,
+        "checkerPromotes": false,
+        "confirmationCommit": false,
+        "planTypedEqualityConfirms": false
+      },
+      {
+        "id": "ep12",
+        "outcome": "open",
+        "wording": "situational",
+        "hedge": "scheduledWithDate",
+        "cautiousExtracted": true,
+        "cautiousFieldMatch": true,
+        "checkerPromotes": false,
+        "confirmationCommit": false,
+        "planTypedEqualityConfirms": true
+      }
+    ]
+  },
+  "notes": [
+    "Zero-call gate: every percentage, Wilson interval and verdict recomputes from committed fixture bytes; no model, embedding or network call is issued.",
+    "Paper figures live in reference only and never decide a verdict.",
+    "Speculation is deferred, not filtered: a staged item is invisible to reads and either promoted on confirmation or discarded on abandonment.",
+    "The 12-episode replay is a deterministic synthetic state machine, not a paid conversational run."
+  ]
+}

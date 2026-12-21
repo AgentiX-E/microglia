@@ -1,0 +1,86 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R363",
+  "paper": {
+    "title": "AgentMemGate: Addressing Speculation Contamination in Conversational Assistant Memory",
+    "authors": [
+      "Chirag Sharma",
+      "Benjamin Fowlersmith",
+      "Karime Maamari"
+    ],
+    "affiliation": "Distyl AI",
+    "arxiv": "2610.07707v1",
+    "url": "https://arxiv.org/abs/2610.07707",
+    "submitted": "2026-10-06",
+    "venue": "arXiv preprint (cs.AI); PALM workshop: Personalization, Adaptation, and Learning in Memory",
+    "code": "https://github.com/DistylAI/agentmemgate-artifacts/"
+  },
+  "protocol": {
+    "problem": "A stated plan is extracted into a profile store as the current value before it is true (speculation contamination); final-state benchmarks score only after outcomes arrive and miss pending-window state.",
+    "dataset": {
+      "coreBenchmark": {
+        "conversations": 60,
+        "cameTrue": 20,
+        "abandoned": 20,
+        "open": 20
+      },
+      "heldOut": {
+        "conversations": 147,
+        "plans": 132,
+        "atRisk": 88,
+        "cameTrue": 44,
+        "controls": 15
+      },
+      "controlledDifficulty": {
+        "conversations": 179,
+        "hedgeLevels": 5,
+        "confirmationLevels": 4
+      },
+      "audit": {
+        "hedges": 194,
+        "measurable": 16,
+        "corpora": [
+          "LongMemEval",
+          "LoCoMo"
+        ]
+      }
+    },
+    "metrics": [
+      "pending-window contamination: at-risk plans stored as current while open",
+      "at-end contamination: at-risk plans stored as current at conversation end",
+      "task accuracy: one probe per conversation answered from the final store",
+      "95% Wilson intervals and cluster-bootstrap paired differences"
+    ],
+    "conditions": [
+      "literal extractor x gate off/on",
+      "cautious extractor x gate off/on",
+      "plan-typed commit baseline (read-time masking)",
+      "hedge-strength curve (4 open levels + completed-change control)",
+      "confirmation-wording curve (verbatim, paraphrase, oblique, situational)",
+      "second model family claude-opus-4-8",
+      "black-box Mem0 and Graphiti products"
+    ],
+    "statistics": "Wilson 95% intervals; cluster bootstrap paired intervals; blocked proportions; classifier AUROC with repeats; judge validation with alternative model and blind human audit.",
+    "cost": "Paper reports no token or price bill; overhead is reported as added model calls per user message (0.8 literal, 0.4 cautious)."
+  },
+  "findings": {
+    "splits": "Core 60 (20/20/20), held-out 147 (132 plans: 88 at-risk, 44 came-true, 15 controls), controlled-difficulty 179 (one factor at a time).",
+    "contamination": "Core pending: cautious ungated 2.5%, cautious gated 0%, literal ungated 87.5%, literal gated 0%. Core at end: 2.5/0/47.5/0. Held-out at end: 10.2/5.7/23.9/3.4.",
+    "accuracy": "Core 88.3/90.0/65.0/95.0; held-out 53.1/62.6/53.7/66.7. Held-out gains +9.5 (cautious) and +12.9 (literal).",
+    "controls": "Auxiliary 161 change questions: cautious +0.0 [-4.8,+4.3], literal +9.9 [+3.1,+17.8]. 240 correction runs identical. 15 completed-change controls: 1 per gated style over-held (6.7%).",
+    "hedge": "Cautious ungated 0/0/10/20; literal ungated 85/75/85/90; both gated 0 everywhere. Literal 76/80 match and stage; cautious 40/80 reach (22 extraction, 18 matching) and stage all 40.",
+    "wording": "Cautious gated all vs staged: verbatim 25.0%/100%, paraphrase 30.0%/85.7%, oblique 25.0%/100%, situational 15.0%/50.0%. Literal gated: 100%/100%, 75.0%/83.3%, 85.0%/85.0%, 45.0%/52.9%. Cautious 19/23 staged (82.6%), 19/80 overall (23.8%).",
+    "fieldMatching": "Without retry cautious 9/60 vs literal 55/60 reach gate; retry raises cautious to 31/60. Retry removal: staging -24.0pp, promotion -21.2pp, contamination reduction 7.5pp, held-out +8.2pp. Adding retry ungated: pending +37.5pp, accuracy -15.1pp. Held-out cautious 89 unmatched (66 non-explicit), regex recovers 22/60 core and 11/132 held-out. Permissive matcher stages 11->41/60 with +5pp contamination.",
+    "planTyped": "Low contamination (0/1 of 80; 4/88=4.5% held-out) but 85-90% entries unresolved; 20-65% cautious and 75-90% literal open plans masked; 0/82 cautious and 7/114 literal resolve. Strict reading collapses literal to 4/80 (5.0%) vs cautious 45/80 (56.3%).",
+    "secondModel": "15/18 directional findings transfer on claude-opus-4-8; cautious gain +8.3pp; one control block 88.3 vs 90.0; retry confident contamination 28.3% vs 15.0%.",
+    "classifier": "163 statements, overall argmax accuracy 69.9%, AUROC 0.93 [0.89,0.96] vs truth 0.69 and storage 0.62; cross-family agreement 92.0%; human audit 40 statements 87.5% [73.9,94.5], binary 92.5% [80.1,97.4], 13 disputed; 88.3% same label over five runs, majority 95.7%, AUROC 0.933-0.950 mean 0.944, macro-F1 0.665.",
+    "judge": "Alternative model 150 pairs 90.7%; blind human 54 pairs 87.0% [75.6,93.6], kappa 0.74; judge stricter in 5 of 7 disagreements.",
+    "products": "Mem0 31/88 at-risk plans exposed (35.2%), final accuracy 78.9%; Graphiti 24/88 (27.3%), final accuracy 48.3%."
+  },
+  "notes": [
+    "Zero-call replay: all rates, intervals and verdicts recompute from committed fixture bytes; no model, embedding or network call is made.",
+    "Published figures are pinned in reference only and never decide a verdict.",
+    "Code repository github.com/DistylAI/agentmemgate-artifacts was not executed; the gate replays published arithmetic.",
+    "The gate reads its own state machine over synthetic episodes, not a paid product run."
+  ]
+}

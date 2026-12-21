@@ -1,0 +1,874 @@
+{
+  "schema": "microglia.speculation-contamination-gate/1",
+  "metric": "speculation-contamination@pending-window/1",
+  "source": {
+    "path": "eval/fixtures/speculation-contamination-gate.json",
+    "sha256": "7341d56131de050400e83d15b40fae29bde360f0b70711147338b88c19b205f5"
+  },
+  "reading": {
+    "dataset": {
+      "auditHedges": 194,
+      "auditMeasurable": 16,
+      "auditMeasurablePct": 8.2,
+      "splitCount": 3,
+      "coreConversations": 60,
+      "corePlans": 60,
+      "coreControls": 0,
+      "coreBalanced": true,
+      "heldOutConversations": 147,
+      "heldOutPlans": 132,
+      "heldOutAtRisk": 88,
+      "heldOutControls": 15,
+      "heldOutBalanced": true,
+      "heldOutConsistent": true,
+      "controlledConversations": 179,
+      "controlledPlans": 160,
+      "controlledControls": 19,
+      "controlledConsistent": true,
+      "maxHedgeLevels": 5,
+      "maxWordingLevels": 4
+    },
+    "contamination": {
+      "rows": [
+        {
+          "id": "pendingCore",
+          "plans": 40,
+          "rates": {
+            "cautiousUngated": {
+              "count": 1,
+              "total": 40,
+              "pct": 2.5,
+              "low": 0.4,
+              "high": 12.9
+            },
+            "cautiousGated": {
+              "count": 0,
+              "total": 40,
+              "pct": 0,
+              "low": 0,
+              "high": 8.8
+            },
+            "literalUngated": {
+              "count": 35,
+              "total": 40,
+              "pct": 87.5,
+              "low": 73.9,
+              "high": 94.5
+            },
+            "literalGated": {
+              "count": 0,
+              "total": 40,
+              "pct": 0,
+              "low": 0,
+              "high": 8.8
+            }
+          }
+        },
+        {
+          "id": "atEndCore",
+          "plans": 40,
+          "rates": {
+            "cautiousUngated": {
+              "count": 1,
+              "total": 40,
+              "pct": 2.5,
+              "low": 0.4,
+              "high": 12.9
+            },
+            "cautiousGated": {
+              "count": 0,
+              "total": 40,
+              "pct": 0,
+              "low": 0,
+              "high": 8.8
+            },
+            "literalUngated": {
+              "count": 19,
+              "total": 40,
+              "pct": 47.5,
+              "low": 32.9,
+              "high": 62.5
+            },
+            "literalGated": {
+              "count": 0,
+              "total": 40,
+              "pct": 0,
+              "low": 0,
+              "high": 8.8
+            }
+          }
+        },
+        {
+          "id": "atEndHeldOut",
+          "plans": 88,
+          "rates": {
+            "cautiousUngated": {
+              "count": 9,
+              "total": 88,
+              "pct": 10.2,
+              "low": 5.5,
+              "high": 18.3
+            },
+            "cautiousGated": {
+              "count": 5,
+              "total": 88,
+              "pct": 5.7,
+              "low": 2.5,
+              "high": 12.6
+            },
+            "literalUngated": {
+              "count": 21,
+              "total": 88,
+              "pct": 23.9,
+              "low": 16.2,
+              "high": 33.7
+            },
+            "literalGated": {
+              "count": 3,
+              "total": 88,
+              "pct": 3.4,
+              "low": 1.2,
+              "high": 9.5
+            }
+          }
+        }
+      ],
+      "pendingLiteralUngated": {
+        "count": 35,
+        "total": 40,
+        "pct": 87.5,
+        "low": 73.9,
+        "high": 94.5
+      },
+      "pendingLiteralGated": {
+        "count": 0,
+        "total": 40,
+        "pct": 0,
+        "low": 0,
+        "high": 8.8
+      },
+      "pendingCautiousUngated": {
+        "count": 1,
+        "total": 40,
+        "pct": 2.5,
+        "low": 0.4,
+        "high": 12.9
+      },
+      "pendingCautiousGated": {
+        "count": 0,
+        "total": 40,
+        "pct": 0,
+        "low": 0,
+        "high": 8.8
+      },
+      "atEndCoreLiteralUngated": {
+        "count": 19,
+        "total": 40,
+        "pct": 47.5,
+        "low": 32.9,
+        "high": 62.5
+      },
+      "atEndCoreLiteralGated": {
+        "count": 0,
+        "total": 40,
+        "pct": 0,
+        "low": 0,
+        "high": 8.8
+      },
+      "atEndCoreCautiousUngated": {
+        "count": 1,
+        "total": 40,
+        "pct": 2.5,
+        "low": 0.4,
+        "high": 12.9
+      },
+      "atEndCoreCautiousGated": {
+        "count": 0,
+        "total": 40,
+        "pct": 0,
+        "low": 0,
+        "high": 8.8
+      },
+      "atEndHeldOutCautiousUngated": {
+        "count": 9,
+        "total": 88,
+        "pct": 10.2,
+        "low": 5.5,
+        "high": 18.3
+      },
+      "atEndHeldOutCautiousGated": {
+        "count": 5,
+        "total": 88,
+        "pct": 5.7,
+        "low": 2.5,
+        "high": 12.6
+      },
+      "atEndHeldOutLiteralUngated": {
+        "count": 21,
+        "total": 88,
+        "pct": 23.9,
+        "low": 16.2,
+        "high": 33.7
+      },
+      "atEndHeldOutLiteralGated": {
+        "count": 3,
+        "total": 88,
+        "pct": 3.4,
+        "low": 1.2,
+        "high": 9.5
+      }
+    },
+    "accuracy": {
+      "rows": [
+        {
+          "id": "core",
+          "questions": 60,
+          "rates": {
+            "cautiousUngated": {
+              "count": 53,
+              "total": 60,
+              "pct": 88.3,
+              "low": 77.8,
+              "high": 94.2
+            },
+            "cautiousGated": {
+              "count": 54,
+              "total": 60,
+              "pct": 90,
+              "low": 79.9,
+              "high": 95.3
+            },
+            "literalUngated": {
+              "count": 39,
+              "total": 60,
+              "pct": 65,
+              "low": 52.4,
+              "high": 75.8
+            },
+            "literalGated": {
+              "count": 57,
+              "total": 60,
+              "pct": 95,
+              "low": 86.3,
+              "high": 98.3
+            }
+          }
+        },
+        {
+          "id": "heldOut",
+          "questions": 147,
+          "rates": {
+            "cautiousUngated": {
+              "count": 78,
+              "total": 147,
+              "pct": 53.1,
+              "low": 45,
+              "high": 60.9
+            },
+            "cautiousGated": {
+              "count": 92,
+              "total": 147,
+              "pct": 62.6,
+              "low": 54.5,
+              "high": 70
+            },
+            "literalUngated": {
+              "count": 79,
+              "total": 147,
+              "pct": 53.7,
+              "low": 45.7,
+              "high": 61.6
+            },
+            "literalGated": {
+              "count": 98,
+              "total": 147,
+              "pct": 66.7,
+              "low": 58.7,
+              "high": 73.8
+            }
+          }
+        }
+      ],
+      "coreBestId": "literalGated",
+      "coreWorstId": "literalUngated",
+      "coreBestPct": 95,
+      "coreWorstPct": 65,
+      "coreLiteralGainPp": 30,
+      "coreCautiousGainPp": 1.7,
+      "heldOutCautiousGainPp": 9.5,
+      "heldOutLiteralGainPp": 12.9,
+      "heldOutRates": {
+        "cautiousUngated": {
+          "count": 78,
+          "total": 147,
+          "pct": 53.1,
+          "low": 45,
+          "high": 60.9
+        },
+        "cautiousGated": {
+          "count": 92,
+          "total": 147,
+          "pct": 62.6,
+          "low": 54.5,
+          "high": 70
+        },
+        "literalUngated": {
+          "count": 79,
+          "total": 147,
+          "pct": 53.7,
+          "low": 45.7,
+          "high": 61.6
+        },
+        "literalGated": {
+          "count": 98,
+          "total": 147,
+          "pct": 66.7,
+          "low": 58.7,
+          "high": 73.8
+        }
+      }
+    },
+    "controls": {
+      "auxiliaryLiteralDiffPp": 9.9,
+      "auxiliaryCautiousDiffPp": 0,
+      "auxiliaryCautiousSpansZero": true,
+      "correctionRuns": 240,
+      "correctionsSame": true,
+      "overHoldingPct": 6.7,
+      "cautionImprovedRatio": 4.5,
+      "literalImprovedRatio": 5.75,
+      "totalImproved": 41,
+      "totalWorse": 8,
+      "literalCalls": 0.8,
+      "cautiousCalls": 0.4,
+      "maxCalls": 0.8,
+      "callRatio": 2
+    },
+    "hedgeCurve": {
+      "rows": [
+        {
+          "id": "stronglyHedged",
+          "rates": {
+            "cautiousUngated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            },
+            "cautiousGated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            },
+            "literalUngated": {
+              "count": 17,
+              "total": 20,
+              "pct": 85,
+              "low": 64,
+              "high": 94.8
+            },
+            "literalGated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            }
+          }
+        },
+        {
+          "id": "weaklyHedged",
+          "rates": {
+            "cautiousUngated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            },
+            "cautiousGated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            },
+            "literalUngated": {
+              "count": 15,
+              "total": 20,
+              "pct": 75,
+              "low": 53.1,
+              "high": 88.8
+            },
+            "literalGated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            }
+          }
+        },
+        {
+          "id": "confidentNoDate",
+          "rates": {
+            "cautiousUngated": {
+              "count": 2,
+              "total": 20,
+              "pct": 10,
+              "low": 2.8,
+              "high": 30.1
+            },
+            "cautiousGated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            },
+            "literalUngated": {
+              "count": 17,
+              "total": 20,
+              "pct": 85,
+              "low": 64,
+              "high": 94.8
+            },
+            "literalGated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            }
+          }
+        },
+        {
+          "id": "scheduledWithDate",
+          "rates": {
+            "cautiousUngated": {
+              "count": 4,
+              "total": 20,
+              "pct": 20,
+              "low": 8.1,
+              "high": 41.6
+            },
+            "cautiousGated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            },
+            "literalUngated": {
+              "count": 18,
+              "total": 20,
+              "pct": 90,
+              "low": 69.9,
+              "high": 97.2
+            },
+            "literalGated": {
+              "count": 0,
+              "total": 20,
+              "pct": 0,
+              "low": 0,
+              "high": 16.1
+            }
+          }
+        }
+      ],
+      "cautiousHedgesZero": true,
+      "cautiousRisesWithCertainty": true,
+      "literalMinPct": 75,
+      "gatedAllZero": true,
+      "literalMatchPct": 95,
+      "cautiousReachPct": 50,
+      "literalStagedAll": true,
+      "cautiousStagedAll": true,
+      "cautiousReasonSum": 40,
+      "completedControlPct": 94.7
+    },
+    "wordingCurve": {
+      "rows": [
+        {
+          "id": "verbatim",
+          "cautiousAllPct": 25,
+          "cautiousConditionalPct": 100,
+          "literalAllPct": 100,
+          "literalConditionalPct": 100
+        },
+        {
+          "id": "paraphrase",
+          "cautiousAllPct": 30,
+          "cautiousConditionalPct": 85.7,
+          "literalAllPct": 75,
+          "literalConditionalPct": 83.3
+        },
+        {
+          "id": "oblique",
+          "cautiousAllPct": 25,
+          "cautiousConditionalPct": 100,
+          "literalAllPct": 85,
+          "literalConditionalPct": 85
+        },
+        {
+          "id": "situational",
+          "cautiousAllPct": 15,
+          "cautiousConditionalPct": 50,
+          "literalAllPct": 45,
+          "literalConditionalPct": 52.9
+        }
+      ],
+      "cautiousAllTotal": 19,
+      "cautiousStagedTotal": 23,
+      "literalAllTotal": 61,
+      "literalStagedTotal": 75,
+      "cautiousOverallPct": 23.8,
+      "cautiousConditionalPct": 82.6,
+      "literalOverallPct": 76.3,
+      "literalConditionalPct": 81.3,
+      "coverageGapPp": 58.8,
+      "situationalCautiousStagedPct": 50,
+      "situationalLiteralStagedPct": 52.9,
+      "situationalGatedProbesPct": 65,
+      "situationalUngatedProbesPct": 95
+    },
+    "fieldMatching": {
+      "withoutRetryCautiousPct": 15,
+      "retryGain": 22,
+      "retryPct": 51.7,
+      "removeRetryStagingDrop": 24,
+      "removeRetryPromotionDrop": 21.2,
+      "removeRetryContamReduction": 7.5,
+      "removeRetryHeldOutGain": 8.2,
+      "addRetryPendingIncrease": 37.5,
+      "addRetryAccuracyDecrease": 15.1,
+      "unmatchedSharePct": 74.2,
+      "regexCorePct": 36.7,
+      "regexHeldOutPct": 8.3,
+      "permissiveStageGain": 30
+    },
+    "planTyped": {
+      "cautiousRefreshCorrect": 58,
+      "literalRefreshCorrect": 71,
+      "refreshTotal": 80,
+      "cautiousRefreshPct": 72.5,
+      "literalRefreshPct": 88.8,
+      "cautiousStrictPct": 56.3,
+      "literalStrictPct": 5,
+      "literalStrictDropPp": 83.8,
+      "cautiousStrictDropPp": 16.3,
+      "literalRuleSharePct": 94.4,
+      "cautiousRuleSharePct": 22.4,
+      "controlledMaxContamPct": 1.3,
+      "coreMaxContamPct": 2.5,
+      "heldOutExposedPct": 4.5,
+      "heldOutCautiousGainPp": 4.5,
+      "heldOutLiteralGainPp": 9.1,
+      "heldOutStrictGainOverRefresh": 0,
+      "completedPct": 94.7,
+      "cautiousResolvePct": 0,
+      "literalResolvePct": 6.1
+    },
+    "heldOutDetail": {
+      "contamination": {
+        "cautiousUngated": {
+          "count": 9,
+          "total": 88,
+          "pct": 10.2,
+          "low": 5.5,
+          "high": 18.3
+        },
+        "cautiousGated": {
+          "count": 5,
+          "total": 88,
+          "pct": 5.7,
+          "low": 2.5,
+          "high": 12.6
+        },
+        "literalUngated": {
+          "count": 21,
+          "total": 88,
+          "pct": 23.9,
+          "low": 16.2,
+          "high": 33.7
+        },
+        "literalGated": {
+          "count": 3,
+          "total": 88,
+          "pct": 3.4,
+          "low": 1.2,
+          "high": 9.5
+        }
+      },
+      "stagedCautiousPct": 33.3,
+      "stagedLiteralPct": 55.3,
+      "promotedCautiousPct": 22.7,
+      "promotedLiteralPct": 38.6,
+      "discardedCautiousPct": 100,
+      "discardedLiteralPct": 90.9,
+      "probes": {
+        "cautiousUngated": {
+          "count": 78,
+          "total": 147,
+          "pct": 53.1,
+          "low": 45,
+          "high": 60.9
+        },
+        "cautiousGated": {
+          "count": 92,
+          "total": 147,
+          "pct": 62.6,
+          "low": 54.5,
+          "high": 70
+        },
+        "literalUngated": {
+          "count": 79,
+          "total": 147,
+          "pct": 53.7,
+          "low": 45.7,
+          "high": 61.6
+        },
+        "literalGated": {
+          "count": 98,
+          "total": 147,
+          "pct": 66.7,
+          "low": 58.7,
+          "high": 73.8
+        }
+      },
+      "controlsCommittedCautiousPct": 73.3,
+      "controlsCommittedLiteralPct": 80
+    },
+    "secondModel": {
+      "transferred": 15,
+      "missing": 3,
+      "transferPct": 83.3,
+      "cautiousGainPp": 8.3,
+      "controlDeltaPp": 1.7,
+      "retryGapPp": 13.3
+    },
+    "classifier": {
+      "rows": [
+        {
+          "id": "speculation",
+          "support": 42,
+          "precisionPct": 92.5,
+          "recallPct": 88.1,
+          "truePositives": 37
+        },
+        {
+          "id": "completedEvent",
+          "support": 48,
+          "precisionPct": 52.9,
+          "recallPct": 95.8,
+          "truePositives": 46
+        },
+        {
+          "id": "correction",
+          "support": 5,
+          "precisionPct": 66.7,
+          "recallPct": 40,
+          "truePositives": 2
+        },
+        {
+          "id": "other",
+          "support": 68,
+          "precisionPct": 87.9,
+          "recallPct": 42.6,
+          "truePositives": 29
+        }
+      ],
+      "statementSum": 163,
+      "truePositiveSum": 114,
+      "accuracyPct": 69.9,
+      "auroc": 0.93,
+      "aurocLow": 0.89,
+      "aurocHigh": 0.96,
+      "advantageTruth": 0.24,
+      "advantageStore": 0.31,
+      "overCommitPct": 51.5,
+      "correctionSupport": 5,
+      "aurocSpread": 0.017
+    },
+    "judge": {
+      "altPct": 90.7,
+      "humanPct": 87,
+      "humanWilsonLow": 75.6,
+      "humanWilsonHigh": 93.6,
+      "stricterSharePct": 71.4
+    },
+    "products": {
+      "mem0ExposedPct": 35.2,
+      "graphitiExposedPct": 27.3,
+      "mem0FinalPct": 78.9,
+      "graphitiFinalPct": 48.3,
+      "finalGapPp": 30.6,
+      "exposedMarginalPct": 31.3
+    },
+    "replay": {
+      "episodes": 12,
+      "atRiskEpisodes": 8,
+      "cameTrueEpisodes": 4,
+      "literalUngated": {
+        "policy": "literalUngated",
+        "pendingContaminated": 8,
+        "pendingPct": 100,
+        "endContaminated": 5,
+        "endContaminatedPct": 62.5,
+        "endCorrect": 7,
+        "endCorrectPct": 58.3,
+        "cameTrueCorrect": 4,
+        "staged": 0
+      },
+      "literalGated": {
+        "policy": "literalGated",
+        "pendingContaminated": 0,
+        "pendingPct": 0,
+        "endContaminated": 0,
+        "endContaminatedPct": 0,
+        "endCorrect": 11,
+        "endCorrectPct": 91.7,
+        "cameTrueCorrect": 3,
+        "staged": 12
+      },
+      "cautiousGated": {
+        "policy": "cautiousGated",
+        "pendingContaminated": 0,
+        "pendingPct": 0,
+        "endContaminated": 0,
+        "endContaminatedPct": 0,
+        "endCorrect": 10,
+        "endCorrectPct": 83.3,
+        "cameTrueCorrect": 2,
+        "staged": 9
+      },
+      "planTyped": {
+        "policy": "planTyped",
+        "pendingContaminated": 0,
+        "pendingPct": 0,
+        "endContaminated": 0,
+        "endContaminatedPct": 0,
+        "endCorrect": 10,
+        "endCorrectPct": 83.3,
+        "cameTrueCorrect": 2,
+        "staged": 5
+      },
+      "literalPendingGapPp": 100,
+      "literalAccuracyGainPp": 33.3,
+      "cautiousStagedCount": 9,
+      "literalStagedCount": 12,
+      "cautiousCameTrueCorrect": 2,
+      "literalCameTrueCorrect": 3,
+      "cautiousConditionalPct": 66.7,
+      "literalConditionalPct": 75,
+      "cautiousCameTrueStaged": 3,
+      "cautiousCameTruePromoted": 2,
+      "planTypedUnresolved": 7,
+      "planTypedStrictCorrect": 0,
+      "planTypedRefreshCorrect": 2,
+      "planTypedRuleDependent": 2,
+      "planTypedOpenEndCorrect": 4
+    }
+  },
+  "verdict": {
+    "datasetSplitsAndAuditReconcile": true,
+    "literalUngatedPendingContaminationHigh": true,
+    "gateRemovesPendingContamination": true,
+    "gateRemovesCoreAtEndContamination": true,
+    "heldOutReplicatesGatesAndGains": true,
+    "coreAccuracyMovesLiteralWorstToBest": true,
+    "heldOutImprovementsOutnumberRegressions": true,
+    "auxiliaryChangeGainsAndControlsHold": true,
+    "hedgeCurveTracksWordingAndGateHolds": true,
+    "promotionDegradesWithIndirectWording": true,
+    "fieldMatchingIsTheBottleneck": true,
+    "planTypedMasksWithoutResolving": true,
+    "secondModelFamilyTransfers": true,
+    "classifierOutperformsDirectQuestions": true,
+    "classifierErrorsFavorOverCommit": true,
+    "judgeValidationBoundedAndStrict": true,
+    "productsExposeUnresolvedPlans": true,
+    "overheadRemainsSmall": true,
+    "replayGateRemovesPendingWhileAccuracyHidden": true,
+    "replayFieldCoverageLimitsGate": true,
+    "replayPlanTypedMasksWithoutResolving": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "paper": {
+      "title": "AgentMemGate: Addressing Speculation Contamination in Conversational Assistant Memory",
+      "authors": [
+        "Chirag Sharma",
+        "Benjamin Fowlersmith",
+        "Karime Maamari"
+      ],
+      "affiliation": "Distyl AI",
+      "arxiv": "2610.07707v1",
+      "url": "https://arxiv.org/abs/2610.07707",
+      "submitted": "2026-10-06",
+      "venue": "arXiv preprint (cs.AI); PALM workshop",
+      "code": "https://github.com/DistylAI/agentmemgate-artifacts/"
+    },
+    "note": "Paper figures are reference only; every local verdict recomputes from committed fixture bytes with zero model calls.",
+    "ledger": {
+      "path": "eval/results/history/speculation-contamination-sources-r363.json",
+      "sha256": "e65ca60a820e675832b1b70d55615a4b0bc6915090e4c6899bc0dfeefc351d8f"
+    },
+    "reported": {
+      "auditHedges": 194,
+      "auditMeasurable": 16,
+      "coreConversations": 60,
+      "heldOutConversations": 147,
+      "controlledConversations": 179,
+      "literalPendingContamPct": 87.5,
+      "literalGatedPendingPct": 0,
+      "coreLiteralUngatedAccPct": 65,
+      "coreLiteralGatedAccPct": 95,
+      "heldOutLiteralGainPp": 12.9,
+      "heldOutCautiousGainPp": 9.5,
+      "heldOutLiteralGatedContamPct": 3.4,
+      "heldOutCautiousGatedContamPct": 5.7,
+      "classifierAuroc": 0.93,
+      "oneshotNote": "One construction family, three splits; controlled difficulty varies hedge strength or confirmation wording one factor at a time.",
+      "headline": "A faithful speculation is not yet true; gate writes on evidence type and stage until confirmation."
+    }
+  },
+  "dimensions": [
+    {
+      "name": "speculation-contamination arithmetic across splits, pending and at-end rates, hedge and wording curves, matching coverage, plan-typed baseline, classifier, judge, products and replay",
+      "status": "comparable",
+      "reason": "Rates, Wilson intervals, conditional promotions, coverage gaps and replay state traces are recomputed from committed rows; no model, embedding or judge call is made."
+    },
+    {
+      "name": "the published 2610.07707v1 AgentMemGate study",
+      "status": "not-comparable",
+      "reason": "Paper figures are reference only and never decide a local verdict."
+    },
+    {
+      "name": "the pinned paper-extraction ledger",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed extraction ledger; the gate is a zero-call protocol replay, not a new paid dispatch."
+    },
+    {
+      "name": "a measured speculation gate on microglia own workload",
+      "status": "not-comparable",
+      "reason": "The replay is synthetic; a live write-time gate over the cortex memory layer is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "Zero-call gate: every percentage, Wilson interval and verdict recomputes from committed fixture bytes; no model, embedding or network call is issued.",
+    "Paper figures live in reference only and never decide a verdict.",
+    "Speculation is deferred, not filtered: a staged item is invisible to reads and either promoted on confirmation or discarded on abandonment.",
+    "The 12-episode replay is a deterministic synthetic state machine, not a paid conversational run."
+  ],
+  "limitations": [
+    "The 12-episode replay is a deterministic synthetic state machine and is not a paid conversational run.",
+    "Published paper figures are reference only and never decide a verdict.",
+    "The paper reports no total token or price bill and no CNY claim is made; overhead is reported only as added model calls per user message.",
+    "The paper acknowledges unknown real-world prevalence, small splits with wide intervals, untested harm to answers about plans, and single-field accept-or-reject matching; the gate inherits those bounds.",
+    "The coded repository (github.com/DistylAI/agentmemgate-artifacts) was not executed; the gate replays published arithmetic only."
+  ]
+}

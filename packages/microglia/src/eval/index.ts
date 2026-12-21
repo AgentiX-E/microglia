@@ -3651,3 +3651,5 @@ export {
   type MemoryUseCalibrationRecord,
   type MemoryUseCalibrationInput,
 } from './memory-use-calibration-gate.js';
+
+export * from './speculation-contamination-gate.js';

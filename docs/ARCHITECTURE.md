@@ -8818,3 +8818,94 @@ modules / 133,698 lines / coupledShare 0.275**, `eval` layer 257 / 94,185 / 56, 
 downward edges unchanged, adapter 1.5%. `package.json` registers `eval:memory-use-calibration-gate`
 and appends its `--check` step to `pnpm check`; `host-arms.yml` mirrors two command steps and
 thirty-five line assertions; the README layer table and prose are synchronised.
+
+## R363 — Speculation-contamination gate: evidence-typed writes and a staged promotion replay
+
+`eval/speculation-contamination-gate.ts` (`microglia.speculation-contamination-gate/1`, metric
+`speculation-contamination@pending-window/1`) is a zero-call reading over a committed fixture. It
+continues the memory-harm evidence chain (poisoned writes R359, lifecycle R360, stale retrieval R361,
+memory-use calibration R362) into the **write-time evidence type**: a faithful statement of a pending
+plan must not be stored as a current value, and a gate that stages it until confirmation clears the
+pending window without resolving the plan itself.
+
+### Two-layer mechanism
+
+The paper separates the **write-time gate** from the **read-time plan-typed mask**, and the module keeps
+the distinction explicit:
+
+- **Evidence-typed write.** Each extracted statement is classified as `speculation`, `completedEvent`,
+  `correction` or `other`. `speculation` is staged outside the readable store with an attached
+  confirmation or abandonment resolution; it becomes visible only on promotion and is dropped on
+  discard. `completedEvent` and `other` commit immediately; `correction` invalidates the old interval
+  and marks the superseded value as never having been valid.
+- **Plan-typed read.** An alternative baseline masks plan-typed fields at read time instead of staging
+  at write time. It lowers exposure but leaves most plans unresolved, which is why the gate reports it
+  as a separate row set rather than as a synonym for gating.
+
+### Reading pipeline
+
+1. **Validate the fixture.** Schema, source and ledger digests, 30 threshold rules, the three-split
+   dataset, four contamination rows, two accuracy rows, controls, four hedge-strength rows, four
+   wording rows, field matching, plan-typed, held-out detail, second model, classifier, judge,
+   products, twelve replay episodes and a domain-keyword deny-list (`nl2sql`, `text2chart`,
+   `data2chart`, `select * from`, `sql query`) so the layer stays generic.
+2. **Dataset arithmetic.** Recompute the 194 hedges and 16 measurable (8.2%), the three splits and
+   their balance identities: core 60 = 20 + 20 + 20 with zero controls, held-out 147 with 132 plans =
+   88 at-risk + 44 came true and 15 controls, controlled 179 = 160 plans (5 x 20 + 4 x 20) + 19
+   controls, max hedge levels 5 and max wording levels 4.
+3. **Contamination.** For pending core (40), at-end core (40) and at-end held-out (88) recompute the
+   four configuration rates with Wilson 95% intervals: 87.5 / 0 / 2.5 / 0 core pending, 47.5 / 0 / 2.5
+   / 0 core at end, 23.9 / 3.4 / 10.2 / 5.7 held-out at end.
+4. **Accuracy.** Recompute each split's four rates, the best and worst configuration, and gains from
+   raw count differences: core literal 30 points (65.0 to 95.0), cautious 1.7 (88.3 to 90.0); held-out
+   cautious 9.5 (53.1 to 62.6), literal 12.9 (53.7 to 66.7).
+5. **Controls and overhead.** Recompute the auxiliary deltas (+9.9 literal, 0.0 cautious spanning
+   zero), 240 identical correction runs, over-holding 6.7% (1/15), improvement ratios 4.5 cautious
+   (18/4) and 5.75 literal (23/4), totals 41 improved and 8 worse, and added calls 0.8 / 0.4 with a
+   ratio of 2.
+6. **Hedge and wording curves.** For four hedge levels (20 each) recompute the cautious curve
+   0 / 0 / 10 / 20% against literal 85 / 75 / 85 / 90%, the zero-row property of both gates, reach
+   (50% cautious, 76/80 literal), staging (all reached rows) and reason counts (40); for four wording
+   levels recompute all and conditional rates (cautious 25 / 30 / 25 / 15% and 100 / 85.7 / 100 / 50%,
+   literal 100 / 75 / 85 / 45% and 100 / 83.3 / 85 / 52.9%), totals 19/23 and 61/75, overall 23.8 /
+   76.3, conditional 82.6 / 81.3, gap 58.8, situational 50 / 52.9 and probes 65 / 95.
+7. **Field matching.** Recompute coverage without retry 15% and with retry 51.7% (+22 points), the
+   removal ablation (24 / 21.2 / 7.5 / 8.2), the add-retry ablation on the ungated arm (37.5 / 15.1),
+   unmatched share 74.2%, regex recovery 36.7 / 8.3, and the permissive-matcher staging gain of 30.
+8. **Plan-typed baseline.** Recompute refresh-confirm readings cautious 72.5% and literal 88.8%, strict
+   readings 56.3% and 5.0% (drops 16.3 and 83.8), rule dependence 22.4% and 94.4%, exposure 1.3 / 2.5 /
+   4.5%, held-out gains 4.5 and 9.1 with a strict gain of 0, completed commitment 94.7% and resolution
+   0 / 6.1%. For held-out detail recompute staged 33.3 / 55.3%, promoted 22.7 / 38.6%, discarded 100 /
+   90.9% and controls 73.3 / 80%.
+9. **Second model, classifier and judge.** Recompute transfer 15/18 (83.3%), cautious gain 8.3,
+   control delta 1.7 and retry gap 13.3. On 163 statements recompute per-class precision/recall and
+   true positives (37 / 46 / 2 / 29), overall 69.9%, AUROC 0.93 [0.89, 0.96], advantage 0.24 over
+   truth and 0.31 over store, over-commit 51.5% and repeatability spread 0.017. Recompute judge
+   agreement 90.7% on 150 pairs, human 87.0% (75.6-93.6, kappa 0.74) with 7 disagreements, 5 stricter
+   and 2 looser.
+10. **Products and replay.** Recompute Mem0 35.2% exposed / 78.9% final against Graphiti 27.3% / 48.3%,
+    the 30.6-point gap and 31.3% marginal exposure. Then run the twelve-episode state machine under four
+    policies: literal ungated (8/8 pending contaminated, 5/8 end contaminated, 7/12 end correct, 4
+    came-true correct), literal gated (0 pending, 0 end, 11/12 correct, 3 came-true correct, 12 staged),
+    cautious gated (0 / 0, 10/12 correct, 2 came-true correct, 9 staged, 3 came-true staged of which 2
+    promoted, conditional 66.7%) and plan-typed (0 / 0, 10/12 correct, 2 came-true correct, 5 staged, 7
+    unresolved, 0 strict correct, 2 refresh correct, 2 rule-dependent, 4 open-ended correct). The
+    literal pending gap is 100 points and its accuracy gain 33.3 points.
+
+### Verdicts and boundary
+
+Twenty-one verdicts (`datasetSplitsAndAuditReconcile`, `literalUngatedPendingContaminationHigh`,
+`gateRemovesPendingContamination`, `gateRemovesCoreAtEndContamination`, `heldOutReplicatesGatesAndGains`,
+`coreAccuracyMovesLiteralWorstToBest`, `heldOutImprovementsOutnumberRegressions`,
+`auxiliaryChangeGainsAndControlsHold`, `hedgeCurveTracksWordingAndGateHolds`,
+`promotionDegradesWithIndirectWording`, `fieldMatchingIsTheBottleneck`, `planTypedMasksWithoutResolving`,
+`secondModelFamilyTransfers`, `classifierOutperformsDirectQuestions`, `classifierErrorsFavorOverCommit`,
+`judgeValidationBoundedAndStrict`, `productsExposeUnresolvedPlans`, `overheadRemainsSmall`,
+`replayGateRemovesPendingWhileAccuracyHidden`, `replayFieldCoverageLimitsGate`,
+`replayPlanTypedMasksWithoutResolving`) plus `replicationVerified` are each independently perturbable
+in tests. `speculationContaminationGateLines` prints 37 lines (metric, fourteen readings, twenty-one
+verdicts, replication line). Coupling ledger after R363: **398 modules / 136,254 lines / coupledShare
+0.2886**, `eval` layer 258 / 96,741 / 57, deferred 61, eleven downward edges unchanged, adapter 1.4%.
+`package.json` registers `eval:speculation-contamination-gate` and appends its `--check` step to
+`pnpm check`; `host-arms.yml` mirrors two command steps and thirty-seven line assertions; the README
+layer table and prose are synchronised.

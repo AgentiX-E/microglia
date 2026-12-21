@@ -551,3 +551,33 @@ and 0% Exact with opposite error directions (same composite on all ten pairs), w
 policy scores 85% SCS and 70% Exact with strictly fewer errors on all ten (66.87-point SCS gap). The
 paper numbers (arXiv 2609.24259v3) remain reference-only. No new figure is produced; the latest
 measured gate remains R355 (`figures/r355-anti-persistence-gate.png`).
+
+## R363 — speculation-contamination gate round (no new leaderboard claims)
+
+R363 adds a zero-call gate over AgentMemGate (arXiv 2610.07707v1, Distyl AI, 2026-10-06, PALM
+workshop), which measures what happens when a faithful statement of a pending plan is written as the
+current value: **speculation contamination**. The gate is a repository-owned arithmetic instrument
+replaying the published tables; it is not a leaderboard submission, makes no model, embedding or
+network call (CNY 0), and the paper reports no token or price bill.
+
+| Reading | Value |
+| --- | --- |
+| Audit | 194 hedges, 16 measurable (8.2%); core 60, held-out 147 (88 at-risk, 44 came true, 15 controls), controlled 179 |
+| Pending contamination, core | literal ungated 87.5% [73.9, 94.5], literal gated 0% [0, 8.8]; cautious ungated 2.5%, cautious gated 0% |
+| At-end contamination | core literal ungated 47.5% / gated 0%; held-out literal 23.9% / 3.4%, cautious 10.2% / 5.7% |
+| Core accuracy | cautious ungated 88.3, cautious gated 90.0, literal ungated 65.0, literal gated 95.0 (literal +30.0, cautious +1.7) |
+| Held-out accuracy | 53.1 / 62.6 / 53.7 / 66.7 (cautious +9.5, literal +12.9) |
+| Field matching | coverage 15% without retry to 51.7% with retry; removing retry costs 24 staging, 7.5 contamination reduction, 8.2 accuracy; adding it ungated costs 37.5 contamination and 15.1 accuracy |
+| Plan-typed mask | exposure 4.5% held-out but unresolved 85-90%; strict readings 56.3% cautious and 5.0% literal; rule dependence 22.4% / 94.4% |
+| Classifier | 163 statements, argmax 69.9%, AUROC 0.93 [0.89, 0.96] vs 0.69 direct truth and 0.62 store (+0.24 / +0.31); over-commit 51.5% |
+| Judge validation | alternative judge 90.7% (150 pairs); human blind 87.0% [75.6, 93.6], kappa 0.74, judge stricter 5 / looser 2 |
+| Products | Mem0 35.2% at-risk exposed (78.9% final), Graphiti 27.3% (48.3% final), gap 30.6 points |
+| Overhead | +0.8 calls per user message literal, +0.4 cautious; 240 correction runs identical gated/ungated |
+| Replay (12 synthetic episodes) | literal ungated 100% pending / 58.3% end correct; literal gated 0% / 91.7%; cautious gated 0% / 83.3% (66.7% of came-true staged, 2/3 promoted); plan-typed 0% / 83.3% with 7 unresolved |
+
+What this round does **not** claim: microglia has no public leaderboard submission and no rank (the
+board submission is the external step still open); the gate is a mechanism replication and an
+ablation instrument, not a new score. The twelve-episode replay is synthetic. Product figures are the
+paper's own measurements of Mem0 and Graphiti, not a run of those products here. The measured gate
+remains R355 (`figures/r355-anti-persistence-gate.png`); the same-board accuracy x cost chart is at
+`docs/benchmarks/accuracy-cost.svg`.

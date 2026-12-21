@@ -5240,3 +5240,37 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   `memory-use@scs-vs-exact/1`) — the zero-call gate that recomputes the dataset, frontier, training,
   in-domain seesaw, localization, eta, judge, human, channel, mechanism, transfer and replay
   readings with their twenty-one verdicts.
+
+## R363 — terms added with the speculation-contamination gate
+
+- **Speculation contamination** — a faithful statement of a pending plan or guess (a hedge) stored as
+  the current value of a profile slot. The statement is not false; it is not yet committed, and the
+  benchmark scores only the end state unless a pending window is modelled.
+- **Pending window** — the interval between a plan being uttered and its resolution (the plan comes
+  true or is abandoned). A gate that waits removes the window; a terminal-answer metric cannot see it.
+- **Evidence class** — one of `speculation`, `completedEvent`, `correction`, `other`. Only
+  `speculation` is staged; `completedEvent` and `other` commit immediately; `correction` invalidates
+  the old interval and marks the superseded value as never valid.
+- **Staging / promotion / discard** — a staged speculation is written outside the readable store,
+  invisible to reads; confirmation promotes it into the store, abandonment discards it.
+- **Literal vs cautious checker** — two confirmation policies. Literal accepts a weak or indirect
+  confirmation wording; cautious demands explicit evidence, so it stages less and over-holds less.
+- **Gated vs ungated** — the gate on or off. Ungated writes every extracted statement as current.
+- **Hedge strength** — four levels from strongly hedged to scheduled-with-date. Certainty raises the
+  literal staging curve (75-90%) while cautious stays near zero, and both gates stay at zero.
+- **Confirmation wording** — four levels (verbatim, paraphrase, oblique, situational). Indirect
+  wording lowers conditional promotion (cautious 100/85.7/100/50%, literal 100/83.3/85/52.9%) and
+  situational probes drop gated literal to 65% from 95% ungated.
+- **Field matching** — matching an extracted statement to the right slot. Retry lifts cautious
+  coverage from 15% to 51.7% and removing it costs 24 points of staging; a permissive matcher buys
+  coverage with false matches (plus 5 points of contamination).
+- **Plan-typed mask** — a read-time baseline that hides plan-typed fields instead of staging writes.
+  It reports low exposure (4.5% held-out) but leaves most plans unresolved (85-90%).
+- **Refresh-confirm vs strict reading** — two plan-typed readings: refresh-confirm refreshes on a
+  later non-plan statement (cautious 72.5%, literal 88.8%), strict only on equality (56.3% / 5.0%).
+  Most literal successes (94.4%) depend on an equality rule.
+- **Over-holding** — refusing to commit a completed change because its evidence looked like a plan.
+  Completed-change controls are committed 94.7% of the time and over-held in 6.7%.
+- **Over-commit** — the dominant classifier error: `other` labelled `completedEvent` (35/68, 51.5%).
+- **AUROC vs argmax accuracy** — the evidence classifier scores 69.9% argmax accuracy but 0.93 AUROC,
+  separating commit from hold better than direct truth probing (0.69) or the store baseline (0.62).
