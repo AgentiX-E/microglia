@@ -70,6 +70,7 @@ import {
 import { diagnose } from './doctor.js';
 import { buildDataset, toJsonl } from './export.js';
 import { buildFeedbackEvent } from './normalize.js';
+import { withEvaluatorIntake } from './preferences.js';
 import { curateKnowledge, type CurationOptions, type CurationReport } from './curate.js';
 import type {
   Diagnosis,
@@ -498,12 +499,16 @@ export class Microglia implements RunHost {
       ...(options.trustCeiling === undefined ? {} : { trustCeiling: options.trustCeiling }),
       ...(this.editSemantics === undefined ? {} : { editSemantics: this.editSemantics }),
     });
-    await this.store.appendEvent(event);
-    if (this.creditEnabled) await this.credit(run, event, at);
+    const stored =
+      options.evaluatorIntake === undefined
+        ? event
+        : withEvaluatorIntake(event, run, options.evaluatorIntake);
+    await this.store.appendEvent(stored);
+    if (this.creditEnabled) await this.credit(run, stored, at);
     // The corroboration share can only change when knowledge changes, and feedback is
     // the first half of that: it may not add a rule yet, but the next distillation will.
     this.knowledgeVersion += 1;
-    return event;
+    return stored;
   }
 
   /**

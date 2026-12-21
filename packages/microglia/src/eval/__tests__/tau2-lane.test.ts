@@ -27,8 +27,8 @@ import { L4ParseError } from '../l4.js';
  *     scalars — each of those is a silent-empty defect waiting to happen.
  *  2. **The projection never invents a fact.** A field that is absent must produce an absent gate,
  *     and a call tally of zero must read as "nobody counted" rather than as perfect reliability.
- *  3. **The index covers the protocol exactly.** Thirteen supplyable plus twenty-six arm-indexed is
- *     forty, and a gate that appears in neither table is a gate the audit would silently drop
+ *  3. **The index covers the protocol exactly.** Fourteen supplyable plus thirty-one arm-indexed is
+ *     forty-five, and a gate that appears in neither table is a gate the audit would silently drop
  *     from every future τ² report.
  */
 
@@ -552,9 +552,9 @@ describe('the audit accounts for every gate in the protocol', () => {
 
   it('names an arm for every gate it cannot fire', () => {
     const audit = tau2GateAudit(committed);
-    // 36 rather than 26: `V0` is supplyable but this record predates the funnel, so it is absent for
+    // 41 rather than 31: `V0` is supplyable but this record predates the funnel, so it is absent for
     // the other reason — the lane can carry the field and this artefact does not.
-    expect(audit.absent).toHaveLength(36);
+    expect(audit.absent).toHaveLength(41);
     expect(audit.absent.every((entry) => entry.needs.trim() !== '')).toBe(true);
     expect(audit.absent.map((entry) => entry.id)).toContain('V45-clearance-dose-matched');
   });
@@ -608,9 +608,9 @@ describe('the audit accounts for every gate in the protocol', () => {
     };
     const audit = tau2GateAudit(instrumented);
     expect(audit.evaluable).toHaveLength(14);
-    expect(audit.absent).toHaveLength(26);
+    expect(audit.absent).toHaveLength(31);
     expect(audit.supplyable).toBe(14);
-    expect(audit.armIndexed).toBe(26);
+    expect(audit.armIndexed).toBe(31);
   });
 
   it('grades the record a failed learning half leaves behind, and fails it in four places', () => {
@@ -779,7 +779,7 @@ describe('the audit accounts for every gate in the protocol', () => {
   it('fires only the two vacuous gates when the evidence is a domain and a trial count', () => {
     const audit = tau2GateAudit({ domain: 'retail', trialCount: 4 });
     expect(audit.evaluable).toEqual(['V6-controls-inject', 'V7-channel']);
-    expect(audit.absent).toHaveLength(38);
+    expect(audit.absent).toHaveLength(43);
   });
 
   it('keeps the two tables and the protocol in exact agreement', () => {

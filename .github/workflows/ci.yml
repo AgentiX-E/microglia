@@ -826,9 +826,9 @@ jobs:
             const checks = [
               ['four gates fire', ids.length === 4],
               ['two of them are vacuous', a.protocol.vacuous.length === 2],
-              ['thirty-six are absent', a.protocol.absent.length === 36],
+              ['forty-one are absent', a.protocol.absent.length === 41],
               ['fourteen supplyable', a.protocol.supplyable === 14],
-              ['twenty-six arm-indexed', a.protocol.armIndexed === 26],
+              ['thirty-one arm-indexed', a.protocol.armIndexed === 31],
               ['the resolution gate fired', resolution !== undefined],
               ['and it blocks', resolution.blocking === true],
               ['and it names the minimum detectable difference', resolution.actual.includes('21.41pp')],

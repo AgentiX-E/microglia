@@ -93,7 +93,7 @@ const pack = await mg.recall({ task: 'ticket.classify', text: subject, scope: { 
 | `@agentix-e/microglia-server/stores` | Six store adapters behind one port: SQLite, Postgres, remote, Cortex, plus the file sink | core |
 | `@agentix-e/microglia-ui` | The presentation half: a component catalogue, the line language, two renderers, the AG-UI decoder | core |
 | `@agentix-e/microglia/browser` | Client with an offline outbox; talks to the node server | core |
-| `@agentix-e/microglia/protocol` | The measurement apparatus: 39 validity gates, their publication order, and the `LaneAdapter` contract a scenario implements to be scored by it | none |
+| `@agentix-e/microglia/protocol` | The measurement apparatus: 45 validity gates, their publication order, and the `LaneAdapter` contract a scenario implements to be scored by it | none |
 
 `core` is the whole mechanism in one install and has **no runtime dependency**, so it bundles for the
 browser unchanged. `protocol` is the exception to "the library is the product": it is the instrument that
@@ -102,9 +102,10 @@ separate so that a second application scenario can be measured by the same appar
 weaker one beside it. **What the second scenario found is worth stating plainly, because it corrects an
 earlier version of this file**: the apparatus is scenario-agnostic — τ²-bench is scored by the same gate
 function, the same publication order and the same artefact schema with no edit to a gate — and the gate
-*set* is not. A gate fires when the lane ran the arm whose bookkeeping it reads, so τ² instantiates nine of
-the 39 and names the experiment each of the other thirty would need. That is a catalogue, not a universal
-instrument, and the audit that says so is committed beside the lane. Its modules are also reachable as
+*set* is not. A gate fires when the lane ran the arm whose bookkeeping it reads, so the committed τ²
+record fires four of the 45 gates (two vacuously), its record type can supply fourteen, and thirty-one
+name the experiment τ² never ran. That is a catalogue, not a universal instrument, and the audit that
+says so is committed beside the lane. Its modules are also reachable as
 subpaths, which is how a host that only needs retrieval keeps the distiller out of its bundle:
 
 ```ts
@@ -116,8 +117,8 @@ import { registerProvider } from '@agentix-e/microglia/transport';
 | Entry | Contents |
 |---|---|
 | `@agentix-e/microglia` | `openMicroglia`, the run handle, knowledge lifecycle |
-| `…/protocol` | contracts, pure algorithms (statistics, diff, guard, similarity), the 39 publication gates |
-| `…/evaluator` | declarative evaluator programs, deterministic scoring and preference mining (product layer) |
+| `…/protocol` | contracts, pure algorithms (statistics, diff, guard, similarity), the 45 publication gates |
+| `…/evaluator` | declarative evaluator programs, deterministic scoring, preference mining and the evolution loop (product layer) |
 | `…/capture` | the facade, feedback normalisation, export, doctor |
 | `…/apply` | pack construction, 23 injection gates, MMR, budget, rendering |
 | `…/distill` | rule interpreter, model interpreter, generalisation, retrospection |
@@ -859,11 +860,11 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `protocol` | 22 | 6,875 | **0** |
-| `evaluator` | 2 | 710 | **0** |
-| `core` | 83 | 23,202 | **0** |
+| `protocol` | 23 | 7,328 | **0** |
+| `evaluator` | 6 | 2,557 | **0** |
+| `core` | 84 | 23,322 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 252 | 86,230 | 52, each with a written reason |
+| `eval` | 252 | 86,247 | 52, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,081 | 4, each with a written reason |
@@ -1981,7 +1982,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.84 / 99.49 / 99.92 / 99.84** over **8,598 tests**; the branch arms that remain uncovered are
+**99.86 / 99.56 / 99.94 / 99.86** over **10,227 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

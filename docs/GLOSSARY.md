@@ -1012,7 +1012,7 @@ from running the second comparison through the first question.
 **Adapter cut rule** — the single question that decides whether a measurement module belongs to the protocol or
 to a scenario: *does the function signature mention a scenario type?* A gate reading `pack.admitted`,
 `arms[].discordant` or `folds[].partition` does not and belongs to the protocol; a gate executing gold SQL or
-parsing a fenced example does and belongs to the adapter. Of this project's 39 gates, **37 fall on the protocol
+parsing a fenced example does and belongs to the adapter. Of this project's 45 gates, **43 fall on the protocol
 side and 2 on the adapter side** — and the first estimate, made by reading gate *names*, put nine portable gates
 on the wrong side, which is why the rule is applied to field reads rather than to vocabulary.
 
@@ -1022,7 +1022,7 @@ ran. The cut rule answers "does this belong to the protocol", not "will it fire 
 example that made the difference visible. The second question belongs to the **arm index**.
 
 **Arm-indexed gate** — a gate whose firing depends on the lane having run the experiment whose bookkeeping it
-reads. Thirty of the 39 gates are arm-indexed for τ²-bench: `V46-raw-is-verbatim` needs a raw arm,
+reads. Thirty-one of the 45 gates are arm-indexed for τ²-bench: `V46-raw-is-verbatim` needs a raw arm,
 `V45-clearance-dose-matched` needs a clearance arm and its dose-matched control, `V34`–`V36` need a second store.
 This is why "the gate set is scenario-agnostic" was a wrong claim and "the apparatus is scenario-agnostic" is a
 right one: the gates are a **catalogue of validity conditions**, and each lane instantiates the subset its arms
@@ -5010,3 +5010,45 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   meet `minVotes`; ordered by the smallest margin then a seeded hash, capped by `maxPerTask`.
 - **Mining report** (`microglia.evaluator-mining/1`) — deterministic audit of considered/selected
   pairs, anchors, decisive labels, per-group votes and abstains, and the seed.
+
+## R357 — Evaluator evolution and evidence terms
+
+- **Declared edit** — one of five explicit edits to an `EvaluatorProgram`: `change-utility`,
+  `add-rule`, `add-field`, `retire`, `fix`. It is re-applied deterministically by M rather than
+  trusting the proposer's rationale.
+- **M (implementation record)** — `kind: 'M'`, with `beforeDigest`, `afterDigest`, `implemented`,
+  `detail` and evidence `refs`; passes only when re-applying the edit changes the canonical digest
+  and the edit applies cleanly.
+- **G (effectiveness record)** — `kind: 'G'`, computed on the CHECK split: exact one-sided sign test,
+  net gain, declared slices and harm refusal, plus evidence references and the CHECK split digest.
+- **validate(k)** — the held-out CONFIRM check for the k-th selection: requires positive improvement,
+  `confirmN >= k * minPerSelection`, sign-test z >= `z_k`, and `z_k` at least the alpha-spending
+  threshold.
+- **Alpha-spending threshold** — `share = alpha / (k * (k + 1))`; `alphaSpendZ(k, alpha) =
+  normalQuantile(1 - share)`. It tightens with each look at CONFIRM so repeated selection cannot
+  dilute the false-positive rate.
+- **FIT / CHECK / CONFIRM splits** — seeded disjoint partitions of the pair pool assigned by
+  `hashText('split:<seed>:<pairId>')`; FIT prefilter, CHECK G, CONFIRM held-out validation. The
+  proposer sees FIT/CHECK rows and only the CONFIRM count and digest.
+- **FIT prefilter** — cheap rejection before CHECK: needs at least one moved FIT pair and
+  `improved > regressed`; increments `budget.prefilterHits`.
+- **Lineage (W / R / B)** — accepted version history: latest accepted is rollback (`R`), earlier
+  accepted versions are backups (`B`); failed candidates never enter the lineage.
+- **Direction** — one of `reweight`, `discover`, `correct`; the evolver rotates through them, each
+  with `attempts`, `accepted`, `rejected`, `repairs`, `selections`, `closed` and `reopened`.
+- **Evolution state** (`microglia.evaluator-evolution/1`) — deterministic snapshot of versions,
+  direction records, lessons, retired ledger, accepted evidence, splits, budget and report; every
+  transition passes through `onSave`.
+- **Retirement** — a failed discovery target id (or an explicit retire edit) is recorded with a
+  reason and never proposed again; V55 verifies no retired id is still live and every program
+  retirement is in the evidence ledger.
+- **Proposer port** — injected `EvaluatorProposer.propose(input)` returning a `ProposalOutcome`
+  (`edit` | `verdict` | `none`); `createProviderProposer` adapts any `{ id, complete }` model
+  provider and maps errors to a recorded no-op.
+- **Evaluator evidence** (`microglia.evaluator-evidence/1`) — bundle consumed by gates V52–V56:
+  program, digest, splits, accepted edit evidence, retirements and budget.
+- **Evaluator gates (V52–V56)** — program-valid, M/G-separated, confirm-heldout,
+  retirement-complete, cost-budget; omitted entirely when an arm supplied no evolution evidence.
+- **Evaluator intake** — opt-in `FeedbackOptions.evaluatorIntake = { programId, criterionOf? }` that
+  stores a normalised `PreferencePair` under `provenance.metadata.evaluatorIntake`; read back by
+  `preferencePairsOf(events, programId)`.

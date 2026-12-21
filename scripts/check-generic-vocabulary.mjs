@@ -6,7 +6,7 @@
  * layer stays silent about what a host measures. A product module that names a benchmark, a
  * database or a downstream project in code, types, errors, tests or comments has quietly stopped
  * being generic, and no import graph would notice. This script scans the evaluator layer and its
- * two protocol modules against a denylist of downstream domain nouns.
+ * three protocol modules against a denylist of downstream domain nouns.
  *
  * The denylist lives here, never in package code. A built-in positive control runs on every
  * invocation: a scanner that matches nothing at all would look exactly like a clean tree, so the
@@ -20,6 +20,7 @@ const TARGETS = [
   'packages/microglia/src/evaluator',
   'packages/microglia/src/protocol/evaluator-program.ts',
   'packages/microglia/src/protocol/preference.ts',
+  'packages/microglia/src/protocol/evaluator-trace.ts',
 ];
 const DENYLIST = [
   'nl2sql',

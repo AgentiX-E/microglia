@@ -17,7 +17,7 @@
  *
  * ## What it holds
  *
- *  - **39 validity gates**, of which 8 are scenario-bound (`V4`, `V10` take an optional scenario
+ *  - **45 validity gates**, of which 8 are scenario-bound (`V4`, `V10` take an optional scenario
  *    field; the eight transfer ids arrive as arguments) and 31 are always present;
  *  - the **publication order** of those gates, as data, because a committed artefact's gate sequence
  *    is compared against its pre-registration and re-rendered byte for byte on every push;
@@ -107,6 +107,34 @@ export {
   type EvaluatorTier,
   type ProgramValidation,
 } from './evaluator-program.js';
+
+export {
+  EVALUATOR_EVIDENCE_SCHEMA,
+  EVALUATOR_SPLITS_SCHEMA,
+  EVALUATOR_GATE_IDS,
+  EVALUATOR_GATE_ORDER,
+  normalQuantile,
+  alphaSpendZ,
+  signTestOneSidedP,
+  signTestZ,
+  validateDeclaredEdit,
+  type AcceptedEditEvidence,
+  type BudgetRecord,
+  type DeclaredEdit,
+  type EditApplication,
+  type EditValidation,
+  type EvaluatorEvidence,
+  type EvaluatorVerdict,
+  type EvaluatorEvidenceRef,
+  type EvidenceRefSplit,
+  type EvidenceSplitKind,
+  type GRecord,
+  type MRecord,
+  type SliceResult,
+  type SplitAssignment,
+  type SplitRecord,
+  type ValidateRecord,
+} from './evaluator-trace.js';
 
 export {
   PREFERENCE_PAIR_SCHEMA,

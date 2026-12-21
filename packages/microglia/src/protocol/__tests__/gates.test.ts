@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  EVALUATOR_GATE_ORDER,
   GATE_ORDER,
   POWER_TARGET_PP,
   SUBSTRATE_FLOOR,
@@ -46,6 +47,13 @@ const minimal: ProtocolGateInput = {
 /** Every optional field present, so the gate set is at its widest. */
 const full: ProtocolGateInput & ScenarioGateInput = {
   ...minimal,
+  evaluatorGates: EVALUATOR_GATE_ORDER.map((id) => ({
+    id,
+    criterion: 'evaluator evidence gate fixture',
+    actual: 'fixture',
+    pass: true,
+    blocking: true,
+  })),
   goldExecRate: 1,
   conventionExecRate: 1,
   framing: [{ arm: 'framed', prompts: 350, carrying: 350, expected: true }],
@@ -178,11 +186,13 @@ describe('the gate set', () => {
   });
 
   it('publishes each id exactly once', () => {
-    // 40 rather than 31: eight transfer ids arrive as arguments to `transferGates` rather than as
+    // 45 rather than 31: eight transfer ids arrive as arguments to `transferGates` rather than as
     // object keys, and a list that missed them would sort eight published gates to the end. The
-    // fortieth is `V0`, which grades the pipeline rather than a number it produced.
-    expect(GATE_ORDER).toHaveLength(40);
-    expect(new Set(GATE_ORDER).size).toBe(40);
+    // fortieth is `V0`, which grades the pipeline rather than a number it produced; R357 appends
+    // the five evaluator gates `V52`–`V56`, supplied through `evaluatorGates` only by an arm that
+    // ran the evolution loop.
+    expect(GATE_ORDER).toHaveLength(45);
+    expect(new Set(GATE_ORDER).size).toBe(45);
   });
 
   it('omits the scenario gates rather than passing them vacuously', () => {
@@ -223,6 +233,8 @@ describe('the gate set', () => {
     expect(without).not.toContain('V50-admission-engaged');
     expect(without).not.toContain('V49-dose-truncated');
     expect(without).not.toContain('V51-channel-applied');
+    expect(without).not.toContain('V52-evaluator-program-valid');
+    expect(without).not.toContain('V56-evaluator-cost-budget');
     expect(without).toContain('V1-pack-not-empty');
   });
 });

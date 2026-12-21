@@ -419,3 +419,16 @@ the mechanism is EvalOpt (arXiv 2612.02431, MIT reference implementation; 19 hel
 learned signal fusion 63.0%); microglia implements the artifact/scoring/mining half this round and
 the evolution loop, gates and preference intake in the next. The latest measured gate remains R355:
 `figures/r355-anti-persistence-gate.png`.
+
+## R357 — evaluator-evolution round (no new benchmark claims)
+
+R357 completes the EvaluatorOpt P3 code path: the deterministic evolution state machine
+(reweight/discover/correct, FIT/CHECK/CONFIRM splits, M implementation, FIT prefilter, G sign test
+with slice harm refusal, validate(k) alpha-spending), the provider-agnostic proposer and reply
+parser, gates V52–V56 wired into the 45-gate protocol order, and the opt-in `evaluatorIntake`
+preference seam. It makes no model or embedding call (CNY 0), produces no new benchmark reading and
+claims no leaderboard position. The competitive reference remains EvalOpt (arXiv 2612.02431, MIT
+reference implementation; 19 held-out domains: Seed 61.5% -> EvalOpt 69.6% decisive-pair accuracy vs
+GEPA 64.1%, SkillOpt 63.9%, Meta-Harness 63.7%, learned signal fusion 63.0%); those paper numbers are
+reference-only, not microglia readings. P4 offline evidence readings and the optional harness-card
+/2 linkage remain open. The latest measured gate remains R355: `figures/r355-anti-persistence-gate.png`.

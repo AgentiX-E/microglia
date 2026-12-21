@@ -1,5 +1,5 @@
 /**
- * The τ² lane's projection onto the protocol: which of the forty gates it can fire, and why
+ * The τ² lane's projection onto the protocol: which of the forty-five gates it can fire, and why
  * the other thirty cannot fire at all.
  *
  * ## The question this file answers, and the one it does not
@@ -20,8 +20,8 @@
  *
  * | bucket | meaning | today |
  * |---|---|---|
- * | **supplyable** | the lane's record type can carry the enabling field | 13 |
- * | **arm-indexed** | the field exists, but only an arm this lane never ran produces it | 26 |
+ * | **supplyable** | the lane's record type can carry the enabling field | 14 |
+ * | **arm-indexed** | the field exists, but only an arm this lane never ran produces it | 31 |
  * | **informative** | supplied *and* present in the record that exists | 2 |
  *
  * The fourth bucket is the uncomfortable one and it is kept separate on purpose: **vacuous**.
@@ -35,7 +35,7 @@
  *
  * ## What is not decided here
  *
- * Whether two informative gates out of forty is a failure of the protocol or of this lane's
+ * Whether two informative gates out of forty-five is a failure of the protocol or of this lane's
  * instrumentation. The registration said the former if fewer than fifteen fired; the refutation is
  * recorded, and the arm-index table is what makes the difference visible enough to argue about.
  */
@@ -533,7 +533,7 @@ const SUPPLYABLE: readonly { readonly id: string; readonly field: Tau2Field }[] 
 ];
 
 /**
- * The twenty-six gates this lane cannot fire, and the arm each would need.
+ * The thirty-one gates this lane cannot fire, and the arm each would need.
  *
  * This is the conformance checklist the second scenario produced: read it as the work plan for
  * making τ² a lane the protocol can measure properly, and as the reason the protocol's portability
@@ -599,6 +599,23 @@ const ARM_INDEXED: readonly { readonly id: string; readonly needs: string }[] = 
   { id: 'V49-dose-truncated', needs: 'a one-slot arm whose every pack carries at most one item' },
   { id: 'V50-admission-engaged', needs: 'a per-question admission arm with a floor fitted per fold' },
   { id: 'V51-channel-applied', needs: 'a channel arm that rewrites the prompt, and its share floor' },
+  { id: 'V52-evaluator-program-valid', needs: 'an evolved evaluator program and the digest recorded for it' },
+  {
+    id: 'V53-evaluator-mg-separated',
+    needs: 'a proposal loop that records separate M and G evidence for every accepted edit',
+  },
+  {
+    id: 'V54-evaluator-confirm-heldout',
+    needs: 'a disjoint CONFIRM split with a validate(k) record at the alpha-spending threshold',
+  },
+  {
+    id: 'V55-evaluator-retirement-complete',
+    needs: 'a retirement ledger whose ids carry reasons and are absent from the live program',
+  },
+  {
+    id: 'V56-evaluator-cost-budget',
+    needs: 'a declared call budget with recorded calls, prefilter hits and a stop flag',
+  },
 ];
 
 /** The enabling fields, named as the audit reports them. */

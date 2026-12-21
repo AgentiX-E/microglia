@@ -10,7 +10,7 @@ import { main } from '../bin/gate-matrix.js';
 /**
  * The matrix is a projection of the two tables, so the tests are about the projection.
  *
- * The numbers it prints — 40 gates, 14 supplyable, 26 arm-indexed — are quoted in the audit and in
+ * The numbers it prints — 45 gates, 14 supplyable, 31 arm-indexed — are quoted in the audit and in
  * the white paper. A document written by hand drifts from the table it cites; this repository has
  * paid for that twice. So the test holds the generated text to the tables, and the guard that
  * matters is the one that refuses to omit a gate the protocol publishes.
@@ -97,7 +97,7 @@ describe('the command', () => {
     log.mockRestore();
     const written = readFileSync(out, 'utf8');
     expect(written).toContain('# Gate coverage matrix');
-    expect(written).toContain('| gates in the protocol | 40 |');
+    expect(written).toContain(`| gates in the protocol | ${String(GATE_ORDER.length)} |`);
   });
 
   it('prints instead of writing when no path is given', () => {

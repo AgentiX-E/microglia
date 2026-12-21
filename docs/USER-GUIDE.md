@@ -11205,3 +11205,138 @@ malformed pair.
 The evolution loop (directions, rollback, `validate(k)`), the auditor gates `V52`–`V56` and the
 opt-in `preference` feedback intake are the next slice (R357); this round ships the contracts, scorer
 and mining functions they will build on. No model call, no embedding, no network (CNY 0).
+
+## R357 — Evaluator evolution: splits, M/G/validate, gates and preference intake
+
+R356 made a judge a declarative document and gave the host pure validation, scoring and mining
+functions. R357 closes the loop: a deterministic evolution state machine runs a proposer against
+disjoint FIT, CHECK and CONFIRM splits, refuses edits that do not survive implementation (M),
+effectiveness (G) and the k-th alpha-spending validation, records every transition, and certifies
+the result through five new protocol gates (`V52`–`V56`). It also adds the opt-in capture seam that
+turns a `preference` feedback signal into a mining-pool pair. No model is called by the library and
+no storage is required; the proposer is an injected port, and a deterministic fixture makes the same
+seed and replies produce a byte-identical state (CNY 0).
+
+### Running the evolution loop
+
+```ts
+import {
+  EvaluatorEvolver,
+  evolutionEvidence,
+  type EvaluatorProposer,
+} from '@agentix-e/microglia/evaluator';
+
+const proposer: EvaluatorProposer = {
+  propose: async (input) => ({
+    kind: 'edit',
+    edit: { kind: 'change-utility', field: 'accuracy', value: 'low', utility: 3 },
+    rationale: 'low accuracy should count positively',
+  }),
+};
+
+const evolver = new EvaluatorEvolver({
+  evaluator: program,                  // a validated EvaluatorProgram
+  pairs,                               // normalised PreferencePairs
+  observations,                        // Map<pairId, CandidateObservation[]>
+  proposer,
+  config: { fit: 8, check: 10, confirm: 10, seed: 11, maxCalls: 32 },
+  clock,
+  onSave: (state) => { /* optional persistence hook */ },
+});
+
+const state = await evolver.run();
+const evidence = evolutionEvidence(state);   // EvaluatorEvidence for gates V52–V56
+```
+
+`EvaluatorEvolver` rotates through three directions (`reweight`, `discover`, `correct`) with
+`DIRECTION_ORDER`. Each accepted edit becomes the new rollback version (`R`); the previous rollback
+is demoted to `B`; failed candidates never enter the lineage. Defaults: `steps 12`, `maxSteps 4`,
+`maxRepairs 3`, `stageLimit 2`, `maxReopen 2`, `alpha 0.05`, `minMoved 1`, `minPerSelection 1`,
+`maxCalls 32`, `tie 0`. `maxCalls` bounds proposer calls; reaching it records `stopped: true` in the
+budget rather than silently continuing. Invalid configuration throws `MG_E_CONFIG`.
+
+### What each referee checks
+
+- **Splits.** `splitPairs(pairs, { fit, check, confirm }, seed)` assigns each pair deterministically
+  by `hashText('split:<seed>:<pairId>')`, rejects duplicate ids and over-allocation, and reports the
+  unused remainder. The three splits are disjoint.
+- **M (implementation).** `checkImplementation(before, produced, edit)` re-applies the declared edit
+  to the before-program and compares canonical digests; a no-op or partial application fails. A
+  failed M can be repaired within `maxRepairs`, receiving a repair instruction that includes the
+  failure detail.
+- **FIT prefilter.** Before the model-visible CHECK test, the edit must move at least one FIT pair
+  and satisfy `improved > regressed`; a rejected prefilter increments `budget.prefilterHits` and
+  never reaches the proposer again for that attempt.
+- **G (effectiveness).** `checkEffectiveness` runs an exact one-sided sign test on CHECK, requires a
+  positive net gain, and refuses any declared slice whose regression is statistically significant
+  (`delta < 0` and `signTestOneSidedP(regressed, improved) <= alpha`). A failed G on a `discover`
+  direction retires its target id so the same idea is not proposed twice.
+- **validate(k).** `validateCandidate` runs the held-out CONFIRM split with the k-th alpha-spending
+  threshold: `share = alpha / (k * (k + 1))`, `z_k = normalQuantile(1 - share)`, requiring
+  `confirmN >= k * minPerSelection`, `improved > regressed`, and `z >= z_k` (optionally floored by
+  `confirmZ`). The held-out rows are never shown to the proposer; the proposal table carries only
+  their count and digest.
+- **Rationale hygiene.** Lesson rationales are redacted, scanned for instruction-like text (high
+  severity becomes `[withheld]`) and clipped to 300 characters.
+
+### Provider-agnostic proposer
+
+```ts
+import { createProviderProposer } from '@agentix-e/microglia/evaluator';
+
+const proposer = createProviderProposer({
+  provider,                 // any { id, complete(request) -> { text } } provider
+  system: 'propose one evaluator edit',
+  maxTokens: 512,
+  temperature: 0,
+});
+```
+
+`buildProposalPrompt(input)` is deterministic and renders only FIT/CHECK rows, the CONFIRM digest,
+the last five lessons and the first twenty retired ids; every free-text cell is redacted, scanned and
+clipped. `parseProposalReply(text)` strips optional code fences, validates JSON, rationale length
+(≤2000) and injection content, accepts `edit` / `verdict` / `none` outcomes, and refuses anything
+else with a written detail. A missing or malformed provider throws `MG_E_PROVIDER_MISSING` at
+construction; a provider that throws during a call becomes `{ kind: 'none', rationale: 'provider call
+failed' }` rather than propagating a raw error.
+
+### Gates V52–V56
+
+`evaluatorGateList(evidence)` returns five blocking gates, or an empty list when no evolution
+evidence was supplied (an arm that ran no evolution stage omits them rather than reporting green):
+
+| Gate | Claim |
+|---|---|
+| `V52-evaluator-program-valid` | the evolved program validates and its recorded digest matches |
+| `V53-evaluator-mg-separated` | every accepted edit has separate passing M and G records, each with references, and G ran on CHECK |
+| `V54-evaluator-confirm-heldout` | every accepted edit passed the k-th alpha-spending threshold on a disjoint CONFIRM split |
+| `V55-evaluator-retirement-complete` | every retirement carries an id and reason, none is still live, and program retirements are in the evidence ledger |
+| `V56-evaluator-cost-budget` | calls and prefilter hits are integers within the declared budget, and exhaustion is recorded as a stop |
+
+The protocol gate order is now 45 gates. `ProtocolGateInput.evaluatorGates` injects these gates
+from the evaluator layer, so `protocol` never imports `evaluator`.
+
+### Opt-in preference intake
+
+```ts
+const event = await run.feedback(
+  { type: 'preference', chosenRunId: a.id, rejectedRunId: b.id, criterion: 'accuracy' },
+  { evaluatorIntake: { programId: 'my-judge' } },
+);
+const pairs = preferencePairsOf(await store.listEvents(), 'my-judge');
+```
+
+With `evaluatorIntake` absent, preference events are stored byte-identically to before and nothing
+else happens. With it present, the event carries a normalised `PreferencePair` under
+`provenance.metadata.evaluatorIntake = { programId, pair }` (persisted by every journal without a
+schema change); `creditOf` still returns `undefined` for preference signals and no knowledge item is
+written. `criterionOf` can override or clear the signal criterion. `preferencePairsOf` filters by
+program id, skips malformed side-records, de-duplicates by pair id and keeps event order.
+
+### Costs and boundaries
+
+R357 makes no model, embedding or network call in the library (CNY 0); a host that wires a provider
+pays only its own configured calls, and every call is counted against `maxCalls`. Gates and state
+are pure deterministic functions of the inputs and seed. The P4 offline evidence readings and the
+optional harness-card `/2` linkage are not part of this round; no EvalOpt paper number is claimed as
+a microglia reading.

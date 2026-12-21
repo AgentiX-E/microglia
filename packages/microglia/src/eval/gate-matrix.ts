@@ -1,8 +1,8 @@
 /**
  * The gate coverage matrix, generated rather than described.
  *
- * `tau2-gates.ts` holds two tables and a promise: thirteen gates the τ² record type can feed and
- * twenty-six it cannot. Both numbers are quoted in the audit, the white paper and three
+ * `tau2-gates.ts` holds two tables and a promise: fourteen gates the τ² record type can feed and
+ * thirty-one it cannot. Both numbers are quoted in the audit, the white paper and three
  * registrations, and prose that quotes a table is prose that drifts from it — this repository has
  * paid for that lesson twice, once in `gates.ts` ("9 supplyable, 30 arm-indexed" against a table
  * that said 13 and 26) and once in a release note.

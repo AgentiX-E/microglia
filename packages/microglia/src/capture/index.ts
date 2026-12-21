@@ -22,6 +22,12 @@ export { buildDataset, toJsonl, type ExportOptions } from './export.js';
 export { buildFeedbackEvent, assertJsonOutput, type BuildEventArgs } from './normalize.js';
 export { normaliseReasons, trustFor } from './trust.js';
 export {
+  EVALUATOR_INTAKE_KEY,
+  buildIntakePair,
+  preferencePairsOf,
+  withEvaluatorIntake,
+} from './preferences.js';
+export {
   BACKFLOW_SCHEMA,
   BACKFLOW_REPORT_SCHEMA,
   BACKFLOW_REASONS,
@@ -46,6 +52,7 @@ export type {
   Diagnosis,
   DiagnosisIssue,
   ExportFormat,
+  EvaluatorIntakeOptions,
   FeedbackInput,
   FeedbackOptions,
   MicrogliaOptions,

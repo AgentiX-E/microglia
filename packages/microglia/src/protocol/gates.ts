@@ -3,7 +3,7 @@
  *
  * ## Why this is a package rather than a module inside one lane
  *
- * Forty gates certify every number this project publishes, and for twenty-six iterations they had
+ * Forty-five gates certify every number this project publishes, and for twenty-six iterations they had
  * exactly one caller: the BIRD lane. The second scenario in the repository — τ²-bench — did not import
  * them; it wrote three of its own, one of which failed at a 15pp half-width against a 5pp bar and was
  * recorded as a note rather than as a verdict. **A protocol with one customer is a habit**, and the
@@ -70,6 +70,8 @@ import {
   trialReading,
   type ScopedGates,
 } from './declaration.js';
+
+import { EVALUATOR_GATE_ORDER } from './evaluator-trace.js';
 
 export type { Declaration, GateSubject, OmittedGate, ScopedGates } from './declaration.js';
 
@@ -271,6 +273,7 @@ export const GATE_ORDER: readonly string[] = [
   'V49-dose-truncated',
   'V50-admission-engaged',
   'V51-channel-applied',
+  ...EVALUATOR_GATE_ORDER,
 ];
 
 const RANK: ReadonlyMap<string, number> = new Map(GATE_ORDER.map((id, index) => [id, index]));
@@ -672,6 +675,14 @@ export type ProtocolGateInput = {
    * counts whose only purpose is to locate a zero.
    */
   readonly funnel?: FunnelInput;
+  /**
+   * Evaluator gates V52–V56, already built by the evaluator layer from its evidence bundle.
+   *
+   * Absent when the arm ran no evaluator-evolution stage, in which case the five gates are omitted
+   * rather than green. Passing the list in keeps the dependency edge downward: `protocol` never
+   * imports the `evaluator` layer, and the caller sorts them into publication order by id.
+   */
+  readonly evaluatorGates?: readonly ValidityGate[];
 };
 
 /**
@@ -1649,6 +1660,9 @@ function protocolGateList(input: ProtocolGateInput & ScenarioGateInput): readonl
       ),
       blocking: true,
     });
+  }
+  if (input.evaluatorGates !== undefined && input.evaluatorGates.length > 0) {
+    gates.push(...input.evaluatorGates);
   }
 
   return gates;

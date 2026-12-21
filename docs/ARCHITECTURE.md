@@ -613,21 +613,21 @@ the measurement from the thing measured:
 | `artifact-schema.ts` | the run artefact's types, a hand-written validator that checks the arithmetic, and the report renderer | a schema no code reads is documentation; a report written beside the JSON is a second source of truth |
 | `prereg.ts` | the pre-registration format, its gate, and the agreement between the gate list it names and the one its run emitted | a prediction has to exist before the run and has to be refutable, or the number is a description |
 | `reproduction.ts` | published cells, the Wilson interval, and the admissibility rule | a comparison across splits is sampling error, and arithmetic is cheaper than trust |
-| `@agentix-e/microglia/protocol` — the 39 gates | partition, injection proof, resolution, call reliability, dose, admission, channel application, statement survival, transfer reconciliation | these read a run's shape, never its subject; a gate that reads a scenario type is not a gate, it is a check inside that scenario |
+| `@agentix-e/microglia/protocol` — the 45 gates | partition, injection proof, resolution, call reliability, dose, admission, channel application, statement survival, transfer reconciliation | these read a run's shape, never its subject; a gate that reads a scenario type is not a gate, it is a check inside that scenario |
 
-**The gate layer is where the protocol claim is load-bearing, and it was the last to be separated.** Thirty-one
+**The gate layer is where the protocol claim is load-bearing, and it was the last to be separated.** Forty-five
 gates certify every number this project publishes, and for twenty-six iterations they had exactly one caller. The
 second scenario in this repository — τ²-bench — wrote three of its own instead, one of which failed at a 15pp
 half-width against a 5pp bar and was recorded as a note rather than as a verdict. **A protocol with one customer is
 a habit**, and the repair is a package boundary rather than more prose.
 
 The boundary was cut on one rule — *does the gate's signature mention a scenario type?* — and the rule answered
-the wrong question. Of the 39 gates, **37 take no scenario type at all** and the 2 that do (`gold-executable`,
+the wrong question. Of the 45 gates, all but 2 take no scenario type at all and the 2 that do (`gold-executable`,
 `convention-executable`) read an *optional* field and are absent rather than green when a lane cannot supply it.
 But a signature being scenario-free does not make a gate **evaluable**: `V45-clearance-dose-matched` names no
 scenario type and cannot fire for a lane that ran no clearance arm. **A gate is as portable as the arm behind
-it.** When the second scenario was finally measured by the gates, nine of the 39 could fire, two of the nine
-passed with an empty arm behind them, and thirty needed an experiment τ² had never run. Portability is indexical,
+it.** When the second scenario was finally measured by the gates, fourteen of the 45 are supplyable by its record
+type, four fire on its committed record (two of them vacuously), and thirty-one needed an experiment τ² had never run. Portability is indexical,
 and the index is now a table in `packages/microglia/src/eval/tau2-gates.ts` rather than a paragraph in a design note.
 
 What the same run *did* establish is the claim the boundary existed for: the **apparatus** is scenario-agnostic.
@@ -8401,3 +8401,92 @@ anchors and fill; four modules at **100/100/100/100** coverage. The published su
 thirteen to fourteen entries (`./evaluator` in `package.json`, `tsconfig.base.json`, the vitest
 aliases and the barrel docblock, all pinned by `release-units.test.ts`). Deferred to R357: the
 evolution state machine, `validate(k)`, gates `V52`–`V56` and the `evaluatorIntake` capture seam.
+
+## R357 — EvaluatorOpt P3: evolution state machine, fail-closed gates and the intake seam
+
+**The seam.** R356 shipped the evaluator contract and pure scoring/mining functions but no loop:
+nothing consumed an edit, checked implementation, or certified the resulting program. R357 adds the
+state machine (`evaluator/evolve.ts`), the deterministic referees (`evaluator/verify.ts`), the
+provider-agnostic proposal layer (`evaluator/propose.ts`), five blocking gates
+(`evaluator/gates.ts`) and the opt-in capture seam (`capture/preferences.ts`). The dependency rule is
+unchanged: `protocol (0) < evaluator (1) < core (2) < sql (3) < eval (4)`. `protocol/evaluator-trace.ts`
+holds the shared evidence vocabulary and pure statistics, so the evaluator layer imports protocol and
+protocol never imports evaluator; gate injection goes through `ProtocolGateInput.evaluatorGates`.
+
+**Coupling ledger.** Recomputed: **392 modules / 125,760 lines / coupledShare 0.2373**, ten package
+edges (all downward), 56 deferred modules and 1.6% adapter share. Layer rows: protocol 23 modules /
+7,328 lines / 0 coupled, evaluator 6 / 2,557 / 0, core 84 / 23,322 / 0, sql 7 / 1,956 / 5, eval 252 /
+86,247 / 52, browser 2 / 280 / 0, ui 4 / 989 / 0, node 14 / 3,081 / 4. The six new production modules
+account for +6 modules and +2,377 source lines, with zero new coupled modules and zero new package
+edges.
+
+**Protocol trace module (`protocol/evaluator-trace.ts`).** Defines `microglia.evaluator-evidence/1`,
+`EVALUATOR_SPLITS_SCHEMA = microglia.evaluator-splits/1`, `EVALUATOR_GATE_IDS` / `EVALUATOR_GATE_ORDER`
+(`V52`–`V56`) and the evidence records (`MRecord`, `GRecord`, `ValidateRecord`, `SliceResult`,
+`AcceptedEditEvidence`, `SplitRecord`, `BudgetRecord`, `EvaluatorEvidence`). It owns the deterministic
+statistics: Acklam's `normalQuantile`, `alphaSpendZ(k, alpha)` with `share = alpha / (k * (k + 1))`,
+the exact one-sided binomial tail `signTestOneSidedP(improved, regressed)` (log-space, n = 0 gives
+1), and `signTestZ = (improved - regressed) / sqrt(moved)`. `validateDeclaredEdit` structurally
+validates all five edit kinds (`change-utility`, `add-rule`, `add-field`, `retire`, `fix`).
+
+**Verification (`evaluator/verify.ts`).** `applyDeclaredEdit` applies one edit deterministically and
+re-validates the result; `checkImplementation` re-applies and compares canonical digests (a no-op or
+partial edit fails M). `splitPairs` sorts pair ids by `hashText('split:<seed>:<pairId>')`, rejects
+duplicate pair ids and over-allocation, and returns the seeded disjoint FIT/CHECK/CONFIRM record plus
+the unused count; `splitOverlap` reports intersecting ids. `judgePair` projects cached observations
+onto the program's declared fields (so a program that adds or retires a field can still be judged
+against the same observation cache) and returns `correct` / `wrong` / `abstain`; out-of-domain values
+or malformed programs throw `MicrogliaError`. `pairMoves` counts moved outcomes. `checkEffectiveness`
+computes the sign test, net gain and slice harm refusal; `validateCandidate` enforces the k-th
+alpha-spending test on CONFIRM, including `confirmN >= k * minPerSelection`, optional `thresholdFloor`
+(`confirmZ`), and the exact z threshold.
+
+**Evolution (`evaluator/evolve.ts`).** `EvaluatorEvolver` is a deterministic state machine over
+`EvolutionState` (`microglia.evaluator-evolution/1`): versions in lineage (`R` rollback, `B` backup),
+per-direction records (`attempts`, `accepted`, `rejected`, `repairs`, `selections`, `closed`,
+`reopened`, `retired`), lessons, retirement ledger, evidence, split record, budget and report. `run()`
+rotates `reweight` → `discover` → `correct`, honours `steps`, `maxSteps`, `stageLimit`, `maxReopen`,
+`maxRepairs` and `maxCalls`, and calls `onSave` on every transition. A failed M retries with a repair
+instruction containing the failure detail until `maxRepairs`; a FIT prefilter rejection increments
+`prefilterHits`; a G failure on `discover` retires its target id; a `validate(k)` failure likewise
+retires a discovery target. Lineage versions that fail any referee never enter the lineage. Lessons
+and retirement reasons are redacted, injection-scanned (high severity becomes `[withheld]`) and
+clipped to 300 characters. `evolutionEvidence(state)` extracts the final rollback program, digest,
+splits, accepted evidence, retirements and budget.
+
+**Proposal layer (`evaluator/propose.ts`).** `buildProposalPrompt` is deterministic and leak-free: it
+renders FIT and CHECK rows (capped at 25 rows with an overflow line), the CONFIRM count/digest only,
+the last five lessons and first twenty retired ids, with every free-text cell passed through redaction,
+injection scanning and clipping (task/criterion 60, instruction 240, lesson 120). `parseProposalReply`
+fail-closes on non-strings, empty replies, invalid JSON, non-object JSON, missing/too-long/flagged
+rationales, bad verdicts, invalid edits and unknown kinds. `createProviderProposer` wraps any
+`{ id, complete }` provider (structurally identical to the transport `LlmProvider`, imported by type
+only through the port contract so the evaluator layer never imports `transport`), forwards optional
+system/maxTokens/temperature, throws `MG_E_PROVIDER_MISSING` when the provider is absent or malformed,
+and converts a throwing provider into a recorded no-op rather than leaking raw error text.
+
+**Gates (`evaluator/gates.ts`).** `evaluatorGateList(evidence)` returns `[]` when evidence is absent
+and otherwise five blocking `ValidityGate`s checked defensively from plain data (malformed records
+fail with written reasons, never throw): V52 validates the program and digest; V53 requires each
+accepted edit to have passing separate M/G records with refs, CHECK split and matching digests and
+before≠after; V54 re-checks disjoint splits, CONFIRM validation records, k conditions, z >= z_k and
+the alpha-spending floor; V55 checks retirement ids/reasons, liveness against sheet/group fields and
+rules, and program-retirement ledger coverage; V56 checks integer budget counters, non-negative
+values, non-exhaustion or recorded stop. `GATE_ORDER` grows from 40 to 45 via `EVALUATOR_GATE_ORDER`;
+`tau2-gates.ts` indexes V52–V56 as arm-indexed (the τ² record cannot feed evaluator evidence).
+
+**Capture seam (`capture/preferences.ts`).** `FeedbackOptions.evaluatorIntake` is optional and
+`programId`-addressed. `buildIntakePair` normalises a preference signal into a `PreferencePair`
+(outcome `a`, optional `criterionOf` override); `withEvaluatorIntake` copies the event and attaches
+`{ programId, pair }` under `provenance.metadata.evaluatorIntake` while non-preference signals are
+returned by reference unchanged; `recordFeedback` stores the copied event, leaving credit and
+knowledge untouched. `preferencePairsOf(events, programId)` de-duplicates by pair id, skips malformed
+records and preserves event order.
+
+**Verification.** 99 new TDD tests across six files (evaluator-trace 12, verify 26, evolve 27,
+propose 16, gates 7, preferences 11), each new module at **100/100/100/100** coverage. The gate
+fixture suite updates protocol gate order 40→45; `tau2-lane` assertions move from 36/26/38 to
+41/31/43 absent and 26→31 arm-indexed; the gate matrix regenerates 45/14/31; CI's τ² conformance
+step asserts the new counts. Vocabulary gate targets three protocol modules plus the evaluator layer
+(16 files, 0 hits, positive control flagged). `pnpm audit:vocabulary`, `pnpm typecheck`,
+`pnpm typecheck:tests`, `pnpm audit:repo` and the README layer table test pass.

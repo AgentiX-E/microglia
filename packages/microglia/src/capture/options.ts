@@ -40,6 +40,7 @@ import type {
   Policy,
   RandomSource,
   RatingValue,
+  FeedbackSignal,
 } from '../protocol/index.js';
 import type { MemoryPort } from '../memory/index.js';
 import type { NoteMode, SignatureGateOptions } from '../apply/index.js';
@@ -413,6 +414,23 @@ export type FeedbackOptions = {
    * out of prompts without dropping the evidence on the floor.
    */
   readonly trustCeiling?: number;
+  /**
+   * Opt-in evaluator intake: turn `preference` feedback into a mining-pool pair.
+   *
+   * Absent, the event is stored exactly as before and nothing else happens. Present, a preference
+   * signal is validated as a `PreferencePair`, recorded in the event's provenance metadata under a
+   * dedicated key (so every journal persists it without a schema change), and addressable by
+   * `programId` through `preferencePairsOf`. It never writes knowledge items and never changes
+   * `creditOf`.
+   */
+  readonly evaluatorIntake?: EvaluatorIntakeOptions;
+};
+
+export type EvaluatorIntakeOptions = {
+  readonly programId: string;
+  readonly criterionOf?: (
+    signal: Extract<FeedbackSignal, { type: 'preference' }>,
+  ) => string | undefined;
 };
 
 export type ExportFormat = 'sft' | 'dpo' | 'kto' | 'eval';

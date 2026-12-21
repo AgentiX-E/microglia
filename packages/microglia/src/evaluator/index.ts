@@ -32,3 +32,57 @@ export {
   type SignalScore,
   type SignalVerdict,
 } from './mining.js';
+
+
+export {
+  applyDeclaredEdit,
+  checkImplementation,
+  checkEffectiveness,
+  judgePair,
+  pairMoves,
+  splitPairs,
+  splitOverlap,
+  splitDigestOf,
+  validateCandidate,
+  type EffectivenessInput,
+  type PairMoves,
+  type PairVerdict,
+  type SliceSpec,
+  type ValidationInput,
+} from './verify.js';
+
+export {
+  EVOLUTION_STATE_SCHEMA,
+  DIRECTION_ORDER,
+  EvaluatorEvolver,
+  evolutionEvidence,
+  type DirectionKind,
+  type DirectionRecord,
+  type EvolutionBudget,
+  type EvolutionReport,
+  type EvolutionState,
+  type EvolutionVersion,
+  type EvaluatorProposer,
+  type EvolverConfig,
+  type EvolverInit,
+  type LessonRecord,
+  type ProposalOutcome,
+  type ProposerInput,
+  type SplitTables,
+  type TableRow,
+} from './evolve.js';
+
+export {
+  buildProposalPrompt,
+  parseProposalReply,
+  createProviderProposer,
+  type ParseResult,
+  type ProposalModelProvider,
+  type ProposalModelRequest,
+  type ProposalModelResponse,
+  type ProviderProposerOptions,
+} from './propose.js';
+
+export {
+  evaluatorGateList,
+} from './gates.js';

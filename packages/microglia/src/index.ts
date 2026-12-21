@@ -15,7 +15,7 @@
  * distiller out of its bundle. Thirteen subpaths are published; each is one
  * directory under `src/`, and this list is checked against the manifest:
  *
- *   /protocol     contracts, pure algorithms, the 39 publication gates
+ *   /protocol     contracts, pure algorithms, the 45 publication gates
  *   /evaluator    evaluator programs, deterministic scoring, preference mining
  *   /capture      the facade, feedback normalisation, export
  *   /apply        pack construction, 23 injection gates, MMR, rendering

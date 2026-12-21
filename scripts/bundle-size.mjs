@@ -343,10 +343,19 @@ import { build } from 'esbuild';
  * are raised deliberately to 71,900 (160 headroom) and 24,300 (125 headroom). It ships in core rather
  * than behind a host hook because it is the mechanism that decides which returned data is admissible;
  * a gate that only existed in a script would leave the product able to admit what the audit rejects.
+ *
+ * R357 shipped the opt-in evaluator preference intake seam (`capture/preferences.ts`) in the capture
+ * barrel: `buildIntakePair`, `withEvaluatorIntake` and `preferencePairsOf` — the pure functions that
+ * turn a captured preference pair into an evaluator program's own field shape and read accepted pairs
+ * back without a model call. It is in the bundle because the capture path is the product's write path:
+ * leaving it only in the evaluator package would mean a host could run the evolution loop but never
+ * feed it a preference. Measured 75,197 raw (3,297 over the 71,900 ceiling) and 25,228 gzip (928 over
+ * the 24,300 ceiling). Both crossed, so both are raised deliberately to 75,400 (203 headroom) and
+ * 25,350 (122 headroom). A mechanism rather than drift by this file's own rule, argued as one.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/microglia/dist/browser/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 71900, gzip: 24300 },
+  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 75400, gzip: 25350 },
 ];
 
 const probe = process.argv.includes('--probe');
