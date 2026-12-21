@@ -10948,3 +10948,31 @@ lexical/dense weights by an observable conflict signal. Naive lexical and dense 
 reach only 33.3% top-1 with 66.7% competing adoption; the controller reaches 100% top-1 and 0%
 competing adoption. No model or embedding is called (CNY 0); published figures stay in
 `reference`. Figure: `figures/r351-memory-interference-gate.png`.
+
+### R352 — substrate routing: no single memory store dominates, and read breadth is a regime trade-off
+
+R348-R351 covered post-failure repair, stale-precedent revocation, poisoning utility and
+relationship-specific interference. R352 adds the *substrate* axis from arXiv 2608.15008v1
+(Harness the Memory): across 11 memory substrates, 3 backbones, 4 benchmark suites and 26
+metrics, no single substrate dominates. A structural dual-level graph (M5) leads factual QA on
+LoCoMo and LongMemEval-S for all three backbones (0.648/0.683/0.719 and 0.537/0.627/0.667) at
+12.3x-84.4x the per-query latency of the fastest flat index (M2). A sparse flat index wins code
+generation on Qwen3-32B-AWQ (+2.0pp Pass@1 over no-memory at 1.25x latency, and above no-memory
+on every backbone). Distilled strategies (M7) win embodied planning on the same backbone (+9.7pp
+TSR at 1.23x). Heavy stores (M5/M9/M11) on code generation pay 3.75x-7.75x latency for -1.4 to
+-4.1pp Pass@1.
+
+The read-breadth sweep explains the split. On LoCoMo, P4 rises monotonically with k for all 10
+substrates; on ALFWorld, M7 falls from 32.1% at k=1 to 25.0% at k=5 (still above the 22.4%
+no-memory baseline) while flat M1 and M2 fall below no-memory. The measured mechanism is
+attention displacement: retrieved mass rises to 0.66 (QA) and 0.44 (agentic) while context mass
+falls to 0.10 and 0.17, and cue mass loses about 4% between k=1 and k=5 — enough to mis-route an
+action whose admissible set is encoded in the cue. Conflict-resolution P4 rises from 6K to 262K
+tokens by +0.19/+0.20/+0.20 for M8/M5/M10 while adapter tuning (M9) stays flat (span 0.04).
+
+The zero-call gate (`eval/fixtures/substrate-routing-gate.json`, 12 verdicts, 31 tests) recomputes
+these readings from committed tables and replays the trade-off over four synthetic domain-neutral
+scenarios with an 8-slot budget: naive wide (k=5) passes QA 100% and decisions 0%; naive narrow
+(k=1) passes QA 0% and decisions 100%; a regime-routed read (wide for factual recall, narrow for
+sequential decisions) passes both 100%. No model or embedding is called (CNY 0); published figures
+stay in `reference`. Figure: `figures/r352-substrate-routing-gate.png`.

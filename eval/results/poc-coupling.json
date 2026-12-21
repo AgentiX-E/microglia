@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 378,
+  "scanned": 379,
   "totals": {
-    "modules": 378,
-    "lines": 116042,
+    "modules": 379,
+    "lines": 117034,
     "adapterLines": 1956,
-    "deferredLines": 22282,
-    "coupledShare": 0.2078
+    "deferredLines": 23274,
+    "coupledShare": 0.2145
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 248,
-      "modules": 248,
-      "lines": 80503,
+      "productionModules": 249,
+      "modules": 249,
+      "lines": 81495,
       "adapterLines": 0,
-      "deferredLines": 21458,
-      "coupled": 48
+      "deferredLines": 22450,
+      "coupled": 49
     },
     {
       "layer": "browser",
@@ -261,7 +261,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 687,
+      "lines": 691,
       "words": [
         "sql",
         "sqlite",
@@ -646,6 +646,18 @@
       ],
       "verdict": "deferred",
       "reason": "the mixed lane module: prompt, arms and gate inputs still share a file"
+    },
+    {
+      "pkg": "eval",
+      "module": "substrate-routing-gate",
+      "path": "packages/microglia/src/eval/substrate-routing-gate.ts",
+      "lines": 988,
+      "words": [
+        "sql",
+        "nl2sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the generic substrate-routing gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it replays reported memory-substrate tables and a budgeted read replay over a neutral demonstration fixture and opens nothing"
     },
     {
       "pkg": "eval",
@@ -1132,7 +1144,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "378 modules, 52 deferred with a reason"
+      "detail": "379 modules, 53 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1147,5 +1159,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 116042 production lines across 378 modules: 7 adapter modules in `sql`, 52 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 117034 production lines across 379 modules: 7 adapter modules in `sql`, 53 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

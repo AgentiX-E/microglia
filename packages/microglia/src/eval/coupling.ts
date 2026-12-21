@@ -235,6 +235,10 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the generic memory-interference gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
     'coupled input at runtime; it replays relationship-specific interference arithmetic and a keyed read ' +
     'controller over a neutral demonstration fixture and opens nothing',
+  'substrate-routing-gate':
+    'the generic substrate-routing gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
+    'coupled input at runtime; it replays reported memory-substrate tables and a budgeted read replay over a ' +
+    'neutral demonstration fixture and opens nothing',
 };
 
 /** One production module, as the walker found it. */

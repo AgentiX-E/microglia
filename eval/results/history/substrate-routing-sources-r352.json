@@ -1,0 +1,183 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R352",
+  "paper": {
+    "title": "Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents",
+    "author": "Wei-Chieh Huang et al.",
+    "arxiv": "arXiv:2608.15008v1",
+    "url": "https://arxiv.org/html/2608.15008v1",
+    "submitted": "2026-08-15",
+    "venue": "preprint (cs.CL)"
+  },
+  "protocol": {
+    "backbones": [
+      "Qwen3-8B",
+      "Qwen3-32B-AWQ",
+      "Gemma-4-26B-A4B-IT (no M9: A4B MoE routing incompatible)"
+    ],
+    "serving": "vLLM, 4x H200 GPUs; auxiliary LLM and LLM-as-judge gpt-4o-mini",
+    "benchmarks": {
+      "LoCoMo": {
+        "kind": "user-centric QA",
+        "sessions": 10,
+        "questions": 1986,
+        "categories": 5
+      },
+      "MemoryAgentBench": {
+        "kind": "user-centric",
+        "abilities": [
+          "AR (LongMemEval-S subset)",
+          "LRU",
+          "TTL",
+          "CR"
+        ]
+      },
+      "ALFWorld": {
+        "kind": "agent-centric",
+        "tasks": 134,
+        "metric": "TSR"
+      },
+      "BigCodeBench-Hard": {
+        "kind": "agent-centric",
+        "tasks": 148,
+        "metric": "Pass@1"
+      }
+    },
+    "metrics": 26,
+    "substrates": {
+      "M1": {
+        "name": "Dense Vector",
+        "family": "flat"
+      },
+      "M2": {
+        "name": "Sparse Vector",
+        "family": "flat"
+      },
+      "M3": {
+        "name": "Gist Index",
+        "family": "text"
+      },
+      "M4": {
+        "name": "Evolving Notes",
+        "family": "structural"
+      },
+      "M5": {
+        "name": "Dual-Level Graph",
+        "family": "structural"
+      },
+      "M6": {
+        "name": "Hierarchical Tree",
+        "family": "hierarchical"
+      },
+      "M7": {
+        "name": "Distilled Strategies",
+        "family": "refinement"
+      },
+      "M8": {
+        "name": "Skill Bundles",
+        "family": "refinement"
+      },
+      "M9": {
+        "name": "Adapter Tuning",
+        "family": "weight"
+      },
+      "M10": {
+        "name": "Full Context",
+        "family": "activation"
+      },
+      "M11": {
+        "name": "Episode-Clustered Re-prefill",
+        "family": "activation"
+      }
+    },
+    "exclusions": [
+      "M7 is used only for trajectory-bearing agent-centric tasks",
+      "M9 is absent for Gemma-4-26B-A4B-IT (MoE routing incompatibility)",
+      "M10 is omitted from ALFWorld and BigCodeBench-Hard (cumulative context exceeds all tested windows)",
+      "M7 is absent from the user-centric Table 1 sweep",
+      "Auxiliary cost analysis covers Zep, Mem0, MemGPT outside the controlled grid"
+    ]
+  },
+  "findings": {
+    "kSweep": {
+      "LoCoMo": {
+        "k": [
+          1,
+          2,
+          5,
+          10,
+          20
+        ],
+        "effect": "P4 rises monotonically with k for every substrate"
+      },
+      "ALFWorld": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "noMemoryPct": 22.4,
+        "M7K1": 32.1,
+        "M7K5": 25.0,
+        "flatAtK5": "M1 and M2 drop below the no-memory baseline; steps-to-goal rise toward the cap"
+      }
+    },
+    "attention": {
+      "probe": "Qwen3-8B last prompt token, eager attention, upper layers, head-summed mass",
+      "regions": [
+        "system",
+        "retrieved",
+        "context",
+        "cue"
+      ],
+      "LoCoMo": {
+        "contextMass": 0.1,
+        "retrievedMass": 0.66
+      },
+      "ALFWorld": {
+        "contextMass": 0.17,
+        "retrievedMass": 0.44
+      },
+      "cueLossK1ToK5": "about 4%"
+    },
+    "scalability": {
+      "benchmark": "MAB Conflict Resolution, Qwen3-32B-AWQ, 6K / 32K / 262K tokens",
+      "M8": [
+        0.32,
+        0.51
+      ],
+      "M5": [
+        0.28,
+        0.48
+      ],
+      "M10": [
+        0.27,
+        0.47
+      ],
+      "M9": [
+        0.18,
+        0.22
+      ],
+      "M8latency": "about 1 s to about 10 s; structural stores pay steep latency at 262K; M10 linear read cost"
+    },
+    "survey": {
+      "systems": 52,
+      "loCoMoOrLongMemEvalPairs": 0.62,
+      "reportAnyEfficiency": 0.21,
+      "gptOnlyBackbones": 0.81
+    },
+    "recommendation": {
+      "qa": "structural / hierarchical (M5; M6 steady-state near flat)",
+      "code": "flat retrieval (M2)",
+      "embodied": "refinement distillation (M7) or denoised activation (M11)",
+      "rule": "trade read breadth for write depth"
+    }
+  },
+  "notes": [
+    "Code is released only upon acceptance; the evaluation is a controlled harness, not a leaderboard submission.",
+    "The gate holds the reported substrate tables as data and derives every verdict from arithmetic over them plus a synthetic routing demonstration; it makes no model call.",
+    "The paper reports 26 performance and efficiency metrics; the fixture keeps P4 (judge score), TSR, Pass@1 and per-query latency because they are the axes the verdicts use."
+  ]
+}

@@ -345,3 +345,18 @@ retrained +0.150 / +0.022 / +0.003; controller naive 33.3333% top-1 (recall 33.3
 66.6667%) vs controlled 100% top-1 (recall 100%, competing 0%, gain 66.6667pp). The paper reports
 output-token caps (512 / 128) and 2,800 answers but no total token or price column; no cost claim
 is made.
+
+## R352 — substrate-routing gate round (no new benchmark claims)
+
+R352 adds a zero-call substrate-routing gate and domain-neutral fixture; it makes no model call
+(CNY 0) and claims no leaderboard position. Readings: QA winners across 3 backbones x 5 columns
+are {M1, M3, M5, M10} (4 distinct); M5 leads LoCoMo and LME-S for all three models (P4 0.648 /
+0.683 / 0.719 and 0.537 / 0.627 / 0.667) at latency ratios 84.3636x / 12.3291x / 52.9592x over
+the fastest flat index; agentic winners on Qwen3-32B-AWQ are M7 planning (32.1%, +9.7pp at
+1.2281x) and M2 coding (19.6%, +2.0pp at 1.25x); heavy stores on code cost 7.75x / 3.75x / 5.25x
+for -1.4 / -3.4 / -4.1pp; k-sweep: QA monotone for 10/10 substrates, M7 falls from 32.1% to 25.0%
+with flat M1/M2 below the 22.4% no-memory baseline; attention: context/retrieved 0.10/0.66 (QA)
+and 0.17/0.44 (ALF) with 4% cue loss; scaling 6K->262K: +0.19 / +0.20 / +0.20 for M8/M5/M10 and
+span 0.04 for M9; budget replay: naive wide 50% (QA 100%, decision 0%), naive narrow 50% (QA 0%,
+decision 100%), regime-routed 100% / 100%. The paper reports no token or price column (only
+per-query latency and 26 metrics); no cost claim is made.

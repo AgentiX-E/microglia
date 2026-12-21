@@ -1,0 +1,290 @@
+{
+  "schema": "microglia.substrate-routing-gate/1",
+  "metric": "substrate-routing@harness@1",
+  "source": {
+    "path": "eval/fixtures/substrate-routing-gate.json",
+    "sha256": "0d2ef5372cdc052f3f2c2757ab5f3e9a4b28f96c8067a692734be38a6b05ee62"
+  },
+  "reading": {
+    "qa": {
+      "best": {
+        "qwen3-8b": {
+          "loCoMo": "M5",
+          "lmeS": "M5",
+          "lru": "M10",
+          "ttl": "M3",
+          "cr": "M5"
+        },
+        "qwen3-32b-awq": {
+          "loCoMo": "M5",
+          "lmeS": "M5",
+          "lru": "M3",
+          "ttl": "M3",
+          "cr": "M1"
+        },
+        "gemma-4-26b-a4b-it": {
+          "loCoMo": "M5",
+          "lmeS": "M5",
+          "lru": "M3",
+          "ttl": "M1",
+          "cr": "M5"
+        }
+      },
+      "distinctWinners": [
+        "M1",
+        "M3",
+        "M5",
+        "M10"
+      ],
+      "m5LeadMarginMin": 0.014,
+      "m5LeadsFactual": true,
+      "latencyRatio": {
+        "qwen3-8b": 84.3636,
+        "qwen3-32b-awq": 12.3291,
+        "gemma-4-26b-a4b-it": 52.9592
+      },
+      "minLatencyRatio": 12.3291
+    },
+    "agentic": {
+      "bestAlf": {
+        "qwen3-8b": {
+          "substrate": "M11",
+          "value": 11.9
+        },
+        "qwen3-32b-awq": {
+          "substrate": "M7",
+          "value": 32.1
+        },
+        "gemma-4-26b-a4b-it": {
+          "substrate": "M1",
+          "value": 10.4
+        }
+      },
+      "bestBcb": {
+        "qwen3-8b": {
+          "substrate": "M5",
+          "value": 15.5
+        },
+        "qwen3-32b-awq": {
+          "substrate": "M2",
+          "value": 19.6
+        },
+        "gemma-4-26b-a4b-it": {
+          "substrate": "M5",
+          "value": 20.9
+        }
+      },
+      "backbone": "qwen3-32b-awq",
+      "qaLocoMoBest": "M5",
+      "regimeDistinct": true,
+      "refinement": {
+        "deltaPp": 9.7,
+        "costRatio": 1.2281,
+        "pass": true
+      },
+      "codingFlat": {
+        "deltaPp": 2,
+        "costRatio": 1.25,
+        "pass": true
+      },
+      "flatAboveNoMemAll": true,
+      "heavy": [
+        {
+          "substrate": "M5",
+          "costRatio": 7.75,
+          "deltaPp": -1.4
+        },
+        {
+          "substrate": "M9",
+          "costRatio": 3.75,
+          "deltaPp": -3.4
+        },
+        {
+          "substrate": "M11",
+          "costRatio": 5.25,
+          "deltaPp": -4.1
+        }
+      ],
+      "heavyAllNegative": true,
+      "familyFlip": true,
+      "refineSplit": true
+    },
+    "kSweep": {
+      "m7DropPp": 7.1,
+      "m7AboveNoMemoryPp": 2.6,
+      "flatBelowCount": 2,
+      "qaMonotone": true
+    },
+    "attention": {
+      "qaShift": 0.56,
+      "alfShift": 0.27,
+      "qaOverAlfRetrieved": 0.22,
+      "minCueLossPct": 4
+    },
+    "scalability": {
+      "gainMin": 0.19,
+      "flatSpan": 0.04,
+      "historyRaises": true
+    },
+    "routing": {
+      "scenarios": 4,
+      "policies": {
+        "naiveWide": {
+          "successPct": 50,
+          "byRegime": {
+            "factualQa": 100,
+            "sequentialDecision": 0
+          }
+        },
+        "naiveNarrow": {
+          "successPct": 50,
+          "byRegime": {
+            "factualQa": 0,
+            "sequentialDecision": 100
+          }
+        },
+        "routed": {
+          "successPct": 100,
+          "byRegime": {
+            "factualQa": 100,
+            "sequentialDecision": 100
+          }
+        }
+      },
+      "routedTable": {
+        "factualQa": "M5",
+        "sequentialDecision": "M7"
+      },
+      "tableDistinct": true
+    }
+  },
+  "verdict": {
+    "noSingleSubstrateDominates": true,
+    "structuralLeadsFactualQa": true,
+    "latencyPremiumIsNotFree": true,
+    "regimeWinnersDisagree": true,
+    "refinementWinsEmbodiedPlanning": true,
+    "flatRetrievalWinsCoding": true,
+    "heavySubstratesCostWithoutGain": true,
+    "breadthHelpsQaHurtsDecisions": true,
+    "attentionShiftExplainsSplit": true,
+    "historyDepthRaisesQuality": true,
+    "familyLabelsWeakPredictor": true,
+    "regimeRoutedReadSucceeds": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "paper": "arXiv:2608.15008v1",
+    "note": "Published figures are reference only and never decide a verdict; all verdicts are derived from the committed tables and the synthetic routing demonstration.",
+    "reported": {
+      "surveySystems": 52,
+      "loCoMoOrLongMemEvalShare": 0.62,
+      "efficiencyReportingShare": 0.21,
+      "gptOnlyShare": 0.81,
+      "kSweep": {
+        "LoCoMo": {
+          "k": [
+            1,
+            2,
+            5,
+            10,
+            20
+          ],
+          "effect": "P4 rises monotonically with k for every substrate"
+        },
+        "ALFWorld": {
+          "k": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "noMemoryPct": 22.4,
+          "M7K1": 32.1,
+          "M7K5": 25,
+          "flatAtK5": "M1 and M2 drop below the no-memory baseline; steps-to-goal rise toward the cap"
+        }
+      },
+      "attention": {
+        "probe": "Qwen3-8B last prompt token, eager attention, upper layers, head-summed mass",
+        "regions": [
+          "system",
+          "retrieved",
+          "context",
+          "cue"
+        ],
+        "LoCoMo": {
+          "contextMass": 0.1,
+          "retrievedMass": 0.66
+        },
+        "ALFWorld": {
+          "contextMass": 0.17,
+          "retrievedMass": 0.44
+        },
+        "cueLossK1ToK5": "about 4%"
+      },
+      "scalability": {
+        "benchmark": "MAB Conflict Resolution, Qwen3-32B-AWQ, 6K / 32K / 262K tokens",
+        "M8": [
+          0.32,
+          0.51
+        ],
+        "M5": [
+          0.28,
+          0.48
+        ],
+        "M10": [
+          0.27,
+          0.47
+        ],
+        "M9": [
+          0.18,
+          0.22
+        ],
+        "M8latency": "about 1 s to about 10 s; structural stores pay steep latency at 262K; M10 linear read cost"
+      },
+      "recommendation": {
+        "qa": "structural / hierarchical (M5; M6 steady-state near flat)",
+        "code": "flat retrieval (M2)",
+        "embodied": "refinement distillation (M7) or denoised activation (M11)",
+        "rule": "trade read breadth for write depth"
+      }
+    }
+  },
+  "dimensions": [
+    {
+      "name": "substrate routing arithmetic, attention split and budget replay over a committed fixture",
+      "status": "comparable",
+      "reason": "QA winners and lead margins, latency premiums, agentic deltas and cost ratios, k-sweep endpoints, attention mass shift, history-depth gains and the 8-slot routing replay are recomputed from committed rows; no model call is made."
+    },
+    {
+      "name": "the published 2608.15008v1 three-backbone, four-suite, 26-metric grid",
+      "status": "not-comparable",
+      "reason": "Paper figures are reference only and never decide a local verdict."
+    },
+    {
+      "name": "the pinned paper-extraction ledger",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed extraction ledger; the gate itself is a zero-call protocol replay, not a new paid dispatch."
+    },
+    {
+      "name": "a measured substrate routing run on microglia own memory workload",
+      "status": "not-comparable",
+      "reason": "The budget replay is synthetic; an on-policy routing run over the real cortex memory layer is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "Domain-neutral declared task regions only: factual recall and sequential decision-making with no host-domain vocabulary.",
+    "Three backbones, 29 QA substrate rows, 33 agentic rows and 4 scaling rows reproduce the reported tables verbatim for arithmetic.",
+    "The routing demonstration is a synthetic 8-slot budget replay of the read-breadth observation; it is not a model run.",
+    "Paper code is not released (upon acceptance); no cost column in tokens is reported and none is claimed."
+  ],
+  "limitations": [
+    "The routing demonstration is a synthetic 8-slot budget replay and is not a paid on-policy agent run.",
+    "Published paper figures are reference only and never decide a verdict.",
+    "The paper releases no code (upon acceptance) and reports no token column; latency ratios are computed from its per-query latency table and no price claim is made.",
+    "The Gemma backbone omits M9 and all backbones omit M10 from the two agentic suites, as reported; the gate keeps those exclusions as reported.",
+    "Substrates are routed by declared regime (factual recall versus sequential decision) only; the paper recommends history-depth routing too, which is represented by the scalability verdict rather than a second router."
+  ]
+}

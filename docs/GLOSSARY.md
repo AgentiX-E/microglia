@@ -4910,3 +4910,17 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   the queried slot, and blend lexical/dense weights by an observable conflict signal.
 - **Competing adoption** — retrieving the wrong value for the queried slot as the top-1 result;
   the controller reduces it from 66.7% to 0% on the synthetic demonstration.
+
+- **Memory substrate** — the medium in which memory is represented and stored: flat dense or
+  sparse index, text record, structural graph, hierarchical tree, refinement (distilled
+  strategies / skill bundles), parametric weight update, or activation-compatible re-prefill.
+- **Retrieval breadth (k)** — how many retrieved entries are injected; beneficial for long-context
+  factual QA, harmful for sequential decision-making because it displaces in-context state.
+- **Attention displacement** — the measured shift of prompt-token attention mass from task context
+  and action cue toward retrieved memory as k grows.
+- **Regime routing** — selecting a substrate or read depth by task regime (factual QA, code
+  generation, embodied planning) and by history depth, instead of assuming one global substrate.
+- **Read breadth for write depth** — the paper's design rule: retrieve fewer entries per query and
+  spend the budget on write-side distillation and structure.
+- **Budget replay** — this gate's synthetic 8-slot demonstration: a wide read consumes context
+  slots, a narrow read starves factual recall, and a regime-routed read satisfies both.

@@ -8195,3 +8195,35 @@ ledger now scans 378 modules / 116,042 lines (eval 248 / 80,503 / coupled 48; 52
 the adapter carry a written deferral, and a 53rd fails the gate). Evidence:
 `packages/microglia/src/eval/__tests__/memory-interference-gate.test.ts` (39 cases,
 100/100/100/100 coverage for the module, zero model calls, CNY 0).
+
+## R352 — substrate-routing gate (substrate winners, attention split and budgeted read replay)
+
+`packages/microglia/src/eval/substrate-routing-gate.ts` adds substrate-routing arithmetic and a
+deterministic budget replay over a committed domain-neutral fixture. Pure functions:
+`sortedRetrieved(entries)` (score desc, id asc) and `sortedContext(entries)` (id asc),
+`selectUnderBudget(scenario, k, budget)` (top-k retrieved plus `budget - k` context entries),
+`scenarioSucceeds(scenario, selected)` (factual recall requires all essential retrieved entries;
+sequential decision requires all essential context entries) and the internal `evaluatePolicy`
+summarising success by policy and regime. The gate records 12 independently falsifiable verdicts
+plus `replicationVerified`: noSingleSubstrateDominates (at least 3 distinct QA column winners
+across 15 model-column cells — the fixture yields M1, M3, M5, M10), structuralLeadsFactualQa (M5
+top on LoCoMo and LME-S for every model with margin at least 0.01), latencyPremiumIsNotFree
+(minimum M5-vs-fastest-flat ratio 12.3291x), regimeWinnersDisagree (on Qwen3-32B-AWQ: QA M5,
+planning M7, coding M2), refinementWinsEmbodiedPlanning (+9.7pp at 1.2281x), flatRetrievalWinsCoding
+(+2.0pp at 1.25x, above no-memory on all backbones), heavySubstratesCostWithoutGain (M5/M9/M11 on
+code: 7.75x/3.75x/5.25x cost, -1.4/-3.4/-4.1pp), breadthHelpsQaHurtsDecisions (10/10 QA monotone;
+M7 drops 7.1pp at k=5 yet stays +2.6pp above no-memory; both flat retrievers below baseline),
+attentionShiftExplainsSplit (QA shift 0.56, ALF shift 0.27, QA-over-ALF retrieved 0.22, cue loss
+4%), historyDepthRaisesQuality (minimum gain 0.19, flat adapter span 0.04),
+familyLabelsWeakPredictor (within-family ordering flips between regimes: M2 > M1 on code while
+M1 > M2 on planning; M7 beats M8 on planning while M8 falls below no-memory on code) and
+regimeRoutedReadSucceeds (routed 100%, naive wide decisions 0%, naive narrow QA 0%, routed table
+M5 vs M7 distinct).
+
+The committed fixture keeps 29 QA rows, 32 agentic rows, 3 k-sweep rows, attention masses,
+4 scaling rows and 4 routing scenarios; the extraction ledger pins the survey (52 systems, 62%
+LoCoMo/LongMemEval, 21% efficiency reporting, 81% GPT-only). Coupling ledger now scans 379
+modules / 117,034 lines (eval 249 / 81,495 / coupled 49; 53 modules outside the adapter carry a
+written deferral, and a 54th fails the gate). Evidence:
+`packages/microglia/src/eval/__tests__/substrate-routing-gate.test.ts` (31 cases,
+100/100/100/100 coverage for the module, zero model calls, CNY 0).

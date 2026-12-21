@@ -1,0 +1,1082 @@
+{
+  "schema": "microglia.substrate-routing-gate/1",
+  "metric": "substrate-routing@harness@1",
+  "source": {
+    "path": "eval/fixtures/substrate-routing-gate.json",
+    "sha256": "65cbc7dad465daddd66ce140bd3e2c6764edacd4b37b8156b6fff923e2b85098"
+  },
+  "reference": {
+    "paper": "arXiv:2608.15008v1",
+    "note": "Published figures are reference only and never decide a verdict; all verdicts are derived from the committed tables and the synthetic routing demonstration.",
+    "reported": {
+      "surveySystems": 52,
+      "loCoMoOrLongMemEvalShare": 0.62,
+      "efficiencyReportingShare": 0.21,
+      "gptOnlyShare": 0.81,
+      "kSweep": {
+        "LoCoMo": {
+          "k": [
+            1,
+            2,
+            5,
+            10,
+            20
+          ],
+          "effect": "P4 rises monotonically with k for every substrate"
+        },
+        "ALFWorld": {
+          "k": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "noMemoryPct": 22.4,
+          "M7K1": 32.1,
+          "M7K5": 25.0,
+          "flatAtK5": "M1 and M2 drop below the no-memory baseline; steps-to-goal rise toward the cap"
+        }
+      },
+      "attention": {
+        "probe": "Qwen3-8B last prompt token, eager attention, upper layers, head-summed mass",
+        "regions": [
+          "system",
+          "retrieved",
+          "context",
+          "cue"
+        ],
+        "LoCoMo": {
+          "contextMass": 0.1,
+          "retrievedMass": 0.66
+        },
+        "ALFWorld": {
+          "contextMass": 0.17,
+          "retrievedMass": 0.44
+        },
+        "cueLossK1ToK5": "about 4%"
+      },
+      "scalability": {
+        "benchmark": "MAB Conflict Resolution, Qwen3-32B-AWQ, 6K / 32K / 262K tokens",
+        "M8": [
+          0.32,
+          0.51
+        ],
+        "M5": [
+          0.28,
+          0.48
+        ],
+        "M10": [
+          0.27,
+          0.47
+        ],
+        "M9": [
+          0.18,
+          0.22
+        ],
+        "M8latency": "about 1 s to about 10 s; structural stores pay steep latency at 262K; M10 linear read cost"
+      },
+      "recommendation": {
+        "qa": "structural / hierarchical (M5; M6 steady-state near flat)",
+        "code": "flat retrieval (M2)",
+        "embodied": "refinement distillation (M7) or denoised activation (M11)",
+        "rule": "trade read breadth for write depth"
+      }
+    }
+  },
+  "thresholds": {
+    "minDistinctWinners": 3,
+    "minLeadMargin": 0.01,
+    "minLatencyRatio": 10,
+    "minAlfDropPp": 5,
+    "minAlertRetrievedOverContext": 0.2,
+    "minCueLossPct": 3,
+    "minQaOverAlfRetrieved": 0.15,
+    "minPlanningDeltaPp": 9,
+    "maxPlanningCostRatio": 1.3,
+    "minCodingDeltaPp": 1.5,
+    "maxCodingCostRatio": 1.3,
+    "minHeavyCostRatio": 3.5,
+    "maxHeavyCostRatio": 8,
+    "minScalabilityGain": 0.15,
+    "maxFlatScalabilitySpan": 0.05,
+    "minFlatBcbDeltaPp": 1.5,
+    "maxFlatBcbCostRatio": 1.3,
+    "minRoutedSuccessPct": 100,
+    "maxNaiveWideDecisionPct": 0,
+    "maxNaiveNarrowQaPct": 0
+  },
+  "qa": [
+    {
+      "model": "qwen3-8b",
+      "substrate": "M1",
+      "family": "flat",
+      "p4": [
+        0.54,
+        0.478,
+        0.578,
+        0.56,
+        0.27
+      ],
+      "e15": 0.77
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M2",
+      "family": "flat",
+      "p4": [
+        0.47,
+        0.48,
+        0.62,
+        0.47,
+        0.27
+      ],
+      "e15": 0.33
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M3",
+      "family": "text",
+      "p4": [
+        0.562,
+        0.495,
+        0.563,
+        0.64,
+        0.24
+      ],
+      "e15": 4.18
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M4",
+      "family": "structural",
+      "p4": [
+        0.435,
+        0.43,
+        0.493,
+        0.48,
+        0.27
+      ],
+      "e15": 6.36
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M5",
+      "family": "structural",
+      "p4": [
+        0.648,
+        0.537,
+        0.578,
+        0.54,
+        0.44
+      ],
+      "e15": 27.84
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M6",
+      "family": "hierarchical",
+      "p4": [
+        0.556,
+        0.507,
+        0.493,
+        0.29,
+        0.29
+      ],
+      "e15": 1.39
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M8",
+      "family": "refinement",
+      "p4": [
+        0.509,
+        0.49,
+        0.592,
+        0.56,
+        0.34
+      ],
+      "e15": 3.03
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M9",
+      "family": "weight",
+      "p4": [
+        0.379,
+        0.25,
+        0.3,
+        0.22,
+        0.26
+      ],
+      "e15": 1.76
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M10",
+      "family": "activation",
+      "p4": [
+        0.589,
+        0.12,
+        0.676,
+        0.48,
+        0.27
+      ],
+      "e15": 4.55
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M11",
+      "family": "activation",
+      "p4": [
+        0.307,
+        0.09,
+        0.634,
+        0.56,
+        0.24
+      ],
+      "e15": 2.03
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M1",
+      "family": "flat",
+      "p4": [
+        0.582,
+        0.548,
+        0.676,
+        0.81,
+        0.46
+      ],
+      "e15": 2.59
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M2",
+      "family": "flat",
+      "p4": [
+        0.487,
+        0.497,
+        0.662,
+        0.78,
+        0.41
+      ],
+      "e15": 2.37
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M3",
+      "family": "text",
+      "p4": [
+        0.586,
+        0.56,
+        0.775,
+        0.85,
+        0.34
+      ],
+      "e15": 6.47
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M4",
+      "family": "structural",
+      "p4": [
+        0.452,
+        0.49,
+        0.535,
+        0.71,
+        0.19
+      ],
+      "e15": 8.7
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M5",
+      "family": "structural",
+      "p4": [
+        0.683,
+        0.627,
+        0.578,
+        0.63,
+        0.38
+      ],
+      "e15": 29.22
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M6",
+      "family": "hierarchical",
+      "p4": [
+        0.573,
+        0.593,
+        0.577,
+        0.33,
+        0.41
+      ],
+      "e15": 5.2
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M8",
+      "family": "refinement",
+      "p4": [
+        0.533,
+        0.533,
+        0.592,
+        0.81,
+        0.44
+      ],
+      "e15": 5.53
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M9",
+      "family": "weight",
+      "p4": [
+        0.399,
+        0.29,
+        0.422,
+        0.25,
+        0.28
+      ],
+      "e15": 4.73
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M10",
+      "family": "activation",
+      "p4": [
+        0.669,
+        0.19,
+        0.62,
+        0.76,
+        0.38
+      ],
+      "e15": 16.25
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M11",
+      "family": "activation",
+      "p4": [
+        0.274,
+        0.113,
+        0.62,
+        0.81,
+        0.3
+      ],
+      "e15": 4.17
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M1",
+      "family": "flat",
+      "p4": [
+        0.574,
+        0.515,
+        0.676,
+        0.77,
+        0.46
+      ],
+      "e15": 0.93
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M2",
+      "family": "flat",
+      "p4": [
+        0.555,
+        0.513,
+        0.662,
+        0.73,
+        0.46
+      ],
+      "e15": 0.49
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M3",
+      "family": "text",
+      "p4": [
+        0.599,
+        0.53,
+        0.72,
+        0.75,
+        0.43
+      ],
+      "e15": 4.81
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M4",
+      "family": "structural",
+      "p4": [
+        0.476,
+        0.523,
+        0.535,
+        0.72,
+        0.46
+      ],
+      "e15": 6.61
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M5",
+      "family": "structural",
+      "p4": [
+        0.719,
+        0.667,
+        0.451,
+        0.72,
+        0.55
+      ],
+      "e15": 25.95
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M6",
+      "family": "hierarchical",
+      "p4": [
+        0.592,
+        0.593,
+        0.507,
+        0.25,
+        0.4
+      ],
+      "e15": 1.42
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M8",
+      "family": "refinement",
+      "p4": [
+        0.554,
+        0.537,
+        0.535,
+        0.77,
+        0.5
+      ],
+      "e15": 3.22
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M10",
+      "family": "activation",
+      "p4": [
+        0.688,
+        0.11,
+        0.577,
+        0.46,
+        0.45
+      ],
+      "e15": 5.17
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M11",
+      "family": "activation",
+      "p4": [
+        0.33,
+        0.115,
+        0.318,
+        0.48,
+        0.18
+      ],
+      "e15": 2.16
+    }
+  ],
+  "agentic": [
+    {
+      "model": "qwen3-8b",
+      "substrate": "NoMem",
+      "tsr": 5.7,
+      "pass1": 8.1,
+      "alfE15": 488,
+      "bcbE15": 4
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M1",
+      "tsr": 5.2,
+      "pass1": 9.5,
+      "alfE15": 672,
+      "bcbE15": 5
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M2",
+      "tsr": 6.7,
+      "pass1": 10.1,
+      "alfE15": 647,
+      "bcbE15": 5
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M3",
+      "tsr": 5.2,
+      "pass1": 8.1,
+      "alfE15": 653,
+      "bcbE15": 5
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M4",
+      "tsr": 7.5,
+      "pass1": 10.1,
+      "alfE15": 605,
+      "bcbE15": 5
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M5",
+      "tsr": 9.0,
+      "pass1": 15.5,
+      "alfE15": 620,
+      "bcbE15": 28
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M6",
+      "tsr": 4.5,
+      "pass1": 12.2,
+      "alfE15": 656,
+      "bcbE15": 7
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M7",
+      "tsr": 7.5,
+      "pass1": 12.2,
+      "alfE15": 629,
+      "bcbE15": 17
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M8",
+      "tsr": 8.2,
+      "pass1": 14.9,
+      "alfE15": 620,
+      "bcbE15": 19
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M9",
+      "tsr": 3.0,
+      "pass1": 7.4,
+      "alfE15": 921,
+      "bcbE15": 13
+    },
+    {
+      "model": "qwen3-8b",
+      "substrate": "M11",
+      "tsr": 11.9,
+      "pass1": 13.5,
+      "alfE15": 553,
+      "bcbE15": 17
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "NoMem",
+      "tsr": 22.4,
+      "pass1": 17.6,
+      "alfE15": 583,
+      "bcbE15": 4
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M1",
+      "tsr": 27.6,
+      "pass1": 18.2,
+      "alfE15": 1080,
+      "bcbE15": 5
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M2",
+      "tsr": 21.6,
+      "pass1": 19.6,
+      "alfE15": 1090,
+      "bcbE15": 5
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M3",
+      "tsr": 26.9,
+      "pass1": 18.2,
+      "alfE15": 950,
+      "bcbE15": 8
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M4",
+      "tsr": 26.9,
+      "pass1": 17.6,
+      "alfE15": 816,
+      "bcbE15": 20
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M5",
+      "tsr": 23.1,
+      "pass1": 16.2,
+      "alfE15": 851,
+      "bcbE15": 31
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M6",
+      "tsr": 23.9,
+      "pass1": 16.2,
+      "alfE15": 817,
+      "bcbE15": 7
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M7",
+      "tsr": 32.1,
+      "pass1": 17.6,
+      "alfE15": 716,
+      "bcbE15": 21
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M8",
+      "tsr": 22.4,
+      "pass1": 13.5,
+      "alfE15": 886,
+      "bcbE15": 22
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M9",
+      "tsr": 29.9,
+      "pass1": 14.2,
+      "alfE15": 612,
+      "bcbE15": 15
+    },
+    {
+      "model": "qwen3-32b-awq",
+      "substrate": "M11",
+      "tsr": 26.9,
+      "pass1": 13.5,
+      "alfE15": 783,
+      "bcbE15": 21
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "NoMem",
+      "tsr": 7.5,
+      "pass1": 14.2,
+      "alfE15": 671,
+      "bcbE15": 20
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M1",
+      "tsr": 10.4,
+      "pass1": 18.2,
+      "alfE15": 786,
+      "bcbE15": 22
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M2",
+      "tsr": 9.7,
+      "pass1": 19.6,
+      "alfE15": 753,
+      "bcbE15": 21
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M3",
+      "tsr": 10.4,
+      "pass1": 14.2,
+      "alfE15": 781,
+      "bcbE15": 23
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M4",
+      "tsr": 8.2,
+      "pass1": 18.9,
+      "alfE15": 942,
+      "bcbE15": 23
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M5",
+      "tsr": 4.5,
+      "pass1": 20.9,
+      "alfE15": 749,
+      "bcbE15": 46
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M6",
+      "tsr": 10.4,
+      "pass1": 18.9,
+      "alfE15": 741,
+      "bcbE15": 28
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M7",
+      "tsr": 8.2,
+      "pass1": 16.9,
+      "alfE15": 788,
+      "bcbE15": 37
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M8",
+      "tsr": 8.2,
+      "pass1": 18.2,
+      "alfE15": 763,
+      "bcbE15": 26
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "substrate": "M11",
+      "tsr": 9.0,
+      "pass1": 16.9,
+      "alfE15": 710,
+      "bcbE15": 32
+    }
+  ],
+  "kSweep": {
+    "noMemoryPct": 22.4,
+    "qaMonotoneSubstrates": 10,
+    "qaSubstrateCount": 10,
+    "rows": [
+      {
+        "substrate": "M7",
+        "k1Pct": 32.1,
+        "k5Pct": 25.0,
+        "k5BelowNoMemory": false
+      },
+      {
+        "substrate": "M1",
+        "k1Pct": 27.6,
+        "k5Pct": null,
+        "k5BelowNoMemory": true
+      },
+      {
+        "substrate": "M2",
+        "k1Pct": 21.6,
+        "k5Pct": null,
+        "k5BelowNoMemory": true
+      }
+    ]
+  },
+  "attention": {
+    "qa": {
+      "context": 0.1,
+      "retrieved": 0.66,
+      "cueLossPct": 4.0
+    },
+    "alf": {
+      "context": 0.17,
+      "retrieved": 0.44,
+      "cueLossPct": 4.0
+    }
+  },
+  "scalability": [
+    {
+      "substrate": "M8",
+      "p4At6k": 0.32,
+      "p4At262k": 0.51
+    },
+    {
+      "substrate": "M5",
+      "p4At6k": 0.28,
+      "p4At262k": 0.48
+    },
+    {
+      "substrate": "M10",
+      "p4At6k": 0.27,
+      "p4At262k": 0.47
+    },
+    {
+      "substrate": "M9",
+      "p4At6k": 0.18,
+      "p4At262k": 0.22
+    }
+  ],
+  "routing": {
+    "budget": 8,
+    "wideK": 5,
+    "narrowK": 1,
+    "scenarios": [
+      {
+        "id": "qa1",
+        "regime": "factualQa",
+        "entries": [
+          {
+            "id": "qa1-r0",
+            "region": "retrieved",
+            "score": 0.95,
+            "essential": true
+          },
+          {
+            "id": "qa1-r1",
+            "region": "retrieved",
+            "score": 0.85,
+            "essential": true
+          },
+          {
+            "id": "qa1-r2",
+            "region": "retrieved",
+            "score": 0.75,
+            "essential": false
+          },
+          {
+            "id": "qa1-r3",
+            "region": "retrieved",
+            "score": 0.65,
+            "essential": false
+          },
+          {
+            "id": "qa1-r4",
+            "region": "retrieved",
+            "score": 0.55,
+            "essential": false
+          },
+          {
+            "id": "qa1-r5",
+            "region": "retrieved",
+            "score": 0.45,
+            "essential": false
+          },
+          {
+            "id": "qa1-c0",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "qa1-c1",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "qa1-c2",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "qa1-c3",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          }
+        ]
+      },
+      {
+        "id": "qa2",
+        "regime": "factualQa",
+        "entries": [
+          {
+            "id": "qa2-r0",
+            "region": "retrieved",
+            "score": 0.95,
+            "essential": true
+          },
+          {
+            "id": "qa2-r1",
+            "region": "retrieved",
+            "score": 0.85,
+            "essential": true
+          },
+          {
+            "id": "qa2-r2",
+            "region": "retrieved",
+            "score": 0.75,
+            "essential": false
+          },
+          {
+            "id": "qa2-r3",
+            "region": "retrieved",
+            "score": 0.65,
+            "essential": false
+          },
+          {
+            "id": "qa2-r4",
+            "region": "retrieved",
+            "score": 0.55,
+            "essential": false
+          },
+          {
+            "id": "qa2-r5",
+            "region": "retrieved",
+            "score": 0.45,
+            "essential": false
+          },
+          {
+            "id": "qa2-c0",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "qa2-c1",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "qa2-c2",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "qa2-c3",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          }
+        ]
+      },
+      {
+        "id": "dec1",
+        "regime": "sequentialDecision",
+        "entries": [
+          {
+            "id": "dec1-r0",
+            "region": "retrieved",
+            "score": 0.95,
+            "essential": true
+          },
+          {
+            "id": "dec1-r1",
+            "region": "retrieved",
+            "score": 0.85,
+            "essential": false
+          },
+          {
+            "id": "dec1-r2",
+            "region": "retrieved",
+            "score": 0.75,
+            "essential": false
+          },
+          {
+            "id": "dec1-r3",
+            "region": "retrieved",
+            "score": 0.65,
+            "essential": false
+          },
+          {
+            "id": "dec1-r4",
+            "region": "retrieved",
+            "score": 0.55,
+            "essential": false
+          },
+          {
+            "id": "dec1-r5",
+            "region": "retrieved",
+            "score": 0.45,
+            "essential": false
+          },
+          {
+            "id": "dec1-c0",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "dec1-c1",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "dec1-c2",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "dec1-c3",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          }
+        ]
+      },
+      {
+        "id": "dec2",
+        "regime": "sequentialDecision",
+        "entries": [
+          {
+            "id": "dec2-r0",
+            "region": "retrieved",
+            "score": 0.95,
+            "essential": true
+          },
+          {
+            "id": "dec2-r1",
+            "region": "retrieved",
+            "score": 0.85,
+            "essential": false
+          },
+          {
+            "id": "dec2-r2",
+            "region": "retrieved",
+            "score": 0.75,
+            "essential": false
+          },
+          {
+            "id": "dec2-r3",
+            "region": "retrieved",
+            "score": 0.65,
+            "essential": false
+          },
+          {
+            "id": "dec2-r4",
+            "region": "retrieved",
+            "score": 0.55,
+            "essential": false
+          },
+          {
+            "id": "dec2-r5",
+            "region": "retrieved",
+            "score": 0.45,
+            "essential": false
+          },
+          {
+            "id": "dec2-c0",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "dec2-c1",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "dec2-c2",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          },
+          {
+            "id": "dec2-c3",
+            "region": "context",
+            "score": 1,
+            "essential": true
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Domain-neutral declared task regions only: factual recall and sequential decision-making with no host-domain vocabulary.",
+    "Three backbones, 29 QA substrate rows, 33 agentic rows and 4 scaling rows reproduce the reported tables verbatim for arithmetic.",
+    "The routing demonstration is a synthetic 8-slot budget replay of the read-breadth observation; it is not a model run.",
+    "Paper code is not released (upon acceptance); no cost column in tokens is reported and none is claimed."
+  ]
+}
