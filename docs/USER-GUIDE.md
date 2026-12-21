@@ -11038,3 +11038,34 @@ evidence gate that requires the source layer before acting on a wrong/out-of-sco
 lesson: 91.7% at 0.92 reads. Its one failure is an unlinked, untriggered out-of-scope episode, and
 it is never worse than insights-only on any episode. No model or embedding is called (CNY 0).
 Figure: `figures/r354-evidence-link-gate.png`.
+
+### R355 — anti-persistence: synthesized guidance that is stored and reused reproduces the errors it came from
+
+R348–R354 covered repair, revocation, poisoning, interference, substrate routing, interface drift and
+evidence links. R355 adds the *error reproduction* axis from arXiv 2610.27406v1 (More Memory, Worse
+Agents). A memory agent that distils a reusable abstraction from a failed run, stores the abstraction
+and retrieves it later tends to execute the same error again; if the new failed trajectory feeds the
+next synthesis round, fresh abstractions re-encode the same error. The paper calls this feedback loop
+error reproduction and shows that *discarding* synthesized guidance after use breaks it.
+
+Across ALFWorld, WebShop and ScienceWorld with three backbones (Llama-4-Scout, Qwen3-Coder-Next,
+Gemma-4-31B-it), anti-persistence reaches a mean held-out success of 59.9% vs 53.5% for trajectory
+memory, 49.0% for abstraction memory, 49.3% for joint memory and 52.9% for Reflexion, and is best in
+7 of 9 backbone x benchmark cells (it trails Reflexion on Gemma ALFWorld 97.3 vs 98.0 and joint
+memory on Gemma ScienceWorld 54.1 vs 56.3). It beats trajectory and abstraction memory in all nine
+cells and joint memory in eight; abstraction and joint memory each trail trajectory memory in seven
+of nine cells. It also has the lowest mean LLM-call cost (9.3 vs 9.5/10.2/9.5 per task) because the
+`none` mode reuses trajectories directly without a synthesis call. In the four settings that compare
+discard against persist with the same selector, discarding wins every time: Llama ALFWorld 54.7 vs
+26.7 (+28.0), Llama WebShop 46.3 vs 34.0 (+12.3), Qwen ALFWorld 96.0 vs 92.7 (+3.3), Qwen WebShop
+54.0 vs 47.3 (+6.7). On 30 AppWorld tasks, toxic skill content scores 20.0 below no skill (23.0)
+while useful content scores 40.0; a filter that lifts abstraction memory from 38.7 to 46.0 lowers
+anti-persistence from 56.0 to 44.0 when its frozen skills are added as a persistent layer.
+
+The zero-call gate (`eval/fixtures/anti-persistence-gate.json`, 16 verdicts, 55 tests) recomputes
+these tables, three sensitivity sweeps (recency decay is non-monotone; the interior defaults B=5 and
+B-hat=10 win), the printed UCB worked example (corrective 1.19), a cost-penalty probe and a
+deterministic 12-episode replay: no memory 33.3%, none-only 33.3% at 0 calls, always-strategic 58.3%
+at 1.0 call with 5 reproduced errors, bandit-persist 50.0% at 0.83 calls with 4 reproduced errors,
+and bandit-discard 91.7% at 0.92 calls with 0 reproduced errors. No model or embedding is called
+(CNY 0). Figure: `figures/r355-anti-persistence-gate.png`.

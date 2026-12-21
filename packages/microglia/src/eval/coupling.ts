@@ -247,6 +247,10 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'the generic evidence-link gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
     'coupled input at runtime; it replays reported evidence-provenance tables and a deterministic descent ' +
     'policy replay over a neutral fixture and opens nothing',
+  'anti-persistence-gate':
+    'the generic anti-persistence gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a ' +
+    'coupled input at runtime; it replays reported memory-update tables and a deterministic selector replay ' +
+    'over neutral episodes and opens nothing',
 };
 
 /** One production module, as the walker found it. */

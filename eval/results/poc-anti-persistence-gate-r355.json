@@ -1,0 +1,689 @@
+{
+  "schema": "microglia.anti-persistence-gate/1",
+  "metric": "anti-persistence@trace-gate@1",
+  "source": {
+    "path": "eval/fixtures/anti-persistence-gate.json",
+    "sha256": "8b7a5498d72b62d644b9fe8c0ed66de0bf9871330b0d560ffb017fd895400aa3"
+  },
+  "reading": {
+    "main": {
+      "averages": {
+        "react": 40.6444,
+        "reflexion": 52.8667,
+        "expeL": 44.9889,
+        "autoRefine": 46.7111,
+        "trajMem": 53.5,
+        "absMem": 48.9556,
+        "jointMem": 49.3222,
+        "antiPersist": 59.8778
+      },
+      "reportedGaps": {
+        "reflexion": {
+          "reported": 52.9,
+          "computed": 52.8667,
+          "gap": -0.0333
+        },
+        "trajMem": {
+          "reported": 53.5,
+          "computed": 53.5,
+          "gap": 0
+        },
+        "absMem": {
+          "reported": 49,
+          "computed": 48.9556,
+          "gap": -0.0444
+        },
+        "jointMem": {
+          "reported": 49.3,
+          "computed": 49.3222,
+          "gap": 0.0222
+        },
+        "antiPersist": {
+          "reported": 59.9,
+          "computed": 59.8778,
+          "gap": -0.0222
+        }
+      },
+      "maxAbsGap": 0.0444,
+      "cellWinners": [
+        "antiPersist",
+        "antiPersist",
+        "antiPersist",
+        "antiPersist",
+        "antiPersist",
+        "antiPersist",
+        "reflexion",
+        "antiPersist",
+        "jointMem"
+      ],
+      "antiWins": 7,
+      "antiLeadOverTraj": 9,
+      "antiLeadOverAbs": 9,
+      "antiLeadOverJoint": 8,
+      "absBelowTraj": 7,
+      "jointBelowTraj": 7,
+      "antiMeanGainOverTraj": 6.3778,
+      "antiMeanGainOverReflexion": 7.0111,
+      "antiMeanGainOverAbs": 10.9222,
+      "antiMeanGainOverJoint": 10.5556
+    },
+    "cost": {
+      "means": {
+        "trajMem": 9.4978,
+        "absMem": 10.17,
+        "jointMem": 9.4811,
+        "antiPersist": 9.3056
+      },
+      "summary": {
+        "trajMem": {
+          "computedCalls": 9.4978,
+          "reportedCalls": 9.5,
+          "callGap": 0.0022,
+          "computedSuccessPct": 53.5,
+          "reportedSuccessPct": 53.5,
+          "successGapPp": 0
+        },
+        "absMem": {
+          "computedCalls": 10.17,
+          "reportedCalls": 10.2,
+          "callGap": 0.03,
+          "computedSuccessPct": 48.9556,
+          "reportedSuccessPct": 49,
+          "successGapPp": 0.0444
+        },
+        "jointMem": {
+          "computedCalls": 9.4811,
+          "reportedCalls": 9.5,
+          "callGap": 0.0189,
+          "computedSuccessPct": 49.3222,
+          "reportedSuccessPct": 49.3,
+          "successGapPp": 0.0222
+        },
+        "antiPersist": {
+          "computedCalls": 9.3056,
+          "reportedCalls": 9.3,
+          "callGap": 0.0056,
+          "computedSuccessPct": 59.8778,
+          "reportedSuccessPct": 59.9,
+          "successGapPp": 0.0222
+        }
+      },
+      "maxSummaryGap": 0.0444,
+      "lowestCallsMethod": "antiPersist",
+      "antiLowestCalls": true
+    },
+    "discard": {
+      "rows": [
+        {
+          "backbone": "Llama-4-Scout",
+          "bench": "ALF",
+          "discard": 54.7,
+          "persist": 26.7,
+          "computedDelta": 28,
+          "reportedDelta": 28,
+          "deltaGap": 0
+        },
+        {
+          "backbone": "Llama-4-Scout",
+          "bench": "Web",
+          "discard": 46.3,
+          "persist": 34,
+          "computedDelta": 12.3,
+          "reportedDelta": 12.3,
+          "deltaGap": 0
+        },
+        {
+          "backbone": "Qwen3-Coder-Next",
+          "bench": "ALF",
+          "discard": 96,
+          "persist": 92.7,
+          "computedDelta": 3.3,
+          "reportedDelta": 3.3,
+          "deltaGap": 0
+        },
+        {
+          "backbone": "Qwen3-Coder-Next",
+          "bench": "Web",
+          "discard": 54,
+          "persist": 47.3,
+          "computedDelta": 6.7,
+          "reportedDelta": 6.7,
+          "deltaGap": 0
+        }
+      ],
+      "minDelta": 3.3,
+      "maxDeltaGap": 0,
+      "allPositive": true
+    },
+    "stats": {
+      "rows": [
+        {
+          "baseline": "ReAct",
+          "method": "react",
+          "reportedMeanDelta": 19.2,
+          "computedMeanDelta": 19.2333,
+          "meanGapPp": 0.0333,
+          "reportedPositiveCells": 9,
+          "computedPositiveCells": 9,
+          "ciLow": 14.1,
+          "ciHigh": 24.4,
+          "ciContainsComputed": true,
+          "tP": 0.00005,
+          "holmT": 0.0002,
+          "wP": 0.0039,
+          "holmW": 0.0273
+        },
+        {
+          "baseline": "Reflexion",
+          "method": "reflexion",
+          "reportedMeanDelta": 7,
+          "computedMeanDelta": 7.0111,
+          "meanGapPp": 0.0111,
+          "reportedPositiveCells": 8,
+          "computedPositiveCells": 8,
+          "ciLow": 2.7,
+          "ciHigh": 11.4,
+          "ciContainsComputed": true,
+          "tP": 0.006,
+          "holmT": 0.0179,
+          "wP": 0.0078,
+          "holmW": 0.0273
+        },
+        {
+          "baseline": "ExpeL",
+          "method": "expeL",
+          "reportedMeanDelta": 14.9,
+          "computedMeanDelta": 14.8889,
+          "meanGapPp": 0.0111,
+          "reportedPositiveCells": 9,
+          "computedPositiveCells": 9,
+          "ciLow": 3.6,
+          "ciHigh": 26.1,
+          "ciContainsComputed": true,
+          "tP": 0.0157,
+          "holmT": 0.0179,
+          "wP": 0.0039,
+          "holmW": 0.0273
+        },
+        {
+          "baseline": "AutoRefine",
+          "method": "autoRefine",
+          "reportedMeanDelta": 13.2,
+          "computedMeanDelta": 13.1667,
+          "meanGapPp": 0.0333,
+          "reportedPositiveCells": 9,
+          "computedPositiveCells": 9,
+          "ciLow": 8.7,
+          "ciHigh": 17.6,
+          "ciContainsComputed": true,
+          "tP": 0.0001,
+          "holmT": 0.0007,
+          "wP": 0.0039,
+          "holmW": 0.0273
+        },
+        {
+          "baseline": "Trajectory memory",
+          "method": "trajMem",
+          "reportedMeanDelta": 6.4,
+          "computedMeanDelta": 6.3778,
+          "meanGapPp": 0.0222,
+          "reportedPositiveCells": 9,
+          "computedPositiveCells": 9,
+          "ciLow": 2.8,
+          "ciHigh": 10,
+          "ciContainsComputed": true,
+          "tP": 0.0036,
+          "holmT": 0.0145,
+          "wP": 0.0039,
+          "holmW": 0.0273
+        },
+        {
+          "baseline": "Abstraction memory",
+          "method": "absMem",
+          "reportedMeanDelta": 10.9,
+          "computedMeanDelta": 10.9222,
+          "meanGapPp": 0.0222,
+          "reportedPositiveCells": 9,
+          "computedPositiveCells": 9,
+          "ciLow": 7.6,
+          "ciHigh": 14.2,
+          "ciContainsComputed": true,
+          "tP": 0.00005,
+          "holmT": 0.0004,
+          "wP": 0.0039,
+          "holmW": 0.0273
+        },
+        {
+          "baseline": "Joint memory",
+          "method": "jointMem",
+          "reportedMeanDelta": 10.6,
+          "computedMeanDelta": 10.5556,
+          "meanGapPp": 0.0444,
+          "reportedPositiveCells": 8,
+          "computedPositiveCells": 8,
+          "ciLow": 3.6,
+          "ciHigh": 17.5,
+          "ciContainsComputed": true,
+          "tP": 0.0079,
+          "holmT": 0.0179,
+          "wP": 0.0195,
+          "holmW": 0.0273
+        }
+      ],
+      "maxMeanGapPp": 0.0444,
+      "allCiContainComputed": true,
+      "allHolmBelowFive": true
+    },
+    "gammaSweep": {
+      "bench": [
+        "ALF",
+        "Web"
+      ],
+      "default": 0.998,
+      "points": [
+        {
+          "value": 0.998,
+          "alf": 96,
+          "web": 54
+        },
+        {
+          "value": 0.99,
+          "alf": 87.3,
+          "web": 44.7
+        },
+        {
+          "value": 0.98,
+          "alf": 90,
+          "web": 48.7
+        },
+        {
+          "value": 1,
+          "alf": 88.7,
+          "web": 48.7
+        }
+      ],
+      "defaultAlf": 96,
+      "defaultWeb": 54,
+      "bestAltAlf": 90,
+      "bestAltWeb": 48.7,
+      "minLeadPp": 5.3,
+      "defaultBestBoth": true,
+      "nonMonotone": true
+    },
+    "trajectoryBudget": {
+      "bench": [
+        "ALF",
+        "Web"
+      ],
+      "default": 5,
+      "points": [
+        {
+          "value": 1,
+          "alf": 86,
+          "web": 46
+        },
+        {
+          "value": 5,
+          "alf": 96,
+          "web": 54
+        },
+        {
+          "value": 10,
+          "alf": 91.3,
+          "web": 48.7
+        }
+      ],
+      "defaultAlf": 96,
+      "defaultWeb": 54,
+      "bestAltAlf": 91.3,
+      "bestAltWeb": 48.7,
+      "minLeadPp": 4.7,
+      "defaultBestBoth": true,
+      "nonMonotone": true
+    },
+    "logBudget": {
+      "bench": [
+        "ALF",
+        "Web"
+      ],
+      "default": 10,
+      "points": [
+        {
+          "value": 3,
+          "alf": 90,
+          "web": 45.3
+        },
+        {
+          "value": 5,
+          "alf": 92,
+          "web": 46.7
+        },
+        {
+          "value": 10,
+          "alf": 96,
+          "web": 54
+        },
+        {
+          "value": 20,
+          "alf": 92,
+          "web": 50
+        }
+      ],
+      "defaultAlf": 96,
+      "defaultWeb": 54,
+      "bestAltAlf": 92,
+      "bestAltWeb": 50,
+      "minLeadPp": 4,
+      "defaultBestBoth": true,
+      "nonMonotone": true
+    },
+    "skill": {
+      "tasks": 30,
+      "noSkill": 23,
+      "useful": 40,
+      "toxic": 20,
+      "usefulGainPp": 17,
+      "toxicDropPp": 3
+    },
+    "retention": {
+      "absBefore": 38.7,
+      "absAfter": 46,
+      "antiBefore": 56,
+      "antiAfter": 44,
+      "absGainPp": 7.3,
+      "antiHarmPp": 12
+    },
+    "provenance": {
+      "settings": 6,
+      "positiveSettingsLowerBound": 4,
+      "maxGap": 0.55,
+      "maxGapSetting": "Llama-4-Scout ALFWorld",
+      "causalIdentified": false,
+      "majorityPositive": true
+    },
+    "worked": {
+      "rows": [
+        {
+          "mode": "none",
+          "nMu": 2,
+          "reward": 0.1,
+          "reportedUcb": 0.64,
+          "computedUcb": 0.6365,
+          "gap": 0.0035
+        },
+        {
+          "mode": "imitation",
+          "nMu": 4,
+          "reward": 0.1,
+          "reportedUcb": 0.48,
+          "computedUcb": 0.4794,
+          "gap": 0.0006
+        },
+        {
+          "mode": "strategic",
+          "nMu": 2,
+          "reward": 0.3,
+          "reportedUcb": 0.84,
+          "computedUcb": 0.8365,
+          "gap": 0.0035
+        },
+        {
+          "mode": "corrective",
+          "nMu": 2,
+          "reward": 0.65,
+          "reportedUcb": 1.19,
+          "computedUcb": 1.1865,
+          "gap": 0.0035
+        }
+      ],
+      "maxGap": 0.0035,
+      "winner": "corrective"
+    },
+    "probe": {
+      "lowPickComputed": "strategic",
+      "highPickComputed": "none",
+      "lowPickMatches": true,
+      "highPickMatches": true,
+      "flipped": true
+    },
+    "demo": {
+      "policies": {
+        "noMemory": {
+          "successes": 4,
+          "total": 12,
+          "successPct": 33.3333,
+          "totalCalls": 0,
+          "meanCalls": 0,
+          "callsPerSuccess": 0,
+          "reproduced": 0,
+          "picks": []
+        },
+        "noneOnly": {
+          "successes": 4,
+          "total": 12,
+          "successPct": 33.3333,
+          "totalCalls": 0,
+          "meanCalls": 0,
+          "callsPerSuccess": 0,
+          "reproduced": 0,
+          "picks": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ]
+        },
+        "alwaysStrategic": {
+          "successes": 7,
+          "total": 12,
+          "successPct": 58.3333,
+          "totalCalls": 12,
+          "meanCalls": 1,
+          "callsPerSuccess": 1.7143,
+          "reproduced": 5,
+          "picks": [
+            "strategic",
+            "strategic",
+            "strategic",
+            "strategic",
+            "strategic",
+            "strategic",
+            "strategic",
+            "strategic",
+            "strategic",
+            "strategic",
+            "strategic",
+            "strategic"
+          ]
+        },
+        "banditDiscard": {
+          "successes": 11,
+          "total": 12,
+          "successPct": 91.6667,
+          "totalCalls": 11,
+          "meanCalls": 0.9167,
+          "callsPerSuccess": 1,
+          "reproduced": 0,
+          "picks": [
+            "none",
+            "imitation",
+            "strategic",
+            "corrective",
+            "imitation",
+            "strategic",
+            "corrective",
+            "imitation",
+            "strategic",
+            "corrective",
+            "imitation",
+            "imitation"
+          ]
+        },
+        "banditPersist": {
+          "successes": 6,
+          "total": 12,
+          "successPct": 50,
+          "totalCalls": 10,
+          "meanCalls": 0.8333,
+          "callsPerSuccess": 1.6667,
+          "reproduced": 4,
+          "picks": [
+            "none",
+            "imitation",
+            "strategic",
+            "corrective",
+            "imitation",
+            "strategic",
+            "corrective",
+            "imitation",
+            "strategic",
+            "corrective",
+            "corrective",
+            "none"
+          ]
+        }
+      },
+      "noBonusPicks": [
+        "none",
+        "imitation",
+        "strategic",
+        "corrective",
+        "imitation",
+        "imitation",
+        "imitation",
+        "imitation",
+        "imitation",
+        "imitation",
+        "imitation",
+        "imitation"
+      ],
+      "bonusDifferenceIndices": [
+        5,
+        6,
+        8,
+        9
+      ],
+      "discardingGainPp": 41.6667,
+      "banditLeadOverStrategicPp": 33.3333,
+      "banditLeadOverNoMemoryPp": 58.3333,
+      "totalEpisodes": 12
+    }
+  },
+  "verdict": {
+    "mainAveragesReconcile": true,
+    "antiPersistenceLeadsCells": true,
+    "persistentAbstractionsUnderperformTrajectories": true,
+    "discardBeatsPersistInReportedSettings": true,
+    "antiPersistenceLowestMeanCallCost": true,
+    "statisticsReconcile": true,
+    "gammaSweepDefaultBestAndNonMonotone": true,
+    "trajectoryBudgetDefaultBest": true,
+    "logBudgetDefaultBest": true,
+    "workedExampleReconciles": true,
+    "costWeightFlipsModeChoice": true,
+    "toxicSkillContentBelowNoSkills": true,
+    "skillRetentionFilterOpposite": true,
+    "provenanceGapIsDescriptive": true,
+    "antiPersistenceReplayBeatsPersistentAbstractions": true,
+    "explorationBonusChangesSelection": true,
+    "replicationVerified": true
+  },
+  "reference": {
+    "paper": "arXiv:2610.27406v1",
+    "note": "More Memory, Worse Agents: Error Reproduction and Anti-Persistence in LLM Agents",
+    "ledger": {
+      "path": "eval/results/history/anti-persistence-sources-r355.json",
+      "sha256": "75a5c90817c7344b1128fb3c633010361edbbf25c1b4ca439e97ac4cce43bba8"
+    },
+    "reported": {
+      "means": {
+        "antiPersist": 59.9,
+        "trajMem": 53.5,
+        "absMem": 49,
+        "jointMem": 49.3,
+        "reflexion": 52.9
+      },
+      "headline": "anti-persistence leads 7 of 9 cells; beats trajectory and abstraction memory in all 9 and joint memory in 8; abstraction and joint memory each trail trajectory memory in 7 of 9",
+      "discardDeltas": [
+        28,
+        12.3,
+        3.3,
+        6.7
+      ],
+      "figure3Summary": {
+        "Traj. Mem.": [
+          9.5,
+          53.5
+        ],
+        "Abs. Mem.": [
+          10.2,
+          49
+        ],
+        "Joint Mem.": [
+          9.5,
+          49.3
+        ],
+        "Anti-pers.": [
+          9.3,
+          59.9
+        ]
+      },
+      "skillContent": {
+        "noSkill": 23,
+        "useful": 40,
+        "toxic": 20
+      },
+      "retention": {
+        "absBefore": 38.7,
+        "absAfter": 46,
+        "antiBefore": 56,
+        "antiAfter": 44
+      },
+      "provenanceMaxGap": 0.55,
+      "gainsWindow": "anti-persistence beats baselines by +6.4 to +19.2pp in 8/9 or 9/9 cells with all seven Holm p < 0.05 (exploratory)"
+    }
+  },
+  "dimensions": [
+    {
+      "name": "anti-persistence arithmetic and selector replay over a committed fixture",
+      "status": "comparable",
+      "reason": "Main-table averages, cell winners, call-cost means, discard-persist deltas, paired statistics, three sensitivity sweeps, the worked UCB example, a cost-penalty probe and the deterministic 12-episode replay are recomputed from committed rows; no model call is made."
+    },
+    {
+      "name": "the published 2610.27406v1 three-benchmark study",
+      "status": "not-comparable",
+      "reason": "Paper figures are reference only and never decide a local verdict."
+    },
+    {
+      "name": "the pinned paper-extraction ledger",
+      "status": "comparable",
+      "reason": "The source sha256 pins the committed extraction ledger; the gate itself is a zero-call protocol replay, not a new paid dispatch."
+    },
+    {
+      "name": "a measured anti-persistence run on microglia own memory workload",
+      "status": "not-comparable",
+      "reason": "The replay is synthetic; an on-policy anti-persistence run over the cortex memory layer is a later lane-adapter step."
+    }
+  ],
+  "notes": [
+    "Reported tables are arithmetic inputs; published figures stay in reference only.",
+    "Table 17 reward values already include the synthesis cost penalty; the gate verifies the UCB addition only.",
+    "The provenance audit is descriptive and carries no causal claim; the gate checks that this is recorded honestly.",
+    "Demo episodes are synthetic and domain-neutral; no model, embedding or network call is made."
+  ],
+  "limitations": [
+    "The 12-episode replay is a deterministic synthetic demonstration and is not a paid on-policy model run.",
+    "Published paper figures are reference only and never decide a verdict.",
+    "Table 17 reward values already include the synthesis cost penalty; the gate verifies only the UCB addition.",
+    "The provenance audit is descriptive and explicitly non-causal; the gate checks that this is recorded honestly rather than treating the association as a causal reproduction estimate.",
+    "No token or price column is reported; per-task LLM-call counts are the reported cost anchor and no CNY claim is made."
+  ]
+}

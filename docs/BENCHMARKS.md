@@ -391,3 +391,18 @@ failure-only regression 7.1 vs 9.3 (PlanCraft) and 8.9 vs 9.4 (ScienceWorld); te
 for +3.2; build budget AWM x9 83.8, ReasoningBank x3 82.8, ExpeL x3 83.3; cross-model 92.7 vs
 90.9 vs 71.2; replay insights-only 16.7%, always-descend 58.3% @1.17 reads, triggered 58.3% @0.92,
 evidence gate 91.7% @0.92 reads.
+
+## R355 — anti-persistence gate round (no new benchmark claims)
+
+R355 adds a zero-call anti-persistence gate and domain-neutral fixture; it makes no model call
+(CNY 0) and claims no leaderboard position. Readings (fixture arithmetic; per-task LLM-call counts
+reported, no token or price column): nine-setting mean success anti-persistence 59.9 vs trajectory
+53.5, abstraction 49.0, joint 49.3, Reflexion 52.9, AutoRefine 46.7, ExpeL 45.0, ReAct 40.6;
+anti-persistence wins 7/9 cells, beats trajectory/abstraction 9/9 and joint 8/9; discard vs persist
++28.0/+12.3/+3.3/+6.7pp in the four compared settings; paired deltas +6.4 to +19.2pp across seven
+baselines (all nominal Holm p < 0.05, exploratory); mean calls 9.31 (lowest) vs 9.48/9.50/10.17;
+recency sweep .98/.99/.998/1 -> ALF 90.0/87.3/96.0/88.7 (non-monotone, default best);
+trajectory budget 1/5/10 -> 86.0/96.0/91.3; log budget 3/5/10/20 -> 90.0/92.0/96.0/92.0; AppWorld
+skill content no-skill 23.0, useful 40.0, toxic 20.0; WebShop filter lifts abstraction 38.7 -> 46.0
+but lowers anti-persistence 56.0 -> 44.0; replay no memory 33.3%, none-only 33.3%, always-strategic
+58.3% (5 reproduced), bandit-persist 50.0% (4 reproduced), bandit-discard 91.7% (0 reproduced).

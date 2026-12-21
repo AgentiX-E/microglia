@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 381,
+  "scanned": 382,
   "totals": {
-    "modules": 381,
-    "lines": 120095,
+    "modules": 382,
+    "lines": 121764,
     "adapterLines": 1956,
-    "deferredLines": 26335,
-    "coupledShare": 0.2345
+    "deferredLines": 28004,
+    "coupledShare": 0.245
   },
   "layers": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 251,
-      "modules": 251,
-      "lines": 84556,
+      "productionModules": 252,
+      "modules": 252,
+      "lines": 86225,
       "adapterLines": 0,
-      "deferredLines": 25511,
-      "coupled": 51
+      "deferredLines": 27180,
+      "coupled": 52
     },
     {
       "layer": "browser",
@@ -132,6 +132,18 @@
     }
   ],
   "coupled": [
+    {
+      "pkg": "eval",
+      "module": "anti-persistence-gate",
+      "path": "packages/microglia/src/eval/anti-persistence-gate.ts",
+      "lines": 1665,
+      "words": [
+        "sql",
+        "nl2sql"
+      ],
+      "verdict": "deferred",
+      "reason": "the generic anti-persistence gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it replays reported memory-update tables and a deterministic selector replay over neutral episodes and opens nothing"
+    },
     {
       "pkg": "eval",
       "module": "artefacts",
@@ -261,7 +273,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 699,
+      "lines": 703,
       "words": [
         "sql",
         "sqlite",
@@ -1168,7 +1180,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "381 modules, 55 deferred with a reason"
+      "detail": "382 modules, 56 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1183,5 +1195,5 @@
       "detail": "83 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 120095 production lines across 381 modules: 7 adapter modules in `sql`, 55 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 121764 production lines across 382 modules: 7 adapter modules in `sql`, 56 deferred with a reason, and `core` at 0 coupled modules of 83; 9 package edges, 0 of them upward."
 }

@@ -1,0 +1,558 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R355",
+  "paper": {
+    "title": "More Memory, Worse Agents: Error Reproduction and Anti-Persistence in LLM Agents",
+    "authors": [
+      "Ruhan Wang",
+      "Kishan Panaganti",
+      "Dongruo Zhou"
+    ],
+    "affiliations": [
+      "Indiana University",
+      "Tencent HY"
+    ],
+    "arxiv": "arXiv:2610.27406v1",
+    "url": "https://arxiv.org/html/2610.27406v1",
+    "submitted": "2026-10-19",
+    "venue": "preprint (cs.AI; cs.CL)"
+  },
+  "protocol": {
+    "phenomenon": "error reproduction in memory-based self-improvement: a stored abstraction carries a rule learned from a failed run; later trajectories execute it, fail, and a new abstraction synthesized from those failed trajectories re-encodes the same error, so error persistence is regenerated rather than merely propagated",
+    "stores": {
+      "trajectoryMemory": "tasks, executions and outcomes persisted as interaction records",
+      "outcomeLog": "eligible completed attempts (task, mode, raw outcome y, cost-adjusted reward r, logical timestamp t) used only to choose a mode",
+      "abstractionStore": "in anti-persistence this store remains empty; synthesized guidance is used once and discarded"
+    },
+    "modes": [
+      "none",
+      "imitation",
+      "strategic",
+      "corrective"
+    ],
+    "modeSelection": {
+      "type": "lightweight contextual bandit over the four modes",
+      "reward": "r = clip(y - lambda * kappa, -1, 1) where kappa counts extra synthesis calls",
+      "weight": "w_i = max(sim(tau_i, tau), 0) * gamma^(t_max - t_i)",
+      "estimate": "r_hat(mu|tau) = sum_{i in N: mu_i=mu} w_i r_i / sum_{i in N: mu_i=mu} w_i",
+      "ucb": "score = r_hat + c * sqrt(log(|N|) / max(n_mu, 1))",
+      "defaults": {
+        "Bhat": 10,
+        "c": 0.5,
+        "gamma": 0.998,
+        "rho": 0.7,
+        "Winit": 3,
+        "roundRobinIterations": 3,
+        "epsilon": 0.1,
+        "lambda": 0.05,
+        "B": 5,
+        "failureTopK": 5,
+        "contrastSuccessTopK": 1
+      }
+    },
+    "benchmarks": {
+      "ALFWorld": {
+        "train": 180,
+        "heldOut": 134
+      },
+      "WebShop": {
+        "train": 200,
+        "heldOut": 100
+      },
+      "ScienceWorld": {
+        "train": 150,
+        "heldOut": 60
+      }
+    },
+    "backbones": {
+      "Llama-4-Scout": "2x NVIDIA H100, 64K context",
+      "Qwen3-Coder-Next": "4x NVIDIA H100, 256K context",
+      "Gemma-4-31B-it": "4x NVIDIA L40S, 256K context"
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "iterations": 10,
+    "embedding": "Qwen3-Embedding-8B, one call per task",
+    "agentBaselines": [
+      "ReAct",
+      "Reflexion",
+      "ExpeL",
+      "AutoRefine"
+    ],
+    "memoryVariants": [
+      "trajectory memory",
+      "abstraction memory",
+      "joint memory",
+      "anti-persistence"
+    ]
+  },
+  "findings": {
+    "table1_heldout_success": {
+      "columns": [
+        "Llama ALF",
+        "Llama Web",
+        "Llama Sci",
+        "Qwen ALF",
+        "Qwen Web",
+        "Qwen Sci",
+        "Gemma ALF",
+        "Gemma Web",
+        "Gemma Sci"
+      ],
+      "ReAct": [
+        29.3,
+        33.3,
+        9.4,
+        70.4,
+        36.0,
+        27.2,
+        72.7,
+        43.3,
+        44.2
+      ],
+      "Reflexion": [
+        46.7,
+        45.3,
+        22.8,
+        87.3,
+        47.3,
+        33.9,
+        98.0,
+        50.0,
+        44.5
+      ],
+      "ExpeL": [
+        7.2,
+        38.0,
+        5.0,
+        88.0,
+        47.3,
+        32.8,
+        96.7,
+        38.6,
+        51.3
+      ],
+      "AutoRefine": [
+        36.3,
+        37.3,
+        15.3,
+        83.7,
+        40.7,
+        27.8,
+        88.0,
+        48.0,
+        43.3
+      ],
+      "Traj. Mem.": [
+        41.6,
+        45.3,
+        20.0,
+        84.4,
+        50.7,
+        43.8,
+        96.0,
+        48.0,
+        51.7
+      ],
+      "Abs. Mem.": [
+        42.7,
+        37.3,
+        18.9,
+        84.7,
+        38.3,
+        34.0,
+        92.7,
+        45.3,
+        46.7
+      ],
+      "Joint Mem.": [
+        33.3,
+        35.3,
+        7.2,
+        81.9,
+        47.0,
+        36.3,
+        95.3,
+        51.3,
+        56.3
+      ],
+      "Anti-pers.": [
+        54.7,
+        46.3,
+        30.6,
+        96.0,
+        54.0,
+        52.6,
+        97.3,
+        53.3,
+        54.1
+      ],
+      "reportedMeans": {
+        "antiPersist": 59.9,
+        "trajMem": 53.5,
+        "absMem": 49.0,
+        "jointMem": 49.3,
+        "reflexion": 52.9
+      },
+      "headline": "anti-persistence leads 7 of 9 cells; beats trajectory and abstraction memory in all 9 and joint memory in 8; abstraction and joint memory each trail trajectory memory in 7 of 9"
+    },
+    "table2_abstraction_persistence": {
+      "rows": [
+        {
+          "backbone": "Llama-4-Scout",
+          "bench": "ALF",
+          "discard": 54.7,
+          "persist": 26.7
+        },
+        {
+          "backbone": "Llama-4-Scout",
+          "bench": "Web",
+          "discard": 46.3,
+          "persist": 34.0
+        },
+        {
+          "backbone": "Qwen3-Coder-Next",
+          "bench": "ALF",
+          "discard": 96.0,
+          "persist": 92.7
+        },
+        {
+          "backbone": "Qwen3-Coder-Next",
+          "bench": "Web",
+          "discard": 54.0,
+          "persist": 47.3
+        }
+      ],
+      "deltas": [
+        28.0,
+        12.3,
+        3.3,
+        6.7
+      ]
+    },
+    "table6_call_cost": {
+      "columns": [
+        "Llama ALF",
+        "Llama Web",
+        "Llama Sci",
+        "Qwen ALF",
+        "Qwen Web",
+        "Qwen Sci",
+        "Gemma ALF",
+        "Gemma Web",
+        "Gemma Sci"
+      ],
+      "Traj. Mem.": [
+        17.87,
+        4.21,
+        5.25,
+        10.9,
+        6.12,
+        11.41,
+        11.87,
+        4.85,
+        13.0
+      ],
+      "Abs. Mem.": [
+        16.74,
+        4.53,
+        1.33,
+        13.64,
+        6.91,
+        15.08,
+        13.46,
+        6.04,
+        13.8
+      ],
+      "Joint Mem.": [
+        19.11,
+        3.23,
+        1.15,
+        10.95,
+        7.21,
+        13.93,
+        11.01,
+        5.96,
+        12.78
+      ],
+      "Anti-pers.": [
+        15.13,
+        3.99,
+        3.56,
+        11.84,
+        6.64,
+        12.68,
+        11.2,
+        5.3,
+        13.41
+      ],
+      "figure3_summary": {
+        "Traj. Mem.": [
+          9.5,
+          53.5
+        ],
+        "Abs. Mem.": [
+          10.2,
+          49.0
+        ],
+        "Joint Mem.": [
+          9.5,
+          49.3
+        ],
+        "Anti-pers.": [
+          9.3,
+          59.9
+        ]
+      },
+      "note": "figure 3 summary = [mean LLM calls per task, held-out success %] averaged across the nine settings"
+    },
+    "table7_stats": [
+      {
+        "baseline": "ReAct",
+        "meanDelta": 19.2,
+        "ci": [
+          14.1,
+          24.4
+        ],
+        "tP": "<0.0001",
+        "holmT": 0.0002,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "Reflexion",
+        "meanDelta": 7.0,
+        "ci": [
+          2.7,
+          11.4
+        ],
+        "tP": 0.006,
+        "holmT": 0.0179,
+        "wP": 0.0078,
+        "holmW": 0.0273,
+        "positiveCells": 8
+      },
+      {
+        "baseline": "ExpeL",
+        "meanDelta": 14.9,
+        "ci": [
+          3.6,
+          26.1
+        ],
+        "tP": 0.0157,
+        "holmT": 0.0179,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "AutoRefine",
+        "meanDelta": 13.2,
+        "ci": [
+          8.7,
+          17.6
+        ],
+        "tP": 0.0001,
+        "holmT": 0.0007,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "Trajectory memory",
+        "meanDelta": 6.4,
+        "ci": [
+          2.8,
+          10.0
+        ],
+        "tP": 0.0036,
+        "holmT": 0.0145,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "Abstraction memory",
+        "meanDelta": 10.9,
+        "ci": [
+          7.6,
+          14.2
+        ],
+        "tP": "<0.0001",
+        "holmT": 0.0004,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "Joint memory",
+        "meanDelta": 10.6,
+        "ci": [
+          3.6,
+          17.5
+        ],
+        "tP": 0.0079,
+        "holmT": 0.0179,
+        "wP": 0.0195,
+        "holmW": 0.0273,
+        "positiveCells": 8
+      }
+    ],
+    "gamma_sweep_qwen": {
+      "bench": [
+        "ALF",
+        "Web"
+      ],
+      "points": [
+        {
+          "value": 0.998,
+          "alf": 96.0,
+          "web": 54.0
+        },
+        {
+          "value": 0.99,
+          "alf": 87.3,
+          "web": 44.7
+        },
+        {
+          "value": 0.98,
+          "alf": 90.0,
+          "web": 48.7
+        },
+        {
+          "value": 1.0,
+          "alf": 88.7,
+          "web": 48.7
+        }
+      ],
+      "note": "success did not vary monotonically with gamma; default 0.998 best on both benches"
+    },
+    "trajectory_budget_sweep_qwen": {
+      "bench": [
+        "ALF",
+        "Web"
+      ],
+      "points": [
+        {
+          "value": 1,
+          "alf": 86.0,
+          "web": 46.0
+        },
+        {
+          "value": 5,
+          "alf": 96.0,
+          "web": 54.0
+        },
+        {
+          "value": 10,
+          "alf": 91.3,
+          "web": 48.7
+        }
+      ]
+    },
+    "log_budget_sweep_qwen": {
+      "bench": [
+        "ALF",
+        "Web"
+      ],
+      "points": [
+        {
+          "value": 3,
+          "alf": 90.0,
+          "web": 45.3
+        },
+        {
+          "value": 5,
+          "alf": 92.0,
+          "web": 46.7
+        },
+        {
+          "value": 10,
+          "alf": 96.0,
+          "web": 54.0
+        },
+        {
+          "value": 20,
+          "alf": 92.0,
+          "web": 50.0
+        }
+      ]
+    },
+    "worked_example_table17": {
+      "c": 0.5,
+      "totalEntries": 10,
+      "rows": [
+        {
+          "mode": "none",
+          "nMu": 2,
+          "reward": 0.1,
+          "reportedUcb": 0.64
+        },
+        {
+          "mode": "imitation",
+          "nMu": 4,
+          "reward": 0.1,
+          "reportedUcb": 0.48
+        },
+        {
+          "mode": "strategic",
+          "nMu": 2,
+          "reward": 0.3,
+          "reportedUcb": 0.84
+        },
+        {
+          "mode": "corrective",
+          "nMu": 2,
+          "reward": 0.65,
+          "reportedUcb": 1.19
+        }
+      ]
+    },
+    "appworld_skill_content": {
+      "tasks": 30,
+      "noSkill": 23.0,
+      "useful": 40.0,
+      "toxic": 20.0,
+      "note": "matched useful vs toxic reusable skills built by GPT-5.5 before evaluation, libraries frozen"
+    },
+    "webshop_selective_retention": {
+      "absBefore": 38.7,
+      "absAfter": 46.0,
+      "antiBefore": 56.0,
+      "antiAfter": 44.0,
+      "note": "GPT-5.5 filter improved abstraction memory and reduced anti-persistence when frozen filtered skills were added as a persistent layer"
+    },
+    "provenance_audit": {
+      "settings": 6,
+      "positiveSettingsLowerBound": 4,
+      "maxGap": 0.55,
+      "maxGapSetting": "Llama-4-Scout ALFWorld",
+      "causalIdentified": false,
+      "note": "descendants with at least one flagged parent had a higher flag rate in most of six logged settings; audit is descriptive, aggregate counts and uncertainty procedure unavailable, no causal claim"
+    },
+    "other_reported": {
+      "autoRefine_vs_abs_memory": {
+        "better": 1,
+        "matched": 1,
+        "worse": 4,
+        "of": 6
+      },
+      "antiPersistence_vs_autoRefine_worse_settings": 0,
+      "final_best_settings": {
+        "antiPersistence": 6,
+        "joint_memory_sci_gemma": 56.3
+      },
+      "memory_variants_below_trajectory": 7,
+      "error_reproduction_operational": "audit reports associations consistent with error reproduction but explicitly declines a causal reproduction effect or long-run growth coefficient"
+    }
+  },
+  "notes": [
+    "All numbers are transcribed from the arXiv HTML (tables 1, 2, 6, 7, 17 and appendices E-G); no number is estimated.",
+    "Table 17 reward column already includes the lambda=0.05 synthesis penalty; the gate verifies only the UCB addition.",
+    "The provenance audit is reported as descriptive and explicitly non-causal."
+  ]
+}

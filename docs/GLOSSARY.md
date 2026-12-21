@@ -4956,3 +4956,23 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   1.17x for +3.2 average points.
 - **Evidence gate** — the synthetic policy that triggers descent on suspicion and requires two
   linked layers before acting on a non-correct insight, otherwise abstaining to no memory.
+
+- **Error reproduction** — a stored abstraction derived from a failed run is retrieved, executed,
+  fails again, and the next synthesis from that new failed trajectory re-encodes the same error.
+- **Anti-persistence** — a memory design that keeps trajectories and outcome logs but never stores
+  synthesized abstractions: guidance is constructed on demand and discarded after one use.
+- **Trajectory memory / abstraction memory / joint memory** — persistent stores of execution
+  records, of distilled guidance, and of both.
+- **Mode (`none`, `imitation`, `strategic`, `corrective`)** — how retrieved experience is used:
+  supplied directly (no synthesis call), distilled into reusable action patterns from successes,
+  organized into subgoals and plans, or turned into avoidance guidance from failures contrasted with
+  a success.
+- **Cost-adjusted reward** — `clip(y - lambda * kappa, -1, 1)`, where `kappa` counts extra synthesis
+  calls; the outcome log stores it alongside the raw outcome.
+- **Contextual bandit selector** — similarity- and recency-weighted mean reward per mode plus a
+  UCB-style exploration bonus `c * sqrt(log(N) / max(n_mu, 1))`; defaults `B-hat=10`, `c=0.5`,
+  `gamma=0.998`, `lambda=0.05`, warmup 3 rounds.
+- **Toxic skill content** — a supplied reusable skill containing a wrong procedural rule; it scores
+  below supplying no skill at all.
+- **Descriptive provenance audit** — parent-flag association rates across six logged settings; the
+  paper states it is not causal and reports no growth coefficient.

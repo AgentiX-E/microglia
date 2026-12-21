@@ -8308,3 +8308,47 @@ the extraction ledger pins the eight-suite, three-trial protocol. Coupling ledge
 written deferral, and a 56th fails the gate; adapter 1.6%). Evidence:
 `packages/microglia/src/eval/__tests__/evidence-link-gate.test.ts` (39 cases, 100/100/100/100
 coverage for the module, zero model calls, CNY 0).
+
+## R355 — anti-persistence gate (selector arithmetic, tables, replay)
+
+`packages/microglia/src/eval/anti-persistence-gate.ts` adds the anti-persistence selector, the
+reported-table arithmetic and a deterministic replay over a committed domain-neutral fixture.
+Pure functions: `adjustedReward(y, kappa, lambda)` clips `y - lambda * kappa` to `[-1, 1]`;
+`ucbScore(reward, nMu, totalEntries, c)` adds `c * sqrt(log(max(N,1)) / max(nMu,1))`;
+`selectMode(entries, sims, {gamma, c, lambda, neighbors})` takes up to `neighbors` entries with the
+highest non-negative similarity (stable index tie-break), weights each by
+`max(sim, 0) * gamma^(tmax - t)`, estimates each mode's relevance/recency-weighted mean cost-adjusted
+reward (falling back to the global mean for modes outside the neighbourhood, 0 if unobserved), adds
+the exploration bonus and keeps `ANTI_MODES` order on ties.
+`simulateDemo(episodes, policy, config)` replays five policies over 12 episodes: `noMemory` (no
+retrieval), `noneOnly` (always reuse trajectories), `alwaysStrategic` (always synthesize and
+persist), `banditDiscard` (round-robin warmup then selector; synthesized guidance discarded) and
+`banditPersist` (same selector; the first toxic synthesis in a family contaminates every later
+synthesis on that family and increments the reproduction counter). Readings return successes, total,
+success %, total calls, mean calls, calls per success, reproduced count and picks.
+
+The gate records 16 independently falsifiable verdicts plus `replicationVerified`:
+mainAveragesReconcile (five printed means within 0.06; max gap 0.0444),
+antiPersistenceLeadsCells (7 cell wins; +6.3778 over trajectory, +7.0111 over Reflexion),
+persistentAbstractionsUnderperformTrajectories (abs and joint below trajectory in 7/9 each; anti
+above trajectory and abstraction 9/9, joint 8/9), discardBeatsPersistInReportedSettings (4/4
+positive, min delta 3.3, deltas match reported), antiPersistenceLowestMeanCallCost (9.3056 lowest;
+summary gaps ≤ 0.0444), statisticsReconcile (all seven paired means within 0.0444pp, positive-cell
+counts match, all nominal CIs contain the recomputed mean, all Holm p < 0.05),
+gammaSweepDefaultBestAndNonMonotone (default .998 best by ≥ 5.3pp; sorted sweep non-monotone),
+trajectoryBudgetDefaultBest (B=5 best by ≥ 4.7pp), logBudgetDefaultBest (B-hat=10 best by ≥ 4pp),
+workedExampleReconciles (UCB gaps ≤ 0.02, corrective 1.1865 wins), costWeightFlipsModeChoice (lambda
+0 picks strategic, lambda 0.2 picks none), toxicSkillContentBelowNoSkills (useful +17, toxic −3),
+skillRetentionFilterOpposite (abstraction +7.3, anti −12.0), provenanceGapIsDescriptive (+0.55
+association, explicitly not causal), antiPersistenceReplayBeatsPersistentAbstractions (91.6667% at
+0.9167 mean calls vs persist 50.0% with 4 reproductions and strategic 58.3333% at 1.0 call; calls per
+success 1.0 vs 1.7143) and explorationBonusChangesSelection (bonus changes at least one pick).
+
+The committed fixture keeps the 8x9 success table with SDs and five printed averages, the 4x9
+call-cost table with figure-3 summary, four discard/persist rows, seven paired-statistic rows, three
+sweeps, skill content, retention, provenance audit, worked UCB example, cost-penalty probe and 12
+demo episodes; the extraction ledger pins the three-benchmark protocol. Coupling ledger now scans
+382 modules / 121,764 lines (eval 252 / 86,225 / coupled 52; 56 modules outside the adapter carry a
+written deferral, and a 57th fails the gate; adapter 1.6%). Evidence:
+`packages/microglia/src/eval/__tests__/anti-persistence-gate.test.ts` (55 cases, 100/100/100/100
+coverage for the module, zero model calls, CNY 0).

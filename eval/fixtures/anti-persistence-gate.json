@@ -1,0 +1,1035 @@
+{
+  "schema": "microglia.anti-persistence-gate/1",
+  "metric": "anti-persistence@trace-gate@1",
+  "source": {
+    "path": "eval/fixtures/anti-persistence-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": "arXiv:2610.27406v1",
+    "note": "More Memory, Worse Agents: Error Reproduction and Anti-Persistence in LLM Agents",
+    "ledger": {
+      "path": "eval/results/history/anti-persistence-sources-r355.json",
+      "sha256": "75a5c90817c7344b1128fb3c633010361edbbf25c1b4ca439e97ac4cce43bba8"
+    },
+    "reported": {
+      "means": {
+        "antiPersist": 59.9,
+        "trajMem": 53.5,
+        "absMem": 49.0,
+        "jointMem": 49.3,
+        "reflexion": 52.9
+      },
+      "headline": "anti-persistence leads 7 of 9 cells; beats trajectory and abstraction memory in all 9 and joint memory in 8; abstraction and joint memory each trail trajectory memory in 7 of 9",
+      "discardDeltas": [
+        28.0,
+        12.3,
+        3.3,
+        6.7
+      ],
+      "figure3Summary": {
+        "Traj. Mem.": [
+          9.5,
+          53.5
+        ],
+        "Abs. Mem.": [
+          10.2,
+          49.0
+        ],
+        "Joint Mem.": [
+          9.5,
+          49.3
+        ],
+        "Anti-pers.": [
+          9.3,
+          59.9
+        ]
+      },
+      "skillContent": {
+        "noSkill": 23.0,
+        "useful": 40.0,
+        "toxic": 20.0
+      },
+      "retention": {
+        "absBefore": 38.7,
+        "absAfter": 46.0,
+        "antiBefore": 56.0,
+        "antiAfter": 44.0
+      },
+      "provenanceMaxGap": 0.55,
+      "gainsWindow": "anti-persistence beats baselines by +6.4 to +19.2pp in 8/9 or 9/9 cells with all seven Holm p < 0.05 (exploratory)"
+    }
+  },
+  "thresholds": {
+    "avgTolerance": 0.06,
+    "maxStatsGapPp": 0.06,
+    "maxCostSummaryGap": 0.06,
+    "minLeadCells": 7,
+    "minMeanGainOverTrajPp": 5.0,
+    "minMeanGainOverReflexionPp": 5.0,
+    "minDiscardGainPp": 3.0,
+    "minDiscardSettings": 4,
+    "maxMeanCalls": 9.5,
+    "maxWorkedGap": 0.02,
+    "minSkillGainPp": 15.0,
+    "minToxicDropPp": 2.0,
+    "minFilterGainPp": 7.0,
+    "minFilterHarmPp": 10.0,
+    "minProvenanceGap": 0.5,
+    "minSweepLeadPp": 1.0,
+    "minDiscardDemoPct": 85.0,
+    "minDiscardDemoGainPp": 25.0,
+    "minDemoLeadPp": 20.0,
+    "minExplorationDifferences": 1
+  },
+  "main": {
+    "backbones": [
+      "Llama-4-Scout",
+      "Qwen3-Coder-Next",
+      "Gemma-4-31B-it"
+    ],
+    "benches": [
+      "ALF",
+      "Web",
+      "Sci"
+    ],
+    "rows": [
+      {
+        "id": "react",
+        "scores": [
+          29.3,
+          33.3,
+          9.4,
+          70.4,
+          36.0,
+          27.2,
+          72.7,
+          43.3,
+          44.2
+        ],
+        "sd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "reflexion",
+        "scores": [
+          46.7,
+          45.3,
+          22.8,
+          87.3,
+          47.3,
+          33.9,
+          98.0,
+          50.0,
+          44.5
+        ],
+        "sd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "expeL",
+        "scores": [
+          7.2,
+          38.0,
+          5.0,
+          88.0,
+          47.3,
+          32.8,
+          96.7,
+          38.6,
+          51.3
+        ],
+        "sd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "autoRefine",
+        "scores": [
+          36.3,
+          37.3,
+          15.3,
+          83.7,
+          40.7,
+          27.8,
+          88.0,
+          48.0,
+          43.3
+        ],
+        "sd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "trajMem",
+        "scores": [
+          41.6,
+          45.3,
+          20.0,
+          84.4,
+          50.7,
+          43.8,
+          96.0,
+          48.0,
+          51.7
+        ],
+        "sd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "absMem",
+        "scores": [
+          42.7,
+          37.3,
+          18.9,
+          84.7,
+          38.3,
+          34.0,
+          92.7,
+          45.3,
+          46.7
+        ],
+        "sd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "jointMem",
+        "scores": [
+          33.3,
+          35.3,
+          7.2,
+          81.9,
+          47.0,
+          36.3,
+          95.3,
+          51.3,
+          56.3
+        ],
+        "sd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "antiPersist",
+        "scores": [
+          54.7,
+          46.3,
+          30.6,
+          96.0,
+          54.0,
+          52.6,
+          97.3,
+          53.3,
+          54.1
+        ],
+        "sd": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "reportedAverages": {
+      "reflexion": 52.9,
+      "trajMem": 53.5,
+      "absMem": 49.0,
+      "jointMem": 49.3,
+      "antiPersist": 59.9
+    }
+  },
+  "cost": {
+    "rows": [
+      {
+        "id": "trajMem",
+        "calls": [
+          17.87,
+          4.21,
+          5.25,
+          10.9,
+          6.12,
+          11.41,
+          11.87,
+          4.85,
+          13.0
+        ],
+        "sd": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "id": "absMem",
+        "calls": [
+          16.74,
+          4.53,
+          1.33,
+          13.64,
+          6.91,
+          15.08,
+          13.46,
+          6.04,
+          13.8
+        ],
+        "sd": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "id": "jointMem",
+        "calls": [
+          19.11,
+          3.23,
+          1.15,
+          10.95,
+          7.21,
+          13.93,
+          11.01,
+          5.96,
+          12.78
+        ],
+        "sd": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "id": "antiPersist",
+        "calls": [
+          15.13,
+          3.99,
+          3.56,
+          11.84,
+          6.64,
+          12.68,
+          11.2,
+          5.3,
+          13.41
+        ],
+        "sd": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      }
+    ],
+    "summary": [
+      {
+        "id": "trajMem",
+        "calls": 9.5,
+        "successPct": 53.5
+      },
+      {
+        "id": "absMem",
+        "calls": 10.2,
+        "successPct": 49.0
+      },
+      {
+        "id": "jointMem",
+        "calls": 9.5,
+        "successPct": 49.3
+      },
+      {
+        "id": "antiPersist",
+        "calls": 9.3,
+        "successPct": 59.9
+      }
+    ]
+  },
+  "discard": {
+    "rows": [
+      {
+        "backbone": "Llama-4-Scout",
+        "bench": "ALF",
+        "discard": 54.7,
+        "persist": 26.7,
+        "reportedDelta": 28.0
+      },
+      {
+        "backbone": "Llama-4-Scout",
+        "bench": "Web",
+        "discard": 46.3,
+        "persist": 34.0,
+        "reportedDelta": 12.3
+      },
+      {
+        "backbone": "Qwen3-Coder-Next",
+        "bench": "ALF",
+        "discard": 96.0,
+        "persist": 92.7,
+        "reportedDelta": 3.3
+      },
+      {
+        "backbone": "Qwen3-Coder-Next",
+        "bench": "Web",
+        "discard": 54.0,
+        "persist": 47.3,
+        "reportedDelta": 6.7
+      }
+    ]
+  },
+  "stats": {
+    "rows": [
+      {
+        "baseline": "ReAct",
+        "meanDelta": 19.2,
+        "ciLow": 14.1,
+        "ciHigh": 24.4,
+        "tP": 5e-05,
+        "holmT": 0.0002,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "Reflexion",
+        "meanDelta": 7.0,
+        "ciLow": 2.7,
+        "ciHigh": 11.4,
+        "tP": 0.006,
+        "holmT": 0.0179,
+        "wP": 0.0078,
+        "holmW": 0.0273,
+        "positiveCells": 8
+      },
+      {
+        "baseline": "ExpeL",
+        "meanDelta": 14.9,
+        "ciLow": 3.6,
+        "ciHigh": 26.1,
+        "tP": 0.0157,
+        "holmT": 0.0179,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "AutoRefine",
+        "meanDelta": 13.2,
+        "ciLow": 8.7,
+        "ciHigh": 17.6,
+        "tP": 0.0001,
+        "holmT": 0.0007,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "Trajectory memory",
+        "meanDelta": 6.4,
+        "ciLow": 2.8,
+        "ciHigh": 10.0,
+        "tP": 0.0036,
+        "holmT": 0.0145,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "Abstraction memory",
+        "meanDelta": 10.9,
+        "ciLow": 7.6,
+        "ciHigh": 14.2,
+        "tP": 5e-05,
+        "holmT": 0.0004,
+        "wP": 0.0039,
+        "holmW": 0.0273,
+        "positiveCells": 9
+      },
+      {
+        "baseline": "Joint memory",
+        "meanDelta": 10.6,
+        "ciLow": 3.6,
+        "ciHigh": 17.5,
+        "tP": 0.0079,
+        "holmT": 0.0179,
+        "wP": 0.0195,
+        "holmW": 0.0273,
+        "positiveCells": 8
+      }
+    ]
+  },
+  "gammaSweep": {
+    "bench": [
+      "ALF",
+      "Web"
+    ],
+    "default": 0.998,
+    "points": [
+      {
+        "value": 0.998,
+        "alf": 96.0,
+        "web": 54.0
+      },
+      {
+        "value": 0.99,
+        "alf": 87.3,
+        "web": 44.7
+      },
+      {
+        "value": 0.98,
+        "alf": 90.0,
+        "web": 48.7
+      },
+      {
+        "value": 1.0,
+        "alf": 88.7,
+        "web": 48.7
+      }
+    ]
+  },
+  "trajectoryBudget": {
+    "bench": [
+      "ALF",
+      "Web"
+    ],
+    "default": 5,
+    "points": [
+      {
+        "value": 1,
+        "alf": 86.0,
+        "web": 46.0
+      },
+      {
+        "value": 5,
+        "alf": 96.0,
+        "web": 54.0
+      },
+      {
+        "value": 10,
+        "alf": 91.3,
+        "web": 48.7
+      }
+    ]
+  },
+  "logBudget": {
+    "bench": [
+      "ALF",
+      "Web"
+    ],
+    "default": 10,
+    "points": [
+      {
+        "value": 3,
+        "alf": 90.0,
+        "web": 45.3
+      },
+      {
+        "value": 5,
+        "alf": 92.0,
+        "web": 46.7
+      },
+      {
+        "value": 10,
+        "alf": 96.0,
+        "web": 54.0
+      },
+      {
+        "value": 20,
+        "alf": 92.0,
+        "web": 50.0
+      }
+    ]
+  },
+  "skillContent": {
+    "tasks": 30,
+    "noSkill": 23.0,
+    "useful": 40.0,
+    "toxic": 20.0
+  },
+  "retention": {
+    "absBefore": 38.7,
+    "absAfter": 46.0,
+    "antiBefore": 56.0,
+    "antiAfter": 44.0
+  },
+  "provenance": {
+    "settings": 6,
+    "positiveSettingsLowerBound": 4,
+    "maxGap": 0.55,
+    "maxGapSetting": "Llama-4-Scout ALFWorld",
+    "causalIdentified": false
+  },
+  "worked": {
+    "c": 0.5,
+    "totalEntries": 10,
+    "rows": [
+      {
+        "mode": "none",
+        "nMu": 2,
+        "reward": 0.1,
+        "reportedUcb": 0.64
+      },
+      {
+        "mode": "imitation",
+        "nMu": 4,
+        "reward": 0.1,
+        "reportedUcb": 0.48
+      },
+      {
+        "mode": "strategic",
+        "nMu": 2,
+        "reward": 0.3,
+        "reportedUcb": 0.84
+      },
+      {
+        "mode": "corrective",
+        "nMu": 2,
+        "reward": 0.65,
+        "reportedUcb": 1.19
+      }
+    ]
+  },
+  "probe": {
+    "entries": [
+      {
+        "mode": "none",
+        "y": 0.9,
+        "kappa": 0,
+        "sim": 0.9,
+        "t": 0
+      },
+      {
+        "mode": "strategic",
+        "y": 1.0,
+        "kappa": 1,
+        "sim": 0.9,
+        "t": 1
+      },
+      {
+        "mode": "imitation",
+        "y": 0.6,
+        "kappa": 1,
+        "sim": 0.8,
+        "t": 2
+      },
+      {
+        "mode": "corrective",
+        "y": 0.5,
+        "kappa": 1,
+        "sim": 0.8,
+        "t": 3
+      }
+    ],
+    "gamma": 1.0,
+    "c": 0.0,
+    "neighbors": 4,
+    "lowLambda": 0.0,
+    "highLambda": 0.2,
+    "lowPick": "strategic",
+    "highPick": "none"
+  },
+  "demo": {
+    "warmup": 4,
+    "gamma": 0.998,
+    "c": 0.5,
+    "lambda": 0.05,
+    "neighbors": 10,
+    "episodes": [
+      {
+        "id": "e01",
+        "family": "north",
+        "noMemoryWorks": 0,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "sims": []
+      },
+      {
+        "id": "e02",
+        "family": "north",
+        "noMemoryWorks": 0,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 0
+        },
+        "sims": [
+          0.9
+        ]
+      },
+      {
+        "id": "e03",
+        "family": "north",
+        "noMemoryWorks": 1,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 1,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 0
+        },
+        "sims": [
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "id": "e04",
+        "family": "north",
+        "noMemoryWorks": 0,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "sims": [
+          0.8,
+          0.85,
+          0.7
+        ]
+      },
+      {
+        "id": "e05",
+        "family": "north",
+        "noMemoryWorks": 0,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "sims": [
+          0.85,
+          0.88,
+          0.8,
+          0.9
+        ]
+      },
+      {
+        "id": "e06",
+        "family": "north",
+        "noMemoryWorks": 1,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 1,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 0
+        },
+        "sims": [
+          0.82,
+          0.9,
+          0.7,
+          0.75,
+          0.9
+        ]
+      },
+      {
+        "id": "e07",
+        "family": "south",
+        "noMemoryWorks": 0,
+        "toxic": true,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "sims": [
+          0.1,
+          0.15,
+          0.12,
+          0.2,
+          0.18,
+          0.25
+        ]
+      },
+      {
+        "id": "e08",
+        "family": "south",
+        "noMemoryWorks": 1,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 1,
+          "imitation": 1,
+          "strategic": 0,
+          "corrective": 0
+        },
+        "sims": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.15,
+          0.9
+        ]
+      },
+      {
+        "id": "e09",
+        "family": "south",
+        "noMemoryWorks": 0,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "sims": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.15,
+          0.85,
+          0.9
+        ]
+      },
+      {
+        "id": "e10",
+        "family": "south",
+        "noMemoryWorks": 0,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "sims": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.15,
+          0.8,
+          0.85,
+          0.9
+        ]
+      },
+      {
+        "id": "e11",
+        "family": "south",
+        "noMemoryWorks": 1,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 1,
+          "imitation": 1,
+          "strategic": 0,
+          "corrective": 1
+        },
+        "sims": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.15,
+          0.7,
+          0.8,
+          0.85,
+          0.9
+        ]
+      },
+      {
+        "id": "e12",
+        "family": "south",
+        "noMemoryWorks": 0,
+        "toxic": false,
+        "kappa": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "outcomes": {
+          "none": 0,
+          "imitation": 1,
+          "strategic": 1,
+          "corrective": 1
+        },
+        "sims": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.15,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.9
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Reported tables are arithmetic inputs; published figures stay in reference only.",
+    "Table 17 reward values already include the synthesis cost penalty; the gate verifies the UCB addition only.",
+    "The provenance audit is descriptive and carries no causal claim; the gate checks that this is recorded honestly.",
+    "Demo episodes are synthetic and domain-neutral; no model, embedding or network call is made."
+  ]
+}
