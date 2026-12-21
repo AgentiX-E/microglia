@@ -8679,5 +8679,5 @@ Sixteen verdicts (`matrixCountsReconcile`, `matrixComplete`, `macroAveragesHold`
 Coupling ledger after R360: **395 modules / 129,575 lines / coupledShare 0.2519**, `eval` layer
 255 / 90,062 / 54, deferred 58, 11 downward edges unchanged, adapter 1.5%.
 `package.json` registers `eval:memory-lifecycle-gate` and appends its `--check` step to
-`pnpm check`; `host-arms.yml` mirrors two pnpm steps and ten line assertions; the README layer
+`pnpm check`; `host-arms.yml` mirrors two command steps and nine line assertions; the README layer
 table and prose are synchronised.
