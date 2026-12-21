@@ -5394,3 +5394,30 @@ clear it, while five of six primary tests are significant after Holm.
 - **Control-to-operation adapter** — a mapping from control instructions to memory operations; on
   mem0 it raises Withhold compliance 0.21→0.72 and coverage 0.03→0.15 while control moves only
   0.03→0.04, with 99.87% label accuracy and zero false positives on ordinary turns.
+
+## R368 — derived memory maintenance terms
+
+- **Derived memory maintenance (DMM)** — keeping conclusions, answers and plans computed from
+  stored facts consistent after a source fact changes; the memory analogue of incremental view
+  maintenance.
+- **DUNE** — arXiv 2612.03740v1 **Derived memory Updating through Networked Evidence**: evidence
+  becomes graph nodes, dependencies become edges, and a two-stage optimisation updates validity
+  and currentness after each source change.
+- **Validity (v) and currentness (c)** — the two variables carried by every node; retrieval ranks
+  by activity `v* · c*`, so a claim that is still true but out of date ranks below one that is
+  true and current.
+- **Four edge classes** — supports, contradicts, depends-on and supersedes; weights (1, 0.8, 12, 8)
+  with λ_v = λ_c = 1, up to 200 iterations, residual < 1e-5.
+- **DRM-bench** — 3,200 two-round scenarios (SE 2,400 / EP 400 / Tool 400) with two probes per
+  round (source and derived), 6,400 QA pairs; seven evidence families in EP, 22 activities, 12 SE
+  categories, 20 Tool categories.
+- **Source-update vs derived-update accuracy** — answering a probe about the changed source fact
+  versus a probe about something computed from it; 7 of 8 baselines score lower on the derived
+  half, and DUNE itself keeps an 11.2-point gap.
+- **Old-answer residual** — share of derived answers that literally repeat the pre-update answer;
+  zero on Tool for all methods while Tool derived accuracy is still at most 65.3, showing that
+  revision failures are not the same as stale repetition.
+- **Simple downstream invalidation** — marking derived records invalid without graph propagation;
+  within 0.5 derived points of DUNE in the two-round ablation but 7.5 source points behind.
+- **Writeback integrity** — 20-scenario batches in two modes, 80 added, 0 skipped, 0 failed:
+  whether a memory system can persist the update at all before propagating it.

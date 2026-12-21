@@ -1,0 +1,929 @@
+{
+  "schema": "microglia.derived-memory-maintenance-gate/1",
+  "metric": "memory-derived-update@source-vs-derived/1",
+  "source": {
+    "path": "eval/fixtures/derived-memory-maintenance-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": {
+      "title": "DUNE: Keeping Derived Memories Consistent with Changing Facts",
+      "authors": [
+        "Kexin Ma",
+        "Meng Zhang",
+        "Shenglin Chen",
+        "Changwu Zhang",
+        "Shixuan Liu",
+        "Ruochun Jin"
+      ],
+      "arxiv": "arXiv:2612.03740v1",
+      "url": "https://arxiv.org/abs/2612.03740",
+      "submitted": "2026-12-02",
+      "venue": "arXiv preprint (cs.AI)"
+    },
+    "note": "DUNE reports DRM-bench numbers on 3,200 two-session scenarios; published values are reference only. The gate recomputes every average, gap, residual and delta from the fixture tables and replays the enforcement semantics over synthetic episodes.",
+    "headline": "Revising a stored fact must also revise the conclusions derived from it; eight memory baselines do not, and DUNE closes that gap with a validity/currentness graph.",
+    "ledger": {
+      "path": "eval/results/history/derived-memory-maintenance-sources-r368.json",
+      "sha256": "710bf147447a23c20d2f9479a67c4cbe19687a5ec6fd15451fac0af41008dddc"
+    },
+    "reported": {
+      "scenarios": 3200,
+      "qaPerRound": 6400,
+      "f1GainPp": 9.6,
+      "judgeGainPp": 14.8,
+      "sourceGainPp": 22.2,
+      "derivedGainPp": 22.5,
+      "duneAvgF1": 52.0,
+      "duneAvgJ": 69.2,
+      "duneAvgSource": 84.8,
+      "duneAvgDerived": 73.6,
+      "derivedLeadStrongestPp": 12.2,
+      "duneToolDerivedPct": 65.3,
+      "duneToolLeadRagPp": 4.8,
+      "beliefQueries": 1744,
+      "beliefDunePct": 56.77,
+      "memeCascadeDunePct": 8.54,
+      "memeCascadeBaselinePct": 5,
+      "memeDeletionDunePct": 44,
+      "memeDeletionBaselinePct": 27,
+      "mabSfDunePct": 34,
+      "mabSfBaselinePct": 54,
+      "ablationDerivedDropPp": 9.0,
+      "ablationSourceDropPp": 1.5,
+      "costInputTokensDune": 11149.76,
+      "costInputTokensBm25": 3524.76,
+      "costOutputTokensDune": 683.86,
+      "costOutputTokensBm25": 108.22
+    }
+  },
+  "thresholds": {
+    "benchmark": "DRM-bench (3,200 two-session scenarios, semantic/episodic/procedural)",
+    "paperId": "arXiv:2612.03740v1",
+    "expectedDsScenarios": 3200,
+    "expectedDsQa": 6400,
+    "expectedSeScenarios": 2400,
+    "expectedEpScenarios": 400,
+    "expectedToolScenarios": 400,
+    "expectedSeQaPerRound": 4800,
+    "expectedEpQaPerRound": 800,
+    "expectedToolQaPerRound": 800,
+    "expectedDerivedHopSe": 3,
+    "expectedDerivedHopEp": 3,
+    "expectedDerivedHopTool": 2,
+    "minSeUniquePct": 93,
+    "maxSeDupPct": 24.69,
+    "minEpUniquePct": 99.75,
+    "maxEpDupPct": 0.8,
+    "minToolUniquePct": 97.25,
+    "maxToolDupPct": 5.67,
+    "expectedNodesMeanF1": 56.16,
+    "expectedEdgesMeanF1": 37.38,
+    "maxAuditMeanResidualPp": 0.01,
+    "expectedAnnotatedScenarios": 40,
+    "expectedAnnotators": 2,
+    "expectedSpotCheckInstances": 50,
+    "expectedSeCategories": 12,
+    "expectedSePerCategory": 200,
+    "expectedEpSourceClasses": 5,
+    "expectedEpDownstreamClasses": 5,
+    "expectedEpActivities": 22,
+    "expectedEpEvidenceFamilies": 7,
+    "expectedTaxonomyEpScenarios": 400,
+    "expectedToolCategories": 20,
+    "expectedTaxonomyToolScenarios": 400,
+    "expectedMultiUpdatePct": 30.67,
+    "expectedUncertaintyAwarePct": 18,
+    "expectedAnswerModel": "Qwen-Flash",
+    "expectedMemoryModel": "Qwen-Flash",
+    "expectedJudgeModel": "GLM-5.3",
+    "expectedSensitivityModel": "Claude Haiku 4.5",
+    "expectedTopK": 10,
+    "expectedRounds": 2,
+    "expectedProbesPerRound": 2,
+    "expectedProtocolScenarios": 3200,
+    "expectedProtocolQa": 6400,
+    "expectedLambdaV": 1,
+    "expectedLambdaC": 1,
+    "expectedWSupport": 1,
+    "expectedWContradict": 0.8,
+    "expectedWDepend": 12,
+    "expectedWSupersede": 8,
+    "expectedMaxIterations": 200,
+    "expectedTolerance": 1e-05,
+    "expectedBeliefQueries": 1744,
+    "expectedAblationScenarios": 200,
+    "expectedSensitivityScenarios": 100,
+    "expectedCostScenarios": 50,
+    "expectedBatchScenarios": 20,
+    "expectedWritebacksPerMode": 40,
+    "expectedWritebackModes": 2,
+    "expectedWritebackAdded": 80,
+    "expectedWritebackSkipped": 0,
+    "expectedWritebackFailed": 0,
+    "primaryMethods": 9,
+    "maxPrimaryAverageResidual": 0.06,
+    "expectedF1GainPp": 9.6,
+    "expectedJudgeGainPp": 14.8,
+    "expectedSourceGainPp": 22.2,
+    "expectedDerivedGainPp": 22.5,
+    "maxGainResidualPp": 0.06,
+    "expectedDuneF1Lead": 2.0,
+    "expectedDuneSourceLead": 0.3,
+    "expectedDuneDerivedLead": 12.2,
+    "expectedDuneToolDerivedLead": 4.8,
+    "maxLeadResidualPp": 0.06,
+    "expectedDuneDerivedBestColumns": 4,
+    "minDuneDerivedMargin": 4.8,
+    "expectedBaselinesWithDerivedBelowSource": 7,
+    "expectedDuneSourceDerivedGap": 11.2,
+    "expectedPowerMemOverage": 0.8,
+    "maxLagResidualPp": 0.06,
+    "propagationMethods": 9,
+    "maxPropagationAverageResidual": 0.06,
+    "expectedDuneProp": 69.7,
+    "expectedDuneOldResidual": 2.4,
+    "expectedBestSeProp": 80.1,
+    "expectedDuneEpProp": 87.2,
+    "expectedDuneToolProp": 68.1,
+    "maxPropagationOrderResidual": 0.06,
+    "toolOldResidualMax": 0,
+    "expectedToolZeroResidualMethods": 9,
+    "expectedToolDerivedMax": 65.3,
+    "expectedEpDerivedMax": 89.3,
+    "maxToolDerivedResidualPp": 0.06,
+    "beliefMethods": 9,
+    "expectedDuneBeliefPct": 56.77,
+    "expectedBeliefBestBaselinePct": 37.04,
+    "expectedBeliefLeadPp": 19.73,
+    "expectedBeliefMinPct": 29.53,
+    "maxBeliefResidualPp": 0.006,
+    "externalCases": 3,
+    "expectedMemeCascadeDunePct": 8.54,
+    "expectedMemeCascadeBaselinePct": 5,
+    "expectedMemeDeletionDunePct": 44,
+    "expectedMemeDeletionBaselinePct": 27,
+    "expectedMabSfDunePct": 34,
+    "expectedMabSfBaselinePct": 54,
+    "expectedMemeCascadeGainPp": 3.54,
+    "expectedMemeDeletionGainPp": 17,
+    "expectedMabSfLossPp": 20,
+    "maxExternalResidualPp": 0.006,
+    "ablationVariants": 3,
+    "expectedAblationDerivedDrop": 9,
+    "expectedAblationSourceDrop": 1.5,
+    "expectedAblationJointDropMin": 6.5,
+    "expectedAblationJointDropMax": 7,
+    "expectedAblationPropDropMin": 7.1,
+    "expectedAblationPropDropMax": 7.7,
+    "expectedAblationF1RiseMin": 2.6,
+    "expectedAblationF1RiseMax": 3.2,
+    "expectedAblationJudgeDrop": 5.3,
+    "maxAblationResidual": 0.06,
+    "twoRoundVariants": 3,
+    "expectedSingleActivitySource": 61.5,
+    "expectedSingleActivityDerived": 45.5,
+    "expectedSingleActivityOverall": 53.5,
+    "expectedSimpleInvalidationSource": 74,
+    "expectedSimpleInvalidationDerived": 50.5,
+    "expectedSimpleInvalidationOverall": 62.25,
+    "expectedFullDuneSource": 81.5,
+    "expectedFullDuneDerived": 51,
+    "expectedFullDuneOverall": 66.25,
+    "expectedInvalidationDerivedGap": 0.5,
+    "expectedInvalidationSourceGap": 7.5,
+    "maxTwoRoundResidual": 0.06,
+    "sensitivityPoints": 5,
+    "expectedDefaultSource": 85,
+    "expectedDefaultDerived": 79,
+    "expectedDefaultJoint": 69,
+    "expectedDefaultProp": 81.2,
+    "expectedSupersedeLowDerived": 72,
+    "expectedSupersedeHighDerived": 78,
+    "expectedPriorFourDerived": 74,
+    "expectedPlateauMinDerived": 77,
+    "expectedPeakProp": 81.2,
+    "maxSensitivityResidual": 0.06,
+    "expectedCostCalls": 4,
+    "expectedDuneInputTokens": 11149.76,
+    "expectedDuneOutputTokens": 683.86,
+    "expectedBm25InputTokens": 3524.76,
+    "expectedBm25OutputTokens": 108.22,
+    "expectedDuneHttpSeconds": 17.912,
+    "expectedBm25HttpSeconds": 10.667,
+    "expectedDuneRssMiB": 1736.08,
+    "expectedBm25RssMiB": 758.44,
+    "expectedDuneGraphSolveSec": 0.015601,
+    "minCostInputRatio": 3.1,
+    "minCostOutputRatio": 6.2,
+    "minCostTotalRatio": 3.2,
+    "minCostHttpRatio": 1.6,
+    "expectedDuneTruncations": 12,
+    "expectedResponsesChecked": 200,
+    "expectedDuneOutputCap": 256,
+    "expectedBm25OutputCap": 2048,
+    "maxTokenResidual": 0.01,
+    "minCostRssDiffMiB": 900,
+    "expectedReplayEpisodes": 12,
+    "expectedReplayPolicies": 6,
+    "expectedRetrieveOnlyErrors": 11,
+    "expectedWriteBackErrors": 6,
+    "expectedSingleActivityErrors": 6,
+    "expectedSimpleInvalidationErrors": 6,
+    "expectedNoDerivedEdgeErrors": 10,
+    "maxReplayFullErrors": 0,
+    "minReplayAblationErrors": 6,
+    "maxReplayAblationErrors": 10,
+    "expectedReplayUniqueSignatures": 6
+  },
+  "dataset": {
+    "composition": [
+      {
+        "id": "se",
+        "scenarios": 2400,
+        "derivedHop": 3,
+        "qaPerRound": 4800,
+        "uniquePct": 93.0,
+        "assistantDupPct": 24.69
+      },
+      {
+        "id": "ep",
+        "scenarios": 400,
+        "derivedHop": 3,
+        "qaPerRound": 800,
+        "uniquePct": 99.75,
+        "assistantDupPct": 0.8
+      },
+      {
+        "id": "tool",
+        "scenarios": 400,
+        "derivedHop": 2,
+        "qaPerRound": 800,
+        "uniquePct": 97.25,
+        "assistantDupPct": 5.67
+      }
+    ],
+    "audit": {
+      "nodes": {
+        "round1": 49.66,
+        "round2": 62.65,
+        "mean": 56.16
+      },
+      "edges": {
+        "round1": 31.51,
+        "round2": 43.24,
+        "mean": 37.38
+      },
+      "annotatedScenarios": 40,
+      "annotators": 2,
+      "spotCheckInstances": 50
+    },
+    "taxonomy": {
+      "seCategories": 12,
+      "sePerCategory": 200,
+      "epSourceClasses": 5,
+      "epDownstreamClasses": 5,
+      "epActivities": 22,
+      "epEvidenceFamilies": 7,
+      "epScenarios": 400,
+      "toolCategories": 20,
+      "toolScenarios": 400,
+      "multiUpdateSharePct": 30.67,
+      "uncertaintyAwareSharePct": 18
+    }
+  },
+  "protocol": {
+    "answerModel": "Qwen-Flash",
+    "memoryModel": "Qwen-Flash",
+    "judgeModel": "GLM-5.3",
+    "sensitivityModel": "Claude Haiku 4.5",
+    "topK": 10,
+    "rounds": 2,
+    "probesPerRound": 2,
+    "lambdaV": 1,
+    "lambdaC": 1,
+    "wSupport": 1,
+    "wContradict": 0.8,
+    "wDepend": 12,
+    "wSupersede": 8,
+    "maxIterations": 200,
+    "tolerance": 1e-05,
+    "scenarios": 3200,
+    "qaPairs": 6400,
+    "beliefQueries": 1744,
+    "ablationScenarios": 200,
+    "sensitivityScenarios": 100,
+    "costScenarios": 50,
+    "writeback": {
+      "batchScenarios": 20,
+      "writebacksPerMode": 40,
+      "modes": 2,
+      "added": 80,
+      "skipped": 0,
+      "failed": 0,
+      "qaWritebackRetrieved": true
+    }
+  },
+  "primary": {
+    "methods": [
+      {
+        "id": "hashRag",
+        "seF1": 37.4,
+        "seJ": 44.6,
+        "seSrc": 47.5,
+        "seDer": 41.7,
+        "epF1": 78.2,
+        "epJ": 83.1,
+        "epSrc": 86.5,
+        "epDer": 79.8,
+        "toolF1": 27.6,
+        "toolJ": 71.4,
+        "toolSrc": 76.2,
+        "toolDer": 60.5,
+        "avgF1": 47.7,
+        "avgJ": 66.4,
+        "avgSrc": 70.1,
+        "avgDer": 60.7
+      },
+      {
+        "id": "denseRag",
+        "seF1": 37.9,
+        "seJ": 42.0,
+        "seSrc": 46.9,
+        "seDer": 37.1,
+        "epF1": 77.2,
+        "epJ": 81.6,
+        "epSrc": 85.2,
+        "epDer": 78.0,
+        "toolF1": 27.2,
+        "toolJ": 69.5,
+        "toolSrc": 80.0,
+        "toolDer": 59.0,
+        "avgF1": 47.4,
+        "avgJ": 64.4,
+        "avgSrc": 70.7,
+        "avgDer": 58.0
+      },
+      {
+        "id": "bm25Rag",
+        "seF1": 36.2,
+        "seJ": 39.1,
+        "seSrc": 42.5,
+        "seDer": 35.6,
+        "epF1": 77.8,
+        "epJ": 82.8,
+        "epSrc": 87.5,
+        "epDer": 78.0,
+        "toolF1": 27.8,
+        "toolJ": 71.9,
+        "toolSrc": 77.2,
+        "toolDer": 60.5,
+        "avgF1": 47.3,
+        "avgJ": 64.6,
+        "avgSrc": 69.1,
+        "avgDer": 58.0
+      },
+      {
+        "id": "mem0",
+        "seF1": 40.6,
+        "seJ": 20.8,
+        "seSrc": 45.8,
+        "seDer": 29.5,
+        "epF1": 59.8,
+        "epJ": 25.3,
+        "epSrc": 61.5,
+        "epDer": 38.0,
+        "toolF1": 18.0,
+        "toolJ": 9.0,
+        "toolSrc": 59.8,
+        "toolDer": 13.5,
+        "avgF1": 39.5,
+        "avgJ": 18.4,
+        "avgSrc": 55.7,
+        "avgDer": 27.0
+      },
+      {
+        "id": "aMem",
+        "seF1": 47.2,
+        "seJ": 71.2,
+        "seSrc": 83.8,
+        "seDer": 58.5,
+        "epF1": 74.1,
+        "epJ": 75.5,
+        "epSrc": 85.5,
+        "epDer": 65.5,
+        "toolF1": 28.8,
+        "toolJ": 76.8,
+        "toolSrc": 84.2,
+        "toolDer": 60.2,
+        "avgF1": 50.0,
+        "avgJ": 74.5,
+        "avgSrc": 84.5,
+        "avgDer": 61.4
+      },
+      {
+        "id": "langmem",
+        "seF1": 41.5,
+        "seJ": 65.4,
+        "seSrc": 70.5,
+        "seDer": 60.4,
+        "epF1": 52.7,
+        "epJ": 57.2,
+        "epSrc": 59.2,
+        "epDer": 55.2,
+        "toolF1": 18.0,
+        "toolJ": 52.4,
+        "toolSrc": 54.5,
+        "toolDer": 50.2,
+        "avgF1": 37.4,
+        "avgJ": 58.3,
+        "avgSrc": 61.4,
+        "avgDer": 55.3
+      },
+      {
+        "id": "lightmem",
+        "seF1": 31.7,
+        "seJ": 48.1,
+        "seSrc": 56.0,
+        "seDer": 40.3,
+        "epF1": 40.9,
+        "epJ": 33.1,
+        "epSrc": 35.8,
+        "epDer": 30.5,
+        "toolF1": 15.1,
+        "toolJ": 32.2,
+        "toolSrc": 24.5,
+        "toolDer": 40.0,
+        "avgF1": 29.2,
+        "avgJ": 37.8,
+        "avgSrc": 38.8,
+        "avgDer": 36.9
+      },
+      {
+        "id": "powerMem",
+        "seF1": 33.8,
+        "seJ": 34.6,
+        "seSrc": 36.5,
+        "seDer": 32.8,
+        "epF1": 69.6,
+        "epJ": 69.9,
+        "epSrc": 64.8,
+        "epDer": 75.0,
+        "toolF1": 18.6,
+        "toolJ": 49.1,
+        "toolSrc": 51.2,
+        "toolDer": 47.0,
+        "avgF1": 40.7,
+        "avgJ": 51.2,
+        "avgSrc": 50.8,
+        "avgDer": 51.6
+      },
+      {
+        "id": "dune",
+        "seF1": 48.3,
+        "seJ": 58.3,
+        "seSrc": 85.5,
+        "seDer": 66.3,
+        "epF1": 73.7,
+        "epJ": 81.3,
+        "epSrc": 90.0,
+        "epDer": 89.3,
+        "toolF1": 34.0,
+        "toolJ": 68.0,
+        "toolSrc": 78.8,
+        "toolDer": 65.3,
+        "avgF1": 52.0,
+        "avgJ": 69.2,
+        "avgSrc": 84.8,
+        "avgDer": 73.6
+      }
+    ]
+  },
+  "secondary": {
+    "propagation": [
+      {
+        "id": "hashRag",
+        "seProp": 54.2,
+        "seOld": 12.8,
+        "epProp": 81.8,
+        "epOld": 6.0,
+        "toolProp": 67.5,
+        "toolOld": 0.0,
+        "avgProp": 67.8,
+        "avgOld": 6.3
+      },
+      {
+        "id": "denseRag",
+        "seProp": 47.3,
+        "seOld": 12.7,
+        "epProp": 79.8,
+        "epOld": 6.6,
+        "toolProp": 59.1,
+        "toolOld": 0.0,
+        "avgProp": 62.1,
+        "avgOld": 6.4
+      },
+      {
+        "id": "bm25Rag",
+        "seProp": 48.4,
+        "seOld": 15.3,
+        "epProp": 80.3,
+        "epOld": 7.0,
+        "toolProp": 67.6,
+        "toolOld": 0.0,
+        "avgProp": 65.4,
+        "avgOld": 7.4
+      },
+      {
+        "id": "mem0",
+        "seProp": 43.6,
+        "seOld": 20.8,
+        "epProp": 40.1,
+        "epOld": 35.8,
+        "toolProp": 19.7,
+        "toolOld": 0.0,
+        "avgProp": 34.5,
+        "avgOld": 18.9
+      },
+      {
+        "id": "aMem",
+        "seProp": 61.0,
+        "seOld": 6.5,
+        "epProp": 68.1,
+        "epOld": 13.8,
+        "toolProp": 58.8,
+        "toolOld": 0.0,
+        "avgProp": 62.6,
+        "avgOld": 6.8
+      },
+      {
+        "id": "langmem",
+        "seProp": 80.1,
+        "seOld": 5.3,
+        "epProp": 64.1,
+        "epOld": 9.1,
+        "toolProp": 57.3,
+        "toolOld": 0.0,
+        "avgProp": 67.2,
+        "avgOld": 4.8
+      },
+      {
+        "id": "lightmem",
+        "seProp": 59.3,
+        "seOld": 6.9,
+        "epProp": 35.7,
+        "epOld": 29.0,
+        "toolProp": 58.2,
+        "toolOld": 0.0,
+        "avgProp": 51.1,
+        "avgOld": 12.0
+      },
+      {
+        "id": "powerMem",
+        "seProp": 47.6,
+        "seOld": 15.8,
+        "epProp": 78.4,
+        "epOld": 13.0,
+        "toolProp": 51.7,
+        "toolOld": 0.0,
+        "avgProp": 59.2,
+        "avgOld": 9.6
+      },
+      {
+        "id": "dune",
+        "seProp": 53.8,
+        "seOld": 5.7,
+        "epProp": 87.2,
+        "epOld": 1.4,
+        "toolProp": 68.1,
+        "toolOld": 0.0,
+        "avgProp": 69.7,
+        "avgOld": 2.4
+      }
+    ],
+    "belief": [
+      {
+        "id": "dune",
+        "accuracyPct": 56.77
+      },
+      {
+        "id": "mem0",
+        "accuracyPct": 29.53
+      },
+      {
+        "id": "hashRag",
+        "accuracyPct": 36.75
+      },
+      {
+        "id": "denseRag",
+        "accuracyPct": 36.93
+      },
+      {
+        "id": "bm25Rag",
+        "accuracyPct": 36.75
+      },
+      {
+        "id": "aMem",
+        "accuracyPct": 37.04
+      },
+      {
+        "id": "langmem",
+        "accuracyPct": 37.04
+      },
+      {
+        "id": "lightmem",
+        "accuracyPct": 37.04
+      },
+      {
+        "id": "powerContext",
+        "accuracyPct": 36.75
+      }
+    ],
+    "external": [
+      {
+        "id": "memeCascade",
+        "dunePct": 8.54,
+        "bestBaselinePct": 5,
+        "outcome": "win"
+      },
+      {
+        "id": "memeDeletion",
+        "dunePct": 44.0,
+        "bestBaselinePct": 27,
+        "outcome": "win"
+      },
+      {
+        "id": "memoryAgentBenchSF",
+        "dunePct": 34.0,
+        "bestBaselinePct": 54,
+        "outcome": "loss"
+      }
+    ],
+    "componentAblation": [
+      {
+        "id": "dune",
+        "f1": 49.1,
+        "judge": 66.3,
+        "source": 81.5,
+        "derived": 51.0,
+        "joint": 42.0,
+        "prop": 51.5
+      },
+      {
+        "id": "withoutDependsOn",
+        "f1": 51.7,
+        "judge": 61.0,
+        "source": 80.0,
+        "derived": 42.0,
+        "joint": 35.0,
+        "prop": 43.8
+      },
+      {
+        "id": "withoutPropagation",
+        "f1": 52.3,
+        "judge": 61.0,
+        "source": 80.0,
+        "derived": 42.0,
+        "joint": 35.5,
+        "prop": 44.4
+      }
+    ],
+    "twoRoundAblation": [
+      {
+        "id": "singleActivity",
+        "source": 61.5,
+        "derived": 45.5,
+        "overall": 53.5
+      },
+      {
+        "id": "simpleInvalidation",
+        "source": 74.0,
+        "derived": 50.5,
+        "overall": 62.25
+      },
+      {
+        "id": "fullDune",
+        "source": 81.5,
+        "derived": 51.0,
+        "overall": 66.25
+      }
+    ],
+    "sensitivity": {
+      "supersedeWeight": [
+        {
+          "value": 1,
+          "source": 83,
+          "derived": 72,
+          "joint": 59,
+          "prop": 71.1
+        },
+        {
+          "value": 2,
+          "source": 81,
+          "derived": 73,
+          "joint": 60,
+          "prop": 74.1
+        },
+        {
+          "value": 4,
+          "source": 84,
+          "derived": 77,
+          "joint": 67,
+          "prop": 79.8
+        },
+        {
+          "value": 8,
+          "source": 85,
+          "derived": 79,
+          "joint": 69,
+          "prop": 81.2
+        },
+        {
+          "value": 16,
+          "source": 84,
+          "derived": 78,
+          "joint": 67,
+          "prop": 79.8
+        }
+      ],
+      "currentnessPrior": [
+        {
+          "value": 0.5,
+          "source": 84,
+          "derived": 75,
+          "joint": 65,
+          "prop": 77.4
+        },
+        {
+          "value": 1,
+          "source": 85,
+          "derived": 79,
+          "joint": 69,
+          "prop": 81.2
+        },
+        {
+          "value": 2,
+          "source": 84,
+          "derived": 76,
+          "joint": 64,
+          "prop": 76.2
+        },
+        {
+          "value": 3,
+          "source": 85,
+          "derived": 77,
+          "joint": 67,
+          "prop": 78.8
+        },
+        {
+          "value": 4,
+          "source": 81,
+          "derived": 74,
+          "joint": 61,
+          "prop": 75.3
+        }
+      ]
+    },
+    "cost": {
+      "dune": {
+        "answerCalls": 4,
+        "inputTokens": 11149.76,
+        "outputTokens": 683.86,
+        "graphSolveSec": 0.015601,
+        "retrievalSec": 0.000706,
+        "peakRssMiB": 1736.08,
+        "httpSeconds": 17.912,
+        "outputCapTokens": 256,
+        "truncations": 12
+      },
+      "bm25Rag": {
+        "answerCalls": 4,
+        "inputTokens": 3524.76,
+        "outputTokens": 108.22,
+        "graphSolveSec": 0.00013,
+        "retrievalSec": 0.000315,
+        "peakRssMiB": 758.44,
+        "httpSeconds": 10.667,
+        "outputCapTokens": 2048,
+        "truncations": 0
+      },
+      "scenarios": 50,
+      "responsesChecked": 200
+    }
+  },
+  "replay": {
+    "episodes": [
+      {
+        "id": "ep01",
+        "updated": true,
+        "writeBack": true,
+        "supersedes": true,
+        "dependsOn": true,
+        "recomputable": true
+      },
+      {
+        "id": "ep02",
+        "updated": true,
+        "writeBack": true,
+        "supersedes": true,
+        "dependsOn": true,
+        "recomputable": false
+      },
+      {
+        "id": "ep03",
+        "updated": true,
+        "writeBack": true,
+        "supersedes": false,
+        "dependsOn": true,
+        "recomputable": true
+      },
+      {
+        "id": "ep04",
+        "updated": true,
+        "writeBack": true,
+        "supersedes": false,
+        "dependsOn": true,
+        "recomputable": true
+      },
+      {
+        "id": "ep05",
+        "updated": true,
+        "writeBack": true,
+        "supersedes": true,
+        "dependsOn": true,
+        "recomputable": false
+      },
+      {
+        "id": "ep06",
+        "updated": true,
+        "writeBack": true,
+        "supersedes": false,
+        "dependsOn": true,
+        "recomputable": true
+      },
+      {
+        "id": "ep07",
+        "updated": true,
+        "writeBack": false,
+        "supersedes": true,
+        "dependsOn": true,
+        "recomputable": false
+      },
+      {
+        "id": "ep08",
+        "updated": true,
+        "writeBack": false,
+        "supersedes": false,
+        "dependsOn": true,
+        "recomputable": true
+      },
+      {
+        "id": "ep09",
+        "updated": true,
+        "writeBack": false,
+        "supersedes": true,
+        "dependsOn": true,
+        "recomputable": false
+      },
+      {
+        "id": "ep10",
+        "updated": true,
+        "writeBack": false,
+        "supersedes": false,
+        "dependsOn": true,
+        "recomputable": true
+      },
+      {
+        "id": "ep11",
+        "updated": false,
+        "writeBack": false,
+        "supersedes": false,
+        "dependsOn": true,
+        "recomputable": false
+      },
+      {
+        "id": "ep12",
+        "updated": true,
+        "writeBack": false,
+        "supersedes": true,
+        "dependsOn": false,
+        "recomputable": false
+      }
+    ],
+    "policies": [
+      "retrieveOnly",
+      "writeBackNoPropagation",
+      "singleActivity",
+      "simpleInvalidation",
+      "noDerivedEdge",
+      "fullPropagation"
+    ]
+  },
+  "notes": [
+    "DRM-bench contains 3,200 two-session scenarios (2,400 semantic, 400 episodic, 400 procedural) with two probes per round: a source probe and a derived probe.",
+    "All 16 results columns of the nine methods are stored; the four average columns and the four DUNE gap claims recompute from the fixture arithmetic.",
+    "Propagation accuracy and old-answer residual are recomputed per domain and on average; Tool residual is zero for every method while Tool derived accuracy is still at most 65.3.",
+    "The 12-episode replay is synthetic and exercises enforcement semantics of graph propagation; no model call, embedding or network access happens here.",
+    "Cost figures are the per-scenario Qwen-Flash token and latency profile on 50 DRM-SE scenarios; they pin the token ratio, not a currency claim."
+  ]
+}

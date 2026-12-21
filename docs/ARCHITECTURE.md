@@ -9137,3 +9137,55 @@ whose serialized bytes drifted.
 **Integration.** `package.json` adds `eval:memory-control-gate` and appends its `--check` command to
 the `check` chain; `eval/index.ts` re-exports the module; `coupling.ts` carries a deferral entry for
 `domain-guard`; `host-arms.yml` adds the two commands and 37 line greps. No package boundary moved.
+
+## R368 — derived-memory-maintenance-gate module
+
+**Layout.** `src/eval/derived-memory-maintenance-gate.ts` (2,070 lines: constants, strict
+validators, eleven reading blocks, 22 verdict cores, 37-line formatter),
+`src/eval/bin/derived-memory-maintenance-gate.ts` (114-line CLI with `--record/--write/--check`),
+tested by `src/eval/__tests__/derived-memory-maintenance-gate.test.ts` (813 lines / 15 tests). It
+shares `domain-guard.ts` (16 lines) with the other zero-call gates; dependencies are `node:crypto`
+and that guard, with zero model, embedding or network calls. Module measured 100/100/100/100 on
+statements, branches, functions and lines.
+
+**Why no new deferral.** The module stays scenario-free in its own source: every refusal of a
+downstream scenario keyword is delegated to `domain-guard.ts`, so the gate routes as `general` in
+`coupling.ts` and is not counted in the scenario-coupled share. The R368 coupling ledger stands at
+404 modules / 146,767 lines / coupledShare 0.3097, eval 264 / 107,254 / 61, deferred 65, adapter
+1,956 lines across 7 modules (1.3% of the production tree), core 0/84.
+
+**Input shape.** Top-level `schema` (`microglia.derived-memory-maintenance-gate/1`), `metric`
+(`memory-derived-update@source-vs-derived/1`), `source` (path + sha256), `reference` (paper
+metadata, ledger path + sha, 27 reported numbers), `thresholds` (177 keys of six kinds: string,
+percent, positiveInt, nonNegativeInt, positiveNumber), `dataset` (composition rows, audit pairs,
+taxonomy), `protocol` (22 config fields and 8 integrity fields), `primary` (nine methods × 16
+columns), `secondary` (propagation 9 × 8, belief 9, external 3 with win/loss outcome, component
+ablation 3 × 6, two-round ablation 3 × 3, sensitivity with two five-point sweeps, cost with two
+sides), `replay` (12 episodes with six boolean fields, six policy ids), and `notes`.
+
+**Readings.** Dataset composition per split and hop, audit means and max residual, taxonomy
+products and shares; protocol config and integrity equalities; primary averages per split and
+column with max residual, four DUNE gap claims, three baseline leads plus Tool derived lead,
+derived best-column count and minimum margin, baseline-derived-below-source count, DUNE
+source-minus-derived gap, PowerMem overage; propagation averages, DUNE propagation and old-answer
+residual, best SE propagation, Tool residual zero across nine methods while Tool derived stays
+below EP; belief lead; external win/win/loss outcome and gains; component ablation derived and
+source drops, F1 rise range, judge/joint/propagation drops; two-round sources/derived/overall with
+invalidation gaps; sensitivity default consistency and peaks, supersede low/high, prior λ_c = 4,
+plateau minimum; cost ratios, total tokens, RSS difference, truncation counts; and the 12-episode
+replay error sets and signatures.
+
+**Verdicts.** 22 and `replicationVerified`: dataset composition reconciles, annotation audit
+reconciles, scenario taxonomy balanced, protocol configuration pinned, writeback integrity holds,
+main table averages reconcile, DUNE gap claims hold, DUNE leads strongest baseline, DUNE leads
+every derived column, derived lags source mostly, propagation averages reconcile, propagation
+ordering holds, tool residual zero yet derived low, belief judge gap wide, external benchmarks
+mixed, component ablation separates derived from F1, two-round ablation reconciles, sensitivity
+peaks at default, cost profile quantified, replay retrieval-only fails on updates, replay writeback
+without propagation persists old, replay graph edges and full propagation clean. Each flips alone
+under one threshold or field perturbation. `checkDerivedMemoryMaintenanceGate` rebuilds from the
+fixture, rejects a wrong schema, and rejects any record whose serialized bytes drifted.
+
+**Integration.** `package.json` adds `eval:derived-memory-maintenance-gate` and appends its
+`--check` command to the `check` chain; `eval/index.ts` re-exports the module; `host-arms.yml` adds
+the two commands and 37 line greps. No package boundary moved.

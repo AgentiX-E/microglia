@@ -1,0 +1,64 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R368",
+  "paper": {
+    "title": "DUNE: Keeping Derived Memories Consistent with Changing Facts",
+    "authors": [
+      "Kexin Ma",
+      "Meng Zhang",
+      "Shenglin Chen",
+      "Changwu Zhang",
+      "Shixuan Liu",
+      "Ruochun Jin"
+    ],
+    "arxiv": "arXiv:2612.03740v1",
+    "url": "https://arxiv.org/abs/2612.03740",
+    "submitted": "2026-12-02",
+    "venue": "arXiv preprint (cs.AI)"
+  },
+  "protocol": {
+    "answerModel": "Qwen-Flash",
+    "memoryModel": "Qwen-Flash",
+    "judgeModel": "GLM-5.3",
+    "sensitivityModel": "Claude Haiku 4.5",
+    "topK": 10,
+    "rounds": 2,
+    "probesPerRound": 2,
+    "duneWeights": {
+      "lambdaV": 1,
+      "lambdaC": 1,
+      "sup": 1,
+      "con": 0.8,
+      "dep": 12,
+      "sus": 8
+    },
+    "maxIterations": 200,
+    "tolerance": 1e-05,
+    "benchmark": "DRM-bench",
+    "scenarios": 3200,
+    "qaPerRound": 6400,
+    "beliefQueries": 1744,
+    "ablationScenarios": 200,
+    "sensitivityScenarios": 100,
+    "costScenarios": 50
+  },
+  "discoveries": [
+    "D1: DUNE keeps derived memories consistent by propagating source updates over a validity/currentness graph; averaged F1, judge, source-update and derived-update gains are 9.6, 14.8, 22.2 and 22.5 points over eight baselines.",
+    "D2: Removing depends-on edges or propagation drops derived-update accuracy by 9.0 points while source-update drops only 1.5 and answer F1 rises by 2.6-3.2; F1 alone cannot see a wrong revision.",
+    "D3: Every baseline except PowerMem scores lower on derived update than on source update (average gap 6.1-28.7 points); maintaining the source is the easy half.",
+    "D4: On Tool memory the old-answer residual is 0 for all nine methods, yet the best derived-update is 65.3; remaining errors are revision failures, not literal old-answer reuse.",
+    "D5: On 50 DRM-SE scenarios DUNE uses 3.16x the input tokens and 6.32x the output tokens of BM25 RAG (17.912s vs 10.667s HTTP sum) and truncates 12 of 200 responses at a 256-token cap.",
+    "D6: A two-round 200-scenario ablation shows simple downstream invalidation nearly matches DUNE on derived accuracy (50.5 vs 51.0) but loses 7.5 points of source accuracy.",
+    "D7: Sensitivity peaks at the default (lambda_c=1, w_sus=8): derived accuracy is 79 there, 72 at w_sus=1, 78 at w_sus=16 and 74 at lambda_c=4.",
+    "D8: On belief_r (1,744 queries) DUNE leads the best baseline 56.77 vs 37.04; on MEME it wins Cascade (8.54 vs 5) and Deletion (44 vs 27), while on MemoryAgentBench single-session fact it loses 34 vs 54.",
+    "D9: The 12-episode replay separates a retrieval-only policy (11 errors) from writeback without propagation (6), single activity (6), simple invalidation (6) and missing derived edges (10); full propagation has 0 errors and the six policies leave six distinct error signatures.",
+    "D10: The gate is zero-call and recomputable byte for byte; the published table values remain reference only and the replay is synthetic."
+  ],
+  "notes": [
+    "DRM-bench contains 3,200 two-session scenarios (2,400 semantic, 400 episodic, 400 procedural) with two probes per round: a source probe and a derived probe.",
+    "All 16 results columns of the nine methods are stored; the four average columns and the four DUNE gap claims recompute from the fixture arithmetic.",
+    "Propagation accuracy and old-answer residual are recomputed per domain and on average; Tool residual is zero for every method while Tool derived accuracy is still at most 65.3.",
+    "The 12-episode replay is synthetic and exercises enforcement semantics of graph propagation; no model call, embedding or network access happens here.",
+    "Cost figures are the per-scenario Qwen-Flash token and latency profile on 50 DRM-SE scenarios; they pin the token ratio, not a currency claim."
+  ]
+}

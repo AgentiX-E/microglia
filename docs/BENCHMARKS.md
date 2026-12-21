@@ -718,3 +718,37 @@ benchmark; the 12-episode replay is a deterministic synthetic control state mach
 ChatGPT, Claude, mem0, MemOS, A-Mem, LangMem or Letta. The paper reports no token or dollar cost
 ledger, so no cost or CNY claim is made here. The gate costs nothing to run: no model call, no
 embedding, no network.
+
+## R368 — DRM-bench derived-memory maintenance gate readout
+
+**Benchmark.** DRM-bench (arXiv 2612.03740v1): 3,200 two-round scenarios — SE 2,400 (12 categories
+× 200, derived hop 3), EP 400 (5 source classes, 5 downstream classes, 22 activities, 7 evidence
+families, hop 3), Tool 400 (20 categories, hop 2); two probes per round, 6,400 QA pairs
+(4,800 / 800 / 800 per round); uniqueness 93.00 / 99.75 / 97.25%; duplication 24.69 / 0.80 /
+5.67%; 30.67% multi-update, 18% uncertainty-aware; graph audit 40 scenarios / 2 annotators /
+50 spot checks: node 56.16, edge 37.38.
+
+**Readings replayed by the gate (published numbers are reference only).** Table 3 nine methods ×
+16 columns recompute with a maximum average residual of 0.033pp; Table 7 propagation with 0.033pp;
+DUNE gains +9.6 F1 / +14.8 judge / +22.2 source / +22.5 derived; leads over the strongest baseline
++2.0 / +0.3 / +12.2 / +4.8; first in all four derived columns with minimum margin 4.8; 7 of 8
+baselines derived-below-source (PowerMem overage 0.8); DUNE source-minus-derived gap 11.2. Tool
+old-answer residual is 0 for all nine methods yet Tool derived max is 65.3 below EP's 89.3. Belief
+56.77 vs 37.04 (lead 19.73pp, min 29.53). External cases win / win / loss: MEME Cascade 8.54 vs 5,
+MEME Deletion 44 vs 27, MemoryAgentBench SF 34 vs 54. Component ablation removes depends-on or
+propagation: derived drop 9.0, source drop 1.5, F1 rise 2.6–3.2, judge drop 5.3, joint drop
+6.5–7.0, propagation drop 7.1–7.7. Two-round ablation: single 61.5 / 45.5 / 53.5, simple
+invalidation 74 / 50.5 / 62.25, full DUNE 81.5 / 51 / 66.25. Sensitivity peaks at the default
+(λ_c = 1, w_sus = 8): derived 79, propagation 81.2, plateau min 77, w_sus = 1→72, λ_c = 4→74.
+
+**Cost profile (Table 8, 50 DRM-SE scenarios, Qwen-Flash, per-scenario two-round average).**
+DUNE: 4 answer calls, 11,149.76 input / 683.86 output tokens, graph + solve 0.015601 s, retrieval
+0.000706 s, peak RSS 1,736.08 MiB, HTTP sum 17.912 s, output cap 256, 12 of 200 responses
+truncated. BM25 RAG: 4 calls, 3,524.76 / 108.22 tokens, 758.44 MiB, 10.667 s, cap 2,048, 0
+truncated. Ratios 3.16× input, 6.32× output, 3.26× total (11,833.62 vs 3,632.98), 1.68× HTTP,
+977.64 MiB more RSS. The paper reports no dollar or CNY ledger; no currency claim is made here.
+
+**Position and honesty.** microglia makes no public leaderboard claim and has no rank in DRM-bench;
+the 12-episode replay is a deterministic synthetic graph state machine, not a run of DUNE, the
+eight baselines or DRM-bench. The gate costs nothing to run: no model call, no embedding, no
+network.

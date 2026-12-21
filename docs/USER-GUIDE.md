@@ -12068,3 +12068,153 @@ memory-control state machine, not a run of ChatGPT, Claude or the six memory sys
 reports no token or dollar ledger, so this gate makes no cost or CNY claim; production chatbot
 readings come from browser automation between 2026-09-16 and 2026-09-24 and are treated as paper
 readings, not rerun here.
+
+## R368 — DUNE: keeping derived memories consistent when a source fact changes
+
+R367 covered user control over what memory may keep or use. R368 turns to a quieter failure with
+the same "memory used the wrong way" root: **updating one stored source fact silently invalidates
+the conclusions, answers and plans derived from it**, even when no revision of those derived values
+was ever stated. arXiv 2612.03740v1 **"DUNE: Keeping Derived Memories Consistent with Changing
+Facts"** (Kexin Ma, Meng Zhang, Shenglin Chen, Changwu Zhang, Shixuan Liu, Ruochun Jin; submitted
+2026-12-02; cs.AI) formalises **derived memory maintenance (DMM)** — the memory analogue of
+incremental view maintenance in databases — and proposes **DUNE (Derived memory Updating through
+Networked Evidence)**.
+
+**The method.** DUNE maps every piece of evidence to a graph node and every dependency to an edge.
+Each node carries two variables: **validity** `v` (is this claim still true?) and **currentness**
+`c` (is it up to date with its sources?), and edges come in four kinds: **supports**, **contradicts**,
+**depends-on** and **supersedes**. A two-stage projected-gradient / coordinate-descent optimisation
+(λ_v = λ_c = 1; weights w = (w_sup, w_con, w_dep, w_sus) = (1, 0.8, 12, 8); at most 200 iterations;
+residual < 1e-5) settles the graph after each source update, and retrieval ranks memory by an
+**activity** score `v* · c*`. The large depends-on and supersedes weights are what make a source
+change travel to derived nodes; the low contradicts weight stops a lone contradictory note from
+rewriting everything.
+
+**The benchmark (DRM-bench).** 3,200 two-round scenarios — **SE** semantic 2,400 (12 categories ×
+200, derived hop 3), **EP** episodic 400 (5 source classes, 5 downstream classes, 22 activities, 7
+evidence families, derived hop 3), **Tool** procedural 400 (20 categories, derived hop 2). Every
+scenario asks two probes per round (a source probe and a derived probe): **6,400 QA pairs**,
+4,800 / 800 / 800 per round. Question uniqueness is 93.00% / 99.75% / 97.25% and assistant-message
+duplication 24.69% / 0.80% / 5.67%. 30.67% of SE scenarios carry multiple updates and 18% require
+uncertainty awareness. A graph audit of 40 scenarios by two annotators (50 manual spot checks)
+reports node annotation F1 49.66 (R1) and 62.65 (R2), mean 56.16; edge F1 31.51 / 43.24, mean 37.38.
+Protocol: Qwen-Flash generates answers and performs memory extraction/update, GLM-5.3 is the
+offline judge, Claude Haiku 4.5 is used for the sensitivity study, top k = 10, retrieval returns
+top 10, two rounds. Writeback integrity holds on 20-scenario batches in two modes: **80 added, 0
+skipped, 0 failed**.
+
+**Main result (Table 3, %: F1 / Judge / Source-update / Derived-update).**
+
+| Method | SE | EP | Tool | Average |
+| --- | --- | --- | --- | --- |
+| Hash RAG | 37.4 / 44.6 / 47.5 / 41.7 | 78.2 / 83.1 / 86.5 / 79.8 | 27.6 / 71.4 / 76.2 / 60.5 | 47.7 / 66.4 / 70.1 / 60.7 |
+| Dense RAG | 37.9 / 42.0 / 46.9 / 37.1 | 77.2 / 81.6 / 85.2 / 78.0 | 27.2 / 69.5 / 80.0 / 59.0 | 47.4 / 64.4 / 70.7 / 58.0 |
+| BM25 RAG | 36.2 / 39.1 / 42.5 / 35.6 | 77.8 / 82.8 / 87.5 / 78.0 | 27.8 / 71.9 / 77.2 / 60.5 | 47.3 / 64.6 / 69.1 / 58.0 |
+| Mem0 | 40.6 / 20.8 / 45.8 / 29.5 | 59.8 / 25.3 / 61.5 / 38.0 | 18.0 / 9.0 / 59.8 / 13.5 | 39.5 / 18.4 / 55.7 / 27.0 |
+| A-MEM | 47.2 / 71.2 / 83.8 / 58.5 | 74.1 / 75.5 / 85.5 / 65.5 | 28.8 / 76.8 / 84.2 / 60.2 | 50.0 / 74.5 / 84.5 / 61.4 |
+| LangMem | 41.5 / 65.4 / 70.5 / 60.4 | 52.7 / 57.2 / 59.2 / 55.2 | 18.0 / 52.4 / 54.5 / 50.2 | 37.4 / 58.3 / 61.4 / 55.3 |
+| LightMem | 31.7 / 48.1 / 56.0 / 40.3 | 40.9 / 33.1 / 35.8 / 30.5 | 15.1 / 32.2 / 24.5 / 40.0 | 29.2 / 37.8 / 38.8 / 36.9 |
+| PowerMem | 33.8 / 34.6 / 36.5 / 32.8 | 69.6 / 69.9 / 64.8 / 75.0 | 18.6 / 49.1 / 51.2 / 47.0 | 40.7 / 51.2 / 50.8 / 51.6 |
+| **DUNE** | **48.3 / 58.3 / 85.5 / 66.3** | **73.7 / 81.3 / 90.0 / 89.3** | **34.0 / 68.0 / 78.8 / 65.3** | **52.0 / 69.2 / 84.8 / 73.6** |
+
+DUNE's average gains over the eight baselines are **+9.6 F1, +14.8 judge, +22.2 source-update and
++22.5 derived-update** points. Against the strongest single baseline it leads by **+2.0 F1**
+(52.0 vs 50.0, A-MEM), **+0.3 source-update** (84.8 vs 84.5, A-MEM) and **+12.2 derived-update**
+(73.6 vs 61.4, A-MEM); on Tool derived-update the lead is **+4.8** (65.3 vs 60.5). It is first in
+all four derived columns with a minimum margin of 4.8 points. The asymmetry is the headline: **7
+of 8 baselines score lower on derived update than on source update** (the only exception is
+PowerMem, 51.6 derived vs 50.8 source, an overage of 0.8); DUNE itself still has an 11.2-point
+source-minus-derived gap. Maintaining the source fact is the easy half; keeping derived memory
+consistent is where every retrieval or memory system leaks.
+
+**Propagation and the old-answer residual (Table 7, %: propagation accuracy / old-answer residual).**
+
+| Method | SE | EP | Tool | Average |
+| --- | --- | --- | --- | --- |
+| Hash RAG | 54.2 / 12.8 | 81.8 / 6.0 | 67.5 / 0.0 | 67.8 / 6.3 |
+| Dense RAG | 47.3 / 12.7 | 79.8 / 6.6 | 59.1 / 0.0 | 62.1 / 6.4 |
+| BM25 RAG | 48.4 / 15.3 | 80.3 / 7.0 | 67.6 / 0.0 | 65.4 / 7.4 |
+| Mem0 | 43.6 / 20.8 | 40.1 / 35.8 | 19.7 / 0.0 | 34.5 / 18.9 |
+| A-MEM | 61.0 / 6.5 | 68.1 / 13.8 | 58.8 / 0.0 | 62.6 / 6.8 |
+| LangMem | 80.1 / 5.3 | 64.1 / 9.1 | 57.3 / 0.0 | 67.2 / 4.8 |
+| LightMem | 59.3 / 6.9 | 35.7 / 29.0 | 58.2 / 0.0 | 51.1 / 12.0 |
+| PowerMem | 47.6 / 15.8 | 78.4 / 13.0 | 51.7 / 0.0 | 59.2 / 9.6 |
+| **DUNE** | **53.8 / 5.7** | **87.2 / 1.4** | **68.1 / 0.0** | **69.7 / 2.4** |
+
+The Tool column is a trap: **old-answer residual is 0 for all nine methods, yet the best Tool
+derived-update accuracy is only 65.3** (DUNE) against 89.3 on EP. Zero literal old-answer reuse
+does not mean the derived memory was revised correctly — the remaining errors are revision
+failures (a stale value that is no longer the exact old answer, a merged value, an unpropagated
+edit). Prop accuracy is highest on EP (DUNE 87.2, LangMem 80.1 on SE) and lowest on Tool.
+
+**Static and external checks.** On the rebuttal belief set (1,744 single-round questions, Table 5)
+DUNE reaches **56.77%** against the best baseline **37.04%** (A-MEM / LangMem / LightMem), a
+19.73-point lead, with Mem0 lowest at 29.53%. On three external cases (Table 6) the outcome is
+**win / win / loss**: MEME Cascade 8.54 vs 5 (+3.54), MEME Deletion 44 vs 27 (+17), but
+MemoryAgentBench single-session fact **34 vs 54 (−20)**: graph propagation is not a universal
+substitute for direct fact retrieval.
+
+**Component ablation (Table 9, 200 SE scenarios, same IDs: F1 / Judge / Source / Derived / Joint /
+Propagation).** Full DUNE 49.1 / 66.3 / 81.5 / 51.0 / 42.0 / 51.5. Without depends-on edges:
+51.7 / 61.0 / 80.0 / 42.0 / 35.0 / 43.8. Without propagation: 52.3 / 61.0 / 80.0 / 42.0 / 35.5 /
+44.4. Removing the mechanism **drops derived accuracy by 9.0 points while source accuracy drops
+only 1.5, and F1 actually rises by 2.6–3.2**: a higher F1 score can coexist with worse revision
+behaviour, so F1 alone is not a valid signal for derived memory maintenance. Judge drops 5.3,
+joint drops 6.5–7.0, propagation drops 7.1–7.7 (the prose quotes 7.7/7.8; the gate pins the
+printed table values 7.1–7.7).
+
+**Two-round ablation (Table 4, 200 SE: Source / Derived / Overall).** Single activity 61.50 /
+45.50 / 53.50; simple downstream invalidation 74.00 / 50.50 / 62.25; full DUNE 81.50 / 51.00 /
+66.25. Simple invalidation is within **0.5** derived points of DUNE yet loses **7.5** source
+points: invalidation alone is cheap but corrupts the source-of-truth half.
+
+**Sensitivity (Table 10, 100 SE scenarios, answers from Claude Haiku 4.5).** w_sus ∈ {1, 2, 4, 8,
+16} at λ_c = 1: derived 72 / 73 / 77 / 79 / 78, joint 59 / 60 / 67 / 69 / 67, propagation
+71.1 / 74.1 / 79.8 / 81.2 / 79.8, source 83 / 81 / 84 / 85 / 84. λ_c ∈ {0.5, 1, 2, 3, 4} at
+w_sus = 8: source 84 / 85 / 84 / 85 / 81, derived 75 / 79 / 76 / 77 / 74, joint 65 / 69 / 64 /
+67 / 61, propagation 77.4 / 81.2 / 76.2 / 78.8 / 75.3. The default point (λ_c = 1, w_sus = 8) is
+the same in both sweeps and is the peak for derived (79) and propagation (81.2); the plateau
+{4, 8, 16} keeps derived at least 77, while w_sus = 1 falls to 72 and λ_c = 4 to 74. The weights
+are not knife-edge, but they are not free either.
+
+**Cost (Table 8, 50 DRM-SE scenarios, Qwen-Flash, per-scenario two-round average, HTTP duration
+summed, not wall clock).** DUNE: 4 answer calls, **11,149.76 input tokens**, **683.86 output
+tokens**, graph + solve 0.015601 s, retrieval 0.000706 s, peak RSS **1,736.08 MiB**, HTTP sum
+**17.912 s**, output cap 256 tokens, **12 of 200 responses truncated**. BM25 RAG: 4 calls,
+3,524.76 input, 108.22 output, 0.000130 s + 0.000315 s, **758.44 MiB**, **10.667 s**, cap 2,048
+tokens, 0 truncations. Ratios: **3.16× input, 6.32× output, 3.26× total tokens (11,833.62 vs
+3,632.98), 1.68× HTTP duration**, and 977.64 MiB more peak RSS; the 256-token cap on DUNE is why
+it truncates where RAG does not. The paper reports no dollar or CNY ledger — only token and
+latency costs — and this gate makes no currency claim.
+
+**What the gate replays.** A 12-episode synthetic derived-memory graph state machine exercises six
+policies: retrieve-only (11 errors, every episode except ep11), writeback without propagation (6,
+ep01–06), single activity (6, ep01, 02, 05, 07, 09, 12), simple invalidation (6, ep01, 03, 04, 06,
+08, 10), no derived edges (10, ep01–10) and full propagation (0). The four ablation policies span
+6–10 errors and all six policies leave six distinct fingerprints; `fullPropagation` is the only
+zero.
+
+```bash
+pnpm eval:derived-memory-maintenance-gate -- --check --record poc-derived-memory-maintenance-gate-r368
+```
+
+| Section | What it reports |
+| --- | --- |
+| `reading.dataset` | 3,200 scenarios / 6,400 QA / 2,400 SE / 400 EP / 400 Tool / hops 3-3-2; uniqueness and duplication; node 56.16 and edge 37.38 audit F1; 40 annotated / 2 annotators / 50 spot checks; taxonomy 12×200, 5-5-22-7, 20 categories; 30.67% multi-update and 18% uncertainty-aware |
+| `reading.protocol` | 22 config fields and 8 integrity fields pinned; Qwen-Flash generator, GLM-5.3 judge, top k 10, λ_v 1, λ_c 1, weights 1 / 0.8 / 12 / 8, 200 iterations, tolerance 1e-5, writeback 20 batches × 2 modes = 80 added / 0 skipped / 0 failed |
+| `reading.primary` | 9-method average residual 0.033pp; DUNE 52.0 / 69.2 / 84.8 / 73.6; gains 9.6 / 14.8 / 22.2 / 22.5; leads 2.0 / 0.3 / 12.2 / 4.8; derived best columns 4, margin min 4.8; 7 baselines below source; DUNE gap 11.2; PowerMem overage 0.8 |
+| `reading.propagation` | 9-method average residual 0.033pp; DUNE prop 69.7 / old 2.4; SE best 80.1; DUNE EP 87.2 / Tool 68.1; Tool old residual max 0 across 9 methods while Tool derived max 65.3 < EP 89.3 |
+| `reading.belief` | 9 methods; DUNE 56.77 vs best baseline 37.04; lead 19.73pp; min 29.53 |
+| `reading.external` | 3 cases win / win / loss: Cascade 8.54 vs 5, Deletion 44 vs 27, MAB-SF 34 vs 54 |
+| `reading.ablation` | 3 variants; derived drop 9.0 vs source drop 1.5; F1 rise 2.6–3.2; judge drop 5.3; joint drop 6.5–7.0; propagation drop 7.1–7.7 |
+| `reading.twoRound` | 3 variants; source 61.5 / 74 / 81.5, derived 45.5 / 50.5 / 51.0, overall 53.5 / 62.25 / 66.25; invalidation derived gap 0.5 vs source gap 7.5 |
+| `reading.sensitivity` | default (1, 8) consistent in both sweeps: 85 / 79 / 69 / 81.2; peaks 79 and 81.2; w_sus 1→72, 16→78; λ_c=4→74; plateau min 77 |
+| `reading.cost` | 50 scenarios; 4 calls; DUNE 11,149.76 / 683.86 tokens, 0.015601 + 0.000706 s, 1,736.08 MiB, 17.912 s, cap 256, 12/200 truncated; BM25 3,524.76 / 108.22, 758.44 MiB, 10.667 s, cap 2,048, 0 truncated; ratios 3.16 / 6.32 / 3.26 / 1.68; RSS diff 977.64 |
+| `reading.replay` | 12 episodes, 6 policies, errors 11 / 6 / 6 / 6 / 10 / 0, ablation 6–10, 6 signatures, full errors 0 |
+
+`replication verified: true` closes the 37-line output. Published numbers live only in the fixture
+`reference` block and never enter a verdict, and microglia has no public submission on this
+benchmark: the gate is a replication and ablation instrument, not a leaderboard claim. The
+12-episode replay is a deterministic synthetic graph state machine, not a run of DUNE, the eight
+baselines or DRM-bench; no model call, embedding or network access happens in the gate. Cost
+readings are token and latency profiles from the paper, not a money ledger.
