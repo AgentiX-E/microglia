@@ -1,0 +1,61 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R369",
+  "paper": {
+    "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
+    "authors": [
+      "Dongyang Fan",
+      "Alex Gronskiy",
+      "JP Vasseur",
+      "Besmira Nushi"
+    ],
+    "arxiv": "arXiv:2612.10884v1",
+    "url": "https://arxiv.org/abs/2612.10884",
+    "submitted": "2026-12-07",
+    "venue": "arXiv preprint (cs.LG)"
+  },
+  "protocol": {
+    "benchmark": "DejaVuBench",
+    "suites": 6,
+    "tasksTotal": 2017,
+    "tasksCore": 1747,
+    "streamTokensM": [
+      6,
+      35
+    ],
+    "seeds": 3,
+    "models": 9,
+    "mainModels": 7,
+    "marathonModels": 6,
+    "maxAttempts": 10,
+    "compactionPct": 75,
+    "topKNotes": 10,
+    "arms": [
+      "control",
+      "icl",
+      "fileStore",
+      "mem0",
+      "claudeCode",
+      "codex"
+    ]
+  },
+  "discoveries": [
+    "D1: Memory arms average at most +2.43 pass points over control across 21 model-suite cells (ICL 2.43, file store 0.03, mem0 1.45) while winning only 12-13 of 21 cells.",
+    "D2: Seed variance explodes with memory: max pass-rate std 40.99 vs 4.48 for control (9.15x); 18 of 63 memory cells sit at or above 10 points and no control cell reaches 5.",
+    "D3: External memory cuts input tokens (file store 0.62x, mem0 0.77x) but 6-7 of 21 cells lose pass rate while saving tokens; ICL inflates input 3.36x for +2.43 pass and loses 8.13 on DABStep.",
+    "D4: File store on APIArch drops pass rate 13.78 points (49.58 to 35.80) while using 0.60x input tokens; memory can make an agent efficient at an unsuccessful approach.",
+    "D5: PolicyDesk lesson groups: file store minus control averages +13.25 points (7/7 models positive, 15/21 seeds), mem0 minus control +9.06 (6/7, 16/21), mem0 minus file store -4.19 (2/7, 11/21).",
+    "D6: SWE-Marathon oracle vs binary feedback gains 20.0-46.7 points in all 12 model-arm cells (file average 67.77 vs 38.92; ICL 71.12 vs 41.10); file store plus oracle beats Best-of-N in 5/6 models, file plus binary in 1/6.",
+    "D7: Seed case studies: file store seed range reaches 100 points (DABStep total fees 0/98/100), mem0 89, ICL 0 across all three cases, control at most 14.",
+    "D8: Mem0 extractor ablation: a stronger extractor (GPT-6.1-Sol vs GPT-6-Luna) shifts mean pass by -6.8 (63.3 vs 56.4) with seed spread up to 44.2, smaller than the seed variation.",
+    "D9: Audit constants: over 10k memory events judged, >15 compactions without observed pass decline, >80% helpful reads restore progress, 93,869 rollouts audited, 45/54 runs reward leak, 103/120 control tasks read a leaked rule, 102-user survey names compaction degradation as top failure.",
+    "D10: The gate is zero-call and recomputable byte for byte; published values remain reference only and the replay is synthetic."
+  ],
+  "notes": [
+    "DejaVuBench contains six task suites: DABStep 447, PolicyDesk 1,000 (900 core + 100 interruptions), APIArch 500 (400 core + 100 noise), SBV-Hard 45, EdgeBench-Lite 10 and SWE-Marathon 15.",
+    "Tables 2 and 5-7 are cross-checked: every 1-decimal main-table cell rounds the 2-decimal detailed table within 0.06.",
+    "Tables 8, 9, 10-12 and 13 are recomputed from per-model gaps, per-arm tokens and pass rates, per-seed case cells and extractor seeds.",
+    "The 12-episode replay is synthetic and tests memory reuse policies on scope, staleness and feedback; no model call, embedding or network access happens here.",
+    "Token readings are input/output tokens per recorded task in thousands from the paper tables and make no currency claim."
+  ]
+}

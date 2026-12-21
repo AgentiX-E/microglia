@@ -12218,3 +12218,107 @@ benchmark: the gate is a replication and ablation instrument, not a leaderboard 
 12-episode replay is a deterministic synthetic graph state machine, not a run of DUNE, the eight
 baselines or DRM-bench; no model call, embedding or network access happens in the gate. Cost
 readings are token and latency profiles from the paper, not a money ledger.
+
+## R369 — DejaVuBench: do agents learn from experience over ultra-long horizons?
+
+R368 covered derived-memory consistency after a source fact changes. R369 turns to the question the
+whole memory campaign rests on: **does carrying experience across tasks and retries actually raise
+task success, and at what token price?** arXiv 2612.10884v1 **"DejaVuBench: Do Agents Learn from
+Experience over Ultra-Long Horizons?"** (Dongyang Fan, Alex Gronskiy, JP Vasseur, Besmira Nushi;
+submitted 2026-12-07; cs.LG; arXiv preprint; code and tasks promised "soon", not public) builds a
+2,017-task benchmark with 6-35M new-token streams and measures the outcome and token cost of four
+memory arms against a control.
+
+**The benchmark.** Six suites in two settings. **Cross-task, 1,947 tasks**: DABStep 447 (seven
+files of analytical questions), PolicyDesk 1,000 (900 core operating tickets plus 100 irrelevant
+interruptions; 22 lessons; policy changes at 90/300/600/800; 900 core), APIArch 500 (400 core plus
+100 noise: 35 routine account labels, 25 invoice input errors, 25 one-offs, 15 temporary overrides;
+10 business formulas and 18 reusable skills; four phases 60/100/140/100). **Cross-attempt, 70
+tasks**: SBV-Hard 45 (SWE-Bench-Verified hard; 12 Python repos), EdgeBench-Lite 10 (10 of 51
+source tasks), SWE-Marathon 15 (15 of 20 v1.1 tasks, CPU-only). Streams add **6-35M new tokens**
+per run; 3 seeds; at most 10 attempts; compaction triggers at **75% of the window**; Mem0 retrieves
+**top-10 notes**. Nine models appear overall; the main table has seven: Claude-Sonnet-5.5,
+GPT-6.1-Sol, DeepSeek-V4.1-Flash-1017, Claude-Haiku-5.5, GPT-6-Luna, Qwen3.8-27B and
+Nemotron-3.5-Super-VL (GPT-6-Astra and Claude-Opus-5.5 join cross-attempt and the marathon).
+Arms: control, ICL, a file store and Mem0 per model, plus two native harnesses (Claude Code for
+Sonnet-5.5, Codex for GPT-6.1-Sol).
+
+**Main result (Table 2 across 21 model-suite cells).** Memory barely moves success on average:
+ICL **+2.43 pass points** (12/21 wins), file store **+0.03** (13/21), Mem0 **+1.45** (13/21);
+every average is at most 2.5 points. Seed variance explodes: the maximum memory-arm pass std is
+**40.99** against **4.48** for control (ratio 9.15); **18 of 63** memory cells have std at least 10
+against **0 of 21** control cells at 5. Outcomes are path-dependent. External storage does cut
+input tokens - file **0.62x**, Mem0 **0.77x**, output 0.38x and 0.71x - while ICL **inflates input
+3.36x**. The token saving is not a success gain: **6 file cells and 7 Mem0 cells spend fewer
+input tokens and score lower** (ICL 1); efficient cells (fewer tokens, higher pass) are 2 / 9 / 10.
+Per suite, ICL is **-8.13** on DABStep but **+8.68** on PolicyDesk and **+6.73** on APIArch, at
+**2.46x / 6.28x / 3.07x** input tokens. File store is **+0.58** on DABStep, **+13.31** on
+PolicyDesk, and **collapses on APIArch to 35.80 from 49.58 (-13.78)**.
+
+**Lesson gaps (Table 8, file - control / Mem0 - control / Mem0 - file).** Mean gaps are
+**+13.25 / +9.06 / -4.19**; positive models 7 / 6 / 2, positive seeds 15 / 16 / 11 of 21. The
+benefit is heterogeneous: DeepSeek +37.83 / +11.59 / -26.24, Nemotron +23.59 / +29.84 / +6.25,
+GPT-6.1-Sol +2.12 / +12.25 / +10.13, Claude-Haiku +16.96 / +9.26 / -7.70, Qwen +6.31 / -2.15 /
+-8.46, Sonnet +2.12 / +1.69 / -0.43, Luna +3.81 / +0.96 / -2.85.
+
+**SWE-Marathon cross-attempt (Table 9, 15 tasks).** Feedback detail decides whether memory helps.
+Average pass with **oracle (detailed) feedback**: file 67.77, ICL 71.12; with **binary feedback**:
+file 38.92, ICL 41.10 - gains **+28.85 / +30.02**, positive in **12 of 12** model cells with a
+minimum gain of **6.7** points. Best-of-N averages 45.55: file-oracle beats it in 5/6 (1 tie, avg
++22.22), ICL-oracle in 6/6 (avg +25.57), but file-binary wins only **1/6** (2 ties, avg -6.63) and
+uses fewer tokens in only 3/6 (file-oracle 5/6). Retrying with weak feedback is not experience.
+
+**Seed-case variance (Tables 10-12).** Three slice cases over seeds 42/43/44: fees (45 tasks)
+ranges file 100, Mem0 89, ICL 0, control 4; feeIds (45) 100 / 9 / 0 / 2; rebate (88) 80 / 48 / 0 /
+14. Mean ranges 93.33 / 48.67 / 6.67; ICL has zero range in all 3 cases, memory arms positive in
+all 6 case-arm pairs, control at most 14.
+
+**Extractor capability is not the bottleneck (Table 13, PolicyDesk 900 core, Sonnet agent).**
+A stronger extractor (Sol) scores lower than Luna: printed means 56.4 vs 63.3 (delta **-6.8**),
+per-seed 82.1 / 37.9 / 49.3 vs 80.3 / 54.9 / 54.6; computed means 56.43 and 63.27 (delta -6.83),
+spreads 44.2 vs 25.7. Seed 44 prints -5.2 while 49.3 - 54.6 = -5.3; the gate pins -5.3.
+
+**Audit constants.** More than **10,000** memory events LLM-judged; more than **15** compactions
+observed with no pass decline; more than **80%** helpful reads restore progress; **93,869**
+rollouts audited; the control loophole is probed in **80%** of DeepSeek control tasks; reward leak
+in **45 of 54** runs (83.33%); rule reads in **103 of 120** tasks (85.83%); a **102**-user survey
+ranks compaction degradation the top failure.
+
+**Comparison landscape (Table 3, 13 benchmarks).** `DejaVuBench` is the first listed benchmark that
+is simultaneously agentic, online-memory, cross-task and cross-attempt, and the first to specify
+streams of **6-35M** tokens (prior maximum 10M; 7 of 12 prior rows specify a scale; 9 prior agentic,
+3 online-memory, 9 cross-task, 0 cross-attempt). Its suite composition reconciles to 2,017 tasks
+and 1,747 core tasks; Tables 2 and 5-7 agree to at most 0.05 points.
+
+**What the gate replays.** A 12-episode synthetic memory-reuse state machine exercises six
+policies on needsLesson / staleNote / policyShift / exceptionApplies / detailedFeedback. Errors:
+control **9** (every needsLesson episode), ICL **4** (stale and shifted), file blind reuse **7**
+(stale-shifted or exception), Mem0 append-only **7** (every stale note), native harness **3**
+(stale-shifted without detailed feedback), scoped recheck **0**. The four ablation policies span
+**3-7** errors and all six leave distinct signatures.
+
+```bash
+pnpm eval:long-horizon-experience-gate -- --check --record poc-long-horizon-experience-gate-r369
+```
+
+| Section | What it reports |
+| --- | --- |
+| `reading.dataset` | 6 suites (3 cross-task, 3 cross-attempt), 2,017 tasks / 1,747 core / 200 interruptions, cross-task 1,947 vs cross-attempt 70, 6-35M stream, 3 seeds, 10 attempts, 75% compaction, top-10 notes, 7/6/9 models; 13 comparison rows, 12 prior, prior flags 9/3/9/0, 7 specified scales, prior max 10,000K, DejaVu 6,000-35,000K and 4 flags |
+| `reading.main` | 30 main rows and 30 rows per detail suite; 7 models, 6 main arms, 4 primary detail arms; largest main-vs-detail residual 0.05 (tolerance 0.06) |
+| `reading.variance` | 63 memory cells and 21 control cells; max pass std 40.99 vs 4.48, ratio 9.15; 18 memory cells at least 10, 0 control cells at least 5 |
+| `reading.efficiency` | 21 cells; avg deltas 2.43 / 0.03 / 1.45; wins 12 / 13 / 13; input ratios 3.36 / 0.62 / 0.77, output ratios 0.12 / 0.38 / 0.71; efficient 2 / 9 / 10, harm 1 / 6 / 7; delta ranges -29.7..43.7 / -39.7..38 / -25.9..30.2 |
+| `reading.icl` | DABStep 60.35 -> 52.22 (-8.13), PolicyDesk 47.49 -> 56.17 (+8.68), APIArch 49.58 -> 56.31 (+6.73); input ratios 2.46 / 6.28 / 3.07; residual 0 |
+| `reading.fileStore` | DABStep 60.93 (+0.58), PolicyDesk 60.80 (+13.31), APIArch 35.80 (drop 13.78); ratios 0.55 / 0.85 / 0.60; harm 6, efficient 9; residual 0 |
+| `reading.lessonGaps` | 7 model rows; means 13.25 / 9.06 / -4.19; positive models 7 / 6 / 2; positive seeds 15 / 16 / 11; residual 0 |
+| `reading.marathon` | averages 67.77 / 38.92 / 71.12 / 41.10 / 45.55; oracle gains 28.85 / 30.02; min gain 6.7, 12 positive cells; Best-of-N wins 1 / 5 / 6, ties 2 / 1, averages -6.63 / 22.22; lower tokens 5 / 3 |
+| `reading.seedCases` | fees 100 / 89 / 0 / 4, feeIds 100 / 9 / 0 / 2, rebate 80 / 48 / 0 / 14; maxima 100 / 89 / 0 / 14; means 93.33 / 48.67 / 6.67; ICL zero-range cases 3, memory positive pairs 6 |
+| `reading.extractor` | 3 seeds; computed 63.27 / 56.43 / -6.83 vs printed 63.3 / 56.4 / -6.8; per-seed 1.8 / -17 / -5.3; spreads 25.7 / 44.2; residual 0.1 |
+| `reading.audit` | 10,000 events, 15 compactions, 80% helpful reads, 93,869 rollouts, 80% probe, reward leak 45/54 = 83.33%, rule reads 103/120 = 85.83%, 102 survey users, no compaction decline, top failure compaction degradation |
+| `reading.cost` | inputK 405.58 / 1,364.04 / 252.76 / 314.14; outputK 19.88 / 2.44 / 7.51 / 14.09; input ratios 3.36 / 0.62 / 0.77; output ratios 0.12 / 0.38 / 0.71; residual 0 |
+| `reading.replay` | 12 episodes, 6 policies; errors 9 / 4 / 7 / 7 / 3 / 0; ablation 3-7; full errors 0; 6 signatures; counts 9 / 7 / 7 / 3 / 5 |
+
+**Position and honesty.** microglia makes no public leaderboard claim and has no rank in
+DejaVuBench; the 12-episode replay is a deterministic synthetic memory-reuse state machine, not a
+run of the benchmark, its arms or its nine models. The paper reports tokens per recorded task and
+no dollar or CNY ledger; this gate makes no currency claim. The gate costs nothing to run: no model
+call, no embedding, no network.

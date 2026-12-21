@@ -3658,3 +3658,4 @@ export * from './operation-faithfulness-gate.js';
 export * from './speaker-relative-merge-gate.js';
 export * from './memory-control-gate.js';
 export * from './derived-memory-maintenance-gate.js';
+export * from './long-horizon-experience-gate.js';

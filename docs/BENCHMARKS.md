@@ -752,3 +752,71 @@ truncated. Ratios 3.16× input, 6.32× output, 3.26× total (11,833.62 vs 3,632.
 the 12-episode replay is a deterministic synthetic graph state machine, not a run of DUNE, the
 eight baselines or DRM-bench. The gate costs nothing to run: no model call, no embedding, no
 network.
+
+## R369 — DejaVuBench long-horizon experience gate readout
+
+**Benchmark.** DejaVuBench (arXiv 2612.10884v1): 6 suites, 2,017 tasks (1,747 core cross-task
+tasks), 6-35M new-token streams, 3 seeds, at most 10 attempts, compaction at 75%, Mem0 top-10
+notes, 9 models total (7 in the main table). Cross-task: DABStep 447, PolicyDesk 1,000 (900 core
++ 100 interruptions), APIArch 500 (400 core + 100 noise) = 1,947. Cross-attempt: SBV-Hard 45,
+EdgeBench-Lite 10, SWE-Marathon 15 = 70. Memory arms per model: control, ICL, file store, Mem0;
+native Claude Code and Codex rows cover Sonnet-5.5 and GPT-6.1-Sol only.
+
+**Main readout (Table 2, 21 model-suite cells averaged).**
+
+| Arm | Avg pass delta (pp) | Wins / 21 | Input ratio | Output ratio | Efficient cells | Harm cells | Input tokens per task (K) | Output tokens per task (K) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| control | — | — | 1.00x | 1.00x | — | — | 405.58 | 19.88 |
+| ICL | +2.43 | 12 | 3.36x | 0.12x | 2 | 1 | 1,364.04 | 2.44 |
+| file store | +0.03 | 13 | 0.62x | 0.38x | 9 | 6 | 252.76 | 7.51 |
+| Mem0 | +1.45 | 13 | 0.77x | 0.71x | 10 | 7 | 314.14 | 14.09 |
+
+Maximum memory pass std 40.99 vs control 4.48 (ratio 9.15); memory cells with std at least 10:
+18 of 63; control cells at least 5: 0 of 21. Memory deltas range from -39.7 to +43.7 points.
+
+**Suite deltas and token ratios.** ICL: DABStep 60.35 -> 52.22 (-8.13, input 2.46x), PolicyDesk
+47.49 -> 56.17 (+8.68, 6.28x), APIArch 49.58 -> 56.31 (+6.73, 3.07x). File store: DABStep
+60.35 -> 60.93 (+0.58, 0.55x), PolicyDesk 47.49 -> 60.80 (+13.31, 0.85x), APIArch 49.58 -> 35.80
+(-13.78, 0.60x).
+
+**Lesson-group gaps (7 models, seeds 42/43/44).** Means file - control +13.25, Mem0 - control
++9.06, Mem0 - file -4.19; positive models 7 / 6 / 2; positive seeds 15 / 16 / 11. DeepSeek is the
+largest file beneficiary (+37.83) and loses most to Mem0 versus file (-26.24); Nemotron is
+positive on all three (+23.59 / +29.84 / +6.25); Sonnet is nearly flat (+2.12 / +1.69 / -0.43).
+
+**SWE-Marathon (Table 9, 15 tasks, average pass % / tokens M).**
+
+| Arm | Avg pass | Gain over binary | Model cells positive | Min gain | Best-of-N wins | Ties | Avg vs Best-of-N | Lower tokens |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| file + oracle feedback | 67.77 | +28.85 | 12 / 12 | 6.7 | 5 / 6 | 1 | +22.22 | 5 / 6 |
+| file + binary feedback | 38.92 | — | — | — | 1 / 6 | 2 | -6.63 | 3 / 6 |
+| ICL + oracle feedback | 71.12 | +30.02 | 12 / 12 | 6.7 | 6 / 6 | 0 | +25.57 | — |
+| ICL + binary feedback | 41.10 | — | — | — | — | — | — | — |
+| Best-of-N | 45.55 | — | — | — | — | — | — | — |
+
+**Seed-case variance (Tables 10-12, % pass by seed 42/43/44).** fees: file 0/98/100, Mem0
+93/4/58, ICL 0/0/0, control 7/11/9. feeIds: file 0/100/56, Mem0 89/91/98, ICL 100/100/100,
+control 91/93/91. rebate: file 0/0/80, Mem0 19/49/1, ICL 100/100/100, control 43/41/55. Ranges:
+file 100 / 100 / 80, Mem0 89 / 9 / 48, ICL 0 / 0 / 0, control 4 / 2 / 14; means 93.33 / 48.67 /
+6.67.
+
+**Extractor ablation (Table 13, PolicyDesk 900 core, Sonnet agent, seeds 42/43/44).** Luna
+80.3 / 54.9 / 54.6 (printed mean 63.3, computed 63.27); Sol 82.1 / 37.9 / 49.3 (printed 56.4,
+computed 56.43); delta printed 1.8 / -17.0 / -5.2 (computed last-seed -5.3), mean printed -6.8
+(computed -6.83); spreads 25.7 vs 44.2.
+
+**Audit constants.** 10,000+ memory events LLM-judged; 15+ compactions with no pass decline; 80%+
+helpful reads restore progress; 93,869 rollouts audited; 80% control-probe rate; reward leak 45/54
+(83.33%); rule reads 103/120 (85.83%); 102 survey users; top failure compaction degradation.
+
+**Benchmark landscape (Table 3, 13 benchmarks: LoCoMo, LongMemEval, BEAM, MemoryAgentBench,
+CL-Bench, STATE-Bench, EvoMemBench, MemoryArena, VibeMemBench, SWE-ContextBench, DolphinBench,
+FrontierMemory, DejaVuBench).** Prior rows: 12; agentic 9; online memory 3; cross-task 9;
+cross-attempt 0; specified token scales 7; maximum prior scale 10,000K. DejaVuBench is the first
+row with all four flags (agentic, online memory, cross-task, cross-attempt) and the first to
+specify 6,000-35,000K token streams.
+
+**Position.** microglia has no public leaderboard submission and no DejaVuBench rank. The gate
+recomputes arithmetic and invariants from the committed fixture; published numbers live only in
+`reference`. No currency claim is made: token readings are per recorded task and exclude Mem0
+extractor LLM calls.

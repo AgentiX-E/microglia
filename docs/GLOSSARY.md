@@ -5421,3 +5421,39 @@ clear it, while five of six primary tests are significant after Holm.
   within 0.5 derived points of DUNE in the two-round ablation but 7.5 source points behind.
 - **Writeback integrity** — 20-scenario batches in two modes, 80 added, 0 skipped, 0 failed:
   whether a memory system can persist the update at all before propagating it.
+
+## R369 — long-horizon experience terms
+
+- **Cross-task stream**: one evolving task stream that injects new tokens (here 6-35M) across
+  related tasks; DABStep, PolicyDesk and APIArch in DejaVuBench.
+- **Cross-attempt**: a task retried across up to 10 attempts where later attempts can reuse
+  experience; SBV-Hard, EdgeBench-Lite and SWE-Marathon in DejaVuBench.
+- **Long-horizon memory arms**: control (no persistent memory), ICL (in-context experience),
+  file store (external note file) and Mem0 (retrieval over top-10 notes).
+- **Memory-arm pass delta**: average over 21 model-suite cells of arm pass minus control pass;
+  here +2.43 ICL, +0.03 file, +1.45 Mem0.
+- **Seed variance**: standard deviation of pass rate across three seeds within a memory arm; the
+  maximum memory std is 40.99 vs 4.48 for control, and 18 of 63 memory cells are at least 10.
+- **Efficiency harm**: a cell where the memory arm spends fewer input tokens than control and
+  also scores lower; 6 file cells, 7 Mem0 cells and 1 ICL cell. The complement (fewer tokens,
+  higher pass) is an efficient cell: 2 / 9 / 10.
+- **Lesson-group gap**: per-model pass difference between arms on the lesson group, reported as
+  file - control (+13.25 mean), Mem0 - control (+9.06) and Mem0 - file (-4.19), with positive
+  model counts 7 / 6 / 2 and positive seed counts 15 / 16 / 11.
+- **Oracle vs binary feedback**: in SWE-Marathon cross-attempt, oracle feedback is detailed
+  (score differences and failing details) and binary feedback only pass/fail; oracle-binary gains
+  are +28.85 (file) and +30.02 (ICL), positive in all 12 model cells (minimum 6.7 points).
+- **Best-of-N**: independent retries compared with feedback-conditioned memory; file-oracle wins
+  5 of 6 against it (average +22.22), file-binary 1 of 6 (average -6.63).
+- **Seed-case range**: max minus min pass over three seeds for a slice case; file ranges 100 /
+  100 / 80 (fees / feeIds / rebate), Mem0 89 / 9 / 48, ICL 0 / 0 / 0, control 4 / 2 / 14.
+- **Extractor ablation**: replacing the memory extractor with a stronger model (Sol vs Luna) on
+  PolicyDesk; printed means 56.4 vs 63.3 (delta -6.8), computed 56.43 vs 63.27 (delta -6.83).
+- **Reward leak**: a control run that recovered reward signal it should not have seen; observed
+  in 45 of 54 runs (83.33%), with the loophole probed freshness in 80% of DeepSeek control tasks.
+- **Scoped recheck (replay)**: policy that re-validates a note's scope and freshness before reuse;
+  the only zero-error policy in the 12-episode synthetic replay.
+- **Append-only Mem0 / blind file reuse (replay)**: deterministic policies whose error sets are the
+  stale-note episodes (7) and stale-shifted-or-exception episodes (7) respectively.
+- **Detailed-feedback guard (replay)**: native-harness policy that only avoids errors when detailed
+  feedback is present; 3 errors, all stale-shifted episodes without detailed feedback.

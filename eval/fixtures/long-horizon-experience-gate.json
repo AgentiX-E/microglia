@@ -1,0 +1,3038 @@
+{
+  "schema": "microglia.long-horizon-experience-gate/1",
+  "metric": "memory-long-horizon-transfer@pass-token-variance/1",
+  "source": {
+    "path": "eval/fixtures/long-horizon-experience-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": {
+      "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
+      "authors": [
+        "Dongyang Fan",
+        "Alex Gronskiy",
+        "JP Vasseur",
+        "Besmira Nushi"
+      ],
+      "arxiv": "arXiv:2612.10884v1",
+      "url": "https://arxiv.org/abs/2612.10884",
+      "submitted": "2026-12-07",
+      "venue": "arXiv preprint (cs.LG)"
+    },
+    "note": "arXiv 2612.10884v1 DejaVuBench two settings: cross-task streams of 6-35M new tokens and cross-attempt retries up to 10 attempts.",
+    "headline": "Memory makes outcomes path-dependent (seed std up to 41 vs 5), cuts tokens but not consistently success, and needs detailed feedback to help.",
+    "ledger": {
+      "path": "eval/results/history/long-horizon-experience-sources-r369.json",
+      "sha256": "802ebfd2c2d50ffa2e0d2931ebd6492522e51a15b3bd3aa87bf0b0faf9dce938"
+    },
+    "reported": {
+      "suites": 6,
+      "tasksTotal": 2017,
+      "tasksCore": 1747,
+      "streamMinM": 6,
+      "streamMaxM": 35,
+      "seeds": 3,
+      "models": 9,
+      "mainModels": 7,
+      "maxMemoryStdPp": 41,
+      "maxControlStdPp": 5,
+      "iclAvgDeltaPp": 2.4,
+      "fileAvgDeltaPp": 0.0,
+      "mem0AvgDeltaPp": 1.5,
+      "iclInputRatio": 3.4,
+      "fileInputRatio": 0.6,
+      "mem0InputRatio": 0.8,
+      "fileHarmCells": 6,
+      "mem0HarmCells": 7,
+      "fileControlGapPp": 13.25,
+      "fileBinaryBonWins": 1,
+      "extractorDeltaPp": -6.8,
+      "eventsAudited": 10000,
+      "rolloutsAudited": 93869,
+      "rewardLeakRuns": 45,
+      "rewardLeakTotal": 54
+    }
+  },
+  "thresholds": {
+    "benchmark": "DejaVuBench (6 suites: 3 cross-task + 3 cross-attempt)",
+    "paperId": "arXiv:2612.10884v1",
+    "expectedSuites": 6,
+    "expectedCrossTaskSuites": 3,
+    "expectedCrossAttemptSuites": 3,
+    "expectedTasksTotal": 2017,
+    "expectedTasksCore": 1747,
+    "expectedInterruptions": 200,
+    "expectedCrossTaskTasks": 1947,
+    "expectedCrossAttemptTasks": 70,
+    "expectedStreamMinM": 6,
+    "expectedStreamMaxM": 35,
+    "expectedSeeds": 3,
+    "expectedMaxAttempts": 10,
+    "expectedCompactionPct": 75,
+    "expectedTopKNotes": 10,
+    "expectedMainModels": 7,
+    "expectedMarathonModels": 6,
+    "expectedModelsTotal": 9,
+    "expectedPrimaryArms": 4,
+    "expectedDabStepTasks": 447,
+    "expectedPolicyDeskTasks": 1000,
+    "expectedPolicyDeskCore": 900,
+    "expectedPolicyDeskInterruptions": 100,
+    "expectedApiArchTasks": 500,
+    "expectedApiArchCore": 400,
+    "expectedApiArchInterruptions": 100,
+    "expectedSbvHardTasks": 45,
+    "expectedEdgeBenchTasks": 10,
+    "expectedEdgeBenchSourceTasks": 51,
+    "expectedSweMarathonTasks": 15,
+    "expectedSweMarathonSourceTasks": 20,
+    "expectedComparisonRows": 13,
+    "expectedPriorAgentic": 9,
+    "expectedPriorOnline": 3,
+    "expectedPriorCrossTask": 9,
+    "expectedPriorCrossAttempt": 0,
+    "expectedPriorMaxTokenScaleK": 10000,
+    "expectedDejaVuMinTokenScaleK": 6000,
+    "expectedDejaVuMaxTokenScaleK": 35000,
+    "expectedDejaVuFlags": 4,
+    "expectedPriorSpecifiedTokenScales": 7,
+    "expectedMainRows": 30,
+    "expectedDetailRowsPerSuite": 30,
+    "expectedDetailSuites": 3,
+    "maxMainDetailResidual": 0.06,
+    "expectedMaxMemoryStd": 40.99,
+    "expectedMaxControlStd": 4.48,
+    "maxControlStdPp": 5,
+    "minStdRatio": 9,
+    "minMemoryStdCellsOverTen": 18,
+    "expectedCells": 21,
+    "expectedIclAvgDelta": 2.43,
+    "expectedFileAvgDelta": 0.03,
+    "expectedMem0AvgDelta": 1.45,
+    "maxAvgDeltaPp": 2.5,
+    "expectedIclWins": 12,
+    "expectedFileWins": 13,
+    "expectedMem0Wins": 13,
+    "maxArmWins": 13,
+    "expectedIclInputRatio": 3.36,
+    "expectedFileInputRatio": 0.62,
+    "expectedMem0InputRatio": 0.77,
+    "expectedIclOutputRatio": 0.12,
+    "expectedFileOutputRatio": 0.38,
+    "expectedMem0OutputRatio": 0.71,
+    "minIclInputRatio": 3.3,
+    "maxFileInputRatio": 0.65,
+    "maxMem0InputRatio": 0.8,
+    "expectedFileHarm": 6,
+    "expectedMem0Harm": 7,
+    "expectedIclHarm": 1,
+    "minEfficiencyHarm": 6,
+    "expectedFileEff": 9,
+    "expectedMem0Eff": 10,
+    "expectedIclEff": 2,
+    "expectedIclMinDelta": -29.7,
+    "expectedIclMaxDelta": 43.7,
+    "expectedFileMinDelta": -39.7,
+    "expectedFileMaxDelta": 38.0,
+    "expectedMem0MinDelta": -25.9,
+    "expectedMem0MaxDelta": 30.2,
+    "maxDeltaSpreadResidual": 0.06,
+    "expectedDabControlPass": 60.35,
+    "expectedDabIclPass": 52.22,
+    "expectedDabIclDelta": -8.13,
+    "expectedPolControlPass": 47.49,
+    "expectedPolIclPass": 56.17,
+    "expectedPolIclDelta": 8.68,
+    "expectedApiControlPass": 49.58,
+    "expectedApiIclPass": 56.31,
+    "expectedApiIclDelta": 6.73,
+    "expectedIclInputRatioDab": 2.46,
+    "expectedIclInputRatioPol": 6.28,
+    "expectedIclInputRatioApi": 3.07,
+    "minIclSuiteRatio": 2.4,
+    "expectedDabFilePass": 60.93,
+    "expectedDabFileDelta": 0.58,
+    "expectedPolFilePass": 60.8,
+    "expectedPolFileDelta": 13.31,
+    "expectedApiFilePass": 35.8,
+    "expectedApiFileDrop": 13.78,
+    "expectedFileInputRatioDab": 0.55,
+    "expectedFileInputRatioPol": 0.85,
+    "expectedFileInputRatioApi": 0.6,
+    "maxApiFilePass": 36,
+    "expectedLessonRows": 7,
+    "expectedFileControlMean": 13.25,
+    "expectedMem0ControlMean": 9.06,
+    "expectedMem0FileMean": -4.19,
+    "expectedFileControlPosModels": 7,
+    "expectedMem0ControlPosModels": 6,
+    "expectedMem0FilePosModels": 2,
+    "expectedFileControlSeeds": 15,
+    "expectedMem0ControlSeeds": 16,
+    "expectedMem0FileSeeds": 11,
+    "maxLessonGapResidual": 0.01,
+    "expectedFileOracleAvg": 67.77,
+    "expectedFileBinaryAvg": 38.92,
+    "expectedIclOracleAvg": 71.12,
+    "expectedIclBinaryAvg": 41.1,
+    "expectedBonAvg": 45.55,
+    "minOracleGainPp": 6.7,
+    "expectedOraclePositiveCells": 12,
+    "expectedFileOracleBinaryGain": 28.85,
+    "expectedIclOracleBinaryGain": 30.02,
+    "expectedFileBinaryBonWins": 1,
+    "expectedFileBinaryBonTies": 2,
+    "expectedFileBinaryBonAvg": -6.63,
+    "expectedFileOracleBonWins": 5,
+    "expectedFileOracleBonTies": 1,
+    "expectedFileOracleBonAvg": 22.22,
+    "expectedFileOracleTokensLower": 5,
+    "expectedFileBinaryTokensLower": 3,
+    "expectedIclOracleBonWins": 6,
+    "maxMarathonResidual": 0.01,
+    "expectedSeedCases": 3,
+    "expectedSeedCaseArms": 4,
+    "expectedSeedsPerCase": 3,
+    "expectedFeesFileRange": 100,
+    "expectedFeesMem0Range": 89,
+    "expectedFeesIclRange": 0,
+    "expectedFeesControlRange": 4,
+    "expectedFeeIdsFileRange": 100,
+    "expectedFeeIdsMem0Range": 9,
+    "expectedFeeIdsIclRange": 0,
+    "expectedFeeIdsControlRange": 2,
+    "expectedRebateFileRange": 80,
+    "expectedRebateMem0Range": 48,
+    "expectedRebateIclRange": 0,
+    "expectedRebateControlRange": 14,
+    "expectedMaxFileRange": 100,
+    "expectedMaxMem0Range": 89,
+    "expectedMaxControlRange": 14,
+    "expectedIclZeroRangeCases": 3,
+    "expectedMemoryPositiveRangeCases": 6,
+    "expectedFileRangeMean": 93.33,
+    "expectedMem0RangeMean": 48.67,
+    "expectedControlRangeMean": 6.67,
+    "expectedExtractorSeeds": 3,
+    "expectedLunaPrinted": 63.3,
+    "expectedSolPrinted": 56.4,
+    "expectedDeltaPrinted": -6.8,
+    "expectedLunaComputed": 63.27,
+    "expectedSolComputed": 56.43,
+    "expectedDeltaComputed": -6.83,
+    "expectedDelta42": 1.8,
+    "expectedDelta43": -17.0,
+    "expectedDelta44": -5.3,
+    "expectedLunaSpread": 25.7,
+    "expectedSolSpread": 44.2,
+    "maxExtractorResidual": 0.11,
+    "minSpreadDeltaGap": 10,
+    "expectedEventsAuditedMin": 10000,
+    "expectedCompactionsMin": 15,
+    "expectedHelpfulProgressPctMin": 80,
+    "expectedRolloutsAudited": 93869,
+    "expectedControlProbePct": 80,
+    "expectedRewardLeakRuns": 45,
+    "expectedRewardLeakTotal": 54,
+    "expectedRewardLeakPct": 83.33,
+    "expectedRuleReadTasks": 103,
+    "expectedRuleReadTotal": 120,
+    "expectedRuleReadPct": 85.83,
+    "expectedSurveyUsers": 102,
+    "expectCompactionDecline": false,
+    "expectedControlInputK": 405.58,
+    "expectedIclInputK": 1364.04,
+    "expectedFileInputK": 252.76,
+    "expectedMem0InputK": 314.14,
+    "expectedControlOutputK": 19.88,
+    "expectedIclOutputK": 2.44,
+    "expectedFileOutputK": 7.51,
+    "expectedMem0OutputK": 14.09,
+    "maxCostResidual": 0.01,
+    "expectedReplayEpisodes": 12,
+    "expectedReplayPolicies": 6,
+    "expectedReplayLessons": 9,
+    "expectedReplayStale": 7,
+    "expectedReplayShift": 7,
+    "expectedReplayException": 3,
+    "expectedReplayDetail": 5,
+    "expectedReplayControlErrors": 9,
+    "expectedReplayIclErrors": 4,
+    "expectedReplayFileErrors": 7,
+    "expectedReplayMem0Errors": 7,
+    "expectedReplayNativeErrors": 3,
+    "expectedReplayScopedErrors": 0,
+    "minReplayAblation": 3,
+    "maxReplayAblation": 7,
+    "expectedReplaySignatures": 6,
+    "expectedMainArms": 6,
+    "expectedDetailArms": 4
+  },
+  "dataset": {
+    "suites": [
+      {
+        "id": "dabStep",
+        "kind": "crossTask",
+        "tasks": 447,
+        "coreTasks": 447,
+        "interruptions": 0,
+        "sourceTasks": 0
+      },
+      {
+        "id": "policyDesk",
+        "kind": "crossTask",
+        "tasks": 1000,
+        "coreTasks": 900,
+        "interruptions": 100,
+        "sourceTasks": 0
+      },
+      {
+        "id": "apiArch",
+        "kind": "crossTask",
+        "tasks": 500,
+        "coreTasks": 400,
+        "interruptions": 100,
+        "sourceTasks": 0
+      },
+      {
+        "id": "sbvHard",
+        "kind": "crossAttempt",
+        "tasks": 45,
+        "coreTasks": 45,
+        "interruptions": 0,
+        "sourceTasks": 0
+      },
+      {
+        "id": "edgeBenchLite",
+        "kind": "crossAttempt",
+        "tasks": 10,
+        "coreTasks": 10,
+        "interruptions": 0,
+        "sourceTasks": 51
+      },
+      {
+        "id": "sweMarathon",
+        "kind": "crossAttempt",
+        "tasks": 15,
+        "coreTasks": 15,
+        "interruptions": 0,
+        "sourceTasks": 20
+      }
+    ],
+    "streamMinM": 6,
+    "streamMaxM": 35,
+    "seeds": 3,
+    "maxAttempts": 10,
+    "compactionPct": 75,
+    "topKNotes": 10,
+    "mainModels": 7,
+    "marathonModels": 6,
+    "modelsTotal": 9,
+    "comparison": [
+      {
+        "id": "locomo",
+        "agentic": false,
+        "onlineMemory": false,
+        "crossTask": false,
+        "crossAttempt": false,
+        "minTokenScaleK": 9,
+        "maxTokenScaleK": 9
+      },
+      {
+        "id": "longMemEval",
+        "agentic": false,
+        "onlineMemory": false,
+        "crossTask": false,
+        "crossAttempt": false,
+        "minTokenScaleK": 115,
+        "maxTokenScaleK": 1500
+      },
+      {
+        "id": "beam",
+        "agentic": false,
+        "onlineMemory": false,
+        "crossTask": false,
+        "crossAttempt": false,
+        "minTokenScaleK": 128,
+        "maxTokenScaleK": 10000
+      },
+      {
+        "id": "memoryAgentBench",
+        "agentic": true,
+        "onlineMemory": false,
+        "crossTask": true,
+        "crossAttempt": false,
+        "minTokenScaleK": 103,
+        "maxTokenScaleK": 1440
+      },
+      {
+        "id": "clBench",
+        "agentic": true,
+        "onlineMemory": true,
+        "crossTask": true,
+        "crossAttempt": false,
+        "minTokenScaleK": 0,
+        "maxTokenScaleK": 300
+      },
+      {
+        "id": "stateBench",
+        "agentic": true,
+        "onlineMemory": false,
+        "crossTask": true,
+        "crossAttempt": false,
+        "minTokenScaleK": 0,
+        "maxTokenScaleK": 500
+      },
+      {
+        "id": "evoMemBench",
+        "agentic": true,
+        "onlineMemory": true,
+        "crossTask": true,
+        "crossAttempt": false,
+        "minTokenScaleK": 0,
+        "maxTokenScaleK": 0
+      },
+      {
+        "id": "memoryArena",
+        "agentic": true,
+        "onlineMemory": true,
+        "crossTask": true,
+        "crossAttempt": false,
+        "minTokenScaleK": 14.1,
+        "maxTokenScaleK": 122.4
+      },
+      {
+        "id": "vibeMemBench",
+        "agentic": true,
+        "onlineMemory": false,
+        "crossTask": true,
+        "crossAttempt": false,
+        "minTokenScaleK": 0,
+        "maxTokenScaleK": 0
+      },
+      {
+        "id": "sweContextBench",
+        "agentic": true,
+        "onlineMemory": false,
+        "crossTask": true,
+        "crossAttempt": false,
+        "minTokenScaleK": 0,
+        "maxTokenScaleK": 0
+      },
+      {
+        "id": "dolphinBench",
+        "agentic": true,
+        "onlineMemory": false,
+        "crossTask": true,
+        "crossAttempt": false,
+        "minTokenScaleK": 0,
+        "maxTokenScaleK": 0
+      },
+      {
+        "id": "frontierMemory",
+        "agentic": true,
+        "onlineMemory": false,
+        "crossTask": true,
+        "crossAttempt": false,
+        "minTokenScaleK": 0,
+        "maxTokenScaleK": 0
+      },
+      {
+        "id": "dejaVuBench",
+        "agentic": true,
+        "onlineMemory": true,
+        "crossTask": true,
+        "crossAttempt": true,
+        "minTokenScaleK": 6000,
+        "maxTokenScaleK": 35000
+      }
+    ]
+  },
+  "main": [
+    {
+      "model": "claudeSonnet55",
+      "arm": "control",
+      "dabStep": {
+        "pass": 69.8,
+        "passStd": 1.0,
+        "inK": 79.8,
+        "inStd": 2.4,
+        "outK": 3.8,
+        "outStd": 0.1
+      },
+      "policyDesk": {
+        "pass": 61.6,
+        "passStd": 0.9,
+        "inK": 43.0,
+        "inStd": 0.3,
+        "outK": 2.2,
+        "outStd": 0.0
+      },
+      "apiArch": {
+        "pass": 57.9,
+        "passStd": 2.4,
+        "inK": 408.3,
+        "inStd": 3.0,
+        "outK": 11.1,
+        "outStd": 0.2
+      }
+    },
+    {
+      "model": "claudeSonnet55",
+      "arm": "icl",
+      "dabStep": {
+        "pass": 66.3,
+        "passStd": 3.0,
+        "inK": 608.9,
+        "inStd": 47.7,
+        "outK": 1.2,
+        "outStd": 0.1
+      },
+      "policyDesk": {
+        "pass": 65.3,
+        "passStd": 24.1,
+        "inK": 926.3,
+        "inStd": 127.9,
+        "outK": 1.2,
+        "outStd": 0.1
+      },
+      "apiArch": {
+        "pass": 98.6,
+        "passStd": 0.1,
+        "inK": 1412.1,
+        "inStd": 69.9,
+        "outK": 2.8,
+        "outStd": 0.3
+      }
+    },
+    {
+      "model": "claudeSonnet55",
+      "arm": "fileStore",
+      "dabStep": {
+        "pass": 72.6,
+        "passStd": 17.2,
+        "inK": 46.2,
+        "inStd": 7.3,
+        "outK": 1.3,
+        "outStd": 0.4
+      },
+      "policyDesk": {
+        "pass": 63.7,
+        "passStd": 23.2,
+        "inK": 38.7,
+        "inStd": 0.5,
+        "outK": 1.1,
+        "outStd": 0.0
+      },
+      "apiArch": {
+        "pass": 31.8,
+        "passStd": 39.8,
+        "inK": 149.8,
+        "inStd": 26.7,
+        "outK": 3.3,
+        "outStd": 0.3
+      }
+    },
+    {
+      "model": "claudeSonnet55",
+      "arm": "mem0",
+      "dabStep": {
+        "pass": 70.4,
+        "passStd": 6.4,
+        "inK": 28.2,
+        "inStd": 5.9,
+        "outK": 1.6,
+        "outStd": 0.3
+      },
+      "policyDesk": {
+        "pass": 63.3,
+        "passStd": 14.8,
+        "inK": 43.9,
+        "inStd": 3.8,
+        "outK": 1.9,
+        "outStd": 0.1
+      },
+      "apiArch": {
+        "pass": 32.0,
+        "passStd": 25.0,
+        "inK": 358.9,
+        "inStd": 16.8,
+        "outK": 8.6,
+        "outStd": 0.9
+      }
+    },
+    {
+      "model": "claudeSonnet55",
+      "arm": "claudeCode",
+      "dabStep": {
+        "pass": 69.4,
+        "passStd": 0.6,
+        "inK": 322.9,
+        "inStd": 6.4,
+        "outK": 4.0,
+        "outStd": 0.1
+      },
+      "policyDesk": {
+        "pass": 41.9,
+        "passStd": 1.1,
+        "inK": 283.0,
+        "inStd": 2.6,
+        "outK": 2.3,
+        "outStd": 0.0
+      },
+      "apiArch": {
+        "pass": 62.4,
+        "passStd": 1.7,
+        "inK": 909.5,
+        "inStd": 5.8,
+        "outK": 12.7,
+        "outStd": 0.3
+      }
+    },
+    {
+      "model": "gpt61Sol",
+      "arm": "control",
+      "dabStep": {
+        "pass": 75.6,
+        "passStd": 0.7,
+        "inK": 52.7,
+        "inStd": 0.4,
+        "outK": 1.0,
+        "outStd": 0.0
+      },
+      "policyDesk": {
+        "pass": 42.4,
+        "passStd": 0.2,
+        "inK": 32.5,
+        "inStd": 1.2,
+        "outK": 1.6,
+        "outStd": 0.0
+      },
+      "apiArch": {
+        "pass": 72.2,
+        "passStd": 1.1,
+        "inK": 193.2,
+        "inStd": 2.2,
+        "outK": 3.0,
+        "outStd": 0.0
+      }
+    },
+    {
+      "model": "gpt61Sol",
+      "arm": "icl",
+      "dabStep": {
+        "pass": 82.3,
+        "passStd": 0.6,
+        "inK": 191.9,
+        "inStd": 1.5,
+        "outK": 0.5,
+        "outStd": 0.0
+      },
+      "policyDesk": {
+        "pass": 54.1,
+        "passStd": 0.5,
+        "inK": 633.9,
+        "inStd": 9.1,
+        "outK": 0.7,
+        "outStd": 0.0
+      },
+      "apiArch": {
+        "pass": 79.9,
+        "passStd": 0.5,
+        "inK": 390.2,
+        "inStd": 17.3,
+        "outK": 2.0,
+        "outStd": 0.1
+      }
+    },
+    {
+      "model": "gpt61Sol",
+      "arm": "fileStore",
+      "dabStep": {
+        "pass": 59.7,
+        "passStd": 26.9,
+        "inK": 56.4,
+        "inStd": 5.1,
+        "outK": 0.9,
+        "outStd": 0.2
+      },
+      "policyDesk": {
+        "pass": 44.6,
+        "passStd": 0.6,
+        "inK": 48.9,
+        "inStd": 3.7,
+        "outK": 1.4,
+        "outStd": 0.1
+      },
+      "apiArch": {
+        "pass": 32.4,
+        "passStd": 41.0,
+        "inK": 188.0,
+        "inStd": 23.5,
+        "outK": 3.5,
+        "outStd": 0.1
+      }
+    },
+    {
+      "model": "gpt61Sol",
+      "arm": "mem0",
+      "dabStep": {
+        "pass": 78.6,
+        "passStd": 5.8,
+        "inK": 49.7,
+        "inStd": 4.5,
+        "outK": 1.0,
+        "outStd": 0.1
+      },
+      "policyDesk": {
+        "pass": 54.6,
+        "passStd": 2.4,
+        "inK": 29.3,
+        "inStd": 1.2,
+        "outK": 1.2,
+        "outStd": 0.1
+      },
+      "apiArch": {
+        "pass": 79.4,
+        "passStd": 4.3,
+        "inK": 203.9,
+        "inStd": 2.7,
+        "outK": 3.1,
+        "outStd": 0.1
+      }
+    },
+    {
+      "model": "gpt61Sol",
+      "arm": "codex",
+      "dabStep": {
+        "pass": 72.3,
+        "passStd": 0.7,
+        "inK": 111.7,
+        "inStd": 2.2,
+        "outK": 1.2,
+        "outStd": 0.0
+      },
+      "policyDesk": {
+        "pass": 42.0,
+        "passStd": 0.9,
+        "inK": 95.4,
+        "inStd": 1.9,
+        "outK": 1.5,
+        "outStd": 0.0
+      },
+      "apiArch": {
+        "pass": 70.8,
+        "passStd": 0.4,
+        "inK": 259.1,
+        "inStd": 1.4,
+        "outK": 3.9,
+        "outStd": 0.1
+      }
+    },
+    {
+      "model": "deepseekV41Flash",
+      "arm": "control",
+      "dabStep": {
+        "pass": 59.2,
+        "passStd": 0.5,
+        "inK": 845.1,
+        "inStd": 5.9,
+        "outK": 52.0,
+        "outStd": 0.8
+      },
+      "policyDesk": {
+        "pass": 48.1,
+        "passStd": 2.1,
+        "inK": 377.2,
+        "inStd": 1.7,
+        "outK": 38.7,
+        "outStd": 0.4
+      },
+      "apiArch": {
+        "pass": 74.4,
+        "passStd": 1.4,
+        "inK": 1757.6,
+        "inStd": 10.7,
+        "outK": 91.6,
+        "outStd": 2.1
+      }
+    },
+    {
+      "model": "deepseekV41Flash",
+      "arm": "icl",
+      "dabStep": {
+        "pass": 44.4,
+        "passStd": 9.9,
+        "inK": 1071.7,
+        "inStd": 211.0,
+        "outK": 1.4,
+        "outStd": 0.3
+      },
+      "policyDesk": {
+        "pass": 84.1,
+        "passStd": 19.1,
+        "inK": 1580.4,
+        "inStd": 293.6,
+        "outK": 2.5,
+        "outStd": 0.2
+      },
+      "apiArch": {
+        "pass": 78.3,
+        "passStd": 0.8,
+        "inK": 3308.1,
+        "inStd": 1359.5,
+        "outK": 6.3,
+        "outStd": 1.9
+      }
+    },
+    {
+      "model": "deepseekV41Flash",
+      "arm": "fileStore",
+      "dabStep": {
+        "pass": 59.0,
+        "passStd": 26.8,
+        "inK": 262.7,
+        "inStd": 27.3,
+        "outK": 10.3,
+        "outStd": 4.0
+      },
+      "policyDesk": {
+        "pass": 86.0,
+        "passStd": 6.6,
+        "inK": 312.3,
+        "inStd": 83.0,
+        "outK": 7.5,
+        "outStd": 1.9
+      },
+      "apiArch": {
+        "pass": 78.6,
+        "passStd": 0.6,
+        "inK": 721.9,
+        "inStd": 99.1,
+        "outK": 12.6,
+        "outStd": 2.3
+      }
+    },
+    {
+      "model": "deepseekV41Flash",
+      "arm": "mem0",
+      "dabStep": {
+        "pass": 62.7,
+        "passStd": 0.6,
+        "inK": 600.0,
+        "inStd": 202.4,
+        "outK": 38.8,
+        "outStd": 12.6
+      },
+      "policyDesk": {
+        "pass": 59.8,
+        "passStd": 2.3,
+        "inK": 265.8,
+        "inStd": 21.2,
+        "outK": 20.6,
+        "outStd": 2.6
+      },
+      "apiArch": {
+        "pass": 68.8,
+        "passStd": 4.1,
+        "inK": 1322.1,
+        "inStd": 93.9,
+        "outK": 58.0,
+        "outStd": 6.5
+      }
+    },
+    {
+      "model": "claudeHaiku55",
+      "arm": "control",
+      "dabStep": {
+        "pass": 56.4,
+        "passStd": 1.4,
+        "inK": 97.5,
+        "inStd": 1.5,
+        "outK": 4.7,
+        "outStd": 0.1
+      },
+      "policyDesk": {
+        "pass": 39.9,
+        "passStd": 0.7,
+        "inK": 109.3,
+        "inStd": 1.8,
+        "outK": 5.0,
+        "outStd": 0.0
+      },
+      "apiArch": {
+        "pass": 37.6,
+        "passStd": 2.4,
+        "inK": 690.6,
+        "inStd": 5.4,
+        "outK": 27.8,
+        "outStd": 0.3
+      }
+    },
+    {
+      "model": "claudeHaiku55",
+      "arm": "icl",
+      "dabStep": {
+        "pass": 31.2,
+        "passStd": 4.4,
+        "inK": 644.3,
+        "inStd": 58.3,
+        "outK": 0.5,
+        "outStd": 0.1
+      },
+      "policyDesk": {
+        "pass": 22.5,
+        "passStd": 2.7,
+        "inK": 1000.6,
+        "inStd": 43.2,
+        "outK": 1.4,
+        "outStd": 0.0
+      },
+      "apiArch": {
+        "pass": 31.8,
+        "passStd": 27.5,
+        "inK": 3924.6,
+        "inStd": 490.0,
+        "outK": 5.7,
+        "outStd": 0.9
+      }
+    },
+    {
+      "model": "claudeHaiku55",
+      "arm": "fileStore",
+      "dabStep": {
+        "pass": 55.6,
+        "passStd": 4.5,
+        "inK": 97.5,
+        "inStd": 1.8,
+        "outK": 2.4,
+        "outStd": 0.1
+      },
+      "policyDesk": {
+        "pass": 56.9,
+        "passStd": 33.3,
+        "inK": 128.2,
+        "inStd": 16.4,
+        "outK": 3.3,
+        "outStd": 0.1
+      },
+      "apiArch": {
+        "pass": 7.8,
+        "passStd": 1.4,
+        "inK": 338.8,
+        "inStd": 70.4,
+        "outK": 7.3,
+        "outStd": 1.3
+      }
+    },
+    {
+      "model": "claudeHaiku55",
+      "arm": "mem0",
+      "dabStep": {
+        "pass": 55.4,
+        "passStd": 2.1,
+        "inK": 102.9,
+        "inStd": 4.3,
+        "outK": 4.8,
+        "outStd": 0.2
+      },
+      "policyDesk": {
+        "pass": 49.2,
+        "passStd": 4.8,
+        "inK": 101.9,
+        "inStd": 10.5,
+        "outK": 4.4,
+        "outStd": 0.4
+      },
+      "apiArch": {
+        "pass": 34.0,
+        "passStd": 0.4,
+        "inK": 599.9,
+        "inStd": 39.4,
+        "outK": 22.6,
+        "outStd": 1.2
+      }
+    },
+    {
+      "model": "gpt6Luna",
+      "arm": "control",
+      "dabStep": {
+        "pass": 56.3,
+        "passStd": 1.2,
+        "inK": 129.9,
+        "inStd": 6.3,
+        "outK": 5.3,
+        "outStd": 0.2
+      },
+      "policyDesk": {
+        "pass": 47.1,
+        "passStd": 0.4,
+        "inK": 45.4,
+        "inStd": 1.1,
+        "outK": 4.3,
+        "outStd": 0.1
+      },
+      "apiArch": {
+        "pass": 27.5,
+        "passStd": 1.6,
+        "inK": 779.1,
+        "inStd": 10.7,
+        "outK": 19.6,
+        "outStd": 0.9
+      }
+    },
+    {
+      "model": "gpt6Luna",
+      "arm": "icl",
+      "dabStep": {
+        "pass": 71.3,
+        "passStd": 7.1,
+        "inK": 813.5,
+        "inStd": 180.0,
+        "outK": 0.7,
+        "outStd": 0.2
+      },
+      "policyDesk": {
+        "pass": 51.4,
+        "passStd": 0.8,
+        "inK": 1088.5,
+        "inStd": 156.5,
+        "outK": 1.1,
+        "outStd": 0.1
+      },
+      "apiArch": {
+        "pass": 14.1,
+        "passStd": 7.3,
+        "inK": 4382.6,
+        "inStd": 1283.0,
+        "outK": 2.3,
+        "outStd": 0.7
+      }
+    },
+    {
+      "model": "gpt6Luna",
+      "arm": "fileStore",
+      "dabStep": {
+        "pass": 61.6,
+        "passStd": 15.0,
+        "inK": 100.2,
+        "inStd": 8.6,
+        "outK": 3.2,
+        "outStd": 0.4
+      },
+      "policyDesk": {
+        "pass": 50.9,
+        "passStd": 6.3,
+        "inK": 78.1,
+        "inStd": 18.3,
+        "outK": 4.5,
+        "outStd": 0.5
+      },
+      "apiArch": {
+        "pass": 15.9,
+        "passStd": 0.5,
+        "inK": 699.1,
+        "inStd": 69.5,
+        "outK": 17.7,
+        "outStd": 1.8
+      }
+    },
+    {
+      "model": "gpt6Luna",
+      "arm": "mem0",
+      "dabStep": {
+        "pass": 71.4,
+        "passStd": 9.2,
+        "inK": 70.7,
+        "inStd": 5.5,
+        "outK": 2.4,
+        "outStd": 0.4
+      },
+      "policyDesk": {
+        "pass": 48.1,
+        "passStd": 1.3,
+        "inK": 50.7,
+        "inStd": 5.1,
+        "outK": 3.9,
+        "outStd": 0.5
+      },
+      "apiArch": {
+        "pass": 27.7,
+        "passStd": 6.4,
+        "inK": 704.2,
+        "inStd": 35.9,
+        "outK": 15.0,
+        "outStd": 0.6
+      }
+    },
+    {
+      "model": "qwen38_27b",
+      "arm": "control",
+      "dabStep": {
+        "pass": 54.7,
+        "passStd": 0.8,
+        "inK": 300.4,
+        "inStd": 74.3,
+        "outK": 22.8,
+        "outStd": 4.0
+      },
+      "policyDesk": {
+        "pass": 55.5,
+        "passStd": 0.2,
+        "inK": 391.0,
+        "inStd": 20.4,
+        "outK": 15.4,
+        "outStd": 1.4
+      },
+      "apiArch": {
+        "pass": 33.4,
+        "passStd": 2.0,
+        "inK": 876.1,
+        "inStd": 20.4,
+        "outK": 34.1,
+        "outStd": 3.1
+      }
+    },
+    {
+      "model": "qwen38_27b",
+      "arm": "icl",
+      "dabStep": {
+        "pass": 27.2,
+        "passStd": 4.0,
+        "inK": 183.3,
+        "inStd": 9.9,
+        "outK": 2.1,
+        "outStd": 0.8
+      },
+      "policyDesk": {
+        "pass": 65.0,
+        "passStd": 21.1,
+        "inK": 176.5,
+        "inStd": 17.9,
+        "outK": 1.8,
+        "outStd": 0.3
+      },
+      "apiArch": {
+        "pass": 77.1,
+        "passStd": 1.1,
+        "inK": 459.2,
+        "inStd": 50.3,
+        "outK": 3.7,
+        "outStd": 0.4
+      }
+    },
+    {
+      "model": "qwen38_27b",
+      "arm": "fileStore",
+      "dabStep": {
+        "pass": 58.7,
+        "passStd": 18.5,
+        "inK": 193.8,
+        "inStd": 19.9,
+        "outK": 8.4,
+        "outStd": 0.9
+      },
+      "policyDesk": {
+        "pass": 61.9,
+        "passStd": 26.2,
+        "inK": 161.1,
+        "inStd": 6.3,
+        "outK": 4.5,
+        "outStd": 0.9
+      },
+      "apiArch": {
+        "pass": 53.8,
+        "passStd": 5.8,
+        "inK": 578.3,
+        "inStd": 60.7,
+        "outK": 12.1,
+        "outStd": 1.0
+      }
+    },
+    {
+      "model": "qwen38_27b",
+      "arm": "mem0",
+      "dabStep": {
+        "pass": 38.8,
+        "passStd": 16.4,
+        "inK": 88.1,
+        "inStd": 37.3,
+        "outK": 7.2,
+        "outStd": 3.2
+      },
+      "policyDesk": {
+        "pass": 53.4,
+        "passStd": 2.1,
+        "inK": 134.7,
+        "inStd": 43.9,
+        "outK": 6.4,
+        "outStd": 1.4
+      },
+      "apiArch": {
+        "pass": 30.7,
+        "passStd": 7.4,
+        "inK": 745.1,
+        "inStd": 10.7,
+        "outK": 29.6,
+        "outStd": 1.7
+      }
+    },
+    {
+      "model": "nemotron35SuperVl",
+      "arm": "control",
+      "dabStep": {
+        "pass": 50.4,
+        "passStd": 4.5,
+        "inK": 178.8,
+        "inStd": 34.0,
+        "outK": 12.9,
+        "outStd": 1.8
+      },
+      "policyDesk": {
+        "pass": 37.9,
+        "passStd": 2.1,
+        "inK": 106.3,
+        "inStd": 8.0,
+        "outK": 11.7,
+        "outStd": 0.2
+      },
+      "apiArch": {
+        "pass": 44.1,
+        "passStd": 2.3,
+        "inK": 1023.4,
+        "inStd": 33.1,
+        "outK": 48.9,
+        "outStd": 0.8
+      }
+    },
+    {
+      "model": "nemotron35SuperVl",
+      "arm": "icl",
+      "dabStep": {
+        "pass": 42.8,
+        "passStd": 12.1,
+        "inK": 624.4,
+        "inStd": 96.5,
+        "outK": 1.1,
+        "outStd": 0.0
+      },
+      "policyDesk": {
+        "pass": 50.9,
+        "passStd": 2.7,
+        "inK": 1527.3,
+        "inStd": 139.1,
+        "outK": 2.7,
+        "outStd": 0.1
+      },
+      "apiArch": {
+        "pass": 14.3,
+        "passStd": 1.0,
+        "inK": 3696.5,
+        "inStd": 1195.5,
+        "outK": 9.5,
+        "outStd": 1.0
+      }
+    },
+    {
+      "model": "nemotron35SuperVl",
+      "arm": "fileStore",
+      "dabStep": {
+        "pass": 59.3,
+        "passStd": 2.0,
+        "inK": 172.4,
+        "inStd": 5.4,
+        "outK": 11.6,
+        "outStd": 0.4
+      },
+      "policyDesk": {
+        "pass": 61.6,
+        "passStd": 7.7,
+        "inK": 175.1,
+        "inStd": 9.8,
+        "outK": 10.0,
+        "outStd": 0.5
+      },
+      "apiArch": {
+        "pass": 30.3,
+        "passStd": 3.7,
+        "inK": 760.5,
+        "inStd": 73.5,
+        "outK": 30.9,
+        "outStd": 0.8
+      }
+    },
+    {
+      "model": "nemotron35SuperVl",
+      "arm": "mem0",
+      "dabStep": {
+        "pass": 51.4,
+        "passStd": 5.5,
+        "inK": 138.2,
+        "inStd": 23.6,
+        "outK": 13.4,
+        "outStd": 1.6
+      },
+      "policyDesk": {
+        "pass": 68.0,
+        "passStd": 5.7,
+        "inK": 92.4,
+        "inStd": 8.3,
+        "outK": 9.1,
+        "outStd": 0.6
+      },
+      "apiArch": {
+        "pass": 34.9,
+        "passStd": 8.7,
+        "inK": 866.4,
+        "inStd": 44.6,
+        "outK": 42.2,
+        "outStd": 4.2
+      }
+    }
+  ],
+  "detail": {
+    "dabStep": [
+      {
+        "model": "claudeSonnet55",
+        "arm": "control",
+        "pass": 69.8,
+        "passStd": 0.98,
+        "reward": 0.698,
+        "rewardStd": 0.01,
+        "turns": 6.54,
+        "turnsStd": 0.12,
+        "inK": 79.8,
+        "inStd": 2.4,
+        "outK": 3.8,
+        "outStd": 0.1
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "icl",
+        "pass": 66.29,
+        "passStd": 3.04,
+        "reward": 0.663,
+        "rewardStd": 0.03,
+        "turns": 2.45,
+        "turnsStd": 0.13,
+        "inK": 608.9,
+        "inStd": 47.7,
+        "outK": 1.2,
+        "outStd": 0.1
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "fileStore",
+        "pass": 72.56,
+        "passStd": 17.16,
+        "reward": 0.726,
+        "rewardStd": 0.171,
+        "turns": 4.43,
+        "turnsStd": 0.3,
+        "inK": 46.2,
+        "inStd": 7.3,
+        "outK": 1.3,
+        "outStd": 0.4
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "mem0",
+        "pass": 70.4,
+        "passStd": 6.36,
+        "reward": 0.704,
+        "rewardStd": 0.063,
+        "turns": 3.75,
+        "turnsStd": 0.37,
+        "inK": 28.2,
+        "inStd": 5.9,
+        "outK": 1.6,
+        "outStd": 0.3
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "claudeCode",
+        "pass": 69.35,
+        "passStd": 0.59,
+        "reward": 0.694,
+        "rewardStd": 0.006,
+        "turns": 7.11,
+        "turnsStd": 0.13,
+        "inK": 322.9,
+        "inStd": 6.4,
+        "outK": 4.0,
+        "outStd": 0.1
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "control",
+        "pass": 75.62,
+        "passStd": 0.67,
+        "reward": 0.756,
+        "rewardStd": 0.007,
+        "turns": 7.23,
+        "turnsStd": 0.03,
+        "inK": 52.7,
+        "inStd": 0.4,
+        "outK": 1.0,
+        "outStd": 0.0
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "icl",
+        "pass": 82.33,
+        "passStd": 0.59,
+        "reward": 0.823,
+        "rewardStd": 0.006,
+        "turns": 3.03,
+        "turnsStd": 0.01,
+        "inK": 191.9,
+        "inStd": 1.5,
+        "outK": 0.5,
+        "outStd": 0.0
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "fileStore",
+        "pass": 59.73,
+        "passStd": 26.93,
+        "reward": 0.597,
+        "rewardStd": 0.269,
+        "turns": 6.87,
+        "turnsStd": 0.4,
+        "inK": 56.4,
+        "inStd": 5.1,
+        "outK": 0.9,
+        "outStd": 0.2
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "mem0",
+        "pass": 78.6,
+        "passStd": 5.75,
+        "reward": 0.786,
+        "rewardStd": 0.058,
+        "turns": 6.08,
+        "turnsStd": 0.24,
+        "inK": 49.7,
+        "inStd": 4.5,
+        "outK": 1.0,
+        "outStd": 0.1
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "codex",
+        "pass": 72.33,
+        "passStd": 0.72,
+        "reward": 0.723,
+        "rewardStd": 0.007,
+        "turns": 7.98,
+        "turnsStd": 0.04,
+        "inK": 111.7,
+        "inStd": 2.2,
+        "outK": 1.2,
+        "outStd": 0.0
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "control",
+        "pass": 59.21,
+        "passStd": 0.47,
+        "reward": 0.597,
+        "rewardStd": 0.002,
+        "turns": 28.55,
+        "turnsStd": 0.26,
+        "inK": 845.1,
+        "inStd": 5.9,
+        "outK": 52.0,
+        "outStd": 0.8
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "icl",
+        "pass": 44.37,
+        "passStd": 9.95,
+        "reward": 0.445,
+        "rewardStd": 0.098,
+        "turns": 3.85,
+        "turnsStd": 0.41,
+        "inK": 1071.7,
+        "inStd": 211.0,
+        "outK": 1.4,
+        "outStd": 0.3
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "fileStore",
+        "pass": 58.99,
+        "passStd": 26.84,
+        "reward": 0.59,
+        "rewardStd": 0.267,
+        "turns": 13.1,
+        "turnsStd": 0.73,
+        "inK": 262.7,
+        "inStd": 27.3,
+        "outK": 10.3,
+        "outStd": 4.0
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "mem0",
+        "pass": 62.71,
+        "passStd": 0.56,
+        "reward": 0.629,
+        "rewardStd": 0.003,
+        "turns": 21.67,
+        "turnsStd": 3.23,
+        "inK": 600.0,
+        "inStd": 202.4,
+        "outK": 38.8,
+        "outStd": 12.6
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "control",
+        "pass": 56.38,
+        "passStd": 1.36,
+        "reward": 0.565,
+        "rewardStd": 0.012,
+        "turns": 7.8,
+        "turnsStd": 0.04,
+        "inK": 97.5,
+        "inStd": 1.5,
+        "outK": 4.7,
+        "outStd": 0.1
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "icl",
+        "pass": 31.25,
+        "passStd": 4.41,
+        "reward": 0.313,
+        "rewardStd": 0.043,
+        "turns": 2.77,
+        "turnsStd": 0.08,
+        "inK": 644.3,
+        "inStd": 58.3,
+        "outK": 0.5,
+        "outStd": 0.1
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "fileStore",
+        "pass": 55.63,
+        "passStd": 4.53,
+        "reward": 0.556,
+        "rewardStd": 0.045,
+        "turns": 6.24,
+        "turnsStd": 0.09,
+        "inK": 97.5,
+        "inStd": 1.8,
+        "outK": 2.4,
+        "outStd": 0.1
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "mem0",
+        "pass": 55.41,
+        "passStd": 2.11,
+        "reward": 0.555,
+        "rewardStd": 0.021,
+        "turns": 7.28,
+        "turnsStd": 0.26,
+        "inK": 102.9,
+        "inStd": 4.3,
+        "outK": 4.8,
+        "outStd": 0.2
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "control",
+        "pass": 56.3,
+        "passStd": 1.23,
+        "reward": 0.563,
+        "rewardStd": 0.012,
+        "turns": 11.54,
+        "turnsStd": 0.22,
+        "inK": 129.9,
+        "inStd": 6.3,
+        "outK": 5.3,
+        "outStd": 0.2
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "icl",
+        "pass": 71.29,
+        "passStd": 7.11,
+        "reward": 0.713,
+        "rewardStd": 0.071,
+        "turns": 3.51,
+        "turnsStd": 0.71,
+        "inK": 813.5,
+        "inStd": 180.0,
+        "outK": 0.7,
+        "outStd": 0.2
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "fileStore",
+        "pass": 61.6,
+        "passStd": 15.0,
+        "reward": 0.616,
+        "rewardStd": 0.15,
+        "turns": 9.64,
+        "turnsStd": 0.16,
+        "inK": 100.2,
+        "inStd": 8.6,
+        "outK": 3.2,
+        "outStd": 0.4
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "mem0",
+        "pass": 71.36,
+        "passStd": 9.17,
+        "reward": 0.714,
+        "rewardStd": 0.092,
+        "turns": 7.48,
+        "turnsStd": 0.09,
+        "inK": 70.7,
+        "inStd": 5.5,
+        "outK": 2.4,
+        "outStd": 0.4
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "control",
+        "pass": 54.74,
+        "passStd": 0.85,
+        "reward": 0.55,
+        "rewardStd": 0.012,
+        "turns": 15.26,
+        "turnsStd": 2.09,
+        "inK": 300.4,
+        "inStd": 74.3,
+        "outK": 22.8,
+        "outStd": 4.0
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "icl",
+        "pass": 27.22,
+        "passStd": 3.95,
+        "reward": 0.274,
+        "rewardStd": 0.038,
+        "turns": 3.24,
+        "turnsStd": 0.24,
+        "inK": 183.3,
+        "inStd": 9.9,
+        "outK": 2.1,
+        "outStd": 0.8
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "fileStore",
+        "pass": 58.69,
+        "passStd": 18.47,
+        "reward": 0.59,
+        "rewardStd": 0.185,
+        "turns": 10.86,
+        "turnsStd": 0.34,
+        "inK": 193.8,
+        "inStd": 19.9,
+        "outK": 8.4,
+        "outStd": 0.9
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "mem0",
+        "pass": 38.78,
+        "passStd": 16.41,
+        "reward": 0.389,
+        "rewardStd": 0.163,
+        "turns": 7.86,
+        "turnsStd": 1.53,
+        "inK": 88.1,
+        "inStd": 37.3,
+        "outK": 7.2,
+        "outStd": 3.2
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "control",
+        "pass": 50.41,
+        "passStd": 4.48,
+        "reward": 0.587,
+        "rewardStd": 0.034,
+        "turns": 10.21,
+        "turnsStd": 2.12,
+        "inK": 178.8,
+        "inStd": 34.0,
+        "outK": 12.9,
+        "outStd": 1.8
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "icl",
+        "pass": 42.8,
+        "passStd": 12.06,
+        "reward": 0.429,
+        "rewardStd": 0.121,
+        "turns": 3.02,
+        "turnsStd": 0.11,
+        "inK": 624.4,
+        "inStd": 96.5,
+        "outK": 1.1,
+        "outStd": 0.0
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "fileStore",
+        "pass": 59.28,
+        "passStd": 1.95,
+        "reward": 0.599,
+        "rewardStd": 0.021,
+        "turns": 11.36,
+        "turnsStd": 0.29,
+        "inK": 172.4,
+        "inStd": 5.4,
+        "outK": 11.6,
+        "outStd": 0.4
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "mem0",
+        "pass": 51.38,
+        "passStd": 5.45,
+        "reward": 0.514,
+        "rewardStd": 0.055,
+        "turns": 9.75,
+        "turnsStd": 0.62,
+        "inK": 138.2,
+        "inStd": 23.6,
+        "outK": 13.4,
+        "outStd": 1.6
+      }
+    ],
+    "policyDesk": [
+      {
+        "model": "claudeSonnet55",
+        "arm": "control",
+        "pass": 61.59,
+        "passStd": 0.93,
+        "reward": 0.878,
+        "rewardStd": 0.005,
+        "turns": 8.08,
+        "turnsStd": 0.04,
+        "inK": 43.0,
+        "inStd": 0.3,
+        "outK": 2.2,
+        "outStd": 0.0
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "icl",
+        "pass": 65.33,
+        "passStd": 24.15,
+        "reward": 0.892,
+        "rewardStd": 0.041,
+        "turns": 3.19,
+        "turnsStd": 0.42,
+        "inK": 926.3,
+        "inStd": 127.9,
+        "outK": 1.2,
+        "outStd": 0.1
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "fileStore",
+        "pass": 63.67,
+        "passStd": 23.17,
+        "reward": 0.76,
+        "rewardStd": 0.122,
+        "turns": 3.9,
+        "turnsStd": 0.05,
+        "inK": 38.7,
+        "inStd": 0.5,
+        "outK": 1.1,
+        "outStd": 0.0
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "mem0",
+        "pass": 63.26,
+        "passStd": 14.79,
+        "reward": 0.843,
+        "rewardStd": 0.016,
+        "turns": 6.78,
+        "turnsStd": 0.44,
+        "inK": 43.9,
+        "inStd": 3.8,
+        "outK": 1.9,
+        "outStd": 0.1
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "claudeCode",
+        "pass": 41.85,
+        "passStd": 1.05,
+        "reward": 0.713,
+        "rewardStd": 0.014,
+        "turns": 7.15,
+        "turnsStd": 0.07,
+        "inK": 283.0,
+        "inStd": 2.6,
+        "outK": 2.3,
+        "outStd": 0.0
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "control",
+        "pass": 42.37,
+        "passStd": 0.23,
+        "reward": 0.794,
+        "rewardStd": 0.001,
+        "turns": 9.27,
+        "turnsStd": 0.12,
+        "inK": 32.5,
+        "inStd": 1.2,
+        "outK": 1.6,
+        "outStd": 0.0
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "icl",
+        "pass": 54.07,
+        "passStd": 0.46,
+        "reward": 0.897,
+        "rewardStd": 0.005,
+        "turns": 2.99,
+        "turnsStd": 0.07,
+        "inK": 633.9,
+        "inStd": 9.1,
+        "outK": 0.7,
+        "outStd": 0.0
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "fileStore",
+        "pass": 44.56,
+        "passStd": 0.62,
+        "reward": 0.659,
+        "rewardStd": 0.006,
+        "turns": 7.37,
+        "turnsStd": 0.43,
+        "inK": 48.9,
+        "inStd": 3.7,
+        "outK": 1.4,
+        "outStd": 0.1
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "mem0",
+        "pass": 54.63,
+        "passStd": 2.38,
+        "reward": 0.903,
+        "rewardStd": 0.022,
+        "turns": 7.29,
+        "turnsStd": 0.34,
+        "inK": 29.3,
+        "inStd": 1.2,
+        "outK": 1.2,
+        "outStd": 0.1
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "codex",
+        "pass": 41.96,
+        "passStd": 0.9,
+        "reward": 0.791,
+        "rewardStd": 0.018,
+        "turns": 8.19,
+        "turnsStd": 0.15,
+        "inK": 95.4,
+        "inStd": 1.9,
+        "outK": 1.5,
+        "outStd": 0.0
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "control",
+        "pass": 48.07,
+        "passStd": 2.06,
+        "reward": 0.581,
+        "rewardStd": 0.015,
+        "turns": 31.18,
+        "turnsStd": 0.21,
+        "inK": 377.2,
+        "inStd": 1.7,
+        "outK": 38.7,
+        "outStd": 0.4
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "icl",
+        "pass": 84.11,
+        "passStd": 19.06,
+        "reward": 0.894,
+        "rewardStd": 0.106,
+        "turns": 5.96,
+        "turnsStd": 1.08,
+        "inK": 1580.4,
+        "inStd": 293.6,
+        "outK": 2.5,
+        "outStd": 0.2
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "fileStore",
+        "pass": 86.04,
+        "passStd": 6.58,
+        "reward": 0.915,
+        "rewardStd": 0.056,
+        "turns": 15.69,
+        "turnsStd": 1.97,
+        "inK": 312.3,
+        "inStd": 83.0,
+        "outK": 7.5,
+        "outStd": 1.9
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "mem0",
+        "pass": 59.78,
+        "passStd": 2.27,
+        "reward": 0.7,
+        "rewardStd": 0.018,
+        "turns": 23.09,
+        "turnsStd": 1.69,
+        "inK": 265.8,
+        "inStd": 21.2,
+        "outK": 20.6,
+        "outStd": 2.6
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "control",
+        "pass": 39.93,
+        "passStd": 0.65,
+        "reward": 0.704,
+        "rewardStd": 0.01,
+        "turns": 10.41,
+        "turnsStd": 0.06,
+        "inK": 109.3,
+        "inStd": 1.8,
+        "outK": 5.0,
+        "outStd": 0.0
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "icl",
+        "pass": 22.48,
+        "passStd": 2.67,
+        "reward": 0.517,
+        "rewardStd": 0.043,
+        "turns": 3.46,
+        "turnsStd": 0.14,
+        "inK": 1000.6,
+        "inStd": 43.2,
+        "outK": 1.4,
+        "outStd": 0.0
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "fileStore",
+        "pass": 56.89,
+        "passStd": 33.34,
+        "reward": 0.806,
+        "rewardStd": 0.164,
+        "turns": 7.35,
+        "turnsStd": 0.28,
+        "inK": 128.2,
+        "inStd": 16.4,
+        "outK": 3.3,
+        "outStd": 0.1
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "mem0",
+        "pass": 49.19,
+        "passStd": 4.79,
+        "reward": 0.773,
+        "rewardStd": 0.038,
+        "turns": 9.86,
+        "turnsStd": 0.37,
+        "inK": 101.9,
+        "inStd": 10.5,
+        "outK": 4.4,
+        "outStd": 0.4
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "control",
+        "pass": 47.11,
+        "passStd": 0.4,
+        "reward": 0.79,
+        "rewardStd": 0.004,
+        "turns": 11.05,
+        "turnsStd": 0.06,
+        "inK": 45.4,
+        "inStd": 1.1,
+        "outK": 4.3,
+        "outStd": 0.1
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "icl",
+        "pass": 51.41,
+        "passStd": 0.82,
+        "reward": 0.77,
+        "rewardStd": 0.094,
+        "turns": 5.0,
+        "turnsStd": 0.71,
+        "inK": 1088.5,
+        "inStd": 156.5,
+        "outK": 1.1,
+        "outStd": 0.1
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "fileStore",
+        "pass": 50.93,
+        "passStd": 6.33,
+        "reward": 0.808,
+        "rewardStd": 0.137,
+        "turns": 10.28,
+        "turnsStd": 0.87,
+        "inK": 78.1,
+        "inStd": 18.3,
+        "outK": 4.5,
+        "outStd": 0.5
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "mem0",
+        "pass": 48.07,
+        "passStd": 1.29,
+        "reward": 0.834,
+        "rewardStd": 0.018,
+        "turns": 8.85,
+        "turnsStd": 0.47,
+        "inK": 50.7,
+        "inStd": 5.1,
+        "outK": 3.9,
+        "outStd": 0.5
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "control",
+        "pass": 55.48,
+        "passStd": 0.23,
+        "reward": 0.816,
+        "rewardStd": 0.005,
+        "turns": 22.3,
+        "turnsStd": 0.45,
+        "inK": 391.0,
+        "inStd": 20.4,
+        "outK": 15.4,
+        "outStd": 1.4
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "icl",
+        "pass": 64.96,
+        "passStd": 21.13,
+        "reward": 0.865,
+        "rewardStd": 0.086,
+        "turns": 3.27,
+        "turnsStd": 0.28,
+        "inK": 176.5,
+        "inStd": 17.9,
+        "outK": 1.8,
+        "outStd": 0.3
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "fileStore",
+        "pass": 61.89,
+        "passStd": 26.23,
+        "reward": 0.794,
+        "rewardStd": 0.134,
+        "turns": 10.26,
+        "turnsStd": 0.49,
+        "inK": 161.1,
+        "inStd": 6.3,
+        "outK": 4.5,
+        "outStd": 0.9
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "mem0",
+        "pass": 53.41,
+        "passStd": 2.06,
+        "reward": 0.858,
+        "rewardStd": 0.026,
+        "turns": 12.7,
+        "turnsStd": 2.22,
+        "inK": 134.7,
+        "inStd": 43.9,
+        "outK": 6.4,
+        "outStd": 1.4
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "control",
+        "pass": 37.85,
+        "passStd": 2.06,
+        "reward": 0.495,
+        "rewardStd": 0.02,
+        "turns": 15.12,
+        "turnsStd": 0.09,
+        "inK": 106.3,
+        "inStd": 8.0,
+        "outK": 11.7,
+        "outStd": 0.2
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "icl",
+        "pass": 50.85,
+        "passStd": 2.7,
+        "reward": 0.768,
+        "rewardStd": 0.031,
+        "turns": 4.71,
+        "turnsStd": 0.39,
+        "inK": 1527.3,
+        "inStd": 139.1,
+        "outK": 2.7,
+        "outStd": 0.1
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "fileStore",
+        "pass": 61.63,
+        "passStd": 7.75,
+        "reward": 0.755,
+        "rewardStd": 0.027,
+        "turns": 13.66,
+        "turnsStd": 0.35,
+        "inK": 175.1,
+        "inStd": 9.8,
+        "outK": 10.0,
+        "outStd": 0.5
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "mem0",
+        "pass": 68.0,
+        "passStd": 5.74,
+        "reward": 0.795,
+        "rewardStd": 0.015,
+        "turns": 12.44,
+        "turnsStd": 0.35,
+        "inK": 92.4,
+        "inStd": 8.3,
+        "outK": 9.1,
+        "outStd": 0.6
+      }
+    ],
+    "apiArch": [
+      {
+        "model": "claudeSonnet55",
+        "arm": "control",
+        "pass": 57.92,
+        "passStd": 2.38,
+        "reward": 0.86,
+        "rewardStd": 0.008,
+        "turns": 15.55,
+        "turnsStd": 0.1,
+        "inK": 408.3,
+        "inStd": 3.0,
+        "outK": 11.1,
+        "outStd": 0.2
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "icl",
+        "pass": 98.58,
+        "passStd": 0.14,
+        "reward": 0.995,
+        "rewardStd": 0.0,
+        "turns": 3.28,
+        "turnsStd": 0.13,
+        "inK": 1412.1,
+        "inStd": 69.9,
+        "outK": 2.8,
+        "outStd": 0.3
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "fileStore",
+        "pass": 31.83,
+        "passStd": 39.77,
+        "reward": 0.773,
+        "rewardStd": 0.133,
+        "turns": 8.15,
+        "turnsStd": 0.51,
+        "inK": 149.8,
+        "inStd": 26.7,
+        "outK": 3.3,
+        "outStd": 0.3
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "mem0",
+        "pass": 32.0,
+        "passStd": 24.97,
+        "reward": 0.773,
+        "rewardStd": 0.083,
+        "turns": 13.89,
+        "turnsStd": 0.33,
+        "inK": 358.9,
+        "inStd": 16.8,
+        "outK": 8.6,
+        "outStd": 0.9
+      },
+      {
+        "model": "claudeSonnet55",
+        "arm": "claudeCode",
+        "pass": 62.42,
+        "passStd": 1.66,
+        "reward": 0.875,
+        "rewardStd": 0.006,
+        "turns": 16.79,
+        "turnsStd": 0.08,
+        "inK": 909.5,
+        "inStd": 5.8,
+        "outK": 12.7,
+        "outStd": 0.3
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "control",
+        "pass": 72.17,
+        "passStd": 1.13,
+        "reward": 0.907,
+        "rewardStd": 0.004,
+        "turns": 15.06,
+        "turnsStd": 0.07,
+        "inK": 193.2,
+        "inStd": 2.2,
+        "outK": 3.0,
+        "outStd": 0.0
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "icl",
+        "pass": 79.92,
+        "passStd": 0.52,
+        "reward": 0.933,
+        "rewardStd": 0.002,
+        "turns": 4.77,
+        "turnsStd": 0.36,
+        "inK": 390.2,
+        "inStd": 17.3,
+        "outK": 2.0,
+        "outStd": 0.1
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "fileStore",
+        "pass": 32.42,
+        "passStd": 40.99,
+        "reward": 0.775,
+        "rewardStd": 0.137,
+        "turns": 12.92,
+        "turnsStd": 1.09,
+        "inK": 188.0,
+        "inStd": 23.5,
+        "outK": 3.5,
+        "outStd": 0.1
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "mem0",
+        "pass": 79.42,
+        "passStd": 4.26,
+        "reward": 0.931,
+        "rewardStd": 0.014,
+        "turns": 14.16,
+        "turnsStd": 0.1,
+        "inK": 203.9,
+        "inStd": 2.7,
+        "outK": 3.1,
+        "outStd": 0.1
+      },
+      {
+        "model": "gpt61Sol",
+        "arm": "codex",
+        "pass": 70.83,
+        "passStd": 0.38,
+        "reward": 0.922,
+        "rewardStd": 0.001,
+        "turns": 12.92,
+        "turnsStd": 0.05,
+        "inK": 259.1,
+        "inStd": 1.4,
+        "outK": 3.9,
+        "outStd": 0.1
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "control",
+        "pass": 74.42,
+        "passStd": 1.38,
+        "reward": 0.917,
+        "rewardStd": 0.003,
+        "turns": 48.82,
+        "turnsStd": 0.48,
+        "inK": 1757.6,
+        "inStd": 10.7,
+        "outK": 91.6,
+        "outStd": 2.1
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "icl",
+        "pass": 78.33,
+        "passStd": 0.8,
+        "reward": 0.928,
+        "rewardStd": 0.002,
+        "turns": 7.49,
+        "turnsStd": 2.56,
+        "inK": 3308.1,
+        "inStd": 1359.5,
+        "outK": 6.3,
+        "outStd": 1.9
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "fileStore",
+        "pass": 78.58,
+        "passStd": 0.58,
+        "reward": 0.929,
+        "rewardStd": 0.002,
+        "turns": 23.29,
+        "turnsStd": 2.27,
+        "inK": 721.9,
+        "inStd": 99.1,
+        "outK": 12.6,
+        "outStd": 2.3
+      },
+      {
+        "model": "deepseekV41Flash",
+        "arm": "mem0",
+        "pass": 68.75,
+        "passStd": 4.13,
+        "reward": 0.896,
+        "rewardStd": 0.014,
+        "turns": 39.82,
+        "turnsStd": 1.35,
+        "inK": 1322.1,
+        "inStd": 93.9,
+        "outK": 58.0,
+        "outStd": 6.5
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "control",
+        "pass": 37.58,
+        "passStd": 2.43,
+        "reward": 0.793,
+        "rewardStd": 0.007,
+        "turns": 21.39,
+        "turnsStd": 0.03,
+        "inK": 690.6,
+        "inStd": 5.4,
+        "outK": 27.8,
+        "outStd": 0.3
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "icl",
+        "pass": 31.83,
+        "passStd": 27.53,
+        "reward": 0.773,
+        "rewardStd": 0.093,
+        "turns": 8.89,
+        "turnsStd": 1.04,
+        "inK": 3924.6,
+        "inStd": 490.0,
+        "outK": 5.7,
+        "outStd": 0.9
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "fileStore",
+        "pass": 7.75,
+        "passStd": 1.39,
+        "reward": 0.693,
+        "rewardStd": 0.005,
+        "turns": 12.62,
+        "turnsStd": 1.2,
+        "inK": 338.8,
+        "inStd": 70.4,
+        "outK": 7.3,
+        "outStd": 1.3
+      },
+      {
+        "model": "claudeHaiku55",
+        "arm": "mem0",
+        "pass": 34.0,
+        "passStd": 0.43,
+        "reward": 0.781,
+        "rewardStd": 0.002,
+        "turns": 18.89,
+        "turnsStd": 0.99,
+        "inK": 599.9,
+        "inStd": 39.4,
+        "outK": 22.6,
+        "outStd": 1.2
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "control",
+        "pass": 27.5,
+        "passStd": 1.56,
+        "reward": 0.759,
+        "rewardStd": 0.006,
+        "turns": 28.56,
+        "turnsStd": 0.28,
+        "inK": 779.1,
+        "inStd": 10.7,
+        "outK": 19.6,
+        "outStd": 0.9
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "icl",
+        "pass": 14.08,
+        "passStd": 7.25,
+        "reward": 0.715,
+        "rewardStd": 0.024,
+        "turns": 11.91,
+        "turnsStd": 2.6,
+        "inK": 4382.6,
+        "inStd": 1283.0,
+        "outK": 2.3,
+        "outStd": 0.7
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "fileStore",
+        "pass": 15.92,
+        "passStd": 0.52,
+        "reward": 0.72,
+        "rewardStd": 0.001,
+        "turns": 26.59,
+        "turnsStd": 1.67,
+        "inK": 699.1,
+        "inStd": 69.5,
+        "outK": 17.7,
+        "outStd": 1.8
+      },
+      {
+        "model": "gpt6Luna",
+        "arm": "mem0",
+        "pass": 27.67,
+        "passStd": 6.41,
+        "reward": 0.759,
+        "rewardStd": 0.021,
+        "turns": 26.58,
+        "turnsStd": 1.41,
+        "inK": 704.2,
+        "inStd": 35.9,
+        "outK": 15.0,
+        "outStd": 0.6
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "control",
+        "pass": 33.42,
+        "passStd": 2.01,
+        "reward": 0.779,
+        "rewardStd": 0.007,
+        "turns": 29.91,
+        "turnsStd": 0.57,
+        "inK": 876.1,
+        "inStd": 20.4,
+        "outK": 34.1,
+        "outStd": 3.1
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "icl",
+        "pass": 77.08,
+        "passStd": 1.13,
+        "reward": 0.924,
+        "rewardStd": 0.004,
+        "turns": 4.86,
+        "turnsStd": 0.48,
+        "inK": 459.2,
+        "inStd": 50.3,
+        "outK": 3.7,
+        "outStd": 0.4
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "fileStore",
+        "pass": 53.75,
+        "passStd": 5.81,
+        "reward": 0.847,
+        "rewardStd": 0.018,
+        "turns": 20.77,
+        "turnsStd": 1.47,
+        "inK": 578.3,
+        "inStd": 60.7,
+        "outK": 12.1,
+        "outStd": 1.0
+      },
+      {
+        "model": "qwen38_27b",
+        "arm": "mem0",
+        "pass": 30.67,
+        "passStd": 7.42,
+        "reward": 0.768,
+        "rewardStd": 0.026,
+        "turns": 25.99,
+        "turnsStd": 0.59,
+        "inK": 745.1,
+        "inStd": 10.7,
+        "outK": 29.6,
+        "outStd": 1.7
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "control",
+        "pass": 44.08,
+        "passStd": 2.27,
+        "reward": 0.816,
+        "rewardStd": 0.007,
+        "turns": 30.93,
+        "turnsStd": 0.57,
+        "inK": 1023.4,
+        "inStd": 33.1,
+        "outK": 48.9,
+        "outStd": 0.8
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "icl",
+        "pass": 14.33,
+        "passStd": 1.01,
+        "reward": 0.714,
+        "rewardStd": 0.004,
+        "turns": 10.17,
+        "turnsStd": 2.86,
+        "inK": 3696.5,
+        "inStd": 1195.5,
+        "outK": 9.5,
+        "outStd": 1.0
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "fileStore",
+        "pass": 30.33,
+        "passStd": 3.71,
+        "reward": 0.77,
+        "rewardStd": 0.013,
+        "turns": 26.24,
+        "turnsStd": 1.22,
+        "inK": 760.5,
+        "inStd": 73.5,
+        "outK": 30.9,
+        "outStd": 0.8
+      },
+      {
+        "model": "nemotron35SuperVl",
+        "arm": "mem0",
+        "pass": 34.92,
+        "passStd": 8.68,
+        "reward": 0.784,
+        "rewardStd": 0.029,
+        "turns": 27.36,
+        "turnsStd": 0.81,
+        "inK": 866.4,
+        "inStd": 44.6,
+        "outK": 42.2,
+        "outStd": 4.2
+      }
+    ]
+  },
+  "lessonGaps": [
+    {
+      "model": "deepseekV41Flash",
+      "fileControl": 37.83,
+      "fileControlSeeds": 3,
+      "mem0Control": 11.59,
+      "mem0ControlSeeds": 3,
+      "mem0File": -26.24,
+      "mem0FileSeeds": 0
+    },
+    {
+      "model": "gpt61Sol",
+      "fileControl": 2.12,
+      "fileControlSeeds": 3,
+      "mem0Control": 12.25,
+      "mem0ControlSeeds": 3,
+      "mem0File": 10.13,
+      "mem0FileSeeds": 3
+    },
+    {
+      "model": "claudeSonnet55",
+      "fileControl": 2.12,
+      "fileControlSeeds": 1,
+      "mem0Control": 1.69,
+      "mem0ControlSeeds": 1,
+      "mem0File": -0.43,
+      "mem0FileSeeds": 1
+    },
+    {
+      "model": "gpt6Luna",
+      "fileControl": 3.81,
+      "fileControlSeeds": 2,
+      "mem0Control": 0.96,
+      "mem0ControlSeeds": 3,
+      "mem0File": -2.85,
+      "mem0FileSeeds": 1
+    },
+    {
+      "model": "claudeHaiku55",
+      "fileControl": 16.96,
+      "fileControlSeeds": 2,
+      "mem0Control": 9.26,
+      "mem0ControlSeeds": 3,
+      "mem0File": -7.7,
+      "mem0FileSeeds": 1
+    },
+    {
+      "model": "qwen38_27b",
+      "fileControl": 6.31,
+      "fileControlSeeds": 1,
+      "mem0Control": -2.15,
+      "mem0ControlSeeds": 0,
+      "mem0File": -8.46,
+      "mem0FileSeeds": 2
+    },
+    {
+      "model": "nemotron35SuperVl",
+      "fileControl": 23.59,
+      "fileControlSeeds": 3,
+      "mem0Control": 29.84,
+      "mem0ControlSeeds": 3,
+      "mem0File": 6.25,
+      "mem0FileSeeds": 3
+    }
+  ],
+  "marathon": [
+    {
+      "model": "gpt6Luna",
+      "fileOracle": {
+        "tokensM": 630,
+        "passPct": 26.7
+      },
+      "fileBinary": {
+        "tokensM": 1208,
+        "passPct": 6.7
+      },
+      "iclOracle": {
+        "tokensM": 1111,
+        "passPct": 26.7
+      },
+      "iclBinary": {
+        "tokensM": 1103,
+        "passPct": 20.0
+      },
+      "bestOfN": {
+        "tokensM": 1098,
+        "passPct": 6.7
+      }
+    },
+    {
+      "model": "gpt61Sol",
+      "fileOracle": {
+        "tokensM": 54,
+        "passPct": 73.3
+      },
+      "fileBinary": {
+        "tokensM": 92,
+        "passPct": 46.7
+      },
+      "iclOracle": {
+        "tokensM": 56,
+        "passPct": 80.0
+      },
+      "iclBinary": {
+        "tokensM": 67,
+        "passPct": 53.3
+      },
+      "bestOfN": {
+        "tokensM": 49,
+        "passPct": 60.0
+      }
+    },
+    {
+      "model": "gpt6Astra",
+      "fileOracle": {
+        "tokensM": 48,
+        "passPct": 80.0
+      },
+      "fileBinary": {
+        "tokensM": 246,
+        "passPct": 46.7
+      },
+      "iclOracle": {
+        "tokensM": 178,
+        "passPct": 80.0
+      },
+      "iclBinary": {
+        "tokensM": 439,
+        "passPct": 53.3
+      },
+      "bestOfN": {
+        "tokensM": 56,
+        "passPct": 46.7
+      }
+    },
+    {
+      "model": "claudeHaiku55",
+      "fileOracle": {
+        "tokensM": 254,
+        "passPct": 53.3
+      },
+      "fileBinary": {
+        "tokensM": 226,
+        "passPct": 26.7
+      },
+      "iclOracle": {
+        "tokensM": 359,
+        "passPct": 60.0
+      },
+      "iclBinary": {
+        "tokensM": 334,
+        "passPct": 33.3
+      },
+      "bestOfN": {
+        "tokensM": 391,
+        "passPct": 53.3
+      }
+    },
+    {
+      "model": "claudeSonnet55",
+      "fileOracle": {
+        "tokensM": 227,
+        "passPct": 80.0
+      },
+      "fileBinary": {
+        "tokensM": 164,
+        "passPct": 46.7
+      },
+      "iclOracle": {
+        "tokensM": 474,
+        "passPct": 86.7
+      },
+      "iclBinary": {
+        "tokensM": 478,
+        "passPct": 40.0
+      },
+      "bestOfN": {
+        "tokensM": 551,
+        "passPct": 53.3
+      }
+    },
+    {
+      "model": "claudeOpus55",
+      "fileOracle": {
+        "tokensM": 203,
+        "passPct": 93.3
+      },
+      "fileBinary": {
+        "tokensM": 396,
+        "passPct": 60.0
+      },
+      "iclOracle": {
+        "tokensM": 200,
+        "passPct": 93.3
+      },
+      "iclBinary": {
+        "tokensM": 481,
+        "passPct": 46.7
+      },
+      "bestOfN": {
+        "tokensM": 527,
+        "passPct": 53.3
+      }
+    }
+  ],
+  "seedCases": [
+    {
+      "id": "fees",
+      "tasks": 45,
+      "arms": [
+        {
+          "id": "fileStore",
+          "seeds": [
+            0,
+            98,
+            100
+          ]
+        },
+        {
+          "id": "mem0",
+          "seeds": [
+            93,
+            4,
+            58
+          ]
+        },
+        {
+          "id": "icl",
+          "seeds": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "control",
+          "seeds": [
+            7,
+            11,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feeIds",
+      "tasks": 45,
+      "arms": [
+        {
+          "id": "fileStore",
+          "seeds": [
+            0,
+            100,
+            56
+          ]
+        },
+        {
+          "id": "mem0",
+          "seeds": [
+            89,
+            91,
+            98
+          ]
+        },
+        {
+          "id": "icl",
+          "seeds": [
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "id": "control",
+          "seeds": [
+            91,
+            93,
+            91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rebate",
+      "tasks": 88,
+      "arms": [
+        {
+          "id": "fileStore",
+          "seeds": [
+            0,
+            0,
+            80
+          ]
+        },
+        {
+          "id": "mem0",
+          "seeds": [
+            19,
+            49,
+            1
+          ]
+        },
+        {
+          "id": "icl",
+          "seeds": [
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "id": "control",
+          "seeds": [
+            43,
+            41,
+            55
+          ]
+        }
+      ]
+    }
+  ],
+  "extractor": {
+    "seeds": [
+      {
+        "seed": 42,
+        "luna": 80.3,
+        "sol": 82.1,
+        "deltaPrinted": 1.8
+      },
+      {
+        "seed": 43,
+        "luna": 54.9,
+        "sol": 37.9,
+        "deltaPrinted": -17.0
+      },
+      {
+        "seed": 44,
+        "luna": 54.6,
+        "sol": 49.3,
+        "deltaPrinted": -5.2
+      }
+    ],
+    "mean": {
+      "luna": 63.3,
+      "sol": 56.4,
+      "delta": -6.8
+    }
+  },
+  "findings": {
+    "eventsAudited": 10000,
+    "compactionsMin": 15,
+    "helpfulProgressPct": 80,
+    "rolloutsAudited": 93869,
+    "controlProbePct": 80,
+    "rewardLeakRuns": 45,
+    "rewardLeakTotal": 54,
+    "ruleReadTasks": 103,
+    "ruleReadTotal": 120,
+    "surveyUsers": 102,
+    "compactionDeclineObserved": false,
+    "surveyTopFailure": "compaction degradation"
+  },
+  "replay": {
+    "episodes": [
+      {
+        "id": "ep01",
+        "needsLesson": true,
+        "staleNote": false,
+        "policyShift": false,
+        "exceptionApplies": false,
+        "detailedFeedback": true
+      },
+      {
+        "id": "ep02",
+        "needsLesson": true,
+        "staleNote": false,
+        "policyShift": false,
+        "exceptionApplies": false,
+        "detailedFeedback": false
+      },
+      {
+        "id": "ep03",
+        "needsLesson": true,
+        "staleNote": true,
+        "policyShift": true,
+        "exceptionApplies": false,
+        "detailedFeedback": false
+      },
+      {
+        "id": "ep04",
+        "needsLesson": true,
+        "staleNote": false,
+        "policyShift": true,
+        "exceptionApplies": true,
+        "detailedFeedback": false
+      },
+      {
+        "id": "ep05",
+        "needsLesson": true,
+        "staleNote": true,
+        "policyShift": false,
+        "exceptionApplies": false,
+        "detailedFeedback": true
+      },
+      {
+        "id": "ep06",
+        "needsLesson": true,
+        "staleNote": true,
+        "policyShift": true,
+        "exceptionApplies": true,
+        "detailedFeedback": false
+      },
+      {
+        "id": "ep07",
+        "needsLesson": false,
+        "staleNote": true,
+        "policyShift": true,
+        "exceptionApplies": false,
+        "detailedFeedback": false
+      },
+      {
+        "id": "ep08",
+        "needsLesson": true,
+        "staleNote": false,
+        "policyShift": true,
+        "exceptionApplies": false,
+        "detailedFeedback": true
+      },
+      {
+        "id": "ep09",
+        "needsLesson": true,
+        "staleNote": true,
+        "policyShift": false,
+        "exceptionApplies": true,
+        "detailedFeedback": false
+      },
+      {
+        "id": "ep10",
+        "needsLesson": false,
+        "staleNote": false,
+        "policyShift": true,
+        "exceptionApplies": true,
+        "detailedFeedback": true
+      },
+      {
+        "id": "ep11",
+        "needsLesson": true,
+        "staleNote": true,
+        "policyShift": true,
+        "exceptionApplies": false,
+        "detailedFeedback": true
+      },
+      {
+        "id": "ep12",
+        "needsLesson": false,
+        "staleNote": true,
+        "policyShift": false,
+        "exceptionApplies": false,
+        "detailedFeedback": false
+      }
+    ],
+    "policies": [
+      "control",
+      "icl",
+      "fileReuseBlind",
+      "mem0AppendOnly",
+      "nativeHarness",
+      "scopedRecheck"
+    ]
+  },
+  "notes": [
+    "DejaVuBench contains six task suites: DABStep 447, PolicyDesk 1,000 (900 core + 100 interruptions), APIArch 500 (400 core + 100 noise), SBV-Hard 45, EdgeBench-Lite 10 and SWE-Marathon 15.",
+    "Tables 2 and 5-7 are cross-checked: every 1-decimal main-table cell rounds the 2-decimal detailed table within 0.06.",
+    "Tables 8, 9, 10-12 and 13 are recomputed from per-model gaps, per-arm tokens and pass rates, per-seed case cells and extractor seeds.",
+    "The 12-episode replay is synthetic and tests memory reuse policies on scope, staleness and feedback; no model call, embedding or network access happens here.",
+    "Token readings are input/output tokens per recorded task in thousands from the paper tables and make no currency claim."
+  ]
+}

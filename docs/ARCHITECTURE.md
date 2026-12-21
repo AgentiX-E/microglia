@@ -9189,3 +9189,61 @@ fixture, rejects a wrong schema, and rejects any record whose serialized bytes d
 **Integration.** `package.json` adds `eval:derived-memory-maintenance-gate` and appends its
 `--check` command to the `check` chain; `eval/index.ts` re-exports the module; `host-arms.yml` adds
 the two commands and 37 line greps. No package boundary moved.
+
+## R369 — long-horizon-experience-gate module
+
+**Module layout.** `packages/microglia/src/eval/long-horizon-experience-gate.ts` (2,555 lines:
+pure functions, strict validation, 13 reading blocks, 22 verdicts, 37 output lines),
+`src/eval/bin/long-horizon-experience-gate.ts` (114 lines, `--record/--write/--check`), tests
+`src/eval/__tests__/long-horizon-experience-gate.test.ts` (18 tests), shared
+`src/eval/domain-guard.ts`. Dependencies are `node:crypto` and the guard only. Four-dimension
+coverage of the module is 100/100/100/100.
+
+**Input structure.** Top-level `schema` (`microglia.long-horizon-experience-gate/1`), `metric`
+(`memory-long-horizon-transfer@pass-token-variance/1`), `source` (path + sha256), `reference`
+(paper, note, headline, ledger path + sha, 25 reported numbers), `thresholds` (213 keys across
+string / boolean / percent / positiveInt / nonNegativeInt / positiveNumber kinds, validated key by
+key with unknown keys refused), `dataset` (6 suites with kind/tasks/coreTasks/interruptions/
+sourceTasks, protocol scale, and 13 comparison rows with four flags and token scales), `main` (30
+model-arm rows with three suite cells), `detail` (30 rows per suite for three suites with
+pass/reward/turns/token means and stds), `lessonGaps` (7 model rows of three gaps and seed
+counts), `marathon` (6 model rows of five arms), `seedCases` (3 cases x 4 arms x 3 seeds),
+`extractor` (3 seeds plus printed means), `findings` (audit constants), `replay` (12 episodes with
+five booleans and 6 policies in fixed order), and `notes`. Serialized input passes the shared
+domain guard, which rejects five downstream domain terms case-insensitively.
+
+**Readings and invariants.** dataset: suite counts, task sums (2,017 / 1,747 cross-task core /
+200 interruptions / 1,947 cross-task / 70 cross-attempt), per-suite counts, scale 6-35M, seeds,
+attempts, compaction, top-k, model counts, comparison flags (12 prior rows, 9 agentic, 3 online,
+9 cross-task, 0 cross-attempt, 7 specified scales, max 10,000K, DejaVu 6,000-35,000K and 4 flags);
+main: row/arm/model counts and max main-vs-detail residual over pass/passStd/inK/inStd/outK/outStd
+(rounded 0.05); variance: 63 memory cells vs 21 control, max std 40.99 vs 4.48, ratio 9.15, cells
+at least 10 = 18, control cells at least 5 = 0; efficiency: average cell deltas (2.43 / 0.03 /
+1.45), wins (12 / 13 / 13), mean-token input and output ratios, efficient/harm counts and min/max
+deltas; suite sides for ICL and file store (control and arm detail means rounded to two decimals,
+delta between rounded means, input ratio); lesson gaps: means, positive models, seed sums and
+per-row identity residual; marathon: averages, oracle-binary gains, minimum cell gain, positive
+cells, Best-of-N wins/ties/averages, lower-token counts and oracle-block residual; seed cases:
+12 ranges, maxima, means, zero-range and positive-range counts; extractor: computed means, per-seed
+deltas, spreads and residual against printed values (seed 44 printed -5.2 vs computed -5.3 gives
+0.1); audit: constants and two percentages; cost: eight token means and six ratios; replay: six
+error counts and signatures, four-policy ablation range, full errors, unique signatures, five
+episode counts and six set booleans.
+
+**Verdicts.** 22 core booleans, every one flipped independently in the suite, plus
+`replicationVerified`: datasetCompositionReconciles, benchmarkComparisonReconciles,
+mainTableRoundsDetail, seedVarianceExplodes, memoryEfficiencyNotSuccess, efficiencyHarmCounted,
+iclTokensInflate, fileStoreApiCollapse, lessonGapTableReconciles, lessonGapHeterogeneous,
+marathonFeedbackDetailMatters, marathonRetentionNotRetry, seedCaseVarianceReconciles,
+seedCaseStaleAndSpecific, extractorCapabilityMinor, auditConstantsHold, compactionNoDecline,
+costProfileQuantified, replayControlMissesLessons, replayMemoryPoliciesFailOnStale,
+replayReuseBlindFailsExceptions, replayScopedAndDetailedClean. `checkLongHorizonExperienceGate`
+rebuilds from fixture bytes and rejects schema mismatch or any drift (`record schema mismatch` /
+`record drifted from the fixture recompute`).
+
+**Wiring and gates.** `package.json` adds `eval:long-horizon-experience-gate` at the end of the
+`check` chain; `eval/index.ts` re-exports the module; `host-arms.yml` runs the check, writes the
+record and greps all 37 lines (39 inserted lines); `coupling.ts` classifies the module general
+because its source names no scenario word. Committed coupling ledger: 405 modules / 149,323 lines /
+coupledShare 0.3044; eval 265 / 109,810 / 61; deferred 65; adapter 1,956 lines over 7 modules
+(1.3%); core 0/84; `check-coupling-ledger` 12 checks pass.
