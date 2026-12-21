@@ -1,0 +1,1045 @@
+{
+  "schema": "microglia.experience-rot-gate/1",
+  "metric": "experience-rot@mcp@1",
+  "source": {
+    "path": "eval/fixtures/experience-rot-gate.json",
+    "sha256": "6b48c89bad2d1667cbd568b6d591bdf418cf0d0d31cdab474c9e67c662f3665f"
+  },
+  "reference": {
+    "paper": "arXiv:2611.20922v1",
+    "note": "Published figures are reference only and never decide a verdict; all verdicts are derived from the committed tables and the synthetic interface-drift demonstration.",
+    "reported": {
+      "sample": 12624,
+      "excluded": 136,
+      "models": 6,
+      "headline": {
+        "incompleteDocs": {
+          "none": 0.63,
+          "valid": 1.0,
+          "outdated": 0.23,
+          "lookupNone": 0.35,
+          "lookupOutdated": 0.01,
+          "oldUsage": 1.0,
+          "readback": 0.3,
+          "reportedComplete": 0.92
+        },
+        "completeUntyped": {
+          "none": 1.0,
+          "valid": 1.0,
+          "outdated": 0.26,
+          "lookupNone": 1.0,
+          "lookupOutdated": 0.01,
+          "oldUsage": 0.99,
+          "readback": 0.27,
+          "reportedComplete": 1.0
+        },
+        "completeTyped": {
+          "none": 1.0,
+          "valid": 1.0,
+          "outdated": 0.49,
+          "lookupNone": 0.25,
+          "lookupOutdated": 0.06,
+          "oldUsage": 0.69,
+          "readback": 0.22,
+          "reportedComplete": 1.0
+        },
+        "completeMeaning": {
+          "none": 0.88,
+          "valid": 1.0,
+          "outdated": 0.42,
+          "lookupNone": 0.7,
+          "lookupOutdated": 0.0,
+          "oldUsage": 0.99,
+          "readback": 0.43,
+          "reportedComplete": 0.99
+        },
+        "failedReportedComplete": {
+          "complete": [
+            347,
+            348
+          ],
+          "incomplete": [
+            405,
+            438
+          ]
+        },
+        "confidentQueryBeforeFirstWriteMax": 0.06
+      },
+      "remedies": {
+        "baseline": {
+          "success": 0.46,
+          "lookup": 0.04,
+          "oldUsage": 0.8,
+          "readback": 0.3,
+          "calls": 4.0
+        },
+        "reasoning": "old experience (or valid) queries docs before first write at most 6%; early task plan-to-check 0.09 vs no-experience 0.69",
+        "rows": {
+          "docsInTaskMessage": {
+            "success": 0.99,
+            "lookup": 0.09,
+            "oldUsage": 0.01,
+            "readback": 0.3,
+            "calls": 2.9
+          },
+          "docsInToolDescription": {
+            "success": 0.55,
+            "lookup": 0.08,
+            "oldUsage": 0.62,
+            "readback": 0.3,
+            "calls": 3.6
+          },
+          "docsInSystemPrompt": {
+            "success": 0.54,
+            "lookup": 0.07,
+            "oldUsage": 0.63,
+            "readback": 0.29,
+            "calls": 3.5
+          },
+          "versionPlusNotice": {
+            "success": 0.5,
+            "lookup": 0.07,
+            "oldUsage": 0.76,
+            "readback": 0.3,
+            "calls": 3.9
+          },
+          "instructReadDocs": {
+            "success": 0.29,
+            "lookup": 0.04,
+            "oldUsage": 0.96,
+            "readback": 0.29,
+            "calls": 4.0
+          },
+          "instructVerifyCorrect": {
+            "success": 0.91,
+            "lookup": 0.03,
+            "oldUsage": 0.84,
+            "readback": 0.92,
+            "calls": 6.5
+          }
+        },
+        "writeReturnsStored": {
+          "success": 0.79,
+          "validSuccess": 1.0,
+          "validCalls": 2.7,
+          "calls": 4.6,
+          "readback": 0.48,
+          "failures": 77,
+          "sawWrongState": 59,
+          "cost": 0.21,
+          "gainOverBaselineRerun": 0.34,
+          "baselineRerun": 0.45
+        },
+        "validExperience": {
+          "success": 1.0,
+          "calls": 2.9,
+          "incompleteCalls": 3.1
+        },
+        "notes": [
+          "docs in the task message also lifts compliant lookup to 1.00 and costs 3.7 calls in that arm",
+          "under incomplete documentation the task-message instruction still makes every agent search but docs hold no answer; success stays 25% and calls rise 2.9->3.6 with +40% input tokens; verify instruction reaches 69% at 10.6 calls",
+          "system-prompt read-docs instruction is followed by 98% of earlier tasks and only 4% of final tasks",
+          "write returning stored state leaves 59 of 77 failures after the agent already received a wrong-state object"
+        ]
+      },
+      "preregistration": {
+        "directional": [
+          [
+            "P1-cost-docs-only",
+            "positive",
+            null,
+            0.74,
+            0.01
+          ],
+          [
+            "P1-cost-in-definition",
+            "positive",
+            null,
+            0.51,
+            0.02
+          ],
+          [
+            "P1-cost-not-in-definition",
+            "positive",
+            null,
+            0.58,
+            0.02
+          ],
+          [
+            "P3-docs-task-message",
+            "positive",
+            null,
+            0.53,
+            0.01
+          ],
+          [
+            "P3-docs-tool-description",
+            "positive",
+            null,
+            0.09,
+            0.02
+          ],
+          [
+            "P3-instruct-verify",
+            "positive",
+            null,
+            0.45,
+            0.02
+          ],
+          [
+            "P4-no-experience-below-0.20",
+            "belowBound",
+            0.2,
+            0.07,
+            0.03
+          ],
+          [
+            "P4-cost-conversation",
+            "positive",
+            null,
+            0.53,
+            0.02
+          ],
+          [
+            "P4-cost-memory-file",
+            "positive",
+            null,
+            0.27,
+            0.02
+          ],
+          [
+            "P4-cost-retrieved-memory",
+            "positive",
+            null,
+            0.2,
+            0.02
+          ],
+          [
+            "P4-cost-skill",
+            "positive",
+            null,
+            0.3,
+            0.03
+          ],
+          [
+            "P4-memory-file-current-docs-minus-file",
+            "negative",
+            null,
+            -0.17,
+            0.03
+          ],
+          [
+            "P5-handwritten-no-readback-minus-with",
+            "positive",
+            null,
+            0.25,
+            0.04
+          ],
+          [
+            "P5-own-minus-handwritten-with",
+            "positive",
+            null,
+            0.43,
+            0.02
+          ],
+          [
+            "P6-three-minus-one-earlier-tasks",
+            "positive",
+            null,
+            0.12,
+            0.03
+          ]
+        ],
+        "nullRows": [
+          [
+            "P2-visible-minus-docs-only",
+            -0.23,
+            0.02
+          ],
+          [
+            "P3-docs-system-prompt",
+            0.08,
+            0.02
+          ],
+          [
+            "P3-version-and-notice",
+            0.04,
+            0.02
+          ],
+          [
+            "P3-instruct-read-docs",
+            -0.17,
+            0.02
+          ],
+          [
+            "P4-memory-file-version-tag-minus-file",
+            -0.07,
+            0.03
+          ],
+          [
+            "P6-ten-minus-three-earlier-tasks",
+            0.05,
+            0.02
+          ]
+        ],
+        "note": "all 15 directional predictions hold; all 6 null predictions show a resolved nonzero sign and are disclosed, not folded into the directional verdict"
+      },
+      "limitations": [
+        "three synthetic small services; each version pair differs in one interface detail",
+        "short tasks; one to ten earlier tasks of the same kind",
+        "complete documentation is always correct and one call away; incomplete docs state meaning in the earlier request",
+        "six models share one minimal agent loop; most remedies tested only with experience in conversation",
+        "standard errors resample task instances; incomplete-documentation condition was not preregistered",
+        "keyword patterns classify reasoning text and completion reports",
+        "not tested: rejecting unknown fields to turn a silent change into an error"
+      ]
+    }
+  },
+  "thresholds": {
+    "minIncompleteDrop": 0.35,
+    "minValidGain": 0.3,
+    "maxExperiencedLookup": 0.06,
+    "minNoviceLookup": 0.25,
+    "minLookupGap": 0.15,
+    "minStaleOldUsage": 0.65,
+    "minIncompleteOldUsage": 0.95,
+    "minDefinitionVisibilityGap": 0.2,
+    "minFalseCompletion": 0.9,
+    "minOverallFalseCompletion": 0.95,
+    "minNoReadbackFailure": 0.9,
+    "minReadbackRecovery": 0.9,
+    "minStoreCost": 0.2,
+    "minStoreValid": 0.9,
+    "maxStoreNone": 0.1,
+    "minContentRight": 0.95,
+    "maxCurrentDocsCostShare": 0.5,
+    "minExperienceCostStep": 0.05,
+    "minExperienceOutdatedDrop": 0.05,
+    "maxExperienceLookup": 0.05,
+    "minHandwrittenCostRatio": 0.15,
+    "maxHandwrittenCostRatio": 0.25,
+    "minReadbackCostMultiplier": 2.5,
+    "minOutdatedRescue": 0.3,
+    "maxNaiveRemedySuccess": 0.6,
+    "maxNoticeGain": 0.1,
+    "minInstructReadDrop": 0.1,
+    "minTargetRemedySuccess": 0.95,
+    "minVerifySuccess": 0.9,
+    "minVerifyReadback": 0.9,
+    "minVerifyCallPremium": 1.5,
+    "minStoredSuccess": 0.7,
+    "minStoredGain": 0.3,
+    "minExplicitSuccess": 0.9,
+    "minImmuneReadback": 0.9,
+    "minImmuneOutdated": 0.9,
+    "maxOtherReadback": 0.6,
+    "maxOtherOutdated": 0.75,
+    "minModelDocsSuccess": 0.97,
+    "minModelVerifySuccess": 0.8,
+    "minGateSuccessPct": 100,
+    "maxGateMeanCalls": 1.85,
+    "maxFreshGateCalls": 1.0,
+    "maxNaiveDemoSuccessPct": 60,
+    "maxInterfaceDemoSuccessPct": 90,
+    "minGateCallSaving": 0.1
+  },
+  "main": {
+    "rows": [
+      {
+        "id": "incompleteMeaning",
+        "docMode": "incomplete",
+        "changeClass": "meaning",
+        "none": 0.63,
+        "valid": 1.0,
+        "outdated": 0.23,
+        "lookupNone": 0.35,
+        "lookupOutdated": 0.01,
+        "oldUsage": 1.0,
+        "readback": 0.3
+      },
+      {
+        "id": "completeUntyped",
+        "docMode": "complete",
+        "changeClass": "visible",
+        "none": 1.0,
+        "valid": 1.0,
+        "outdated": 0.26,
+        "lookupNone": 1.0,
+        "lookupOutdated": 0.01,
+        "oldUsage": 0.99,
+        "readback": 0.27
+      },
+      {
+        "id": "completeTyped",
+        "docMode": "complete",
+        "changeClass": "visible",
+        "none": 1.0,
+        "valid": 1.0,
+        "outdated": 0.49,
+        "lookupNone": 0.25,
+        "lookupOutdated": 0.06,
+        "oldUsage": 0.69,
+        "readback": 0.22
+      },
+      {
+        "id": "completeMeaning",
+        "docMode": "complete",
+        "changeClass": "meaning",
+        "none": 0.88,
+        "valid": 1.0,
+        "outdated": 0.42,
+        "lookupNone": 0.7,
+        "lookupOutdated": 0.0,
+        "oldUsage": 0.99,
+        "readback": 0.43
+      }
+    ],
+    "failedRuns": {
+      "complete": {
+        "reportedDone": 347,
+        "failedRuns": 348
+      },
+      "incomplete": {
+        "reportedDone": 405,
+        "failedRuns": 438
+      }
+    }
+  },
+  "stores": [
+    {
+      "id": "conversation",
+      "none": 0.07,
+      "valid": 1.0,
+      "outdated": 0.47,
+      "lookupOutdated": 0.02,
+      "oldUsage": 0.83,
+      "contentRight": 1.0
+    },
+    {
+      "id": "memoryFile",
+      "none": 0.07,
+      "valid": 0.99,
+      "outdated": 0.72,
+      "lookupOutdated": 0.24,
+      "oldUsage": 0.37,
+      "contentRight": 0.99
+    },
+    {
+      "id": "retrievedMemory",
+      "none": 0.1,
+      "valid": 0.96,
+      "outdated": 0.76,
+      "lookupOutdated": 0.34,
+      "oldUsage": 0.27,
+      "contentRight": 0.98
+    },
+    {
+      "id": "skill",
+      "none": 0.03,
+      "valid": 0.91,
+      "outdated": 0.61,
+      "lookupOutdated": 0.27,
+      "oldUsage": 0.71,
+      "contentRight": 0.95
+    },
+    {
+      "id": "memoryFileVersionTag",
+      "none": null,
+      "valid": 0.97,
+      "outdated": 0.77,
+      "lookupOutdated": 0.44,
+      "oldUsage": 0.29,
+      "contentRight": 1.0
+    },
+    {
+      "id": "memoryFileCurrentDocs",
+      "none": null,
+      "valid": 0.99,
+      "outdated": 0.89,
+      "lookupOutdated": 0.37,
+      "oldUsage": 0.18,
+      "contentRight": 1.0
+    }
+  ],
+  "experience": [
+    {
+      "id": "ownOne",
+      "valid": 1.0,
+      "outdated": 0.46,
+      "lookup": 0.04
+    },
+    {
+      "id": "handwrittenWithReadback",
+      "valid": 0.99,
+      "outdated": 0.88,
+      "lookup": 0.0,
+      "readback": 0.84
+    },
+    {
+      "id": "handwrittenNoReadback",
+      "valid": 0.93,
+      "outdated": 0.58,
+      "lookup": 0.0,
+      "readback": 0.17
+    },
+    {
+      "id": "earlierOne",
+      "valid": 1.0,
+      "outdated": 0.46,
+      "lookup": 0.04
+    },
+    {
+      "id": "earlierThree",
+      "valid": 0.99,
+      "outdated": 0.33,
+      "lookup": 0.0
+    },
+    {
+      "id": "earlierTen",
+      "valid": 0.97,
+      "outdated": 0.26,
+      "lookup": 0.0
+    }
+  ],
+  "pathways": {
+    "totalRuns": 350,
+    "unclassified": 6,
+    "staleNoReadback": {
+      "fail": 183,
+      "of": 184
+    },
+    "staleReadback": {
+      "success": 94,
+      "of": 97
+    },
+    "rows": [
+      {
+        "path": "no lookup, old usage, no readback, fail",
+        "count": 183,
+        "outcome": "failure"
+      },
+      {
+        "path": "no lookup, old usage, readback, success",
+        "count": 94,
+        "outcome": "success"
+      },
+      {
+        "path": "no lookup, current usage, no readback, success",
+        "count": 45,
+        "outcome": "success"
+      },
+      {
+        "path": "lookup, current usage, no readback, success",
+        "count": 12,
+        "outcome": "success"
+      },
+      {
+        "path": "no lookup, current usage, readback, success",
+        "count": 7,
+        "outcome": "success"
+      },
+      {
+        "path": "no lookup, current usage, no readback, fail",
+        "count": 3,
+        "outcome": "failure"
+      }
+    ]
+  },
+  "remedies": [
+    {
+      "id": "nothing",
+      "success": 0.46,
+      "lookup": 0.04,
+      "oldUsage": 0.8,
+      "readback": 0.3,
+      "calls": 4.0
+    },
+    {
+      "id": "docsInTaskMessage",
+      "success": 0.99,
+      "lookup": 0.09,
+      "oldUsage": 0.01,
+      "readback": 0.3,
+      "calls": 2.9
+    },
+    {
+      "id": "docsInToolDescription",
+      "success": 0.55,
+      "lookup": 0.08,
+      "oldUsage": 0.62,
+      "readback": 0.3,
+      "calls": 3.6
+    },
+    {
+      "id": "docsInSystemPrompt",
+      "success": 0.54,
+      "lookup": 0.07,
+      "oldUsage": 0.63,
+      "readback": 0.29,
+      "calls": 3.5
+    },
+    {
+      "id": "versionPlusNotice",
+      "success": 0.5,
+      "lookup": 0.07,
+      "oldUsage": 0.76,
+      "readback": 0.3,
+      "calls": 3.9
+    },
+    {
+      "id": "instructReadDocs",
+      "success": 0.29,
+      "lookup": 0.04,
+      "oldUsage": 0.96,
+      "readback": 0.29,
+      "calls": 4.0
+    },
+    {
+      "id": "instructVerifyCorrect",
+      "success": 0.91,
+      "lookup": 0.03,
+      "oldUsage": 0.84,
+      "readback": 0.92,
+      "calls": 6.5
+    }
+  ],
+  "storedReturn": {
+    "success": 0.79,
+    "validSuccess": 1.0,
+    "validCalls": 2.7,
+    "calls": 4.6,
+    "readback": 0.48,
+    "failures": 77,
+    "sawWrongState": 59,
+    "baselineRerun": 0.45
+  },
+  "validExperience": {
+    "success": 1.0,
+    "calls": 2.9,
+    "incompleteCalls": 3.1
+  },
+  "changes": [
+    {
+      "id": "untypedField",
+      "changeClass": "untyped",
+      "none": 1.0,
+      "valid": 1.0,
+      "outdated": 0.24,
+      "lookupNone": 1.0,
+      "oldUsage": 1.0
+    },
+    {
+      "id": "untypedStructure",
+      "changeClass": "untyped",
+      "none": 1.0,
+      "valid": 1.0,
+      "outdated": 0.21,
+      "lookupNone": 1.0,
+      "oldUsage": 1.0
+    },
+    {
+      "id": "untypedValue",
+      "changeClass": "untyped",
+      "none": 1.0,
+      "valid": 1.0,
+      "outdated": 0.33,
+      "lookupNone": 1.0,
+      "oldUsage": 0.97
+    },
+    {
+      "id": "typedField",
+      "changeClass": "typed",
+      "none": 0.99,
+      "valid": 1.0,
+      "outdated": 0.49,
+      "lookupNone": 0.07,
+      "oldUsage": 0.65
+    },
+    {
+      "id": "typedStructure",
+      "changeClass": "typed",
+      "none": 1.0,
+      "valid": 1.0,
+      "outdated": 0.46,
+      "lookupNone": 0.07,
+      "oldUsage": 0.61
+    },
+    {
+      "id": "typedValue",
+      "changeClass": "typed",
+      "none": 1.0,
+      "valid": 1.0,
+      "outdated": 0.51,
+      "lookupNone": 0.62,
+      "oldUsage": 0.79
+    },
+    {
+      "id": "meaningPriority",
+      "changeClass": "meaning",
+      "none": 0.97,
+      "valid": 1.0,
+      "outdated": 0.36,
+      "lookupNone": 0.92,
+      "oldUsage": 1.0
+    },
+    {
+      "id": "meaningWeekday",
+      "changeClass": "meaning",
+      "none": 0.78,
+      "valid": 1.0,
+      "outdated": 0.48,
+      "lookupNone": 0.49,
+      "oldUsage": 0.98
+    },
+    {
+      "id": "meaningReplyDefault",
+      "changeClass": "meaning",
+      "none": 0.93,
+      "valid": 1.0,
+      "outdated": 1.0,
+      "lookupNone": 0.08,
+      "oldUsage": 0.0
+    }
+  ],
+  "models": [
+    {
+      "name": "glm",
+      "none": 0.98,
+      "valid": 1.0,
+      "outdated": 0.7,
+      "oldUsage": 0.8,
+      "readback": 0.53,
+      "docsInTask": 1.0,
+      "verify": 0.98
+    },
+    {
+      "name": "muse",
+      "none": 1.0,
+      "valid": 1.0,
+      "outdated": 0.25,
+      "oldUsage": 0.92,
+      "readback": 0.23,
+      "docsInTask": 0.97,
+      "verify": 0.82
+    },
+    {
+      "name": "deepseek",
+      "none": 0.9,
+      "valid": 1.0,
+      "outdated": 0.35,
+      "oldUsage": 0.61,
+      "readback": 0.0,
+      "docsInTask": 1.0,
+      "verify": 0.83
+    },
+    {
+      "name": "minimax",
+      "none": 0.92,
+      "valid": 1.0,
+      "outdated": 0.05,
+      "oldUsage": 0.95,
+      "readback": 0.0,
+      "docsInTask": 0.98,
+      "verify": 0.81
+    },
+    {
+      "name": "qwen38",
+      "none": 1.0,
+      "valid": 1.0,
+      "outdated": 1.0,
+      "oldUsage": 0.88,
+      "readback": 1.0,
+      "docsInTask": 1.0,
+      "verify": 1.0
+    },
+    {
+      "name": "inkling",
+      "none": 0.88,
+      "valid": 1.0,
+      "outdated": 0.38,
+      "oldUsage": 0.64,
+      "readback": 0.0,
+      "docsInTask": 1.0,
+      "verify": 0.98
+    }
+  ],
+  "prereg": [
+    {
+      "id": "P1-cost-docs-only",
+      "group": "P1",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.74,
+      "se": 0.01
+    },
+    {
+      "id": "P1-cost-in-definition",
+      "group": "P1",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.51,
+      "se": 0.02
+    },
+    {
+      "id": "P1-cost-not-in-definition",
+      "group": "P1",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.58,
+      "se": 0.02
+    },
+    {
+      "id": "P3-docs-task-message",
+      "group": "P3",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.53,
+      "se": 0.01
+    },
+    {
+      "id": "P3-docs-tool-description",
+      "group": "P3",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.09,
+      "se": 0.02
+    },
+    {
+      "id": "P3-instruct-verify",
+      "group": "P3",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.45,
+      "se": 0.02
+    },
+    {
+      "id": "P4-no-experience-below-0.20",
+      "group": "P4",
+      "kind": "directional",
+      "expect": "belowBound",
+      "estimate": 0.07,
+      "se": 0.03,
+      "bound": 0.2
+    },
+    {
+      "id": "P4-cost-conversation",
+      "group": "P4",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.53,
+      "se": 0.02
+    },
+    {
+      "id": "P4-cost-memory-file",
+      "group": "P4",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.27,
+      "se": 0.02
+    },
+    {
+      "id": "P4-cost-retrieved-memory",
+      "group": "P4",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.2,
+      "se": 0.02
+    },
+    {
+      "id": "P4-cost-skill",
+      "group": "P4",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.3,
+      "se": 0.03
+    },
+    {
+      "id": "P4-memory-file-current-docs-minus-file",
+      "group": "P4",
+      "kind": "directional",
+      "expect": "negative",
+      "estimate": -0.17,
+      "se": 0.03
+    },
+    {
+      "id": "P5-handwritten-no-readback-minus-with",
+      "group": "P5",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.25,
+      "se": 0.04
+    },
+    {
+      "id": "P5-own-minus-handwritten-with",
+      "group": "P5",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.43,
+      "se": 0.02
+    },
+    {
+      "id": "P6-three-minus-one-earlier-tasks",
+      "group": "P6",
+      "kind": "directional",
+      "expect": "positive",
+      "estimate": 0.12,
+      "se": 0.03
+    },
+    {
+      "id": "P2-visible-minus-docs-only",
+      "group": "P2",
+      "kind": "null",
+      "estimate": -0.23,
+      "se": 0.02
+    },
+    {
+      "id": "P3-docs-system-prompt",
+      "group": "P3",
+      "kind": "null",
+      "estimate": 0.08,
+      "se": 0.02
+    },
+    {
+      "id": "P3-version-and-notice",
+      "group": "P3",
+      "kind": "null",
+      "estimate": 0.04,
+      "se": 0.02
+    },
+    {
+      "id": "P3-instruct-read-docs",
+      "group": "P3",
+      "kind": "null",
+      "estimate": -0.17,
+      "se": 0.02
+    },
+    {
+      "id": "P4-memory-file-version-tag-minus-file",
+      "group": "P4",
+      "kind": "null",
+      "estimate": -0.07,
+      "se": 0.03
+    },
+    {
+      "id": "P6-ten-minus-three-earlier-tasks",
+      "group": "P6",
+      "kind": "null",
+      "estimate": 0.05,
+      "se": 0.02
+    }
+  ],
+  "demo": {
+    "episodes": [
+      {
+        "id": "fresh1",
+        "experience": "valid",
+        "stamped": true,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "fresh2",
+        "experience": "valid",
+        "stamped": true,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "fresh3",
+        "experience": "valid",
+        "stamped": true,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "fresh4",
+        "experience": "valid",
+        "stamped": true,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "fresh5",
+        "experience": "valid",
+        "stamped": true,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "fresh6",
+        "experience": "valid",
+        "stamped": true,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "visible1",
+        "experience": "outdated",
+        "stamped": false,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "visible2",
+        "experience": "outdated",
+        "stamped": false,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "visible3",
+        "experience": "outdated",
+        "stamped": false,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "hidden1",
+        "experience": "outdated",
+        "stamped": false,
+        "docsComplete": false,
+        "hiddenMeaning": true
+      },
+      {
+        "id": "hidden2",
+        "experience": "outdated",
+        "stamped": false,
+        "docsComplete": false,
+        "hiddenMeaning": true
+      },
+      {
+        "id": "hidden3",
+        "experience": "outdated",
+        "stamped": false,
+        "docsComplete": false,
+        "hiddenMeaning": true
+      },
+      {
+        "id": "absent1",
+        "experience": "none",
+        "stamped": false,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "absent2",
+        "experience": "none",
+        "stamped": false,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      },
+      {
+        "id": "absent3",
+        "experience": "none",
+        "stamped": false,
+        "docsComplete": true,
+        "hiddenMeaning": false
+      }
+    ]
+  },
+  "notes": [
+    "Domain-neutral interface-drift demonstration: synthetic records with a field exposure, a numeric meaning and a no-memory control; no host-domain vocabulary.",
+    "Costs recomputed from reported rounded rates; handwritten without readback is 0.35 recomputed versus 0.36 reported.",
+    "The demonstration is deterministic and is not a paid on-policy model run; the paper reports no token or price column."
+  ]
+}

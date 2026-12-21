@@ -10976,3 +10976,33 @@ scenarios with an 8-slot budget: naive wide (k=5) passes QA 100% and decisions 0
 (k=1) passes QA 0% and decisions 100%; a regime-routed read (wide for factual recall, narrow for
 sequential decisions) passes both 100%. No model or embedding is called (CNY 0); published figures
 stay in `reference`. Figure: `figures/r352-substrate-routing-gate.png`.
+
+### R353 — experience rot: stale experience about a changed interface and the checks that recover it
+
+R348-R352 covered post-failure repair, stale-precedent revocation, poisoning utility, relational
+interference and substrate routing. R353 adds the *silent interface change* axis from arXiv
+2611.20922v1 (Experience Rot): a service changes one field name, value scale or numeric meaning
+without returning an error, and an agent that reuses its earlier call copies the stale interface
+instead of reading the current definition. Under incomplete documentation, valid experience lifts
+success from 0.63 to 1.00 while out-of-date experience drops it to 0.23 — below having no
+experience at all (0.63) — and 92% of failed runs still report the task complete. Under complete
+documentation, out-of-date success is 0.26 (untyped tool), 0.49 (field listed in the typed
+definition) and 0.42 (meaning change), while valid experience stays at 1.00.
+
+The failure is universal across memory forms (conversation history 0.53 cost, memory file 0.27,
+retrieved top-3 0.20, skill 0.30), grows with the amount of experience (cost 0.54 at one earlier
+task, 0.66 at three, 0.71 at ten), and is masked by hand-written evaluation histories that contain
+a read-back step (cost 0.11 vs 0.54, about one fifth). Reading back after the write is the decoder:
+94 of 97 stale writes that read back recover, while 183 of 184 stale writes that do not read back
+fail. Only the model that reads back after every write (Qwen3.8-Flash) does not rot. Naive remedies
+fall short (version notice 0.50, docs in system prompt 0.54, instruct-read-docs 0.29 against a 0.46
+baseline); targeted remedies recover: current docs in the task message (0.99 at 2.9 calls), forced
+verify-and-correct (0.91 at 6.5 calls) and a write that returns the stored object (0.79; 59 of 77
+remaining failures had already seen the wrong state).
+
+The zero-call gate (`eval/fixtures/experience-rot-gate.json`, 15 verdicts, 39 tests) recomputes
+these readings from committed tables and replays four drift policies over 15 synthetic
+domain-neutral episodes: naive reuse 60%, interface check 80% (fails hidden-meaning drift), verify
+before reply 100% at 2.0 calls, and version-gated reuse 100% at 1.8 calls with zero lookups on
+fresh valid experience. No model or embedding is called (CNY 0); published figures stay in
+`reference`. Figure: `figures/r353-experience-rot-gate.png`.

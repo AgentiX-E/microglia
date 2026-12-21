@@ -360,3 +360,18 @@ and 0.17/0.44 (ALF) with 4% cue loss; scaling 6K->262K: +0.19 / +0.20 / +0.20 fo
 span 0.04 for M9; budget replay: naive wide 50% (QA 100%, decision 0%), naive narrow 50% (QA 0%,
 decision 100%), regime-routed 100% / 100%. The paper reports no token or price column (only
 per-query latency and 26 metrics); no cost claim is made.
+
+## R353 — experience-rot gate round (no new benchmark claims)
+
+R353 adds a zero-call experience-rot gate and domain-neutral fixture; it makes no model call
+(CNY 0) and claims no leaderboard position. Readings (fixture arithmetic; model calls per task as
+the paper's cost proxy, no token/price column reported): incomplete-docs success 0.63 no / 1.00
+valid / 0.23 out-of-date (0.40 drop, 92% report complete); complete docs untyped 0.26, typed 0.49,
+meaning 0.42; lookup before first write 0.06 experienced vs 0.25-1.00 novice; false completion
+0.9971 complete, 0.9247 incomplete, 0.9567 overall; store costs 0.53 conversation / 0.30 skill /
+0.27 memory file / 0.20 retrieved / 0.20 version tag / 0.10 current docs; experience cost
+0.54/0.66/0.71 at 1/3/10 earlier tasks; handwritten-with-readback cost 0.11 vs own 0.54 (ratio
+0.2037, masks ~80% of cost); stale-write readback recovery 94/97 vs failure 183/184; remedies:
+task-message docs 0.99 @2.9 calls, verify 0.91 @6.5, stored-object return 0.79 @4.6, system prompt
+0.54, version notice 0.50, instruct read docs 0.29 (baseline 0.46 @4.0); drift replay: naive 60%,
+interface 80%, verify 100% @2.0 calls, version gate 100% @1.8 calls with 0% fresh lookup.

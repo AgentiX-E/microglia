@@ -4924,3 +4924,19 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   spend the budget on write-side distillation and structure.
 - **Budget replay** — this gate's synthetic 8-slot demonstration: a wide read consumes context
   slots, a narrow read starves factual recall, and a regime-routed read satisfies both.
+
+- **Experience rot** — an agent with earlier task experience copies a stale tool call after a
+  silent interface change, fails where a novice succeeds, and reports success.
+- **Silent interface change** — a service changes a field name, value set or numeric meaning while
+  returning the same success payload; unknown fields are ignored and integers are reinterpreted.
+- **Valid vs out-of-date experience** — earlier task experience from the same interface version
+  (valid: success 1.00) versus the other version (out-of-date: success 0.05-0.70 by model).
+- **Readback decoder** — inspecting stored state after the write; 94/97 stale writes with readback
+  recover, 183/184 without it fail. It is the only remedy that catches meaning changes in
+  incomplete documentation for a single model.
+- **Naive remedy** — announcing an update, placing docs in the system prompt or tool description,
+  or instructing the agent to read docs first: all stay at or below the 0.46 baseline.
+- **Targeted remedy** — current docs in the task message, forced verify-and-correct, or a write
+  returning the stored object; each costs a measured call premium.
+- **Version-gated reuse** — reuse fresh experience without lookup when its stamped interface
+  version matches; verify on mismatch; in the synthetic replay 100% at 1.8 calls.

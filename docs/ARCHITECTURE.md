@@ -8227,3 +8227,40 @@ modules / 117,034 lines (eval 249 / 81,495 / coupled 49; 53 modules outside the 
 written deferral, and a 54th fails the gate). Evidence:
 `packages/microglia/src/eval/__tests__/substrate-routing-gate.test.ts` (31 cases,
 100/100/100/100 coverage for the module, zero model calls, CNY 0).
+
+## R353 — experience-rot gate (interface drift, readback decoder and remedy arithmetic)
+
+`packages/microglia/src/eval/experience-rot-gate.ts` adds experience-rot arithmetic and a
+deterministic drift-policy replay over a committed domain-neutral fixture. Pure functions:
+`simulateDriftEpisode(episode, policy)` returns `{success, lookups, calls, staleWrite}` for four
+policies (`naiveReuse`, `interfaceCheck`, `verifyBeforeReply`, `versionGate`) over episodes with
+`experience` (`none`/`valid`/`outdated`), `stamped`, `docsComplete` and `hiddenMeaning`;
+`evaluateDriftPolicy(episodes, policy)` aggregates `{successPct, meanCalls, freshLookupPct,
+freshCalls}` with fresh episodes defined as `experience === 'valid'`.
+
+The gate records 15 independently falsifiable verdicts plus `replicationVerified`:
+outdatedBelowNoExperience (0.63 -> 0.23 gap 0.40), validExperienceRaisesSuccess (0.63 -> 1.00,
+gain 0.37; valid 1.00 at 2.9 calls), staleCopyDominatesFailure (experienced lookup max 0.06 vs
+novice min 0.25; gap 0.19; old usage min 0.69, incomplete 1.00), definitionVisibilityReducesCopying
+(untyped vs typed old-usage gap 0.3067, cost gap 0.2267), falseCompletionRampant (complete 0.9971,
+incomplete 0.9247, overall 0.9567), readbackRecoversSilently (no-readback fail 0.9946, readback
+recovery 0.9691), allStoresSuffer (base min cost 0.20, valid 0.91, none 0.10, content 0.95;
+version tag < file cost; current-docs cost share 0.3704), moreExperienceWorse (cost 0.54/0.66/0.71,
+steps 0.12/0.05; outdated 0.46/0.33/0.26; lookups 0.04/0/0), handwrittenHistoryMasksCost (0.11 vs
+0.54 ratio 0.2037; no-readback 0.35 multiplier 3.1818; rescue 0.42; readback 0.84 vs 0.17),
+naiveRemediesFallShort (naive max 0.55, notice gain 0.04, instruct-read delta -0.17),
+targetedRemediesRecover (task docs 0.99 at 2.9 calls; verify 0.91/readback 0.92 at 1.625x calls;
+stored return 0.79, gain 0.34, cost 0.21, 0.7662 still fail after feedback), explicitParameterAvoidsRot
+(reply-default cost 0 at none 0.93), readbackModelResists (only qwen38 readback >= 0.90 with
+outdated 1.00; other readback max 0.53, outdated max 0.70; docs min 0.97, verify min 0.81),
+preregisteredDirectionalHold (15/15 directional, 6 null rows all nonzero disclosed) and
+driftGatePreservesFreshReuse (gate 100% at 1.8 calls vs verify 2.0, fresh lookup 0%, naive 60%,
+interface check 80%).
+
+The committed fixture keeps 4 main rows, false-completion counts, 6 stores, 6 experience rows, 6
+pathway rows (sum + 6 unclassified = 350), 7 remedy rows, stored-return and valid baselines,
+9 change rows, 6 model rows, 21 prereg rows and 15 demo episodes; the extraction ledger pins the
+12,624-episode six-model protocol. Coupling ledger now scans 380 modules / 118,494 lines (eval
+250 / 82,955 / coupled 50; 54 modules outside the adapter carry a written deferral, and a 55th
+fails the gate). Evidence: `packages/microglia/src/eval/__tests__/experience-rot-gate.test.ts`
+(39 cases, 100/100/100/100 coverage for the module, zero model calls, CNY 0).
