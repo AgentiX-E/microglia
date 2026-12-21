@@ -33,6 +33,10 @@
       "types": "./dist/protocol/index.d.ts",
       "default": "./dist/protocol/index.js"
     },
+    "./evaluator": {
+      "types": "./dist/evaluator/index.d.ts",
+      "default": "./dist/evaluator/index.js"
+    },
     "./capture": {
       "types": "./dist/capture/index.d.ts",
       "default": "./dist/capture/index.js"

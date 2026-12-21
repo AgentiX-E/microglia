@@ -12,10 +12,11 @@
  *
  * The modules underneath are also reachable as subpaths, so a host that wants
  * only retrieval can import `@agentix-e/microglia/apply` and leave the
- * distiller out of its bundle. Twelve subpaths are published; each is one
+ * distiller out of its bundle. Thirteen subpaths are published; each is one
  * directory under `src/`, and this list is checked against the manifest:
  *
  *   /protocol     contracts, pure algorithms, the 39 publication gates
+ *   /evaluator    evaluator programs, deterministic scoring, preference mining
  *   /capture      the facade, feedback normalisation, export
  *   /apply        pack construction, 23 injection gates, MMR, rendering
  *   /distill      rules and model interpreters, generalisation, retrospection

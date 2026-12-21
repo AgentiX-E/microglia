@@ -23,9 +23,10 @@ every decision the library makes on your behalf. It is ordered by what you need 
 ## 1. The five-minute integration
 
 **One package, zero runtime dependencies.** Installing `@agentix-e/microglia` is the whole install: no
-peer to wire, no service to run, no native module to compile. It publishes thirteen entries — the package
-root plus `protocol`, `capture`, `apply`, `distill`, `memory`, `memory/node`, `transport`, `browser`,
-`eval`, `sql`, `store` and `control-plane` — so a host that only retrieves can take `/apply` and `/memory`
+peer to wire, no service to run, no native module to compile. It publishes fourteen entries — the package
+root plus `protocol`, `evaluator`, `capture`, `apply`, `distill`, `memory`, `memory/node`, `transport`,
+`browser`, `eval`, `sql`, `store` and `control-plane` — so a host that only retrieves can take `/apply` and
+`/memory`
 and leave the distiller, the delivery signer and the benchmark instrument out of its bundle. `/memory/node`
 is the only entry that touches the filesystem; everything else runs in a browser or an edge worker.
 
@@ -11069,3 +11070,138 @@ deterministic 12-episode replay: no memory 33.3%, none-only 33.3% at 0 calls, al
 at 1.0 call with 5 reproduced errors, bandit-persist 50.0% at 0.83 calls with 4 reproduced errors,
 and bandit-discard 91.7% at 0.92 calls with 0 reproduced errors. No model or embedding is called
 (CNY 0). Figure: `figures/r355-anti-persistence-gate.png`.
+
+## R356 — Evaluator programs: describing a judge as data
+
+A judge used to be a prompt string and a fixed verdict rule in code, so two runs that disagreed could
+not be told apart by anything a host could diff, version or roll back. R356 adds the first slice of a
+new product subpath, `@agentix-e/microglia/evaluator`, that makes a judge a declarative document and
+gives the host the pure functions to validate it, score against it, and mine preference labels with
+it. No model is called and no storage is touched.
+
+### The artifact
+
+```ts
+import {
+  EVALUATOR_PROGRAM_SCHEMA,
+  validateEvaluatorProgram,
+  evaluatorDigest,
+  diffEvaluatorPrograms,
+} from '@agentix-e/microglia/protocol';
+
+const result = validateEvaluatorProgram({
+  schema: EVALUATOR_PROGRAM_SCHEMA,
+  id: 'my-judge',
+  promptVersion: 'evaluator-prompt/1',
+  sheet: [{ id: 'language', definition: 'Which language is the task in?', values: ['en', 'fr'] }],
+  groups: [
+    {
+      id: 'quality',
+      fields: [
+        { id: 'accuracy', definition: 'Is the answer accurate?', values: ['high', 'mid', 'low'],
+          ordered: true, direction: 'higher-better', na: true },
+        { id: 'notes', definition: 'Notable phrases', list: true, na: true },
+      ],
+    },
+  ],
+  rules: [
+    { field: 'accuracy', utilities: { high: 2, mid: 0, low: -2 } },
+    { field: 'notes', utilities: { helpful: 1, noisy: -3 }, when: { language: ['en'] }, tier: 'decisive' },
+  ],
+  retired: [],
+});
+if (!result.ok) throw new Error(result.issues.join('; '));
+const digest = evaluatorDigest(result.program);   // canonical content hash
+const diff = diffEvaluatorPrograms(oldProgram, result.program);
+```
+
+Rules the validator enforces: every `rule.field` names one declared live field; `utilities` only name
+values the field declares (any key for a list field); `ordered` needs two or more values; `direction`
+needs `ordered: true`; `when` keys are declared `sheet` fields with declared values; `retired` ids are
+never live; no id repeats. A decisive rule is multiplied by `DECISIVE_MULTIPLIER` (1000), so one
+decisive observation outranks any plausible number of additive rules. A valid program with zero rules
+is observation-only and the scorer reports `scoring: false` rather than a zero total.
+
+### Scoring and comparisons
+
+```ts
+import { scoreEvaluatorProgram, compareCandidates } from '@agentix-e/microglia/evaluator';
+
+const scored = scoreEvaluatorProgram(result.program, [
+  { candidate: 'a', sheet: { language: 'en' },
+    observations: [{ field: 'accuracy', value: 'high' }, { field: 'notes', value: ['helpful'] }] },
+  { candidate: 'b', sheet: { language: 'fr' },
+    observations: [{ field: 'accuracy', value: null }, { field: 'notes', value: ['noisy'] }] },
+]);
+if (!scored.ok) throw new Error(scored.detail);
+const comparison = compareCandidates(scored.scores, 0);   // tieTolerance defaults to 0
+```
+
+Malformed input fails closed with `MG_E_EVAL_PROGRAM` (invalid program) or `MG_E_EVAL_INPUT`
+(undeclared field, value outside the domain, duplicate observation, `null` on a field that did not
+declare `na`). Missing declared fields contribute zero and are listed in `missing`. A gap no larger
+than `tieTolerance` is a tie with `winner: null`.
+
+### Preference pairs and the annotation protocol
+
+```ts
+import {
+  normalisePreferencePair,
+  pairKey,
+  positionSwapped,
+  resolveAnnotation,
+  blindPair,
+  resolveBlindChoice,
+  sampleWithAnchors,
+} from '@agentix-e/microglia/protocol';
+
+const pair = normalisePreferencePair({ task: 'summarise', a: 'run-a', b: 'run-b', outcome: 'a' });
+const swapped = positionSwapped(pair);                       // flips a/b and labels, recomputes pairId
+const blind = blindPair(pair, 7);                            // seeded left/right order, no A/B roles
+const slot = resolveBlindChoice(blind, 'left');              // -> 'a' | 'b'
+const label = resolveAnnotation([                            // two raters only
+  { rater: 'r1', choice: 'a', at: 10 },
+  { rater: 'r2', choice: 'b', at: 11 },
+]);                                                          // -> { outcome: 'abstain', rule: 'abstain' }
+const withJudge = resolveAnnotation(
+  [{ rater: 'r1', choice: 'a', at: 10 }, { rater: 'r2', choice: 'b', at: 11 }],
+  { rater: 'r3', choice: 'b', at: 12 },                      // a named third adjudicator
+);                                                           // -> { outcome: 'b', rule: 'adjudicated' }
+const sample = sampleWithAnchors(pairs, 10, { anchorShare: 0.2, seed: 3 });
+```
+
+`pairKey(task, a, b, criterion?)` is the deterministic identity; a supplied `pairId` that disagrees
+with the content is refused. Disagreement is never resolved by a two-rater majority: without a third
+adjudicator the pair is `abstain` and excluded from training. Seeded choices (`blindPair`,
+`sampleWithAnchors`) depend only on the seed and the pair id, not on input order.
+
+### Preference mining
+
+```ts
+import { scoreSignals, groupVotes, selectHardPairs } from '@agentix-e/microglia/evaluator';
+
+const scores = scoreSignals(
+  [
+    { kind: 'evaluator', evaluatorId: 'E1', program: result.program },
+    { kind: 'field', evaluatorId: 'E2', field: 'accuracy', program: result.program, group: 'accuracy-only' },
+    { kind: 'callable', evaluatorId: 'C1', judge: (pair, observations) => 'b' },
+  ],
+  pairs,
+  observationsByPairId,
+);
+const votes = groupVotes(scores, pairs, 2);                  // one vote per (pair, group); minVotes filter
+const selection = selectHardPairs(pairs, scores, { n: 4, seed: 5, anchorShare: 0.25, maxPerTask: 2 });
+console.log(selection.report);                               // schema microglia.evaluator-mining/1
+```
+
+Two signals that share a group cast one vote per pair, so a near-duplicate signal cannot manufacture
+agreement; a group whose non-abstain verdicts tie abstains. Hard pairs are those with at least one
+vote for each side, ordered by the smallest margin and then a seeded hash. Anchors are drawn from the
+whole pool so a calibration set is not only confusing pairs. `callable` signals are marked
+`reproducible: false` in the scores and a throwing or malformed judge abstains rather than stopping the
+run. Errors: `MG_E_CONFIG` for an invalid option or signal identity, `MG_E_INVALID_SIGNAL` for a
+malformed pair.
+
+The evolution loop (directions, rollback, `validate(k)`), the auditor gates `V52`–`V56` and the
+opt-in `preference` feedback intake are the next slice (R357); this round ships the contracts, scorer
+and mining functions they will build on. No model call, no embedding, no network (CNY 0).

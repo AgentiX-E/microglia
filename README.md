@@ -117,6 +117,7 @@ import { registerProvider } from '@agentix-e/microglia/transport';
 |---|---|
 | `@agentix-e/microglia` | `openMicroglia`, the run handle, knowledge lifecycle |
 | `…/protocol` | contracts, pure algorithms (statistics, diff, guard, similarity), the 39 publication gates |
+| `…/evaluator` | declarative evaluator programs, deterministic scoring and preference mining (product layer) |
 | `…/capture` | the facade, feedback normalisation, export, doctor |
 | `…/apply` | pack construction, 23 injection gates, MMR, budget, rendering |
 | `…/distill` | rule interpreter, model interpreter, generalisation, retrospection |
@@ -858,17 +859,20 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `protocol` | 20 | 6,033 | **0** |
+| `protocol` | 22 | 6,875 | **0** |
+| `evaluator` | 2 | 710 | **0** |
 | `core` | 83 | 23,202 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 252 | 86,225 | 52, each with a written reason |
+| `eval` | 252 | 86,230 | 52, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
-| `node` | 14 | 3,079 | 4, each with a written reason |
+| `node` | 14 | 3,081 | 4, each with a written reason |
 
 The order of the table is the order dependencies may point in, and it changed in R296: `protocol` is
-now the base — it imports nothing — and `core` sits above it. Before the fold the base was `kernel`, a
-directory reachable only *around* the contract, because `/protocol` re-exported it.
+now the base — it imports nothing — and `core` sits above it. R356 inserted `evaluator` between them:
+it is a product subpath that imports only `protocol`, and no `core` module imports it back. Before the
+fold the base was `kernel`, a directory reachable only *around* the contract, because `/protocol`
+re-exported it.
 
 **The adapter is 1.6% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
@@ -893,9 +897,9 @@ Three things make this a measurement rather than a claim:
   counted as SQL-specific, so the scan strips comments — with a lexer that survives a `//` inside a URL,
   a quote inside a template literal, and a quote inside a regular expression, which is how the first
   version of the scan silently ate a module's body and reported it as coupled.
-- **The import graph is checked, not drawn.** Seven package edges, every one downward; any edge that points
-  at an equal or higher layer fails the build. `node -> protocol` is the newest and the only one R304 added:
-  the store surface resolves command kinds against the protocol's own list rather than a copy of it.
+- **The import graph is checked, not drawn.** Ten package edges, every one downward; any edge that points
+  at an equal or higher layer fails the build. `evaluator -> protocol` is the newest, added by R356: the
+  product evaluator layer imports the contracts and nothing else, and `/eval` may later consume it one way.
 - **The classification is data, not a verdict.** A new module in `eval` with `sqlite` in it fails until
   somebody moves it into the adapter or writes down the dependency that keeps it out.
 
@@ -1942,9 +1946,10 @@ the overall row. Zero model calls, CNY 0.
 ## Repository layout
 
 ```
-packages/microglia   the SDK: one install, thirteen entries, zero runtime dependencies
+packages/microglia   the SDK: one install, fourteen entries, zero runtime dependencies
   ├─ .               openMicroglia and the run handle (capture, recall, distill)
   ├─ /protocol       contracts, pure algorithms, and the publication gates
+  ├─ /evaluator      evaluator programs as data, scoring, preference mining
   ├─ /capture        the facade, feedback normalisation, export, erasure
   ├─ /apply          pack construction, 24 gates, MMR, rendering
   ├─ /distill        rules interpreter, model interpreter, retrospection
@@ -1961,9 +1966,9 @@ scripts/             the quality audit that CI runs
 docs/                user guide, architecture, glossary
 ```
 
-The layer names in the table above (`core`, `protocol`, `sql`, `eval`, `browser`, `ui`, `node`) are now
-directories, not packages beside each other: `core` is the SDK package root minus the four directories
-under it, `node` is `packages/server/src`, and `ui` is `packages/ui/src`. The walk that produces the table
+The layer names in the table above (`core`, `protocol`, `evaluator`, `sql`, `eval`, `browser`, `ui`,
+`node`) are now directories, not packages beside each other: `core` is the SDK package root minus the
+five directories under it, `node` is `packages/server/src`, and `ui` is `packages/ui/src`. The walk that produces the table
 reads `LAYER_SOURCES` in `src/eval/coupling.ts`, so the mapping is stated once and every reading of it —
 the command, the README test and the ledger check — agrees.
 

@@ -42,7 +42,12 @@ export type MicrogliaErrorCode =
   // MG_E_BUDGET_EXCEEDED (a count of calls) because a run can be stopped by the clock with most of
   // its budget unspent, and the two stops need different responses: one buys more calls, the other
   // buys a smaller run.
-  | 'MG_E_DEADLINE';
+  | 'MG_E_DEADLINE'
+  // An evaluator program failed schema validation, or a candidate observation failed the program's
+  // own declared domains. Two codes rather than one because the repair differs: the first is the
+  // program author's edit, the second is the caller's data.
+  | 'MG_E_EVAL_PROGRAM'
+  | 'MG_E_EVAL_INPUT';
 
 export class MicrogliaError extends Error {
   public readonly code: MicrogliaErrorCode;

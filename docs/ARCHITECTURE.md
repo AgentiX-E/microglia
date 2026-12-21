@@ -786,7 +786,7 @@ This repository is **the product and the evidence that gates it**:
 
 | Here | Why |
 |---|---|
-| `packages/microglia` | the SDK: the library, its contracts, the four scenario adapters, the instrument that gates them, and the control plane that decides what may be promoted, behind thirteen entries |
+| `packages/microglia` | the SDK: the library, its contracts, the evaluator-program layer, the four scenario adapters, the instrument that gates them, and the control plane that decides what may be promoted, behind fourteen entries |
 | `packages/server` | the Hono routes, the MCP surface and the storage adapters — depends on the SDK, never the reverse |
 | `packages/microglia/src/eval/bin/` | executable lanes that measure the library — replay invariants, the attack harness, L0/L2b/L4, the live model probes |
 | `bench/` | the ablation study and its gate report |
@@ -8352,3 +8352,52 @@ demo episodes; the extraction ledger pins the three-benchmark protocol. Coupling
 written deferral, and a 57th fails the gate; adapter 1.6%). Evidence:
 `packages/microglia/src/eval/__tests__/anti-persistence-gate.test.ts` (55 cases, 100/100/100/100
 coverage for the module, zero model calls, CNY 0).
+
+## R356 — The evaluator layer: a product subpath between protocol and core
+
+**The seam.** The package already accepted a `preference` feedback signal and dropped it: `creditOf`
+returned `undefined` and nothing consumed a pair. R356 introduces the product-side layer that
+consumes preference pairs and runs evaluator programs, placed as its own subpath
+`@agentix-e/microglia/evaluator` rather than inside `/eval` — the benchmark instrument is a leaf that
+product code never imports, and a host-facing capability filed there would be unreachable from the
+product. The dependency rule becomes `protocol (0) < evaluator (1) < core (2) < sql (3) < eval (4)`:
+`evaluator` imports only `protocol`; `eval` may later consume `evaluator` one way; `core` must not
+import it back. The coupling ledger records **386 modules / 123,323 lines**, evaluator **2 modules /
+710 lines / 0 coupled**, protocol **22 / 6,875 / 0**, eval **252 / 86,230 / 52**, 10 package edges
+(0 upward), 56 deferred modules and 1.6% adapter share; `check-coupling-ledger` gains the
+`evaluator->protocol` edge.
+
+**Modules.** `protocol/evaluator-program.ts` defines `microglia.evaluator-program/1`, validation
+collecting every issue (never throwing), canonical JSON with normalised defaults, `evaluatorDigest`
+over that form, and `diffEvaluatorPrograms` (field/rule/sheet/retirement/id/prompt changes; a changed
+retirement entry is reported as removed and added because it is no longer the same exclusion).
+`protocol/preference.ts` defines `microglia.preference-pair/1`, `pairKey`, content-checked
+`normalisePreferencePair` (redacts free text, rejects identical candidates), `positionSwapped`,
+`resolveAnnotation` (two raters; a disagreement without a named third adjudicator is `abstain`),
+`blindPair` / `resolveBlindChoice` and seeded `sampleWithAnchors`. `evaluator/score.ts` compiles the
+program once, validates each candidate observation against declared domains, weights decisive rules
+by `DECISIVE_MULTIPLIER = 1000`, records a per-rule breakdown and missing fields, and compares totals
+with an explicit tie tolerance. `evaluator/mining.ts` scores `evaluator`, `field` and `callable`
+signals over labelled pairs (missing observations abstain), aggregates one vote per pair and group
+with `minVotes`, and selects hard pairs by smallest margin then seeded hash with per-task caps,
+anchors and fill, returning the deterministic `microglia.evaluator-mining/1` report.
+
+**Error and HTTP surface.** Two error codes join `MicrogliaErrorCode`: `MG_E_EVAL_PROGRAM` and
+`MG_E_EVAL_INPUT`; the server maps both to HTTP 400 (the exhaustive `statusFor` switch made the
+addition a compile error until the mapping existed) and the server test's code-to-status table pins
+them.
+
+**Genericity enforced.** `scripts/check-generic-vocabulary.mjs` scans the evaluator layer and the
+two protocol modules against a denylist of host-domain nouns (the list lives in the script only) and
+runs a built-in positive control on every invocation; `pnpm audit:vocabulary` runs in `pnpm check`
+and as its own CI step. The module-level practice is unchanged: no runtime dependency, no model call,
+no storage, no scenario word in code.
+
+**Verification.** 99 TDD tests across four files: every validation issue with a positive and negative
+document, digest invariance across key order and explicit defaults, diff coverage, every annotation
+resolution path, blind-order balance across 400 seeds, sample determinism under input reversal,
+scorer decisive dominance and all input rejections, group de-correlation, minVotes, per-task caps,
+anchors and fill; four modules at **100/100/100/100** coverage. The published surface grows from
+thirteen to fourteen entries (`./evaluator` in `package.json`, `tsconfig.base.json`, the vitest
+aliases and the barrel docblock, all pinned by `release-units.test.ts`). Deferred to R357: the
+evolution state machine, `validate(k)`, gates `V52`–`V56` and the `evaluatorIntake` capture seam.

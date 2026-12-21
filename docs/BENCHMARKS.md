@@ -406,3 +406,16 @@ trajectory budget 1/5/10 -> 86.0/96.0/91.3; log budget 3/5/10/20 -> 90.0/92.0/96
 skill content no-skill 23.0, useful 40.0, toxic 20.0; WebShop filter lifts abstraction 38.7 -> 46.0
 but lowers anti-persistence 56.0 -> 44.0; replay no memory 33.3%, none-only 33.3%, always-strategic
 58.3% (5 reproduced), bandit-persist 50.0% (4 reproduced), bandit-discard 91.7% (0 reproduced).
+
+## R356 — evaluator-layer round (no new benchmark claims)
+
+R356 adds a product-side evaluator layer (`@agentix-e/microglia/evaluator` plus two protocol
+modules): declarative evaluator programs with canonical digests, deterministic scoring with decisive
+dominance, preference-pair normalisation, annotation resolution and blinded presentation, and
+seeded preference mining with group de-correlation. It makes no model or embedding call (CNY 0),
+produces no new benchmark reading and claims no leaderboard position. The competitive reference for
+the mechanism is EvalOpt (arXiv 2612.02431, MIT reference implementation; 19 held-out domains: Seed
+61.5% -> EvalOpt 69.6% decisive-pair accuracy vs GEPA 64.1%, SkillOpt 63.9%, Meta-Harness 63.7%,
+learned signal fusion 63.0%); microglia implements the artifact/scoring/mining half this round and
+the evolution loop, gates and preference intake in the next. The latest measured gate remains R355:
+`figures/r355-anti-persistence-gate.png`.

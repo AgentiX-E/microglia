@@ -34,7 +34,7 @@
 import { round4 } from './resolution.js';
 
 /** The seven package layers, in dependency order: a package may import only from a strictly lower rank. */
-export const LAYER_ORDER = ['protocol', 'core', 'sql', 'eval', 'browser', 'ui', 'node'] as const;
+export const LAYER_ORDER = ['protocol', 'evaluator', 'core', 'sql', 'eval', 'browser', 'ui', 'node'] as const;
 
 export type Layer = (typeof LAYER_ORDER)[number];
 
@@ -57,6 +57,7 @@ export type Layer = (typeof LAYER_ORDER)[number];
 export const LAYER_SOURCES: Readonly<Record<Layer, string>> = {
   core: 'packages/microglia/src',
   protocol: 'packages/microglia/src/protocol',
+  evaluator: 'packages/microglia/src/evaluator',
   sql: 'packages/microglia/src/sql',
   eval: 'packages/microglia/src/eval',
   browser: 'packages/microglia/src/browser',
@@ -71,7 +72,7 @@ export const LAYER_SOURCES: Readonly<Record<Layer, string>> = {
  * them; without that, every module in them is counted twice — once under its own layer and once
  * under `core` — and the totals look plausible while being wrong.
  */
-export const NESTED_LAYERS = ['protocol', 'sql', 'eval', 'browser'] as const;
+export const NESTED_LAYERS = ['protocol', 'evaluator', 'sql', 'eval', 'browser'] as const;
 
 /**
  * The order dependencies may point in, lowest first.
@@ -85,15 +86,16 @@ export const NESTED_LAYERS = ['protocol', 'sql', 'eval', 'browser'] as const;
  */
 const RANK: Readonly<Record<Layer, number>> = {
   protocol: 0,
-  core: 1,
-  sql: 2,
-  eval: 3,
-  browser: 3,
+  evaluator: 1,
+  core: 2,
+  sql: 3,
+  eval: 4,
+  browser: 4,
   // `ui` sits below `node` because the server produces the stream the presentation unit decodes: the
   // dependency is real and points one way, and a rank is a statement about allowed edges rather than about
   // importance. The two never import each other in the other direction, which is what `V73` proves.
-  ui: 4,
-  node: 5,
+  ui: 5,
+  node: 6,
 };
 
 /**
@@ -525,6 +527,7 @@ export type ImportEdge = {
 const SUBPATH_LAYER: Readonly<Record<string, Layer>> = {
   '': 'core',
   protocol: 'protocol',
+  evaluator: 'evaluator',
   sql: 'sql',
   eval: 'eval',
   browser: 'browser',
@@ -544,7 +547,9 @@ export function layerOfPath(path: string): Layer | undefined {
   const prefix = 'packages/microglia/src/';
   if (!path.startsWith(prefix)) return undefined;
   const head = path.slice(prefix.length).split('/')[0] as string;
-  if (head === 'protocol' || head === 'sql' || head === 'eval' || head === 'browser') return head;
+  if (head === 'protocol' || head === 'evaluator' || head === 'sql' || head === 'eval' || head === 'browser') {
+    return head;
+  }
   return 'core';
 }
 

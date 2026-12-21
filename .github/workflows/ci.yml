@@ -715,6 +715,9 @@ jobs:
       - name: Repository audit (source rules, manifests, published dependencies)
         run: pnpm audit:repo
 
+      - name: Generic vocabulary gate (evaluator layer names no host domain)
+        run: pnpm audit:vocabulary
+
       - name: Ablation study and gates
         run: pnpm bench
 

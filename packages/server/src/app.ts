@@ -49,6 +49,8 @@ export function statusFor(code: MicrogliaErrorCode): 400 | 401 | 409 | 413 | 500
     case 'MG_E_UNKNOWN_TASK':
     case 'MG_E_SCHEMA_VERSION':
     case 'MG_E_KNOWLEDGE_UNSAFE':
+    case 'MG_E_EVAL_PROGRAM':
+    case 'MG_E_EVAL_INPUT':
       return 400;
     case 'MG_E_NAMESPACE_MISMATCH':
       return 401;

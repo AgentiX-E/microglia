@@ -4976,3 +4976,37 @@ Prior as the highest-leverage factor: removing it is the only change that lowers
   below supplying no skill at all.
 - **Descriptive provenance audit** — parent-flag association rates across six logged settings; the
   paper states it is not causal and reports no growth coefficient.
+
+## R356 — Evaluator-layer terms
+
+- **Evaluator program** (`microglia.evaluator-program/1`) — a declarative JSON document describing a
+  judge: task-level `sheet` fields, per-candidate observation `groups`, a flat `rules` list mapping
+  observed values to utilities, a `retired` ledger, and a declared `promptVersion`. Addressed by
+  `evaluatorDigest`, a canonical content hash normalising defaults and key order.
+- **Decisive rule / additive rule** — a rule with `tier: 'decisive'` multiplies its utility by
+  `DECISIVE_MULTIPLIER` (1000) so one decisive observation outranks any plausible number of additive
+  rules; additive is the default tier.
+- **Observation** — a candidate's answer for a declared field: a string in the field's `values`, a
+  string list for `list: true` fields, or `null` where the field declared `na: true`; missing declared
+  fields contribute zero and are listed in `missing`.
+- **Retired ledger** — ids of fields or rules that were tried and dropped, each with a reason; a
+  retired id may not be live, and a change to an entry counts as both removal and addition in a diff.
+- **Preference pair** (`microglia.preference-pair/1`) — two opaque candidate ids plus task, outcome
+  (`a` | `b` | `tie` | `abstain`), optional criterion/group, rater annotations and a third
+  adjudicator; `pairId` is `pairKey(task, a, b, criterion?)` and a mismatching supplied id is refused.
+- **Position swap** — `positionSwapped(pair)` exchanges candidates, flips `a`/`b` labels and outcome,
+  and recomputes the pair id; it is an involution (swap twice returns the original pair).
+- **Annotation resolution** — two independent raters agree (including on `tie`) gives a label; a
+  disagreement is resolved only by a named third adjudicator, otherwise the pair is `abstain` and
+  excluded from training — there is no two-rater majority.
+- **Blind presentation** — the seeded left/right order of a pair without A/B roles; `resolveBlindChoice`
+  maps a slot back to the underlying role.
+- **Anchor share** — the fraction of a sampled batch drawn from the whole pool as calibration
+  anchors, independent of disagreement; seeded and order-independent.
+- **Group vote** — signals in the same group (`group` or `evaluatorId`) cast one vote per pair; the
+  group's non-abstain majority decides and ties or empties abstain, so correlated signals cannot
+  double-vote.
+- **Hard pair** — a pair whose group votes include at least one for `a` and one for `b`, required to
+  meet `minVotes`; ordered by the smallest margin then a seeded hash, capped by `maxPerTask`.
+- **Mining report** (`microglia.evaluator-mining/1`) — deterministic audit of considered/selected
+  pairs, anchors, decisive labels, per-group votes and abstains, and the seed.

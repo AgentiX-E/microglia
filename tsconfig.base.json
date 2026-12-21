@@ -29,6 +29,9 @@
       "@agentix-e/microglia/protocol": [
         "packages/microglia/src/protocol/index.ts"
       ],
+      "@agentix-e/microglia/evaluator": [
+        "packages/microglia/src/evaluator/index.ts"
+      ],
       "@agentix-e/microglia/capture": [
         "packages/microglia/src/capture/index.ts"
       ],

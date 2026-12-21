@@ -88,3 +88,43 @@ export {
   type LaneAdapter,
   type ScenarioGate,
 } from './adapter.js';
+
+export {
+  EVALUATOR_PROGRAM_SCHEMA,
+  DECISIVE_MULTIPLIER,
+  validateEvaluatorProgram,
+  evaluatorProgramJson,
+  evaluatorDigest,
+  diffEvaluatorPrograms,
+  type EvaluatorDirection,
+  type EvaluatorField,
+  type EvaluatorGroup,
+  type EvaluatorProgram,
+  type EvaluatorProgramDiff,
+  type EvaluatorRetirement,
+  type EvaluatorRetirementKind,
+  type EvaluatorRule,
+  type EvaluatorTier,
+  type ProgramValidation,
+} from './evaluator-program.js';
+
+export {
+  PREFERENCE_PAIR_SCHEMA,
+  pairKey,
+  normalisePreferencePair,
+  positionSwapped,
+  resolveAnnotation,
+  blindPair,
+  resolveBlindChoice,
+  sampleWithAnchors,
+  type AnchorOptions,
+  type AnchoredSample,
+  type AnnotationResolution,
+  type AnnotationRule,
+  type BlindPresentation,
+  type PreferenceAdjudication,
+  type PreferenceOutcome,
+  type PreferencePair,
+  type RaterAnnotation,
+  type RaterChoice,
+} from './preference.js';

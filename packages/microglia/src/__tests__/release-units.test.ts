@@ -123,10 +123,11 @@ describe('the three publish units', () => {
 describe('the SDK subpath surface', () => {
   const surface = exportsOf(sdk);
 
-  it('publishes thirteen entries: twelve business subpaths and the package root', () => {
+  it('publishes fourteen entries: thirteen business subpaths and the package root', () => {
     expect(Object.keys(surface)).toEqual([
       '.',
       './protocol',
+      './evaluator',
       './capture',
       './apply',
       './distill',
@@ -139,7 +140,7 @@ describe('the SDK subpath surface', () => {
       './store',
       './control-plane',
     ]);
-    expect(Object.keys(surface).filter((key) => key !== '.')).toHaveLength(12);
+    expect(Object.keys(surface).filter((key) => key !== '.')).toHaveLength(13);
   });
 
   it('orders every entry as types first and default last', () => {

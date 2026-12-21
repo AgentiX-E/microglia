@@ -421,6 +421,8 @@ describe('error mapping', () => {
       MG_E_UNKNOWN_TASK: 400,
       MG_E_UNKNOWN_SCOPE: 400,
       MG_E_KNOWLEDGE_UNSAFE: 400,
+      MG_E_EVAL_PROGRAM: 400,
+      MG_E_EVAL_INPUT: 400,
       MG_E_NAMESPACE_MISMATCH: 401,
       MG_E_RUN_COMMITTED: 409,
       MG_E_NO_OUTPUT: 409,
