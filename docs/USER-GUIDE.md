@@ -12322,3 +12322,120 @@ DejaVuBench; the 12-episode replay is a deterministic synthetic memory-reuse sta
 run of the benchmark, its arms or its nine models. The paper reports tokens per recorded task and
 no dollar or CNY ledger; this gate makes no currency claim. The gate costs nothing to run: no model
 call, no embedding, no network.
+
+## R370 — Environment drift and stale-memory repair (WebArena-Drift)
+
+R369 asked whether carrying experience over an ultra-long horizon raises task success at a token
+price. R370 turns to the failure mode that makes carried experience actively harmful: **the world
+moves after the memory is written**. arXiv 2612.11614v1 **"When Knowledge Goes Stale: Evaluating and
+Repairing Externalized Knowledge in GUI Agents under Environment Drift"** (Jinmyeong An, Solee Im,
+Seonjeong Hwang; submitted 2026-12-07; cs.AI; cs.CL; arXiv preprint) builds **WebArena-Drift**:
+four web sites, 655 tasks, 80 controlled drift rules, and measures how much of an agent's pre-drift
+memory is **stale**, how that staleness moves **memory utility**, and whether cheap selective
+**MemoryRepair** recovers utility without a full rebuild.
+
+**The benchmark.** Four sites with train / test / total tasks: shopping **142 / 45 / 187**,
+shopping_admin **147 / 35 / 182**, gitlab **150 / 30 / 180**, reddit **87 / 19 / 106**; total
+**526 / 129 / 655** (test share **19.69%**, train **80.31%**). Each site carries **20 drift rules**
+(80 total): **uiRename 43**, **menuIndirection 19**, **confirmationModal 10**, **menuInjection 8**;
+workflow rules **37**; **UI grounding 53.75%** vs **workflow 46.25%**. Four operator templates
+and four representative rules are listed in the fixture; every rule row reconciles to 20 per site
+with zero residual. Two closed backbones are compared, **Gemini-2.5-Flash** and **Gemini-2.5-Pro**
+— no open model is in the main tables.
+
+**What the paper measures.** **MSR** (memory staleness rate) is an LLM-judge label validated
+against 526 human annotations (96.8% agreement, kappa 0.917); **MU** is the success-rate gain of a
+memory arm over **No Memory** in the same environment (so negative MU means the memory is worse
+than nothing); **SR** is task success; **TCR** reports occurrence / application / lift for
+retrieved memories; **USD cost** counts maintenance calls only (actor rollouts excluded).
+
+**Main result (Table 5, 10 cells, SR%).** With pre-drift memory frozen at E0: Flash **46.5 → 52.7**
+(+6.2pp), Pro **55.8 → 61.2** (+5.4pp). After the environment drifts to E1 that memory helps much
+less: Flash **41.1 → 44.2** (+3.1pp), Pro **54.3 → 50.4** (**−3.9pp**). Selective repairs stop the
+bleed and recover part of the gain: Flash **51.2** (repair gain **+10.1pp**), Pro **54.3**
+(**0.0pp**). Post-drift success drops relative to pre-drift for both models; with No Memory or
+ReasoningBank, Flash E0→E1 falls 46.5→41.1 and 52.7→44.2, while Pro falls 55.8→54.3 and 61.2→50.4.
+Past drift, stale memory is not neutral: it is a liability.
+
+**How stale is pre-drift memory (Table 3)?** Post-drift MSR: Flash **25.9%**, Pro **23.1%** —
+roughly **one quarter** of stored memories are judged stale after drift. MemoryRepair reduces MSR
+to **20.5% / 20.3%** (drop **5.4 / 2.8** pp). MU tells the same story: Flash pre **+6.2**, post
+**+3.1**, repaired **+10.1**; Pro pre **+5.4**, post **−3.9**, repaired **0.0**. Printed deltas
+−3.1 / −9.3 / +3.9 / −5.4 match the recomputed values with zero residual.
+
+**Repair is selective, not free (Table 4).** Repair occurrence (share of stale memories that reach
+the repair operator) Flash **24.8%** (32/129), Pro **19.4%** (25/129); application Flash **9.3%**
+(12/129), Pro **8.5%** (11/129); lift **+7.0 / +3.9** pp. Per site: Flash occurrence / application
+/ lift shopping **22.2 / 8.9 / +4.4**, admin **28.6 / 11.4 / +14.3**, gitlab **23.3 / 6.7 / 0.0**,
+reddit **26.3 / 10.5 / +10.5**; Pro shopping **15.6 / 0.0 / 0.0**, admin **22.9 / 8.6 / +2.9**,
+gitlab **16.7 / 13.3 / +6.7**, reddit **26.3 / 21.1 / +10.5**. In every cell occurrence is strictly
+above application: the operator can flag more than it can safely rewrite.
+
+**Strategy trade-off (Table 6).** Five policies on the same post-drift tasks — SR / MSR:
+Base Flash **44.2 / 25.9**, Pro **50.4 / 23.1**; Random-Delete **39.5 / 23.3** and **51.2 / 23.2**;
+MemoryRepair-Delete **50.8 / 21.1** and **53.2 / 22.1**; **MemoryRepair 51.2 / 20.5** and
+**54.3 / 20.3**; **Rebuild 58.1 / 7.9** and **61.2 / 6.3**. Rebuild is best on both success and
+staleness but costs a full rebuild; MemoryRepair recovers **+7.0 / +3.9** SR over Base at about
+one tenth the cost; MemoryRepair-Delete lands slightly lower (**+6.6 / +2.8** over Base, delta
+**−1** against MemoryRepair); Random-Delete helps Pro by **+0.8** while hurting Flash by **−4.7**.
+MSR drops: Rebuild **18.0 / 16.8**, MemoryRepair **5.4 / 2.8**, Random-Delete **2.6 / −0.1**.
+
+**Ablation (Table 7).** Failure-driven repair scores **50.4**; adding other-memory retrieval
+**39.3** (**−11.1**); adding the memory tracer **51.2** (**+0.8**); adding both **46.9**
+(**−3.5** vs failure-driven). Per site the tracer gain is shopping **+4.5**, reddit **+5.3**,
+admin **0.0**, gitlab **−6.7**. The plus-tracer total 51.2 equals the MemoryRepair SR. Published
+totals differ from integer site counts by 0.2 and 0.4pp; the gate pins the residuals (threshold
+0.45 total, 0.06 per site).
+
+**Paired tests (Table 10, exact McNemar) and bootstrap MU shift (Table 11).** Only ReasoningBank
+across environments is significant under both models: Flash b=18 c=7, delta **−8.5pp**
+[−15.9, −0.9], exact p **0.0433**; Pro b=18 c=4, **−10.9pp** [−17.7, −3.8], p **0.0043**. The
+MemoryRepair lift is not significant: Flash b=7 c=16, **+7.0pp** [−0.3, 14.1], p **0.0931**; Pro
+b=11 c=16, **+3.9pp** [−4.1, 11.7], p **0.4421**. No-Memory across environments: Flash **−5.4pp**
+p 0.2478, Pro **−1.6pp** p 0.8506. The bootstrap distribution shift is **3.1pp** [−7.0, 12.4]
+for Flash and **9.3pp** [−0.8, 20.2] for Pro — both intervals include zero, so the shift is
+described, not declared significant.
+
+**Baselines (Table 12, E0 Flash).** No Memory **46.5%**, Synapse **50.0%** (+3.5), ReasoningBank
+**52.7%** (+6.2 over No Memory; +2.7 over Synapse). Synapse per site 37.8 / 60.0 / 48.3 / 57.9;
+the printed 50.0 total differs from the integer site count 48.84 by 1.6pp and gitlab 48.3 is not
+achievable at n=30 (nearest 46.67 or 50.0); Synapse weighted steps print 6.9 against 7.2 computed
+(0.3 residual). These are pinned as printed discrepancies, not smoothed.
+
+**Who does memory harm? (Table 14).** Splitting paired tasks by whether the failure was triggered
+by stale memory (`fire`) or not (`nonFire`): Flash fire n=47 delta **−17.0pp** (p **0.039**),
+nonFire n=82 **−3.7pp** (p 0.58); Pro fire n=63 **−17.5pp** (p **0.003**), nonFire n=66
+**−4.5pp** (p 0.51). Weighted means **−8.55 / −10.85** match the ReasoningBank across-environment
+deltas to 0.05. Fire vs non-fire gap **13.3 / 13.0** pp: harm concentrates where stale memory
+fires, though non-fire is also slightly negative.
+
+**Judge validation and tracer flagging (Tables 15–16).** LLM-judge agreement on 526 annotations:
+shopping 142 at **95.8%** (kappa 0.901, FP1/FN5), shopping_admin 147 at **96.6%** (0.921, 2/3),
+gitlab 150 at **98.0%** (0.929, 1/2), reddit 87 at **96.6%** (0.910, 0/3), total **96.8%**
+(kappa **0.917**, FP4/FN13, 17 disagreements); weighted kappa 0.9161 (0.0009 from printed 0.917).
+Human MSR **27.2%** vs judge **25.9%** gives a 1.3pp gap while FN−FP=9/526=1.71pp (residual
+0.41pp); judge marks 136 stale against 143 human. The tracer catches only **59.4%** of stale
+failures for Flash (19/32) and **59.3%** for Pro (16/27) at false-positive rates **33.3%** (13/39)
+and **32.1%** (9/28): combined TPR **59.3%** (35/59), FPR **32.8%** (22/67), 126 failures,
+precision **61.4%**, stale-failure share **46.8%**.
+
+**Cost ledger (Table 13, USD maintenance only).** Flash Base **$0.0**, MemoryRepair-Delete **$0.6**
+(200 judge calls), MemoryRepair **$3.5** (200 judge + 387 repair calls), Rebuild **$35.2** (4,334
+calls). Pro Base **$0.0**, MemoryRepair-Delete **$3.6** (184 calls), MemoryRepair **$21.1**
+(184 + 340), Rebuild **$179.0** (4,513 calls). Rebuild / MemoryRepair multiples **10.06×** and
+**8.48×** (printed 10.1 / 8.5); repair is **9.94% / 11.79%** of rebuild; repair calls 587 / 524
+multiple **7.38× / 8.61×**; per-call **$0.0060 / $0.0403**. All figures are the paper's USD
+numbers; the gate makes no currency claim and calls no provider.
+
+**Twelve-episode synthetic replay.** The gate embeds a deterministic memory-repair state machine
+with eight memories (`m1..m8`), two stale after drift (`m3`, `m8`, 25%), twelve episodes
+(`ep01..ep12`) and six policies. Success counts: No Memory **6**, ReasoningBank frozen **6**,
+RB Random-Delete **5**, RB MemoryRepair-Delete **7**, RB MemoryRepair **8**, RB Rebuild **11**
+(only ep09 fails). Frozen memory harms ep02/ep05/ep12 and helps ep01/ep03/ep06 (net 0).
+Stale memories left at the end: **2 / 2 / 1 / 1 / 1 / 0**. Judge calls: No Memory 0, frozen 0,
+random 7, repair-delete 10, repair 8, rebuild 0; repair calls 2, rebuild calls 64. MemoryRepair
+rescues two episodes over frozen (+2), two applications (2), three stale failures
+(ep02/ep10/ep12); delete below repair delta **−1**; random below frozen delta **−1**; cost units
+10 vs 64 (multiple **6.4**); six unique failure signatures. Repair fixes stale memory `m3`
+(ep05/ep11 turn from fail to pass), a missing source blocks repair (ep10/ep12), the trigger
+episode is not re-run, and rebuild leaves a clean state. The replay is not WebArena.

@@ -1,0 +1,104 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R370",
+  "paper": {
+    "title": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift",
+    "authors": [
+      "Jinmyeong An",
+      "Solee Im",
+      "Seonjeong Hwang"
+    ],
+    "arxiv": "arXiv:2612.11614v1",
+    "url": "https://arxiv.org/abs/2612.11614",
+    "submitted": "2026-12-07",
+    "venue": "arXiv preprint (cs.AI; cs.CL)"
+  },
+  "protocol": {
+    "benchmark": "WebArena-Drift",
+    "sites": 4,
+    "trainTasks": 526,
+    "testTasks": 129,
+    "driftRules": 80,
+    "backbones": [
+      "gemini25Flash",
+      "gemini25Pro"
+    ],
+    "objectives": [
+      "RQ1 staleness",
+      "RQ2 utility",
+      "RQ3 MemoryRepair"
+    ],
+    "metrics": [
+      "MSR (%)",
+      "MU (pp)",
+      "SR (%)",
+      "TCR occurrence/application/lift",
+      "USD maintenance cost"
+    ],
+    "policies": [
+      "No Memory",
+      "RB frozen",
+      "RB+MemoryRepair",
+      "Random-Delete",
+      "MemoryRepair-Delete",
+      "Rebuild"
+    ],
+    "replay": {
+      "episodes": 12,
+      "memories": 8,
+      "policies": 6,
+      "staleMemories": 2
+    },
+    "callsMade": 0,
+    "costCny": 0.0
+  },
+  "discoveries": [
+    {
+      "id": "D1",
+      "claim": "WebArena-Drift partitions four WebArena sites into 526 train and 129 test tasks (655 total); drift manifest holds 80 rules (20 per site) over four operators (43 rename / 19 menu indirection / 10 confirmation modal / 8 menu injection) generated from four fixed templates with no LLM calls."
+    },
+    {
+      "id": "D2",
+      "claim": "About a quarter of pre-drift memories are stale after drift: MSR 25.9% (Flash) and 23.1% (Pro); the LLM judge agrees with 526 human annotations at 96.8% (kappa 0.917) and slightly underestimates staleness versus human MSR 27.2%."
+    },
+    {
+      "id": "D3",
+      "claim": "Memory utility falls after drift: Flash +6.2 to +3.1pp (down 3.1), Pro +5.4 to -3.9pp (down 9.3); paired RB shift is significant (Flash -8.5pp p=.043 b/c 18/7; Pro -10.9pp p=.004 18/4) while no-memory shift is not."
+    },
+    {
+      "id": "D4",
+      "claim": "MemoryRepair reduces MSR to 20.5%/20.3% and raises MU to +10.1/0.0pp (lift +7.0/+3.9pp) but lift is not statistically significant (p=.093/.442); repair occurs in 24.8%/19.4% of episodes and is applied in 9.3%/8.5%; the triggering episode is not rerun."
+    },
+    {
+      "id": "D5",
+      "claim": "Rebuild achieves the best SR (58.1/61.2) and MSR (7.9/6.3) at 10.1x/8.5x MemoryRepair USD cost; MemoryRepair-Delete approaches repair SR cheaper but removes memories; Random-Delete is inconsistent (Flash -4.7pp, Pro +0.8pp)."
+    },
+    {
+      "id": "D6",
+      "claim": "Ablation: failure-driven 50.4, +tracer 51.2 (best, +0.8), +other-memory retrieval 39.3 (worst, -11.1), both 46.9; adding tracer helps reddit (+5.3) and shopping (+4.5) and hurts gitlab (-6.7)."
+    },
+    {
+      "id": "D7",
+      "claim": "Exact two-sided McNemar tests and Newcombe CIs: RB degradation significant for both backbones; repair lift and no-memory shift not significant; MU decrease bootstrap CIs include zero (Flash [-7.0,12.4], Pro [-0.8,20.2]); fire-group RB declines (-17.0 p=.039, -17.5 p=.003) exceed non-fire (-3.7, -4.5) but weighted means equal overall shifts and exposure is not causal."
+    },
+    {
+      "id": "D8",
+      "claim": "Validation calls: MSR judge per-site accuracy 95.8-98.0% with kappa 0.901-0.929 and 17 disagreements (4 FP, 13 FN); memory tracer TPR 59.4/59.3% and FPR 33.3/32.1%, combined 35/59=59.3% TPR and 22/67=32.8% FPR, precision 35/57=61.4%, stale-memory share of failures 59/126=46.8%."
+    },
+    {
+      "id": "D9",
+      "claim": "Maintenance costs (USD, actor rollouts excluded): Flash repair 200 judge + 387 repair calls = $3.5 vs rebuild 4,334 calls = $35.2; Pro repair 184 + 340 = $21.1 vs rebuild 4,513 = $179.0; repair is 9.9%/11.8% of rebuild cost; per-call $0.0060/$0.0403."
+    },
+    {
+      "id": "D10",
+      "claim": "Printed arithmetic residuals pinned: Table 7 totals plusOther 39.3 vs 39.5 and both 46.9 vs 47.3 from integer site counts; Table 12 Synapse total 50.0 cannot be built from integer site counts (nearest 48.84) its gitlab 48.3 is impossible at n=30 (nearest 46.67 or 50.0) and its total step count 6.9 differs from the site-weighted 7.2; Table 15 weighted kappa 0.916 vs printed 0.917; human-minus-judge MSR gap 1.3pp vs FN-FP 9/526=1.71pp (residual 0.41pp)."
+    }
+  ],
+  "notes": [
+    "Zero-call gate: every reading is recomputed from the frozen fixture; no model, embedding or network call was made (cost CNY 0).",
+    "Published figures live only in reference and never enter a verdict.",
+    "The 12-episode replay is synthetic and encodes the qualitative repair dynamics; it is not a WebArena run.",
+    "Costs are paper USD maintenance figures; no CNY claim is made.",
+    "Scope stays generic: no nl2sql, text2charts or data2charts vocabulary is used."
+  ]
+}

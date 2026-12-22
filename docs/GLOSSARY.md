@@ -5457,3 +5457,51 @@ clear it, while five of six primary tests are significant after Holm.
   stale-note episodes (7) and stale-shifted-or-exception episodes (7) respectively.
 - **Detailed-feedback guard (replay)**: native-harness policy that only avoids errors when detailed
   feedback is present; 3 errors, all stale-shifted episodes without detailed feedback.
+
+## R370 — WebArena-Drift and stale-memory repair terms
+
+- **WebArena-Drift.** The benchmark in arXiv 2612.11614v1: four web sites (shopping, shopping_admin,
+  gitlab, reddit), 655 tasks (526 train, 129 test), and 80 controlled environment-drift rules (20
+  per site) applied after an agent stored pre-drift memory.
+- **Environment drift.** A controlled change to a web UI or workflow (renamed control, inserted
+  menu step, confirmation modal, injected menu item) that can invalidate previously correct memory.
+- **Drift operator.** One of four templates: `uiRename` (43 rules), `menuIndirection` (19),
+  `confirmationModal` (10), `menuInjection` (8); workflow rules cover the last three (37 total).
+- **UI grounding / workflow binding.** Share of drift rules touching visible UI elements (53.75%)
+  versus workflow step order (46.25%); drift is more often local renaming than path change.
+- **MSR (memory staleness rate).** Share of retained pre-drift memories judged stale after drift;
+  measured by an LLM judge validated on 526 human annotations (96.8% agreement, kappa 0.917).
+- **MU (memory utility).** Success-rate difference (percentage points) of a memory arm over No
+  Memory in the same environment. Negative MU means the memory is worse than having none.
+- **MemoryRepair.** Selective repair operator that uses failure signals and a tracer to flag and
+  rewrite suspected-stale memories instead of rebuilding the whole store.
+- **MemoryRepair-Delete.** Ablation of MemoryRepair that deletes a flagged stale memory rather
+  than rewriting it; on post-drift tasks it scores 1pp below MemoryRepair on both models.
+- **Random-Delete.** Control that deletes a random live memory when an episode fails; hurts Flash
+  (−4.7pp) and slightly helps Pro (+0.8pp), so random eviction is not a repair policy.
+- **Rebuild.** Full regeneration of the memory store from post-drift experience; best success
+  (58.1 / 61.2) and lowest MSR (7.9 / 6.3) but about 10× the cost of MemoryRepair.
+- **TCR (retrieved-memory conversion).** Occurrence / application / lift: among retrieved stale
+  memories, how many are flagged (occurrence 24.8% / 19.4%), how many are actually changed
+  (application 9.3% / 8.5%), and the resulting success lift (+7.0 / +3.9 pp).
+- **Memory tracer.** Component that flags suspected-stale failures. Its ablation is worth +0.8pp
+  on average (51.2 vs 50.4) but −6.7pp on gitlab; its standalone precision is 61.4% at TPR 59.3%
+  and FPR 32.8%.
+- **Fire / non-fire split.** Paired-task split by whether stale memory fired on the failure. Fire
+  rows show −17.0 / −17.5pp (p 0.039 / 0.003); non-fire rows −3.7 / −4.5pp (not significant).
+- **Exact McNemar test.** Two-sided exact binomial tail computed from discordant pairs b and c
+  (`edrMcNemarP`); used for all paired comparisons. Only ReasoningBank across environments is
+  significant on both models (p 0.0433 / 0.0043).
+- **Bootstrap MU shift.** Bootstrap distribution-level MU change after drift: Flash 3.1pp
+  [−7.0, 12.4], Pro 9.3pp [−0.8, 20.2]; both include zero and are reported as shifts only.
+- **Synapse / ReasoningBank.** External-memory baselines on E0 Flash. Synapse 50.0% and
+  ReasoningBank 52.7% against No Memory 46.5%; Synapse's printed total and gitlab cell are pinned
+  as printed discrepancies (1.6pp aggregate, 0.3 step residual).
+- **Judge validation.** LLM judge accuracy and Cohen's kappa against human labels per site and in
+  total; FN−FP=9/526 explains most of the 1.3pp gap between human MSR 27.2% and judge MSR 25.9%.
+- **USD maintenance cost.** Paper cost in US dollars for judge and repair calls only, excluding
+  actor rollouts: Flash $0.6 / $3.5 / $35.2 and Pro $3.6 / $21.1 / $179.0 for repair-delete,
+  repair and rebuild.
+- **Twelve-episode replay.** Gate-internal deterministic state machine (8 memories, 2 stale, 12
+  episodes, 6 policies) that reproduces the qualitative trade-offs: frozen harm and help net to
+  zero, MemoryRepair lifts success by 2, Rebuild reaches 11/12 at 6.4× the repair cost units.

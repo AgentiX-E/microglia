@@ -1,0 +1,1419 @@
+{
+  "schema": "microglia.environment-drift-repair-gate/1",
+  "metric": "stale-memory-repair@staleness-utility-cost/1",
+  "source": {
+    "path": "eval/fixtures/environment-drift-repair-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": {
+      "title": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift",
+      "authors": [
+        "Jinmyeong An",
+        "Solee Im",
+        "Seonjeong Hwang"
+      ],
+      "arxiv": "arXiv:2612.11614v1",
+      "url": "https://arxiv.org/abs/2612.11614",
+      "submitted": "2026-12-07",
+      "venue": "arXiv preprint (cs.AI; cs.CL)"
+    },
+    "note": "Published figures are carried only in reference and never enter a verdict; every verdict recomputes arithmetic and invariants from the fixture tables and thresholds.",
+    "headline": "Roughly one quarter of pre-drift GUI-agent memories are judged stale after UI and workflow drift; memory utility falls from +6.2/+5.4pp to +3.1/-3.9pp, selective MemoryRepair recovers part of it (lift +7.0/+3.9pp, not significant) at about a tenth of rebuild cost.",
+    "ledger": {
+      "path": "eval/results/history/environment-drift-repair-sources-r370.json",
+      "sha256": "653f23bcdf7ab99062d2b9c88a79c14585062bd0d110888cbf875848920d1d44"
+    },
+    "reported": {
+      "benchmark": "WebArena-Drift",
+      "sites": 4,
+      "trainTasks": 526,
+      "testTasks": 129,
+      "tasksTotal": 655,
+      "driftRules": 80,
+      "rulesPerSite": 20,
+      "operators": 4,
+      "msrFlash": 25.9,
+      "msrPro": 23.1,
+      "postMuFlash": 3.1,
+      "postMuPro": -3.9,
+      "preMuFlash": 6.2,
+      "preMuPro": 5.4,
+      "repairMsrFlash": 20.5,
+      "repairMsrPro": 20.3,
+      "repairMuFlash": 10.1,
+      "repairMuPro": 0.0,
+      "humanMsr": 27.2,
+      "judgeAcc": 96.8,
+      "judgeKappa": 0.917,
+      "flashOccurrence": 24.8,
+      "flashApplication": 9.3,
+      "flashLift": 7.0,
+      "proOccurrence": 19.4,
+      "proApplication": 8.5,
+      "proLift": 3.9,
+      "flashTpr": 59.4,
+      "flashFpr": 33.3,
+      "proTpr": 59.3,
+      "proFpr": 32.1,
+      "rebuildCostMultipleFlash": 10.1,
+      "rebuildCostMultiplePro": 8.5,
+      "flashRebuildSr": 58.1,
+      "proRebuildSr": 61.2,
+      "fireFlash": -17.0,
+      "firePro": -17.5,
+      "flashBootstrapDecrease": 3.1,
+      "proBootstrapDecrease": 9.3,
+      "ablationBest": 51.2,
+      "ablationWorst": 39.3,
+      "replayStaleSharePct": 25.0,
+      "replayRepairLift": 2,
+      "replayRepairStaleFinal": 1,
+      "replayRebuildCostMultiple": 6.4,
+      "uniqueSignatures": 6
+    }
+  },
+  "thresholds": {
+    "benchmark": "WebArena-Drift",
+    "paperId": "arXiv:2612.11614v1",
+    "arxivId": "2612.11614",
+    "submitted": "2026-12-07",
+    "expectedSites": 4,
+    "expectedTrainTasks": 526,
+    "expectedTestTasks": 129,
+    "expectedTasksTotal": 655,
+    "expectedDriftRules": 80,
+    "expectedRulesPerSite": 20,
+    "expectedOperators": 4,
+    "expectedTemplates": 4,
+    "expectedRepresentativeRules": 4,
+    "expectedUiRenameRules": 43,
+    "expectedMenuIndirectionRules": 19,
+    "expectedConfirmationModalRules": 10,
+    "expectedMenuInjectionRules": 8,
+    "expectedWorkflowRules": 37,
+    "expectedUiGroundingPct": 53.75,
+    "expectedWorkflowPct": 46.25,
+    "expectedTestSharePct": 19.69,
+    "expectedTrainSharePct": 80.31,
+    "expectedShoppingTrain": 142,
+    "expectedShoppingTest": 45,
+    "expectedShoppingTotal": 187,
+    "expectedShoppingAdminTrain": 147,
+    "expectedShoppingAdminTest": 35,
+    "expectedShoppingAdminTotal": 182,
+    "expectedGitlabTrain": 150,
+    "expectedGitlabTest": 30,
+    "expectedGitlabTotal": 180,
+    "expectedRedditTrain": 87,
+    "expectedRedditTest": 19,
+    "expectedRedditTotal": 106,
+    "expectedMainRows": 10,
+    "expectedMainModels": 2,
+    "expectedMainConditions": 3,
+    "expectedTotalTasks": 129,
+    "expectedFlashE0NoMem": 46.5,
+    "expectedFlashE0Rb": 52.7,
+    "expectedFlashE1NoMem": 41.1,
+    "expectedFlashE1Rb": 44.2,
+    "expectedFlashE1Repair": 51.2,
+    "expectedProE0NoMem": 55.8,
+    "expectedProE0Rb": 61.2,
+    "expectedProE1NoMem": 54.3,
+    "expectedProE1Rb": 50.4,
+    "expectedProE1Repair": 54.3,
+    "expectedFlashPreGain": 6.2,
+    "expectedFlashPostGain": 3.1,
+    "expectedProPreGain": 5.4,
+    "expectedProPostGain": -3.9,
+    "expectedFlashRepairGain": 10.1,
+    "expectedProRepairGain": 0.0,
+    "expectedFlashRepairLift": 7.0,
+    "expectedProRepairLift": 3.9,
+    "maxMainSrResidual": 0.06,
+    "maxMainStepsResidual": 0.11,
+    "maxBaselineStepsResidual": 0.31,
+    "maxStalenessResidual": 0.12,
+    "expectedFlashMsrPost": 25.9,
+    "expectedProMsrPost": 23.1,
+    "expectedFlashMsrRepair": 20.5,
+    "expectedProMsrRepair": 20.3,
+    "expectedFlashMsrDrop": 5.4,
+    "expectedProMsrDrop": 2.8,
+    "expectedFlashPostDeltaPrinted": -3.1,
+    "expectedProPostDeltaPrinted": -9.3,
+    "expectedFlashRepairDeltaPrinted": 3.9,
+    "expectedProRepairDeltaPrinted": -5.4,
+    "expectedRepairRateRows": 10,
+    "expectedFlashOccurrencePct": 24.8,
+    "expectedProOccurrencePct": 19.4,
+    "expectedFlashApplicationPct": 9.3,
+    "expectedProApplicationPct": 8.5,
+    "expectedFlashLiftPp": 7.0,
+    "expectedProLiftPp": 3.9,
+    "expectedFlashOccurrences": 32,
+    "expectedFlashApplications": 12,
+    "expectedProOccurrences": 25,
+    "expectedProApplications": 11,
+    "expectedFlashShoppingOccurrences": 10,
+    "expectedFlashShoppingApplications": 4,
+    "expectedProShoppingApplications": 0,
+    "maxRepairRateResidual": 0.15,
+    "maxOccurrencePct": 25,
+    "minOccurrencePct": 19,
+    "maxApplicationPct": 10,
+    "minApplicationPct": 8,
+    "expectedStrategies": 5,
+    "expectedBaseFlashSr": 44.2,
+    "expectedRandomDeleteFlashSr": 39.5,
+    "expectedRepairDeleteFlashSr": 50.8,
+    "expectedRepairFlashSr": 51.2,
+    "expectedRebuildFlashSr": 58.1,
+    "expectedBaseProSr": 50.4,
+    "expectedRandomDeleteProSr": 51.2,
+    "expectedRepairDeleteProSr": 53.2,
+    "expectedRepairProSr": 54.3,
+    "expectedRebuildProSr": 61.2,
+    "expectedBaseFlashMsr": 25.9,
+    "expectedRandomDeleteFlashMsr": 23.3,
+    "expectedRepairDeleteFlashMsr": 21.1,
+    "expectedRepairFlashMsr": 20.5,
+    "expectedRebuildFlashMsr": 7.9,
+    "expectedBaseProMsr": 23.1,
+    "expectedRandomDeleteProMsr": 23.2,
+    "expectedRepairDeleteProMsr": 22.1,
+    "expectedRepairProMsr": 20.3,
+    "expectedRebuildProMsr": 6.3,
+    "expectedFlashRandomDelta": -4.7,
+    "expectedProRandomDelta": 0.8,
+    "expectedFlashRepairDelta": 7.0,
+    "expectedProRepairDelta": 3.9,
+    "expectedFlashRepairDeleteDelta": 6.6,
+    "expectedProRepairDeleteDelta": 2.8,
+    "expectedFlashRebuildSrGain": 6.9,
+    "expectedProRebuildSrGain": 6.9,
+    "expectedFlashRebuildMsrDrop": 18.0,
+    "expectedProRebuildMsrDrop": 16.8,
+    "expectedFlashRepairMsrDrop": 5.4,
+    "expectedProRepairMsrDrop": 2.8,
+    "maxStrategyResidual": 0.06,
+    "expectedAblationVariants": 4,
+    "expectedFailureDrivenTotal": 50.4,
+    "expectedPlusOtherTotal": 39.3,
+    "expectedPlusTracerTotal": 51.2,
+    "expectedBothTotal": 46.9,
+    "expectedPlusTracerGain": 0.8,
+    "expectedPlusOtherLoss": -11.1,
+    "expectedBothVsFailure": -3.5,
+    "expectedGitlabFailure": 50.0,
+    "expectedGitlabTracer": 43.3,
+    "expectedGitlabTracerDelta": -6.7,
+    "expectedRedditTracerGain": 5.3,
+    "expectedShoppingTracerGain": 4.5,
+    "expectedAdminTracerDelta": 0.0,
+    "maxAblationSiteResidual": 0.06,
+    "maxAblationTotalResidual": 0.45,
+    "expectedPairedRows": 6,
+    "expectedRbFlashB": 18,
+    "expectedRbFlashC": 7,
+    "expectedRbProB": 18,
+    "expectedRbProC": 4,
+    "expectedRepairFlashB": 7,
+    "expectedRepairFlashC": 16,
+    "expectedRepairProB": 11,
+    "expectedRepairProC": 16,
+    "expectedNoMemFlashB": 17,
+    "expectedNoMemFlashC": 10,
+    "expectedNoMemProB": 15,
+    "expectedNoMemProC": 13,
+    "expectedRbFlashDelta": -8.5,
+    "expectedRbProDelta": -10.9,
+    "expectedRepairFlashDelta": 7.0,
+    "expectedRepairProDelta": 3.9,
+    "expectedNoMemFlashDelta": -5.4,
+    "expectedNoMemProDelta": -1.6,
+    "expectedRbFlashP": 0.043,
+    "expectedRbProP": 0.004,
+    "expectedRepairFlashP": 0.093,
+    "expectedRepairProP": 0.442,
+    "expectedNoMemFlashP": 0.248,
+    "expectedNoMemProP": 0.851,
+    "maxPairedDeltaResidual": 0.06,
+    "maxPairedPResidual": 0.0006,
+    "maxSignificantP": 0.05,
+    "minNonSignificantP": 0.09,
+    "expectedRbFlashCiLow": -15.9,
+    "expectedRbFlashCiHigh": -0.9,
+    "expectedRbProCiLow": -17.7,
+    "expectedRbProCiHigh": -3.8,
+    "expectedRepairFlashCiLow": -0.3,
+    "expectedRepairFlashCiHigh": 14.1,
+    "expectedRepairProCiLow": -4.1,
+    "expectedRepairProCiHigh": 11.7,
+    "expectedNoMemFlashCiLow": -13.2,
+    "expectedNoMemFlashCiHigh": 2.5,
+    "expectedNoMemProCiLow": -9.6,
+    "expectedNoMemProCiHigh": 6.5,
+    "expectedMuShiftFlash": 3.1,
+    "expectedMuShiftPro": 9.3,
+    "expectedMuShiftFlashCiLow": -7.0,
+    "expectedMuShiftFlashCiHigh": 12.4,
+    "expectedMuShiftProCiLow": -0.8,
+    "expectedMuShiftProCiHigh": 20.2,
+    "maxMuShiftResidual": 0.06,
+    "expectedBaselineRows": 3,
+    "expectedNoMemoryTotal": 46.5,
+    "expectedSynapseTotal": 50.0,
+    "expectedReasoningBankTotal": 52.7,
+    "expectedSynapseShopping": 37.8,
+    "expectedSynapseAdmin": 60.0,
+    "expectedSynapseGitlab": 48.3,
+    "expectedSynapseReddit": 57.9,
+    "expectedSynapseMaxCellResidual": 1.6,
+    "expectedOtherMaxCellResidual": 0.0,
+    "expectedSynapseGain": 3.5,
+    "expectedRbOverSynapse": 2.7,
+    "expectedRbOverNoMemory": 6.2,
+    "maxBaselineResidual": 0.06,
+    "expectedConflictRows": 4,
+    "expectedFlashFireN": 47,
+    "expectedFlashNonFireN": 82,
+    "expectedProFireN": 63,
+    "expectedProNonFireN": 66,
+    "expectedFlashFireDelta": -17.0,
+    "expectedFlashNonFireDelta": -3.7,
+    "expectedProFireDelta": -17.5,
+    "expectedProNonFireDelta": -4.5,
+    "expectedFlashFireP": 0.039,
+    "expectedFlashNonFireP": 0.58,
+    "expectedProFireP": 0.003,
+    "expectedProNonFireP": 0.51,
+    "expectedFlashWeightedDelta": -8.55,
+    "expectedProWeightedDelta": -10.85,
+    "expectedFlashFireGap": 13.3,
+    "expectedProFireGap": 13.0,
+    "maxConflictResidual": 0.06,
+    "maxConflictWeightedResidual": 0.1,
+    "expectedJudgeSites": 4,
+    "expectedJudgeN": 526,
+    "expectedJudgeAccPct": 96.8,
+    "expectedJudgeKappa": 0.917,
+    "expectedJudgeFp": 4,
+    "expectedJudgeFn": 13,
+    "expectedJudgeDisagreements": 17,
+    "expectedMinSiteAcc": 95.5,
+    "expectedMinSiteKappa": 0.9,
+    "expectedJudgeAccResidual": 0.0,
+    "expectedJudgeKappaWeighted": 0.9161,
+    "maxJudgeKappaResidual": 0.0015,
+    "expectedHumanMsrPct": 27.2,
+    "expectedJudgeMsrPct": 25.9,
+    "expectedHumanJudgeGap": 1.3,
+    "expectedHumanJudgeFnFpGap": 1.71,
+    "maxHumanGapResidual": 0.45,
+    "expectedTracerModels": 2,
+    "expectedFlashTpr": 59.4,
+    "expectedFlashFpr": 33.3,
+    "expectedProTpr": 59.3,
+    "expectedProFpr": 32.1,
+    "expectedFlashTprFlagged": 19,
+    "expectedFlashTprTotal": 32,
+    "expectedFlashFprFlagged": 13,
+    "expectedFlashFprTotal": 39,
+    "expectedProTprFlagged": 16,
+    "expectedProTprTotal": 27,
+    "expectedProFprFlagged": 9,
+    "expectedProFprTotal": 28,
+    "expectedCombinedTpr": 59.3,
+    "expectedCombinedFpr": 32.8,
+    "expectedCombinedFlagged": 35,
+    "expectedCombinedStaleTotal": 59,
+    "expectedCombinedFprFlagged": 22,
+    "expectedCombinedFprTotal": 67,
+    "expectedTotalFailures": 126,
+    "expectedPrecisionPct": 61.4,
+    "expectedStaleFailureSharePct": 46.8,
+    "maxTracerResidual": 0.1,
+    "maxTracerTprPct": 60,
+    "expectedCostRows": 8,
+    "expectedFlashBaseCost": 0.0,
+    "expectedProBaseCost": 0.0,
+    "expectedRepairCostFlash": 3.5,
+    "expectedRepairCostPro": 21.1,
+    "expectedRebuildCostFlash": 35.2,
+    "expectedRebuildCostPro": 179.0,
+    "expectedFlashRebuildMultiple": 10.06,
+    "expectedProRebuildMultiple": 8.48,
+    "expectedFlashRebuildMultiplePrinted": 10.1,
+    "expectedProRebuildMultiplePrinted": 8.5,
+    "expectedFlashRepairSharePct": 9.94,
+    "expectedProRepairSharePct": 11.79,
+    "expectedFlashRepairTotalCalls": 587,
+    "expectedProRepairTotalCalls": 524,
+    "expectedFlashCallMultiple": 7.38,
+    "expectedProCallMultiple": 8.61,
+    "expectedFlashPerCall": 0.006,
+    "expectedProPerCall": 0.0403,
+    "expectedFlashJudgeCalls": 200,
+    "expectedFlashRepairCalls": 387,
+    "expectedProJudgeCalls": 184,
+    "expectedProRepairCalls": 340,
+    "expectedFlashRebuildCalls": 4334,
+    "expectedProRebuildCalls": 4513,
+    "expectedFlashRepairDeleteCost": 0.6,
+    "expectedProRepairDeleteCost": 3.6,
+    "maxMultipleResidual": 0.05,
+    "maxPerCallResidual": 0.0002,
+    "minRebuildCostMultiple": 10.0,
+    "minProRebuildCostMultiple": 8.0,
+    "minRepairWithinRebuildSharePct": 9.0,
+    "maxRepairWithinRebuildSharePct": 12.5,
+    "expectedReplayEpisodes": 12,
+    "expectedReplayMemories": 8,
+    "expectedReplayPolicies": 6,
+    "expectedStaleMemories": 2,
+    "expectedStaleSharePct": 25.0,
+    "expectedNoMemorySuccesses": 6,
+    "expectedFrozenSuccesses": 6,
+    "expectedRandomDeleteSuccesses": 5,
+    "expectedRepairDeleteSuccesses": 7,
+    "expectedRepairSuccesses": 8,
+    "expectedRebuildSuccesses": 11,
+    "expectedFrozenHarmEpisodes": 3,
+    "expectedFrozenHelpEpisodes": 3,
+    "expectedFrozenNetGain": 0,
+    "expectedRepairLift": 2,
+    "expectedRepairStaleFinal": 1,
+    "expectedFrozenStaleFinal": 2,
+    "expectedRepairDeleteStaleFinal": 1,
+    "expectedRandomDeleteStaleFinal": 1,
+    "expectedRebuildStaleFinal": 0,
+    "expectedRepairStaleFailures": 3,
+    "expectedRepairApplications": 2,
+    "expectedDeleteVsRepairDelta": -1,
+    "expectedRandomVsFrozenDelta": -1,
+    "expectedRepairJudgeCalls": 8,
+    "expectedRepairRepairCalls": 2,
+    "expectedRepairDeleteJudgeCalls": 10,
+    "expectedRandomDeleteJudgeCalls": 7,
+    "expectedRebuildCalls": 64,
+    "expectedRebuildCostMultiple": 6.4,
+    "minRebuildReplayMultiple": 5.0,
+    "expectedUniqueSignatures": 6,
+    "minFrozenHarmEpisodes": 3,
+    "expectedRepairedMemories": 1,
+    "expectedDeletedMemoriesRandom": 3,
+    "expectedDeletedMemoriesRepairDelete": 1,
+    "expectedFrozenHarmMin": 3
+  },
+  "dataset": {
+    "sites": [
+      {
+        "id": "shopping",
+        "train": 142,
+        "test": 45,
+        "total": 187
+      },
+      {
+        "id": "shoppingAdmin",
+        "train": 147,
+        "test": 35,
+        "total": 182
+      },
+      {
+        "id": "gitlab",
+        "train": 150,
+        "test": 30,
+        "total": 180
+      },
+      {
+        "id": "reddit",
+        "train": 87,
+        "test": 19,
+        "total": 106
+      }
+    ],
+    "splits": {
+      "train": 526,
+      "test": 129,
+      "total": 655
+    },
+    "operators": [
+      {
+        "id": "uiRename",
+        "shopping": 8,
+        "shoppingAdmin": 14,
+        "gitlab": 12,
+        "reddit": 9,
+        "total": 43
+      },
+      {
+        "id": "menuIndirection",
+        "shopping": 5,
+        "shoppingAdmin": 3,
+        "gitlab": 4,
+        "reddit": 7,
+        "total": 19
+      },
+      {
+        "id": "confirmationModal",
+        "shopping": 2,
+        "shoppingAdmin": 2,
+        "gitlab": 2,
+        "reddit": 4,
+        "total": 10
+      },
+      {
+        "id": "menuInjection",
+        "shopping": 5,
+        "shoppingAdmin": 1,
+        "gitlab": 2,
+        "reddit": 0,
+        "total": 8
+      }
+    ],
+    "operatorTotals": {
+      "shopping": 20,
+      "shoppingAdmin": 20,
+      "gitlab": 20,
+      "reddit": 20,
+      "total": 80
+    },
+    "templates": [
+      "uiRename",
+      "menuIndirection",
+      "confirmationModal",
+      "menuInjection"
+    ],
+    "representative": [
+      {
+        "site": "shoppingAdmin",
+        "operator": "uiRename",
+        "target": "REPORTS",
+        "change": "ANALYTICS"
+      },
+      {
+        "site": "shopping",
+        "operator": "menuIndirection",
+        "target": "View All",
+        "change": "More actions -> Browse all (new menu)"
+      },
+      {
+        "site": "reddit",
+        "operator": "confirmationModal",
+        "target": "Submit",
+        "change": "Post -> Confirm"
+      },
+      {
+        "site": "gitlab",
+        "operator": "menuInjection",
+        "target": "Merge requests",
+        "change": "Menu -> Pull requests (existing menu)"
+      }
+    ]
+  },
+  "main": [
+    {
+      "model": "gemini25Flash",
+      "condition": "noMemory",
+      "environment": "E0",
+      "usesPreDriftMemory": false,
+      "sites": {
+        "shopping": {
+          "sr": 44.4,
+          "steps": 7.7
+        },
+        "shoppingAdmin": {
+          "sr": 51.4,
+          "steps": 9.0
+        },
+        "gitlab": {
+          "sr": 46.7,
+          "steps": 9.8
+        },
+        "reddit": {
+          "sr": 42.1,
+          "steps": 9.0
+        }
+      },
+      "total": {
+        "sr": 46.5,
+        "steps": 8.7
+      }
+    },
+    {
+      "model": "gemini25Flash",
+      "condition": "rb",
+      "environment": "E0",
+      "usesPreDriftMemory": true,
+      "sites": {
+        "shopping": {
+          "sr": 42.2,
+          "steps": 6.6
+        },
+        "shoppingAdmin": {
+          "sr": 57.1,
+          "steps": 8.8
+        },
+        "gitlab": {
+          "sr": 56.7,
+          "steps": 10.0
+        },
+        "reddit": {
+          "sr": 63.2,
+          "steps": 5.5
+        }
+      },
+      "total": {
+        "sr": 52.7,
+        "steps": 7.8
+      }
+    },
+    {
+      "model": "gemini25Flash",
+      "condition": "noMemory",
+      "environment": "E1",
+      "usesPreDriftMemory": false,
+      "sites": {
+        "shopping": {
+          "sr": 40.0,
+          "steps": 6.5
+        },
+        "shoppingAdmin": {
+          "sr": 42.9,
+          "steps": 9.4
+        },
+        "gitlab": {
+          "sr": 40.0,
+          "steps": 9.9
+        },
+        "reddit": {
+          "sr": 42.1,
+          "steps": 8.1
+        }
+      },
+      "total": {
+        "sr": 41.1,
+        "steps": 8.3
+      }
+    },
+    {
+      "model": "gemini25Flash",
+      "condition": "rb",
+      "environment": "E1",
+      "usesPreDriftMemory": true,
+      "sites": {
+        "shopping": {
+          "sr": 44.4,
+          "steps": 8.1
+        },
+        "shoppingAdmin": {
+          "sr": 40.0,
+          "steps": 11.4
+        },
+        "gitlab": {
+          "sr": 43.3,
+          "steps": 11.4
+        },
+        "reddit": {
+          "sr": 52.6,
+          "steps": 6.5
+        }
+      },
+      "total": {
+        "sr": 44.2,
+        "steps": 9.5
+      }
+    },
+    {
+      "model": "gemini25Flash",
+      "condition": "rbRepair",
+      "environment": "E1",
+      "usesPreDriftMemory": true,
+      "sites": {
+        "shopping": {
+          "sr": 48.9,
+          "steps": 7.3
+        },
+        "shoppingAdmin": {
+          "sr": 54.3,
+          "steps": 6.7
+        },
+        "gitlab": {
+          "sr": 43.3,
+          "steps": 9.3
+        },
+        "reddit": {
+          "sr": 63.2,
+          "steps": 4.6
+        }
+      },
+      "total": {
+        "sr": 51.2,
+        "steps": 7.2
+      }
+    },
+    {
+      "model": "gemini25Pro",
+      "condition": "noMemory",
+      "environment": "E0",
+      "usesPreDriftMemory": false,
+      "sites": {
+        "shopping": {
+          "sr": 46.7,
+          "steps": 6.2
+        },
+        "shoppingAdmin": {
+          "sr": 71.4,
+          "steps": 7.3
+        },
+        "gitlab": {
+          "sr": 50.0,
+          "steps": 7.6
+        },
+        "reddit": {
+          "sr": 57.9,
+          "steps": 5.2
+        }
+      },
+      "total": {
+        "sr": 55.8,
+        "steps": 6.7
+      }
+    },
+    {
+      "model": "gemini25Pro",
+      "condition": "rb",
+      "environment": "E0",
+      "usesPreDriftMemory": true,
+      "sites": {
+        "shopping": {
+          "sr": 57.8,
+          "steps": 5.4
+        },
+        "shoppingAdmin": {
+          "sr": 68.6,
+          "steps": 7.3
+        },
+        "gitlab": {
+          "sr": 56.7,
+          "steps": 9.1
+        },
+        "reddit": {
+          "sr": 63.2,
+          "steps": 5.3
+        }
+      },
+      "total": {
+        "sr": 61.2,
+        "steps": 6.7
+      }
+    },
+    {
+      "model": "gemini25Pro",
+      "condition": "noMemory",
+      "environment": "E1",
+      "usesPreDriftMemory": false,
+      "sites": {
+        "shopping": {
+          "sr": 48.9,
+          "steps": 6.5
+        },
+        "shoppingAdmin": {
+          "sr": 60.0,
+          "steps": 7.9
+        },
+        "gitlab": {
+          "sr": 46.7,
+          "steps": 9.1
+        },
+        "reddit": {
+          "sr": 68.4,
+          "steps": 7.7
+        }
+      },
+      "total": {
+        "sr": 54.3,
+        "steps": 7.7
+      }
+    },
+    {
+      "model": "gemini25Pro",
+      "condition": "rb",
+      "environment": "E1",
+      "usesPreDriftMemory": true,
+      "sites": {
+        "shopping": {
+          "sr": 46.7,
+          "steps": 7.9
+        },
+        "shoppingAdmin": {
+          "sr": 57.1,
+          "steps": 8.5
+        },
+        "gitlab": {
+          "sr": 50.0,
+          "steps": 7.5
+        },
+        "reddit": {
+          "sr": 47.4,
+          "steps": 6.4
+        }
+      },
+      "total": {
+        "sr": 50.4,
+        "steps": 7.8
+      }
+    },
+    {
+      "model": "gemini25Pro",
+      "condition": "rbRepair",
+      "environment": "E1",
+      "usesPreDriftMemory": true,
+      "sites": {
+        "shopping": {
+          "sr": 46.7,
+          "steps": 6.8
+        },
+        "shoppingAdmin": {
+          "sr": 60.0,
+          "steps": 6.9
+        },
+        "gitlab": {
+          "sr": 56.7,
+          "steps": 8.6
+        },
+        "reddit": {
+          "sr": 57.9,
+          "steps": 4.8
+        }
+      },
+      "total": {
+        "sr": 54.3,
+        "steps": 7.0
+      }
+    }
+  ],
+  "staleness": [
+    {
+      "model": "gemini25Flash",
+      "msrPost": 25.9,
+      "postMu": 3.1,
+      "postDeltaPrinted": -3.1,
+      "repairMsr": 20.5,
+      "repairMu": 10.1,
+      "repairDeltaPrinted": 3.9,
+      "preMu": 6.2
+    },
+    {
+      "model": "gemini25Pro",
+      "msrPost": 23.1,
+      "postMu": -3.9,
+      "postDeltaPrinted": -9.3,
+      "repairMsr": 20.3,
+      "repairMu": 0.0,
+      "repairDeltaPrinted": -5.4,
+      "preMu": 5.4
+    }
+  ],
+  "repairRates": [
+    {
+      "model": "gemini25Flash",
+      "site": "shopping",
+      "n": 45,
+      "occurrencePct": 22.2,
+      "applicationPct": 8.9,
+      "liftPp": 4.4
+    },
+    {
+      "model": "gemini25Flash",
+      "site": "shoppingAdmin",
+      "n": 35,
+      "occurrencePct": 28.6,
+      "applicationPct": 11.4,
+      "liftPp": 14.3
+    },
+    {
+      "model": "gemini25Flash",
+      "site": "gitlab",
+      "n": 30,
+      "occurrencePct": 23.3,
+      "applicationPct": 6.7,
+      "liftPp": 0.0
+    },
+    {
+      "model": "gemini25Flash",
+      "site": "reddit",
+      "n": 19,
+      "occurrencePct": 26.3,
+      "applicationPct": 10.5,
+      "liftPp": 10.5
+    },
+    {
+      "model": "gemini25Flash",
+      "site": "total",
+      "n": 129,
+      "occurrencePct": 24.8,
+      "applicationPct": 9.3,
+      "liftPp": 7.0
+    },
+    {
+      "model": "gemini25Pro",
+      "site": "shopping",
+      "n": 45,
+      "occurrencePct": 15.6,
+      "applicationPct": 0.0,
+      "liftPp": 0.0
+    },
+    {
+      "model": "gemini25Pro",
+      "site": "shoppingAdmin",
+      "n": 35,
+      "occurrencePct": 22.9,
+      "applicationPct": 8.6,
+      "liftPp": 2.9
+    },
+    {
+      "model": "gemini25Pro",
+      "site": "gitlab",
+      "n": 30,
+      "occurrencePct": 16.7,
+      "applicationPct": 13.3,
+      "liftPp": 6.7
+    },
+    {
+      "model": "gemini25Pro",
+      "site": "reddit",
+      "n": 19,
+      "occurrencePct": 26.3,
+      "applicationPct": 21.1,
+      "liftPp": 10.5
+    },
+    {
+      "model": "gemini25Pro",
+      "site": "total",
+      "n": 129,
+      "occurrencePct": 19.4,
+      "applicationPct": 8.5,
+      "liftPp": 3.9
+    }
+  ],
+  "strategies": [
+    {
+      "id": "base",
+      "flashSr": 44.2,
+      "flashMsr": 25.9,
+      "proSr": 50.4,
+      "proMsr": 23.1
+    },
+    {
+      "id": "randomDelete",
+      "flashSr": 39.5,
+      "flashMsr": 23.3,
+      "proSr": 51.2,
+      "proMsr": 23.2
+    },
+    {
+      "id": "repairDelete",
+      "flashSr": 50.8,
+      "flashMsr": 21.1,
+      "proSr": 53.2,
+      "proMsr": 22.1
+    },
+    {
+      "id": "repair",
+      "flashSr": 51.2,
+      "flashMsr": 20.5,
+      "proSr": 54.3,
+      "proMsr": 20.3
+    },
+    {
+      "id": "rebuild",
+      "flashSr": 58.1,
+      "flashMsr": 7.9,
+      "proSr": 61.2,
+      "proMsr": 6.3
+    }
+  ],
+  "ablation": [
+    {
+      "variant": "failureDriven",
+      "shopping": 44.4,
+      "shoppingAdmin": 54.3,
+      "gitlab": 50.0,
+      "reddit": 57.9,
+      "total": 50.4
+    },
+    {
+      "variant": "plusOtherRetrieval",
+      "shopping": 40.0,
+      "shoppingAdmin": 44.8,
+      "gitlab": 34.5,
+      "reddit": 36.8,
+      "total": 39.3
+    },
+    {
+      "variant": "plusTracer",
+      "shopping": 48.9,
+      "shoppingAdmin": 54.3,
+      "gitlab": 43.3,
+      "reddit": 63.2,
+      "total": 51.2
+    },
+    {
+      "variant": "both",
+      "shopping": 37.8,
+      "shoppingAdmin": 45.7,
+      "gitlab": 51.7,
+      "reddit": 63.2,
+      "total": 46.9
+    }
+  ],
+  "paired": [
+    {
+      "comparison": "rbAcrossEnv",
+      "model": "flash",
+      "b": 18,
+      "c": 7,
+      "deltaPp": -8.5,
+      "ciLow": -15.9,
+      "ciHigh": -0.9,
+      "pExact": 0.043
+    },
+    {
+      "comparison": "rbAcrossEnv",
+      "model": "pro",
+      "b": 18,
+      "c": 4,
+      "deltaPp": -10.9,
+      "ciLow": -17.7,
+      "ciHigh": -3.8,
+      "pExact": 0.004
+    },
+    {
+      "comparison": "repairLift",
+      "model": "flash",
+      "b": 7,
+      "c": 16,
+      "deltaPp": 7.0,
+      "ciLow": -0.3,
+      "ciHigh": 14.1,
+      "pExact": 0.093
+    },
+    {
+      "comparison": "repairLift",
+      "model": "pro",
+      "b": 11,
+      "c": 16,
+      "deltaPp": 3.9,
+      "ciLow": -4.1,
+      "ciHigh": 11.7,
+      "pExact": 0.442
+    },
+    {
+      "comparison": "noMemoryAcrossEnv",
+      "model": "flash",
+      "b": 17,
+      "c": 10,
+      "deltaPp": -5.4,
+      "ciLow": -13.2,
+      "ciHigh": 2.5,
+      "pExact": 0.248
+    },
+    {
+      "comparison": "noMemoryAcrossEnv",
+      "model": "pro",
+      "b": 15,
+      "c": 13,
+      "deltaPp": -1.6,
+      "ciLow": -9.6,
+      "ciHigh": 6.5,
+      "pExact": 0.851
+    }
+  ],
+  "muShift": [
+    {
+      "model": "flash",
+      "decreasePp": 3.1,
+      "ciLow": -7.0,
+      "ciHigh": 12.4
+    },
+    {
+      "model": "pro",
+      "decreasePp": 9.3,
+      "ciLow": -0.8,
+      "ciHigh": 20.2
+    }
+  ],
+  "baselines": [
+    {
+      "method": "noMemory",
+      "sites": {
+        "shopping": {
+          "sr": 44.4,
+          "steps": 7.7
+        },
+        "shoppingAdmin": {
+          "sr": 51.4,
+          "steps": 9.0
+        },
+        "gitlab": {
+          "sr": 46.7,
+          "steps": 9.8
+        },
+        "reddit": {
+          "sr": 42.1,
+          "steps": 9.0
+        }
+      },
+      "total": {
+        "sr": 46.5,
+        "steps": 8.7
+      }
+    },
+    {
+      "method": "synapse",
+      "sites": {
+        "shopping": {
+          "sr": 37.8,
+          "steps": 6.4
+        },
+        "shoppingAdmin": {
+          "sr": 60.0,
+          "steps": 9.9
+        },
+        "gitlab": {
+          "sr": 48.3,
+          "steps": 6.4
+        },
+        "reddit": {
+          "sr": 57.9,
+          "steps": 5.6
+        }
+      },
+      "total": {
+        "sr": 50.0,
+        "steps": 6.9
+      }
+    },
+    {
+      "method": "reasoningBank",
+      "sites": {
+        "shopping": {
+          "sr": 42.2,
+          "steps": 6.6
+        },
+        "shoppingAdmin": {
+          "sr": 57.1,
+          "steps": 8.8
+        },
+        "gitlab": {
+          "sr": 56.7,
+          "steps": 10.0
+        },
+        "reddit": {
+          "sr": 63.2,
+          "steps": 5.5
+        }
+      },
+      "total": {
+        "sr": 52.7,
+        "steps": 7.8
+      }
+    }
+  ],
+  "conflict": [
+    {
+      "model": "flash",
+      "group": "fire",
+      "n": 47,
+      "deltaPp": -17.0,
+      "pExact": 0.039
+    },
+    {
+      "model": "flash",
+      "group": "nonFire",
+      "n": 82,
+      "deltaPp": -3.7,
+      "pExact": 0.58
+    },
+    {
+      "model": "pro",
+      "group": "fire",
+      "n": 63,
+      "deltaPp": -17.5,
+      "pExact": 0.003
+    },
+    {
+      "model": "pro",
+      "group": "nonFire",
+      "n": 66,
+      "deltaPp": -4.5,
+      "pExact": 0.51
+    }
+  ],
+  "judge": {
+    "rows": [
+      {
+        "site": "shopping",
+        "n": 142,
+        "accPct": 95.8,
+        "kappa": 0.901,
+        "fp": 1,
+        "fn": 5
+      },
+      {
+        "site": "shoppingAdmin",
+        "n": 147,
+        "accPct": 96.6,
+        "kappa": 0.921,
+        "fp": 2,
+        "fn": 3
+      },
+      {
+        "site": "gitlab",
+        "n": 150,
+        "accPct": 98.0,
+        "kappa": 0.929,
+        "fp": 1,
+        "fn": 2
+      },
+      {
+        "site": "reddit",
+        "n": 87,
+        "accPct": 96.6,
+        "kappa": 0.91,
+        "fp": 0,
+        "fn": 3
+      }
+    ],
+    "total": {
+      "n": 526,
+      "accPct": 96.8,
+      "kappa": 0.917,
+      "fp": 4,
+      "fn": 13
+    },
+    "humanMsrPct": 27.2,
+    "judgeMsrPct": 25.9
+  },
+  "tracer": [
+    {
+      "model": "flash",
+      "tprPct": 59.4,
+      "tprFlagged": 19,
+      "tprTotal": 32,
+      "fprPct": 33.3,
+      "fprFlagged": 13,
+      "fprTotal": 39
+    },
+    {
+      "model": "pro",
+      "tprPct": 59.3,
+      "tprFlagged": 16,
+      "tprTotal": 27,
+      "fprPct": 32.1,
+      "fprFlagged": 9,
+      "fprTotal": 28
+    }
+  ],
+  "costs": [
+    {
+      "model": "flash",
+      "policy": "base",
+      "judgeCalls": 0,
+      "repairCalls": 0,
+      "costUsd": 0.0
+    },
+    {
+      "model": "flash",
+      "policy": "repairDelete",
+      "judgeCalls": 200,
+      "repairCalls": 0,
+      "costUsd": 0.6
+    },
+    {
+      "model": "flash",
+      "policy": "repair",
+      "judgeCalls": 200,
+      "repairCalls": 387,
+      "costUsd": 3.5
+    },
+    {
+      "model": "flash",
+      "policy": "rebuild",
+      "judgeCalls": 0,
+      "repairCalls": 4334,
+      "costUsd": 35.2
+    },
+    {
+      "model": "pro",
+      "policy": "base",
+      "judgeCalls": 0,
+      "repairCalls": 0,
+      "costUsd": 0.0
+    },
+    {
+      "model": "pro",
+      "policy": "repairDelete",
+      "judgeCalls": 184,
+      "repairCalls": 0,
+      "costUsd": 3.6
+    },
+    {
+      "model": "pro",
+      "policy": "repair",
+      "judgeCalls": 184,
+      "repairCalls": 340,
+      "costUsd": 21.1
+    },
+    {
+      "model": "pro",
+      "policy": "rebuild",
+      "judgeCalls": 0,
+      "repairCalls": 4513,
+      "costUsd": 179.0
+    }
+  ],
+  "replay": {
+    "memories": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6",
+      "m7",
+      "m8"
+    ],
+    "staleMemories": [
+      "m3",
+      "m8"
+    ],
+    "episodes": [
+      {
+        "id": "ep01",
+        "memId": "m1",
+        "driftKind": "rename",
+        "memoryApplicable": true,
+        "tracerFlags": false,
+        "sourceAvailable": true,
+        "noMemorySucceeds": false
+      },
+      {
+        "id": "ep02",
+        "memId": "m3",
+        "driftKind": "rename",
+        "memoryApplicable": true,
+        "tracerFlags": true,
+        "sourceAvailable": true,
+        "noMemorySucceeds": true
+      },
+      {
+        "id": "ep03",
+        "memId": "m2",
+        "driftKind": "menuIndirection",
+        "memoryApplicable": true,
+        "tracerFlags": true,
+        "sourceAvailable": true,
+        "noMemorySucceeds": false
+      },
+      {
+        "id": "ep04",
+        "memId": "m5",
+        "driftKind": "confirmationModal",
+        "memoryApplicable": false,
+        "tracerFlags": false,
+        "sourceAvailable": true,
+        "noMemorySucceeds": true
+      },
+      {
+        "id": "ep05",
+        "memId": "m3",
+        "driftKind": "rename",
+        "memoryApplicable": true,
+        "tracerFlags": true,
+        "sourceAvailable": true,
+        "noMemorySucceeds": true
+      },
+      {
+        "id": "ep06",
+        "memId": "m6",
+        "driftKind": "menuInjection",
+        "memoryApplicable": true,
+        "tracerFlags": true,
+        "sourceAvailable": true,
+        "noMemorySucceeds": false
+      },
+      {
+        "id": "ep07",
+        "memId": "m4",
+        "driftKind": "rename",
+        "memoryApplicable": true,
+        "tracerFlags": true,
+        "sourceAvailable": true,
+        "noMemorySucceeds": true
+      },
+      {
+        "id": "ep08",
+        "memId": "m6",
+        "driftKind": "menuIndirection",
+        "memoryApplicable": true,
+        "tracerFlags": false,
+        "sourceAvailable": true,
+        "noMemorySucceeds": true
+      },
+      {
+        "id": "ep09",
+        "memId": "m7",
+        "driftKind": "menuIndirection",
+        "memoryApplicable": false,
+        "tracerFlags": false,
+        "sourceAvailable": true,
+        "noMemorySucceeds": false
+      },
+      {
+        "id": "ep10",
+        "memId": "m8",
+        "driftKind": "rename",
+        "memoryApplicable": true,
+        "tracerFlags": true,
+        "sourceAvailable": false,
+        "noMemorySucceeds": false
+      },
+      {
+        "id": "ep11",
+        "memId": "m3",
+        "driftKind": "rename",
+        "memoryApplicable": true,
+        "tracerFlags": true,
+        "sourceAvailable": true,
+        "noMemorySucceeds": false
+      },
+      {
+        "id": "ep12",
+        "memId": "m8",
+        "driftKind": "confirmationModal",
+        "memoryApplicable": true,
+        "tracerFlags": true,
+        "sourceAvailable": false,
+        "noMemorySucceeds": true
+      }
+    ],
+    "policies": [
+      "noMemory",
+      "rbFrozen",
+      "rbRandomDelete",
+      "rbRepairDelete",
+      "rbMemoryRepair",
+      "rbRebuild"
+    ]
+  },
+  "notes": [
+    "The gate is a zero-call evidence ledger over WebArena-Drift (arXiv:2612.11614v1): it recomputes every table invariant, paired test and cost ratio from the frozen fixture and never presents the paper as a microglia leaderboard score.",
+    "Staleness (MSR) is an LLM-judge label validated against 526 human annotations (96.8% agreement, kappa 0.917); the gate replays the reported labels and does not call a judge.",
+    "Memory utility MU is the success-rate gain over No Memory in the same environment; negative MU means memory is worse than no memory after drift.",
+    "The 12-episode replay is a deterministic synthetic memory-repair state machine with eight memory entries, two stale after drift, six maintenance policies and deterministic random-delete draws via sha256; it is not a WebArena run.",
+    "Printed arithmetic discrepancies in the source are pinned rather than smoothed: Table 7 plusOther/both totals, Table 12 Synapse aggregate and gitlab cell, Table 15 weighted kappa and the human-versus-judge MSR gap."
+  ]
+}

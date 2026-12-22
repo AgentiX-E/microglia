@@ -820,3 +820,85 @@ specify 6,000-35,000K token streams.
 recomputes arithmetic and invariants from the committed fixture; published numbers live only in
 `reference`. No currency claim is made: token readings are per recorded task and exclude Mem0
 extractor LLM calls.
+
+## R370 — WebArena-Drift (arXiv 2612.11614v1) benchmark readback
+
+**Citation.** Jinmyeong An, Solee Im, Seonjeong Hwang, *When Knowledge Goes Stale: Evaluating and
+Repairing Externalized Knowledge in GUI Agents under Environment Drift*, arXiv:2612.11614v1,
+submitted 2026-12-07, arXiv preprint (cs.AI; cs.CL). Benchmark: **WebArena-Drift**. Backbones:
+Gemini-2.5-Flash and Gemini-2.5-Pro. No code release is listed for this reading.
+
+**Composition.** 4 sites: shopping 142/45/187, shopping_admin 147/35/182, gitlab 150/30/180,
+reddit 87/19/106 (train/test/total). Totals 526/129/655, test share 19.69%, train 80.31%. 80
+drift rules, 20 per site: uiRename 43, menuIndirection 19, confirmationModal 10, menuInjection 8;
+workflow 37; UI grounding 53.75% vs workflow 46.25%. Four operator templates and four
+representative rules are listed in the fixture.
+
+**Main table (Table 5, SR%).** Flash: No Memory E0 46.5, RB E0 52.7, No Memory E1 41.1, RB E1
+44.2, RB+MemoryRepair E1 51.2. Pro: 55.8, 61.2, 54.3, 50.4, 54.3. Gains (Flash/Pro): pre-drift
++6.2/+5.4, post-drift +3.1/−3.9, repair over E1 RB +10.1/0.0. Repair lift relative to E1 No
+Memory +7.0/+3.9 pp.
+
+**Staleness and utility (Table 3).** MSR post 25.9% (Flash) / 23.1% (Pro); after MemoryRepair
+20.5% / 20.3%, drops 5.4 / 2.8 pp. MU pre +6.2/+5.4, post +3.1/−3.9, repair +10.1/0.0. Deltas
+−3.1/−9.3/+3.9/−5.4 match printed values with zero residual.
+
+**Repair rates (Table 4).** Occurrence 24.8% (32/129) Flash, 19.4% (25/129) Pro; application 9.3%
+(12/129) and 8.5% (11/129); lift +7.0 / +3.9 pp. Per-site occurrence/application/lift: Flash
+shopping 22.2/8.9/4.4, admin 28.6/11.4/14.3, gitlab 23.3/6.7/0.0, reddit 26.3/10.5/10.5; Pro
+shopping 15.6/0.0/0.0, admin 22.9/8.6/2.9, gitlab 16.7/13.3/6.7, reddit 26.3/21.1/10.5.
+
+**Strategies (Table 6, SR / MSR).** Base 44.2/25.9 (Flash), 50.4/23.1 (Pro); Random-Delete
+39.5/23.3, 51.2/23.2; MemoryRepair-Delete 50.8/21.1, 53.2/22.1; MemoryRepair 51.2/20.5, 54.3/20.3;
+Rebuild 58.1/7.9, 61.2/6.3. Deltas over base: Random −4.7/+0.8; Repair-Delete +6.6/+2.8; Repair
++7.0/+3.9. Rebuild over Repair +6.9/+6.9 SR; MSR drops Rebuild 18.0/16.8, Repair 5.4/2.8, Random
+2.6/−0.1.
+
+**Ablation (Table 7, SR%).** failureDriven 50.4 (sites 44.4/54.3/50.0/57.9); plusOtherRetrieval
+39.3 (40.0/44.8/34.5/36.8); plusTracer 51.2 (48.9/54.3/43.3/63.2); both 46.9
+(37.8/45.7/51.7/63.2). Deltas vs failure-driven: tracer +0.8, other −11.1, both −3.5; tracer
+site effects shopping +4.5, reddit +5.3, admin 0.0, gitlab −6.7 (50.0 → 43.3). Printed totals
+carry 0.2–0.4pp rounding residuals, pinned.
+
+**Paired exact McNemar (Table 10).** b/c, delta pp [95% CI], exact p:
+RB E0→E1 Flash 18/7, −8.5 [−15.9, −0.9], 0.0433; Pro 18/4, −10.9 [−17.7, −3.8], 0.0043.
+Repair lift Flash 7/16, +7.0 [−0.3, 14.1], 0.0931; Pro 11/16, +3.9 [−4.1, 11.7], 0.4421.
+No Memory E0→E1 Flash 17/10, −5.4 [−13.2, 2.5], 0.2478; Pro 15/13, −1.6 [−9.6, 6.5], 0.8506.
+Only RB across environments is significant on both models. Bootstrap MU shift (Table 11): Flash
+3.1 [−7.0, 12.4], Pro 9.3 [−0.8, 20.2] — both include zero.
+
+**Baselines (Table 12, E0 Flash SR%, steps).** No Memory 46.5 (8.7); Synapse 50.0 (printed 6.9,
+computed 7.2); ReasoningBank 52.7 (7.8). Synapse sites 37.8/60.0/48.3/57.9. Synapse gain +3.5,
+RB over Synapse +2.7, RB over No Memory +6.2. Discrepancies pinned: Synapse printed total 50.0
+vs 48.84 integer count (1.6pp), gitlab 48.3 impossible at n=30, weighted step residual 0.3.
+
+**Conflict split (Table 14).** Fire: Flash n=47 delta −17.0 p 0.039; Pro n=63 −17.5 p 0.003.
+Non-fire: Flash n=82 −3.7 p 0.58; Pro n=66 −4.5 p 0.51. Weighted means −8.55 / −10.85; fire vs
+non-fire gaps 13.3 / 13.0 pp; flags: non-fire also negative, fire significant, non-fire not.
+
+**Judge (Table 15).** shopping n=142 acc 95.8% kappa 0.901 FP1 FN5; shopping_admin 147 96.6%
+0.921 2/3; gitlab 150 98.0% 0.929 1/2; reddit 87 96.6% 0.910 0/3; total 526 96.8% 0.917 4/13,
+17 disagreements. Weighted kappa 0.9161 vs printed 0.917. Human MSR 27.2% vs judge 25.9%, gap
+1.3pp; FN−FP 9/526 = 1.71pp, residual 0.41pp; stale counts 136 vs 143 (gap 7).
+
+**Tracer (Table 16).** Flash TPR 59.4% (19/32), FPR 33.3% (13/39); Pro TPR 59.3% (16/27), FPR
+32.1% (9/28). Combined TPR 59.3% (35/59), FPR 32.8% (22/67), 126 failures, precision 61.4%,
+stale-failure share 46.8%; both TPRs at or below 60%.
+
+**Costs (Table 13, USD maintenance calls).** Flash base 0.0, repair-delete 0.6, repair 3.5,
+rebuild 35.2; Pro 0.0, 3.6, 21.1, 179.0. Rebuild / repair multiples 10.06 / 8.48 (printed
+10.1/8.5); repair share of rebuild 9.94% / 11.79%; repair calls 587 / 524; call multiple
+7.38 / 8.61; per call $0.0060 / $0.0403. Actor rollouts excluded.
+
+**Synthetic replay.** 12 episodes, 8 memories (m3 and m8 stale, 25%), 6 policies. Success:
+No Memory 6, frozen 6, random-delete 5, repair-delete 7, MemoryRepair 8, rebuild 11. Frozen harm
+ep02/ep05/ep12, help ep01/ep03/ep06 (net 0). Stale final 2/2/1/1/1/0; judge calls 0/0/7/10/8/0;
+repair calls 2, rebuild calls 64; repair lift +2 over frozen, 2 applications, 3 stale failures;
+delete vs repair −1; random vs frozen −1; cost units 10 vs 64 (6.4×); unique signatures 6;
+repaired m3; deleted random m6,m4,m3; repair-delete m3. Mechanism flags all true.
+
+**Grade and boundary.** This is a paper readback, not a microglia leaderboard score: microglia
+has no submission to WebArena-Drift and no rank. The gate recomputes arithmetic and invariant
+checks from the committed fixture at zero call cost; the 12-episode replay is a deterministic
+state machine, not a WebArena run. Published figures remain in `reference` only. No USD→CNY
+claim is made.

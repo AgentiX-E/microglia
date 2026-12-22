@@ -9247,3 +9247,87 @@ record and greps all 37 lines (39 inserted lines); `coupling.ts` classifies the 
 because its source names no scenario word. Committed coupling ledger: 405 modules / 149,323 lines /
 coupledShare 0.3044; eval 265 / 109,810 / 61; deferred 65; adapter 1,956 lines over 7 modules
 (1.3%); core 0/84; `check-coupling-ledger` 12 checks pass.
+
+## R370 — environment-drift-repair-gate architecture
+
+**Scope.** `packages/microglia/src/eval/environment-drift-repair-gate.ts` is a zero-call evidence
+ledger for WebArena-Drift (arXiv 2612.11614v1). It reads a frozen fixture, validates every field
+and threshold, recomputes 13 reading blocks, and emits 22 verdicts plus a replication flag. It
+never imports a model client, embedding backend or network module; `costCny` in the ledger is 0.
+
+**Layout.** Module (3,466 lines) → shared `domain-guard.ts` (`assertNoDownstreamDomainWords` on
+the serialized input) and `node:crypto` (`createHash('sha256')`); CLI
+`bin/environment-drift-repair-gate.ts` (115 lines) with `--record`, `--write`, `--check` and
+`POC_RESULT_DIR` / `POC_ENV_DRIFT_FIXTURE`; fixture
+`eval/fixtures/environment-drift-repair-gate.json` (34,854 B); source ledger
+`eval/results/history/environment-drift-repair-sources-r370.json` (4,970 B, discoveries D1–D10);
+committed record `eval/results/poc-environment-drift-repair-gate-r370.json` (18,491 B).
+
+**Input schema.** Top level: `schema` (`microglia.environment-drift-repair-gate/1`), `metric`
+(`stale-memory-repair@staleness-utility-cost/1`), `source` (path + sha256), `reference` (paper
+metadata, note, headline, ledger path + sha, 46 reported numbers/strings), `thresholds` (331 keys
+across string / percent / positiveInt / nonNegativeInt / positiveNumber / number kinds, validated
+for missing, unknown, type and range), `dataset` (sites, splits, operators, operatorTotals,
+templates, representative), `main` (10 model × condition × environment rows, each with four site
+cells and a total), `staleness` (2 model rows), `repairRates` (10 model × site rows), `strategies`
+(5 policies), `ablation` (4 variants), `paired` (6 exact-McNemar rows), `muShift` (2 bootstrap
+rows), `baselines` (3 rows), `conflict` (4 fire/non-fire rows), `judge` (4 site rows + total +
+two rates), `tracer` (2 model rows), `costs` (8 model × policy rows), `replay` (8 memories,
+2 stale, 12 episodes, 6 ordered policies), `notes`. Validators reject every unknown key, duplicate
+id and out-of-range value; the serialized input passes through the case-insensitive downstream
+word guard (`nl2sql`, `text2chart`, `data2chart`, `select * from`, `sql query`).
+
+**Reading blocks and invariants.** `dataset`: sums 526 / 129 / 655, site row residual 0, operator
+mix 43 / 19 / 10 / 8, workflow 37, grounding 53.75 / 46.25, per-site 20, operator residual 0.
+`main`: cell residual ≤ 0.06 (max 0.04), weighted step residual ≤ 0.11 (max 0.1), gains computed as
+differences of rounded cells; pre/post/repair gains and lift. `staleness`: MSR post → repair and
+drop, MU pre/post/repair, computed vs printed deltas with residual ≤ 0.12 (0). `repair`: integer
+occurrence / application counts derived from percentages times n (32/12, 25/11), pct residual
+≤ 0.15, lift residual ≤ 0.15 (0.1), occurrence strictly above application. `strategies`: 5 rows
+of SR and MSR for Flash/Pro, deltas, rebuild gains, MSR drops, ordering flags, residual ≤ 0.06.
+`ablation`: totals, per-site tracer effects, tracer-vs-repair equality (51.2), residual ≤ 0.45
+(0.4 total) and 0.06 per site. `paired`: exact two-sided McNemar p recomputed from b and c with
+`edrComb`/`edrMcNemarP` (p residual ≤ 0.0006, max 0.0004), delta residual ≤ 0.06, CI binding,
+significance requires p < 0.05 and a CI excluding zero; bootstrap MU shift intervals include zero.
+`baselines`: reproduced No Memory / ReasoningBank cells equal main; Synapse aggregate 50.0 vs
+48.84 integer count pinned with 1.6 residual, gitlab 48.3 unachievable at n=30, weighted steps
+6.9 printed vs 7.2 computed (0.3 ≤ 0.31). `conflict`: fire vs non-fire cell counts 47/82/63/66,
+deltas, exact p, weighted means matching paired deltas (residual ≤ 0.1, max 0.05), gradient
+ordering. `judge`: accuracy, kappa, FP/FN, disagreements = FP + FN, minimum site thresholds,
+weighted kappa 0.9161 ≤ 0.0015 residual, human−judge gap 1.3pp vs FN−FP 1.71pp (≤ 0.45 residual),
+stale counts 136 vs 143. `tracer`: TPR/FPR per model, combined counts 35/59 and 22/67, failures
+126, precision 61.4, stale share 46.8, both TPR ≤ 60. `costs`: exact USD cells, rebuild/repair
+multiples recomputed from USD (10.06 / 8.48 vs printed 10.1 / 8.5), repair share, call multiples,
+per-call cost, call counts, minimum multiples 10.0 / 8.0. `replay`: deterministic simulation of
+six policies over 12 episodes; policy error/success, stale tracking, judge and repair call counts,
+random-delete selection by sha256-first-byte modulo, frozen harm/help sets, repair lift,
+delete-vs-repair and random-vs-frozen deltas, cost units and multiple 6.4, unique signatures,
+repaired/deleted memory ids, and four mechanism flags.
+
+**Verdicts.** 22 booleans + `replicationVerified` (AND of all 22): datasetCompositionReconciles,
+driftOperatorMixReconciles, mainTableCountsReconcile, stalenessUtilityReconciles,
+repairOccurrenceReconciles, strategyTradeoffHolds, ablationVariantOrder,
+pairedComparisonsAgree, muShiftNotSignificant, baselineReproduction, conflictFireGradient,
+judgeValidationHolds, tracerFlaggingReconciles, costLedgerReconciles, replayStaleQuarter,
+replayFrozenHarm, replayRepairLift, replayRepairBoundaries, replayRepairStaleReduced,
+replayDeleteBelowRepair, replayRandomInconsistent, replayRebuildBestCostly. Each of the 22 is
+independently flippable by one threshold; `checkEnvironmentDriftRepairGate` rebuilds and demands
+schema equality and byte-for-byte JSON equality, throwing `record schema mismatch` or
+`record drifted from the fixture recompute`.
+
+**Output.** 38 lines: `metric:`, 14 data lines (`dataset`, `drift`, `main`, `staleness`, `repair`,
+`strategies`, `ablation`, `paired`, `baselines`, `conflict`, `judge`, `tracer`, `costs`, `replay`),
+22 verdict lines and `replication verified: true|FALSIFIED`. `--check` prints the 38 lines plus
+`byte-for-byte recompute: ok`.
+
+**Dimensions and limitations.** `arithmetic-recompute` comparable; `published-tables`
+not-comparable (reference only, never enters a verdict); `fixture-digest` comparable (SHA-256 of
+fixture and ledger pinned); `microglia-workload` not-comparable (synthetic replay, not WebArena,
+BrowserGym or the 129 held-out tasks). Five limitations document the synthetic replay, reference
+isolation, offline judge labels, USD-only costs, and pinned printed discrepancies.
+
+**Wiring.** `package.json` adds `eval:environment-drift-repair-gate` and appends it to the `check`
+chain; `src/eval/index.ts` exports the module; `.github/workflows/host-arms.yml` runs `--check`,
+re-runs and greps all 38 lines; `pnpm eval:coupling-check` reports 12 checks pass on 406 modules /
+152,790 lines (eval layer 266 modules / 113,277 lines / 61 coupled), including the new module in
+the eval layer with no new deferral due to its generic wording.
