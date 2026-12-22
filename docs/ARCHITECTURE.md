@@ -9615,3 +9615,22 @@ structural pre-checks, outcome-blind strata (`benchmark`, `repo` / `domain`, `ac
 adapters and a 13-verdict readback. Committed excerpts: 3 SWE-bench Pro V2 instances (118
 fail-to-pass, 403 pass-to-pass tests) and 4 tau2 airline tasks (3 with actions, 8 assertions).
 Coupling ledger: 411 modules / 160,347 lines / coupledShare 0.2835; eval 271 / 120,834 / 61.
+
+
+## R376 - memory-lane-dispatch
+
+`packages/microglia/src/eval/memory-lane-dispatch.ts` (776 lines, four dimensions 100% covered by
+38 tests) turns the memory lane contract into a bounded paid run. `dispatchMemoryLane` loads tasks
+through the committed fixture, renders each prompt with an empty pack, asks `LlmClient` for a
+reply under `MEMORY_LANE_ANSWER_MAX_TOKENS = 4096` (and the ported judge prompt under 512 when
+`--judge` is on for LongMemEval-S), and records each call's exact usage and band from the client's
+banded counters. The worst-case bound `worstCaseCallCny` is checked before every call; a refusal
+ends the run and keeps completed items. `buildMemoryLaneDispatchRecord` is the single place every
+derived field is computed; `replayMemoryLaneDispatch` feeds the stored replies and fixture bytes
+through it so CI checks the published record without a key. The record schema is
+`microglia.memory-lane-dispatch/1`; its `generation` block names the answer and judge token
+allowances. `bin/memory-lane-dispatch.ts` exposes `--lane`, `--model`, `--judge`, `--ceiling-calls`,
+`--ceiling-cny`, `--limit`, `--deadline-min`, `--record`, `--write`, `--check`; `package.json`
+wires the two checks into `pnpm check`; `.github/workflows/memory-lanes.yml` runs a dispatch under
+Org secrets. Coupling ledger: 412 modules / 161,124 lines / coupledShare 0.2821; eval 272 modules /
+121,611 lines / 61 coupled. Fixture README documents the pilot and both final records.

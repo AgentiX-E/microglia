@@ -1113,3 +1113,22 @@ and pass-to-pass tests in a task container; tau2 interactive (sierra-research/ta
 multi-turn tool use with database checks and natural language assertions. Both adapters now read
 the official task shapes and render prompts offline. Still not done: no container, simulator or
 model call, no pass rate, no leaderboard cell.
+
+
+## R376 - First paid memory-lane dispatch: LongMemEval-S and LoCoMo
+
+The new `memory-lanes.yml` workflow ran both memory lanes against `deepseek-flash` through the
+repository's Org secrets, under a 24-call / CNY 3 ceiling per lane.
+
+| lane | run | answered | correct | calls | prompt tokens (cached) | completion | USD | CNY |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LongMemEval-S (+judge) | 50977027368 | 6/6 | judge 5/6 = 83.33% | 12 | 10,978 (8,064) | 3,189 | 0.0024 | 0.0173 |
+| LoCoMo | 50977032127 | 5/5 | mean official F1 0.2696 | 5 | 119,162 (118,400) | 911 | 0.0010 | 0.0072 |
+
+The first pilot (run 50976170688, 200-token answer allowance) produced empty content for 2 of 6
+LongMemEval answers and hit the allowance on the other 4: the endpoint's default thinking consumed
+the whole budget before the answer. A 1024-token pass left one preference question empty; 4096
+tokens answered all six. Across the pilot and both final runs the paid total is CNY 0.0835, far
+below the CNY 3 per-lane ceiling. This is a fixture-sized harness verification on the empty-pack
+baseline arm, not a leaderboard cell; the official LongMemEval-S verdict is an LLM judge on
+gpt-4o, while this run used the dispatch model with the ported prompt.

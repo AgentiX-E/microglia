@@ -41,3 +41,18 @@ prompt placement, verdict parsing and the chosen-win scoring from these bytes on
 
 Both are real public excerpts, not full splits. The lane command recomputes their sha256, counts,
 prompt placement, reply parsing and structural checks from these bytes on every check.
+
+## Dispatch records (R376)
+
+- `poc-memory-lane-dispatch-r376-pilot.json` (5,444 bytes, sha256 `00be9ff3...`) is the first paid
+  run of the lane harness (run 50976170688, answer allowance 200 tokens): 2 of 6 answers came back
+  empty and 4 of 6 reached the allowance, so the record is kept as the pilot that set the fix.
+- `poc-memory-lane-dispatch-r376.json` (9,888 bytes, sha256 `d41f6e4f...`) is the LongMemEval-S
+  dispatch with the ported judge prompt at a 4096-token answer allowance (run 50977027368).
+- `poc-memory-lane-dispatch-locomo-r376.json` (5,361 bytes, sha256 `126174e0...`) is the LoCoMo
+  dispatch at the same allowance (run 50977032127).
+
+Both final records replay byte for byte from the committed fixtures with no key present
+(`pnpm eval:memory-lane-dispatch -- --check --record <name>`). The pilot predates the `generation`
+field in the record schema, so it is kept as evidence of the allowance finding and not replayed by
+the current check chain.

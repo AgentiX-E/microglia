@@ -12724,3 +12724,26 @@ The last two missing lane adapters are live against the five-method contract.
   pre-checks, never the official container or simulator reward.
 
 Run `pnpm eval:agent-lane-adapters -- --check --record poc-agent-lane-adapters-r375` for 20 lines.
+
+
+## R376 - Memory lane dispatch under a ceiling
+
+The two memory lane adapters now have a paid dispatch path with a replayable record.
+
+- `pnpm eval:memory-lane-dispatch -- --lane longmemeval-s --model deepseek-flash --judge --ceiling-calls 24 --ceiling-cny 3 --record poc-memory-lane-dispatch-r376 --write`
+  needs `DEEPSEEK_API_KEY` in the environment and refuses to start without it. `--lane` selects
+  `longmemeval-s` or `locomo10`; `--limit` draws a prefix of the fixture (0 = all tasks); `--check`
+  replays a stored record with no key, no model and no network.
+- Both ceilings are pre-registered. A call is refused when `--ceiling-calls` HTTP attempts are spent,
+  or when the worst-case cost of the call (every prompt character as a token at the peak miss rate,
+  the full completion allowance at the peak output rate, a 64-token framing allowance, rounded up)
+  would overshoot `--ceiling-cny`. The run keeps the items completed before the stop and records
+  `stop=call-ceiling` or `stop=cost-ceiling`.
+- The record stores the raw replies, token usage and billing band of every call. `--check` recomputes
+  every derived field from them and from the fixture bytes and prints `byte-for-byte replay: ok`.
+- The workflow `.github/workflows/memory-lanes.yml` dispatches one lane through the repository's
+  Org secrets, replays the record before upload and uploads it as an artifact.
+
+The committed records are the LongMemEval-S run with the ported judge prompt (6/6 answered, 5/6
+judge-correct, CNY 0.0173) and the LoCoMo run (5/5 answered, mean official F1 0.2696, CNY 0.0072).
+Both carry an empty memory pack: they verify the dispatch path, not the memory mechanism.

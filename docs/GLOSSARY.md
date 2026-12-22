@@ -5661,3 +5661,13 @@ clear it, while five of six primary tests are significant after Holm.
 - **fail_to_pass / pass_to_pass** - test lists stored inside `tests/config.json` as encoded strings; the official container runs both.
 - **structural pre-check** - offline shape check (unified diff, or ordered `CALL` steps); never a substitute for the official reward.
 - **CALL / COMMUNICATE** - tau2 adapter reply protocol: one step per line naming a tool or a message.
+
+
+## R376 - dispatch terms
+
+- **pre-registered ceiling** - the `calls` and `cny` bounds recorded before a dispatch; a call that would cross either is not sent.
+- **worst-case call bound** - peak miss rate for every prompt character, peak output rate for the full completion allowance, plus 64 framing tokens, rounded up and converted at 7.2 CNY/USD.
+- **replay** - recomputation of a record's every derived field from its stored replies, usage, bands and fixture bytes, with no key or network.
+- **no-memory baseline arm** - the dispatch arm whose pack is empty; it verifies the harness, not the memory mechanism.
+- **generation allowance** - the answer (4096) and judge (512) token limits recorded in the `generation` block of a dispatch record.
+- **parse failure** - a blank or whitespace reply: the record counts it separately from a wrong answer.

@@ -11,7 +11,7 @@
     "cnyPerUsd": 7.2
   },
   "generation": {
-    "answerMaxTokens": 1024,
+    "answerMaxTokens": 4096,
     "judgeMaxTokens": 512
   },
   "fixture": {
@@ -31,17 +31,17 @@
         "usage": {
           "promptTokens": 1256,
           "cachedTokens": 1024,
-          "completionTokens": 57
+          "completionTokens": 58
         },
         "band": "off_peak",
         "calls": 1
       },
       "judge": {
-        "reply": "yes",
+        "reply": "Yes",
         "usage": {
           "promptTokens": 159,
           "cachedTokens": 0,
-          "completionTokens": 17
+          "completionTokens": 16
         },
         "band": "off_peak",
         "calls": 1,
@@ -60,33 +60,44 @@
       "id": "75832dbd",
       "promptSha256": "ab37b9082aaa5dd619cfb976d8dc55baaa1cd2c5871891a8721bb3f739fdc329",
       "answer": {
-        "reply": "",
+        "reply": "Given your focus on deep learning for medical image analysis and segmentation, I’d suggest prioritizing these recent publications and venues (as of mid-2023):\n\n**Recent papers/benchmarks worth reading**\n- **nnU-Net** — Isensee et al., *Nature Methods* 2021. Still a key self-configuring segmentation baseline.\n- **UNETR / Swin UNETR** — Hatamizadeh et al., 2021–2022. Transformer-based 3D medical image segmentation.\n- **TransUNet** — Chen et al., 2021. Transformer encoder combined with U-Net for medical segmentation.\n- **Medical Segmentation Decathlon** — Antonelli et al., *Nature Communications* 2022. Important multi-task segmentation benchmark.\n- **TotalSegmentator** — Wasserthal et al., *Radiology: Artificial Intelligence* 2023. Robust CT organ segmentation.\n- **MONAI** — Cardoso et al., 2022. Open-source deep learning framework/ecosystem for medical imaging.\n- **MedSAM / Segment Anything adaptations** — 2023. Promptable foundation models for segmentation; useful to track even if early for clinical use.\n- **BraTS 2021/2022 and FLARE challenge reports** — practical benchmarks for brain tumor and abdominal segmentation.\n- Recent reviews on **self-supervised learning** and **foundation models** in medical imaging, especially 2022–2023.\n\n**Conferences/workshops to follow**\n- **MICCAI** — main venue; also its associated challenges such as BraTS, FLARE, ACDC, etc.\n- **MIDL** — Medical Imaging with Deep Learning.\n- **IEEE ISBI** — biomedical imaging and segmentation.\n- **SPIE Medical Imaging** — applied medical imaging and clinical translation.\n- **CVPR / ICCV / NeurIPS / ICLR workshops** on medical imaging, foundation models, and self-supervised learning.\n\n**Journals**\n- *Medical Image Analysis*\n- *IEEE Transactions on Medical Imaging*\n- *Radiology: Artificial Intelligence*\n- *npj Digital Medicine*\n- *Nature Machine Intelligence*\n\nFor your segmentation focus, I’d start with **nnU-Net**, **Swin UNETR**, **Medical Segmentation Decathlon**, **TotalSegmentator**, and **MICCAI/MIDL proceedings**.",
         "usage": {
           "promptTokens": 1370,
           "cachedTokens": 1152,
-          "completionTokens": 1024
+          "completionTokens": 1957
         },
         "band": "off_peak",
         "calls": 1
       },
-      "parsed": false,
+      "judge": {
+        "reply": "Yes",
+        "usage": {
+          "promptTokens": 672,
+          "cachedTokens": 0,
+          "completionTokens": 42
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "de15a8b77e9f405e150c14fc90d10823fc7f57330cbd300c634a4c7c88be67ea"
+      },
+      "parsed": true,
       "deterministicCorrect": false,
-      "judgeVerdict": "unparsed",
-      "judgeCorrect": false,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
       "metric": null,
-      "correct": false,
-      "usd": 0.0007,
-      "cny": 0.005
+      "correct": true,
+      "usd": 0.0013,
+      "cny": 0.0094
     },
     {
       "id": "8077ef71",
       "promptSha256": "2a9b6c55478ef6772e1fcb36378bf74a90d97e38deda876d4a513fa07b545b8f",
       "answer": {
-        "reply": "You attended the networking event on **March 9, 2022**. From **March 9 to April 4, 2022** is **26 days**, so it was **26 days ago**.",
+        "reply": "You attended the networking event **26 days ago** (on 2022/03/09, with the question asked on 2022/04/04).",
         "usage": {
           "promptTokens": 846,
           "cachedTokens": 640,
-          "completionTokens": 362
+          "completionTokens": 338
         },
         "band": "off_peak",
         "calls": 1
@@ -94,16 +105,16 @@
       "judge": {
         "reply": "yes",
         "usage": {
-          "promptTokens": 265,
+          "promptTokens": 256,
           "cachedTokens": 0,
-          "completionTokens": 31
+          "completionTokens": 19
         },
         "band": "off_peak",
         "calls": 1,
-        "promptSha256": "92f1a72ca01103c574a29668b36a06d591a7edc96597779685a0264ad05a60b0"
+        "promptSha256": "4270ce8525fec0eeb1552c9f3138f2c0651eb5d673c66a1d0725a144c528505b"
       },
       "parsed": true,
-      "deterministicCorrect": false,
+      "deterministicCorrect": true,
       "judgeVerdict": "yes",
       "judgeCorrect": true,
       "metric": null,
@@ -115,11 +126,11 @@
       "id": "89527b6b",
       "promptSha256": "0093ea94e2f886ed0158b4056d8668da72a54ae082b7a2920a40ba9d58c05be4",
       "answer": {
-        "reply": "The Plesiosaur in the image had a **blue scaly body**.",
+        "reply": "The Plesiosaur had a **blue** scaly body in the image description.",
         "usage": {
           "promptTokens": 799,
           "cachedTokens": 640,
-          "completionTokens": 64
+          "completionTokens": 54
         },
         "band": "off_peak",
         "calls": 1
@@ -127,16 +138,16 @@
       "judge": {
         "reply": "yes",
         "usage": {
-          "promptTokens": 194,
+          "promptTokens": 196,
           "cachedTokens": 0,
-          "completionTokens": 20
+          "completionTokens": 22
         },
         "band": "off_peak",
         "calls": 1,
-        "promptSha256": "13ebf840ad560decd5a604846d3d18de813f13617dddbe0bccc792c768d00411"
+        "promptSha256": "676a169858ea3bb815eb45c8050a3e03081abc3e7437018a13f44b236bb31a4e"
       },
       "parsed": true,
-      "deterministicCorrect": false,
+      "deterministicCorrect": true,
       "judgeVerdict": "yes",
       "judgeCorrect": true,
       "metric": null,
@@ -148,25 +159,25 @@
       "id": "a2f3aa27",
       "promptSha256": "187a8ca757a72e21c6e8209503e96f0ca2c1b16bdd60a773f77135a1fe69c43f",
       "answer": {
-        "reply": "I don’t have access to your live Instagram account, so I can’t tell your current follower count as of 2023/06/03.\n\nFrom the conversation, the last known info is:\n- You said you had **1,250 followers**.\n- Later you said you thought you were **close to 1,300**.\n\nSo the best answer is: **I can’t confirm an exact current number—only that you were nearing 1,300 followers.** You’d need to check your Instagram profile or Insights for the exact count.",
+        "reply": "I don’t have access to your live Instagram account, so I can’t confirm your exact follower count as of 2023/06/03.\n\nFrom our conversation, the last concrete number you mentioned was **1,250 followers**, and later you said you thought you were **close to 1,300**. So the best available estimate is that you were **near 1,300 followers**, but I can’t verify the current number without checking Instagram directly.",
         "usage": {
           "promptTokens": 2262,
           "cachedTokens": 2048,
-          "completionTokens": 272
+          "completionTokens": 234
         },
         "band": "off_peak",
         "calls": 1
       },
       "judge": {
-        "reply": "no",
+        "reply": "No",
         "usage": {
-          "promptTokens": 243,
+          "promptTokens": 225,
           "cachedTokens": 0,
-          "completionTokens": 139
+          "completionTokens": 241
         },
         "band": "off_peak",
         "calls": 1,
-        "promptSha256": "879201977534d296547d9889554f926d9fc68abd47fb5098326085cc8d9691a2"
+        "promptSha256": "67e2db0dfcf004901cb21d6423c66a11b3026830b600842f33cf5b9eccdd8a51"
       },
       "parsed": true,
       "deterministicCorrect": false,
@@ -174,18 +185,18 @@
       "judgeCorrect": false,
       "metric": null,
       "correct": false,
-      "usd": 0.0003,
-      "cny": 0.0022
+      "usd": 0.0004,
+      "cny": 0.0029
     },
     {
       "id": "edced276",
       "promptSha256": "18a18f694cf37c3ec820379b292e608bad099a3d3af5659d1a1cd3e1f4d5f9c5",
       "answer": {
-        "reply": "You spent **5 days in New York City** and **10 days in Hawaii**, for a total of **15 days** traveling.",
+        "reply": "You spent **5 days in New York City** and **10 days in Hawaii**, for a total of **15 days**.",
         "usage": {
           "promptTokens": 2762,
           "cachedTokens": 2560,
-          "completionTokens": 181
+          "completionTokens": 185
         },
         "band": "off_peak",
         "calls": 1
@@ -193,13 +204,13 @@
       "judge": {
         "reply": "yes",
         "usage": {
-          "promptTokens": 177,
+          "promptTokens": 175,
           "cachedTokens": 0,
-          "completionTokens": 21
+          "completionTokens": 23
         },
         "band": "off_peak",
         "calls": 1,
-        "promptSha256": "d4b61aa7c3b74be27a9a1cf165d8fc0bf2f899162948470ea521447ada33b94c"
+        "promptSha256": "e731649a8291c65793b265f0af674fff30e951693e8f84b6e0ba9f9e5bdfd112"
       },
       "parsed": true,
       "deterministicCorrect": true,
@@ -216,19 +227,19 @@
     "planned": 6,
     "dispatched": 6,
     "skipped": 0,
-    "answered": 5,
-    "parseFailures": 1,
-    "correct": 4,
-    "accuracy": 0.6667,
-    "deterministicCorrect": 2,
-    "judgeCorrect": 4,
+    "answered": 6,
+    "parseFailures": 0,
+    "correct": 5,
+    "accuracy": 0.8333,
+    "deterministicCorrect": 4,
+    "judgeCorrect": 5,
     "metricMean": null,
-    "calls": 11,
-    "promptTokens": 10333,
+    "calls": 12,
+    "promptTokens": 10978,
     "cachedTokens": 8064,
-    "completionTokens": 2188,
-    "usd": 0.0017,
-    "cny": 0.0122
+    "completionTokens": 3189,
+    "usd": 0.0024,
+    "cny": 0.0173
   },
   "verdicts": {
     "ceilingRespected": true,

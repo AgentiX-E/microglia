@@ -11,7 +11,7 @@
     "cnyPerUsd": 7.2
   },
   "generation": {
-    "answerMaxTokens": 1024,
+    "answerMaxTokens": 4096,
     "judgeMaxTokens": 512
   },
   "fixture": {
@@ -27,11 +27,11 @@
       "id": "conv-26:q0",
       "promptSha256": "f602f25b03aeaa0d249e99079410a40a82c10b75aacaa08a464a1de920ee56af",
       "answer": {
-        "reply": "Caroline researched adoption agencies, particularly those that support LGBTQ+ people with adoption.",
+        "reply": "Caroline researched adoption agencies.",
         "usage": {
           "promptTokens": 23828,
-          "cachedTokens": 0,
-          "completionTokens": 275
+          "cachedTokens": 23680,
+          "completionTokens": 165
         },
         "band": "off_peak",
         "calls": 1
@@ -42,18 +42,18 @@
       "judgeCorrect": null,
       "metric": 0.6666666666666666,
       "correct": true,
-      "usd": 0.0037,
-      "cny": 0.0266
+      "usd": 0.0002,
+      "cny": 0.0014
     },
     {
       "id": "conv-26:q1",
       "promptSha256": "a4807ef823547141a5af436445f1d76268a9812f84712acda00c75baa342509c",
       "answer": {
-        "reply": "Caroline went to the LGBTQ support group on **May 7, 2023** — she mentioned it on May 8 as having gone “yesterday.”",
+        "reply": "Caroline went to the LGBTQ support group on **May 7, 2023** — she mentioned it on May 8, 2023, saying she had gone “yesterday.”",
         "usage": {
           "promptTokens": 23833,
           "cachedTokens": 23680,
-          "completionTokens": 118
+          "completionTokens": 131
         },
         "band": "off_peak",
         "calls": 1
@@ -62,7 +62,7 @@
       "deterministicCorrect": false,
       "judgeVerdict": null,
       "judgeCorrect": null,
-      "metric": 0.25,
+      "metric": 0.23076923076923078,
       "correct": false,
       "usd": 0.0002,
       "cny": 0.0014
@@ -71,11 +71,11 @@
       "id": "conv-26:q2",
       "promptSha256": "c9461712bde562a1e52a29d40b463cc9ba3a401d44145c68c1bf08367abd1d9c",
       "answer": {
-        "reply": "Caroline would likely pursue **counseling and mental health**, possibly specializing in supporting transgender and LGBTQ+ people. She repeatedly mentions wanting to continue her education and career options in counseling or mental health work.",
+        "reply": "Caroline would likely pursue **counseling and mental health**, especially focused on **supporting transgender and LGBTQ+ people** and helping them with self-acceptance and mental health.",
         "usage": {
           "promptTokens": 23836,
           "cachedTokens": 23680,
-          "completionTokens": 278
+          "completionTokens": 126
         },
         "band": "off_peak",
         "calls": 1
@@ -84,20 +84,20 @@
       "deterministicCorrect": false,
       "judgeVerdict": null,
       "judgeCorrect": null,
-      "metric": 0.0606060606060606,
+      "metric": 0.08695652173913045,
       "correct": false,
-      "usd": 0.0003,
-      "cny": 0.0022
+      "usd": 0.0002,
+      "cny": 0.0014
     },
     {
       "id": "conv-26:q3",
       "promptSha256": "601da969ebd7524aec139a0665a3afc8d57f61da6d245d3245c9d0fbe3663407",
       "answer": {
-        "reply": "Caroline is excited about making a family for kids who need one—giving them a safe, loving home—even though she knows it will be tough as a single parent.",
+        "reply": "Caroline is excited about making a family for kids who need one and giving them a safe, loving home—even though she knows it will be tough as a single parent.",
         "usage": {
           "promptTokens": 23833,
           "cachedTokens": 23680,
-          "completionTokens": 149
+          "completionTokens": 238
         },
         "band": "off_peak",
         "calls": 1
@@ -106,7 +106,7 @@
       "deterministicCorrect": false,
       "judgeVerdict": null,
       "judgeCorrect": null,
-      "metric": 0.3125,
+      "metric": 0.36363636363636365,
       "correct": false,
       "usd": 0.0002,
       "cny": 0.0014
@@ -115,11 +115,11 @@
       "id": "conv-26:q4",
       "promptSha256": "6e64d4dc41a22ae7b12378456e7b9b0df8d3ec548cffa5868afc32427ca8ec65",
       "answer": {
-        "reply": "The conversation doesn’t mention a gift from Caroline’s grandpa. It says her **grandma** gave her a special **necklace with a cross and a heart**.",
+        "reply": "No gift from a grandpa is mentioned. Caroline says the cross-and-heart necklace was a gift from her **grandma** in Sweden.",
         "usage": {
           "promptTokens": 23832,
           "cachedTokens": 23680,
-          "completionTokens": 315
+          "completionTokens": 251
         },
         "band": "off_peak",
         "calls": 1
@@ -130,8 +130,8 @@
       "judgeCorrect": null,
       "metric": 0,
       "correct": false,
-      "usd": 0.0003,
-      "cny": 0.0022
+      "usd": 0.0002,
+      "cny": 0.0014
     }
   ],
   "totals": {
@@ -145,13 +145,13 @@
     "accuracy": 0.2,
     "deterministicCorrect": 1,
     "judgeCorrect": null,
-    "metricMean": 0.258,
+    "metricMean": 0.2696,
     "calls": 5,
     "promptTokens": 119162,
-    "cachedTokens": 94720,
-    "completionTokens": 1135,
-    "usd": 0.0046,
-    "cny": 0.0331
+    "cachedTokens": 118400,
+    "completionTokens": 911,
+    "usd": 0.001,
+    "cny": 0.0072
   },
   "verdicts": {
     "ceilingRespected": true,
