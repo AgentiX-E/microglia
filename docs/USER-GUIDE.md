@@ -12747,3 +12747,26 @@ The two memory lane adapters now have a paid dispatch path with a replayable rec
 The committed records are the LongMemEval-S run with the ported judge prompt (6/6 answered, 5/6
 judge-correct, CNY 0.0173) and the LoCoMo run (5/5 answered, mean official F1 0.2696, CNY 0.0072).
 Both carry an empty memory pack: they verify the dispatch path, not the memory mechanism.
+
+
+## R377 - Cortex memory arm for the memory lanes
+
+The dispatch command now takes a memory arm. `--memory none` (the default) is the empty-pack
+baseline arm of R376; `--memory cortex` ingests the lane transcript into a cortex-backed memory
+and asks that memory for notes before each question.
+
+- `pnpm eval:memory-lane-dispatch -- --lane longmemeval-s --memory cortex --judge --ceiling-calls 24 --ceiling-cny 3 --record poc-memory-lane-cortex-r377 --write`
+  requires `DEEPSEEK_API_KEY` and `CORTEX_STORAGE_DIST` (the path to cortex-storage's built
+  `dist/storage/sqlite.js`); `CORTEX_STORAGE_FILE` optionally names the database file.
+- Extraction is deterministic and calls no model: one host-asserted memory per turn, carrying
+  the session id, timestamp and speaker or role rendered beside the text.
+- Retrieval is the store's lexical ranking, top 8 hits, rendered as bullet lines under a 4000
+  character budget. The rendered pack and its ids are written into the record, so `--check`
+  recomputes every prompt hash without the store, the key or the network.
+- `--memory` is resolved strictly: `none`, `cortex` or an empty value, and any other spelling
+  is refused before the first call rather than falling back to the baseline.
+- The workflow `memory-lanes.yml` takes `memory_layer=cortex`, clones, installs and builds
+  `AgentiX-E/cortex` before pointing `CORTEX_STORAGE_DIST` at its build, so the arm runs
+  against cortex's own SQLite storage and admission gate.
+- Both R377 records replay with `pnpm eval:memory-lane-dispatch -- --check --record <name>`
+  and are part of `pnpm check`.

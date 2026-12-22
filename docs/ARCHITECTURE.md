@@ -9634,3 +9634,26 @@ allowances. `bin/memory-lane-dispatch.ts` exposes `--lane`, `--model`, `--judge`
 wires the two checks into `pnpm check`; `.github/workflows/memory-lanes.yml` runs a dispatch under
 Org secrets. Coupling ledger: 412 modules / 161,124 lines / coupledShare 0.2821; eval 272 modules /
 121,611 lines / 61 coupled. Fixture README documents the pilot and both final records.
+
+
+## R377 - memory-lane-cortex-arm
+
+`packages/microglia/src/eval/memory-lane-cortex-arm.ts` (250 lines, 20 tests, four dimensions
+100%) is the memory arm the P0b dispatch takes. `laneTurnStatements` renders each turn in the
+lane's own format (LongMemEval: `[at] (session) role: content`; LoCoMo: `[diaId @ at] speaker:
+content [image: caption]`), collapsing internal whitespace so one turn stays one bullet.
+`laneTurnItems` builds one host-asserted exemplar per turn through `createKnowledgeItem`
+(namespace = task id, scope task `memory.lane`, trust 0.95, weight 0.9), which clears the
+policy's activation bar and cortex's 0.5 admission gate. `ingestLaneTask` writes the turns,
+`cortexLanePack` searches with the question text and renders `renderPackHits` under the
+character budget (stop at the first line that would overflow; default 8 hits, 4000 chars).
+`openCortexLaneArm` opens `EmbeddedMemory` over a `CortexJournal` for a given `CortexStorage`;
+`openCortexLaneStorage` loads cortex's `SqliteStorage` from `CORTEX_STORAGE_DIST` at runtime.
+`memoryArmChoiceOf` resolves `none` vs `cortex` strictly. `memory-lane-dispatch.ts` now
+accepts a `MemoryLaneArm` seam, records each item's pack (absent for the baseline arm), hashes
+the prompt with that pack, rebuilds the arm-specific limitations through
+`dispatchLimitations(arm)` and replays the pack from the record; R376 records replay byte for
+byte unchanged. `bin/memory-lane-dispatch.ts` adds `--memory none|cortex`. `memory-lanes.yml`
+adds `memory_layer` and a conditional cortex clone/install/build step (45 minute job limit).
+Fixture README records the two cortex-arm records. Coupling ledger: 413 modules / 161,471
+lines / coupledShare 0.2830; eval 273 modules / 121,958 lines / 62 coupled.

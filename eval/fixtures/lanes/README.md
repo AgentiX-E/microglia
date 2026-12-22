@@ -56,3 +56,16 @@ Both final records replay byte for byte from the committed fixtures with no key 
 (`pnpm eval:memory-lane-dispatch -- --check --record <name>`). The pilot predates the `generation`
 field in the record schema, so it is kept as evidence of the allowance finding and not replayed by
 the current check chain.
+
+## Cortex memory arm records (R377)
+
+- `poc-memory-lane-cortex-r377.json` (26,138 bytes, sha256 `ef922ed7c970`) is the LongMemEval-S
+  dispatch of the `cortex-memory` arm with the ported judge prompt (run 50982491566): 6/6
+  answered, judge 5/6, deterministic 3/6, 12 calls, CNY 0.0216; packs of 2 to 3 memories.
+- `poc-memory-lane-cortex-locomo-r377.json` (15,766 bytes, sha256 `4f4851a292e7`) is the LoCoMo
+  dispatch of the same arm (run 50982495842): 5/5 answered, mean official F1 0.2786, 5 calls,
+  CNY 0.0108; packs of 8 memories each.
+
+Both records store each item's rendered pack and ids, replay byte for byte from the committed
+fixtures with no key and no store, and run in `pnpm check`. They are fixture-sized mechanism
+readings against the R376 baseline records, not leaderboard cells.

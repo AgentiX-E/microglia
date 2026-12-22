@@ -1132,3 +1132,31 @@ tokens answered all six. Across the pilot and both final runs the paid total is 
 below the CNY 3 per-lane ceiling. This is a fixture-sized harness verification on the empty-pack
 baseline arm, not a leaderboard cell; the official LongMemEval-S verdict is an LLM judge on
 gpt-4o, while this run used the dispatch model with the ported prompt.
+
+
+## R377 - cortex memory arm readings on the committed fixtures
+
+Two paid runs on `deepseek-flash` (Org secret `DEEPSEEK_API_KEY`, ceiling 24 calls and CNY 3
+per run) compare the cortex arm against the R376 baseline arm on the same fixtures, prompts,
+answer and judge allowances (4096 / 512 tokens). Both runs cloned and built `AgentiX-E/cortex`,
+wrote the memories into cortex's SQLite storage through `CortexJournal`, and replayed before
+upload.
+
+| lane | arm | run | answered | judge / F1 | calls | prompt tokens (cached) | completion | USD | CNY |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LongMemEval-S (+judge) | no-memory-baseline (R376) | 50977027368 | 6/6 | judge 5/6 = 83.33%; deterministic 4/6 | 12 | 10,978 (8,064) | 3,189 | 0.0024 | 0.0173 |
+| LongMemEval-S (+judge) | cortex-memory (R377) | 50982491566 | 6/6 | judge 5/6 = 83.33%; deterministic 3/6 | 12 | 14,421 (8,576) | 3,438 | 0.0030 | 0.0216 |
+| LoCoMo | no-memory-baseline (R376) | 50977032127 | 5/5 | mean F1 0.2696; correct@0.5 1/5 | 5 | 119,162 (118,400) | 911 | 0.0010 | 0.0072 |
+| LoCoMo | cortex-memory (R377) | 50982495842 | 5/5 | mean F1 0.2786; correct@0.5 1/5 | 5 | 121,512 (119,040) | 1,356 | 0.0015 | 0.0108 |
+
+Per item: LongMemEval judge verdicts are identical on all six questions; the deterministic
+strict-containment pre-check loses one item (`89527b6b`, still judge-correct). LoCoMo moves
++0.0301 on q1, +0.0559 on q2, -0.0410 on q3 and is equal on q0 and q4. Packs held 2 to 3
+memories (399 to 3,287 characters) on LongMemEval and 8 memories (1,149 to 1,958 characters)
+on LoCoMo.
+
+The reading is negative on LongMemEval-S at this size (same judge score, one deterministic
+flip, higher cost) and a +0.0090 mean F1 move on LoCoMo with the same threshold-correct count.
+With n = 6 and n = 5 and the full transcript already in the prompt, neither is a benefit claim;
+the fixture exists to prove the arm, the record and the replay. The two R377 runs cost CNY
+0.0324 in total; the paid total since R373 is CNY 0.1159 (R376 0.0835 + R377 0.0324).

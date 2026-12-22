@@ -5671,3 +5671,14 @@ clear it, while five of six primary tests are significant after Holm.
 - **no-memory baseline arm** - the dispatch arm whose pack is empty; it verifies the harness, not the memory mechanism.
 - **generation allowance** - the answer (4096) and judge (512) token limits recorded in the `generation` block of a dispatch record.
 - **parse failure** - a blank or whitespace reply: the record counts it separately from a wrong answer.
+
+
+## R377 - memory arm terms
+
+- **memory arm** - the named treatment a dispatch runs: `no-memory-baseline` sends an empty pack, `cortex-memory` sends a pack retrieved from cortex.
+- **turn memory** - one host-asserted exemplar per transcript turn, ingested verbatim with its timestamp and session or speaker header; extraction calls no model.
+- **pack budget** - the 4000-character ceiling on rendered notes; a line that would overflow ends the pack instead of being truncated or skipped.
+- **lexical retrieval** - the store's BM25 ranking over candidate turns that share a content term with the question, not an embedding or an LLM rerank.
+- **strict memory choice** - `--memory` accepts only `none`, `cortex` or empty; every other spelling throws before the first paid call.
+- **cortex admission gate** - cortex's value threshold (0.5) applied when the `CortexJournal` loads rows; a row beneath it is withheld from the pack.
+- **replayed pack** - the rendered notes and ids stored with each item so the prompt hash can be recomputed with no store and no key.

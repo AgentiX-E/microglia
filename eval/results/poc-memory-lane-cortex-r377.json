@@ -1,0 +1,303 @@
+{
+  "schema": "microglia.memory-lane-dispatch/1",
+  "metric": "memory-lane-dispatch@ceiling-replay/1",
+  "lane": "longmemeval-s",
+  "arm": "cortex-memory",
+  "model": "deepseek-flash",
+  "judge": true,
+  "ceiling": {
+    "calls": 24,
+    "cny": 3,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "answerMaxTokens": 4096,
+    "judgeMaxTokens": 512
+  },
+  "fixture": {
+    "sha256": "dd921a64aaf59e71c66ffdefe6e3dc7cba0c7005dd5957963249d6cf4a80556f",
+    "tasks": 6
+  },
+  "planned": 6,
+  "dispatched": 6,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "6f9b354f",
+      "promptSha256": "0655f6b8cd916ca8dfc04d20dfee7af75e22076f035a38110f697ffd5d4337a7",
+      "pack": {
+        "rendered": "- [2023/05/21 (Sun) 09:11] (answer_feb5200f) assistant: The ZZ Plant is an excellent choice! It's a low-maintenance plant that's perfect for busy people or those new to plant care. **Watering Schedule:** The ZZ Plant is known for its ability to survive in extreme conditions, including neglect. It can go weeks without watering, making it perfect for those who tend to forget to water their plants (no judgment here!). Water your ZZ Plant when the soil feels dry to the touch, usually every 1-2 weeks in the summer and every 4-6 weeks in the winter. Make sure not to overwater, as this can lead to root rot. Water sparingly, and avoid getting water on the leaves to prevent fungal diseases. **Fertilization:** The ZZ Plant doesn't require frequent fertilization. Feed your plant with a balanced, water-soluble fertilizer (20-20-20) once a month during the growing season (spring and summer). Dilute the fertilizer to half the recommended strength to avoid burning the roots. You can skip fertilizing during the winter months when the plant is dormant. **Additional Tips:** * The ZZ Plant prefers well-draining soil and can thrive in a variety of potting mixes. * Avoid direct sunlight, as it can cause the leaves to become scorched. Low to medium indirect light is ideal. * Prune the plant to maintain its shape and encourage new growth. Remove any dead or damaged leaves to prevent the spread of disease. * The ZZ Plant is toxic to pets and humans if ingested, so keep it out of reach of curious critters and kids. It's great to hear that you've been redecorating and repainted your bedroom walls a lighter shade of gray! A fresh coat of paint can completely transform a room, making it feel brighter and more inviting. The lighter color will also help reflect any natural light, making the space feel more airy and spacious. Now, imagine adding a ZZ Plant to your bedroom to complement your new gray walls. The plant's dark green leaves will provide a beautiful contrast to the light background, creating a soothing and calming atmosphere.\n- [2023/05/21 (Sun) 09:11] (answer_feb5200f) user: I've heard great things about Snake Plants, but I'm also curious about the ZZ Plant. Can you tell me more about its watering schedule and how often it needs to be fertilized? By the way, I've been doing some redecorating and recently repainted my bedroom walls a lighter shade of gray - it's made the room feel so much brighter!",
+        "ids": [
+          "6f9b354f#m0003",
+          "6f9b354f#m0002"
+        ]
+      },
+      "answer": {
+        "reply": "You repainted your bedroom walls a lighter shade of gray.",
+        "usage": {
+          "promptTokens": 1801,
+          "cachedTokens": 1152,
+          "completionTokens": 45
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 157,
+          "cachedTokens": 0,
+          "completionTokens": 8
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "144ea62f31f3673fcb03b4f307b97dd38cb704f55ed56cd22be0e4da0730a952"
+      },
+      "parsed": true,
+      "deterministicCorrect": true,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "75832dbd",
+      "promptSha256": "2587eeb1ad5ba80b9be09fdf9d8bcaa4a8e8028d526f597171847d0b83eacc79",
+      "pack": {
+        "rendered": "- [2023/05/20 (Sat) 06:37] (answer_d87a6ef8) user: Can you recommend some popular datasets for training deep learning models in medical image analysis, specifically for segmentation tasks?\n- [2023/05/20 (Sat) 06:37] (answer_d87a6ef8) user: Can you give me an overview of the recent advancements in this field of deep learning for medical image analysis? Skip the basics as I am working in the field.",
+        "ids": [
+          "75832dbd#m0002",
+          "75832dbd#m0000"
+        ]
+      },
+      "answer": {
+        "reply": "As of May 2023, given your focus on deep learning + medical image analysis/segmentation, I’d prioritize these venues and recent publication streams:\n\n**Conferences / workshops**\n- **MICCAI 2023** (Oct 2023, Vancouver) — the core venue for medical image computing; also check **MICCAI 2022 proceedings** for very recent segmentation, transformer, and foundation-model work.\n- **MIDL 2023** (Medical Imaging with Deep Learning, July 2023, Nashville) — especially relevant if you care about methodology rather than clinical deployment. MIDL papers are often on OpenReview.\n- **ISBI 2023** — strong for biomedical imaging and segmentation; 2023 proceedings are useful even though the conference has passed.\n- **SPIE Medical Imaging 2023** — more applied/imaging-systems oriented, useful for clinical translation and deployment.\n- **CVPR 2023 workshops** — look for medical imaging / medical computer vision workshops; good for early-stage segmentation and foundation-model work.\n- **NeurIPS 2023 / ICLR 2023 medical-imaging workshops** — useful for self-supervised learning, generative models, federated learning, and foundation models.\n- **MICCAI challenges** — often more useful than papers for segmentation benchmarks: BRATS, ACDC, MSD, BTCV, etc.\n\n**Journals to follow**\n- **Medical Image Analysis (MedIA)**\n- **IEEE Transactions on Medical Imaging (TMI)**\n- **IEEE Journal of Biomedical and Health Informatics (JBHI)**\n- **Radiology: Artificial Intelligence**\n- **npj Digital Medicine**\n- **Journal of Medical Imaging**\n\n**Recent publication themes / papers to scan**\n- **Promptable/foundation segmentation**: “Segment Anything” (2023) is not medical-specific, but medical adaptations and evaluations are highly relevant.\n- **Transformers for 3D medical segmentation**: UNETR / Swin UNETR and related 2022–2023 follow-ups.\n- **Self-supervised pretraining for medical images**: MAE-style and contrastive methods, especially for label-efficient segmentation.\n- **Diffusion models for medical image synthesis/augmentation/segmentation**: fast-growing 2022–2023 area.\n- **Federated learning and privacy-preserving medical imaging**: useful if you care about multi-institution training.\n- **nnU-Net-style strong baselines and benchmarking**: still essential context for segmentation papers.\n- **Medical foundation models / generalist segmentation models**: early 2023 work is worth tracking, but be critical about clinical validation.\n\nIf you want a focused starting point: **MICCAI 2022/2023 proceedings + MIDL 2023 + MedIA/TMI 2022–2023 + CVPR/NeurIPS medical-imaging workshops** will give you the highest signal for segmentation-related recent work.",
+        "usage": {
+          "promptTokens": 1480,
+          "cachedTokens": 1280,
+          "completionTokens": 1799
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "Yes",
+        "usage": {
+          "promptTokens": 785,
+          "cachedTokens": 0,
+          "completionTokens": 44
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "432ee2ebb97412506ab14de134f1e8f0713795a1962b93063412cfa354597226"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "8077ef71",
+      "promptSha256": "720101f941951efc36a19b03ed4fb870d2c70320a64dc3df33e7a99e5a3844f1",
+      "pack": {
+        "rendered": "- [2022/03/09 (Wed) 04:12] (answer_0dd54b7c_1) user: I'm looking to plan out my schedule for the upcoming week. I have a few commitments already, but I want to make sure I don't overbook myself. By the way, I just got back from a networking event that ran from 6 PM to 8 PM today, and I'm feeling a bit drained. Can you help me organize my tasks and appointments for the next few days?\n- [2022/03/09 (Wed) 04:12] (answer_0dd54b7c_1) assistant: Let's break down your schedule for the week. Considering you're feeling drained today, I recommend taking it easy tonight and getting a good night's rest. You can use tomorrow (Monday) to recharge and focus on self-care. Here's a suggested plan for the next few days: **Monday** * Morning: Sleep in and take your time getting ready * Afternoon: Fit in a energizing activity, such as a workout or a walk/jog * Late Afternoon: Meal-prep for the next few days to save time and energy * Evening: Relax and unwind with a book, movie, or a calming activity **Tuesday** * Morning: Focus on your project work (try to get a good chunk done before your meeting) * 2 PM: Attend your meeting * Afternoon: Continue working on your project, taking breaks as needed * Evening: Review your progress and plan your next steps for the project **Wednesday** * Morning: Dedicated project work time * Afternoon: Take a break and fit in another energizing activity (e.g., exercise, yoga, or a creative pursuit) * Evening: Continue working on your project or review what you've accomplished so far **Thursday** * Morning: Project work * Afternoon: Review and finalize your project (aim to complete it by the end of the day) * Evening: Relax and celebrate completing your project! **Friday** * Take the day to relax, catch up on any remaining tasks, or plan for the weekend This schedule allows you to pace yourself, prioritize your project, and make time for energizing activities to help you stay motivated and focused. Feel free to adjust it as needed to suit your preferences and energy levels. How does this look to you?\n- [2022/03/09 (Wed) 04:12] (answer_0dd54b7c_1) assistant: I'd be happy to help you plan out your schedule for the week. First, let's take into account your current state - you're feeling drained after the networking event, so it's essential to prioritize self-care and make sure you're not overcommitting yourself. To get started, can you tell me about your existing commitments for the week? What do you already have planned, and when are those commitments scheduled? Also, what are your top priorities for the week? Are there any tasks or projects that you need to focus on, or any deadlines you're working towards? Lastly, what kind of tasks do you find most energizing and enjoyable, and which ones tend to drain your energy? This will help me suggest a schedule that balances your commitments with your energy levels and priorities.",
+        "ids": [
+          "8077ef71#m0000",
+          "8077ef71#m0003",
+          "8077ef71#m0001"
+        ]
+      },
+      "answer": {
+        "reply": "26 days ago.",
+        "usage": {
+          "promptTokens": 1525,
+          "cachedTokens": 768,
+          "completionTokens": 747
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 228,
+          "cachedTokens": 0,
+          "completionTokens": 29
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "1cb5d1751f91f0504ab4f64be376ab8b63a700fc4985a464780ee9bcc8735690"
+      },
+      "parsed": true,
+      "deterministicCorrect": true,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "89527b6b",
+      "promptSha256": "66c71e4e81ce75143e78a6412a1e6b0622f9f063b7d4b2365626a060fe38083b",
+      "pack": {
+        "rendered": "- [2023/05/21 (Sun) 10:20] (answer_sharegpt_YkWn1Ne_0) assistant: \"The Amazing Adventures of Dinosaurs\" Once upon a time, in a land far, far away, there lived a group of incredible creatures called dinosaurs. These fascinating creatures roamed the earth, ruled the skies, and swam in the oceans. Join us on a journey to discover the exciting world of dinosaurs and learn about their incredible abilities and traits. Chapter 1: The Mighty T-Rex The T-Rex was a giant dinosaur that lived millions of years ago. It was one of the largest carnivorous dinosaurs that ever lived, and it had sharp teeth and strong jaws that could crush anything in its path. ::T-Rex Image:: == A large, fierce-looking T-Rex stands on its hind legs, roaring loudly with its sharp teeth showing. The T-Rex has a green scaly body, with small arms, and a long tail to help it balance. In the background, there is a lush forest with tall trees. Chapter 2: The Flying Pterodactyl The Pterodactyl was a flying dinosaur that lived in the skies. It had large wings that helped it soar high above the ground, and a sharp beak to catch its prey. ::Pterodactyl Image:: == A Pterodactyl is shown in mid-flight, with its wings spread wide and its sharp beak open. The Pterodactyl has a green scaly body and long, thin legs. The background is a beautiful blue sky with fluffy clouds. Chapter 3: The Swimming Plesiosaur The Plesiosaur was a dinosaur that lived in the oceans. It had a long neck and powerful flippers that helped it swim gracefully through the water. ::Plesiosaur Image:: == A Plesiosaur is shown swimming in the ocean, with its long neck and flippers in motion. The Plesiosaur has a blue scaly body, and its eyes are fixed on something in the distance. In the background, there are colorful fish swimming along with it and the sun shining brightly. Chapter 4: The Cuddly Triceratops The Triceratops was a herbivorous dinosaur with a large head and three horns. It was a gentle giant that lived on the land and ate only plants. ::Triceratops Image:: == A Triceratops is shown grazing in a field, surrounded by tall green grasses. The Triceratops has a brown scaly body, with a large head and three horns. Its eyes are closed, and it looks happy and content. In the background, there is a beautiful sunset with orange and pink clouds. The end This was just the beginning of our journey through the amazing world of dinosaurs. There are many more incredible creatures to discover, and we hope you enjoyed learning about these fascinating creatures.\n- [2023/05/21 (Sun) 10:20] (answer_sharegpt_YkWn1Ne_0) user: pretend you're an author, write a children's book about dinosaurs. the book will include images of the dinosaurs. Wherever it's appropriate to insert an image, insert the image by writing the image title and an elaborate description of the image in the format \"::title:: == ::description::\"",
+        "ids": [
+          "89527b6b#m0001",
+          "89527b6b#m0000"
+        ]
+      },
+      "answer": {
+        "reply": "The Plesiosaur’s scaly body was **blue** in the image description.",
+        "usage": {
+          "promptTokens": 1490,
+          "cachedTokens": 512,
+          "completionTokens": 67
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 197,
+          "cachedTokens": 0,
+          "completionTokens": 18
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "a73cb3373a7aa3e33327f21411d7c3a5502ef715d458be2cce5670abdd783158"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "a2f3aa27",
+      "promptSha256": "eb8fd91968e40d176617bb63b59708b62a3235b4d0668efdd0023a5c7c5555a0",
+      "pack": {
+        "rendered": "- [2023/05/28 (Sun) 06:23] (answer_5126c02d_1) assistant: Congratulations on reaching 1250 followers! That's a great milestone! Yes, Instagram Insights is a fantastic tool to help you track your performance and understand what's working and what's not. Insights provides you with data on your account's performance, including: 1. **Account metrics**: Follower growth, reach, and engagement rates. 2. **Content metrics**: Performance of individual posts, including likes, comments, saves, and engagement rates. 3. **Audience metrics**: Demographics, interests, and behaviors of your followers. To access Instagram Insights, make sure your account is set to a Business or Creator profile. Then, follow these steps: 1. Open the Instagram app and navigate to your profile page. 2. Tap the three horizontal lines ( Settings) on the top-right corner. 3. Tap \"Insights\" from the menu. In Insights, you'll find several sections: 1. **Overview**: A summary of your account's performance over the past 7 days. 2. **Content**: A detailed view of your individual posts, including metrics like engagement rate, reach, and impressions. 3. **Audience**: Demographic information about your followers, including age, gender, location, and interests. 4. **Reach**: A breakdown of how many people saw your posts and how they interacted with them. To get the most out of Insights, focus on the following metrics: 1. **Engagement rate**: The percentage of followers who engaged with your post (likes, comments, saves, etc.). 2. **Reach**: The number of unique users who saw your post. 3. **Save rate**: The percentage of users who saved your post. 4. **Top-performing content**: Identify the types of posts that perform well and create more content like that. Now, to optimize your content for your 1250 followers, consider the following: 1. **Post types**: Analyze which types of posts (photos, videos, IGTV, Reels) perform better with your audience. 2. **Content themes**: Identify the topics or themes that resonate with your audience and create more content around those. 3. **Hashtags**: Use relevant hashtags that your audience is interested in to increase visibility. 4. **Timing**: Experiment with different posting times to see when your audience is most active. 5. **Captions and CTAs**: Craft engaging captions and use CTAs to encourage interaction. By analyzing your Insights and adjusting your content strategy accordingly, you'll be able to: * Increase engagement and reach * Attract new followers * Improve your content's overall performance Remember, Insights is a powerful tool, but it's up to you to interpret the data and make informed decisions about your content strategy. Do you have any specific questions about using Instagram Insights or optimizing your content for your audience?\n- [2023/05/28 (Sun) 06:23] (answer_5126c02d_1) user: I've been doing some of these already, like posting regularly and using a consistent aesthetic. It's great to know I'm on the right track. Speaking of which, I'm curious to know if there's a way to see which posts are performing well and which ones aren't. Do you know if Instagram Insights can help me with that? And by the way, I've got 1250 followers on Instagram now, so it'd be great to get some insights on how to optimize my content for them.",
+        "ids": [
+          "a2f3aa27#m0003",
+          "a2f3aa27#m0002"
+        ]
+      },
+      "answer": {
+        "reply": "I don’t have a confirmed current follower count. The last exact number you gave was **1,250 followers**. Later on May 28 you said you thought you were **close to 1,300**, but you didn’t confirm an exact updated count. So as of June 3, the best answer is: **last confirmed 1,250; possibly near 1,300, but not verified.**",
+        "usage": {
+          "promptTokens": 3014,
+          "cachedTokens": 2176,
+          "completionTokens": 353
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "no",
+        "usage": {
+          "promptTokens": 214,
+          "cachedTokens": 0,
+          "completionTokens": 164
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "a18e4c1928e6e9228aedde4ce311b100310f94379e1e77f57de1eca05a8b9962"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "no",
+      "judgeCorrect": false,
+      "metric": null,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "edced276",
+      "promptSha256": "4865b61de5ea1a674fd0a12f6571ce553c701e28bb5492f66c8695505ddbcb11",
+      "pack": {
+        "rendered": "- [2023/05/20 (Sat) 18:06] (answer_60e8941a_2) user: I'm thinking of planning another trip soon and I was wondering if you could help me with some budgeting tips. By the way, I recently got back from a solo trip to New York City for five days and I was able to save a lot by staying at a hostel and eating at local cafes.\n- [2023/05/20 (Sat) 18:06] (answer_60e8941a_2) assistant: Congratulations on your recent solo trip to New York City! That's amazing that you were able to save money by staying at a hostel and eating at local cafes. Those are great budgeting tips right there! I'd be happy to help you with more budgeting tips for your next trip. Here are a few general tips to get you started: 1. **Set a realistic budget**: Decide how much you can afford to spend on your trip and stick to it. Consider all expenses, including transportation, accommodation, food, activities, and miscellaneous costs. 2. **Plan ahead**: Booking flights, accommodation, and activities well in advance can help you save money. Many airlines, hotels, and tour operators offer early bird discounts or promotions. 3. **Accommodation**: As you've already experienced, staying at a hostel can be a cost-effective option. You can also consider Airbnb, guesthouses, or budget hotels. 4. **Food**: Eating at local cafes, street food stalls, or cooking your own meals can be a great way to save money. You can also consider buying snacks or sandwiches at a local market instead of eating at restaurants for every meal. 5. **Transportation**: Research affordable transportation options, such as public transportation, walking, or cycling. You can also consider budget airlines or buses for longer trips. 6. **Free activities**: Research free activities and attractions in your destination, such as parks, museums, or walking tours. 7. **Budgeting apps**: Consider using budgeting apps like Trail Wallet, Budget Your Trip, or Mint to track your expenses and stay on top of your spending. 8. **Currency exchange**: If you're traveling internationally, consider using a credit card or debit card with no foreign transaction fees, or exchange your money at a currency exchange office instead of at the airport. 9. **Pack smart**: Packing light can save you money on baggage fees, and bringing a reusable water bottle and snacks can reduce your expenses on food and drinks. 10. **Be flexible**: Be open to changes in your itinerary or accommodation plans if it means saving money. And don't be afraid to ask locals for tips on affordable options! What's your next destination, and what's your estimated budget for the trip? I can provide more tailored tips and advice based on your specific travel plans!",
+        "ids": [
+          "edced276#m0000",
+          "edced276#m0001"
+        ]
+      },
+      "answer": {
+        "reply": "You spent **15 days total**: **5 days in New York City** and **10 days in Hawaii**.",
+        "usage": {
+          "promptTokens": 3358,
+          "cachedTokens": 2688,
+          "completionTokens": 144
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 172,
+          "cachedTokens": 0,
+          "completionTokens": 20
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "21bbb53edbfa1f1d01b15c7d020133124e4aabf2fb8dbc99948f488f429fcc84"
+      },
+      "parsed": true,
+      "deterministicCorrect": true,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    }
+  ],
+  "totals": {
+    "tasks": 6,
+    "planned": 6,
+    "dispatched": 6,
+    "skipped": 0,
+    "answered": 6,
+    "parseFailures": 0,
+    "correct": 5,
+    "accuracy": 0.8333,
+    "deterministicCorrect": 3,
+    "judgeCorrect": 5,
+    "metricMean": null,
+    "calls": 12,
+    "promptTokens": 14421,
+    "cachedTokens": 8576,
+    "completionTokens": 3438,
+    "usd": 0.003,
+    "cny": 0.0216
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "judgeComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell",
+    "LongMemEval-S official scoring is an LLM judge; --judge sends the ported prompt to the dispatch model, which is recorded but is not the official judge",
+    "LoCoMo is scored with the official deterministic F1 at the declared 0.5 threshold and sends no judge call",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it",
+    "the cortex arm ingests one verbatim memory item per transcript turn (no model call) and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store",
+    "cortex's admission gate decides which rows are visible: an item whose value is under the gate is withheld at open, and the pack reflects the rows that survived",
+    "the arm is a treatment, not a leaderboard cell: the fixture is a six-question and five-question excerpt, so a delta between arms is a mechanism reading at that size"
+  ]
+}
