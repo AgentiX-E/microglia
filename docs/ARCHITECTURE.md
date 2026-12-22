@@ -9736,3 +9736,35 @@ lines / coupledShare 0.2830; eval 273 modules / 121,958 lines / 62 coupled.
 - Coupling ledger: 415 modules / 162,227 lines / coupledShare 0.2829; protocol 24 / 7,581 / 0,
   core 84 / 23,384 / 0, eval 274 / 122,399 / 62. Tests: 11,051 (11,048 passed, 3 skipped),
   coverage 99.90 / 99.63 / 99.95 / 99.90. Bundle budget unchanged.
+
+
+## R380 - Extraction-time date resolution and per-lane defaults
+
+- `protocol/time.ts` (exported from `@agentix-e/microglia/protocol`): `parseLaneTimestamp`
+  accepts the LongMemEval shape (`2022/03/09 (Wed) 04:12`), the LoCoMo shape
+  (`1:56 pm on 8 May, 2023`) and a bare ISO or `D Month YYYY` date; calendar arithmetic runs on
+  UTC days (`addDays`, `formatCalendarDate`); `normalizeRelativeTime(text, at)` rewrites
+  unambiguous relative time words, keeps a preposition the sentence already supplied, capitalises
+  a sentence-initial match, leaves approximate spans alone and throws on an unreadable timestamp
+  (no guessed date).
+- `eval/memory-lane-cortex-arm.ts`: `CortexArmPreset.time?: boolean`; `laneTurnStatements`,
+  `laneChunks`, `laneChunkItems`, `laneTurnItems`, `ingestLaneTask`, `renderWindowedPack` and
+  `CortexLanePackOptions` carry the flag, so stored statements and the neighbour window show the
+  same resolved dates. Three presets are appended to the registry (13 total, earlier ten
+  unchanged): `cortex-notes-stem-window-time`, `cortex-notes-stem-window-concise-time`,
+  `cortex-notes-session-stem-time`. `memoryArmLimitations` adds the ` time=normalized`
+  configuration part and a limitation line naming the rewrite; older arms keep their exact
+  limitation list.
+- `eval/memory-lane-recall.ts`: stores are grouped by `(granularity, time)` rather than
+  granularity alone; `RecallArmRecord` gains optional `time`, written only on time arms, so
+  R378/R379 records still rebuild byte for byte.
+- `eval/memory-lane-defaults.ts` + `eval/manifests/memory-lane-defaults.json`:
+  `MEMORY_LANE_DEFAULTS` names the measured arm per lane, and `memoryArmChoiceForLane(value, lane)`
+  resolves `auto` through it. A test reads the manifest and fails if the two disagree or a default
+  is not a notes-only preset - the same mechanism `memory/serving.ts` uses for placement.
+- `eval/bin/memory-lane-dispatch.ts` resolves `--memory auto` per lane; `memory-lanes.yml`
+  `memory_layer` defaults to `auto` and lists the three new presets.
+- Coupling ledger: 417 modules / 162,642 lines / coupledShare 0.2828; protocol 25 / 7,897 / 0,
+  core 84 / 23,384 / 0, eval 275 / 122,498 / 62. Tests: 11,077 (11,074 passed, 3
+  skipped), coverage 99.90 / 99.63 / 99.95 / 99.90. Bundle budget unchanged (core 78,483 / 26,342 against 78,750 /
+  26,600).

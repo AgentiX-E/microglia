@@ -1256,3 +1256,44 @@ correct span, the LLM judge rewards a reply that names the gap. The six runs cos
 the paid total since R373 is CNY 0.5378 (0.0835 + 0.0324 + 0.3197 + 0.1022). Fixture-sized
 mechanism readings (n = 6 / n = 5), not leaderboard cells; the next lever the data names is
 resolving relative dates at ingestion so a concise answer can state 7 May 2023.
+
+
+## R380 - Extraction-time date resolution and per-lane defaults
+
+Offline probe (`poc-memory-lane-recall-r380`, no model, no key), new arms beside the R379 rows:
+
+| lane | preset | covered tasks | covered refs | coverage | mean hits | mean pack chars |
+| --- | --- | --- | --- | --- | --- | --- |
+| LongMemEval-S | cortex-notes-stem-window-time | 5/6 | 7/8 | 0.8750 | 2.67 | 3,158 |
+| LongMemEval-S | cortex-notes-session-stem-time | 6/6 | 8/8 | 1.0000 | 1.33 | 6,565 |
+| LoCoMo | cortex-notes-stem-window-concise-time | 4/5 | 4/6 | 0.6667 | 19.00 | 3,895 |
+
+The time arms keep their controls' coverage and move only the text: +7 characters of resolved
+date per pack on LoCoMo (3,887 to 3,895), +7 on the LongMemEval window arm and +7 on the session
+arm. Three paid runs (deepseek-flash, 4096 / 512 allowances, same ceilings):
+
+| lane | arm | run | judge / F1 | calls | prompt tokens (cached) | completion | CNY |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| LoCoMo | cortex-notes-stem-window-concise-time | 51023628461 | F1 0.8381; correct 4/5 | 5 | 6,093 (1,024) | 611 | 0.0166 |
+| LongMemEval-S (+judge) | cortex-notes-stem-window-time | 51023633989 | judge 4/6; deterministic 2/6 | 12 | 6,178 (2,816) | 3,033 | 0.0338 |
+| LongMemEval-S (+judge) | cortex-notes-session-stem-time | 51023637360 | judge 5/6; deterministic 3/6 | 12 | 10,944 (7,680) | 2,803 | 0.0317 |
+
+Reading. On LoCoMo the rewrite does exactly what the R379 failure named: D1:3 says "yesterday" on
+a session dated 8 May 2023 and is stored as "on 7 May 2023", so q1 answers "7 May 2023" for F1
+1.0000 (from 0 in R379 and 0.25 in the R379 plain window arm). The arm reaches mean F1 0.8381 with
+4 of 5 correct at 6,093 prompt tokens and CNY 0.0166, above the R376 transcript baseline 0.2696
+and the R379 transcript-concise control 0.6286 for 20 times fewer prompt tokens. The only
+remaining miss is q2 (0.3333), whose gold answer ("Psychology, counseling certification") names a
+field the conversation only gestures at ("counseling or working in mental health").
+
+On LongMemEval-S the time treatment leaves the judge score of the window arm at 4/6 (deterministic
+2/6 against 3/6: the strict pre-check does not parse the prose "26 calendar dates earlier" answer
+that the judge accepts) and leaves the session arm at judge 5/6 with one more deterministic pass
+(3/6 against 2/6) and one fewer evidence miss. The session arm at 10,944 prompt tokens is the
+cheapest reading at judge 5/6 (transcript cortex-memory 20,121; R378 session-stem 10,783 at 2/6
+deterministic). The lane therefore keeps two different defaults, now written in
+`eval/manifests/memory-lane-defaults.json` and resolved by the workflow's `memory_layer: auto`:
+token-F1 lane uses the concise window arm, judge lane uses the session-stem arm with plain style.
+
+The three runs cost CNY 0.0821; the paid total since R373 is CNY 0.6199 (0.0835 + 0.0324 + 0.3197
++ 0.1022 + 0.0821). Fixture-sized mechanism readings (n = 6 / n = 5), not leaderboard cells.

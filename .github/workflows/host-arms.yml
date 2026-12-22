@@ -1355,6 +1355,11 @@ jobs:
           pnpm eval:memory-lane-recall -- --record poc-memory-lane-recall-r379 | tee "$RUNNER_TEMP/memory-lane-recall-r379.txt"
           grep -qF '[memory-lane-recall] lane=longmemeval-s arm=cortex-notes-stem-window covered=5/6 evidence=7/8 coverage=0.8750 meanHits=2.67 meanPackChars=3151' "$RUNNER_TEMP/memory-lane-recall-r379.txt"
           grep -qF '[memory-lane-recall] lane=locomo10 arm=cortex-notes-stem-window covered=4/5 evidence=4/6 coverage=0.6667 meanHits=19.00 meanPackChars=3887' "$RUNNER_TEMP/memory-lane-recall-r379.txt"
+          pnpm eval:memory-lane-recall -- --check --record poc-memory-lane-recall-r380
+          pnpm eval:memory-lane-recall -- --record poc-memory-lane-recall-r380 | tee "$RUNNER_TEMP/memory-lane-recall-r380.txt"
+          grep -qF '[memory-lane-recall] lane=longmemeval-s arm=cortex-notes-stem-window-time covered=5/6 evidence=7/8 coverage=0.8750 meanHits=2.67 meanPackChars=3158' "$RUNNER_TEMP/memory-lane-recall-r380.txt"
+          grep -qF '[memory-lane-recall] lane=longmemeval-s arm=cortex-notes-session-stem-time covered=6/6 evidence=8/8 coverage=1.0000 meanHits=1.33 meanPackChars=6565' "$RUNNER_TEMP/memory-lane-recall-r380.txt"
+          grep -qF '[memory-lane-recall] lane=locomo10 arm=cortex-notes-stem-window-concise-time covered=4/5 evidence=4/6 coverage=0.6667 meanHits=19.00 meanPackChars=3895' "$RUNNER_TEMP/memory-lane-recall-r380.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

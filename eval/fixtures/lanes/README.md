@@ -130,3 +130,32 @@ evidence, not leaderboard cells.
 All seven records replay byte for byte from the committed fixtures with no key and no store, and
 run in `pnpm check`. Six paid runs cost CNY 0.1022 in total; they are fixture-sized mechanism
 readings, not leaderboard cells.
+
+## Extraction-time date resolution, per-lane defaults and records (R380)
+
+- `poc-memory-lane-recall-r380.json` (51,055 bytes, sha256 `2ecd02ca468a`) is the offline evidence
+  recall probe over all thirteen presets of `CORTEX_ARM_PRESETS` (the ten R379 arms plus three R380
+  arms). The time-normalised arms keep the coverage of their unnormalised controls and add only the
+  resolved dates: LongMemEval-S `cortex-notes-stem-window-time` covers 5/6 tasks, 7/8 refs (0.8750)
+  at 3,158 mean pack chars, and `cortex-notes-session-stem-time` covers 6/6 tasks, 8/8 refs (1.0000)
+  at 6,565 mean pack chars; LoCoMo `cortex-notes-stem-window-concise-time` covers 4/5 tasks, 4/6
+  refs (0.6667) at 3,895 mean pack chars.
+- LoCoMo `cortex-notes-stem-window-concise-time` (run 51023628461): 4/5 correct, mean official F1
+  0.8381, 6,093 prompt tokens (1,024 cached), 611 completion tokens, CNY 0.0166. The extraction-time
+  rewrite turns "yesterday" in D1:3 (session 8 May 2023) into "7 May 2023"; q1 answers "7 May 2023"
+  for F1 1.0000, moving the arm from 0.6381 (3/5) in R379 to 0.8381 (4/5) and past every transcript
+  reading on the fixture (R376 baseline 0.2696; R379 transcript-concise 0.6286).
+- LongMemEval-S `cortex-notes-stem-window-time` (run 51023633989, judge): judge 4/6 (deterministic
+  2/6), 6,178 prompt tokens (2,816 cached), CNY 0.0338. The date treatment leaves the window arm's
+  judge score unchanged (R379 plain window 4/6) and loses one deterministic pass on `8077ef71`,
+  whose answer names the 26-day span in prose the strict containment pre-check does not parse.
+- LongMemEval-S `cortex-notes-session-stem-time` (run 51023637360, judge): judge 5/6 (deterministic
+  3/6, against 2/6 for the R378 unnormalised session-stem arm at the same judge score), 10,944
+  prompt tokens (7,680 cached), CNY 0.0317. It is the strongest notes-only judge reading at 1.3
+  prompt tokens per question of the transcript arm it replaces and is the lane's default.
+- `eval/manifests/memory-lane-defaults.json` is confirmed with one arm per lane (`longmemeval-s`:
+  `cortex-notes-session-stem-time`, `locomo10`: `cortex-notes-stem-window-concise-time`), and the
+  workflow's `memory_layer` input defaults to `auto`, which resolves through it.
+- All four records replay byte for byte from the committed fixtures with no key and no store, and
+  run in `pnpm check`. The three paid runs cost CNY 0.0821 in total (cumulative CNY 0.6199); they
+  are fixture-sized mechanism readings (n = 6 / n = 5), not leaderboard cells.

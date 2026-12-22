@@ -12839,3 +12839,35 @@ window plus concise style reaches mean F1 0.6381 with 3 of 5 correct at 6,081 pr
 and CNY 0.0180, against the R376 transcript baseline 0.2696; on LongMemEval-S the concise
 style costs a judge point (4/6 to 3/6) because a terse "Not mentioned" loses the judge's
 wording check. Treat the style as a per-lane setting, not a global one.
+
+
+## R380 - Resolving relative dates at ingestion and per-lane defaults
+
+A memory statement written from a conversation keeps the conversation's own relative time words:
+"I went to a LGBTQ support group yesterday". Read the next day, "yesterday" no longer names the
+day it was spoken, and R379 answered LoCoMo q1 with the literal word instead of the date the
+statement prefix already carried. `normalizeRelativeTime(text, at)` (exported from
+`@agentix-e/microglia/protocol`) fixes the statement where the timestamp is still known:
+
+```ts
+import { normalizeRelativeTime } from '@agentix-e/microglia/protocol';
+normalizeRelativeTime('I went to a support group yesterday.', '1:56 pm on 8 May, 2023');
+// 'I went to a support group on 7 May 2023.'
+```
+
+Resolved against the timestamp: yesterday / today / tomorrow, the day before yesterday / the day
+after tomorrow, tonight / last night ("the night of <date>"), last|next <weekday>, N days ago, and
+last|this|next week (Monday-to-Sunday range), month and year. Ambiguous spans ("last weekend",
+"a few days ago", "recently") stay verbatim; an unreadable timestamp throws `RangeError` rather
+than guessing a date.
+
+Three presets apply the rewrite at ingestion: `cortex-notes-stem-window-time` (plain answer),
+`cortex-notes-stem-window-concise-time` (concise answer) and `cortex-notes-session-stem-time`
+(session digest). The neighbour window renders the same normalised turns.
+
+Per-lane defaults are now data in `eval/manifests/memory-lane-defaults.json`: LoCoMo runs
+`cortex-notes-stem-window-concise-time` (mean F1 0.8381, 4/5 correct, 6,093 prompt tokens, CNY
+0.0166) and LongMemEval-S runs `cortex-notes-session-stem-time` (judge 5/6, 3/6 deterministic,
+10,944 prompt tokens, CNY 0.0317). `memory-lanes.yml`'s `memory_layer` input defaults to `auto`,
+which resolves through that manifest for the lane being dispatched; any preset name still runs
+exactly that arm, and `none` keeps the empty-pack baseline.

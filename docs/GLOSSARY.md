@@ -5702,3 +5702,11 @@ clear it, while five of six primary tests are significant after Holm.
 - **concise answer style** - the `style: concise` arm setting that adds one sentence above `Answer:` asking for the shortest answering phrase; absent is `plain`, the R377/R378 prompt.
 - **answer style** - the prompt's requested reply shape, derived from the arm name on replay (`answerStyleOf`), never a separate record field.
 - **record-scoped recall** - the recall check's rule of rebuilding exactly the arms a stored record names, so a record written before a later arm existed still verifies byte for byte.
+
+
+## R380 - Time and default terms
+
+- **extraction-time date resolution** - rewriting a statement's relative time words ("yesterday") to absolute dates against the turn's timestamp before the statement is stored (`normalizeRelativeTime`, `protocol/time.ts`).
+- **time arm** - a preset with `time: true`; the three R380 presets store and render resolved dates.
+- **memory-lane default** - the arm `eval/manifests/memory-lane-defaults.json` names for one lane; `MEMORY_LANE_DEFAULTS` restates it and a test compares the two.
+- **auto memory layer** - the workflow's default `memory_layer` value: resolve to the measured arm for the lane being dispatched (explicit preset names and `none` still win).

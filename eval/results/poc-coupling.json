@@ -5,7 +5,7 @@
   "scanned": 417,
   "totals": {
     "modules": 417,
-    "lines": 162649,
+    "lines": 162642,
     "adapterLines": 1956,
     "deferredLines": 44172,
     "coupledShare": 0.2828
@@ -15,7 +15,7 @@
       "layer": "protocol",
       "productionModules": 25,
       "modules": 25,
-      "lines": 7904,
+      "lines": 7897,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -1335,5 +1335,5 @@
       "detail": "84 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 162649 production lines across 417 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 162642 production lines across 417 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
 }

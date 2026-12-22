@@ -1,0 +1,309 @@
+{
+  "schema": "microglia.memory-lane-dispatch/1",
+  "metric": "memory-lane-dispatch@ceiling-replay/1",
+  "lane": "longmemeval-s",
+  "arm": "cortex-notes-stem-window-time",
+  "evidence": "memory-only",
+  "model": "deepseek-flash",
+  "judge": true,
+  "ceiling": {
+    "calls": 24,
+    "cny": 3,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "answerMaxTokens": 4096,
+    "judgeMaxTokens": 512
+  },
+  "fixture": {
+    "sha256": "dd921a64aaf59e71c66ffdefe6e3dc7cba0c7005dd5957963249d6cf4a80556f",
+    "tasks": 6
+  },
+  "planned": 6,
+  "dispatched": 6,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "6f9b354f",
+      "promptSha256": "bca7e78c1b5f442c05109fec8fde5988e745e538a70807288ae0e06695bd990e",
+      "pack": {
+        "rendered": "- [2023/05/21 (Sun) 09:11] (answer_feb5200f) user: I've heard great things about Snake Plants, but I'm also curious about the ZZ Plant. Can you tell me more about its watering schedule and how often it needs to be fertilized? By the way, I've been doing some redecorating and recently repainted my bedroom walls a lighter shade of gray - it's made the room feel so much brighter!\n- [2023/05/21 (Sun) 09:11] (answer_feb5200f) assistant: The ZZ Plant is an excellent choice! It's a low-maintenance plant that's perfect for busy people or those new to plant care. **Watering Schedule:** The ZZ Plant is known for its ability to survive in extreme conditions, including neglect. It can go weeks without watering, making it perfect for those who tend to forget to water their plants (no judgment here!). Water your ZZ Plant when the soil feels dry to the touch, usually every 1-2 weeks in the summer and every 4-6 weeks in the winter. Make sure not to overwater, as this can lead to root rot. Water sparingly, and avoid getting water on the leaves to prevent fungal diseases. **Fertilization:** The ZZ Plant doesn't require frequent fertilization. Feed your plant with a balanced, water-soluble fertilizer (20-20-20) once a month during the growing season (spring and summer). Dilute the fertilizer to half the recommended strength to avoid burning the roots. You can skip fertilizing during the winter months when the plant is dormant. **Additional Tips:** * The ZZ Plant prefers well-draining soil and can thrive in a variety of potting mixes. * Avoid direct sunlight, as it can cause the leaves to become scorched. Low to medium indirect light is ideal. * Prune the plant to maintain its shape and encourage new growth. Remove any dead or damaged leaves to prevent the spread of disease. * The ZZ Plant is toxic to pets and humans if ingested, so keep it out of reach of curious critters and kids. It's great to hear that you've been redecorating and repainted your bedroom walls a lighter shade of gray! A fresh coat of paint can completely transform a room, making it feel brighter and more inviting. The lighter color will also help reflect any natural light, making the space feel more airy and spacious. Now, imagine adding a ZZ Plant to your bedroom to complement your new gray walls. The plant's dark green leaves will provide a beautiful contrast to the light background, creating a soothing and calming atmosphere.",
+        "ids": [
+          "6f9b354f#m0002",
+          "6f9b354f#m0003"
+        ]
+      },
+      "answer": {
+        "reply": "You repainted your bedroom walls a lighter shade of gray.",
+        "usage": {
+          "promptTokens": 629,
+          "cachedTokens": 384,
+          "completionTokens": 41
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 157,
+          "cachedTokens": 0,
+          "completionTokens": 12
+        },
+        "band": "peak",
+        "calls": 1,
+        "promptSha256": "144ea62f31f3673fcb03b4f307b97dd38cb704f55ed56cd22be0e4da0730a952"
+      },
+      "parsed": true,
+      "deterministicCorrect": true,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "75832dbd",
+      "promptSha256": "a52a7c932f6f706d24cf7e0b553696061302d2d719fe8dff1d764644642bf776",
+      "pack": {
+        "rendered": "- [2023/05/20 (Sat) 06:37] (answer_d87a6ef8) assistant: Certainly! Here’s a summary of recent advancements in deep learning for medical image analysis: 1. Multimodal Fusion - Integration of Modalities: Combining different types of medical imaging data (e.g., MRI, CT, PET) has become more sophisticated, leveraging multimodal deep learning to improve diagnostic accuracy and provide more comprehensive insights. - Cross-Modality Transfer: Techniques such as domain adaptation and cross-modal transfer learning help models generalize better across different imaging modalities. 2. Self-Supervised Learning - Pretraining with Unlabeled Data: Self-supervised learning methods are being used to pretrain models on large amounts of unlabeled medical images, which can then be fine-tuned on smaller labeled datasets. This helps in scenarios where annotated data is scarce. 3. Generative Models - Data Augmentation: Generative models like GANs (Generative Adversarial Networks) are being used to create synthetic medical images for data augmentation, improving the robustness of models and addressing the challenge of limited labeled data. - Image Synthesis: GANs and VAEs (Variational Autoencoders) are being utilized to synthesize realistic medical images for training and simulation purposes. 4. Explainability and Interpretability - Attention Mechanisms: Attention mechanisms and visualization techniques are being integrated to make deep learning models more interpretable, helping clinicians understand how decisions are made and ensuring trust in the model’s predictions. - Saliency Maps: Techniques for generating saliency maps and other interpretative tools are improving the transparency of deep learning models in medical imaging. 5. Transformers in Medical Imaging - Adapting Transformers: Transformers, originally popular in natural language processing, are being adapted for medical imaging tasks. Their ability to model long-range dependencies and capture complex patterns has shown promise in improving performance in various medical imaging applications. 6. 3D Imaging and Volume Analysis - Enhanced 3D Architectures: Advances in 3D convolutional networks and volumetric analysis have led to better performance in tasks such as tumor segmentation and organ delineation, providing more accurate and detailed insights from 3D medical scans. 7. Federated Learning - Privacy-Preserving Collaboration: Federated learning is being used to train models collaboratively across multiple institutions while keeping patient data decentralized, thus addressing privacy concerns and improving model generalizability across diverse datasets. 8. Integration with Clinical Workflows - Real-Time Analysis: Advances in real-time image analysis and integration with clinical workflows are making it easier to deploy deep learning models in practice, aiding in tasks such as automated diagnostics and decision support. 9. Personalized Medicine - Tailoring Models: There’s increasing focus on developing models that can be personalized to individual patients, taking into account their specific medical history and imaging characteristics to provide more accurate and tailored diagnoses. 10. Regulatory and Ethical Considerations - Compliance and Ethics: As deep learning models become more prevalent in medical settings, there’s a growing emphasis on ensuring that these systems meet regulatory standards and address ethical considerations, including bias and fairness in model predictions. These advancements reflect the ongoing evolution of deep learning in medical image analysis, focusing on improving accuracy, interpretability, and applicability in real-world clinical settings.\n- [2023/05/20 (Sat) 06:37] (answer_d87a6ef8) user: Can you recommend some popular datasets for training deep learning models in medical image analysis, specifically for segmentation tasks?",
+        "ids": [
+          "75832dbd#m0001",
+          "75832dbd#m0002"
+        ]
+      },
+      "answer": {
+        "reply": "Based on the topics in the conversation—medical image segmentation and recent deep-learning advances—I’d recommend looking at:\n\n**Conferences / proceedings**\n- **MICCAI** (Medical Image Computing and Computer Assisted Intervention)—especially recent 2022–2023 proceedings and segmentation challenges/workshops.\n- **MIDL** (Medical Imaging with Deep Learning)—good for recent methodological work on self-supervised learning, transformers, and 3D segmentation.\n- **IEEE ISBI**—medical imaging and segmentation methods.\n- **SPIE Medical Imaging**—applied medical imaging and clinical translation.\n- **Medical-imaging workshops at CVPR/ICCV/NeurIPS/ICML**—useful for transformer, generative, and federated-learning methods.\n\n**Journals**\n- **Medical Image Analysis**\n- **IEEE Transactions on Medical Imaging (TMI)**\n- **Radiology: Artificial Intelligence**\n- **Journal of Medical Imaging**\n\n**Topics to search in recent papers**\n- Transformer-based and 3D/volumetric segmentation\n- Self-supervised pretraining for limited labeled medical data\n- GAN/VAE-based image synthesis and augmentation\n- Federated learning for privacy-preserving collaboration\n- Explainability/saliency/attention in medical imaging\n- Multimodal fusion and clinical-workflow integration\n\nI don’t have specific paper titles in the remembered notes, but for segmentation specifically I’d start with recent **MICCAI**, **MIDL**, and **ISBI** proceedings and **Medical Image Analysis / IEEE TMI** papers on 3D segmentation, transformers, self-supervised learning, and federated learning.",
+        "usage": {
+          "promptTokens": 800,
+          "cachedTokens": 640,
+          "completionTokens": 1186
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "Yes",
+        "usage": {
+          "promptTokens": 520,
+          "cachedTokens": 0,
+          "completionTokens": 40
+        },
+        "band": "peak",
+        "calls": 1,
+        "promptSha256": "1a25308e17fc6a38927bc5fa70bde535460caf84ec89034c4c1e2f720db4d3b1"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0017,
+      "cny": 0.0122
+    },
+    {
+      "id": "8077ef71",
+      "promptSha256": "54151ba78458a3a3022cf76ea2f99a1784baff292b8f3d60bfc6379f250f8a05",
+      "pack": {
+        "rendered": "- [2022/03/09 (Wed) 04:12] (answer_0dd54b7c_1) user: I'm looking to plan out my schedule for the upcoming week. I have a few commitments already, but I want to make sure I don't overbook myself. By the way, I just got back from a networking event that ran from 6 PM to 8 PM on 9 March 2022, and I'm feeling a bit drained. Can you help me organize my tasks and appointments for the next few days?\n- [2022/03/09 (Wed) 04:12] (answer_0dd54b7c_1) assistant: I'd be happy to help you plan out your schedule for the week. First, let's take into account your current state - you're feeling drained after the networking event, so it's essential to prioritize self-care and make sure you're not overcommitting yourself. To get started, can you tell me about your existing commitments for the week? What do you already have planned, and when are those commitments scheduled? Also, what are your top priorities for the week? Are there any tasks or projects that you need to focus on, or any deadlines you're working towards? Lastly, what kind of tasks do you find most energizing and enjoyable, and which ones tend to drain your energy? This will help me suggest a schedule that balances your commitments with your energy levels and priorities.\n- [2022/03/09 (Wed) 04:12] (answer_0dd54b7c_1) user: I have a meeting at 2 PM on Tuesday, and I also need to work on a project that's due by the end of the week. As for energizing tasks, I find that exercising and meal-prepping give me a lot of energy.\n- [2022/03/09 (Wed) 04:12] (answer_0dd54b7c_1) assistant: Let's break down your schedule for the week. Considering you're feeling drained on 9 March 2022, I recommend taking it easy the night of 9 March 2022 and getting a good night's rest. You can use on 10 March 2022 (Monday) to recharge and focus on self-care. Here's a suggested plan for the next few days: **Monday** * Morning: Sleep in and take your time getting ready * Afternoon: Fit in a energizing activity, such as a workout or a walk/jog * Late Afternoon: Meal-prep for the next few days to save time and energy * Evening: Relax and unwind with a book, movie, or a calming activity **Tuesday** * Morning: Focus on your project work (try to get a good chunk done before your meeting) * 2 PM: Attend your meeting * Afternoon: Continue working on your project, taking breaks as needed * Evening: Review your progress and plan your next steps for the project **Wednesday** * Morning: Dedicated project work time * Afternoon: Take a break and fit in another energizing activity (e.g., exercise, yoga, or a creative pursuit) * Evening: Continue working on your project or review what you've accomplished so far **Thursday** * Morning: Project work * Afternoon: Review and finalize your project (aim to complete it by the end of the day) * Evening: Relax and celebrate completing your project! **Friday** * Take the day to relax, catch up on any remaining tasks, or plan for the weekend This schedule allows you to pace yourself, prioritize your project, and make time for energizing activities to help you stay motivated and focused. Feel free to adjust it as needed to suit your preferences and energy levels. How does this look to you?",
+        "ids": [
+          "8077ef71#m0000",
+          "8077ef71#m0001",
+          "8077ef71#m0002",
+          "8077ef71#m0003"
+        ]
+      },
+      "answer": {
+        "reply": "About 25 days had elapsed (26 calendar dates earlier: 9 March to 4 April).",
+        "usage": {
+          "promptTokens": 871,
+          "cachedTokens": 0,
+          "completionTokens": 1085
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 243,
+          "cachedTokens": 0,
+          "completionTokens": 262
+        },
+        "band": "peak",
+        "calls": 1,
+        "promptSha256": "d72a7d80ff535d1a63ed9102b13d34f95525c33006e0355917a64de1158076e6"
+      },
+      "parsed": true,
+      "deterministicCorrect": true,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.002,
+      "cny": 0.0144
+    },
+    {
+      "id": "89527b6b",
+      "promptSha256": "6596630a728c39a219a0fa797fc24ba90dfe2425d602a8203e4efa542fd2f25b",
+      "pack": {
+        "rendered": "- [2023/05/21 (Sun) 10:20] (answer_sharegpt_YkWn1Ne_0) user: pretend you're an author, write a children's book about dinosaurs. the book will include images of the dinosaurs. Wherever it's appropriate to insert an image, insert the image by writing the image title and an elaborate description of the image in the format \"::title:: == ::description::\"\n- [2023/05/21 (Sun) 10:20] (answer_sharegpt_YkWn1Ne_0) assistant: \"The Amazing Adventures of Dinosaurs\" Once upon a time, in a land far, far away, there lived a group of incredible creatures called dinosaurs. These fascinating creatures roamed the earth, ruled the skies, and swam in the oceans. Join us on a journey to discover the exciting world of dinosaurs and learn about their incredible abilities and traits. Chapter 1: The Mighty T-Rex The T-Rex was a giant dinosaur that lived millions of years ago. It was one of the largest carnivorous dinosaurs that ever lived, and it had sharp teeth and strong jaws that could crush anything in its path. ::T-Rex Image:: == A large, fierce-looking T-Rex stands on its hind legs, roaring loudly with its sharp teeth showing. The T-Rex has a green scaly body, with small arms, and a long tail to help it balance. In the background, there is a lush forest with tall trees. Chapter 2: The Flying Pterodactyl The Pterodactyl was a flying dinosaur that lived in the skies. It had large wings that helped it soar high above the ground, and a sharp beak to catch its prey. ::Pterodactyl Image:: == A Pterodactyl is shown in mid-flight, with its wings spread wide and its sharp beak open. The Pterodactyl has a green scaly body and long, thin legs. The background is a beautiful blue sky with fluffy clouds. Chapter 3: The Swimming Plesiosaur The Plesiosaur was a dinosaur that lived in the oceans. It had a long neck and powerful flippers that helped it swim gracefully through the water. ::Plesiosaur Image:: == A Plesiosaur is shown swimming in the ocean, with its long neck and flippers in motion. The Plesiosaur has a blue scaly body, and its eyes are fixed on something in the distance. In the background, there are colorful fish swimming along with it and the sun shining brightly. Chapter 4: The Cuddly Triceratops The Triceratops was a herbivorous dinosaur with a large head and three horns. It was a gentle giant that lived on the land and ate only plants. ::Triceratops Image:: == A Triceratops is shown grazing in a field, surrounded by tall green grasses. The Triceratops has a brown scaly body, with a large head and three horns. Its eyes are closed, and it looks happy and content. In the background, there is a beautiful sunset with orange and pink clouds. The end This was just the beginning of our journey through the amazing world of dinosaurs. There are many more incredible creatures to discover, and we hope you enjoyed learning about these fascinating creatures.",
+        "ids": [
+          "89527b6b#m0000",
+          "89527b6b#m0001"
+        ]
+      },
+      "answer": {
+        "reply": "The Plesiosaur’s scaly body was blue.",
+        "usage": {
+          "promptTokens": 802,
+          "cachedTokens": 640,
+          "completionTokens": 38
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 191,
+          "cachedTokens": 0,
+          "completionTokens": 12
+        },
+        "band": "peak",
+        "calls": 1,
+        "promptSha256": "aa186d6cf8f9a554585f83e7d2088f8c9ee64845bac4575337000e2a880a1bdf"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "a2f3aa27",
+      "promptSha256": "d1d8a7242445f99fc65b7c2744334fea15bd4b230a31eac0c559a16add4af222",
+      "pack": {
+        "rendered": "- [2023/05/28 (Sun) 06:23] (answer_5126c02d_1) user: I've been doing some of these already, like posting regularly and using a consistent aesthetic. It's great to know I'm on the right track. Speaking of which, I'm curious to know if there's a way to see which posts are performing well and which ones aren't. Do you know if Instagram Insights can help me with that? And by the way, I've got 1250 followers on Instagram now, so it'd be great to get some insights on how to optimize my content for them.\n- [2023/05/28 (Sun) 06:23] (answer_5126c02d_1) assistant: Congratulations on reaching 1250 followers! That's a great milestone! Yes, Instagram Insights is a fantastic tool to help you track your performance and understand what's working and what's not. Insights provides you with data on your account's performance, including: 1. **Account metrics**: Follower growth, reach, and engagement rates. 2. **Content metrics**: Performance of individual posts, including likes, comments, saves, and engagement rates. 3. **Audience metrics**: Demographics, interests, and behaviors of your followers. To access Instagram Insights, make sure your account is set to a Business or Creator profile. Then, follow these steps: 1. Open the Instagram app and navigate to your profile page. 2. Tap the three horizontal lines ( Settings) on the top-right corner. 3. Tap \"Insights\" from the menu. In Insights, you'll find several sections: 1. **Overview**: A summary of your account's performance over the past 7 days. 2. **Content**: A detailed view of your individual posts, including metrics like engagement rate, reach, and impressions. 3. **Audience**: Demographic information about your followers, including age, gender, location, and interests. 4. **Reach**: A breakdown of how many people saw your posts and how they interacted with them. To get the most out of Insights, focus on the following metrics: 1. **Engagement rate**: The percentage of followers who engaged with your post (likes, comments, saves, etc.). 2. **Reach**: The number of unique users who saw your post. 3. **Save rate**: The percentage of users who saved your post. 4. **Top-performing content**: Identify the types of posts that perform well and create more content like that. Now, to optimize your content for your 1250 followers, consider the following: 1. **Post types**: Analyze which types of posts (photos, videos, IGTV, Reels) perform better with your audience. 2. **Content themes**: Identify the topics or themes that resonate with your audience and create more content around those. 3. **Hashtags**: Use relevant hashtags that your audience is interested in to increase visibility. 4. **Timing**: Experiment with different posting times to see when your audience is most active. 5. **Captions and CTAs**: Craft engaging captions and use CTAs to encourage interaction. By analyzing your Insights and adjusting your content strategy accordingly, you'll be able to: * Increase engagement and reach * Attract new followers * Improve your content's overall performance Remember, Insights is a powerful tool, but it's up to you to interpret the data and make informed decisions about your content strategy. Do you have any specific questions about using Instagram Insights or optimizing your content for your audience?",
+        "ids": [
+          "a2f3aa27#m0002",
+          "a2f3aa27#m0003"
+        ]
+      },
+      "answer": {
+        "reply": "The last count you mentioned was **1,250 followers** on May 28. I don’t have a more recent follower count from our conversation.",
+        "usage": {
+          "promptTokens": 836,
+          "cachedTokens": 640,
+          "completionTokens": 152
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "No",
+        "usage": {
+          "promptTokens": 160,
+          "cachedTokens": 0,
+          "completionTokens": 45
+        },
+        "band": "peak",
+        "calls": 1,
+        "promptSha256": "c6804c355cb80897e94a40763bb71d783ac1e9d05fc61d0ce684961b0792d3c2"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "no",
+      "judgeCorrect": false,
+      "metric": null,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "edced276",
+      "promptSha256": "5e4cf9d0556a6b366aff33fc3fa6093157111410aa45d553b53504206a67b99d",
+      "pack": {
+        "rendered": "- [2023/05/20 (Sat) 18:06] (answer_60e8941a_2) user: I'm thinking of planning another trip soon and I was wondering if you could help me with some budgeting tips. By the way, I recently got back from a solo trip to New York City for five days and I was able to save a lot by staying at a hostel and eating at local cafes.\n- [2023/05/20 (Sat) 18:06] (answer_60e8941a_2) assistant: Congratulations on your recent solo trip to New York City! That's amazing that you were able to save money by staying at a hostel and eating at local cafes. Those are great budgeting tips right there! I'd be happy to help you with more budgeting tips for your next trip. Here are a few general tips to get you started: 1. **Set a realistic budget**: Decide how much you can afford to spend on your trip and stick to it. Consider all expenses, including transportation, accommodation, food, activities, and miscellaneous costs. 2. **Plan ahead**: Booking flights, accommodation, and activities well in advance can help you save money. Many airlines, hotels, and tour operators offer early bird discounts or promotions. 3. **Accommodation**: As you've already experienced, staying at a hostel can be a cost-effective option. You can also consider Airbnb, guesthouses, or budget hotels. 4. **Food**: Eating at local cafes, street food stalls, or cooking your own meals can be a great way to save money. You can also consider buying snacks or sandwiches at a local market instead of eating at restaurants for every meal. 5. **Transportation**: Research affordable transportation options, such as public transportation, walking, or cycling. You can also consider budget airlines or buses for longer trips. 6. **Free activities**: Research free activities and attractions in your destination, such as parks, museums, or walking tours. 7. **Budgeting apps**: Consider using budgeting apps like Trail Wallet, Budget Your Trip, or Mint to track your expenses and stay on top of your spending. 8. **Currency exchange**: If you're traveling internationally, consider using a credit card or debit card with no foreign transaction fees, or exchange your money at a currency exchange office instead of at the airport. 9. **Pack smart**: Packing light can save you money on baggage fees, and bringing a reusable water bottle and snacks can reduce your expenses on food and drinks. 10. **Be flexible**: Be open to changes in your itinerary or accommodation plans if it means saving money. And don't be afraid to ask locals for tips on affordable options! What's your next destination, and what's your estimated budget for the trip? I can provide more tailored tips and advice based on your specific travel plans!\n- [2023/05/20 (Sat) 18:06] (answer_60e8941a_2) user: I'm thinking of going to Europe, probably Paris or Rome, but I'm not sure yet. I've always wanted to visit the Louvre and try some authentic Italian food. Do you think hostels are a good option in Europe as well?",
+        "ids": [
+          "edced276#m0000",
+          "edced276#m0001",
+          "edced276#m0002"
+        ]
+      },
+      "answer": {
+        "reply": "I don’t have enough information to answer the total. The notes say you spent **5 days in New York City**, but they don’t mention how many days you spent in Hawaii. So the total for Hawaii + NYC cannot be determined from the remembered conversation.",
+        "usage": {
+          "promptTokens": 765,
+          "cachedTokens": 512,
+          "completionTokens": 134
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "no",
+        "usage": {
+          "promptTokens": 204,
+          "cachedTokens": 0,
+          "completionTokens": 26
+        },
+        "band": "peak",
+        "calls": 1,
+        "promptSha256": "e5fa253a73e101692b016372d562660de17935feb1a5433387334b61ae558a95"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "no",
+      "judgeCorrect": false,
+      "metric": null,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    }
+  ],
+  "totals": {
+    "tasks": 6,
+    "planned": 6,
+    "dispatched": 6,
+    "skipped": 0,
+    "answered": 6,
+    "parseFailures": 0,
+    "correct": 4,
+    "accuracy": 0.6667,
+    "deterministicCorrect": 2,
+    "judgeCorrect": 4,
+    "metricMean": null,
+    "calls": 12,
+    "promptTokens": 6178,
+    "cachedTokens": 2816,
+    "completionTokens": 3033,
+    "usd": 0.0047,
+    "cny": 0.0338
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "judgeComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell",
+    "LongMemEval-S official scoring is an LLM judge; --judge sends the ported prompt to the dispatch model, which is recorded but is not the official judge",
+    "LoCoMo is scored with the official deterministic F1 at the declared 0.5 threshold and sends no judge call",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it",
+    "the cortex arm ingests one verbatim memory item per transcript turn (no model call) and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store",
+    "cortex's admission gate decides which rows are visible: an item whose value is under the gate is withheld at open, and the pack reflects the rows that survived",
+    "the transcript is withheld in this arm: the rendered memory notes are the only evidence the answer sees",
+    "relative time words are rewritten against each turn's timestamp at ingestion (protocol/time.ts); ambiguous spans such as \"last weekend\" or \"a few days ago\" are left verbatim",
+    "the arm is a treatment, not a leaderboard cell: the fixture is a six-question and five-question excerpt, so a delta between arms is a mechanism reading at that size",
+    "this arm's configuration: granularity=turn retrieval=stemmed limit=8 maxChars=4000 window=1 time=normalized"
+  ]
+}
