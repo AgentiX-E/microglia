@@ -71,8 +71,17 @@ export const MEMORY_LANE_CALL_CEILING = 24;
 export const MEMORY_LANE_COST_CEILING_CNY = 3;
 /** The fixed conversion used across this repository's bills ($5.21526 = CNY 37.5499). */
 export const CNY_PER_USD = 7.2;
-export const MEMORY_LANE_ANSWER_MAX_TOKENS = 200;
-export const MEMORY_LANE_JUDGE_MAX_TOKENS = 32;
+/**
+ * Answer and judge allowances.
+ *
+ * The first paid pilot (`poc-memory-lane-dispatch-r376-pilot`) ran with 200 answer tokens and
+ * produced an empty content for 2 of 6 questions while every one of the other four hit the cap:
+ * the endpoint's default thinking consumed the whole allowance before the answer began. 1024
+ * answer tokens and 512 judge tokens leave room for the thinking block and a complete answer,
+ * and the worst-case ceiling still prices every one of those tokens at the peak output rate.
+ */
+export const MEMORY_LANE_ANSWER_MAX_TOKENS = 1024;
+export const MEMORY_LANE_JUDGE_MAX_TOKENS = 512;
 /** The arm every P0b dispatch runs: the lane's own transcript, no distilled memory pack. */
 export const DISPATCH_ARM_EMPTY = 'no-memory-baseline';
 /** The only credential a memory-lane dispatch reads, by name. */
@@ -169,6 +178,10 @@ export type MemoryLaneDispatchRecord = {
     readonly calls: number;
     readonly cny: number;
     readonly cnyPerUsd: number;
+  };
+  readonly generation: {
+    readonly answerMaxTokens: number;
+    readonly judgeMaxTokens: number;
   };
   readonly fixture: {
     readonly sha256: string;
@@ -507,6 +520,10 @@ export function buildMemoryLaneDispatchRecord(
     model,
     judge: spec.judge,
     ceiling: { calls: ceiling.calls, cny: ceiling.cny, cnyPerUsd: CNY_PER_USD },
+    generation: {
+      answerMaxTokens: MEMORY_LANE_ANSWER_MAX_TOKENS,
+      judgeMaxTokens: MEMORY_LANE_JUDGE_MAX_TOKENS,
+    },
     fixture: { sha256: fixtureSha256, tasks: tasks.length },
     planned,
     dispatched,
@@ -748,6 +765,7 @@ export function memoryLaneDispatchLines(record: MemoryLaneDispatchRecord): strin
   return [
     `[memory-lane-dispatch] lane=${record.lane} arm=${record.arm} model=${record.model} judge=${formatBool(record.judge)}`,
     `[memory-lane-dispatch] ceiling calls=${String(record.ceiling.calls)} cny=${record.ceiling.cny.toFixed(4)} cnyPerUsd=${record.ceiling.cnyPerUsd.toFixed(1)}`,
+    `[memory-lane-dispatch] generation answerMaxTokens=${String(record.generation.answerMaxTokens)} judgeMaxTokens=${String(record.generation.judgeMaxTokens)}`,
     `[memory-lane-dispatch] fixture sha256=${record.fixture.sha256} tasks=${String(record.fixture.tasks)} planned=${String(record.planned)} dispatched=${String(record.dispatched)} skipped=${String(record.skipped)} stop=${record.stop}`,
     `[memory-lane-dispatch] items answered=${String(record.totals.answered)} parseFailures=${String(record.totals.parseFailures)} correct=${String(record.totals.correct)} accuracy=${record.totals.accuracy.toFixed(4)} deterministicCorrect=${String(record.totals.deterministicCorrect)} judgeCorrect=${record.totals.judgeCorrect === null ? 'null' : String(record.totals.judgeCorrect)} metricMean=${formatNullable(record.totals.metricMean, 4)}`,
     `[memory-lane-dispatch] spend calls=${String(record.totals.calls)} promptTokens=${String(record.totals.promptTokens)} cachedTokens=${String(record.totals.cachedTokens)} completionTokens=${String(record.totals.completionTokens)} usd=${record.totals.usd.toFixed(4)} cny=${record.totals.cny.toFixed(4)}`,

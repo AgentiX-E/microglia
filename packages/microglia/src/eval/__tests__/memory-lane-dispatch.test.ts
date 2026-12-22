@@ -562,7 +562,7 @@ describe('record builder over synthetic fixtures', () => {
     ).toThrow('memory lane fixture is not JSON');
   });
 
-  it('prints six deterministic readback lines', () => {
+  it('prints seven deterministic readback lines', () => {
     const text = lmeFixture([lmeRow()]);
     const record = buildMemoryLaneDispatchRecord(
       specFor('longmemeval-s', text),
@@ -573,6 +573,7 @@ describe('record builder over synthetic fixtures', () => {
     expect(memoryLaneDispatchLines(record)).toEqual([
       `[memory-lane-dispatch] lane=longmemeval-s arm=${DISPATCH_ARM_EMPTY} model=deepseek-flash judge=false`,
       '[memory-lane-dispatch] ceiling calls=24 cny=3.0000 cnyPerUsd=7.2',
+      '[memory-lane-dispatch] generation answerMaxTokens=1024 judgeMaxTokens=512',
       `[memory-lane-dispatch] fixture sha256=${sha(text)} tasks=1 planned=1 dispatched=1 skipped=0 stop=completed`,
       '[memory-lane-dispatch] items answered=1 parseFailures=0 correct=1 accuracy=1.0000 deterministicCorrect=1 judgeCorrect=null metricMean=null',
       '[memory-lane-dispatch] spend calls=1 promptTokens=1000 cachedTokens=100 completionTokens=500 usd=0.0004 cny=0.0029',
@@ -590,7 +591,7 @@ describe('record builder over synthetic fixtures', () => {
     );
     const lmeLines = memoryLaneDispatchLines(lmeRecord);
     expect(lmeLines[0]).toContain('judge=true');
-    expect(lmeLines[3]).toContain('judgeCorrect=1');
+    expect(lmeLines[4]).toContain('judgeCorrect=1');
     const locoText = locomoFixture();
     const locoRecord = buildMemoryLaneDispatchRecord(
       specFor('locomo10', locoText, { limit: 1 }),
@@ -599,9 +600,9 @@ describe('record builder over synthetic fixtures', () => {
       'completed',
     );
     const locoLines = memoryLaneDispatchLines(locoRecord);
-    expect(locoLines[3]).toContain('judgeCorrect=null');
-    expect(locoLines[3]).toContain('metricMean=1.0000');
-    expect(locoLines[4]).toContain('calls=1');
+    expect(locoLines[4]).toContain('judgeCorrect=null');
+    expect(locoLines[4]).toContain('metricMean=1.0000');
+    expect(locoLines[5]).toContain('calls=1');
   });
 
   it('replays from stored replies and catches tampering or schema drift', () => {
@@ -662,7 +663,7 @@ describe('paid dispatch over a real loopback provider', () => {
         expect(requests).toHaveLength(2);
         expect(requests[0]?.model).toBe('deepseek-flash');
         expect(requests[0]?.temperature).toBe(0);
-        expect(requests[0]?.max_tokens).toBe(200);
+        expect(requests[0]?.max_tokens).toBe(1024);
         expect(requests[0]?.messages[0]?.role).toBe('user');
         expect(prompts[0]).toContain('Question (asked at ');
         expect(prompts[0]).not.toContain('Memory notes:');
@@ -684,7 +685,7 @@ describe('paid dispatch over a real loopback provider', () => {
         expect(record.verdicts.ceilingRespected).toBe(true);
         expect(record.verdicts.planComplete).toBe(true);
         expect(JSON.stringify(replayMemoryLaneDispatch(record, longMemText))).toBe(JSON.stringify(record));
-        expect(memoryLaneDispatchLines(record)).toHaveLength(6);
+        expect(memoryLaneDispatchLines(record)).toHaveLength(7);
       },
     );
   });
@@ -763,7 +764,7 @@ describe('paid dispatch over a real loopback provider', () => {
           limit: 2,
         });
         expect(requests).toHaveLength(4);
-        expect(requests[1]?.max_tokens).toBe(32);
+        expect(requests[1]?.max_tokens).toBe(512);
         expect(prompts[1]).toBe(
           longMemEvalJudgePrompt(tasks[0]!, parseMemoryLaneCandidate(tasks[0]!.answer)!),
         );
@@ -934,7 +935,7 @@ describe('paid dispatch over a real loopback provider', () => {
           now: () => OFF_PEAK,
           model: 'deepseek-flash',
           judge: true,
-          ceiling: { calls: 24, cny: 0.003 },
+          ceiling: { calls: 24, cny: 0.012 },
           limit: 1,
         });
         expect(requests).toHaveLength(1);
