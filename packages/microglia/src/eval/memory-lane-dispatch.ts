@@ -1,0 +1,756 @@
+/**
+ * Paid dispatch for the two memory lanes, under a pre-registered ceiling, with a replayable record.
+ *
+ * P0a built the lane adapters without a model call. This module is the other half a paid run needs:
+ * it turns the five-method lane contract into a sequence of calls whose spend is bounded before each
+ * call, whose credentials come from the environment rather than the source, and whose record can be
+ * replayed byte for byte from the stored replies without touching the network.
+ *
+ * ## The ceiling is checked before the call, not after the invoice
+ *
+ * Two ceilings are pre-registered: HTTP attempts (`calls`) and CNY (`cny`). A call is refused when
+ * the attempt count is already at its ceiling, and it is refused when the **worst-case** cost of the
+ * call would overshoot the CNY ceiling. The worst case is an upper bound rather than an estimate:
+ * BPE tokens are never more numerous than the characters that produced them, the prompt is priced at
+ * the peak miss rate (the more expensive of the two bands), the completion allowance is priced at the
+ * peak output rate, and a fixed framing allowance covers the chat template. A run therefore cannot
+ * spend more than the ceiling it was given unless the provider bills tokens it did not receive.
+ *
+ * ## The record is a pure function of what the provider said
+ *
+ * Every derived field — parsed answer, deterministic check, judge verdict, item metric, per-band
+ * bill, totals and verdicts — is recomputed from the stored replies, token usage and billing band.
+ * The fixture bytes and prompts are hashed into the record, so `replayMemoryLaneDispatch` refuses a
+ * fixture that moved and returns a record that differs byte for byte from a tampered field. CI runs
+ * that replay with no key present; the paid run itself runs the same replay before it uploads.
+ *
+ * ## What this module does not claim
+ *
+ * The arm carries an empty memory pack. This is the dispatch-path verification arm: it proves the
+ * keys, the ceiling, the parser, the scorer and the replay work against a real endpoint, and it is
+ * not a statement about the memory mechanism or a leaderboard cell. LongMemEval-S's official score
+ * is an LLM judge on gpt-4o; `--judge` sends the ported official prompt to the dispatch model, which
+ * is recorded as the judge model and is not claimed to be the official judge.
+ */
+import { createHash } from 'node:crypto';
+import { MicrogliaError } from '@agentix-e/microglia';
+import {
+  EMPTY_BANDED,
+  RATE_CARD,
+  addUsage,
+  bandOf,
+  bandsFor,
+  billOf,
+  type BandedUsage,
+  type RateBand,
+  type TokenUsage,
+} from './cost.js';
+import {
+  LOCOMO_LANE,
+  LONG_MEM_EVAL_LANE,
+  locomoItemMetric,
+  locomoTasks,
+  longMemEvalDeterministicCheck,
+  longMemEvalJudgePrompt,
+  longMemEvalTasks,
+  parseMemoryLaneCandidate,
+  renderLocomoPrompt,
+  renderLongMemEvalPrompt,
+  scoreLocomoCandidate,
+  type LocomoTask,
+  type LongMemEvalTask,
+  type MemoryLanePack,
+} from './memory-lane-adapters.js';
+import { LlmClient, restModelOf, type ChatReply } from './model-client.js';
+
+export const MEMORY_LANE_DISPATCH_SCHEMA = 'microglia.memory-lane-dispatch/1';
+export const MEMORY_LANE_DISPATCH_METRIC = 'memory-lane-dispatch@ceiling-replay/1';
+/** HTTP attempts a memory-lane dispatch may spend when its preregistration names none. */
+export const MEMORY_LANE_CALL_CEILING = 24;
+/** CNY a memory-lane dispatch may spend when its preregistration names none. */
+export const MEMORY_LANE_COST_CEILING_CNY = 3;
+/** The fixed conversion used across this repository's bills ($5.21526 = CNY 37.5499). */
+export const CNY_PER_USD = 7.2;
+export const MEMORY_LANE_ANSWER_MAX_TOKENS = 200;
+export const MEMORY_LANE_JUDGE_MAX_TOKENS = 32;
+/** The arm every P0b dispatch runs: the lane's own transcript, no distilled memory pack. */
+export const DISPATCH_ARM_EMPTY = 'no-memory-baseline';
+/** The only credential a memory-lane dispatch reads, by name. */
+export const DISPATCH_CREDENTIAL_NAME = 'DEEPSEEK_API_KEY';
+
+const CHAT_FRAMING_TOKENS = 64;
+const EMPTY_PACK: MemoryLanePack = { rendered: '', ids: [] };
+
+export type MemoryLaneName = typeof LONG_MEM_EVAL_LANE | typeof LOCOMO_LANE;
+export const MEMORY_LANE_NAMES: readonly MemoryLaneName[] = [LONG_MEM_EVAL_LANE, LOCOMO_LANE];
+export type MemoryLaneTask = LongMemEvalTask | LocomoTask;
+
+export type DispatchStop = 'completed' | 'call-ceiling' | 'cost-ceiling';
+export type JudgeVerdict = 'yes' | 'no' | 'unparsed';
+
+export type DispatchTurnInput = {
+  readonly reply: string;
+  readonly usage: TokenUsage;
+  readonly band: RateBand;
+  readonly calls: number;
+};
+
+export type RawDispatchItem = {
+  readonly taskId: string;
+  readonly answer: DispatchTurnInput;
+  readonly judge?: DispatchTurnInput;
+};
+
+export type DispatchCeiling = {
+  readonly calls: number;
+  readonly cny: number;
+};
+
+export type DispatchSpec = {
+  readonly lane: MemoryLaneName;
+  readonly arm: string;
+  readonly model: string;
+  readonly judge: boolean;
+  readonly ceiling: DispatchCeiling;
+  readonly fixtureSha256: string;
+  readonly limit?: number;
+};
+
+export type DispatchItemRecord = {
+  readonly id: string;
+  readonly promptSha256: string;
+  readonly answer: DispatchTurnInput;
+  readonly judge?: DispatchTurnInput & { readonly promptSha256: string };
+  readonly parsed: boolean;
+  readonly deterministicCorrect: boolean;
+  readonly judgeVerdict: JudgeVerdict | null;
+  readonly judgeCorrect: boolean | null;
+  readonly metric: number | null;
+  readonly correct: boolean;
+  readonly usd: number;
+  readonly cny: number;
+};
+
+export type DispatchTotals = {
+  readonly tasks: number;
+  readonly planned: number;
+  readonly dispatched: number;
+  readonly skipped: number;
+  readonly answered: number;
+  readonly parseFailures: number;
+  readonly correct: number;
+  readonly accuracy: number;
+  readonly deterministicCorrect: number;
+  readonly judgeCorrect: number | null;
+  readonly metricMean: number | null;
+  readonly calls: number;
+  readonly promptTokens: number;
+  readonly cachedTokens: number;
+  readonly completionTokens: number;
+  readonly usd: number;
+  readonly cny: number;
+};
+
+export type DispatchVerdicts = {
+  readonly ceilingRespected: boolean;
+  readonly planComplete: boolean;
+  readonly judgeComplete: boolean;
+  readonly promptsHashed: boolean;
+};
+
+export type MemoryLaneDispatchRecord = {
+  readonly schema: typeof MEMORY_LANE_DISPATCH_SCHEMA;
+  readonly metric: typeof MEMORY_LANE_DISPATCH_METRIC;
+  readonly lane: MemoryLaneName;
+  readonly arm: string;
+  readonly model: string;
+  readonly judge: boolean;
+  readonly ceiling: {
+    readonly calls: number;
+    readonly cny: number;
+    readonly cnyPerUsd: number;
+  };
+  readonly fixture: {
+    readonly sha256: string;
+    readonly tasks: number;
+  };
+  readonly planned: number;
+  readonly dispatched: number;
+  readonly skipped: number;
+  readonly stop: DispatchStop;
+  readonly items: readonly DispatchItemRecord[];
+  readonly totals: DispatchTotals;
+  readonly verdicts: DispatchVerdicts;
+  readonly limitations: readonly string[];
+};
+
+export const DISPATCH_LIMITATIONS: readonly string[] = [
+  'the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell',
+  'the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism',
+  'LongMemEval-S official scoring is an LLM judge; --judge sends the ported prompt to the dispatch model, which is recorded but is not the official judge',
+  'LoCoMo is scored with the official deterministic F1 at the declared 0.5 threshold and sends no judge call',
+  'cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion',
+  'the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it',
+];
+
+function sha256Hex(text: string): string {
+  return createHash('sha256').update(text, 'utf8').digest('hex');
+}
+
+function round4(value: number): number {
+  return Math.round(value * 10000) / 10000;
+}
+
+function formatBool(value: boolean): string {
+  return value ? 'true' : 'false';
+}
+
+function formatNullable(value: number | null, digits: number): string {
+  return value === null ? 'null' : value.toFixed(digits);
+}
+
+/** Validate a lane name; refuses any string the dispatch does not know. */
+export function memoryLaneNameOf(value: string): MemoryLaneName {
+  if (value === LONG_MEM_EVAL_LANE) return LONG_MEM_EVAL_LANE;
+  if (value === LOCOMO_LANE) return LOCOMO_LANE;
+  throw new RangeError(`unknown memory lane: ${value}`);
+}
+
+/** The registered key, read from the environment by name; refuses an empty value without printing one. */
+export function dispatchCredential(env: Readonly<Record<string, string | undefined>>): string {
+  const value = env[DISPATCH_CREDENTIAL_NAME];
+  if (value === undefined || value.trim() === '') {
+    throw new RangeError(`${DISPATCH_CREDENTIAL_NAME} is required for a paid memory lane dispatch`);
+  }
+  return value;
+}
+
+/** A model id that the committed rate card can price; the provider prefix is translated first. */
+export function pricedDispatchModel(model: string): string {
+  const resolved = restModelOf(model).sent;
+  if (bandsFor(resolved) === undefined) {
+    throw new RangeError(`model ${model} is not priced on ${RATE_CARD.name}`);
+  }
+  return resolved;
+}
+
+/**
+ * The worst-case CNY one call can cost: every prompt character as a token at the peak miss rate,
+ * the full completion allowance at the peak output rate, plus a fixed chat-framing allowance.
+ * Rounded up to six decimals so the bound stays a bound after rounding.
+ */
+export function worstCaseCallCny(promptChars: number, maxTokens: number, model: string): number {
+  if (!Number.isInteger(promptChars) || promptChars < 0) {
+    throw new RangeError('promptChars must be a non-negative integer');
+  }
+  if (!Number.isInteger(maxTokens) || maxTokens < 0) {
+    throw new RangeError('maxTokens must be a non-negative integer');
+  }
+  const rates = bandsFor(pricedDispatchModel(model))!;
+  const usd =
+    ((promptChars + CHAT_FRAMING_TOKENS) / 1_000_000) * rates.peak.miss +
+    (maxTokens / 1_000_000) * rates.peak.out;
+  return Math.ceil(usd * CNY_PER_USD * 1_000_000) / 1_000_000;
+}
+
+/** Whether the reply says yes or no; a reply that says both or neither is `unparsed`. */
+export function parseJudgeVerdict(reply: string): JudgeVerdict {
+  const lowered = reply.toLowerCase();
+  const yes = /(^|[^a-z])yes([^a-z]|$)/.test(lowered);
+  const no = /(^|[^a-z])no([^a-z]|$)/.test(lowered);
+  if (yes && !no) return 'yes';
+  if (no && !yes) return 'no';
+  return 'unparsed';
+}
+
+function parseFixture(fixtureText: string): unknown {
+  try {
+    return JSON.parse(fixtureText) as unknown;
+  } catch {
+    throw new RangeError('memory lane fixture is not JSON');
+  }
+}
+
+function laneTasks(lane: MemoryLaneName, fixtureText: string): readonly MemoryLaneTask[] {
+  const document = parseFixture(fixtureText);
+  return lane === LONG_MEM_EVAL_LANE ? longMemEvalTasks(document) : locomoTasks(document);
+}
+
+function lanePrompt(lane: MemoryLaneName, task: MemoryLaneTask, pack: MemoryLanePack): string {
+  return lane === LONG_MEM_EVAL_LANE
+    ? renderLongMemEvalPrompt(task as LongMemEvalTask, pack)
+    : renderLocomoPrompt(task as LocomoTask, pack);
+}
+
+function checkedCeiling(ceiling: DispatchCeiling): DispatchCeiling {
+  if (!Number.isInteger(ceiling.calls) || ceiling.calls <= 0) {
+    throw new RangeError('ceiling.calls must be a positive integer');
+  }
+  if (!Number.isFinite(ceiling.cny) || ceiling.cny <= 0) {
+    throw new RangeError('ceiling.cny must be a positive number');
+  }
+  return { calls: ceiling.calls, cny: ceiling.cny };
+}
+
+function plannedCount(taskCount: number, limit: number | undefined): number {
+  const planned = limit === undefined ? taskCount : limit;
+  if (!Number.isInteger(planned) || planned < 1 || planned > taskCount) {
+    throw new RangeError(`limit must be an integer in [1, ${String(taskCount)}]`);
+  }
+  return planned;
+}
+
+function bandedOfTurns(turns: readonly { readonly usage: TokenUsage; readonly band: RateBand }[]): BandedUsage {
+  let banded = EMPTY_BANDED;
+  for (const turn of turns) {
+    banded =
+      turn.band === 'peak'
+        ? { peak: addUsage(banded.peak, turn.usage), off_peak: banded.off_peak }
+        : { peak: banded.peak, off_peak: addUsage(banded.off_peak, turn.usage) };
+  }
+  return banded;
+}
+
+function turnCost(turns: readonly { readonly usage: TokenUsage; readonly band: RateBand }[], model: string): {
+  readonly usd: number;
+  readonly cny: number;
+} {
+  const usd = billOf(bandedOfTurns(turns), model).usd;
+  return { usd, cny: round4(usd * CNY_PER_USD) };
+}
+
+function lmeItem(
+  task: LongMemEvalTask,
+  raw: RawDispatchItem,
+  judgeMode: boolean,
+  model: string,
+  stop: DispatchStop,
+  index: number,
+  rawCount: number,
+): DispatchItemRecord {
+  const promptSha256 = sha256Hex(renderLongMemEvalPrompt(task, EMPTY_PACK));
+  const candidate = parseMemoryLaneCandidate(raw.answer.reply);
+  const parsed = candidate !== undefined;
+  const deterministicCorrect = candidate !== undefined && longMemEvalDeterministicCheck(task, candidate);
+  let judgeRecord: (DispatchTurnInput & { readonly promptSha256: string }) | undefined;
+  let judgeVerdict: JudgeVerdict | null = null;
+  let judgeCorrect: boolean | null = null;
+  if (judgeMode) {
+    if (candidate === undefined) {
+      if (raw.judge !== undefined) {
+        throw new RangeError(`dispatch item ${task.id}: a judge turn was recorded for an unparsed reply`);
+      }
+      judgeVerdict = 'unparsed';
+      judgeCorrect = false;
+    } else {
+      const judgePrompt = longMemEvalJudgePrompt(task, candidate);
+      if (raw.judge === undefined) {
+        if (!(index === rawCount - 1 && stop !== 'completed')) {
+          throw new RangeError(`dispatch item ${task.id}: judge turn missing`);
+        }
+        judgeVerdict = 'unparsed';
+        judgeCorrect = false;
+      } else {
+        judgeRecord = {
+          reply: raw.judge.reply,
+          usage: { ...raw.judge.usage },
+          band: raw.judge.band,
+          calls: raw.judge.calls,
+          promptSha256: sha256Hex(judgePrompt),
+        };
+        judgeVerdict = parseJudgeVerdict(raw.judge.reply);
+        judgeCorrect = judgeVerdict === 'yes';
+      }
+    }
+  }
+  const correct = judgeMode ? judgeCorrect === true : deterministicCorrect;
+  const cost = turnCost(
+    judgeRecord === undefined
+      ? [{ usage: raw.answer.usage, band: raw.answer.band }]
+      : [
+          { usage: raw.answer.usage, band: raw.answer.band },
+          { usage: judgeRecord.usage, band: judgeRecord.band },
+        ],
+    model,
+  );
+  return {
+    id: task.id,
+    promptSha256,
+    answer: {
+      reply: raw.answer.reply,
+      usage: { ...raw.answer.usage },
+      band: raw.answer.band,
+      calls: raw.answer.calls,
+    },
+    ...(judgeRecord === undefined ? {} : { judge: judgeRecord }),
+    parsed,
+    deterministicCorrect,
+    judgeVerdict,
+    judgeCorrect,
+    metric: null,
+    correct,
+    usd: cost.usd,
+    cny: cost.cny,
+  };
+}
+
+function locomoItem(task: LocomoTask, raw: RawDispatchItem, model: string): DispatchItemRecord {
+  if (raw.judge !== undefined) {
+    throw new RangeError(`dispatch item ${task.id}: locomo10 takes no judge turn`);
+  }
+  const promptSha256 = sha256Hex(renderLocomoPrompt(task, EMPTY_PACK));
+  const candidate = parseMemoryLaneCandidate(raw.answer.reply);
+  const parsed = candidate !== undefined;
+  const metric = candidate === undefined ? 0 : locomoItemMetric(task, candidate.text);
+  const deterministicCorrect = candidate !== undefined && scoreLocomoCandidate(task, candidate);
+  const cost = turnCost([{ usage: raw.answer.usage, band: raw.answer.band }], model);
+  return {
+    id: task.id,
+    promptSha256,
+    answer: {
+      reply: raw.answer.reply,
+      usage: { ...raw.answer.usage },
+      band: raw.answer.band,
+      calls: raw.answer.calls,
+    },
+    parsed,
+    deterministicCorrect,
+    judgeVerdict: null,
+    judgeCorrect: null,
+    metric,
+    correct: deterministicCorrect,
+    usd: cost.usd,
+    cny: cost.cny,
+  };
+}
+
+/**
+ * Turn raw replies into the record — the one place every derived field is computed.
+ *
+ * Both the live dispatch and the replay call this function, so the record CI verifies and the record
+ * a paid run wrote are produced by the same arithmetic rather than by two readers that happen to
+ * agree until one is edited.
+ */
+export function buildMemoryLaneDispatchRecord(
+  spec: DispatchSpec,
+  fixtureText: string,
+  raw: readonly RawDispatchItem[],
+  stop: DispatchStop,
+): MemoryLaneDispatchRecord {
+  const lane = memoryLaneNameOf(spec.lane);
+  const model = pricedDispatchModel(spec.model);
+  const ceiling = checkedCeiling(spec.ceiling);
+  if (spec.judge && lane !== LONG_MEM_EVAL_LANE) {
+    throw new RangeError('judge is only defined for longmemeval-s');
+  }
+  const fixtureSha256 = sha256Hex(fixtureText);
+  if (fixtureSha256 !== spec.fixtureSha256) {
+    throw new RangeError(`fixture sha256 mismatch: record names ${spec.fixtureSha256}, fixture is ${fixtureSha256}`);
+  }
+  const tasks = laneTasks(lane, fixtureText);
+  const planned = plannedCount(tasks.length, spec.limit);
+  if (raw.length > planned) {
+    throw new RangeError(`dispatch carries ${String(raw.length)} items for a plan of ${String(planned)}`);
+  }
+  const items: DispatchItemRecord[] = [];
+  for (let index = 0; index < raw.length; index += 1) {
+    const entry = raw[index]!;
+    const task = tasks[index]!;
+    if (entry.taskId !== task.id) {
+      throw new RangeError(`dispatch item ${String(index)} is ${entry.taskId}, but the fixture order is ${task.id}`);
+    }
+    items.push(
+      lane === LONG_MEM_EVAL_LANE
+        ? lmeItem(task as LongMemEvalTask, entry, spec.judge, model, stop, index, raw.length)
+        : locomoItem(task as LocomoTask, entry, model),
+    );
+  }
+
+  const turns: { readonly usage: TokenUsage; readonly band: RateBand }[] = [];
+  let calls = 0;
+  let metricSum = 0;
+  for (const item of items) {
+    turns.push({ usage: item.answer.usage, band: item.answer.band });
+    calls += item.answer.calls;
+    if (item.metric !== null) metricSum += item.metric;
+    if (item.judge !== undefined) {
+      turns.push({ usage: item.judge.usage, band: item.judge.band });
+      calls += item.judge.calls;
+    }
+  }
+  const banded = bandedOfTurns(turns);
+  const totalUsage = {
+    promptTokens: banded.peak.promptTokens + banded.off_peak.promptTokens,
+    cachedTokens: banded.peak.cachedTokens + banded.off_peak.cachedTokens,
+    completionTokens: banded.peak.completionTokens + banded.off_peak.completionTokens,
+  };
+  const totalUsd = billOf(banded, model).usd;
+  const totalCny = round4(totalUsd * CNY_PER_USD);
+  const dispatched = items.length;
+  const answered = items.filter((item) => item.parsed).length;
+  const correctCount = items.filter((item) => item.correct).length;
+  const deterministicCount = items.filter((item) => item.deterministicCorrect).length;
+  const judgeCount = spec.judge ? items.filter((item) => item.judgeCorrect === true).length : null;
+  const metricMean = lane === LOCOMO_LANE && dispatched > 0 ? round4(metricSum / dispatched) : null;
+  const accuracy = dispatched === 0 ? 0 : round4(correctCount / dispatched);
+  const verdicts: DispatchVerdicts = {
+    ceilingRespected: totalCny <= ceiling.cny + 1e-9 && calls <= ceiling.calls,
+    planComplete: dispatched === planned,
+    judgeComplete: !spec.judge || items.every((item) => !item.parsed || item.judge !== undefined),
+    promptsHashed: items.every((item) => item.promptSha256.length === 64),
+  };
+  return {
+    schema: MEMORY_LANE_DISPATCH_SCHEMA,
+    metric: MEMORY_LANE_DISPATCH_METRIC,
+    lane,
+    arm: spec.arm,
+    model,
+    judge: spec.judge,
+    ceiling: { calls: ceiling.calls, cny: ceiling.cny, cnyPerUsd: CNY_PER_USD },
+    fixture: { sha256: fixtureSha256, tasks: tasks.length },
+    planned,
+    dispatched,
+    skipped: planned - dispatched,
+    stop,
+    items,
+    totals: {
+      tasks: tasks.length,
+      planned,
+      dispatched,
+      skipped: planned - dispatched,
+      answered,
+      parseFailures: dispatched - answered,
+      correct: correctCount,
+      accuracy,
+      deterministicCorrect: deterministicCount,
+      judgeCorrect: judgeCount,
+      metricMean,
+      calls,
+      promptTokens: totalUsage.promptTokens,
+      cachedTokens: totalUsage.cachedTokens,
+      completionTokens: totalUsage.completionTokens,
+      usd: totalUsd,
+      cny: totalCny,
+    },
+    verdicts,
+    limitations: DISPATCH_LIMITATIONS,
+  };
+}
+
+function subtractUsage(after: TokenUsage, before: TokenUsage): TokenUsage {
+  return {
+    promptTokens: after.promptTokens - before.promptTokens,
+    cachedTokens: after.cachedTokens - before.cachedTokens,
+    completionTokens: after.completionTokens - before.completionTokens,
+  };
+}
+
+function hasUsage(usage: TokenUsage): boolean {
+  return usage.promptTokens > 0 || usage.cachedTokens > 0 || usage.completionTokens > 0;
+}
+
+function turnOf(
+  before: BandedUsage,
+  after: BandedUsage,
+  reply: ChatReply,
+  fallbackBand: RateBand,
+): DispatchTurnInput {
+  const peak = subtractUsage(after.peak, before.peak);
+  if (hasUsage(peak)) return { reply: reply.text, usage: peak, band: 'peak', calls: reply.attempts };
+  const offPeak = subtractUsage(after.off_peak, before.off_peak);
+  if (hasUsage(offPeak)) return { reply: reply.text, usage: offPeak, band: 'off_peak', calls: reply.attempts };
+  return {
+    reply: reply.text,
+    usage: {
+      promptTokens: reply.promptTokens,
+      cachedTokens: reply.cachedTokens,
+      completionTokens: reply.completionTokens,
+    },
+    band: fallbackBand,
+    calls: reply.attempts,
+  };
+}
+
+function spentCny(client: LlmClient, model: string): number {
+  return billOf(client.usage, model).usd * CNY_PER_USD;
+}
+
+async function budgetedChat(client: LlmClient, prompt: string, maxTokens: number): Promise<ChatReply | undefined> {
+  try {
+    return await client.chat(prompt, maxTokens, 0);
+  } catch (error) {
+    if (error instanceof MicrogliaError && error.code === 'MG_E_BUDGET_EXCEEDED') return undefined;
+    throw error;
+  }
+}
+
+export type MemoryLaneDispatchOptions = {
+  readonly lane: MemoryLaneName;
+  readonly fixtureText: string;
+  readonly client: LlmClient;
+  /** Must be the same clock the client bills bands with; used only when a reply reports no usage. */
+  readonly now: () => Date;
+  readonly model: string;
+  readonly judge: boolean;
+  readonly ceiling?: DispatchCeiling;
+  readonly limit?: number;
+};
+
+/**
+ * Run one lane against a real client, under the ceiling, and return the record.
+ *
+ * A call is only started when both ceilings still cover it. A refusal to start ends the run with
+ * `stop` naming the ceiling, and every item completed before the stop is kept. When the judge call
+ * of the last item is refused, that item is kept as answer-only and the record says so.
+ */
+export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Promise<MemoryLaneDispatchRecord> {
+  const lane = memoryLaneNameOf(options.lane);
+  const model = pricedDispatchModel(options.model);
+  if (options.judge && lane !== LONG_MEM_EVAL_LANE) {
+    throw new RangeError('judge is only defined for longmemeval-s');
+  }
+  const ceiling = checkedCeiling(
+    options.ceiling ?? { calls: MEMORY_LANE_CALL_CEILING, cny: MEMORY_LANE_COST_CEILING_CNY },
+  );
+  const fixtureSha256 = sha256Hex(options.fixtureText);
+  const tasks = laneTasks(lane, options.fixtureText);
+  const planned = plannedCount(tasks.length, options.limit);
+  const raw: RawDispatchItem[] = [];
+  let stop: DispatchStop = 'completed';
+  for (const task of tasks.slice(0, planned)) {
+    const prompt = lanePrompt(lane, task, EMPTY_PACK);
+    if (options.client.stats.calls + 1 > ceiling.calls) {
+      stop = 'call-ceiling';
+      break;
+    }
+    if (
+      spentCny(options.client, model) +
+        worstCaseCallCny(prompt.length, MEMORY_LANE_ANSWER_MAX_TOKENS, model) >
+      ceiling.cny
+    ) {
+      stop = 'cost-ceiling';
+      break;
+    }
+    const before = options.client.usage;
+    const reply = await budgetedChat(options.client, prompt, MEMORY_LANE_ANSWER_MAX_TOKENS);
+    if (reply === undefined) {
+      stop = 'call-ceiling';
+      break;
+    }
+    const answer = turnOf(before, options.client.usage, reply, bandOf(options.now()));
+    const candidate = parseMemoryLaneCandidate(reply.text);
+    let judge: DispatchTurnInput | undefined;
+    if (options.judge && candidate !== undefined) {
+      const judgePrompt = longMemEvalJudgePrompt(task as LongMemEvalTask, candidate);
+      if (options.client.stats.calls + 1 > ceiling.calls) {
+        raw.push({ taskId: task.id, answer });
+        stop = 'call-ceiling';
+        break;
+      }
+      if (
+        spentCny(options.client, model) +
+          worstCaseCallCny(judgePrompt.length, MEMORY_LANE_JUDGE_MAX_TOKENS, model) >
+        ceiling.cny
+      ) {
+        raw.push({ taskId: task.id, answer });
+        stop = 'cost-ceiling';
+        break;
+      }
+      const judgeBefore = options.client.usage;
+      const judgeReply = await budgetedChat(options.client, judgePrompt, MEMORY_LANE_JUDGE_MAX_TOKENS);
+      if (judgeReply === undefined) {
+        raw.push({ taskId: task.id, answer });
+        stop = 'call-ceiling';
+        break;
+      }
+      judge = turnOf(judgeBefore, options.client.usage, judgeReply, bandOf(options.now()));
+    }
+    raw.push(judge === undefined ? { taskId: task.id, answer } : { taskId: task.id, answer, judge });
+  }
+  return buildMemoryLaneDispatchRecord(
+    {
+      lane,
+      arm: DISPATCH_ARM_EMPTY,
+      model,
+      judge: options.judge,
+      ceiling,
+      fixtureSha256,
+      ...(options.limit === undefined ? {} : { limit: options.limit }),
+    },
+    options.fixtureText,
+    raw,
+    stop,
+  );
+}
+
+/**
+ * Recompute a record from its stored replies, token usage, bands and the fixture bytes.
+ *
+ * No key, no client and no network: the record's every derived field is rebuilt by the same
+ * function the live dispatch calls, so a drift between the published record and the arithmetic
+ * that produced it surfaces as a byte difference rather than as a plausible number.
+ */
+export function replayMemoryLaneDispatch(
+  record: MemoryLaneDispatchRecord,
+  fixtureText: string,
+): MemoryLaneDispatchRecord {
+  if (record.schema !== MEMORY_LANE_DISPATCH_SCHEMA) {
+    throw new RangeError(`dispatch record schema mismatch: ${String(record.schema)}`);
+  }
+  if (record.metric !== MEMORY_LANE_DISPATCH_METRIC) {
+    throw new RangeError(`dispatch record metric mismatch: ${String(record.metric)}`);
+  }
+  const raw: RawDispatchItem[] = record.items.map((item) => ({
+    taskId: item.id,
+    answer: {
+      reply: item.answer.reply,
+      usage: {
+        promptTokens: item.answer.usage.promptTokens,
+        cachedTokens: item.answer.usage.cachedTokens,
+        completionTokens: item.answer.usage.completionTokens,
+      },
+      band: item.answer.band,
+      calls: item.answer.calls,
+    },
+    ...(item.judge === undefined
+      ? {}
+      : {
+          judge: {
+            reply: item.judge.reply,
+            usage: {
+              promptTokens: item.judge.usage.promptTokens,
+              cachedTokens: item.judge.usage.cachedTokens,
+              completionTokens: item.judge.usage.completionTokens,
+            },
+            band: item.judge.band,
+            calls: item.judge.calls,
+          },
+        }),
+  }));
+  return buildMemoryLaneDispatchRecord(
+    {
+      lane: record.lane,
+      arm: record.arm,
+      model: record.model,
+      judge: record.judge,
+      ceiling: { calls: record.ceiling.calls, cny: record.ceiling.cny },
+      fixtureSha256: record.fixture.sha256,
+      ...(record.planned === record.fixture.tasks ? {} : { limit: record.planned }),
+    },
+    fixtureText,
+    raw,
+    record.stop,
+  );
+}
+
+/** Six deterministic lines a paid run prints and CI can compare against a committed record. */
+export function memoryLaneDispatchLines(record: MemoryLaneDispatchRecord): string[] {
+  return [
+    `[memory-lane-dispatch] lane=${record.lane} arm=${record.arm} model=${record.model} judge=${formatBool(record.judge)}`,
+    `[memory-lane-dispatch] ceiling calls=${String(record.ceiling.calls)} cny=${record.ceiling.cny.toFixed(4)} cnyPerUsd=${record.ceiling.cnyPerUsd.toFixed(1)}`,
+    `[memory-lane-dispatch] fixture sha256=${record.fixture.sha256} tasks=${String(record.fixture.tasks)} planned=${String(record.planned)} dispatched=${String(record.dispatched)} skipped=${String(record.skipped)} stop=${record.stop}`,
+    `[memory-lane-dispatch] items answered=${String(record.totals.answered)} parseFailures=${String(record.totals.parseFailures)} correct=${String(record.totals.correct)} accuracy=${record.totals.accuracy.toFixed(4)} deterministicCorrect=${String(record.totals.deterministicCorrect)} judgeCorrect=${record.totals.judgeCorrect === null ? 'null' : String(record.totals.judgeCorrect)} metricMean=${formatNullable(record.totals.metricMean, 4)}`,
+    `[memory-lane-dispatch] spend calls=${String(record.totals.calls)} promptTokens=${String(record.totals.promptTokens)} cachedTokens=${String(record.totals.cachedTokens)} completionTokens=${String(record.totals.completionTokens)} usd=${record.totals.usd.toFixed(4)} cny=${record.totals.cny.toFixed(4)}`,
+    `[memory-lane-dispatch] verdicts ceilingRespected=${formatBool(record.verdicts.ceilingRespected)} planComplete=${formatBool(record.verdicts.planComplete)} judgeComplete=${formatBool(record.verdicts.judgeComplete)} promptsHashed=${formatBool(record.verdicts.promptsHashed)}`,
+  ];
+}

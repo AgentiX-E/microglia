@@ -210,6 +210,7 @@
     "eval:certmem-certain-answer-gate": "tsx packages/microglia/src/eval/bin/certmem-certain-answer-gate.ts",
     "eval:monotonic-retrieval-gate": "tsx packages/microglia/src/eval/bin/monotonic-retrieval-gate.ts",
     "eval:memory-lane-adapters": "tsx packages/microglia/src/eval/bin/memory-lane-adapters.ts",
+    "eval:memory-lane-dispatch": "tsx packages/microglia/src/eval/bin/memory-lane-dispatch.ts",
     "eval:judge-lane-adapters": "tsx packages/microglia/src/eval/bin/judge-lane-adapters.ts",
     "eval:agent-lane-adapters": "tsx packages/microglia/src/eval/bin/agent-lane-adapters.ts"
   },

@@ -1,0 +1,1095 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  CNY_PER_USD,
+  DISPATCH_ARM_EMPTY,
+  DISPATCH_CREDENTIAL_NAME,
+  DISPATCH_LIMITATIONS,
+  MEMORY_LANE_CALL_CEILING,
+  MEMORY_LANE_COST_CEILING_CNY,
+  MEMORY_LANE_DISPATCH_METRIC,
+  MEMORY_LANE_DISPATCH_SCHEMA,
+  buildMemoryLaneDispatchRecord,
+  dispatchCredential,
+  dispatchMemoryLane,
+  memoryLaneDispatchLines,
+  memoryLaneNameOf,
+  parseJudgeVerdict,
+  pricedDispatchModel,
+  replayMemoryLaneDispatch,
+  worstCaseCallCny,
+  type DispatchSpec,
+  type DispatchTurnInput,
+  type MemoryLaneName,
+  type RawDispatchItem,
+} from '../memory-lane-dispatch.js';
+import {
+  locomoTasks,
+  longMemEvalJudgePrompt,
+  longMemEvalTasks,
+  parseMemoryLaneCandidate,
+} from '../memory-lane-adapters.js';
+import { LlmClient } from '../model-client.js';
+
+const LONG_MEM_FIXTURE = resolve(__dirname, '../../../../../eval/fixtures/lanes/longmemeval-oracle-sample.json');
+const LOCOMO_FIXTURE = resolve(__dirname, '../../../../../eval/fixtures/lanes/locomo-sample.json');
+const longMemText = readFileSync(LONG_MEM_FIXTURE, 'utf8');
+const locomoText = readFileSync(LOCOMO_FIXTURE, 'utf8');
+const longMemTasks = longMemEvalTasks(JSON.parse(longMemText) as unknown);
+const locomo = locomoTasks(JSON.parse(locomoText) as unknown);
+
+const PEAK = new Date(Date.UTC(2026, 0, 5, 2, 0, 0));
+const OFF_PEAK = new Date(Date.UTC(2026, 0, 3, 2, 0, 0));
+
+function sha(text: string): string {
+  return createHash('sha256').update(text, 'utf8').digest('hex');
+}
+
+const TURN_USAGE = { promptTokens: 1000, cachedTokens: 100, completionTokens: 500 } as const;
+
+function turn(reply: string, overrides: Partial<DispatchTurnInput> = {}): DispatchTurnInput {
+  return { reply, usage: { ...TURN_USAGE }, band: 'off_peak', calls: 1, ...overrides };
+}
+
+function lmeRow(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    question_id: 'q-1',
+    question_type: 'single-session-user',
+    question: 'What did the user order?',
+    answer: 'tea',
+    question_date: '2023/05/20 (Sat) 18:06',
+    haystack_dates: ['2023/05/20 (Sat) 18:06'],
+    haystack_session_ids: ['s1'],
+    haystack_sessions: [[{ role: 'user', content: 'I ordered tea.' }]],
+    answer_session_ids: ['s1'],
+    ...overrides,
+  };
+}
+
+function lmeFixture(rows: Record<string, unknown>[]): string {
+  return JSON.stringify(rows);
+}
+
+function locomoFixture(): string {
+  return JSON.stringify([
+    {
+      sample_id: 'conv-1',
+      conversation: {
+        speaker_a: 'Ann',
+        speaker_b: 'Bob',
+        session_1: [{ speaker: 'Ann', dia_id: 'D1:1', text: 'I studied adoption agencies.' }],
+        session_1_date_time: '2023-05-01',
+      },
+      qa: [
+        { question: 'What did she study?', category: 4, answer: 'adoption agencies', evidence: ['D1:1'] },
+        { question: 'What did Bob say about weather?', category: 5, answer: '', evidence: ['D1:1'] },
+      ],
+    },
+  ]);
+}
+
+function specFor(
+  lane: MemoryLaneName,
+  fixtureText: string,
+  overrides: Partial<DispatchSpec> = {},
+): DispatchSpec {
+  return {
+    lane,
+    arm: DISPATCH_ARM_EMPTY,
+    model: 'deepseek-flash',
+    judge: false,
+    ceiling: { calls: 24, cny: 3 },
+    fixtureSha256: sha(fixtureText),
+    ...overrides,
+  };
+}
+
+type ProviderRequest = {
+  readonly model: string;
+  readonly messages: readonly { readonly role: string; readonly content: string }[];
+  readonly max_tokens: number;
+  readonly temperature: number;
+};
+
+type ProviderReply = { readonly status?: number; readonly body: unknown };
+
+type ProviderHandler = (prompt: string, index: number, request: ProviderRequest) => ProviderReply;
+
+async function withProvider(
+  handler: ProviderHandler,
+  run: (url: string, requests: ProviderRequest[], prompts: string[]) => Promise<void>,
+): Promise<void> {
+  const requests: ProviderRequest[] = [];
+  const prompts: string[] = [];
+  const server = createServer((req, res) => {
+    let raw = '';
+    req.on('data', (chunk: Buffer) => {
+      raw += String(chunk);
+    });
+    req.on('end', () => {
+      const body = JSON.parse(raw) as ProviderRequest;
+      const prompt = body.messages[0]?.content ?? '';
+      requests.push(body);
+      prompts.push(prompt);
+      const reply = handler(prompt, requests.length - 1, body);
+      res.writeHead(reply.status ?? 200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify(reply.body));
+    });
+  });
+  await new Promise<void>((done) => {
+    server.listen(0, '127.0.0.1', () => done());
+  });
+  const port = (server.address() as AddressInfo).port;
+  try {
+    await run(`http://127.0.0.1:${String(port)}/chat/completions`, requests, prompts);
+  } finally {
+    await new Promise<void>((done) => {
+      server.close(() => done());
+    });
+  }
+}
+
+function successBody(
+  content: string,
+  usage: Record<string, number> = {
+    prompt_tokens: 1000,
+    prompt_cache_hit_tokens: 100,
+    completion_tokens: 500,
+    total_tokens: 1500,
+  },
+): ProviderReply {
+  return { body: { choices: [{ message: { content } }], usage } };
+}
+
+function clientAt(
+  url: string,
+  at: Date,
+  overrides: Partial<ConstructorParameters<typeof LlmClient>[0]> = {},
+): LlmClient {
+  return new LlmClient({
+    apiKey: 'test-key',
+    model: 'deepseek-flash',
+    maxCalls: 100,
+    endpoint: url,
+    now: () => at,
+    sleep: async () => undefined,
+    random: () => 0,
+    ...overrides,
+  });
+}
+
+describe('dispatch credentials, lanes and model pricing', () => {
+  it('accepts the two memory lanes and refuses an unknown one', () => {
+    expect(memoryLaneNameOf('longmemeval-s')).toBe('longmemeval-s');
+    expect(memoryLaneNameOf('locomo10')).toBe('locomo10');
+    expect(() => memoryLaneNameOf('tau2')).toThrow('unknown memory lane: tau2');
+  });
+
+  it('reads the provider key by name and refuses a missing or blank value', () => {
+    expect(dispatchCredential({ [DISPATCH_CREDENTIAL_NAME]: 'sk-secret' })).toBe('sk-secret');
+    expect(() => dispatchCredential({})).toThrow(`${DISPATCH_CREDENTIAL_NAME} is required`);
+    expect(() => dispatchCredential({ [DISPATCH_CREDENTIAL_NAME]: '   ' })).toThrow(
+      `${DISPATCH_CREDENTIAL_NAME} is required`,
+    );
+  });
+
+  it('prices only models on the committed rate card and translates the provider alias', () => {
+    expect(pricedDispatchModel('deepseek-flash')).toBe('deepseek-flash');
+    expect(pricedDispatchModel('deepseek/deepseek-flash')).toBe('deepseek-flash');
+    expect(pricedDispatchModel('deepseek-v4-pro')).toBe('deepseek-v4-pro');
+    expect(() => pricedDispatchModel('gpt-4o')).toThrow('not priced on deepseek-rate-card');
+    expect(() => pricedDispatchModel('')).toThrow('A model id is required');
+  });
+
+  it('bounds one call at the peak miss and output rates, rounded up', () => {
+    expect(worstCaseCallCny(936, 200, 'deepseek-flash')).toBe(0.003888);
+    expect(worstCaseCallCny(1000, 200, 'deepseek-flash')).toBe(0.004027);
+    expect(worstCaseCallCny(1000, 200, 'deepseek-v4-pro')).toBeGreaterThan(
+      worstCaseCallCny(1000, 200, 'deepseek-flash'),
+    );
+    expect(worstCaseCallCny(0, 0, 'deepseek-flash')).toBe(0.000139);
+    expect(() => worstCaseCallCny(-1, 10, 'deepseek-flash')).toThrow('promptChars must be a non-negative integer');
+    expect(() => worstCaseCallCny(1.5, 10, 'deepseek-flash')).toThrow('promptChars must be a non-negative integer');
+    expect(() => worstCaseCallCny(10, -1, 'deepseek-flash')).toThrow('maxTokens must be a non-negative integer');
+    expect(() => worstCaseCallCny(10, 1.5, 'deepseek-flash')).toThrow('maxTokens must be a non-negative integer');
+    expect(() => worstCaseCallCny(10, 10, 'gpt-4o')).toThrow('not priced on deepseek-rate-card');
+  });
+
+  it('parses a yes or no judge reply and refuses both or neither', () => {
+    expect(parseJudgeVerdict('Yes')).toBe('yes');
+    expect(parseJudgeVerdict('  yes. ')).toBe('yes');
+    expect(parseJudgeVerdict('No')).toBe('no');
+    expect(parseJudgeVerdict('Not correct')).toBe('unparsed');
+    expect(parseJudgeVerdict('yes or no')).toBe('unparsed');
+    expect(parseJudgeVerdict('nothing here')).toBe('unparsed');
+    expect(parseJudgeVerdict('')).toBe('unparsed');
+  });
+});
+
+describe('record builder over synthetic fixtures', () => {
+  it('scores one LongMemEval item per task and prices the peak band exactly', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text),
+      text,
+      [
+        {
+          taskId: 'q-1',
+          answer: turn('tea', {
+            usage: { promptTokens: 1_000_000, cachedTokens: 0, completionTokens: 0 },
+            band: 'peak',
+          }),
+        },
+      ],
+      'completed',
+    );
+    expect(record.schema).toBe(MEMORY_LANE_DISPATCH_SCHEMA);
+    expect(record.metric).toBe(MEMORY_LANE_DISPATCH_METRIC);
+    expect(record.planned).toBe(1);
+    expect(record.dispatched).toBe(1);
+    expect(record.skipped).toBe(0);
+    expect(record.stop).toBe('completed');
+    expect(record.ceiling).toEqual({ calls: 24, cny: 3, cnyPerUsd: CNY_PER_USD });
+    expect(record.items).toHaveLength(1);
+    expect(record.items[0]?.usd).toBe(0.3);
+    expect(record.items[0]?.cny).toBe(2.16);
+    expect(record.totals.usd).toBe(0.3);
+    expect(record.totals.cny).toBe(2.16);
+    expect(record.totals.answered).toBe(1);
+    expect(record.totals.parseFailures).toBe(0);
+    expect(record.totals.correct).toBe(1);
+    expect(record.totals.accuracy).toBe(1);
+    expect(record.totals.deterministicCorrect).toBe(1);
+    expect(record.totals.judgeCorrect).toBeNull();
+    expect(record.totals.metricMean).toBeNull();
+    expect(record.items[0]?.judgeVerdict).toBeNull();
+    expect(record.items[0]?.judgeCorrect).toBeNull();
+    expect(record.items[0]?.metric).toBeNull();
+    expect(record.items[0]?.promptSha256).toHaveLength(64);
+    expect(record.verdicts).toEqual({
+      ceilingRespected: true,
+      planComplete: true,
+      judgeComplete: true,
+      promptsHashed: true,
+    });
+    expect(record.limitations).toEqual(DISPATCH_LIMITATIONS);
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+  });
+
+  it('prices the off-peak band exactly and carries both bands into one bill', () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2', answer: 'coffee' })]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text),
+      text,
+      [
+        {
+          taskId: 'q-1',
+          answer: turn('tea', {
+            usage: { promptTokens: 1_000_000, cachedTokens: 0, completionTokens: 0 },
+            band: 'off_peak',
+          }),
+        },
+        {
+          taskId: 'q-2',
+          answer: turn('coffee', {
+            usage: { promptTokens: 1_000_000, cachedTokens: 0, completionTokens: 0 },
+            band: 'peak',
+          }),
+        },
+      ],
+      'completed',
+    );
+    expect(record.items[0]?.usd).toBe(0.15);
+    expect(record.items[0]?.cny).toBe(1.08);
+    expect(record.totals.usd).toBe(0.45);
+    expect(record.totals.cny).toBe(3.24);
+    expect(record.verdicts.ceilingRespected).toBe(false);
+  });
+
+  it('records an empty reply as a parse failure, not as a wrong answer', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text),
+      text,
+      [{ taskId: 'q-1', answer: turn('   ') }],
+      'completed',
+    );
+    expect(record.items[0]?.parsed).toBe(false);
+    expect(record.items[0]?.deterministicCorrect).toBe(false);
+    expect(record.items[0]?.correct).toBe(false);
+    expect(record.totals.answered).toBe(0);
+    expect(record.totals.parseFailures).toBe(1);
+    expect(record.totals.accuracy).toBe(0);
+  });
+
+  it('uses the judge verdict as correctness and hashes the exact judge prompt', () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2', answer: 'coffee' })]);
+    const tasks = longMemEvalTasks(JSON.parse(text) as unknown);
+    const firstJudgePrompt = longMemEvalJudgePrompt(tasks[0]!, parseMemoryLaneCandidate('tea')!);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { judge: true }),
+      text,
+      [
+        { taskId: 'q-1', answer: turn('tea'), judge: turn('Yes') },
+        { taskId: 'q-2', answer: turn('tea'), judge: turn('No') },
+      ],
+      'completed',
+    );
+    expect(record.items[0]?.judgeVerdict).toBe('yes');
+    expect(record.items[0]?.judgeCorrect).toBe(true);
+    expect(record.items[0]?.correct).toBe(true);
+    expect(record.items[0]?.judge?.promptSha256).toBe(sha(firstJudgePrompt));
+    expect(record.items[0]?.judge?.calls).toBe(1);
+    expect(record.items[1]?.judgeVerdict).toBe('no');
+    expect(record.items[1]?.judgeCorrect).toBe(false);
+    expect(record.items[1]?.correct).toBe(false);
+    expect(record.totals.judgeCorrect).toBe(1);
+    expect(record.totals.correct).toBe(1);
+    expect(record.totals.accuracy).toBe(0.5);
+    expect(record.totals.calls).toBe(4);
+    expect(record.verdicts.judgeComplete).toBe(true);
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+  });
+
+  it('marks a judge reply that is neither yes nor no as unparsed', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { judge: true }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea'), judge: turn('maybe yes and no') }],
+      'completed',
+    );
+    expect(record.items[0]?.judgeVerdict).toBe('unparsed');
+    expect(record.items[0]?.judgeCorrect).toBe(false);
+    expect(record.items[0]?.correct).toBe(false);
+  });
+
+  it('sends no judge turn for an unparsed reply and refuses one that was recorded', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { judge: true }),
+      text,
+      [{ taskId: 'q-1', answer: turn('') }],
+      'completed',
+    );
+    expect(record.items[0]?.parsed).toBe(false);
+    expect(record.items[0]?.judgeVerdict).toBe('unparsed');
+    expect(record.items[0]?.judgeCorrect).toBe(false);
+    expect(record.items[0]?.judge).toBeUndefined();
+    expect(record.verdicts.judgeComplete).toBe(true);
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('longmemeval-s', text, { judge: true }),
+        text,
+        [{ taskId: 'q-1', answer: turn(''), judge: turn('Yes') }],
+        'completed',
+      ),
+    ).toThrow('a judge turn was recorded for an unparsed reply');
+  });
+
+  it('keeps a last answer-only item only when the run stopped on a ceiling', () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2' })]);
+    const partial = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { judge: true }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea') }],
+      'cost-ceiling',
+    );
+    expect(partial.stop).toBe('cost-ceiling');
+    expect(partial.dispatched).toBe(1);
+    expect(partial.skipped).toBe(1);
+    expect(partial.items[0]?.judgeVerdict).toBe('unparsed');
+    expect(partial.items[0]?.judgeCorrect).toBe(false);
+    expect(partial.verdicts.planComplete).toBe(false);
+    expect(partial.verdicts.judgeComplete).toBe(false);
+    expect(JSON.stringify(replayMemoryLaneDispatch(partial, text))).toBe(JSON.stringify(partial));
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('longmemeval-s', text, { judge: true }),
+        text,
+        [{ taskId: 'q-1', answer: turn('tea') }],
+        'completed',
+      ),
+    ).toThrow('judge turn missing');
+  });
+
+  it('refuses a missing judge turn on an item that is not the last one', () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2' })]);
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('longmemeval-s', text, { judge: true }),
+        text,
+        [
+          { taskId: 'q-1', answer: turn('tea') },
+          { taskId: 'q-2', answer: turn('tea'), judge: turn('Yes') },
+        ],
+        'call-ceiling',
+      ),
+    ).toThrow('judge turn missing');
+  });
+
+  it('scores LoCoMo with the official metric, including an abstention item', () => {
+    const text = locomoFixture();
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('locomo10', text),
+      text,
+      [
+        { taskId: 'conv-1:q0', answer: turn('adoption agencies') },
+        { taskId: 'conv-1:q1', answer: turn('no information available') },
+      ],
+      'completed',
+    );
+    expect(record.items[0]?.metric).toBe(1);
+    expect(record.items[0]?.deterministicCorrect).toBe(true);
+    expect(record.items[0]?.judgeVerdict).toBeNull();
+    expect(record.items[0]?.judgeCorrect).toBeNull();
+    expect(record.items[1]?.metric).toBe(1);
+    expect(record.totals.metricMean).toBe(1);
+    expect(record.totals.accuracy).toBe(1);
+    expect(record.totals.judgeCorrect).toBeNull();
+    expect(record.verdicts.judgeComplete).toBe(true);
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+  });
+
+  it('records an empty LoCoMo reply as metric zero and refuses a judge turn on that lane', () => {
+    const text = locomoFixture();
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('locomo10', text),
+      text,
+      [{ taskId: 'conv-1:q0', answer: turn('') }],
+      'completed',
+    );
+    expect(record.items[0]?.parsed).toBe(false);
+    expect(record.items[0]?.metric).toBe(0);
+    expect(record.items[0]?.correct).toBe(false);
+    expect(record.totals.metricMean).toBe(0);
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('locomo10', text),
+        text,
+        [{ taskId: 'conv-1:q0', answer: turn('adoption agencies'), judge: turn('Yes') }],
+        'completed',
+      ),
+    ).toThrow('locomo10 takes no judge turn');
+  });
+
+  it('reports zero dispatched and a false plan verdict for an empty raw run', () => {
+    const text = locomoFixture();
+    const record = buildMemoryLaneDispatchRecord(specFor('locomo10', text), text, [], 'completed');
+    expect(record.dispatched).toBe(0);
+    expect(record.skipped).toBe(2);
+    expect(record.totals.accuracy).toBe(0);
+    expect(record.totals.metricMean).toBeNull();
+    expect(record.verdicts.planComplete).toBe(false);
+    expect(record.verdicts.promptsHashed).toBe(true);
+    expect(record.totals.calls).toBe(0);
+  });
+
+  it('refuses a record whose calls exceed the call ceiling', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { ceiling: { calls: 1, cny: 3 } }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea', { calls: 2 }) }],
+      'completed',
+    );
+    expect(record.verdicts.ceilingRespected).toBe(false);
+  });
+
+  it('applies an explicit limit and replays it', () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2' })]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { limit: 1 }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea') }],
+      'completed',
+    );
+    expect(record.fixture.tasks).toBe(2);
+    expect(record.planned).toBe(1);
+    expect(record.dispatched).toBe(1);
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+  });
+
+  it('refuses malformed specs, fixtures and orders', () => {
+    const text = lmeFixture([lmeRow()]);
+    const good = [{ taskId: 'q-1', answer: turn('tea') }];
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { lane: 'bogus' as MemoryLaneName }), text, good, 'completed'),
+    ).toThrow('unknown memory lane: bogus');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { model: 'gpt-4o' }), text, good, 'completed'),
+    ).toThrow('not priced on deepseek-rate-card');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { ceiling: { calls: 0, cny: 3 } }), text, good, 'completed'),
+    ).toThrow('ceiling.calls must be a positive integer');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { ceiling: { calls: 1.5, cny: 3 } }), text, good, 'completed'),
+    ).toThrow('ceiling.calls must be a positive integer');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { ceiling: { calls: 24, cny: 0 } }), text, good, 'completed'),
+    ).toThrow('ceiling.cny must be a positive number');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { ceiling: { calls: 24, cny: Number.POSITIVE_INFINITY } }), text, good, 'completed'),
+    ).toThrow('ceiling.cny must be a positive number');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('locomo10', locomoFixture(), { judge: true }), locomoFixture(), [], 'completed'),
+    ).toThrow('judge is only defined for longmemeval-s');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { fixtureSha256: '0'.repeat(64) }), text, good, 'completed'),
+    ).toThrow('fixture sha256 mismatch');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { limit: 0 }), text, good, 'completed'),
+    ).toThrow('limit must be an integer in [1, 1]');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { limit: 2 }), text, good, 'completed'),
+    ).toThrow('limit must be an integer in [1, 1]');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text, { limit: 0.5 }), text, good, 'completed'),
+    ).toThrow('limit must be an integer in [1, 1]');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text), text, [...good, ...good], 'completed'),
+    ).toThrow('dispatch carries 2 items for a plan of 1');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text), text, [{ taskId: 'q-2', answer: turn('tea') }], 'completed'),
+    ).toThrow('dispatch item 0 is q-2, but the fixture order is q-1');
+    const badJson = 'not json';
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', badJson), badJson, [], 'completed'),
+    ).toThrow('memory lane fixture is not JSON');
+  });
+
+  it('prints six deterministic readback lines', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea') }],
+      'completed',
+    );
+    expect(memoryLaneDispatchLines(record)).toEqual([
+      `[memory-lane-dispatch] lane=longmemeval-s arm=${DISPATCH_ARM_EMPTY} model=deepseek-flash judge=false`,
+      '[memory-lane-dispatch] ceiling calls=24 cny=3.0000 cnyPerUsd=7.2',
+      `[memory-lane-dispatch] fixture sha256=${sha(text)} tasks=1 planned=1 dispatched=1 skipped=0 stop=completed`,
+      '[memory-lane-dispatch] items answered=1 parseFailures=0 correct=1 accuracy=1.0000 deterministicCorrect=1 judgeCorrect=null metricMean=null',
+      '[memory-lane-dispatch] spend calls=1 promptTokens=1000 cachedTokens=100 completionTokens=500 usd=0.0004 cny=0.0029',
+      '[memory-lane-dispatch] verdicts ceilingRespected=true planComplete=true judgeComplete=true promptsHashed=true',
+    ]);
+  });
+
+  it('prints judge and LoCoMo totals with their distinctive fields', () => {
+    const lmeText = lmeFixture([lmeRow()]);
+    const lmeRecord = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', lmeText, { judge: true }),
+      lmeText,
+      [{ taskId: 'q-1', answer: turn('tea'), judge: turn('Yes') }],
+      'completed',
+    );
+    const lmeLines = memoryLaneDispatchLines(lmeRecord);
+    expect(lmeLines[0]).toContain('judge=true');
+    expect(lmeLines[3]).toContain('judgeCorrect=1');
+    const locoText = locomoFixture();
+    const locoRecord = buildMemoryLaneDispatchRecord(
+      specFor('locomo10', locoText, { limit: 1 }),
+      locoText,
+      [{ taskId: 'conv-1:q0', answer: turn('adoption agencies') }],
+      'completed',
+    );
+    const locoLines = memoryLaneDispatchLines(locoRecord);
+    expect(locoLines[3]).toContain('judgeCorrect=null');
+    expect(locoLines[3]).toContain('metricMean=1.0000');
+    expect(locoLines[4]).toContain('calls=1');
+  });
+
+  it('replays from stored replies and catches tampering or schema drift', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea') }],
+      'completed',
+    );
+    const tampered: typeof record = { ...record, totals: { ...record.totals, accuracy: 0.5 } };
+    expect(JSON.stringify(replayMemoryLaneDispatch(tampered, text))).not.toBe(JSON.stringify(tampered));
+    expect(() =>
+      replayMemoryLaneDispatch({ ...record, schema: 'other' as typeof record.schema }, text),
+    ).toThrow('dispatch record schema mismatch');
+    expect(() =>
+      replayMemoryLaneDispatch({ ...record, metric: 'other' as typeof record.metric }, text),
+    ).toThrow('dispatch record metric mismatch');
+    const changed = lmeFixture([lmeRow({ question: 'What else did the user order?' })]);
+    expect(() => replayMemoryLaneDispatch(record, changed)).toThrow('fixture sha256 mismatch');
+    const withJudge = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { judge: true }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea'), judge: turn('Yes') }],
+      'completed',
+    );
+    const tamperedJudge: typeof withJudge = {
+      ...withJudge,
+      items: withJudge.items.map((item) => ({ ...item, judgeCorrect: false })),
+    };
+    expect(JSON.stringify(replayMemoryLaneDispatch(tamperedJudge, text))).not.toBe(
+      JSON.stringify(tamperedJudge),
+    );
+  });
+});
+
+describe('paid dispatch over a real loopback provider', () => {
+  const lmeGold = (prompt: string): string => {
+    const task = longMemTasks.find((candidate) => prompt.includes(candidate.question))!;
+    return task.answer;
+  };
+
+  it('answers two LongMemEval tasks with the fixture gold and replays the result', async () => {
+    await withProvider(
+      (_prompt, _index, request) => successBody(lmeGold(request.messages[0]!.content)),
+      async (url, requests, prompts) => {
+        const client = clientAt(url, PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 24, cny: 3 },
+          limit: 2,
+        });
+        expect(requests).toHaveLength(2);
+        expect(requests[0]?.model).toBe('deepseek-flash');
+        expect(requests[0]?.temperature).toBe(0);
+        expect(requests[0]?.max_tokens).toBe(200);
+        expect(requests[0]?.messages[0]?.role).toBe('user');
+        expect(prompts[0]).toContain('Question (asked at ');
+        expect(prompts[0]).not.toContain('Memory notes:');
+        expect(record.planned).toBe(2);
+        expect(record.dispatched).toBe(2);
+        expect(record.skipped).toBe(0);
+        expect(record.stop).toBe('completed');
+        expect(record.totals.answered).toBe(2);
+        expect(record.totals.correct).toBe(2);
+        expect(record.totals.accuracy).toBe(1);
+        expect(record.totals.calls).toBe(2);
+        expect(record.items[0]?.answer.band).toBe('peak');
+        expect(record.items[0]?.answer.usage).toEqual(TURN_USAGE);
+        expect(record.totals.promptTokens).toBe(2000);
+        expect(record.totals.cachedTokens).toBe(200);
+        expect(record.totals.completionTokens).toBe(1000);
+        expect(record.totals.usd).toBe(0.0017);
+        expect(record.totals.cny).toBe(0.0122);
+        expect(record.verdicts.ceilingRespected).toBe(true);
+        expect(record.verdicts.planComplete).toBe(true);
+        expect(JSON.stringify(replayMemoryLaneDispatch(record, longMemText))).toBe(JSON.stringify(record));
+        expect(memoryLaneDispatchLines(record)).toHaveLength(6);
+      },
+    );
+  });
+
+  it('uses the default ceilings when the caller registers none', async () => {
+    await withProvider(
+      (_prompt, _index, request) => successBody(lmeGold(request.messages[0]!.content)),
+      async (url) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          limit: 1,
+        });
+        expect(record.ceiling).toEqual({
+          calls: MEMORY_LANE_CALL_CEILING,
+          cny: MEMORY_LANE_COST_CEILING_CNY,
+          cnyPerUsd: CNY_PER_USD,
+        });
+        expect(record.stop).toBe('completed');
+        expect(record.items[0]?.answer.band).toBe('off_peak');
+        expect(record.totals.usd).toBe(0.0004);
+        expect(record.totals.cny).toBe(0.0029);
+      },
+    );
+  });
+
+  it('answers a LoCoMo task using the official metric and the conversation format', async () => {
+    await withProvider(
+      (_prompt, _index, request) => successBody(locomo[0]!.answer),
+      async (url, requests, prompts) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'locomo10',
+          fixtureText: locomoText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 24, cny: 3 },
+          limit: 1,
+        });
+        expect(requests).toHaveLength(1);
+        expect(prompts[0]).toContain('Conversation history:');
+        expect(prompts[0]).toContain('[D');
+        expect(record.items[0]?.metric).toBe(1);
+        expect(record.totals.metricMean).toBe(1);
+        expect(record.totals.accuracy).toBe(1);
+        expect(record.totals.judgeCorrect).toBeNull();
+        expect(record.verdicts.planComplete).toBe(true);
+      },
+    );
+  });
+
+  it('asks the ported judge prompt for each parsed LongMemEval answer', async () => {
+    const tasks = longMemTasks.slice(0, 2);
+    await withProvider(
+      (prompt, index, request) => {
+        if (prompt.startsWith('I will give you')) return successBody('Yes');
+        return successBody(longMemTasks.find((task) => prompt.includes(task.question))!.answer);
+      },
+      async (url, requests, prompts) => {
+        const client = clientAt(url, PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => PEAK,
+          model: 'deepseek-flash',
+          judge: true,
+          ceiling: { calls: 24, cny: 3 },
+          limit: 2,
+        });
+        expect(requests).toHaveLength(4);
+        expect(requests[1]?.max_tokens).toBe(32);
+        expect(prompts[1]).toBe(
+          longMemEvalJudgePrompt(tasks[0]!, parseMemoryLaneCandidate(tasks[0]!.answer)!),
+        );
+        expect(record.judge).toBe(true);
+        expect(record.totals.judgeCorrect).toBe(2);
+        expect(record.totals.correct).toBe(2);
+        expect(record.totals.calls).toBe(4);
+        expect(record.items[0]?.judgeVerdict).toBe('yes');
+        expect(record.verdicts.judgeComplete).toBe(true);
+        expect(JSON.stringify(replayMemoryLaneDispatch(record, longMemText))).toBe(JSON.stringify(record));
+      },
+    );
+  });
+
+  it('skips the judge call for an empty answer and continues the loop', async () => {
+    await withProvider(
+      (prompt, index) => {
+        if (prompt.startsWith('I will give you')) return successBody('No');
+        if (index === 0) return successBody('   ');
+        return successBody(longMemTasks.find((task) => prompt.includes(task.question))!.answer);
+      },
+      async (url, requests) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: true,
+          ceiling: { calls: 24, cny: 3 },
+          limit: 2,
+        });
+        expect(requests).toHaveLength(3);
+        expect(record.items[0]?.parsed).toBe(false);
+        expect(record.items[0]?.judge).toBeUndefined();
+        expect(record.items[1]?.judgeVerdict).toBe('no');
+        expect(record.totals.parseFailures).toBe(1);
+        expect(record.totals.answered).toBe(1);
+        expect(record.totals.judgeCorrect).toBe(0);
+        expect(record.verdicts.judgeComplete).toBe(true);
+      },
+    );
+  });
+
+  it('stops before the call that would exceed the call ceiling', async () => {
+    await withProvider(
+      (_prompt, _index, request) => successBody(lmeGold(request.messages[0]!.content)),
+      async (url, requests) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 1, cny: 3 },
+          limit: 3,
+        });
+        expect(requests).toHaveLength(1);
+        expect(record.stop).toBe('call-ceiling');
+        expect(record.dispatched).toBe(1);
+        expect(record.skipped).toBe(2);
+        expect(record.totals.calls).toBe(1);
+        expect(record.verdicts.ceilingRespected).toBe(true);
+        expect(record.verdicts.planComplete).toBe(false);
+      },
+    );
+  });
+
+  it('refuses the first call when the worst-case bound does not fit the cost ceiling', async () => {
+    await withProvider(
+      () => successBody('never sent'),
+      async (url, requests) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'locomo10',
+          fixtureText: locomoText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 24, cny: 0.000001 },
+          limit: 2,
+        });
+        expect(requests).toHaveLength(0);
+        expect(record.stop).toBe('cost-ceiling');
+        expect(record.dispatched).toBe(0);
+        expect(record.items).toEqual([]);
+        expect(record.totals.accuracy).toBe(0);
+        expect(record.totals.metricMean).toBeNull();
+        expect(record.totals.cny).toBe(0);
+        expect(record.verdicts.ceilingRespected).toBe(true);
+        expect(record.verdicts.planComplete).toBe(false);
+      },
+    );
+  });
+
+  it('stops after a reply whose spend leaves no room for the next bound call', async () => {
+    await withProvider(
+      (_prompt, _index, request) =>
+        successBody(lmeGold(request.messages[0]!.content), {
+          prompt_tokens: 600_000,
+          completion_tokens: 0,
+          total_tokens: 600_000,
+        }),
+      async (url, requests) => {
+        const client = clientAt(url, PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 24, cny: 1.3 },
+          limit: 2,
+        });
+        expect(requests).toHaveLength(1);
+        expect(record.stop).toBe('cost-ceiling');
+        expect(record.dispatched).toBe(1);
+        expect(record.totals.cny).toBe(1.296);
+        expect(record.verdicts.ceilingRespected).toBe(true);
+      },
+    );
+  });
+
+  it('keeps an answer-only last item when the call ceiling stops the judge call', async () => {
+    await withProvider(
+      (prompt) =>
+        prompt.startsWith('I will give you')
+          ? successBody('Yes')
+          : successBody(longMemTasks.find((task) => prompt.includes(task.question))!.answer),
+      async (url, requests) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: true,
+          ceiling: { calls: 1, cny: 3 },
+          limit: 2,
+        });
+        expect(requests).toHaveLength(1);
+        expect(record.stop).toBe('call-ceiling');
+        expect(record.items[0]?.judge).toBeUndefined();
+        expect(record.items[0]?.judgeVerdict).toBe('unparsed');
+        expect(record.verdicts.judgeComplete).toBe(false);
+        expect(record.verdicts.planComplete).toBe(false);
+      },
+    );
+  });
+
+  it('keeps an answer-only last item when the cost ceiling stops the judge call', async () => {
+    const longGold = `tea ${'x'.repeat(6000)}`;
+    const text = lmeFixture([lmeRow({ answer: longGold })]);
+    await withProvider(
+      () => successBody('not the answer'),
+      async (url, requests) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: true,
+          ceiling: { calls: 24, cny: 0.003 },
+          limit: 1,
+        });
+        expect(requests).toHaveLength(1);
+        expect(record.stop).toBe('cost-ceiling');
+        expect(record.items[0]?.judge).toBeUndefined();
+        expect(record.items[0]?.judgeVerdict).toBe('unparsed');
+        expect(record.verdicts.judgeComplete).toBe(false);
+        expect(record.verdicts.ceilingRespected).toBe(true);
+      },
+    );
+  });
+
+  it('records zero-usage replies through the clock fallback without inventing a cost', async () => {
+    await withProvider(
+      (_prompt, _index, request) => ({ body: { choices: [{ message: { content: lmeGold(request.messages[0]!.content) } }] } }),
+      async (url) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 24, cny: 3 },
+          limit: 1,
+        });
+        expect(record.items[0]?.answer.usage).toEqual({
+          promptTokens: 0,
+          cachedTokens: 0,
+          completionTokens: 0,
+        });
+        expect(record.items[0]?.answer.band).toBe('off_peak');
+        expect(record.totals.usd).toBe(0);
+        expect(record.totals.cny).toBe(0);
+        expect(record.totals.correct).toBe(1);
+      },
+    );
+  });
+
+  it('turns a client budget refusal into a call-ceiling stop', async () => {
+    await withProvider(
+      () => ({ status: 500, body: { error: 'down' } }),
+      async (url, requests) => {
+        const client = clientAt(url, OFF_PEAK, { maxCalls: 1 });
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 5, cny: 3 },
+          limit: 2,
+        });
+        expect(requests).toHaveLength(1);
+        expect(record.stop).toBe('call-ceiling');
+        expect(record.dispatched).toBe(0);
+        expect(record.totals.calls).toBe(0);
+      },
+    );
+  });
+
+  it('turns a judge-time client budget refusal into a partial answer-only item', async () => {
+    await withProvider(
+      (prompt) =>
+        successBody(
+          prompt.startsWith('I will give you')
+            ? 'Yes'
+            : longMemTasks.find((task) => prompt.includes(task.question))!.answer,
+        ),
+      async (url, requests) => {
+        const client = clientAt(url, OFF_PEAK, { maxCalls: 1 });
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: true,
+          ceiling: { calls: 5, cny: 3 },
+          limit: 1,
+        });
+        expect(requests).toHaveLength(1);
+        expect(record.stop).toBe('call-ceiling');
+        expect(record.items[0]?.answer.reply.length).toBeGreaterThan(0);
+        expect(record.items[0]?.judge).toBeUndefined();
+        expect(record.verdicts.judgeComplete).toBe(false);
+      },
+    );
+  });
+
+  it('surfaces a provider refusal instead of reporting an empty run', async () => {
+    await withProvider(
+      () => ({ status: 400, body: { error: { message: 'bad model' } } }),
+      async (url) => {
+        const client = clientAt(url, OFF_PEAK);
+        await expect(
+          dispatchMemoryLane({
+            lane: 'longmemeval-s',
+            fixtureText: longMemText,
+            client,
+            now: () => OFF_PEAK,
+            model: 'deepseek-flash',
+            judge: false,
+            ceiling: { calls: 24, cny: 3 },
+            limit: 1,
+          }),
+        ).rejects.toThrow('the provider refused the request');
+      },
+    );
+  });
+
+  it('dispatches every fixture task when no limit is registered', async () => {
+    const text = lmeFixture([lmeRow()]);
+    await withProvider(
+      () => successBody('tea'),
+      async (url, requests) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+        });
+        expect(requests).toHaveLength(1);
+        expect(record.planned).toBe(1);
+        expect(record.dispatched).toBe(1);
+        expect(record.totals.correct).toBe(1);
+        expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+      },
+    );
+  });
+
+  it('refuses judge mode on LoCoMo before the first call', async () => {
+    await withProvider(
+      () => successBody('never sent'),
+      async (url, requests) => {
+        const client = clientAt(url, OFF_PEAK);
+        await expect(
+          dispatchMemoryLane({
+            lane: 'locomo10',
+            fixtureText: locomoText,
+            client,
+            now: () => OFF_PEAK,
+            model: 'deepseek-flash',
+            judge: true,
+            ceiling: { calls: 24, cny: 3 },
+            limit: 1,
+          }),
+        ).rejects.toThrow('judge is only defined for longmemeval-s');
+        expect(requests).toHaveLength(0);
+      },
+    );
+  });
+});
