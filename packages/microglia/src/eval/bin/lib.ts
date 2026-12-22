@@ -11,10 +11,13 @@ import {
   DEEPSEEK_CHAT_URL,
   attemptTimeoutMs,
   chooseArtefact,
+  quotaReplyFrom,
+  quotaRetryAdvice,
   resolveChatConfig,
   retryAfterMs,
   splitClaim,
 } from '@agentix-e/microglia/eval';
+import { RateLimiter, retryDelayMs } from '@agentix-e/microglia/transport';
 import type { Tau2PhaseUsage } from '@agentix-e/microglia/eval';
 
 // Re-exported so a CLI takes its arguments through the package rather than through a second
@@ -34,6 +37,31 @@ export const DEEPSEEK_URL = DEEPSEEK_CHAT_URL;
 export const DEEPSEEK_MODEL = DEEPSEEK_CHAT_MODEL;
 export const ZHIPU_URL = 'https://open.bigmodel.cn/api/paas/v4/embeddings';
 export const ZHIPU_MODEL = 'embedding-3';
+
+/** Zhipu accepts at most 64 inputs per embeddings request. */
+const ZHIPU_BATCH = 64;
+const ZHIPU_ATTEMPTS = 6;
+
+function envInt(name: string, fallback: number, minimum: number): number {
+  const raw = process.env[name];
+  if (raw === undefined) return fallback;
+  const value = Number(raw);
+  return Number.isInteger(value) && value >= minimum ? value : fallback;
+}
+
+/**
+ * One limiter per process: Zhipu's 1302 throttle is per-account concurrency, so independent
+ * embed calls in the same probe have to share the queue rather than each opening their own.
+ */
+const zhipuLimiter = new RateLimiter({
+  maxConcurrent: envInt('ZHIPU_MAX_CONCURRENCY', 2, 1),
+  minIntervalMs: envInt('ZHIPU_MIN_INTERVAL_MS', 200, 0),
+});
+
+const sleepMs = (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
 const MAX_CALLS = Number(process.env['POC_MAX_CALLS'] ?? 400);
 let calls = 0;
@@ -213,30 +241,69 @@ export async function chat(
   };
 }
 
-export async function embed(inputs: readonly string[]): Promise<number[][]> {
-  admit();
-  const response = await withRetry(async () => {
-    const reply = await fetch(ZHIPU_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${key('ZHIPU_API_KEY')}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ model: ZHIPU_MODEL, input: inputs }),
-      signal: AbortSignal.timeout(60_000),
-    });
-    if (!reply.ok) {
-      throw new HttpError(
-        'Zhipu',
-        reply.status,
-        (await reply.text()).slice(0, 300),
-        retryAfterMs(reply.headers.get('retry-after')),
+async function embedBatch(batch: readonly string[]): Promise<number[][]> {
+  let last = '';
+  for (let attempt = 0; attempt < ZHIPU_ATTEMPTS; attempt += 1) {
+    let reply: { status: number; retryAfterMs: number | undefined; body: string };
+    try {
+      reply = await zhipuLimiter.schedule(async () => {
+        const response = await fetch(ZHIPU_URL, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${key('ZHIPU_API_KEY')}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ model: process.env['ZHIPU_MODEL'] ?? ZHIPU_MODEL, input: batch }),
+          signal: AbortSignal.timeout(60_000),
+        });
+        const body = await response.text();
+        return { status: response.status, retryAfterMs: retryAfterMs(response.headers.get('retry-after')), body };
+      });
+    } catch (error) {
+      last = String(error);
+      if (attempt + 1 >= ZHIPU_ATTEMPTS) break;
+      const waitMs = retryDelayMs(attempt, { baseMs: 1_000, maxMs: 30_000 });
+      meter.retries += 1;
+      meter.waitedMs += waitMs;
+      await sleepMs(waitMs);
+      continue;
+    }
+    if (reply.status >= 200 && reply.status < 300) {
+      const parsed = JSON.parse(reply.body) as { data?: { embedding?: number[]; index?: number }[] };
+      const data = parsed.data ?? [];
+      if (data.length !== batch.length) {
+        throw new Error(`Zhipu returned ${data.length} vectors for ${batch.length} inputs`);
+      }
+      return [...data]
+        .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
+        .map((entry) => entry.embedding ?? []);
+    }
+    const advice = quotaRetryAdvice(
+      quotaReplyFrom(reply.status, reply.retryAfterMs, reply.body),
+      attempt,
+      (a) => retryDelayMs(a, { baseMs: 1_000, maxMs: 30_000 }),
+    );
+    last = `Zhipu ${reply.status}: ${reply.body.slice(0, 300)}`;
+    if (!advice.retry || attempt + 1 >= ZHIPU_ATTEMPTS) {
+      throw new Error(
+        `embedding failed (${advice.retry ? `after ${attempt + 1} attempts` : advice.reason}) ${last}`,
       );
     }
-    return reply;
-  });
-  const body = (await response.json()) as { data: { embedding: number[]; index: number }[] };
-  return [...body.data].sort((a, b) => a.index - b.index).map((entry) => entry.embedding);
+    meter.retries += 1;
+    meter.waitedMs += advice.waitMs;
+    await sleepMs(advice.waitMs);
+  }
+  throw new Error(`embedding failed after ${ZHIPU_ATTEMPTS} attempts: ${last}`);
+}
+
+export async function embed(inputs: readonly string[]): Promise<number[][]> {
+  if (inputs.length === 0) return [];
+  admit();
+  const vectors: number[][] = [];
+  for (let start = 0; start < inputs.length; start += ZHIPU_BATCH) {
+    vectors.push(...(await embedBatch(inputs.slice(start, start + ZHIPU_BATCH))));
+  }
+  return vectors;
 }
 
 export function cosine(a: readonly number[], b: readonly number[]): number {

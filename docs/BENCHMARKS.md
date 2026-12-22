@@ -1356,3 +1356,27 @@ question against judge accuracy or official F1) beside the published vendor and 
 numbers for the same lane, coloured by product type and labelled with the published token cost or
 "tokens not disclosed". The measured points are mechanism readings on fixture excerpts; the
 published bars were not re-run here.
+
+
+## R382 - Embedding-3 cost of running the full harness with dense retrieval
+
+At the official Embedding-3 price of CNY 0.5 per million tokens (Batch API half price, CNY 0.25),
+the full same-harness execution adds the following embedding bill if the memory lanes use dense
+retrieval instead of lexical BM25:
+
+| lane | embedded tokens | standard CNY | Batch CNY |
+|---|---:|---:|---:|
+| LongMemEval-S (500 histories x ~115,000 tokens, plus queries) | 57.51M | 28.76 | 14.38 |
+| LoCoMo (10 conversations x ~16,618 tokens, plus 1,986 queries) | 0.21M | 0.10 | 0.05 |
+| **embedding total** | **57.72M** | **28.86** | **14.43** |
+
+Because the memory lanes currently make no embedding call, the LLM side of the full six-lane
+harness remains about CNY 68.5 off-peak (CNY 137 at peak). Dense retrieval therefore brings the
+combined full-harness estimate to about **CNY 97.4 off-peak** (CNY 82.9 with Batch), or about
+**CNY 165.9 at peak**, still above the current CNY 45 paid ceiling. LoCoMo alone costs about CNY
+0.10 to embed; LongMemEval-S accounts for 99.6% of the embedding bill because every question owns
+its own ~115k-token history.
+
+The adapter retries 429s as rate limits (1302/1305), honours Retry-After, and stops on terminal
+balance/window codes (1113, 1308-1321; 403 for out-of-credit). No paid call was made for this
+estimate: it is arithmetic over the official rate card and published dataset sizes.

@@ -44,3 +44,10 @@ export type {
   Resolved,
 } from './types.js';
 export { listProviders, registerProvider, resolveProvider } from './registry.js';
+export {
+  RateLimiter,
+  isRetryableStatus,
+  retryAfterMs,
+  retryDelayMs,
+  type RateLimiterOptions,
+} from './rate-limit.js';

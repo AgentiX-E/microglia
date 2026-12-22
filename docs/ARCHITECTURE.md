@@ -9820,3 +9820,44 @@ lines / coupledShare 0.2830; eval 273 modules / 121,958 lines / 62 coupled.
 - Coupling ledger: 418 modules / 163,231 lines / coupledShare 0.2818; protocol 25 / 7,897 / 0,
   core 84 / 23,384 / 0, eval 276 / 123,087 / 62. Tests: 11,096 (11,093 passed, 3
   skipped), coverage 99.90 / 99.63 / 99.95 / 99.90. Bundle budget unchanged.
+
+
+## R382 - Zhipu embedding throttling: shared pacing, exponential backoff and Retry-After
+
+The Zhipu 429 seen during embedding work is a rate-limit family, not an empty balance: BigModel
+documents 1302 as the account concurrency limit and 1305 as platform overload (both retryable),
+while out-of-credit is HTTP 403 and window/plan stops are 1113 and 1308-1321. The server adapter
+previously returned every non-2xx at once, and the eval embedding helpers retried with a short
+linear schedule and no shared pacing.
+
+`packages/microglia/src/transport/rate-limit.ts` now provides the shared primitives:
+`RateLimiter` (FIFO semaphore with `maxConcurrent` and a synchronously reserved `minIntervalMs`
+start slot), `retryAfterMs` (delta-seconds, capped at 60 s; re-exported by `model-client.ts` so the
+existing eval export is unchanged), `retryDelayMs` (exponential backoff with fractional jitter,
+capped) and `isRetryableStatus` (408/409/425/429/5xx). All are pure over injected clock, sleep and
+random functions so tests pin every wait.
+
+`packages/server/src/providers/zhipu.ts` wraps each embeddings call in a per-provider
+`RateLimiter` (defaults `maxConcurrent: 2`, `minIntervalMs: 100`) and retries throttles and
+transient faults up to `maxAttempts` (default 6) with `retryDelayMs` or the provider's
+`Retry-After`, whichever is larger. Terminal 429 codes (1113, 1308-1321, key-quota and plan stops)
+and other non-retryable statuses fail immediately with the code in the error details; network
+faults are retried inside the same loop.
+
+`packages/microglia/src/eval/bin/lib.ts` batches `embed()` at 64 inputs, uses one process-wide
+`RateLimiter` (`ZHIPU_MAX_CONCURRENCY` default 2, `ZHIPU_MIN_INTERVAL_MS` default 200), and routes
+non-2xx replies through `quotaReplyFrom`/`quotaRetryAdvice` so only rate limits and server faults
+retry (with exponential jitter or `Retry-After`) while balance, window and plan replies stop at
+once. `embed-probe.ts` now uses that shared `embed()` instead of a duplicate loop.
+
+**Full-harness embedding cost.** At the official Embedding-3 rate of CNY 0.5 per million tokens
+(Batch API CNY 0.25), a full LongMemEval-S run (500 questions, ~115k tokens each) embeds ~57.5M
+tokens for CNY 28.75, and LoCoMo (10 conversations, ~16.6k tokens average plus 1,986 queries)
+embeds ~0.2M tokens for CNY 0.10: about CNY 28.86 per full harness run (CNY 14.43 with Batch),
+on top of the ~CNY 68.5 off-peak LLM bill. The adapter still defaults to lexical retrieval; this
+is the cost of enabling dense retrieval.
+
+Tests: `rate-limit.test.ts` (13 cases) and the extended `providers.test.ts` (22 cases) cover the
+limiter, jitter, Retry-After, terminal-429 stop, attempt exhaustion and network retry; both new
+modules are 100/100/100/100. `pnpm typecheck`, `pnpm typecheck:tests` and `pnpm eval:coupling`
+pass (419 modules; core 85 / 23,516, eval 276 / 123,077, node 14 / 3,185).

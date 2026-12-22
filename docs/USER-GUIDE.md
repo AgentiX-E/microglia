@@ -12920,3 +12920,23 @@ by product type (ours, open-source self-hosted, closed-source cloud) and labelle
 published token cost where one exists, "tokens not disclosed" where it does not. The measured
 points are fixture-sized mechanism readings (n = 6 / n = 5), not leaderboard cells, and the
 published bars were not re-run here.
+
+
+## R382 - Zhipu embedding 429 handling and how to tune the limiter
+
+Zhipu's HTTP 429 is not a balance failure. Code 1302 means the account concurrency limit, 1305
+means platform overload; out-of-credit is 403 and balance/window stops use 1113 and 1308-1321.
+The embedding adapter now paces requests and retries throttles with exponential backoff and
+jitter, always waiting at least as long as `Retry-After`; terminal codes stop immediately.
+
+For a host using `zhipuEmbeddings`, the limiter is per provider instance: `maxConcurrent`
+(default 2), `minIntervalMs` (default 100), `maxAttempts` (default 6), `baseDelayMs` (default
+1000) and `maxDelayMs` (default 30000). The eval embedding CLI shares one process-wide limiter,
+configured by `ZHIPU_MAX_CONCURRENCY` (default 2) and `ZHIPU_MIN_INTERVAL_MS` (default 200), and
+splits inputs into batches of at most 64.
+
+To estimate cost before a full embedding run: Embedding-3 is billed at CNY 0.5 per million input
+tokens (CNY 0.25 with Batch). LongMemEval-S embeds ~57.5M history tokens (about CNY 28.75) and
+LoCoMo ~0.2M tokens (about CNY 0.10), so dense retrieval adds about CNY 28.86 per full harness
+run — roughly CNY 97.4 together with the ~CNY 68.5 off-peak LLM bill, or CNY 14.43 / CNY 82.9 with
+Batch.

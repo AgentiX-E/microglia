@@ -24,6 +24,9 @@ import { splitProvider } from './model-id.js';
 import { CircuitBreaker, backoffMs } from './concurrency.js';
 import { classifyQuotaFailure, quotaReplyFrom } from './quota-disposition.js';
 import { EMPTY_BANDED, addToBand, totalUsage, type BandedUsage } from './cost.js';
+import { retryAfterMs } from '@agentix-e/microglia/transport';
+
+export { retryAfterMs };
 
 export type ChatReply = {
   readonly text: string;
@@ -219,19 +222,6 @@ export function attemptTimeoutMs(maxTokens: number): number {
   return Math.min(300_000, 25_000 + Math.max(0, maxTokens) * 140);
 }
 
-/**
- * What the provider's own backoff advice says, in milliseconds.
- *
- * `Retry-After` is seconds or an HTTP date; the seconds form is what providers send. Capped at a
- * minute: a header asking for longer is telling us the run is over, and sleeping through it spends
- * the deadline on nothing.
- */
-export function retryAfterMs(header: string | null): number | undefined {
-  if (header === null || header.trim() === '') return undefined;
-  const seconds = Number(header.trim());
-  if (!Number.isFinite(seconds) || seconds < 0) return undefined;
-  return Math.min(60_000, seconds * 1000);
-}
 
 export class LlmClient {
   /** What the endpoint is told, which is not always what the caller configured. */

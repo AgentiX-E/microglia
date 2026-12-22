@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 418,
+  "scanned": 419,
   "totals": {
-    "modules": 418,
-    "lines": 163231,
+    "modules": 419,
+    "lines": 163457,
     "adapterLines": 1956,
     "deferredLines": 44172,
-    "coupledShare": 0.2818
+    "coupledShare": 0.2814
   },
   "layers": [
     {
@@ -31,9 +31,9 @@
     },
     {
       "layer": "core",
-      "productionModules": 84,
-      "modules": 84,
-      "lines": 23384,
+      "productionModules": 85,
+      "modules": 85,
+      "lines": 23516,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -51,7 +51,7 @@
       "layer": "eval",
       "productionModules": 276,
       "modules": 276,
-      "lines": 123087,
+      "lines": 123077,
       "adapterLines": 0,
       "deferredLines": 43348,
       "coupled": 62
@@ -78,7 +78,7 @@
       "layer": "node",
       "productionModules": 14,
       "modules": 14,
-      "lines": 3081,
+      "lines": 3185,
       "adapterLines": 0,
       "deferredLines": 824,
       "coupled": 4
@@ -1320,7 +1320,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "418 modules, 66 deferred with a reason"
+      "detail": "419 modules, 66 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1332,8 +1332,8 @@
       "id": "V74-core-is-scenario-free",
       "pass": true,
       "blocking": true,
-      "detail": "84 core modules, zero scenario words in code"
+      "detail": "85 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 163231 production lines across 418 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 163457 production lines across 419 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 85; 11 package edges, 0 of them upward."
 }

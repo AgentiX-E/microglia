@@ -20,19 +20,12 @@ import {
   creditedWith,
   embeddingText,
   pairsOf,
-  quotaReplyFrom,
-  quotaRetryAdvice,
-  retryAfterMs,
   separationOf,
   type CaseRecord,
 } from '@agentix-e/microglia/eval';
-import { writeJson } from './lib.js';
+import { embed as embedTexts, writeJson } from './lib.js';
 
 const ARTEFACT = process.env['SOTA_ARTEFACT'] ?? join('eval', 'results', 'poc-sota-bird.json');
-const KEY = process.env['ZHIPU_API_KEY'] ?? '';
-const MODEL = process.env['ZHIPU_MODEL'] ?? 'embedding-3';
-const URL = 'https://open.bigmodel.cn/api/paas/v4/embeddings';
-const BATCH = 64;
 
 type BirdArtefact = {
   readonly items: readonly KnowledgeItem[];
@@ -43,58 +36,6 @@ type BirdArtefact = {
     readonly packIdList: readonly string[];
   }[];
 };
-
-async function embed(texts: readonly string[]): Promise<Map<string, readonly number[]>> {
-  const out = new Map<string, readonly number[]>();
-  for (let start = 0; start < texts.length; start += BATCH) {
-    const batch = texts.slice(start, start + BATCH);
-    let last = '';
-    for (let attempt = 0; attempt < 4; attempt += 1) {
-      try {
-        const response = await fetch(URL, {
-          method: 'POST',
-          headers: { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' },
-          body: JSON.stringify({ model: MODEL, input: batch }),
-          signal: AbortSignal.timeout(60_000),
-        });
-        if (!response.ok) {
-          // A non-2xx is a family, not a directive to sleep. Read the body, name the
-          // family, and stop at once on a balance failure, a key quota or an exhausted
-          // window — the old probe retried all of these four times and burned ten seconds
-          // reporting nothing. Only a rate limit or a server fault earns a retry.
-          const text = (await response.text()).slice(0, 400);
-          const reply = quotaReplyFrom(
-            response.status,
-            retryAfterMs(response.headers.get('retry-after')),
-            text,
-          );
-          const advice = quotaRetryAdvice(reply, attempt, (a) => 1000 * (a + 1));
-          last = `${response.status} ${advice.family}: ${text}`;
-          if (!advice.retry) {
-            throw new Error(`embedding ${advice.reason} (status ${response.status}, ${advice.family}: ${text})`);
-          }
-          await new Promise((resolve) => setTimeout(resolve, advice.waitMs));
-          continue;
-        }
-        const body = (await response.json()) as { data?: { index?: number; embedding?: number[] }[] };
-        for (const entry of body.data ?? []) {
-          const index = entry.index ?? 0;
-          const text = batch[index];
-          if (text !== undefined && entry.embedding !== undefined) out.set(text, entry.embedding);
-        }
-        process.stderr.write(`[probe] embedded ${out.size}/${texts.length}\n`);
-        break;
-      } catch (error) {
-        last = String(error);
-        await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
-      }
-    }
-    if (out.size < start + batch.length) {
-      throw new Error(`embedding batch failed at ${start}: ${last}`);
-    }
-  }
-  return out;
-}
 
 function cosine(a: readonly number[], b: readonly number[]): number {
   let dot = 0;
@@ -111,8 +52,6 @@ function cosine(a: readonly number[], b: readonly number[]): number {
   if (na === 0 || nb === 0) return 0;
   return dot / (Math.sqrt(na) * Math.sqrt(nb));
 }
-
-if (KEY === '') throw new Error('ZHIPU_API_KEY is required');
 
 const document = JSON.parse(readFileSync(ARTEFACT, 'utf8')) as BirdArtefact;
 const items = new Map(document.items.map((item) => [item.id, item]));
@@ -140,9 +79,11 @@ for (const id of creditedIds) {
 }
 const questionTexts = [...new Set(cases.map((entry) => entry.question))];
 
-const vectors = await embed([
-  ...new Set([...ruleTexts.values(), ...conditionTexts.values(), ...questionTexts]),
-]);
+const textsToEmbed = [...new Set([...ruleTexts.values(), ...conditionTexts.values(), ...questionTexts])];
+const embedded = await embedTexts(textsToEmbed);
+const vectors = new Map<string, readonly number[]>(
+  textsToEmbed.map((text, index) => [text, embedded[index] as number[]]),
+);
 const vectorOf = (text: string | undefined): readonly number[] | undefined =>
   text === undefined ? undefined : vectors.get(text);
 
@@ -187,7 +128,7 @@ await writeJson('poc-embed-probe', {
   title: 'Is semantic similarity a relevance signal where lexical overlap is none?',
   ranAt: new Date().toISOString(),
   source: ARTEFACT,
-  model: MODEL,
+  model: process.env['ZHIPU_MODEL'] ?? 'embedding-3',
   n: pairs.length,
   n_condition: conditionPairs.length,
   rules: { hurt: credited.hurt.length, helped: credited.helped.length, neutral: credited.neutral.length },
