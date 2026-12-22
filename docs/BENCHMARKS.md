@@ -1380,3 +1380,76 @@ its own ~115k-token history.
 The adapter retries 429s as rate limits (1302/1305), honours Retry-After, and stops on terminal
 balance/window codes (1113, 1308-1321; 403 for out-of-credit). No paid call was made for this
 estimate: it is arithmetic over the official rate card and published dataset sizes.
+
+## R383 - Semantic retrieval on the two memory lanes, and what the harness can over- or under-read
+
+Four paid memory-lane dispatches (deepseek-flash, Zhipu `embedding-3`) measured the hybrid and
+dense arms against the R380 lexical baselines on the same committed fixtures, each under
+pre-registered ceilings and replayed offline. Embedding-3 is priced at CNY 0.5 per million input
+tokens; every record carries its own embedding usage block next to the LLM usage.
+
+| lane | arm | n | score | deterministic | LLM prompt tokens (cached) | LLM CNY | embedding calls / inputs / tokens | embedding CNY | total CNY |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LongMemEval-S | `cortex-notes-session-stem-time` (R380 baseline, lexical) | 6 | 0.8333 (5/6 judge) | 3/6 | 10,944 (7,680) | 0.0317 | - | - | 0.0317 |
+| LongMemEval-S | `cortex-notes-session-stem-time-hybrid` | 6 | 0.8333 (5/6 judge) | 4/6 | 10,726 (8,448) | 0.0158 | 12 / 14 / 10,073 | 0.0050 | 0.0208 |
+| LongMemEval-S | `cortex-notes-session-stem-time-dense` | 6 | 0.8333 (5/6 judge) | 3/6 | 10,995 (8,320) | 0.0137 | 12 / 14 / 10,073 | 0.0050 | 0.0187 |
+| LoCoMo | `cortex-notes-stem-window-concise-time` (R380 baseline, lexical) | 5 | 0.8381 mean F1 (4/5 correct) | 4/5 | 6,093 (1,024) | 0.0166 | - | - | 0.0166 |
+| LoCoMo | `cortex-notes-stem-window-concise-time-hybrid` | 5 | 0.8381 mean F1 (4/5 correct) | 4/5 | 6,060 (4,992) | 0.0036 | 12 / 424 / 29,015 | 0.0145 | 0.0181 |
+| LoCoMo | `cortex-notes-stem-window-concise-time-dense` | 5 | 0.4286 mean F1 (2/5 correct) | 2/5 | 6,086 (4,608) | 0.0079 | 12 / 424 / 29,015 | 0.0145 | 0.0224 |
+
+What the readings say:
+
+- **No arm beat the lexical baseline.** Hybrid matched LongMemEval-S judge accuracy and LoCoMo
+  F1 while changing the deterministic LongMemEval-S count (4/6 vs 3/6); dense matched
+  LongMemEval-S but collapsed on LoCoMo (0.4286 F1, 2/5) because cosine alone ranked unrelated
+  conversation turns above the gold evidence inside the ~6k-character pack. With n=6 and n=5
+  these are mechanism readings, not leaderboard cells, and the default manifest
+  (`eval/manifests/memory-lane-defaults.json`) stays on the R380 lexical arms. The four semantic
+  arms are optional ablation arms; `memory_layer: auto` still resolves to the lexical default
+  and needs no `ZHIPU_API_KEY`.
+- **Embedding spend is tiny per fixture and large per full dataset.** Each LongMemEval-S fixture
+  run embedded 10,073 tokens (CNY 0.0050); each LoCoMo run embedded 29,015 tokens (CNY 0.0145)
+  after the cache. Extrapolated to full published sizes (LongMemEval-S 500 histories at ~115k
+  tokens, LoCoMo 1,986 queries over ten conversations), R382 estimated CNY 28.76 and CNY 0.10
+  respectively — CNY 28.86 per full harness run, or CNY 97.4 with the ~CNY 68.5 off-peak LLM
+  bill (CNY 82.9 with the Batch API).
+- **Two batches, one cache.** The first batch (runs 51102500862, 51102508717, 51102520976,
+  51102533269) gave every task its own namespace, so LoCoMo re-embedded the whole history per
+  question: 40 calls / 2,100 inputs / 144,823 tokens / CNY 0.0724 per run, CNY 0.1988 in total.
+  Adding a text-keyed vector cache in `createBudgetedEmbedder` cut each LoCoMo run to 12 calls /
+  424 inputs / 29,015 tokens / CNY 0.0145 (about 80% fewer embedding tokens); LongMemEval-S was
+  unchanged because every question's history differs. The committed records are the second batch
+  (runs 51103985427, 51104002735, 51104008763, 51104022393), CNY 0.0800 in total; both batches
+  together cost CNY 0.2788, bringing cumulative paid spend since R373 to CNY 1.2516 against the
+  CNY 45 hard ceiling.
+- **Records.** `poc-memory-lane-hybrid-lme-r383.json` (49,636 B, run 51103985427, 0.8333, 4/6
+  deterministic, ¥0.0158 + ¥0.0050), `poc-memory-lane-dense-lme-r383.json` (51,118 B, run
+  51104002735, 0.8333, 3/6 deterministic, ¥0.0137 + ¥0.0050),
+  `poc-memory-lane-hybrid-locomo-r383.json` (28,643 B, run 51104008763, F1 0.8381, 4/5, ¥0.0036
+  + ¥0.0145) and `poc-memory-lane-dense-locomo-r383.json` (28,479 B, run 51104022393, F1 0.4286,
+  2/5, ¥0.0079 + ¥0.0145); all four carry `stop: completed` and pass `--check` byte for byte.
+
+### Harness versus official protocol: which direction each lane reads
+
+The two protocols are not interchangeable and one is not a strict bound of the other. Per lane,
+reading the committed harness records against the official protocol's definition:
+
+| lane | harness reading versus official protocol | reason |
+| --- | --- | --- |
+| JudgeBench | overestimates (true score lower) | single-order single judgement on 17 pairs vs official swapped A/B double judgement; position bias inflates one direction |
+| LongMemEval-S | overestimates (true score lower) | self judge instead of the official GPT-4o judge, n=6, memory-only without transcript |
+| LoCoMo | overestimates (true score lower) | n=5 from one conversation, concise answer style and time normalisation tuned toward the official token-F1 |
+| RM-Bench | direction undetermined | 6 chat rows -> 54 cells (effective n=6), no math/code/safety domains, scored by an RM rather than the official full 1,327-prompt matrix |
+| SWE-bench Pro V2 | underestimates (true score higher) | 2/3 replies blank (4,096 thinking allowance exhausted), 1 DSML tool call, single turn with no repository or tests |
+| tau2 interactive | underestimates (true score higher) | only a first `CALL` or single `COMMUNICATE`, no tools, simulator or multi-turn interaction |
+
+Replacing the judge makes the estimate stricter, not more representative of the harness's other
+biases. Only LongMemEval-S has an LLM judge: switching it to `deepseek-v4-pro` or turning on
+reasoning for the judge can lower 5/6 to 4/6 while the small-sample, self-judge and notes-only
+overestimate remains. LoCoMo scoring is deterministic token-F1, so judge choice has no effect;
+asking the answer model for reasoning yields longer answers and lower F1. In JudgeBench and
+RM-Bench the judge is the system under test, so swapping it changes the measured system, not the
+evaluation bias. In SWE-bench Pro V2 and tau2 interactive answer reasoning consumes the 4,096
+thinking allowance faster and makes the underestimate worse. The smallest check against the
+committed records is a paired regrade of the six stored LongMemEval-S replies, estimated at CNY
+0.02-0.05.

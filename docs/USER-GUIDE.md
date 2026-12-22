@@ -12940,3 +12940,54 @@ tokens (CNY 0.25 with Batch). LongMemEval-S embeds ~57.5M history tokens (about 
 LoCoMo ~0.2M tokens (about CNY 0.10), so dense retrieval adds about CNY 28.86 per full harness
 run — roughly CNY 97.4 together with the ~CNY 68.5 off-peak LLM bill, or CNY 14.43 / CNY 82.9 with
 Batch.
+
+## R383 - Running and reproducing a semantic retrieval arm
+
+Four semantic arms sit after the R380 time arms in `CORTEX_ARM_PRESETS`:
+
+- `cortex-notes-session-stem-time-hybrid` and `cortex-notes-stem-window-concise-time-hybrid`
+  blend embedding cosine at weight 0.5 with the normalised BM25 relevance;
+- `cortex-notes-session-stem-time-dense` and `cortex-notes-stem-window-concise-time-dense`
+  rank by cosine alone (weight 1).
+
+All four use the Zhipu `embedding-3` model. A paid dispatch of a semantic arm needs both
+`DEEPSEEK_API_KEY` and `ZHIPU_API_KEY`, plus the cortex storage module path in
+`CORTEX_STORAGE_DIST` like every cortex memory arm:
+
+```bash
+pnpm eval:memory-lane-dispatch -- --lane longmemeval-s --model deepseek-flash \
+  --memory cortex-notes-session-stem-time-hybrid --judge \
+  --embedding-ceiling-cny 0.5 --record poc-memory-lane-hybrid-lme-r383 --write
+```
+
+`--embedding-ceiling-cny` is the per-run embedding gate (default 0.5), checked before each batch
+by a character-level upper bound at the CNY 0.5 per million token list price. `ZHIPU_MODEL`
+overrides the model id and `ZHIPU_URL` overrides the endpoint (both are also used by the
+embedding probe). The command refuses a semantic arm with no `ZHIPU_API_KEY`; a lexical arm
+never reads the key or calls the embedding endpoint. `--check --record <name>` replays a stored
+record with no key, no model and no network, including its `embedding` usage block.
+
+`.github/workflows/memory-lanes.yml` accepts the four names in its `memory_layer` input and
+fails the run before dispatch (exit 11) when a semantic arm is requested without the repository
+secret `ZHIPU_API_KEY`. The default `memory_layer: auto` still resolves to the per-lane R380
+lexical arms, so ordinary benchmark dispatches need no embedding key.
+
+**Measured readings and the harness/official direction.** On the committed fixtures the semantic
+arms did not beat the lexical baselines: hybrid LongMemEval-S matched the 5/6 judge accuracy of
+`cortex-notes-session-stem-time`, hybrid LoCoMo matched its 0.8381 official F1, and the dense
+arms matched LongMemEval-S but fell to 0.4286 F1 (2/5) on LoCoMo because cosine alone pushed
+unrelated conversation turns into the pack. The default manifest is unchanged; the semantic
+arms are optional ablation arms. Read the four committed records with
+`pnpm eval:memory-lane-dispatch -- --check --record <name>`.
+
+The harness-level readings also differ in direction from the official protocols per lane:
+JudgeBench, LongMemEval-S and LoCoMo read optimistically (single-order single judgement, self
+judge with n=6, or a five-question single-conversation excerpt tuned towards token F1), while
+SWE-bench Pro V2 and tau2 interactive read low (single-turn, no repository, no simulator, blank
+or first-action replies). RM-Bench direction is undetermined at n=6 chat rows against the
+official 1,327-prompt four-domain matrix. The two protocols are not interchangeable or strict
+bounds of each other. Swapping the LongMemEval-S judge to `deepseek-v4-pro` or enabling judge
+reasoning can only make that lane stricter (5/6 may fall to 4/6), while LoCoMo uses a
+deterministic token-F1 scorer and is unaffected by judge choice; an answer model in reasoning
+mode tends to write longer answers (lower F1) and exhaust the 4,096-token allowance faster on
+the agent lanes (lower SWE/tau2 scores).

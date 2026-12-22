@@ -188,3 +188,31 @@ byte for byte from its fixture with `pnpm eval:lane-dispatch -- --check --record
 - The four runs cost CNY 0.3529 in total; cumulative paid spend since R373 is CNY 0.9728
   (0.6199 + 0.3529). `poc-public-matrix-r381.json` projects the four records and the two R380
   memory-lane records as six lane arms, closing the six R324 gaps.
+
+## Semantic retrieval records (R383)
+
+Four paid records from `memory-lanes.yml` (deepseek-flash with the Zhipu `embedding-3`
+embedder, ceilings checked before every chat call and before every embedding batch, replayed
+offline before upload). Each record is `microglia.memory-lane-dispatch/1` and replays byte for
+byte from its fixture with `pnpm eval:memory-lane-dispatch -- --check --record <name>` in
+`pnpm check`. The committed records are the second batch, which caches statement vectors across
+tasks inside one run:
+
+| lane | arm | record (bytes, sha256) | run | score | deterministic | LLM prompt tokens (cached) | LLM CNY | embedding calls / inputs / tokens | embedding CNY |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LongMemEval-S | `cortex-notes-session-stem-time-hybrid` | `poc-memory-lane-hybrid-lme-r383.json` (49,636; `7178e24158ab`) | 51103985427 | 0.8333 (5/6 judge) | 4/6 | 10,726 (8,448) | 0.0158 | 12 / 14 / 10,073 | 0.0050 |
+| LongMemEval-S | `cortex-notes-session-stem-time-dense` | `poc-memory-lane-dense-lme-r383.json` (51,118; `7cdfe8c69a7d`) | 51104002735 | 0.8333 (5/6 judge) | 3/6 | 10,995 (8,320) | 0.0137 | 12 / 14 / 10,073 | 0.0050 |
+| LoCoMo | `cortex-notes-stem-window-concise-time-hybrid` | `poc-memory-lane-hybrid-locomo-r383.json` (28,643; `74171eb7b0ce`) | 51104008763 | F1 0.8381 (4/5) | 4/5 | 6,060 (4,992) | 0.0036 | 12 / 424 / 29,015 | 0.0145 |
+| LoCoMo | `cortex-notes-stem-window-concise-time-dense` | `poc-memory-lane-dense-locomo-r383.json` (28,479; `bea93026c6f9`) | 51104022393 | F1 0.4286 (2/5) | 2/5 | 6,086 (4,608) | 0.0079 | 12 / 424 / 29,015 | 0.0145 |
+
+- The two R380 lexical baselines score 0.8333 (5/6, 3/6 deterministic, CNY 0.0317) on
+  LongMemEval-S and F1 0.8381 (4/5, CNY 0.0166) on LoCoMo. No semantic arm beat them; dense
+  cosine alone fell to F1 0.4286 on LoCoMo, so the default manifest stays on the lexical arms
+  and the four semantic arms are optional ablation arms.
+- Embedding usage is priced at CNY 0.5 per million tokens in `cny` (7.2 CNY/USD for `usd`) and
+  counted against the same cost ceiling; records without embedding calls omit the field.
+- First batch (runs 51102500862, 51102508717, 51102520976, 51102533269) had no text cache: each
+  LoCoMo run embedded 40 calls / 2,100 inputs / 144,823 tokens / CNY 0.0724. The cache cut that
+  to 12 / 424 / 29,015 / CNY 0.0145 per run (about 80% fewer tokens); LongMemEval-S was
+  unchanged because every question's history differs. Second batch cost CNY 0.0800, first batch
+  CNY 0.1988, both CNY 0.2788; cumulative paid spend since R373 is CNY 1.2516 of the CNY 45 cap.

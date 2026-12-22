@@ -9861,3 +9861,60 @@ Tests: `rate-limit.test.ts` (13 cases) and the extended `providers.test.ts` (22 
 limiter, jitter, Retry-After, terminal-429 stop, attempt exhaustion and network retry; both new
 modules are 100/100/100/100. `pnpm typecheck`, `pnpm typecheck:tests` and `pnpm eval:coupling`
 pass (419 modules; core 85 / 23,516, eval 276 / 123,077, node 14 / 3,185).
+
+## R383 - Semantic retrieval: embedder interface, cosine blend and embedding budget
+
+**Store (`packages/microglia/src/memory/store.ts`).** `MemoryEmbedder` is the provider-agnostic
+interface `{ model, embed(texts) }`; `EmbeddedMemorySemantic` pairs an embedder with a weight
+in (0, 1]. `EmbeddedMemory.open(journal, semantic?)` validates that weight and a non-empty model
+name, and keeps `vectors: Map<itemId, { text, vector }>`. `SearchHit.semantic` carries the
+clamped cosine similarity only for semantic hits. With a semantic half, `search` treats every
+active item in the namespace as a candidate (a dense match need not share a query term) and
+`semanticHits` embeds the query plus, in one batch, only the statements whose cached vector is
+absent or was computed from an older statement; it rejects a missing query vector, a count
+mismatch, non-finite or wrong-dimension vectors as `RangeError`. Cosine of a zero vector is 0;
+the relevance term is `(1 - weight) * normalisedBM25 + weight * clampedCosine` and the score
+stays `0.65 * relevance + 0.35 * confidence + 0.02 * (specificity - 1)`. `putKnowledge`
+invalidates that item's vector and `forget` drops the vectors of every erased item. Without a
+semantic half the lexical path, candidate set and byte-stable records are unchanged.
+
+**Arm presets and opening (`packages/microglia/src/eval/memory-lane-cortex-arm.ts`).**
+`CortexArmSemantic = { weight, embeddingModel }`; `CortexArmPreset.semantic` is optional. Four
+presets append the R380 session and window arms with `semantic: { weight: 0.5, embeddingModel:
+'embedding-3' }` (`-hybrid`) and weight 1 (`-dense`): `cortex-notes-session-stem-time-hybrid`,
+`cortex-notes-session-stem-time-dense`, `cortex-notes-stem-window-concise-time-hybrid`,
+`cortex-notes-stem-window-concise-time-dense`. `cortexArmNeedsEmbedding(name)` reports whether
+an arm needs an embedder. `openCortexLaneArm` refuses a semantic arm with no embedder or with a
+model other than the measured one; limitations append the semantic configuration and a hybrid
+limit line.
+
+**Generation budget (`packages/microglia/src/eval/memory-lane-embedder.ts`).**
+`createBudgetedEmbedder({ model, embed, meter, ceilingCny })` returns an embedder plus a
+`usage()` accessor. It caches vectors by text across tasks in the run, so a turn presented in
+several question namespaces is embedded once; before each batch it rejects when the accumulated
+spend plus `chars * 0.5 / 1e6` would exceed the ceiling (default
+`MEMORY_LANE_EMBEDDING_CEILING_CNY = 0.5`), and it rejects a provider returning a different
+number of vectors than inputs. `usage()` subtracts the process meter's reading taken at creation
+from the current one, giving `{ model, calls, inputs, tokens }` for this run only.
+
+**Record and replay (`packages/microglia/src/eval/memory-lane-dispatch.ts`).**
+`DispatchSpec.embedding` and `checkedEmbedding` build `DispatchEmbeddingRecord` (model, calls,
+inputs, tokens, plus `cny = round4(tokens * 0.5 / 1e6)` and `usd = round4(cny / 7.2)`); it
+refuses a blank model, non-integer or negative counts, and `calls === 0` with inputs or tokens.
+`ceilingRespected` adds embedding CNY to the LLM total before comparing with the ceiling. The
+field is written only when calls were made, so lexical records stay byte-identical; replay
+rebuilds it and the readback prints one `[memory-lane-dispatch] embedding ...` line.
+`memory-lane-recall.ts` now defaults to `LEXICAL_RECALL_PRESETS` (the 13 lexical arms) so the
+R378-R380 recall records replay unchanged; the CLI `memory-lane-dispatch` accepts
+`--embedding-ceiling-cny`, requires `ZHIPU_API_KEY` for a semantic arm, and passes
+`embedding: budgeted.usage` to the dispatch. `eval/bin/lib.ts` adds `embeddingMeter`,
+`zhipuEmbeddingModel()` (`ZHIPU_MODEL` override), a `ZHIPU_URL` override, and throws when a
+successful reply carries no `usage.prompt_tokens`; retry counters live in the same meter.
+
+Tests: `semantic-search.test.ts` (7 cases), `memory-lane-embedder.test.ts` (6 cases) and
+`zhipu-embed-usage.test.ts` (2 loopback cases), with extended cortex-arm, dispatch and recall
+suites; the touched modules are fully covered. Full run: 543 files, 11,138 tests
+(11,135 passed, 3 skipped), coverage 99.90 / 99.63 / 99.95 / 99.90 lines / branches / functions /
+statements. Coupling ledger: 420 modules, 163,812 lines, coupledShare 0.2811 (core 85 / 23,651,
+eval 277 / 123,297); `scripts/check-workflows.py` passes 16 files and `pnpm audit:vocabulary`
+reports 0 hits.

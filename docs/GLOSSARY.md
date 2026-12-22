@@ -5721,3 +5721,16 @@ clear it, while five of six primary tests are significant after Holm.
 - **lane arm row** - a public-matrix arm built from a committed lane record by `buildLaneArm`, carrying a Harness Card, a Wilson interval, a 9/9 QCRI result and the record path as `rawTrajectoryRef`.
 - **fixture-excerpt split** - the card split of a fixture-sized reading: the sample size is the excerpt, so the accuracy is a mechanism or harness reading, not a leaderboard cell.
 - **lane frontier** - `docs/benchmarks/lane-frontier.svg`: per lane, measured accuracy against prompt tokens per question on the left and vendor or third-party reported numbers coloured by product type on the right.
+
+## R383 - Semantic retrieval terms
+
+- **memory embedder** - `MemoryEmbedder`: a provider-agnostic batched text-to-vector interface `{ model, embed(texts) }` that the store may be opened with.
+- **semantic weight** - the cosine share of the relevance term in (0, 1]; 1 is dense cosine only, 0.5 is an equal blend with normalised BM25, and absence disables semantic retrieval.
+- **hybrid arm** - a semantic preset carrying weight 0.5 (`-hybrid`), ranking by 0.5 BM25 plus 0.5 cosine.
+- **dense arm** - a semantic preset carrying weight 1 (`-dense`), ranking by cosine alone.
+- **semantic hit** - a search hit from a semantic arm; `SearchHit.semantic` is the clamped cosine similarity and is absent on lexical hits.
+- **semantic candidate set** - in a semantic store every active item in the namespace is a candidate, then namespace, status, scope and watermark filters still apply.
+- **embedding usage** - the per-run `{ model, calls, inputs, tokens }` block a semantic dispatch record carries, priced at CNY 0.5 per million tokens for `cny` and 7.2 CNY/USD for `usd`.
+- **embedding ceiling** - the per-run CNY cap checked before each embedding batch by a character-level upper bound (default 0.5); exceeding it aborts the run.
+- **text-level embedding cache** - `createBudgetedEmbedder`'s map from statement text to vector shared across tasks in a run, so a turn seen by several question namespaces is embedded once.
+- **lexical recall presets** - `LEXICAL_RECALL_PRESETS`, the 13 arms without a semantic half, used by the offline recall probe so R378-R380 records replay unchanged.
