@@ -6,7 +6,9 @@
  *
  * The first form needs `DEEPSEEK_API_KEY` in the environment and refuses to start without it; the
  * second needs no key, no network and no model and replays every derived field from the stored
- * replies. Both print the same six readback lines.
+ * replies. Both print the same six readback lines. `--memory cortex` selects the cortex memory arm
+ * and requires `CORTEX_STORAGE_DIST` pointing at cortex-storage's built sqlite module; `--memory none`
+ * (the default) is the empty-pack baseline arm.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -25,6 +27,7 @@ import {
   type MemoryLaneName,
 } from '../memory-lane-dispatch.js';
 import { LONG_MEM_EVAL_LANE } from '../memory-lane-adapters.js';
+import { memoryArmChoiceOf, openCortexLaneArm, openCortexLaneStorage } from '../memory-lane-cortex-arm.js';
 import { LlmClient } from '../model-client.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -100,6 +103,7 @@ async function main(): Promise<void> {
   const rawLimit = flag('--limit');
   const limit = rawLimit === '' || rawLimit === '0' ? undefined : Number(rawLimit);
   const deadlineMin = numberFlag(flag, '--deadline-min', 10);
+  const memory = memoryArmChoiceOf(flag('--memory'));
   const apiKey = dispatchCredential(process.env);
   const clock = (): Date => new Date();
   const endpoint = process.env['DEEPSEEK_ENDPOINT'];
@@ -111,24 +115,30 @@ async function main(): Promise<void> {
     deadline: Date.now() + deadlineMin * 60_000,
     ...(endpoint === undefined || endpoint === '' ? {} : { endpoint }),
   });
-  const record = await dispatchMemoryLane({
-    lane,
-    fixtureText: fixtureFor(lane),
-    client,
-    now: clock,
-    model,
-    judge,
-    ceiling: { calls: ceilingCalls, cny: ceilingCny },
-    ...(limit === undefined ? {} : { limit }),
-  });
-  for (const line of memoryLaneDispatchLines(record)) process.stdout.write(`${line}\n`);
-  process.stdout.write(
-    `[memory-lane-dispatch] source=${DISPATCH_CREDENTIAL_NAME} maxTokens=${String(MEMORY_LANE_ANSWER_MAX_TOKENS)}\n`,
-  );
-  if (has('--write')) {
-    mkdirSync(RESULT_DIR, { recursive: true });
-    writeFileSync(recordPath, `${JSON.stringify(record, null, 2)}\n`, 'utf8');
-    process.stdout.write(`wrote ${recordName}.json\n`);
+  const arm = memory === 'cortex' ? await openCortexLaneArm({ storage: await openCortexLaneStorage(process.env) }) : undefined;
+  try {
+    const record = await dispatchMemoryLane({
+      lane,
+      fixtureText: fixtureFor(lane),
+      client,
+      now: clock,
+      model,
+      judge,
+      ceiling: { calls: ceilingCalls, cny: ceilingCny },
+      ...(limit === undefined ? {} : { limit }),
+      ...(arm === undefined ? {} : { arm }),
+    });
+    for (const line of memoryLaneDispatchLines(record)) process.stdout.write(`${line}\n`);
+    process.stdout.write(
+      `[memory-lane-dispatch] source=${DISPATCH_CREDENTIAL_NAME} maxTokens=${String(MEMORY_LANE_ANSWER_MAX_TOKENS)}\n`,
+    );
+    if (has('--write')) {
+      mkdirSync(RESULT_DIR, { recursive: true });
+      writeFileSync(recordPath, `${JSON.stringify(record, null, 2)}\n`, 'utf8');
+      process.stdout.write(`wrote ${recordName}.json\n`);
+    }
+  } finally {
+    if (arm !== undefined) await arm.close();
   }
 }
 

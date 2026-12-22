@@ -61,6 +61,7 @@ import {
   type LongMemEvalTask,
   type MemoryLanePack,
 } from './memory-lane-adapters.js';
+import { CORTEX_ARM_LIMITATIONS } from './memory-lane-cortex-arm.js';
 import { LlmClient, restModelOf, type ChatReply } from './model-client.js';
 
 export const MEMORY_LANE_DISPATCH_SCHEMA = 'microglia.memory-lane-dispatch/1';
@@ -110,6 +111,8 @@ export type RawDispatchItem = {
   readonly taskId: string;
   readonly answer: DispatchTurnInput;
   readonly judge?: DispatchTurnInput;
+  /** The rendered memory pack the prompt carried; absent only for the empty-pack baseline arm. */
+  readonly pack?: MemoryLanePack;
 };
 
 export type DispatchCeiling = {
@@ -130,6 +133,7 @@ export type DispatchSpec = {
 export type DispatchItemRecord = {
   readonly id: string;
   readonly promptSha256: string;
+  readonly pack?: { readonly rendered: string; readonly ids: readonly string[] };
   readonly answer: DispatchTurnInput;
   readonly judge?: DispatchTurnInput & { readonly promptSha256: string };
   readonly parsed: boolean;
@@ -199,14 +203,41 @@ export type MemoryLaneDispatchRecord = {
   readonly limitations: readonly string[];
 };
 
+const EMPTY_PACK_LIMITATION =
+  'the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism';
+
 export const DISPATCH_LIMITATIONS: readonly string[] = [
   'the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell',
-  'the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism',
+  EMPTY_PACK_LIMITATION,
   'LongMemEval-S official scoring is an LLM judge; --judge sends the ported prompt to the dispatch model, which is recorded but is not the official judge',
   'LoCoMo is scored with the official deterministic F1 at the declared 0.5 threshold and sends no judge call',
   'cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion',
   'the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it',
 ];
+
+/**
+ * The limitations a record carries, by arm.
+ *
+ * The empty-pack sentence is replaced rather than joined by the memory arm's: a record that says both
+ * "the arm carries an empty memory pack" and how it built its pack is a record whose limitations
+ * contradict its arm. The selection is a function of the arm name alone, so a replay rebuilds the same
+ * list without asking which storage the live run opened.
+ */
+export function dispatchLimitations(arm: string): readonly string[] {
+  if (arm === DISPATCH_ARM_EMPTY) return DISPATCH_LIMITATIONS;
+  return [...DISPATCH_LIMITATIONS.filter((line) => line !== EMPTY_PACK_LIMITATION), ...CORTEX_ARM_LIMITATIONS];
+}
+
+/** The seam a memory arm plugs into: a name for the record and a pack per task. */
+export type MemoryLaneArm = {
+  readonly name: string;
+  packFor(task: MemoryLaneTask): Promise<MemoryLanePack>;
+};
+
+const EMPTY_ARM: MemoryLaneArm = {
+  name: DISPATCH_ARM_EMPTY,
+  packFor: () => Promise.resolve(EMPTY_PACK),
+};
 
 function sha256Hex(text: string): string {
   return createHash('sha256').update(text, 'utf8').digest('hex');
@@ -334,16 +365,51 @@ function turnCost(turns: readonly { readonly usage: TokenUsage; readonly band: R
   return { usd, cny: round4(usd * CNY_PER_USD) };
 }
 
+function checkedPack(entry: RawDispatchItem): MemoryLanePack {
+  const pack = entry.pack;
+  if (pack === undefined) {
+    throw new RangeError(`dispatch item ${entry.taskId}: a memory arm must record its pack`);
+  }
+  if (typeof pack.rendered !== 'string' || !Array.isArray(pack.ids) || pack.ids.some((id) => typeof id !== 'string')) {
+    throw new RangeError(`dispatch item ${entry.taskId}: pack must carry a rendered string and string ids`);
+  }
+  return pack;
+}
+
+/**
+ * The pack an item's prompt was rendered with, by arm.
+ *
+ * The two arms are mutually exclusive on purpose: an empty-pack record that carries a pack and a memory
+ * record that carries none both describe a prompt nobody sent. Refusing both here means a tampered or
+ * half-written record cannot replay into a hash that happens to match the wrong prompt.
+ */
+function packForArm(entry: RawDispatchItem, arm: string): MemoryLanePack | undefined {
+  if (arm === DISPATCH_ARM_EMPTY) {
+    if (entry.pack !== undefined) {
+      throw new RangeError(`dispatch item ${entry.taskId}: the no-memory arm records no pack`);
+    }
+    return undefined;
+  }
+  return checkedPack(entry);
+}
+
+function packRecord(pack: MemoryLanePack | undefined): {
+  readonly pack?: { readonly rendered: string; readonly ids: readonly string[] };
+} {
+  return pack === undefined ? {} : { pack: { rendered: pack.rendered, ids: [...pack.ids] } };
+}
+
 function lmeItem(
   task: LongMemEvalTask,
   raw: RawDispatchItem,
+  pack: MemoryLanePack | undefined,
   judgeMode: boolean,
   model: string,
   stop: DispatchStop,
   index: number,
   rawCount: number,
 ): DispatchItemRecord {
-  const promptSha256 = sha256Hex(renderLongMemEvalPrompt(task, EMPTY_PACK));
+  const promptSha256 = sha256Hex(renderLongMemEvalPrompt(task, pack ?? EMPTY_PACK));
   const candidate = parseMemoryLaneCandidate(raw.answer.reply);
   const parsed = candidate !== undefined;
   const deterministicCorrect = candidate !== undefined && longMemEvalDeterministicCheck(task, candidate);
@@ -391,6 +457,7 @@ function lmeItem(
   return {
     id: task.id,
     promptSha256,
+    ...packRecord(pack),
     answer: {
       reply: raw.answer.reply,
       usage: { ...raw.answer.usage },
@@ -409,11 +476,16 @@ function lmeItem(
   };
 }
 
-function locomoItem(task: LocomoTask, raw: RawDispatchItem, model: string): DispatchItemRecord {
+function locomoItem(
+  task: LocomoTask,
+  raw: RawDispatchItem,
+  pack: MemoryLanePack | undefined,
+  model: string,
+): DispatchItemRecord {
   if (raw.judge !== undefined) {
     throw new RangeError(`dispatch item ${task.id}: locomo10 takes no judge turn`);
   }
-  const promptSha256 = sha256Hex(renderLocomoPrompt(task, EMPTY_PACK));
+  const promptSha256 = sha256Hex(renderLocomoPrompt(task, pack ?? EMPTY_PACK));
   const candidate = parseMemoryLaneCandidate(raw.answer.reply);
   const parsed = candidate !== undefined;
   const metric = candidate === undefined ? 0 : locomoItemMetric(task, candidate.text);
@@ -422,6 +494,7 @@ function locomoItem(task: LocomoTask, raw: RawDispatchItem, model: string): Disp
   return {
     id: task.id,
     promptSha256,
+    ...packRecord(pack),
     answer: {
       reply: raw.answer.reply,
       usage: { ...raw.answer.usage },
@@ -476,8 +549,17 @@ export function buildMemoryLaneDispatchRecord(
     }
     items.push(
       lane === LONG_MEM_EVAL_LANE
-        ? lmeItem(task as LongMemEvalTask, entry, spec.judge, model, stop, index, raw.length)
-        : locomoItem(task as LocomoTask, entry, model),
+        ? lmeItem(
+            task as LongMemEvalTask,
+            entry,
+            packForArm(entry, spec.arm),
+            spec.judge,
+            model,
+            stop,
+            index,
+            raw.length,
+          )
+        : locomoItem(task as LocomoTask, entry, packForArm(entry, spec.arm), model),
     );
   }
 
@@ -552,7 +634,7 @@ export function buildMemoryLaneDispatchRecord(
       cny: totalCny,
     },
     verdicts,
-    limitations: DISPATCH_LIMITATIONS,
+    limitations: dispatchLimitations(spec.arm),
   };
 }
 
@@ -613,6 +695,8 @@ export type MemoryLaneDispatchOptions = {
   readonly judge: boolean;
   readonly ceiling?: DispatchCeiling;
   readonly limit?: number;
+  /** The memory arm; absent is the empty-pack baseline arm P0b ran. */
+  readonly arm?: MemoryLaneArm;
 };
 
 /**
@@ -634,10 +718,18 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
   const fixtureSha256 = sha256Hex(options.fixtureText);
   const tasks = laneTasks(lane, options.fixtureText);
   const planned = plannedCount(tasks.length, options.limit);
+  const arm = options.arm ?? EMPTY_ARM;
   const raw: RawDispatchItem[] = [];
   let stop: DispatchStop = 'completed';
   for (const task of tasks.slice(0, planned)) {
-    const prompt = lanePrompt(lane, task, EMPTY_PACK);
+    const pack = await arm.packFor(task);
+    const prompt = lanePrompt(lane, task, pack);
+    const entry = (answer: DispatchTurnInput, judge?: DispatchTurnInput): RawDispatchItem => ({
+      taskId: task.id,
+      answer,
+      ...(arm.name === DISPATCH_ARM_EMPTY ? {} : { pack }),
+      ...(judge === undefined ? {} : { judge }),
+    });
     if (options.client.stats.calls + 1 > ceiling.calls) {
       stop = 'call-ceiling';
       break;
@@ -662,7 +754,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
     if (options.judge && candidate !== undefined) {
       const judgePrompt = longMemEvalJudgePrompt(task as LongMemEvalTask, candidate);
       if (options.client.stats.calls + 1 > ceiling.calls) {
-        raw.push({ taskId: task.id, answer });
+        raw.push(entry(answer));
         stop = 'call-ceiling';
         break;
       }
@@ -671,25 +763,25 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
           worstCaseCallCny(judgePrompt.length, MEMORY_LANE_JUDGE_MAX_TOKENS, model) >
         ceiling.cny
       ) {
-        raw.push({ taskId: task.id, answer });
+        raw.push(entry(answer));
         stop = 'cost-ceiling';
         break;
       }
       const judgeBefore = options.client.usage;
       const judgeReply = await budgetedChat(options.client, judgePrompt, MEMORY_LANE_JUDGE_MAX_TOKENS);
       if (judgeReply === undefined) {
-        raw.push({ taskId: task.id, answer });
+        raw.push(entry(answer));
         stop = 'call-ceiling';
         break;
       }
       judge = turnOf(judgeBefore, options.client.usage, judgeReply, bandOf(options.now()));
     }
-    raw.push(judge === undefined ? { taskId: task.id, answer } : { taskId: task.id, answer, judge });
+    raw.push(entry(answer, judge));
   }
   return buildMemoryLaneDispatchRecord(
     {
       lane,
-      arm: DISPATCH_ARM_EMPTY,
+      arm: arm.name,
       model,
       judge: options.judge,
       ceiling,
@@ -731,6 +823,9 @@ export function replayMemoryLaneDispatch(
       band: item.answer.band,
       calls: item.answer.calls,
     },
+    ...(item.pack === undefined
+      ? {}
+      : { pack: { rendered: item.pack.rendered, ids: [...item.pack.ids] } }),
     ...(item.judge === undefined
       ? {}
       : {

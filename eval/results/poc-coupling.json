@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 412,
+  "scanned": 413,
   "totals": {
-    "modules": 412,
-    "lines": 161124,
+    "modules": 413,
+    "lines": 161471,
     "adapterLines": 1956,
-    "deferredLines": 43622,
-    "coupledShare": 0.2821
+    "deferredLines": 43874,
+    "coupledShare": 0.283
   },
   "layers": [
     {
@@ -49,12 +49,12 @@
     },
     {
       "layer": "eval",
-      "productionModules": 272,
-      "modules": 272,
-      "lines": 121611,
+      "productionModules": 273,
+      "modules": 273,
+      "lines": 121958,
       "adapterLines": 0,
-      "deferredLines": 42798,
-      "coupled": 61
+      "deferredLines": 43050,
+      "coupled": 62
     },
     {
       "layer": "browser",
@@ -100,7 +100,7 @@
     {
       "from": "eval",
       "to": "core",
-      "files": 79,
+      "files": 80,
       "upward": false
     },
     {
@@ -112,7 +112,7 @@
     {
       "from": "eval",
       "to": "protocol",
-      "files": 29,
+      "files": 30,
       "upward": false
     },
     {
@@ -294,7 +294,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 742,
+      "lines": 744,
       "words": [
         "sql",
         "sqlite",
@@ -521,6 +521,17 @@
       ],
       "verdict": "deferred",
       "reason": "the generic memory-interference gate carries a domain-keyword deny-list (sql, nl2sql) only to refuse a coupled input at runtime; it replays relationship-specific interference arithmetic and a keyed read controller over a neutral demonstration fixture and opens nothing"
+    },
+    {
+      "pkg": "eval",
+      "module": "memory-lane-cortex-arm",
+      "path": "packages/microglia/src/eval/memory-lane-cortex-arm.ts",
+      "lines": 250,
+      "words": [
+        "sqlite"
+      ],
+      "verdict": "deferred",
+      "reason": "names cortex's SqliteStorage module as the storage the R377 memory arm opens for transcript memories; the file is the memory layer, not a query lane, and executes no SQL"
     },
     {
       "pkg": "eval",
@@ -1309,7 +1320,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "412 modules, 65 deferred with a reason"
+      "detail": "413 modules, 66 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1324,5 +1335,5 @@
       "detail": "84 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 161124 production lines across 412 modules: 7 adapter modules in `sql`, 65 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 161471 production lines across 413 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
 }

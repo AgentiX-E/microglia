@@ -34,6 +34,10 @@ on:
         description: 'Tasks to dispatch (0 = every task in the committed fixture)'
         required: false
         default: '0'
+      memory_layer:
+        description: 'Memory arm: none (empty-pack baseline) or cortex (turn memories in cortex sqlite through the latest cortex build)'
+        required: false
+        default: 'none'
       deadline_min:
         description: 'Wall-clock limit in minutes passed to the client as a deadline'
         required: false
@@ -50,7 +54,7 @@ jobs:
   dispatch:
     name: memory lanes - paid dispatch under ceiling
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -79,6 +83,15 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Require the cortex build for the cortex arm
+        if: ${{ github.event.inputs.memory_layer == 'cortex' }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/AgentiX-E/cortex.git "$RUNNER_TEMP/cortex"
+          cd "$RUNNER_TEMP/cortex"
+          pnpm install
+          pnpm build
+
       - name: Ask the host whether it serves the model
         env:
           SOTA_MODEL: ${{ github.event.inputs.model }}
@@ -96,9 +109,11 @@ jobs:
           LIMIT: ${{ github.event.inputs.limit }}
           DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
           RECORD: ${{ github.event.inputs.record }}
+          MEMORY_LAYER: ${{ github.event.inputs.memory_layer }}
+          CORTEX_STORAGE_DIST: ${{ runner.temp }}/cortex/packages/cortex-storage/dist/storage/sqlite.js
         run: |
           set -euo pipefail
-          args=(--lane "$LANE" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --limit "$LIMIT" --deadline-min "$DEADLINE_MIN" --record "$RECORD" --write)
+          args=(--lane "$LANE" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --limit "$LIMIT" --deadline-min "$DEADLINE_MIN" --record "$RECORD" --memory "$MEMORY_LAYER" --write)
           if [ "$JUDGE" = "true" ]; then args+=(--judge); fi
           pnpm eval:memory-lane-dispatch -- "${args[@]}"
 

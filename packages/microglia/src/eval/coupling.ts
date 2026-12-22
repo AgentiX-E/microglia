@@ -125,6 +125,8 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
     'database and executes no query',
   'memory-layer':
     'names cortex\'s SqliteStorage backend because the R313 driver imports that module; it opens no database and executes no SQL',
+  'memory-lane-cortex-arm':
+    'names cortex\'s SqliteStorage module as the storage the R377 memory arm opens for transcript memories; the file is the memory layer, not a query lane, and executes no SQL',
   // Eight modules landed here in the merge that collapsed six packages into one. They had always
   // imported the differ or the shape reader; what changed is the specifier — `@agentix-e/microglia-sql`
   // and `../sql/sql-diff.js` both contain the word — so a scan that read specifiers always saw them,

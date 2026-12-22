@@ -1,0 +1,317 @@
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { CORTEX_ADMIT_THRESHOLD, CORTEX_MEMORY_TABLE } from '../../memory/cortex-contract.js';
+import { CortexJournal, EmbeddedMemory, MemoryJournal } from '../../memory/index.js';
+import type { CortexMemoryValue } from '../../memory/cortex-contract.js';
+import type { KnowledgeItem } from '../../protocol/index.js';
+import { InMemoryCortexStorage } from '../in-memory-cortex-storage.js';
+import {
+  CORTEX_LANE_TASK,
+  CORTEX_MEMORY_ARM,
+  CORTEX_PACK_LIMIT,
+  CORTEX_PACK_MAX_CHARS,
+  cortexLanePack,
+  ingestLaneTask,
+  laneTurnItems,
+  laneTurnStatements,
+  memoryArmChoiceOf,
+  openCortexLaneArm,
+  openCortexLaneStorage,
+  renderPackHits,
+} from '../memory-lane-cortex-arm.js';
+import {
+  locomoTasks,
+  longMemEvalTasks,
+  type LocomoTask,
+  type LongMemEvalTask,
+} from '../memory-lane-adapters.js';
+import type { SearchHit } from '../../memory/index.js';
+
+const LONG_MEM_FIXTURE = resolve(__dirname, '../../../../../eval/fixtures/lanes/longmemeval-oracle-sample.json');
+const LOCOMO_FIXTURE = resolve(__dirname, '../../../../../eval/fixtures/lanes/locomo-sample.json');
+const longMemTasks = longMemEvalTasks(JSON.parse(readFileSync(LONG_MEM_FIXTURE, 'utf8')) as unknown);
+const locomoTasksFixture = locomoTasks(JSON.parse(readFileSync(LOCOMO_FIXTURE, 'utf8')) as unknown);
+
+function lmeTask(overrides: Partial<LongMemEvalTask> = {}): LongMemEvalTask {
+  return {
+    id: 'q-1',
+    benchmark: 'longmemeval-s',
+    questionType: 'single-session-user',
+    question: 'What did the user order?',
+    answer: 'tea',
+    questionDate: '2023/05/20 (Sat) 18:06',
+    abstention: false,
+    history: [
+      { role: 'user', content: 'I ordered tea.', at: '2023/05/19 (Fri) 10:00', sessionId: 's1' },
+      { role: 'assistant', content: 'Tea is a  fine\n\nchoice.', at: '2023/05/19 (Fri) 10:01', sessionId: 's1' },
+    ],
+    evidenceSessionIds: ['s1'],
+    ...overrides,
+  };
+}
+
+function locomoTask(overrides: Partial<LocomoTask> = {}): LocomoTask {
+  return {
+    id: 'conv-1:q0',
+    benchmark: 'locomo10',
+    sampleId: 'conv-1',
+    index: 0,
+    category: 4,
+    question: 'What did she study?',
+    answer: 'adoption agencies',
+    evidence: ['D1:1'],
+    history: [
+      {
+        role: 'user',
+        content: 'I studied adoption agencies.',
+        at: '1:56 pm on 8 May, 2023',
+        sessionId: 'session_1',
+        diaId: 'D1:1',
+        speaker: 'Ann',
+      },
+      {
+        role: 'user',
+        content: 'Look at this picture.',
+        at: '1:57 pm on 8 May, 2023',
+        sessionId: 'session_1',
+        diaId: 'D1:2',
+        speaker: 'Ann',
+        caption: 'a white   cat',
+      },
+    ],
+    ...overrides,
+  };
+}
+
+/** Wrap knowledge items as search hits with a descending score, preserving order. */
+function hitsOf(items: readonly KnowledgeItem[]): readonly SearchHit[] {
+  return items.map((item, index) => ({
+    item,
+    lexical: 1 - index / 10,
+    score: 1 - index / 10,
+  }));
+}
+
+describe('the strict memory-layer choice', () => {
+  it('maps empty and none to the baseline and cortex to the cortex arm', () => {
+    expect(memoryArmChoiceOf('')).toBe('none');
+    expect(memoryArmChoiceOf('none')).toBe('none');
+    expect(memoryArmChoiceOf('cortex')).toBe('cortex');
+    expect(memoryArmChoiceOf(' cortex ')).toBe('cortex');
+  });
+
+  it('refuses any other spelling instead of falling back to the baseline', () => {
+    expect(() => memoryArmChoiceOf('Cortex')).toThrow("memory layer must be none or cortex, not 'Cortex'");
+    expect(() => memoryArmChoiceOf('embedding')).toThrow('memory layer must be none or cortex');
+  });
+});
+
+describe('turn statements and items', () => {
+  it('renders LongMemEval turns with session id, timestamp and role on one line', () => {
+    const statements = laneTurnStatements(lmeTask());
+    expect(statements).toEqual([
+      '[2023/05/19 (Fri) 10:00] (s1) user: I ordered tea.',
+      '[2023/05/19 (Fri) 10:01] (s1) assistant: Tea is a fine choice.',
+    ]);
+  });
+
+  it('renders LoCoMo turns with dia id, speaker and an optional image caption', () => {
+    const statements = laneTurnStatements(locomoTask());
+    expect(statements).toEqual([
+      '[D1:1 @ 1:56 pm on 8 May, 2023] Ann: I studied adoption agencies.',
+      '[D1:2 @ 1:57 pm on 8 May, 2023] Ann: Look at this picture. [image: a white cat]',
+    ]);
+  });
+
+  it('covers every turn of a real fixture task without losing a message', () => {
+    const task = longMemTasks[0]!;
+    expect(laneTurnStatements(task)).toHaveLength(task.history.length);
+    expect(laneTurnStatements(locomoTasksFixture[0]!)).toHaveLength(locomoTasksFixture[0]!.history.length);
+  });
+
+  it('builds one active host-asserted exemplar per turn under the task namespace', () => {
+    const items = laneTurnItems(lmeTask());
+    expect(items).toHaveLength(2);
+    expect(items[0]?.id).toBe('q-1#m0000');
+    expect(items[1]?.id).toBe('q-1#m0001');
+    expect(items[0]?.namespace).toBe('q-1');
+    expect(items[0]?.scope).toEqual({ task: CORTEX_LANE_TASK });
+    expect(items[0]?.kind).toBe('exemplar');
+    expect(items[0]?.tier).toBe('host-asserted');
+    expect(items[0]?.status).toBe('active');
+    expect(items[0]?.confidence).toBeGreaterThanOrEqual(CORTEX_ADMIT_THRESHOLD);
+  });
+
+  it('uses the LoCoMo task id for ids and namespace', () => {
+    const items = laneTurnItems(locomoTask());
+    expect(items.map((item) => item.id)).toEqual(['conv-1:q0#m0000', 'conv-1:q0#m0001']);
+    expect(items[1]?.namespace).toBe('conv-1:q0');
+    expect(items[1]?.statement).toContain('[image: a white cat]');
+  });
+});
+
+describe('pack rendering', () => {
+  const items = laneTurnItems(lmeTask());
+
+  it('renders each hit as a bullet and keeps hit order', () => {
+    const hits = hitsOf(items);
+    const pack = renderPackHits(hits, 500);
+    expect(pack.ids).toEqual(['q-1#m0000', 'q-1#m0001']);
+    expect(pack.rendered).toBe(
+      '- [2023/05/19 (Fri) 10:00] (s1) user: I ordered tea.\n' +
+        '- [2023/05/19 (Fri) 10:01] (s1) assistant: Tea is a fine choice.',
+    );
+  });
+
+  it('uses the declared default budget when none is passed', () => {
+    const pack = renderPackHits(hitsOf(items));
+    expect(pack.ids).toEqual(['q-1#m0000', 'q-1#m0001']);
+    expect(CORTEX_PACK_MAX_CHARS).toBe(4000);
+  });
+
+  it('stops before a line that would exceed the budget instead of skipping it', () => {
+    const hits = hitsOf(items);
+    const firstLineLength = '- [2023/05/19 (Fri) 10:00] (s1) user: I ordered tea.'.length;
+    const pack = renderPackHits(hits, firstLineLength);
+    expect(pack.ids).toEqual(['q-1#m0000']);
+    expect(pack.rendered).toBe('- [2023/05/19 (Fri) 10:00] (s1) user: I ordered tea.');
+    expect(renderPackHits(hits, firstLineLength - 1)).toEqual({ rendered: '', ids: [] });
+    expect(renderPackHits(hits, 0)).toEqual({ rendered: '', ids: [] });
+  });
+
+  it('refuses a negative or fractional budget', () => {
+    expect(() => renderPackHits([], -1)).toThrow('maxChars must be a non-negative integer');
+    expect(() => renderPackHits([], 1.5)).toThrow('maxChars must be a non-negative integer');
+    expect(renderPackHits([], 0)).toEqual({ rendered: '', ids: [] });
+  });
+});
+
+describe('cortex lane pack over a real embedded memory', () => {
+  it('ingests each turn and retrieves only the matching memories of that task', async () => {
+    const memory = await EmbeddedMemory.open(new MemoryJournal());
+    const first = lmeTask();
+    const second = lmeTask({ id: 'q-2', question: 'What did the user order today?', history: [{ role: 'user', content: 'I ordered coffee.', at: '2023/05/21 (Sun) 09:00', sessionId: 's2' }] });
+    try {
+      expect(await ingestLaneTask(memory, first)).toBe(2);
+      expect(await ingestLaneTask(memory, second)).toBe(1);
+      expect((await memory.listKnowledge({ status: 'all' })).length).toBe(3);
+      const pack = await cortexLanePack(memory, first);
+      expect(pack.ids).toEqual(['q-1#m0000']);
+      expect(pack.rendered).toBe('- [2023/05/19 (Fri) 10:00] (s1) user: I ordered tea.');
+      expect(JSON.stringify(await cortexLanePack(memory, first))).toBe(JSON.stringify(pack));
+    } finally {
+      await memory.close();
+    }
+  });
+
+  it('returns an empty pack for a question that shares no content word with the transcript', async () => {
+    const memory = await EmbeddedMemory.open(new MemoryJournal());
+    try {
+      await ingestLaneTask(memory, lmeTask());
+      const pack = await cortexLanePack(memory, lmeTask({ question: 'zzz qqq' }));
+      expect(pack).toEqual({ rendered: '', ids: [] });
+    } finally {
+      await memory.close();
+    }
+  });
+
+  it('honours an explicit retrieval depth and character budget', async () => {
+    const memory = await EmbeddedMemory.open(new MemoryJournal());
+    const task = locomoTasksFixture[0]!;
+    try {
+      await ingestLaneTask(memory, task);
+      const deep = await cortexLanePack(memory, task);
+      expect(deep.ids.length).toBeGreaterThan(1);
+      expect(deep.ids.length).toBeLessThanOrEqual(CORTEX_PACK_LIMIT);
+      const shallow = await cortexLanePack(memory, task, { limit: 1 });
+      expect(shallow.ids).toEqual(deep.ids.slice(0, 1));
+      const narrow = await cortexLanePack(memory, task, { maxChars: 10 });
+      expect(narrow).toEqual({ rendered: '', ids: [] });
+    } finally {
+      await memory.close();
+    }
+  });
+});
+
+describe('the cortex-backed arm', () => {
+  it('writes turn rows into cortex storage and serves a pack from them', async () => {
+    const storage = new InMemoryCortexStorage();
+    const arm = await openCortexLaneArm({ storage });
+    const task = lmeTask();
+    try {
+      expect(arm.name).toBe(CORTEX_MEMORY_ARM);
+      const pack = await arm.packFor(task);
+      expect(pack.ids).toEqual(['q-1#m0000']);
+      const rows = await storage.query<CortexMemoryValue>(CORTEX_MEMORY_TABLE);
+      expect(rows).toHaveLength(2);
+      expect(rows.map((row) => row.id).sort()).toEqual(['q-1#m0000', 'q-1#m0001']);
+      expect(rows.every((row) => row.type === 'episodic' && row.source === 'microglia')).toBe(true);
+      expect(rows.every((row) => row.value >= CORTEX_ADMIT_THRESHOLD)).toBe(true);
+    } finally {
+      await arm.close();
+    }
+  });
+
+  it('opens the same arm with an explicit admission threshold and closes its store', async () => {
+    const storage = new InMemoryCortexStorage();
+    const arm = await openCortexLaneArm({ storage, admit: 0 });
+    const pack = await arm.packFor(lmeTask());
+    expect(pack.ids).toEqual(['q-1#m0000']);
+    await arm.close();
+    await expect(arm.packFor(lmeTask())).rejects.toThrow('Memory store is closed');
+    expect(storage.closed).toBe(false);
+  });
+});
+
+describe('cortex sqlite storage resolution', () => {
+  it('refuses an unset or blank CORTEX_STORAGE_DIST with a message naming the variable', async () => {
+    await expect(openCortexLaneStorage({})).rejects.toThrow('CORTEX_STORAGE_DIST');
+    await expect(openCortexLaneStorage({ CORTEX_STORAGE_DIST: '   ' })).rejects.toThrow('CORTEX_STORAGE_DIST');
+  });
+
+  it('refuses a module that exports no SqliteStorage', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'cortex-lane-storage-'));
+    const mod = join(dir, 'empty.mjs');
+    writeFileSync(mod, 'export const notSqlite = 1;\n', 'utf8');
+    await expect(openCortexLaneStorage({ CORTEX_STORAGE_DIST: mod })).rejects.toThrow('exports no SqliteStorage');
+  });
+
+  it('constructs SqliteStorage with the default and an explicit filename', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'cortex-lane-storage-'));
+    const mod = join(dir, 'sqlite.mjs');
+    writeFileSync(
+      mod,
+      'export class SqliteStorage { constructor(options) { this.options = options; } }\n',
+      'utf8',
+    );
+    const defaults = (await openCortexLaneStorage({ CORTEX_STORAGE_DIST: mod })) as unknown as {
+      options: { filename?: string };
+    };
+    expect(defaults.options).toEqual({});
+    const file = (await openCortexLaneStorage({
+      CORTEX_STORAGE_DIST: mod,
+      CORTEX_STORAGE_FILE: ' /tmp/lane.db ',
+    })) as unknown as { options: { filename?: string } };
+    expect(file.options).toEqual({ filename: '/tmp/lane.db' });
+  });
+});
+
+describe('the journal over the in-memory cortex storage', () => {
+  it('round-trips a lane task through CortexJournal with the same pack', async () => {
+    const plain = await EmbeddedMemory.open(new MemoryJournal());
+    const storage = new InMemoryCortexStorage();
+    const cortex = await EmbeddedMemory.open(new CortexJournal({ storage }));
+    try {
+      await ingestLaneTask(plain, lmeTask());
+      await ingestLaneTask(cortex, lmeTask());
+      expect(await cortexLanePack(cortex, lmeTask())).toEqual(await cortexLanePack(plain, lmeTask()));
+      const rows = await storage.query<CortexMemoryValue>(CORTEX_MEMORY_TABLE);
+      expect(rows).toHaveLength(2);
+    } finally {
+      await plain.close();
+      await cortex.close();
+    }
+  });
+});

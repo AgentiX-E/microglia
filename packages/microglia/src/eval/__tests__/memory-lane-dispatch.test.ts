@@ -15,6 +15,7 @@ import {
   MEMORY_LANE_DISPATCH_SCHEMA,
   buildMemoryLaneDispatchRecord,
   dispatchCredential,
+  dispatchLimitations,
   dispatchMemoryLane,
   memoryLaneDispatchLines,
   memoryLaneNameOf,
@@ -32,7 +33,15 @@ import {
   longMemEvalJudgePrompt,
   longMemEvalTasks,
   parseMemoryLaneCandidate,
+  renderLocomoPrompt,
+  renderLongMemEvalPrompt,
 } from '../memory-lane-adapters.js';
+import {
+  CORTEX_ARM_LIMITATIONS,
+  CORTEX_MEMORY_ARM,
+  openCortexLaneArm,
+} from '../memory-lane-cortex-arm.js';
+import { InMemoryCortexStorage } from '../in-memory-cortex-storage.js';
 import { LlmClient } from '../model-client.js';
 
 const LONG_MEM_FIXTURE = resolve(__dirname, '../../../../../eval/fixtures/lanes/longmemeval-oracle-sample.json');
@@ -1090,6 +1099,176 @@ describe('paid dispatch over a real loopback provider', () => {
           }),
         ).rejects.toThrow('judge is only defined for longmemeval-s');
         expect(requests).toHaveLength(0);
+      },
+    );
+  });
+});
+
+describe('memory arm packs in the record', () => {
+  const pack = {
+    rendered: '- [2023/05/20 (Sat) 18:06] (s1) user: I ordered tea.',
+    ids: ['q-1#m0000'],
+  };
+
+  it('hashes the prompt with the pack, records it and replays byte for byte', () => {
+    const text = lmeFixture([lmeRow()]);
+    const baseline = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea') }],
+      'completed',
+    );
+    const withPack = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { arm: CORTEX_MEMORY_ARM }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea'), pack }],
+      'completed',
+    );
+    const task = longMemEvalTasks(JSON.parse(text) as unknown)[0]!;
+    expect(withPack.arm).toBe(CORTEX_MEMORY_ARM);
+    expect(withPack.items[0]?.pack).toEqual(pack);
+    expect(withPack.items[0]?.promptSha256).toBe(sha(renderLongMemEvalPrompt(task, pack)));
+    expect(withPack.items[0]?.promptSha256).not.toBe(baseline.items[0]?.promptSha256);
+    expect(withPack.items[0]?.correct).toBe(true);
+    expect(withPack.totals.correct).toBe(1);
+    expect(withPack.limitations).toEqual(dispatchLimitations(CORTEX_MEMORY_ARM));
+    expect(withPack.limitations).not.toContain(
+      'the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism',
+    );
+    for (const line of CORTEX_ARM_LIMITATIONS) expect(withPack.limitations).toContain(line);
+    expect(JSON.stringify(replayMemoryLaneDispatch(withPack, text))).toBe(JSON.stringify(withPack));
+  });
+
+  it('records the pack on a LoCoMo item and replays it', () => {
+    const text = locomoFixture();
+    const locomoPack = { rendered: '- [D1:1 @ 2023-05-01] Ann: I studied adoption agencies.', ids: ['conv-1:q0#m0000'] };
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('locomo10', text, { arm: CORTEX_MEMORY_ARM, limit: 1 }),
+      text,
+      [{ taskId: 'conv-1:q0', answer: turn('adoption agencies'), pack: locomoPack }],
+      'completed',
+    );
+    const task = locomoTasks(JSON.parse(text) as unknown)[0]!;
+    expect(record.items[0]?.pack).toEqual(locomoPack);
+    expect(record.items[0]?.promptSha256).toBe(sha(renderLocomoPrompt(task, locomoPack)));
+    expect(record.totals.metricMean).toBe(1);
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+  });
+
+  it('refuses a pack on the baseline arm and a missing or malformed pack on a memory arm', () => {
+    const text = lmeFixture([lmeRow()]);
+    const base = [{ taskId: 'q-1', answer: turn('tea') }];
+    expect(() =>
+      buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text), text, [{ ...base[0]!, pack }], 'completed'),
+    ).toThrow('the no-memory arm records no pack');
+    const spec = specFor('longmemeval-s', text, { arm: CORTEX_MEMORY_ARM });
+    expect(() => buildMemoryLaneDispatchRecord(spec, text, base, 'completed')).toThrow(
+      'a memory arm must record its pack',
+    );
+    const badRendered = { rendered: 7 as unknown as string, ids: [] };
+    expect(() =>
+      buildMemoryLaneDispatchRecord(spec, text, [{ ...base[0]!, pack: badRendered }], 'completed'),
+    ).toThrow('pack must carry a rendered string and string ids');
+    const badIds = { rendered: 'x', ids: [3 as unknown as string] };
+    expect(() =>
+      buildMemoryLaneDispatchRecord(spec, text, [{ ...base[0]!, pack: badIds }], 'completed'),
+    ).toThrow('pack must carry a rendered string and string ids');
+    const notArray = { rendered: 'x', ids: 'q-1#m0000' as unknown as string[] };
+    expect(() =>
+      buildMemoryLaneDispatchRecord(spec, text, [{ ...base[0]!, pack: notArray }], 'completed'),
+    ).toThrow('pack must carry a rendered string and string ids');
+  });
+
+  it('selects limitations by arm and catches a record whose item lost its pack', () => {
+    expect(dispatchLimitations(DISPATCH_ARM_EMPTY)).toEqual(DISPATCH_LIMITATIONS);
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { arm: CORTEX_MEMORY_ARM }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea'), pack }],
+      'completed',
+    );
+    const stripped: typeof record = {
+      ...record,
+      items: record.items.map((item) => ({ ...item, pack: undefined })),
+    };
+    expect(() => replayMemoryLaneDispatch(stripped, text)).toThrow('a memory arm must record its pack');
+  });
+});
+
+describe('paid dispatch of the cortex arm over a real loopback provider', () => {
+  const lmeGold = (prompt: string): string => {
+    const task = longMemTasks.find((candidate) => prompt.includes(candidate.question))!;
+    return task.answer;
+  };
+
+  it('sends the cortex pack in the prompt and records it', async () => {
+    await withProvider(
+      (_prompt, _index, request) => successBody(lmeGold(request.messages[0]!.content)),
+      async (url, requests, prompts) => {
+        const arm = await openCortexLaneArm({ storage: new InMemoryCortexStorage() });
+        try {
+          const record = await dispatchMemoryLane({
+            lane: 'longmemeval-s',
+            fixtureText: longMemText,
+            client: clientAt(url, PEAK),
+            now: () => PEAK,
+            model: 'deepseek-flash',
+            judge: false,
+            ceiling: { calls: 24, cny: 3 },
+            limit: 1,
+            arm,
+          });
+          expect(requests).toHaveLength(1);
+          expect(prompts[0]).toContain('Memory notes:');
+          expect(prompts[0]).toContain('\n- [');
+          expect(record.arm).toBe(CORTEX_MEMORY_ARM);
+          expect(record.items[0]?.pack?.ids.length).toBeGreaterThan(0);
+          expect(record.items[0]?.pack?.rendered.length).toBeGreaterThan(0);
+          expect(record.items[0]?.parsed).toBe(true);
+          expect(record.stop).toBe('completed');
+          expect(record.limitations).toEqual(dispatchLimitations(CORTEX_MEMORY_ARM));
+          expect(JSON.stringify(replayMemoryLaneDispatch(record, longMemText))).toBe(JSON.stringify(record));
+          expect(memoryLaneDispatchLines(record)[0]).toContain(`arm=${CORTEX_MEMORY_ARM}`);
+        } finally {
+          await arm.close();
+        }
+      },
+    );
+  });
+
+  it('keeps the pack on a judge-refused item of the cortex arm', async () => {
+    await withProvider(
+      (prompt) =>
+        successBody(
+          prompt.startsWith('I will give you')
+            ? 'Yes'
+            : longMemTasks.find((task) => prompt.includes(task.question))!.answer,
+        ),
+      async (url, requests) => {
+        const arm = await openCortexLaneArm({ storage: new InMemoryCortexStorage() });
+        try {
+          const client = clientAt(url, OFF_PEAK, { maxCalls: 1 });
+          const record = await dispatchMemoryLane({
+            lane: 'longmemeval-s',
+            fixtureText: longMemText,
+            client,
+            now: () => OFF_PEAK,
+            model: 'deepseek-flash',
+            judge: true,
+            ceiling: { calls: 5, cny: 3 },
+            limit: 1,
+            arm,
+          });
+          expect(requests).toHaveLength(1);
+          expect(record.arm).toBe(CORTEX_MEMORY_ARM);
+          expect(record.stop).toBe('call-ceiling');
+          expect(record.items[0]?.judge).toBeUndefined();
+          expect(record.items[0]?.pack?.ids.length).toBeGreaterThan(0);
+          expect(JSON.stringify(replayMemoryLaneDispatch(record, longMemText))).toBe(JSON.stringify(record));
+        } finally {
+          await arm.close();
+        }
       },
     );
   });
