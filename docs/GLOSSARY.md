@@ -5617,3 +5617,30 @@ clear it, while five of six primary tests are significant after Holm.
 - **Paired bootstrap and exact McNemar.** All between-method comparisons are paired on the same 50
   conversations per depth, with a seeded 100,000-resample percentile bootstrap and an exact
   two-sided McNemar test on discordant pairs.
+
+
+## R373 additions
+
+- **Lane adapter.** The five-method implementation of `LaneAdapter<Task, Candidate, Pack>` that a
+  benchmark scenario supplies to the shared protocol: `load` returns tasks in stable order,
+  `prompt` renders the pack into the scenario's prompt, `parse` turns a raw reply into a candidate
+  or `undefined`, `score` decides correctness, and `strata` names outcome-blind slices from the
+  task alone.
+- **LongMemEval-S.** A long-term conversational memory benchmark with six question types
+  (`single-session-user`, `single-session-assistant`, `multi-session`, `temporal-reasoning`,
+  `knowledge-update`, `single-session-preference`) and `_abs` abstention ids. Its official scorer
+  is an LLM judge (`gpt-4o`, temperature 0); the six answer-check prompts are ported verbatim.
+- **LoCoMo.** "Evaluating Very Long-Term Conversational Memory of LLM Agents" (ACL 2024), ten
+  multi-session conversations with questions in five categories: 1 multi-hop (comma-split F1),
+  2 temporal, 3 open-domain (gold truncated at the first semicolon), 4 single-hop, 5 adversarial
+  (no gold answer; an abstention phrase scores 1).
+- **NLTK Porter stemmer.** The official LoCoMo F1 stems tokens with NLTK's `PorterStemmer` in its
+  default `NLTK_EXTENSIONS` mode. R373 ports that mode exactly, including the irregular table and
+  the consonant-preceded `y -> i` rule.
+- **Pack placement.** Where the rendered memory block sits in a prompt. The adapter owns it; both
+  R373 lanes place the pack above the question and emit no memory header for an empty pack.
+- **Judge prompt.** The exact text an LLM judge receives for one (question, gold answer, response)
+  triple. Porting it makes a later paid dispatch comparable with the benchmark's own scoring.
+- **Memory lane readback.** The deterministic record
+  `eval/results/poc-memory-lane-adapters-r373.json` rebuilt from the two committed samples: 6 data
+  lines, 13 verdicts and `replication verified: true`, recomputed byte for byte by `--check`.

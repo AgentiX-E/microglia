@@ -12638,3 +12638,51 @@ asking the reader to resolve conflicts after retrieval. The zero-call gate recom
 12-scenario deterministic mechanism replay (closed-family slot 8 correct / 0 wrong / 4 abstain,
 candidate-local 4/8/0, unordered snapshot top-1 2/10/0). This is a paper readback, not a microglia
 leaderboard submission.
+
+
+## R373 - Memory lane adapters: LongMemEval-S and LoCoMo
+
+**What this is.** The first two of the six missing benchmark lane adapters are implemented against
+the five-method `LaneAdapter` contract (`load`, `prompt`, `parse`, `score`, `strata`). They read the
+official dataset shapes, render the memory pack above the question, parse free-form replies and
+score with the official arithmetic where it is deterministic. No model is called.
+
+**Run the readback.** `pnpm eval:memory-lane-adapters -- --check --record poc-memory-lane-adapters-r373`
+recomputes the record from the two committed samples and prints 20 lines: 6 data lines (`metric`,
+`source`, `longmemeval`, `locomo`, `scoring`, `contract`), 13 verdict lines and
+`replication verified: true`, followed by `byte-for-byte recompute: ok`. `--write` rewrites
+`eval/results/poc-memory-lane-adapters-r373.json`; `POC_RESULT_DIR`, `POC_LONGMEM_FIXTURE` and
+`POC_LOCOMO_FIXTURE` redirect paths for a scratch run.
+
+**Use the adapters from code.**
+
+```ts
+import { readFileSync } from 'node:fs';
+import { createLongMemEvalAdapter, createLocomoAdapter, longMemEvalTasks, locomoTasks } from '@agentix-e/microglia/eval';
+
+const longMem = createLongMemEvalAdapter(longMemEvalTasks(JSON.parse(readFileSync('longmemeval_oracle.json', 'utf8'))));
+const locomo = createLocomoAdapter(locomoTasks(JSON.parse(readFileSync('locomo10.json', 'utf8'))));
+const tasks = await longMem.load();
+const prompt = longMem.prompt(tasks[0], { rendered: 'prefer the latest value', ids: ['k1'] });
+const candidate = longMem.parse('15 days');
+const correct = candidate === undefined ? false : await longMem.score(tasks[0], candidate);
+```
+
+**Scoring each lane owns.** LoCoMo ports the official `task_eval/evaluation.py`: answer
+normalisation (comma strip, added `and` article, punctuation strip), NLTK `PorterStemmer` in its
+default `NLTK_EXTENSIONS` mode, token F1 with multiset overlap, comma-split multi-answer F1 for
+category 1, pre-semicolon gold for category 3, and the abstention phrase test for category 5.
+The contract boolean is declared at `LOCOMO_CORRECT_THRESHOLD = 0.5`; the continuous published
+metric stays available as `locomoItemMetric(task, prediction)`. LongMemEval-S ports the six
+official answer-check prompts verbatim into `longMemEvalJudgePrompt`; offline `score` is a strict
+containment pre-check with temporal off-by-one tolerance on the first number and is never
+presented as the official LLM judge.
+
+**Fixtures.** `eval/fixtures/lanes/longmemeval-oracle-sample.json` (6 questions, one per official
+type, 30 messages, 8 sessions) and `eval/fixtures/lanes/locomo-sample.json` (conversation conv-26,
+19 sessions, 419 turns, 5 questions, categories 1-5). Both are real public excerpts; provenance and
+sha256 are in `eval/fixtures/lanes/README.md`.
+
+**Limits.** The committed files are samples, not full splits; no leaderboard cell is produced. A
+paid dispatch fetches the full released datasets, passes them to the same parsers, and calls the
+official judge for LongMemEval-S. This round spent CNY 0.

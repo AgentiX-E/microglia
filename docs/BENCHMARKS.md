@@ -1063,3 +1063,35 @@ microglia has no rank there and this gate is not a leaderboard score. All 64 Wil
 recompute with z=1.96 (max stored residual 0.04939). The 12-scenario replay is a deterministic
 synthetic mechanism simulator: closed-family slot 8/0/4, candidate-local 4/8/0, snapshot top-1
 2/10/0. Published numbers remain in reference only; zero model/embedding/network calls, CNY 0.
+
+
+## R373 - LongMemEval-S and LoCoMo adapters: what is wired and what is not
+
+**Status.** The two long-conversation memory lanes now have offline adapters on the five-method
+contract, tested against real public samples: LongMemEval-S (6 questions, 30 messages, 8 sessions,
+one of each official type) and LoCoMo (conversation conv-26, 19 sessions, 419 turns, 5 questions
+across categories 1-5). The readback verifies 6/6 LongMemEval gold checks, 0/6 wrong probes, 6
+distinct judge prompts, 5/5 LoCoMo gold checks, 5/5 wrong probes, the official category-1 partial
+F1 (0.6667 for "Adoption" against "Adoption agencies"), all 6 evidence ids and 11 deterministic
+prompt checks. No model is called; cost CNY 0.
+
+**Official scoring, ported.** LoCoMo uses the official `task_eval/evaluation.py` arithmetic:
+normalisation, NLTK Porter stemming, token F1, comma-split multi-answer F1, category-3 semicolon
+truncation and category-5 abstention phrases; the contract boolean is declared at F1 >= 0.5 and the
+continuous value stays available. LongMemEval-S's official metric is an LLM judge (`gpt-4o`,
+temperature 0); the offline score is a strict containment pre-check and the six judge prompts are
+ported verbatim for a paid dispatch.
+
+**Leaderboard context (background cells, not microglia scores).** LongMemEval-S: vendor-reported
+Maximem Synap 95.6% and Mem0 94.4%, open-harness Mnemon 91.7% (gpt-4.1-mini, under 4k tokens per
+question), third-party OmniMemEval MemOS 89.20%. LoCoMo: vendor-reported Zep 94.7% and Mem0 hosted
+92.5% (about 7.0k tokens per query), Agent Zero Memory 93.60%, third-party OmniMemEval MemOS 88.83%.
+These cells use different models, judges and harnesses and are never merged into one rank.
+microglia submits no cell on either board.
+
+**Not done yet.** The committed files are samples; the full splits are fetched at dispatch time.
+No paid dispatch has run, no provider key was used, no official LongMemEval judge call was made and
+no public-matrix gap is closed by this round (the two gaps remain named until a scored run exists).
+The next P0 step wires a paid dispatch for these two lanes behind the Org secrets, with a
+pre-registration call ceiling sized inside the CNY 20 cap, then adds the other four adapters
+(JudgeBench, RM-Bench, SWE-bench Pro V2, tau2 interactive).

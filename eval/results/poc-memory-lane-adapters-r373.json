@@ -1,0 +1,115 @@
+{
+  "schema": "microglia.memory-lane-adapters/1",
+  "metric": "memory-lane-adapters@official-readers/1",
+  "source": {
+    "longMemEval": {
+      "file": "eval/fixtures/lanes/longmemeval-oracle-sample.json",
+      "bytes": 44980,
+      "sha256": "dd921a64aaf59e71c66ffdefe6e3dc7cba0c7005dd5957963249d6cf4a80556f"
+    },
+    "locomo": {
+      "file": "eval/fixtures/lanes/locomo-sample.json",
+      "bytes": 184587,
+      "sha256": "309dcd141547620436aee37e469e3f73784b89e8a91ce1556bcfb42f34f5bf03"
+    }
+  },
+  "reading": {
+    "longMemEval": {
+      "tasks": 6,
+      "messages": 30,
+      "sessions": 8,
+      "abstentions": 0,
+      "questionTypes": [
+        {
+          "type": "single-session-user",
+          "count": 1
+        },
+        {
+          "type": "single-session-assistant",
+          "count": 1
+        },
+        {
+          "type": "multi-session",
+          "count": 1
+        },
+        {
+          "type": "temporal-reasoning",
+          "count": 1
+        },
+        {
+          "type": "knowledge-update",
+          "count": 1
+        },
+        {
+          "type": "single-session-preference",
+          "count": 1
+        }
+      ]
+    },
+    "locomo": {
+      "samples": 1,
+      "tasks": 5,
+      "messages": 419,
+      "sessions": 19,
+      "categories": [
+        {
+          "category": 1,
+          "count": 1
+        },
+        {
+          "category": 2,
+          "count": 1
+        },
+        {
+          "category": 3,
+          "count": 1
+        },
+        {
+          "category": 4,
+          "count": 1
+        },
+        {
+          "category": 5,
+          "count": 1
+        }
+      ]
+    },
+    "scoring": {
+      "longMemEvalGold": 6,
+      "longMemEvalWrong": 0,
+      "judgePrompts": 6,
+      "locomoGold": 5,
+      "locomoWrong": 5,
+      "locomoPartialF1": 0.6667
+    },
+    "contract": {
+      "methods": 10,
+      "orderStable": true,
+      "promptsChecked": 11,
+      "promptFailures": 0
+    }
+  },
+  "verdicts": {
+    "longMemEvalReads": true,
+    "longMemEvalOrderStable": true,
+    "longMemEvalGoldScores": true,
+    "longMemEvalWrongRejected": true,
+    "longMemEvalJudgePrompts": true,
+    "promptDeterminismHolds": true,
+    "replyParsingHolds": true,
+    "locomoReads": true,
+    "locomoEvidenceResolves": true,
+    "locomoGoldSelfScores": true,
+    "locomoWrongRejected": true,
+    "locomoPartialScoreMatches": true,
+    "protocolContractComplete": true
+  },
+  "replicationVerified": true,
+  "limitations": [
+    "The committed samples are real public subsets, not the full splits: LongMemEval-S has 6 questions and LoCoMo has one 19-session conversation with 5 questions.",
+    "LongMemEval-S scoring here is a deterministic strict-containment pre-check, not the official LLM judge; the official judge prompts are ported for a paid dispatch.",
+    "LoCoMo correctness is binarised at F1 >= 0.5 for the lane contract; the published item metric stays continuous in locomoItemMetric.",
+    "No model, embedding or network is called, and no leaderboard cell is claimed.",
+    "The official datasets are not redistributed in full; only the committed fixture files are read."
+  ]
+}

@@ -9536,3 +9536,59 @@ stored-rounding residual.
 and greps all 41 lines (43 added lines); `pnpm eval:coupling` reports 408 modules / 158,147 lines /
 coupledShare 0.2874, eval layer 268 modules / 118,634 lines / 61 coupled, adapter 1,956 lines /
 7 modules, deferred lines 43,622; the new module stays generic with no new deferral.
+
+
+## R373 - Memory lane adapters architecture
+
+**Module layout.** `packages/microglia/src/eval/memory-lane-adapters.ts` (1,046 lines) holds both
+adapters, the official LoCoMo scorer, the NLTK-aligned Porter stemmer, the LongMemEval judge
+prompts and the deterministic readback. The CLI is
+`packages/microglia/src/eval/bin/memory-lane-adapters.ts` (108 lines). Tests are
+`packages/microglia/src/eval/__tests__/memory-lane-adapters.test.ts` (634 lines, 165 cases).
+`src/eval/index.ts` exports the module; the module imports only `node:crypto`,
+`@agentix-e/microglia/protocol` (type-only `LaneAdapter`) and the shared `domain-guard.ts`.
+
+**Data model.** `LongMemEvalHistoryMessage` carries role, content, timestamp and session id;
+`LocomoHistoryMessage` adds dialogue id, speaker name and an optional image caption. `LongMemEvalTask`
+keeps `questionType`, the stringified gold answer, question date, the official `_abs` abstention
+flag and `answer_session_ids`. `LocomoTask` keeps `sampleId`, zero-based question index, category
+1-5, the gold answer (empty for category 5), the optional adversarial answer and evidence dialogue
+ids. History is flattened per task so the prompt renderer needs no dataset lookup.
+
+**Loaders.** `longMemEvalTasks` validates every field and sorts by `question_id`, so two arms that
+read the same rows in different orders still pair each question with its own answer. It accepts
+numeric gold answers (knowledge-update `1300` is stringified) and treats `answer_session_ids` as
+optional. `locomoTasks` sorts samples by `sample_id`, keeps question order, discovers sessions only
+from `session_<n>` keys whose value is an array (the released file carries orphan
+`session_<n>_date_time` keys for sessions without arrays), requires a timestamp for every session
+array, maps `speaker_a` to user and `speaker_b` to assistant and rejects unknown speakers.
+
+**Prompts.** Both renderers place the history first, then the optional memory block (`Memory
+notes:`), then the question and an `Answer:` cue. An empty pack emits no header at all rather than
+an empty memory section, so the reference arm and an empty pack read identically. LongMemEval lines
+carry session id and timestamp; LoCoMo lines carry dialogue id, timestamp, speaker and an inline
+`[image: caption]` when present.
+
+**Scoring fidelity.** The LoCoMo port matches `normalize_answer`, `f1_score`, multi-answer `f1` and
+the category dispatcher line for line. `porterStem` reproduces NLTK's default `NLTK_EXTENSIONS`
+mode: the irregular table, length-four `ies`/`ied` handling, the consonant-preceded `y -> i` rule,
+the `alli` re-entry, `bli`/`fulli`/`logi` rules, the two-letter vowel-consonant `cvc` clause and the
+`ll -> l` step. It was checked against NLTK on all 2,143 words of the committed conversation with
+zero differences. LongMemEval-S's offline `score` is a strict containment pre-check (normalised
+answer equal or contained, first-number off-by-one tolerance for temporal-reasoning, abstention
+marker detection for `_abs`); the official six judge prompts are ported verbatim and never executed
+offline.
+
+**Readback.** `buildMemoryLaneReadback(longMemEvalText, locomoText)` hashes both fixtures with
+`node:crypto`, runs the domain guard on both texts, parses both corpora, re-parses a reversed copy
+to test order stability, renders every prompt with an empty and a non-empty pack to test
+determinism and pack placement, scores every gold and a wrong probe, checks all 6 judge prompts
+contain question/answer/response, resolves all 6 LoCoMo evidence ids, checks the official partial
+F1 (0.6667) and counts the 10 bound methods. It returns 13 verdicts and `replicationVerified`,
+plus 5 limitations. `memoryLaneReadbackLines` renders the 20-line output.
+
+**Wiring and footprint.** `package.json` adds `eval:memory-lane-adapters` and appends its `--check`
+to the `check` chain after the R372 gate; `host-arms.yml` adds 2 commands and 20 exact `grep -qF`
+checks (22 lines); `pnpm eval:coupling` reports 409 modules / 159,194 lines / coupledShare 0.2855,
+eval layer 269 modules / 119,681 lines / 61 coupled, adapter 1,956 lines / 7 modules / 1.2%; the new
+module names no scenario word and needs no deferral.
