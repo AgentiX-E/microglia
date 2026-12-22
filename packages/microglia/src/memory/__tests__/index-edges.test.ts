@@ -33,4 +33,25 @@ describe('lexical index edges', () => {
     expect(index.averageLength()).toBe(1.5);
     expect(index.lengthOf('a')).toBe(2);
   });
+
+  it('keeps a stemmed posting map beside the surface one and drops both on removal', () => {
+    const index = new LexicalIndex();
+    index.add('a', 'Researching adoption agencies');
+    index.add('b', 'The weather is nice today');
+
+    expect(index.candidates(['research'], 'stem')).toEqual(new Set(['a']));
+    expect(index.candidates(['research'], 'surface').size).toBe(0);
+    expect(index.documentFrequency('research', 'stem')).toBe(1);
+    expect(index.documentFrequency('research')).toBe(0);
+    expect(index.tokensOf('a', 'stem')).toEqual(['research', 'adopt', 'agenc']);
+    expect(index.tokensOf('a')).toEqual(['researching', 'adoption', 'agencies']);
+    expect(index.tokensOf('missing', 'stem')).toEqual([]);
+    expect(index.lengthOf('a')).toBe(3);
+
+    index.remove('a');
+    expect(index.candidates(['research'], 'stem').size).toBe(0);
+    expect(index.documentFrequency('research', 'stem')).toBe(0);
+    expect(index.tokensOf('a', 'stem')).toEqual([]);
+    expect(index.averageLength()).toBe(3);
+  });
 });

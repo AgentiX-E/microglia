@@ -129,6 +129,14 @@ export function recallQueryOf(get: (name: string) => string | undefined, fixed: 
     problems.push(`shape is not one of ${SHAPE_MODES.join(', ')}`);
   }
 
+  // Whether the request matches Porter stems. Absent keeps surface matching, the default every pack
+  // before R378 had; a present value has to be the word `true` or the word `false`, because a boolean
+  // parsed loosely turns `stemming=false` into a truthy string and silently changes the ranking.
+  const rawStemming = get('stemming');
+  if (rawStemming !== undefined && rawStemming !== 'true' && rawStemming !== 'false') {
+    problems.push('stemming is not true or false');
+  }
+
   if (problems.length > 0) return { error: problems.join('; ') };
 
   return {
@@ -142,6 +150,7 @@ export function recallQueryOf(get: (name: string) => string | undefined, fixed: 
       ...(before === undefined ? {} : { before }),
       ...(exclude === undefined ? {} : { exclude }),
       ...(rawShape === undefined ? {} : { shape: rawShape as ShapeMode }),
+      ...(rawStemming === undefined ? {} : { stemming: rawStemming === 'true' }),
     },
   };
 }

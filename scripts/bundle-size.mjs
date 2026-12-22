@@ -352,10 +352,20 @@ import { build } from 'esbuild';
  * feed it a preference. Measured 75,197 raw (3,297 over the 71,900 ceiling) and 25,228 gzip (928 over
  * the 24,300 ceiling). Both crossed, so both are raised deliberately to 75,400 (203 headroom) and
  * 25,350 (122 headroom). A mechanism rather than drift by this file's own rule, argued as one.
+ *
+ * R378 shipped `protocol/stem.ts` (the Porter stemmer, lifted out of the LoCoMo lane adapter so one copy
+ * serves both the official F1 scorer and the store) and the stemmed lexical lookup in
+ * `memory/lexical-index.ts` plus `EmbeddedMemory.search`: `RecallQuery.stemming` selects the stem
+ * postings map, so a host can retrieve "Researching" for a question about "research" without changing
+ * the ranking of any request that does not ask for it. Measured 78,483 raw (3,083 over the 75,400
+ * ceiling) and 26,342 gzip (992 over the 25,350 ceiling). Both crossed, so both are raised deliberately
+ * to 78,750 (267 headroom) and 26,600 (258 headroom). This is the retrieval half of the "remembered
+ * the wrong thing" question: R378's offline evidence-recall record shows turn-level surface retrieval
+ * covering 2 of 5 LoCoMo evidence sets, 3 of 5 with stems, and 4 of 5 with session digests and stems.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/microglia/dist/browser/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 75400, gzip: 25350 },
+  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 78750, gzip: 26600 },
 ];
 
 const probe = process.argv.includes('--probe');

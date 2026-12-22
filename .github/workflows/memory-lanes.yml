@@ -35,7 +35,7 @@ on:
         required: false
         default: '0'
       memory_layer:
-        description: 'Memory arm: none (empty-pack baseline) or cortex (turn memories in cortex sqlite through the latest cortex build)'
+        description: 'Memory arm: none, cortex (R377), or a preset (cortex-memory-session, cortex-notes, cortex-notes-stem, cortex-notes-session, cortex-notes-session-stem)'
         required: false
         default: 'none'
       deadline_min:
@@ -84,7 +84,7 @@ jobs:
         run: pnpm build
 
       - name: Require the cortex build for the cortex arm
-        if: ${{ github.event.inputs.memory_layer == 'cortex' }}
+        if: ${{ github.event.inputs.memory_layer != 'none' && github.event.inputs.memory_layer != '' }}
         run: |
           set -euo pipefail
           git clone --depth 1 https://github.com/AgentiX-E/cortex.git "$RUNNER_TEMP/cortex"

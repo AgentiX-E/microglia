@@ -1,31 +1,36 @@
 /**
- * Cortex memory arm for the long-conversation lanes: turn-level ingestion, lexical retrieval, one pack.
+ * Cortex memory arm for the long-conversation lanes: ingestion, lexical retrieval, one pack.
  *
  * ## What this arm is for
  *
  * P0b measured the two memory lanes on an empty pack: it proved the ceiling, the parser, the scorer and
  * the replay, and said in the record that it was not a statement about memory. This module is the other
- * arm. It turns a lane transcript into memory in cortex's own store and asks that store for the notes a
- * question should be answered from, so the dispatch can compare the two arms on the same fixture, the
- * same model and the same ceiling.
+ * side. It turns a lane transcript into memory in cortex's own store and asks that store for the notes a
+ * question should be answered from, so the dispatch can compare arms on the same fixture, the same
+ * model and the same ceiling.
  *
- * ## Why the ingestion and the retrieval are this simple
+ * ## The treatments, named
  *
- * The arm has to be **replayable without the store**: a record carries the rendered pack and the prompt
- * hash per item, so anyone can recompute the prompt from the fixture bytes. That rules out anything the
- * store cannot reproduce from the transcript alone. The two choices that follow are deliberate:
+ * Every arm is a preset of one treatment type — an ingestion granularity, a retrieval mode, a depth, a
+ * character budget and an evidence mode — written down in `CORTEX_ARM_PRESETS` so a record's `arm`
+ * field names one configuration rather than a family of them.
  *
- * - **Extraction is verbatim, one item per turn.** No model writes the memory, so the arm adds zero
- *   calls beyond the answer and the judge, and the same transcript always produces the same store. The
- *   turn's session id and timestamp travel with the text, because the temporal and knowledge-update
- *   questions in LongMemEval are answered from exactly those headers.
- * - **Retrieval is lexical top-k under a character budget.** The store is `EmbeddedMemory` over a
- *   `CortexJournal`, so ranking is the product's own BM25 and cortex's admission gate decides which
- *   rows are visible. A pack that does not fit the budget stops growing rather than truncating a line
- *   in the middle: half a statement is a note nobody wrote.
+ * - **Granularity.** `turn` writes one host-asserted exemplar per transcript turn. `session` writes
+ *   one per session: the same verbatim lines, joined, so a question that shares no word with the one
+ *   turn that answers it can still match a session that mentions the topic elsewhere. Neither calls a
+ *   model, so a store is always reproducible from the fixture bytes.
+ * - **Retrieval.** The store is `EmbeddedMemory` over a `CortexJournal`, so ranking is the product's
+ *   own BM25 and cortex's admission gate decides which rows are visible. A preset may ask the search
+ *   for Porter stems (`stemming: true`), which the store honours through `RecallQuery.stemming`,
+ *   because "what did she research" and "Researching adoption agencies" share no surface token.
+ * - **Evidence.** `cortex-memory` (R377) keeps the full transcript in the prompt and adds the pack
+ *   beside it. The `cortex-notes-*` presets withhold the transcript so the notes are the only
+ *   evidence: that is the arm that measures whether what was remembered is sufficient to answer, and
+ *   at what prompt cost. Withholding the transcript is a treatment, not a scoring rule — the official
+ *   benchmarks supply it — so such a record is a mechanism reading, never a leaderboard cell.
  *
- * A model-extracted summary arm is a separate treatment and would be a new arm, not a change to this
- * one: mixing the two under one name is how a comparison stops being one.
+ * A model-extracted summary arm is a separate treatment and would be a new preset, not a change to an
+ * existing one: mixing two treatments under one name is how a comparison stops being one.
  *
  * ## What "cortex is the memory layer" means here
  *
@@ -43,9 +48,14 @@ import {
   type MemoryPort,
   type SearchHit,
 } from '../memory/index.js';
-import type { LocomoTask, LongMemEvalTask, MemoryLanePack } from './memory-lane-adapters.js';
+import type {
+  LocomoTask,
+  LongMemEvalTask,
+  MemoryLaneEvidence,
+  MemoryLanePack,
+} from './memory-lane-adapters.js';
 
-/** The arm name written into every record this arm produces. */
+/** The R377 arm: turn memories, surface retrieval, transcript plus pack. Its records replay byte for byte. */
 export const CORTEX_MEMORY_ARM = 'cortex-memory';
 /** The scope task every lane memory is filed under; the namespace is the task id. */
 export const CORTEX_LANE_TASK = 'memory.lane';
@@ -60,17 +70,89 @@ export const CORTEX_TURN_TRUST = 0.95;
 /** Evidence weight of one turn, which has to clear the policy's `minSupport`. */
 export const CORTEX_TURN_WEIGHT = 0.9;
 
-/** What the cortex arm adds to the record's limitations, in place of the empty-pack sentence. */
+const EXTRACTION_TURN =
+  'the cortex arm ingests one verbatim memory item per transcript turn (no model call) and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store';
+const EXTRACTION_SESSION =
+  'the cortex arm ingests one verbatim memory item per transcript session (no model call) and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store';
+const ADMISSION_LIMITATION =
+  'cortex\'s admission gate decides which rows are visible: an item whose value is under the gate is withheld at open, and the pack reflects the rows that survived';
+const NOTES_ONLY_LIMITATION =
+  'the transcript is withheld in this arm: the rendered memory notes are the only evidence the answer sees';
+const TREATMENT_LIMITATION =
+  'the arm is a treatment, not a leaderboard cell: the fixture is a six-question and five-question excerpt, so a delta between arms is a mechanism reading at that size';
+
+/** What the R377 cortex arm adds to the record's limitations, in place of the empty-pack sentence. */
 export const CORTEX_ARM_LIMITATIONS: readonly string[] = [
-  'the cortex arm ingests one verbatim memory item per transcript turn (no model call) and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store',
-  'cortex\'s admission gate decides which rows are visible: an item whose value is under the gate is withheld at open, and the pack reflects the rows that survived',
-  'the arm is a treatment, not a leaderboard cell: the fixture is a six-question and five-question excerpt, so a delta between arms is a mechanism reading at that size',
+  EXTRACTION_TURN,
+  ADMISSION_LIMITATION,
+  TREATMENT_LIMITATION,
 ];
+
+/** How a lane transcript becomes memory items. */
+export type LaneGranularity = 'turn' | 'session';
+
+/** One named memory treatment: what is ingested, how it is retrieved and what the prompt shows. */
+export type CortexArmPreset = {
+  readonly name: string;
+  readonly granularity: LaneGranularity;
+  readonly stemming: boolean;
+  readonly limit: number;
+  readonly maxChars: number;
+  readonly evidence: MemoryLaneEvidence;
+};
+
+/**
+ * Every memory arm the lane dispatch can run.
+ *
+ * `cortex-memory` comes first and is the default: it is the R377 arm whose record is committed, so its
+ * row must not change. The four `cortex-notes-*` arms are the 2 x 2 treatment matrix over granularity
+ * and retrieval normalisation, all with the transcript withheld; the session arms carry a wider budget
+ * (16,000 characters, four sessions) because one session digest is 2,462 to 7,613 characters while one
+ * turn is a few hundred.
+ */
+export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
+  { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
+  { name: 'cortex-memory-session', granularity: 'session', stemming: false, limit: 4, maxChars: 16000, evidence: 'transcript' },
+  { name: 'cortex-notes', granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only' },
+  { name: 'cortex-notes-stem', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only' },
+  { name: 'cortex-notes-session', granularity: 'session', stemming: false, limit: 4, maxChars: 16000, evidence: 'memory-only' },
+  { name: 'cortex-notes-session-stem', granularity: 'session', stemming: true, limit: 4, maxChars: 16000, evidence: 'memory-only' },
+];
+
+/** The preset names in table order, for the error a typo gets and for a workflow's list. */
+export const CORTEX_ARM_NAMES: readonly string[] = CORTEX_ARM_PRESETS.map((preset) => preset.name);
+
+/** The preset one arm name names, or undefined for a name this module does not define. */
+export function cortexArmPresetOf(name: string): CortexArmPreset | undefined {
+  return CORTEX_ARM_PRESETS.find((preset) => preset.name === name);
+}
+
+/**
+ * The limitation lines one arm's record carries, by arm name alone.
+ *
+ * A replay rebuilds the record from the arm string in the file, so this has to be a pure function of
+ * the name: the R377 arm returns its frozen three-line list, every arm added after it carries one
+ * configuration line so a record read on its own says which treatment produced it.
+ */
+export function memoryArmLimitations(arm: string): readonly string[] {
+  const preset = cortexArmPresetOf(arm);
+  if (preset === undefined) {
+    throw new RangeError(`unknown memory arm: ${arm}`);
+  }
+  if (preset.name === CORTEX_MEMORY_ARM) return CORTEX_ARM_LIMITATIONS;
+  return [
+    preset.granularity === 'session' ? EXTRACTION_SESSION : EXTRACTION_TURN,
+    ADMISSION_LIMITATION,
+    ...(preset.evidence === 'memory-only' ? [NOTES_ONLY_LIMITATION] : []),
+    TREATMENT_LIMITATION,
+    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}`,
+  ];
+}
 
 export type CortexLaneTask = LongMemEvalTask | LocomoTask;
 
-/** The CLI spelling of the memory choice, resolved strictly so a typo cannot run the baseline arm. */
-export type MemoryArmChoice = 'none' | 'cortex';
+/** What `--memory` resolved to: the baseline, or one named preset. */
+export type MemoryArmChoice = 'none' | CortexArmPreset;
 
 type CortexStorageModule = {
   readonly SqliteStorage?: new (options: { readonly filename?: string }) => CortexStorage;
@@ -85,12 +167,15 @@ function oneLine(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
 }
 
-/** The CLI memory choice: empty or `none` is the empty-pack baseline, `cortex` is this arm. */
+/** The CLI memory choice: empty or `none` is the empty-pack baseline, `cortex` is the R377 arm's alias. */
 export function memoryArmChoiceOf(value: string): MemoryArmChoice {
   const raw = value.trim();
   if (raw === '' || raw === 'none') return 'none';
-  if (raw === 'cortex') return 'cortex';
-  throw new RangeError(`memory layer must be none or cortex, not '${value}'`);
+  const preset = cortexArmPresetOf(raw === 'cortex' ? CORTEX_MEMORY_ARM : raw);
+  if (preset === undefined) {
+    throw new RangeError(`memory layer must be none or one of ${CORTEX_ARM_NAMES.join(', ')}, not '${value}'`);
+  }
+  return preset;
 }
 
 /** What each turn of a lane task becomes as a memory statement, in lane order. */
@@ -107,23 +192,56 @@ export function laneTurnStatements(task: CortexLaneTask): readonly string[] {
   });
 }
 
+/** One ingestion unit: the statement it stores and the turn indexes it was built from. */
+export type LaneChunk = {
+  readonly statement: string;
+  readonly turns: readonly number[];
+};
+
 /**
- * The knowledge items one task contributes: one host-asserted exemplar per turn.
+ * The ingestion units of one task: every turn, or one joined statement per session.
+ *
+ * Session chunks keep the session's own order and the order sessions first appear, and a session is
+ * never split across two chunks: the digest is only useful if the turn that states the topic and the
+ * turn that answers the question can be retrieved together.
+ */
+export function laneChunks(task: CortexLaneTask, granularity: LaneGranularity = 'turn'): readonly LaneChunk[] {
+  const statements = laneTurnStatements(task);
+  if (granularity === 'turn') {
+    return statements.map((statement, index) => ({ statement, turns: [index] }));
+  }
+  const groups = new Map<string, number[]>();
+  for (let index = 0; index < statements.length; index += 1) {
+    const session = isLongMemEval(task)
+      ? task.history[index]!.sessionId
+      : (task as LocomoTask).history[index]!.sessionId;
+    const existing = groups.get(session);
+    if (existing === undefined) groups.set(session, [index]);
+    else existing.push(index);
+  }
+  return [...groups.values()].map((turns) => ({
+    statement: turns.map((index) => statements[index]!).join('\n'),
+    turns,
+  }));
+}
+
+/**
+ * The knowledge items one task contributes, one host-asserted exemplar per ingestion unit.
  *
  * The tier is `host-asserted` because the host read the transcript rather than the user writing a
  * claim; the policy therefore admits one observation, which is the difference between a stored turn
- * and a user-text claim that needs corroboration. Ids carry the turn index so two roles of a turn can
- * never collide, and the namespace is the task id so one store can hold a whole lane without tasks
- * reading each other's memories.
+ * and a user-text claim that needs corroboration. Ids carry the chunk index so two units can never
+ * collide, and the namespace is the task id so one store can hold a whole lane without tasks reading
+ * each other's memories.
  */
-export function laneTurnItems(task: CortexLaneTask): readonly KnowledgeItem[] {
-  return laneTurnStatements(task).map((statement, index) =>
+export function laneChunkItems(task: CortexLaneTask, granularity: LaneGranularity = 'turn'): readonly KnowledgeItem[] {
+  return laneChunks(task, granularity).map((chunk, index) =>
     createKnowledgeItem(
       {
         namespace: task.id,
         kind: 'exemplar',
         scope: { task: CORTEX_LANE_TASK },
-        statement,
+        statement: chunk.statement,
         evidence: {
           feedbackId: `lane:${task.id}`,
           runId: `lane:${task.id}`,
@@ -141,9 +259,18 @@ export function laneTurnItems(task: CortexLaneTask): readonly KnowledgeItem[] {
   );
 }
 
-/** Write one task's turns into the memory. Returns how many items were written. */
-export async function ingestLaneTask(memory: MemoryPort, task: CortexLaneTask): Promise<number> {
-  const items = laneTurnItems(task);
+/** The turn-granularity items: the R377 form, kept as the name its tests and records use. */
+export function laneTurnItems(task: CortexLaneTask): readonly KnowledgeItem[] {
+  return laneChunkItems(task, 'turn');
+}
+
+/** Write one task's ingestion units into the memory. Returns how many items were written. */
+export async function ingestLaneTask(
+  memory: MemoryPort,
+  task: CortexLaneTask,
+  granularity: LaneGranularity = 'turn',
+): Promise<number> {
+  const items = laneChunkItems(task, granularity);
   for (const item of items) await memory.putKnowledge(item);
   return items.length;
 }
@@ -173,6 +300,7 @@ export function renderPackHits(hits: readonly SearchHit[], maxChars: number = CO
 export type CortexLanePackOptions = {
   readonly limit?: number;
   readonly maxChars?: number;
+  readonly stemming?: boolean;
 };
 
 /** Ask the memory for the notes one question is answered from. */
@@ -186,13 +314,15 @@ export async function cortexLanePack(
     text: task.question,
     namespace: task.id,
     limit: options.limit ?? CORTEX_PACK_LIMIT,
+    ...(options.stemming === true ? { stemming: true } : {}),
   });
   return renderPackHits(hits, options.maxChars ?? CORTEX_PACK_MAX_CHARS);
 }
 
 /** The seam the dispatch drives: a named arm that answers the pack for each task, and can close. */
 export type CortexLaneArm = {
-  readonly name: typeof CORTEX_MEMORY_ARM;
+  readonly name: string;
+  readonly evidence: MemoryLaneEvidence;
   packFor(task: CortexLaneTask): Promise<MemoryLanePack>;
   close(): Promise<void>;
 };
@@ -200,6 +330,7 @@ export type CortexLaneArm = {
 export type OpenCortexLaneArmOptions = {
   readonly storage: CortexStorage;
   readonly admit?: number;
+  readonly preset?: CortexArmPreset;
 };
 
 /**
@@ -209,16 +340,22 @@ export type OpenCortexLaneArmOptions = {
  * `undefined` explicitly would read as "configured" in a caller that logs its options.
  */
 export async function openCortexLaneArm(options: OpenCortexLaneArmOptions): Promise<CortexLaneArm> {
+  const preset = options.preset ?? CORTEX_ARM_PRESETS[0]!;
   const journal = new CortexJournal({
     storage: options.storage,
     ...(options.admit === undefined ? {} : { admit: options.admit }),
   });
   const memory = await EmbeddedMemory.open(journal);
   return {
-    name: CORTEX_MEMORY_ARM,
+    name: preset.name,
+    evidence: preset.evidence,
     packFor: async (task: CortexLaneTask): Promise<MemoryLanePack> => {
-      await ingestLaneTask(memory, task);
-      return cortexLanePack(memory, task);
+      await ingestLaneTask(memory, task, preset.granularity);
+      return cortexLanePack(memory, task, {
+        limit: preset.limit,
+        maxChars: preset.maxChars,
+        stemming: preset.stemming,
+      });
     },
     close: () => memory.close(),
   };

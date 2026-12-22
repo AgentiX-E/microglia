@@ -3665,5 +3665,6 @@ export * from './monotonic-retrieval-gate.js';
 export * from './memory-lane-adapters.js';
 export * from './memory-lane-dispatch.js';
 export * from './memory-lane-cortex-arm.js';
+export * from './memory-lane-recall.js';
 export * from './judge-lane-adapters.js';
 export * from './agent-lane-adapters.js';

@@ -223,4 +223,42 @@ describe('timestamp round-trip', () => {
     expect(Number.isFinite(restored?.confidence ?? Number.NaN)).toBe(true);
     await second.close();
   });
+
+  it('finds a morphological variant only when the request asks for stemming', async () => {
+    const memory = await openMemory();
+    await memory.putKnowledge(
+      item(
+        { statement: 'Researching adoption agencies is the dream.', dedupeKey: 'k_research' },
+        'k_research',
+      ),
+    );
+    await memory.putKnowledge(
+      item({ statement: 'The weather was pleasant this afternoon.', dedupeKey: 'k_weather' }, 'k_weather'),
+    );
+
+    const surface = await memory.search({
+      task: 'chart.recommend',
+      text: 'what did the user research?',
+      namespace: 'acme',
+      stemming: false,
+    });
+    expect(surface).toHaveLength(0);
+
+    const stemmed = await memory.search({
+      task: 'chart.recommend',
+      text: 'what did the user research?',
+      namespace: 'acme',
+      stemming: true,
+    });
+    expect(stemmed.map((hit) => hit.item.id)).toEqual(['k_research']);
+    expect(stemmed[0]?.lexical).toBeGreaterThan(0);
+
+    const absent = await memory.search({
+      task: 'chart.recommend',
+      text: 'what did the user research?',
+      namespace: 'acme',
+    });
+    expect(absent).toHaveLength(0);
+    await memory.close();
+  });
 });

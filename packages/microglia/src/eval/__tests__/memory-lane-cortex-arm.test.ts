@@ -8,15 +8,22 @@ import type { CortexMemoryValue } from '../../memory/cortex-contract.js';
 import type { KnowledgeItem } from '../../protocol/index.js';
 import { InMemoryCortexStorage } from '../in-memory-cortex-storage.js';
 import {
+  CORTEX_ARM_LIMITATIONS,
+  CORTEX_ARM_NAMES,
+  CORTEX_ARM_PRESETS,
   CORTEX_LANE_TASK,
   CORTEX_MEMORY_ARM,
   CORTEX_PACK_LIMIT,
   CORTEX_PACK_MAX_CHARS,
+  cortexArmPresetOf,
   cortexLanePack,
   ingestLaneTask,
+  laneChunkItems,
+  laneChunks,
   laneTurnItems,
   laneTurnStatements,
   memoryArmChoiceOf,
+  memoryArmLimitations,
   openCortexLaneArm,
   openCortexLaneStorage,
   renderPackHits,
@@ -95,16 +102,54 @@ function hitsOf(items: readonly KnowledgeItem[]): readonly SearchHit[] {
 }
 
 describe('the strict memory-layer choice', () => {
-  it('maps empty and none to the baseline and cortex to the cortex arm', () => {
+  it('maps empty and none to the baseline and cortex to the R377 preset', () => {
     expect(memoryArmChoiceOf('')).toBe('none');
     expect(memoryArmChoiceOf('none')).toBe('none');
-    expect(memoryArmChoiceOf('cortex')).toBe('cortex');
-    expect(memoryArmChoiceOf(' cortex ')).toBe('cortex');
+    expect(memoryArmChoiceOf('cortex')).toBe(cortexArmPresetOf(CORTEX_MEMORY_ARM));
+    expect(memoryArmChoiceOf(' cortex ')).toBe(cortexArmPresetOf(CORTEX_MEMORY_ARM));
+    expect(memoryArmChoiceOf('cortex-notes-session-stem')?.name).toBe('cortex-notes-session-stem');
   });
 
   it('refuses any other spelling instead of falling back to the baseline', () => {
-    expect(() => memoryArmChoiceOf('Cortex')).toThrow("memory layer must be none or cortex, not 'Cortex'");
-    expect(() => memoryArmChoiceOf('embedding')).toThrow('memory layer must be none or cortex');
+    expect(() => memoryArmChoiceOf('Cortex')).toThrow("memory layer must be none or one of cortex-memory");
+    expect(() => memoryArmChoiceOf('embedding')).toThrow('memory layer must be none or one of');
+    expect(() => memoryArmChoiceOf('embedding')).toThrow("not 'embedding'");
+  });
+});
+
+describe('memory arm presets and limitations', () => {
+  it('names every preset once, keeps the R377 arm first and resolves each by name', () => {
+    expect(new Set(CORTEX_ARM_NAMES).size).toBe(CORTEX_ARM_PRESETS.length);
+    expect(CORTEX_ARM_NAMES[0]).toBe(CORTEX_MEMORY_ARM);
+    for (const name of CORTEX_ARM_NAMES) expect(cortexArmPresetOf(name)?.name).toBe(name);
+    expect(cortexArmPresetOf('cortex')).toBeUndefined();
+    expect(cortexArmPresetOf('cortex-memory-session')?.evidence).toBe('transcript');
+    expect(cortexArmPresetOf('cortex-notes-session')?.granularity).toBe('session');
+  });
+
+  it('keeps the R377 limitation list verbatim and gives later arms a configuration line', () => {
+    expect(memoryArmLimitations(CORTEX_MEMORY_ARM)).toEqual(CORTEX_ARM_LIMITATIONS);
+    const turn = memoryArmLimitations('cortex-notes');
+    expect(turn).toHaveLength(5);
+    expect(turn).toContain(
+      'the transcript is withheld in this arm: the rendered memory notes are the only evidence the answer sees',
+    );
+    expect(turn[turn.length - 1]).toBe(
+      "this arm's configuration: granularity=turn retrieval=surface limit=8 maxChars=4000",
+    );
+    const sessionStem = memoryArmLimitations('cortex-notes-session-stem');
+    expect(sessionStem[turn.length - 1]).toBe(
+      "this arm's configuration: granularity=session retrieval=stemmed limit=4 maxChars=16000",
+    );
+    expect(sessionStem).toContain(
+      'the cortex arm ingests one verbatim memory item per transcript session (no model call) and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store',
+    );
+    const transcriptSession = memoryArmLimitations('cortex-memory-session');
+    expect(transcriptSession).toHaveLength(4);
+    expect(transcriptSession).not.toContain(
+      'the transcript is withheld in this arm: the rendered memory notes are the only evidence the answer sees',
+    );
+    expect(() => memoryArmLimitations('cortex-unknown')).toThrow('unknown memory arm: cortex-unknown');
   });
 });
 
@@ -312,6 +357,133 @@ describe('the journal over the in-memory cortex storage', () => {
     } finally {
       await plain.close();
       await cortex.close();
+    }
+  });
+});
+
+describe('session chunking and stemmed retrieval', () => {
+  it('keeps every turn of a task as its own chunk by default', () => {
+    const chunked = laneChunks(lmeTask());
+    expect(chunked).toHaveLength(2);
+    expect(chunked[0]).toEqual({
+      statement: '[2023/05/19 (Fri) 10:00] (s1) user: I ordered tea.',
+      turns: [0],
+    });
+    expect(chunked[1]?.turns).toEqual([1]);
+  });
+
+  it('joins the turns of one session into one chunk in first-appearance order on both lanes', () => {
+    const lme = lmeTask({
+      history: [
+        { role: 'user', content: 'One.', at: '2023/05/19 (Fri) 10:00', sessionId: 's1' },
+        { role: 'assistant', content: 'Two.', at: '2023/05/19 (Fri) 10:01', sessionId: 's2' },
+        { role: 'user', content: 'Three.', at: '2023/05/19 (Fri) 10:02', sessionId: 's1' },
+      ],
+    });
+    expect(laneChunks(lme, 'session')).toEqual([
+      {
+        statement:
+          '[2023/05/19 (Fri) 10:00] (s1) user: One.\n[2023/05/19 (Fri) 10:02] (s1) user: Three.',
+        turns: [0, 2],
+      },
+      { statement: '[2023/05/19 (Fri) 10:01] (s2) assistant: Two.', turns: [1] },
+    ]);
+    const loco = laneChunks(locomoTask(), 'session');
+    expect(loco).toHaveLength(1);
+    expect(loco[0]?.turns).toEqual([0, 1]);
+    expect(loco[0]?.statement).toContain('\n');
+  });
+
+  it('builds and writes one knowledge item per session chunk', async () => {
+    const task = locomoTask();
+    const items = laneChunkItems(task, 'session');
+    expect(items).toHaveLength(1);
+    expect(items[0]?.id).toBe('conv-1:q0#m0000');
+    expect(laneChunkItems(task)).toHaveLength(2);
+    const memory = await EmbeddedMemory.open(new MemoryJournal());
+    try {
+      expect(await ingestLaneTask(memory, task, 'session')).toBe(1);
+      expect((await memory.listKnowledge({ namespace: task.id })).map((item) => item.id)).toEqual([
+        'conv-1:q0#m0000',
+      ]);
+    } finally {
+      await memory.close();
+    }
+  });
+
+  it('finds a morphological variant only when the retrieval asks for stems', async () => {
+    const task = locomoTask({
+      question: 'What did she research?',
+      history: [
+        {
+          role: 'user',
+          content: 'Researching adoption agencies.',
+          at: '1:56 pm on 8 May, 2023',
+          sessionId: 'session_1',
+          diaId: 'D1:1',
+          speaker: 'Ann',
+        },
+        {
+          role: 'user',
+          content: 'The weather was lovely.',
+          at: '1:57 pm on 8 May, 2023',
+          sessionId: 'session_1',
+          diaId: 'D1:2',
+          speaker: 'Ann',
+        },
+      ],
+    });
+    const plain = await EmbeddedMemory.open(new MemoryJournal());
+    const stemmed = await EmbeddedMemory.open(new MemoryJournal());
+    try {
+      await ingestLaneTask(plain, task);
+      await ingestLaneTask(stemmed, task);
+      expect(await cortexLanePack(plain, task)).toEqual({ rendered: '', ids: [] });
+      expect(await cortexLanePack(plain, task, { stemming: false })).toEqual({ rendered: '', ids: [] });
+      const withStem = await cortexLanePack(stemmed, task, { stemming: true });
+      expect(withStem.ids).toEqual(['conv-1:q0#m0000']);
+      expect(withStem.rendered).toContain('Researching adoption agencies.');
+    } finally {
+      await plain.close();
+      await stemmed.close();
+    }
+  });
+
+  it('opens a notes-only session preset and serves a stemmed pack from session rows', async () => {
+    const preset = cortexArmPresetOf('cortex-notes-session-stem')!;
+    const storage = new InMemoryCortexStorage();
+    const arm = await openCortexLaneArm({ storage, preset });
+    const task = locomoTask({
+      question: 'What did she research?',
+      history: [
+        {
+          role: 'user',
+          content: 'Researching adoption agencies.',
+          at: '1:56 pm on 8 May, 2023',
+          sessionId: 'session_1',
+          diaId: 'D1:1',
+          speaker: 'Ann',
+        },
+        {
+          role: 'user',
+          content: 'The weather was lovely.',
+          at: '1:57 pm on 8 May, 2023',
+          sessionId: 'session_1',
+          diaId: 'D1:2',
+          speaker: 'Ann',
+        },
+      ],
+    });
+    try {
+      expect(arm.name).toBe('cortex-notes-session-stem');
+      expect(arm.evidence).toBe('memory-only');
+      const pack = await arm.packFor(task);
+      expect(pack.ids).toEqual(['conv-1:q0#m0000']);
+      expect(pack.rendered).toContain('Ann: Researching adoption agencies. [D1:2 @ 1:57 pm on 8 May, 2023] Ann: The weather was lovely.');
+      const rows = await storage.query<CortexMemoryValue>(CORTEX_MEMORY_TABLE);
+      expect(rows).toHaveLength(1);
+    } finally {
+      await arm.close();
     }
   });
 });

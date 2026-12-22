@@ -102,6 +102,17 @@ describe('recallQueryOf', () => {
     expect(recallQueryOf(read({}), { ...FIXED, scope })).toEqual({ query: { ...FIXED, scope } });
   });
 
+  it('carries the stemming switch and leaves an absent one out', () => {
+    expect(recallQueryOf(read({ stemming: 'true' }), FIXED)).toEqual({ query: { ...FIXED, stemming: true } });
+    expect(recallQueryOf(read({ stemming: 'false' }), FIXED)).toEqual({ query: { ...FIXED, stemming: false } });
+    expect(recallQueryOf(read({}), FIXED)).toEqual({ query: { ...FIXED } });
+  });
+
+  it('refuses a stemming value that is not the word true or false', () => {
+    expect(recallQueryOf(read({ stemming: 'yes' }), FIXED)).toEqual({ error: 'stemming is not true or false' });
+    expect(recallQueryOf(read({ stemming: '1' }), FIXED)).toEqual({ error: 'stemming is not true or false' });
+  });
+
   describe('the ids a serving policy has exhausted', () => {
     it('carries a comma-separated list, trimmed, so a caller can bound one item of travel', () => {
       expect(recallQueryOf(read({ exclude: 'k_1, k_2' }), FIXED)).toEqual({

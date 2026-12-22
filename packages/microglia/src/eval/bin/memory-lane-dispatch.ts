@@ -6,9 +6,10 @@
  *
  * The first form needs `DEEPSEEK_API_KEY` in the environment and refuses to start without it; the
  * second needs no key, no network and no model and replays every derived field from the stored
- * replies. Both print the same six readback lines. `--memory cortex` selects the cortex memory arm
- * and requires `CORTEX_STORAGE_DIST` pointing at cortex-storage's built sqlite module; `--memory none`
- * (the default) is the empty-pack baseline arm.
+ * replies. Both print the same readback lines. `--memory` takes `none` (the default empty-pack
+ * baseline), `cortex` (the R377 arm) or one of the named presets in `CORTEX_ARM_PRESETS` (for example
+ * `cortex-notes-session-stem`). Any memory arm requires `CORTEX_STORAGE_DIST` pointing at
+ * cortex-storage's built sqlite module.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -115,7 +116,10 @@ async function main(): Promise<void> {
     deadline: Date.now() + deadlineMin * 60_000,
     ...(endpoint === undefined || endpoint === '' ? {} : { endpoint }),
   });
-  const arm = memory === 'cortex' ? await openCortexLaneArm({ storage: await openCortexLaneStorage(process.env) }) : undefined;
+  const arm =
+    memory === 'none'
+      ? undefined
+      : await openCortexLaneArm({ storage: await openCortexLaneStorage(process.env), preset: memory });
   try {
     const record = await dispatchMemoryLane({
       lane,

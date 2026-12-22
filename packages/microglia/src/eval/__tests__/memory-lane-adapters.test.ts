@@ -28,6 +28,7 @@ import {
   porterStem,
   renderLocomoPrompt,
   renderLongMemEvalPrompt,
+  renderMemoryOnlyNotes,
   scoreLocomoCandidate,
   scoreLongMemEvalCandidate,
   type LocomoTask,
@@ -291,6 +292,28 @@ describe('prompt rendering and reply parsing', () => {
     expect(empty).toContain(task.question);
     const packed = renderLocomoPrompt(task, { rendered: 'Rule: latest wins.', ids: ['k1'] });
     expect(packed.indexOf('Rule: latest wins.')).toBeLessThan(packed.lastIndexOf(task.question));
+  });
+
+  it('withholds the transcript in the memory-only mode and states an empty pack', () => {
+    const task = longMemTasks[0]!;
+    const notes = { rendered: 'Rule: keep the latest value.', ids: ['k1'] };
+    const only = renderLongMemEvalPrompt(task, notes, 'memory-only');
+    expect(only).toContain('using only notes remembered from it.');
+    expect(only).toContain('Rule: keep the latest value.');
+    expect(only).not.toContain(task.history[0]!.content);
+    expect(only).not.toContain('Conversation history:');
+    expect(only.indexOf('Rule: keep the latest value.')).toBeLessThan(only.lastIndexOf(task.question));
+    expect(renderLongMemEvalPrompt(task, { rendered: '', ids: [] }, 'memory-only')).toContain('(no notes were retrieved)');
+    expect(renderMemoryOnlyNotes({ rendered: '  ', ids: [] })).toBe('(no notes were retrieved)');
+    expect(renderMemoryOnlyNotes(notes)).toBe('Rule: keep the latest value.');
+
+    const loco = locomo[0]!;
+    const locoOnly = renderLocomoPrompt(loco, notes, 'memory-only');
+    expect(locoOnly).toContain('using only notes remembered from it.');
+    expect(locoOnly).toContain('Rule: keep the latest value.');
+    expect(locoOnly).not.toContain(loco.history[0]!.content);
+    expect(locoOnly).not.toContain('Conversation history:');
+    expect(renderLocomoPrompt(loco, { rendered: '', ids: [] }, 'memory-only')).toContain('(no notes were retrieved)');
   });
 
   it('parses non-empty replies and refuses blank ones', () => {

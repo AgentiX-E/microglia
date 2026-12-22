@@ -1345,6 +1345,12 @@ jobs:
           grep -qF 'verdict protocolContractComplete: true' "$RUNNER_TEMP/agent-lane-adapters.txt"
           grep -qF 'verdict sweBenchRepoCoverage: true' "$RUNNER_TEMP/agent-lane-adapters.txt"
           grep -qF 'replication verified: true' "$RUNNER_TEMP/agent-lane-adapters.txt"
+          pnpm eval:memory-lane-recall -- --check --record poc-memory-lane-recall-r378
+          pnpm eval:memory-lane-recall -- --record poc-memory-lane-recall-r378 | tee "$RUNNER_TEMP/memory-lane-recall.txt"
+          grep -qF '[memory-lane-recall] lane=longmemeval-s arm=cortex-memory covered=4/6 evidence=6/8 coverage=0.7500 meanHits=2.17 meanPackChars=2423' "$RUNNER_TEMP/memory-lane-recall.txt"
+          grep -qF '[memory-lane-recall] lane=longmemeval-s arm=cortex-notes-session covered=6/6 evidence=8/8 coverage=1.0000 meanHits=1.33 meanPackChars=6558' "$RUNNER_TEMP/memory-lane-recall.txt"
+          grep -qF '[memory-lane-recall] lane=locomo10 arm=cortex-notes covered=2/5 evidence=2/6 coverage=0.3333 meanHits=8.00 meanPackChars=1672' "$RUNNER_TEMP/memory-lane-recall.txt"
+          grep -qF '[memory-lane-recall] lane=locomo10 arm=cortex-notes-session-stem covered=4/5 evidence=4/6 coverage=0.6667 meanHits=3.60 meanPackChars=14200' "$RUNNER_TEMP/memory-lane-recall.txt"
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318 | tee "$RUNNER_TEMP/backflow.txt"
           grep -q '^\[backflow\] poc-backflow-r318 candidates=32 admitted=16 rejected=16 interception=0.5000' "$RUNNER_TEMP/backflow.txt"

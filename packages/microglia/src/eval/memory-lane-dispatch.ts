@@ -59,9 +59,10 @@ import {
   scoreLocomoCandidate,
   type LocomoTask,
   type LongMemEvalTask,
+  type MemoryLaneEvidence,
   type MemoryLanePack,
 } from './memory-lane-adapters.js';
-import { CORTEX_ARM_LIMITATIONS } from './memory-lane-cortex-arm.js';
+import { memoryArmLimitations } from './memory-lane-cortex-arm.js';
 import { LlmClient, restModelOf, type ChatReply } from './model-client.js';
 
 export const MEMORY_LANE_DISPATCH_SCHEMA = 'microglia.memory-lane-dispatch/1';
@@ -128,6 +129,8 @@ export type DispatchSpec = {
   readonly ceiling: DispatchCeiling;
   readonly fixtureSha256: string;
   readonly limit?: number;
+  /** Absent means the transcript is in the prompt; `memory-only` withholds it. */
+  readonly evidence?: MemoryLaneEvidence;
 };
 
 export type DispatchItemRecord = {
@@ -178,6 +181,8 @@ export type MemoryLaneDispatchRecord = {
   readonly metric: typeof MEMORY_LANE_DISPATCH_METRIC;
   readonly lane: MemoryLaneName;
   readonly arm: string;
+  /** Written only when the evidence is not the transcript, so records from before the field existed replay. */
+  readonly evidence?: MemoryLaneEvidence;
   readonly model: string;
   readonly judge: boolean;
   readonly ceiling: {
@@ -225,12 +230,14 @@ export const DISPATCH_LIMITATIONS: readonly string[] = [
  */
 export function dispatchLimitations(arm: string): readonly string[] {
   if (arm === DISPATCH_ARM_EMPTY) return DISPATCH_LIMITATIONS;
-  return [...DISPATCH_LIMITATIONS.filter((line) => line !== EMPTY_PACK_LIMITATION), ...CORTEX_ARM_LIMITATIONS];
+  return [...DISPATCH_LIMITATIONS.filter((line) => line !== EMPTY_PACK_LIMITATION), ...memoryArmLimitations(arm)];
 }
 
 /** The seam a memory arm plugs into: a name for the record and a pack per task. */
 export type MemoryLaneArm = {
   readonly name: string;
+  /** Absent means the prompt keeps the transcript beside the pack. */
+  readonly evidence?: MemoryLaneEvidence;
   packFor(task: MemoryLaneTask): Promise<MemoryLanePack>;
 };
 
@@ -322,10 +329,15 @@ function laneTasks(lane: MemoryLaneName, fixtureText: string): readonly MemoryLa
   return lane === LONG_MEM_EVAL_LANE ? longMemEvalTasks(document) : locomoTasks(document);
 }
 
-function lanePrompt(lane: MemoryLaneName, task: MemoryLaneTask, pack: MemoryLanePack): string {
+function lanePrompt(
+  lane: MemoryLaneName,
+  task: MemoryLaneTask,
+  pack: MemoryLanePack,
+  evidence: MemoryLaneEvidence,
+): string {
   return lane === LONG_MEM_EVAL_LANE
-    ? renderLongMemEvalPrompt(task as LongMemEvalTask, pack)
-    : renderLocomoPrompt(task as LocomoTask, pack);
+    ? renderLongMemEvalPrompt(task as LongMemEvalTask, pack, evidence)
+    : renderLocomoPrompt(task as LocomoTask, pack, evidence);
 }
 
 function checkedCeiling(ceiling: DispatchCeiling): DispatchCeiling {
@@ -336,6 +348,14 @@ function checkedCeiling(ceiling: DispatchCeiling): DispatchCeiling {
     throw new RangeError('ceiling.cny must be a positive number');
   }
   return { calls: ceiling.calls, cny: ceiling.cny };
+}
+
+function checkedEvidence(evidence: MemoryLaneEvidence | undefined): MemoryLaneEvidence {
+  if (evidence === undefined) return 'transcript';
+  if (evidence !== 'transcript' && evidence !== 'memory-only') {
+    throw new RangeError(`dispatch evidence must be transcript or memory-only, not '${String(evidence)}'`);
+  }
+  return evidence;
 }
 
 function plannedCount(taskCount: number, limit: number | undefined): number {
@@ -403,13 +423,14 @@ function lmeItem(
   task: LongMemEvalTask,
   raw: RawDispatchItem,
   pack: MemoryLanePack | undefined,
+  evidence: MemoryLaneEvidence,
   judgeMode: boolean,
   model: string,
   stop: DispatchStop,
   index: number,
   rawCount: number,
 ): DispatchItemRecord {
-  const promptSha256 = sha256Hex(renderLongMemEvalPrompt(task, pack ?? EMPTY_PACK));
+  const promptSha256 = sha256Hex(renderLongMemEvalPrompt(task, pack ?? EMPTY_PACK, evidence));
   const candidate = parseMemoryLaneCandidate(raw.answer.reply);
   const parsed = candidate !== undefined;
   const deterministicCorrect = candidate !== undefined && longMemEvalDeterministicCheck(task, candidate);
@@ -480,12 +501,13 @@ function locomoItem(
   task: LocomoTask,
   raw: RawDispatchItem,
   pack: MemoryLanePack | undefined,
+  evidence: MemoryLaneEvidence,
   model: string,
 ): DispatchItemRecord {
   if (raw.judge !== undefined) {
     throw new RangeError(`dispatch item ${task.id}: locomo10 takes no judge turn`);
   }
-  const promptSha256 = sha256Hex(renderLocomoPrompt(task, pack ?? EMPTY_PACK));
+  const promptSha256 = sha256Hex(renderLocomoPrompt(task, pack ?? EMPTY_PACK, evidence));
   const candidate = parseMemoryLaneCandidate(raw.answer.reply);
   const parsed = candidate !== undefined;
   const metric = candidate === undefined ? 0 : locomoItemMetric(task, candidate.text);
@@ -531,6 +553,10 @@ export function buildMemoryLaneDispatchRecord(
   if (spec.judge && lane !== LONG_MEM_EVAL_LANE) {
     throw new RangeError('judge is only defined for longmemeval-s');
   }
+  const evidence = checkedEvidence(spec.evidence);
+  if (evidence === 'memory-only' && spec.arm === DISPATCH_ARM_EMPTY) {
+    throw new RangeError('the no-memory arm cannot withhold the transcript');
+  }
   const fixtureSha256 = sha256Hex(fixtureText);
   if (fixtureSha256 !== spec.fixtureSha256) {
     throw new RangeError(`fixture sha256 mismatch: record names ${spec.fixtureSha256}, fixture is ${fixtureSha256}`);
@@ -553,13 +579,14 @@ export function buildMemoryLaneDispatchRecord(
             task as LongMemEvalTask,
             entry,
             packForArm(entry, spec.arm),
+            evidence,
             spec.judge,
             model,
             stop,
             index,
             raw.length,
           )
-        : locomoItem(task as LocomoTask, entry, packForArm(entry, spec.arm), model),
+        : locomoItem(task as LocomoTask, entry, packForArm(entry, spec.arm), evidence, model),
     );
   }
 
@@ -601,6 +628,7 @@ export function buildMemoryLaneDispatchRecord(
     metric: MEMORY_LANE_DISPATCH_METRIC,
     lane,
     arm: spec.arm,
+    ...(evidence === 'memory-only' ? { evidence } : {}),
     model,
     judge: spec.judge,
     ceiling: { calls: ceiling.calls, cny: ceiling.cny, cnyPerUsd: CNY_PER_USD },
@@ -719,11 +747,12 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
   const tasks = laneTasks(lane, options.fixtureText);
   const planned = plannedCount(tasks.length, options.limit);
   const arm = options.arm ?? EMPTY_ARM;
+  const evidence = arm.evidence ?? 'transcript';
   const raw: RawDispatchItem[] = [];
   let stop: DispatchStop = 'completed';
   for (const task of tasks.slice(0, planned)) {
     const pack = await arm.packFor(task);
-    const prompt = lanePrompt(lane, task, pack);
+    const prompt = lanePrompt(lane, task, pack, evidence);
     const entry = (answer: DispatchTurnInput, judge?: DispatchTurnInput): RawDispatchItem => ({
       taskId: task.id,
       answer,
@@ -786,6 +815,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
       judge: options.judge,
       ceiling,
       fixtureSha256,
+      ...(evidence === 'transcript' ? {} : { evidence }),
       ...(options.limit === undefined ? {} : { limit: options.limit }),
     },
     options.fixtureText,
@@ -846,6 +876,7 @@ export function replayMemoryLaneDispatch(
       lane: record.lane,
       arm: record.arm,
       model: record.model,
+      ...(record.evidence === undefined ? {} : { evidence: record.evidence }),
       judge: record.judge,
       ceiling: { calls: record.ceiling.calls, cny: record.ceiling.cny },
       fixtureSha256: record.fixture.sha256,

@@ -109,6 +109,7 @@ export {
   recallText,
   tokenize,
 } from './similarity.js';
+export { stemToken } from './stem.js';
 export {
   bootstrapCI,
   clamp01,

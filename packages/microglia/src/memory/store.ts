@@ -15,6 +15,7 @@ import {
   scopeMatches,
   specificity,
   tierFor,
+  stemToken,
   tokenize,
   visibleBefore,
   withoutEvidence,
@@ -140,11 +141,13 @@ export class EmbeddedMemory implements MemoryPort {
    */
   public search(query: RecallQuery): Promise<readonly SearchHit[]> {
     const limit = query.limit ?? DEFAULT_LIMIT;
-    const queryTokens = tokenize(query.text);
+    const mode = query.stemming === true ? 'stem' : 'surface';
+    const surfaceTokens = tokenize(query.text);
+    const queryTokens = mode === 'stem' ? surfaceTokens.map(stemToken) : surfaceTokens;
     const candidateIds =
       queryTokens.length === 0
         ? new Set(this.knowledge.keys())
-        : this.index.candidates(queryTokens);
+        : this.index.candidates(queryTokens, mode);
     /**
      * The ids this request may not be served, skipped before scoring rather than after selection.
      *
@@ -204,10 +207,10 @@ export class EmbeddedMemory implements MemoryPort {
       if (!visibleBefore(item, query.before)) continue;
       const lexical = bm25Score(
         queryTokens,
-        this.index.tokensOf(id),
+        this.index.tokensOf(id, mode),
         this.index.lengthOf(id),
         this.index.averageLength(),
-        (token) => this.index.documentFrequency(token),
+        (token) => this.index.documentFrequency(token, mode),
         this.index.documentCount(),
       );
       if (lexical > maxLexical) maxLexical = lexical;

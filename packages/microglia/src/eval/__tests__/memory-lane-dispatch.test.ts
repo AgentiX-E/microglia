@@ -1273,3 +1273,105 @@ describe('paid dispatch of the cortex arm over a real loopback provider', () => 
     );
   });
 });
+
+describe('memory-only evidence arms', () => {
+  const notesPack = {
+    rendered: '- [2023/05/19 (Fri) 10:00] (s1) user: I ordered tea.',
+    ids: ['q-1#m0000'],
+  };
+
+  it('withholds the transcript, hashes the notes-only prompt and replays byte for byte', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { arm: 'cortex-notes', evidence: 'memory-only' }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea'), pack: notesPack }],
+      'completed',
+    );
+    const task = longMemEvalTasks(JSON.parse(text) as unknown)[0]!;
+    expect(record.evidence).toBe('memory-only');
+    expect(record.items[0]?.promptSha256).toBe(sha(renderLongMemEvalPrompt(task, notesPack, 'memory-only')));
+    expect(record.items[0]?.promptSha256).not.toBe(sha(renderLongMemEvalPrompt(task, notesPack)));
+    expect(record.items[0]?.correct).toBe(true);
+    expect(record.limitations).toEqual(dispatchLimitations('cortex-notes'));
+    expect(record.limitations).toContain(
+      'the transcript is withheld in this arm: the rendered memory notes are the only evidence the answer sees',
+    );
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+    const stripped: typeof record = { ...record, evidence: undefined };
+    expect(JSON.stringify(replayMemoryLaneDispatch(stripped, text))).not.toBe(JSON.stringify(record));
+  });
+
+  it('records the notes-only mode on LoCoMo and keeps the official metric', () => {
+    const text = locomoFixture();
+    const locomoPack = { rendered: '- [D1:1 @ 2023-05-01] Ann: I studied adoption agencies.', ids: ['conv-1:q0#m0000'] };
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('locomo10', text, { arm: 'cortex-notes', evidence: 'memory-only', limit: 1 }),
+      text,
+      [{ taskId: 'conv-1:q0', answer: turn('adoption agencies'), pack: locomoPack }],
+      'completed',
+    );
+    const task = locomoTasks(JSON.parse(text) as unknown)[0]!;
+    expect(record.evidence).toBe('memory-only');
+    expect(record.items[0]?.promptSha256).toBe(sha(renderLocomoPrompt(task, locomoPack, 'memory-only')));
+    expect(record.totals.metricMean).toBe(1);
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+  });
+
+  it('refuses a notes-only spec on the baseline arm and an unknown evidence word', () => {
+    const text = lmeFixture([lmeRow()]);
+    const raw = [{ taskId: 'q-1', answer: turn('tea') }];
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('longmemeval-s', text, { evidence: 'memory-only' }),
+        text,
+        raw,
+        'completed',
+      ),
+    ).toThrow('the no-memory arm cannot withhold the transcript');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('longmemeval-s', text, { arm: 'cortex-notes', evidence: 'notes' as unknown as 'memory-only' }),
+        text,
+        [{ taskId: 'q-1', answer: turn('tea'), pack: notesPack }],
+        'completed',
+      ),
+    ).toThrow("dispatch evidence must be transcript or memory-only, not 'notes'");
+  });
+
+  it('sends a notes-only prompt over the loopback provider and records the arm', async () => {
+    await withProvider(
+      (_prompt, _index, request) => successBody(request.messages[0]!.content.includes('tea') ? 'tea' : 'unknown'),
+      async (url, requests, prompts) => {
+        const arm = {
+          name: 'cortex-notes',
+          evidence: 'memory-only' as const,
+          packFor: async () => notesPack,
+        };
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client: clientAt(url, PEAK),
+          now: () => PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 24, cny: 3 },
+          limit: 1,
+          arm,
+        });
+        expect(requests).toHaveLength(1);
+        expect(prompts[0]).toBe(renderLongMemEvalPrompt(longMemTasks[0]!, notesPack, 'memory-only'));
+        expect(prompts[0]).not.toContain(longMemTasks[0]!.history[0]!.content);
+        expect(record.arm).toBe('cortex-notes');
+        expect(record.evidence).toBe('memory-only');
+        expect(record.limitations).toEqual(dispatchLimitations('cortex-notes'));
+        expect(JSON.stringify(replayMemoryLaneDispatch(record, longMemText))).toBe(JSON.stringify(record));
+        expect(memoryLaneDispatchLines(record)[0]).toContain('arm=cortex-notes');
+      },
+    );
+  });
+
+  it('refuses limitations for an arm it does not know', () => {
+    expect(() => dispatchLimitations('cortex-mystery')).toThrow('unknown memory arm: cortex-mystery');
+  });
+});

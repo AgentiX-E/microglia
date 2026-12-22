@@ -1650,4 +1650,18 @@ export type RecallQuery = {
    * name: a host opened without a `shapeOf` extractor folds nothing whatever this says.
    */
   readonly shape?: 'per-failure' | 'collapse';
+  /**
+   * Whether retrieval matches Porter stems instead of surface tokens.
+   *
+   * Absent means surface matching, the behaviour every pack written before R378 had, so a store's
+   * existing rankings do not move under a caller that did not ask. When true, both the query tokens and
+   * the indexed document tokens are stemmed before candidates and BM25 are computed: a question that
+   * asks what someone "research" finds a turn that says "Researching", which a surface match ranks
+   * 132nd of 348 (LoCoMo conv-26, question 0; the evidence-recall record beside the lane fixture).
+   *
+   * Stemming is a knob rather than a new default because it is a trade: it raises recall on
+   * morphological variants and can merge tokens a host meant to keep apart. The store stays a pure
+   * function of its stored state either way; only the token normalisation of this one request changes.
+   */
+  readonly stemming?: boolean;
 };

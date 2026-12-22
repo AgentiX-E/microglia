@@ -2,20 +2,20 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 413,
+  "scanned": 415,
   "totals": {
-    "modules": 413,
-    "lines": 161471,
+    "modules": 415,
+    "lines": 162034,
     "adapterLines": 1956,
-    "deferredLines": 43874,
-    "coupledShare": 0.283
+    "deferredLines": 44011,
+    "coupledShare": 0.2829
   },
   "layers": [
     {
       "layer": "protocol",
-      "productionModules": 23,
-      "modules": 23,
-      "lines": 7328,
+      "productionModules": 24,
+      "modules": 24,
+      "lines": 7581,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -33,7 +33,7 @@
       "layer": "core",
       "productionModules": 84,
       "modules": 84,
-      "lines": 23322,
+      "lines": 23361,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -49,11 +49,11 @@
     },
     {
       "layer": "eval",
-      "productionModules": 273,
-      "modules": 273,
-      "lines": 121958,
+      "productionModules": 274,
+      "modules": 274,
+      "lines": 122229,
       "adapterLines": 0,
-      "deferredLines": 43050,
+      "deferredLines": 43187,
       "coupled": 62
     },
     {
@@ -100,7 +100,7 @@
     {
       "from": "eval",
       "to": "core",
-      "files": 80,
+      "files": 81,
       "upward": false
     },
     {
@@ -526,7 +526,7 @@
       "pkg": "eval",
       "module": "memory-lane-cortex-arm",
       "path": "packages/microglia/src/eval/memory-lane-cortex-arm.ts",
-      "lines": 250,
+      "lines": 387,
       "words": [
         "sqlite"
       ],
@@ -1320,7 +1320,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "413 modules, 66 deferred with a reason"
+      "detail": "415 modules, 66 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1335,5 +1335,5 @@
       "detail": "84 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 161471 production lines across 413 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 162034 production lines across 415 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
 }
