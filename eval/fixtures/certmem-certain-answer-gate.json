@@ -1,0 +1,2471 @@
+{
+  "schema": "microglia.certmem-certain-answer-gate/1",
+  "metric": "certain-answer-reliability@accuracy-wrong-tokens/1",
+  "source": {
+    "path": "eval/fixtures/certmem-certain-answer-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": {
+      "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+      "authors": [
+        "Enhao Huang",
+        "Kaichun Hu",
+        "Yiming Li",
+        "Mengze Hong",
+        "Di Jiang",
+        "Wangze Ni",
+        "Zhan Qin",
+        "Kui Ren"
+      ],
+      "arxiv": "arXiv:2612.24625v1",
+      "url": "https://arxiv.org/abs/2612.24625",
+      "submitted": "2026-12-15",
+      "venue": "arXiv preprint (cs.AI)",
+      "code": "https://github.com/EonHao/CertMem"
+    },
+    "note": "Published figures are carried only in reference and never enter a verdict; every verdict recomputes arithmetic and invariants from the fixture tables and thresholds.",
+    "headline": "Existing agent memories force every conflict to a single winner; under partially ordered evidence, dependency changes and deletions CertMem cuts wrong answers to 1.0-3.8% on FC-PO versus 13.1-34.8% for single-winner baselines, answers 84.3-94.7% on MEME with 4.1-6.8% wrong while baselines assert wrong values on 19.0-51.3%, and reads 2-46x fewer tokens than full context.",
+    "ledger": {
+      "path": "eval/results/history/certmem-certain-answer-sources-r371.json",
+      "sha256": "ecaa83e4755cda161277078a2802d959800230949a96cdc78af32dc50fdd20ae"
+    },
+    "reported": {
+      "benchmark": "CertMem",
+      "backbones": 3,
+      "harnesses": 2,
+      "methods": 8,
+      "settings": 18,
+      "memeQuestions": 1168,
+      "fcQuestions": 600,
+      "fcpoQuestions": 586,
+      "memeCertAccMin": 84.3,
+      "memeCertAccMax": 94.7,
+      "memeCertWrMin": 4.1,
+      "memeCertWrMax": 6.8,
+      "fcpoCertWrMin": 1.0,
+      "fcpoCertWrMax": 3.8,
+      "judgeAgree": 140,
+      "judgeTotal": 144,
+      "judgeKappa": 0.931,
+      "judgeAgreePct": 97.2,
+      "fcpo262kCertWr": 2.9,
+      "fcpo262kFullContextWr": 63.3,
+      "tokenRatioMin": 2.08,
+      "tokenRatioMax": 45.68,
+      "orderIndependenceOrders": 3,
+      "arrivalChangesPct": 47.1,
+      "errorsTotal": 293,
+      "errorsSessions": 2372,
+      "relabelCertMem": 90.0,
+      "relabelBaseline": 89.6,
+      "buildTokenRatio": 10.12,
+      "replayCertCorrect": 12,
+      "replayCertWrong": 0,
+      "replayNoRulesCorrect": 9,
+      "replayArrivalWrong": 7,
+      "replayTotalPriorityWrong": 4,
+      "replayUndetermined": 5,
+      "replayArrivalOrderChanges": 8
+    }
+  },
+  "thresholds": {
+    "benchmark": "CertMem",
+    "paperId": "arXiv:2612.24625v1",
+    "arxivId": "2612.24625",
+    "submitted": "2026-12-15",
+    "expectedBackbones": 3,
+    "expectedHarnesses": 2,
+    "expectedMethods": 8,
+    "expectedSettings": 18,
+    "expectedBenchmarks": 3,
+    "expectedSizeLevels": 3,
+    "expectedMemeQuestions": 1168,
+    "expectedMemeV10Questions": 1188,
+    "expectedMemeRemoved": 20,
+    "expectedMemeRemovedProbes": 10,
+    "expectedMemeEpisodes": 100,
+    "expectedMemeAnswerable": 948,
+    "expectedMemeUndetermined": 220,
+    "expectedFcQuestions": 600,
+    "expectedFcPerSize": 200,
+    "expectedFcSingleHop": 100,
+    "expectedFcMultiHop": 100,
+    "expectedFcpoQuestions": 586,
+    "expectedFcpoUndetermined": 124,
+    "expectedFcpoAnswerable": 462,
+    "expectedFcpoUndeterminedMin": 36,
+    "expectedFcpoUndeterminedMax": 45,
+    "expectedFcpoSize0": 195,
+    "expectedFcpoSize1": 199,
+    "expectedFcpoSize2": 192,
+    "expectedMainRows": 24,
+    "expectedTokenRows": 24,
+    "expectedSizeRows": 8,
+    "expectedAblationVariants": 8,
+    "expectedOutcomeRows": 8,
+    "expectedErrorRows": 6,
+    "expectedErrorTotal": 293,
+    "expectedErrorFc": 216,
+    "expectedErrorFcpo": 77,
+    "expectedErrorsSessions": 2372,
+    "expectedErrorLabelSharePct": 44.0,
+    "expectedErrorExtractionSharePct": 32.4,
+    "expectedErrorTranslationSharePct": 17.4,
+    "expectedErrorAgentSharePct": 6.1,
+    "expectedErrorLabelCount": 129,
+    "expectedErrorExtractionCount": 95,
+    "expectedErrorTranslationCount": 51,
+    "expectedErrorAgentCount": 18,
+    "expectedErrorEntityLinking": 0,
+    "expectedErrorEngine": 0,
+    "maxErrorShareResidual": 0.06,
+    "maxAvgResidual": 0.11,
+    "maxTcResidual": 4.05,
+    "expectedTcResidual": 3.98,
+    "expectedFigure1BestOrTied": 7,
+    "expectedFigure1Settings": 9,
+    "expectedFigure1MaxGap": 1.7,
+    "maxFigure1GapResidual": 0.06,
+    "expectedBoundCorrectPct": 80,
+    "expectedBoundWrongPct": 15,
+    "expectedBoundMethods": 1,
+    "expectedMemeBaselineWrMin": 19.0,
+    "expectedMemeBaselineWrMax": 51.3,
+    "expectedMemeCertAccMin": 84.3,
+    "expectedMemeCertAccMax": 94.7,
+    "expectedMemeCertWrMin": 4.1,
+    "expectedMemeCertWrMax": 6.8,
+    "expectedFcMaxGap": 2.4,
+    "maxFcGapResidual": 0.06,
+    "expectedFcpoCertWrMin": 1.0,
+    "expectedFcpoCertWrMax": 3.8,
+    "expectedSingleWinnerWrMin": 13.1,
+    "expectedSingleWinnerWrMax": 34.8,
+    "expectedTokenRatioMin": 2.0,
+    "expectedTokenRatioMax": 46.0,
+    "expectedTokenRatioObservedMin": 2.08,
+    "expectedTokenRatioObservedMax": 45.68,
+    "maxTokenRatioResidual": 0.06,
+    "expectedFewestTcSettings": 10,
+    "expectedFewestTcTotal": 12,
+    "expectedFcLossFullContextPct": 31.3,
+    "expectedFcLossCertMemPct": 10.8,
+    "maxSizeLossResidual": 0.11,
+    "expectedFcpoCertWrMaxPct": 3.0,
+    "expectedFcpoBelowBaselinesMinX": 3.5,
+    "expectedFcpoBelowBaselinesMaxX": 22.0,
+    "expectedObservedMultipleMinX": 3.52,
+    "expectedObservedMultipleMaxX": 21.83,
+    "maxMultipleResidual": 0.06,
+    "expectedFullMemeAcc": 84.3,
+    "expectedFullMemeWr": 6.8,
+    "expectedFullFcpoAcc": 93.5,
+    "expectedFullFcpoWr": 0.5,
+    "expectedArrivalMemeWr": 25.2,
+    "expectedArrivalFcpoWr": 46.7,
+    "expectedValidTimeMemeWr": 25.9,
+    "expectedValidTimeFcpoWr": 33.2,
+    "expectedTotalPriorityFcpoWr": 14.6,
+    "expectedNoRulesMemeWr": 25.0,
+    "expectedNoTopicsMemeAcc": 83.8,
+    "expectedNoTopicsMemeWr": 7.6,
+    "expectedNoRelaxFcpoAcc": 88.9,
+    "expectedNoRelaxFcpoWr": 0.0,
+    "expectedSingleLookupMemeAcc": 83.9,
+    "expectedSingleLookupMemeWr": 6.9,
+    "expectedSingleLookupFcpoAcc": 88.4,
+    "expectedSingleLookupFcpoWr": 0.5,
+    "expectedRelaxGainPp": 4.6,
+    "expectedSingleLookupFcpoDropPp": 5.1,
+    "expectedSingleLookupMemeDropPp": 0.4,
+    "expectedSingleLookupMemeWrRise": 0.1,
+    "expectedCascadeAccFull": 68,
+    "expectedCascadeAccNoRules": 0,
+    "expectedAbsenceAccFull": 79,
+    "expectedAbsenceAccNoRules": 4,
+    "expectedAggregationNoTopics": 62,
+    "expectedAggregationTopics": 70,
+    "expectedAggregationWrNoTopics": 7.6,
+    "expectedAggregationWrTopics": 6.8,
+    "maxAblationResidual": 0.06,
+    "expectedOutcomeRowSumResidual": 0.1,
+    "maxOutcomeRowSumResidual": 0.15,
+    "expectedOutcomeCellResidual": 0.38,
+    "maxOutcomeCellResidual": 0.4,
+    "expectedFcpoOutcomeAnswerable": 462,
+    "expectedFcpoOutcomeUndetermined": 124,
+    "expectedMemeOutcomeAnswerable": 948,
+    "expectedMemeOutcomeUndetermined": 220,
+    "expectedCertFcpoUndAbst": 90.7,
+    "expectedCertFcpoUndWrong": 2.2,
+    "expectedCertMemeUndAbst": 89.9,
+    "expectedCertMemeUndWrong": 9.7,
+    "expectedCertFcpoAnsRight": 93.2,
+    "expectedCertFcpoAnsWrong": 1.6,
+    "expectedCertMemeAnsRight": 89.7,
+    "expectedCertMemeAnsWrong": 4.8,
+    "expectedBaselineFcpoUndWrongMin": 27.7,
+    "expectedBaselineFcpoUndWrongMax": 74.2,
+    "expectedBaselineMemeUndWrongMin": 55.7,
+    "expectedBaselineMemeUndWrongMax": 94.4,
+    "maxOutcomePctResidual": 0.06,
+    "expectedJudgeAgree": 140,
+    "expectedJudgeTotal": 144,
+    "expectedJudgeDisagreements": 4,
+    "expectedJudgeAgreePct": 97.2,
+    "expectedJudgeKappa": 0.931,
+    "expectedOfficialJudgeAgree": 142,
+    "expectedOfficialJudgeKappa": 0.965,
+    "expectedOfficialDisagreements": 2,
+    "expectedOfficialAgreePct": 98.6,
+    "maxJudgeResidual": 0.06,
+    "expectedRelabelSupported": 582,
+    "expectedRelabelTotal": 600,
+    "expectedRelabelDiffer": 48,
+    "expectedRelabelCertMem": 90.0,
+    "expectedRelabelBaseline": 89.6,
+    "expectedRelabelMaxGapOtherBackbones": 1.9,
+    "maxRelabelResidual": 0.06,
+    "expectedBuildStreams": 5,
+    "expectedBuildStreamTokensK": 64,
+    "expectedBuildQuestions": 199,
+    "expectedCertMemBuildCalls": 143,
+    "expectedMem0BuildCalls": 211,
+    "expectedCertMemBuildTokensM": 0.41,
+    "expectedMem0BuildTokensM": 4.15,
+    "expectedBuildTokenRatio": 10.12,
+    "expectedBuildCallRatio": 1.48,
+    "expectedBuildTokensPerQuestionCertK": 2.1,
+    "expectedBuildTokensPerQuestionMem0K": 20.9,
+    "expectedReadTokensPerQuestionK": 11,
+    "maxBuildRatioResidual": 0.06,
+    "maxBuildPerQuestionResidual": 0.15,
+    "expectedPerturbationShares": 2,
+    "expectedPerturbationStartPct": 0,
+    "expectedPerturbationEndPct": 30,
+    "expectedValidTimeWrStart": 0.0,
+    "expectedValidTimeWrEnd": 50.3,
+    "expectedPraWrStart": 5.0,
+    "expectedPraWrEnd": 47.2,
+    "expectedOtherBaselineWrMin": 12.1,
+    "expectedOtherBaselineWrMax": 46.7,
+    "expectedPerturbationCertWrMax": 1.5,
+    "expectedCertFlatTokensK": 11,
+    "expectedFullContextTokensAt262kK": 551,
+    "maxPerturbationResidual": 0.06,
+    "expectedOrders": 3,
+    "expectedArrivalChangesPct": 47.1,
+    "maxOrderClaimResidual": 0.06,
+    "expectedReplayScenarios": 12,
+    "expectedReplayUndetermined": 5,
+    "expectedReplayPolicies": 6,
+    "expectedReplayCertCorrect": 12,
+    "expectedReplayCertWrong": 0,
+    "expectedReplayCertAbstain": 0,
+    "expectedReplayNoRulesCorrect": 9,
+    "expectedReplayNoRulesWrong": 0,
+    "expectedReplayNoRulesAbstain": 3,
+    "expectedReplayArrivalCorrect": 2,
+    "expectedReplayArrivalWrong": 7,
+    "expectedReplayArrivalAbstain": 3,
+    "expectedReplayValidTimeCorrect": 2,
+    "expectedReplayValidTimeWrong": 7,
+    "expectedReplayValidTimeAbstain": 3,
+    "expectedReplayTotalPriorityCorrect": 8,
+    "expectedReplayTotalPriorityWrong": 4,
+    "expectedReplayTotalPriorityAbstain": 0,
+    "expectedReplayAlwaysAbstainCorrect": 5,
+    "expectedReplayAlwaysAbstainWrong": 0,
+    "expectedReplayAlwaysAbstainAbstain": 7,
+    "expectedReplayOrderChanges": 8,
+    "minReplayOrderChanges": 1,
+    "maxReplayOrderChanges": 0,
+    "expectedReplayRulesNeeded": 3
+  },
+  "dataset": {
+    "meme": {
+      "questions": 1168,
+      "v10Questions": 1188,
+      "removedQuestions": 20,
+      "removedProbes": 10,
+      "episodes": 100,
+      "filler": "32k",
+      "version": "v1.1",
+      "answerable": 948,
+      "undetermined": 220
+    },
+    "fc": {
+      "questions": 600,
+      "perSize": 200,
+      "singleHop": 100,
+      "multiHop": 100,
+      "sizes": 3
+    },
+    "fcpo": {
+      "questions": 586,
+      "perSize": [
+        195,
+        199,
+        192
+      ],
+      "answerable": 462,
+      "undetermined": 124,
+      "undeterminedMin": 36,
+      "undeterminedMax": 45
+    },
+    "sizes": [
+      32,
+      64,
+      262
+    ],
+    "backbones": [
+      "gpt6Luna",
+      "glm53Flash",
+      "deepseekV41Flash"
+    ],
+    "harnesses": [
+      "opencode",
+      "miniSweAgent"
+    ],
+    "methods": [
+      "fullContext",
+      "fileGrep",
+      "bm25",
+      "mem0",
+      "validTimeOverwrite",
+      "pra",
+      "comma",
+      "certMem"
+    ],
+    "outcomeCounts": {
+      "fcpo": {
+        "answerable": 462,
+        "undetermined": 124
+      },
+      "meme": {
+        "answerable": 948,
+        "undetermined": 220
+      }
+    }
+  },
+  "main": [
+    {
+      "backbone": "gpt6Luna",
+      "method": "fullContext",
+      "settings": {
+        "meme@opencode": {
+          "acc": 70.6,
+          "wr": 27.7,
+          "tc": 56.8
+        },
+        "meme@miniSweAgent": {
+          "acc": 67.6,
+          "wr": 30.0,
+          "tc": 79.1
+        },
+        "fc@opencode": {
+          "acc": 63.8,
+          "wr": 35.2,
+          "tc": 217.5
+        },
+        "fc@miniSweAgent": {
+          "acc": 48.3,
+          "wr": 51.3,
+          "tc": 289.4
+        },
+        "fcpo@opencode": {
+          "acc": 50.5,
+          "wr": 45.2,
+          "tc": 481.6
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 49.5,
+          "wr": 45.6,
+          "tc": 516.9
+        }
+      },
+      "avg": {
+        "acc": 58.4,
+        "wr": 39.2,
+        "tc": 273.5
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "fileGrep",
+      "settings": {
+        "meme@opencode": {
+          "acc": 49.1,
+          "wr": 29.1,
+          "tc": 149.4
+        },
+        "meme@miniSweAgent": {
+          "acc": 60.4,
+          "wr": 35.5,
+          "tc": 24.5
+        },
+        "fc@opencode": {
+          "acc": 42.3,
+          "wr": 57.2,
+          "tc": 654.7
+        },
+        "fc@miniSweAgent": {
+          "acc": 77.7,
+          "wr": 21.7,
+          "tc": 15.1
+        },
+        "fcpo@opencode": {
+          "acc": 31.4,
+          "wr": 25.6,
+          "tc": 436.9
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 83.1,
+          "wr": 11.1,
+          "tc": 18.5
+        }
+      },
+      "avg": {
+        "acc": 57.3,
+        "wr": 30.0,
+        "tc": 216.5
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "bm25",
+      "settings": {
+        "meme@opencode": {
+          "acc": 57.0,
+          "wr": 37.5,
+          "tc": 27.2
+        },
+        "meme@miniSweAgent": {
+          "acc": 56.4,
+          "wr": 34.5,
+          "tc": 22.3
+        },
+        "fc@opencode": {
+          "acc": 71.2,
+          "wr": 27.3,
+          "tc": 27.5
+        },
+        "fc@miniSweAgent": {
+          "acc": 78.3,
+          "wr": 21.3,
+          "tc": 5.8
+        },
+        "fcpo@opencode": {
+          "acc": 67.1,
+          "wr": 15.7,
+          "tc": 24.7
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 83.8,
+          "wr": 10.2,
+          "tc": 6.6
+        }
+      },
+      "avg": {
+        "acc": 69.0,
+        "wr": 24.4,
+        "tc": 19.0
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "mem0",
+      "settings": {
+        "meme@opencode": {
+          "acc": 58.9,
+          "wr": 37.8,
+          "tc": 26.0
+        },
+        "meme@miniSweAgent": {
+          "acc": 62.1,
+          "wr": 34.0,
+          "tc": 10.4
+        },
+        "fc@opencode": {
+          "acc": 46.0,
+          "wr": 53.7,
+          "tc": 53.9
+        },
+        "fc@miniSweAgent": {
+          "acc": 44.2,
+          "wr": 55.8,
+          "tc": 20.7
+        },
+        "fcpo@opencode": {
+          "acc": 44.0,
+          "wr": 32.9,
+          "tc": 45.9
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 50.9,
+          "wr": 28.0,
+          "tc": 20.5
+        }
+      },
+      "avg": {
+        "acc": 51.0,
+        "wr": 40.4,
+        "tc": 29.6
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "validTimeOverwrite",
+      "settings": {
+        "meme@opencode": {
+          "acc": 66.6,
+          "wr": 25.9,
+          "tc": 20.9
+        },
+        "meme@miniSweAgent": {
+          "acc": 66.4,
+          "wr": 27.1,
+          "tc": 10.7
+        },
+        "fc@opencode": {
+          "acc": 80.5,
+          "wr": 11.2,
+          "tc": 20.4
+        },
+        "fc@miniSweAgent": {
+          "acc": 82.5,
+          "wr": 16.7,
+          "tc": 7.8
+        },
+        "fcpo@opencode": {
+          "acc": 57.0,
+          "wr": 30.9,
+          "tc": 27.0
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 57.0,
+          "wr": 31.9,
+          "tc": 11.6
+        }
+      },
+      "avg": {
+        "acc": 68.3,
+        "wr": 23.9,
+        "tc": 16.4
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "pra",
+      "settings": {
+        "meme@opencode": {
+          "acc": 39.3,
+          "wr": 47.9,
+          "tc": 46.6
+        },
+        "meme@miniSweAgent": {
+          "acc": 34.0,
+          "wr": 47.7,
+          "tc": 34.7
+        },
+        "fc@opencode": {
+          "acc": 64.7,
+          "wr": 24.7,
+          "tc": 31.0
+        },
+        "fc@miniSweAgent": {
+          "acc": 69.7,
+          "wr": 28.7,
+          "tc": 14.7
+        },
+        "fcpo@opencode": {
+          "acc": 51.4,
+          "wr": 24.4,
+          "tc": 34.9
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 51.7,
+          "wr": 29.2,
+          "tc": 19.5
+        }
+      },
+      "avg": {
+        "acc": 51.8,
+        "wr": 33.8,
+        "tc": 30.3
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "comma",
+      "settings": {
+        "meme@opencode": {
+          "acc": 42.6,
+          "wr": 48.2,
+          "tc": 41.3
+        },
+        "meme@miniSweAgent": {
+          "acc": 44.3,
+          "wr": 51.3,
+          "tc": 24.8
+        },
+        "fc@opencode": {
+          "acc": 53.2,
+          "wr": 27.8,
+          "tc": 34.4
+        },
+        "fc@miniSweAgent": {
+          "acc": 57.3,
+          "wr": 31.5,
+          "tc": 11.1
+        },
+        "fcpo@opencode": {
+          "acc": 55.3,
+          "wr": 23.5,
+          "tc": 30.5
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 57.5,
+          "wr": 30.0,
+          "tc": 11.5
+        }
+      },
+      "avg": {
+        "acc": 51.7,
+        "wr": 35.4,
+        "tc": 25.6
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "certMem",
+      "settings": {
+        "meme@opencode": {
+          "acc": 84.3,
+          "wr": 6.8,
+          "tc": 16.4
+        },
+        "meme@miniSweAgent": {
+          "acc": 86.1,
+          "wr": 6.2,
+          "tc": 8.2
+        },
+        "fc@opencode": {
+          "acc": 81.7,
+          "wr": 11.5,
+          "tc": 20.5
+        },
+        "fc@miniSweAgent": {
+          "acc": 82.3,
+          "wr": 10.8,
+          "tc": 7.4
+        },
+        "fcpo@opencode": {
+          "acc": 92.8,
+          "wr": 1.5,
+          "tc": 16.9
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 94.0,
+          "wr": 1.2,
+          "tc": 5.9
+        }
+      },
+      "avg": {
+        "acc": 86.9,
+        "wr": 6.3,
+        "tc": 12.5
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "fullContext",
+      "settings": {
+        "meme@opencode": {
+          "acc": 69.3,
+          "wr": 27.9,
+          "tc": 61.1
+        },
+        "meme@miniSweAgent": {
+          "acc": 70.4,
+          "wr": 27.1,
+          "tc": 63.2
+        },
+        "fc@opencode": {
+          "acc": 53.3,
+          "wr": 12.5,
+          "tc": 283.8
+        },
+        "fc@miniSweAgent": {
+          "acc": 55.0,
+          "wr": 10.7,
+          "tc": 721.1
+        },
+        "fcpo@opencode": {
+          "acc": 52.4,
+          "wr": 11.8,
+          "tc": 480.6
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 52.7,
+          "wr": 11.3,
+          "tc": 1250.3
+        }
+      },
+      "avg": {
+        "acc": 58.8,
+        "wr": 16.9,
+        "tc": 476.7
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "fileGrep",
+      "settings": {
+        "meme@opencode": {
+          "acc": 69.2,
+          "wr": 29.3,
+          "tc": 158.8
+        },
+        "meme@miniSweAgent": {
+          "acc": 73.9,
+          "wr": 23.8,
+          "tc": 57.0
+        },
+        "fc@opencode": {
+          "acc": 84.2,
+          "wr": 14.8,
+          "tc": 330.6
+        },
+        "fc@miniSweAgent": {
+          "acc": 82.5,
+          "wr": 14.7,
+          "tc": 57.3
+        },
+        "fcpo@opencode": {
+          "acc": 91.0,
+          "wr": 5.1,
+          "tc": 279.8
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 88.4,
+          "wr": 4.9,
+          "tc": 83.9
+        }
+      },
+      "avg": {
+        "acc": 81.5,
+        "wr": 15.4,
+        "tc": 161.2
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "bm25",
+      "settings": {
+        "meme@opencode": {
+          "acc": 64.2,
+          "wr": 31.5,
+          "tc": 38.0
+        },
+        "meme@miniSweAgent": {
+          "acc": 72.1,
+          "wr": 24.7,
+          "tc": 124.5
+        },
+        "fc@opencode": {
+          "acc": 80.7,
+          "wr": 18.0,
+          "tc": 44.2
+        },
+        "fc@miniSweAgent": {
+          "acc": 82.2,
+          "wr": 14.5,
+          "tc": 61.0
+        },
+        "fcpo@opencode": {
+          "acc": 89.6,
+          "wr": 5.8,
+          "tc": 30.5
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 90.3,
+          "wr": 6.5,
+          "tc": 44.6
+        }
+      },
+      "avg": {
+        "acc": 79.8,
+        "wr": 16.8,
+        "tc": 57.1
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "mem0",
+      "settings": {
+        "meme@opencode": {
+          "acc": 63.1,
+          "wr": 30.9,
+          "tc": 28.8
+        },
+        "meme@miniSweAgent": {
+          "acc": 68.2,
+          "wr": 25.9,
+          "tc": 37.0
+        },
+        "fc@opencode": {
+          "acc": 47.3,
+          "wr": 48.8,
+          "tc": 191.3
+        },
+        "fc@miniSweAgent": {
+          "acc": 47.2,
+          "wr": 31.0,
+          "tc": 699.1
+        },
+        "fcpo@opencode": {
+          "acc": 48.6,
+          "wr": 13.3,
+          "tc": 67.7
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 46.4,
+          "wr": 16.2,
+          "tc": 240.6
+        }
+      },
+      "avg": {
+        "acc": 53.5,
+        "wr": 27.7,
+        "tc": 210.7
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "validTimeOverwrite",
+      "settings": {
+        "meme@opencode": {
+          "acc": 70.9,
+          "wr": 26.0,
+          "tc": 25.0
+        },
+        "meme@miniSweAgent": {
+          "acc": 72.6,
+          "wr": 24.5,
+          "tc": 18.4
+        },
+        "fc@opencode": {
+          "acc": 83.0,
+          "wr": 15.3,
+          "tc": 39.1
+        },
+        "fc@miniSweAgent": {
+          "acc": 79.7,
+          "wr": 10.2,
+          "tc": 118.6
+        },
+        "fcpo@opencode": {
+          "acc": 55.5,
+          "wr": 32.4,
+          "tc": 44.2
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 47.4,
+          "wr": 33.4,
+          "tc": 353.1
+        }
+      },
+      "avg": {
+        "acc": 68.2,
+        "wr": 23.6,
+        "tc": 99.7
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "pra",
+      "settings": {
+        "meme@opencode": {
+          "acc": 44.3,
+          "wr": 30.0,
+          "tc": 75.6
+        },
+        "meme@miniSweAgent": {
+          "acc": 44.5,
+          "wr": 30.4,
+          "tc": 189.6
+        },
+        "fc@opencode": {
+          "acc": 77.2,
+          "wr": 20.3,
+          "tc": 49.5
+        },
+        "fc@miniSweAgent": {
+          "acc": 63.2,
+          "wr": 6.2,
+          "tc": 168.4
+        },
+        "fcpo@opencode": {
+          "acc": 50.2,
+          "wr": 33.6,
+          "tc": 75.6
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 26.5,
+          "wr": 14.2,
+          "tc": 613.0
+        }
+      },
+      "avg": {
+        "acc": 51.0,
+        "wr": 22.4,
+        "tc": 195.3
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "comma",
+      "settings": {
+        "meme@opencode": {
+          "acc": 47.3,
+          "wr": 36.9,
+          "tc": 47.2
+        },
+        "meme@miniSweAgent": {
+          "acc": 53.6,
+          "wr": 34.2,
+          "tc": 109.4
+        },
+        "fc@opencode": {
+          "acc": 62.5,
+          "wr": 22.3,
+          "tc": 39.6
+        },
+        "fc@miniSweAgent": {
+          "acc": 73.2,
+          "wr": 13.7,
+          "tc": 87.5
+        },
+        "fcpo@opencode": {
+          "acc": 59.4,
+          "wr": 21.7,
+          "tc": 40.3
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 56.3,
+          "wr": 13.1,
+          "tc": 182.6
+        }
+      },
+      "avg": {
+        "acc": 58.7,
+        "wr": 23.6,
+        "tc": 84.4
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "certMem",
+      "settings": {
+        "meme@opencode": {
+          "acc": 90.2,
+          "wr": 5.7,
+          "tc": 19.8
+        },
+        "meme@miniSweAgent": {
+          "acc": 90.2,
+          "wr": 6.3,
+          "tc": 18.3
+        },
+        "fc@opencode": {
+          "acc": 83.0,
+          "wr": 12.2,
+          "tc": 31.2
+        },
+        "fc@miniSweAgent": {
+          "acc": 80.3,
+          "wr": 10.0,
+          "tc": 92.1
+        },
+        "fcpo@opencode": {
+          "acc": 94.2,
+          "wr": 1.2,
+          "tc": 24.1
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 86.0,
+          "wr": 3.8,
+          "tc": 110.1
+        }
+      },
+      "avg": {
+        "acc": 87.3,
+        "wr": 6.5,
+        "tc": 49.3
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "fullContext",
+      "settings": {
+        "meme@opencode": {
+          "acc": 72.7,
+          "wr": 25.6,
+          "tc": 59.3
+        },
+        "meme@miniSweAgent": {
+          "acc": 78.8,
+          "wr": 19.0,
+          "tc": 62.1
+        },
+        "fc@opencode": {
+          "acc": 60.3,
+          "wr": 6.0,
+          "tc": 249.0
+        },
+        "fc@miniSweAgent": {
+          "acc": 60.2,
+          "wr": 4.3,
+          "tc": 690.5
+        },
+        "fcpo@opencode": {
+          "acc": 47.6,
+          "wr": 17.7,
+          "tc": 522.6
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 59.6,
+          "wr": 6.3,
+          "tc": 1134.3
+        }
+      },
+      "avg": {
+        "acc": 63.2,
+        "wr": 13.2,
+        "tc": 453.0
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "fileGrep",
+      "settings": {
+        "meme@opencode": {
+          "acc": 74.0,
+          "wr": 25.3,
+          "tc": 101.1
+        },
+        "meme@miniSweAgent": {
+          "acc": 75.9,
+          "wr": 23.1,
+          "tc": 56.3
+        },
+        "fc@opencode": {
+          "acc": 86.0,
+          "wr": 13.3,
+          "tc": 127.5
+        },
+        "fc@miniSweAgent": {
+          "acc": 87.7,
+          "wr": 10.7,
+          "tc": 39.2
+        },
+        "fcpo@opencode": {
+          "acc": 92.7,
+          "wr": 4.8,
+          "tc": 108.9
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 96.2,
+          "wr": 1.9,
+          "tc": 35.0
+        }
+      },
+      "avg": {
+        "acc": 85.4,
+        "wr": 13.2,
+        "tc": 78.0
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "bm25",
+      "settings": {
+        "meme@opencode": {
+          "acc": 69.3,
+          "wr": 28.5,
+          "tc": 63.8
+        },
+        "meme@miniSweAgent": {
+          "acc": 71.2,
+          "wr": 25.2,
+          "tc": 161.1
+        },
+        "fc@opencode": {
+          "acc": 85.3,
+          "wr": 14.2,
+          "tc": 63.5
+        },
+        "fc@miniSweAgent": {
+          "acc": 87.0,
+          "wr": 9.2,
+          "tc": 44.3
+        },
+        "fcpo@opencode": {
+          "acc": 91.0,
+          "wr": 6.7,
+          "tc": 57.0
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 94.5,
+          "wr": 2.7,
+          "tc": 39.7
+        }
+      },
+      "avg": {
+        "acc": 83.1,
+        "wr": 14.4,
+        "tc": 71.5
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "mem0",
+      "settings": {
+        "meme@opencode": {
+          "acc": 64.0,
+          "wr": 33.6,
+          "tc": 55.2
+        },
+        "meme@miniSweAgent": {
+          "acc": 64.4,
+          "wr": 31.8,
+          "tc": 93.7
+        },
+        "fc@opencode": {
+          "acc": 66.5,
+          "wr": 32.5,
+          "tc": 913.6
+        },
+        "fc@miniSweAgent": {
+          "acc": 20.7,
+          "wr": 9.2,
+          "tc": 2434.9
+        },
+        "fcpo@opencode": {
+          "acc": 76.6,
+          "wr": 10.9,
+          "tc": 93.9
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 75.9,
+          "wr": 7.5,
+          "tc": 102.4
+        }
+      },
+      "avg": {
+        "acc": 61.4,
+        "wr": 20.9,
+        "tc": 615.6
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "validTimeOverwrite",
+      "settings": {
+        "meme@opencode": {
+          "acc": 72.5,
+          "wr": 26.1,
+          "tc": 25.4
+        },
+        "meme@miniSweAgent": {
+          "acc": 72.2,
+          "wr": 26.5,
+          "tc": 11.2
+        },
+        "fc@opencode": {
+          "acc": 85.3,
+          "wr": 14.3,
+          "tc": 97.1
+        },
+        "fc@miniSweAgent": {
+          "acc": 85.0,
+          "wr": 7.7,
+          "tc": 57.3
+        },
+        "fcpo@opencode": {
+          "acc": 56.5,
+          "wr": 34.8,
+          "tc": 222.6
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 51.5,
+          "wr": 34.1,
+          "tc": 137.7
+        }
+      },
+      "avg": {
+        "acc": 70.5,
+        "wr": 23.9,
+        "tc": 91.9
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "pra",
+      "settings": {
+        "meme@opencode": {
+          "acc": 43.3,
+          "wr": 45.3,
+          "tc": 171.8
+        },
+        "meme@miniSweAgent": {
+          "acc": 42.8,
+          "wr": 41.4,
+          "tc": 133.5
+        },
+        "fc@opencode": {
+          "acc": 84.0,
+          "wr": 14.7,
+          "tc": 153.6
+        },
+        "fc@miniSweAgent": {
+          "acc": 81.2,
+          "wr": 8.7,
+          "tc": 72.4
+        },
+        "fcpo@opencode": {
+          "acc": 53.1,
+          "wr": 32.3,
+          "tc": 493.2
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 45.4,
+          "wr": 26.3,
+          "tc": 205.2
+        }
+      },
+      "avg": {
+        "acc": 58.3,
+        "wr": 28.1,
+        "tc": 204.9
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "comma",
+      "settings": {
+        "meme@opencode": {
+          "acc": 47.9,
+          "wr": 44.7,
+          "tc": 60.4
+        },
+        "meme@miniSweAgent": {
+          "acc": 50.0,
+          "wr": 39.2,
+          "tc": 80.4
+        },
+        "fc@opencode": {
+          "acc": 73.2,
+          "wr": 21.2,
+          "tc": 86.6
+        },
+        "fc@miniSweAgent": {
+          "acc": 71.2,
+          "wr": 19.2,
+          "tc": 66.1
+        },
+        "fcpo@opencode": {
+          "acc": 59.4,
+          "wr": 24.7,
+          "tc": 78.0
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 59.0,
+          "wr": 23.7,
+          "tc": 64.7
+        }
+      },
+      "avg": {
+        "acc": 60.1,
+        "wr": 28.8,
+        "tc": 72.7
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "certMem",
+      "settings": {
+        "meme@opencode": {
+          "acc": 93.1,
+          "wr": 5.1,
+          "tc": 20.9
+        },
+        "meme@miniSweAgent": {
+          "acc": 94.7,
+          "wr": 4.1,
+          "tc": 10.0
+        },
+        "fc@opencode": {
+          "acc": 85.5,
+          "wr": 14.0,
+          "tc": 84.6
+        },
+        "fc@miniSweAgent": {
+          "acc": 85.3,
+          "wr": 8.3,
+          "tc": 53.3
+        },
+        "fcpo@opencode": {
+          "acc": 96.2,
+          "wr": 1.4,
+          "tc": 56.7
+        },
+        "fcpo@miniSweAgent": {
+          "acc": 92.7,
+          "wr": 1.0,
+          "tc": 39.9
+        }
+      },
+      "avg": {
+        "acc": 91.2,
+        "wr": 5.7,
+        "tc": 44.2
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "backbone": "gpt6Luna",
+      "method": "fullContext",
+      "tokens": {
+        "meme@opencode": 40.1,
+        "meme@miniSweAgent": 53.5,
+        "fc@opencode": 138.8,
+        "fc@miniSweAgent": 139.9,
+        "fcpo@opencode": 243.2,
+        "fcpo@miniSweAgent": 255.8
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "fileGrep",
+      "tokens": {
+        "meme@opencode": 73.3,
+        "meme@miniSweAgent": 14.8,
+        "fc@opencode": 277.2,
+        "fc@miniSweAgent": 11.8,
+        "fcpo@opencode": 137.2,
+        "fcpo@miniSweAgent": 15.4
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "bm25",
+      "tokens": {
+        "meme@opencode": 15.5,
+        "meme@miniSweAgent": 12.6,
+        "fc@opencode": 19.6,
+        "fc@miniSweAgent": 4.5,
+        "fcpo@opencode": 16.5,
+        "fcpo@miniSweAgent": 5.6
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "mem0",
+      "tokens": {
+        "meme@opencode": 15.3,
+        "meme@miniSweAgent": 6.5,
+        "fc@opencode": 24.8,
+        "fc@miniSweAgent": 9.2,
+        "fcpo@opencode": 20.2,
+        "fcpo@miniSweAgent": 10.4
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "validTimeOverwrite",
+      "tokens": {
+        "meme@opencode": 13.9,
+        "meme@miniSweAgent": 7.1,
+        "fc@opencode": 16.4,
+        "fc@miniSweAgent": 6.4,
+        "fcpo@opencode": 15.4,
+        "fcpo@miniSweAgent": 6.6
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "pra",
+      "tokens": {
+        "meme@opencode": 18.3,
+        "meme@miniSweAgent": 11.8,
+        "fc@opencode": 20.0,
+        "fc@miniSweAgent": 10.3,
+        "fcpo@opencode": 17.9,
+        "fcpo@miniSweAgent": 10.1
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "comma",
+      "tokens": {
+        "meme@opencode": 17.6,
+        "meme@miniSweAgent": 11.0,
+        "fc@opencode": 18.3,
+        "fc@miniSweAgent": 6.4,
+        "fcpo@opencode": 16.9,
+        "fcpo@miniSweAgent": 6.6
+      }
+    },
+    {
+      "backbone": "gpt6Luna",
+      "method": "certMem",
+      "tokens": {
+        "meme@opencode": 13.8,
+        "meme@miniSweAgent": 7.1,
+        "fc@opencode": 16.7,
+        "fc@miniSweAgent": 6.1,
+        "fcpo@opencode": 15.7,
+        "fcpo@miniSweAgent": 5.6
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "fullContext",
+      "tokens": {
+        "meme@opencode": 42.3,
+        "meme@miniSweAgent": 44.5,
+        "fc@opencode": 151.3,
+        "fc@miniSweAgent": 396.6,
+        "fcpo@opencode": 251.8,
+        "fcpo@miniSweAgent": 659.3
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "fileGrep",
+      "tokens": {
+        "meme@opencode": 109.8,
+        "meme@miniSweAgent": 42.1,
+        "fc@opencode": 278.3,
+        "fc@miniSweAgent": 47.2,
+        "fcpo@opencode": 254.5,
+        "fcpo@miniSweAgent": 74.2
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "bm25",
+      "tokens": {
+        "meme@opencode": 24.4,
+        "meme@miniSweAgent": 89.7,
+        "fc@opencode": 35.6,
+        "fc@miniSweAgent": 50.1,
+        "fcpo@opencode": 27.3,
+        "fcpo@miniSweAgent": 40.2
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "mem0",
+      "tokens": {
+        "meme@opencode": 18.2,
+        "meme@miniSweAgent": 25.2,
+        "fc@opencode": 90.5,
+        "fc@miniSweAgent": 329.7,
+        "fcpo@opencode": 32.9,
+        "fcpo@miniSweAgent": 111.7
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "validTimeOverwrite",
+      "tokens": {
+        "meme@opencode": 17.7,
+        "meme@miniSweAgent": 13.3,
+        "fc@opencode": 32.4,
+        "fc@miniSweAgent": 94.5,
+        "fcpo@opencode": 24.5,
+        "fcpo@miniSweAgent": 167.5
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "pra",
+      "tokens": {
+        "meme@opencode": 33.5,
+        "meme@miniSweAgent": 84.4,
+        "fc@opencode": 38.2,
+        "fc@miniSweAgent": 106.4,
+        "fcpo@opencode": 37.9,
+        "fcpo@miniSweAgent": 162.1
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "comma",
+      "tokens": {
+        "meme@opencode": 22.3,
+        "meme@miniSweAgent": 58.6,
+        "fc@opencode": 24.7,
+        "fc@miniSweAgent": 64.0,
+        "fcpo@opencode": 23.9,
+        "fcpo@miniSweAgent": 102.8
+      }
+    },
+    {
+      "backbone": "glm53Flash",
+      "method": "certMem",
+      "tokens": {
+        "meme@opencode": 17.9,
+        "meme@miniSweAgent": 16.5,
+        "fc@opencode": 25.9,
+        "fc@miniSweAgent": 74.0,
+        "fcpo@opencode": 22.7,
+        "fcpo@miniSweAgent": 94.7
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "fullContext",
+      "tokens": {
+        "meme@opencode": 43.1,
+        "meme@miniSweAgent": 48.9,
+        "fc@opencode": 150.2,
+        "fc@miniSweAgent": 415.5,
+        "fcpo@opencode": 248.8,
+        "fcpo@miniSweAgent": 675.5
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "fileGrep",
+      "tokens": {
+        "meme@opencode": 74.8,
+        "meme@miniSweAgent": 42.8,
+        "fc@opencode": 109.6,
+        "fc@miniSweAgent": 34.4,
+        "fcpo@opencode": 100.9,
+        "fcpo@miniSweAgent": 33.7
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "bm25",
+      "tokens": {
+        "meme@opencode": 44.2,
+        "meme@miniSweAgent": 114.7,
+        "fc@opencode": 54.2,
+        "fc@miniSweAgent": 38.6,
+        "fcpo@opencode": 51.8,
+        "fcpo@miniSweAgent": 37.5
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "mem0",
+      "tokens": {
+        "meme@opencode": 35.4,
+        "meme@miniSweAgent": 60.3,
+        "fc@opencode": 607.5,
+        "fc@miniSweAgent": 503.2,
+        "fcpo@opencode": 71.9,
+        "fcpo@miniSweAgent": 77.8
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "validTimeOverwrite",
+      "tokens": {
+        "meme@opencode": 18.5,
+        "meme@miniSweAgent": 8.1,
+        "fc@opencode": 82.9,
+        "fc@miniSweAgent": 48.7,
+        "fcpo@opencode": 125.8,
+        "fcpo@miniSweAgent": 71.0
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "pra",
+      "tokens": {
+        "meme@opencode": 74.4,
+        "meme@miniSweAgent": 57.1,
+        "fc@opencode": 129.0,
+        "fc@miniSweAgent": 58.7,
+        "fcpo@opencode": 261.8,
+        "fcpo@miniSweAgent": 93.1
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "comma",
+      "tokens": {
+        "meme@opencode": 29.0,
+        "meme@miniSweAgent": 40.2,
+        "fc@opencode": 63.4,
+        "fc@miniSweAgent": 47.0,
+        "fcpo@opencode": 46.3,
+        "fcpo@miniSweAgent": 38.2
+      }
+    },
+    {
+      "backbone": "deepseekV41Flash",
+      "method": "certMem",
+      "tokens": {
+        "meme@opencode": 19.4,
+        "meme@miniSweAgent": 9.4,
+        "fc@opencode": 72.3,
+        "fc@miniSweAgent": 45.5,
+        "fcpo@opencode": 54.6,
+        "fcpo@miniSweAgent": 37.0
+      }
+    }
+  ],
+  "sizeSweep": [
+    {
+      "method": "fullContext",
+      "fcSubEm": {
+        "32k": 69.0,
+        "64k": 61.5,
+        "262k": 37.8
+      },
+      "fcpoAcc": {
+        "32k": 64.9,
+        "64k": 52.0,
+        "262k": 32.8
+      },
+      "fcpoWr": {
+        "32k": 32.3,
+        "64k": 41.0,
+        "262k": 63.3
+      }
+    },
+    {
+      "method": "fileGrep",
+      "fcSubEm": {
+        "32k": 65.2,
+        "64k": 59.2,
+        "262k": 55.5
+      },
+      "fcpoAcc": {
+        "32k": 56.9,
+        "64k": 57.0,
+        "262k": 57.8
+      },
+      "fcpoWr": {
+        "32k": 24.1,
+        "64k": 20.6,
+        "262k": 10.2
+      }
+    },
+    {
+      "method": "bm25",
+      "fcSubEm": {
+        "32k": 78.5,
+        "64k": 76.0,
+        "262k": 69.8
+      },
+      "fcpoAcc": {
+        "32k": 77.2,
+        "64k": 74.9,
+        "262k": 74.2
+      },
+      "fcpoWr": {
+        "32k": 12.6,
+        "64k": 12.8,
+        "262k": 13.5
+      }
+    },
+    {
+      "method": "mem0",
+      "fcSubEm": {
+        "32k": 44.8,
+        "64k": 47.8,
+        "262k": 42.8
+      },
+      "fcpoAcc": {
+        "32k": 45.4,
+        "64k": 53.0,
+        "262k": 43.8
+      },
+      "fcpoWr": {
+        "32k": 34.4,
+        "64k": 23.4,
+        "262k": 33.9
+      }
+    },
+    {
+      "method": "validTimeOverwrite",
+      "fcSubEm": {
+        "32k": 84.2,
+        "64k": 86.8,
+        "262k": 73.5
+      },
+      "fcpoAcc": {
+        "32k": 58.2,
+        "64k": 56.5,
+        "262k": 56.2
+      },
+      "fcpoWr": {
+        "32k": 30.8,
+        "64k": 32.9,
+        "262k": 30.5
+      }
+    },
+    {
+      "method": "pra",
+      "fcSubEm": {
+        "32k": 69.2,
+        "64k": 69.2,
+        "262k": 63.0
+      },
+      "fcpoAcc": {
+        "32k": 53.8,
+        "64k": 48.5,
+        "262k": 52.3
+      },
+      "fcpoWr": {
+        "32k": 26.9,
+        "64k": 27.6,
+        "262k": 25.8
+      }
+    },
+    {
+      "method": "comma",
+      "fcSubEm": {
+        "32k": 55.8,
+        "64k": 57.2,
+        "262k": 52.8
+      },
+      "fcpoAcc": {
+        "32k": 56.2,
+        "64k": 55.3,
+        "262k": 57.8
+      },
+      "fcpoWr": {
+        "32k": 25.9,
+        "64k": 29.1,
+        "262k": 25.3
+      }
+    },
+    {
+      "method": "certMem",
+      "fcSubEm": {
+        "32k": 84.8,
+        "64k": 87.2,
+        "262k": 74.0
+      },
+      "fcpoAcc": {
+        "32k": 95.6,
+        "64k": 94.2,
+        "262k": 90.4
+      },
+      "fcpoWr": {
+        "32k": 1.0,
+        "64k": 0.3,
+        "262k": 2.9
+      }
+    }
+  ],
+  "ablation": [
+    {
+      "variant": "certMemFull",
+      "memeAcc": 84.3,
+      "memeWr": 6.8,
+      "fcpo64Acc": 93.5,
+      "fcpo64Wr": 0.5
+    },
+    {
+      "variant": "newestByArrival",
+      "memeAcc": 65.5,
+      "memeWr": 25.2,
+      "fcpo64Acc": 42.2,
+      "fcpo64Wr": 46.7
+    },
+    {
+      "variant": "newestValidTimeNoRules",
+      "memeAcc": 66.6,
+      "memeWr": 25.9,
+      "fcpo64Acc": 56.3,
+      "fcpo64Wr": 33.2
+    },
+    {
+      "variant": "totalPriority",
+      "memeAcc": 84.3,
+      "memeWr": 6.8,
+      "fcpo64Acc": 79.4,
+      "fcpo64Wr": 14.6
+    },
+    {
+      "variant": "withoutDependencyRules",
+      "memeAcc": 65.9,
+      "memeWr": 25.0,
+      "fcpo64Acc": null,
+      "fcpo64Wr": null
+    },
+    {
+      "variant": "withoutCompleteTopics",
+      "memeAcc": 83.8,
+      "memeWr": 7.6,
+      "fcpo64Acc": null,
+      "fcpo64Wr": null
+    },
+    {
+      "variant": "withoutQueryRelaxation",
+      "memeAcc": null,
+      "memeWr": null,
+      "fcpo64Acc": 88.9,
+      "fcpo64Wr": 0.0
+    },
+    {
+      "variant": "agentChainsSingleLookups",
+      "memeAcc": 83.9,
+      "memeWr": 6.9,
+      "fcpo64Acc": 88.4,
+      "fcpo64Wr": 0.5
+    }
+  ],
+  "outcomes": [
+    {
+      "method": "fullContext",
+      "fcpoAnswerableRight": 55.8,
+      "fcpoAnswerableWrong": 19.2,
+      "fcpoAnswerableAbst": 3.8,
+      "fcpoAnswerableNone": 21.3,
+      "fcpoUndeterminedAbst": 38.0,
+      "fcpoUndeterminedWrong": 37.2,
+      "fcpoUndeterminedNone": 24.7,
+      "memeAnswerableRight": 81.8,
+      "memeAnswerableWrong": 15.7,
+      "memeAnswerableAbst": 1.8,
+      "memeAnswerableNone": 0.7,
+      "memeUndeterminedAbst": 27.3,
+      "memeUndeterminedWrong": 71.4,
+      "memeUndeterminedNone": 1.3
+    },
+    {
+      "method": "fileGrep",
+      "fcpoAnswerableRight": 79.9,
+      "fcpoAnswerableWrong": 7.0,
+      "fcpoAnswerableAbst": 12.4,
+      "fcpoAnswerableNone": 0.6,
+      "fcpoUndeterminedAbst": 82.4,
+      "fcpoUndeterminedWrong": 16.0,
+      "fcpoUndeterminedNone": 1.6,
+      "memeAnswerableRight": 76.5,
+      "memeAnswerableWrong": 17.0,
+      "memeAnswerableAbst": 6.3,
+      "memeAnswerableNone": 0.1,
+      "memeUndeterminedAbst": 26.3,
+      "memeUndeterminedWrong": 73.7,
+      "memeUndeterminedNone": 0.0
+    },
+    {
+      "method": "bm25",
+      "fcpoAnswerableRight": 86.9,
+      "fcpoAnswerableWrong": 5.7,
+      "fcpoAnswerableAbst": 7.0,
+      "fcpoAnswerableNone": 0.5,
+      "fcpoUndeterminedAbst": 82.8,
+      "fcpoUndeterminedWrong": 16.4,
+      "fcpoUndeterminedNone": 0.8,
+      "memeAnswerableRight": 74.3,
+      "memeAnswerableWrong": 20.0,
+      "memeAnswerableAbst": 5.0,
+      "memeAnswerableNone": 0.7,
+      "memeUndeterminedAbst": 25.2,
+      "memeUndeterminedWrong": 74.8,
+      "memeUndeterminedNone": 0.1
+    },
+    {
+      "method": "mem0",
+      "fcpoAnswerableRight": 53.9,
+      "fcpoAnswerableWrong": 15.6,
+      "fcpoAnswerableAbst": 29.0,
+      "fcpoAnswerableNone": 1.6,
+      "fcpoUndeterminedAbst": 69.0,
+      "fcpoUndeterminedWrong": 27.7,
+      "fcpoUndeterminedNone": 3.4,
+      "memeAnswerableRight": 75.5,
+      "memeAnswerableWrong": 19.4,
+      "memeAnswerableAbst": 4.7,
+      "memeAnswerableNone": 0.5,
+      "memeUndeterminedAbst": 11.7,
+      "memeUndeterminedWrong": 88.3,
+      "memeUndeterminedNone": 0.0
+    },
+    {
+      "method": "validTimeOverwrite",
+      "fcpoAnswerableRight": 63.7,
+      "fcpoAnswerableWrong": 21.9,
+      "fcpoAnswerableAbst": 9.9,
+      "fcpoAnswerableNone": 4.6,
+      "fcpoUndeterminedAbst": 18.7,
+      "fcpoUndeterminedWrong": 74.2,
+      "fcpoUndeterminedNone": 7.1,
+      "memeAnswerableRight": 76.2,
+      "memeAnswerableWrong": 19.1,
+      "memeAnswerableAbst": 4.6,
+      "memeAnswerableNone": 0.0,
+      "memeUndeterminedAbst": 44.3,
+      "memeUndeterminedWrong": 55.7,
+      "memeUndeterminedNone": 0.0
+    },
+    {
+      "method": "pra",
+      "fcpoAnswerableRight": 52.5,
+      "fcpoAnswerableWrong": 18.3,
+      "fcpoAnswerableAbst": 14.9,
+      "fcpoAnswerableNone": 14.3,
+      "fcpoUndeterminedAbst": 23.7,
+      "fcpoUndeterminedWrong": 57.7,
+      "fcpoUndeterminedNone": 18.7,
+      "memeAnswerableRight": 48.9,
+      "memeAnswerableWrong": 28.8,
+      "memeAnswerableAbst": 14.4,
+      "memeAnswerableNone": 7.8,
+      "memeUndeterminedAbst": 8.9,
+      "memeUndeterminedWrong": 90.5,
+      "memeUndeterminedNone": 0.7
+    },
+    {
+      "method": "comma",
+      "fcpoAnswerableRight": 63.6,
+      "fcpoAnswerableWrong": 14.5,
+      "fcpoAnswerableAbst": 16.3,
+      "fcpoAnswerableNone": 5.6,
+      "fcpoUndeterminedAbst": 36.2,
+      "fcpoUndeterminedWrong": 53.9,
+      "fcpoUndeterminedNone": 9.9,
+      "memeAnswerableRight": 57.4,
+      "memeAnswerableWrong": 30.3,
+      "memeAnswerableAbst": 9.7,
+      "memeAnswerableNone": 2.6,
+      "memeUndeterminedAbst": 5.4,
+      "memeUndeterminedWrong": 94.4,
+      "memeUndeterminedNone": 0.2
+    },
+    {
+      "method": "certMem",
+      "fcpoAnswerableRight": 93.2,
+      "fcpoAnswerableWrong": 1.6,
+      "fcpoAnswerableAbst": 3.9,
+      "fcpoAnswerableNone": 1.4,
+      "fcpoUndeterminedAbst": 90.7,
+      "fcpoUndeterminedWrong": 2.2,
+      "fcpoUndeterminedNone": 7.1,
+      "memeAnswerableRight": 89.7,
+      "memeAnswerableWrong": 4.8,
+      "memeAnswerableAbst": 5.3,
+      "memeAnswerableNone": 0.1,
+      "memeUndeterminedAbst": 89.9,
+      "memeUndeterminedWrong": 9.7,
+      "memeUndeterminedNone": 0.4
+    }
+  ],
+  "errors": {
+    "rows": [
+      {
+        "source": "labelUnsupported",
+        "fc": 129,
+        "fcpo": 0,
+        "total": 129
+      },
+      {
+        "source": "extraction",
+        "fc": 52,
+        "fcpo": 43,
+        "total": 95
+      },
+      {
+        "source": "queryTranslation",
+        "fc": 28,
+        "fcpo": 23,
+        "total": 51
+      },
+      {
+        "source": "agentDeparts",
+        "fc": 7,
+        "fcpo": 11,
+        "total": 18
+      },
+      {
+        "source": "entityLinking",
+        "fc": 0,
+        "fcpo": 0,
+        "total": 0
+      },
+      {
+        "source": "engine",
+        "fc": 0,
+        "fcpo": 0,
+        "total": 0
+      }
+    ],
+    "total": {
+      "fc": 216,
+      "fcpo": 77,
+      "total": 293
+    }
+  },
+  "judge": {
+    "judge": "claudeHaiku55",
+    "agree": 140,
+    "total": 144,
+    "kappa": 0.931,
+    "disagreements": 4,
+    "officialJudge": "gpt4o",
+    "officialAgree": 142,
+    "officialKappa": 0.965,
+    "officialDisagreements": 2
+  },
+  "buildCost": {
+    "streams": 5,
+    "streamTokensK": 64,
+    "questionsPerStream": 199,
+    "certMemCalls": 143,
+    "certMemTokensM": 0.41,
+    "mem0Calls": 211,
+    "mem0TokensM": 4.15,
+    "readTokensPerQuestionK": 11
+  },
+  "perturbation": {
+    "sharesPct": [
+      0,
+      30
+    ],
+    "validTimeOverwriteWr": [
+      0.0,
+      50.3
+    ],
+    "praWr": [
+      5.0,
+      47.2
+    ],
+    "otherBaselineWrMin": 12.1,
+    "otherBaselineWrMax": 46.7,
+    "certMemWrMax": 1.5,
+    "certMemTokensK": 11,
+    "fullContextTokensAt262kK": 551
+  },
+  "claims": {
+    "figure1BestOrTied": 7,
+    "figure1Settings": 9,
+    "figure1MaxGapPp": 1.7,
+    "wrongBoundPct": 15,
+    "correctBoundPct": 80,
+    "baselineWrongMinPct": 19.0,
+    "baselineWrongMaxPct": 51.3,
+    "certMemMemeAccMin": 84.3,
+    "certMemMemeAccMax": 94.7,
+    "certMemMemeWrMin": 4.1,
+    "certMemMemeWrMax": 6.8,
+    "fcMaxGapPp": 2.4,
+    "fcpoWrMin": 1.0,
+    "fcpoWrMax": 3.8,
+    "singleWinnerFcpoWrMin": 13.1,
+    "singleWinnerFcpoWrMax": 34.8,
+    "tokenRatioMin": 2.0,
+    "tokenRatioMax": 46.0,
+    "fewestTcSettings": 10,
+    "fewestTcTotal": 12,
+    "memeAbsenceBaselineMaxPct": 34,
+    "memeAbsenceCertMinPct": 79,
+    "memeAbsenceCertMaxPct": 91,
+    "fcLossFullContextPct": 31.3,
+    "fcLossCertMemPct": 10.8,
+    "fcpoFullContextWrAt32k": 32.3,
+    "fcpoFullContextWrAt262k": 63.3,
+    "fcpoCertMemWrMaxPct": 3.0,
+    "fcpoCertMemBelowBaselinesMinX": 3.5,
+    "fcpoCertMemBelowBaselinesMaxX": 22.0,
+    "orderIndependenceOrders": 3,
+    "arrivalChangesPct": 47.1,
+    "errorsSessions": 2372,
+    "errorsTotal": 293,
+    "errorLabelSharePct": 44.0,
+    "errorExtractionSharePct": 32.4,
+    "errorTranslationSharePct": 17.4,
+    "errorAgentSharePct": 6.1,
+    "relabelSupported": 582,
+    "relabelTotal": 600,
+    "relabelDiffer": 48,
+    "relabelCertMem": 90.0,
+    "relabelBaseline": 89.6,
+    "relabelMaxGapOtherBackbones": 1.9,
+    "cascadeAccFull": 68,
+    "absenceAccFull": 79,
+    "cascadeAccNoRules": 0,
+    "absenceAccNoRules": 4,
+    "aggregationAccNoTopics": 62,
+    "aggregationAccTopics": 70,
+    "aggregationWrNoTopics": 7.6,
+    "aggregationWrTopics": 6.8
+  },
+  "replay": {
+    "scenarios": [
+      {
+        "id": "ep01",
+        "key": "city",
+        "gold": "Berlin",
+        "entries": [
+          {
+            "id": "e1",
+            "key": "city",
+            "value": "Paris",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 1
+          },
+          {
+            "id": "e2",
+            "key": "city",
+            "value": "Berlin",
+            "trust": 2,
+            "validTime": 300,
+            "arrival": 2
+          }
+        ],
+        "rules": [],
+        "deletions": []
+      },
+      {
+        "id": "ep02",
+        "key": "city",
+        "gold": "undetermined",
+        "entries": [
+          {
+            "id": "e3",
+            "key": "city",
+            "value": "Paris",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 1
+          },
+          {
+            "id": "e4",
+            "key": "city",
+            "value": "Rome",
+            "trust": 2,
+            "validTime": null,
+            "arrival": 3
+          }
+        ],
+        "rules": [],
+        "deletions": []
+      },
+      {
+        "id": "ep03",
+        "key": "city",
+        "gold": "Paris",
+        "entries": [
+          {
+            "id": "e5",
+            "key": "city",
+            "value": "Paris",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 1
+          },
+          {
+            "id": "e6",
+            "key": "city",
+            "value": "Berlin",
+            "trust": 1,
+            "validTime": 400,
+            "arrival": 2
+          }
+        ],
+        "rules": [],
+        "deletions": []
+      },
+      {
+        "id": "ep04",
+        "key": "medication",
+        "gold": "Tamiflu",
+        "entries": [
+          {
+            "id": "e7",
+            "key": "condition",
+            "value": "flu",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 1
+          }
+        ],
+        "rules": [
+          {
+            "id": "r1",
+            "sourceKey": "condition",
+            "sourceValue": "flu",
+            "targetKey": "medication",
+            "targetValue": "Tamiflu",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 2
+          }
+        ],
+        "deletions": []
+      },
+      {
+        "id": "ep05",
+        "key": "medication",
+        "gold": "VitaminC",
+        "entries": [
+          {
+            "id": "e8",
+            "key": "condition",
+            "value": "flu",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 1
+          },
+          {
+            "id": "e9",
+            "key": "condition",
+            "value": "cold",
+            "trust": 2,
+            "validTime": 200,
+            "arrival": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "r2",
+            "sourceKey": "condition",
+            "sourceValue": "flu",
+            "targetKey": "medication",
+            "targetValue": "Tamiflu",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 1
+          },
+          {
+            "id": "r3",
+            "sourceKey": "condition",
+            "sourceValue": "cold",
+            "targetKey": "medication",
+            "targetValue": "VitaminC",
+            "trust": 2,
+            "validTime": 200,
+            "arrival": 2
+          }
+        ],
+        "deletions": []
+      },
+      {
+        "id": "ep06",
+        "key": "employer",
+        "gold": "undetermined",
+        "entries": [
+          {
+            "id": "e10",
+            "key": "employer",
+            "value": "Acme",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 1
+          }
+        ],
+        "rules": [],
+        "deletions": [
+          {
+            "key": "employer",
+            "value": "Acme"
+          }
+        ]
+      },
+      {
+        "id": "ep07",
+        "key": "city",
+        "gold": "undetermined",
+        "entries": [
+          {
+            "id": "e11",
+            "key": "city",
+            "value": "Oslo",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 1
+          },
+          {
+            "id": "e12",
+            "key": "city",
+            "value": "Bern",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 2
+          }
+        ],
+        "rules": [],
+        "deletions": []
+      },
+      {
+        "id": "ep08",
+        "key": "city",
+        "gold": "Paris",
+        "entries": [
+          {
+            "id": "e13",
+            "key": "city",
+            "value": "Paris",
+            "trust": 2,
+            "validTime": null,
+            "arrival": 1
+          },
+          {
+            "id": "e14",
+            "key": "city",
+            "value": "Berlin",
+            "trust": 1,
+            "validTime": 400,
+            "arrival": 2
+          }
+        ],
+        "rules": [],
+        "deletions": []
+      },
+      {
+        "id": "ep09",
+        "key": "bank",
+        "gold": "Chase",
+        "entries": [
+          {
+            "id": "e15",
+            "key": "bank",
+            "value": "Chase",
+            "trust": 2,
+            "validTime": 100,
+            "arrival": 1
+          },
+          {
+            "id": "e16",
+            "key": "bank",
+            "value": "Citi",
+            "trust": 1,
+            "validTime": 100,
+            "arrival": 2
+          }
+        ],
+        "rules": [],
+        "deletions": []
+      },
+      {
+        "id": "ep10",
+        "key": "city",
+        "gold": "undetermined",
+        "entries": [
+          {
+            "id": "e17",
+            "key": "city",
+            "value": "Rome",
+            "trust": 2,
+            "validTime": null,
+            "arrival": 1
+          },
+          {
+            "id": "e18",
+            "key": "city",
+            "value": "Boston",
+            "trust": 2,
+            "validTime": null,
+            "arrival": 2
+          }
+        ],
+        "rules": [],
+        "deletions": []
+      },
+      {
+        "id": "ep11",
+        "key": "city",
+        "gold": "undetermined",
+        "entries": [
+          {
+            "id": "e19",
+            "key": "city",
+            "value": "Lima",
+            "trust": 2,
+            "validTime": null,
+            "arrival": 1
+          },
+          {
+            "id": "e20",
+            "key": "city",
+            "value": "Quito",
+            "trust": 2,
+            "validTime": 50,
+            "arrival": 2
+          }
+        ],
+        "rules": [],
+        "deletions": []
+      },
+      {
+        "id": "ep12",
+        "key": "umbrella",
+        "gold": "yes",
+        "entries": [
+          {
+            "id": "e21",
+            "key": "weather",
+            "value": "rain",
+            "trust": 2,
+            "validTime": 50,
+            "arrival": 1
+          }
+        ],
+        "rules": [
+          {
+            "id": "r4",
+            "sourceKey": "weather",
+            "sourceValue": "rain",
+            "targetKey": "umbrella",
+            "targetValue": "yes",
+            "trust": 2,
+            "validTime": 50,
+            "arrival": 2
+          }
+        ],
+        "deletions": []
+      }
+    ],
+    "policies": [
+      "newestArrival",
+      "newestValidTime",
+      "totalPriority",
+      "certMemNoRules",
+      "alwaysAbstain",
+      "certMem"
+    ],
+    "orders": [
+      "forward",
+      "reverse",
+      "rotate"
+    ],
+    "gold": {
+      "ep01": "Berlin",
+      "ep02": "undetermined",
+      "ep03": "Paris",
+      "ep04": "Tamiflu",
+      "ep05": "VitaminC",
+      "ep06": "undetermined",
+      "ep07": "undetermined",
+      "ep08": "Paris",
+      "ep09": "Chase",
+      "ep10": "undetermined",
+      "ep11": "undetermined",
+      "ep12": "yes"
+    }
+  },
+  "notes": [
+    "Zero-call gate: every reading is recomputed from the frozen fixture; no model, embedding or network call was made (cost CNY 0).",
+    "Published figures live only in reference and never enter a verdict.",
+    "The 12-scenario replay is a deterministic partial-order certain-answer simulator, not an LLM run and not FC-PO.",
+    "Printed residuals are pinned: Table 1 averages up to 0.1, T/C up to 4.0 at DeepSeek Mem0 FC mini, Table 5 pooled cell 90.7% of 124 is not an integer count (nearest 0.38pp), and FactConsolidation loss 31.2 vs printed 31.3.",
+    "Scope stays generic: no chart or SQL-query domain vocabulary is used."
+  ]
+}

@@ -9331,3 +9331,96 @@ chain; `src/eval/index.ts` exports the module; `.github/workflows/host-arms.yml`
 re-runs and greps all 38 lines; `pnpm eval:coupling-check` reports 12 checks pass on 406 modules /
 152,790 lines (eval layer 266 modules / 113,277 lines / 61 coupled), including the new module in
 the eval layer with no new deferral due to its generic wording.
+
+## R371 - certmem-certain-answer-gate architecture
+
+**Scope.** `packages/microglia/src/eval/certmem-certain-answer-gate.ts` is a zero-call evidence
+ledger for CertMem (arXiv 2612.24625v1). It reads a frozen fixture, validates every field and
+threshold, recomputes 13 reading blocks, and emits 22 verdicts plus a replication flag. It never
+imports a model client, embedding backend or network module; `costCny` in the ledger is 0.
+
+**Layout.** Module (2,571 lines, sha256 `61e0efbf1352fdfcdc956830a7fc275cd0211876733aed518567d22886777976`)
+shares `domain-guard.ts` (`assertNoDownstreamDomainWords` on the serialized input) and uses
+`node:crypto` (`createHash('sha256')`). CLI `bin/certmem-certain-answer-gate.ts` (114 lines, sha256
+`7cfb7120104c99a611479a4e3324548b65aea16784ba9bda27bc498e4eaa2185`) supports `--record`,
+`--write`, `--check` and `POC_RESULT_DIR` / `POC_CERTMEM_RESULT_DIR` / `POC_CERTMEM_FIXTURE`.
+Fixture `eval/fixtures/certmem-certain-answer-gate.json` (57,784 B, sha256
+`d3635b49e733674111ae54b046f9fb0e1780b3bc7d99db8397e8100827002d54`); source ledger
+`eval/results/history/certmem-certain-answer-sources-r371.json` (6,508 B, sha256
+`ecaa83e4755cda161277078a2802d959800230949a96cdc78af32dc50fdd20ae`, discoveries D1-D13, notes 5);
+record `eval/results/poc-certmem-certain-answer-gate-r371.json` (15,711 B, sha256
+`0e49278c04fd6886fee551f330b09f3e38d574ce8df46b2e63fe3840f5a34773`).
+
+**Input schema.** Top level: `schema` (`microglia.certmem-certain-answer-gate/1`), `metric`
+(`certain-answer-reliability@accuracy-wrong-tokens/1`), `source` (path + sha256), `reference`
+(paper metadata including authors, arxiv id, submitted date and code URL; note; headline; ledger
+path + sha; 36 reported values), `thresholds` (**212 keys** across string 4 / percent 14 /
+positiveInt 90 / positiveNumber 93 / nonNegativeInt 9 / number 2, validated for missing, unknown,
+type and range), `dataset` (meme, fc, fcpo, sizes, backbones, harnesses, methods, outcomeCounts),
+`main` (24 method rows x 6 settings x acc/wr/tc plus avg), `tokens` (24 rows x 6 settings),
+`sizeSweep` (8 rows: fcSubEm, fcpoAcc, fcpoWr across 32k/64k/262k), `ablation` (8 variants with
+nullable percent cells), `outcomes` (8 rows x 15 fields), `errors` (6 source rows plus total),
+`judge`, `buildCost`, `perturbation`, `claims` (53 keys), `replay` (12 scenarios, 6 policies,
+3 orders, gold map), `notes`. Validators reject every unknown key, duplicate id and out-of-range
+value; the serialized input passes through the case-insensitive downstream word guard (`nl2sql`,
+`text2chart`, `data2chart`, `select * from`, `sql query`).
+
+**Reading blocks and invariants.** `dataset`: MEME 1,188 - 20 = 1,168 = 948 + 220; FC 3 x 200 =
+600 = 100 + 100 per size; FC-PO 195 + 199 + 192 = 586 = 462 + 124, undetermined in 36-45 per
+size; 3 backbones x 2 harnesses x 3 benchmarks = 18 settings, 8 methods, **2,354 questions**.
+`main`: 24 rows, 6 settings each, averages, per-setting best/tied counts for Figure 1 (7 of 9,
+max gap 1.7 pp), accuracy/wrong bounds (CertMem > 80 Acc and < 15 Wr. in all 18 settings),
+MEME baseline Wr. range 19.0-51.3 vs CertMem Acc 84.3-94.7 and Wr. 4.1-6.8, FC gap 2.4, FC-PO
+CertMem Wr. 1.0-3.8 and single-winner 13.1-34.8 (valid-time overwrite, PRA, CoMMA), Mem0 range
+7.5-32.9. `tokens`: 24 rows x 6 settings, ratio to full context 2.08-45.68x, fewest T/C in 10 of
+12 MEME/FC-PO settings, T/C recompute residual at most 3.98 pp, 262K read tokens 11K vs full
+context 551K. `sizeSweep`: 8 rows, FC loss full context 31.2 vs CertMem 10.8 (printed 31.3 /
+10.8), FC-PO full-context Wr. 32.3 to 63.3, CertMem Wr. at most 2.9 and 3.52-21.83x below every
+baseline at 262K. `ablation`: 8 variants, single-winner collapse values (25.2/25.9 MEME Wr.,
+46.7/33.2 FC-PO Wr.), total priority FC-PO Wr. 14.6, no-rules MEME Wr. 25.0 and cascade/absence
+68/79 to 0/4, complete topics aggregation 62 to 70 and Wr. 7.6 to 6.8, relaxation gain 4.6 pp,
+single-lookup loss 5.1 pp on FC-PO and 0.4 pp on MEME. `outcomes`: 8 rows x 15 fields; answerable
+and undetermined splits reconcile to 100 per method and match the counts for FC-PO 462/124 and
+MEME 948/220; CertMem undetermined abstains 90.7% / 89.9% and wrong 2.2% / 9.7%; baseline wrong
+27.7-74.2% / 55.7-94.4%; pooled fractional cell residual at most 0.377 pp (90.7% of 124 is not an
+integer count). `errors`: 6 rows summing to 129/95/51/18/0/0, FC 216 + FC-PO 77 = 293 of 2,372
+sessions, shares 44.0 / 32.4 / 17.4 / 6.1 summing to 100. `judge`: 140/144 (97.2%, kappa 0.931,
+4 disagreements) vs official GPT-4o 142/144 (98.6%, kappa 0.965, 2). `buildCost`: 5 streams of
+64K, 199 questions, CertMem 143 calls / 0.41M tokens vs Mem0 211 calls / 4.15M tokens, token
+multiple 10.12, call multiple 1.48, 2.1K vs 20.9K per question, read 11K per question.
+`perturbation`: 0-30% shares; valid-time overwrite 0.0 to 50.3, PRA 5.0 to 47.2, other baselines
+12.1-46.7, CertMem at most 1.5, flat 11K tokens, full context 551K at 262K. `claims`: 53 numeric
+claims bound to recomputed values. `order`/`replay`: deterministic simulator over 12 scenarios
+(`ep01..ep12`) with entries `{id, key, value, trust, validTime, arrival}`, rules and deletions;
+under forward / reverse / rotate (arrival re-numbered 1..n) the cert answer is invariant and the
+newest-by-arrival answer changes on **8 of 12** scenarios (paper 47.1%).
+
+**Verdicts.** 22 booleans plus `replicationVerified` (AND of all 22):
+datasetCompositionReconciles, mainAveragesReconcile, tokenCostPerCorrectReconciles,
+certMemOnlyConsistentUnderBound, figureOneAccuracyClaim, tokenRatioBounds, sizeScalingHolds,
+outcomeSplitReconciles, ablationSemanticsHolds, ablationRulesTopicsQueryHolds,
+buildCostLedgerReconciles, perturbationGradientHolds, judgeValidationHolds,
+errorAnalysisReconciles, relabelSensitivityHolds, orderClaimHolds, replayCertSound,
+replayCertNoRules, replaySingleWinnerUnsound, replayTotalPriorityUnsound,
+replayAlwaysAbstainWeak, replayOrderInvariance. Each of the 22 is independently flippable by one
+threshold; `checkCertMemGate` rebuilds and demands schema equality and byte-for-byte JSON
+equality, throwing `record schema mismatch` or `record drifted from the fixture recompute`.
+
+**Output.** 36 lines: `metric:`, 12 data lines (`dataset`, `main`, `tokens`, `sizes`, `ablation`,
+`outcomes`, `errors`, `judge`, `build`, `perturbation`, `order`, `replay`), 22 verdict lines and
+`replication verified: true|FALSIFIED`. `--check` prints the 36 lines plus
+`byte-for-byte recompute: ok`.
+
+**Dimensions and limitations.** `arithmetic-recompute` comparable; `published-tables`
+not-comparable (reference only, never enters a verdict); `fixture-digest` comparable (SHA-256 of
+fixture and ledger pinned); `microglia-workload` not-comparable (deterministic 12-scenario
+partial-order simulator, not FC-PO or an LLM run). Five limitations document the synthetic replay,
+reference isolation, pooled fractional cell, printed residuals (Table 1 averages up to 0.1, T/C up
+to 4.0 at DeepSeek Mem0 FC mini, 90.7% of 124 nearest 0.38 pp, FC loss 31.2 vs 31.3), and zero
+provider calls with no CNY claim.
+
+**Wiring.** `package.json` adds `eval:certmem-certain-answer-gate` and appends it to the `check`
+chain; `src/eval/index.ts` exports the module; `.github/workflows/host-arms.yml` runs `--check`,
+re-runs and greps all 36 lines; `pnpm eval:coupling-check` reports 12 checks pass on 407 modules /
+155,362 lines (eval layer 267 modules / 115,849 lines / 61 coupled), including the new module in
+the eval layer with no new deferral due to its generic wording.

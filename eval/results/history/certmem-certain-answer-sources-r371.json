@@ -1,0 +1,131 @@
+{
+  "schema": "microglia.source-ledger/1",
+  "round": "R371",
+  "paper": {
+    "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+    "authors": [
+      "Enhao Huang",
+      "Kaichun Hu",
+      "Yiming Li",
+      "Mengze Hong",
+      "Di Jiang",
+      "Wangze Ni",
+      "Zhan Qin",
+      "Kui Ren"
+    ],
+    "arxiv": "arXiv:2612.24625v1",
+    "url": "https://arxiv.org/abs/2612.24625",
+    "submitted": "2026-12-15",
+    "venue": "arXiv preprint (cs.AI)",
+    "code": "https://github.com/EonHao/CertMem"
+  },
+  "protocol": {
+    "benchmark": "CertMem",
+    "datasets": [
+      "MEME v1.1 filler32k",
+      "FactConsolidation 32K/64K/262K",
+      "FC-PO 32K/64K/262K"
+    ],
+    "episodesQuestions": {
+      "meme": 1168,
+      "fc": 600,
+      "fcpo": 586
+    },
+    "backbones": [
+      "gpt6Luna",
+      "glm53Flash",
+      "deepseekV41Flash"
+    ],
+    "harnesses": [
+      "opencode",
+      "miniSweAgent"
+    ],
+    "methods": [
+      "fullContext",
+      "fileGrep",
+      "bm25",
+      "mem0",
+      "validTimeOverwrite",
+      "pra",
+      "comma",
+      "certMem"
+    ],
+    "settings": 18,
+    "metrics": [
+      "Acc (%)",
+      "Wr. (%)",
+      "T/C (K tokens per correct answer)",
+      "SubEM (%)",
+      "tokens/question (K)"
+    ],
+    "replay": {
+      "scenarios": 12,
+      "policies": 6,
+      "undetermined": 5,
+      "orders": 3
+    },
+    "callsMade": 0,
+    "costCny": 0.0
+  },
+  "discoveries": [
+    {
+      "id": "D1",
+      "claim": "CertMem evaluates three benchmarks (MEME v1.1 1,168 questions; FactConsolidation 600 across 32K/64K/262K; FC-PO 586 across 195/199/192 with 462 answerable and 124 undetermined), 3 backbones, 2 harnesses, 8 methods and 18 settings; total 2,354 questions."
+    },
+    {
+      "id": "D2",
+      "claim": "Under partially ordered evidence a single-winner assumption silently asserts wrong values: CertMem is the only method with >80% accuracy and <15% wrong answers in all 18 settings, and it is best or tied in 7 of 9 benchmark-backbone settings and within 1.7 points in the other two."
+    },
+    {
+      "id": "D3",
+      "claim": "On MEME CertMem answers 84.3-94.7% with 4.1-6.8% wrong while baselines assert wrong values on 19.0-51.3% (mostly repeating values invalidated by dependency change or deletion); on FC it is within 2.4 points of the most accurate baseline."
+    },
+    {
+      "id": "D4",
+      "claim": "On FC-PO CertMem asserts wrong values on 1.0-3.8% versus 13.1-34.8% for valid-time overwrite, PRA and CoMMA; when the evidence is undetermined it abstains on 90.7% (FC-PO) and 89.9% (MEME), against 27.7-74.2% and 55.7-94.4% wrong assertions for consolidating/resolving memories."
+    },
+    {
+      "id": "D5",
+      "claim": "Token accounting: T/C equals tokens per question divided by accuracy (pinned residual up to 4.0 at DeepSeek Mem0 FC mini 2434.9 vs 2430.9); CertMem reads 2-46x fewer tokens than full context, has the fewest tokens per correct answer in 10 of 12 MEME/FC-PO settings, flat ~11K tokens at 262K while full context reaches 551K."
+    },
+    {
+      "id": "D6",
+      "claim": "Size sweep: on FactConsolidation full context loses 31.2 points SubEM from 32K to 262K vs 10.8 for CertMem; on FC-PO full-context wrong answers rise 32.3 to 63.3 while CertMem stays at most 2.9, which is 3.5-21.8x below every baseline at 262K."
+    },
+    {
+      "id": "D7",
+      "claim": "Ablation isolates semantics: replacing certain answers with extracted-fact single-winner policies (newest arrival/valid time) raises MEME wrong 6.8 to 25.2/25.9 and FC-PO 64K wrong 0.5 to 46.7/33.2; total priority raises FC-PO wrong to 14.6; removing dependency rules raises MEME wrong to 25.0 and drops cascade/absence accuracy 68/79 to 0/4."
+    },
+    {
+      "id": "D8",
+      "claim": "Query layer: returning all certain facts raises aggregation accuracy 62 to 70 and lowers wrong 7.6 to 6.8; relaxation adds 4.6 points on FC-PO 64K (88.9 to 93.5) with wrong <=0.5; agent-chained single lookups drop FC-PO accuracy 5.1 (93.5 to 88.4) while MEME changes only 0.4/0.1."
+    },
+    {
+      "id": "D9",
+      "claim": "Mechanism: across 3 random write orders replayed answers are unchanged for CertMem and CertMem-without-rules (12/12), while newest-by-arrival changes 8 of 12 deterministic replay scenarios; the paper reports 47.1% changed answers for newest-by-arrival."
+    },
+    {
+      "id": "D10",
+      "claim": "Judge validation: Claude Haiku 5.5 matches 140 of 144 human MEME labels (97.2%, kappa 0.931, 4 disagreements) versus GPT-4o 142 of 144 (98.6%, kappa 0.965); error attribution on 293 of 2,372 sessions gives 129 label-unsupported (44.0%), 95 extraction (32.4%), 51 query translation (17.4%), 18 agent departs (6.1%), 0 entity linking and 0 engine."
+    },
+    {
+      "id": "D11",
+      "claim": "Relabel sensitivity: 582 of 600 FactConsolidation questions have a context-supported answer (48 differ from the label); rescoring leaves CertMem first with GPT-6 Luna (90.0 vs 89.6 for valid-time overwrite) and within 1.9 points of the best with the other two backbones."
+    },
+    {
+      "id": "D12",
+      "claim": "Build cost: on five 64K FC-PO streams CertMem spends 143 calls and 0.41M tokens per memory vs Mem0 211 calls and 4.15M tokens (10.1x), i.e. 2.1K vs 20.9K tokens per question over 199 questions against 11K read tokens per question; cost Table 1 excludes build and the gate makes no CNY claim."
+    },
+    {
+      "id": "D13",
+      "claim": "Deterministic replay (12 scenarios, 6 policies): CertMem 12 correct / 0 wrong; CertMem without rules 9/0/3; total priority 8 correct / 4 wrong; newest-arrival and newest-valid-time 2 correct / 7 wrong / 3 abstain; always-abstain 5 correct / 7 abstain; all 5 undetermined gold cases are abstained by CertMem and asserted wrongly by single-winner policies."
+    }
+  ],
+  "notes": [
+    "Zero-call gate: every reading is recomputed from the frozen fixture; no model, embedding or network call was made (cost CNY 0).",
+    "Published figures live only in reference and never enter a verdict.",
+    "The 12-scenario replay is a deterministic partial-order certain-answer simulator, not an LLM run and not FC-PO.",
+    "Printed residuals are pinned: Table 1 averages up to 0.1, T/C up to 4.0 at DeepSeek Mem0 FC mini, Table 5 pooled cell 90.7% of 124 is not an integer count (nearest 0.38pp), and FactConsolidation loss 31.2 vs printed 31.3.",
+    "Scope stays generic: no chart or SQL-query domain vocabulary is used."
+  ]
+}

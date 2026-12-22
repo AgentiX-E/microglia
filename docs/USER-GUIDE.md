@@ -12439,3 +12439,101 @@ rescues two episodes over frozen (+2), two applications (2), three stale failure
 10 vs 64 (multiple **6.4**); six unique failure signatures. Repair fixes stale memory `m3`
 (ep05/ep11 turn from fail to pass), a missing source blocks repair (ep10/ep12), the trigger
 episode is not re-run, and rebuild leaves a clean state. The replay is not WebArena.
+
+## R371 - Certain answers for long-term agent memory (CertMem readback)
+
+R370 asked what happens when the world drifts after memory is written. R371 turns to a deeper
+failure that drift only sharpens: **memory systems quietly assume every conflicting fact has one
+winner**. They overwrite, delete or pick the newest value, and answer confidently wrong when the
+evidence is only partially ordered (a late restatement of an old value, an unverified new report,
+an undated "latest" fact), when dependency rules change, or when a fact is deleted. arXiv
+2612.24625v1 **"CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers"**
+(Enhao Huang, Kaichun Hu, Yiming Li, Mengze Hong, Di Jiang, Wangze Ni, Zhan Qin, Kui Ren;
+submitted 2026-12-15; cs.AI; arXiv preprint; code https://github.com/EonHao/CertMem) keeps the
+LLM only in extraction and query translation and stores versions keyed by constraints, dependency
+rules and deletions. A query returns a value only when every preferred repair agrees; otherwise it
+reports **undetermined** and names the reason. Some answers are invariant to write order and
+rooted-path queries are polynomial-time.
+
+**The benchmarks.** Three suites, **2,354 questions** in total. **MEME v1.1** (filler 32k, 100
+episodes): v1.0's 1,188 questions minus 20 (10 absence probes x 2) leaves **1,168**, of which
+**948 answerable** and **220 undetermined**. **FactConsolidation (FC)**: **600** questions, 200 at
+each of 32K / 64K / 262K, 100 single-hop plus 100 multi-hop. **FC-PO** (partially ordered) derives
+from FC: every block puts 15% of its conflicts under three perturbations (late restatement,
+unverified report, undated latest fact); **586** questions across **195 / 199 / 192** per size,
+**462 answerable** and **124 undetermined** (36-45 per size). **3 backbones** GPT-6 Luna, GLM-5.3
+Flash, DeepSeek V4.1 Flash; **2 harnesses** opencode 1.19.6 and mini-swe-agent 2.4.6; **8 methods**
+Full context, File + grep, BM25, Mem0, Valid-time overwrite (Zep), PRA (CAR v2), CoMMA, CertMem;
+**18 settings** (3 x 2 x 3). Metrics: Acc (a correct answer, or a justified abstention on
+evidence that is undetermined, counts as correct), Wr. (wrong-answer rate, including values
+asserted on undetermined questions), T/C (main-model tokens per correct answer, thousands), SubEM
+(FC), tokens per question, USD.
+
+**Headline (Table 1, 24 rows).** CertMem is the **only** method with Acc above 80 points and Wr.
+below 15 points in **all 18 settings**. On MEME it answers **84.3-94.7%** with **4.1-6.8%** wrong,
+while every baseline asserts wrong values on **19.0-51.3%** (mostly values invalidated by a
+dependency change or deletion). On FC it is within **2.4 points** of the most accurate baseline.
+On FC-PO it asserts wrong values on **1.0-3.8%**, versus **13.1-34.8%** for the single-winner
+consolidating methods (valid-time overwrite, PRA, CoMMA); Mem0 alone spans **7.5-32.9%**. Figure 1
+ranks CertMem first or tied in **7 of 9** benchmark x backbone cells and within **1.7 points** in
+the other two (GLM-5.3 Flash FC 81.65 vs 83.35; DeepSeek V4.1 Flash FC 85.4 vs 86.85).
+
+**When evidence is undetermined (Table 5).** Pooled across backbones and harnesses, on undetermined
+questions CertMem abstains **90.7%** of the time on FC-PO (wrong **2.2%**) and **89.9%** on MEME
+(wrong **9.7%**); consolidating memories instead assert a wrong value **27.7-74.2%** (FC-PO) and
+**55.7-94.4%** (MEME) of the time. On answerable questions CertMem is right **93.2%** / **89.7%**
+and wrong **1.6%** / **4.8%**. This is the reliability gain: the system says "undetermined" when
+the evidence does not force an answer, instead of inventing a winner.
+
+**Token cost (Table 3).** CertMem reads **2.08-45.68x** fewer tokens than full context (paper
+rounds 2-46x) and has the fewest tokens per correct answer in **10 of 12** MEME and FC-PO cells.
+At 262K it stays near **11K tokens per question** while full context reaches **551K**. T/C equals
+tokens per question divided by accuracy/100; the largest residual is **3.98 pp** at DeepSeek V4.1
+Flash Mem0 FC mini-swe-agent (2434.9 computed vs 2430.9 printed).
+
+**Scaling with memory length (Table 2, GPT-6 Luna, both harnesses).** On FC, full context loses
+**31.2 points** SubEM from 32K to 262K (69.0 / 61.5 / 37.8) against **10.8** for CertMem (84.8 /
+87.2 / 74.0; printed losses 31.3 / 10.8). On FC-PO, full context Acc falls **64.9 / 52.0 / 32.8**
+and Wr. rises **32.3 / 41.0 / 63.3**, while CertMem stays at **95.6 / 94.2 / 90.4** Acc and
+**1.0 / 0.3 / 2.9** Wr. At 262K its wrong-answer rate is **3.52-21.83x** below every baseline
+(paper rounds 3.5-22x).
+
+**Ablation (Table 4, GPT-6 Luna, opencode; MEME Acc / Wr., FC-PO 64K Acc / Wr.).** Full CertMem
+**84.3 / 6.8** and **93.5 / 0.5**. Replacing certain answers with single-winner extraction rules
+collapses reliability: newest-by-arrival **65.5 / 25.2** and **42.2 / 46.7**; newest-by-valid-time
+without rules **66.6 / 25.9** and **56.3 / 33.2**; total priority **84.3 / 6.8** and **79.4 /
+14.6**. Dropping dependency rules raises MEME Wr. to **25.0** and drops cascade/absence accuracy
+from **68% / 79%** to **0% / 4%**. Dropping complete topics lowers aggregation accuracy from
+**70%** to **62%** and raises Wr. from **6.8** to **7.6**. Dropping query relaxation costs
+**4.6 points** on FC-PO 64K (88.9 vs 93.5, Wr. 0.0 vs 0.5); agent-chained single lookups cost
+**5.1 points** there (88.4 vs 93.5) and only **0.4** points on MEME.
+
+**Errors (Table 6).** Among **293** non-correct answers in **2,372** GPT-6 Luna sessions on FC +
+FC-PO: label unsupported **129** (FC only, **44.0%**), extraction **95** (**32.4%**), query
+translation **51** (**17.4%**), agent departs **18** (**6.1%**), entity linking **0**, engine
+**0** (FC 216, FC-PO 77).
+
+**Judge and relabel robustness (Appendices D and F).** On **144** human MEME labels, Claude Haiku
+5.5 agrees on **140** (97.2%, kappa **0.931**, 4 disagreements) and the official GPT-4o judge on
+**142** (98.6%, kappa **0.965**, 2). Rescoring the **582 of 600** FC questions whose answer is
+supported by the context (**48** differ from the label) keeps CertMem first under GPT-6 Luna
+(**90.0** vs 89.6 for valid-time overwrite) and within **1.9 points** of the best under the other
+two backbones.
+
+**Build cost (Appendix C).** On five 64K FC-PO streams CertMem builds a memory in **143 calls /
+0.41M tokens** (2.1K tokens per question over 199 questions), against Mem0 **211 calls / 4.15M
+tokens** (20.9K per question): **10.12x** fewer tokens (10.1x printed), **1.48x** fewer calls,
+plus **11K** read tokens per question. Table 1 excludes build cost.
+
+**Perturbation and order invariance (Figure 4).** As block perturbation grows 0 to 30%,
+valid-time overwrite Wr. climbs **0.0 to 50.3%** and PRA **5.0 to 47.2%**, other baselines sit at
+**12.1-46.7%**, and CertMem stays at or below **1.5%** with flat **~11K** tokens per question.
+Across 3 random write orders CertMem and CertMem-without-rules return identical answers on
+**12/12** scenarios; newest-by-arrival changes **47.1%** of answers in the paper (8 of 12 in the
+gate's deterministic replay).
+
+**What this means for microglia.** Memory extraction must preserve provenance, trust and
+valid-time rather than collapsing to a single winner, and retrieval must be able to return
+"undetermined" with a reason instead of a confident guess. The deterministic 12-scenario replay in
+this gate is a partial-order simulator, not FC-PO and not an LLM run; the readback is a paper
+audit at zero call cost.

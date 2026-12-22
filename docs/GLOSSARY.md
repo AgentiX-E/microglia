@@ -5505,3 +5505,60 @@ clear it, while five of six primary tests are significant after Holm.
 - **Twelve-episode replay.** Gate-internal deterministic state machine (8 memories, 2 stale, 12
   episodes, 6 policies) that reproduces the qualitative trade-offs: frozen harm and help net to
   zero, MemoryRepair lifts success by 2, Rebuild reaches 11/12 at 6.4× the repair cost units.
+
+## R371 - CertMem certain-answer terms
+
+- **CertMem.** The method in arXiv 2612.24625v1. It confines the LLM to extraction and query
+  translation, stores versions keyed by constraints with dependency rules, deletions, source
+  trust and valid time, and answers a query with a value only when every preferred repair agrees.
+- **Certain answer.** A value that is the same under all preferred repairs of the stored evidence.
+  If the repairs disagree, the query returns `undetermined` with the conflicting reasons instead
+  of a value.
+- **Preferred repair.** A way to choose among conflicting stored versions consistent with
+  constraints, trust, valid time, dependency rules and deletions. The set of all preferred
+  repairs defines what the system is allowed to assert.
+- **Undetermined.** The explicit outcome when no single value is forced by the evidence; a correct
+  abstention on such a question counts toward accuracy, while asserting a value there counts as
+  wrong.
+- **Partially ordered evidence.** Evidence that does not yield a total order over versions: late
+  restatements of old values, unverified new reports, undated "latest" facts, or values whose
+  validity depends on rules that changed.
+- **Single-winner assumption.** The implicit policy of common memory stores that collapse each
+  conflicting key to one version (newest by arrival or valid time, highest priority, overwrite).
+  Under partially ordered evidence it confidently asserts wrong values.
+- **FC-PO.** The partially ordered variant of FactConsolidation: 586 questions across 195 / 199 /
+  192 per size (462 answerable, 124 undetermined), where 15% of conflict blocks carry one of three
+  perturbations (late restatement, unverified report, undated latest fact).
+- **MEME v1.1.** Long-horizon conversational memory benchmark used here at filler 32k over 100
+  episodes: 1,168 questions after removing 20 of 1,188 (10 absence probes x 2), 948 answerable
+  and 220 undetermined.
+- **FactConsolidation (FC).** 600 questions, 200 each at 32K / 64K / 262K context, 100 single-hop
+  and 100 multi-hop; scored with SubEM.
+- **Acc / Wr. / T/C.** Accuracy (correct answer or justified abstention), wrong-answer rate
+  (including values asserted on undetermined questions), and main-model tokens per correct answer
+  in thousands (`tokens per question / (Acc / 100)`).
+- **Single-winner baselines.** Valid-time overwrite (Zep), PRA (CAR v2) and CoMMA, which on FC-PO
+  assert wrong values at 13.1-34.8%; Mem0 separately spans 7.5-32.9%. On undetermined questions
+  these consolidating stores assert a wrong value 27.7-74.2% (FC-PO) and 55.7-94.4% (MEME) of the
+  time, while CertMem abstains 90.7% / 89.9%.
+- **Dependency rule / deletion.** A rule tying one key's validity to another fact, and removal of a
+  fact; dropping rules raises MEME wrong answers to 25.0% and drops cascade/absence accuracy from
+  68% / 79% to 0% / 4%.
+- **Complete topics and query relaxation.** Complete-topic retrieval lifts aggregation accuracy
+  from 62% to 70% and lowers wrong from 7.6% to 6.8%; query relaxation adds 4.6 points on FC-PO
+  64K (88.9 to 93.5 with wrong 0.0 to 0.5); single-lookup agent chains lose 5.1 points on FC-PO
+  and 0.4 on MEME.
+- **Write-order invariance.** With 3 random write orders, CertMem and CertMem-without-rules return
+  the same answer on all 12 replayed scenarios, while newest-by-arrival changes 47.1% of answers
+  in the paper (8 of 12 in the gate replay).
+- **Build cost.** On five 64K FC-PO streams CertMem uses 143 calls and 0.41M tokens per memory
+  (2.1K tokens per question) against Mem0 211 calls and 4.15M tokens (20.9K per question):
+  10.12x tokens, 1.48x calls; reading adds 11K tokens per question.
+- **Judge validation and relabeling.** Claude Haiku 5.5 agrees with 140 of 144 human MEME labels
+  (97.2%, kappa 0.931) against GPT-4o 142 of 144 (98.6%, kappa 0.965); rescoring the 582 of 600 FC
+  questions with a context-supported answer (48 differ from the label) keeps CertMem first under
+  GPT-6 Luna (90.0 vs 89.6) and within 1.9 points under the other two backbones.
+- **Twelve-scenario partial-order replay.** Gate-internal deterministic simulator with 12
+  episodes, 6 policies and 3 write orders; CertMem 12 correct / 0 wrong, CertMem-no-rules 9/0/3,
+  total priority 8/4, newest-arrival and newest-valid-time 2/7/3, always-abstain 5 correct / 7
+  abstain, with 5 undetermined gold cases.

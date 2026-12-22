@@ -902,3 +902,81 @@ has no submission to WebArena-Drift and no rank. The gate recomputes arithmetic 
 checks from the committed fixture at zero call cost; the 12-episode replay is a deterministic
 state machine, not a WebArena run. Published figures remain in `reference` only. No USD→CNY
 claim is made.
+
+## R371 - CertMem (arXiv 2612.24625v1) benchmark readback
+
+**Citation.** Enhao Huang, Kaichun Hu, Yiming Li, Mengze Hong, Di Jiang, Wangze Ni, Zhan Qin,
+Kui Ren, *CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers*,
+arXiv:2612.24625v1, submitted 2026-12-15, arXiv preprint (cs.AI). Code:
+https://github.com/EonHao/CertMem. Backbones: GPT-6 Luna, GLM-5.3 Flash, DeepSeek V4.1 Flash
+(closed APIs); harnesses: opencode 1.19.6, mini-swe-agent 2.4.6; 8 methods; 18 settings.
+
+**Composition (2,354 questions).** MEME v1.1: 100 episodes at 32k filler, v1.0 1,188 questions
+minus 20 (10 absence probes x 2) = 1,168, answerable 948 / undetermined 220. FC: 600 = 200 per
+size (32K/64K/262K), 100 single-hop + 100 multi-hop. FC-PO: 586 across 195/199/192, answerable
+462 / undetermined 124 (36-45 per size), 15% of conflict blocks perturbed three ways (late
+restatement, unverified report, undated latest fact).
+
+**Main (Table 1, 24 rows).** CertMem is the only method with Acc > 80 and Wr. < 15 in all 18
+settings. MEME: CertMem Acc 84.3-94.7, Wr. 4.1-6.8; baselines Wr. 19.0-51.3. FC: within 2.4 pp
+of the best baseline. FC-PO: CertMem Wr. 1.0-3.8 versus 13.1-34.8 for valid-time overwrite, PRA
+and CoMMA (Mem0 7.5-32.9). Figure 1: first or tied in 7 of 9 benchmark x backbone cells, within
+1.7 pp in the other two (GLM-5.3 Flash FC 81.65 vs 83.35; DeepSeek V4.1 Flash FC 85.4 vs 86.85).
+Table 1 averages carry up to 0.1 pp printed residual.
+
+**Size sweep (Table 2, GPT-6 Luna, both harnesses).** FC SubEM full context 69.0 / 61.5 / 37.8
+(loss 31.2; printed 31.3), CertMem 84.8 / 87.2 / 74.0 (loss 10.8). FC-PO full context Acc 64.9 /
+52.0 / 32.8 and Wr. 32.3 / 41.0 / 63.3; CertMem Acc 95.6 / 94.2 / 90.4 and Wr. 1.0 / 0.3 / 2.9
+(at most 2.9; threshold 3.0). At 262K CertMem Wr. is 3.52-21.83x below every baseline (3.5-22x
+printed).
+
+**Tokens (Table 3).** CertMem reads 2.08-45.68x fewer tokens than full context (2-46x printed);
+fewest T/C in 10 of 12 MEME/FC-PO cells; ~11K tokens per question at 262K vs 551K for full
+context. T/C recompute: largest residual 3.98 pp at DeepSeek V4.1 Flash Mem0 FC mini-swe-agent
+(2434.9 vs 2430.9).
+
+**Ablation (Table 4, GPT-6 Luna, opencode; MEME Acc/Wr., FC-PO 64K Acc/Wr.).** CertMem full
+84.3/6.8 and 93.5/0.5. Newest by arrival 65.5/25.2 and 42.2/46.7. Newest by valid time no rules
+66.6/25.9 and 56.3/33.2. Total priority 84.3/6.8 and 79.4/14.6. Without dependency rules
+65.9/25.0 (FC-PO omitted). Without complete topics 83.8/7.6. Without query relaxation FC-PO
+88.9/0.0. Agent chains single lookups 83.9/6.9 and 88.4/0.5. Derived: relaxation +4.6 pp,
+single-lookup -5.1 pp on FC-PO and -0.4 pp on MEME, no-rules Wr. +25.0 and cascade/absence
+68/79 to 0/4, complete-topic aggregation 62 to 70 and Wr. 7.6 to 6.8.
+
+**Outcome split (Table 5, pooled, FC-PO 462/124, MEME 948/220).** FC-PO undetermined: CertMem
+abstains 90.7%, wrong 2.2%; baselines wrong 27.7-74.2%. MEME undetermined: CertMem abstains
+89.9%, wrong 9.7%; baselines wrong 55.7-94.4%. Answerable: FC-PO CertMem right 93.2, wrong 1.6;
+MEME right 89.7, wrong 4.8. Pooled fractional cell 90.7% x 124 is nearest 0.38 pp (threshold
+0.40).
+
+**Errors (Table 6, GPT-6 Luna, FC + FC-PO, 293 of 2,372 sessions).** label unsupported 129 (FC
+only; 44.0%), extraction 95 (32.4%), query translation 51 (17.4%), agent departs 18 (6.1%),
+entity linking 0, engine 0; FC 216 + FC-PO 77 = 293.
+
+**Judge (Appendix D) and relabel (Appendix F).** Claude Haiku 5.5 on 144 human MEME labels:
+140 agree (97.2%, kappa 0.931, 4 disagreements); official GPT-4o: 142 (98.6%, kappa 0.965, 2).
+Relabel: 582 of 600 FC questions have a context-supported answer (48 differ); CertMem stays first
+under GPT-6 Luna (90.0 vs 89.6) and within 1.9 pp under the other two backbones.
+
+**Build cost (Appendix C).** Five 64K FC-PO streams, 199 questions per stream: CertMem 143 calls
+/ 0.41M tokens per memory (2.1K tokens per question); Mem0 211 calls / 4.15M tokens (20.9K per
+question); token multiple 10.12x, call multiple 1.48x; reading 11K tokens per question. Table 1
+does not include build cost.
+
+**Perturbation (Figure 4).** 0 to 30% perturbed blocks: valid-time overwrite Wr. 0.0 to 50.3%,
+PRA 5.0 to 47.2%, other baselines 12.1-46.7%, CertMem at most 1.5%; CertMem tokens flat near 11K
+while full context reaches 551K at 262K.
+
+**Order invariance and deterministic replay.** Paper: 3 random write orders leave CertMem and
+CertMem-no-rules answers unchanged (12/12); newest-by-arrival changes 47.1%. Gate replay: 12
+scenarios (`ep01..ep12`) over 6 policies and 3 orders; CertMem 12 correct / 0 wrong, CertMem
+without rules 9/0/3, total priority 8/4, newest-arrival 2/7/3, newest-valid-time 2/7/3,
+always-abstain 5/0/7; 5 undetermined gold cases (ep02, ep06, ep07, ep10, ep11) are abstained by
+CertMem and asserted wrongly by single-winner policies; newest-by-arrival changes 8 of 12
+scenarios.
+
+**Grade and boundary.** This is a paper readback, not a microglia leaderboard score: microglia has
+no submission to MEME, FactConsolidation or FC-PO and no rank. The gate recomputes arithmetic and
+invariant checks from the committed fixture at zero call cost; the 12-scenario replay is a
+deterministic partial-order simulator, not FC-PO and not an LLM run. Published figures remain in
+`reference` only. No USD to CNY claim is made.
