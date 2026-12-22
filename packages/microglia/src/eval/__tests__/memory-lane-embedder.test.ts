@@ -63,7 +63,44 @@ describe('the budgeted memory-lane embedder', () => {
     expect(called).toBe(1);
     // The spend reported by the meter after the first call now counts against the ceiling too.
     tokens = 40_000;
-    await expect(budgeted.embedder.embed(['short'])).rejects.toThrow('would be exceeded');
+    await expect(budgeted.embedder.embed(['fresh'])).rejects.toThrow('would be exceeded');
+  });
+
+  it('caches by text across calls and charges only the provider-bound inputs', async () => {
+    let tokens = 0;
+    let calls = 0;
+    const seen: string[][] = [];
+    const budgeted = createBudgetedEmbedder({
+      model: 'embedding-3',
+      embed: (texts) => {
+        calls += 1;
+        seen.push([...texts]);
+        tokens += texts.length * 10;
+        return Promise.resolve(texts.map((text) => [text.length]));
+      },
+      meter: () => ({ model: 'embedding-3', calls, inputs: calls * 10, tokens }),
+      ceilingCny: 0.001,
+    });
+    // 'b' repeats inside the batch and 'a' repeats across calls: the provider sees each once.
+    await expect(budgeted.embedder.embed(['a', 'b', 'b'])).resolves.toEqual([[1], [1], [1]]);
+    await expect(budgeted.embedder.embed(['a', 'c'])).resolves.toEqual([[1], [1]]);
+    expect(seen).toEqual([['a', 'b'], ['c']]);
+    expect(budgeted.usage()).toMatchObject({ calls: 2, inputs: 20, tokens: 30 });
+    // Cached texts do not count against the ceiling even though the bound alone would exceed it.
+    const huge = 'x'.repeat(10_000);
+    await expect(budgeted.embedder.embed([huge])).rejects.toThrow('embedding ceiling CNY 0.001');
+    await expect(budgeted.embedder.embed([huge])).rejects.toThrow('embedding ceiling CNY 0.001');
+  });
+
+  it('refuses a provider reply whose vector count does not match the batch', async () => {
+    const budgeted = createBudgetedEmbedder({
+      model: 'embedding-3',
+      embed: () => Promise.resolve([[1]]),
+      meter: meterOf(0),
+    });
+    await expect(budgeted.embedder.embed(['a', 'b'])).rejects.toThrow(
+      'embedding provider returned 1 vectors for 2 inputs',
+    );
   });
 
   it('uses the default ceiling and refuses a non-positive ceiling', async () => {

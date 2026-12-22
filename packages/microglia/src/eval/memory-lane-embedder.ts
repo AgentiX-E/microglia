@@ -41,21 +41,49 @@ export function createBudgetedEmbedder(options: BudgetedEmbedderOptions): Budget
     throw new RangeError('embedding ceiling must be a positive number');
   }
   const before = options.meter();
+  /**
+   * Text-keyed vector cache shared by every task in the run.
+   *
+   * The memory lanes give each question its own store namespace, so the same conversation turn is
+   * presented for embedding once per question; the provider returns the same vector for the same
+   * text and model, and asking again is pure spend. The cache turns the second and later requests
+   * for a turn into lookups, which is what keeps a per-question harness from billing the history
+   * once per question.
+   */
+  const cache = new Map<string, readonly number[]>();
   return {
     embedder: {
       model: options.model,
       embed: async (texts) => {
         if (texts.length === 0) return [];
-        const chars = texts.reduce((sum, text) => sum + text.length, 0);
-        const boundCny = (chars * EMBEDDING_CNY_PER_MILLION_TOKENS) / 1_000_000;
-        const spentCny =
-          ((options.meter().tokens - before.tokens) * EMBEDDING_CNY_PER_MILLION_TOKENS) / 1_000_000;
-        if (spentCny + boundCny > ceiling + 1e-9) {
-          throw new RangeError(
-            `embedding ceiling CNY ${String(ceiling)} would be exceeded by a ${String(texts.length)}-input batch`,
-          );
+        const missing: string[] = [];
+        const pending = new Set<string>();
+        for (const text of texts) {
+          if (cache.has(text) || pending.has(text)) continue;
+          pending.add(text);
+          missing.push(text);
         }
-        return options.embed(texts);
+        if (missing.length > 0) {
+          const chars = missing.reduce((sum, text) => sum + text.length, 0);
+          const boundCny = (chars * EMBEDDING_CNY_PER_MILLION_TOKENS) / 1_000_000;
+          const spentCny =
+            ((options.meter().tokens - before.tokens) * EMBEDDING_CNY_PER_MILLION_TOKENS) / 1_000_000;
+          if (spentCny + boundCny > ceiling + 1e-9) {
+            throw new RangeError(
+              `embedding ceiling CNY ${String(ceiling)} would be exceeded by a ${String(missing.length)}-input batch`,
+            );
+          }
+          const vectors = await options.embed(missing);
+          if (vectors.length !== missing.length) {
+            throw new RangeError(
+              `embedding provider returned ${String(vectors.length)} vectors for ${String(missing.length)} inputs`,
+            );
+          }
+          for (let index = 0; index < missing.length; index += 1) {
+            cache.set(missing[index]!, vectors[index]!);
+          }
+        }
+        return texts.map((text) => cache.get(text)!);
       },
     },
     usage: () => {
