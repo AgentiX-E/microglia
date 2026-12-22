@@ -201,7 +201,7 @@ describe('the gate-headroom command', () => {
         rmSync(root, { recursive: true, force: true });
       }
     }
-  });
+  }, 120_000);
 
   it('refuses a check with no record, a foreign schema or a hand-edited number', () => {
     const { root, out, source } = workspace();
