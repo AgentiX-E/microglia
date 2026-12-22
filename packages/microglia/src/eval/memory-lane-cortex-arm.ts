@@ -49,6 +49,7 @@ import {
   type SearchHit,
 } from '../memory/index.js';
 import type {
+  AnswerStyle,
   LocomoTask,
   LongMemEvalTask,
   MemoryLaneEvidence,
@@ -99,6 +100,10 @@ export type CortexArmPreset = {
   readonly limit: number;
   readonly maxChars: number;
   readonly evidence: MemoryLaneEvidence;
+  /** Neighbour turns rendered around each turn-level hit, clipped to the hit's own session. */
+  readonly window?: number;
+  /** Answer format asked of the model; absent is `plain`, the form every R377/R378 record used. */
+  readonly style?: AnswerStyle;
 };
 
 /**
@@ -109,6 +114,19 @@ export type CortexArmPreset = {
  * and retrieval normalisation, all with the transcript withheld; the session arms carry a wider budget
  * (16,000 characters, four sessions) because one session digest is 2,462 to 7,613 characters while one
  * turn is a few hundred.
+ *
+ * The R379 arms extend the turn-level notes arm along the two levers R378's reading pointed at:
+ * `-window` renders each hit's neighbouring turns so an answer that never repeats the question's
+ * words ("I'm thrilled to make a family for kids who need one" under "Anything you're excited for in
+ * the adoption process?") travels with the turn that does; `-concise` asks for the shortest answer
+ * phrase, which is the shape LoCoMo's token F1 scores. `cortex-memory-concise` is the transcript
+ * control for the style alone.
+ *
+ * A pseudo-relevance second pass (top-two-hit term expansion fused by reciprocal rank) was built and
+ * measured on the offline probe before it was dropped: it left LoCoMo coverage at 4/5 and turned
+ * LongMemEval task a2f3aa27 from two covered evidence sessions to one, because the expansion terms
+ * of conversational turns are dominated by dates and speaker names. A lever that loses evidence on
+ * the probe does not earn a paid run.
  */
 export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
@@ -117,6 +135,10 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-stem', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only' },
   { name: 'cortex-notes-session', granularity: 'session', stemming: false, limit: 4, maxChars: 16000, evidence: 'memory-only' },
   { name: 'cortex-notes-session-stem', granularity: 'session', stemming: true, limit: 4, maxChars: 16000, evidence: 'memory-only' },
+  { name: 'cortex-notes-stem-window', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1 },
+  { name: 'cortex-notes-stem-concise', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', style: 'concise' },
+  { name: 'cortex-notes-stem-window-concise', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise' },
+  { name: 'cortex-memory-concise', granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript', style: 'concise' },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */
@@ -140,13 +162,26 @@ export function memoryArmLimitations(arm: string): readonly string[] {
     throw new RangeError(`unknown memory arm: ${arm}`);
   }
   if (preset.name === CORTEX_MEMORY_ARM) return CORTEX_ARM_LIMITATIONS;
+  const windowPart = preset.window === undefined ? '' : ` window=${String(preset.window)}`;
+  const stylePart = preset.style === undefined ? '' : ` style=${preset.style}`;
   return [
     preset.granularity === 'session' ? EXTRACTION_SESSION : EXTRACTION_TURN,
     ADMISSION_LIMITATION,
     ...(preset.evidence === 'memory-only' ? [NOTES_ONLY_LIMITATION] : []),
     TREATMENT_LIMITATION,
-    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}`,
+    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${stylePart}`,
   ];
+}
+
+/**
+ * The answer style an arm asks for, by arm name alone.
+ *
+ * The style is part of how the prompt asks for the answer, so the replay derives it from the arm
+ * string in the record exactly as it derives the limitation lines: absent or unknown arms (the
+ * empty-pack baseline) are `plain`, the form every record before R379 was written in.
+ */
+export function answerStyleOf(arm: string): AnswerStyle {
+  return cortexArmPresetOf(arm)?.style ?? 'plain';
 }
 
 export type CortexLaneTask = LongMemEvalTask | LocomoTask;
@@ -254,7 +289,7 @@ export function laneChunkItems(task: CortexLaneTask, granularity: LaneGranularit
       },
       defaultPolicy,
       CORTEX_LANE_NOW,
-      `${task.id}#m${String(index).padStart(4, '0')}`,
+      laneChunkId(task.id, index),
     ),
   );
 }
@@ -301,7 +336,81 @@ export type CortexLanePackOptions = {
   readonly limit?: number;
   readonly maxChars?: number;
   readonly stemming?: boolean;
+  /** Neighbour turns rendered around each turn-level hit, clipped to the hit's own session. */
+  readonly window?: number;
+  /** The granularity the store was ingested at; only a turn-granularity store has neighbours. */
+  readonly granularity?: LaneGranularity;
 };
+
+/** The id one ingestion unit carries: namespace-carrying so two tasks never collide. */
+export function laneChunkId(taskId: string, index: number): string {
+  return `${taskId}#m${String(index).padStart(4, '0')}`;
+}
+
+/** The chunk index a stored memory id names; any other id is a contract defect, not an empty pack. */
+function chunkIndexOf(taskId: string, id: string): number {
+  const prefix = `${taskId}#m`;
+  if (!id.startsWith(prefix)) throw new RangeError(`pack id ${id} does not belong to task ${taskId}`);
+  const index = Number(id.slice(prefix.length));
+  if (!Number.isInteger(index) || index < 0) throw new RangeError(`pack id ${id} carries no chunk index`);
+  return index;
+}
+
+/** The session of every turn, so a neighbour window never crosses a session boundary. */
+function turnSessions(task: CortexLaneTask): readonly string[] {
+  return isLongMemEval(task)
+    ? task.history.map((message) => message.sessionId)
+    : (task as LocomoTask).history.map((message) => message.sessionId);
+}
+
+/**
+ * Render turn-level hits with their neighbouring turns: the hit itself plus `window` turns on each
+ * side, clipped to the hit's own session, best hit first and each turn once.
+ *
+ * A conversation's answer turn usually does not repeat the question's words: "Anything you're
+ * excited for in the adoption process?" is followed by "I'm thrilled to make a family for kids who
+ * need one". Retrieving the question turn alone hands the model a question it cannot answer from
+ * the notes; the neighbour turns are the same ingested units rendered beside it, so the pack ids
+ * name every chunk whose statement appears in the pack and the evidence recall of a pack stays an
+ * exact statement about its text.
+ */
+export function renderWindowedPack(
+  task: CortexLaneTask,
+  hits: readonly SearchHit[],
+  window: number,
+  maxChars: number = CORTEX_PACK_MAX_CHARS,
+): MemoryLanePack {
+  if (!Number.isInteger(window) || window < 0) throw new RangeError('window must be a non-negative integer');
+  if (!Number.isInteger(maxChars) || maxChars < 0) {
+    throw new RangeError('maxChars must be a non-negative integer');
+  }
+  const statements = laneTurnStatements(task);
+  const sessions = turnSessions(task);
+  let rendered = '';
+  const ids: string[] = [];
+  const emitted = new Set<number>();
+  let full = false;
+  for (const hit of hits) {
+    const index = chunkIndexOf(task.id, hit.item.id);
+    const session = sessions[index];
+    const low = Math.max(0, index - window);
+    const high = Math.min(statements.length - 1, index + window);
+    for (let turn = low; turn <= high; turn += 1) {
+      if (sessions[turn] !== session || emitted.has(turn)) continue;
+      const line = `- ${oneLine(statements[turn]!)}`;
+      const next = rendered === '' ? line : `${rendered}\n${line}`;
+      if (next.length > maxChars) {
+        full = true;
+        break;
+      }
+      rendered = next;
+      emitted.add(turn);
+      ids.push(laneChunkId(task.id, turn));
+    }
+    if (full) break;
+  }
+  return { rendered, ids };
+}
 
 /** Ask the memory for the notes one question is answered from. */
 export async function cortexLanePack(
@@ -309,14 +418,21 @@ export async function cortexLanePack(
   task: CortexLaneTask,
   options: CortexLanePackOptions = {},
 ): Promise<MemoryLanePack> {
-  const hits = await memory.search({
+  const limit = options.limit ?? CORTEX_PACK_LIMIT;
+  const maxChars = options.maxChars ?? CORTEX_PACK_MAX_CHARS;
+  const first = await memory.search({
     task: CORTEX_LANE_TASK,
     text: task.question,
     namespace: task.id,
-    limit: options.limit ?? CORTEX_PACK_LIMIT,
+    limit,
     ...(options.stemming === true ? { stemming: true } : {}),
   });
-  return renderPackHits(hits, options.maxChars ?? CORTEX_PACK_MAX_CHARS);
+  const hits = first;
+  const window = options.window ?? 0;
+  if (window > 0 && (options.granularity ?? 'turn') === 'turn') {
+    return renderWindowedPack(task, hits, window, maxChars);
+  }
+  return renderPackHits(hits, maxChars);
 }
 
 /** The seam the dispatch drives: a named arm that answers the pack for each task, and can close. */
@@ -355,6 +471,8 @@ export async function openCortexLaneArm(options: OpenCortexLaneArmOptions): Prom
         limit: preset.limit,
         maxChars: preset.maxChars,
         stemming: preset.stemming,
+        granularity: preset.granularity,
+        ...(preset.window === undefined ? {} : { window: preset.window }),
       });
     },
     close: () => memory.close(),

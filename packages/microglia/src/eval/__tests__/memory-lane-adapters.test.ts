@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  CONCISE_ANSWER_NOTE,
   LOCOMO_CATEGORIES,
   LOCOMO_CORRECT_THRESHOLD,
   LOCOMO_LANE,
@@ -314,6 +315,30 @@ describe('prompt rendering and reply parsing', () => {
     expect(locoOnly).not.toContain(loco.history[0]!.content);
     expect(locoOnly).not.toContain('Conversation history:');
     expect(renderLocomoPrompt(loco, { rendered: '', ids: [] }, 'memory-only')).toContain('(no notes were retrieved)');
+  });
+
+  it('adds the concise-answer note just above Answer: in both lanes and both evidence modes', () => {
+    const notes = { rendered: 'Rule: keep the latest value.', ids: ['k1'] };
+    const task = longMemTasks[0]!;
+    const loco = locomo[0]!;
+    for (const prompt of [
+      renderLongMemEvalPrompt(task, notes),
+      renderLongMemEvalPrompt(task, notes, 'memory-only'),
+      renderLocomoPrompt(loco, notes),
+      renderLocomoPrompt(loco, notes, 'memory-only'),
+    ]) {
+      expect(prompt.endsWith('\nAnswer:')).toBe(true);
+      expect(prompt).not.toContain(CONCISE_ANSWER_NOTE);
+    }
+    for (const prompt of [
+      renderLongMemEvalPrompt(task, notes, 'transcript', 'concise'),
+      renderLongMemEvalPrompt(task, notes, 'memory-only', 'concise'),
+      renderLocomoPrompt(loco, notes, 'transcript', 'concise'),
+      renderLocomoPrompt(loco, notes, 'memory-only', 'concise'),
+    ]) {
+      expect(prompt.endsWith(`\n${CONCISE_ANSWER_NOTE}\nAnswer:`)).toBe(true);
+      expect(prompt).toContain('Answer with only the shortest words or phrase');
+    }
   });
 
   it('parses non-empty replies and refuses blank ones', () => {

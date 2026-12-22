@@ -35,7 +35,7 @@ on:
         required: false
         default: '0'
       memory_layer:
-        description: 'Memory arm: none, cortex (R377), or a preset (cortex-memory-session, cortex-notes, cortex-notes-stem, cortex-notes-session, cortex-notes-session-stem)'
+        description: 'Memory arm: none, cortex (R377), or a preset from CORTEX_ARM_PRESETS (cortex-memory-session, cortex-notes, cortex-notes-stem, cortex-notes-session, cortex-notes-session-stem, cortex-notes-stem-window, cortex-notes-stem-concise, cortex-notes-stem-window-concise, cortex-memory-concise)'
         required: false
         default: 'none'
       deadline_min:

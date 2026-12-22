@@ -5,10 +5,10 @@
   "scanned": 415,
   "totals": {
     "modules": 415,
-    "lines": 162057,
+    "lines": 162227,
     "adapterLines": 1956,
-    "deferredLines": 44011,
-    "coupledShare": 0.2829
+    "deferredLines": 44129,
+    "coupledShare": 0.2833
   },
   "layers": [
     {
@@ -51,9 +51,9 @@
       "layer": "eval",
       "productionModules": 274,
       "modules": 274,
-      "lines": 122229,
+      "lines": 122399,
       "adapterLines": 0,
-      "deferredLines": 43187,
+      "deferredLines": 43305,
       "coupled": 62
     },
     {
@@ -526,7 +526,7 @@
       "pkg": "eval",
       "module": "memory-lane-cortex-arm",
       "path": "packages/microglia/src/eval/memory-lane-cortex-arm.ts",
-      "lines": 387,
+      "lines": 505,
       "words": [
         "sqlite"
       ],
@@ -1335,5 +1335,5 @@
       "detail": "84 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 162057 production lines across 415 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 162227 production lines across 415 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
 }

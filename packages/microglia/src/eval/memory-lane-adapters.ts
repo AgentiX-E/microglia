@@ -336,11 +336,29 @@ export function renderMemoryOnlyNotes(pack: MemoryLanePack): string {
   return pack.rendered.trim() === '' ? '(no notes were retrieved)' : pack.rendered.trim();
 }
 
+/**
+ * How the answer is asked for: free-form prose (`plain`) or the shortest answer phrase (`concise`).
+ *
+ * The style is part of the harness, not of the retriever: LoCoMo's official metric is a token F1
+ * against a short gold phrase, so an answer that states the right fact in a full sentence is scored
+ * on precision against words the gold never had. R378's LoCoMo arms answered correctly and lost
+ * between 0.15 and 0.67 F1 to explanation, which is a property of how the harness used the reply
+ * rather than of what it remembered. The style is declared on the arm preset and recorded through
+ * the arm name, so a `concise` reading is only ever compared with another `concise` reading.
+ */
+export type AnswerStyle = 'plain' | 'concise';
+
+/** The sentence a `concise` prompt carries above `Answer:`; identical in both lanes and both evidence modes. */
+export const CONCISE_ANSWER_NOTE =
+  'Answer with only the shortest words or phrase that answers the question, taken from the text above. Do not write a sentence or explanation.';
+
 export function renderLongMemEvalPrompt(
   task: LongMemEvalTask,
   pack: MemoryLanePack,
   evidence: MemoryLaneEvidence = 'transcript',
+  style: AnswerStyle = 'plain',
 ): string {
+  const tail = style === 'concise' ? [CONCISE_ANSWER_NOTE, 'Answer:'] : ['Answer:'];
   if (evidence === 'memory-only') {
     return [
       'You are answering a question about a long conversation between a user and an assistant, using only notes remembered from it.',
@@ -349,7 +367,7 @@ export function renderLongMemEvalPrompt(
       renderMemoryOnlyNotes(pack),
       '',
       `Question (asked at ${task.questionDate}): ${task.question}`,
-      'Answer:',
+      ...tail,
     ].join('\n');
   }
   const lines = [
@@ -360,7 +378,7 @@ export function renderLongMemEvalPrompt(
     ...renderPack(pack),
     '',
     `Question (asked at ${task.questionDate}): ${task.question}`,
-    'Answer:',
+    ...tail,
   ];
   return lines.join('\n');
 }
@@ -369,7 +387,9 @@ export function renderLocomoPrompt(
   task: LocomoTask,
   pack: MemoryLanePack,
   evidence: MemoryLaneEvidence = 'transcript',
+  style: AnswerStyle = 'plain',
 ): string {
+  const tail = style === 'concise' ? [CONCISE_ANSWER_NOTE, 'Answer:'] : ['Answer:'];
   if (evidence === 'memory-only') {
     return [
       'You are answering a question about a long conversation between two people, using only notes remembered from it.',
@@ -378,7 +398,7 @@ export function renderLocomoPrompt(
       renderMemoryOnlyNotes(pack),
       '',
       `Question: ${task.question}`,
-      'Answer:',
+      ...tail,
     ].join('\n');
   }
   const lines = [
@@ -389,7 +409,7 @@ export function renderLocomoPrompt(
     ...renderPack(pack),
     '',
     `Question: ${task.question}`,
-    'Answer:',
+    ...tail,
   ];
   return lines.join('\n');
 }

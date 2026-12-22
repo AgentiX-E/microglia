@@ -23,6 +23,7 @@ import { createHash } from 'node:crypto';
 import { EmbeddedMemory, MemoryJournal } from '../memory/index.js';
 import {
   CORTEX_ARM_PRESETS,
+  cortexArmPresetOf,
   cortexLanePack,
   ingestLaneTask,
   laneChunks,
@@ -59,6 +60,10 @@ export type RecallArmRecord = {
   readonly stemming: boolean;
   readonly limit: number;
   readonly maxChars: number;
+  /** Present only for arms that render neighbour turns; absent keeps R378 records byte-identical. */
+  readonly window?: number;
+  /** Present only for arms that ask for a concise answer. */
+  readonly style?: string;
   readonly packs: readonly RecallTaskRecord[];
   readonly totals: {
     readonly tasks: number;
@@ -174,6 +179,8 @@ function summarizeArm(preset: CortexArmPreset, packs: readonly RecallTaskRecord[
     stemming: preset.stemming,
     limit: preset.limit,
     maxChars: preset.maxChars,
+    ...(preset.window === undefined ? {} : { window: preset.window }),
+    ...(preset.style === undefined ? {} : { style: preset.style }),
     packs,
     totals: {
       tasks: taskCount,
@@ -192,27 +199,26 @@ function summarizeArm(preset: CortexArmPreset, packs: readonly RecallTaskRecord[
 async function recallLane(
   lane: typeof LONG_MEM_EVAL_LANE | typeof LOCOMO_LANE,
   fixtureText: string,
+  presets: readonly CortexArmPreset[],
 ): Promise<RecallLaneRecord> {
   const document = JSON.parse(fixtureText) as unknown;
   const tasks: readonly CortexLaneTask[] =
     lane === LONG_MEM_EVAL_LANE ? longMemEvalTasks(document) : locomoTasks(document);
-  const packsByArm = new Map<string, RecallTaskRecord[]>(
-    CORTEX_ARM_PRESETS.map((preset) => [preset.name, []]),
-  );
-  const granularities: readonly LaneGranularity[] = [
-    ...new Set(CORTEX_ARM_PRESETS.map((preset) => preset.granularity)),
-  ];
+  const packsByArm = new Map<string, RecallTaskRecord[]>(presets.map((preset) => [preset.name, []]));
+  const granularities: readonly LaneGranularity[] = [...new Set(presets.map((preset) => preset.granularity))];
   for (const task of tasks) {
     for (const granularity of granularities) {
       const memory = await EmbeddedMemory.open(new MemoryJournal());
       try {
         await ingestLaneTask(memory, task, granularity);
-        for (const preset of CORTEX_ARM_PRESETS) {
+        for (const preset of presets) {
           if (preset.granularity !== granularity) continue;
           const pack = await cortexLanePack(memory, task, {
             limit: preset.limit,
             maxChars: preset.maxChars,
             stemming: preset.stemming,
+            granularity: preset.granularity,
+            ...(preset.window === undefined ? {} : { window: preset.window }),
           });
           packsByArm.get(preset.name)!.push(recallOfPack(task, preset, pack));
         }
@@ -225,24 +231,43 @@ async function recallLane(
     lane,
     fixtureSha256: sha256Hex(fixtureText),
     tasks: tasks.length,
-    arms: CORTEX_ARM_PRESETS.map((preset) => summarizeArm(preset, packsByArm.get(preset.name)!)),
+    arms: presets.map((preset) => summarizeArm(preset, packsByArm.get(preset.name)!)),
   };
 }
 
-/** Build the full recall record: both lanes, every preset in `CORTEX_ARM_PRESETS` order. */
+/**
+ * Build the recall record: both lanes, the named presets in the order given.
+ *
+ * The preset list defaults to every arm in `CORTEX_ARM_PRESETS`, which is what a new record writes.
+ * A stored record names the arms it measured, and checking one rebuilds exactly those arms, so a
+ * record written before a later arm existed still replays byte for byte rather than drifting when the
+ * registry grows.
+ */
 export async function buildMemoryLaneRecallRecord(
   longMemEvalText: string,
   locomoText: string,
+  presets: readonly CortexArmPreset[] = CORTEX_ARM_PRESETS,
 ): Promise<MemoryLaneRecallRecord> {
   return {
     schema: MEMORY_LANE_RECALL_SCHEMA,
     metric: MEMORY_LANE_RECALL_METRIC,
     lanes: [
-      await recallLane(LONG_MEM_EVAL_LANE, longMemEvalText),
-      await recallLane(LOCOMO_LANE, locomoText),
+      await recallLane(LONG_MEM_EVAL_LANE, longMemEvalText, presets),
+      await recallLane(LOCOMO_LANE, locomoText, presets),
     ],
     limitations: RECALL_LIMITATIONS,
   };
+}
+
+/** The presets a stored record names, in the order its first lane lists them. */
+export function recordedRecallPresets(stored: MemoryLaneRecallRecord): readonly CortexArmPreset[] {
+  const first = stored.lanes[0];
+  if (first === undefined) throw new RangeError('recall record carries no lane');
+  return first.arms.map((arm) => {
+    const preset = cortexArmPresetOf(arm.arm);
+    if (preset === undefined) throw new RangeError(`recall record names unknown arm: ${arm.arm}`);
+    return preset;
+  });
 }
 
 /** One summary line per lane and arm, plus one line per task, for a run's readback. */

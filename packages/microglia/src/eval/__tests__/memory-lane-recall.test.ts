@@ -8,6 +8,8 @@ import {
   buildMemoryLaneRecallRecord,
   memoryLaneRecallLines,
   recallOfPack,
+  recordedRecallPresets,
+  type MemoryLaneRecallRecord,
 } from '../memory-lane-recall.js';
 
 const LONG_MEM_FIXTURE = resolve(__dirname, '../../../../../eval/fixtures/lanes/longmemeval-oracle-sample.json');
@@ -227,14 +229,54 @@ describe('the recall record over the committed fixtures', () => {
     }
   });
 
-  it('matches the stored R378 record byte for byte', async () => {
+  it('matches the stored R378 record byte for byte under the arms it names', async () => {
     const stored = JSON.parse(
       readFileSync(resolve(__dirname, '../../../../../eval/results/poc-memory-lane-recall-r378.json'), 'utf8'),
-    ) as unknown;
+    ) as MemoryLaneRecallRecord;
     const built = await buildMemoryLaneRecallRecord(
       readFileSync(LONG_MEM_FIXTURE, 'utf8'),
       readFileSync(LOCOMO_FIXTURE, 'utf8'),
+      recordedRecallPresets(stored),
     );
     expect(JSON.stringify(stored)).toBe(JSON.stringify(built));
+    expect(stored.lanes[0]!.arms).toHaveLength(6);
+  });
+
+  it('records the window and style fields only on the arms that set them', async () => {
+    const record = await buildMemoryLaneRecallRecord(
+      readFileSync(LONG_MEM_FIXTURE, 'utf8'),
+      readFileSync(LOCOMO_FIXTURE, 'utf8'),
+    );
+    const locomo = record.lanes[1]!;
+    const armOf = (name: string) => locomo.arms.find((arm) => arm.arm === name)!;
+    expect(armOf('cortex-notes-stem')).not.toHaveProperty('window');
+    expect(armOf('cortex-notes-stem')).not.toHaveProperty('style');
+    expect(armOf('cortex-notes-stem-window').window).toBe(1);
+    expect(armOf('cortex-notes-stem-window-concise').style).toBe('concise');
+    const window = armOf('cortex-notes-stem-window');
+    const session = armOf('cortex-notes-session-stem');
+    expect(window.totals.covered).toBeGreaterThanOrEqual(4);
+    expect(window.totals.meanPackChars).toBeLessThan(session.totals.meanPackChars / 2);
+    expect(window.packs.find((pack) => pack.id === 'conv-26:q3')?.covered).toBe(true);
+  });
+
+  it('reads the presets a stored record names and refuses a record that names none or an unknown arm', () => {
+    const record = {
+      schema: 'microglia.memory-lane-recall/1',
+      metric: 'memory-lane-recall@evidence-coverage/1',
+      lanes: [
+        { lane: 'locomo10', fixtureSha256: 'x', tasks: 0, arms: [{ arm: 'cortex-notes-stem' }] },
+        { lane: 'longmemeval-s', fixtureSha256: 'y', tasks: 0, arms: [] },
+      ],
+      limitations: RECALL_LIMITATIONS,
+    } as unknown as MemoryLaneRecallRecord;
+    expect(recordedRecallPresets(record).map((preset) => preset.name)).toEqual(['cortex-notes-stem']);
+    const empty = { ...record, lanes: [] } as unknown as MemoryLaneRecallRecord;
+    expect(() => recordedRecallPresets(empty)).toThrow('recall record carries no lane');
+    const foreign = {
+      ...record,
+      lanes: [{ ...record.lanes[0]!, arms: [{ arm: 'cortex-unknown' }] }],
+    } as unknown as MemoryLaneRecallRecord;
+    expect(() => recordedRecallPresets(foreign)).toThrow('recall record names unknown arm: cortex-unknown');
   });
 });

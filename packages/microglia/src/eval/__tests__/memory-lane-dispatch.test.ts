@@ -1371,6 +1371,31 @@ describe('memory-only evidence arms', () => {
     );
   });
 
+  it('hashes the concise prompt for a concise arm and keeps the plain prompt for the default arm', () => {
+    const text = locomoFixture();
+    const locomoPack = { rendered: notesPack.rendered, ids: notesPack.ids };
+    const concise = buildMemoryLaneDispatchRecord(
+      specFor('locomo10', text, { arm: 'cortex-notes-stem-concise', evidence: 'memory-only', limit: 1 }),
+      text,
+      [{ taskId: 'conv-1:q0', answer: turn('adoption agencies'), pack: locomoPack }],
+      'completed',
+    );
+    const task = locomoTasks(JSON.parse(text) as unknown)[0]!;
+    expect(concise.items[0]?.promptSha256).toBe(sha(renderLocomoPrompt(task, locomoPack, 'memory-only', 'concise')));
+    expect(concise.items[0]?.promptSha256).not.toBe(
+      sha(renderLocomoPrompt(task, locomoPack, 'memory-only', 'plain')),
+    );
+    expect(concise.limitations[concise.limitations.length - 1]).toContain('style=concise');
+    expect(JSON.stringify(replayMemoryLaneDispatch(concise, text))).toBe(JSON.stringify(concise));
+    const plain = buildMemoryLaneDispatchRecord(
+      specFor('locomo10', text, { arm: 'cortex-notes-stem', evidence: 'memory-only', limit: 1 }),
+      text,
+      [{ taskId: 'conv-1:q0', answer: turn('adoption agencies'), pack: locomoPack }],
+      'completed',
+    );
+    expect(plain.items[0]?.promptSha256).toBe(sha(renderLocomoPrompt(task, locomoPack, 'memory-only')));
+  });
+
   it('refuses limitations for an arm it does not know', () => {
     expect(() => dispatchLimitations('cortex-mystery')).toThrow('unknown memory arm: cortex-mystery');
   });

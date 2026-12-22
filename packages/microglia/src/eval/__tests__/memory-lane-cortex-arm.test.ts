@@ -15,9 +15,11 @@ import {
   CORTEX_MEMORY_ARM,
   CORTEX_PACK_LIMIT,
   CORTEX_PACK_MAX_CHARS,
+  answerStyleOf,
   cortexArmPresetOf,
   cortexLanePack,
   ingestLaneTask,
+  laneChunkId,
   laneChunkItems,
   laneChunks,
   laneTurnItems,
@@ -27,6 +29,7 @@ import {
   openCortexLaneArm,
   openCortexLaneStorage,
   renderPackHits,
+  renderWindowedPack,
 } from '../memory-lane-cortex-arm.js';
 import {
   locomoTasks,
@@ -149,7 +152,49 @@ describe('memory arm presets and limitations', () => {
     expect(transcriptSession).not.toContain(
       'the transcript is withheld in this arm: the rendered memory notes are the only evidence the answer sees',
     );
+    const windowed = memoryArmLimitations('cortex-notes-stem-window');
+    expect(windowed[windowed.length - 1]).toBe(
+      "this arm's configuration: granularity=turn retrieval=stemmed limit=8 maxChars=4000 window=1",
+    );
+    const concise = memoryArmLimitations('cortex-notes-stem-concise');
+    expect(concise[concise.length - 1]).toBe(
+      "this arm's configuration: granularity=turn retrieval=stemmed limit=8 maxChars=4000 style=concise",
+    );
+    const both = memoryArmLimitations('cortex-notes-stem-window-concise');
+    expect(both[both.length - 1]).toBe(
+      "this arm's configuration: granularity=turn retrieval=stemmed limit=8 maxChars=4000 window=1 style=concise",
+    );
+    const transcriptConcise = memoryArmLimitations('cortex-memory-concise');
+    expect(transcriptConcise).toHaveLength(4);
+    expect(transcriptConcise[transcriptConcise.length - 1]).toContain('style=concise');
     expect(() => memoryArmLimitations('cortex-unknown')).toThrow('unknown memory arm: cortex-unknown');
+  });
+
+  it('reads the answer style from the arm name and defaults absent or unknown arms to plain', () => {
+    expect(answerStyleOf('cortex-notes-stem-window-concise')).toBe('concise');
+    expect(answerStyleOf('cortex-memory-concise')).toBe('concise');
+    expect(answerStyleOf('cortex-memory')).toBe('plain');
+    expect(answerStyleOf('cortex-notes-stem-window')).toBe('plain');
+    expect(answerStyleOf('no-memory-baseline')).toBe('plain');
+  });
+
+  it('names the window and concise arms as separate presets in registry order', () => {
+    expect(CORTEX_ARM_NAMES).toEqual([
+      'cortex-memory',
+      'cortex-memory-session',
+      'cortex-notes',
+      'cortex-notes-stem',
+      'cortex-notes-session',
+      'cortex-notes-session-stem',
+      'cortex-notes-stem-window',
+      'cortex-notes-stem-concise',
+      'cortex-notes-stem-window-concise',
+      'cortex-memory-concise',
+    ]);
+    expect(cortexArmPresetOf('cortex-notes-stem-window')?.window).toBe(1);
+    expect(cortexArmPresetOf('cortex-notes-stem-window')?.style).toBeUndefined();
+    expect(cortexArmPresetOf('cortex-memory-concise')?.evidence).toBe('transcript');
+    expect(laneChunkId('t', 7)).toBe('t#m0007');
   });
 });
 
@@ -482,6 +527,133 @@ describe('session chunking and stemmed retrieval', () => {
       expect(pack.rendered).toContain('Ann: Researching adoption agencies. [D1:2 @ 1:57 pm on 8 May, 2023] Ann: The weather was lovely.');
       const rows = await storage.query<CortexMemoryValue>(CORTEX_MEMORY_TABLE);
       expect(rows).toHaveLength(1);
+    } finally {
+      await arm.close();
+    }
+  });
+});
+
+describe('neighbour-window packs', () => {
+  const hit = (id: string, statement: string): SearchHit => ({
+    item: {
+      id,
+      statement,
+      kind: 'exemplar',
+      namespace: 'q-1',
+      scope: { task: CORTEX_LANE_TASK },
+      status: 'active',
+      confidence: 1,
+      trust: 0.95,
+      tier: 'host-asserted',
+      createdAt: 1,
+      updatedAt: 1,
+      evidence: [],
+      dedupeKey: id,
+    } as unknown as KnowledgeItem,
+    lexical: 1,
+    score: 1,
+  });
+
+  it('adds the turns on both sides of a hit and clips the window at its session boundary', () => {
+    const task = lmeTask({
+      history: [
+        { role: 'user', content: 'One.', at: '2023/05/19 (Fri) 10:00', sessionId: 's1' },
+        { role: 'user', content: 'Two.', at: '2023/05/19 (Fri) 10:01', sessionId: 's1' },
+        { role: 'user', content: 'Three.', at: '2023/05/19 (Fri) 10:02', sessionId: 's2' },
+        { role: 'user', content: 'Four.', at: '2023/05/19 (Fri) 10:03', sessionId: 's1' },
+      ],
+    });
+    const pack = renderWindowedPack(task, [hit('q-1#m0001', 'Two.')], 1);
+    expect(pack.ids).toEqual(['q-1#m0000', 'q-1#m0001']);
+    expect(pack.rendered.split('\n')).toHaveLength(2);
+    expect(pack.rendered).toContain('(s1) user: One.');
+    expect(pack.rendered).toContain('(s1) user: Two.');
+    expect(pack.rendered).not.toContain('Three.');
+    const across = renderWindowedPack(task, [hit('q-1#m0003', 'Four.')], 1);
+    expect(across.ids).toEqual(['q-1#m0003']);
+  });
+
+  it('renders each turn once across overlapping hits and stops before the budget', () => {
+    const task = locomoTask({
+      question: 'What did Ann say?',
+      history: [
+        { role: 'user', content: 'First turn.', at: '1:56 pm on 8 May, 2023', sessionId: 'session_1', diaId: 'D1:1', speaker: 'Ann' },
+        { role: 'user', content: 'Second turn.', at: '1:56 pm on 8 May, 2023', sessionId: 'session_1', diaId: 'D1:2', speaker: 'Ann' },
+        { role: 'user', content: 'Third turn.', at: '1:56 pm on 8 May, 2023', sessionId: 'session_1', diaId: 'D1:3', speaker: 'Ann' },
+      ],
+    });
+    const overlapping = renderWindowedPack(
+      task,
+      [hit('conv-1:q0#m0000', 'First turn.'), hit('conv-1:q0#m0002', 'Third turn.')],
+      1,
+    );
+    expect(overlapping.ids).toEqual(['conv-1:q0#m0000', 'conv-1:q0#m0001', 'conv-1:q0#m0002']);
+    expect(overlapping.rendered.match(/Second turn\./g)).toHaveLength(1);
+    const tight = renderWindowedPack(task, [hit('conv-1:q0#m0001', 'Second turn.')], 1, 60);
+    expect(tight.rendered).toBe('- [D1:1 @ 1:56 pm on 8 May, 2023] Ann: First turn.');
+    expect(tight.ids).toEqual(['conv-1:q0#m0000']);
+    expect(renderWindowedPack(task, [], 1)).toEqual({ rendered: '', ids: [] });
+  });
+
+  it('refuses a bad window, a bad budget and an id that is not a turn of the task', () => {
+    const task = locomoTask();
+    expect(() => renderWindowedPack(task, [], -1)).toThrow('window must be a non-negative integer');
+    expect(() => renderWindowedPack(task, [], 0.5)).toThrow('window must be a non-negative integer');
+    expect(() => renderWindowedPack(task, [], 1, -1)).toThrow('maxChars must be a non-negative integer');
+    expect(() => renderWindowedPack(task, [hit('other#m0000', 'x')], 1)).toThrow('does not belong to task conv-1:q0');
+    expect(() => renderWindowedPack(task, [hit('conv-1:q0#mzz', 'x')], 1)).toThrow('carries no chunk index');
+  });
+
+  it('serves the neighbouring answer turn beside a matched question turn through the ledger', async () => {
+    const task = locomoTask({
+      question: 'Anything you are excited about in the adoption process?',
+      evidence: ['D1:2'],
+      history: [
+        { role: 'user', content: 'Anything you are excited about in the adoption process?', at: '1:14 pm on 25 May, 2023', sessionId: 'session_1', diaId: 'D1:1', speaker: 'Mel' },
+        { role: 'user', content: 'I am thrilled to make a family for kids who need one.', at: '1:14 pm on 25 May, 2023', sessionId: 'session_1', diaId: 'D1:2', speaker: 'Ann' },
+      ],
+    });
+    const memory = await EmbeddedMemory.open(new MemoryJournal());
+    try {
+      await ingestLaneTask(memory, task, 'turn');
+      const plain = await cortexLanePack(memory, task, { stemming: true });
+      const windowed = await cortexLanePack(memory, task, { stemming: true, window: 1 });
+      expect(plain.ids).toEqual(['conv-1:q0#m0000']);
+      expect(plain.rendered).not.toContain('thrilled');
+      expect(windowed.ids).toEqual(['conv-1:q0#m0000', 'conv-1:q0#m0001']);
+      expect(windowed.rendered).toContain('thrilled to make a family');
+      expect(windowed.rendered.startsWith('- [D1:1')).toBe(true);
+    } finally {
+      await memory.close();
+    }
+  });
+
+  it('ignores a window on a session-granularity store and serves the windowed preset through the arm', async () => {
+    const task = locomoTask({
+      question: 'What did she research?',
+      history: [
+        { role: 'user', content: 'Researching adoption agencies.', at: '1:56 pm on 8 May, 2023', sessionId: 'session_1', diaId: 'D1:1', speaker: 'Ann' },
+        { role: 'user', content: 'The weather was lovely.', at: '1:58 pm on 8 May, 2023', sessionId: 'session_1', diaId: 'D1:2', speaker: 'Ann' },
+      ],
+    });
+    const memory = await EmbeddedMemory.open(new MemoryJournal());
+    try {
+      await ingestLaneTask(memory, task, 'session');
+      const plain = await cortexLanePack(memory, task, { stemming: true, granularity: 'session' });
+      const ignored = await cortexLanePack(memory, task, { stemming: true, granularity: 'session', window: 1 });
+      expect(ignored).toEqual(plain);
+    } finally {
+      await memory.close();
+    }
+    const arm = await openCortexLaneArm({
+      storage: new InMemoryCortexStorage(),
+      preset: cortexArmPresetOf('cortex-notes-stem-window')!,
+    });
+    try {
+      const pack = await arm.packFor(task);
+      expect(arm.name).toBe('cortex-notes-stem-window');
+      expect(pack.ids).toEqual(['conv-1:q0#m0000', 'conv-1:q0#m0001']);
+      expect(pack.rendered).toContain('The weather was lovely.');
     } finally {
       await arm.close();
     }
