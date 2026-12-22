@@ -12537,3 +12537,104 @@ valid-time rather than collapsing to a single winner, and retrieval must be able
 "undetermined" with a reason instead of a confident guess. The deterministic 12-scenario replay in
 this gate is a partial-order simulator, not FC-PO and not an LLM run; the readback is a paper
 audit at zero call cost.
+
+## R372 - The monotonic retrieval paradox: stale support survives every revision (MRP readback)
+
+R371 showed that memory stores collapse conflicts to one winner. R372 isolates the mechanism that
+makes the collapse fail even without deletion or dependency rules: **candidate-local retrieval
+support is monotonic while conversational validity is not**. Extending a conversation can invalidate
+an earlier commitment, but it never lowers that commitment's relevance score unless the record is
+rewritten or the scorer reads the supersession relation. A superseded commitment therefore keeps its
+support, can stay ranked above its replacement, and can win the top-k context. arXiv 2612.28115v1
+**"Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term
+Conversations"** (Chi-Jen Wu, Jerry Chun-Wei Lin; submitted 2026-12-17; cs.AI; NeurIPS 2026 PALM
+Workshop; code https://github.com/cjwu/mrp) formalises this as the **Monotonic Retrieval Paradox
+(MRP)**, audits five scorers and two memory systems, and measures the failure end to end.
+
+**The three cases and the four-stage contract.** MRP-Hard has an explicit carrier utterance
+("Actually, let's switch to Y instead."). MRP-Soft has no explicit carrier but validity is inferable
+from wider context. MRP-Silent has no communicated evidence at all and is out of scope. Validity has
+four stages: detection, state transition, context construction and readout. Lemma 1 gives an
+identifiability boundary; Proposition 1 shows that under candidate-local scoring a revised item's
+score is unchanged; Proposition 2 gives an observation floor of (1 - Delta_H) / 2 that is strictly
+positive only for MRP-Soft; Proposition 4 shows conditional exactness for a closed-family single-slot
+process with zero embeddings and zero LLM calls.
+
+**Audited benchmarks (Table 3).** Six benchmarks are checked on seven features. No benchmark has a
+complete explicit carrier channel: explicit carrier is absent in 4, partial in 2 and yes in 0;
+superseded-value labels are yes in 1 (HaluMem), partial in 2 and absent in 3; provenance is
+LLM-simulated in 4, mixed in 1 and human in 1. The audit covers five scorers (all-MiniLM-L6-v2,
+bge-small-en-v1.5, cross-encoder ms-marco-MiniLM-L-6, Okapi BM25 k1=1.5 b=0.75, mxbai-embed-large-v1)
+and two memory systems: Mem0 2.0.1 with gpt-4o-mini-2024-07-18 extraction at temperature 0, and
+claude-haiku-4-5-20251001 answering at temperature 0 over a 50-turn candidate pool and top-5
+context.
+
+**Protocol 1 deterministic audit (Table 5).** 50 base conversations x 2 variants = 100 base units,
+crossed with 5 paraphrase families = **500 paired comparisons**, with 100 neutral histories. Cosine
+pointwise score is invariant to **1.4e-7** while rank moves in **45/500** comparisons (12 down, 33
+up); top-5 inclusion changes in **0/500**; witness / two-channel eligibility changes on all **100**
+detector-positive comparisons and none of the 400 detector-negative ones; neutral false positives
+are **0/100**. BM25 scores 0.41-2.23 with a drop of at most 0.032 against HC and 0.093 against HN
+(mean shift +0.007), so the equality case is exact for cosine scorers and the cross-encoder and
+within epsilon <= 0.093 for BM25. The regex carrier channel covers **1/5** template families (one
+fires 100/100, four fire 0/100), gives 20% threshold evidence coverage, carrier recall 16-21% at
+precision 1.0. Mem0 ingest-time narrative rewriting covers 5/5 tested families with a marker on
+30/30 items.
+
+**Mem0 stochastic arm (Table 6).** 30 items x 2 conditions x 3 replicates = 180 ingests, 10 items
+for calibration and 20 for test, 20,000 permutations. Four-dimensional entity presence gives RIS
+0.05 test vs 0.00 null (mean distance 0.63 vs 0.17, p=6.0e-4); the five-dimensional supersession
+marker gives RIS 0.70 vs 0.00 (1.63 vs 0.17, p=5.0e-5). Marker positives are 30/30 under HR
+[88.6,100], 0/30 under HN [0,11.4] and 20/20 on the held-out test split [83.9,100]. A bare
+commitment control fires on 19/30 items [45.5,78.1] (58/90 runs), versus 0/30 under HN and 30/30
+under HR.
+
+**Chain grid at depth m = 1/2/8 (Table 10, n=50 per cell).** End-to-end accuracy is cosine
+48/28/10%, witness (BAF) 54/44/24%, two-channel topical 54/46/32%, two-channel lexical 54/36/20%,
+slot overwrite 48/30/18% and Mem0 100/80/36%. Calibration (Table 8) shows near-zero relevance
+difference (mean -0.000/+0.005/+0.003; p5-p95 -0.089..0.134, -0.068..0.072, -0.063..0.074),
+history difference -1/-2/-2 for all 50 conversations, 0% positive delta h, and pure-relevance
+inversion in 52%/42%/52%.
+
+**Where the failure sits (Tables 2, 11 and the intervention).** Current-state coverage@5 at m=8
+drops to 48% (cosine), 74% (witness), 76% (two-channel) and 66% (Mem0), while Mem0
+superseded-value mention@5 stays 96-100%; Mem0 unresolved mentions rise 10% -> 42% -> 88%. Mem0
+answers at m=1/2/8 are correct/superseded/neither 100/0/0, 80/14/6 and 36/46/18. At m=8 the 23
+stale answers split into 15 context-absent and 8 in-context; 15/23 name the superseded value inside
+a finality narrative (7/8 in-context), and all 7 m=2 stale answers have the current value in
+context. A controlled context with only the current value reaches 88% (44/50); adding a bare
+superseded commitment turns 14/50 stale (+28pp [+16,+40], McNemar p=1.2e-4); upgrading to a finality
+narrative adds 6pp [-6,+18] (p=0.55); a stale-only context gives 50/50 stale answers.
+
+**Paired margins and metric blindness.** Mem0's margin over the zero-LLM two-channel rule falls
+from +46pp [+32,+60] at m=1 to +4pp [-14,+22] at m=8 (p=0.83). Two-channel separates from cosine at
+m=2 and m=8 (p<=0.012), witness at m=2 only (p=0.022), Mem0 at every depth (m=8 p=0.00098).
+Witness retrieval at m=8 gains Hit@1 +22pp [+12,+34] and Hit@3 +30pp [+18,+42] (p=6.1e-5). On
+PersonaMem (n=139) a +14.39pp Hit@5 gain produces only +0.7pp end-to-end; cosine at m=1 gives 22%
+superseded-value and 30% both-values answers while contexts were not saved.
+
+**Per-revision snapshots and completeness.** Re-ingesting 50 conversations step by step stores
+400/400 revisions. Among 37 fully marked conversations only 2 answer correctly, 24 serve a
+superseded value and 11 abstain or enumerate; the 13 conversations that miss a marker contribute
+the remaining 8 of 32 stale answers, and coverage@5 is 21/50. Records are pairwise local-final
+assertions with no chain order; the top-5 is an unordered subset. Against p_cal=0.16 (8/50),
+observed carrier completeness is 16%/10%/0% at m=1/2/8 versus independent predictions
+16%/2.6%/4e-7 (m=2 posterior-predictive tail 0.057), while last-carrier detection stays
+16%/18%/12%. A closed-family single-slot oracle scores 100% [92.9,100] at all depths with zero
+embeddings, zero LLM calls and two integrity checks.
+
+**Escape routes and compaction (Tables 4 and Appendix D).** Seven mechanisms are listed, five exit
+candidate-local scoring; four have measured failure surfaces (latest-value overwrite 16/18/12% state
+correctness, extraction memory 46% stale, compaction 0/10, generation-time resolution +28pp
+interference) and three remain untested or external. Compaction over 10 HorizonBench conversations
+of 3,263-4,336 turns keeping 400 recent turns yields 0/10 summaries naming either value (8 never
+touch the dimension, 2 unrelated keyword matches).
+
+**What this means for microglia.** A relevance score cannot carry validity. Memory needs an
+explicit validity channel (recognized carrier, ordered transition, revision-aware context
+construction), and retrieval must be allowed to filter superseded items before ranking instead of
+asking the reader to resolve conflicts after retrieval. The zero-call gate recomputes all 64 Wilson
+95% intervals (maximum stored-rounding residual 0.04939), all table reconciliations and a
+12-scenario deterministic mechanism replay (closed-family slot 8 correct / 0 wrong / 4 abstain,
+candidate-local 4/8/0, unordered snapshot top-1 2/10/0). This is a paper readback, not a microglia
+leaderboard submission.

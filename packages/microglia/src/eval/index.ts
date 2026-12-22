@@ -3661,3 +3661,4 @@ export * from './derived-memory-maintenance-gate.js';
 export * from './long-horizon-experience-gate.js';
 export * from './environment-drift-repair-gate.js';
 export * from './certmem-certain-answer-gate.js';
+export * from './monotonic-retrieval-gate.js';

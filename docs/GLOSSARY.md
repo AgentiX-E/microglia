@@ -5562,3 +5562,58 @@ clear it, while five of six primary tests are significant after Holm.
   episodes, 6 policies and 3 write orders; CertMem 12 correct / 0 wrong, CertMem-no-rules 9/0/3,
   total priority 8/4, newest-arrival and newest-valid-time 2/7/3, always-abstain 5 correct / 7
   abstain, with 5 undetermined gold cases.
+
+## R372 - Monotonic retrieval paradox terms
+
+- **Monotonic Retrieval Paradox (MRP).** The mismatch between non-monotonic conversational
+  validity (a later utterance can make an earlier commitment invalid) and monotonic
+  candidate-local retrieval support (extending history never lowers an item's score unless the
+  record is rewritten or the scorer reads supersession).
+- **MRP-Hard.** The case with an explicit carrier utterance that marks a revision, such as
+  "Actually, let's switch to Y instead."
+- **MRP-Soft.** The case with no explicit carrier but validity inferable from wider context. It is
+  the only case where Proposition 2's observation floor (1 - Delta_H) / 2 is strictly positive.
+- **MRP-Silent.** The case with no communicated evidence of the revision; outside the paper's
+  scope.
+- **Validity contract.** The four stages a system must get right: detection of a revision, state
+  transition, context construction and readout.
+- **Candidate-local scoring.** A scorer that reads only the candidate-query pair. Adding turns to
+  history does not change the candidate's score, so an invalidated commitment retains support.
+- **RIS (Retraction Intervention Sensitivity).** The fraction of paired stored-state distances
+  above a calibrated noise threshold between HN and HR conditions; reported as 4-dimensional entity
+  presence and 5-dimensional supersession marker.
+- **Witness (BAF) and two-channel rule.** A retraction-aware filter built on a bipolar argumentation
+  framework (witness) and a direct admissibility cutoff sharing the same regex carrier detector
+  (two-channel topical or lexical). The regex channel covers 1/5 template families at 20%
+  threshold evidence coverage and 16-21% carrier recall at precision 1.0.
+- **Slot overwrite.** An ingest-time local slot update filtered against the tracked value; it exits
+  candidate-local scoring but reaches only 16/18/12% state correctness at m=1/2/8.
+- **Chain depth m.** The number of successive revisions of one commitment in a synthetic
+  conversation; the main grid uses m = 1, 2 and 8 with n=50 conversations per cell and top-5
+  context.
+- **Current-state coverage@5 / superseded-value mention@5.** Whether the top-5 context contains the
+  current value, and whether it contains any superseded value (a mention is weaker than leakage
+  because a current supersession narrative can name the old value).
+- **Unresolved mention.** A retrieved Mem0 memory that names a superseded value without also
+  naming the current value or a change marker (change, switch, instead, no longer, update); rises
+  10% -> 42% -> 88% at m=1/2/8.
+- **Finality narrative.** A consolidated memory that asserts a superseded value as the final choice;
+  at m=8 it contains 15 of 23 stale answers and 7 of 8 in-context losses.
+- **Completeness diagnostic.** Comparing the fraction of conversations where every carrier fires
+  the shared regex detector against the independent reference p^m with p_cal=0.16 (8/50); observed
+  16%/10%/0% vs predictions 16%/2.6%/4e-7.
+- **Escape route.** A method that exits candidate-local scoring: latest-value overwrite, extraction
+  memory, supersession graph, summarization/compaction, full-history prompting or generation-time
+  resolution. Seven are listed, five exit, four have measured failure surfaces.
+- **Per-revision snapshot.** Re-ingesting each segment and dumping the full store after every
+  revision; 400/400 revisions stored, 37 marked conversations yield 2 correct / 24 stale / 11
+  abstain-or-enumerate, 13 unmarked contribute 8 stale (32 total) and coverage@5 is 21/50.
+- **Closed-family single-slot exactness.** Proposition 4: one state variable, exact detection and
+  destination extraction from a finite carrier family, in-order processing and deterministic slot
+  readout return the current value at every depth (100% [92.9,100] at m=1/2/8 with zero embeddings
+  and zero LLM calls).
+- **Wilson 95% interval.** Recomputed with z=1.96 from integer counts for all 64 audit cells; the
+  maximum stored-rounding residual is 0.04939.
+- **Paired bootstrap and exact McNemar.** All between-method comparisons are paired on the same 50
+  conversations per depth, with a seeded 100,000-resample percentile bootstrap and an exact
+  two-sided McNemar test on discordant pairs.

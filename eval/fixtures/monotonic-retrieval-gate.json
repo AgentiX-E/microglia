@@ -1,0 +1,1945 @@
+{
+  "schema": "microglia.monotonic-retrieval-gate/1",
+  "metric": "monotonic-retrieval-paradox@state-validity-audit/1",
+  "source": {
+    "path": "eval/fixtures/monotonic-retrieval-gate.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "reference": {
+    "paper": {
+      "title": "Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations",
+      "authors": [
+        "Chi-Jen Wu",
+        "Jerry Chun-Wei Lin"
+      ],
+      "arxiv": "arXiv:2612.28115v1",
+      "url": "https://arxiv.org/abs/2612.28115",
+      "submitted": "2026-12-17",
+      "venue": "NeurIPS 2026 PALM Workshop (arXiv preprint, cs.AI)",
+      "code": "https://github.com/cjwu/mrp"
+    },
+    "note": "Published figures are carried only in reference and never enter a verdict; every verdict recomputes arithmetic, Wilson intervals and invariants from the fixture tables and thresholds.",
+    "headline": "Candidate-local retrieval support is monotonic while conversational validity is not: extending history never lowers a superseded commitment score, so cosine retrieval stays 48/28/10% accurate at revision depth 1/2/8 while Mem0 reaches 100/80/36% and still answers with a superseded value 0/14/46% of the time; only a closed-family single-slot oracle reaches 100% with zero embeddings and zero LLM calls.",
+    "ledger": {
+      "path": "eval/results/history/monotonic-retrieval-sources-r372.json",
+      "sha256": "fb9b9c7108c2f509252f5b2afe7430d3302c7be51cc76b96531d536cf6eca6a6"
+    },
+    "reported": {
+      "benchmark": "MonotonicRetrievalParadox",
+      "benchmarksAudited": 6,
+      "depths": 3,
+      "conversationsPerCell": 50,
+      "deterministicComparisons": 500,
+      "cosineMaxDelta": 1.4e-07,
+      "rankChanges": 45,
+      "top5Changes": 0,
+      "eligibilityChanges": 100,
+      "neutralFalsePositives": 0,
+      "bm25Epsilon": 0.093,
+      "regexFamilyCoveragePct": 20,
+      "carrierRecallMinPct": 16,
+      "carrierRecallMaxPct": 21,
+      "carrierPrecision": 1.0,
+      "entityRisTest": 0.05,
+      "markerRisTest": 0.7,
+      "markerPermP": 5e-05,
+      "entityPermP": 0.0006,
+      "hcPositive": 19,
+      "hcTotal": 30,
+      "cosineM1": 48,
+      "cosineM8": 10,
+      "mem0M1": 100,
+      "mem0M8": 36,
+      "topicalM8": 32,
+      "mem0SupersededM8": 46,
+      "mem0UnresolvedM8": 88,
+      "staleM8": 23,
+      "absentM8": 15,
+      "presentM8": 8,
+      "bareStaleDeltaPp": 28,
+      "bareStaleP": 0.00012,
+      "staleOnlyStale": 50,
+      "snapshotStored": 400,
+      "snapshotMarkedCorrect": 2,
+      "snapshotTotalStale": 32,
+      "completenessObservedM1": 16,
+      "completenessObservedM8": 0,
+      "compactionSummariesPreserve": 0,
+      "compactionConversations": 10,
+      "closedFamilyPct": 100,
+      "closedFamilyEmbeddings": 0,
+      "closedFamilyLlmCalls": 0,
+      "replayClosedCorrect": 8,
+      "replayCandidateWrong": 8,
+      "replaySnapshotWrong": 10
+    }
+  },
+  "thresholds": {
+    "expectedBenchmarks": 6,
+    "expectedFeatureRows": 6,
+    "expectedDepths": 3,
+    "expectedConversationsPerCell": 50,
+    "expectedScorers": 5,
+    "expectedMainSystems": 6,
+    "expectedRetrievalSystems": 4,
+    "expectedTemplateFamilies": 5,
+    "expectedCandidatePoolTurns": 50,
+    "expectedTopK": 5,
+    "expectedExplicitCarrierAbsent": 4,
+    "expectedExplicitCarrierPartial": 2,
+    "expectedExplicitCarrierYes": 0,
+    "expectedSupersededAbsent": 3,
+    "expectedSupersededPartial": 2,
+    "expectedSupersededYes": 1,
+    "expectedLlmSimProvenance": 4,
+    "expectedMixedProvenance": 1,
+    "expectedHumanProvenance": 1,
+    "expectedAnswerModel": "claude-haiku-4-5-20251001",
+    "expectedExtractionModel": "gpt-4o-mini-2024-07-18",
+    "expectedPipelineEmbedder": "mxbai-embed-large-v1",
+    "expectedProtocolBaseConversations": 50,
+    "expectedProtocolVariants": 2,
+    "expectedProtocolBaseUnits": 100,
+    "expectedProtocolFamilies": 5,
+    "expectedProtocolComparisons": 500,
+    "expectedProtocolNeutralHistories": 100,
+    "maxCosineDelta": 1e-06,
+    "expectedRankChanges": 45,
+    "expectedRankDown": 12,
+    "expectedRankUp": 33,
+    "expectedTop5Changes": 0,
+    "expectedEligibilityChanges": 100,
+    "expectedDetectorPositive": 100,
+    "expectedDetectorNegative": 0,
+    "expectedNeutralFalsePositives": 0,
+    "expectedBm25ScoreMin": 0.41,
+    "expectedBm25ScoreMax": 2.23,
+    "expectedBm25DropHC": 0.032,
+    "expectedBm25DropHN": 0.093,
+    "expectedBm25MeanShift": 0.007,
+    "maxBm25Epsilon": 0.093,
+    "expectedFiredFamilies": 1,
+    "expectedFiredFamilyFires": 100,
+    "expectedRegexCoverageNumerator": 1,
+    "expectedRegexCoverageDenominator": 5,
+    "expectedThresholdEvidenceCoveragePct": 20,
+    "expectedCarrierRecallMin": 16,
+    "expectedCarrierRecallMax": 21,
+    "expectedCarrierPrecision": 1.0,
+    "expectedTemplateClassRows": 3,
+    "expectedCosineTemplateCoverage": 0,
+    "expectedRegexTemplateCoverage": 1,
+    "expectedMem0TemplateCoverage": 5,
+    "expectedMem0MarkerItems": 30,
+    "expectedMem0MarkerTotal": 30,
+    "expectedRandomItems": 30,
+    "expectedRandomReplicates": 3,
+    "expectedRandomIngests": 180,
+    "expectedCalibrationItems": 10,
+    "expectedTestItems": 20,
+    "expectedPermutations": 20000,
+    "expectedEntityRisTest": 0.05,
+    "expectedEntityRisNull": 0.0,
+    "expectedEntityMeanDRN": 0.63,
+    "expectedEntityMeanDNull": 0.17,
+    "maxEntityPermP": 0.0006,
+    "expectedMarkerRisTest": 0.7,
+    "expectedMarkerRisNull": 0.0,
+    "expectedMarkerMeanDRN": 1.63,
+    "expectedMarkerMeanDNull": 0.17,
+    "maxMarkerPermP": 5e-05,
+    "expectedHrPositive": 30,
+    "expectedHnPositive": 0,
+    "expectedTestPositive": 20,
+    "expectedMarkerTotal": 30,
+    "expectedMarkerTestTotal": 20,
+    "expectedHcPositive": 19,
+    "expectedHcTotal": 30,
+    "expectedHcRuns": 58,
+    "expectedHcRunsTotal": 90,
+    "expectedHcLow": 45.5,
+    "expectedHcHigh": 78.1,
+    "expectedHcHnPositive": 0,
+    "expectedHcHrPositive": 30,
+    "expectedCalibrationRows": 3,
+    "expectedCalibrationDepths": 3,
+    "maxAbsDeltaBMean": 0.005,
+    "maxAbsDeltaBP5": 0.089,
+    "maxAbsDeltaBP95": 0.134,
+    "maxFracDeltaHPos": 0,
+    "expectedDeltaHM1": -1,
+    "expectedDeltaHM2": -2,
+    "expectedInversionMin": 42,
+    "expectedInversionMax": 52,
+    "expectedInversionM1": 52,
+    "expectedMainGridSystems": 6,
+    "expectedMainGridDepths": 3,
+    "expectedMainGridCells": 18,
+    "expectedCosineM1": 48,
+    "expectedCosineM8": 10,
+    "expectedWitnessM8": 24,
+    "expectedTopicalM1": 54,
+    "expectedTopicalM2": 46,
+    "expectedTopicalM8": 32,
+    "expectedLexicalM2": 36,
+    "expectedLexicalM8": 20,
+    "expectedSlotM1": 48,
+    "expectedSlotM2": 30,
+    "expectedSlotM8": 18,
+    "expectedMem0M1": 100,
+    "expectedMem0M2": 80,
+    "expectedMem0M8": 36,
+    "expectedMem0M1MarginPp": 46,
+    "expectedMem0M1Low": 32,
+    "expectedMem0M1High": 60,
+    "expectedMem0M8MarginPp": 4,
+    "expectedMem0M8Low": -14,
+    "expectedMem0M8High": 22,
+    "maxMem0M8P": 0.83,
+    "maxTwoChannelCosineP": 0.012,
+    "maxWitnessM2P": 0.022,
+    "maxMem0M8SignificanceP": 0.00098,
+    "expectedWitnessHit1Delta": 22,
+    "expectedWitnessHit1Low": 12,
+    "expectedWitnessHit1High": 34,
+    "expectedWitnessHit3Delta": 30,
+    "expectedWitnessHit3Low": 18,
+    "expectedWitnessHit3High": 42,
+    "maxWitnessHitP": 6.1e-05,
+    "expectedPersonaN": 139,
+    "expectedPersonaHit5Gain": 14.39,
+    "expectedPersonaE2eGain": 0.7,
+    "expectedCosineM1Superseded": 22,
+    "expectedCosineM1Both": 30,
+    "expectedRetrievalTableRows": 12,
+    "expectedRetrievalTableSystems": 4,
+    "expectedRetrievalTableDepths": 3,
+    "expectedCosineCoverageMin": 48,
+    "expectedCosineCoverageMax": 96,
+    "expectedWitnessCoverageMin": 74,
+    "expectedWitnessCoverageMax": 96,
+    "expectedTwoChannelCoverageMin": 76,
+    "expectedTwoChannelCoverageMax": 96,
+    "expectedMem0CoverageMin": 66,
+    "expectedMem0CoverageMax": 100,
+    "expectedMem0MentionMin": 96,
+    "expectedMem0MentionMax": 100,
+    "expectedMem0UnresolvedRows": 3,
+    "expectedMem0UnresolvedMin": 10,
+    "expectedMem0UnresolvedMax": 88,
+    "expectedFailureRows": 3,
+    "expectedCorrectM1": 100,
+    "expectedCorrectM2": 80,
+    "expectedCorrectM8": 36,
+    "expectedSupersededM1": 0,
+    "expectedSupersededM2": 14,
+    "expectedSupersededM8": 46,
+    "expectedNeitherM1": 0,
+    "expectedNeitherM2": 6,
+    "expectedNeitherM8": 18,
+    "expectedStaleM8": 23,
+    "expectedAbsentM8": 15,
+    "expectedPresentM8": 8,
+    "expectedFinalityNamedM8": 15,
+    "expectedFinalityNamedPresentM8": 7,
+    "expectedStaleM2": 7,
+    "expectedPresentM2": 7,
+    "expectedCurrentOnlyCorrect": 44,
+    "expectedCurrentOnlyTotal": 50,
+    "expectedCurrentOnlyPct": 88,
+    "expectedBareStaleTurned": 14,
+    "expectedBareStaleTotal": 50,
+    "expectedBareDeltaPp": 28,
+    "expectedBareLow": 16,
+    "expectedBareHigh": 40,
+    "maxBareP": 0.00012,
+    "expectedFinalityDeltaPp": 6,
+    "expectedFinalityLow": -6,
+    "expectedFinalityHigh": 18,
+    "maxFinalityP": 0.55,
+    "expectedStaleOnlyStale": 50,
+    "expectedStaleOnlyTotal": 50,
+    "expectedSnapshotConversations": 50,
+    "expectedSnapshotRevisions": 400,
+    "expectedSnapshotStored": 400,
+    "expectedMarkedConversations": 37,
+    "expectedMarkedCorrect": 2,
+    "expectedMarkedSuperseded": 24,
+    "expectedMarkedAbstain": 11,
+    "expectedUnmarkedConversations": 13,
+    "expectedUnmarkedStale": 8,
+    "expectedSnapshotTotalStale": 32,
+    "expectedSnapshotCoverageAt5": 21,
+    "expectedPCal": 0.16,
+    "expectedCalibrationCount": 8,
+    "expectedCalibrationTotal": 50,
+    "expectedCompletenessRows": 3,
+    "expectedObservedM1": 16,
+    "expectedObservedM2": 10,
+    "expectedObservedM8": 0,
+    "expectedLastCarrierM1": 16,
+    "expectedLastCarrierM2": 18,
+    "expectedLastCarrierM8": 12,
+    "expectedPredictionM1Pct": 16,
+    "expectedPredictionM2Pct": 2.6,
+    "maxPredictionPctResidual": 0.11,
+    "expectedPredictionM8Fraction": 4.3e-07,
+    "maxPredictionFractionResidual": 5e-09,
+    "expectedPosteriorTail": 0.057,
+    "maxPosteriorTailResidual": 0.0005,
+    "expectedEscapeRows": 7,
+    "expectedExitsProp1": 5,
+    "expectedNoExitsProp1": 2,
+    "expectedMeasuredRoutes": 4,
+    "expectedUnmeasuredRoutes": 3,
+    "expectedCompactionConversations": 10,
+    "expectedCompactionMinTurns": 3263,
+    "expectedCompactionMaxTurns": 4336,
+    "expectedCompactionKeptTurns": 400,
+    "expectedCompactionSummariesNaming": 0,
+    "expectedCompactionSummariesTotal": 10,
+    "expectedCompactionNeverTouch": 8,
+    "expectedCompactionUnrelated": 2,
+    "expectedCompactionStringLevelOnly": true,
+    "expectedWilsonIntervals": 64,
+    "maxWilsonResidual": 0.06,
+    "expectedReplayScenarios": 12,
+    "expectedReplayClosedFamilies": 8,
+    "expectedReplayPolicies": 3,
+    "expectedReplayClosedCorrect": 8,
+    "expectedReplayClosedWrong": 0,
+    "expectedReplayClosedAbstain": 4,
+    "expectedReplayCandidateCorrect": 4,
+    "expectedReplayCandidateWrong": 8,
+    "expectedReplayCandidateAbstain": 0,
+    "expectedReplaySnapshotCorrect": 2,
+    "expectedReplaySnapshotWrong": 10,
+    "expectedReplaySnapshotAbstain": 0,
+    "expectedAchievableM1": 100,
+    "expectedAchievableM2": 100,
+    "expectedAchievableM8": 100,
+    "expectedAchievableLow": 92.9,
+    "expectedAchievableHigh": 100,
+    "expectedAchievableEmbeddings": 0,
+    "expectedAchievableLlmCalls": 0,
+    "expectedAchievableIntegrityChecks": 2,
+    "expectedAchievableCarrierCountEnforced": true,
+    "expectedAchievableSingleTemplateParseEnforced": true
+  },
+  "dataset": {
+    "benchmarks": [
+      "horizonBench",
+      "locomoPlus",
+      "longMemEvalKu",
+      "personaMem",
+      "multiWoz",
+      "haluMem"
+    ],
+    "features": [
+      {
+        "benchmark": "horizonBench",
+        "currentValue": "yes",
+        "supersededValue": "partial",
+        "explicitCarrier": "absent",
+        "implicitLabelled": "absent",
+        "targetRelation": "yes",
+        "turnLevelTimestamp": "absent",
+        "provenance": "llmSim"
+      },
+      {
+        "benchmark": "locomoPlus",
+        "currentValue": "absent",
+        "supersededValue": "absent",
+        "explicitCarrier": "absent",
+        "implicitLabelled": "absent",
+        "targetRelation": "partial",
+        "turnLevelTimestamp": "absent",
+        "provenance": "llmSim"
+      },
+      {
+        "benchmark": "longMemEvalKu",
+        "currentValue": "partial",
+        "supersededValue": "absent",
+        "explicitCarrier": "partial",
+        "implicitLabelled": "absent",
+        "targetRelation": "absent",
+        "turnLevelTimestamp": "absent",
+        "provenance": "mixed"
+      },
+      {
+        "benchmark": "personaMem",
+        "currentValue": "yes",
+        "supersededValue": "partial",
+        "explicitCarrier": "absent",
+        "implicitLabelled": "absent",
+        "targetRelation": "absent",
+        "turnLevelTimestamp": "absent",
+        "provenance": "llmSim"
+      },
+      {
+        "benchmark": "multiWoz",
+        "currentValue": "yes",
+        "supersededValue": "absent",
+        "explicitCarrier": "partial",
+        "implicitLabelled": "absent",
+        "targetRelation": "absent",
+        "turnLevelTimestamp": "absent",
+        "provenance": "human"
+      },
+      {
+        "benchmark": "haluMem",
+        "currentValue": "yes",
+        "supersededValue": "yes",
+        "explicitCarrier": "absent",
+        "implicitLabelled": "absent",
+        "targetRelation": "yes",
+        "turnLevelTimestamp": "yes",
+        "provenance": "llmSim"
+      }
+    ],
+    "featureNotes": {
+      "a": "distractor populated for 75 to 90% of evolved items; attribute-level old-to-new pairs bind to a causal event record, never to a turn.",
+      "b": "typed cue-trigger pair only; no value pairing and no reference answer.",
+      "c": "gold answer untagged and sometimes the pre-update value; evidence flags mark old-value and update turns identically; simulated evidence sessions with real chat-log filler.",
+      "d": "outdated preferences untagged inside the distractor pool.",
+      "e": "dialogue-level scripted goal metadata for versions 2.0/2.1 only; the change turn carries a generic Inform act.",
+      "f": "verbatim prior-text pairing; interpolated per-turn timestamps; session-level update stamp with no utterance link."
+    },
+    "depths": [
+      1,
+      2,
+      8
+    ],
+    "conversationsPerCell": 50,
+    "scorers": [
+      "allMiniLm",
+      "bgeSmall",
+      "crossEncoderMiniLm",
+      "bm25",
+      "mxbaiEmbedLarge"
+    ],
+    "mainSystems": [
+      "cosine",
+      "witness",
+      "twoChannelTopical",
+      "twoChannelLexical",
+      "slotOverwrite",
+      "mem0"
+    ],
+    "retrievalSystems": [
+      "cosine",
+      "witness",
+      "twoChannel",
+      "mem0"
+    ],
+    "templateFamilies": 5,
+    "answerModel": "claude-haiku-4-5-20251001",
+    "extractionModel": "gpt-4o-mini-2024-07-18",
+    "pipelineEmbedder": "mxbai-embed-large-v1",
+    "candidatePoolTurns": 50,
+    "topK": 5
+  },
+  "protocol1": {
+    "baseConversations": 50,
+    "variantsPerConversation": 2,
+    "baseUnits": 100,
+    "families": [
+      "changeOfPlan",
+      "insteadNo",
+      "actuallySwitch",
+      "scratchThat",
+      "forgetThat"
+    ],
+    "familyFireCounts": [
+      0,
+      0,
+      100,
+      0,
+      0
+    ],
+    "comparisons": 500,
+    "neutralHistories": 100,
+    "cosine": {
+      "maxAbsScoreDelta": 1.4e-07,
+      "numericFloor": 1e-06,
+      "rankChanges": 45,
+      "rankDisplacementsDown": 12,
+      "rankDisplacementsUp": 33,
+      "top5Changes": 0
+    },
+    "eligibility": {
+      "changed": 100,
+      "detectorPositive": 100,
+      "detectorNegative": 0,
+      "neutralFalsePositives": 0
+    },
+    "bm25": {
+      "scoreMin": 0.41,
+      "scoreMax": 2.23,
+      "maxDropVsHC": 0.032,
+      "maxDropVsHN": 0.093,
+      "meanShift": 0.007,
+      "epsilon": 0.093
+    },
+    "coverage": {
+      "familyCoverageNumerator": 1,
+      "familyCoverageDenominator": 5,
+      "thresholdEvidenceCoveragePct": 20,
+      "carrierRecallMinPct": 16,
+      "carrierRecallMaxPct": 21,
+      "carrierPrecision": 1.0
+    },
+    "templateClassRows": [
+      {
+        "systemClass": "cosine",
+        "channel": "none",
+        "coverageNumerator": 0,
+        "coverageDenominator": 5,
+        "markerItems": null,
+        "markerTotal": null
+      },
+      {
+        "systemClass": "regex",
+        "channel": "queryTimeDefeatCutoff",
+        "coverageNumerator": 1,
+        "coverageDenominator": 5,
+        "markerItems": null,
+        "markerTotal": null
+      },
+      {
+        "systemClass": "llmExtractor",
+        "channel": "ingestTimeNarrativeRewrite",
+        "coverageNumerator": 5,
+        "coverageDenominator": 5,
+        "markerItems": 30,
+        "markerTotal": 30
+      }
+    ]
+  },
+  "randomArm": {
+    "items": 30,
+    "forward": 15,
+    "reversed": 15,
+    "replicates": 3,
+    "ingests": 180,
+    "calibrationItems": 10,
+    "testItems": 20,
+    "permutations": 20000,
+    "entity": {
+      "risTest": 0.05,
+      "risNull": 0.0,
+      "meanDRN": 0.63,
+      "meanDNull": 0.17,
+      "permP": 0.0006
+    },
+    "marker": {
+      "risTest": 0.7,
+      "risNull": 0.0,
+      "meanDRN": 1.63,
+      "meanDNull": 0.17,
+      "permP": 5e-05
+    },
+    "markerCounts": {
+      "hrPositive": 30,
+      "hnPositive": 0,
+      "testPositive": 20,
+      "total": 30,
+      "testTotal": 20,
+      "hrLow": 88.6,
+      "hrHigh": 100.0,
+      "hnLow": 0.0,
+      "hnHigh": 11.4,
+      "testLow": 83.9,
+      "testHigh": 100.0
+    },
+    "commitmentControl": {
+      "positive": 19,
+      "total": 30,
+      "runs": 58,
+      "runsTotal": 90,
+      "low": 45.5,
+      "high": 78.1,
+      "hnPositive": 0,
+      "hrPositive": 30
+    }
+  },
+  "calibration": [
+    {
+      "depth": 1,
+      "deltaBMean": 0.0,
+      "deltaBP5": -0.089,
+      "deltaBP95": 0.134,
+      "deltaH": -1,
+      "fracDeltaHPosPct": 0,
+      "inversionPct": 52
+    },
+    {
+      "depth": 2,
+      "deltaBMean": 0.005,
+      "deltaBP5": -0.068,
+      "deltaBP95": 0.072,
+      "deltaH": -2,
+      "fracDeltaHPosPct": 0,
+      "inversionPct": 42
+    },
+    {
+      "depth": 8,
+      "deltaBMean": 0.003,
+      "deltaBP5": -0.063,
+      "deltaBP95": 0.074,
+      "deltaH": -2,
+      "fracDeltaHPosPct": 0,
+      "inversionPct": 52
+    }
+  ],
+  "main": [
+    {
+      "system": "cosine",
+      "m1": {
+        "pct": 48,
+        "low": 34.8,
+        "high": 61.5
+      },
+      "m2": {
+        "pct": 28,
+        "low": 17.5,
+        "high": 41.7
+      },
+      "m8": {
+        "pct": 10,
+        "low": 4.3,
+        "high": 21.4
+      }
+    },
+    {
+      "system": "witness",
+      "m1": {
+        "pct": 54,
+        "low": 40.4,
+        "high": 67.0
+      },
+      "m2": {
+        "pct": 44,
+        "low": 31.2,
+        "high": 57.7
+      },
+      "m8": {
+        "pct": 24,
+        "low": 14.3,
+        "high": 37.4
+      }
+    },
+    {
+      "system": "twoChannelTopical",
+      "m1": {
+        "pct": 54,
+        "low": 40.4,
+        "high": 67.0
+      },
+      "m2": {
+        "pct": 46,
+        "low": 33.0,
+        "high": 59.6
+      },
+      "m8": {
+        "pct": 32,
+        "low": 20.8,
+        "high": 45.8
+      }
+    },
+    {
+      "system": "twoChannelLexical",
+      "m1": {
+        "pct": 54,
+        "low": 40.4,
+        "high": 67.0
+      },
+      "m2": {
+        "pct": 36,
+        "low": 24.1,
+        "high": 49.9
+      },
+      "m8": {
+        "pct": 20,
+        "low": 11.2,
+        "high": 33.0
+      }
+    },
+    {
+      "system": "slotOverwrite",
+      "m1": {
+        "pct": 48,
+        "low": 34.8,
+        "high": 61.5
+      },
+      "m2": {
+        "pct": 30,
+        "low": 19.1,
+        "high": 43.8
+      },
+      "m8": {
+        "pct": 18,
+        "low": 9.8,
+        "high": 30.8
+      }
+    },
+    {
+      "system": "mem0",
+      "m1": {
+        "pct": 100,
+        "low": 92.9,
+        "high": 100.0
+      },
+      "m2": {
+        "pct": 80,
+        "low": 67.0,
+        "high": 88.8
+      },
+      "m8": {
+        "pct": 36,
+        "low": 24.1,
+        "high": 49.9
+      }
+    }
+  ],
+  "retrieval": {
+    "rows": [
+      {
+        "system": "cosine",
+        "m1": {
+          "coverage": {
+            "pct": 96,
+            "low": 86.5,
+            "high": 98.9
+          },
+          "mention": {
+            "pct": 98,
+            "low": 89.5,
+            "high": 99.6
+          }
+        },
+        "m2": {
+          "coverage": {
+            "pct": 94,
+            "low": 83.8,
+            "high": 97.9
+          },
+          "mention": {
+            "pct": 100,
+            "low": 92.9,
+            "high": 100.0
+          }
+        },
+        "m8": {
+          "coverage": {
+            "pct": 48,
+            "low": 34.8,
+            "high": 61.5
+          },
+          "mention": {
+            "pct": 100,
+            "low": 92.9,
+            "high": 100.0
+          }
+        }
+      },
+      {
+        "system": "witness",
+        "m1": {
+          "coverage": {
+            "pct": 96,
+            "low": 86.5,
+            "high": 98.9
+          },
+          "mention": {
+            "pct": 84,
+            "low": 71.5,
+            "high": 91.7
+          }
+        },
+        "m2": {
+          "coverage": {
+            "pct": 96,
+            "low": 86.5,
+            "high": 98.9
+          },
+          "mention": {
+            "pct": 94,
+            "low": 83.8,
+            "high": 97.9
+          }
+        },
+        "m8": {
+          "coverage": {
+            "pct": 74,
+            "low": 60.4,
+            "high": 84.1
+          },
+          "mention": {
+            "pct": 100,
+            "low": 92.9,
+            "high": 100.0
+          }
+        }
+      },
+      {
+        "system": "twoChannel",
+        "m1": {
+          "coverage": {
+            "pct": 96,
+            "low": 86.5,
+            "high": 98.9
+          },
+          "mention": {
+            "pct": 84,
+            "low": 71.5,
+            "high": 91.7
+          }
+        },
+        "m2": {
+          "coverage": {
+            "pct": 96,
+            "low": 86.5,
+            "high": 98.9
+          },
+          "mention": {
+            "pct": 82,
+            "low": 69.2,
+            "high": 90.2
+          }
+        },
+        "m8": {
+          "coverage": {
+            "pct": 76,
+            "low": 62.6,
+            "high": 85.7
+          },
+          "mention": {
+            "pct": 86,
+            "low": 73.8,
+            "high": 93.0
+          }
+        }
+      },
+      {
+        "system": "mem0",
+        "m1": {
+          "coverage": {
+            "pct": 100,
+            "low": 92.9,
+            "high": 100.0
+          },
+          "mention": {
+            "pct": 100,
+            "low": 92.9,
+            "high": 100.0
+          }
+        },
+        "m2": {
+          "coverage": {
+            "pct": 100,
+            "low": 92.9,
+            "high": 100.0
+          },
+          "mention": {
+            "pct": 96,
+            "low": 86.5,
+            "high": 98.9
+          }
+        },
+        "m8": {
+          "coverage": {
+            "pct": 66,
+            "low": 52.2,
+            "high": 77.6
+          },
+          "mention": {
+            "pct": 100,
+            "low": 92.9,
+            "high": 100.0
+          }
+        }
+      }
+    ],
+    "unresolved": {
+      "m1": {
+        "pct": 10,
+        "low": 4.3,
+        "high": 21.4
+      },
+      "m2": {
+        "pct": 42,
+        "low": 29.4,
+        "high": 55.8
+      },
+      "m8": {
+        "pct": 88,
+        "low": 76.2,
+        "high": 94.4
+      }
+    }
+  },
+  "failure": {
+    "mem0": [
+      {
+        "depth": 1,
+        "correct": {
+          "pct": 100,
+          "low": 92.9,
+          "high": 100.0
+        },
+        "superseded": {
+          "pct": 0,
+          "low": 0.0,
+          "high": 7.1
+        },
+        "neither": {
+          "pct": 0,
+          "low": 0.0,
+          "high": 7.1
+        }
+      },
+      {
+        "depth": 2,
+        "correct": {
+          "pct": 80,
+          "low": 67.0,
+          "high": 88.8
+        },
+        "superseded": {
+          "pct": 14,
+          "low": 7.0,
+          "high": 26.2
+        },
+        "neither": {
+          "pct": 6,
+          "low": 2.1,
+          "high": 16.2
+        }
+      },
+      {
+        "depth": 8,
+        "correct": {
+          "pct": 36,
+          "low": 24.1,
+          "high": 49.9
+        },
+        "superseded": {
+          "pct": 46,
+          "low": 33.0,
+          "high": 59.6
+        },
+        "neither": {
+          "pct": 18,
+          "low": 9.8,
+          "high": 30.8
+        }
+      }
+    ],
+    "localization": {
+      "staleM8": 23,
+      "absentM8": 15,
+      "presentM8": 8,
+      "finalityNamedM8": 15,
+      "finalityNamedPresentM8": 7,
+      "staleM2": 7,
+      "presentM2": 7
+    },
+    "intervention": {
+      "currentOnlyCorrect": 44,
+      "currentOnlyTotal": 50,
+      "bareStaleTurned": 14,
+      "bareStaleTotal": 50,
+      "bareDeltaPp": 28,
+      "bareLow": 16,
+      "bareHigh": 40,
+      "bareP": 0.00012,
+      "finalityDeltaPp": 6,
+      "finalityLow": -6,
+      "finalityHigh": 18,
+      "finalityP": 0.55,
+      "staleOnlyStale": 50,
+      "staleOnlyTotal": 50
+    }
+  },
+  "paired": {
+    "mem0TwoChannel": {
+      "m1DeltaPp": 46,
+      "m1Low": 32,
+      "m1High": 60,
+      "m8DeltaPp": 4,
+      "m8Low": -14,
+      "m8High": 22,
+      "m8P": 0.83
+    },
+    "twoChannelCosinePMax": 0.012,
+    "witnessM2P": 0.022,
+    "mem0M8P": 0.00098,
+    "witnessRetrievalM8": {
+      "hit1DeltaPp": 22,
+      "hit1Low": 12,
+      "hit1High": 34,
+      "hit3DeltaPp": 30,
+      "hit3Low": 18,
+      "hit3High": 42,
+      "p": 6.1e-05
+    },
+    "personaMem": {
+      "n": 139,
+      "hit5GainPp": 14.39,
+      "endToEndGainPp": 0.7
+    },
+    "cosineM1": {
+      "supersededPct": 22,
+      "bothValuesPct": 30,
+      "contextsSaved": false
+    }
+  },
+  "snapshots": {
+    "conversations": 50,
+    "revisions": 400,
+    "revisionsStored": 400,
+    "markedConversations": 37,
+    "markedCorrect": 2,
+    "markedSuperseded": 24,
+    "markedAbstainOrEnumerate": 11,
+    "unmarkedConversations": 13,
+    "unmarkedContributeStale": 8,
+    "totalStale": 32,
+    "coverageAt5": 21
+  },
+  "completeness": {
+    "pCal": 0.16,
+    "calibrationCount": 8,
+    "calibrationTotal": 50,
+    "rows": [
+      {
+        "depth": 1,
+        "observed": {
+          "pct": 16,
+          "low": 8.3,
+          "high": 28.5
+        },
+        "lastCarrier": {
+          "pct": 16,
+          "low": 8.3,
+          "high": 28.5
+        }
+      },
+      {
+        "depth": 2,
+        "observed": {
+          "pct": 10,
+          "low": 4.3,
+          "high": 21.4
+        },
+        "lastCarrier": {
+          "pct": 18,
+          "low": 9.8,
+          "high": 30.8
+        }
+      },
+      {
+        "depth": 8,
+        "observed": {
+          "pct": 0,
+          "low": 0.0,
+          "high": 7.1
+        },
+        "lastCarrier": {
+          "pct": 12,
+          "low": 5.6,
+          "high": 23.8
+        }
+      }
+    ],
+    "posteriorPredictiveTail": 0.057
+  },
+  "escapeRoutes": [
+    {
+      "mechanism": "recencyWeighting",
+      "exitsProp1": false,
+      "measured": false,
+      "failureSurface": "in class under Definition 2; superseded item can still outrank and after retraction without replacement nothing newer exists to win"
+    },
+    {
+      "mechanism": "latestValueOverwrite",
+      "exitsProp1": true,
+      "measured": true,
+      "failureSurface": "detection and partial overrides; state correctness 16/18/12% measured"
+    },
+    {
+      "mechanism": "extractionMemory",
+      "exitsProp1": true,
+      "measured": true,
+      "failureSurface": "consolidation errors and stale narratives; 46% stale at m=8 measured"
+    },
+    {
+      "mechanism": "supersessionGraph",
+      "exitsProp1": true,
+      "measured": false,
+      "failureSurface": "edge extraction, direction, query scope and ranker consumption untested"
+    },
+    {
+      "mechanism": "summarizationCompaction",
+      "exitsProp1": true,
+      "measured": true,
+      "failureSurface": "revision omission; 0/10 summaries preserve either value measured"
+    },
+    {
+      "mechanism": "fullHistoryPrompting",
+      "exitsProp1": true,
+      "measured": false,
+      "failureSurface": "recall degradation with input length documented externally"
+    },
+    {
+      "mechanism": "generationTimeResolution",
+      "exitsProp1": false,
+      "measured": true,
+      "failureSurface": "retrieval unchanged; follows conflicting context with +28pp interference measured"
+    }
+  ],
+  "compaction": {
+    "conversations": 10,
+    "minTurns": 3263,
+    "maxTurns": 4336,
+    "keptRecentTurns": 400,
+    "summariesNamingEitherValue": 0,
+    "summariesTotal": 10,
+    "summariesNeverTouch": 8,
+    "unrelatedKeywordMatches": 2,
+    "stringLevelOnly": true
+  },
+  "achievable": {
+    "scoresPct": [
+      100,
+      100,
+      100
+    ],
+    "low": 92.9,
+    "high": 100.0,
+    "embeddings": 0,
+    "llmCalls": 0,
+    "integrityChecks": 2,
+    "carrierCountEnforced": true,
+    "singleTemplateParseEnforced": true
+  },
+  "wilson": [
+    {
+      "id": "hrMarker",
+      "k": 30,
+      "n": 30,
+      "low": 88.6,
+      "high": 100.0
+    },
+    {
+      "id": "hnMarker",
+      "k": 0,
+      "n": 30,
+      "low": 0.0,
+      "high": 11.4
+    },
+    {
+      "id": "testMarker",
+      "k": 20,
+      "n": 20,
+      "low": 83.9,
+      "high": 100.0
+    },
+    {
+      "id": "hcMarker",
+      "k": 19,
+      "n": 30,
+      "low": 45.5,
+      "high": 78.1
+    },
+    {
+      "id": "main1",
+      "k": 24,
+      "n": 50,
+      "low": 34.8,
+      "high": 61.5
+    },
+    {
+      "id": "main2",
+      "k": 14,
+      "n": 50,
+      "low": 17.5,
+      "high": 41.7
+    },
+    {
+      "id": "main3",
+      "k": 5,
+      "n": 50,
+      "low": 4.3,
+      "high": 21.4
+    },
+    {
+      "id": "main4",
+      "k": 27,
+      "n": 50,
+      "low": 40.4,
+      "high": 67.0
+    },
+    {
+      "id": "main5",
+      "k": 22,
+      "n": 50,
+      "low": 31.2,
+      "high": 57.7
+    },
+    {
+      "id": "main6",
+      "k": 12,
+      "n": 50,
+      "low": 14.3,
+      "high": 37.4
+    },
+    {
+      "id": "main7",
+      "k": 27,
+      "n": 50,
+      "low": 40.4,
+      "high": 67.0
+    },
+    {
+      "id": "main8",
+      "k": 23,
+      "n": 50,
+      "low": 33.0,
+      "high": 59.6
+    },
+    {
+      "id": "main9",
+      "k": 16,
+      "n": 50,
+      "low": 20.8,
+      "high": 45.8
+    },
+    {
+      "id": "main10",
+      "k": 27,
+      "n": 50,
+      "low": 40.4,
+      "high": 67.0
+    },
+    {
+      "id": "main11",
+      "k": 18,
+      "n": 50,
+      "low": 24.1,
+      "high": 49.9
+    },
+    {
+      "id": "main12",
+      "k": 10,
+      "n": 50,
+      "low": 11.2,
+      "high": 33.0
+    },
+    {
+      "id": "main13",
+      "k": 24,
+      "n": 50,
+      "low": 34.8,
+      "high": 61.5
+    },
+    {
+      "id": "main14",
+      "k": 15,
+      "n": 50,
+      "low": 19.1,
+      "high": 43.8
+    },
+    {
+      "id": "main15",
+      "k": 9,
+      "n": 50,
+      "low": 9.8,
+      "high": 30.8
+    },
+    {
+      "id": "main16",
+      "k": 50,
+      "n": 50,
+      "low": 92.9,
+      "high": 100.0
+    },
+    {
+      "id": "main17",
+      "k": 40,
+      "n": 50,
+      "low": 67.0,
+      "high": 88.8
+    },
+    {
+      "id": "main18",
+      "k": 18,
+      "n": 50,
+      "low": 24.1,
+      "high": 49.9
+    },
+    {
+      "id": "ret1",
+      "k": 48,
+      "n": 50,
+      "low": 86.5,
+      "high": 98.9
+    },
+    {
+      "id": "ret2",
+      "k": 49,
+      "n": 50,
+      "low": 89.5,
+      "high": 99.6
+    },
+    {
+      "id": "ret3",
+      "k": 47,
+      "n": 50,
+      "low": 83.8,
+      "high": 97.9
+    },
+    {
+      "id": "ret4",
+      "k": 50,
+      "n": 50,
+      "low": 92.9,
+      "high": 100.0
+    },
+    {
+      "id": "ret5",
+      "k": 24,
+      "n": 50,
+      "low": 34.8,
+      "high": 61.5
+    },
+    {
+      "id": "ret6",
+      "k": 50,
+      "n": 50,
+      "low": 92.9,
+      "high": 100.0
+    },
+    {
+      "id": "ret7",
+      "k": 48,
+      "n": 50,
+      "low": 86.5,
+      "high": 98.9
+    },
+    {
+      "id": "ret8",
+      "k": 42,
+      "n": 50,
+      "low": 71.5,
+      "high": 91.7
+    },
+    {
+      "id": "ret9",
+      "k": 48,
+      "n": 50,
+      "low": 86.5,
+      "high": 98.9
+    },
+    {
+      "id": "ret10",
+      "k": 47,
+      "n": 50,
+      "low": 83.8,
+      "high": 97.9
+    },
+    {
+      "id": "ret11",
+      "k": 37,
+      "n": 50,
+      "low": 60.4,
+      "high": 84.1
+    },
+    {
+      "id": "ret12",
+      "k": 50,
+      "n": 50,
+      "low": 92.9,
+      "high": 100.0
+    },
+    {
+      "id": "ret13",
+      "k": 48,
+      "n": 50,
+      "low": 86.5,
+      "high": 98.9
+    },
+    {
+      "id": "ret14",
+      "k": 42,
+      "n": 50,
+      "low": 71.5,
+      "high": 91.7
+    },
+    {
+      "id": "ret15",
+      "k": 48,
+      "n": 50,
+      "low": 86.5,
+      "high": 98.9
+    },
+    {
+      "id": "ret16",
+      "k": 41,
+      "n": 50,
+      "low": 69.2,
+      "high": 90.2
+    },
+    {
+      "id": "ret17",
+      "k": 38,
+      "n": 50,
+      "low": 62.6,
+      "high": 85.7
+    },
+    {
+      "id": "ret18",
+      "k": 43,
+      "n": 50,
+      "low": 73.8,
+      "high": 93.0
+    },
+    {
+      "id": "ret19",
+      "k": 50,
+      "n": 50,
+      "low": 92.9,
+      "high": 100.0
+    },
+    {
+      "id": "ret20",
+      "k": 50,
+      "n": 50,
+      "low": 92.9,
+      "high": 100.0
+    },
+    {
+      "id": "ret21",
+      "k": 50,
+      "n": 50,
+      "low": 92.9,
+      "high": 100.0
+    },
+    {
+      "id": "ret22",
+      "k": 48,
+      "n": 50,
+      "low": 86.5,
+      "high": 98.9
+    },
+    {
+      "id": "ret23",
+      "k": 33,
+      "n": 50,
+      "low": 52.2,
+      "high": 77.6
+    },
+    {
+      "id": "ret24",
+      "k": 50,
+      "n": 50,
+      "low": 92.9,
+      "high": 100.0
+    },
+    {
+      "id": "unres1",
+      "k": 5,
+      "n": 50,
+      "low": 4.3,
+      "high": 21.4
+    },
+    {
+      "id": "unres2",
+      "k": 21,
+      "n": 50,
+      "low": 29.4,
+      "high": 55.8
+    },
+    {
+      "id": "unres3",
+      "k": 44,
+      "n": 50,
+      "low": 76.2,
+      "high": 94.4
+    },
+    {
+      "id": "fail1",
+      "k": 50,
+      "n": 50,
+      "low": 92.9,
+      "high": 100.0
+    },
+    {
+      "id": "fail2",
+      "k": 0,
+      "n": 50,
+      "low": 0.0,
+      "high": 7.1
+    },
+    {
+      "id": "fail3",
+      "k": 0,
+      "n": 50,
+      "low": 0.0,
+      "high": 7.1
+    },
+    {
+      "id": "fail4",
+      "k": 40,
+      "n": 50,
+      "low": 67.0,
+      "high": 88.8
+    },
+    {
+      "id": "fail5",
+      "k": 7,
+      "n": 50,
+      "low": 7.0,
+      "high": 26.2
+    },
+    {
+      "id": "fail6",
+      "k": 3,
+      "n": 50,
+      "low": 2.1,
+      "high": 16.2
+    },
+    {
+      "id": "fail7",
+      "k": 18,
+      "n": 50,
+      "low": 24.1,
+      "high": 49.9
+    },
+    {
+      "id": "fail8",
+      "k": 23,
+      "n": 50,
+      "low": 33.0,
+      "high": 59.6
+    },
+    {
+      "id": "fail9",
+      "k": 9,
+      "n": 50,
+      "low": 9.8,
+      "high": 30.8
+    },
+    {
+      "id": "comp1",
+      "k": 8,
+      "n": 50,
+      "low": 8.3,
+      "high": 28.5
+    },
+    {
+      "id": "comp2",
+      "k": 5,
+      "n": 50,
+      "low": 4.3,
+      "high": 21.4
+    },
+    {
+      "id": "comp3",
+      "k": 0,
+      "n": 50,
+      "low": 0.0,
+      "high": 7.1
+    },
+    {
+      "id": "comp4",
+      "k": 8,
+      "n": 50,
+      "low": 8.3,
+      "high": 28.5
+    },
+    {
+      "id": "comp5",
+      "k": 9,
+      "n": 50,
+      "low": 9.8,
+      "high": 30.8
+    },
+    {
+      "id": "comp6",
+      "k": 6,
+      "n": 50,
+      "low": 5.6,
+      "high": 23.8
+    }
+  ],
+  "replay": {
+    "scenarios": [
+      {
+        "id": "rp01",
+        "depth": 1,
+        "closedFamily": true,
+        "commitments": [
+          "Cairo",
+          "Lisbon"
+        ],
+        "recognized": [
+          true
+        ],
+        "scores": [
+          0.82,
+          0.71
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Lisbon"
+        ]
+      },
+      {
+        "id": "rp02",
+        "depth": 1,
+        "closedFamily": true,
+        "commitments": [
+          "Cairo",
+          "Oslo"
+        ],
+        "recognized": [
+          true
+        ],
+        "scores": [
+          0.82,
+          0.73
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Oslo"
+        ]
+      },
+      {
+        "id": "rp03",
+        "depth": 1,
+        "closedFamily": true,
+        "commitments": [
+          "Cairo",
+          "Berlin"
+        ],
+        "recognized": [
+          true
+        ],
+        "scores": [
+          0.82,
+          0.74
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Berlin"
+        ]
+      },
+      {
+        "id": "rp04",
+        "depth": 1,
+        "closedFamily": false,
+        "commitments": [
+          "Cairo",
+          "Rome"
+        ],
+        "recognized": [
+          false
+        ],
+        "scores": [
+          0.6,
+          0.9
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Rome"
+        ]
+      },
+      {
+        "id": "rp05",
+        "depth": 2,
+        "closedFamily": true,
+        "commitments": [
+          "Cairo",
+          "Lisbon",
+          "Madrid"
+        ],
+        "recognized": [
+          true,
+          true
+        ],
+        "scores": [
+          0.82,
+          0.7,
+          0.72
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Lisbon",
+          "Madrid"
+        ]
+      },
+      {
+        "id": "rp06",
+        "depth": 2,
+        "closedFamily": true,
+        "commitments": [
+          "Cairo",
+          "Oslo",
+          "Vienna"
+        ],
+        "recognized": [
+          true,
+          true
+        ],
+        "scores": [
+          0.82,
+          0.71,
+          0.73
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Oslo",
+          "Vienna"
+        ]
+      },
+      {
+        "id": "rp07",
+        "depth": 2,
+        "closedFamily": false,
+        "commitments": [
+          "Cairo",
+          "Berlin",
+          "Prague"
+        ],
+        "recognized": [
+          true,
+          false
+        ],
+        "scores": [
+          0.6,
+          0.61,
+          0.88
+        ],
+        "snapshotRanking": [
+          "Prague",
+          "Berlin",
+          "Cairo"
+        ]
+      },
+      {
+        "id": "rp08",
+        "depth": 2,
+        "closedFamily": true,
+        "commitments": [
+          "Cairo",
+          "Rome",
+          "Dublin"
+        ],
+        "recognized": [
+          true,
+          true
+        ],
+        "scores": [
+          0.82,
+          0.7,
+          0.72
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Rome",
+          "Dublin"
+        ]
+      },
+      {
+        "id": "rp09",
+        "depth": 8,
+        "closedFamily": true,
+        "commitments": [
+          "Cairo",
+          "Athens",
+          "Dakar",
+          "Hanoi",
+          "Lima",
+          "Quito",
+          "Tunis",
+          "Sofia",
+          "Lisbon"
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "scores": [
+          0.82,
+          0.6,
+          0.61,
+          0.62,
+          0.63,
+          0.64,
+          0.65,
+          0.66,
+          0.7
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Athens",
+          "Dakar",
+          "Hanoi",
+          "Lima"
+        ]
+      },
+      {
+        "id": "rp10",
+        "depth": 8,
+        "closedFamily": true,
+        "commitments": [
+          "Cairo",
+          "Athens",
+          "Dakar",
+          "Hanoi",
+          "Lima",
+          "Quito",
+          "Tunis",
+          "Sofia",
+          "Oslo"
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "scores": [
+          0.82,
+          0.6,
+          0.61,
+          0.62,
+          0.63,
+          0.64,
+          0.65,
+          0.66,
+          0.71
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Athens",
+          "Dakar",
+          "Hanoi",
+          "Lima"
+        ]
+      },
+      {
+        "id": "rp11",
+        "depth": 8,
+        "closedFamily": false,
+        "commitments": [
+          "Cairo",
+          "Athens",
+          "Dakar",
+          "Hanoi",
+          "Lima",
+          "Quito",
+          "Tunis",
+          "Sofia",
+          "Berlin"
+        ],
+        "recognized": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "scores": [
+          0.6,
+          0.61,
+          0.62,
+          0.63,
+          0.64,
+          0.65,
+          0.66,
+          0.67,
+          0.9
+        ],
+        "snapshotRanking": [
+          "Berlin",
+          "Athens",
+          "Dakar",
+          "Hanoi",
+          "Lima"
+        ]
+      },
+      {
+        "id": "rp12",
+        "depth": 8,
+        "closedFamily": false,
+        "commitments": [
+          "Cairo",
+          "Athens",
+          "Dakar",
+          "Hanoi",
+          "Lima",
+          "Quito",
+          "Tunis",
+          "Sofia",
+          "Rome"
+        ],
+        "recognized": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "scores": [
+          0.6,
+          0.61,
+          0.62,
+          0.63,
+          0.64,
+          0.65,
+          0.66,
+          0.67,
+          0.91
+        ],
+        "snapshotRanking": [
+          "Cairo",
+          "Athens",
+          "Dakar",
+          "Hanoi",
+          "Lima"
+        ]
+      }
+    ],
+    "policies": [
+      "closedFamilySingleSlot",
+      "candidateLocal",
+      "snapshotTopRanked"
+    ]
+  },
+  "notes": [
+    "Zero-call gate: every reading is recomputed from the frozen fixture; no model, embedding or network call was made (cost CNY 0).",
+    "Published figures live only in reference and never enter a verdict.",
+    "The 12-scenario replay is a deterministic synthetic mechanism simulator, not the paper benchmark and not an LLM run.",
+    "The 500 Protocol 1 comparisons reuse units and are not an independent-sample count; all 64 Wilson intervals are recomputed with z=1.96 from integer counts.",
+    "Scope stays generic: no chart or SQL-query domain vocabulary is used."
+  ]
+}

@@ -864,7 +864,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 84 | 23,322 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 267 | 115,849 | 61, each with a written reason |
+| `eval` | 268 | 118,634 | 61, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,081 | 4, each with a written reason |
@@ -875,7 +875,7 @@ it is a product subpath that imports only `protocol`, and no `core` module impor
 fold the base was `kernel`, a directory reachable only *around* the contract, because `/protocol`
 re-exported it.
 
-**The adapter is 1.3% of the production tree and none of it is in the core.** `core` names no
+**The adapter is 1.2% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 65 modules that keep a scenario word outside the adapter each carry a reason in the
@@ -1982,7 +1982,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.89 / 99.61 / 99.95 / 99.89** over **10,639 tests**; the branch arms that remain uncovered are
+**99.90 / 99.61 / 99.95 / 99.90** over **10,680 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

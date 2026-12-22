@@ -9424,3 +9424,115 @@ chain; `src/eval/index.ts` exports the module; `.github/workflows/host-arms.yml`
 re-runs and greps all 36 lines; `pnpm eval:coupling-check` reports 12 checks pass on 407 modules /
 155,362 lines (eval layer 267 modules / 115,849 lines / 61 coupled), including the new module in
 the eval layer with no new deferral due to its generic wording.
+
+## R372 - monotonic-retrieval-gate architecture
+
+**Scope.** `packages/microglia/src/eval/monotonic-retrieval-gate.ts` is a zero-call evidence ledger
+over MRP (arXiv 2612.28115v1). It validates every fixture field and all 250 thresholds, recomputes
+15 reading blocks (dataset, protocol1, randomArm, calibration, main, retrieval, paired, failure,
+snapshots, completeness, escapeRoutes, compaction, achievable, wilson, replay), and emits 24
+verdicts plus a replication flag. It imports only `node:crypto` and `domain-guard.ts`; no model,
+embedding, storage or network module is loaded; ledger `costCny` is 0.
+
+**Layout.** Module (2,784 lines, sha256 `31f3fd6f41cc0ed1202cda0900a60f9cfa33d04ae9c58d123315d8a5995741f5`);
+CLI `bin/monotonic-retrieval-gate.ts` (117 lines, sha256
+`b2faa7f7162b3cef11309afb656321dd921cc5912c457046708983861c63b6b8`) supports `--record`, `--write`,
+`--check` and `POC_RESULT_DIR` / `POC_MRP_RESULT_DIR` / `POC_MRP_FIXTURE`; tests
+`__tests__/monotonic-retrieval-gate.test.ts` (546 lines, 41 cases, sha256
+`82e5e02c140b02b0ef0140c91fc4097cd61927d0f2d2687775baa2985946f1c9`). Fixture
+`eval/fixtures/monotonic-retrieval-gate.json` (42,548 B, sha256
+`3a8dc09903985222cd3d58963d379ad500a41268357e463e3cdf144ee0d60248`); source ledger
+`eval/results/history/monotonic-retrieval-sources-r372.json` (7,741 B, sha256
+`fb9b9c7108c2f509252f5b2afe7430d3302c7be51cc76b96531d536cf6eca6a6`, discoveries D1-D14, notes 5);
+record `eval/results/poc-monotonic-retrieval-gate-r372.json` (14,942 B, sha256
+`b666a804a5f3cacb87af74050c84150ff337912f996b86cb098c29a55be15c01`).
+
+**Input schema.** Top level: `schema` (`microglia.monotonic-retrieval-gate/1`), `metric`
+(`monotonic-retrieval-paradox@state-validity-audit/1`), `source` (path + 64-hex sha256), `reference`
+(paper title/authors/arxiv/url/submitted/venue/code, note, headline, ledger path + sha, 47 reported
+values), `thresholds` (250 keys: string 3, boolean 3, percent 4, positiveInt 179, positiveNumber 38,
+nonNegativeInt 17, number 6), `dataset` (6 benchmarks with 7-column feature matrix plus six audit
+notes a-f, depths [1,2,8], n=50, 5 scorers, 6 main systems, 4 retrieval systems, pipeline models,
+50-turn pool, top-5), `protocol1` (100 base units x 5 families = 500 comparisons, cosine score/rank
+block, eligibility block, BM25 block, coverage block, 3 template-class rows), `randomArm` (30 items,
+15 forward + 15 reversed, 3 replicates, 180 ingests, 10 calibration, 20 test, 20,000 permutations,
+entity 4-dim and marker 5-dim observables, marker counts with Wilson bounds, commitment control),
+`calibration` (3 depth rows), `main` (6 systems x m1/m2/m8 cells), `retrieval` (4 systems x 3 depths
+x coverage/mention plus Mem0 unresolved cells), `failure` (3 Mem0 depth rows, localization counts,
+14-field readout intervention), `paired` (Mem0/two-channel margins, two-channel/cosine p, witness m2
+p, Mem0 m8 p, witness Hit@1/Hit@3, PersonaMem, cosine m1), `snapshots` (11 counts), `completeness`
+(pCal=0.16, 8/50 calibration, 3 depth rows, posterior tail), `escapeRoutes` (7 mechanisms with
+exits/measured/failureSurface), `compaction` (10 rows/fields), `achievable` (3 scores, interval,
+zero embeddings/LLM, 2 checks, booleans), `wilson` (64 entries `{id,k,n,low,high}`), `replay` (12
+ordered scenarios with commitments/recognized/scores/snapshotRanking and 3 policies), `notes`.
+Validators reject unknown keys, missing keys, duplicate Wilson ids, malformed nested objects,
+out-of-range values and wrong collection order; the serialized input passes the case-insensitive
+downstream word guard (`nl2sql`, `text2chart`, `data2chart`, `select * from`, `sql query`).
+
+**Reading blocks and invariants.** `dataset` counts explicit-carrier absent/partial/yes 4/2/0,
+superseded 3/2/1, provenance 4/1/1 and model/pool settings. `protocol1` enforces 50 x 2 = 100 base
+units, 5 families, 500 comparisons, 100 neutral histories, cosine delta <= 1e-6 and below its
+numeric floor, rank changes 45 = 12 down + 33 up, top-5 changes 0, eligibility 100 = 100 detector
+positive with 0 neutral false positives, BM25 bounds 0.41-2.23 with drops 0.032/0.093 and epsilon
+<= 0.093, regex coverage 1/5 with 20% threshold coverage and recall 16-21 at precision 1.0, and
+three template-class rows (cosine 0, regex 1, Mem0 5 with 30/30 marker). `randomArm` enforces 30 =
+15 + 15, 180 = 30 x 2 x 3, 10 + 20 = 30, entity and marker RIS/distance/p, marker counts 30/0/20 out
+of 30/20, and commitment control 19/30, 58/90, Wilson bounds 45.5-78.1. `calibration` checks 3 depth
+rows, absolute delta-B means 0.005 / 0.089 / 0.134, 0% positive delta h, delta h -1/-2/-2 and
+inversion 42-52. `main` checks 6 x 3 = 18 cells: cosine 48/10, witness 24 at m8, topical 54/46/32,
+lexical 36/20, slot 48/30/18, Mem0 100/80/36. `retrieval` checks 12 system-depth rows and coverage
+ranges cosine 48-96, witness 74-96, two-channel 76-96, Mem0 66-100, Mem0 mention 96-100, unresolved
+10-88. `paired` checks margins 46 [32,60] -> 4 [-14,22] with p=0.83, two-channel/cosine p<=0.012,
+witness m2 p=0.022, Mem0 m8 p=0.00098, witness Hit@1 22 [12,34], Hit@3 30 [18,42], p=6.1e-5,
+PersonaMem n=139 / +14.39pp / +0.7pp and cosine m1 22%/30%. `failure` checks the 3 x 3 table
+100/0/0, 80/14/6, 36/46/18 with row sums 100, localization 23 = 15 + 8, finality 15/7, m2 7/7, and
+intervention 44/50 = 88%, bare 14/50 / +28pp [16,40] / p=1.2e-4, finality +6pp [-6,18] / p=0.55,
+stale-only 50/50. `snapshots` checks 50 conversations, 400/400 revisions, 37 marked with 2/24/11,
+13 unmarked with 8 stale, total 32 and coverage 21/50 with all partition sums. `completeness`
+recomputes p^1, p^2, p^8 from 0.16 (16%, 2.56% within 0.11 of printed 2.6%, 4.294967e-7 within
+5e-9 of 4.3e-7), observed 16/10/0, last-carrier 16/18/12, posterior tail 0.057. `escapeRoutes`
+checks 7 rows with 5 exits / 2 non-exits and 4 measured / 3 unmeasured. `compaction` checks all
+counts, 0 + 8 + 2 = 10, kept 400 < min turns 3,263 and stringLevelOnly true. `achievable` checks
+scores 100/100/100, interval [92.9,100], 0 embeddings, 0 LLM calls, 2 checks and both boolean
+premises. `wilson` recomputes 64 95% intervals with z=1.96 from integer k/n and pins max residual
+0.04939 <= 0.06. `replay` evaluates 12 scenarios with 8 closed-family chains and 3 policies.
+
+**Replay semantics.** `closedFamilySingleSlot` starts at commitments[0] and walks recognized flags
+in order; an unrecognized flag returns `undetermined`, otherwise the slot is overwritten. On the
+12-scenario fixture it is 8 correct / 0 wrong / 4 abstain (all 8 closed chains exact, all 4 open
+chains abstain). `candidateLocal` picks the commitment with the largest static score (score support
+does not change as revisions are appended); it is 4 correct / 8 wrong / 0 abstain.
+`snapshotTopRanked` returns the first entry of an unordered top-k local-final snapshot ranking; it
+is 2 correct / 10 wrong / 0 abstain. Policy answers are stored per scenario (`rp01..rp12`).
+
+**Verdicts.** 24 booleans plus `replicationVerified` (AND of all 24):
+datasetCompositionReconciles, protocol1ScoreRankReconciles, protocol1EligibilityReconciles,
+protocol1Bm25StabilityHolds, protocol1CoverageReconciles, randomArmEntityReconciles,
+randomArmMarkerReconciles, commitmentControlReconciles, calibrationAdditiveHolds,
+mainAccuracyGridReconciles, pairedMarginsReconcile, metricBlindnessHolds,
+retrievalCoverageReconciles, failureRatesReconcile, failureLocalizationHolds,
+readoutInterventionHolds, snapshotCompositionalityHolds, completenessDiagnosticHolds,
+escapeRoutesAuditReconciles, compactionCaseHolds, wilsonIntervalsReconcile,
+replayClosedFamilyExact, replayStaleRankingHolds, achievableOracleHolds. Each verdict is flipped
+alone by one threshold. `checkMonotonicGate` rebuilds from input and requires schema equality then
+byte-for-byte JSON equality, throwing `record schema mismatch` or `record drifted from the fixture
+recompute`.
+
+**Output.** 41 lines: `metric:`, 15 data lines (`dataset`, `protocol1`, `random`, `calibration`,
+`main`, `retrieval`, `paired`, `failure`, `snapshots`, `completeness`, `escape`, `compaction`,
+`achievable`, `wilson`, `replay`), 24 verdict lines and `replication verified: true|FALSIFIED`.
+`--check` prints the 41 lines plus `byte-for-byte recompute: ok`.
+
+**Dimensions and limitations.** `arithmetic-recompute` comparable; `published-tables`
+not-comparable (reference only); `fixture-digest` comparable (SHA-256 of fixture and ledger pinned);
+`microglia-workload` not-comparable (deterministic synthetic mechanism simulator over explicit
+carrier chains, not the paper benchmark, Mem0 or an LLM run). Five limitations cover the position
+and measurement nature of the paper, the synthetic replay, reference isolation and no CNY claim,
+reused Protocol 1 units plus template-suite coverage, and z=1.96 Wilson recomputation with pinned
+stored-rounding residual.
+
+**Wiring.** `package.json` adds `eval:monotonic-retrieval-gate` and appends it to the `check` chain;
+`src/eval/index.ts` exports the module; `.github/workflows/host-arms.yml` runs `--check`, re-runs
+and greps all 41 lines (43 added lines); `pnpm eval:coupling` reports 408 modules / 158,147 lines /
+coupledShare 0.2874, eval layer 268 modules / 118,634 lines / 61 coupled, adapter 1,956 lines /
+7 modules, deferred lines 43,622; the new module stays generic with no new deferral.

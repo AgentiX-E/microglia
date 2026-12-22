@@ -980,3 +980,86 @@ no submission to MEME, FactConsolidation or FC-PO and no rank. The gate recomput
 invariant checks from the committed fixture at zero call cost; the 12-scenario replay is a
 deterministic partial-order simulator, not FC-PO and not an LLM run. Published figures remain in
 `reference` only. No USD to CNY claim is made.
+
+## R372 - Monotonic Retrieval Paradox (arXiv 2612.28115v1) benchmark readback
+
+**Citation.** Chi-Jen Wu and Jerry Chun-Wei Lin, *Retrieval-Augmented Memory Is Not Enough: The
+Monotonic Retrieval Paradox in Long-Term Conversations*, arXiv:2612.28115v1, submitted 2026-12-17,
+cs.AI, NeurIPS 2026 PALM Workshop. Code: https://github.com/cjwu/mrp. Five scorers: all-MiniLM-L6-v2,
+bge-small-en-v1.5, cross-encoder ms-marco-MiniLM-L-6, Okapi BM25 (k1=1.5, b=0.75) and
+mxbai-embed-large-v1. Answering model claude-haiku-4-5-20251001 at temperature 0; Mem0 2.0.1 with
+gpt-4o-mini-2024-07-18 extraction at temperature 0; 50-turn candidate pool, top-5 context.
+
+**Benchmark matrix (Table 3).** Six benchmarks x seven features (current value, superseded value,
+explicit carrier, implicit labelled, target relation, turn-level timestamp, dialogue provenance):
+HorizonBench yes/partial/absent/absent/yes/absent/LLM-sim; LoCoMo-Plus absent/absent/absent/absent/
+partial/absent/LLM-sim; LongMemEval-KU partial/absent/partial/absent/absent/absent/mixed;
+PersonaMem yes/partial/absent/absent/absent/absent/LLM-sim; MultiWOZ yes/absent/partial/absent/
+absent/absent/human; HaluMem yes/yes/absent/absent/yes/yes/LLM-sim. Totals: explicit carrier absent
+4 / partial 2 / yes 0; superseded labels absent 3 / partial 2 / yes 1; provenance LLM-sim 4 /
+mixed 1 / human 1.
+
+**Protocol 1 deterministic arms (Table 5, 500 comparisons, 0/100 neutral false positives).** 50
+base conversations x 2 variants = 100 base units x 5 paraphrase families. Cosine score changes by
+at most 1.4e-7; rank changes 45/500 (12 displacement -1, 33 +1); top-5 inclusion 0/500;
+witness/two-channel eligibility 100/500 (all 100 detector-positive HR, none elsewhere). BM25 scores
+0.41-2.23, drop <= 0.032 vs HC and <= 0.093 vs HN, mean shift +0.007, epsilon <= 0.093. Regex
+carrier channel coverage 1/5 families (one 100/100, four 0/100), 20% threshold evidence coverage,
+carrier recall 16-21% at precision 1.0. Observed template-class coverage (Table 7): cosine 0/5;
+witness/two-channel 1/5 (20% of HR comparisons); Mem0 ingest-time rewrite 5/5 with marker on 30/30
+items.
+
+**Mem0 stochastic arm (Table 6).** 30 items (15 forward, 15 reversed) x {HN,HR} x 3 replicates =
+180 ingests, 10 calibration + 20 test, 20,000 permutations. Entity presence: RIS_test 0.05,
+RIS_null 0.00, mean d_RN/d_null 0.63/0.17, p=6.0e-4. Five-dimensional marker: RIS_test 0.70,
+RIS_null 0.00, 1.63/0.17, p=5.0e-5. Marker positives HR 30/30 [88.6,100], HN 0/30 [0,11.4], test
+20/20 [83.9,100]; bare commitment control HC 19/30 [45.5,78.1] (58/90 runs), HN 0/30, HR 30/30.
+
+**Calibration (Table 8, n=50 per depth).** m=1: delta b mean -0.000 [p5,p95 -0.089,+0.134], delta h
+-1 (all 50), frac delta h > 0 0%, pure-relevance inversion 52%. m=2: +0.005 [-0.068,+0.072], -2
+(all 50), 0%, 42%. m=8: +0.003 [-0.063,+0.074], -2 (all 50), 0%, 52%.
+
+**End-to-end accuracy (Tables 1 and 10, n=50 per cell, % [Wilson 95%]).** Cosine 48 [34.8,61.5] /
+28 [17.5,41.7] / 10 [4.3,21.4]; witness (BAF) 54 [40.4,67.0] / 44 [31.2,57.7] / 24 [14.3,37.4];
+two-channel topical 54 [40.4,67.0] / 46 [33.0,59.6] / 32 [20.8,45.8]; two-channel lexical 54 /
+36 [24.1,49.9] / 20 [11.2,33.0]; slot overwrite 48 / 30 [19.1,43.8] / 18 [9.8,30.8]; Mem0 100
+[92.9,100] / 80 [67.0,88.8] / 36 [24.1,49.9]. The closed-family deterministic pipeline scores
+100% [92.9,100] at m=1/2/8 with zero embeddings, zero LLM calls and two integrity checks.
+
+**Retrieval audit (Table 2, current-state coverage@5 / superseded-value mention@5).** Cosine
+96/98, 94/100, 48/100; witness 96/84, 96/94, 74/100; two-channel 96/84, 96/82, 76/86; Mem0 100/100,
+100/96, 66/100. Mem0 unresolved mentions 10% [4.3,21.4] / 42% [29.4,55.8] / 88% [76.2,94.4].
+
+**Failure decomposition and context intervention (Table 11).** Mem0 correct/superseded/neither:
+100/0/0, 80/14/6, 36/46/18. At m=8, 23 stale answers split 15 context-absent / 8 in-context;
+finality narrative names 15/23 (7/8 in-context); all 7 m=2 stale answers have the current value in
+context. Controlled context: current-only 88% (44/50); adding bare superseded commitment 14/50
+stale (+28pp [+16,+40], McNemar p=1.2e-4); finality wording adds +6pp [-6,+18] (p=0.55);
+stale-only 50/50.
+
+**Paired comparisons.** Mem0 minus two-channel: +46pp [+32,+60] at m=1, +4pp [-14,+22] at m=8
+(p=0.83). Two-channel vs cosine at m=2 and m=8 p<=0.012; witness at m=2 p=0.022; Mem0 at every
+depth (m=8 p=0.00098). Witness retrieval at m=8: Hit@1 +22pp [+12,+34], Hit@3 +30pp [+18,+42],
+p=6.1e-5. PersonaMem (n=139): +14.39pp Hit@5 yields +0.7pp end-to-end. Cosine at m=1: 22%
+superseded-value and 30% both-values answers; contexts not saved.
+
+**Per-revision snapshots and completeness (Table 12).** 400/400 revisions stored; 37 marked
+conversations: 2 correct / 24 superseded / 11 abstain-or-enumerate; 13 unmarked contribute 8 stale
+(32 total); coverage@5 21/50. With p_cal=0.16 (8/50), observed completeness 16% [8.3,28.5] /
+10% [4.3,21.4] / 0% [0,7.1], independent predictions 16% / 2.6% / 4e-7 (m=2 posterior tail 0.057),
+last-carrier rate 16% / 18% / 12%.
+
+**Escape routes and compaction (Tables 4 and Appendix D).** Seven mechanisms, five exit, four
+measured: latest-value overwrite (16/18/12% state correctness), extraction memory (46% stale at
+m=8), summarization/compaction (0/10 summaries preserve either value) and generation-time
+resolution (+28pp interference); supersession graph and full-history prompting remain untested or
+externally documented; recency weighting stays in class. Compaction covers 10 conversations of
+3,263-4,336 turns keeping 400 recent turns: 0/10 name either value (8 never touch the dimension, 2
+unrelated keyword matches), string-level check only.
+
+**Grade and boundary.** Position and measurement paper ("none is offered as a competitive
+system"); no public leaderboard or submission portal for these synthetic/audited suites, so
+microglia has no rank there and this gate is not a leaderboard score. All 64 Wilson intervals
+recompute with z=1.96 (max stored residual 0.04939). The 12-scenario replay is a deterministic
+synthetic mechanism simulator: closed-family slot 8/0/4, candidate-local 4/8/0, snapshot top-1
+2/10/0. Published numbers remain in reference only; zero model/embedding/network calls, CNY 0.
