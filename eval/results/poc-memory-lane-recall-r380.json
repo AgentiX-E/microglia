@@ -1,0 +1,1912 @@
+{
+  "schema": "microglia.memory-lane-recall/1",
+  "metric": "memory-lane-recall@evidence-coverage/1",
+  "lanes": [
+    {
+      "lane": "longmemeval-s",
+      "fixtureSha256": "dd921a64aaf59e71c66ffdefe6e3dc7cba0c7005dd5957963249d6cf4a80556f",
+      "tasks": 6,
+      "arms": [
+        {
+          "arm": "cortex-memory",
+          "granularity": "turn",
+          "stemming": false,
+          "limit": 8,
+          "maxChars": 4000,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 2,
+              "packChars": 2421,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 2,
+              "packChars": 399,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 3,
+              "packChars": 2882,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 2,
+              "packChars": 2875,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 2,
+              "packChars": 3287,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_5126c02d_2"
+              ],
+              "covered": false
+            },
+            {
+              "id": "edced276",
+              "hits": 2,
+              "packChars": 2676,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_60e8941a_1"
+              ],
+              "covered": false
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 4,
+            "evidenceRefs": 8,
+            "evidenceCovered": 6,
+            "coverage": 0.75,
+            "meanPackChars": 2423,
+            "meanHits": 2.1667
+          }
+        },
+        {
+          "arm": "cortex-memory-session",
+          "granularity": "session",
+          "stemming": false,
+          "limit": 4,
+          "maxChars": 16000,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 1,
+              "packChars": 4999,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 1,
+              "packChars": 6342,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 1,
+              "packChars": 3129,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 1,
+              "packChars": 2873,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 2,
+              "packChars": 9819,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 2,
+              "packChars": 12184,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 6,
+            "evidenceRefs": 8,
+            "evidenceCovered": 8,
+            "coverage": 1,
+            "meanPackChars": 6558,
+            "meanHits": 1.3333
+          }
+        },
+        {
+          "arm": "cortex-notes",
+          "granularity": "turn",
+          "stemming": false,
+          "limit": 8,
+          "maxChars": 4000,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 2,
+              "packChars": 2421,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 2,
+              "packChars": 399,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 3,
+              "packChars": 2882,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 2,
+              "packChars": 2875,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 2,
+              "packChars": 3287,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_5126c02d_2"
+              ],
+              "covered": false
+            },
+            {
+              "id": "edced276",
+              "hits": 2,
+              "packChars": 2676,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_60e8941a_1"
+              ],
+              "covered": false
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 4,
+            "evidenceRefs": 8,
+            "evidenceCovered": 6,
+            "coverage": 0.75,
+            "meanPackChars": 2423,
+            "meanHits": 2.1667
+          }
+        },
+        {
+          "arm": "cortex-notes-stem",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 2,
+              "packChars": 2421,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 2,
+              "packChars": 399,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 3,
+              "packChars": 2882,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 2,
+              "packChars": 2875,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 3,
+              "packChars": 3667,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 2,
+              "packChars": 2676,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_60e8941a_1"
+              ],
+              "covered": false
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 5,
+            "evidenceRefs": 8,
+            "evidenceCovered": 7,
+            "coverage": 0.875,
+            "meanPackChars": 2487,
+            "meanHits": 2.3333
+          }
+        },
+        {
+          "arm": "cortex-notes-session",
+          "granularity": "session",
+          "stemming": false,
+          "limit": 4,
+          "maxChars": 16000,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 1,
+              "packChars": 4999,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 1,
+              "packChars": 6342,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 1,
+              "packChars": 3129,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 1,
+              "packChars": 2873,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 2,
+              "packChars": 9819,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 2,
+              "packChars": 12184,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 6,
+            "evidenceRefs": 8,
+            "evidenceCovered": 8,
+            "coverage": 1,
+            "meanPackChars": 6558,
+            "meanHits": 1.3333
+          }
+        },
+        {
+          "arm": "cortex-notes-session-stem",
+          "granularity": "session",
+          "stemming": true,
+          "limit": 4,
+          "maxChars": 16000,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 1,
+              "packChars": 4999,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 1,
+              "packChars": 6342,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 1,
+              "packChars": 3129,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 1,
+              "packChars": 2873,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 2,
+              "packChars": 9819,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 2,
+              "packChars": 12184,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 6,
+            "evidenceRefs": 8,
+            "evidenceCovered": 8,
+            "coverage": 1,
+            "meanPackChars": 6558,
+            "meanHits": 1.3333
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-window",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "window": 1,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 2,
+              "packChars": 2421,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 2,
+              "packChars": 3863,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 4,
+              "packChars": 3135,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 2,
+              "packChars": 2875,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 3,
+              "packChars": 3667,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 3,
+              "packChars": 2942,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_60e8941a_1"
+              ],
+              "covered": false
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 5,
+            "evidenceRefs": 8,
+            "evidenceCovered": 7,
+            "coverage": 0.875,
+            "meanPackChars": 3151,
+            "meanHits": 2.6667
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-concise",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "style": "concise",
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 2,
+              "packChars": 2421,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 2,
+              "packChars": 399,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 3,
+              "packChars": 2882,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 2,
+              "packChars": 2875,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 3,
+              "packChars": 3667,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 2,
+              "packChars": 2676,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_60e8941a_1"
+              ],
+              "covered": false
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 5,
+            "evidenceRefs": 8,
+            "evidenceCovered": 7,
+            "coverage": 0.875,
+            "meanPackChars": 2487,
+            "meanHits": 2.3333
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-window-concise",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "window": 1,
+          "style": "concise",
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 2,
+              "packChars": 2421,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 2,
+              "packChars": 3863,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 4,
+              "packChars": 3135,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 2,
+              "packChars": 2875,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 3,
+              "packChars": 3667,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 3,
+              "packChars": 2942,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_60e8941a_1"
+              ],
+              "covered": false
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 5,
+            "evidenceRefs": 8,
+            "evidenceCovered": 7,
+            "coverage": 0.875,
+            "meanPackChars": 3151,
+            "meanHits": 2.6667
+          }
+        },
+        {
+          "arm": "cortex-memory-concise",
+          "granularity": "turn",
+          "stemming": false,
+          "limit": 8,
+          "maxChars": 4000,
+          "style": "concise",
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 2,
+              "packChars": 2421,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 2,
+              "packChars": 399,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 3,
+              "packChars": 2882,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 2,
+              "packChars": 2875,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 2,
+              "packChars": 3287,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_5126c02d_2"
+              ],
+              "covered": false
+            },
+            {
+              "id": "edced276",
+              "hits": 2,
+              "packChars": 2676,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_60e8941a_1"
+              ],
+              "covered": false
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 4,
+            "evidenceRefs": 8,
+            "evidenceCovered": 6,
+            "coverage": 0.75,
+            "meanPackChars": 2423,
+            "meanHits": 2.1667
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-window-time",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "window": 1,
+          "time": true,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 2,
+              "packChars": 2421,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 2,
+              "packChars": 3863,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 4,
+              "packChars": 3181,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 2,
+              "packChars": 2875,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 3,
+              "packChars": 3667,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 3,
+              "packChars": 2942,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_60e8941a_1"
+              ],
+              "covered": false
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 5,
+            "evidenceRefs": 8,
+            "evidenceCovered": 7,
+            "coverage": 0.875,
+            "meanPackChars": 3158,
+            "meanHits": 2.6667
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-window-concise-time",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "window": 1,
+          "style": "concise",
+          "time": true,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 2,
+              "packChars": 2421,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 2,
+              "packChars": 3863,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 4,
+              "packChars": 3181,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 2,
+              "packChars": 2875,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 3,
+              "packChars": 3667,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 3,
+              "packChars": 2942,
+              "evidenceRefs": 2,
+              "coveredRefs": 1,
+              "missing": [
+                "answer_60e8941a_1"
+              ],
+              "covered": false
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 5,
+            "evidenceRefs": 8,
+            "evidenceCovered": 7,
+            "coverage": 0.875,
+            "meanPackChars": 3158,
+            "meanHits": 2.6667
+          }
+        },
+        {
+          "arm": "cortex-notes-session-stem-time",
+          "granularity": "session",
+          "stemming": true,
+          "limit": 4,
+          "maxChars": 16000,
+          "time": true,
+          "packs": [
+            {
+              "id": "6f9b354f",
+              "hits": 1,
+              "packChars": 4999,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "75832dbd",
+              "hits": 1,
+              "packChars": 6342,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "8077ef71",
+              "hits": 1,
+              "packChars": 3175,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "89527b6b",
+              "hits": 1,
+              "packChars": 2873,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "a2f3aa27",
+              "hits": 2,
+              "packChars": 9819,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "edced276",
+              "hits": 2,
+              "packChars": 12184,
+              "evidenceRefs": 2,
+              "coveredRefs": 2,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 6,
+            "applicable": 6,
+            "covered": 6,
+            "evidenceRefs": 8,
+            "evidenceCovered": 8,
+            "coverage": 1,
+            "meanPackChars": 6565,
+            "meanHits": 1.3333
+          }
+        }
+      ]
+    },
+    {
+      "lane": "locomo10",
+      "fixtureSha256": "309dcd141547620436aee37e469e3f73784b89e8a91ce1556bcfb42f34f5bf03",
+      "tasks": 5,
+      "arms": [
+        {
+          "arm": "cortex-memory",
+          "granularity": "turn",
+          "stemming": false,
+          "limit": 8,
+          "maxChars": 4000,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 8,
+              "packChars": 1226,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:8"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 8,
+              "packChars": 2129,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 8,
+              "packChars": 1910,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 8,
+              "packChars": 1947,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:14"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 8,
+              "packChars": 1149,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 2,
+            "evidenceRefs": 6,
+            "evidenceCovered": 2,
+            "coverage": 0.3333,
+            "meanPackChars": 1672,
+            "meanHits": 8
+          }
+        },
+        {
+          "arm": "cortex-memory-session",
+          "granularity": "session",
+          "stemming": false,
+          "limit": 4,
+          "maxChars": 16000,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 3,
+              "packChars": 15473,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:8"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 3,
+              "packChars": 11274,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 3,
+              "packChars": 13083,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 4,
+              "packChars": 15740,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 4,
+              "packChars": 14215,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 3,
+            "evidenceRefs": 6,
+            "evidenceCovered": 3,
+            "coverage": 0.5,
+            "meanPackChars": 13957,
+            "meanHits": 3.4
+          }
+        },
+        {
+          "arm": "cortex-notes",
+          "granularity": "turn",
+          "stemming": false,
+          "limit": 8,
+          "maxChars": 4000,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 8,
+              "packChars": 1226,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:8"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 8,
+              "packChars": 2129,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 8,
+              "packChars": 1910,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 8,
+              "packChars": 1947,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:14"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 8,
+              "packChars": 1149,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 2,
+            "evidenceRefs": 6,
+            "evidenceCovered": 2,
+            "coverage": 0.3333,
+            "meanPackChars": 1672,
+            "meanHits": 8
+          }
+        },
+        {
+          "arm": "cortex-notes-stem",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 8,
+              "packChars": 1299,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 8,
+              "packChars": 2129,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 8,
+              "packChars": 2043,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 8,
+              "packChars": 1860,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:14"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 8,
+              "packChars": 1149,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 3,
+            "evidenceRefs": 6,
+            "evidenceCovered": 3,
+            "coverage": 0.5,
+            "meanPackChars": 1696,
+            "meanHits": 8
+          }
+        },
+        {
+          "arm": "cortex-notes-session",
+          "granularity": "session",
+          "stemming": false,
+          "limit": 4,
+          "maxChars": 16000,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 3,
+              "packChars": 15473,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:8"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 3,
+              "packChars": 11274,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 3,
+              "packChars": 13083,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 4,
+              "packChars": 15740,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 4,
+              "packChars": 14215,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 3,
+            "evidenceRefs": 6,
+            "evidenceCovered": 3,
+            "coverage": 0.5,
+            "meanPackChars": 13957,
+            "meanHits": 3.4
+          }
+        },
+        {
+          "arm": "cortex-notes-session-stem",
+          "granularity": "session",
+          "stemming": true,
+          "limit": 4,
+          "maxChars": 16000,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 3,
+              "packChars": 11186,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 4,
+              "packChars": 15399,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 3,
+              "packChars": 14460,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 4,
+              "packChars": 15740,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 4,
+              "packChars": 14215,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 4,
+            "evidenceRefs": 6,
+            "evidenceCovered": 4,
+            "coverage": 0.6667,
+            "meanPackChars": 14200,
+            "meanHits": 3.6
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-window",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "window": 1,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 19,
+              "packChars": 3827,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 20,
+              "packChars": 3993,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 16,
+              "packChars": 3851,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 19,
+              "packChars": 3970,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 21,
+              "packChars": 3793,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 4,
+            "evidenceRefs": 6,
+            "evidenceCovered": 4,
+            "coverage": 0.6667,
+            "meanPackChars": 3887,
+            "meanHits": 19
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-concise",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "style": "concise",
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 8,
+              "packChars": 1299,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 8,
+              "packChars": 2129,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 8,
+              "packChars": 2043,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 8,
+              "packChars": 1860,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:14"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 8,
+              "packChars": 1149,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 3,
+            "evidenceRefs": 6,
+            "evidenceCovered": 3,
+            "coverage": 0.5,
+            "meanPackChars": 1696,
+            "meanHits": 8
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-window-concise",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "window": 1,
+          "style": "concise",
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 19,
+              "packChars": 3827,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 20,
+              "packChars": 3993,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 16,
+              "packChars": 3851,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 19,
+              "packChars": 3970,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 21,
+              "packChars": 3793,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 4,
+            "evidenceRefs": 6,
+            "evidenceCovered": 4,
+            "coverage": 0.6667,
+            "meanPackChars": 3887,
+            "meanHits": 19
+          }
+        },
+        {
+          "arm": "cortex-memory-concise",
+          "granularity": "turn",
+          "stemming": false,
+          "limit": 8,
+          "maxChars": 4000,
+          "style": "concise",
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 8,
+              "packChars": 1226,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:8"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 8,
+              "packChars": 2129,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 8,
+              "packChars": 1910,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 8,
+              "packChars": 1947,
+              "evidenceRefs": 1,
+              "coveredRefs": 0,
+              "missing": [
+                "D2:14"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 8,
+              "packChars": 1149,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 2,
+            "evidenceRefs": 6,
+            "evidenceCovered": 2,
+            "coverage": 0.3333,
+            "meanPackChars": 1672,
+            "meanHits": 8
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-window-time",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "window": 1,
+          "time": true,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 19,
+              "packChars": 3842,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 20,
+              "packChars": 3997,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 16,
+              "packChars": 3853,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 19,
+              "packChars": 3993,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 21,
+              "packChars": 3791,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 4,
+            "evidenceRefs": 6,
+            "evidenceCovered": 4,
+            "coverage": 0.6667,
+            "meanPackChars": 3895,
+            "meanHits": 19
+          }
+        },
+        {
+          "arm": "cortex-notes-stem-window-concise-time",
+          "granularity": "turn",
+          "stemming": true,
+          "limit": 8,
+          "maxChars": 4000,
+          "window": 1,
+          "style": "concise",
+          "time": true,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 19,
+              "packChars": 3842,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 20,
+              "packChars": 3997,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 16,
+              "packChars": 3853,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 19,
+              "packChars": 3993,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 21,
+              "packChars": 3791,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 4,
+            "evidenceRefs": 6,
+            "evidenceCovered": 4,
+            "coverage": 0.6667,
+            "meanPackChars": 3895,
+            "meanHits": 19
+          }
+        },
+        {
+          "arm": "cortex-notes-session-stem-time",
+          "granularity": "session",
+          "stemming": true,
+          "limit": 4,
+          "maxChars": 16000,
+          "time": true,
+          "packs": [
+            {
+              "id": "conv-26:q0",
+              "hits": 3,
+              "packChars": 11234,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q1",
+              "hits": 4,
+              "packChars": 15515,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q2",
+              "hits": 3,
+              "packChars": 14468,
+              "evidenceRefs": 2,
+              "coveredRefs": 0,
+              "missing": [
+                "D1:9",
+                "D1:11"
+              ],
+              "covered": false
+            },
+            {
+              "id": "conv-26:q3",
+              "hits": 4,
+              "packChars": 15878,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            },
+            {
+              "id": "conv-26:q4",
+              "hits": 4,
+              "packChars": 14273,
+              "evidenceRefs": 1,
+              "coveredRefs": 1,
+              "missing": [],
+              "covered": true
+            }
+          ],
+          "totals": {
+            "tasks": 5,
+            "applicable": 5,
+            "covered": 4,
+            "evidenceRefs": 6,
+            "evidenceCovered": 4,
+            "coverage": 0.6667,
+            "meanPackChars": 14274,
+            "meanHits": 3.6
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "evidence recall is computed offline over the committed fixtures with no model call: it asks whether the pack includes the evidence session or turn a task names, not whether an answer would be correct",
+    "a task whose fixture carries no evidence refs has a null covered verdict and is excluded from the applicable count",
+    "each pack is built by the same cortex arm preset the paid dispatch runs, over an in-memory journal, so the reading is of the treatment the record names",
+    "the fixtures are a six-question LongMemEval excerpt and a five-question LoCoMo conversation; the coverage is a mechanism reading at that size, not a lane score"
+  ]
+}

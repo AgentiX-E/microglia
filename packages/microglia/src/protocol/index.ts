@@ -48,6 +48,14 @@
 export * from './domain.js';
 
 export {
+  addDays,
+  formatCalendarDate,
+  normalizeRelativeTime,
+  parseLaneTimestamp,
+  type CalendarDate,
+} from './time.js';
+
+export {
   buildProtocolGates,
   buildProtocolGatesWithScope,
   declaredEmptyVerdict,

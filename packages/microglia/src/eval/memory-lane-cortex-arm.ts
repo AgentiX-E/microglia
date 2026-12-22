@@ -40,7 +40,12 @@
  * honest against the real build.
  */
 import { pathToFileURL } from 'node:url';
-import { createKnowledgeItem, defaultPolicy, type KnowledgeItem } from '../protocol/index.js';
+import {
+  createKnowledgeItem,
+  defaultPolicy,
+  normalizeRelativeTime,
+  type KnowledgeItem,
+} from '../protocol/index.js';
 import {
   CortexJournal,
   EmbeddedMemory,
@@ -81,6 +86,8 @@ const NOTES_ONLY_LIMITATION =
   'the transcript is withheld in this arm: the rendered memory notes are the only evidence the answer sees';
 const TREATMENT_LIMITATION =
   'the arm is a treatment, not a leaderboard cell: the fixture is a six-question and five-question excerpt, so a delta between arms is a mechanism reading at that size';
+const TIME_NORMALIZED_LIMITATION =
+  'relative time words are rewritten against each turn\'s timestamp at ingestion (protocol/time.ts); ambiguous spans such as "last weekend" or "a few days ago" are left verbatim';
 
 /** What the R377 cortex arm adds to the record's limitations, in place of the empty-pack sentence. */
 export const CORTEX_ARM_LIMITATIONS: readonly string[] = [
@@ -104,6 +111,8 @@ export type CortexArmPreset = {
   readonly window?: number;
   /** Answer format asked of the model; absent is `plain`, the form every R377/R378 record used. */
   readonly style?: AnswerStyle;
+  /** Resolve relative time words ("yesterday") against each turn's timestamp at ingestion. */
+  readonly time?: boolean;
 };
 
 /**
@@ -127,6 +136,15 @@ export type CortexArmPreset = {
  * LongMemEval task a2f3aa27 from two covered evidence sessions to one, because the expansion terms
  * of conversational turns are dominated by dates and speaker names. A lever that loses evidence on
  * the probe does not earn a paid run.
+ *
+ * The R380 arms add the extraction-side lever the R379 reading pointed at: the notes-only window arm
+ * answered LoCoMo q1 with the literal "yesterday", a relative word the answering question cannot
+ * place on a calendar even though the same statement prefix carries the turn's date. `-time` arms
+ * pass each turn's content through `normalizeRelativeTime` before it is stored, so the memory says
+ * "on 7 May 2023" rather than "yesterday", and the neighbour window renders the same normalised
+ * turns. `cortex-notes-session-stem-time` carries the treatment to the session-granularity arm the
+ * judge lane currently measures best; `cortex-notes-stem-window-time` is the plain-style control
+ * for the concise LoCoMo arm so each lane's style choice stays isolated from the time treatment.
  */
 export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
@@ -139,6 +157,9 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-stem-concise', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', style: 'concise' },
   { name: 'cortex-notes-stem-window-concise', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise' },
   { name: 'cortex-memory-concise', granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript', style: 'concise' },
+  { name: 'cortex-notes-stem-window-time', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, time: true },
+  { name: 'cortex-notes-stem-window-concise-time', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise', time: true },
+  { name: 'cortex-notes-session-stem-time', granularity: 'session', stemming: true, limit: 4, maxChars: 16000, evidence: 'memory-only', time: true },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */
@@ -164,12 +185,14 @@ export function memoryArmLimitations(arm: string): readonly string[] {
   if (preset.name === CORTEX_MEMORY_ARM) return CORTEX_ARM_LIMITATIONS;
   const windowPart = preset.window === undefined ? '' : ` window=${String(preset.window)}`;
   const stylePart = preset.style === undefined ? '' : ` style=${preset.style}`;
+  const timePart = preset.time === true ? ' time=normalized' : '';
   return [
     preset.granularity === 'session' ? EXTRACTION_SESSION : EXTRACTION_TURN,
     ADMISSION_LIMITATION,
     ...(preset.evidence === 'memory-only' ? [NOTES_ONLY_LIMITATION] : []),
+    ...(preset.time === true ? [TIME_NORMALIZED_LIMITATION] : []),
     TREATMENT_LIMITATION,
-    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${stylePart}`,
+    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${stylePart}${timePart}`,
   ];
 }
 
@@ -213,17 +236,24 @@ export function memoryArmChoiceOf(value: string): MemoryArmChoice {
   return preset;
 }
 
-/** What each turn of a lane task becomes as a memory statement, in lane order. */
-export function laneTurnStatements(task: CortexLaneTask): readonly string[] {
+/**
+ * What each turn of a lane task becomes as a memory statement, in lane order.
+ *
+ * With `time`, each turn's content is first resolved against that turn's own timestamp, so a note
+ * stored today keeps its calendar meaning when a question asks about it tomorrow.
+ */
+export function laneTurnStatements(task: CortexLaneTask, time = false): readonly string[] {
   if (isLongMemEval(task)) {
-    return task.history.map((message) =>
-      oneLine(`[${message.at}] (${message.sessionId}) ${message.role}: ${message.content}`),
-    );
+    return task.history.map((message) => {
+      const content = time ? normalizeRelativeTime(message.content, message.at) : message.content;
+      return oneLine(`[${message.at}] (${message.sessionId}) ${message.role}: ${content}`);
+    });
   }
   const locomo = task as LocomoTask;
   return locomo.history.map((message) => {
     const caption = message.caption === undefined ? '' : ` [image: ${message.caption}]`;
-    return oneLine(`[${message.diaId} @ ${message.at}] ${message.speaker}: ${message.content}${caption}`);
+    const content = time ? normalizeRelativeTime(message.content, message.at) : message.content;
+    return oneLine(`[${message.diaId} @ ${message.at}] ${message.speaker}: ${content}${caption}`);
   });
 }
 
@@ -240,8 +270,12 @@ export type LaneChunk = {
  * never split across two chunks: the digest is only useful if the turn that states the topic and the
  * turn that answers the question can be retrieved together.
  */
-export function laneChunks(task: CortexLaneTask, granularity: LaneGranularity = 'turn'): readonly LaneChunk[] {
-  const statements = laneTurnStatements(task);
+export function laneChunks(
+  task: CortexLaneTask,
+  granularity: LaneGranularity = 'turn',
+  time = false,
+): readonly LaneChunk[] {
+  const statements = laneTurnStatements(task, time);
   if (granularity === 'turn') {
     return statements.map((statement, index) => ({ statement, turns: [index] }));
   }
@@ -269,8 +303,12 @@ export function laneChunks(task: CortexLaneTask, granularity: LaneGranularity = 
  * collide, and the namespace is the task id so one store can hold a whole lane without tasks reading
  * each other's memories.
  */
-export function laneChunkItems(task: CortexLaneTask, granularity: LaneGranularity = 'turn'): readonly KnowledgeItem[] {
-  return laneChunks(task, granularity).map((chunk, index) =>
+export function laneChunkItems(
+  task: CortexLaneTask,
+  granularity: LaneGranularity = 'turn',
+  time = false,
+): readonly KnowledgeItem[] {
+  return laneChunks(task, granularity, time).map((chunk, index) =>
     createKnowledgeItem(
       {
         namespace: task.id,
@@ -295,8 +333,8 @@ export function laneChunkItems(task: CortexLaneTask, granularity: LaneGranularit
 }
 
 /** The turn-granularity items: the R377 form, kept as the name its tests and records use. */
-export function laneTurnItems(task: CortexLaneTask): readonly KnowledgeItem[] {
-  return laneChunkItems(task, 'turn');
+export function laneTurnItems(task: CortexLaneTask, time = false): readonly KnowledgeItem[] {
+  return laneChunkItems(task, 'turn', time);
 }
 
 /** Write one task's ingestion units into the memory. Returns how many items were written. */
@@ -304,8 +342,9 @@ export async function ingestLaneTask(
   memory: MemoryPort,
   task: CortexLaneTask,
   granularity: LaneGranularity = 'turn',
+  time = false,
 ): Promise<number> {
-  const items = laneChunkItems(task, granularity);
+  const items = laneChunkItems(task, granularity, time);
   for (const item of items) await memory.putKnowledge(item);
   return items.length;
 }
@@ -340,6 +379,8 @@ export type CortexLanePackOptions = {
   readonly window?: number;
   /** The granularity the store was ingested at; only a turn-granularity store has neighbours. */
   readonly granularity?: LaneGranularity;
+  /** Whether the store's statements were normalised against each turn's timestamp. */
+  readonly time?: boolean;
 };
 
 /** The id one ingestion unit carries: namespace-carrying so two tasks never collide. */
@@ -379,12 +420,13 @@ export function renderWindowedPack(
   hits: readonly SearchHit[],
   window: number,
   maxChars: number = CORTEX_PACK_MAX_CHARS,
+  time = false,
 ): MemoryLanePack {
   if (!Number.isInteger(window) || window < 0) throw new RangeError('window must be a non-negative integer');
   if (!Number.isInteger(maxChars) || maxChars < 0) {
     throw new RangeError('maxChars must be a non-negative integer');
   }
-  const statements = laneTurnStatements(task);
+  const statements = laneTurnStatements(task, time);
   const sessions = turnSessions(task);
   let rendered = '';
   const ids: string[] = [];
@@ -430,7 +472,7 @@ export async function cortexLanePack(
   const hits = first;
   const window = options.window ?? 0;
   if (window > 0 && (options.granularity ?? 'turn') === 'turn') {
-    return renderWindowedPack(task, hits, window, maxChars);
+    return renderWindowedPack(task, hits, window, maxChars, options.time === true);
   }
   return renderPackHits(hits, maxChars);
 }
@@ -466,13 +508,14 @@ export async function openCortexLaneArm(options: OpenCortexLaneArmOptions): Prom
     name: preset.name,
     evidence: preset.evidence,
     packFor: async (task: CortexLaneTask): Promise<MemoryLanePack> => {
-      await ingestLaneTask(memory, task, preset.granularity);
+      await ingestLaneTask(memory, task, preset.granularity, preset.time === true);
       return cortexLanePack(memory, task, {
         limit: preset.limit,
         maxChars: preset.maxChars,
         stemming: preset.stemming,
         granularity: preset.granularity,
         ...(preset.window === undefined ? {} : { window: preset.window }),
+        ...(preset.time === true ? { time: true } : {}),
       });
     },
     close: () => memory.close(),

@@ -1,0 +1,25 @@
+{
+  "schema": "microglia.memory-lane-defaults/1",
+  "status": "pending",
+  "note": "The configuration each long-conversation memory lane measured as best, as data. `packages/microglia/src/eval/memory-lane-defaults.ts` exports these values as MEMORY_LANE_DEFAULTS and a test reads this file; change a lane's arm here and exactly one test fails in each repository. The workflow's `memory_layer` input defaults to `auto`, which resolves through this manifest, so a default dispatch runs the measured arm rather than an arbitrary one.",
+  "defaults": {
+    "longmemeval-s": "cortex-notes-session-stem-time",
+    "locomo10": "cortex-notes-stem-window-concise-time"
+  },
+  "provenance": {
+    "longmemeval-s": {
+      "evidence": "R378 cortex-notes-session-stem: judge 5/6 (2/6 deterministic), 10,783 prompt tokens, CNY 0.0439 against transcript cortex-memory 5/6 at 20,121 tokens and CNY 0.0605. R380 measures the time-normalised variant against it before this value is confirmed.",
+      "measuredIn": "R380",
+      "value": "cortex-notes-session-stem-time"
+    },
+    "locomo10": {
+      "evidence": "R379 cortex-notes-stem-window-concise: mean official F1 0.6381 (3/5 correct), 6,081 prompt tokens, CNY 0.0180 against the transcript baseline 0.2696; R380 adds extraction-time date resolution for the 'yesterday' answer.",
+      "measuredIn": "R380",
+      "value": "cortex-notes-stem-window-concise-time"
+    }
+  },
+  "notYet": {
+    "longmemeval-s-split": "The six-question fixture excerpt is a mechanism reading, not the full LongMemEval-S split; the arm stays a default for this harness until the full-split dispatch is bought.",
+    "locomo10-split": "The five-question conv-26 excerpt is a mechanism reading, not the full LoCoMo10 split; the arm stays a default for this harness until the full-split dispatch is bought."
+  }
+}

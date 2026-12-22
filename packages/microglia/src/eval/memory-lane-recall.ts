@@ -64,6 +64,8 @@ export type RecallArmRecord = {
   readonly window?: number;
   /** Present only for arms that ask for a concise answer. */
   readonly style?: string;
+  /** Present only for arms that resolve relative time words at ingestion. */
+  readonly time?: boolean;
   readonly packs: readonly RecallTaskRecord[];
   readonly totals: {
     readonly tasks: number;
@@ -181,6 +183,7 @@ function summarizeArm(preset: CortexArmPreset, packs: readonly RecallTaskRecord[
     maxChars: preset.maxChars,
     ...(preset.window === undefined ? {} : { window: preset.window }),
     ...(preset.style === undefined ? {} : { style: preset.style }),
+    ...(preset.time === true ? { time: true } : {}),
     packs,
     totals: {
       tasks: taskCount,
@@ -205,20 +208,27 @@ async function recallLane(
   const tasks: readonly CortexLaneTask[] =
     lane === LONG_MEM_EVAL_LANE ? longMemEvalTasks(document) : locomoTasks(document);
   const packsByArm = new Map<string, RecallTaskRecord[]>(presets.map((preset) => [preset.name, []]));
-  const granularities: readonly LaneGranularity[] = [...new Set(presets.map((preset) => preset.granularity))];
+  const stores: { readonly granularity: LaneGranularity; readonly time: boolean }[] = [];
+  for (const preset of presets) {
+    const time = preset.time === true;
+    if (!stores.some((store) => store.granularity === preset.granularity && store.time === time)) {
+      stores.push({ granularity: preset.granularity, time });
+    }
+  }
   for (const task of tasks) {
-    for (const granularity of granularities) {
+    for (const store of stores) {
       const memory = await EmbeddedMemory.open(new MemoryJournal());
       try {
-        await ingestLaneTask(memory, task, granularity);
+        await ingestLaneTask(memory, task, store.granularity, store.time);
         for (const preset of presets) {
-          if (preset.granularity !== granularity) continue;
+          if (preset.granularity !== store.granularity || (preset.time === true) !== store.time) continue;
           const pack = await cortexLanePack(memory, task, {
             limit: preset.limit,
             maxChars: preset.maxChars,
             stemming: preset.stemming,
             granularity: preset.granularity,
             ...(preset.window === undefined ? {} : { window: preset.window }),
+            ...(preset.time === true ? { time: true } : {}),
           });
           packsByArm.get(preset.name)!.push(recallOfPack(task, preset, pack));
         }

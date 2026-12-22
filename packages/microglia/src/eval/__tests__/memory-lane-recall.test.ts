@@ -242,22 +242,50 @@ describe('the recall record over the committed fixtures', () => {
     expect(stored.lanes[0]!.arms).toHaveLength(6);
   });
 
-  it('records the window and style fields only on the arms that set them', async () => {
+  it('records the window, style and time fields only on the arms that set them', async () => {
     const record = await buildMemoryLaneRecallRecord(
       readFileSync(LONG_MEM_FIXTURE, 'utf8'),
       readFileSync(LOCOMO_FIXTURE, 'utf8'),
     );
     const locomo = record.lanes[1]!;
+    const longMem = record.lanes[0]!;
     const armOf = (name: string) => locomo.arms.find((arm) => arm.arm === name)!;
     expect(armOf('cortex-notes-stem')).not.toHaveProperty('window');
     expect(armOf('cortex-notes-stem')).not.toHaveProperty('style');
+    expect(armOf('cortex-notes-stem')).not.toHaveProperty('time');
     expect(armOf('cortex-notes-stem-window').window).toBe(1);
     expect(armOf('cortex-notes-stem-window-concise').style).toBe('concise');
+    expect(armOf('cortex-notes-stem-window-concise')).not.toHaveProperty('time');
+    expect(armOf('cortex-notes-stem-window-time').time).toBe(true);
+    expect(armOf('cortex-notes-stem-window-concise-time').time).toBe(true);
+    expect(armOf('cortex-notes-stem-window-concise-time').style).toBe('concise');
+    const timeWindow = armOf('cortex-notes-stem-window-time');
+    const plainWindow = armOf('cortex-notes-stem-window');
+    expect(timeWindow.totals.covered).toBe(plainWindow.totals.covered);
+    expect(timeWindow.totals.evidenceCovered).toBe(plainWindow.totals.evidenceCovered);
+    expect(timeWindow.packs.find((pack) => pack.id === 'conv-26:q1')?.covered).toBe(true);
+    const longMemSessionTime = longMem.arms.find((arm) => arm.arm === 'cortex-notes-session-stem-time')!;
+    expect(longMemSessionTime.totals.covered).toBe(longMem.tasks);
+    expect(longMemSessionTime.totals.coverage).toBe(1);
     const window = armOf('cortex-notes-stem-window');
     const session = armOf('cortex-notes-session-stem');
     expect(window.totals.covered).toBeGreaterThanOrEqual(4);
     expect(window.totals.meanPackChars).toBeLessThan(session.totals.meanPackChars / 2);
     expect(window.packs.find((pack) => pack.id === 'conv-26:q3')?.covered).toBe(true);
+  });
+
+  it('matches the stored R380 record byte for byte under the thirteen arms it names', async () => {
+    const stored = JSON.parse(
+      readFileSync(resolve(__dirname, '../../../../../eval/results/poc-memory-lane-recall-r380.json'), 'utf8'),
+    ) as MemoryLaneRecallRecord;
+    const built = await buildMemoryLaneRecallRecord(
+      readFileSync(LONG_MEM_FIXTURE, 'utf8'),
+      readFileSync(LOCOMO_FIXTURE, 'utf8'),
+      recordedRecallPresets(stored),
+    );
+    expect(JSON.stringify(stored)).toBe(JSON.stringify(built));
+    expect(stored.lanes[0]!.arms).toHaveLength(13);
+    expect(stored.lanes[0]!.arms.map((arm) => arm.arm)).toEqual(CORTEX_ARM_PRESETS.map((preset) => preset.name));
   });
 
   it('reads the presets a stored record names and refuses a record that names none or an unknown arm', () => {

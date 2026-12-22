@@ -28,7 +28,8 @@ import {
   type MemoryLaneName,
 } from '../memory-lane-dispatch.js';
 import { LONG_MEM_EVAL_LANE } from '../memory-lane-adapters.js';
-import { memoryArmChoiceOf, openCortexLaneArm, openCortexLaneStorage } from '../memory-lane-cortex-arm.js';
+import { openCortexLaneArm, openCortexLaneStorage } from '../memory-lane-cortex-arm.js';
+import { memoryArmChoiceForLane } from '../memory-lane-defaults.js';
 import { LlmClient } from '../model-client.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -104,7 +105,7 @@ async function main(): Promise<void> {
   const rawLimit = flag('--limit');
   const limit = rawLimit === '' || rawLimit === '0' ? undefined : Number(rawLimit);
   const deadlineMin = numberFlag(flag, '--deadline-min', 10);
-  const memory = memoryArmChoiceOf(flag('--memory'));
+  const memory = memoryArmChoiceForLane(flag('--memory'), lane);
   const apiKey = dispatchCredential(process.env);
   const clock = (): Date => new Date();
   const endpoint = process.env['DEEPSEEK_ENDPOINT'];

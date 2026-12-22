@@ -178,7 +178,7 @@ describe('memory arm presets and limitations', () => {
     expect(answerStyleOf('no-memory-baseline')).toBe('plain');
   });
 
-  it('names the window and concise arms as separate presets in registry order', () => {
+  it('names the window, concise and time arms as separate presets in registry order', () => {
     expect(CORTEX_ARM_NAMES).toEqual([
       'cortex-memory',
       'cortex-memory-session',
@@ -190,11 +190,36 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-stem-concise',
       'cortex-notes-stem-window-concise',
       'cortex-memory-concise',
+      'cortex-notes-stem-window-time',
+      'cortex-notes-stem-window-concise-time',
+      'cortex-notes-session-stem-time',
     ]);
     expect(cortexArmPresetOf('cortex-notes-stem-window')?.window).toBe(1);
     expect(cortexArmPresetOf('cortex-notes-stem-window')?.style).toBeUndefined();
     expect(cortexArmPresetOf('cortex-memory-concise')?.evidence).toBe('transcript');
+    expect(cortexArmPresetOf('cortex-notes-stem-window-time')?.time).toBe(true);
+    expect(cortexArmPresetOf('cortex-notes-stem-window-time')?.style).toBeUndefined();
+    expect(cortexArmPresetOf('cortex-notes-stem-window-concise-time')?.style).toBe('concise');
+    expect(cortexArmPresetOf('cortex-notes-session-stem-time')?.granularity).toBe('session');
+    expect(cortexArmPresetOf('cortex-notes-stem')).not.toHaveProperty('time');
     expect(laneChunkId('t', 7)).toBe('t#m0007');
+  });
+
+  it('declares time normalisation in the limitation lines of the arms that resolve dates', () => {
+    const timeArm = memoryArmLimitations('cortex-notes-stem-window-concise-time');
+    expect(timeArm).toContain(
+      "relative time words are rewritten against each turn's timestamp at ingestion (protocol/time.ts); ambiguous spans such as \"last weekend\" or \"a few days ago\" are left verbatim",
+    );
+    expect(timeArm[timeArm.length - 1]).toBe(
+      "this arm's configuration: granularity=turn retrieval=stemmed limit=8 maxChars=4000 window=1 style=concise time=normalized",
+    );
+    const sessionTime = memoryArmLimitations('cortex-notes-session-stem-time');
+    expect(sessionTime[sessionTime.length - 1]).toBe(
+      "this arm's configuration: granularity=session retrieval=stemmed limit=4 maxChars=16000 time=normalized",
+    );
+    expect(memoryArmLimitations('cortex-notes-stem-window-concise').join(' ')).not.toContain(
+      'relative time words are rewritten',
+    );
   });
 });
 
@@ -657,5 +682,133 @@ describe('neighbour-window packs', () => {
     } finally {
       await arm.close();
     }
+  });
+});
+
+describe('extraction-time date resolution', () => {
+  it('rewrites a relative date in the stored statement only when the treatment asks for it', () => {
+    const task = locomoTask({
+      history: [
+        {
+          role: 'user',
+          content: 'I went to a support group yesterday and it was powerful.',
+          at: '1:56 pm on 8 May, 2023',
+          sessionId: 'session_1',
+          diaId: 'D1:3',
+          speaker: 'Ann',
+        },
+      ],
+      evidence: ['D1:3'],
+    });
+    expect(laneTurnStatements(task)[0]).toContain('support group yesterday');
+    expect(laneTurnStatements(task, true)[0]).toContain('support group on 7 May 2023');
+    expect(laneTurnStatements(task, true)[0]).not.toContain('yesterday');
+    const item = laneChunkItems(task, 'turn', true)[0]!;
+    expect(item.statement).toContain('on 7 May 2023');
+    expect(laneChunks(task, 'session', true)[0]!.statement).toContain('on 7 May 2023');
+  });
+
+  it('resolves LongMemEval turns against their session timestamps too', () => {
+    const task = lmeTask({
+      history: [
+        { role: 'user', content: 'I finished it yesterday.', at: '2022/03/09 (Wed) 04:12', sessionId: 's1' },
+      ],
+      evidenceSessionIds: ['s1'],
+    });
+    expect(laneTurnStatements(task, true)[0]).toBe('[2022/03/09 (Wed) 04:12] (s1) user: I finished it on 8 March 2022.');
+  });
+
+  it('renders normalised neighbour turns and serves the date through the arm', async () => {
+    const task = locomoTask({
+      id: 'conv-time:q0',
+      history: [
+        {
+          role: 'user',
+          content: 'I went to a support group yesterday and it was so powerful.',
+          at: '1:56 pm on 8 May, 2023',
+          sessionId: 'session_1',
+          diaId: 'D1:3',
+          speaker: 'Ann',
+        },
+        {
+          role: 'user',
+          content: 'Wow, that is cool!',
+          at: '1:57 pm on 8 May, 2023',
+          sessionId: 'session_1',
+          diaId: 'D1:4',
+          speaker: 'Bob',
+        },
+      ],
+      question: 'When did Ann go to the support group?',
+      answer: '7 May 2023',
+      evidence: ['D1:3'],
+    });
+    const resolvedHit: SearchHit = {
+      item: laneChunkItems(task, 'turn', true)[0]!,
+      lexical: 1,
+      score: 0.9,
+    };
+    const pack = renderWindowedPack(task, [resolvedHit], 1, 4000, true);
+    expect(pack.rendered).toContain('on 7 May 2023');
+    expect(pack.rendered).not.toContain('yesterday');
+    expect(pack.ids).toEqual(['conv-time:q0#m0000', 'conv-time:q0#m0001']);
+
+    const rawPack = renderWindowedPack(task, [resolvedHit], 1, 4000);
+    expect(rawPack.rendered).toContain('yesterday');
+
+    const memory = await EmbeddedMemory.open(new MemoryJournal());
+    try {
+      await ingestLaneTask(memory, task, 'turn', true);
+      const served = await cortexLanePack(memory, task, {
+        stemming: true,
+        granularity: 'turn',
+        window: 1,
+        time: true,
+      });
+      expect(served.rendered).toContain('on 7 May 2023');
+    } finally {
+      await memory.close();
+    }
+  });
+
+  it('serves a time-normalised pack through a named arm and refuses the treatment on a bad timestamp', async () => {
+    const task = locomoTask({
+      question: 'What did Ann sign up for?',
+      history: [
+        {
+          role: 'user',
+          content: 'I signed up for pottery yesterday.',
+          at: '2:31 pm on 17 July, 2023',
+          sessionId: 'session_1',
+          diaId: 'D1:1',
+          speaker: 'Ann',
+        },
+      ],
+    });
+    const arm = await openCortexLaneArm({
+      storage: new InMemoryCortexStorage(),
+      preset: cortexArmPresetOf('cortex-notes-stem-window-time')!,
+    });
+    try {
+      const pack = await arm.packFor(task);
+      expect(pack.rendered).toContain('on 16 July 2023');
+      expect(pack.rendered).not.toContain('yesterday');
+    } finally {
+      await arm.close();
+    }
+    const broken = locomoTask({
+      history: [
+        {
+          role: 'user',
+          content: 'I signed up yesterday.',
+          at: 'sometime yesterday',
+          sessionId: 'session_1',
+          diaId: 'D1:1',
+          speaker: 'Ann',
+        },
+      ],
+    });
+    expect(() => laneTurnStatements(broken, true)).toThrow('unsupported timestamp: sometime yesterday');
+    expect(laneTurnStatements(broken)[0]).toContain('yesterday');
   });
 });

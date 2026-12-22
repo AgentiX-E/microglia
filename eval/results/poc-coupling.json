@@ -2,20 +2,20 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 415,
+  "scanned": 417,
   "totals": {
-    "modules": 415,
-    "lines": 162227,
+    "modules": 417,
+    "lines": 162649,
     "adapterLines": 1956,
-    "deferredLines": 44129,
-    "coupledShare": 0.2833
+    "deferredLines": 44172,
+    "coupledShare": 0.2828
   },
   "layers": [
     {
       "layer": "protocol",
-      "productionModules": 24,
-      "modules": 24,
-      "lines": 7581,
+      "productionModules": 25,
+      "modules": 25,
+      "lines": 7904,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -49,11 +49,11 @@
     },
     {
       "layer": "eval",
-      "productionModules": 274,
-      "modules": 274,
-      "lines": 122399,
+      "productionModules": 275,
+      "modules": 275,
+      "lines": 122498,
       "adapterLines": 0,
-      "deferredLines": 43305,
+      "deferredLines": 43348,
       "coupled": 62
     },
     {
@@ -526,7 +526,7 @@
       "pkg": "eval",
       "module": "memory-lane-cortex-arm",
       "path": "packages/microglia/src/eval/memory-lane-cortex-arm.ts",
-      "lines": 505,
+      "lines": 548,
       "words": [
         "sqlite"
       ],
@@ -1320,7 +1320,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "415 modules, 66 deferred with a reason"
+      "detail": "417 modules, 66 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1335,5 +1335,5 @@
       "detail": "84 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 162227 production lines across 415 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 162649 production lines across 417 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 84; 11 package edges, 0 of them upward."
 }
