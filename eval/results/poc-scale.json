@@ -5,13 +5,13 @@
   "n": 3,
   "calls": 0,
   "metrics": {
-    "items_1000_p95_ms": 1.906,
-    "items_10000_p95_ms": 2.676,
-    "items_50000_p95_ms": 10.764,
-    "items_100000_p95_ms": 22.73,
-    "items_100000_heap_mb": 173.9,
-    "items_100000_build_ms": 750,
-    "p95_growth_10k_to_100k": 8.49,
+    "items_1000_p95_ms": 2.962,
+    "items_10000_p95_ms": 3.288,
+    "items_50000_p95_ms": 14.997,
+    "items_100000_p95_ms": 19.808,
+    "items_100000_heap_mb": 95.8,
+    "items_100000_build_ms": 698,
+    "p95_growth_10k_to_100k": 6.02,
     "p95_budget_ms": 100,
     "growth_budget": 10,
     "heap_budget_mb": 256,
@@ -22,35 +22,35 @@
   },
   "notes": [
     "Synthetic statements; the lexical index and scope scan are the same code paths as production.",
-    "Heap is the delta after build, measured without forcing GC between inserts.",
+    "Heap is the retained delta across build and queries, with a forced collection when the runner exposes one.",
     "Decision rule, stated before the numbers: the SQL index (W3) is needed when p95 at 100k exceeds 100 ms or when the heap at 100k exceeds 256 MB. The 10k-to-100k growth ratio is reported because it is informative, not because it is gated: it is a ratio of two quantiles over 100 samples, which is noisier than either budget.",
     "The latency budget carries a 4x margin over the measured value so the gate measures the code rather than the runner.",
-    "Measured at this commit: p95 22.73 ms at 100k (growth 8.49x), heap 173.9 MB. Latency says index=0, memory says index=0."
+    "Measured at this commit: p95 19.808 ms at 100k (growth 6.02x), heap 95.8 MB. Latency says index=0, memory says index=0."
   ],
   "samples": [
     {
       "items": 1000,
-      "buildMs": 13,
+      "buildMs": 8,
       "meanTokens": 260.12,
-      "heapMB": 6.3
+      "heapMB": 2.1
     },
     {
       "items": 10000,
-      "buildMs": 69,
+      "buildMs": 62,
       "meanTokens": 257.78,
-      "heapMB": 29.3
+      "heapMB": 17.9
     },
     {
       "items": 50000,
-      "buildMs": 329,
+      "buildMs": 319,
       "meanTokens": 256.65,
-      "heapMB": 113.1
+      "heapMB": 75.9
     },
     {
       "items": 100000,
-      "buildMs": 750,
+      "buildMs": 698,
       "meanTokens": 256.65,
-      "heapMB": 173.9
+      "heapMB": 95.8
     }
   ]
 }

@@ -95,6 +95,11 @@ for (const size of SIZES) {
     latencies.push(performance.now() - at);
     tokens += pack.tokens;
   }
+  // Retained heap, not nursery noise: the inserts allocate one temporary per token and a runner
+  // whose GC has not yet run reports those dead objects as if the store held them. A forced
+  // collection on both sides of the build makes the delta the memory the index actually keeps,
+  // which is what a host runs out of (and what the 256 MB budget was set against).
+  if (global.gc) global.gc();
   const heapMB = (process.memoryUsage().heapUsed - before) / 1024 / 1024;
   // Printed as it goes: a 100k build is seconds, not minutes, but a lane that says
   // nothing until the end cannot be told apart from a stuck one.
@@ -149,7 +154,7 @@ await writeResult({
   },
   notes: [
     'Synthetic statements; the lexical index and scope scan are the same code paths as production.',
-    'Heap is the delta after build, measured without forcing GC between inserts.',
+    'Heap is the retained delta across build and queries, with a forced collection when the runner exposes one.',
     'Decision rule, stated before the numbers: the SQL index (W3) is needed when p95 at 100k exceeds 100 ms or when the heap at 100k exceeds 256 MB. The 10k-to-100k growth ratio is reported because it is informative, not because it is gated: it is a ratio of two quantiles over 100 samples, which is noisier than either budget.',
     'The latency budget carries a 4x margin over the measured value so the gate measures the code rather than the runner.',
     `Measured at this commit: p95 ${at100k?.p95Ms ?? 0} ms at 100k (growth ${growth.toFixed(2)}x), heap ${at100k?.heapMB ?? 0} MB. Latency says index=${latencySaysIndex ? 1 : 0}, memory says index=${memorySaysIndex ? 1 : 0}.`,

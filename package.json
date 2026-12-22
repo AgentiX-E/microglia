@@ -141,7 +141,7 @@
     "eval:reuse": "tsx packages/microglia/src/eval/bin/reuse-ceiling.ts",
     "eval:rule-form": "tsx packages/microglia/src/eval/bin/rule-form.ts",
     "eval:say-what-happened": "tsx packages/microglia/src/eval/bin/say-what-happened.ts",
-    "eval:scale": "tsx packages/microglia/src/eval/bin/scale.ts",
+    "eval:scale": "tsx --expose-gc packages/microglia/src/eval/bin/scale.ts",
     "eval:shape-arm-readback": "tsx packages/microglia/src/eval/bin/shape-arm-readback.ts",
     "eval:signals": "tsx packages/microglia/src/eval/bin/signals.ts",
     "eval:sota": "tsx packages/microglia/src/eval/bin/sota-bird.ts",

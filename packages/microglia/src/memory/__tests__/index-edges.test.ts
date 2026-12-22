@@ -54,4 +54,37 @@ describe('lexical index edges', () => {
     expect(index.tokensOf('a', 'stem')).toEqual([]);
     expect(index.averageLength()).toBe(3);
   });
+
+  it('builds the stemmed postings on first use and keeps them current afterwards', () => {
+    const index = new LexicalIndex();
+    index.add('a', 'Researching adoption agencies');
+    index.add('b', 'research notes');
+    expect(index.candidates(['research'], 'surface')).toEqual(new Set(['b']));
+
+    // First stemmed lookup builds the map from every document already indexed.
+    expect(index.candidates(['research'], 'stem')).toEqual(new Set(['a', 'b']));
+    expect(index.documentFrequency('research', 'stem')).toBe(2);
+
+    // Documents added or replaced after that lookup are posted under stems as well.
+    index.add('c', 'researched reports');
+    expect(index.candidates(['research'], 'stem')).toEqual(new Set(['a', 'b', 'c']));
+    index.add('b', 'weather');
+    expect(index.candidates(['research'], 'stem')).toEqual(new Set(['a', 'c']));
+    expect(index.documentFrequency('research', 'stem')).toBe(2);
+
+    // Removal after the lookup drops the document from both maps without leaving stale stems.
+    index.remove('c');
+    expect(index.candidates(['research'], 'stem')).toEqual(new Set(['a']));
+    expect(index.documentFrequency('research', 'stem')).toBe(1);
+  });
+
+  it('drops a document removed before the stemmed postings were ever built', () => {
+    const index = new LexicalIndex();
+    index.add('a', 'Researching adoption agencies');
+    index.add('b', 'research notes');
+    index.remove('b');
+    expect(index.candidates(['research'], 'stem')).toEqual(new Set(['a']));
+    expect(index.documentFrequency('research', 'stem')).toBe(1);
+    expect(index.tokensOf('b', 'stem')).toEqual([]);
+  });
 });

@@ -6,13 +6,17 @@
  * the honest cost of an embedded, crash-safe store: no separate index file to
  * fall out of sync with the data.
  *
- * ## Two tokenisations, one index
+ * ## Surface postings now, stemmed postings on first use
  *
- * Each document is posted under its surface tokens and under their Porter stems, and a query picks
- * one of the two through `RecallQuery.stemming`. Keeping both means the stemmed lookup costs a second
- * postings map rather than a second pass over the corpus at query time, and it keeps a request that
- * does not ask for stemming on exactly the ranking it had before. The document length and the average
- * length are shared because a stem is one token per token: only the token identities differ.
+ * Each document is posted under its surface tokens. A query that asks for stemming
+ * (`RecallQuery.stemming`) reads a second postings map keyed by Porter stems, built
+ * the first time such a query arrives rather than beside the surface one at every
+ * `add`. The first design kept both eagerly; at 100k items that doubled the
+ * postings memory and tripped the R327 scale heap budget (443.6 MB against 256 MB
+ * on CI) for a mode most callers never ask for. Building lazily leaves the default
+ * path with exactly the memory it had before R378 and pays the second map only
+ * where stemming is actually used. Document length and average length are shared
+ * because a stem is one token per token: only the token identities differ.
  */
 import { present, stemToken, tokenize } from '../protocol/index.js';
 
@@ -20,25 +24,26 @@ import { present, stemToken, tokenize } from '../protocol/index.js';
 export type LexicalTokenMode = 'surface' | 'stem';
 
 type IndexedDocument = {
-  readonly tokens: string[];
-  readonly stemTokens: string[];
+  readonly tokens: readonly string[];
   readonly length: number;
+  /** Filled on the first stemmed lookup that touches this document. */
+  stemTokens?: readonly string[];
 };
 
 export class LexicalIndex {
   private readonly postings = new Map<string, Set<string>>();
-  private readonly stemPostings = new Map<string, Set<string>>();
+  private stemPostings: Map<string, Set<string>> | null = null;
   private readonly documents = new Map<string, IndexedDocument>();
   private totalLength = 0;
 
   public add(id: string, text: string): void {
     this.remove(id);
     const tokens = tokenize(text);
-    const stemTokens = tokens.map(stemToken);
-    this.documents.set(id, { tokens, stemTokens, length: tokens.length });
+    const document: IndexedDocument = { tokens, length: tokens.length };
+    this.documents.set(id, document);
     this.totalLength += tokens.length;
     this.post(this.postings, tokens, id);
-    this.post(this.stemPostings, stemTokens, id);
+    if (this.stemPostings !== null) this.postStems(this.stemPostings, document, id);
   }
 
   public remove(id: string): void {
@@ -47,12 +52,14 @@ export class LexicalIndex {
     this.documents.delete(id);
     this.totalLength -= existing.length;
     this.unpost(this.postings, existing.tokens, id);
-    this.unpost(this.stemPostings, existing.stemTokens, id);
+    if (this.stemPostings !== null) {
+      this.unpost(this.stemPostings, this.stemsOf(existing), id);
+    }
   }
 
   /** Candidate ids whose documents mention at least one query token. */
   public candidates(queryTokens: readonly string[], mode: LexicalTokenMode = 'surface'): Set<string> {
-    const postings = this.postingsOf(mode);
+    const postings = mode === 'stem' ? this.ensureStemPostings() : this.postings;
     const result = new Set<string>();
     for (const token of queryTokens) {
       const bucket = postings.get(token);
@@ -63,7 +70,8 @@ export class LexicalIndex {
   }
 
   public documentFrequency(token: string, mode: LexicalTokenMode = 'surface'): number {
-    return this.postingsOf(mode).get(token)?.size ?? 0;
+    const postings = mode === 'stem' ? this.ensureStemPostings() : this.postings;
+    return postings.get(token)?.size ?? 0;
   }
 
   public documentCount(): number {
@@ -78,15 +86,30 @@ export class LexicalIndex {
   public tokensOf(id: string, mode: LexicalTokenMode = 'surface'): readonly string[] {
     const document = this.documents.get(id);
     if (document === undefined) return [];
-    return mode === 'stem' ? document.stemTokens : document.tokens;
+    return mode === 'stem' ? this.stemsOf(document) : document.tokens;
   }
 
   public lengthOf(id: string): number {
     return this.documents.get(id)?.length ?? 0;
   }
 
-  private postingsOf(mode: LexicalTokenMode): Map<string, Set<string>> {
-    return mode === 'stem' ? this.stemPostings : this.postings;
+  /** The postings map for stemming, built from the documents the first time a stemmed lookup asks. */
+  private ensureStemPostings(): Map<string, Set<string>> {
+    if (this.stemPostings === null) {
+      const stemPostings = new Map<string, Set<string>>();
+      for (const [id, document] of this.documents) this.postStems(stemPostings, document, id);
+      this.stemPostings = stemPostings;
+    }
+    return this.stemPostings;
+  }
+
+  private stemsOf(document: IndexedDocument): readonly string[] {
+    if (document.stemTokens === undefined) document.stemTokens = document.tokens.map(stemToken);
+    return document.stemTokens;
+  }
+
+  private postStems(stemPostings: Map<string, Set<string>>, document: IndexedDocument, id: string): void {
+    this.post(stemPostings, this.stemsOf(document), id);
   }
 
   private post(target: Map<string, Set<string>>, tokens: readonly string[], id: string): void {

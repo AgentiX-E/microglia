@@ -862,7 +862,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 |---|---|---|---|
 | `protocol` | 24 | 7,581 | **0** |
 | `evaluator` | 6 | 2,557 | **0** |
-| `core` | 84 | 23,361 | **0** |
+| `core` | 84 | 23,384 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 274 | 122,229 | 62, each with a written reason |
 | `browser` | 2 | 280 | 0 |
@@ -1982,7 +1982,7 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.90 / 99.63 / 99.95 / 99.90** over **11,038 tests**; the branch arms that remain uncovered are
+**99.90 / 99.63 / 99.95 / 99.90** over **11,040 tests**; the branch arms that remain uncovered are
 listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
 comment.
 

@@ -9665,9 +9665,12 @@ lines / coupledShare 0.2830; eval 273 modules / 121,958 lines / 62 coupled.
   NLTK_EXTENSIONS mode and exports `stemToken`; `protocol/domain.ts` re-exports it. The eval
   adapter deleted its private copy and re-exports the same function as `porterStem`, so the
   LoCoMo answer normalizer and the store rank on one stemmer.
-- `memory/lexical-index.ts` keeps two posting lists per term, surface and stemmed, each with its
-  own document frequency, length table and candidate set; `candidates`, `documentFrequency`
-  and `tokensOf` take an explicit mode. `memory/store.ts` picks `mode = query.stemming === true
+- `memory/lexical-index.ts` posts each document under its surface tokens and builds the stemmed
+  postings lazily on the first stemmed lookup, so the default path keeps the memory profile it
+  had before R378 (at 100k synthetic items retained heap stays near 96 MB; an eager second map
+  pushed an uncollected-heap reading past the 256 MB scale budget on CI). `candidates`,
+  `documentFrequency` and `tokensOf` take an explicit mode; documents added or removed after the
+  stemmed map exists update it in step. `memory/store.ts` picks `mode = query.stemming === true
   ? 'stem' : 'surface'` and stems the query terms only in stem mode. `protocol/types.ts` adds
   `RecallQuery.stemming?: boolean`; `protocol/recall-query.ts` parses `stemming` from the
   request and reports `stemming is not true or false` for any other spelling.
@@ -9691,6 +9694,6 @@ lines / coupledShare 0.2830; eval 273 modules / 121,958 lines / 62 coupled.
   asserted in `host-arms.yml`.
 - Workflow: `memory-lanes.yml` `memory_layer` lists all presets and clones cortex for any value
   other than `none`. Bundle budget: core 78750 raw / 26600 gzip (measured 78483 / 26342) for
-  the stemmer and dual index. Coupling ledger: 415 modules / 162,034 lines / coupledShare
-  0.2829; protocol 24 / 7,581 / 0, core 84 / 23,361 / 0, eval 274 / 122,229 / 62. Tests:
-  11,038 (11,035 passed, 3 skipped), coverage 99.90 / 99.63 / 99.95 / 99.90.
+  the stemmer and dual index. Coupling ledger: 415 modules / 162,057 lines / coupledShare
+  0.2829; protocol 24 / 7,581 / 0, core 84 / 23,384 / 0, eval 274 / 122,229 / 62. Tests:
+  11,040 (11,037 passed, 3 skipped), coverage 99.90 / 99.63 / 99.95 / 99.90.
