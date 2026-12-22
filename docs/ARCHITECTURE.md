@@ -9592,3 +9592,15 @@ to the `check` chain after the R372 gate; `host-arms.yml` adds 2 commands and 20
 checks (22 lines); `pnpm eval:coupling` reports 409 modules / 159,194 lines / coupledShare 0.2855,
 eval layer 269 modules / 119,681 lines / 61 coupled, adapter 1,956 lines / 7 modules / 1.2%; the new
 module names no scenario word and needs no deferral.
+
+
+## R374 - Judge lane adapters (JudgeBench, RM-Bench)
+
+`packages/microglia/src/eval/judge-lane-adapters.ts` adds the two judgement lanes beside the memory
+lanes: task loaders (`judgeBenchTasks`, `rmBenchTasks`), official prompt renderers, verdict
+parsers, strict chosen-win scorers, outcome-blind strata (`benchmark`, `source`/`subset`,
+`better`/`difficulty`), adapters and a recomputable readback. RM-Bench response order is derived
+from `sha256(task.id)[0] % 2` so both arms see the same order and both orientations occur in the
+fixture (31 chosen-first, 23 rejected-first). The fixture holds 17 JudgeBench pairs (one per
+source) and 6 RM-Bench chat rows (54 cells); the readback records 13 verdicts, the coupling ledger
+reads 410 modules / 159,824 lines / coupledShare 0.2844, and eval is 270 modules / 120,311 lines.

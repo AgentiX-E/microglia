@@ -1095,3 +1095,12 @@ no public-matrix gap is closed by this round (the two gaps remain named until a 
 The next P0 step wires a paid dispatch for these two lanes behind the Org secrets, with a
 pre-registration call ceiling sized inside the CNY 20 cap, then adds the other four adapters
 (JudgeBench, RM-Bench, SWE-bench Pro V2, tau2 interactive).
+
+
+## R374 - JudgeBench and RM-Bench lane readiness
+
+JudgeBench (arXiv 2410.12784) scores whether a judge picks the correct response of a hard pair;
+RM-Bench (ICLR 2025 Oral, arXiv 2410.16184) scores a reward model or judge over a 3x3 chosen-by-
+rejected matrix across chat, math, code and safety. Both adapters now read the official row shapes,
+render the official prompts and apply the official comparison arithmetic offline. Still not done:
+no paid dispatch, no leaderboard cell, and RM-Bench math/code/safety domains are not in the sample.

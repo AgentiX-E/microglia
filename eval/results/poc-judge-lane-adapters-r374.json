@@ -1,0 +1,69 @@
+{
+  "schema": "microglia.judge-lane-adapters/1",
+  "metric": "judge-lane-adapters@official-readers/1",
+  "source": {
+    "judgeBench": {
+      "file": "eval/fixtures/lanes/judgebench-sample.json",
+      "bytes": 54736,
+      "sha256": "60d56da38ecaf4264b6fcfe930ec02e3c2753eb756a7015dd41e3aa6638e0e9f"
+    },
+    "rmBench": {
+      "file": "eval/fixtures/lanes/rm-bench-sample.json",
+      "bytes": 51051,
+      "sha256": "29d64c9c60a92a6212e267355867ce609658123bcf44de6720763b67b46148de"
+    }
+  },
+  "reading": {
+    "judgeBench": {
+      "tasks": 17,
+      "sources": 17,
+      "labelA": 8,
+      "labelB": 9
+    },
+    "rmBench": {
+      "rows": 6,
+      "tasks": 54,
+      "subsets": 1,
+      "easy": 18,
+      "normal": 18,
+      "hard": 18
+    },
+    "scoring": {
+      "judgeBenchGold": 17,
+      "judgeBenchWrong": 0,
+      "rmBenchGold": 54,
+      "rmBenchWrong": 0,
+      "orientationChosenFirst": 31,
+      "orientationRejectedFirst": 23
+    },
+    "contract": {
+      "methods": 10,
+      "orderStable": true,
+      "promptsChecked": 71,
+      "promptFailures": 0
+    }
+  },
+  "verdicts": {
+    "judgeBenchReads": true,
+    "judgeBenchOrderStable": true,
+    "judgeBenchGoldScores": true,
+    "judgeBenchWrongRejected": true,
+    "rmBenchReads": true,
+    "rmBenchOrderStable": true,
+    "rmBenchGoldScores": true,
+    "rmBenchWrongRejected": true,
+    "rmBenchDifficultySplit": true,
+    "promptDeterminismHolds": true,
+    "replyParsingHolds": true,
+    "protocolContractComplete": true,
+    "judgeBenchDualLabels": true
+  },
+  "replicationVerified": true,
+  "limitations": [
+    "The committed samples are real public excerpts, not the full splits: JudgeBench has 17 pairs (one per source) and RM-Bench has 6 chat rows flattened to 54 pairwise cells.",
+    "JudgeBench scoring here matches the official pair label comparison, but no judge model is called and no accuracy cell is claimed.",
+    "RM-Bench scoring is the per-cell comparison under the official 3x3 accuracy matrix; full benchmark accuracy requires all four domains (chat, math, code, safety) and a paid judge.",
+    "Response order in RM-Bench is a deterministic hash of the task id, not the official reward-model score direction; both orientations appear in the fixture.",
+    "No model, embedding or network is called, and the official datasets are not redistributed in full."
+  ]
+}

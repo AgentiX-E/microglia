@@ -12686,3 +12686,22 @@ sha256 are in `eval/fixtures/lanes/README.md`.
 **Limits.** The committed files are samples, not full splits; no leaderboard cell is produced. A
 paid dispatch fetches the full released datasets, passes them to the same parsers, and calls the
 official judge for LongMemEval-S. This round spent CNY 0.
+
+
+## R374 - Judge lane adapters: JudgeBench and RM-Bench
+
+The next two missing lane adapters are live against the same five-method `LaneAdapter` contract.
+
+- `judgeBenchTasks` reads JudgeBench pairs (`pair_id`, `source`, `question`, `response_model`,
+  `response_A`, `response_B`, `label`), refuses any label other than `A>B` / `B>A`, and returns
+  pairs in canonical `pair_id` order. `renderJudgeBenchPrompt` ports the official
+  `vanilla_prompt.jinja2` template verbatim; `parseJudgeBenchCandidate` accepts `Output (a)` /
+  `Output (b)` (or bare `a` / `b`) and refuses a reply naming both.
+- `rmBenchTasks` flattens each RM-Bench row (three chosen by three rejected styles) into nine
+  pairwise tasks, labelling triangle cells hard / normal / easy exactly like the official 3x3
+  accuracy matrix. `renderRmBenchPrompt` ports the official verdict prompt and shows the chosen
+  response first or second by a deterministic hash of the task id; `parseRmBenchCandidate` reads
+  boxed or bare verdicts, and a tie never counts as a chosen win.
+
+Run `pnpm eval:judge-lane-adapters -- --check --record poc-judge-lane-adapters-r374` to print 20
+lines and `byte-for-byte recompute: ok`. No model is called.

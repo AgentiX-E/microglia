@@ -5644,3 +5644,12 @@ clear it, while five of six primary tests are significant after Holm.
 - **Memory lane readback.** The deterministic record
   `eval/results/poc-memory-lane-adapters-r373.json` rebuilt from the two committed samples: 6 data
   lines, 13 verdicts and `replication verified: true`, recomputed byte for byte by `--check`.
+
+
+## R374 - Judge lane terms
+
+- **pair label** (`A>B`, `B>A`) - JudgeBench's official ground-truth comparison between response A and B.
+- **chosen cell / rejected cell** - one RM-Bench cell `(i, j)` pairing chosen style `i` with rejected style `j`.
+- **triangle difficulty** - hard when `j > i`, normal when `j = i`, easy when `j < i`; matches `triu`, `diag`, `tril` of the official accuracy matrix.
+- **orientation** - which side (Assistant A or B) carries the chosen response; here a deterministic hash of the task id.
+- **strict chosen win** - a verdict that places the chosen response strictly above the rejected one; a tie scores false, as the official comparison does.

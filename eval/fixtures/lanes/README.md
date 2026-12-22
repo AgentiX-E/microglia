@@ -15,3 +15,16 @@ a paid dispatch fetches the released dataset and passes it to the same parsers.
 
 Both files are read-only evidence. The readback command recomputes their sha256, counts, scorer
 values and prompt checks from these bytes on every check.
+
+## Judge lane fixtures (R374)
+
+- `judgebench-sample.json` (54,736 bytes, sha256 `60d56da38ecaf4264b6fcfe930ec02e3c2753eb756a7015dd41e3aa6638e0e9f`)
+  is 17 JudgeBench pairs — the first row of each of the 17 sources (LiveBench, LiveCodeBench and
+  MMLU-Pro subjects) in `ScalerLab/JudgeBench`
+  `data/dataset=judgebench,response_model=claude-3-5-sonnet-20240620.jsonl`, sorted by `pair_id`.
+- `rm-bench-sample.json` (51,051 bytes, sha256 `29d64c9c60a92a6212e267355867ce609658123bcf44de6720763b67b46148de`)
+  is the six lowest-id chat rows of `THU-KEG/RM-Bench` `data/chat_filtered.json`, each carrying
+  three chosen and three rejected styles; the adapter flattens them to 54 pairwise cells.
+
+Both are real public excerpts, not full splits. The lane command recomputes their sha256, counts,
+prompt placement, verdict parsing and the chosen-win scoring from these bytes on every check.
