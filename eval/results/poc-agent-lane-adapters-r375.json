@@ -1,0 +1,65 @@
+{
+  "schema": "microglia.agent-lane-adapters/1",
+  "metric": "agent-lane-adapters@official-readers/1",
+  "source": {
+    "sweBenchPro": {
+      "file": "eval/fixtures/lanes/swebench-pro-v2-sample.json",
+      "bytes": 88446,
+      "sha256": "d93d7d5a5eb6d85384ec76ee2add288e2f0df2b3d417006dabe6d592972b4544"
+    },
+    "tau2": {
+      "file": "eval/fixtures/lanes/tau2-interactive-sample.json",
+      "bytes": 7840,
+      "sha256": "c988f12ac32558ef35fc9f92900da956fa6394003d237da1df2454da17fb9737"
+    }
+  },
+  "reading": {
+    "sweBenchPro": {
+      "tasks": 3,
+      "repos": 3,
+      "failToPass": 118,
+      "passToPass": 403
+    },
+    "tau2": {
+      "tasks": 4,
+      "domains": 1,
+      "withActions": 3,
+      "assertions": 8
+    },
+    "scoring": {
+      "sweGold": 3,
+      "sweWrong": 0,
+      "tauGold": 4,
+      "tauWrong": 0
+    },
+    "contract": {
+      "methods": 10,
+      "orderStable": true,
+      "promptsChecked": 7,
+      "promptFailures": 0
+    }
+  },
+  "verdicts": {
+    "sweBenchReads": true,
+    "sweBenchOrderStable": true,
+    "sweBenchGoldScores": true,
+    "sweBenchWrongRejected": true,
+    "tau2Reads": true,
+    "tau2OrderStable": true,
+    "tau2GoldScores": true,
+    "tau2WrongRejected": true,
+    "tau2AssertionCount": true,
+    "promptDeterminismHolds": true,
+    "replyParsingHolds": true,
+    "protocolContractComplete": true,
+    "sweBenchRepoCoverage": true
+  },
+  "replicationVerified": true,
+  "limitations": [
+    "The committed samples are real public excerpts, not the full splits: 3 SWE-bench Pro V2 instances and 4 tau2 airline tasks.",
+    "SWE-bench Pro V2 scoring is a unified-diff structural pre-check; the official check applies the patch and runs fail_to_pass and pass_to_pass in the task container.",
+    "tau2 scoring checks required tool actions in order under the adapter reply protocol; the official reward also verifies database state and natural language assertions.",
+    "No container, simulator, model, embedding or network is called, and no pass rate or reward is claimed.",
+    "The official datasets are not redistributed in full; only the committed fixture files are read."
+  ]
+}

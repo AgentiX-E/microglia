@@ -12705,3 +12705,22 @@ The next two missing lane adapters are live against the same five-method `LaneAd
 
 Run `pnpm eval:judge-lane-adapters -- --check --record poc-judge-lane-adapters-r374` to print 20
 lines and `byte-for-byte recompute: ok`. No model is called.
+
+
+## R375 - Agent lane adapters: SWE-bench Pro V2 and tau2 interactive
+
+The last two missing lane adapters are live against the five-method contract.
+
+- `sweBenchProTasks` reads each bundled instance (`instance_id`, `instruction`, `task_toml`,
+  `tests_config`), accepts test lists encoded as JSON arrays, Python-quoted lists or plain arrays,
+  validates `fail_to_pass` / `pass_to_pass`, and derives `<org>/<repo>` from the instance id.
+- `tau2InteractiveTasks` reads official tau2 task objects: `user_scenario.instructions` (`domain`,
+  `task_instructions`, optional `reason_for_call`) and `evaluation_criteria` (`actions`, `nl_assertions`,
+  `reward_basis`).
+- `renderSweBenchProPrompt` and `renderTau2InteractivePrompt` place the memory pack ahead of the task;
+  the tau2 reply protocol is one step per line (`CALL <tool_name>` or `COMMUNICATE <message>`).
+- `sweBenchProStructuralCheck` verifies unified-diff shape; `tau2StructuralCheck` verifies required
+  actions in order and an explicit communication step for action-free tasks. Both are offline
+  pre-checks, never the official container or simulator reward.
+
+Run `pnpm eval:agent-lane-adapters -- --check --record poc-agent-lane-adapters-r375` for 20 lines.

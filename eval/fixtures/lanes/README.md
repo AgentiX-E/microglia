@@ -28,3 +28,16 @@ values and prompt checks from these bytes on every check.
 
 Both are real public excerpts, not full splits. The lane command recomputes their sha256, counts,
 prompt placement, verdict parsing and the chosen-win scoring from these bytes on every check.
+
+## Agent lane fixtures (R375)
+
+- `swebench-pro-v2-sample.json` (88,446 bytes, sha256 `d93d7d5a5eb6d85384ec76ee2add288e2f0df2b3d417006dabe6d592972b4544`)
+  bundles the three official files of three SWE-bench Pro V2 instances from
+  `scaleapi/SWE-bench_Pro-os` `v2/tasks/<instance>` (`instruction.md`, `task.toml`,
+  `tests/config.json`), one each for NodeBB, ansible and element-web.
+- `tau2-interactive-sample.json` (7,840 bytes, sha256 `c988f12ac32558ef35fc9f92900da956fa6394003d237da1df2454da17fb9737`)
+  is the first four airline tasks of `sierra-research/tau2-bench`
+  `data/tau2/domains/airline/tasks.json`, kept in the official task object shape.
+
+Both are real public excerpts, not full splits. The lane command recomputes their sha256, counts,
+prompt placement, reply parsing and structural checks from these bytes on every check.

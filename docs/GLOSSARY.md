@@ -5653,3 +5653,11 @@ clear it, while five of six primary tests are significant after Holm.
 - **triangle difficulty** - hard when `j > i`, normal when `j = i`, easy when `j < i`; matches `triu`, `diag`, `tril` of the official accuracy matrix.
 - **orientation** - which side (Assistant A or B) carries the chosen response; here a deterministic hash of the task id.
 - **strict chosen win** - a verdict that places the chosen response strictly above the rejected one; a tie scores false, as the official comparison does.
+
+
+## R375 - Agent lane terms
+
+- **instance id** - SWE-bench Pro naming `instance_<org>__<repo>-<commit>-v<tag>`; the adapter keeps `<org>/<repo>` as stratum.
+- **fail_to_pass / pass_to_pass** - test lists stored inside `tests/config.json` as encoded strings; the official container runs both.
+- **structural pre-check** - offline shape check (unified diff, or ordered `CALL` steps); never a substitute for the official reward.
+- **CALL / COMMUNICATE** - tau2 adapter reply protocol: one step per line naming a tool or a message.

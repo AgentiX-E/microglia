@@ -9604,3 +9604,14 @@ from `sha256(task.id)[0] % 2` so both arms see the same order and both orientati
 fixture (31 chosen-first, 23 rejected-first). The fixture holds 17 JudgeBench pairs (one per
 source) and 6 RM-Bench chat rows (54 cells); the readback records 13 verdicts, the coupling ledger
 reads 410 modules / 159,824 lines / coupledShare 0.2844, and eval is 270 modules / 120,311 lines.
+
+
+## R375 - Agent lane adapters (SWE-bench Pro V2, tau2 interactive)
+
+`packages/microglia/src/eval/agent-lane-adapters.ts` adds the two execution lanes: loaders
+(`sweBenchProTasks` with JSON/Python/array test-list decoding and `instanceRepo`;
+`tau2InteractiveTasks` with optional `reason_for_call`), prompt renderers, reply parsers,
+structural pre-checks, outcome-blind strata (`benchmark`, `repo` / `domain`, `actions:<n>`),
+adapters and a 13-verdict readback. Committed excerpts: 3 SWE-bench Pro V2 instances (118
+fail-to-pass, 403 pass-to-pass tests) and 4 tau2 airline tasks (3 with actions, 8 assertions).
+Coupling ledger: 411 modules / 160,347 lines / coupledShare 0.2835; eval 271 / 120,834 / 61.

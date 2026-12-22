@@ -1104,3 +1104,12 @@ RM-Bench (ICLR 2025 Oral, arXiv 2410.16184) scores a reward model or judge over 
 rejected matrix across chat, math, code and safety. Both adapters now read the official row shapes,
 render the official prompts and apply the official comparison arithmetic offline. Still not done:
 no paid dispatch, no leaderboard cell, and RM-Bench math/code/safety domains are not in the sample.
+
+
+## R375 - SWE-bench Pro V2 and tau2 interactive readiness
+
+SWE-bench Pro V2 (scaleapi/SWE-bench_Pro-os) scores repository patches by running fail-to-pass
+and pass-to-pass tests in a task container; tau2 interactive (sierra-research/tau2-bench) scores
+multi-turn tool use with database checks and natural language assertions. Both adapters now read
+the official task shapes and render prompts offline. Still not done: no container, simulator or
+model call, no pass rate, no leaderboard cell.
