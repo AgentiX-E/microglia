@@ -10,6 +10,7 @@ import {
   recallOfPack,
   recordedRecallPresets,
   type MemoryLaneRecallRecord,
+  LEXICAL_RECALL_PRESETS,
 } from '../memory-lane-recall.js';
 
 const LONG_MEM_FIXTURE = resolve(__dirname, '../../../../../eval/fixtures/lanes/longmemeval-oracle-sample.json');
@@ -140,7 +141,7 @@ describe('recall of one pack', () => {
     expect(record.limitations).toEqual(RECALL_LIMITATIONS);
     for (const lane of record.lanes) {
       expect(lane.tasks).toBe(1);
-      expect(lane.arms).toHaveLength(CORTEX_ARM_PRESETS.length);
+      expect(lane.arms).toHaveLength(LEXICAL_RECALL_PRESETS.length);
       for (const arm of lane.arms) {
         expect(arm.packs[0]?.covered).toBeNull();
         expect(arm.totals).toMatchObject({
@@ -186,7 +187,7 @@ describe('the recall record over the committed fixtures', () => {
     const locomo = record.lanes[1]!;
     expect(longMem.tasks).toBe(6);
     expect(locomo.tasks).toBe(5);
-    expect(longMem.arms.map((arm) => arm.arm)).toEqual(CORTEX_ARM_PRESETS.map((preset) => preset.name));
+    expect(longMem.arms.map((arm) => arm.arm)).toEqual(LEXICAL_RECALL_PRESETS.map((preset) => preset.name));
     expect(longMem.arms[0]?.arm).toBe(CORTEX_MEMORY_ARM);
 
     const armOf = (lane: typeof locomo, name: string) => lane.arms.find((arm) => arm.arm === name)!;
@@ -285,7 +286,9 @@ describe('the recall record over the committed fixtures', () => {
     );
     expect(JSON.stringify(stored)).toBe(JSON.stringify(built));
     expect(stored.lanes[0]!.arms).toHaveLength(13);
-    expect(stored.lanes[0]!.arms.map((arm) => arm.arm)).toEqual(CORTEX_ARM_PRESETS.map((preset) => preset.name));
+    expect(stored.lanes[0]!.arms.map((arm) => arm.arm)).toEqual(LEXICAL_RECALL_PRESETS.map((preset) => preset.name));
+    expect(CORTEX_ARM_PRESETS.length).toBe(LEXICAL_RECALL_PRESETS.length + 4);
+    expect(LEXICAL_RECALL_PRESETS.every((preset) => preset.semantic === undefined)).toBe(true);
   });
 
   it('reads the presets a stored record names and refuses a record that names none or an unknown arm', () => {

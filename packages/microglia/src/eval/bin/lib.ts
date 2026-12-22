@@ -63,6 +63,27 @@ const sleepMs = (ms: number): Promise<void> =>
     setTimeout(resolve, ms);
   });
 
+export type EmbeddingCallMeter = {
+  readonly model: string;
+  readonly calls: number;
+  readonly inputs: number;
+  readonly tokens: number;
+  readonly retries: number;
+  readonly waitedMs: number;
+};
+
+const embedMeter = { calls: 0, inputs: 0, tokens: 0, retries: 0, waitedMs: 0 };
+
+/** The embedding model id the eval helpers request (override with ZHIPU_MODEL). */
+export function zhipuEmbeddingModel(): string {
+  return process.env['ZHIPU_MODEL'] ?? ZHIPU_MODEL;
+}
+
+/** Cumulative Zhipu embedding usage for this process, priced from provider-reported tokens. */
+export function embeddingMeter(): EmbeddingCallMeter {
+  return { model: zhipuEmbeddingModel(), ...embedMeter };
+}
+
 const MAX_CALLS = Number(process.env['POC_MAX_CALLS'] ?? 400);
 let calls = 0;
 
@@ -247,13 +268,13 @@ async function embedBatch(batch: readonly string[]): Promise<number[][]> {
     let reply: { status: number; retryAfterMs: number | undefined; body: string };
     try {
       reply = await zhipuLimiter.schedule(async () => {
-        const response = await fetch(ZHIPU_URL, {
+        const response = await fetch(process.env['ZHIPU_URL'] ?? ZHIPU_URL, {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${key('ZHIPU_API_KEY')}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ model: process.env['ZHIPU_MODEL'] ?? ZHIPU_MODEL, input: batch }),
+          body: JSON.stringify({ model: zhipuEmbeddingModel(), input: batch }),
           signal: AbortSignal.timeout(60_000),
         });
         const body = await response.text();
@@ -265,15 +286,27 @@ async function embedBatch(batch: readonly string[]): Promise<number[][]> {
       const waitMs = retryDelayMs(attempt, { baseMs: 1_000, maxMs: 30_000 });
       meter.retries += 1;
       meter.waitedMs += waitMs;
+      embedMeter.retries += 1;
+      embedMeter.waitedMs += waitMs;
       await sleepMs(waitMs);
       continue;
     }
     if (reply.status >= 200 && reply.status < 300) {
-      const parsed = JSON.parse(reply.body) as { data?: { embedding?: number[]; index?: number }[] };
+      const parsed = JSON.parse(reply.body) as {
+        data?: { embedding?: number[]; index?: number }[];
+        usage?: { prompt_tokens?: number };
+      };
       const data = parsed.data ?? [];
       if (data.length !== batch.length) {
         throw new Error(`Zhipu returned ${data.length} vectors for ${batch.length} inputs`);
       }
+      const promptTokens = parsed.usage?.prompt_tokens;
+      if (typeof promptTokens !== 'number' || !Number.isFinite(promptTokens) || promptTokens < 0) {
+        throw new Error('Zhipu embedding reply carried no usage.prompt_tokens');
+      }
+      embedMeter.calls += 1;
+      embedMeter.inputs += batch.length;
+      embedMeter.tokens += promptTokens;
       return [...data]
         .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
         .map((entry) => entry.embedding ?? []);
@@ -291,6 +324,8 @@ async function embedBatch(batch: readonly string[]): Promise<number[][]> {
     }
     meter.retries += 1;
     meter.waitedMs += advice.waitMs;
+    embedMeter.retries += 1;
+    embedMeter.waitedMs += advice.waitMs;
     await sleepMs(advice.waitMs);
   }
   throw new Error(`embedding failed after ${ZHIPU_ATTEMPTS} attempts: ${last}`);

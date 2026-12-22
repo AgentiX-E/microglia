@@ -43,7 +43,12 @@ export {
 export { CORTEX_JOURNAL_TABLES, CortexJournal, type CortexJournalOptions } from './cortex-journal.js';
 
 export { LexicalIndex } from './lexical-index.js';
-export { EmbeddedMemory, rehydrateKnowledge } from './store.js';
+export {
+  EmbeddedMemory,
+  rehydrateKnowledge,
+  type EmbeddedMemorySemantic,
+  type MemoryEmbedder,
+} from './store.js';
 
 export {
   ASK_SOURCES,

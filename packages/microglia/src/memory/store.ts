@@ -43,20 +43,81 @@ import type {
 
 const DEFAULT_LIMIT = 8;
 
+/**
+ * One semantic embedder the store can ask, provider-agnostic and batched.
+ *
+ * The store owns the ranking policy, not the vendor: a host passes any provider behind this shape
+ * and the embedder's `model` name travels into the caller's evidence. Each call returns one vector
+ * per input, in input order, with equal dimensions.
+ */
+export type MemoryEmbedder = {
+  readonly model: string;
+  embed(texts: readonly string[]): Promise<readonly (readonly number[])[]>;
+};
+
+/**
+ * Optional semantic half of the store's ranking.
+ *
+ * `weight` is the cosine share of the relevance term, in (0, 1]: 1 ranks by cosine alone, a lower
+ * value blends cosine with the normalised BM25 the lexical store already computes. Absent means the
+ * lexical-only ranking every record before R383 replayed, so the default path is unchanged.
+ */
+export type EmbeddedMemorySemantic = {
+  readonly embedder: MemoryEmbedder;
+  readonly weight: number;
+};
+
+function assertSemantic(semantic: EmbeddedMemorySemantic): void {
+  if (!Number.isFinite(semantic.weight) || semantic.weight <= 0 || semantic.weight > 1) {
+    throw new RangeError('semantic weight must be in (0, 1]');
+  }
+  if (semantic.embedder.model.trim() === '') {
+    throw new RangeError('semantic embedder must name a model');
+  }
+}
+
+function cosineSimilarity(a: readonly number[], b: readonly number[]): number {
+  if (a.length !== b.length) {
+    throw new RangeError(
+      `embedding dimension mismatch: query ${String(a.length)} vs item ${String(b.length)}`,
+    );
+  }
+  let dot = 0;
+  let na = 0;
+  let nb = 0;
+  for (let index = 0; index < a.length; index += 1) {
+    const x = a[index]!;
+    const y = b[index]!;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+      throw new RangeError('embedding carries a non-finite value');
+    }
+    dot += x * y;
+    na += x * x;
+    nb += y * y;
+  }
+  if (na === 0 || nb === 0) return 0;
+  return dot / Math.sqrt(na * nb);
+}
+
 export class EmbeddedMemory implements MemoryPort {
   private readonly journal: Journal;
+  private readonly semantic: EmbeddedMemorySemantic | undefined;
   private readonly events = new Map<string, FeedbackEvent>();
   private readonly runs = new Map<string, RunRecord>();
   private readonly knowledge = new Map<string, KnowledgeItem>();
+  /** Item vectors cached by id with the statement they were computed from. */
+  private readonly vectors = new Map<string, { readonly text: string; readonly vector: readonly number[] }>();
   private index = new LexicalIndex();
   private closed = false;
 
-  private constructor(journal: Journal) {
+  private constructor(journal: Journal, semantic: EmbeddedMemorySemantic | undefined) {
     this.journal = journal;
+    this.semantic = semantic;
   }
 
-  public static async open(journal: Journal): Promise<EmbeddedMemory> {
-    const store = new EmbeddedMemory(journal);
+  public static async open(journal: Journal, semantic?: EmbeddedMemorySemantic): Promise<EmbeddedMemory> {
+    if (semantic !== undefined) assertSemantic(semantic);
+    const store = new EmbeddedMemory(journal, semantic);
     const snapshot = await journal.load();
     for (const event of snapshot.events) {
       assertSchema(event.schema, 'microglia.feedback/1', 'event', event.id);
@@ -114,6 +175,9 @@ export class EmbeddedMemory implements MemoryPort {
     this.assertNamespace(item);
     await this.journal.writeKnowledge(item);
     this.indexKnowledge(item);
+    // A rewritten statement (or a re-put item) invalidates its cached vector; the next search
+    // recomputes it from the statement now stored rather than scoring the old text.
+    this.vectors.delete(item.id);
   }
 
   public getKnowledge(id: string): Promise<KnowledgeItem | undefined> {
@@ -139,13 +203,18 @@ export class EmbeddedMemory implements MemoryPort {
    * bonus. The weights are stated rather than learned because a host must be
    * able to explain why a rule reached the prompt.
    */
-  public search(query: RecallQuery): Promise<readonly SearchHit[]> {
+  public async search(query: RecallQuery): Promise<readonly SearchHit[]> {
     const limit = query.limit ?? DEFAULT_LIMIT;
     const mode = query.stemming === true ? 'stem' : 'surface';
     const surfaceTokens = tokenize(query.text);
     const queryTokens = mode === 'stem' ? surfaceTokens.map(stemToken) : surfaceTokens;
+    /**
+     * With a semantic embedder every active item in the namespace is a candidate: a dense match
+     * is exactly the item that shares no token with the question. The loop below still applies
+     * namespace, status, scope and watermark filters before anything is scored.
+     */
     const candidateIds =
-      queryTokens.length === 0
+      this.semantic !== undefined || queryTokens.length === 0
         ? new Set(this.knowledge.keys())
         : this.index.candidates(queryTokens, mode);
     /**
@@ -217,18 +286,22 @@ export class EmbeddedMemory implements MemoryPort {
       scored.push({ item, lexical });
     }
 
-    const hits: SearchHit[] = scored.map(({ item, lexical }) => {
-      const normalized = maxLexical === 0 ? 0 : lexical / maxLexical;
-      const score =
-        0.65 * normalized + 0.35 * item.confidence + 0.02 * (specificity(item.scope) - 1);
-      return { item, lexical, score };
-    });
+    const semantic = this.semantic;
+    const hits: SearchHit[] =
+      semantic === undefined
+        ? scored.map(({ item, lexical }) => {
+            const normalized = maxLexical === 0 ? 0 : lexical / maxLexical;
+            const score =
+              0.65 * normalized + 0.35 * item.confidence + 0.02 * (specificity(item.scope) - 1);
+            return { item, lexical, score };
+          })
+        : await this.semanticHits(scored, maxLexical, semantic, query.text);
 
     hits.sort((a, b) => b.score - a.score || (a.item.id < b.item.id ? -1 : 1));
     // Time enters through `confidence`, which `distill` computes at write time
     // against an injected clock. Search is therefore a pure function of stored
     // state, and replaying the same store returns the same pack.
-    return Promise.resolve(hits.slice(0, limit));
+    return hits.slice(0, limit);
   }
 
   /**
@@ -332,6 +405,10 @@ export class EmbeddedMemory implements MemoryPort {
     };
     await this.journal.appendErasure(tombstone);
 
+    // Drop cached vectors for every erased item; rescored items keep the same statement, so their
+    // vector is still the embedding of the text they hold.
+    for (const id of removedKnowledge) this.vectors.delete(id);
+
     return {
       events: erasedEvents.length,
       runs: erasedRuns.length,
@@ -356,6 +433,62 @@ export class EmbeddedMemory implements MemoryPort {
     if (this.closed) return;
     this.closed = true;
     await this.journal.close();
+  }
+
+  /**
+   * Rank candidates by the weighted blend of normalised BM25 and embedding cosine.
+   *
+   * Vectors are cached per item id against the statement they came from; `putKnowledge` and `forget`
+   * drop the entry when a statement is rewritten or removed, so a stale vector can never rank text
+   * that is no longer stored. The embedder is called once for the query and once for the items that
+   * are not cached, which also bounds what a single search costs.
+   */
+  private async semanticHits(
+    scored: readonly { readonly item: KnowledgeItem; readonly lexical: number }[],
+    maxLexical: number,
+    semantic: EmbeddedMemorySemantic,
+    queryText: string,
+  ): Promise<SearchHit[]> {
+    if (scored.length === 0) return [];
+    const embedded = await semantic.embedder.embed([queryText]);
+    const queryVector = embedded[0];
+    if (queryVector === undefined) {
+      throw new RangeError('semantic embedder returned no query vector');
+    }
+    const vectors = new Map<string, readonly number[]>();
+    const missing: KnowledgeItem[] = [];
+    for (const { item } of scored) {
+      const cached = this.vectors.get(item.id);
+      if (cached !== undefined && cached.text === item.statement) {
+        vectors.set(item.id, cached.vector);
+      } else {
+        missing.push(item);
+      }
+    }
+    if (missing.length > 0) {
+      const fresh = await semantic.embedder.embed(missing.map((item) => item.statement));
+      if (fresh.length !== missing.length) {
+        throw new RangeError(
+          `semantic embedder returned ${String(fresh.length)} vectors for ${String(missing.length)} statements`,
+        );
+      }
+      for (let index = 0; index < missing.length; index += 1) {
+        const item = missing[index]!;
+        const vector = fresh[index]!;
+        this.vectors.set(item.id, { text: item.statement, vector });
+        vectors.set(item.id, vector);
+      }
+    }
+    return scored.map(({ item, lexical }) => {
+      // Every scored item is either served from the cache above or filled from `fresh`.
+      const vector = vectors.get(item.id)!;
+      const normalized = maxLexical === 0 ? 0 : lexical / maxLexical;
+      const semanticScore = Math.min(1, Math.max(0, cosineSimilarity(queryVector, vector)));
+      const relevance = (1 - semantic.weight) * normalized + semantic.weight * semanticScore;
+      const score =
+        0.65 * relevance + 0.35 * item.confidence + 0.02 * (specificity(item.scope) - 1);
+      return { item, lexical, score, semantic: semanticScore };
+    });
   }
 
   private indexKnowledge(item: KnowledgeItem): void {

@@ -74,6 +74,10 @@ export const MEMORY_LANE_CALL_CEILING = 24;
 export const MEMORY_LANE_COST_CEILING_CNY = 3;
 /** The fixed conversion used across this repository's bills ($5.21526 = CNY 37.5499). */
 export const CNY_PER_USD = 7.2;
+/** Embedding-3 list price in CNY per million input tokens (Batch is half). */
+export const EMBEDDING_CNY_PER_MILLION_TOKENS = 0.5;
+/** Per-run embedding ceiling checked with a character-level bound before every embed call. */
+export const MEMORY_LANE_EMBEDDING_CEILING_CNY = 0.5;
 /**
  * Answer and judge allowances.
  *
@@ -122,6 +126,18 @@ export type DispatchCeiling = {
   readonly cny: number;
 };
 
+export type DispatchEmbeddingInput = {
+  readonly model: string;
+  readonly calls: number;
+  readonly inputs: number;
+  readonly tokens: number;
+};
+
+export type DispatchEmbeddingRecord = DispatchEmbeddingInput & {
+  readonly cny: number;
+  readonly usd: number;
+};
+
 export type DispatchSpec = {
   readonly lane: MemoryLaneName;
   readonly arm: string;
@@ -132,6 +148,8 @@ export type DispatchSpec = {
   readonly limit?: number;
   /** Absent means the transcript is in the prompt; `memory-only` withholds it. */
   readonly evidence?: MemoryLaneEvidence;
+  /** Stored embedding usage for arms that retrieve semantically; priced from `tokens`. */
+  readonly embedding?: DispatchEmbeddingInput;
 };
 
 export type DispatchItemRecord = {
@@ -195,6 +213,8 @@ export type MemoryLaneDispatchRecord = {
     readonly answerMaxTokens: number;
     readonly judgeMaxTokens: number;
   };
+  /** Written only when the arm made embedding calls, so lexical-only records stay byte-identical. */
+  readonly embedding?: DispatchEmbeddingRecord;
   readonly fixture: {
     readonly sha256: string;
     readonly tasks: number;
@@ -350,6 +370,27 @@ function checkedCeiling(ceiling: DispatchCeiling): DispatchCeiling {
     throw new RangeError('ceiling.cny must be a positive number');
   }
   return { calls: ceiling.calls, cny: ceiling.cny };
+}
+
+function checkedEmbedding(
+  embedding: DispatchEmbeddingInput | undefined,
+): DispatchEmbeddingRecord | undefined {
+  if (embedding === undefined) return undefined;
+  if (typeof embedding.model !== 'string' || embedding.model.trim() === '') {
+    throw new RangeError('embedding usage must name a model');
+  }
+  for (const field of ['calls', 'inputs', 'tokens'] as const) {
+    const value = embedding[field];
+    if (!Number.isInteger(value) || value < 0) {
+      throw new RangeError(`embedding ${field} must be a non-negative integer`);
+    }
+  }
+  if (embedding.calls === 0 && (embedding.inputs > 0 || embedding.tokens > 0)) {
+    throw new RangeError('embedding usage with inputs or tokens needs at least one call');
+  }
+  const cny = round4((embedding.tokens * EMBEDDING_CNY_PER_MILLION_TOKENS) / 1_000_000);
+  const usd = round4(cny / CNY_PER_USD);
+  return { model: embedding.model, calls: embedding.calls, inputs: embedding.inputs, tokens: embedding.tokens, cny, usd };
 }
 
 function checkedEvidence(evidence: MemoryLaneEvidence | undefined): MemoryLaneEvidence {
@@ -558,6 +599,7 @@ export function buildMemoryLaneDispatchRecord(
     throw new RangeError('judge is only defined for longmemeval-s');
   }
   const evidence = checkedEvidence(spec.evidence);
+  const embedding = checkedEmbedding(spec.embedding);
   const style = answerStyleOf(spec.arm);
   if (evidence === 'memory-only' && spec.arm === DISPATCH_ARM_EMPTY) {
     throw new RangeError('the no-memory arm cannot withhold the transcript');
@@ -623,8 +665,9 @@ export function buildMemoryLaneDispatchRecord(
   const judgeCount = spec.judge ? items.filter((item) => item.judgeCorrect === true).length : null;
   const metricMean = lane === LOCOMO_LANE && dispatched > 0 ? round4(metricSum / dispatched) : null;
   const accuracy = dispatched === 0 ? 0 : round4(correctCount / dispatched);
+  const embeddingCny = embedding === undefined ? 0 : embedding.cny;
   const verdicts: DispatchVerdicts = {
-    ceilingRespected: totalCny <= ceiling.cny + 1e-9 && calls <= ceiling.calls,
+    ceilingRespected: totalCny + embeddingCny <= ceiling.cny + 1e-9 && calls <= ceiling.calls,
     planComplete: dispatched === planned,
     judgeComplete: !spec.judge || items.every((item) => !item.parsed || item.judge !== undefined),
     promptsHashed: items.every((item) => item.promptSha256.length === 64),
@@ -642,6 +685,7 @@ export function buildMemoryLaneDispatchRecord(
       answerMaxTokens: MEMORY_LANE_ANSWER_MAX_TOKENS,
       judgeMaxTokens: MEMORY_LANE_JUDGE_MAX_TOKENS,
     },
+    ...(embedding === undefined ? {} : { embedding }),
     fixture: { sha256: fixtureSha256, tasks: tasks.length },
     planned,
     dispatched,
@@ -731,6 +775,8 @@ export type MemoryLaneDispatchOptions = {
   readonly limit?: number;
   /** The memory arm; absent is the empty-pack baseline arm P0b ran. */
   readonly arm?: MemoryLaneArm;
+  /** Read after the loop so embedding usage from the pack builder lands in the same record. */
+  readonly embedding?: () => DispatchEmbeddingInput | undefined;
 };
 
 /**
@@ -824,11 +870,19 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
       fixtureSha256,
       ...(evidence === 'transcript' ? {} : { evidence }),
       ...(options.limit === undefined ? {} : { limit: options.limit }),
+      ...embeddingUsageOf(options.embedding),
     },
     options.fixtureText,
     raw,
     stop,
   );
+}
+
+function embeddingUsageOf(
+  read: (() => DispatchEmbeddingInput | undefined) | undefined,
+): { readonly embedding?: DispatchEmbeddingInput } {
+  const usage = read?.();
+  return usage === undefined ? {} : { embedding: usage };
 }
 
 /**
@@ -888,6 +942,16 @@ export function replayMemoryLaneDispatch(
       ceiling: { calls: record.ceiling.calls, cny: record.ceiling.cny },
       fixtureSha256: record.fixture.sha256,
       ...(record.planned === record.fixture.tasks ? {} : { limit: record.planned }),
+      ...(record.embedding === undefined
+        ? {}
+        : {
+            embedding: {
+              model: record.embedding.model,
+              calls: record.embedding.calls,
+              inputs: record.embedding.inputs,
+              tokens: record.embedding.tokens,
+            },
+          }),
     },
     fixtureText,
     raw,
@@ -895,12 +959,17 @@ export function replayMemoryLaneDispatch(
   );
 }
 
-/** Six deterministic lines a paid run prints and CI can compare against a committed record. */
+/** Deterministic lines a paid run prints and CI can compare against a committed record. */
 export function memoryLaneDispatchLines(record: MemoryLaneDispatchRecord): string[] {
   return [
     `[memory-lane-dispatch] lane=${record.lane} arm=${record.arm} model=${record.model} judge=${formatBool(record.judge)}`,
     `[memory-lane-dispatch] ceiling calls=${String(record.ceiling.calls)} cny=${record.ceiling.cny.toFixed(4)} cnyPerUsd=${record.ceiling.cnyPerUsd.toFixed(1)}`,
     `[memory-lane-dispatch] generation answerMaxTokens=${String(record.generation.answerMaxTokens)} judgeMaxTokens=${String(record.generation.judgeMaxTokens)}`,
+    ...(record.embedding === undefined
+      ? []
+      : [
+          `[memory-lane-dispatch] embedding model=${record.embedding.model} calls=${String(record.embedding.calls)} inputs=${String(record.embedding.inputs)} tokens=${String(record.embedding.tokens)} usd=${record.embedding.usd.toFixed(4)} cny=${record.embedding.cny.toFixed(4)}`,
+        ]),
     `[memory-lane-dispatch] fixture sha256=${record.fixture.sha256} tasks=${String(record.fixture.tasks)} planned=${String(record.planned)} dispatched=${String(record.dispatched)} skipped=${String(record.skipped)} stop=${record.stop}`,
     `[memory-lane-dispatch] items answered=${String(record.totals.answered)} parseFailures=${String(record.totals.parseFailures)} correct=${String(record.totals.correct)} accuracy=${record.totals.accuracy.toFixed(4)} deterministicCorrect=${String(record.totals.deterministicCorrect)} judgeCorrect=${record.totals.judgeCorrect === null ? 'null' : String(record.totals.judgeCorrect)} metricMean=${formatNullable(record.totals.metricMean, 4)}`,
     `[memory-lane-dispatch] spend calls=${String(record.totals.calls)} promptTokens=${String(record.totals.promptTokens)} cachedTokens=${String(record.totals.cachedTokens)} completionTokens=${String(record.totals.completionTokens)} usd=${record.totals.usd.toFixed(4)} cny=${record.totals.cny.toFixed(4)}`,

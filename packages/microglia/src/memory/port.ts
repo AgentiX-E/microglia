@@ -36,6 +36,8 @@ export type SearchHit = {
   readonly item: KnowledgeItem;
   readonly score: number;
   readonly lexical: number;
+  /** Present only when a semantic embedder ranked the hit; cosine similarity clamped to [0, 1]. */
+  readonly semantic?: number;
 };
 
 export type MemoryStats = {

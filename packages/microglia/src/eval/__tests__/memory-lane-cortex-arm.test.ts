@@ -16,6 +16,7 @@ import {
   CORTEX_PACK_LIMIT,
   CORTEX_PACK_MAX_CHARS,
   answerStyleOf,
+  cortexArmNeedsEmbedding,
   cortexArmPresetOf,
   cortexLanePack,
   ingestLaneTask,
@@ -193,7 +194,22 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-stem-window-time',
       'cortex-notes-stem-window-concise-time',
       'cortex-notes-session-stem-time',
+      'cortex-notes-session-stem-time-hybrid',
+      'cortex-notes-session-stem-time-dense',
+      'cortex-notes-stem-window-concise-time-hybrid',
+      'cortex-notes-stem-window-concise-time-dense',
     ]);
+    expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
+      weight: 0.5,
+      embeddingModel: 'embedding-3',
+    });
+    expect(cortexArmPresetOf('cortex-notes-session-stem-time-dense')?.semantic).toEqual({
+      weight: 1,
+      embeddingModel: 'embedding-3',
+    });
+    expect(cortexArmPresetOf('cortex-notes-stem')).not.toHaveProperty('semantic');
+    expect(cortexArmNeedsEmbedding('cortex-notes-session-stem-time-hybrid')).toBe(true);
+    expect(cortexArmNeedsEmbedding('cortex-notes-session-stem-time')).toBe(false);
     expect(cortexArmPresetOf('cortex-notes-stem-window')?.window).toBe(1);
     expect(cortexArmPresetOf('cortex-notes-stem-window')?.style).toBeUndefined();
     expect(cortexArmPresetOf('cortex-memory-concise')?.evidence).toBe('transcript');
@@ -219,6 +235,15 @@ describe('memory arm presets and limitations', () => {
     );
     expect(memoryArmLimitations('cortex-notes-stem-window-concise').join(' ')).not.toContain(
       'relative time words are rewritten',
+    );
+    const hybrid = memoryArmLimitations('cortex-notes-session-stem-time-hybrid');
+    expect(hybrid[hybrid.length - 1]).toBe(
+      "this arm's configuration: granularity=session retrieval=stemmed limit=4 maxChars=16000 time=normalized semantic=hybrid(embedding-3,weight=0.5)",
+    );
+    expect(hybrid.join(' ')).toContain('retrieval blends embedding cosine (weight 0.5) with BM25');
+    const dense = memoryArmLimitations('cortex-notes-stem-window-concise-time-dense');
+    expect(dense[dense.length - 1]).toBe(
+      "this arm's configuration: granularity=turn retrieval=stemmed limit=8 maxChars=4000 window=1 style=concise time=normalized semantic=dense(embedding-3,weight=1)",
     );
   });
 });
@@ -367,6 +392,40 @@ describe('the cortex-backed arm', () => {
     } finally {
       await arm.close();
     }
+  });
+
+  it('refuses a semantic arm without a matching embedder and serves a pack with one', async () => {
+    const storage = new InMemoryCortexStorage();
+    const preset = cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')!;
+    await expect(openCortexLaneArm({ storage, preset })).rejects.toThrow(
+      'needs a semantic embedder for embedding-3',
+    );
+    await expect(
+      openCortexLaneArm({
+        storage,
+        preset,
+        embedder: { model: 'other', embed: () => Promise.resolve([]) },
+      }),
+    ).rejects.toThrow('was measured with embedding-3, got other');
+    let calls = 0;
+    const arm = await openCortexLaneArm({
+      storage,
+      preset,
+      embedder: {
+        model: 'embedding-3',
+        embed: (texts) => {
+          calls += 1;
+          return Promise.resolve(
+            texts.map((text) => (text.includes('tea') || text.includes('order') ? [1, 0] : [0, 2])),
+          );
+        },
+      },
+    });
+    const pack = await arm.packFor(lmeTask());
+    expect(arm.name).toBe('cortex-notes-session-stem-time-hybrid');
+    expect(pack.rendered).toContain('I ordered tea.');
+    expect(calls).toBe(2);
+    await arm.close();
   });
 
   it('opens the same arm with an explicit admission threshold and closes its store', async () => {

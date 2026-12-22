@@ -50,6 +50,7 @@ import {
   CortexJournal,
   EmbeddedMemory,
   type CortexStorage,
+  type MemoryEmbedder,
   type MemoryPort,
   type SearchHit,
 } from '../memory/index.js';
@@ -100,6 +101,13 @@ export const CORTEX_ARM_LIMITATIONS: readonly string[] = [
 export type LaneGranularity = 'turn' | 'session';
 
 /** One named memory treatment: what is ingested, how it is retrieved and what the prompt shows. */
+export type CortexArmSemantic = {
+  /** Cosine share of the relevance term, in (0, 1]. */
+  readonly weight: number;
+  /** The embedding model the arm was measured with; the opened arm requires a matching embedder. */
+  readonly embeddingModel: string;
+};
+
 export type CortexArmPreset = {
   readonly name: string;
   readonly granularity: LaneGranularity;
@@ -113,6 +121,8 @@ export type CortexArmPreset = {
   readonly style?: AnswerStyle;
   /** Resolve relative time words ("yesterday") against each turn's timestamp at ingestion. */
   readonly time?: boolean;
+  /** Semantic half of retrieval; absent keeps the lexical-only ranking of every earlier arm. */
+  readonly semantic?: CortexArmSemantic;
 };
 
 /**
@@ -160,6 +170,10 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-stem-window-time', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, time: true },
   { name: 'cortex-notes-stem-window-concise-time', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise', time: true },
   { name: 'cortex-notes-session-stem-time', granularity: 'session', stemming: true, limit: 4, maxChars: 16000, evidence: 'memory-only', time: true },
+  { name: 'cortex-notes-session-stem-time-hybrid', granularity: 'session', stemming: true, limit: 4, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' } },
+  { name: 'cortex-notes-session-stem-time-dense', granularity: 'session', stemming: true, limit: 4, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 1, embeddingModel: 'embedding-3' } },
+  { name: 'cortex-notes-stem-window-concise-time-hybrid', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' } },
+  { name: 'cortex-notes-stem-window-concise-time-dense', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise', time: true, semantic: { weight: 1, embeddingModel: 'embedding-3' } },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */
@@ -168,6 +182,11 @@ export const CORTEX_ARM_NAMES: readonly string[] = CORTEX_ARM_PRESETS.map((prese
 /** The preset one arm name names, or undefined for a name this module does not define. */
 export function cortexArmPresetOf(name: string): CortexArmPreset | undefined {
   return CORTEX_ARM_PRESETS.find((preset) => preset.name === name);
+}
+
+/** Whether one arm retrieves through a semantic embedder and therefore needs an API key. */
+export function cortexArmNeedsEmbedding(name: string): boolean {
+  return cortexArmPresetOf(name)?.semantic !== undefined;
 }
 
 /**
@@ -186,13 +205,22 @@ export function memoryArmLimitations(arm: string): readonly string[] {
   const windowPart = preset.window === undefined ? '' : ` window=${String(preset.window)}`;
   const stylePart = preset.style === undefined ? '' : ` style=${preset.style}`;
   const timePart = preset.time === true ? ' time=normalized' : '';
+  const semanticPart =
+    preset.semantic === undefined
+      ? ''
+      : ` semantic=${preset.semantic.weight === 1 ? 'dense' : 'hybrid'}(${preset.semantic.embeddingModel},weight=${String(preset.semantic.weight)})`;
   return [
     preset.granularity === 'session' ? EXTRACTION_SESSION : EXTRACTION_TURN,
     ADMISSION_LIMITATION,
     ...(preset.evidence === 'memory-only' ? [NOTES_ONLY_LIMITATION] : []),
     ...(preset.time === true ? [TIME_NORMALIZED_LIMITATION] : []),
+    ...(preset.semantic === undefined
+      ? []
+      : [
+          `retrieval blends embedding cosine (weight ${String(preset.semantic.weight)}) with BM25 through cortex's embedded store; the rendered pack is stored per item, so replay needs no embedding call`,
+        ]),
     TREATMENT_LIMITATION,
-    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${stylePart}${timePart}`,
+    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${stylePart}${timePart}${semanticPart}`,
   ];
 }
 
@@ -489,6 +517,8 @@ export type OpenCortexLaneArmOptions = {
   readonly storage: CortexStorage;
   readonly admit?: number;
   readonly preset?: CortexArmPreset;
+  /** Required for a preset that carries `semantic`; the model must match the measured one. */
+  readonly embedder?: MemoryEmbedder;
 };
 
 /**
@@ -499,11 +529,26 @@ export type OpenCortexLaneArmOptions = {
  */
 export async function openCortexLaneArm(options: OpenCortexLaneArmOptions): Promise<CortexLaneArm> {
   const preset = options.preset ?? CORTEX_ARM_PRESETS[0]!;
+  let semanticOptions: { readonly embedder: MemoryEmbedder; readonly weight: number } | undefined;
+  if (preset.semantic !== undefined) {
+    const embedder = options.embedder;
+    if (embedder === undefined) {
+      throw new RangeError(
+        `memory arm ${preset.name} needs a semantic embedder for ${preset.semantic.embeddingModel}`,
+      );
+    }
+    if (embedder.model !== preset.semantic.embeddingModel) {
+      throw new RangeError(
+        `memory arm ${preset.name} was measured with ${preset.semantic.embeddingModel}, got ${embedder.model}`,
+      );
+    }
+    semanticOptions = { embedder, weight: preset.semantic.weight };
+  }
   const journal = new CortexJournal({
     storage: options.storage,
     ...(options.admit === undefined ? {} : { admit: options.admit }),
   });
-  const memory = await EmbeddedMemory.open(journal);
+  const memory = await EmbeddedMemory.open(journal, semanticOptions);
   return {
     name: preset.name,
     evidence: preset.evidence,

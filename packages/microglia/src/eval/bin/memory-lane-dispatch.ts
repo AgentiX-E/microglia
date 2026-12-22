@@ -28,9 +28,16 @@ import {
   type MemoryLaneName,
 } from '../memory-lane-dispatch.js';
 import { LONG_MEM_EVAL_LANE } from '../memory-lane-adapters.js';
-import { openCortexLaneArm, openCortexLaneStorage } from '../memory-lane-cortex-arm.js';
+import {
+  cortexArmNeedsEmbedding,
+  openCortexLaneArm,
+  openCortexLaneStorage,
+} from '../memory-lane-cortex-arm.js';
+import { MEMORY_LANE_EMBEDDING_CEILING_CNY } from '../memory-lane-dispatch.js';
+import { createBudgetedEmbedder } from '../memory-lane-embedder.js';
 import { memoryArmChoiceForLane } from '../memory-lane-defaults.js';
 import { LlmClient } from '../model-client.js';
+import { embed, embeddingMeter, zhipuEmbeddingModel } from './lib.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RESULT_DIR =
@@ -106,6 +113,24 @@ async function main(): Promise<void> {
   const limit = rawLimit === '' || rawLimit === '0' ? undefined : Number(rawLimit);
   const deadlineMin = numberFlag(flag, '--deadline-min', 10);
   const memory = memoryArmChoiceForLane(flag('--memory'), lane);
+  const memoryName = typeof memory === 'string' ? memory : memory.name;
+  const embeddingCeilingCny = numberFlag(
+    flag,
+    '--embedding-ceiling-cny',
+    MEMORY_LANE_EMBEDDING_CEILING_CNY,
+  );
+  let budgeted: ReturnType<typeof createBudgetedEmbedder> | undefined;
+  if (cortexArmNeedsEmbedding(memoryName)) {
+    if ((process.env['ZHIPU_API_KEY'] ?? '').trim() === '') {
+      fail(`memory arm ${memoryName} requires ZHIPU_API_KEY for its semantic retrieval`);
+    }
+    budgeted = createBudgetedEmbedder({
+      model: zhipuEmbeddingModel(),
+      embed,
+      meter: embeddingMeter,
+      ceilingCny: embeddingCeilingCny,
+    });
+  }
   const apiKey = dispatchCredential(process.env);
   const clock = (): Date => new Date();
   const endpoint = process.env['DEEPSEEK_ENDPOINT'];
@@ -120,7 +145,11 @@ async function main(): Promise<void> {
   const arm =
     memory === 'none'
       ? undefined
-      : await openCortexLaneArm({ storage: await openCortexLaneStorage(process.env), preset: memory });
+      : await openCortexLaneArm({
+          storage: await openCortexLaneStorage(process.env),
+          preset: memory,
+          ...(budgeted === undefined ? {} : { embedder: budgeted.embedder }),
+        });
   try {
     const record = await dispatchMemoryLane({
       lane,
@@ -132,6 +161,7 @@ async function main(): Promise<void> {
       ceiling: { calls: ceilingCalls, cny: ceilingCny },
       ...(limit === undefined ? {} : { limit }),
       ...(arm === undefined ? {} : { arm }),
+      ...(budgeted === undefined ? {} : { embedding: budgeted.usage }),
     });
     for (const line of memoryLaneDispatchLines(record)) process.stdout.write(`${line}\n`);
     process.stdout.write(

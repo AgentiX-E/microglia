@@ -3664,6 +3664,7 @@ export * from './certmem-certain-answer-gate.js';
 export * from './monotonic-retrieval-gate.js';
 export * from './memory-lane-adapters.js';
 export * from './memory-lane-dispatch.js';
+export * from './memory-lane-embedder.js';
 export * from './memory-lane-cortex-arm.js';
 export * from './memory-lane-recall.js';
 export * from './memory-lane-defaults.js';

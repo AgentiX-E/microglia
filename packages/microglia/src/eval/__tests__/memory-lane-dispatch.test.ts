@@ -1400,3 +1400,118 @@ describe('memory-only evidence arms', () => {
     expect(() => dispatchLimitations('cortex-mystery')).toThrow('unknown memory arm: cortex-mystery');
   });
 });
+
+
+describe('embedding usage in the record', () => {
+  it('records priced embedding usage, replays it and prints one embedding line', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, {
+        embedding: { model: 'embedding-3', calls: 3, inputs: 12, tokens: 12345 },
+      }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea') }],
+      'completed',
+    );
+    expect(record.embedding).toEqual({
+      model: 'embedding-3',
+      calls: 3,
+      inputs: 12,
+      tokens: 12345,
+      cny: 0.0062,
+      usd: 0.0009,
+    });
+    expect(record.verdicts.ceilingRespected).toBe(true);
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+    expect(memoryLaneDispatchLines(record)).toContain(
+      '[memory-lane-dispatch] embedding model=embedding-3 calls=3 inputs=12 tokens=12345 usd=0.0009 cny=0.0062',
+    );
+    const plain = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea') }],
+      'completed',
+    );
+    expect(plain).not.toHaveProperty('embedding');
+    expect(memoryLaneDispatchLines(plain).some((line) => line.includes('embedding'))).toBe(false);
+  });
+
+  it('counts embedding CNY against the ceiling', () => {
+    const text = lmeFixture([lmeRow()]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, {
+        ceiling: { calls: 24, cny: 0.001 },
+        embedding: { model: 'embedding-3', calls: 1, inputs: 1, tokens: 10_000 },
+      }),
+      text,
+      [
+        {
+          taskId: 'q-1',
+          answer: turn('tea', { usage: { promptTokens: 0, cachedTokens: 0, completionTokens: 0 } }),
+        },
+      ],
+      'completed',
+    );
+    expect(record.totals.cny).toBe(0);
+    expect(record.embedding?.cny).toBe(0.005);
+    expect(record.verdicts.ceilingRespected).toBe(false);
+  });
+
+  it('refuses malformed embedding usage', () => {
+    const text = lmeFixture([lmeRow()]);
+    const raw = [{ taskId: 'q-1', answer: turn('tea') }];
+    const base = { model: 'embedding-3', calls: 1, inputs: 1, tokens: 1 };
+    const cases: [Record<string, unknown>, string][] = [
+      [{ ...base, model: ' ' }, 'embedding usage must name a model'],
+      [{ ...base, calls: -1 }, 'embedding calls must be a non-negative integer'],
+      [{ ...base, inputs: 1.5 }, 'embedding inputs must be a non-negative integer'],
+      [{ ...base, tokens: -2 }, 'embedding tokens must be a non-negative integer'],
+      [{ ...base, calls: 0 }, 'embedding usage with inputs or tokens needs at least one call'],
+      [{ ...base, calls: 0, inputs: 0, tokens: 5 }, 'embedding usage with inputs or tokens needs at least one call'],
+    ];
+    for (const [embedding, message] of cases) {
+      expect(() =>
+        buildMemoryLaneDispatchRecord(
+          specFor('longmemeval-s', text, { embedding: embedding as never }),
+          text,
+          raw,
+          'completed',
+        ),
+      ).toThrow(message);
+    }
+  });
+
+  it('reads the embedding accessor at the end of a live dispatch and omits it when absent', async () => {
+    const text = lmeFixture([lmeRow()]);
+    await withProvider(
+      () => successBody('tea'),
+      async (url) => {
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          embedding: () => ({ model: 'embedding-3', calls: 2, inputs: 4, tokens: 5000 }),
+        });
+        expect(record.embedding).toMatchObject({ tokens: 5000, cny: 0.0025 });
+        expect(record.verdicts.ceilingRespected).toBe(true);
+      },
+    );
+    await withProvider(
+      () => successBody('tea'),
+      async (url) => {
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+        });
+        expect(record).not.toHaveProperty('embedding');
+      },
+    );
+  });
+});

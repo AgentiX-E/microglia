@@ -40,6 +40,11 @@ import {
   type LongMemEvalTask,
 } from './memory-lane-adapters.js';
 
+/** The offline recall default: arms that build packs with no network call (lexical retrieval). */
+export const LEXICAL_RECALL_PRESETS: readonly CortexArmPreset[] = CORTEX_ARM_PRESETS.filter(
+  (preset) => preset.semantic === undefined,
+);
+
 export const MEMORY_LANE_RECALL_SCHEMA = 'microglia.memory-lane-recall/1';
 export const MEMORY_LANE_RECALL_METRIC = 'memory-lane-recall@evidence-coverage/1';
 
@@ -248,7 +253,8 @@ async function recallLane(
 /**
  * Build the recall record: both lanes, the named presets in the order given.
  *
- * The preset list defaults to every arm in `CORTEX_ARM_PRESETS`, which is what a new record writes.
+ * The preset list defaults to the lexical arms in `CORTEX_ARM_PRESETS`: semantic arms need an
+ * embedder and an API key, so they are measured by the paid dispatch, not by the offline recall.
  * A stored record names the arms it measured, and checking one rebuilds exactly those arms, so a
  * record written before a later arm existed still replays byte for byte rather than drifting when the
  * registry grows.
@@ -256,7 +262,7 @@ async function recallLane(
 export async function buildMemoryLaneRecallRecord(
   longMemEvalText: string,
   locomoText: string,
-  presets: readonly CortexArmPreset[] = CORTEX_ARM_PRESETS,
+  presets: readonly CortexArmPreset[] = LEXICAL_RECALL_PRESETS,
 ): Promise<MemoryLaneRecallRecord> {
   return {
     schema: MEMORY_LANE_RECALL_SCHEMA,
