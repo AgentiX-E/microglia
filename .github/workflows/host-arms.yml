@@ -301,6 +301,15 @@ jobs:
           pnpm microglia eval --record poc-public-matrix-r324 | tee "$RUNNER_TEMP/eval-r324.txt"
           grep -qF '[eval] poc-public-matrix-r324 lanes=3 arms=3 contrasts=11 cards=6 qcri=14/14 cost=$9.7714 (CNY 70.3543) calls=81624' "$RUNNER_TEMP/eval-r324.txt"
           grep -qF 'alfworld/kind+anyline-vs-none-anyline@deepseek-v4-pro none@anyline->always-in@kind+anyline delta=+37.96pp [31.75, 44.16] p=0.0000 mde=10.92pp BENEFIT noise=significant' "$RUNNER_TEMP/eval-r324.txt"
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r381
+          pnpm eval:public-matrix -- --record poc-public-matrix-r381 | tee "$RUNNER_TEMP/matrix-r381.txt"
+          grep -qF '[matrix] poc-public-matrix-r381 arms=9 contrasts=11 qcri=20/20 noise=2/3/6 dimensions=60/63 gaps=0 cost=$9.8271 (CNY 70.7555) calls=81719' "$RUNNER_TEMP/matrix-r381.txt"
+          pnpm microglia eval --record poc-public-matrix-r381 | tee "$RUNNER_TEMP/eval-r381.txt"
+          grep -qF '[eval] poc-public-matrix-r381 lanes=3 arms=3 contrasts=11 cards=6 qcri=20/20 cost=$9.8271 (CNY 70.7555) calls=81719' "$RUNNER_TEMP/eval-r381.txt"
+          pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
+          pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
+          pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381
+          pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-tau2-interactive-r381
           pnpm eval:factorial-matrix -- --check --record poc-factorial-matrix-r324
           pnpm eval:alfworld-submission -- --check --record poc-alfworld-submission-r325
           pnpm eval:alfworld-submission -- --record poc-alfworld-submission-r325 | tee "$RUNNER_TEMP/submission.txt"

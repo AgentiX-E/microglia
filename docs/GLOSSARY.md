@@ -5710,3 +5710,14 @@ clear it, while five of six primary tests are significant after Holm.
 - **time arm** - a preset with `time: true`; the three R380 presets store and render resolved dates.
 - **memory-lane default** - the arm `eval/manifests/memory-lane-defaults.json` names for one lane; `MEMORY_LANE_DEFAULTS` restates it and a test compares the two.
 - **auto memory layer** - the workflow's default `memory_layer` value: resolve to the measured arm for the lane being dispatched (explicit preset names and `none` still win).
+
+
+## R381 - Lane dispatch and matrix terms
+
+- **dispatch lane** - one of the four non-memory lanes with a paid dispatch path: JudgeBench, RM-Bench, SWE-bench Pro V2, tau2 interactive.
+- **lane-dispatch record** - `microglia.lane-dispatch/1`, metric `lane-dispatch@ceiling-replay/1`; stores each prompt hash, raw reply, usage and billing band so every derived field is recomputed offline.
+- **empty-pack baseline arm** - the `no-memory-baseline` arm the four dispatch records carry: an empty memory pack, so the record verifies the dispatch path and not the memory mechanism.
+- **structural pre-check** - the SWE-bench Pro V2 unified-diff check and the tau2 action-sequence check ported by the R375 adapters; necessary, not sufficient, for an official pass.
+- **lane arm row** - a public-matrix arm built from a committed lane record by `buildLaneArm`, carrying a Harness Card, a Wilson interval, a 9/9 QCRI result and the record path as `rawTrajectoryRef`.
+- **fixture-excerpt split** - the card split of a fixture-sized reading: the sample size is the excerpt, so the accuracy is a mechanism or harness reading, not a leaderboard cell.
+- **lane frontier** - `docs/benchmarks/lane-frontier.svg`: per lane, measured accuracy against prompt tokens per question on the left and vendor or third-party reported numbers coloured by product type on the right.

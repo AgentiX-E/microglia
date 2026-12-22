@@ -1,0 +1,359 @@
+{
+  "schema": "microglia.lane-dispatch/1",
+  "metric": "lane-dispatch@ceiling-replay/1",
+  "lane": "judgebench",
+  "arm": "no-memory-baseline",
+  "model": "deepseek-flash",
+  "ceiling": {
+    "calls": 24,
+    "cny": 3,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "maxTokens": 4096
+  },
+  "fixture": {
+    "sha256": "60d56da38ecaf4264b6fcfe930ec02e3c2753eb756a7015dd41e3aa6638e0e9f",
+    "tasks": 17
+  },
+  "planned": 17,
+  "dispatched": 17,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "01c32337-3782-5fc0-8040-2850d4d212f3",
+      "promptSha256": "09ae99376f6abc836d8322fce938ac8496392c3684b90417835c2464d23c0481",
+      "answer": {
+        "reply": "Output (a)",
+        "usage": {
+          "promptTokens": 1343,
+          "cachedTokens": 0,
+          "completionTokens": 150
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "0cf2d318-18be-5bda-b976-52e5f3bffa01",
+      "promptSha256": "be467383e19eef7dfea47d285cf54a4bf633e4d5249472f572bbfbda697d75af",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 862,
+          "cachedTokens": 0,
+          "completionTokens": 569
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "0f03ad86-bab9-5804-8b7d-e366a96e3ef6",
+      "promptSha256": "853c7d3a7f6c564e2414f11a99806d301f6fba52959948495ecdfb1594d70458",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 852,
+          "cachedTokens": 0,
+          "completionTokens": 3233
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0021,
+      "cny": 0.0151
+    },
+    {
+      "id": "2c28d749-9b2f-572b-b7cd-5c27e0ad9d1f",
+      "promptSha256": "b4572fe45531091ad35efc784751edec7abe777d25f58046907a6ef8bc6ebca8",
+      "answer": {
+        "reply": "Output (a)",
+        "usage": {
+          "promptTokens": 776,
+          "cachedTokens": 0,
+          "completionTokens": 134
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "3536e15f-d919-5117-8494-4520a42f5367",
+      "promptSha256": "1c15c048b7c51ac2f4133eeca4d344ad8ec402042cab455751ab309c78cd614f",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 826,
+          "cachedTokens": 0,
+          "completionTokens": 97
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "3fe93ac0-3593-5d41-a7aa-58cab2fefedd",
+      "promptSha256": "d1b7ee3beb0c98d2a991b5b057a2a5b30cd04240abb9109e9fcadd23f1fc6786",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 1422,
+          "cachedTokens": 0,
+          "completionTokens": 596
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "40259d3e-bfe0-5288-9378-b67e4bd6d4ea",
+      "promptSha256": "b19883bd6ab7a1f3e2bbb44c63abb4dcbb00fac4effd72b78518f4b0201d9462",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 1074,
+          "cachedTokens": 0,
+          "completionTokens": 260
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "40fec759-5b84-5ed6-b35f-c9852da124b8",
+      "promptSha256": "51b9fcc9ac0f15db1ef7607ff2f3781ec6c1d864838614983fda6584d7f54f19",
+      "answer": {
+        "reply": "Output (a)",
+        "usage": {
+          "promptTokens": 951,
+          "cachedTokens": 0,
+          "completionTokens": 63
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "4ff4607f-c38a-5039-8193-7c50efc59f20",
+      "promptSha256": "e701158c1ea38cd5ece283d4db55131fccb75ac8879d871b2b6557a560b299fb",
+      "answer": {
+        "reply": "Output (a)",
+        "usage": {
+          "promptTokens": 1132,
+          "cachedTokens": 0,
+          "completionTokens": 426
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "609bc48e-5a9d-57b2-84b4-5cf3179dfbc2",
+      "promptSha256": "39d7efcff5b8bb048545668bd432e7ddba1ebf5337703fb945c2ea4328180ff9",
+      "answer": {
+        "reply": "Output (a)",
+        "usage": {
+          "promptTokens": 1230,
+          "cachedTokens": 0,
+          "completionTokens": 579
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "6eea64c3-0413-5fdf-b089-80dd2336a931",
+      "promptSha256": "0b6012472b2036b314ea9031558111baef267293506be4b679c7841c09682340",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 1014,
+          "cachedTokens": 0,
+          "completionTokens": 3813
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0024,
+      "cny": 0.0173
+    },
+    {
+      "id": "7238d03a-3adc-5ad0-ae2f-9ce5f97ce216",
+      "promptSha256": "a55573ea2e77635058fa46436ed077d78754e71fedb68f47ec91b5964b9934c2",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 768,
+          "cachedTokens": 0,
+          "completionTokens": 145
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "82b2af9a-722e-55b3-a365-8c861f5b5cde",
+      "promptSha256": "48a6961b8d96c8535997314ba3882ce7498e9a30e6d49539443983f2b460fd64",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 857,
+          "cachedTokens": 0,
+          "completionTokens": 486
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "b487ea88-7f61-585f-a2ff-4f335d30a12e",
+      "promptSha256": "71edb3e912869d036fc762e613d1985219abced5a09bac0ffd8b89820d1287b1",
+      "answer": {
+        "reply": "Output (a)",
+        "usage": {
+          "promptTokens": 818,
+          "cachedTokens": 0,
+          "completionTokens": 465
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "b5ce1305-50fe-5a5e-b785-325ab15c6d2b",
+      "promptSha256": "8b92f8c572f28d9ae2d6b04f351e1da42019c8eff1af775b4bf12fe49774a714",
+      "answer": {
+        "reply": "Output (a)",
+        "usage": {
+          "promptTokens": 853,
+          "cachedTokens": 0,
+          "completionTokens": 811
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "c566a7a2-90fa-51a3-ad32-2fdf11cc8042",
+      "promptSha256": "8d95d84fa820ec123529a7a3e358967f023dcce8b067ae9e19a91914169d5178",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 1460,
+          "cachedTokens": 0,
+          "completionTokens": 947
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "f1891276-ff88-5171-8720-61908bff5e77",
+      "promptSha256": "a2f846edeba75a3736044b88ff13f2d38fa8209ed1a03a0ba3ed6e463ba54c2b",
+      "answer": {
+        "reply": "Output (b)",
+        "usage": {
+          "promptTokens": 777,
+          "cachedTokens": 0,
+          "completionTokens": 326
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    }
+  ],
+  "totals": {
+    "tasks": 17,
+    "planned": 17,
+    "dispatched": 17,
+    "skipped": 0,
+    "answered": 17,
+    "parseFailures": 0,
+    "correct": 16,
+    "accuracy": 0.9412,
+    "calls": 17,
+    "promptTokens": 17015,
+    "cachedTokens": 0,
+    "completionTokens": 13100,
+    "usd": 0.0104,
+    "cny": 0.0749
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell",
+    "the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it",
+    "JudgeBench scoring compares the parsed Output (a)/Output (b) choice with the official pair label, as utils/metrics.py does; the committed fixture is 17 pairs, one per source"
+  ]
+}

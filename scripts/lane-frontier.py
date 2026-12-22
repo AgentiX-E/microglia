@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Per-leaderboard accuracy against prompt cost, for the two memory lanes (LongMemEval-S, LoCoMo).
+
+Left column of each row: what microglia measured on the committed fixture excerpt, one point per
+committed dispatch record (file name printed beside the point). The x coordinate is the record's own
+prompt token total divided by the questions it answered -- the browser bill, not an estimate -- and
+the y coordinate is the lane's own reported metric: the LLM-judge accuracy for LongMemEval-S and the
+official token-F1 mean for LoCoMo. n is 6 and 5 questions: these are mechanism readings, not
+leaderboard cells, and the panel says so.
+
+Right column: the published leaderboard numbers for the same lane, marked by product type (open-source
+self-hosted vs closed-source cloud) and labelled with the published token cost where the vendor or
+the third-party harness reports one; "not disclosed" is written where it is not. Those rows are vendor
+or third-party reported and were not re-run here.
+
+Output: docs/benchmarks/lane-frontier.svg, deterministic (no timestamps, no network).
+"""
+
+from __future__ import annotations
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+
+INK = "#1b1b1f"
+MUTED = "#6b6b76"
+OURS = "#a8452e"
+OPEN = "#2f6f8f"
+CLOUD = "#7a4c9e"
+GRID = "#e4e4ea"
+
+# --------------------------------------------------------------------- measured (microglia excerpt)
+# Every tuple: (label, prompt tokens per question, metric percent, record file).
+LME_MEASURED = [
+    ("R376 transcript baseline", 10978 / 6, 83.33, "poc-memory-lane-dispatch-r376.json"),
+    ("R377 cortex transcript", 14421 / 6, 83.33, "poc-memory-lane-cortex-r377.json"),
+    ("R378 notes session+stem", 10783 / 6, 83.33, "poc-memory-lane-notes-session-stem-lme-r378.json"),
+    ("R380 window+time (plain)", 6178 / 6, 66.67, "poc-memory-lane-window-time-lme-r380.json"),
+    ("R380 session+stem+time (default)", 10944 / 6, 83.33, "poc-memory-lane-session-stem-time-lme-r380.json"),
+]
+LOCOMO_MEASURED = [
+    ("R376 transcript baseline", 119162 / 5, 26.96, "poc-memory-lane-dispatch-locomo-r376.json"),
+    ("R377 cortex transcript", 121512 / 5, 27.86, "poc-memory-lane-cortex-locomo-r377.json"),
+    ("R378 notes session+stem", 20727 / 5, 23.10, "poc-memory-lane-notes-session-stem-locomo-r378.json"),
+    ("R379 window (plain)", 5946 / 5, 28.15, "poc-memory-lane-window-locomo-r379.json"),
+    ("R379 window+concise", 6081 / 5, 63.81, "poc-memory-lane-window-concise-locomo-r379.json"),
+    ("R380 window+concise+time (default)", 6093 / 5, 83.81, "poc-memory-lane-window-concise-time-locomo-r380.json"),
+]
+
+# --------------------------------------------------------------------- published leaderboards
+# (name, metric percent, product type, published token cost note)
+LME_PUBLISHED = [
+    ("Synap (vendor)", 95.6, "cloud", "tokens not disclosed"),
+    ("Mem0 (vendor)", 94.4, "open", "tokens not disclosed"),
+    ("cortex self-test, N=500", 93.4, "ours", "independent of this harness"),
+    ("Mnemon (reproducible)", 91.7, "open", "<4k token/question"),
+    ("MemOS (third-party)", 89.2, "open", "tokens not disclosed"),
+]
+LOCOMO_PUBLISHED = [
+    ("Zep (vendor)", 94.7, "cloud", "tokens not disclosed"),
+    ("Agent Zero", 93.6, "open", "tokens not disclosed"),
+    ("Mem0 hosted (vendor)", 92.5, "cloud", "~7.0k token/query"),
+    ("MemOS (third-party)", 88.83, "open", "tokens not disclosed"),
+]
+
+PANELS = [
+    ("LongMemEval-S: measured on the six-question excerpt (judge accuracy, n=6)",
+     LME_MEASURED, 6, "center right", [1000, 1500, 2000, 2500],
+     "LongMemEval-S: published leaderboard (judge accuracy)",
+     LME_PUBLISHED),
+    ("LoCoMo: measured on the five-question excerpt (official F1 mean, n=5)",
+     LOCOMO_MEASURED, 5, "upper right", [1500, 4000, 10000, 25000],
+     "LoCoMo: published leaderboard (official F1 mean)",
+     LOCOMO_PUBLISHED),
+]
+
+TYPE_COLOUR = {"ours": OURS, "open": OPEN, "cloud": CLOUD}
+
+
+def measured_panel(
+    ax: plt.Axes,
+    title: str,
+    points: list[tuple[str, float, float, str]],
+    n: int,
+    legend_anchor: str,
+    xticks: list[int],
+) -> None:
+    xs = [p[1] for p in points]
+    ys = [p[2] for p in points]
+    ax.scatter(xs, ys, s=74, color=OURS, marker="*", zorder=4, edgecolor="white", linewidth=0.6)
+    listing = []
+    for index, (label, x, y, record) in enumerate(points, start=1):
+        ax.annotate(str(index), xy=(x, y), xytext=(4, 4), textcoords="offset points", fontsize=6.8, color=INK, zorder=5)
+        listing.append(f"{index}  {label} — {x:,.0f} tok/q, {y:.2f}%")
+    ax.text(
+        0.02 if "left" in legend_anchor else 0.98,
+        0.62 if "center" in legend_anchor else (0.02 if "lower" in legend_anchor else 0.98),
+        "\n".join(listing),
+        transform=ax.transAxes,
+        ha="left" if "left" in legend_anchor else "right",
+        va="center" if "center" in legend_anchor else ("bottom" if "lower" in legend_anchor else "top"),
+        fontsize=6.3,
+        color=INK,
+        linespacing=1.45,
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "white", "edgecolor": GRID, "alpha": 0.95},
+        zorder=6,
+    )
+    ax.set_xscale("log")
+    ax.set_xticks(xticks)
+    ax.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlabel("prompt tokens per question (log scale)", fontsize=8.2, color=MUTED)
+    ax.set_ylabel("metric (%)", fontsize=8.2, color=MUTED)
+    ax.set_title(title, fontsize=9.2, color=INK, loc="left")
+    ax.tick_params(labelsize=7.4, colors=MUTED)
+    ax.grid(True, color=GRID, linewidth=0.6, zorder=0)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.text(
+        0.99,
+        0.015,
+        f"fixture excerpt n={n}; mechanism reading, not a leaderboard cell",
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=6.4,
+        color=MUTED,
+    )
+
+
+def published_panel(ax: plt.Axes, title: str, rows: list[tuple[str, float, str, str]]) -> None:
+    ordered = list(reversed(rows))
+    ys = range(len(ordered))
+    labels = []
+    for y, (name, value, kind, cost_note) in zip(ys, ordered):
+        ax.barh(y, value, height=0.58, color=TYPE_COLOUR[kind], alpha=0.88, zorder=3)
+        ax.text(value + 0.6, y, f"{value:.2f}%  {cost_note}", va="center", ha="left", fontsize=6.6, color=INK)
+        labels.append(name)
+    ax.set_yticks(list(ys))
+    ax.set_yticklabels(labels, fontsize=7.4, color=INK)
+    ax.set_xlim(0, 128)
+    ax.set_xlabel("published metric (%)", fontsize=8.2, color=MUTED)
+    ax.set_title(title, fontsize=9.2, color=INK, loc="left")
+    ax.tick_params(labelsize=7.4, colors=MUTED)
+    ax.grid(True, axis="x", color=GRID, linewidth=0.6, zorder=0)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.text(
+        0.99,
+        0.02,
+        "vendor or third-party reported; not re-run here",
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=6.4,
+        color=MUTED,
+    )
+
+
+def main() -> None:
+    fig, axes = plt.subplots(2, 2, figsize=(13.2, 8.4), gridspec_kw={"width_ratios": [1.25, 1.0]})
+    for row, (m_title, m_points, n, anchor, ticks, p_title, p_rows) in enumerate(PANELS):
+        measured_panel(axes[row][0], m_title, m_points, n, anchor, ticks)
+        published_panel(axes[row][1], p_title, p_rows)
+
+    legend = [
+        Line2D([0], [0], marker="*", color="none", markerfacecolor=OURS, markersize=11, label="microglia, measured here"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=OPEN, markersize=8, label="open-source self-hosted, published"),
+        Line2D([0], [0], marker="s", color="none", markerfacecolor=CLOUD, markersize=8, label="closed-source cloud, published"),
+    ]
+    fig.legend(handles=legend, loc="upper center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.995))
+    fig.suptitle(
+        "Memory lanes: what a committed excerpt measured against what the leaderboards publish",
+        fontsize=11.2,
+        color=INK,
+        y=1.025,
+    )
+    fig.tight_layout(rect=(0, 0, 1, 0.955))
+    fig.savefig("docs/benchmarks/lane-frontier.svg", format="svg", bbox_inches="tight")
+    print("wrote docs/benchmarks/lane-frontier.svg")
+
+
+if __name__ == "__main__":
+    main()

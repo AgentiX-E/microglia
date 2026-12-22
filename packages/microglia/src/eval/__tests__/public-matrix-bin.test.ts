@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -244,6 +244,29 @@ function workspace(fx: Fixture = fixture()): { out: string; source: string } {
   mkdirSync(source);
   writeTree(source, fx);
   return { out, source };
+}
+
+function runAsync(args: readonly string[], out: string, source: string): Promise<{ code: number; out: string }> {
+  return new Promise((resolve) => {
+    execFile(
+      join(process.cwd(), 'node_modules', '.bin', 'tsx'),
+      [BIN, ...args],
+      {
+        encoding: 'utf8',
+        env: { ...process.env, POC_RESULT_DIR: out, POC_MATRIX_SOURCE_ROOT: source },
+        timeout: 120_000,
+        maxBuffer: 16 * 1024 * 1024,
+      },
+      (error, stdout, stderr) => {
+        if (error === null) {
+          resolve({ code: 0, out: stdout });
+          return;
+        }
+        const code = typeof (error as { code?: unknown }).code === 'number' ? ((error as { code: number }).code) : 1;
+        resolve({ code, out: `${stdout}${stderr}` });
+      },
+    );
+  });
 }
 
 function recordPath(out: string, name: string): string {
@@ -942,4 +965,188 @@ describe('the public-matrix command', () => {
     }
   });
 
+});
+const R323_DOC: Record<string, any> = {
+  bill: { usd: 0.5, calls: 300 },
+  readings: [
+    {
+      model: 'deepseek-v4-pro',
+      treatment: 'always-in@kind+anyline',
+      control: 'none@anyline',
+      games: 10,
+      wins: { 'always-in@kind+anyline': 4, 'none@anyline': 1 },
+      rate: { 'always-in@kind+anyline': 0.4, 'none@anyline': 0.1 },
+      paired: { delta: 0.3, ci_low: 0.1, ci_high: 0.5, p_two_sided: 0.01, seed: 20261120 },
+      mde: 0.1,
+      discordant: { total: 4, treatment_only: 3, control_only: 1 },
+    },
+  ],
+};
+
+const LME_LANE = 'eval/results/poc-memory-lane-session-stem-time-lme-r380.json';
+const LOCOMO_LANE = 'eval/results/poc-memory-lane-window-concise-time-locomo-r380.json';
+const JUDGE_LANE = 'eval/results/poc-lane-dispatch-judgebench-r381.json';
+const RM_LANE = 'eval/results/poc-lane-dispatch-rm-bench-r381.json';
+const SWE_LANE = 'eval/results/poc-lane-dispatch-swe-bench-pro-v2-r381.json';
+const TAU_LANE = 'eval/results/poc-lane-dispatch-tau2-interactive-r381.json';
+
+function memoryLaneDoc(lane: string, arm: string, judge: boolean, tasks: number, accuracy: number, usd: number, cny: number, calls: number): Record<string, any> {
+  return {
+    schema: 'microglia.memory-lane-dispatch/1',
+    lane,
+    arm,
+    model: 'deepseek-flash',
+    judge,
+    fixture: { sha256: 'a'.repeat(64), tasks },
+    planned: tasks,
+    dispatched: tasks,
+    verdicts: { planComplete: true, ceilingRespected: true },
+    totals: { accuracy, usd, cny, calls },
+  };
+}
+
+function laneDispatchDoc(lane: string, tasks: number, accuracy: number, usd: number, cny: number, calls: number): Record<string, any> {
+  return {
+    schema: 'microglia.lane-dispatch/1',
+    lane,
+    arm: 'no-memory-baseline',
+    model: 'deepseek-flash',
+    judge: false,
+    fixture: { sha256: 'c'.repeat(64), tasks },
+    planned: tasks,
+    dispatched: tasks,
+    verdicts: { planComplete: true, ceilingRespected: true },
+    totals: { accuracy, usd, cny, calls },
+  };
+}
+
+function laneRecords(): Record<string, Record<string, any>> {
+  return {
+    [LME_LANE]: memoryLaneDoc('longmemeval-s', 'cortex-notes-session-stem-time', true, 6, 0.8333, 0.0044, 0.0317, 12),
+    [LOCOMO_LANE]: memoryLaneDoc('locomo10', 'cortex-notes-stem-window-concise-time', false, 5, 0.8, 0.0023, 0.0166, 5),
+    [JUDGE_LANE]: laneDispatchDoc('judgebench', 17, 0.7647, 0.01, 0.072, 17),
+    [RM_LANE]: laneDispatchDoc('rm-bench', 54, 0.5, 0.02, 0.144, 54),
+    [SWE_LANE]: laneDispatchDoc('swe-bench-pro-v2', 3, 0.6667, 0.002, 0.0144, 3),
+    [TAU_LANE]: laneDispatchDoc('tau2-interactive', 4, 0.75, 0.002, 0.0144, 4),
+  };
+}
+
+function r381Workspace(mutate: (docs: Record<string, Record<string, any>>) => void = () => undefined): { out: string; source: string } {
+  const fx = fixture();
+  fx.alfworld[ALF_R323] = R323_DOC;
+  const { out, source } = workspace(fx);
+  const docs = laneRecords();
+  mutate(docs);
+  for (const [path, doc] of Object.entries(docs)) writeAt(source, path, doc);
+  return { out, source };
+}
+
+describe('the R381 public matrix', () => {
+  it('closes the six gaps with lane arm rows carrying cards, and recomputes', async () => {
+    const { out, source } = r381Workspace();
+    const name = 'poc-public-matrix-r381';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    expect(written.out).toContain(`[matrix] ${name} arms=9 contrasts=9 qcri=18/18`);
+    expect(written.out).toContain('gaps=0');
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    expect(record['gaps']).toEqual([]);
+    expect(record['sources']).toHaveLength(17);
+    expect(record['arms']).toHaveLength(9);
+    expect(record['arms'].map((arm: { id: string }) => arm.id)).toEqual([
+      'tau2-crossfit/reference',
+      'tau2-crossfit/held',
+      'tau2-crossfit/memory',
+      'longmemeval-s:cortex-notes-session-stem-time',
+      'locomo10:cortex-notes-stem-window-concise-time',
+      'judgebench:no-memory-baseline',
+      'rm-bench:no-memory-baseline',
+      'swe-bench-pro-v2:no-memory-baseline',
+      'tau2-interactive:no-memory-baseline',
+    ]);
+    const lme = record['arms'].find((arm: { id: string }) => arm.id === 'longmemeval-s:cortex-notes-session-stem-time');
+    expect(lme).toMatchObject({
+      lane: 'longmemeval-s',
+      arm: 'cortex-notes-session-stem-time',
+      accuracy: 0.8333,
+      n: 6,
+      metric: 'llm-judge-accuracy',
+      cost: { usd: 0.0044, cny: 0.0317, calls: 12, tasks: 6 },
+      rawTrajectoryRef: LME_LANE,
+    });
+    expect(lme.card).toMatchObject({
+      lane: 'longmemeval-s',
+      benchmark: 'LongMemEval-S',
+      datasetVersion: 'a'.repeat(64),
+      split: 'fixture-excerpt',
+      sample: 6,
+      arms: ['cortex-notes-session-stem-time'],
+      model: 'deepseek-flash',
+      promptVersion: 'memory-lane-prompt/longmemeval-s/plain/v1',
+      scorer: { kind: 'judge', version: 'longmemeval-judge-port/1' },
+      judge: { kind: 'same-source', judgeModel: 'deepseek-flash', judgePromptVersion: 'longmemeval-judge-prompt/1', targetModel: 'deepseek-flash' },
+      memoryLayer: 'cortex:SqliteStorage:notes-only',
+    });
+    expect(lme.qcri).toMatchObject({ ok: true, passed: 9, of: 9 });
+    const locomo = record['arms'].find((arm: { id: string }) => arm.id === 'locomo10:cortex-notes-stem-window-concise-time');
+    expect(locomo.card.scorer).toEqual({ kind: 'deterministic', version: 'locomo-official-f1/1' });
+    expect(locomo.card.judge).toEqual({ kind: 'none' });
+    expect(locomo.card.memoryLayer).toBe('cortex:SqliteStorage:notes-only');
+    const judge = record['arms'].find((arm: { id: string }) => arm.id === 'judgebench:no-memory-baseline');
+    expect(judge.card).toMatchObject({
+      benchmark: 'JudgeBench',
+      split: 'fixture-excerpt',
+      sample: 17,
+      arms: ['no-memory-baseline'],
+      memoryLayer: null,
+      scorer: { kind: 'official-pair-label', version: 'judgebench-metrics/1' },
+    });
+    expect(judge.card.judge).toEqual({ kind: 'none' });
+    for (const arm of record['arms']) expect(arm.qcri.ok).toBe(true);
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+    expect(checked.out).toContain(`[matrix] ${name}: the public matrix recomputes to itself`);
+  });
+
+  it('leaves the R324 record byte-reproducible and refuses a drifted R381 record', async () => {
+    const { out, source } = r381Workspace();
+    const name = 'poc-public-matrix-r381';
+    expect((await runAsync(['--record', name, '--write'], out, source)).code).toBe(0);
+    const path = recordPath(out, name);
+    const stored = JSON.parse(readFileSync(path, 'utf8')) as Record<string, any>;
+    stored['arms'][3]['accuracy'] = 1;
+    writeFileSync(path, JSON.stringify(stored));
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(1);
+    expect(checked.out).toContain('does not recompute from its sources');
+  });
+
+  it('refuses malformed lane records by naming the field that broke', async () => {
+    const cases: { label: string; path: string; mutate: (doc: Record<string, any>) => void; expected: RegExp }[] = [
+      { label: 'schema', path: LME_LANE, mutate: (doc) => { doc['schema'] = 'other'; }, expected: /is not a microglia\.memory-lane-dispatch\/1 record/ },
+      { label: 'lane', path: LME_LANE, mutate: (doc) => { doc['lane'] = 'locomo10'; }, expected: /names lane 'locomo10', not 'longmemeval-s'/ },
+      { label: 'arm', path: LME_LANE, mutate: (doc) => { doc['arm'] = 'cortex-notes'; }, expected: /names arm 'cortex-notes'/ },
+      { label: 'model', path: LME_LANE, mutate: (doc) => { doc['model'] = ' '; }, expected: /model must be a non-empty string/ },
+      { label: 'judge, missing', path: LME_LANE, mutate: (doc) => { doc['judge'] = false; }, expected: /judge must be true/ },
+      { label: 'judge, extra', path: JUDGE_LANE, mutate: (doc) => { doc['judge'] = true; }, expected: /judge must be false/ },
+      { label: 'fixture sha', path: LME_LANE, mutate: (doc) => { delete doc['fixture']['sha256']; }, expected: /fixture\.sha256 must be a non-empty string/ },
+      { label: 'fixture tasks', path: LME_LANE, mutate: (doc) => { doc['fixture']['tasks'] = 0; }, expected: /fixture\.tasks must be a positive integer/ },
+      { label: 'planned over tasks', path: LME_LANE, mutate: (doc) => { doc['planned'] = 7; }, expected: /planned 7 exceeds fixture tasks 6/ },
+      { label: 'dispatched short', path: LME_LANE, mutate: (doc) => { doc['dispatched'] = 5; }, expected: /dispatched 5 of planned 6/ },
+      { label: 'plan incomplete', path: LME_LANE, mutate: (doc) => { doc['verdicts']['planComplete'] = false; }, expected: /did not complete under its ceiling/ },
+      { label: 'ceiling crossed', path: JUDGE_LANE, mutate: (doc) => { doc['verdicts']['ceilingRespected'] = false; }, expected: /did not complete under its ceiling/ },
+      { label: 'accuracy range', path: LME_LANE, mutate: (doc) => { doc['totals']['accuracy'] = 1.2; }, expected: /totals\.accuracy must be a fraction in \[0, 1\]/ },
+      { label: 'accuracy type', path: LME_LANE, mutate: (doc) => { doc['totals']['accuracy'] = 'high'; }, expected: /totals\.accuracy must be a finite number/ },
+      { label: 'usd negative', path: JUDGE_LANE, mutate: (doc) => { doc['totals']['usd'] = -1; }, expected: /totals\.usd must be non-negative/ },
+      { label: 'cny negative', path: JUDGE_LANE, mutate: (doc) => { doc['totals']['cny'] = -1; }, expected: /totals\.cny must be non-negative/ },
+      { label: 'calls non-integer', path: JUDGE_LANE, mutate: (doc) => { doc['totals']['calls'] = 1.5; }, expected: /totals\.calls must be a non-negative integer/ },
+      { label: 'totals absent', path: JUDGE_LANE, mutate: (doc) => { delete doc['totals']; }, expected: /totals is not an object/ },
+    ];
+    for (const item of cases) {
+      const { out, source } = r381Workspace((docs) => item.mutate(docs[item.path]!));
+      const result = await runAsync(['--record', 'poc-public-matrix-r381', '--write'], out, source);
+      if (result.code !== 1) throw new Error(`${item.label}: accepted (${result.out})`);
+      if (!item.expected.test(result.out)) throw new Error(`${item.label}: unexpected message: ${result.out}`);
+    }
+  });
 });

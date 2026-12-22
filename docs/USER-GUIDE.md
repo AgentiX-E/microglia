@@ -12871,3 +12871,52 @@ Per-lane defaults are now data in `eval/manifests/memory-lane-defaults.json`: Lo
 10,944 prompt tokens, CNY 0.0317). `memory-lanes.yml`'s `memory_layer` input defaults to `auto`,
 which resolves through that manifest for the lane being dispatched; any preset name still runs
 exactly that arm, and `none` keeps the empty-pack baseline.
+
+
+## R381 - Judge and agent lane dispatch under a ceiling, and the lane frontier chart
+
+The four judge and agent lanes (JudgeBench, RM-Bench, SWE-bench Pro V2, tau2 interactive) now
+have a paid dispatch path of their own, beside the two memory lanes.
+
+- `pnpm eval:lane-dispatch -- --lane judgebench --model deepseek-flash --ceiling-calls 24 --ceiling-cny 3 --record poc-lane-dispatch-judgebench-r381 --write`
+  needs `DEEPSEEK_API_KEY` and refuses to start without it. `--lane` selects `judgebench`,
+  `rm-bench`, `swe-bench-pro-v2` or `tau2-interactive`; `--limit` draws a prefix of the committed
+  fixture (0 = every task); `--deadline-min` passes a wall-clock limit; `--check` replays a stored
+  record with no key, no model and no network.
+- The arm is always `no-memory-baseline` (an empty memory pack): these lanes measure the judge or
+  agent model on the excerpt and verify the dispatch path, ceiling, parser, scorer and replay.
+  A record that names another arm is refused.
+- Both ceilings are pre-registered and checked before each call with the same peak-rate
+  character bound as the memory lanes; the run records `stop=call-ceiling` or `stop=cost-ceiling`
+  and keeps the completed items. A partial run cannot become a matrix row.
+- The record (`microglia.lane-dispatch/1`) stores each prompt hash, raw reply, token usage and
+  billing band; `--check` recomputes every derived field against the fixture bytes and prints
+  `byte-for-byte replay: ok`.
+- `.github/workflows/lane-dispatch.yml` dispatches one lane under the Org secret, probes the
+  backbone first, replays the record before upload and uploads it as the `lane-dispatch` artifact.
+
+The four committed records (CNY 0.3529 in total, cumulative CNY 0.9728 since R373):
+
+| lane | run | answered | correct | prompt tokens (cached) | CNY |
+| --- | --- | --- | --- | --- | --- |
+| JudgeBench | 51031238708 | 17/17 | 16/17 = 0.9412 | 17,015 (0) | 0.0749 |
+| RM-Bench | 51031239863 | 53/54 | 41/54 = 0.7593 | 44,868 (8,832) | 0.2189 |
+| SWE-bench Pro V2 | 51031250130 | 1/3 | 0/3 = 0 | 2,484 (0) | 0.0382 |
+| tau2 interactive | 51031244572 | 4/4 | 0/4 = 0 | 846 (0) | 0.0209 |
+
+`pnpm eval:public-matrix -- --record poc-public-matrix-r381 --write` writes the R381 public
+matrix: the six former gap rows (LongMemEval-S, LoCoMo, JudgeBench, RM-Bench, SWE-bench Pro V2,
+tau2 interactive) are now arm rows with a Harness Card, a Wilson interval and a 9/9 QCRI check,
+so `gaps` is empty. The matrix reads 9 arms, 11 contrasts, 20 rows, 20/20 QCRI, 63 dimensions
+(60 decisive, 3 declared inert) and CNY 70.7555 of measured runs. `poc-public-matrix-r324.json`
+still rebuilds byte for byte.
+
+`docs/benchmarks/lane-frontier.svg` (regenerate with `python3 scripts/lane-frontier.py`) plots
+accuracy against cost per leaderboard. Each row is one lane: the left panel is what this
+repository measured on its fixture excerpt (LongMemEval-S judge accuracy, LoCoMo official F1; x is
+prompt tokens per question from the run's own bill), numbered points keyed to a list so no label
+overlaps; the right panel is vendor or third-party published numbers for the same lane, coloured
+by product type (ours, open-source self-hosted, closed-source cloud) and labelled with the
+published token cost where one exists, "tokens not disclosed" where it does not. The measured
+points are fixture-sized mechanism readings (n = 6 / n = 5), not leaderboard cells, and the
+published bars were not re-run here.

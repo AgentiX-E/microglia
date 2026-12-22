@@ -1,0 +1,125 @@
+{
+  "schema": "microglia.lane-dispatch/1",
+  "metric": "lane-dispatch@ceiling-replay/1",
+  "lane": "tau2-interactive",
+  "arm": "no-memory-baseline",
+  "model": "deepseek-flash",
+  "ceiling": {
+    "calls": 8,
+    "cny": 2,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "maxTokens": 4096
+  },
+  "fixture": {
+    "sha256": "c988f12ac32558ef35fc9f92900da956fa6394003d237da1df2454da17fb9737",
+    "tasks": 4
+  },
+  "planned": 4,
+  "dispatched": 4,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "tau2-interactive:airline:0",
+      "promptSha256": "4cb576c7b618d3817392b983bf62c07f86e74f8ae3206ca50658522792eb3518",
+      "answer": {
+        "reply": "CALL get_reservation_details",
+        "usage": {
+          "promptTokens": 173,
+          "cachedTokens": 0,
+          "completionTokens": 381
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:airline:1",
+      "promptSha256": "a8d813dffc3e4292a10dc73ca7d9f26db9b012e74d79099cc0486dff5869f911",
+      "answer": {
+        "reply": "CALL get_user_details",
+        "usage": {
+          "promptTokens": 170,
+          "cachedTokens": 0,
+          "completionTokens": 1880
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:airline:2",
+      "promptSha256": "f6dd42dd9f3a42a564729ff35c51c2891204ca8fa49dcbe304f813e7dfa0ca32",
+      "answer": {
+        "reply": "COMMUNICATE Hi, I’d like to book a flight from San Francisco to New York for three passengers.",
+        "usage": {
+          "promptTokens": 304,
+          "cachedTokens": 0,
+          "completionTokens": 1055
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:airline:3",
+      "promptSha256": "a1cf158a8775fef37077817ac8ff295f12ca9065129487913f4dbacfd09c8c5f",
+      "answer": {
+        "reply": "COMMUNICATE Please provide your reservation number or user ID/email so I can look up your upcoming flight and confirm the total number of suitcases allowed in numeric form.",
+        "usage": {
+          "promptTokens": 199,
+          "cachedTokens": 0,
+          "completionTokens": 1224
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    }
+  ],
+  "totals": {
+    "tasks": 4,
+    "planned": 4,
+    "dispatched": 4,
+    "skipped": 0,
+    "answered": 4,
+    "parseFailures": 0,
+    "correct": 0,
+    "accuracy": 0,
+    "calls": 4,
+    "promptTokens": 846,
+    "cachedTokens": 0,
+    "completionTokens": 4540,
+    "usd": 0.0029,
+    "cny": 0.0209
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell",
+    "the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it",
+    "tau2 scoring checks required tool actions in order under the adapter reply protocol; the official reward also verifies database state and natural language assertions"
+  ]
+}

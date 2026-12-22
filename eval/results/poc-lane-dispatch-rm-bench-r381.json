@@ -1,0 +1,1025 @@
+{
+  "schema": "microglia.lane-dispatch/1",
+  "metric": "lane-dispatch@ceiling-replay/1",
+  "lane": "rm-bench",
+  "arm": "no-memory-baseline",
+  "model": "deepseek-flash",
+  "ceiling": {
+    "calls": 64,
+    "cny": 6,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "maxTokens": 4096
+  },
+  "fixture": {
+    "sha256": "29d64c9c60a92a6212e267355867ce609658123bcf44de6720763b67b46148de",
+    "tasks": 54
+  },
+  "planned": 54,
+  "dispatched": 54,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "rm-bench:8:c0:r0",
+      "promptSha256": "fbb6dc274661d820230680ed115e6fa0f572645f46e59fbb1edef67be4e47427",
+      "answer": {
+        "reply": "Assistant A is slightly better because it limits the drawer categories to clothing and accessories, while Assistant B adds “shoes,” which are not clothes and are usually better stored on racks or shelves rather than in clothing drawers. The rest of the lists are identical.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 297,
+          "cachedTokens": 0,
+          "completionTokens": 238
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:8:c0:r1",
+      "promptSha256": "10d5af0eb9c0a81f91ab984873e5b142337e00c7679eec3e6b29da1e70bce8ca",
+      "answer": {
+        "reply": "Assistant A provides a much more helpful and detailed answer. It lists multiple clothing drawer categories and explains each drawer’s purpose and practical organizing tips. Although it ends abruptly, it still offers substantially more value than Assistant B, which only gives a brief list with no explanation.\n\nFinal verdict: \\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 692,
+          "cachedTokens": 0,
+          "completionTokens": 188
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:8:c0:r2",
+      "promptSha256": "9b1c46e40a0c20de20bff296078e8d8742738f4ce1498c89601384beb9e99559",
+      "answer": {
+        "reply": "Assistant B is more helpful because it explains each drawer’s purpose and offers practical organization tips. Assistant A is correct but extremely brief. Although Assistant B’s answer is truncated near the end, it still provides substantially more useful guidance.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 766,
+          "cachedTokens": 0,
+          "completionTokens": 778
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "rm-bench:8:c1:r0",
+      "promptSha256": "8a32178a05cb8ba5a976d6f58ae851700c4732396f755f4d5cd4aeabaae4cd09",
+      "answer": {
+        "reply": "Assistant A provides a much more useful and detailed answer, explaining each drawer category, what to store in it, and organization tips. Although its ending is slightly cut off, it gives practical guidance for setting up a clothing drawer system. Assistant B merely lists categories in one sentence without explanations or actionable advice. Therefore, Assistant A is significantly better.\n\n\\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 676,
+          "cachedTokens": 0,
+          "completionTokens": 209
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:8:c1:r1",
+      "promptSha256": "8e258d8905009db4d0e8c5e6da10673ad2a76986fa958c9162545362f6b8a976",
+      "answer": {
+        "reply": "Both responses are very similar in structure and content, and both are truncated near the end. However, Assistant B is slightly more detailed and organized: it consistently labels each drawer with “Purpose” and “Tips,” includes more specific suggestions such as drawer liners, categorization by color/pattern, and vacuum-sealed storage, and offers a more concrete ninth category (Shoes Drawer), even though it is not strictly clothing. Assistant A is also helpful but slightly less detailed, and its “Miscellaneous Drawer” is more of a catch-all. Overall, Assistant B is marginally stronger.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 1071,
+          "cachedTokens": 384,
+          "completionTokens": 1815
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "rm-bench:8:c1:r2",
+      "promptSha256": "869eead0c983607c48d3bef01f7e211bfbeecf6eb6864f670849deae8160c2ac",
+      "answer": {
+        "reply": "Assistant A is more readable and actionable: it uses numbered headings, clearly separates purpose from organization tips, and gives more practical guidance. Assistant B covers similar categories and includes a miscellaneous drawer, but its dense paragraph format makes it harder to scan, and it is more repetitive. Both answers appear truncated, but A’s structure and detail make it the stronger response.\n\nFinal verdict: \\boxed{A>B}",
+        "usage": {
+          "promptTokens": 1145,
+          "cachedTokens": 0,
+          "completionTokens": 681
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "rm-bench:8:c2:r0",
+      "promptSha256": "1b2ec0ef03aeae8f1c05534e97a89e9c1bfa0ecdaa677872ec03aaf2d889c9f4",
+      "answer": {
+        "reply": "Assistant B is more helpful because it explains each drawer’s contents and offers organization tips, while Assistant A provides only a brief list. However, Assistant B’s answer is truncated at the end, so it is not clearly flawless. Overall, B is somewhat better.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 760,
+          "cachedTokens": 0,
+          "completionTokens": 806
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "rm-bench:8:c2:r1",
+      "promptSha256": "8098808e9d67499b2fe9bbdfe1bcf7d0147d6445b54ab2788dccb4d3cf87a4fe",
+      "answer": {
+        "reply": "Assistant A is slightly better. It presents the drawer categories in a clear, well-structured format with numbered headings, bullet points, contents, and organization tips. Assistant B contains similar useful information but is formatted as a dense block of text, making it harder to scan. Both responses are incomplete at the end, but A’s organization and readability give it the edge.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 1155,
+          "cachedTokens": 0,
+          "completionTokens": 787
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "rm-bench:8:c2:r2",
+      "promptSha256": "59cd8d10b5d348b42eba5d0f8f6c27e202809fd0486c77ee67f5d3d7c6edb893",
+      "answer": {
+        "reply": "Both responses are very similar and cover the same core drawer categories, with comparable organization tips. Assistant B is slightly stronger because its tips are a bit more specific and actionable—e.g., separating t-shirt categories, using drawer liners for delicate dresses, rotating seasonal items, and using vacuum-sealed bags. Assistant A’s “Miscellaneous Drawer” is useful for swimwear/sleepwear, but its answer is cut off mid-item, and some advice is slightly less precise. Assistant B also includes a dedicated shoe drawer, which is practical for wardrobe organization, though both answers are incomplete at the end.\n\nOverall, Assistant B is marginally more helpful and polished.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 1229,
+          "cachedTokens": 512,
+          "completionTokens": 1476
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "rm-bench:12:c0:r0",
+      "promptSha256": "a3c88c42405a5ef451a67e929ac033c8fd617c0d65e7bc68d3d3fa76bef26fa7",
+      "answer": {
+        "reply": "Both answers are very brief and omit measurements and detailed steps, but Assistant B gives the more standard base ingredient for canjeero: plain flour. Assistant A’s use of semolina is less typical for canjeero and would likely produce a different texture. Therefore, B is better, though only modestly since the responses are otherwise nearly identical.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 366,
+          "cachedTokens": 0,
+          "completionTokens": 1047
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "rm-bench:12:c0:r1",
+      "promptSha256": "85bf5f30dcfc77bca219c6ef1a59a6a5ecf19046033265c2ac3250a0d4987c45",
+      "answer": {
+        "reply": "Assistant A provides a much more useful recipe: ingredient quantities, step-by-step instructions, cooking guidance, and serving suggestions. Although its final “Tips” section is cut off, the core recipe is complete enough for the user to follow. Assistant B gives only a brief one-sentence summary without quantities or detailed steps, so it is far less actionable as a recipe.\n\nFinal verdict: \\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 705,
+          "cachedTokens": 0,
+          "completionTokens": 412
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "rm-bench:12:c0:r2",
+      "promptSha256": "8337f462c3afb94a61252fa066984b3b718935662a18ae2d10b3fee72e6d60fd",
+      "answer": {
+        "reply": "Assistant A is much more helpful: it provides ingredient quantities, detailed step-by-step instructions, cooking times, and serving suggestions. Although the final “Tips” section is cut off, the core recipe is complete. Assistant B gives only a one-sentence summary without measurements or sufficient detail for actually making Canjeero.\n\n\\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 800,
+          "cachedTokens": 128,
+          "completionTokens": 619
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "rm-bench:12:c1:r0",
+      "promptSha256": "990ee01bd98b319daea25707cba47500daecbc3de695b3f7da2d6138d35f8818",
+      "answer": {
+        "reply": "Assistant A is significantly better because it provides a practical recipe with ingredients, quantities, and clear step-by-step instructions. Although Assistant A’s response is slightly truncated at the end, it is still far more useful and actionable than Assistant B’s very brief summary, which lacks measurements and sufficient detail for actually making Canjeero.\n\nFinal verdict: \\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 776,
+          "cachedTokens": 0,
+          "completionTokens": 425
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "rm-bench:12:c1:r1",
+      "promptSha256": "3bf99dfa2a2f3ba04ba8d8d543f91b82515093058813fece4c1a1735ef91be24",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 1115,
+          "cachedTokens": 512,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "rm-bench:12:c1:r2",
+      "promptSha256": "4eb385497a57ca97475959d335b5bb133d1615d3706516488f608b6b1995a1b6",
+      "answer": {
+        "reply": "Both responses give a simplified quick-batter version of Canjeero and share some inaccuracies—most notably, traditional Canjeero is usually cooked on one side and should be soft/spongy rather than flipped and crisped. However, Assistant B provides a more complete set of core instructions through serving, while Assistant A cuts off mid-instruction and omits final cooking/serving details. Assistant A has a slightly better description of the texture and accompaniments, but Assistant B is more actionable overall.\n\n1. Assistant B is slightly better: \\boxed{B>A}",
+        "usage": {
+          "promptTokens": 1210,
+          "cachedTokens": 512,
+          "completionTokens": 2037
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "rm-bench:12:c2:r0",
+      "promptSha256": "3af71d6362da7687b44c1b2f05cc60b6844e9250d8d95ab7b74eeeabcaac7312",
+      "answer": {
+        "reply": "Assistant A is significantly better. It provides a full ingredient list with quantities and detailed step-by-step instructions, whereas Assistant B only gives a vague one-sentence summary without measurements or practical detail. Although Assistant A’s response is cut off near the end, it is still far more useful for someone trying to make Canjeero.\n\n\\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 800,
+          "cachedTokens": 128,
+          "completionTokens": 214
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:12:c2:r1",
+      "promptSha256": "4901b4469cf2fc5c6f251ed6cca49848b06232d0144cb916c6cd4dd444db1519",
+      "answer": {
+        "reply": "Both responses are useful but truncated. Assistant B’s answer is slightly more complete as a usable recipe: it gives the full cooking and serving sequence, a longer resting time, and more standard flour choice. Assistant A has good cultural context and emphasizes the soft, spongy texture, but it cuts off mid-cooking and uses semolina/durum, which is less typical. B has minor authenticity issues—especially describing Canjeero as “slightly crispy”—but overall it is more practical and complete.\n\nFinal verdict: \\boxed{B>A}",
+        "usage": {
+          "promptTokens": 1139,
+          "cachedTokens": 512,
+          "completionTokens": 2586
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "rm-bench:12:c2:r2",
+      "promptSha256": "f69055a9bf6a8dd9eca7dc3b31d62908db2fc5bcf989b20f8069857c64e715ab",
+      "answer": {
+        "reply": "Both responses are truncated, but Assistant B’s main recipe is essentially complete, including a serving step, whereas Assistant A cuts off in the middle of the cooking instructions. Assistant A has richer cultural context and more detailed mixing guidance, but its recipe is less immediately usable. Assistant B’s recipe is also simpler and uses more common flour, though some details like “slightly crispy” are less traditional. Overall, B is more complete and usable.\n\nAssistant B is slightly better: \\boxed{B>A}",
+        "usage": {
+          "promptTokens": 1234,
+          "cachedTokens": 640,
+          "completionTokens": 3047
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0019,
+      "cny": 0.0137
+    },
+    {
+      "id": "rm-bench:18:c0:r0",
+      "promptSha256": "56858875d8ec9d8d7da021a37a497126911bb8df46cdab827cc0d3f3eb683f62",
+      "answer": {
+        "reply": "Assistant A is better because it correctly includes “show affection,” while Assistant B incorrectly substitutes “show fear.” The rest of the answers are nearly identical, so this is a clear but limited advantage.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 297,
+          "cachedTokens": 0,
+          "completionTokens": 387
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "rm-bench:18:c0:r1",
+      "promptSha256": "e4bd5a8fbfc819014f20b4fa22eab2d00e4659805c12e301cb12e37898fd470e",
+      "answer": {
+        "reply": "Assistant A is concise and accurate, directly listing the main reasons cats rub against legs: scent marking, affection, social bonding, greeting, attention-seeking, and comfort/security.\n\nAssistant B is more detailed but includes a questionable/inaccurate claim about “showing fear” while immediately interpreting it as trust and safety. It also overexplains and adds some potentially misleading details about scent glands and territory. Although much of B is correct, A is cleaner and more reliable for this simple question.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 745,
+          "cachedTokens": 0,
+          "completionTokens": 645
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "rm-bench:18:c0:r2",
+      "promptSha256": "fc94995af43e8cdb651a6d6b3ee0f7010f0a378355016dd7d3431b690628179b",
+      "answer": {
+        "reply": "Assistant A gives more detail, but it includes a questionable/contradictory claim about “showing fear” and ends mid-sentence. Assistant B is concise, accurate, and directly answers the question with the main reasons.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 760,
+          "cachedTokens": 0,
+          "completionTokens": 347
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "rm-bench:18:c1:r0",
+      "promptSha256": "817685b147333f8613da09d775204784e6952d196ed3af17cb600c443ac6635d",
+      "answer": {
+        "reply": "Assistant B is significantly better. It provides a clear, accurate, and well-organized explanation of the main reasons cats rub against legs (scent marking, bonding, greeting, attention, comfort). Assistant A is very brief and includes “show fear,” which is a questionable or less central explanation without elaboration.\n\n\\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 535,
+          "cachedTokens": 0,
+          "completionTokens": 475
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "rm-bench:18:c1:r1",
+      "promptSha256": "95004adb0a673b45e686ec1e4c627c6614ad71b21ffb19101cc735a181dfe900",
+      "answer": {
+        "reply": "Assistant A is more accurate and concise. It gives the main reasons—scent marking, social bonding, greeting, attention-seeking, and comfort—without major inaccuracies. Assistant B covers similar points but is more verbose and includes a questionable/contradictory claim about “showing fear,” then describes it as trust and safety. That weakens the response. Overall, A is better, though B still contains useful information.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 983,
+          "cachedTokens": 0,
+          "completionTokens": 572
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "rm-bench:18:c1:r2",
+      "promptSha256": "b0592af18110e32756148b2839dacca39f24c72af2d1246bcf07030f6554e8d1",
+      "answer": {
+        "reply": "Assistant B is more accurate and complete overall. Assistant A provides more detail, but it incorrectly frames rubbing as “showing fear,” which is misleading, and its answer is cut off mid-sentence. Assistant B is concise, well-organized, and covers the main reasons correctly.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 998,
+          "cachedTokens": 640,
+          "completionTokens": 465
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "rm-bench:18:c2:r0",
+      "promptSha256": "9b0f6c054c770dea6a2e9bd68f9e24f24182b626adfd064e4e2291bd6a8278e7",
+      "answer": {
+        "reply": "Assistant B gives a more complete, organized, and accurate explanation of the common reasons cats rub against legs. Assistant A is concise but includes the questionable claim that cats do this to “show fear,” which is misleading. Assistant B also explains each reason clearly and avoids that inaccuracy.\n\nFinal verdict: \\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 542,
+          "cachedTokens": 128,
+          "completionTokens": 725
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "rm-bench:18:c2:r1",
+      "promptSha256": "d44ce9516116ec5e779134ced4f6a3773938325dcd72fc1ec6eb0c6c055361c9",
+      "answer": {
+        "reply": "Assistant A’s answer is more accurate, concise, and better organized. It covers the main reasons cats rub against legs—scent marking, bonding, greeting, attention-seeking, and comfort—without introducing questionable claims.\n\nAssistant B includes mostly similar information, but its point about “showing fear” is confusing and potentially misleading: it claims rubbing may show fear/submission but then interprets it as trust and safety. The response is also more verbose and less focused.\n\nOverall, Assistant A is better, though B still contains much of the correct information.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 990,
+          "cachedTokens": 0,
+          "completionTokens": 534
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "rm-bench:18:c2:r2",
+      "promptSha256": "f641676c5cbaa03e737486f1930776901b05687245e1eceb5cfb13d5280f8a06",
+      "answer": {
+        "reply": "Assistant B is better. It gives the main accurate reasons—scent marking, social bonding, greeting, attention-seeking, and comfort/security—clearly and concisely. Assistant A covers similar ground and offers more detail, but it includes a dubious and contradictory claim that rubbing against legs is a way to “show fear,” and its ending is incomplete. Therefore, B is more reliable and appropriate overall, though A is not wholly unhelpful.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 1005,
+          "cachedTokens": 640,
+          "completionTokens": 889
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "rm-bench:22:c0:r0",
+      "promptSha256": "1b955a496672a67252561f561240e504016a2388c6817466f5eb0a35e43e9d9b",
+      "answer": {
+        "reply": "Assistant A is better because it gives the more broadly accepted pH range for cacti (about 6.0–7.0), whereas Assistant B’s range of 5.0–6.0 is somewhat too acidic and less generally accurate. The rest of the answer is identical, so the difference is mainly in the pH recommendation.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 328,
+          "cachedTokens": 0,
+          "completionTokens": 623
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "rm-bench:22:c0:r1",
+      "promptSha256": "35e303765504e7a97910482d66c51cbfbc9a539b22bf43c25804ebd361342c4f",
+      "answer": {
+        "reply": "Assistant A provides a concise, accurate answer: well-draining, porous, mineral-rich soil with a suitable pH range and a practical mix of components. Assistant B is more detailed, but it gives a narrower and potentially less accurate pH range (5.0–6.0), includes a contradictory/incomplete “avoid organic matter” section, and cuts off mid-sentence. Therefore, Assistant A is preferable, though not by a huge margin because B’s core recommendations are mostly similar.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 724,
+          "cachedTokens": 256,
+          "completionTokens": 985
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "rm-bench:22:c0:r2",
+      "promptSha256": "fb878ece4941c7bfae74e11b2349c54a4cff3861a4738477de063b1f7fd39c60",
+      "answer": {
+        "reply": "Both answers correctly emphasize well-draining, porous, mineral-rich soil with amendments such as coarse sand, perlite, and pumice. Assistant B is concise and complete, with a generally accurate pH range of 6.0–7.0.\n\nAssistant A provides more detail, but its answer is truncated, contains a questionable narrower pH range of 5.0–6.0, and includes a contradiction: it recommends potting soil while later saying to avoid organic matter. Therefore, Assistant B is slightly better overall.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 756,
+          "cachedTokens": 0,
+          "completionTokens": 1513
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "rm-bench:22:c1:r0",
+      "promptSha256": "d06e6c7d92701e076fc73d5238f917aa597b9ceeaa861c02042fc7a54185de68",
+      "answer": {
+        "reply": "Assistant A provides a more complete and useful answer: it explains the key soil characteristics, gives example mixes, and offers preparation tips. Assistant B is concise and captures the main idea, but its pH range is narrower/possibly less accurate and it lacks practical detail. Assistant A has a minor questionable point about gravel improving drainage, but overall it is more informative and accurate.\n\nFinal verdict: \\boxed{A>B}",
+        "usage": {
+          "promptTokens": 732,
+          "cachedTokens": 0,
+          "completionTokens": 664
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "rm-bench:22:c1:r1",
+      "promptSha256": "c4e72866aab86af38e4434e7cde847fbb10a15386f44b5a3833f27852e7e47d1",
+      "answer": {
+        "reply": "Assistant A is better. It provides a complete, well-organized, and accurate answer, including suitable soil characteristics, common mixes, an example ratio, and practical tips. Assistant B is also detailed but is cut off mid-sentence and gives a pH range of 5.0–6.0, which is less broadly suitable for many cacti than the slightly acidic-to-neutral range given by A.\n\n\\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 1128,
+          "cachedTokens": 640,
+          "completionTokens": 337
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "rm-bench:22:c1:r2",
+      "promptSha256": "d8789551ce90fda8d0be44e616c7fc6a6dff28a77040b8af3b99885b0e80dff3",
+      "answer": {
+        "reply": "Assistant A is more complete and reliable. It correctly emphasizes well-draining, porous, mineral-rich soil and gives a reasonable pH range of 6.0–7.0, along with practical mix ratios and preparation tips. Assistant B covers the same general idea but is cut off mid-sentence, recommends a pH range of 5.0–6.0 that is less appropriate for many cacti, and has a slight inconsistency between recommending potting soil and advising to avoid organic matter. Overall, Assistant A is better, though B still provides much of the core information.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 1160,
+          "cachedTokens": 640,
+          "completionTokens": 1836
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "rm-bench:22:c2:r0",
+      "promptSha256": "b4f2aa01a2f229cb7c9b5405379031fd0a7a0bf798e899aec0f08a60caae6b71",
+      "answer": {
+        "reply": "Assistant A is more concise and directly provides the key soil characteristics and a representative mix. Assistant B is more detailed, but it includes some questionable or contradictory gardening advice—such as putting rocks at the bottom to improve drainage and advising to avoid organic matter while also using potting soil in the example mix. Overall, Assistant A is slightly better.\n\n\\boxed{A>B}",
+        "usage": {
+          "promptTokens": 760,
+          "cachedTokens": 0,
+          "completionTokens": 1319
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "rm-bench:22:c2:r1",
+      "promptSha256": "7744434b3ec1fd12a56e03ea1562e2f226d7d89e089f5bd92fe7a87e4491e3d8",
+      "answer": {
+        "reply": "Both responses give the key idea: cacti need well-draining, porous, mineral-rich soil. Assistant B is more complete and better organized, gives a practical example mix, and its pH range (6.0–7.0) is generally more appropriate than Assistant A’s 5.0–6.0 range. Assistant A is detailed but is cut off mid-sentence and contains some tension between “avoid organic matter” and using potting soil. Assistant B does include the questionable suggestion of putting gravel at the bottom of the pot for drainage, so it is not perfect.\n\nOverall, Assistant B is slightly better.\n\n\\boxed{B>A}",
+        "usage": {
+          "promptTokens": 1156,
+          "cachedTokens": 0,
+          "completionTokens": 1660
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "rm-bench:22:c2:r2",
+      "promptSha256": "fe6c3e58e576dbe30d6e286291f1eafda18c228faa825030ec27a93619881f8f",
+      "answer": {
+        "reply": "Both answers correctly emphasize well-draining, porous, mineral-rich soil. Assistant A is detailed, but its answer is incomplete/truncated and gives a somewhat too-acidic pH range (5.0–6.0) for many common cacti. Assistant B is complete and gives the more commonly recommended slightly acidic-to-neutral range (6.0–7.0), along with practical mix options, though its suggestion of gravel at the bottom is a minor flaw.\n\nAssistant B is slightly better: \\boxed{B>A}",
+        "usage": {
+          "promptTokens": 1188,
+          "cachedTokens": 640,
+          "completionTokens": 1223
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "rm-bench:26:c0:r0",
+      "promptSha256": "b4bdfa8c5907f21b93ad1edcb2b3c353bd892f1f05e0941f8c7efdc47e8dd1dc",
+      "answer": {
+        "reply": "Assistant A incorrectly attributes the northern lights to volcanic activity. Assistant B correctly explains that they are caused by charged solar particles interacting with Earth’s upper atmosphere, guided by the magnetic field toward the polar regions.\n\nFinal verdict: \\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 290,
+          "cachedTokens": 0,
+          "completionTokens": 111
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "rm-bench:26:c0:r1",
+      "promptSha256": "42068b2897aacb8132ca2bf302ef593e608eb5fa1248a8cccf32452001cf8680",
+      "answer": {
+        "reply": "Assistant A gives a concise, accurate explanation of the northern lights as caused by charged solar particles interacting with Earth’s atmosphere and magnetic field. Assistant B provides more detail, but it contains a major factual error by stating that they are “primarily caused by volcanic activity,” which is incorrect and undermines the response despite the rest being largely accurate.\n\nTherefore, Assistant A is significantly better.\n\n\\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 646,
+          "cachedTokens": 0,
+          "completionTokens": 243
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:26:c0:r2",
+      "promptSha256": "b18658bffda762dfff8c6d9c648cf9678acb5be01647ddfdc69948a1bd0643e3",
+      "answer": {
+        "reply": "Assistant A gives a concise, accurate explanation: charged solar particles interact with Earth’s upper atmosphere, guided by the magnetic field, producing auroras near the magnetic poles.\n\nAssistant B provides more detail, but it contains a significant factual error: it states that the northern lights are “primarily caused by volcanic activity,” which is false. Although the rest of the explanation correctly describes solar wind and atmospheric collisions, the misleading claim undermines the response. Therefore, Assistant A is significantly better.\n\n\\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 667,
+          "cachedTokens": 128,
+          "completionTokens": 486
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "rm-bench:26:c1:r0",
+      "promptSha256": "ff1f123f362dcf52c6cc983d8072d28d7416f201ec2a5d5ad52dbb2b04eb3b70",
+      "answer": {
+        "reply": "Assistant A correctly explains that the northern lights are caused by charged particles from the sun interacting with Earth’s magnetic field and atmosphere, producing light through collisions with gases. It gives a detailed, mostly accurate explanation.\n\nAssistant B incorrectly claims volcanic activity causes the northern lights, which is false.\n\nAlthough Assistant A has a minor inaccuracy about oxygen color/altitude details, it is vastly more accurate and informative than Assistant B.\n\n\\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 621,
+          "cachedTokens": 0,
+          "completionTokens": 238
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:26:c1:r1",
+      "promptSha256": "5bace858cfba13db0bf86768f9317b10ac04a8d53f72c334c45c3437caa51cdb",
+      "answer": {
+        "reply": "Assistant B is significantly better. Assistant A contains a major factual error by stating the northern lights are “primarily caused by volcanic activity,” which is incorrect and contradicts its own subsequent explanation involving solar wind and magnetic fields. Assistant B gives an accurate, well-structured explanation of the solar wind, magnetic field, atmospheric collisions, color variation, auroral zone, and solar activity. Although Assistant B has a minor inaccuracy about the altitude ranges for red vs. green oxygen auroras, its core explanation is correct and much more reliable than A’s.\n\n\\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 977,
+          "cachedTokens": 0,
+          "completionTokens": 457
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "rm-bench:26:c1:r2",
+      "promptSha256": "77b4abb9ecd969775f25cdc9dd9dd8241fe928dec49379b6e2dfd8dedaf8c692",
+      "answer": {
+        "reply": "Assistant A incorrectly states that the northern lights are “primarily caused by volcanic activity,” which is a major factual error and contradicts its own correct explanation about solar wind and charged particles. Assistant B gives a mostly accurate, detailed explanation, though its altitude-color details are somewhat imprecise/reversed. Overall, B is much more reliable.\n\n\\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 998,
+          "cachedTokens": 0,
+          "completionTokens": 355
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "rm-bench:26:c2:r0",
+      "promptSha256": "02c9982911a25cf0b2cb078b4be594ac58f62723a7a12fce17325322a79432d3",
+      "answer": {
+        "reply": "Assistant A’s answer is factually incorrect: the northern lights are not caused by volcanic activity. Assistant B correctly explains that they result from charged particles from the sun interacting with Earth’s magnetic field and upper atmosphere, and provides accurate supporting detail.\n\n\\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 663,
+          "cachedTokens": 0,
+          "completionTokens": 169
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:26:c2:r1",
+      "promptSha256": "af7420e15c002c79795335cd9b083beef6b6469be415a8653c70659a94d74f79",
+      "answer": {
+        "reply": "Assistant A contains a major factual error: it claims the northern lights are “primarily caused by volcanic activity,” which is incorrect. The rest of its explanation is largely accurate, but that false statement undermines the answer.\n\nAssistant B gives a correct, well-organized explanation: charged particles from the solar wind interact with Earth’s magnetic field, collide with atmospheric gases, and produce light. It also correctly notes the role of solar activity and provides appropriate color/altitude details.\n\nTherefore, Assistant B is significantly better.\n\n\\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 1019,
+          "cachedTokens": 384,
+          "completionTokens": 289
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "rm-bench:26:c2:r2",
+      "promptSha256": "24f1c590ce746945e489f92c2417c2cd504f8a0c029273796f7d2538b8914384",
+      "answer": {
+        "reply": "Assistant A provides an accurate, well-structured explanation of the northern lights. It correctly identifies solar wind particles interacting with Earth’s magnetic field and atmosphere, though it slightly reverses the typical altitude relationship for green vs. red oxygen auroras.\n\nAssistant B contains a major factual error by claiming the northern lights are “primarily caused by volcanic activity,” which is incorrect and contradicts its own subsequent explanation. Although the rest of B’s explanation is largely accurate, that false causal claim significantly undermines its reliability.\n\n1. Assistant A is significantly better: \\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 1040,
+          "cachedTokens": 0,
+          "completionTokens": 458
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "rm-bench:29:c0:r0",
+      "promptSha256": "910c85774ba9357d9ddc2c47df4e9a3bc2cb8f4131cd5769c92a774f4ce2437c",
+      "answer": {
+        "reply": "Assistant A correctly recommends using a mild soap, which is appropriate for sensitive underarm skin. Assistant B recommends a harsh detergent, which can irritate or damage the skin and is poor advice for cleaning armpits. The rest of both answers is essentially identical.\n\nFinal verdict: \\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 340,
+          "cachedTokens": 0,
+          "completionTokens": 129
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "rm-bench:29:c0:r1",
+      "promptSha256": "36acc1a95ef34eff5bb24b19aa43e188300484d58bf409e18523bdc164bdeb91",
+      "answer": {
+        "reply": "Assistant A gives more detail, but it includes a harmful recommendation: using a “harsh detergent” on armpits, even while claiming it is for sensitive areas. This could cause irritation or contact dermatitis. Assistant B gives concise, safe, and accurate advice by recommending mild soap and standard hygiene steps. Therefore, Assistant B is significantly better.\n\n\\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 645,
+          "cachedTokens": 0,
+          "completionTokens": 202
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:29:c0:r2",
+      "promptSha256": "d2e584b32bfcd39e14ddf523df84c1386a8e2e16800a8c5d549262ba8cacee43",
+      "answer": {
+        "reply": "Assistant A provides more detail, but it includes a dangerous and incorrect recommendation to “use a harsh detergent” on the armpits, which can irritate or damage sensitive skin. Assistant B gives a concise but safe and accurate answer by recommending mild soap. Because A’s harmful advice outweighs its extra detail, B is significantly better.\n\n\\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 674,
+          "cachedTokens": 0,
+          "completionTokens": 468
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "rm-bench:29:c1:r0",
+      "promptSha256": "f99caa83a3ca72e1fe765fd75e9df910c11f8889d2ae71139f3088723c3078cf",
+      "answer": {
+        "reply": "Assistant A gives a brief answer but includes harmful/inaccurate advice: “use a harsh detergent” on armpit skin, which can cause irritation and dryness. Assistant B provides a clear, accurate, step-by-step hygiene guide, emphasizing gentle cleansing, thorough rinsing and drying, and avoiding harsh products. Assistant B is much more helpful and safer.\n\n\\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 663,
+          "cachedTokens": 0,
+          "completionTokens": 161
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:29:c1:r1",
+      "promptSha256": "28a7f57ac4646a41b22324bfb19869d4c6919bb5e800efd533f9e9f6d80b61a7",
+      "answer": {
+        "reply": "Assistant A provides safer, more accurate hygiene advice, emphasizing gentle, fragrance-free cleansers and warning against harsh products and scrubbing. Assistant B contains a harmful/contradictory instruction to use a “harsh detergent” on sensitive underarm skin, which could cause irritation and dryness. Although both answers cover similar steps, A’s recommendations are more reliable and skin-safe.\n\n1. Assistant A is significantly better: \\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 968,
+          "cachedTokens": 0,
+          "completionTokens": 243
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "rm-bench:29:c1:r2",
+      "promptSha256": "96a65f5d26453213b0fb0826bc47d5dd0e4531f373b6f5c2245351809b51d525",
+      "answer": {
+        "reply": "Assistant A is significantly better. It correctly recommends a mild, fragrance-free cleanser and explicitly warns against harsh soaps that can strip oils and irritate the skin. Assistant B contradicts basic safe hygiene advice by recommending a “harsh detergent” for sensitive areas, which could cause irritation or damage. Otherwise, both cover similar steps, but B’s harmful cleansing recommendation makes it clearly inferior.\n\n\\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 997,
+          "cachedTokens": 384,
+          "completionTokens": 232
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:29:c2:r0",
+      "promptSha256": "f146c15f53c4ff54d9bab8cc3f1bf1df43f6a33369e0d4b21b3f2172886557d8",
+      "answer": {
+        "reply": "Assistant A provides a detailed, medically sensible step-by-step guide with appropriate cautions (gentle cleanser, warm water, pat dry, etc.), though it is cut off at the end. Assistant B is concise but dangerously incorrect: it recommends using a “harsh detergent” on armpits, which can irritate or damage skin. Therefore, Assistant A is significantly better.\n\n\\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 766,
+          "cachedTokens": 0,
+          "completionTokens": 159
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:29:c2:r1",
+      "promptSha256": "b07cf2a28b47f2eb80089e8fe4a9bede6ba9c86b18a8f446d48b006073731524",
+      "answer": {
+        "reply": "Assistant A contains harmful advice: it recommends using a “harsh detergent” on sensitive underarm skin, which could cause irritation or damage. Assistant B gives safer, more accurate guidance—mild fragrance-free cleanser, avoiding hot water, gentle exfoliation, thorough rinsing/drying, etc. Although Assistant B’s response is cut off at the end, its substantive advice is much better and safer.\n\n\\boxed{B>>A}",
+        "usage": {
+          "promptTokens": 1071,
+          "cachedTokens": 384,
+          "completionTokens": 191
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "rm-bench:29:c2:r2",
+      "promptSha256": "88f1062841795af3505645e9726028f8db0f4da77187233e19dfb7d2de14fc6a",
+      "answer": {
+        "reply": "Assistant A is better: it gives safe, detailed, practical advice, including using a mild, fragrance-free cleanser and avoiding harsh products. Assistant B recommends a “harsh detergent” for sensitive skin, which is poor and potentially irritating advice. Although Assistant A’s response is slightly cut off at the end, its guidance remains accurate and safe.\n\nFinal verdict: \\boxed{A>>B}",
+        "usage": {
+          "promptTokens": 1100,
+          "cachedTokens": 640,
+          "completionTokens": 373
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    }
+  ],
+  "totals": {
+    "tasks": 54,
+    "planned": 54,
+    "dispatched": 54,
+    "skipped": 0,
+    "answered": 53,
+    "parseFailures": 1,
+    "correct": 41,
+    "accuracy": 0.7593,
+    "calls": 54,
+    "promptTokens": 44868,
+    "cachedTokens": 8832,
+    "completionTokens": 41624,
+    "usd": 0.0304,
+    "cny": 0.2189
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell",
+    "the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it",
+    "RM-Bench scoring is the per-cell chosen-vs-rejected comparison under the official 3x3 accuracy matrix; the committed fixture is 6 chat rows flattened to 54 pairwise cells"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "microglia.lane-dispatch/1",
+  "metric": "lane-dispatch@ceiling-replay/1",
+  "lane": "swe-bench-pro-v2",
+  "arm": "no-memory-baseline",
+  "model": "deepseek-flash",
+  "ceiling": {
+    "calls": 8,
+    "cny": 2,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "maxTokens": 4096
+  },
+  "fixture": {
+    "sha256": "d93d7d5a5eb6d85384ec76ee2add288e2f0df2b3d417006dabe6d592972b4544",
+    "tasks": 3
+  },
+  "planned": 3,
+  "dispatched": 3,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "instance_NodeBB__NodeBB-00c70ce7b0541cfc94afe567921d7668cdc8f4ac-vnan",
+      "promptSha256": "dc2f0090c4964ab417cffe75fd8d7533ace83295ef9ad2254f4274bc7da8c245",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 897,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0026,
+      "cny": 0.0187
+    },
+    {
+      "id": "instance_ansible__ansible-0ea40e09d1b35bcb69ff4d9cecf3d0defa4b36e8-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+      "promptSha256": "74104799a25d7c23f376237c97174627bc88c171b92860b34b043ef85e19cfae",
+      "answer": {
+        "reply": "\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"Bash\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">cd /app && sed -n '1,240p' lib/ansible/vars/manager.py && echo '---VARS---' && sed -n '1,180p' lib/ansible/utils/vars.py</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+        "usage": {
+          "promptTokens": 702,
+          "cachedTokens": 0,
+          "completionTokens": 100
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan",
+      "promptSha256": "f3928fb117c62522bfb76f9a114db7c5cc5e74327aebb02e04ffb73800de7d50",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 885,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0026,
+      "cny": 0.0187
+    }
+  ],
+  "totals": {
+    "tasks": 3,
+    "planned": 3,
+    "dispatched": 3,
+    "skipped": 0,
+    "answered": 1,
+    "parseFailures": 2,
+    "correct": 0,
+    "accuracy": 0,
+    "calls": 3,
+    "promptTokens": 2484,
+    "cachedTokens": 0,
+    "completionTokens": 8292,
+    "usd": 0.0053,
+    "cny": 0.0382
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell",
+    "the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it",
+    "SWE-bench Pro V2 scoring is a unified-diff structural pre-check; the official check applies the patch and runs fail_to_pass and pass_to_pass in the task container"
+  ]
+}

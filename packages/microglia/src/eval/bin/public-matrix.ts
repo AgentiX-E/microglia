@@ -46,6 +46,7 @@ const ALFWORLD_R186 = 'eval/results/history/alfworld-r186-reading.json';
 const ALFWORLD_R188 = 'eval/results/history/alfworld-r188-reading.json';
 const ALFWORLD_R323 = 'eval/results/history/alfworld-r323-reading.json';
 const R324_RECORD = 'poc-public-matrix-r324';
+const R381_RECORD = 'poc-public-matrix-r381';
 
 const RETAIL_RELEASE = 'v1.0.1';
 const CROSSFIT_DISPATCH_COMMAND =
@@ -277,6 +278,201 @@ const GAPS: readonly GapInput[] = [
       'the committed τ² lane runs retail solo at pass^4; the interactive mode has no adapter and no dispatch',
   },
 ];
+
+function textField(value: unknown, what: string): string {
+  if (typeof value !== 'string' || value.trim() === '') fail(`${what} must be a non-empty string`);
+  return value.trim();
+}
+
+type LaneArmDescriptor = {
+  readonly id: string;
+  readonly path: string;
+  readonly schema: 'microglia.memory-lane-dispatch/1' | 'microglia.lane-dispatch/1';
+  readonly lane: string;
+  readonly benchmark: string;
+  readonly arm: string;
+  readonly metric: string;
+  readonly promptVersion: string;
+  readonly scorer: { readonly kind: string; readonly version: string };
+  readonly judge: boolean;
+  readonly memoryLayer: string | null;
+  readonly command: string;
+};
+
+/**
+ * The six lane rows R381 projects into the public matrix.
+ *
+ * Each row comes from a committed dispatch record whose fixture bytes, prompt hashes and replies
+ * are already replayable offline; the card states the excerpt split and the excerpt sample size so
+ * a reader cannot mistake a six-question reading for a leaderboard cell. The four judge and agent
+ * lanes carry the empty-memory baseline arm R381 dispatched; the two memory lanes carry the
+ * measured arm `eval/manifests/memory-lane-defaults.json` binds.
+ */
+const LANE_ARMS: readonly LaneArmDescriptor[] = [
+  {
+    id: 'longmemeval-s:cortex-notes-session-stem-time',
+    path: 'eval/results/poc-memory-lane-session-stem-time-lme-r380.json',
+    schema: 'microglia.memory-lane-dispatch/1',
+    lane: 'longmemeval-s',
+    benchmark: 'LongMemEval-S',
+    arm: 'cortex-notes-session-stem-time',
+    metric: 'llm-judge-accuracy',
+    promptVersion: 'memory-lane-prompt/longmemeval-s/plain/v1',
+    scorer: { kind: 'judge', version: 'longmemeval-judge-port/1' },
+    judge: true,
+    memoryLayer: 'cortex:SqliteStorage:notes-only',
+    command:
+      'gh workflow run memory-lanes.yml -f lane=longmemeval-s -f judge=true ' +
+      '-f memory_layer=cortex-notes-session-stem-time -f record=poc-memory-lane-session-stem-time-lme-r380',
+  },
+  {
+    id: 'locomo10:cortex-notes-stem-window-concise-time',
+    path: 'eval/results/poc-memory-lane-window-concise-time-locomo-r380.json',
+    schema: 'microglia.memory-lane-dispatch/1',
+    lane: 'locomo10',
+    benchmark: 'LoCoMo',
+    arm: 'cortex-notes-stem-window-concise-time',
+    metric: 'official-f1-threshold-accuracy',
+    promptVersion: 'memory-lane-prompt/locomo10/concise/v1',
+    scorer: { kind: 'deterministic', version: 'locomo-official-f1/1' },
+    judge: false,
+    memoryLayer: 'cortex:SqliteStorage:notes-only',
+    command:
+      'gh workflow run memory-lanes.yml -f lane=locomo10 ' +
+      '-f memory_layer=cortex-notes-stem-window-concise-time -f record=poc-memory-lane-window-concise-time-locomo-r380',
+  },
+  {
+    id: 'judgebench:no-memory-baseline',
+    path: 'eval/results/poc-lane-dispatch-judgebench-r381.json',
+    schema: 'microglia.lane-dispatch/1',
+    lane: 'judgebench',
+    benchmark: 'JudgeBench',
+    arm: 'no-memory-baseline',
+    metric: 'pair-accuracy',
+    promptVersion: 'judgebench-prompt/1',
+    scorer: { kind: 'official-pair-label', version: 'judgebench-metrics/1' },
+    judge: false,
+    memoryLayer: null,
+    command: 'gh workflow run lane-dispatch.yml -f lane=judgebench -f record=poc-lane-dispatch-judgebench-r381',
+  },
+  {
+    id: 'rm-bench:no-memory-baseline',
+    path: 'eval/results/poc-lane-dispatch-rm-bench-r381.json',
+    schema: 'microglia.lane-dispatch/1',
+    lane: 'rm-bench',
+    benchmark: 'RM-Bench',
+    arm: 'no-memory-baseline',
+    metric: 'pairwise-cell-accuracy',
+    promptVersion: 'rm-bench-prompt/1',
+    scorer: { kind: 'official-pairwise-matrix', version: 'rm-bench-3x3/1' },
+    judge: false,
+    memoryLayer: null,
+    command: 'gh workflow run lane-dispatch.yml -f lane=rm-bench -f record=poc-lane-dispatch-rm-bench-r381',
+  },
+  {
+    id: 'swe-bench-pro-v2:no-memory-baseline',
+    path: 'eval/results/poc-lane-dispatch-swe-bench-pro-v2-r381.json',
+    schema: 'microglia.lane-dispatch/1',
+    lane: 'swe-bench-pro-v2',
+    benchmark: 'SWE-bench Pro V2',
+    arm: 'no-memory-baseline',
+    metric: 'structural-precheck-accuracy',
+    promptVersion: 'swe-bench-pro-v2-prompt/1',
+    scorer: { kind: 'structural-precheck', version: 'swe-bench-pro-v2-precheck/1' },
+    judge: false,
+    memoryLayer: null,
+    command:
+      'gh workflow run lane-dispatch.yml -f lane=swe-bench-pro-v2 ' +
+      '-f record=poc-lane-dispatch-swe-bench-pro-v2-r381',
+  },
+  {
+    id: 'tau2-interactive:no-memory-baseline',
+    path: 'eval/results/poc-lane-dispatch-tau2-interactive-r381.json',
+    schema: 'microglia.lane-dispatch/1',
+    lane: 'tau2-interactive',
+    benchmark: 'tau2-bench interactive',
+    arm: 'no-memory-baseline',
+    metric: 'action-precheck-accuracy',
+    promptVersion: 'tau2-interactive-prompt/1',
+    scorer: { kind: 'structural-precheck', version: 'tau2-action-check/1' },
+    judge: false,
+    memoryLayer: null,
+    command:
+      'gh workflow run lane-dispatch.yml -f lane=tau2-interactive ' +
+      '-f record=poc-lane-dispatch-tau2-interactive-r381',
+  },
+];
+
+/**
+ * Turn one committed lane dispatch record into an arm row, or refuse it by name.
+ *
+ * A record that did not finish its plan under its ceiling cannot become a matrix row: an incomplete
+ * run's accuracy would be a number about the stop rather than about the lane.
+ */
+function buildLaneArm(desc: LaneArmDescriptor, sources: MatrixSource[]): ArmInput {
+  const doc = asObject(readJson(desc.path), desc.path);
+  if (doc['schema'] !== desc.schema) fail(`${desc.path} is not a ${desc.schema} record`);
+  if (doc['lane'] !== desc.lane) {
+    fail(`${desc.path} names lane '${String(doc['lane'])}', not '${desc.lane}'`);
+  }
+  if (doc['arm'] !== desc.arm) {
+    fail(`${desc.path} names arm '${String(doc['arm'])}', not '${desc.arm}'`);
+  }
+  const model = textField(doc['model'], `${desc.path}: model`);
+  if (desc.judge ? doc['judge'] !== true : doc['judge'] === true) {
+    fail(`${desc.path}: judge must be ${desc.judge ? 'true' : 'false'}`);
+  }
+  const fixture = asObject(doc['fixture'], `${desc.path}: fixture`);
+  const datasetVersion = textField(fixture['sha256'], `${desc.path}: fixture.sha256`);
+  const tasks = positiveInt(fixture['tasks'], `${desc.path}: fixture.tasks`);
+  const planned = positiveInt(doc['planned'], `${desc.path}: planned`);
+  if (planned > tasks) fail(`${desc.path}: planned ${String(planned)} exceeds fixture tasks ${String(tasks)}`);
+  const dispatched = positiveInt(doc['dispatched'], `${desc.path}: dispatched`);
+  if (dispatched !== planned) {
+    fail(`${desc.path}: dispatched ${String(dispatched)} of planned ${String(planned)}`);
+  }
+  const verdicts = asObject(doc['verdicts'], `${desc.path}: verdicts`);
+  if (verdicts['planComplete'] !== true || verdicts['ceilingRespected'] !== true) {
+    fail(`${desc.path}: the lane run did not complete under its ceiling`);
+  }
+  const totals = asObject(doc['totals'], `${desc.path}: totals`);
+  const accuracy = finiteNum(totals['accuracy'], `${desc.path}: totals.accuracy`);
+  if (accuracy < 0 || accuracy > 1) fail(`${desc.path}: totals.accuracy must be a fraction in [0, 1]`);
+  const usd = finiteNum(totals['usd'], `${desc.path}: totals.usd`);
+  if (usd < 0) fail(`${desc.path}: totals.usd must be non-negative`);
+  const cny = finiteNum(totals['cny'], `${desc.path}: totals.cny`);
+  if (cny < 0) fail(`${desc.path}: totals.cny must be non-negative`);
+  const calls = wholeNumber(totals['calls'], `${desc.path}: totals.calls`);
+  const cost: CostLine = { usd, cny, calls, tasks: planned };
+  sources.push({ path: desc.path, cost });
+  const card = harnessCard({
+    lane: desc.lane,
+    benchmark: desc.benchmark,
+    datasetVersion,
+    split: 'fixture-excerpt',
+    sample: planned,
+    arms: [desc.arm],
+    model,
+    promptVersion: desc.promptVersion,
+    scorer: desc.scorer,
+    ...(desc.judge ? { judge: { model, promptVersion: 'longmemeval-judge-prompt/1' } } : {}),
+    sampling: { temperature: 0, seed: null, trials: 1, k: null },
+    memoryLayer: desc.memoryLayer,
+    command: desc.command,
+  });
+  return {
+    id: desc.id,
+    lane: desc.lane,
+    model,
+    arm: desc.arm,
+    metric: desc.metric,
+    accuracy,
+    n: planned,
+    cost,
+    card,
+    rawTrajectoryRef: desc.path,
+  };
+}
 
 function tauArmFiles(sources: readonly Record<ArmName, string>[], arm: ArmName, extra: readonly ArmName[] = []): string {
   const names = [arm, ...extra];
@@ -785,20 +981,24 @@ function buildRecord(name: string): PublicMatrixRecord {
     { path: ALFWORLD_R188, raw: readJson(ALFWORLD_R188) },
   ];
   // R319's record stays byte-reproducible; R324 is the same matrix plus the R323 cross-backbone
-  // reading on deepseek-v4-pro (its own Harness Card and the fourth ALFWorld contrast).
-  if (name === R324_RECORD) alfworldRaw.push({ path: ALFWORLD_R323, raw: readJson(ALFWORLD_R323) });
+  // reading on deepseek-v4-pro (its own Harness Card and the fourth ALFWorld contrast). R381 is
+  // R324 plus the six lane arm rows the memory and lane dispatch records now support, with no gaps.
+  if (name === R324_RECORD || name === R381_RECORD) {
+    alfworldRaw.push({ path: ALFWORLD_R323, raw: readJson(ALFWORLD_R323) });
+  }
   const alfworldContrasts = buildAlfworld(alfworldRaw, sources);
   const replayRaw = readJson(REPLAY_PATH);
   const dimensions = buildDimensions(replayRaw);
+  const laneArms = name === R381_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
   return buildPublicMatrix({
     id: name,
     command:
       'pnpm eval:public-matrix -- --record ' + name + ' --write',
     sources,
-    arms: tau.arms,
+    arms: [...tau.arms, ...laneArms],
     contrasts: [...tau.contrasts, ...birdContrasts, ...birdFullContrasts, ...alfworldContrasts],
     dimensions,
-    gaps: GAPS,
+    gaps: name === R381_RECORD ? [] : GAPS,
   });
 }
 

@@ -159,3 +159,32 @@ readings, not leaderboard cells.
 - All four records replay byte for byte from the committed fixtures with no key and no store, and
   run in `pnpm check`. The three paid runs cost CNY 0.0821 in total (cumulative CNY 0.6199); they
   are fixture-sized mechanism readings (n = 6 / n = 5), not leaderboard cells.
+
+## Judge and agent lane dispatch records (R381)
+
+Four paid records from `lane-dispatch.yml` (deepseek-flash, empty-pack `no-memory-baseline` arm,
+ceilings checked before every call, replayed offline before upload). Each record is
+`microglia.lane-dispatch/1` with metric `lane-dispatch@ceiling-replay/1`, and each is replayed
+byte for byte from its fixture with `pnpm eval:lane-dispatch -- --check --record <name>` in
+`pnpm check`:
+
+| lane | record (bytes, sha256) | run | ceiling calls / CNY | answered | correct | calls | prompt tokens (cached) | CNY |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| JudgeBench | `poc-lane-dispatch-judgebench-r381.json` (9,632; `57bcb44aa0f9`) | 51031238708 | 24 / 3 | 17/17 | 16/17 = 0.9412 | 17 | 17,015 (0) | 0.0749 |
+| RM-Bench | `poc-lane-dispatch-rm-bench-r381.json` (48,482; `092a2d023a13`) | 51031239863 | 64 / 6 | 53/54 (1 blank) | 41/54 = 0.7593 | 54 | 44,868 (8,832) | 0.2189 |
+| SWE-bench Pro V2 | `poc-lane-dispatch-swe-bench-pro-v2-r381.json` (3,482; `5318cd7d22e1`) | 51031250130 | 8 / 2 | 1/3 (2 blank) | 0/3 = 0 | 3 | 2,484 (0) | 0.0382 |
+| tau2 interactive | `poc-lane-dispatch-tau2-interactive-r381.json` (3,737; `1ba9f9099092`) | 51031244572 | 8 / 2 | 4/4 | 0/4 = 0 | 4 | 846 (0) | 0.0209 |
+
+- JudgeBench scores the parsed `(a)`/`(b)` choice against the official pair label on 17 pairs;
+  RM-Bench scores the chosen-vs-rejected comparison across the 3x3 matrix of 6 chat rows (54
+  cells); SWE-bench Pro V2 checks a unified diff structurally; tau2 checks required tool actions
+  in order. Each record carries five limitation lines: fixture-sized reading, empty-pack baseline
+  arm, peak-rate banded pricing at 7.2 CNY/USD, the character-level ceiling bound, and the lane's
+  own scoring note.
+- The two zero lanes are honest harness readings: the SWE replies are two blank answers (the
+  endpoint's thinking consumed the 4,096-token allowance) and one DSML-style tool call instead of
+  a diff; the tau2 replies each carry only a first `CALL` or a single `COMMUNICATE` turn, not the
+  ordered sequence of actions.
+- The four runs cost CNY 0.3529 in total; cumulative paid spend since R373 is CNY 0.9728
+  (0.6199 + 0.3529). `poc-public-matrix-r381.json` projects the four records and the two R380
+  memory-lane records as six lane arms, closing the six R324 gaps.

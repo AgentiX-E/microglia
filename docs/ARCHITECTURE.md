@@ -9768,3 +9768,55 @@ lines / coupledShare 0.2830; eval 273 modules / 121,958 lines / 62 coupled.
   core 84 / 23,384 / 0, eval 275 / 122,498 / 62. Tests: 11,077 (11,074 passed, 3
   skipped), coverage 99.90 / 99.63 / 99.95 / 99.90. Bundle budget unchanged (core 78,483 / 26,342 against 78,750 /
   26,600).
+
+
+## R381 - Judge and agent lane dispatch and the closed public matrix
+
+- `eval/lane-dispatch.ts` (about 590 lines, four dimensions 100% covered by 16 tests): paid
+  dispatch for the four non-memory lanes. Exports `LANE_DISPATCH_SCHEMA` (`microglia.lane-dispatch/1`),
+  `LANE_DISPATCH_METRIC` (`lane-dispatch@ceiling-replay/1`), the default ceilings
+  `LANE_DISPATCH_CALL_CEILING = 120` and `LANE_DISPATCH_COST_CEILING_CNY = 3`, the answer allowance
+  `LANE_DISPATCH_MAX_TOKENS = 4096` and `LANE_DISPATCH_LANES`. Each lane reuses its adapter's task
+  loader, official prompt renderer (with an empty pack), parser, scorer and structural pre-check:
+  JudgeBench pair label, RM-Bench 3x3 cell comparison, SWE-bench Pro V2 unified-diff pre-check and
+  tau2 action-sequence check.
+- `buildLaneDispatchRecord(spec, fixtureText, raw, stop)` is the single place every derived field
+  is computed (prompt hashes, per-item parsed/correct/usd/cny, totals, verdicts). It refuses a
+  non-`no-memory-baseline` arm, a fixture sha that does not match the spec, a zero or
+  out-of-range limit, a raw reply list whose task order or length disagrees with the plan, and a
+  raw reply beyond the ceiling; it also refuses a record whose schema or metric is not the lane
+  dispatch pair. `dispatchLane(options)` checks `worstCaseCallCny` (the shared character-level
+  peak-rate bound) before every call and stops with `call-ceiling` or `cost-ceiling`, keeping the
+  completed items. `replayLaneDispatch(record, fixtureText)` rebuilds the record with no key, and
+  `laneDispatchLines(record)` prints the deterministic readback lines plus four shared limitation
+  lines and one lane-specific scoring note.
+- `eval/bin/lane-dispatch.ts`: CLI with `--lane`, `--model`, `--ceiling-calls`, `--ceiling-cny`,
+  `--limit`, `--deadline-min`, `--record`, `--write`, `--check`; `--check` reads the record and the
+  lane's fixture JSON under `eval/fixtures/lanes/` and replays it; environment `DEEPSEEK_API_KEY`,
+  `POC_LANE_RESULT_DIR` / `POC_RESULT_DIR` and `POC_LANE_FIXTURE_DIR`. `eval/index.ts` re-exports
+  the module.
+- `eval/bin/public-matrix.ts`: `R381_RECORD = 'poc-public-matrix-r381'`, the `LaneArmDescriptor`
+  list of six rows (`LANE_ARMS`: the two R380 memory-lane records plus the four R381 lane-dispatch
+  records) and `buildLaneArm(desc, sources)`. `buildLaneArm` validates schema, lane, arm, model,
+  judge flag presence or absence, `fixture.tasks`, `planned`, `dispatched`, the `planComplete` and
+  `ceilingRespected` verdicts, accuracy range and type, non-negative usd/cny, non-negative integer
+  calls, and copies the record path as `rawTrajectoryRef` and the fixture sha as
+  `datasetVersion`; the card fills `split: 'fixture-excerpt'`, `sampling`, `memoryLayer` (`null`
+  for the four non-memory lanes) and the issuing workflow command. The R381 record carries
+  `arms` = 3 tau2-crossfit rows + 6 lane rows, `gaps: []` and the ALFWorld R323 contrast; the R324
+  record still builds with its own gap list byte for byte. The `microglia eval` projection still
+  reads its three R319-era lanes (3 lanes, 3 arms, 6 cards) while reporting the same 11 contrasts,
+  11 QCRI rows, cost and calls.
+- `eval/__tests__/lane-dispatch.test.ts` 16 tests (pure record scoring, refusal paths, live
+  loopback provider dispatch under both ceilings, clock-band cost when usage is absent, non-budget
+  refusal rethrow, readback lines); `eval/__tests__/public-matrix-bin.test.ts` gains three async
+  tests run through `execFile` (gap closure and recompute, R324 byte compatibility and drifted
+  record refusal, 18 malformed lane-record rejections) with a `runAsync` helper and a temporary
+  workspace builder.
+- `.github/workflows/lane-dispatch.yml` (workflow_dispatch inputs `lane`, `model`,
+  `ceiling_calls`, `ceiling_cny`, `limit`, `deadline_min`, `record`; probe, dispatch, replay,
+  upload artifact); `host-arms.yml` adds the matrix/eval greps and the four record replays;
+  `package.json` adds `eval:lane-dispatch` and four `--check` calls plus the R381 matrix check.
+- Coupling ledger: 418 modules / 163,231 lines / coupledShare 0.2818; protocol 25 / 7,897 / 0,
+  core 84 / 23,384 / 0, eval 276 / 123,087 / 62. Tests: 11,096 (11,093 passed, 3
+  skipped), coverage 99.90 / 99.63 / 99.95 / 99.90. Bundle budget unchanged.

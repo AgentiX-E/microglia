@@ -1297,3 +1297,62 @@ token-F1 lane uses the concise window arm, judge lane uses the session-stem arm 
 
 The three runs cost CNY 0.0821; the paid total since R373 is CNY 0.6199 (0.0835 + 0.0324 + 0.3197
 + 0.1022 + 0.0821). Fixture-sized mechanism readings (n = 6 / n = 5), not leaderboard cells.
+
+
+## R381 - Judge and agent lane dispatch under ceiling, and the closed public matrix
+
+Four paid lane dispatches (`deepseek-flash`, empty-pack `no-memory-baseline` arm, pre-registered
+call and CNY ceilings checked before every call, records replayed offline before upload):
+
+| lane | run | ceiling | answered | correct | calls | prompt tokens (cached) | completion | USD | CNY |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| JudgeBench | 51031238708 | 24 / 3 | 17/17 | 16/17 = 0.9412 | 17 | 17,015 (0) | 13,100 | 0.0104 | 0.0749 |
+| RM-Bench | 51031239863 | 64 / 6 | 53/54 (1 parse failure) | 41/54 = 0.7593 | 54 | 44,868 (8,832) | 41,624 | 0.0304 | 0.2189 |
+| SWE-bench Pro V2 | 51031250130 | 8 / 2 | 1/3 (2 blank) | 0/3 = 0 | 3 | 2,484 (0) | 8,292 | 0.0053 | 0.0382 |
+| tau2 interactive | 51031244572 | 8 / 2 | 4/4 | 0/4 = 0 | 4 | 846 (0) | 4,540 | 0.0029 | 0.0209 |
+
+Reading. JudgeBench is the strongest lane: 16 of 17 hard pairs (one per source) resolved, the one
+miss answered "Output (b)" against the pair label. RM-Bench answers 53 of 54 cells, one reply is
+blank after the 4,096-token allowance (counting as a parse failure, not a wrong answer), and 41
+of 54 cells pick the chosen reply under the 3x3 matrix; the fixture covers chat rows only, not
+math, code or safety. SWE-bench Pro V2 fails all three instances: two replies are empty because
+the endpoint's default thinking consumes the whole 4,096-token allowance, and the one reply that
+returned text used DSML-style tool-call markup instead of a unified diff. tau2 interactive
+answers all four tasks but never produces the required order of tool actions: two replies contain
+only a first `CALL` and two only a `COMMUNICATE` turn. These are fixture-sized harness readings
+(n = 17 / 54 / 3 / 4), not leaderboard cells; the SWE and tau2 readings score the adapters'
+structural pre-checks, not the official container or simulator.
+
+Cost. The four runs cost CNY 0.3529; the paid total since R373 is CNY 0.9728 (0.6199 + 0.3529),
+against the CNY 45 cap. The ceiling arithmetic is unchanged: worst-case cost per call uses every
+prompt character as a token at the peak miss rate and the full completion allowance at the peak
+output rate.
+
+Public matrix. `poc-public-matrix-r381.json` (74,360 bytes, sha256 `7cd195419671`) closes the six
+R324 gaps (LongMemEval-S, LoCoMo, JudgeBench, RM-Bench, SWE-bench Pro V2, tau2 interactive) by
+projecting their committed records as six lane arm rows, each with a Harness Card, a Wilson
+interval on its accuracy and a 9/9 QCRI result:
+
+| arm | accuracy | n | CNY | calls |
+| --- | --- | --- | --- | --- |
+| longmemeval-s:cortex-notes-session-stem-time | 0.8333 | 6 | 0.0317 | 12 |
+| locomo10:cortex-notes-stem-window-concise-time | 0.8000 | 5 | 0.0166 | 5 |
+| judgebench:no-memory-baseline | 0.9412 | 17 | 0.0749 | 17 |
+| rm-bench:no-memory-baseline | 0.7593 | 54 | 0.2189 | 54 |
+| swe-bench-pro-v2:no-memory-baseline | 0.0000 | 3 | 0.0382 | 3 |
+| tau2-interactive:no-memory-baseline | 0.0000 | 4 | 0.0209 | 4 |
+
+The matrix reads 9 arms, 11 contrasts, 20 rows, 20/20 QCRI, 63 dimensions (60 decisive, 3
+declared inert), noise 2 significant / 3 unresolved / 6 resolved null, `gaps` empty, cost
+$9.8271 (CNY 70.7555) over 81,719 calls. `--check` recomputes the whole record from its 17
+sources; `poc-public-matrix-r324.json` still replays byte for byte, and a lane record that is
+incomplete, over ceiling, missing a fixture field or naming the wrong arm is refused by name.
+
+![accuracy against cost per leaderboard](benchmarks/lane-frontier.svg)
+
+The new per-leaderboard chart `docs/benchmarks/lane-frontier.svg` (regenerate with
+`python3 scripts/lane-frontier.py`) places the measured memory-lane points (prompt tokens per
+question against judge accuracy or official F1) beside the published vendor and third-party
+numbers for the same lane, coloured by product type and labelled with the published token cost or
+"tokens not disclosed". The measured points are mechanism readings on fixture excerpts; the
+published bars were not re-run here.
