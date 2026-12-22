@@ -213,7 +213,8 @@
     "eval:memory-lane-dispatch": "tsx packages/microglia/src/eval/bin/memory-lane-dispatch.ts",
     "eval:judge-lane-adapters": "tsx packages/microglia/src/eval/bin/judge-lane-adapters.ts",
     "eval:agent-lane-adapters": "tsx packages/microglia/src/eval/bin/agent-lane-adapters.ts",
-    "eval:memory-lane-recall": "tsx packages/microglia/src/eval/bin/memory-lane-recall.ts"
+    "eval:memory-lane-recall": "tsx packages/microglia/src/eval/bin/memory-lane-recall.ts",
+    "eval:lane-dispatch": "tsx packages/microglia/src/eval/bin/lane-dispatch.ts"
   },
   "devDependencies": {
     "@agentix-e/microglia": "workspace:*",

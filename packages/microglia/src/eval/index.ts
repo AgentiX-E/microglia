@@ -3667,5 +3667,6 @@ export * from './memory-lane-dispatch.js';
 export * from './memory-lane-cortex-arm.js';
 export * from './memory-lane-recall.js';
 export * from './memory-lane-defaults.js';
+export * from './lane-dispatch.js';
 export * from './judge-lane-adapters.js';
 export * from './agent-lane-adapters.js';

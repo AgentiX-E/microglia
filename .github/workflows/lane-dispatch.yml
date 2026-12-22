@@ -1,0 +1,108 @@
+name: lane-dispatch
+
+# Paid dispatch for the four judge and agent lanes (JudgeBench, RM-Bench, SWE-bench Pro V2,
+# tau2 interactive).
+#
+# The dispatch is bounded twice before it starts: `ceiling_calls` caps HTTP attempts inside the
+# client, and `ceiling_cny` caps spend using a peak-rate character upper bound checked before
+# every call. A dispatch without DEEPSEEK_API_KEY stops before the first call. The record it
+# writes is replayed offline before upload, so the artefact that leaves this job is one whose
+# every derived field was recomputed from the stored replies.
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: 'Lane to dispatch: judgebench, rm-bench, swe-bench-pro-v2 or tau2-interactive'
+        required: true
+        default: 'judgebench'
+      model:
+        description: 'Model id on the committed rate card (deepseek-flash or deepseek-v4-pro)'
+        required: false
+        default: 'deepseek-flash'
+      ceiling_calls:
+        description: 'Pre-registered HTTP-attempt ceiling'
+        required: false
+        default: '120'
+      ceiling_cny:
+        description: 'Pre-registered CNY ceiling; a call whose peak-rate bound would overshoot it is refused'
+        required: false
+        default: '3'
+      limit:
+        description: 'Tasks to dispatch (0 = every task in the committed fixture)'
+        required: false
+        default: '0'
+      deadline_min:
+        description: 'Wall-clock limit in minutes passed to the client as a deadline'
+        required: false
+        default: '10'
+      record:
+        description: 'Record name written under eval/results and uploaded'
+        required: false
+        default: 'poc-lane-dispatch-r381'
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    name: judge and agent lanes - paid dispatch under ceiling
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Require the provider key before the first call
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+            echo "::error::DEEPSEEK_API_KEY is not configured for this repository"
+            exit 10
+          fi
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Ask the host whether it serves the model
+        env:
+          SOTA_MODEL: ${{ github.event.inputs.model }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: pnpm eval:backbone-probe --out eval/results/.volatile/backbone-probe.json
+
+      - name: Dispatch under the pre-registered ceiling
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          LANE: ${{ github.event.inputs.lane }}
+          MODEL: ${{ github.event.inputs.model }}
+          CEILING_CALLS: ${{ github.event.inputs.ceiling_calls }}
+          CEILING_CNY: ${{ github.event.inputs.ceiling_cny }}
+          LIMIT: ${{ github.event.inputs.limit }}
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          RECORD: ${{ github.event.inputs.record }}
+        run: |
+          set -euo pipefail
+          pnpm eval:lane-dispatch -- --lane "$LANE" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --limit "$LIMIT" --deadline-min "$DEADLINE_MIN" --record "$RECORD" --write
+
+      - name: Replay the record from its stored replies
+        env:
+          RECORD: ${{ github.event.inputs.record }}
+        run: pnpm eval:lane-dispatch -- --check --record "$RECORD"
+
+      - name: Upload the dispatch record
+        uses: actions/upload-artifact@v4
+        with:
+          name: lane-dispatch
+          path: eval/results/${{ github.event.inputs.record }}.json
