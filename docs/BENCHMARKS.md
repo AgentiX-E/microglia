@@ -1208,3 +1208,51 @@ LongMemEval, while on LoCoMo the notes-only treatment is still a net negative: v
 turn memories are not yet a substitute for the transcript. The eight runs cost CNY 0.3197;
 the paid total since R373 is CNY 0.4356 (0.0835 + 0.0324 + 0.3197). These are fixture-sized
 mechanism readings, not leaderboard cells.
+
+
+## R379 - Window, concise style and the metric interaction
+
+Offline probe (`poc-memory-lane-recall-r379`, no model, no key), new arms beside the R378
+rows:
+
+| lane | preset | covered tasks | covered refs | coverage | mean hits | mean pack chars |
+| --- | --- | --- | --- | --- | --- | --- |
+| LongMemEval-S | cortex-notes-stem-window | 5/6 | 7/8 | 0.8750 | 2.67 | 3,151 |
+| LongMemEval-S | cortex-notes-stem-window-concise | 5/6 | 7/8 | 0.8750 | 2.67 | 3,151 |
+| LoCoMo | cortex-notes-stem-window | 4/5 | 4/6 | 0.6667 | 19.00 | 3,887 |
+| LoCoMo | cortex-notes-stem-window-concise | 4/5 | 4/6 | 0.6667 | 19.00 | 3,887 |
+
+The window arm reaches the session-stem arm's LoCoMo coverage (4/5 tasks, 4/6 refs) at 3,887
+mean pack chars instead of 14,200. A pseudo-relevance expansion pass was measured on the
+probe and dropped (LongMemEval coverage fell from 5/6 to 4/6).
+
+Six paid runs (deepseek-flash, 4096 / 512 allowances, same ceilings):
+
+| lane | arm | run | judge / F1 | calls | prompt tokens (cached) | completion | CNY |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| LoCoMo | cortex-notes-stem-window | 51013493065 | F1 0.2815; correct 1/5 | 5 | 5,946 (4,992) | 711 | 0.0086 |
+| LoCoMo | cortex-notes-stem-concise | 51013494074 | F1 0.2800; correct 1/5 | 5 | 2,870 (1,664) | 1,372 | 0.0144 |
+| LoCoMo | cortex-notes-stem-window-concise | 51013498578 | F1 0.6381; correct 3/5 | 5 | 6,081 (0) | 577 | 0.0180 |
+| LoCoMo | cortex-memory-concise (transcript) | 51013498709 | F1 0.6286; correct 3/5 | 5 | 121,647 (120,704) | 873 | 0.0151 |
+| LongMemEval-S (+judge) | cortex-notes-stem-window | 51013501968 | judge 4/6; deterministic 3/6 | 12 | 6,008 (3,584) | 2,392 | 0.0259 |
+| LongMemEval-S (+judge) | cortex-notes-stem-window-concise | 51013499337 | judge 3/6; deterministic 1/6 | 12 | 5,867 (512) | 1,009 | 0.0202 |
+
+Reading. On LoCoMo the window alone lifts mean F1 from the R378 notes-stem 0.2370 to 0.2815,
+above the R376 transcript baseline 0.2696, with q3 restored by the neighbour turns (0.3429,
+correct on the session arm's 0.6667 in R378). The concise style alone yields 0.2800: it moves
+q0 to 1.0000 and q2 to 0.4000 by cutting the explanation penalty, but the model answers q1
+with the literal "yesterday" and q3 with "Start this new chapter" when the evidence holds a
+relative date or a question turn without its answer turn. Together they reach 0.6381 with 3
+of 5 correct: the window restores q3 (0.8571), the concise style makes the adversarial q4
+say "Not mentioned" (1.0000, accepted by the official category-5 scorer), q0 is 1.0000, and
+q1 remains 0 because the note still says "yesterday" instead of 7 May 2023. The transcript
+control with the same concise style (cortex-memory-concise) scores 0.6286: the style, not the
+memory, explains most of the transcript-arm gain from 0.2786.
+
+On LongMemEval-S the window arm scores judge 4/6; the concise style drops it to 3/6 (a terse
+"Not mentioned" reply fails the ported judge prompt on `75832dbd`). The two lanes therefore
+disagree on the answer style because their graders differ: token F1 rewards the shortest
+correct span, the LLM judge rewards a reply that names the gap. The six runs cost CNY 0.1022;
+the paid total since R373 is CNY 0.5378 (0.0835 + 0.0324 + 0.3197 + 0.1022). Fixture-sized
+mechanism readings (n = 6 / n = 5), not leaderboard cells; the next lever the data names is
+resolving relative dates at ingestion so a concise answer can state 7 May 2023.

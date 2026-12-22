@@ -9697,3 +9697,42 @@ lines / coupledShare 0.2830; eval 273 modules / 121,958 lines / 62 coupled.
   the stemmer and dual index. Coupling ledger: 415 modules / 162,057 lines / coupledShare
   0.2829; protocol 24 / 7,581 / 0, core 84 / 23,384 / 0, eval 274 / 122,229 / 62. Tests:
   11,040 (11,037 passed, 3 skipped), coverage 99.90 / 99.63 / 99.95 / 99.90.
+
+
+## R379 - Neighbour-window rendering, answer style and record-scoped recall
+
+- `eval/memory-lane-cortex-arm.ts`: the preset type gains `window?: number` and
+  `style?: 'plain' | 'concise'`; the registry grows to ten named arms (the six R378 arms
+  unchanged, plus `cortex-notes-stem-window`, `cortex-notes-stem-concise`,
+  `cortex-notes-stem-window-concise`, `cortex-memory-concise`). `laneChunkId(taskId, index)`
+  is the one place a chunk id is spelled. `renderWindowedPack(task, hits, window, maxChars)`
+  expands each turn-level hit by `window` turns on each side, clips the window at the hit's
+  session boundary, renders each turn once and stops before a line that would exceed the
+  budget; the returned ids name every rendered chunk. `cortexLanePack` takes
+  `granularity` and `window`: a session-granularity store has no neighbours, so a window on it
+  renders the plain pack. `answerStyleOf(arm)` reads the style from the arm name, the same way
+  `memoryArmLimitations` reads the limitations; the configuration limitation line appends
+  `window=N` and `style=concise` only for arms that set them, so R378 records stay byte
+  identical.
+- `eval/memory-lane-adapters.ts`: `AnswerStyle = 'plain' | 'concise'`,
+  `CONCISE_ANSWER_NOTE`, and a fourth `style` parameter on both prompt renderers. Absent style
+  renders exactly the old prompt; `concise` inserts the note line between the question and
+  `Answer:` in both evidence modes and both lanes.
+- `eval/memory-lane-dispatch.ts`: the prompt hash is computed with `answerStyleOf(spec.arm)`,
+  so the arm string in a record determines the prompt on replay as it determines the
+  limitations. No new record field is needed.
+- `eval/memory-lane-recall.ts`: `buildMemoryLaneRecallRecord(long, locomo, presets)` takes the
+  preset subset to measure (default: the whole registry) and `recordedRecallPresets(stored)`
+  reads the arms a stored record names, so the R378 record rebuilds its six arms while the
+  R379 record measures all ten. `RecallArmRecord` gains optional `window` and `style` fields,
+  written only for arms that set them.
+- A pseudo-relevance second pass (top-two-hit term expansion fused by reciprocal rank) was
+  implemented on the probe and removed: conversational turns' expansion terms are dominated by
+  dates and speaker names, and the pass turned LongMemEval `a2f3aa27` from 2/2 to 1/2 covered
+  evidence sessions while leaving LoCoMo at 4/5. The comment in the arm records the rejection.
+- `eval/__tests__/crossfit-arms-bin.test.ts`: the twenty-odd CLI cases now run through async
+  `execFile` instead of `execFileSync`; a worker blocked for ~58 seconds starved vitest's
+  progress RPC and ended a fully passing run with `Timeout calling "onTaskUpdate"`.
+- Coupling ledger: 415 modules / 162,227 lines / coupledShare 0.2829; protocol 24 / 7,581 / 0,
+  core 84 / 23,384 / 0, eval 274 / 122,399 / 62. Tests: 11,051 (11,048 passed, 3 skipped),
+  coverage 99.90 / 99.63 / 99.95 / 99.90. Bundle budget unchanged.

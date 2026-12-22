@@ -12804,3 +12804,38 @@ the transcript from the prompt so the notes are the only evidence the model sees
   steps run for any value other than `none`.
 - All nine R378 records replay offline with `pnpm eval:memory-lane-dispatch -- --check
   --record <name>`, and the check chain also runs the recall probe.
+
+
+## R379 - Neighbour-window packs and the concise answer style
+
+Two opt-in treatments join the memory arm table. Both are named presets, so a record's arm
+string still names one configuration and every earlier record replays unchanged.
+
+- `cortex-notes-stem-window` (turn, stem, 8 hits, 4000 chars, memory-only, window 1): beside
+  each retrieved turn the pack renders the turns immediately before and after it, clipped to
+  that turn's session. A conversation's answer turn rarely repeats the question's words
+  ("Anything you're excited for in the adoption process?" is followed by "I'm thrilled to make
+  a family for kids who need one"), so the question turn alone is a question the notes cannot
+  answer. The pack ids name every turn whose statement is rendered, so the recall probe stays
+  an exact statement about the pack's text.
+- `cortex-notes-stem-concise` and `cortex-notes-stem-window-concise`: the same arms with a
+  concise answer request. LoCoMo's official metric is a token F1 against a short gold phrase,
+  and R378's answers stated the right fact in a full sentence and lost 0.15 to 0.67 F1 to
+  explanation. The concise prompt adds one sentence above `Answer:` ("Answer with only the
+  shortest words or phrase that answers the question, taken from the text above. Do not write
+  a sentence or explanation.") and leaves every other line unchanged.
+- `cortex-memory-concise` (turn, surface, transcript, concise): the transcript control for the
+  style alone, so the style effect is read against a transcript arm rather than against a
+  different memory configuration.
+- `pnpm eval:memory-lane-recall -- --write --record poc-memory-lane-recall-r379` writes the
+  probe over all ten presets. `--check` rebuilds exactly the arms a stored record names, so the
+  six-arm R378 record still verifies byte for byte.
+- `memory-lanes.yml` `memory_layer` accepts the four new preset names; the same ceiling (24
+  calls, CNY 3) and the same replay-before-upload step apply.
+
+Reading the two levers: the window is a memory-use change (what context a hit is read with),
+the concise style is an answer-format change (what shape the reply takes). On LoCoMo the
+window plus concise style reaches mean F1 0.6381 with 3 of 5 correct at 6,081 prompt tokens
+and CNY 0.0180, against the R376 transcript baseline 0.2696; on LongMemEval-S the concise
+style costs a judge point (4/6 to 3/6) because a terse "Not mentioned" loses the judge's
+wording check. Treat the style as a per-lane setting, not a global one.

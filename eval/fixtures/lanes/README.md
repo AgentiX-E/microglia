@@ -96,3 +96,37 @@ readings against the R376 baseline records, not leaderboard cells.
 All nine records replay byte for byte from the committed fixtures with no key and no store, and
 run in `pnpm check`. They are fixture-sized mechanism readings of the negative effect of notes-only
 evidence, not leaderboard cells.
+
+## Neighbour-window and concise-answer records (R379)
+
+- `poc-memory-lane-recall-r379.json` (39,443 bytes, sha256 `9c49b281e602`) is the offline evidence
+  recall probe over all ten presets of `CORTEX_ARM_PRESETS` (the six R378 arms plus four R379 arms).
+  New readings: LongMemEval-S `cortex-notes-stem-window` covers 5/6 tasks, 7/8 refs (0.8750) at
+  3,151 mean pack chars; LoCoMo `cortex-notes-stem-window` covers 4/5 tasks, 4/6 refs (0.6667) at
+  3,887 mean pack chars, the same coverage as `cortex-notes-session-stem` (14,200 mean pack chars)
+  for 27% of the prompt. A pseudo-relevance second pass was measured on the probe and dropped: it
+  kept LoCoMo at 4/5 and turned LongMemEval `a2f3aa27` from 2/2 to 1/2 covered evidence sessions.
+- LoCoMo `cortex-notes-stem-window` (run 51013493065, plain answer style): 1/5 correct, mean F1
+  0.2815, 5,946 prompt tokens (4,992 cached), CNY 0.0086. Mean F1 now exceeds the R376 transcript
+  baseline 0.2696 without the transcript in the prompt.
+- LoCoMo `cortex-notes-stem-concise` (run 51013494074): 1/5 correct, mean F1 0.2800, CNY 0.0144.
+  The concise instruction alone moves q0 from 0.6667 to 1.0000 and q2 from 0 to 0.4000, but the
+  model answers q1 with the literal "yesterday" and q3 with "Start this new chapter": an unresolved
+  relative date and a hit whose question turn was retrieved without its answer turn.
+- LoCoMo `cortex-notes-stem-window-concise` (run 51013498578): 3/5 correct, mean F1 0.6381, 6,081
+  prompt tokens, CNY 0.0180. The window restores q3 (0.8571) and the concise style makes the
+  adversarial q4 answer "Not mentioned" (1.0000), which the official category-5 scorer accepts.
+- LoCoMo `cortex-memory-concise` (run 51013498709, transcript plus pack in the prompt): 3/5
+  correct, mean F1 0.6286, 121,647 prompt tokens (120,704 cached), CNY 0.0151. The transcript
+  control isolates the style: 0.6286 against the R377 `cortex-memory` 0.2786 at the same setting
+  except the answer request.
+- LongMemEval-S `cortex-notes-stem-window` (run 51013501968, judge): judge 4/6 (3 deterministic),
+  6,008 prompt tokens, CNY 0.0259.
+- LongMemEval-S `cortex-notes-stem-window-concise` (run 51013499337, judge): judge 3/6 (1
+  deterministic), 5,867 prompt tokens, CNY 0.0202. The concise style helps the token-F1 lane and
+  costs a judge point on this fixture (answer "Not mentioned" to a task whose answer the judge
+  expects in words), so the style is a per-lane setting, never a global one.
+
+All seven records replay byte for byte from the committed fixtures with no key and no store, and
+run in `pnpm check`. Six paid runs cost CNY 0.1022 in total; they are fixture-sized mechanism
+readings, not leaderboard cells.

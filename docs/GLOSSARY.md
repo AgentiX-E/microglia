@@ -5693,3 +5693,12 @@ clear it, while five of six primary tests are significant after Holm.
 - **evidence reference** - a task's gold turn id (LoCoMo `D#:#`) or answer-session id (LongMemEval); the recall probe counts a reference as covered when its turn is inside the rendered pack.
 - **evidence-recall probe** - the offline measurement over both committed fixtures that reports covered tasks and covered references per lane and preset; it uses no model and no key.
 - **pack attribution** - the chunk-to-turn map kept when a session statement is rendered, which lets the probe resolve a pack id back to the evidence turns it contains.
+
+
+## R379 - Window and answer-style terms
+
+- **neighbour window** - the `window` field of a turn-level arm preset: turns rendered on both sides of each hit, clipped to the hit's own session and deduplicated across hits.
+- **windowed pack** - the pack `renderWindowedPack` renders: hit turns plus their neighbours in best-hit order, with ids naming every rendered chunk.
+- **concise answer style** - the `style: concise` arm setting that adds one sentence above `Answer:` asking for the shortest answering phrase; absent is `plain`, the R377/R378 prompt.
+- **answer style** - the prompt's requested reply shape, derived from the arm name on replay (`answerStyleOf`), never a separate record field.
+- **record-scoped recall** - the recall check's rule of rebuilding exactly the arms a stored record names, so a record written before a later arm existed still verifies byte for byte.
