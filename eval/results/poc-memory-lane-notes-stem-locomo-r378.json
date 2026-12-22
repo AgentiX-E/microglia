@@ -1,0 +1,240 @@
+{
+  "schema": "microglia.memory-lane-dispatch/1",
+  "metric": "memory-lane-dispatch@ceiling-replay/1",
+  "lane": "locomo10",
+  "arm": "cortex-notes-stem",
+  "evidence": "memory-only",
+  "model": "deepseek-flash",
+  "judge": false,
+  "ceiling": {
+    "calls": 24,
+    "cny": 3,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "answerMaxTokens": 4096,
+    "judgeMaxTokens": 512
+  },
+  "fixture": {
+    "sha256": "309dcd141547620436aee37e469e3f73784b89e8a91ce1556bcfb42f34f5bf03",
+    "tasks": 5
+  },
+  "planned": 5,
+  "dispatched": 5,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "conv-26:q0",
+      "promptSha256": "71b23b30c1c437522656ad5e06a0eff26ca40d51da5caf43e978d8f80b5d30b7",
+      "pack": {
+        "rendered": "- [D1:17 @ 1:56 pm on 8 May, 2023] Caroline: Totally agree, Mel. Relaxing and expressing ourselves is key. Well, I'm off to go do some research.\n- [D2:8 @ 1:14 pm on 25 May, 2023] Caroline: Researching adoption agencies — it's been a dream to have a family and give a loving home to kids who need it.\n- [D17:8 @ 10:31 am on 13 October, 2023] Melanie: Thanks for the tip, Caroline. Doing research and readying myself emotionally makes sense. I'll do that. BTW, recently I had a setback. Last month I got hurt and had to take a break from pottery, which I use for self-expression and peace.\n- [D10:15 @ 8:56 pm on 20 July, 2023] Caroline: Cool! What did it look like?\n- [D15:13 @ 3:19 pm on 28 August, 2023] Caroline: Wow! Did you see that band?\n- [D14:3 @ 1:33 pm on 25 August, 2023] Caroline: Thanks, Melanie! That plate is awesome! Did you make it?\n- [D17:7 @ 10:31 am on 13 October, 2023] Caroline: Yep! Do your research and find an adoption agency or lawyer. They'll help with the process and provide all the info. Gather documents like references, financial info and medical checks. Don't forget to prepare emotionally, since the wait can be hard. It's all worth it in the end though.\n- [D16:17 @ 12:09 am on 13 September, 2023] Caroline: Whoa, Mel, that sign looks serious. Did anything happen?",
+        "ids": [
+          "conv-26:q0#m0016",
+          "conv-26:q0#m0025",
+          "conv-26:q0#m0361",
+          "conv-26:q0#m0205",
+          "conv-26:q0#m0318",
+          "conv-26:q0#m0273",
+          "conv-26:q0#m0360",
+          "conv-26:q0#m0350"
+        ]
+      },
+      "answer": {
+        "reply": "Caroline researched adoption agencies.",
+        "usage": {
+          "promptTokens": 455,
+          "cachedTokens": 0,
+          "completionTokens": 22
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": true,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0.6666666666666666,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "conv-26:q1",
+      "promptSha256": "0ec69753ec3f8058dcfaed9a2b34666a0fb2404c1428c80ac68cc892ed70bff3",
+      "pack": {
+        "rendered": "- [D1:3 @ 1:56 pm on 8 May, 2023] Caroline: I went to a LGBTQ support group yesterday and it was so powerful.\n- [D10:5 @ 8:56 pm on 20 July, 2023] Caroline: Thanks, Melanie! It's awesome to have our own platform to be ourselves and support others' rights. Our group, 'Connected LGBTQ Activists', is made of all kinds of people investing in positive changes. We have regular meetings, plan events and campaigns, to get together and support each other.\n- [D4:15 @ 10:37 am on 27 June, 2023] Caroline: Thanks, Melanie. It really mattered. My own journey and the support I got made a huge difference. Now I want to help people go through it too. I saw how counseling and support groups improved my life, so I started caring more about mental health and understanding myself. Now I'm passionate about creating a safe, inviting place for people to grow.\n- [D10:3 @ 8:56 pm on 20 July, 2023] Caroline: Hey Mel! A lot's happened since we last chatted - I just joined a new LGBTQ activist group last Tues. I'm meeting so many cool people who are as passionate as I am about rights and community support. I'm giving my voice and making a real difference, plus it's fulfilling in so many ways. It's just great, you know?\n- [D1:7 @ 1:56 pm on 8 May, 2023] Caroline: The support group has made me feel accepted and given me courage to embrace myself.\n- [D12:1 @ 1:50 pm on 17 August, 2023] Caroline: Hey Mel! How're ya doin'? Recently, I had a not-so-great experience on a hike. I ran into a group of religious conservatives who said something that really upset me. It made me think how much work we still have to do for LGBTQ rights. It's been so helpful to have people around me who accept and support me, so I know I'll be ok!\n- [D8:19 @ 1:51 pm on 15 July, 2023] Caroline: Yes, I did. It was amazing! I felt so accepted and happy, just being around people who accepted and celebrated me. It's definitely a top memory. [image: a photo of a group of people holding up signs and smiling]\n- [D2:12 @ 1:14 pm on 25 May, 2023] Caroline: I chose them 'cause they help LGBTQ+ folks with adoption. Their inclusivity and support really spoke to me.",
+        "ids": [
+          "conv-26:q1#m0002",
+          "conv-26:q1#m0195",
+          "conv-26:q1#m0072",
+          "conv-26:q1#m0193",
+          "conv-26:q1#m0006",
+          "conv-26:q1#m0232",
+          "conv-26:q1#m0153",
+          "conv-26:q1#m0029"
+        ]
+      },
+      "answer": {
+        "reply": "Caroline went to the LGBTQ support group on **May 7, 2023** (she mentioned it the next day, May 8, 2023).",
+        "usage": {
+          "promptTokens": 636,
+          "cachedTokens": 0,
+          "completionTokens": 142
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0.2857142857142857,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "conv-26:q2",
+      "promptSha256": "69d522f7b9d046e719264091caee3d59aa1a7f94ba58d1982f41f26c37eb5323",
+      "pack": {
+        "rendered": "- [D4:14 @ 10:37 am on 27 June, 2023] Melanie: Woah, Caroline, it sounds like you're doing some impressive work. It's inspiring to see your dedication to helping others. What motivated you to pursue counseling?\n- [D18:7 @ 6:55 pm on 20 October, 2023] Melanie: Thanks! They were scared but we reassured them and explained their brother would be OK. They're tough kids.\n- [D7:8 @ 4:33 pm on 12 July, 2023] Melanie: Caroline, so glad you got the support! Your experience really brought you to where you need to be. You're gonna make a huge difference! This book I read last year reminds me to always pursue my dreams, just like you are doing!🌟 [image: a photography of a book cover with a gold coin on it]\n- [D10:20 @ 8:56 pm on 20 July, 2023] Melanie: I'll never forget the day my youngest took her first steps. Seeing her wobble as she took those initial steps really put into perspective how fleeting life is and how lucky I am to be able to share these moments.\n- [D13:7 @ 3:31 pm on 23 August, 2023] Caroline: That's so funny! I used to go horseback riding with my dad when I was a kid, we'd go through the fields, feeling the wind. It was so special. I've always had a love for horses!\n- [D11:10 @ 2:24 pm on 14 August, 2023] Caroline: My art is about expressing my trans experience. It's my way of showing my story and helping people understand the trans community. [image: a photo of a painting of a woman with a cow in her lap]\n- [D8:8 @ 1:51 pm on 15 July, 2023] Melanie: Thanks, Caroline! We both helped with the painting - it was great bonding over it and chatting about nature. We found these lovely flowers. Appreciating the small things in life, too. [image: a photo of a field of purple flowers with green leaves]\n- [D7:11 @ 4:33 pm on 12 July, 2023] Caroline: I loved \"Becoming Nicole\" by Amy Ellis Nutt. It's a real inspiring true story about a trans girl and her family. It made me feel connected and gave me a lot of hope for my own path. Highly recommend it for sure! [image: a photo of a dog sitting in a boat on the water]",
+        "ids": [
+          "conv-26:q2#m0071",
+          "conv-26:q2#m0386",
+          "conv-26:q2#m0115",
+          "conv-26:q2#m0210",
+          "conv-26:q2#m0259",
+          "conv-26:q2#m0224",
+          "conv-26:q2#m0142",
+          "conv-26:q2#m0118"
+        ]
+      },
+      "answer": {
+        "reply": "Caroline would likely pursue education in fields related to **counseling/helping others** and **art**, especially art connected to **trans experience and advocacy**. Trans studies or gender studies could also be plausible given her focus on the trans community.",
+        "usage": {
+          "promptTokens": 628,
+          "cachedTokens": 0,
+          "completionTokens": 308
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "conv-26:q3",
+      "promptSha256": "1510200fc08f641daa428657fc85c5a76f321b45695d411e35c01b14979359c3",
+      "pack": {
+        "rendered": "- [D2:13 @ 1:14 pm on 25 May, 2023] Melanie: That's great, Caroline! Loving the inclusivity and support. Anything you're excited for in the adoption process?\n- [D17:3 @ 10:31 am on 13 October, 2023] Caroline: Thanks, Melanie! I'm stoked to start this new chapter. It's been a dream to adopt and provide a safe, loving home for kids who need it. Do you have any experience with adoption, or know anyone who's gone through the process?\n- [D17:4 @ 10:31 am on 13 October, 2023] Melanie: Yeah, a buddy of mine adopted last year. It was a long process, but now they're super happy with their new kid. Makes me feel like maybe I should do it too!\n- [D19:1 @ 9:55 am on 22 October, 2023] Caroline: Woohoo Melanie! I passed the adoption agency interviews last Friday! I'm so excited and thankful. This is a big move towards my goal of having a family.\n- [D17:7 @ 10:31 am on 13 October, 2023] Caroline: Yep! Do your research and find an adoption agency or lawyer. They'll help with the process and provide all the info. Gather documents like references, financial info and medical checks. Don't forget to prepare emotionally, since the wait can be hard. It's all worth it in the end though.\n- [D17:1 @ 10:31 am on 13 October, 2023] Caroline: Hey Mel, what's up? Long time no see! I just contacted my mentor for adoption advice. I'm ready to be a mom and share my love and family. It's a great feeling. Anything new with you? Anything exciting going on?\n- [D13:16 @ 3:31 pm on 23 August, 2023] Melanie: Wow, Caroline! That's amazing. You really care about being real and helping others. Wishing you the best on your adoption journey!\n- [D2:7 @ 1:14 pm on 25 May, 2023] Melanie: Thanks, Caroline. It's still a work in progress, but I'm doing my best. My kids are so excited about summer break! We're thinking about going camping next month. Any fun plans for the summer?",
+        "ids": [
+          "conv-26:q3#m0030",
+          "conv-26:q3#m0356",
+          "conv-26:q3#m0357",
+          "conv-26:q3#m0404",
+          "conv-26:q3#m0360",
+          "conv-26:q3#m0354",
+          "conv-26:q3#m0268",
+          "conv-26:q3#m0024"
+        ]
+      },
+      "answer": {
+        "reply": "Caroline is excited to start a new chapter and provide a safe, loving home for kids who need it. She’s also excited and thankful after passing the adoption agency interviews, seeing it as a big step toward her goal of having a family.",
+        "usage": {
+          "promptTokens": 581,
+          "cachedTokens": 0,
+          "completionTokens": 278
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0.23255813953488372,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "conv-26:q4",
+      "promptSha256": "77decb47110c29fe2ea93dc632e4d3541bd9ad4c19c8e1aa9167fa358b2cf304",
+      "pack": {
+        "rendered": "- [D19:11 @ 9:55 am on 22 October, 2023] Caroline: Thanks, Melanie. Your support really means a lot. This journey has been amazing and I'm grateful I get to share it and help others with theirs. It's a real gift. [image: a photo of a clock with a green and yellow design on it]\n- [D4:3 @ 10:37 am on 27 June, 2023] Caroline: Thanks, Melanie! This necklace is super special to me - a gift from my grandma in my home country, Sweden. She gave it to me when I was young, and it stands for love, faith and strength. It's like a reminder of my roots and all the love and support I get from my family.\n- [D19:13 @ 9:55 am on 22 October, 2023] Caroline: Glad you agree, Caroline. Appreciate the support of those close to me. Their encouragement made me who I am.\n- [D7:15 @ 4:33 pm on 12 July, 2023] Caroline: That's so nice! What pet do you have?\n- [D7:21 @ 4:33 pm on 12 July, 2023] Caroline: Wow! What got you into running?\n- [D7:27 @ 4:33 pm on 12 July, 2023] Caroline: Glad it helped ya, Melanie!\n- [D10:15 @ 8:56 pm on 20 July, 2023] Caroline: Cool! What did it look like?\n- [D15:13 @ 3:19 pm on 28 August, 2023] Caroline: Wow! Did you see that band?",
+        "ids": [
+          "conv-26:q4#m0414",
+          "conv-26:q4#m0060",
+          "conv-26:q4#m0416",
+          "conv-26:q4#m0122",
+          "conv-26:q4#m0128",
+          "conv-26:q4#m0134",
+          "conv-26:q4#m0205",
+          "conv-26:q4#m0318"
+        ]
+      },
+      "answer": {
+        "reply": "The notes don’t mention a gift from Caroline’s grandpa. They only mention a special necklace given to her by her grandma in Sweden.",
+        "usage": {
+          "promptTokens": 435,
+          "cachedTokens": 0,
+          "completionTokens": 147
+        },
+        "band": "peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    }
+  ],
+  "totals": {
+    "tasks": 5,
+    "planned": 5,
+    "dispatched": 5,
+    "skipped": 0,
+    "answered": 5,
+    "parseFailures": 0,
+    "correct": 1,
+    "accuracy": 0.2,
+    "deterministicCorrect": 1,
+    "judgeCorrect": null,
+    "metricMean": 0.237,
+    "calls": 5,
+    "promptTokens": 2735,
+    "cachedTokens": 0,
+    "completionTokens": 897,
+    "usd": 0.0019,
+    "cny": 0.0137
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "judgeComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell",
+    "LongMemEval-S official scoring is an LLM judge; --judge sends the ported prompt to the dispatch model, which is recorded but is not the official judge",
+    "LoCoMo is scored with the official deterministic F1 at the declared 0.5 threshold and sends no judge call",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it",
+    "the cortex arm ingests one verbatim memory item per transcript turn (no model call) and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store",
+    "cortex's admission gate decides which rows are visible: an item whose value is under the gate is withheld at open, and the pack reflects the rows that survived",
+    "the transcript is withheld in this arm: the rendered memory notes are the only evidence the answer sees",
+    "the arm is a treatment, not a leaderboard cell: the fixture is a six-question and five-question excerpt, so a delta between arms is a mechanism reading at that size",
+    "this arm's configuration: granularity=turn retrieval=stemmed limit=8 maxChars=4000"
+  ]
+}

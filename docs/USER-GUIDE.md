@@ -12770,3 +12770,37 @@ and asks that memory for notes before each question.
   against cortex's own SQLite storage and admission gate.
 - Both R377 records replay with `pnpm eval:memory-lane-dispatch -- --check --record <name>`
   and are part of `pnpm check`.
+
+
+## R378 - Retrieval presets, notes-only evidence and the recall probe
+
+The memory lane runner now exposes the two changes the R377 numbers pointed at: a coarser
+memory unit and a stemmed retrieval ranking, both opt-in, plus an evidence mode that removes
+the transcript from the prompt so the notes are the only evidence the model sees.
+
+- `--memory` takes `none`, `cortex` (the R377 arm) or any named preset:
+  `cortex-memory` (turn, surface, 8 hits, 4000 chars, transcript), `cortex-memory-session`
+  (session, surface, 4, 16000, transcript), `cortex-notes` (turn, surface, 8, 4000,
+  memory-only), `cortex-notes-stem` (turn, stem, 8, 4000, memory-only), `cortex-notes-session`
+  (session, surface, 4, 16000, memory-only) and `cortex-notes-session-stem` (session, stem, 4,
+  16000, memory-only). A misspelling throws before the first paid call.
+- `memory-only` prompt mode replaces the conversation history with a `Memory notes:` block
+  (an empty pack renders `(no notes were retrieved)`); the record stores `"evidence":
+  "memory-only"` and replay restores it. The no-memory baseline arm cannot withhold the
+  transcript.
+- Session granularity writes one memory per session instead of one per turn, so a session
+  that holds the answer cannot be cut out by a turn-level budget. Packs stay bounded by the
+  same character budget (default 16000 for the session presets).
+- Retrieval stemming is a store option: `RecallQuery.stemming` (HTTP `stemming=true|false`,
+  anything else is refused) selects a Porter-stemmed posting list for candidates, document
+  frequency and term frequencies; absent means the previous surface ranking, so existing
+  callers see no change. The stemmer lives in `protocol/stem.ts` and is the same one the
+  LoCoMo official F1 normalizer uses.
+- `pnpm eval:memory-lane-recall -- --write --record poc-memory-lane-recall-r378` builds the
+  offline evidence-recall probe over both committed fixtures (no key, no model, no network);
+  `-- --check --record <name>` re-runs it and requires a byte-for-byte rebuild. It reports, per
+  lane and preset, how many tasks and evidence references appear in the rendered pack.
+- `memory-lanes.yml` accepts every preset name in `memory_layer`; the cortex clone and build
+  steps run for any value other than `none`.
+- All nine R378 records replay offline with `pnpm eval:memory-lane-dispatch -- --check
+  --record <name>`, and the check chain also runs the recall probe.

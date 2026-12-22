@@ -9657,3 +9657,40 @@ byte unchanged. `bin/memory-lane-dispatch.ts` adds `--memory none|cortex`. `memo
 adds `memory_layer` and a conditional cortex clone/install/build step (45 minute job limit).
 Fixture README records the two cortex-arm records. Coupling ledger: 413 modules / 161,471
 lines / coupledShare 0.2830; eval 273 modules / 121,958 lines / 62 coupled.
+
+
+## R378 - shared stemmer, dual-postings index, presets and the recall probe
+
+- `protocol/stem.ts` (new, 3 tests, 100% four dimensions) holds the Porter stemmer in its
+  NLTK_EXTENSIONS mode and exports `stemToken`; `protocol/domain.ts` re-exports it. The eval
+  adapter deleted its private copy and re-exports the same function as `porterStem`, so the
+  LoCoMo answer normalizer and the store rank on one stemmer.
+- `memory/lexical-index.ts` keeps two posting lists per term, surface and stemmed, each with its
+  own document frequency, length table and candidate set; `candidates`, `documentFrequency`
+  and `tokensOf` take an explicit mode. `memory/store.ts` picks `mode = query.stemming === true
+  ? 'stem' : 'surface'` and stems the query terms only in stem mode. `protocol/types.ts` adds
+  `RecallQuery.stemming?: boolean`; `protocol/recall-query.ts` parses `stemming` from the
+  request and reports `stemming is not true or false` for any other spelling.
+- `eval/memory-lane-cortex-arm.ts` grows the preset table `CORTEX_ARM_PRESETS` (six arms,
+  `granularity: turn|session`, `stemming`, `limit`, `maxChars`, `evidence: transcript|memory-only`),
+  `cortexArmPresetOf`, `memoryArmLimitations(arm)` and `CortexLaneArm { name, evidence, packFor,
+  close }`. Session arms render each session's turns into one statement (`laneChunks` keeps the
+  trace from the chunk to the turn and session ids), so the pack can be attributed back to
+  evidence turns. `openCortexLaneArm` takes an optional preset.
+- `eval/memory-lane-adapters.ts` adds `MemoryLaneEvidence`, `renderMemoryOnlyNotes(pack)` and
+  an `evidence` parameter on both prompt renderers; the memory-only prompt replaces the
+  conversation history with a `Memory notes:` block. `eval/memory-lane-dispatch.ts` threads
+  `DispatchSpec.evidence`, `MemoryLaneArm.evidence`, `MemoryLaneDispatchRecord.evidence` and
+  `checkedEvidence`, rejects `memory-only` on the baseline arm, stores the field only for
+  memory-only records and passes it back through replay.
+- `eval/memory-lane-recall.ts` (new, 8 tests, 100% four dimensions) opens one store per lane
+  and granularity, ingests the task at that granularity and measures whether each evidence
+  reference is present in the rendered pack; it writes `microglia.memory-lane-recall/1`
+  (`memory-lane-recall@evidence-coverage/1`). `bin/memory-lane-recall.ts` provides `--write`,
+  `--check` and `--record`. The record is replayed in `pnpm check` and four readout lines are
+  asserted in `host-arms.yml`.
+- Workflow: `memory-lanes.yml` `memory_layer` lists all presets and clones cortex for any value
+  other than `none`. Bundle budget: core 78750 raw / 26600 gzip (measured 78483 / 26342) for
+  the stemmer and dual index. Coupling ledger: 415 modules / 162,034 lines / coupledShare
+  0.2829; protocol 24 / 7,581 / 0, core 84 / 23,361 / 0, eval 274 / 122,229 / 62. Tests:
+  11,038 (11,035 passed, 3 skipped), coverage 99.90 / 99.63 / 99.95 / 99.90.

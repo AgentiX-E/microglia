@@ -5682,3 +5682,14 @@ clear it, while five of six primary tests are significant after Holm.
 - **strict memory choice** - `--memory` accepts only `none`, `cortex` or empty; every other spelling throws before the first paid call.
 - **cortex admission gate** - cortex's value threshold (0.5) applied when the `CortexJournal` loads rows; a row beneath it is withheld from the pack.
 - **replayed pack** - the rendered notes and ids stored with each item so the prompt hash can be recomputed with no store and no key.
+
+
+## R378 - retrieval and evidence terms
+
+- **stemming** - the opt-in `RecallQuery.stemming` flag (HTTP `stemming=true|false`) that ranks documents with Porter-stemmed terms instead of surface terms; absent means surface, so old rankings are unchanged.
+- **session granularity** - one memory per conversation session instead of one per turn; the memory carries every turn of that session, so a session holding the answer is retrieved whole.
+- **notes-only evidence** - the `memory-only` mode where the prompt contains the rendered pack and no conversation history; the record carries `evidence: "memory-only"` and replay restores it.
+- **memory arm preset** - a named row of the arm table (`cortex-notes-session-stem` and the other five) fixing granularity, retrieval mode, hit limit, character budget and evidence mode.
+- **evidence reference** - a task's gold turn id (LoCoMo `D#:#`) or answer-session id (LongMemEval); the recall probe counts a reference as covered when its turn is inside the rendered pack.
+- **evidence-recall probe** - the offline measurement over both committed fixtures that reports covered tasks and covered references per lane and preset; it uses no model and no key.
+- **pack attribution** - the chunk-to-turn map kept when a session statement is rendered, which lets the probe resolve a pack id back to the evidence turns it contains.

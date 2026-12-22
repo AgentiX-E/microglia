@@ -69,3 +69,30 @@ the current check chain.
 Both records store each item's rendered pack and ids, replay byte for byte from the committed
 fixtures with no key and no store, and run in `pnpm check`. They are fixture-sized mechanism
 readings against the R376 baseline records, not leaderboard cells.
+
+## Retrieval probe and negative-effect records (R378)
+
+- `poc-memory-lane-recall-r378.json` (23,920 bytes, sha256 `133888fada3e`) is the offline
+  evidence-recall probe built from the two committed fixtures: for each lane it ingests the
+  conversation at turn and session granularity into a cortex-backed store and measures whether
+  the rendered pack contains each task's evidence turns. No model and no key are used.
+  LongMemEval-S: turn/surface 4/6 tasks 6/8 refs (0.7500), turn/stem 5/6 7/8 (0.8750),
+  session 6/6 8/8 (1.0000). LoCoMo: turn/surface 2/5 2/6 (0.3333), turn/stem 3/5 3/6 (0.5000),
+  session/surface 3/5 3/6 (0.5000), session/stem 4/5 4/6 (0.6667).
+- Four notes-only LoCoMo dispatches (`cortex-notes`, `cortex-notes-stem`, `cortex-notes-session`,
+  `cortex-notes-session-stem`; runs 50992170918, 50992179126, 50992183436, 50992187872):
+  the prompt carries the rendered notes and no conversation history. Official mean F1 is
+  0.1195, 0.2370, 0.1873 and 0.2310, all below the R376 transcript baseline 0.2696; correct
+  answers stay at 0 to 1 of 5. Costs are CNY 0.0310, 0.0137, 0.0518 and 0.0324.
+- Three LongMemEval-S dispatches: notes-only `cortex-notes` and `cortex-notes-session-stem`
+  (runs 50992155164, 50992162276) and transcript `cortex-memory-session` (run 50992166939).
+  Judge is 4/6, 5/6 and 5/6 with 2, 2 and 3 deterministic passes, against the R377 transcript
+  arm 5/6. Notes-only session+stem reaches the transcript judge score with 10,783 prompt tokens
+  instead of 20,121 and CNY 0.0439 instead of 0.0605.
+- The LoCoMo transcript `cortex-memory-session` record (run 50992192094) answers 5/5 with
+  mean F1 0.2915 at CNY 0.0590 and 139,293 prompt tokens, the cost of keeping the full
+  conversation history in the prompt.
+
+All nine records replay byte for byte from the committed fixtures with no key and no store, and
+run in `pnpm check`. They are fixture-sized mechanism readings of the negative effect of notes-only
+evidence, not leaderboard cells.

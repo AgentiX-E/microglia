@@ -1160,3 +1160,51 @@ flip, higher cost) and a +0.0090 mean F1 move on LoCoMo with the same threshold-
 With n = 6 and n = 5 and the full transcript already in the prompt, neither is a benefit claim;
 the fixture exists to prove the arm, the record and the replay. The two R377 runs cost CNY
 0.0324 in total; the paid total since R373 is CNY 0.1159 (R376 0.0835 + R377 0.0324).
+
+
+## R378 - Evidence recall, notes-only arms and the negative effect
+
+Three parts, all on the committed fixtures (n = 6 LongMemEval-S tasks, n = 5 LoCoMo tasks)
+with `deepseek-flash` and the same 4096 / 512 answer and judge allowances.
+
+The offline probe (`poc-memory-lane-recall-r378`, no model, no key) measures whether each
+preset's rendered pack contains the task's evidence turns:
+
+| lane | preset (granularity / retrieval) | covered tasks | covered refs | coverage | mean hits | mean pack chars |
+| --- | --- | --- | --- | --- | --- | --- |
+| LongMemEval-S | turn / surface | 4/6 | 6/8 | 0.7500 | 2.17 | 2,423 |
+| LongMemEval-S | turn / stem | 5/6 | 7/8 | 0.8750 | 2.33 | 2,487 |
+| LongMemEval-S | session / surface or stem | 6/6 | 8/8 | 1.0000 | 1.33 | 6,558 |
+| LoCoMo | turn / surface | 2/5 | 2/6 | 0.3333 | 8.00 | 1,672 |
+| LoCoMo | turn / stem | 3/5 | 3/6 | 0.5000 | 8.00 | 1,696 |
+| LoCoMo | session / surface | 3/5 | 3/6 | 0.5000 | 3.40 | 13,957 |
+| LoCoMo | session / stem | 4/5 | 4/6 | 0.6667 | 3.60 | 14,200 |
+
+Eight paid runs (four notes-only LoCoMo, two notes-only LongMemEval-S, one transcript
+session arm per lane):
+
+| lane | arm | run | judge / F1 | calls | prompt tokens (cached) | completion | CNY |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| LoCoMo | cortex-notes | 50992170918 | F1 0.1195; correct 0/5 | 5 | 2,667 (256) | 2,975 | 0.0310 |
+| LoCoMo | cortex-notes-stem | 50992179126 | F1 0.2370; correct 1/5 | 5 | 2,735 (0) | 897 | 0.0137 |
+| LoCoMo | cortex-notes-session | 50992183436 | F1 0.1873; correct 1/5 | 5 | 20,448 (0) | 872 | 0.0518 |
+| LoCoMo | cortex-notes-session-stem | 50992187872 | F1 0.2310; correct 1/5 | 5 | 20,727 (9,472) | 918 | 0.0324 |
+| LoCoMo | cortex-memory-session (transcript) | 50992192094 | F1 0.2915; correct 1/5 | 5 | 139,293 (118,400) | 1,036 | 0.0590 |
+| LongMemEval-S (+judge) | cortex-notes | 50992155164 | judge 4/6; deterministic 2/6 | 12 | 5,269 (0) | 1,880 | 0.0274 |
+| LongMemEval-S (+judge) | cortex-notes-session-stem | 50992162276 | judge 5/6; deterministic 2/6 | 12 | 10,783 (128) | 2,427 | 0.0439 |
+| LongMemEval-S (+judge) | cortex-memory-session (transcript) | 50992166939 | judge 5/6; deterministic 3/6 | 12 | 20,121 (8,192) | 3,959 | 0.0605 |
+
+Reading. On LoCoMo every notes-only arm scores below the R376 transcript baseline (mean F1
+0.2696): 0.1195, 0.2370, 0.1873, 0.2310, with correct answers at 0 to 1 of 5. The probe
+explains the gap on the turn arms: the answer turns for q0, q2 and q3 are far down a
+surface ranking (ranks 132 of 348, 54 of 55 and 173 in a direct store diagnostic) and
+stemming recovers q0 but not q2 or q3. Session granularity recovers q3, while its longer
+packs dilute q0. On LongMemEval-S notes-only session+stem restores the judge 5/6 the
+transcript arms score, taking 10,783 prompt tokens instead of 20,121 and CNY 0.0439 instead
+of 0.0605; notes-only turn/surface loses one task (`edced276`, the Hawaii days), and all five
+arms miss `a2f3aa27` (a knowledge update the model answers 1,250 instead of 1,300). The
+honest summary is that better memory unit and ranking remove most of the retrieval loss on
+LongMemEval, while on LoCoMo the notes-only treatment is still a net negative: verbatim
+turn memories are not yet a substitute for the transcript. The eight runs cost CNY 0.3197;
+the paid total since R373 is CNY 0.4356 (0.0835 + 0.0324 + 0.3197). These are fixture-sized
+mechanism readings, not leaderboard cells.
