@@ -573,7 +573,7 @@ describe('record builder over synthetic fixtures', () => {
     expect(memoryLaneDispatchLines(record)).toEqual([
       `[memory-lane-dispatch] lane=longmemeval-s arm=${DISPATCH_ARM_EMPTY} model=deepseek-flash judge=false`,
       '[memory-lane-dispatch] ceiling calls=24 cny=3.0000 cnyPerUsd=7.2',
-      '[memory-lane-dispatch] generation answerMaxTokens=1024 judgeMaxTokens=512',
+      '[memory-lane-dispatch] generation answerMaxTokens=4096 judgeMaxTokens=512',
       `[memory-lane-dispatch] fixture sha256=${sha(text)} tasks=1 planned=1 dispatched=1 skipped=0 stop=completed`,
       '[memory-lane-dispatch] items answered=1 parseFailures=0 correct=1 accuracy=1.0000 deterministicCorrect=1 judgeCorrect=null metricMean=null',
       '[memory-lane-dispatch] spend calls=1 promptTokens=1000 cachedTokens=100 completionTokens=500 usd=0.0004 cny=0.0029',
@@ -663,7 +663,7 @@ describe('paid dispatch over a real loopback provider', () => {
         expect(requests).toHaveLength(2);
         expect(requests[0]?.model).toBe('deepseek-flash');
         expect(requests[0]?.temperature).toBe(0);
-        expect(requests[0]?.max_tokens).toBe(1024);
+        expect(requests[0]?.max_tokens).toBe(4096);
         expect(requests[0]?.messages[0]?.role).toBe('user');
         expect(prompts[0]).toContain('Question (asked at ');
         expect(prompts[0]).not.toContain('Memory notes:');
@@ -922,7 +922,7 @@ describe('paid dispatch over a real loopback provider', () => {
   });
 
   it('keeps an answer-only last item when the cost ceiling stops the judge call', async () => {
-    const longGold = `tea ${'x'.repeat(6000)}`;
+    const longGold = `tea ${'x'.repeat(20000)}`;
     const text = lmeFixture([lmeRow({ answer: longGold })]);
     await withProvider(
       () => successBody('not the answer'),
@@ -935,7 +935,7 @@ describe('paid dispatch over a real loopback provider', () => {
           now: () => OFF_PEAK,
           model: 'deepseek-flash',
           judge: true,
-          ceiling: { calls: 24, cny: 0.012 },
+          ceiling: { calls: 24, cny: 0.037 },
           limit: 1,
         });
         expect(requests).toHaveLength(1);

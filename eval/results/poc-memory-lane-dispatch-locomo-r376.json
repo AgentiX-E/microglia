@@ -1,0 +1,170 @@
+{
+  "schema": "microglia.memory-lane-dispatch/1",
+  "metric": "memory-lane-dispatch@ceiling-replay/1",
+  "lane": "locomo10",
+  "arm": "no-memory-baseline",
+  "model": "deepseek-flash",
+  "judge": false,
+  "ceiling": {
+    "calls": 24,
+    "cny": 3,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "answerMaxTokens": 1024,
+    "judgeMaxTokens": 512
+  },
+  "fixture": {
+    "sha256": "309dcd141547620436aee37e469e3f73784b89e8a91ce1556bcfb42f34f5bf03",
+    "tasks": 5
+  },
+  "planned": 5,
+  "dispatched": 5,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "conv-26:q0",
+      "promptSha256": "f602f25b03aeaa0d249e99079410a40a82c10b75aacaa08a464a1de920ee56af",
+      "answer": {
+        "reply": "Caroline researched adoption agencies, particularly those that support LGBTQ+ people with adoption.",
+        "usage": {
+          "promptTokens": 23828,
+          "cachedTokens": 0,
+          "completionTokens": 275
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": true,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0.6666666666666666,
+      "correct": true,
+      "usd": 0.0037,
+      "cny": 0.0266
+    },
+    {
+      "id": "conv-26:q1",
+      "promptSha256": "a4807ef823547141a5af436445f1d76268a9812f84712acda00c75baa342509c",
+      "answer": {
+        "reply": "Caroline went to the LGBTQ support group on **May 7, 2023** — she mentioned it on May 8 as having gone “yesterday.”",
+        "usage": {
+          "promptTokens": 23833,
+          "cachedTokens": 23680,
+          "completionTokens": 118
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0.25,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "conv-26:q2",
+      "promptSha256": "c9461712bde562a1e52a29d40b463cc9ba3a401d44145c68c1bf08367abd1d9c",
+      "answer": {
+        "reply": "Caroline would likely pursue **counseling and mental health**, possibly specializing in supporting transgender and LGBTQ+ people. She repeatedly mentions wanting to continue her education and career options in counseling or mental health work.",
+        "usage": {
+          "promptTokens": 23836,
+          "cachedTokens": 23680,
+          "completionTokens": 278
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0.0606060606060606,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "conv-26:q3",
+      "promptSha256": "601da969ebd7524aec139a0665a3afc8d57f61da6d245d3245c9d0fbe3663407",
+      "answer": {
+        "reply": "Caroline is excited about making a family for kids who need one—giving them a safe, loving home—even though she knows it will be tough as a single parent.",
+        "usage": {
+          "promptTokens": 23833,
+          "cachedTokens": 23680,
+          "completionTokens": 149
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0.3125,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "conv-26:q4",
+      "promptSha256": "6e64d4dc41a22ae7b12378456e7b9b0df8d3ec548cffa5868afc32427ca8ec65",
+      "answer": {
+        "reply": "The conversation doesn’t mention a gift from Caroline’s grandpa. It says her **grandma** gave her a special **necklace with a cross and a heart**.",
+        "usage": {
+          "promptTokens": 23832,
+          "cachedTokens": 23680,
+          "completionTokens": 315
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": null,
+      "judgeCorrect": null,
+      "metric": 0,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    }
+  ],
+  "totals": {
+    "tasks": 5,
+    "planned": 5,
+    "dispatched": 5,
+    "skipped": 0,
+    "answered": 5,
+    "parseFailures": 0,
+    "correct": 1,
+    "accuracy": 0.2,
+    "deterministicCorrect": 1,
+    "judgeCorrect": null,
+    "metricMean": 0.258,
+    "calls": 5,
+    "promptTokens": 119162,
+    "cachedTokens": 94720,
+    "completionTokens": 1135,
+    "usd": 0.0046,
+    "cny": 0.0331
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "judgeComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell",
+    "the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism",
+    "LongMemEval-S official scoring is an LLM judge; --judge sends the ported prompt to the dispatch model, which is recorded but is not the official judge",
+    "LoCoMo is scored with the official deterministic F1 at the declared 0.5 threshold and sends no judge call",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it"
+  ]
+}

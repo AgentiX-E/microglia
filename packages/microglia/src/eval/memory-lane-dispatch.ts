@@ -76,11 +76,13 @@ export const CNY_PER_USD = 7.2;
  *
  * The first paid pilot (`poc-memory-lane-dispatch-r376-pilot`) ran with 200 answer tokens and
  * produced an empty content for 2 of 6 questions while every one of the other four hit the cap:
- * the endpoint's default thinking consumed the whole allowance before the answer began. 1024
- * answer tokens and 512 judge tokens leave room for the thinking block and a complete answer,
- * and the worst-case ceiling still prices every one of those tokens at the peak output rate.
+ * the endpoint's default thinking consumed the whole allowance before the answer began. A second
+ * paid pass at 1024 tokens left one preference question (q-75832dbd) still empty after its full
+ * completion allowance was spent. 4096 answer tokens and 512 judge tokens leave room for the
+ * thinking block and a complete answer, and the worst-case ceiling still prices every one of those
+ * tokens at the peak output rate.
  */
-export const MEMORY_LANE_ANSWER_MAX_TOKENS = 1024;
+export const MEMORY_LANE_ANSWER_MAX_TOKENS = 4096;
 export const MEMORY_LANE_JUDGE_MAX_TOKENS = 512;
 /** The arm every P0b dispatch runs: the lane's own transcript, no distilled memory pack. */
 export const DISPATCH_ARM_EMPTY = 'no-memory-baseline';

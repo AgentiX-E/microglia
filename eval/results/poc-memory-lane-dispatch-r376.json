@@ -1,0 +1,247 @@
+{
+  "schema": "microglia.memory-lane-dispatch/1",
+  "metric": "memory-lane-dispatch@ceiling-replay/1",
+  "lane": "longmemeval-s",
+  "arm": "no-memory-baseline",
+  "model": "deepseek-flash",
+  "judge": true,
+  "ceiling": {
+    "calls": 24,
+    "cny": 3,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "answerMaxTokens": 1024,
+    "judgeMaxTokens": 512
+  },
+  "fixture": {
+    "sha256": "dd921a64aaf59e71c66ffdefe6e3dc7cba0c7005dd5957963249d6cf4a80556f",
+    "tasks": 6
+  },
+  "planned": 6,
+  "dispatched": 6,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "6f9b354f",
+      "promptSha256": "c7fd84e12929961292bb335f4f4aaa928c461c6f9eb53983b42044748285c032",
+      "answer": {
+        "reply": "You repainted your bedroom walls a **lighter shade of gray**.",
+        "usage": {
+          "promptTokens": 1256,
+          "cachedTokens": 1024,
+          "completionTokens": 57
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 159,
+          "cachedTokens": 0,
+          "completionTokens": 17
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "f266b79d4a9542dbc856107a56741daea7f0e64360f86b0fbcdd9c3879c8f1af"
+      },
+      "parsed": true,
+      "deterministicCorrect": true,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "75832dbd",
+      "promptSha256": "ab37b9082aaa5dd619cfb976d8dc55baaa1cd2c5871891a8721bb3f739fdc329",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 1370,
+          "cachedTokens": 1152,
+          "completionTokens": 1024
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "deterministicCorrect": false,
+      "judgeVerdict": "unparsed",
+      "judgeCorrect": false,
+      "metric": null,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "8077ef71",
+      "promptSha256": "2a9b6c55478ef6772e1fcb36378bf74a90d97e38deda876d4a513fa07b545b8f",
+      "answer": {
+        "reply": "You attended the networking event on **March 9, 2022**. From **March 9 to April 4, 2022** is **26 days**, so it was **26 days ago**.",
+        "usage": {
+          "promptTokens": 846,
+          "cachedTokens": 640,
+          "completionTokens": 362
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 265,
+          "cachedTokens": 0,
+          "completionTokens": 31
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "92f1a72ca01103c574a29668b36a06d591a7edc96597779685a0264ad05a60b0"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "89527b6b",
+      "promptSha256": "0093ea94e2f886ed0158b4056d8668da72a54ae082b7a2920a40ba9d58c05be4",
+      "answer": {
+        "reply": "The Plesiosaur in the image had a **blue scaly body**.",
+        "usage": {
+          "promptTokens": 799,
+          "cachedTokens": 640,
+          "completionTokens": 64
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 194,
+          "cachedTokens": 0,
+          "completionTokens": 20
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "13ebf840ad560decd5a604846d3d18de813f13617dddbe0bccc792c768d00411"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "a2f3aa27",
+      "promptSha256": "187a8ca757a72e21c6e8209503e96f0ca2c1b16bdd60a773f77135a1fe69c43f",
+      "answer": {
+        "reply": "I don’t have access to your live Instagram account, so I can’t tell your current follower count as of 2023/06/03.\n\nFrom the conversation, the last known info is:\n- You said you had **1,250 followers**.\n- Later you said you thought you were **close to 1,300**.\n\nSo the best answer is: **I can’t confirm an exact current number—only that you were nearing 1,300 followers.** You’d need to check your Instagram profile or Insights for the exact count.",
+        "usage": {
+          "promptTokens": 2262,
+          "cachedTokens": 2048,
+          "completionTokens": 272
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "no",
+        "usage": {
+          "promptTokens": 243,
+          "cachedTokens": 0,
+          "completionTokens": 139
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "879201977534d296547d9889554f926d9fc68abd47fb5098326085cc8d9691a2"
+      },
+      "parsed": true,
+      "deterministicCorrect": false,
+      "judgeVerdict": "no",
+      "judgeCorrect": false,
+      "metric": null,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "edced276",
+      "promptSha256": "18a18f694cf37c3ec820379b292e608bad099a3d3af5659d1a1cd3e1f4d5f9c5",
+      "answer": {
+        "reply": "You spent **5 days in New York City** and **10 days in Hawaii**, for a total of **15 days** traveling.",
+        "usage": {
+          "promptTokens": 2762,
+          "cachedTokens": 2560,
+          "completionTokens": 181
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 177,
+          "cachedTokens": 0,
+          "completionTokens": 21
+        },
+        "band": "off_peak",
+        "calls": 1,
+        "promptSha256": "d4b61aa7c3b74be27a9a1cf165d8fc0bf2f899162948470ea521447ada33b94c"
+      },
+      "parsed": true,
+      "deterministicCorrect": true,
+      "judgeVerdict": "yes",
+      "judgeCorrect": true,
+      "metric": null,
+      "correct": true,
+      "usd": 0.0002,
+      "cny": 0.0014
+    }
+  ],
+  "totals": {
+    "tasks": 6,
+    "planned": 6,
+    "dispatched": 6,
+    "skipped": 0,
+    "answered": 5,
+    "parseFailures": 1,
+    "correct": 4,
+    "accuracy": 0.6667,
+    "deterministicCorrect": 2,
+    "judgeCorrect": 4,
+    "metricMean": null,
+    "calls": 11,
+    "promptTokens": 10333,
+    "cachedTokens": 8064,
+    "completionTokens": 2188,
+    "usd": 0.0017,
+    "cny": 0.0122
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "judgeComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell",
+    "the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism",
+    "LongMemEval-S official scoring is an LLM judge; --judge sends the ported prompt to the dispatch model, which is recorded but is not the official judge",
+    "LoCoMo is scored with the official deterministic F1 at the declared 0.5 threshold and sends no judge call",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it"
+  ]
+}
