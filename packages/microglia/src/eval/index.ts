@@ -3673,6 +3673,7 @@ export * from './memory-prefilter-arm-gate.js';
 export * from './memory-polarity-read-gate.js';
 export * from './memory-prefilter-projection-gate.js';
 export * from './memory-polarity-arm-gate.js';
+export * from './memory-polarity-placement-gate.js';
 export * from './memory-unit-budget-gate.js';
 export * from './memory-lane-adapters.js';
 export * from './memory-lane-dispatch.js';

@@ -5899,8 +5899,10 @@ question and earliest-first for a past one, and prepends a `Time frame:` sentenc
 500-task split it answered 401/500 (0.8020) against the lexical window arm's 386/500 (0.7720),
 21 gained and 6 lost, exact McNemar p = 0.0059; on the 78 knowledge-update tasks 0.9359 against
 0.8590, and the R395 zero-call read gate moved gold rank top-1 26 -> 36 and MRR 0.4934 -> 0.5852.
-LLM CNY 2.8649 against 2.4588 with no embedding; the extra CNY 0.4061 tracks a prompt-cache drop
-(cached tokens 317,309 -> 7,673), not prompt length (+0.94%). It is the LongMemEval-S default.
+LLM CNY 2.8649 against 2.4588 with no embedding; R391's apparent CNY 0.4061 saving is a warm-cache
+carry-over from the R390 100-task dispatch (276,093 of its 317,309 cached tokens sit on prompts it
+repeats), and the cold-adjusted bills are CNY 2.7946 against 2.8730 (+2.8%). It is the
+LongMemEval-S default.
 
 **polarity read gate (R395).** The zero-call gate over the 78 knowledge-update tasks of the R391
 record: it replays `polarityReadPack` on every rendered pack and checks gold rank, frame
@@ -5912,3 +5914,16 @@ options from R392/R394/R391/R384 records: on LongMemEval-S K=16 the projected ch
 CNY 1.5718 (28.16%) but loses 4.11pp coverage and is not worth paying; on LoCoMo the best
 prefilter saving is CNY 0.1945 (4.98%) below the 5% threshold, so `paidPrefilterJustified` is
 false and the lexical defaults stand.
+
+**tail-frame polarity arm (R397).** `cortex-notes-window-stem-time-polarity-tail`: the LongMemEval-S
+window default with the frame line appended below the notes and no reordering
+(`polarityRead: 'tail'`). On the full 500-task split it answered 394/500 (0.7880) against the
+default's 386/500 (0.7720) and the head arm's 401/500 (0.8020), so the frame alone carries +1.60pp
+(p = 0.2005) and the ordering the remaining +1.40pp (p = 0.1892); it stays an ablation arm, not the
+default.
+
+**polarity placement gate (R397).** The zero-call three-arm gate over the R391, R395 and 
+R397 records: it pairs head and tail against the default and each other, separates the frame's and
+the ordering's shares, and re-prices every cached prompt token at the miss rate. It records that
+R391's 317,309 cached tokens come from repeating the R390 100-task prompts (84 of the first 100, 276,093 cached tokens), so the
+recorded CNY 0.4061 gap is a warm-cache carry-over; cold bills are CNY 2.7946, 2.8730 and 2.8428.

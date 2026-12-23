@@ -1,0 +1,219 @@
+{
+  "schema": "microglia.memory-polarity-placement-gate/1",
+  "metric": "memory-polarity-placement@frame-order-ablation/1",
+  "source": {
+    "path": "eval/fixtures/memory-polarity-placement-gate.json",
+    "sha256": "91f8ce78c692fde47ef7ef1507efea15656f837f433e0e3137db8c34cdf9eadc"
+  },
+  "config": {
+    "lane": "longmemeval-s",
+    "stratum": "knowledge-update",
+    "baselineArm": "cortex-notes-window-stem-time",
+    "headArm": "cortex-notes-window-stem-time-polarity",
+    "tailArm": "cortex-notes-window-stem-time-polarity-tail"
+  },
+  "arms": {
+    "baseline": {
+      "arm": "cortex-notes-window-stem-time",
+      "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+      "planned": 500,
+      "correct": 386,
+      "accuracy": 0.772,
+      "calls": 999,
+      "promptTokens": 1855850,
+      "cachedTokens": 317309,
+      "cachedShare": 0.171,
+      "completionTokens": 183003,
+      "llmCny": 2.4588,
+      "coldAdjustedCny": 2.7946,
+      "embeddingTokens": 0,
+      "embeddingCny": 0,
+      "totalCny": 2.4588,
+      "cnyPerTask": 0.0049
+    },
+    "head": {
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+      "planned": 500,
+      "correct": 401,
+      "accuracy": 0.802,
+      "calls": 998,
+      "promptTokens": 1873240,
+      "cachedTokens": 7673,
+      "cachedShare": 0.0041,
+      "completionTokens": 196749,
+      "llmCny": 2.8649,
+      "coldAdjustedCny": 2.873,
+      "embeddingTokens": 0,
+      "embeddingCny": 0,
+      "totalCny": 2.8649,
+      "cnyPerTask": 0.0057
+    },
+    "tail": {
+      "arm": "cortex-notes-window-stem-time-polarity-tail",
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-tail-r397.json",
+      "planned": 500,
+      "correct": 394,
+      "accuracy": 0.788,
+      "calls": 999,
+      "promptTokens": 1872443,
+      "cachedTokens": 1616633,
+      "cachedShare": 0.8634,
+      "completionTokens": 189918,
+      "llmCny": 1.1318,
+      "coldAdjustedCny": 2.8428,
+      "embeddingTokens": 0,
+      "embeddingCny": 0,
+      "totalCny": 1.1318,
+      "cnyPerTask": 0.0023
+    }
+  },
+  "pairings": {
+    "headVsBaseline": {
+      "from": "cortex-notes-window-stem-time",
+      "to": "cortex-notes-window-stem-time-polarity",
+      "n": 500,
+      "bothCorrect": 380,
+      "fromOnly": 6,
+      "toOnly": 21,
+      "bothWrong": 93,
+      "gains": 21,
+      "losses": 6,
+      "deltaPp": 3,
+      "mcnemarP": 0.0059,
+      "fromAccuracy": 0.772,
+      "toAccuracy": 0.802
+    },
+    "tailVsBaseline": {
+      "from": "cortex-notes-window-stem-time",
+      "to": "cortex-notes-window-stem-time-polarity-tail",
+      "n": 500,
+      "bothCorrect": 375,
+      "fromOnly": 11,
+      "toOnly": 19,
+      "bothWrong": 95,
+      "gains": 19,
+      "losses": 11,
+      "deltaPp": 1.6,
+      "mcnemarP": 0.2005,
+      "fromAccuracy": 0.772,
+      "toAccuracy": 0.788
+    },
+    "tailVsHead": {
+      "from": "cortex-notes-window-stem-time-polarity",
+      "to": "cortex-notes-window-stem-time-polarity-tail",
+      "n": 500,
+      "bothCorrect": 387,
+      "fromOnly": 14,
+      "toOnly": 7,
+      "bothWrong": 92,
+      "gains": 7,
+      "losses": 14,
+      "deltaPp": -1.4,
+      "mcnemarP": 0.1892,
+      "fromAccuracy": 0.802,
+      "toAccuracy": 0.788
+    }
+  },
+  "stratum": {
+    "stratum": "knowledge-update",
+    "n": 78,
+    "headVsBaseline": {
+      "from": "cortex-notes-window-stem-time",
+      "to": "cortex-notes-window-stem-time-polarity",
+      "n": 78,
+      "bothCorrect": 66,
+      "fromOnly": 1,
+      "toOnly": 7,
+      "bothWrong": 4,
+      "gains": 7,
+      "losses": 1,
+      "deltaPp": 7.6923,
+      "mcnemarP": 0.0703,
+      "fromAccuracy": 0.859,
+      "toAccuracy": 0.9359
+    },
+    "tailVsBaseline": {
+      "from": "cortex-notes-window-stem-time",
+      "to": "cortex-notes-window-stem-time-polarity-tail",
+      "n": 78,
+      "bothCorrect": 65,
+      "fromOnly": 2,
+      "toOnly": 7,
+      "bothWrong": 4,
+      "gains": 7,
+      "losses": 2,
+      "deltaPp": 6.4103,
+      "mcnemarP": 0.1797,
+      "fromAccuracy": 0.859,
+      "toAccuracy": 0.9231
+    },
+    "tailVsHead": {
+      "from": "cortex-notes-window-stem-time-polarity",
+      "to": "cortex-notes-window-stem-time-polarity-tail",
+      "n": 78,
+      "bothCorrect": 72,
+      "fromOnly": 1,
+      "toOnly": 0,
+      "bothWrong": 5,
+      "gains": 0,
+      "losses": 1,
+      "deltaPp": -1.2821,
+      "mcnemarP": 1,
+      "fromAccuracy": 0.9359,
+      "toAccuracy": 0.9231
+    }
+  },
+  "cache": {
+    "priorRecord": "eval/results/poc-memory-lane-window-unit-r390.json",
+    "priorArm": "cortex-notes-window-stem-time",
+    "priorTasks": 100,
+    "sharedPrompts": 84,
+    "sharedCachedTokens": 276093
+  },
+  "cost": {
+    "baselineColdCny": 2.7946,
+    "headColdCny": 2.873,
+    "tailColdCny": 2.8428,
+    "headColdGapCny": 0.0784,
+    "tailColdGapCny": 0.0482,
+    "headColdGapShare": 0.0281,
+    "tailColdGapShare": 0.0172,
+    "baselineCachedShare": 0.171,
+    "headCachedShare": 0.0041,
+    "tailCachedShare": 0.8634
+  },
+  "verdicts": {
+    "headAccuracyAboveBaseline": true,
+    "headDeltaSignificant": true,
+    "tailAccuracyAboveBaseline": true,
+    "tailDeltaSignificant": false,
+    "frameContributes": true,
+    "orderContributes": true,
+    "tailRecoversHalfHeadGain": true,
+    "baselineCacheWarmedByPrior": true,
+    "coldGapBelowFivePercent": true,
+    "noEmbeddingBilled": true,
+    "rowsAligned": true,
+    "replicationVerified": true
+  },
+  "reference": [
+    "Baseline: R391 full LongMemEval-S window default record (eval/results/poc-memory-lane-full-lme-window-r391.json), arm cortex-notes-window-stem-time.",
+    "Head: R395 full LongMemEval-S polarity head-placement record (eval/results/poc-memory-lane-full-lme-window-polarity-r395.json), arm cortex-notes-window-stem-time-polarity.",
+    "Tail: R397 full LongMemEval-S polarity tail-frame record (eval/results/poc-memory-lane-full-lme-window-polarity-tail-r397.json), arm cortex-notes-window-stem-time-polarity-tail.",
+    "Stratum: the 78 knowledge-update task ids named by the R393 polarity gate fixture (eval/fixtures/memory-time-polarity-gate.json).",
+    "Cache provenance: the R390 100-task window-unit dispatch (eval/results/poc-memory-lane-window-unit-r390.json), the earlier record whose prompt hashes the R391 baseline repeats.",
+    "Pairing: exact McNemar on the 2x2 table of per-task correctness, recomputed from the three records; the cold-adjusted bill re-prices every cached prompt token at the miss rate of the committed rate card."
+  ],
+  "notes": [
+    "This gate grades the paid head and tail polarity placements against the committed default window arm on the same 500-task fixture, model and judge; no model or network call is made.",
+    "The head arm moves up to three dated notes to the front under the frame line; the tail arm leaves the notes in retrieved order and appends the frame below them, so tailVsBaseline is the frame alone and headVsBaseline minus tailVsBaseline is the ordering share.",
+    "The R391 baseline cached 317,309 prompt tokens, but 276,093 of them sit on the 84 tasks whose prompt bytes are the R390 dispatch repeated, so the recorded CNY 0.4061 gap between R391 and R395 is a warm-cache carry-over; the cold-adjusted bills price those tokens at the miss rate."
+  ],
+  "limitations": [
+    "the three arms are full-split records scored through the harness judge arm on the same fixture, model and ceiling; a delta is a mechanism reading, not an official leaderboard submission",
+    "the tail arm keeps the notes in retrieved order and appends the frame below them; its frame sentence is the head frame with its positional word turned from below to above, and its prompt adds one line without reordering a note",
+    "the cold-adjusted CNY re-prices every cached prompt token at the miss rate using the committed rate card and the record FX; it is a counterfactual bill, not a recorded one",
+    "the R391 baseline ran after the R390 100-task dispatch of the same arm on the same fixture head, so most of its cache-hit tokens are a warm-cache carry-over rather than a property of the arm"
+  ]
+}

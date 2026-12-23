@@ -10346,8 +10346,12 @@ n=13: top-1 3 -> 5, MRR 0.3462 -> 0.4423; current n=65: top-1 23 -> 31, top-3 43
 records (exact McNemar overall and on the same knowledge-update stratum) and recomputes cost:
 treatment 401/500 = 0.8020 against baseline 386/500 = 0.7720, 380 both-correct, 6
 baseline-only, 21 treatment-only, +3.00pp, p = 0.0059; stratum 0.9359 against 0.8590 (+7.69pp,
-p = 0.0703); LLM CNY 2.8649 against 2.4588, no embedding, the CNY 0.4061 difference driven by a
-prompt-cache drop (cached tokens 317,309 -> 7,673) while prompt tokens grew 0.94%. The manifest
+p = 0.0703); LLM CNY 2.8649 against 2.4588, no embedding. The recorded CNY 0.4061 gap is a
+warm-cache carry-over rather than an arm cost: R391 repeated the prompts of the earlier R390
+100-task window-unit dispatch on the same fixture head (84 of 100 prompt hashes match, and
+302,461 of its 317,309 cached tokens sit in the first 100 tasks), so the R397 placement gate
+re-prices every cached prompt token at the miss rate (cold CNY 2.7946 against 2.8730, +2.8%;
+prompt tokens +0.94%, completion +7.51%). The manifest
 promotes `longmemeval-s` to the polarity arm with R395 provenance and the full-split binding
 moves to the R395 record.
 
@@ -10364,3 +10368,30 @@ by 4.99pp and the largest prefilter saving at K=4 is CNY 0.1945 = 4.98% of the f
 report `semanticArmTrailsDefault = true`, `maxSavingBelowOneCny = true`,
 `maxSavingShareBelowThreshold = true` and `paidPrefilterJustified = false`; the product keeps the
 lexical defaults and a semantic prefilter stays an optional measured arm.
+
+## R397 - The polarity placement ablation and the cache-provenance correction
+
+`memory/polarity-read.ts` gains `polarityTailFrame` and `polarityAppendPack`: the same guard that
+decides whether a frame applies now decides whether the frame is appended below the notes instead of
+prefixed above a reordered head. The new preset `cortex-notes-window-stem-time-polarity-tail` keeps
+the LongMemEval-S window default and turns this on (`polarityRead: 'tail'`, `read=polarity-tail` in
+the limitation line). `CortexArmPreset.polarityRead` is now `'head' | 'tail'`; the R395 preset keeps
+`'head'`.
+
+The paid full-split tail arm (run 51458159914, deepseek-flash, judge on, same fixture sha256
+`fbad039f...`, ceiling 1,500 calls / CNY 8) answered 394/500 = 0.7880 against the R391 default's
+386/500 = 0.7720 (+1.60pp, 19 gained and 11 lost, exact McNemar p = 0.2005) and against the R395 head
+arm's 401/500 = 0.8020 it trails by 1.40pp (p = 0.1892). The head-minus-tail difference is the
+ordering's share: the frame line alone contributes +1.60pp, ordering the frame-matching notes in front
+of it contributes the remaining +1.40pp. On the 78 knowledge-update tasks the tail arm is 72/78 =
+0.9231 against 67/78 = 0.8590 (+6.41pp) and the head arm remains best at 73/78 = 0.9359.
+
+`memory-polarity-placement-gate.ts` pairs the three records and records a correction to the R395
+cost note. R391's record carried 317,309 cached prompt tokens, but 302,461 of them sit in the first
+100 tasks, and 84 of those 100 prompts are byte-identical to the R390 100-task window-unit dispatch
+(276,093 cached tokens on those prompts): the cache was warmed by the earlier run, not earned by the
+arm. Re-pricing every cached token at the miss rate gives cold CNY 2.7946 for R391, 2.8730 for the
+head arm (+2.8%) and 2.8428 for the tail arm (+1.7%), with prompt tokens +0.94% and completion tokens
++7.51%. The recorded CNY 0.4061 gap was therefore a warm-cache carry-over, not the head frame
+invalidating a cache; the tail arm's recorded CNY 1.1318 bill is the reverse carry-over (its pack
+prefix is the default arm's, so 86.3% of its prompt tokens were cache hits), not a price claim.

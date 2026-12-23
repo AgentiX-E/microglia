@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 435,
+  "scanned": 436,
   "totals": {
-    "modules": 435,
-    "lines": 171590,
+    "modules": 436,
+    "lines": 172199,
     "adapterLines": 1956,
-    "deferredLines": 44370,
-    "coupledShare": 0.2692
+    "deferredLines": 44392,
+    "coupledShare": 0.2684
   },
   "layers": [
     {
@@ -33,7 +33,7 @@
       "layer": "core",
       "productionModules": 86,
       "modules": 86,
-      "lines": 23822,
+      "lines": 23855,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -49,11 +49,11 @@
     },
     {
       "layer": "eval",
-      "productionModules": 291,
-      "modules": 291,
-      "lines": 130879,
+      "productionModules": 292,
+      "modules": 292,
+      "lines": 131455,
       "adapterLines": 0,
-      "deferredLines": 43546,
+      "deferredLines": 43568,
       "coupled": 62
     },
     {
@@ -112,7 +112,7 @@
     {
       "from": "eval",
       "to": "protocol",
-      "files": 32,
+      "files": 33,
       "upward": false
     },
     {
@@ -526,7 +526,7 @@
       "pkg": "eval",
       "module": "memory-lane-cortex-arm",
       "path": "packages/microglia/src/eval/memory-lane-cortex-arm.ts",
-      "lines": 746,
+      "lines": 768,
       "words": [
         "sqlite"
       ],
@@ -1320,7 +1320,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "435 modules, 66 deferred with a reason"
+      "detail": "436 modules, 66 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1335,5 +1335,5 @@
       "detail": "86 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 171590 production lines across 435 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 86; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 172199 production lines across 436 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 86; 11 package edges, 0 of them upward."
 }

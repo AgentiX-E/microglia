@@ -2138,10 +2138,13 @@ The paired table is 380 both-correct, 6 baseline-only, 21 treatment-only and 93 
 +3.00pp, exact McNemar p = 0.0059; on the 78 knowledge-update tasks 73/78 (0.9359) against 67/78
 (0.8590), +7.69pp, 7 gained and 1 lost, p = 0.0703. Treatment used 998 calls, 1,873,240 prompt
 tokens, 7,673 cached tokens and 196,749 completion tokens against 999 calls, 1,855,850 prompt
-tokens, 317,309 cached tokens and 183,003 completion tokens: the extra CNY 0.4061 (+16.5%) is a
-prompt-cache effect of the head frame line (cached tokens collapsed from 17.1% to 0.4% of the
-prompt), not prompt growth (+0.94%, completion +7.51%). A cache-aware placement is not yet
-measured. Because the paired delta is significant on the full split, `memory-lane-defaults.json`
+tokens, 317,309 cached tokens and 183,003 completion tokens. The recorded CNY 0.4061 (+16.5%) gap
+is a warm-cache carry-over, not an arm cost: R391 repeated the prompts of the R390 100-task
+window-unit dispatch on the same fixture head (84 of 100 prompt hashes match; 302,461 of the
+317,309 cached tokens sit in the first 100 tasks). Pricing every cached prompt token at the miss
+rate gives cold CNY 2.7946 for R391 against 2.8730 for R395 (+2.8%), with prompt tokens +0.94%
+and completion tokens +7.51%. Because the paired delta is significant on the full split,
+`memory-lane-defaults.json`
 promotes `longmemeval-s` to `cortex-notes-window-stem-time-polarity` (provenance R395,
 full-split binding R395) and the constant and test follow the manifest.
 
@@ -2164,3 +2167,31 @@ total, below the 5% threshold; K = 4/8/16/32 project CNY 0.0107/0.0213/0.0421/0.
 embedding and total CNY 3.7122/3.7228/3.7436/3.7846 (`paidPrefilterJustified = false`,
 `rateMatchesBilling = true`). The conclusion is a measured "do not buy": the product keeps the
 lexical defaults and a semantic prefilter remains an optional arm.
+
+## R397 - Polarity placement ablation: frame alone against frame plus ordering
+
+R395 changed two things at once: a frame line above the pack and up to three dated notes moved to
+the front. R397 adds the tail placement (`polarityAppendPack`), which appends the same frame below
+the notes and leaves their order alone, and dispatches the full LongMemEval-S split for it. The
+three-arm contrast separates the halves.
+
+| Arm | Correct | Accuracy | LLM CNY recorded | Cold CNY | Cached tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Default lexical window (R391) | 386/500 | 0.7720 | 2.4588 | 2.7946 | 317,309 |
+| Tail frame, order unchanged (R397) | 394/500 | 0.7880 | 1.1318 | 2.8428 | 1,616,633 |
+| Head frame plus ordering (R395) | 401/500 | 0.8020 | 2.8649 | 2.8730 | 7,673 |
+
+The tail frame alone answers 394/500 against 386/500 (+1.60pp, 19 gained and 11 lost, exact
+McNemar p = 0.2005); the head arm answers 401/500 against the tail arm's 394/500, so the ordering
+adds the remaining +1.40pp (7 gained and 14 lost, p = 0.1892) on top of the frame. On the 78
+knowledge-update tasks the tail arm is 72/78 = 0.9231 against 67/78 = 0.8590 (+6.41pp, p = 0.1797)
+and the head arm is 73/78 = 0.9359 (+7.69pp, p = 0.0703). The frame is the larger half of the
++3.00pp head gain; neither the frame alone nor the ordering alone clears significance at n = 500,
+and the head arm stays the default.
+
+The recorded CNY 0.4061 R395 cost gap is re-attributed by the placement gate: R391 repeats 84 of
+the first 100 prompts of the R390 100-task window-unit dispatch (276,093 of its 317,309 cached
+tokens sit on those prompts, 302,461 in the first 100 tasks), so the gap is a warm-cache
+carry-over. Cold-adjusted bills are CNY 2.7946 (R391), 2.8730 (head, +2.8%) and 2.8428 (tail,
++1.7%). The tail arm's recorded CNY 1.1318 bill is the reverse carry-over (86.3% of its prompt
+tokens were cache hits because its pack prefix is the default arm's), not a price claim.
