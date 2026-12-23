@@ -1426,6 +1426,13 @@ jobs:
           grep -qF '  window: meanUnits=10.7377 meanChars=15211.8649 empty=0 evidenceHit=1849 recall=0.7885 complete=1254 (0.8143) gold=606 (0.3935)' "$RUNNER_TEMP/unit-budget.txt"
           grep -qF 'replicationVerified: true' "$RUNNER_TEMP/unit-budget.txt"
 
+          pnpm eval:memory-complete-calibration-gate -- --check --record poc-memory-complete-calibration-r391
+          pnpm eval:memory-complete-calibration-gate -- --record poc-memory-complete-calibration-r391 | tee "$RUNNER_TEMP/complete-calibration.txt"
+          grep -qF 'metric: memory-calibration@complete-accuracy-by-stratum/1' "$RUNNER_TEMP/complete-calibration.txt"
+          grep -qF 'lane longmemeval-s: n=500 correct=170 (0.34) complete=112 (0.224) accComplete=0.9643 completeWrong=4 (0.0357) wrongOfWrong=0.0121' "$RUNNER_TEMP/complete-calibration.txt"
+          grep -qF 'lane locomo10: n=1540 correct=889 (0.5773) complete=1054 (0.6844) accComplete=0.7353 completeWrong=279 (0.2647) wrongOfWrong=0.4286' "$RUNNER_TEMP/complete-calibration.txt"
+          grep -qF 'replicationVerified: true' "$RUNNER_TEMP/complete-calibration.txt"
+
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they
         # served one store?", so the shapes it must refuse grew: two digests, two files with one digest, a

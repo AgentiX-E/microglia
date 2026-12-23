@@ -100,7 +100,10 @@ jobs:
         if: ${{ github.event.inputs.fixture == 'full' }}
         run: |
           set -euo pipefail
-          pnpm eval:lane-full-fixtures -- --lanes longmemeval-s,locomo10 --out-dir "$RUNNER_TEMP/full-fixtures"
+          # Prepare only the lane this run dispatches: a single-lane run otherwise downloads and
+          # normalizes the LongMemEval-S release for nothing, which doubles its setup time and
+          # leaves a 504 from the dataset host able to fail a LoCoMo-only run before the call.
+          pnpm eval:lane-full-fixtures -- --lanes "${{ github.event.inputs.lane }}" --out-dir "$RUNNER_TEMP/full-fixtures"
 
       - name: Require the Zhipu key for a semantic-retrieval arm
         if: ${{ contains(github.event.inputs.memory_layer, 'hybrid') || contains(github.event.inputs.memory_layer, 'dense') }}

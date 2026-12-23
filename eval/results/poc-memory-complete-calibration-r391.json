@@ -1,0 +1,298 @@
+{
+  "schema": "microglia.memory-complete-calibration-gate/1",
+  "metric": "memory-calibration@complete-accuracy-by-stratum/1",
+  "source": {
+    "path": "eval/fixtures/memory-complete-calibration-gate.json",
+    "sha256": "ba3e67b62c2b1412d5f301121dd9a35f41f0506e36fbeefaab1a6808a9b0c509"
+  },
+  "sources": [
+    {
+      "lane": "longmemeval-s",
+      "record": "eval/results/poc-memory-lane-full-lme-r384.json",
+      "recordSha256": "8eef30c566151c63bbee409ef0ad9f2f2b32d78c7ff85ebee7f4c0b3e59df91e",
+      "fixture": "longmemeval-full.json",
+      "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+      "derivedBy": "pnpm eval:memory-complete-calibration-gate -- --derive"
+    },
+    {
+      "lane": "locomo10",
+      "record": "eval/results/poc-memory-lane-full-locomo-r384.json",
+      "recordSha256": "18c3d1980180bc34d062cec2c9be05b1b7bd84d4723175609999dfcaab4539ad",
+      "fixture": "locomo-full.json",
+      "fixtureSha256": "aae63643df2ff7cdba0c020e06dcc2a0ff40b8d88246c8e738608433127c5cf7",
+      "derivedBy": "pnpm eval:memory-complete-calibration-gate -- --derive"
+    }
+  ],
+  "lanes": {
+    "longmemeval-s": {
+      "lane": "longmemeval-s",
+      "n": 500,
+      "correct": 170,
+      "accuracy": 0.34,
+      "wrong": 330,
+      "complete": 112,
+      "completeShare": 0.224,
+      "completeCorrect": 108,
+      "completeWrong": 4,
+      "accuracyComplete": 0.9643,
+      "completeWrongShare": 0.0357,
+      "completeWrongOfAllWrong": 0.0121,
+      "coverage": {
+        "complete": {
+          "n": 112,
+          "correct": 108,
+          "accuracy": 0.9643,
+          "share": 0.224
+        },
+        "partial": {
+          "n": 201,
+          "correct": 49,
+          "accuracy": 0.2438,
+          "share": 0.402
+        },
+        "none": {
+          "n": 187,
+          "correct": 13,
+          "accuracy": 0.0695,
+          "share": 0.374
+        }
+      },
+      "strata": {
+        "knowledge-update": {
+          "n": 78,
+          "correct": 24,
+          "accuracy": 0.3077,
+          "complete": 0,
+          "completeCorrect": 0,
+          "completeWrong": 0,
+          "completeShare": 0,
+          "accuracyComplete": null,
+          "accuracyPartial": 0.4107,
+          "accuracyNone": 0.0455,
+          "calibrationGapPp": null
+        },
+        "multi-session": {
+          "n": 133,
+          "correct": 18,
+          "accuracy": 0.1353,
+          "complete": 1,
+          "completeCorrect": 1,
+          "completeWrong": 0,
+          "completeShare": 0.0075,
+          "accuracyComplete": 1,
+          "accuracyPartial": 0.1512,
+          "accuracyNone": 0.087,
+          "calibrationGapPp": 86.47
+        },
+        "single-session-assistant": {
+          "n": 56,
+          "correct": 55,
+          "accuracy": 0.9821,
+          "complete": 56,
+          "completeCorrect": 55,
+          "completeWrong": 1,
+          "completeShare": 1,
+          "accuracyComplete": 0.9821,
+          "accuracyPartial": null,
+          "accuracyNone": null,
+          "calibrationGapPp": 0
+        },
+        "single-session-preference": {
+          "n": 30,
+          "correct": 3,
+          "accuracy": 0.1,
+          "complete": 4,
+          "completeCorrect": 3,
+          "completeWrong": 1,
+          "completeShare": 0.1333,
+          "accuracyComplete": 0.75,
+          "accuracyPartial": null,
+          "accuracyNone": 0,
+          "calibrationGapPp": 65
+        },
+        "single-session-user": {
+          "n": 70,
+          "correct": 46,
+          "accuracy": 0.6571,
+          "complete": 43,
+          "completeCorrect": 41,
+          "completeWrong": 2,
+          "completeShare": 0.6143,
+          "accuracyComplete": 0.9535,
+          "accuracyPartial": null,
+          "accuracyNone": 0.1852,
+          "calibrationGapPp": 29.64
+        },
+        "temporal-reasoning": {
+          "n": 133,
+          "correct": 24,
+          "accuracy": 0.1805,
+          "complete": 8,
+          "completeCorrect": 8,
+          "completeWrong": 0,
+          "completeShare": 0.0602,
+          "accuracyComplete": 1,
+          "accuracyPartial": 0.2203,
+          "accuracyNone": 0.0455,
+          "calibrationGapPp": 81.95
+        }
+      },
+      "singleSessionComplete": 103,
+      "highestCompleteStratum": "multi-session",
+      "lowestCompleteStratum": "single-session-preference"
+    },
+    "locomo10": {
+      "lane": "locomo10",
+      "n": 1540,
+      "correct": 889,
+      "accuracy": 0.5773,
+      "wrong": 651,
+      "complete": 1054,
+      "completeShare": 0.6844,
+      "completeCorrect": 775,
+      "completeWrong": 279,
+      "accuracyComplete": 0.7353,
+      "completeWrongShare": 0.2647,
+      "completeWrongOfAllWrong": 0.4286,
+      "coverage": {
+        "complete": {
+          "n": 1054,
+          "correct": 775,
+          "accuracy": 0.7353,
+          "share": 0.6844
+        },
+        "partial": {
+          "n": 196,
+          "correct": 72,
+          "accuracy": 0.3673,
+          "share": 0.1273
+        },
+        "none": {
+          "n": 290,
+          "correct": 42,
+          "accuracy": 0.1448,
+          "share": 0.1883
+        }
+      },
+      "strata": {
+        "multi-hop": {
+          "n": 282,
+          "correct": 97,
+          "accuracy": 0.344,
+          "complete": 62,
+          "completeCorrect": 36,
+          "completeWrong": 26,
+          "completeShare": 0.2199,
+          "accuracyComplete": 0.5806,
+          "accuracyPartial": 0.3404,
+          "accuracyNone": 0.1646,
+          "calibrationGapPp": 23.66
+        },
+        "temporal-reasoning": {
+          "n": 321,
+          "correct": 174,
+          "accuracy": 0.5421,
+          "complete": 237,
+          "completeCorrect": 150,
+          "completeWrong": 87,
+          "completeShare": 0.7383,
+          "accuracyComplete": 0.6329,
+          "accuracyPartial": 0.55,
+          "accuracyNone": 0.2031,
+          "calibrationGapPp": 9.08
+        },
+        "open-domain": {
+          "n": 96,
+          "correct": 23,
+          "accuracy": 0.2396,
+          "complete": 28,
+          "completeCorrect": 10,
+          "completeWrong": 18,
+          "completeShare": 0.2917,
+          "accuracyComplete": 0.3571,
+          "accuracyPartial": 0.4444,
+          "accuracyNone": 0.1,
+          "calibrationGapPp": 11.75
+        },
+        "single-hop": {
+          "n": 841,
+          "correct": 595,
+          "accuracy": 0.7075,
+          "complete": 727,
+          "completeCorrect": 579,
+          "completeWrong": 148,
+          "completeShare": 0.8644,
+          "accuracyComplete": 0.7964,
+          "accuracyPartial": 0.2941,
+          "accuracyNone": 0.1134,
+          "calibrationGapPp": 8.89
+        }
+      },
+      "singleSessionComplete": 0,
+      "highestCompleteStratum": "single-hop",
+      "lowestCompleteStratum": "open-domain"
+    }
+  },
+  "verdicts": {
+    "lmeCompleteAboveOverall": true,
+    "lmeCompleteNearCeiling": true,
+    "lmeCompleteWrongBelowTenth": true,
+    "lmeCompleteAbovePartial": true,
+    "lmeKnowledgeUpdateNoComplete": true,
+    "lmeMultiSessionCompleteBelowTenthShare": true,
+    "lmeCompleteMostlySingleSession": true,
+    "locomoCompleteAboveOverall": true,
+    "locomoCompleteWrongAboveQuarter": true,
+    "locomoCompleteWrongOfAllWrongAboveThird": true,
+    "locomoSingleHopHighestComplete": true,
+    "locomoOpenDomainCompleteBelowHalf": true,
+    "locomoMultiHopCompleteBelowSixty": true,
+    "locomoTemporalCompleteBelowSixtyFive": true,
+    "locomoCompleteAbovePartial": true,
+    "locomoCompleteAboveNone": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "coverage-accuracy",
+      "status": "measured",
+      "reason": "answerable rows split by annotated gold-unit coverage and joined to recorded correctness"
+    },
+    {
+      "name": "stratum-calibration",
+      "status": "measured",
+      "reason": "accuracy with complete evidence per question stratum, and its gap against the stratum overall accuracy"
+    },
+    {
+      "name": "complete-residual",
+      "status": "measured",
+      "reason": "share of complete packs that still answer wrong, and their share of all wrong answers"
+    },
+    {
+      "name": "concentration",
+      "status": "measured",
+      "reason": "where complete coverage itself occurs and which stratum carries the highest complete accuracy"
+    },
+    {
+      "name": "on-policy",
+      "status": "not-comparable",
+      "reason": "a per-stratum answer policy or a refusal threshold changes the prompt and the paid cost and needs a dispatch"
+    }
+  ],
+  "reference": [
+    "R384 full-split records: eval/results/poc-memory-lane-full-lme-r384.json (LongMemEval-S, 500) and eval/results/poc-memory-lane-full-locomo-r384.json (LoCoMo, 1,986).",
+    "R388 evidence-coverage gate rows: eval/results/poc-memory-evidence-coverage-r388.json (complete-evidence accuracy 0.9643 LongMemEval-S, 0.7353 LoCoMo).",
+    "Official gold evidence annotations: LongMemEval-S answer_session_ids and LoCoMo evidence turn ids, as carried by the adapters in memory-lane-adapters.ts."
+  ],
+  "notes": [
+    "This gate re-slices the committed R388 evidence-coverage rows by question stratum to test whether complete-evidence error is flat or stratified; no model, embedding or network call is made.",
+    "Every row recomputes from the committed R388 fixture bytes and the R384 full records behind them."
+  ],
+  "limitations": [
+    "Rows are the R388 evidence-coverage rows: coverage is the share of annotated gold units whose ids appear in the recorded pack, never a claim about which passage answers the question.",
+    "Correctness is the recorded R384 judgement (longmemeval-s official judge prompt; locomo10 token F1 at 0.5); a graded lane can put a boundary answer in either class.",
+    "Stratum labels are the benchmark annotations; LongMemEval-S complete coverage falls almost only inside single-session strata, so its stratum-complete cells outside those are empty rather than good.",
+    "LoCoMo has no complete-evidence reading of the adversarial stratum (no gold answer) and 446 unanswerable rows; both stay outside the answerable totals.",
+    "The gate reads committed record bytes and makes no model, embedding or network call; no new paid lane was run for it."
+  ]
+}
