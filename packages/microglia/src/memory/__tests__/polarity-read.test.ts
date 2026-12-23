@@ -4,8 +4,10 @@ import {
   contentWords,
   lineTimestamp,
   parsePolarityPackLines,
+  polarityAppendPack,
   polarityFrame,
   polarityReadPack,
+  polarityTailFrame,
   questionPolarity,
 } from '../polarity-read.js';
 
@@ -159,5 +161,40 @@ describe('polarityReadPack', () => {
     const rendered = [LME_A, LME_B, LME_C].join('\n');
     const out = polarityReadPack(rendered, 'My charity 5K best?');
     expect(out.split('\n')).toHaveLength(4);
+  });
+});
+
+describe('polarityTailFrame', () => {
+  it('names the pole and points at the notes above', () => {
+    expect(polarityTailFrame('past')).toContain('Notes above');
+    expect(polarityTailFrame('past')).toContain('prefer the earlier one');
+    expect(polarityTailFrame('current')).toContain('Notes above');
+    expect(polarityTailFrame('current')).toContain('prefer the later one');
+  });
+});
+
+describe('polarityAppendPack', () => {
+  it('appends the past frame below a pack whose order is untouched', () => {
+    const rendered = [LME_A, LME_B].join('\n');
+    const out = polarityAppendPack(rendered, 'What was my charity 5K best originally?');
+    expect(out).toBe(`${rendered}\n${polarityTailFrame('past')}`);
+    expect(out.split('\n').slice(0, 2)).toEqual([LME_A, LME_B]);
+  });
+
+  it('appends the current frame below a pack whose order is untouched', () => {
+    const rendered = [LME_A, LME_B].join('\n');
+    const out = polarityAppendPack(rendered, 'What is my charity 5K best?');
+    expect(out.split('\n').slice(0, 2)).toEqual([LME_A, LME_B]);
+    expect(out.split('\n')[2]).toBe(polarityTailFrame('current'));
+  });
+
+  it('leaves a pack with no dated line and a pack with no matching dated line unchanged', () => {
+    expect(polarityAppendPack('- note about charity 5K', 'My charity 5K?')).toBe('- note about charity 5K');
+    const rendered = [LME_A, LME_B].join('\n');
+    expect(polarityAppendPack(rendered, 'zzz qqq')).toBe(rendered);
+  });
+
+  it('leaves an empty pack unchanged', () => {
+    expect(polarityAppendPack('', 'My charity 5K?')).toBe('');
   });
 });

@@ -47,6 +47,12 @@ const POLARITY_FRAMES: Readonly<Record<QuestionPolarity, string>> = {
     'Time frame: the question asks about the current state. Notes below come from a long conversation; when notes state an earlier and a later value for the same fact, prefer the later one.',
 };
 
+const POLARITY_TAIL_FRAMES: Readonly<Record<QuestionPolarity, string>> = {
+  past: 'Time frame: the question asks about an earlier state. Notes above come from a long conversation; when notes state an earlier and a later value for the same fact, prefer the earlier one.',
+  current:
+    'Time frame: the question asks about the current state. Notes above come from a long conversation; when notes state an earlier and a later value for the same fact, prefer the later one.',
+};
+
 const STOPWORDS = new Set([
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'but', 'by', 'can', 'could', 'did', 'do',
   'does', 'for', 'from', 'had', 'has', 'have', 'how', 'i', 'in', 'is', 'it', 'me', 'my', 'of',
@@ -76,6 +82,17 @@ export function questionPolarity(question: string): QuestionPolarity {
 /** The frame line rendered above the notes for one pole. */
 export function polarityFrame(polarity: QuestionPolarity): string {
   return POLARITY_FRAMES[polarity];
+}
+
+/**
+ * The frame line rendered below the notes for one pole.
+ *
+ * A placement that leaves the notes in their retrieved order can still state the pole; the sentence
+ * is the head frame with its positional word turned around, so a pack keeps its original bytes above
+ * the frame and a shared pack stays a shared prompt prefix for a provider's automatic caching.
+ */
+export function polarityTailFrame(polarity: QuestionPolarity): string {
+  return POLARITY_TAIL_FRAMES[polarity];
 }
 
 /** One line of a rendered pack, with the fields the reading order is computed from. */
@@ -167,4 +184,20 @@ export function polarityReadPack(rendered: string, question: string): string {
   const moved = new Set(head.map((line) => line.order));
   const ordered = [...head, ...parsed.filter((line) => !moved.has(line.order))];
   return [polarityFrame(polarity), ...ordered.map((line) => line.text)].join('\n');
+}
+
+
+/**
+ * Append the frame line below a pack without touching the notes.
+ *
+ * The same guard as `polarityReadPack` decides whether a frame applies at all: the pack must carry dated
+ * notes and at least one of them must share a content word with the question. When it does, the pack is
+ * returned byte for byte with the tail frame appended on its own line; the rendered notes above are
+ * untouched, so the prompt prefix a provider caches for a repeated pack survives the policy.
+ */
+export function polarityAppendPack(rendered: string, question: string): string {
+  const parsed = parsePolarityPackLines(rendered, question);
+  if (parsed.every((line) => line.timestamp === null)) return rendered;
+  if (!parsed.some((line) => line.timestamp !== null && line.overlap > 0)) return rendered;
+  return `${rendered}\n${polarityTailFrame(questionPolarity(question))}`;
 }

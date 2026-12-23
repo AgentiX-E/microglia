@@ -203,6 +203,7 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-window-stem-concise-time',
       'cortex-notes-window-stem-time-hybrid-pre32',
       'cortex-notes-window-stem-time-polarity',
+      'cortex-notes-window-stem-time-polarity-tail',
     ]);
     expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
       weight: 0.5,
@@ -243,9 +244,20 @@ describe('memory arm presets and limitations', () => {
       maxChars: 16000,
       evidence: 'memory-only',
       time: true,
-      polarityRead: true,
+      polarityRead: 'head',
     });
     expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time-polarity')).toBe(false);
+    expect(cortexArmPresetOf('cortex-notes-window-stem-time-polarity-tail')).toEqual({
+      name: 'cortex-notes-window-stem-time-polarity-tail',
+      granularity: 'window',
+      stemming: true,
+      limit: 16,
+      maxChars: 16000,
+      evidence: 'memory-only',
+      time: true,
+      polarityRead: 'tail',
+    });
+    expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time-polarity-tail')).toBe(false);
     expect(laneChunkId('t', 7)).toBe('t#m0007');
   });
 
@@ -277,6 +289,13 @@ describe('memory arm presets and limitations', () => {
     );
     expect(polarity[polarity.length - 1]).toBe(
       "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 time=normalized read=polarity",
+    );
+    const tailPolarity = memoryArmLimitations('cortex-notes-window-stem-time-polarity-tail');
+    expect(tailPolarity.join(' ')).toContain(
+      "read-side polarity frame: the question's temporal frame is detected (past or current) and one frame line is appended below the notes when a dated note shares a content word with the question; note order, ingestion, retrieval and the retrieved rows are unchanged, so a repeated pack keeps its prompt prefix",
+    );
+    expect(tailPolarity[tailPolarity.length - 1]).toBe(
+      "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 time=normalized read=polarity-tail",
     );
     const nonPolarity = memoryArmLimitations('cortex-notes-window-stem-time');
     expect(nonPolarity.join(' ')).not.toContain('read-side polarity policy');
@@ -679,6 +698,25 @@ describe('the polarity-read arm', () => {
       const lines = pack.rendered.split('\n');
       expect(lines[0]).toContain('prefer the earlier one');
       expect(lines[1]).toContain('under my bed');
+    } finally {
+      await arm.close();
+    }
+  });
+
+  it('appends the frame below an unchanged pack for the tail placement', async () => {
+    const storage = new InMemoryCortexStorage();
+    const preset = cortexArmPresetOf('cortex-notes-window-stem-time-polarity-tail')!;
+    const arm = await openCortexLaneArm({ storage, preset });
+    try {
+      expect(arm.name).toBe('cortex-notes-window-stem-time-polarity-tail');
+      const pack = await arm.packFor(polarityTask('Where did I originally keep my old sneakers?'));
+      const lines = pack.rendered.split('\n');
+      expect(lines).toHaveLength(3);
+      expect(lines[0]).toContain('under my bed');
+      expect(lines[1]).toContain('shoe rack in my closet');
+      expect(lines[2]).toContain('prefer the earlier one');
+      expect(lines[2]).toContain('Notes above');
+      expect(lines[0]).not.toContain('Time frame:');
     } finally {
       await arm.close();
     }
