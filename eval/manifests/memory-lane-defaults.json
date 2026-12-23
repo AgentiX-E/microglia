@@ -4,7 +4,7 @@
   "note": "The configuration each long-conversation memory lane measured as best, as data. `packages/microglia/src/eval/memory-lane-defaults.ts` exports these values as MEMORY_LANE_DEFAULTS and a test reads this file; change a lane's arm here and exactly one test fails in each repository. The workflow's `memory_layer` input defaults to `auto`, which resolves through this manifest, so a default dispatch runs the measured arm rather than an arbitrary one.",
   "defaults": {
     "longmemeval-s": "cortex-notes-window-stem-time",
-    "locomo10": "cortex-notes-stem-window-concise-time"
+    "locomo10": "cortex-notes-window-stem-concise-time"
   },
   "provenance": {
     "longmemeval-s": {
@@ -13,25 +13,25 @@
       "value": "cortex-notes-window-stem-time"
     },
     "locomo10": {
-      "evidence": "R380 cortex-notes-stem-window-concise-time (run 51023628461): mean official F1 0.8381, 4/5 correct, 6,093 prompt tokens (1,024 cached), CNY 0.0166; against R379 cortex-notes-stem-window-concise F1 0.6381 (3/5) at 6,081 tokens and CNY 0.0180, and the R376 transcript baseline 0.2696. Resolving 'yesterday' to 7 May 2023 at ingestion moves q1 from 0 to 1.0000.",
-      "measuredIn": "R380",
-      "value": "cortex-notes-stem-window-concise-time"
+      "evidence": "R391 paired dispatch on the first 100 LoCoMo tasks (runs 51325594577 and 51327734118, deepseek-flash, full fixture): the lexical window-unit arm (cortex-notes-window-stem-concise-time) answered 58/100 with token F1 0.5650 against 49/100 (0.4727) for the turn arm (cortex-notes-stem-window-concise-time), 11 gained and 2 lost, exact McNemar p = 0.0225, for LLM CNY 0.5508 against CNY 0.1987 and no embedding. The R389 unit-budget gate had measured window evidence recall 0.7885 against 0.5697 for turn and complete 0.8143 against 0.6084 on the exact LoCoMo annotations. The previous default was measured on a 5-question sample in R380.",
+      "measuredIn": "R391",
+      "value": "cortex-notes-window-stem-concise-time"
     }
   },
   "notYet": {
-    "longmemeval-s-split": "R384 bought the full-split dispatch with the hybrid session arm (cortex-notes-session-stem-time-hybrid): 500 tasks, judge accuracy 0.3400 and deterministic 0.2840, LLM CNY 0.8014 plus embedding CNY 32.6643. The full split ran the hybrid session arm only; the default is now the lexical window arm measured over the first 100 tasks in R390, and a paired full-split window-vs-hybrid contrast is still missing.",
-    "locomo10-split": "R384 bought the full-split dispatch with the hybrid window-concise-time arm (cortex-notes-stem-window-concise-time-hybrid): 1,986 questions, accuracy 0.4773 and token-F1 0.4517, LLM CNY 3.7015 plus embedding CNY 0.2052. The default stays the lexical arm pending a paired full-split contrast; the R383 fixture ablation tied on F1 at higher total cost.",
+    "longmemeval-s-split": "R384 bought the full-split dispatch with the hybrid session arm (cortex-notes-session-stem-time-hybrid): 500 tasks, judge accuracy 0.3400 and deterministic 0.2840, LLM CNY 0.8014 plus embedding CNY 32.6643. R391 is the full-split record on the default lexical window arm: judge 0.7720 and deterministic 0.5880, LLM CNY 2.4588 and no embedding. A paired same-run contrast against the hybrid arm is still missing.",
+    "locomo10-split": "R384 bought the full-split dispatch with the hybrid window-concise-time arm (cortex-notes-stem-window-concise-time-hybrid): 1,986 questions, accuracy 0.4773 and token-F1 0.4517, LLM CNY 3.7015 plus embedding CNY 0.2052. The default is now the lexical window-unit arm measured on the first 100 tasks in R391; a paired full-split contrast is still missing.",
     "window-arm-on-judge-lane": "R380 cortex-notes-stem-window-time reached judge 4/6 (deterministic 2/6) at 6,178 prompt tokens against the session arm's 5/6 (3/6) at 10,944: the lower-cost window arm loses one evidence session (edced276 answer_60e8941a_1) and stays a cheaper alternative, not the default."
   },
   "fullSplit": {
     "longmemeval-s": {
-      "measuredIn": "R384",
-      "measuredArm": "cortex-notes-session-stem-time-hybrid",
+      "measuredIn": "R391",
+      "measuredArm": "cortex-notes-window-stem-time",
       "n": 500,
-      "accuracy": 0.34,
-      "embeddingCny": 32.6643,
-      "promoted": false,
-      "reason": "measured with the hybrid arm only; no paired full-split lexical contrast"
+      "accuracy": 0.772,
+      "embeddingCny": 0,
+      "promoted": true,
+      "reason": "full official split on the default lexical window arm: judge 0.772 and deterministic 0.588, no embedding"
     },
     "locomo10": {
       "measuredIn": "R384",

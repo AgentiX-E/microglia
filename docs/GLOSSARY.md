@@ -5838,3 +5838,20 @@ promotes the window arm as the LongMemEval-S default.
 `cortex-notes-window-stem-time` (1,600-character windows, top 16 hits, 16,000 characters, stemmed
 and time-normalised, notes-only); the LoCoMo default stays
 `cortex-notes-stem-window-concise-time` until that lane has its own paired dispatch.
+
+**complete-evidence calibration gate (R391).** The zero-call replay
+(`memory-complete-calibration-gate`) over the R388 rows that splits accuracy by coverage and
+question stratum, reporting the accuracy gap between a complete pack and the stratum overall. On
+LongMemEval-S a complete pack answers 0.9643 (4 wrong of 112, all of them single-session);
+on LoCoMo it answers 0.7353, with per-stratum complete accuracy from 0.3571 (open-domain) to
+0.7964 (single-hop).
+
+**window concise arm (`cortex-notes-window-stem-concise-time`).** The LoCoMo candidate arm: 1,600
+character window granularity, top 16 hits, 16,000 characters, stemmed, time-normalised, concise
+answer style, notes-only. R391 paired it against the turn concise default on the first 100 LoCoMo
+tasks (49 -> 58 correct, mean token F1 0.4727 -> 0.5650, exact McNemar p = 0.0225) and promoted it
+as the LoCoMo default.
+
+**full-split window record (R391).** The 500-task LongMemEval-S record on the default lexical
+window arm: judge 0.7720 (386/500), deterministic 0.5880 (294/500), CNY 2.4588 of LLM calls and no
+embedding, against the R384 hybrid session record's judge 0.3400 and CNY 32.6643 embedding bill.

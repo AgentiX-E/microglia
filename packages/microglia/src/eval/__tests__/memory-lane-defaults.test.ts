@@ -81,17 +81,18 @@ describe('the per-lane defaults are the measured defaults', () => {
     expect(Object.keys(manifest.notYet).length).toBeGreaterThanOrEqual(2);
   });
 
-  it('binds the full-split measurements to the committed R384 records and does not promote them', () => {
-    const files: Record<MemoryLaneName, string> = {
-      'longmemeval-s': 'poc-memory-lane-full-lme-r384.json',
-      locomo10: 'poc-memory-lane-full-locomo-r384.json',
+  it('binds the full-split measurements to the committed records and promotes only the measured default', () => {
+    const specs: Record<MemoryLaneName, { readonly file: string; readonly measuredIn: string; readonly promoted: boolean }> = {
+      'longmemeval-s': { file: 'poc-memory-lane-full-lme-window-r391.json', measuredIn: 'R391', promoted: true },
+      locomo10: { file: 'poc-memory-lane-full-locomo-r384.json', measuredIn: 'R384', promoted: false },
     };
     for (const lane of LANES) {
       const entry = manifest.fullSplit[lane];
+      const spec = specs[lane];
       const record = JSON.parse(
         readFileSync(
           fileURLToPath(
-            new URL(`../../../../../eval/results/${files[lane]}`, import.meta.url),
+            new URL(`../../../../../eval/results/${spec.file}`, import.meta.url),
           ),
           'utf8',
         ),
@@ -99,15 +100,15 @@ describe('the per-lane defaults are the measured defaults', () => {
         readonly arm: string;
         readonly planned: number;
         readonly totals: { readonly accuracy: number };
-        readonly embedding: { readonly cny: number };
+        readonly embedding?: { readonly cny: number };
       };
-      expect(entry.measuredIn).toBe('R384');
+      expect(entry.measuredIn).toBe(spec.measuredIn);
       expect(entry.measuredArm).toBe(record.arm);
       expect(entry.n).toBe(record.planned);
       expect(entry.accuracy).toBe(record.totals.accuracy);
-      expect(entry.embeddingCny).toBe(record.embedding.cny);
-      expect(entry.promoted).toBe(false);
-      expect(entry.measuredArm).not.toBe(manifest.defaults[lane]);
+      expect(entry.embeddingCny).toBe(record.embedding?.cny ?? 0);
+      expect(entry.promoted).toBe(spec.promoted);
+      expect(entry.promoted).toBe(entry.measuredArm === manifest.defaults[lane]);
       expect(entry.reason.length).toBeGreaterThan(20);
     }
     expect(manifest.notYet['longmemeval-s-split']).not.toContain('until the full-split dispatch is bought');
@@ -131,7 +132,7 @@ describe('resolving a memory choice for one lane', () => {
       cortexArmPresetOf('cortex-notes-window-stem-time'),
     );
     expect(memoryArmChoiceForLane('auto', 'locomo10')).toBe(
-      cortexArmPresetOf('cortex-notes-stem-window-concise-time'),
+      cortexArmPresetOf('cortex-notes-window-stem-concise-time'),
     );
   });
 

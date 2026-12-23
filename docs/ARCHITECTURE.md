@@ -10210,3 +10210,27 @@ reading (37 -> 79 judge-correct, 43 gained, 1 lost, exact McNemar p = 5.1e-12), 
 0.2167 + 0.5479, no embedding) and the pack composition (1.06 -> 10.37 units, 12,307 -> 14,810
 characters). `eval/manifests/memory-lane-defaults.json` and `MEMORY_LANE_DEFAULTS` now resolve the
 LongMemEval-S default to the window arm so `memory_layer: auto` dispatches it.
+
+## R391 - Complete-evidence calibration gate and LoCoMo window default
+
+`memory-complete-calibration-gate.ts` re-slices the committed R388 evidence-coverage rows by `lane`
+and `stratum`, answering whether the error that remains when every annotated gold unit is in the
+pack is flat or stratified. Per lane and stratum it reports complete/partial/none counts and
+accuracy, complete-but-wrong counts and shares, the accuracy gap `(accuracyComplete - accuracy)`
+in points, and the highest/lowest complete-accuracy stratum. The record
+`eval/results/poc-memory-complete-calibration-r391.json` carries 16 falsifiable verdicts plus
+`replicationVerified`; the CLI (`pnpm eval:memory-complete-calibration-gate`) supports
+`--derive`, `--write` and `--check`, `host-arms.yml` greps the metric and both lane lines, and
+`ci.yml` and `pnpm check` mirror the `--check`. The module calls no model, embedding or network.
+
+Two arms complete the paired validation: `cortex-notes-window-stem-concise-time` (window
+granularity, top 16 hits, 16,000 characters, stemmed, time-normalised, concise, notes-only) is the
+LoCoMo counterpart of the LongMemEval-S window arm, and two `memory-lanes` dispatches
+(`51325594577`, `51327734118`) pair it against the turn default over the first 100 LoCoMo tasks
+(49 -> 58 correct, 11 gained, 2 lost, exact McNemar p = 0.0225; CNY 0.7495, no embedding).
+`eval/results/poc-memory-lane-locomo-concise-r391.json`,
+`eval/results/poc-memory-lane-locomo-window-concise-r391.json` and the full-split
+`eval/results/poc-memory-lane-full-lme-window-r391.json` (500 tasks, judge 0.7720, deterministic
+0.5880, CNY 2.4588, no embedding) are pinned by `memory-lane-r391-records.test.ts`. The LoCoMo
+default now resolves to the window concise arm, and `memory-lanes.yml` prepares only the lane a
+run dispatches instead of downloading both full fixtures.

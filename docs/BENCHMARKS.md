@@ -1882,3 +1882,71 @@ and judge. Neither arm calls an embedder.
   in canonical order), not a full-split cell; the full split's only paid record is the R384 hybrid
   session arm (0.3400), so a full-split window or hybrid contrast is the next paid step. No official
   leaderboard submission is implied.
+
+## R391 - LoCoMo window-unit paired validation and the full-split LongMemEval-S window record
+
+R390 promoted the 1,600-character window arm to the LongMemEval-S default on a 100-task paired
+dispatch, and R389's zero-call gate pointed the same way on LoCoMo (evidence recall 0.7885 for
+window against 0.5697 for turn; complete 0.8143 against 0.6084). R391 bought the two readings still
+missing: a paired LoCoMo dispatch of the turn concise default against the window concise candidate
+on the same first 100 tasks, and a full-split LongMemEval-S dispatch of the promoted window default.
+Both are lexical arms with no embedder.
+
+| paired LoCoMo reading | turn (`cortex-notes-stem-window-concise-time`) | window (`cortex-notes-window-stem-concise-time`) |
+| --- | ---: | ---: |
+| tasks | 100 | 100 |
+| correct (token F1 >= 0.5) | 49 (0.49) | 58 (0.58) |
+| mean token F1 | 0.4727 | 0.5650 |
+| mean pack units | 17.93 | 11.01 |
+| mean pack characters | 3,818 | 15,216 |
+| empty packs | 0 | 0 |
+| LLM calls | 100 | 100 |
+| prompt tokens | 118,941 | 445,445 |
+| cached tokens | 25,088 | 20,096 |
+| completion tokens | 22,363 | 21,036 |
+| LLM bill (CNY) | 0.1987 | 0.5508 |
+| embedding bill | 0 | 0 |
+
+- **Paired change.** 11 tasks gained and 2 lost (`conv-26:q23`, `conv-26:q85`); 47 stayed correct
+  and 40 stayed wrong. The paired difference is +9/100 (+9pp), exact McNemar p = 0.0225; mean
+  token F1 rises 0.4727 -> 0.5650 with 23 metric gains and 6 losses. Both arms completed with all
+  four ceiling verdicts true.
+- **Cost.** The LoCoMo pair cost CNY 0.7495 in LLM calls with no embedding calls. The window arm's
+  prompt is 3.7x the turn arm's because the wider 16,000-character budget admits ~4x the pack text,
+  still CNY 0.0055 per question.
+
+| full-split LongMemEval-S reading | R384 hybrid session (`cortex-notes-session-stem-time-hybrid`) | R391 window default (`cortex-notes-window-stem-time`) |
+| --- | ---: | ---: |
+| tasks | 500 | 500 |
+| judge-correct | 170 (0.3400) | 386 (0.7720) |
+| deterministic correct | 142 (0.2840) | 294 (0.5880) |
+| mean pack units | 0.75 | 10.46 |
+| mean pack characters | 8,709 | 14,814 |
+| empty packs | 144 | 0 |
+| LLM calls | 1,000 | 999 |
+| prompt tokens | 1,172,126 | 1,855,850 |
+| completion tokens | 134,702 | 183,003 |
+| LLM bill (CNY) | 0.8014 | 2.4588 |
+| embedding bill (CNY) | 32.6643 | 0 |
+
+- **Full split.** The R391 record runs all 500 LongMemEval-S tasks on the default lexical window
+  arm with the judge on: judge accuracy 0.7720 (386/500) and deterministic 0.5880 (294/500), one
+  parse failure, all four ceiling verdicts true, 999 calls and CNY 2.4588 of LLM spend with no
+  embedding bill. The only earlier full-split record is R384's hybrid session arm at 0.3400 with
+  CNY 32.6643 of embedding spend. The R384 record predates the R387 first-fit head rule (144 empty
+  packs); R391 renders a non-empty pack for every task and holds every pack at or below 16,000
+  characters.
+- **Mechanism vs outcome.** R389's capacity ceiling predicted that the session unit fits every
+  gold session on only 122 of 500 tasks while the window unit fits on 500; the full split moves
+  judge accuracy by +43.2pp with the embedding bill removed. The paid pair narrows the reading to
+  the R384 hybrid comparison, which is not a same-run pair: the two records differ in model arm
+  (lexical window against hybrid session) and in harness fix generations.
+- **Default adoption.** `eval/manifests/memory-lane-defaults.json` and `MEMORY_LANE_DEFAULTS` now
+  resolve the LoCoMo default to `cortex-notes-window-stem-concise-time` (previous:
+  `cortex-notes-stem-window-concise-time`), and `fullSplit['longmemeval-s']` records the R391 full
+  split with `promoted: true` because its measured arm is the lane default.
+- **Binding and boundary.** `memory-lane-r391-records.test.ts` pins both LoCoMo records, the pairs,
+  the metric means, the spend and the pack composition, and the full-split record's totals and
+  pack shape. The LoCoMo pair is the first 100 tasks of the full split, which are all questions of
+  conversation `conv-26`, not a cross-conversation sample and not a full-split cell. No official
+  leaderboard submission is implied.
