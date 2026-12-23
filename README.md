@@ -864,7 +864,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 85 | 23,651 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 287 | 129,064 | 62, each with a written reason |
+| `eval` | 288 | 129,648 | 62, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,185 | 4, each with a written reason |
@@ -875,7 +875,7 @@ it is a product subpath that imports only `protocol`, and no `core` module impor
 fold the base was `kernel`, a directory reachable only *around* the contract, because `/protocol`
 re-exported it.
 
-**The adapter is 1.2% of the production tree and none of it is in the core.** `core` names no
+**The adapter is 1.1% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 66 modules that keep a scenario word outside the adapter each carry a reason in the

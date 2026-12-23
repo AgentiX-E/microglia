@@ -1,0 +1,132 @@
+{
+  "schema": "microglia.memory-prefilter-arm-gate/1",
+  "metric": "memory-prefilter-arm@paired-accuracy-embedding-cost/1",
+  "source": {
+    "path": "eval/fixtures/memory-prefilter-arm-gate.json",
+    "sha256": "d6b14a4f740a3cab279ffe7b78891e766d7baa686d6052817f00f7acac116b33"
+  },
+  "config": {
+    "lane": "longmemeval-s",
+    "baselineArm": "cortex-notes-window-stem-time",
+    "treatmentArm": "cortex-notes-window-stem-time-hybrid-pre32",
+    "denseArm": "cortex-notes-session-stem-time-hybrid",
+    "prefilterK": 32,
+    "embeddingRateCnyPerMillionTokens": 0.5
+  },
+  "prefilter": {
+    "record": "poc-memory-lexical-prefilter-r392",
+    "sha256": "2d71ede19bec935934b32a31540b9631ec4d231116a03f65be3b3c93c1d5c612",
+    "lane": "longmemeval-s",
+    "k": 32,
+    "coverage": 0.9652,
+    "completeShare": 0.944,
+    "charShare": 0.0969
+  },
+  "arms": {
+    "baseline": {
+      "arm": "cortex-notes-window-stem-time",
+      "record": "poc-memory-lane-full-lme-window-r391",
+      "planned": 500,
+      "correct": 386,
+      "accuracy": 0.772,
+      "meanPackChars": 14814.278,
+      "meanPackIds": 10.46,
+      "llmCny": 2.4588,
+      "embeddingTokens": 0,
+      "embeddingCny": 0,
+      "totalCny": 2.4588,
+      "cnyPerTask": 0.0049,
+      "calls": 999,
+      "promptTokens": 1855850,
+      "completionTokens": 183003
+    },
+    "treatment": {
+      "arm": "cortex-notes-window-stem-time-hybrid-pre32",
+      "record": "poc-memory-lane-full-lme-window-hybrid-pre32-r394",
+      "planned": 500,
+      "correct": 396,
+      "accuracy": 0.792,
+      "meanPackChars": 14870.004,
+      "meanPackIds": 10.158,
+      "llmCny": 2.4725,
+      "embeddingTokens": 6216709,
+      "embeddingCny": 3.1084,
+      "totalCny": 5.5809,
+      "cnyPerTask": 0.0112,
+      "calls": 999,
+      "promptTokens": 1864190,
+      "completionTokens": 189506
+    },
+    "dense": {
+      "arm": "cortex-notes-session-stem-time-hybrid",
+      "record": "poc-memory-lane-full-lme-r384",
+      "planned": 500,
+      "correct": 170,
+      "accuracy": 0.34,
+      "meanPackChars": 0,
+      "meanPackIds": 0,
+      "llmCny": 0.8014,
+      "embeddingTokens": 65328683,
+      "embeddingCny": 32.6643,
+      "totalCny": 33.4657,
+      "cnyPerTask": 0.0669,
+      "calls": 1000,
+      "promptTokens": 1172126,
+      "completionTokens": 134702
+    }
+  },
+  "paired": {
+    "bothCorrect": 374,
+    "baselineOnly": 12,
+    "treatmentOnly": 22,
+    "bothWrong": 92,
+    "gains": 22,
+    "losses": 12,
+    "deltaPp": 2,
+    "mcnemarP": 0.1214,
+    "baselineAccuracy": 0.772,
+    "treatmentAccuracy": 0.792,
+    "denseAccuracy": 0.34
+  },
+  "cost": {
+    "charShare": 0.0969,
+    "denseEmbeddingTokens": 65328683,
+    "projectedTokens": 6330349,
+    "measuredTokens": 6216709,
+    "measuredOverProjected": 0.982,
+    "denseEmbeddingCny": 32.6643,
+    "treatmentEmbeddingCny": 3.1084,
+    "embeddingSavingCny": 29.5559,
+    "savingMultiple": 10.5084,
+    "denseTotalCny": 33.4657,
+    "treatmentTotalCny": 5.5809,
+    "baselineTotalCny": 2.4588
+  },
+  "verdicts": {
+    "treatmentAccuracyAboveBaseline": true,
+    "pairedDeltaSignificant": false,
+    "embeddingBelowDenseReference": true,
+    "totalBelowDenseTotal": true,
+    "projectionWithinTwentyFivePercent": true,
+    "coverageAboveNinety": true,
+    "rowsAligned": true,
+    "countsConsistent": true,
+    "spendConsistent": true,
+    "replicationVerified": true
+  },
+  "reference": [
+    "Baseline: R391 full-split LongMemEval-S window arm (cortex-notes-window-stem-time), 500 tasks scored through the harness judge arm, LLM CNY 2.4588 and no embedding.",
+    "Treatment: R394 full-split LongMemEval-S prefiltered hybrid arm (cortex-notes-window-stem-time-hybrid-pre32), the same window default plus cosine at weight 0.5 over the stemmed BM25 top-32 shortlist.",
+    "Dense reference: R384 full-split LongMemEval-S session hybrid arm (cortex-notes-session-stem-time-hybrid), 500 tasks with the whole pool embedded.",
+    "Projection source: R392 lexical prefilter gate, LongMemEval-S k=32 evidence coverage 0.9652 at a 9.69% character share."
+  ],
+  "notes": [
+    "The treatment is the paid counterpart of the R392 prefilter gate: the same top-32 stemmed BM25 shortlist, now embedded and searched with cosine at weight 0.5.",
+    "Accuracy is paired on the same 500 tasks; spend is billed from the provider-reported totals of each record."
+  ],
+  "limitations": [
+    "the baseline and treatment are full-split records scored through the harness judge arm; the dense reference is a different granularity (session) and a different round, so it calibrates spend rather than forming a second paired test",
+    "the projection applies the R392 window-pool character share to the R384 session-granularity embedding bill: both pool the same transcript text but label chunks differently, so the ratio is a first-order model of token spend, not an exact identity",
+    "the comparison is a mechanism reading on committed records, not an official leaderboard submission"
+  ]
+}

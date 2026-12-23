@@ -5881,3 +5881,12 @@ questions by temporal frame (`past` markers such as initially/previous/before/us
 answers that reproduce the opposite pole's gold value, and replays four read policies over the
 real twin gold values. On the committed records window answers 67/78 (0.8590) and hybrid 24/78
 (0.3077); two of eight twin observations are polarity reversals and both are retrieval-bound.
+
+
+**prefiltered hybrid arm (R394).** A semantic memory arm that embeds only the stemmed BM25
+top-k chunks of a task's own cortex store. `cortex-notes-window-stem-time-hybrid-pre32` adds
+cosine at weight 0.5 over the top-32 shortlist to the LongMemEval-S window default; on the full
+500-task split it answered 396/500 (0.7920) against the lexical window default's 386/500
+(0.7720), +2pp with exact McNemar p = 0.1214, for CNY 3.1084 of embedding (6,216,709 tokens)
+instead of the dense-pool reference's CNY 32.6643 (10.5084x lower; total cost CNY 5.5809 against
+33.4657). The R392 projection of 6,330,349 tokens came within 1.80% of the measured bill.

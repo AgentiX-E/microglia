@@ -10285,3 +10285,35 @@ types, twin id existence and pole pairing, and enforces that twin rows carry a r
 non-twin rows do not. The gate is exported from `eval/index.ts`, registered as
 `eval:memory-time-polarity-gate`, and wired into the `check` chain, `ci.yml` and `host-arms.yml`.
 Tests live in `memory-time-polarity-gate.test.ts` (19 tests, 100/100/100/100 coverage).
+
+
+## R394 - The prefiltered semantic arm and its gate
+
+`CortexArmPreset` gains an optional `prefilter: { k }`. A preset that carries it must also carry
+`semantic`; `openCortexLaneArm` validates both (`carries a prefilter without semantic retrieval`,
+`prefilter k must be a positive integer`). The preset
+`cortex-notes-window-stem-time-hybrid-pre32` keeps the window default's configuration
+(`granularity=window`, `stemming=true`, `limit=16`, `maxChars=16000`, `evidence=memory-only`,
+`time=true`), adds `semantic={weight:0.5, embeddingModel:'embedding-3'}`, and sets
+`prefilter={k:32}`.
+
+In `openCortexLaneArm`, a prefiltered arm opens a second `EmbeddedMemory` over a `MemoryJournal`
+as its lexical store. `packFor(task)` ingests the task's window chunks into that lexical store,
+runs the same stemmed BM25 `search` with `limit: k`, maps hit ids back through `chunkIndexOf` to
+`laneChunkItems`, and puts only those items into the vector-bearing `CortexJournal` store before
+`cortexLanePack` renders with the preset's limit, budget, window and time settings. `close()`
+closes both stores. `memoryArmLimitations` adds a prefilter sentence and a
+`prefilter=lexical-top<k>` configuration suffix, and both are pure functions of the arm name so
+records replay without the store.
+
+`memory-prefilter-arm-gate.ts` is the zero-call readback. Its fixture holds per-arm billing
+(record, sha256, arm, calls, prompt/completion tokens, LLM CNY, embedding tokens/calls/CNY), 500
+paired rows of correctness and pack composition, and the R392 prefilter projection (k, coverage,
+complete share, character share). `buildMemoryPrefilterArmGate` recomputes arm summaries, the
+paired table and exact McNemar p, the cost projection (`denseEmbeddingTokens x charShare`) and
+saving multiple, and nine verdicts, of which `replicationVerified` is the conjunction of the
+structural checks `rowsAligned`, `countsConsistent` and `spendConsistent`. Verdicts that describe
+an outcome (accuracy delta, significance, cost below reference, projection within 25%) may be
+false and are reported honestly. The CLI exposes `--derive`, `--write` and `--check`; the module
+is exported from `eval/index.ts`, registered as `eval:memory-prefilter-arm-gate`, and wired into
+`check`, `ci.yml` and `host-arms.yml`.

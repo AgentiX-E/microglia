@@ -2074,3 +2074,36 @@ bi-temporal edge invalidation. The replay is a mechanism demonstration, not a re
 works; paper figures stay in the reference text. Honest boundary: two twin pairs is a small
 sample, the gold-in-pack oracle undercounts paraphrases, the two records are from different arms
 and rounds rather than a paired ablation, and the gate does not claim a leaderboard position.
+
+
+## R394 - Prefiltered semantic arm: lexical top-32 shortlist before embedding
+
+The R392 lexical-prefilter gate measured a top-32 stemmed BM25 shortlist at 0.9652 evidence
+recall for 9.69% of the pool's characters. R394 turns that shortlist into a runnable product arm,
+`cortex-notes-window-stem-time-hybrid-pre32`: the LongMemEval-S window default plus cosine at
+weight 0.5 over only the shortlisted chunks. `openCortexLaneArm` ingests the task's window units
+into an in-memory lexical store, asks that store for its stemmed top-k, and writes only those
+chunks into the embedded cortex journal; the pack renderer, budgets and limitations are the
+window arm's.
+
+On the official 500-task LongMemEval-S split (deepseek-flash, judge on), the paired dispatch read:
+
+| Arm | Correct | Accuracy | LLM CNY | Embedding tokens / CNY | Total CNY |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Default lexical window (R391) | 386/500 | 0.7720 | 2.4588 | 0 / 0 | 2.4588 |
+| Prefiltered hybrid window (R394) | 396/500 | 0.7920 | 2.4725 | 6,216,709 / 3.1084 | 5.5809 |
+| Dense-pool session hybrid reference (R384) | 170/500 | 0.3400 | 0.8014 | 65,328,683 / 32.6643 | 33.4657 |
+
+The paired table is 374 both-correct, 12 baseline-only, 22 treatment-only and 92 both-wrong:
++2.00pp, exact McNemar p = 0.1214, so the default remains the lexical window arm. Embedding
+spend fell 10.5084x against the dense-pool reference (CNY 29.5559 saved; total cost 83.32%
+lower), and the R392 projection (65,328,683 x 0.0969 = 6,330,349 tokens) landed within 1.80% of
+the measured 6,216,709 tokens, which is what lets a zero-call character-share measurement price
+a semantic run before it is bought.
+
+The zero-call `memory-prefilter-arm-gate` recomputes every reading: 500 paired rows, per-arm
+accuracy and pack composition, the two-by-two table, projection and saving multiples, and nine
+verdicts. `pairedDeltaSignificant` is false and is reported as such; `replicationVerified` holds
+the three structural checks (rows aligned, counts consistent, spend consistent). Limits: the
+dense reference uses a different granularity and round, accuracy is a harness/judge mechanism
+reading rather than a leaderboard cell, and the shortlist cannot be recovered by cosine.
