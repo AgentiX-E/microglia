@@ -1690,6 +1690,7 @@ jobs:
           pnpm eval:memory-prefilter-projection-gate -- --check --record poc-memory-prefilter-projection-r396
           pnpm eval:memory-polarity-arm-gate -- --check --record poc-memory-polarity-arm-gate-r395
           pnpm eval:memory-polarity-placement-gate -- --check --record poc-memory-polarity-placement-gate-r397
+          pnpm eval:memory-locomo-polarity-gate -- --check --record poc-memory-locomo-polarity-gate-r398
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
           pnpm eval:harm-audit -- --check --record poc-harm-audit-r320

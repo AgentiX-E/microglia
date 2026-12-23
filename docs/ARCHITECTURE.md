@@ -10395,3 +10395,16 @@ head arm (+2.8%) and 2.8428 for the tail arm (+1.7%), with prompt tokens +0.94% 
 +7.51%. The recorded CNY 0.4061 gap was therefore a warm-cache carry-over, not the head frame
 invalidating a cache; the tail arm's recorded CNY 1.1318 bill is the reverse carry-over (its pack
 prefix is the default arm's, so 86.3% of its prompt tokens were cache hits), not a price claim.
+
+
+## R398 - The LoCoMo read-side polarity gate and why the LongMemEval-S read does not transfer
+
+`memory-locomo-polarity-gate.ts` (schema `microglia.memory-locomo-polarity-gate/1`, metric
+`memory-locomo-polarity@read-policy/1`) replays `polarityReadPack` (head) and `polarityAppendPack`
+(tail) over the 1,542 answerable LoCoMo packs recorded by the R392 window arm. The head-policy
+reading collapses: top-1 491 to 103, top-3 610 to 257, MRR 0.3615 to 0.1732, 52 rows improved and 520
+worsened; the tail policy leaves the order byte-identical and the ranks unchanged. The gate records
+the line statistics (16,527 dated lines, 1,542 frames injected), the per-category top-1 table and
+10 recomputable verdicts, and its derivation reads the official `locomo-full.json` and the R392
+record (both hashed in the fixture). The reading is a rank readout, not an answer accuracy; the
+444 answerless/adversarial rows are outside the gate.

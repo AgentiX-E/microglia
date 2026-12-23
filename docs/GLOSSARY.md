@@ -5927,3 +5927,10 @@ R397 records: it pairs head and tail against the default and each other, separat
 the ordering's shares, and re-prices every cached prompt token at the miss rate. It records that
 R391's 317,309 cached tokens come from repeating the R390 100-task prompts (84 of the first 100, 276,093 cached tokens), so the
 recorded CNY 0.4061 gap is a warm-cache carry-over; cold bills are CNY 2.7946, 2.8730 and 2.8428.
+
+
+**LoCoMo polarity gate (R398).** The zero-call gate over the R392 LoCoMo window-arm record that
+replays the LongMemEval-S read policies on 1,542 answerable questions. The head policy
+(`polarityReadPack`) lowers gold top-1 from 491 to 103 and MRR from 0.3615 to 0.1732; the tail
+policy (`polarityAppendPack`) leaves the ranks unchanged. LoCoMo therefore ships no polarity read
+arm; the gate records why (dated lines, speaker-name overlap, 1.36% past questions).

@@ -2195,3 +2195,26 @@ tokens sit on those prompts, 302,461 in the first 100 tasks), so the gap is a wa
 carry-over. Cold-adjusted bills are CNY 2.7946 (R391), 2.8730 (head, +2.8%) and 2.8428 (tail,
 +1.7%). The tail arm's recorded CNY 1.1318 bill is the reverse carry-over (86.3% of its prompt
 tokens were cache hits because its pack prefix is the default arm's), not a price claim.
+
+
+## R398 - LoCoMo read-side polarity gate: the LongMemEval-S read policy does not transfer
+
+The R395 read-side polarity policy (frame line plus up to three pole-ordered notes at the head)
+lifted the LongMemEval-S default from 0.7720 to 0.8020 (+3.00pp, p = 0.0059), and R397 split that
+gain into a frame half (+1.60pp) and an ordering half (+1.40pp). The zero-call
+`memory-locomo-polarity-gate` replays the same two reads over the 1,542 answerable LoCoMo packs of
+the R392 window-arm record (`cortex-notes-window-stem-concise-time`): the head policy moves the
+gold-bearing line from top-1 to rank 1 in only 103 rows against 491 before (top-3 610 to 257, MRR
+0.3615 to 0.1732, 52 rows improved and 520 worsened), while the tail policy (`polarityAppendPack`,
+frame only, order untouched) reproduces the baseline ranks exactly (491 / 610 / 0.3615). All 10
+verdicts hold, so LoCoMo ships no polarity read arm and no paid pairing is spent.
+
+The reason is in the LoCoMo pack shape: every concise window line opens with a `[D#:# @ ...]` date
+and mentions both speakers, so a content-word overlap with the question is satisfied by a speaker
+name, and only 1.36% (21/1,542) of LoCoMo questions carry a past marker. Pole-ordered promotion then
+lifts the latest-dated lines above the lexical first hit. Among answerable rows the gold line is
+present for 683; per category top-1 falls 14 to 8 (multi-hop), 86 to 22 (temporal), 388 to 70
+(single-hop) under the head policy. The next read-side levers are evidence completion for the
+multi-hop stratum (132/282 rows carry only part of the annotated evidence; accuracy 0.5207
+complete against 0.4015 partial) and refusal on the 446 adversarial rows (0.1323), not another
+reorder.
