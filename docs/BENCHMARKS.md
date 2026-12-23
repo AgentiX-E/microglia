@@ -2028,3 +2028,49 @@ made; the committed fixture (sha256 `ef4ee81b...`, 2,007,365 bytes) and record
   attempt (run `51339791712`, concurrency 8) was terminated in the dispatch step after about 3.5
   minutes without a record, and the re-dispatch (run `51341728177`, concurrency 4, deadline 280)
   completed.
+
+
+## R393 - Memory time polarity and conflict-key reversal (zero-call gate)
+
+LongMemEval-S `knowledge-update` merges two questions: what is true now after a revision and what
+was true earlier. R393 adds `memory-time-polarity-gate`, which splits the 78 knowledge-update tasks
+of the committed R391 (window) and R384 (hybrid) full-split records by temporal frame, discovers
+temporal twin pairs (the same subject asked at both poles), and replays four read policies against
+the real gold values. No model, embedding or network call is made.
+
+| knowledge-update reading | window (R391) | hybrid (R384) |
+| --- | ---: | ---: |
+| accurate (n=78) | 67 (0.8590) | 24 (0.3077) |
+| past frame (n=13) | 10 (0.7692) | 1 (0.0769) |
+| current frame (n=65) | 57 (0.8769) | 23 (0.3538) |
+| normalised gold in pack (lexical floor) | 62 (0.7949) | 24 (0.3077) |
+| twin observations / correct / reversed | 4 / 2 / 1 | 4 / 1 / 1 |
+| reversed with gold in pack | 0 | 0 |
+
+- **Twin pairs.** Two pairs pass the frame-stripped token Jaccard threshold of 0.8 after dropping
+  `_abs` abstention variants: `e66b632c` (past, "27 minutes and 45 seconds") with `6a1eabeb`
+  (current, "25 minutes and 50 seconds (or 25:50)") at 0.8333, and `07741c44` (past, "under my
+  bed") with `07741c45` (current, "in a shoe rack in my closet") at 1.0.
+- **Reversals.** Of eight twin observations, two wrong answers reproduce the opposite pole's gold:
+  window `07741c45` answers the current question with "under your bed", and hybrid `07741c44`
+  answers the past question with "in a shoe rack in your closet". In both cases the gold value
+  was absent from the pack, so the failure is retrieval-bound polarity mismatch rather than a
+  reader refusing evidence.
+- **Policy replay.** Over the four twin queries with real gold values, `polarityAware` scores 4/4,
+  `conflictKeyReversal` (newest value) 2/4, `verbatimReplay` (oldest value) 2/4 and `noMemory` 0/4;
+  each retrieval policy returns a non-gold value on the two queries of the opposite pole.
+- **Verdicts.** Seven checks plus `replicationVerified` are true: polarity-aware matches the
+  oracle, conflict-key reversal loses the past pole, verbatim replay loses the current pole, no
+  memory fails, window beats hybrid on knowledge-update, a reversal is observed, and reversals are
+  retrieval-bound.
+
+Related work read alongside this gate: CoMMA (conflict-aware read-time control, AACL 2026 Long;
+write-time overwrite over-abstains 16.0% against 4.0% for conflict-aware control on a 50-example
+LongMemEval conflict slice), Continuum (bi-temporal store: 100% on scripted knowledge-update and
+as-of queries against 38% for append-only; real Mem0 SDK 72% latest-value and 27% point-in-time),
+MemStrata (cosine AUROC 0.59 for stale versus duplicate facts), Mem0's 2026 ADD-only algorithm
+(returns `created_at` on every memory for downstream time-aware resolution), and Zep/Graphiti's
+bi-temporal edge invalidation. The replay is a mechanism demonstration, not a replication of these
+works; paper figures stay in the reference text. Honest boundary: two twin pairs is a small
+sample, the gold-in-pack oracle undercounts paraphrases, the two records are from different arms
+and rounds rather than a paired ablation, and the gate does not claim a leaderboard position.

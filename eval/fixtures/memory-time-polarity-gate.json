@@ -1,0 +1,1150 @@
+{
+  "schema": "microglia.memory-time-polarity-gate/1",
+  "metric": "memory-time-polarity@knowledge-update/1",
+  "source": {
+    "path": "eval/fixtures/memory-time-polarity-gate.json",
+    "sha256": "765cd83adc892294aa6b429e37ea8e741a7db07b3d893e0bf1ef4469489c5527"
+  },
+  "config": {
+    "stratum": "knowledge-update",
+    "twinSimilarity": 0.8
+  },
+  "sources": [
+    {
+      "arm": "window",
+      "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+      "recordSha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+      "fixture": "longmemeval-full.json",
+      "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+      "derivedBy": "pnpm eval:memory-time-polarity-gate -- --derive"
+    },
+    {
+      "arm": "hybrid",
+      "record": "eval/results/poc-memory-lane-full-lme-r384.json",
+      "recordSha256": "8eef30c566151c63bbee409ef0ad9f2f2b32d78c7ff85ebee7f4c0b3e59df91e",
+      "fixture": "longmemeval-full.json",
+      "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+      "derivedBy": "pnpm eval:memory-time-polarity-gate -- --derive"
+    }
+  ],
+  "rows": [
+    {
+      "id": "6a1eabeb",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": false
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": false
+      }
+    },
+    {
+      "id": "6aeb4375",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "830ce83f",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "852ce960",
+      "polarity": "current",
+      "window": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "945e3d21",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "d7c942c3",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "71315a70",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "89941a93",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "ce6d2d27",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "9ea5eabc",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "07741c44",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": false
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": true
+      }
+    },
+    {
+      "id": "a1eacc2a",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "184da446",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "031748ae",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "4d6b87c8",
+      "polarity": "current",
+      "window": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "0f05491a",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "08e075c7",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "f9e8c073",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "41698283",
+      "polarity": "current",
+      "window": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "2698e78f",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "b6019101",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "45dc21b6",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "5a4f22c0",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "6071bd76",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "e493bb7c",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "618f13b2",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "72e3ee87",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "c4ea545c",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "01493427",
+      "polarity": "current",
+      "window": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "6a27ffc2",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "2133c1b5",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "18bc8abd",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "db467c8c",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "7a87bd0c",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "e61a7584",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "1cea1afa",
+      "polarity": "current",
+      "window": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "ed4ddc30",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "8fb83627",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "b01defab",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "22d2cb42",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "0e4e4c46",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "4b24c848",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "7e974930",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "603deb26",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "59524333",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "5831f84d",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "eace081b",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "affe2881",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "50635ada",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "e66b632c",
+      "polarity": "past",
+      "window": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": false
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": false
+      }
+    },
+    {
+      "id": "0ddfec37",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "f685340e",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "cc5ded98",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "dfde3500",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "69fee5aa",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "7401057b",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "cf22b7bf",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "a2f3aa27",
+      "polarity": "current",
+      "window": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "c7dc5443",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "06db6396",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "3ba21379",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "9bbe84a2",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "10e09553",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "dad224aa",
+      "polarity": "current",
+      "window": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "ba61f0b9",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "42ec0761",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "5c40ec5b",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      }
+    },
+    {
+      "id": "c6853660",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "26bdc477",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": true,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "0977f2af",
+      "polarity": "past",
+      "window": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "6aeb4375_abs",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "031748ae_abs",
+      "polarity": "past",
+      "window": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "2698e78f_abs",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "2133c1b5_abs",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "0ddfec37_abs",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "f685340e_abs",
+      "polarity": "current",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "89941a94",
+      "polarity": "past",
+      "window": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": null
+      },
+      "hybrid": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": null
+      }
+    },
+    {
+      "id": "07741c45",
+      "polarity": "current",
+      "window": {
+        "correct": false,
+        "goldInPack": false,
+        "reversed": true
+      },
+      "hybrid": {
+        "correct": true,
+        "goldInPack": false,
+        "reversed": false
+      }
+    }
+  ],
+  "twins": [
+    {
+      "pastId": "e66b632c",
+      "currentId": "6a1eabeb",
+      "pastValue": "27 minutes and 45 seconds",
+      "currentValue": "25 minutes and 50 seconds (or 25:50)",
+      "similarity": 0.8333
+    },
+    {
+      "pastId": "07741c44",
+      "currentId": "07741c45",
+      "pastValue": "under my bed",
+      "currentValue": "in a shoe rack in my closet",
+      "similarity": 1
+    }
+  ],
+  "reference": [
+    "Official LongMemEval-S full fixture (sha256 fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211), knowledge-update stratum of 78 tasks.",
+    "Committed full-split records: R391 window arm (eval/results/poc-memory-lane-full-lme-window-r391.json) and R384 hybrid arm (eval/results/poc-memory-lane-full-lme-r384.json).",
+    "Temporal frame lexicon: initially/initial, previously/previous, before, used to, when i (just) started, earlier, originally; everything else is current-state.",
+    "Mechanism contrast: conflict-key reversal and last-write-wins return the newest value; verbatim replay returns the oldest; polarity-aware read selects by the question frame."
+  ],
+  "notes": [
+    "This gate asks whether a keyed memory is read at the temporal pole the question names; it makes no model, embedding or network call.",
+    "A reversal is a wrong twin answer that reproduces the opposite pole gold value after pronoun- and article-invariant normalisation."
+  ]
+}

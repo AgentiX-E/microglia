@@ -10260,3 +10260,28 @@ pinned by `memory-lane-r392-crossconv.test.ts`) and the full-split LoCoMo window
 `eval/manifests/memory-lane-defaults.json` to R392 with the default arm and `promoted: true`; the
 defaults test reads the record and checks accuracy, n and embedding spend. `scripts/lane-frontier.py`
 adds the R390-R392 measured points and redraws `docs/benchmarks/lane-frontier.svg`.
+
+
+## R393 - The time-polarity gate and temporal twin replay
+
+`memory-time-polarity-gate.ts` is the zero-call gate for "was this memory read at the temporal
+pole the question asked about". It derives from the official LongMemEval-S fixture and the
+committed full records R391 (window) and R384 (hybrid): `knowledgeUpdateSeeds` keeps the 78
+knowledge-update tasks, `classifyPolarity` labels a question past when it carries an
+initial/previous/before/used-to/when-I-started/earlier/originally frame and current otherwise,
+and `findTwinPairs` matches opposite-pole questions whose frame-stripped tokens reach Jaccard 0.8
+with distinct normalised gold values (two pairs in the current fixture). Each task gets a cell
+per arm, `{correct, goldInPack, reversed}`; `reversed` is non-null only on twin rows and is true
+when a wrong answer contains the other pole's gold under pronoun- and article-invariant
+normalisation. `policyAnswer` and `replayTimePolarity` score `noMemory`, `verbatimReplay`
+(oldest), `conflictKeyReversal` (newest) and `polarityAware` (frame-selected) over the real twin
+gold values.
+
+The CLI (`bin/memory-time-polarity-gate.ts`) supports `--derive`, `--write` and `--check`; the
+fixture is `eval/fixtures/memory-time-polarity-gate.json` (24,167 bytes) and the record is
+`eval/results/poc-memory-time-polarity-gate-r393.json` (4,493 bytes). `validateTimePolarityInput`
+checks schema, config, both arm sources with sha256 digests, unique row ids, polarity enum, cell
+types, twin id existence and pole pairing, and enforces that twin rows carry a reversed flag and
+non-twin rows do not. The gate is exported from `eval/index.ts`, registered as
+`eval:memory-time-polarity-gate`, and wired into the `check` chain, `ci.yml` and `host-arms.yml`.
+Tests live in `memory-time-polarity-gate.test.ts` (19 tests, 100/100/100/100 coverage).

@@ -1433,6 +1433,7 @@ jobs:
           grep -qF 'lane locomo10: n=1540 correct=889 (0.5773) complete=1054 (0.6844) accComplete=0.7353 completeWrong=279 (0.2647) wrongOfWrong=0.4286' "$RUNNER_TEMP/complete-calibration.txt"
           grep -qF 'replicationVerified: true' "$RUNNER_TEMP/complete-calibration.txt"
           pnpm eval:memory-lexical-prefilter-gate -- --check --record poc-memory-lexical-prefilter-r392
+          pnpm eval:memory-time-polarity-gate -- --check --record poc-memory-time-polarity-gate-r393
           pnpm eval:memory-lexical-prefilter-gate -- --record poc-memory-lexical-prefilter-r392 | tee "$RUNNER_TEMP/lexical-prefilter.txt"
           grep -qF '[memory-lexical-prefilter] lane=longmemeval-s k=16 coverage=0.9241 complete=443/500 completeShare=0.8860 meanHits=15.93 charShare=0.0479 meanCandidateChars=24522' "$RUNNER_TEMP/lexical-prefilter.txt"
           grep -qF '[memory-lexical-prefilter] lane=locomo10 k=16 coverage=0.8504 complete=1733/1982 completeShare=0.8744 meanHits=15.99 charShare=0.2054 meanCandidateChars=22592' "$RUNNER_TEMP/lexical-prefilter.txt"

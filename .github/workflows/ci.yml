@@ -1684,6 +1684,7 @@ jobs:
           pnpm eval:memory-unit-budget-gate -- --check --record poc-memory-unit-budget-r389
           pnpm eval:memory-complete-calibration-gate -- --check --record poc-memory-complete-calibration-r391
           pnpm eval:memory-lexical-prefilter-gate -- --check --record poc-memory-lexical-prefilter-r392
+          pnpm eval:memory-time-polarity-gate -- --check --record poc-memory-time-polarity-gate-r393
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
           pnpm eval:harm-audit -- --check --record poc-harm-audit-r320

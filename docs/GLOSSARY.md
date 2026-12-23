@@ -5873,3 +5873,11 @@ characters; it is a bound on the embedding cost a lexical shortlist could skip.
 window concise arm: 1,047 correct (0.5272), mean token F1 0.4971,
 CNY 9.8863 of LLM calls and no embedding, 0 empty packs. It replaces the R384 hybrid
 arm as the `fullSplit['locomo10']` binding in `memory-lane-defaults`.
+
+
+**time-polarity gate (R393).** The zero-call gate that splits LongMemEval-S knowledge-update
+questions by temporal frame (`past` markers such as initially/previous/before/used to versus
+`current`), discovers temporal twin pairs at frame-stripped token Jaccard >= 0.8, flags wrong twin
+answers that reproduce the opposite pole's gold value, and replays four read policies over the
+real twin gold values. On the committed records window answers 67/78 (0.8590) and hybrid 24/78
+(0.3077); two of eight twin observations are polarity reversals and both are retrieval-bound.

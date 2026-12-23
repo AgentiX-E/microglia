@@ -1,0 +1,127 @@
+{
+  "schema": "microglia.memory-time-polarity-gate/1",
+  "metric": "memory-time-polarity@knowledge-update/1",
+  "source": {
+    "path": "eval/fixtures/memory-time-polarity-gate.json",
+    "sha256": "1d20c117d7a5119066dcb9026b535cdfbcc6bc5beb43890c43608e0fc2949017"
+  },
+  "config": {
+    "stratum": "knowledge-update",
+    "twinSimilarity": 0.8
+  },
+  "sources": [
+    {
+      "arm": "window",
+      "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+      "recordSha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+      "fixture": "longmemeval-full.json",
+      "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+      "derivedBy": "pnpm eval:memory-time-polarity-gate -- --derive"
+    },
+    {
+      "arm": "hybrid",
+      "record": "eval/results/poc-memory-lane-full-lme-r384.json",
+      "recordSha256": "8eef30c566151c63bbee409ef0ad9f2f2b32d78c7ff85ebee7f4c0b3e59df91e",
+      "fixture": "longmemeval-full.json",
+      "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+      "derivedBy": "pnpm eval:memory-time-polarity-gate -- --derive"
+    }
+  ],
+  "readings": [
+    {
+      "arm": "window",
+      "n": 78,
+      "correct": 67,
+      "accuracy": 0.859,
+      "goldInPack": 62,
+      "past": {
+        "n": 13,
+        "correct": 10,
+        "accuracy": 0.7692
+      },
+      "current": {
+        "n": 65,
+        "correct": 57,
+        "accuracy": 0.8769
+      },
+      "twins": {
+        "observations": 4,
+        "correct": 2,
+        "reversed": 1,
+        "reversedGoldInPack": 0,
+        "reversedIds": [
+          "07741c45"
+        ]
+      }
+    },
+    {
+      "arm": "hybrid",
+      "n": 78,
+      "correct": 24,
+      "accuracy": 0.3077,
+      "goldInPack": 24,
+      "past": {
+        "n": 13,
+        "correct": 1,
+        "accuracy": 0.0769
+      },
+      "current": {
+        "n": 65,
+        "correct": 23,
+        "accuracy": 0.3538
+      },
+      "twins": {
+        "observations": 4,
+        "correct": 1,
+        "reversed": 1,
+        "reversedGoldInPack": 0,
+        "reversedIds": [
+          "07741c44"
+        ]
+      }
+    }
+  ],
+  "replay": {
+    "queries": 4,
+    "pastQueries": 2,
+    "currentQueries": 2,
+    "success": {
+      "noMemory": 0,
+      "verbatimReplay": 2,
+      "conflictKeyReversal": 2,
+      "polarityAware": 4
+    },
+    "nonGoldAnswers": {
+      "noMemory": 0,
+      "verbatimReplay": 2,
+      "conflictKeyReversal": 2,
+      "polarityAware": 0
+    }
+  },
+  "verdicts": {
+    "polarityAwareMatchesOracle": true,
+    "conflictKeyReversalLosesPastPole": true,
+    "verbatimReplayLosesCurrentPole": true,
+    "noMemoryFails": true,
+    "windowKnowledgeUpdateAboveHybrid": true,
+    "reversalObserved": true,
+    "reversalsRetrievalBound": true,
+    "replicationVerified": true
+  },
+  "reference": [
+    "Official LongMemEval-S full fixture (sha256 fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211), knowledge-update stratum of 78 tasks.",
+    "Committed full-split records: R391 window arm (eval/results/poc-memory-lane-full-lme-window-r391.json) and R384 hybrid arm (eval/results/poc-memory-lane-full-lme-r384.json).",
+    "Temporal frame lexicon: initially/initial, previously/previous, before, used to, when i (just) started, earlier, originally; everything else is current-state.",
+    "Mechanism contrast: conflict-key reversal and last-write-wins return the newest value; verbatim replay returns the oldest; polarity-aware read selects by the question frame."
+  ],
+  "notes": [
+    "This gate asks whether a keyed memory is read at the temporal pole the question names; it makes no model, embedding or network call.",
+    "A reversal is a wrong twin answer that reproduces the opposite pole gold value after pronoun- and article-invariant normalisation."
+  ],
+  "limitations": [
+    "the replay is a mechanism demonstration over the temporal twin subjects found in the fixture, not a replication of TEPA, MemHarness or CoMMA",
+    "gold-in-pack is a lexical oracle on the normalised gold string: paraphrases undercount availability and a coincidental number overcounts it",
+    "a twin pair is discovered by frame-stripped token Jaccard at the configured threshold among non-abstention knowledge-update tasks; the count is fixture-derived",
+    "the two records were paid under different arms (window vs hybrid) and different rounds, so the arm contrast is a mechanism contrast, not a paired ablation"
+  ]
+}
