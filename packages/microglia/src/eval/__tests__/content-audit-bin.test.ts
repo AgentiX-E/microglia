@@ -213,7 +213,11 @@ describe('the content-audit command', () => {
         rmSync(root, { recursive: true, force: true });
       }
     }
-  });
+    // 27 sequential `tsx` process launches: 12.9 s on a warm local cache, and over the 20 s
+    // default when the CI runner shares its cores with another job (run 51218354000 timed out at
+    // 01:34:19Z with this test as the only failure). The spawns are the contract under test, so
+    // the allowance names the cost instead of trimming the cases.
+  }, 120_000);
 
   it('refuses a check with no record, a foreign schema or a hand-edited number', () => {
     const { root, out, source } = workspace();
