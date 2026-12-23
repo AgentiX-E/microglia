@@ -180,7 +180,11 @@ async function main(): Promise<void> {
       now: clock,
       model,
       judge,
-      ceiling: { calls: ceilingCalls, cny: ceilingCny },
+      ceiling: {
+        calls: ceilingCalls,
+        cny: ceilingCny,
+        ...(budgeted === undefined ? {} : { embeddingCny: embeddingCeilingCny }),
+      },
       ...(limit === undefined ? {} : { limit }),
       concurrency,
       ...(arm === undefined ? {} : { arm }),

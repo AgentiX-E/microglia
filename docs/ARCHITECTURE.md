@@ -9998,7 +9998,17 @@ errors), `zhipu-embed-usage.test.ts` adds a long-input chunk/pool loopback case,
 dispatch cases in `lane-dispatch.test.ts` and `memory-lane-dispatch.test.ts` cover
 `checkedConcurrency`, `turnFromReply`, parallel equivalence, call/cost ceilings, judge
 reservation refusal and judge budget denial, and the memory-lane embedder test covers concurrent
-cache misses buying one vector. Full run: 545 files, 11,171 tests (11,168 passed, 3 skipped),
+cache misses buying one vector. Full run: 545 files, 11,172 tests (11,169 passed, 3 skipped),
 coverage 99.89 / 99.62 / 99.95 / 99.89 lines / branches / functions / statements. Coupling
-ledger: 422 modules, 164,559 lines, coupledShare 0.2799 (eval 279 / 124,044, deferred 43,401);
+ledger: 422 modules, 164,594 lines, coupledShare 0.2799 (eval 279 / 124,079, deferred 43,401);
 `scripts/check-workflows.py` passes 16 files and `pnpm audit:vocabulary` reports 0 hits.
+
+**Separate embedding ceiling in the record (R384).** `DispatchCeiling` and the record's `ceiling`
+block carry an optional `embeddingCny` written only when a semantic arm registers a separate
+embedding ceiling with the run. `checkedCeiling` rejects non-positive or non-finite values, the
+dispatch builder records the field after `cnyPerUsd`, and replay passes it back from the stored
+record. The `ceilingRespected` verdict checks the LLM ceiling and the embedding ceiling
+independently when the field is present, so a semantic run can register an embedding allowance
+larger than its LLM allowance; records without the field keep the pre-R384 shared-ceiling rule
+(`llm + embedding <= cny`) and replay byte for byte. The CLI passes `--embedding-ceiling-cny`
+into `ceiling.embeddingCny` whenever it constructed a budgeted embedder.

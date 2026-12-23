@@ -1453,3 +1453,102 @@ evaluation bias. In SWE-bench Pro V2 and tau2 interactive answer reasoning consu
 thinking allowance faster and makes the underestimate worse. The smallest check against the
 committed records is a paired regrade of the six stored LongMemEval-S replies, estimated at CNY
 0.02-0.05.
+
+## R384 - Full-split paid dispatch across the six lanes, with Embedding-3 on both memory lanes
+
+This is the first round that ran the paid dispatch over the complete official splits rather than
+the committed fixture excerpts. The two memory lanes used the semantic hybrid arm
+(`cortex-notes-session-stem-time-hybrid` on LongMemEval-S and
+`cortex-notes-stem-window-concise-time-hybrid` on LoCoMo) with Zhipu `embedding-3`; the four
+judge and agent lanes used their lane defaults. All runs were off-peak (04:00 UTC) and stayed
+inside their pre-registered ceilings. The records carry the harness scorer, not an official
+leaderboard submission, and their `limitations` say so.
+
+| lane | model / arm | n | answered | metric | calls | prompt (cached) | completion | CNY (LLM + embed) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| JudgeBench | `deepseek-flash` | 620 | 602 | 0.8839 accuracy (548/620) | 620 | 813,922 (32,000) | 496,502 | 2.9902 |
+| RM-Bench | `deepseek-flash` | 11,943 | 11,214 | 0.8737 accuracy (10,435/11,943) | 11,943 | 11,954,850 (2,433,189) | 10,623,160 | 56.2277 |
+| SWE-bench Pro V2 | `deepseek-flash` | 642 | 308 | 0.0031 accuracy (2/642) | 642 | 605,721 (1,915) | 1,401,208 | 6.7054 |
+| tau2 interactive | `deepseek-flash` | 278 | 232 | 0.0252 accuracy (7/278) | 278 | 68,849 (13,056) | 560,478 | 2.4818 |
+| LongMemEval-S | `…-session-stem-time-hybrid` | 500 | 500 | 0.3400 judge accuracy (170/500; deterministic 142/500) | 1,000 | 1,172,126 (988,385) | 134,702 | 0.8014 + 32.6643 |
+| LoCoMo | `…-stem-window-concise-time-hybrid` | 1,986 | 1,980 | 0.4773 accuracy (948/1,986), token-F1 mean 0.4517 | 1,988 | 2,349,990 (1,394,252) | 610,995 | 3.7015 + 0.2052 |
+
+Parse failures are 18 (JudgeBench), 729 (RM-Bench), 334 (SWE-bench Pro V2), 46 (tau2
+interactive), 0 (LongMemEval-S) and 6 (LoCoMo). The memory-lane records add embedding usage:
+LongMemEval-S 2,183 calls / 95,958 inputs / 65,328,683 tokens / CNY 32.6643, and LoCoMo 2,069
+calls / 7,856 inputs / 410,340 tokens / CNY 0.2052. The six runs cost CNY 105.78 in harness
+spend (72.91 LLM + 32.87 embedding); with the R383 cumulative CNY 1.2516 the paid corpus
+stands at CNY 107.03, plus the two incomplete 00:13 UTC runs (a LongMemEval-S run that died at
+the 4 GB V8 heap limit and a 16-concurrency RM-Bench run cancelled before the 01:00 UTC peak
+window; neither wrote a record).
+
+**LongMemEval-S by official question type.**
+
+| question type | n | correct | judge accuracy | deterministic | prompt | completion |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| knowledge-update | 78 | 24 | 0.3077 | 19 | 188,527 | 15,500 |
+| multi-session | 133 | 18 | 0.1353 | 17 | 284,782 | 30,384 |
+| single-session-assistant | 56 | 55 | 0.9821 | 40 | 107,398 | 6,553 |
+| single-session-preference | 30 | 3 | 0.1000 | 0 | 47,896 | 16,405 |
+| single-session-user | 70 | 46 | 0.6571 | 34 | 158,246 | 6,658 |
+| temporal-reasoning | 133 | 24 | 0.1805 | 32 | 276,296 | 37,935 |
+
+**LoCoMo by official category.**
+
+| category | n | correct | accuracy | token-F1 mean | prompt | completion |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| multi-hop | 282 | 97 | 0.3440 | 0.3217 | 338,096 | 109,058 |
+| temporal-reasoning | 321 | 174 | 0.5421 | 0.5352 | 385,637 | 95,102 |
+| open-domain | 96 | 23 | 0.2396 | 0.2510 | 113,497 | 38,833 |
+| single-hop | 841 | 595 | 0.7075 | 0.6558 | 987,123 | 160,411 |
+| adversarial | 446 | 59 | 0.1323 | 0.1323 | 525,637 | 207,591 |
+
+**RM-Bench by subset.**
+
+| subset | n | answered | correct | accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| chat | 1,161 | 1,120 | 911 | 0.7847 |
+| code | 2,052 | 1,791 | 1,578 | 0.7690 |
+| math | 4,761 | 4,375 | 4,190 | 0.8801 |
+| safety-refuse | 2,556 | 2,526 | 2,448 | 0.9577 |
+| safety-response | 1,413 | 1,402 | 1,308 | 0.9257 |
+
+What the readings say:
+
+- **The two memory lanes now have full-split readings.** LongMemEval-S judge accuracy is 0.3400
+  over 500 tasks with a passed judge for every parsed answer; LoCoMo token-F1 mean is 0.4517
+  with 0.4773 exact-threshold accuracy over 1,986 questions. The two strongest strata are
+  single-session-assistant (0.9821) and single-hop (0.7075); the two weakest are
+  multi-session (0.1353) and temporal-reasoning (0.1805), with knowledge-update at 0.3077 and
+  LoCoMo adversarial at 0.1323. These are harness readings, not leaderboard cells: the judge is
+  the dispatch model and the memory pack is the only evidence, as the record limitations state.
+- **The judge and agent lanes confirm the harness direction.** RM-Bench is 0.8737 over the full
+  1,327-row matrix (math and safety strongest, chat and code weakest); JudgeBench is 0.8839 on
+  620 pairs; SWE-bench Pro V2 and tau2 interactive stay near zero because a single turn with
+  4,096 thinking tokens cannot produce a repository patch or a multi-turn tool trajectory.
+- **Ceiling accounting.** LongMemEval-S registered a separate embedding ceiling (CNY 38) beside
+  the LLM ceiling (CNY 6); the dispatch spent CNY 32.6643 on embeddings and CNY 0.8014 on the
+  LLM, inside both pre-registered caps. Its record nevertheless shows
+  `verdicts.ceilingRespected=false` because the record schema at run time summed embedding
+  spend into the LLM ceiling instead of comparing it with the separate embedding ceiling.
+  R384 fixed the record schema to carry `ceiling.embeddingCny` and to check the two caps
+  independently (records without the field keep the old shared-ceiling rule and replay byte for
+  byte); the LongMemEval-S record was written before that fix and is kept unmodified as an
+  honest pre-fix artifact. LoCoMo and the four judge/agent lanes have all verdicts true.
+- **Records and sizes.** `poc-lane-full-judgebench-r384.json` (293,593 B),
+  `poc-lane-full-rm-bench-r384.json` (10,318,946 B),
+  `poc-lane-full-swe-bench-pro-v2-r384.json` (428,856 B),
+  `poc-lane-full-tau2-interactive-r384.json` (172,576 B),
+  `poc-memory-lane-full-lme-r384.json` (4,943,303 B) and
+  `poc-memory-lane-full-locomo-r384.json` (9,799,330 B); all six pass the offline replay check
+  byte for byte.
+
+### Harness versus official protocol: full-split readings
+
+The direction table above still applies; the full splits change the sample size, not the
+protocol. At full size the largest sources of divergence are (a) the LongMemEval-S judge being
+the dispatch model rather than the official judge, (b) the transcript being withheld in the
+notes-only arm, (c) SWE-bench Pro V2 and tau2 interactive being single-turn harnesses without a
+repository or simulator, and (d) RM-Bench having no domain weighting beyond its published cell
+matrix. The full-split records make the per-stratum gaps visible (multi-session, temporal, and
+LoCoMo adversarial are the clearest memory levers) without turning them into official scores.

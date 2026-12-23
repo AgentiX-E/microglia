@@ -1475,6 +1475,64 @@ describe('embedding usage in the record', () => {
     expect(record.verdicts.ceilingRespected).toBe(false);
   });
 
+  it('records a separate embedding ceiling and checks both caps independently', () => {
+    const text = lmeFixture([lmeRow()]);
+    const usage = { model: 'embedding-3', calls: 1, inputs: 1, tokens: 10_000 };
+    const within = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, {
+        ceiling: { calls: 24, cny: 0.001, embeddingCny: 0.01 },
+        embedding: usage,
+      }),
+      text,
+      [
+        {
+          taskId: 'q-1',
+          answer: turn('tea', { usage: { promptTokens: 0, cachedTokens: 0, completionTokens: 0 } }),
+        },
+      ],
+      'completed',
+    );
+    expect(within.ceiling).toEqual({
+      calls: 24,
+      cny: 0.001,
+      cnyPerUsd: CNY_PER_USD,
+      embeddingCny: 0.01,
+    });
+    expect(within.verdicts.ceilingRespected).toBe(true);
+    expect(JSON.stringify(replayMemoryLaneDispatch(within, text))).toBe(JSON.stringify(within));
+    const exceeded = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, {
+        ceiling: { calls: 24, cny: 3, embeddingCny: 0.001 },
+        embedding: usage,
+      }),
+      text,
+      [
+        {
+          taskId: 'q-1',
+          answer: turn('tea', { usage: { promptTokens: 0, cachedTokens: 0, completionTokens: 0 } }),
+        },
+      ],
+      'completed',
+    );
+    expect(exceeded.verdicts.ceilingRespected).toBe(false);
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('longmemeval-s', text, { ceiling: { calls: 24, cny: 3, embeddingCny: 0 } }),
+        text,
+        [{ taskId: 'q-1', answer: turn('tea') }],
+        'completed',
+      ),
+    ).toThrow('ceiling.embeddingCny must be a positive number');
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('longmemeval-s', text, { ceiling: { calls: 24, cny: 3, embeddingCny: Number.NaN } }),
+        text,
+        [{ taskId: 'q-1', answer: turn('tea') }],
+        'completed',
+      ),
+    ).toThrow('ceiling.embeddingCny must be a positive number');
+  });
+
   it('refuses malformed embedding usage', () => {
     const text = lmeFixture([lmeRow()]);
     const raw = [{ taskId: 'q-1', answer: turn('tea') }];

@@ -13053,3 +13053,11 @@ keeps every task's lexical index in one `EmbeddedMemory` and peaks near 4.2 GB o
 Node's default old-space limit. A full memory run that needs more than the default heap fails
 with `JavaScript heap out of memory` before it writes a record, so budget the step's heap as well
 as its ceilings.
+
+A semantic dispatch registers two money ceilings: `ceiling_cny` caps LLM spend and
+`embedding_ceiling_cny` caps embedding spend. Records written after R384 carry the embedding cap
+as `ceiling.embeddingCny` and check the two caps independently in `verdicts.ceilingRespected`;
+older records without the field keep the shared-ceiling check (`llm + embedding <= ceiling_cny`).
+The committed LongMemEval-S full record predates that field and shows `ceilingRespected=false`
+because its LLM ceiling (CNY 6) was smaller than its embedding spend (CNY 32.66), while its
+registered embedding ceiling was CNY 38; keep the record as written when replaying it.

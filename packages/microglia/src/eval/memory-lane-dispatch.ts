@@ -125,6 +125,8 @@ export type RawDispatchItem = {
 export type DispatchCeiling = {
   readonly calls: number;
   readonly cny: number;
+  /** Optional separate CNY cap on embedding spend, so a semantic arm registers both ceilings. */
+  readonly embeddingCny?: number;
 };
 
 export type DispatchEmbeddingInput = {
@@ -209,6 +211,8 @@ export type MemoryLaneDispatchRecord = {
     readonly calls: number;
     readonly cny: number;
     readonly cnyPerUsd: number;
+    /** Written only when a separate embedding ceiling was registered with the run. */
+    readonly embeddingCny?: number;
   };
   readonly generation: {
     readonly answerMaxTokens: number;
@@ -376,7 +380,17 @@ function checkedCeiling(ceiling: DispatchCeiling): DispatchCeiling {
   if (!Number.isFinite(ceiling.cny) || ceiling.cny <= 0) {
     throw new RangeError('ceiling.cny must be a positive number');
   }
-  return { calls: ceiling.calls, cny: ceiling.cny };
+  if (
+    ceiling.embeddingCny !== undefined &&
+    (!Number.isFinite(ceiling.embeddingCny) || ceiling.embeddingCny <= 0)
+  ) {
+    throw new RangeError('ceiling.embeddingCny must be a positive number');
+  }
+  return {
+    calls: ceiling.calls,
+    cny: ceiling.cny,
+    ...(ceiling.embeddingCny === undefined ? {} : { embeddingCny: ceiling.embeddingCny }),
+  };
 }
 
 function checkedEmbedding(
@@ -674,8 +688,18 @@ export function buildMemoryLaneDispatchRecord(
   const metricMean = lane === LOCOMO_LANE && dispatched > 0 ? round4(metricSum / dispatched) : null;
   const accuracy = dispatched === 0 ? 0 : round4(correctCount / dispatched);
   const embeddingCny = embedding === undefined ? 0 : embedding.cny;
+  // Without a registered embedding ceiling, embedding spend shares the run's single money
+  // ceiling. With one, the two pre-registered caps are checked separately so a semantic run
+  // can register an embedding allowance larger than its LLM allowance without a false verdict.
+  const embeddingRespected =
+    embedding === undefined
+      ? true
+      : ceiling.embeddingCny === undefined
+        ? totalCny + embeddingCny <= ceiling.cny + 1e-9
+        : embeddingCny <= ceiling.embeddingCny + 1e-9;
   const verdicts: DispatchVerdicts = {
-    ceilingRespected: totalCny + embeddingCny <= ceiling.cny + 1e-9 && calls <= ceiling.calls,
+    ceilingRespected:
+      totalCny <= ceiling.cny + 1e-9 && embeddingRespected && calls <= ceiling.calls,
     planComplete: dispatched === planned,
     judgeComplete: !spec.judge || items.every((item) => !item.parsed || item.judge !== undefined),
     promptsHashed: items.every((item) => item.promptSha256.length === 64),
@@ -688,7 +712,12 @@ export function buildMemoryLaneDispatchRecord(
     ...(evidence === 'memory-only' ? { evidence } : {}),
     model,
     judge: spec.judge,
-    ceiling: { calls: ceiling.calls, cny: ceiling.cny, cnyPerUsd: CNY_PER_USD },
+    ceiling: {
+      calls: ceiling.calls,
+      cny: ceiling.cny,
+      cnyPerUsd: CNY_PER_USD,
+      ...(ceiling.embeddingCny === undefined ? {} : { embeddingCny: ceiling.embeddingCny }),
+    },
     generation: {
       answerMaxTokens: MEMORY_LANE_ANSWER_MAX_TOKENS,
       judgeMaxTokens: MEMORY_LANE_JUDGE_MAX_TOKENS,
@@ -1110,7 +1139,13 @@ export function replayMemoryLaneDispatch(
       model: record.model,
       ...(record.evidence === undefined ? {} : { evidence: record.evidence }),
       judge: record.judge,
-      ceiling: { calls: record.ceiling.calls, cny: record.ceiling.cny },
+      ceiling: {
+        calls: record.ceiling.calls,
+        cny: record.ceiling.cny,
+        ...(record.ceiling.embeddingCny === undefined
+          ? {}
+          : { embeddingCny: record.ceiling.embeddingCny }),
+      },
       fixtureSha256: record.fixture.sha256,
       ...(record.planned === record.fixture.tasks ? {} : { limit: record.planned }),
       ...(record.embedding === undefined
