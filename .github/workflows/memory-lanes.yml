@@ -162,6 +162,11 @@ jobs:
           # A semantic full lane issues two embed calls per task; the spend ceiling is the
           # embedding CNY gate, not this legacy per-process call guard.
           POC_MAX_CALLS: '1000000'
+          # The full LongMemEval-S split keeps all 500 histories (about 244 MB of text, 24k session
+          # chunks) in one EmbeddedMemory while a lane runs. Surface and stemmed token arrays plus
+          # the embedding cache peak near 4.2 GB of V8 heap, just past Node's ~4 GB default old-space
+          # limit (run 51205681119 died there). The runner has 16 GB; provision 10 GB for the step.
+          NODE_OPTIONS: --max-old-space-size=10240
         run: |
           set -euo pipefail
           args=(--lane "$LANE" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --limit "$LIMIT" --deadline-min "$DEADLINE_MIN" --record "$RECORD" --memory "$MEMORY_LAYER" --fixture "$FIXTURE" --concurrency "$CONCURRENCY" --embedding-ceiling-cny "$EMBEDDING_CEILING_CNY" --write)
@@ -174,6 +179,9 @@ jobs:
           RECORD: ${{ github.event.inputs.record }}
           FIXTURE: ${{ github.event.inputs.fixture }}
           FIXTURE_DIR: ${{ runner.temp }}/full-fixtures
+          # Replaying a full LongMemEval-S record parses the 256 MB fixture and the stored record in
+          # the same process; give it the same heap budget as the dispatch that wrote it.
+          NODE_OPTIONS: --max-old-space-size=10240
         run: |
           set -euo pipefail
           if [ "$FIXTURE" = "full" ]; then

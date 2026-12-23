@@ -216,3 +216,17 @@ tasks inside one run:
   to 12 / 424 / 29,015 / CNY 0.0145 per run (about 80% fewer tokens); LongMemEval-S was
   unchanged because every question's history differs. Second batch cost CNY 0.0800, first batch
   CNY 0.1988, both CNY 0.2788; cumulative paid spend since R373 is CNY 1.2516 of the CNY 45 cap.
+
+## Full-split fixtures (R384)
+
+The six files above remain the committed fixture-sized excerpts used by offline gates. The
+full official splits are built on demand by `pnpm eval:lane-full-fixtures` from the public
+releases (`xiaowu0162/longmemeval-cleaned`, `snap-research/locomo`, `ScalerLab/JudgeBench`,
+`THU-KEG/RM-Bench`, `ScaleAI/SWE-bench_Pro`, `sierra-research/tau2-bench`). The command writes
+`longmemeval-full.json` (500 tasks), `locomo-full.json` (1,986), `judgebench-full.json` (620),
+`rm-bench-full.json` (11,943), `swebench-pro-v2-full.json` (642) and `tau2-interactive-full.json`
+(278), plus `manifest.json` (`microglia.full-fixtures/1`) with each file's byte count, sha256 and
+parsed task count. Normalization rules, release sources and expected counts are pinned in
+`packages/microglia/src/eval/lane-full-fixtures.ts`; a count mismatch fails the build. Full
+fixtures are generated inside the paid workflow jobs and are not committed, so a full record
+replays locally against the output directory of the command (`--fixture full --fixture-dir`).

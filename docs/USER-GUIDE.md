@@ -12991,3 +12991,65 @@ reasoning can only make that lane stricter (5/6 may fall to 4/6), while LoCoMo u
 deterministic token-F1 scorer and is unaffected by judge choice; an answer model in reasoning
 mode tends to write longer answers (lower F1) and exhaust the 4,096-token allowance faster on
 the agent lanes (lower SWE/tau2 scores).
+
+## R384 - Running the full official splits
+
+The committed fixtures are excerpts; to reproduce a lane over its complete official split, dispatch
+the workflow with `fixture: full`. That input builds the normalized fixtures from the public
+releases inside the job (`$RUNNER_TEMP/full-fixtures`), so no full fixture is committed to git:
+
+```yaml
+# memory lanes (LongMemEval-S default with judge, or LoCoMo without judge)
+fixture: full
+memory_layer: cortex-notes-session-stem-time-hybrid
+embedding_ceiling_cny: 38
+concurrency: 8
+ceiling_calls: 1100
+ceiling_cny: 5
+limit: 0
+deadline_min: 150
+```
+
+```yaml
+# judge / agent lanes (lane-dispatch.yml)
+fixture: full
+lane: rm-bench
+concurrency: 16
+ceiling_calls: 12500
+ceiling_cny: 90
+limit: 0
+deadline_min: 240
+```
+
+`limit: 0` plans every parsed task. The workflow downloads the releases (Python 3.10 with
+pyarrow extracts the SWE parquet), writes the normalized fixture and manifest, dispatches under
+the pre-registered ceilings, replays the uploaded record byte for byte, and uploads the record as
+the `memory-lane-dispatch` or `lane-dispatch` artifact. The deadline gate caps `deadline_min` at
+320 minutes and derives the step timeout as `deadline_min + 25`.
+
+To build fixtures and replay a full record locally you need the normalized fixtures on disk:
+
+```bash
+pnpm eval:lane-full-fixtures -- --lanes longmemeval-s,locomo10 --out-dir /tmp/full-fixtures
+pnpm eval:memory-lane-dispatch -- --check --record poc-memory-lane-full-lme-r384 \
+  --fixture full --fixture-dir /tmp/full-fixtures
+pnpm eval:lane-dispatch -- --check --record poc-lane-full-rm-bench-r384 --fixture full
+```
+
+The last command reads fixtures from `POC_LANE_FIXTURE_DIR` (default `eval/fixtures/lanes`), so
+export `POC_LANE_FIXTURE_DIR=/tmp/full-fixtures` first. The full-fix CLI needs network access to
+the public release hosts; `--source-dir` reads a local download cache instead.
+
+Embedding inputs longer than the provider's per-input limit are split at `EMBEDDING_INPUT_MAX_BYTES`
+(3,072 UTF-8 bytes, at most 3,072 tokens for the byte-level vocabulary) and the chunk vectors are
+mean-pooled back to one vector per statement; the `embedding` block of a semantic record counts
+provider-side chunks (`inputs`) and HTTP requests (`calls`). Full semantic runs need a larger
+`embedding_ceiling_cny`: the 500-question LongMemEval-S split embeds about 65M tokens (about CNY
+33 at CNY 0.5 per million tokens), while LoCoMo's 1,986 questions over ten conversations reuse the
+text cache and stay well under CNY 1. The workflows raise `POC_MAX_CALLS` on the memory dispatch
+step so the spend gate is the embedding CNY ceiling, not the legacy per-process call guard, and
+set `NODE_OPTIONS=--max-old-space-size=10240` there and on the replay step: the 500-history split
+keeps every task's lexical index in one `EmbeddedMemory` and peaks near 4.2 GB of V8 heap, above
+Node's default old-space limit. A full memory run that needs more than the default heap fails
+with `JavaScript heap out of memory` before it writes a record, so budget the step's heap as well
+as its ceilings.

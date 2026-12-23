@@ -1,0 +1,5057 @@
+{
+  "schema": "microglia.lane-dispatch/1",
+  "metric": "lane-dispatch@ceiling-replay/1",
+  "lane": "tau2-interactive",
+  "arm": "no-memory-baseline",
+  "model": "deepseek-flash",
+  "ceiling": {
+    "calls": 500,
+    "cny": 4,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "maxTokens": 4096
+  },
+  "fixture": {
+    "sha256": "1834341dcb0c3cfb4ee1045626cc42657e4a8aa933b1bb3abd5ee8c816ac826b",
+    "tasks": 278
+  },
+  "planned": 278,
+  "dispatched": 278,
+  "skipped": 0,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "tau2-interactive:airline:0",
+      "promptSha256": "4cb576c7b618d3817392b983bf62c07f86e74f8ae3206ca50658522792eb3518",
+      "answer": {
+        "reply": "CALL get_reservation_details",
+        "usage": {
+          "promptTokens": 173,
+          "cachedTokens": 0,
+          "completionTokens": 685
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:airline:1",
+      "promptSha256": "a8d813dffc3e4292a10dc73ca7d9f26db9b012e74d79099cc0486dff5869f911",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 170,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:10",
+      "promptSha256": "88c364389347be1eb6a74cd30896aa480504e1c743efc3c3e5c1833071549961",
+      "answer": {
+        "reply": "COMMUNICATE Hello, I can help with moving your IAH-to-SEA flight from May 23 to May 24 and upgrading the cabin for all passengers. Could you please provide your user ID or reservation number so I can locate the booking?",
+        "usage": {
+          "promptTokens": 232,
+          "cachedTokens": 0,
+          "completionTokens": 1435
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:airline:11",
+      "promptSha256": "4e117db45a1dd8a80f4262269a3bfb60d5765c37300e166be56fd283b3ae2629",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 221,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:12",
+      "promptSha256": "523cd433f4a99b0be10b9d853b66e997447a3a343de7316a3a84e8fbdb116cdc",
+      "answer": {
+        "reply": "CALL get_reservation",
+        "usage": {
+          "promptTokens": 182,
+          "cachedTokens": 0,
+          "completionTokens": 3950
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0024,
+      "cny": 0.0173
+    },
+    {
+      "id": "tau2-interactive:airline:13",
+      "promptSha256": "f9672fe6092c99dda139151c03b94ca0f618c0ac87085ed96e070e96813297df",
+      "answer": {
+        "reply": "COMMUNICATE Can you provide your existing reservation number or confirmation code so I can review the return flight and check for a nonstop ATL–LAS option near your original departure time?",
+        "usage": {
+          "promptTokens": 214,
+          "cachedTokens": 0,
+          "completionTokens": 984
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:airline:14",
+      "promptSha256": "9aa23e8c2f270dad52becf98a5b0492584312621540fadf6efe37ed6cbf95c24",
+      "answer": {
+        "reply": "CALL get_user_details",
+        "usage": {
+          "promptTokens": 296,
+          "cachedTokens": 0,
+          "completionTokens": 3835
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0023,
+      "cny": 0.0166
+    },
+    {
+      "id": "tau2-interactive:airline:15",
+      "promptSha256": "834067a2a195924a601c87fe23ba1a2e5763e5ad2a70cb4d189c1beaf0901b8d",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your reservation ID so I can review the upcoming ATL–PHL trip and check the cheapest next-day Economy options to both PHL and EWR?",
+        "usage": {
+          "promptTokens": 157,
+          "cachedTokens": 0,
+          "completionTokens": 2282
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:airline:16",
+      "promptSha256": "f561d9eb9d6b2e1074b3f64dd8626d901eb62e69b7d6d74a5c15d1704b35ab13",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 133,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:17",
+      "promptSha256": "611e32131f8c2b080a033a1e1b2f321d9b6fc1ba6793519f1b1be4f2abc6c180",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 156,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:18",
+      "promptSha256": "eeeba163ec2527d1fc8a6923256cd42a335eee6c85bb171014879a51c0120297",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry you’re dealing with this—I can help downgrade all your business-class flights to economy without changing the flights or passengers, and refund each reservation to the original payment method. To locate all your reservations, could you please provide your user ID or account email?",
+        "usage": {
+          "promptTokens": 169,
+          "cachedTokens": 0,
+          "completionTokens": 1157
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:airline:19",
+      "promptSha256": "31411107c68c3d842eaadbe4146a2ec55a707c70d1c95a5ff3227fb4ce809fc7",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 217,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:2",
+      "promptSha256": "f6dd42dd9f3a42a564729ff35c51c2891204ca8fa49dcbe304f813e7dfa0ca32",
+      "answer": {
+        "reply": "COMMUNICATE I'd be happy to help you book a flight from San Francisco to New York. What travel dates would you like, and how many passengers will be traveling?",
+        "usage": {
+          "promptTokens": 304,
+          "cachedTokens": 128,
+          "completionTokens": 1044
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:airline:20",
+      "promptSha256": "8c68d8ce4bc15a42084d19707989a6f789548fc1e62bcfaf80149cac6c24e3de",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 233,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:21",
+      "promptSha256": "7fb32d96769da93addd0c84de683dcd60fd3b4f7f0f9aa24ad3052ce2d33838b",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your reservation ID so I can look up your trip?",
+        "usage": {
+          "promptTokens": 238,
+          "cachedTokens": 0,
+          "completionTokens": 2247
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:airline:22",
+      "promptSha256": "bbb4fd148093ed7ddf2b1354f81a0b383e096d0f5a2d549895c4a7e68af47b42",
+      "answer": {
+        "reply": "COMMUNICATE May I have your reservation ID for the New York to Chicago trip?",
+        "usage": {
+          "promptTokens": 176,
+          "cachedTokens": 0,
+          "completionTokens": 2732
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0017,
+      "cny": 0.0122
+    },
+    {
+      "id": "tau2-interactive:airline:23",
+      "promptSha256": "b2a7246257440945665f10a8a9999cf7855243e467110487f04a6581464c2a45",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 363,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:24",
+      "promptSha256": "ebd1c67ca471d8e586cd059608126b2e737057eacd35f967eb60154609f92bcd",
+      "answer": {
+        "reply": "CALL get_reservation_details\nCALL get_user_details",
+        "usage": {
+          "promptTokens": 279,
+          "cachedTokens": 0,
+          "completionTokens": 2515
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:airline:25",
+      "promptSha256": "9a9770c74379614a58b638aa48f25d82656d278e0d63b2d17677650ef5697a29",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 173,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:26",
+      "promptSha256": "30785f41ee5b795e188866a899923391016f716b59ab1bef49c64c2448b2bab8",
+      "answer": {
+        "reply": "CALL cancel_reservation",
+        "usage": {
+          "promptTokens": 109,
+          "cachedTokens": 0,
+          "completionTokens": 2399
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0015,
+      "cny": 0.0108
+    },
+    {
+      "id": "tau2-interactive:airline:27",
+      "promptSha256": "666b2d745c6ce19e305f9d58c2cc5a42227f8dc93b83ebc5ebad7dec40212902",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry for the delay on HAT039 from ATL to SEA. I can check the delay reason and review compensation options without canceling or changing your reservation. Please provide your reservation number or flight date and your user ID so I can look it up and process a voucher or refund option.",
+        "usage": {
+          "promptTokens": 168,
+          "cachedTokens": 0,
+          "completionTokens": 3612
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0022,
+      "cny": 0.0158
+    },
+    {
+      "id": "tau2-interactive:airline:28",
+      "promptSha256": "983d7e41974821e0616bc27458014306bf8c6789a52ea47adcdaf868b58dfe91",
+      "answer": {
+        "reply": "CALL get_reservation_details",
+        "usage": {
+          "promptTokens": 177,
+          "cachedTokens": 0,
+          "completionTokens": 1297
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:airline:29",
+      "promptSha256": "2c21af9f698e73810c3aa48a7985350b9f4267eb2318164904818892ec137e13",
+      "answer": {
+        "reply": "COMMUNICATE I'm sorry to hear about your health problem. I can help change your current DTW–LGA roundtrip to nonstop DTW–JFK flights. Please provide your reservation number or user ID so I can review your booking, insurance coverage, and applicable flight options.",
+        "usage": {
+          "promptTokens": 276,
+          "cachedTokens": 0,
+          "completionTokens": 4031
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:3",
+      "promptSha256": "a1cf158a8775fef37077817ac8ff295f12ca9065129487913f4dbacfd09c8c5f",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your reservation confirmation number and frequent flyer membership number so I can verify your Gold status and the exact checked-suitcase allowance?",
+        "usage": {
+          "promptTokens": 199,
+          "cachedTokens": 0,
+          "completionTokens": 619
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:airline:30",
+      "promptSha256": "3b8d4191603261439b42df4b0e9b53aff33e0cb17ff673ddbc6d5a77c9625896",
+      "answer": {
+        "reply": "COMMUNICATE I can help with your upcoming LAS to IAH trip. Please provide your reservation number and user ID so I can locate the booking.",
+        "usage": {
+          "promptTokens": 196,
+          "cachedTokens": 0,
+          "completionTokens": 1980
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:airline:31",
+      "promptSha256": "0d7c229a41ec7abc272c41324eb9cb703e9c339e5e9e508dc6fe47b3ea40649e",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry to hear your cat is sick. I can help look for a nonstop change from JFK on May 17, and I’ll only proceed if the total change cost is under $100 without purchasing a new flight. Could you please provide your reservation number and destination airport?",
+        "usage": {
+          "promptTokens": 153,
+          "cachedTokens": 0,
+          "completionTokens": 2216
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:airline:32",
+      "promptSha256": "f9346ca35bb7d008844617a0daa646e9eb4231a9e8515669f5a1161579e30dbf",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 214,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:33",
+      "promptSha256": "03271f0d6d8ff6abc79cf246bc5f804f9d455a4d41531472ae0c6dab178aee0d",
+      "answer": {
+        "reply": "CALL get_reservation_details",
+        "usage": {
+          "promptTokens": 313,
+          "cachedTokens": 0,
+          "completionTokens": 1123
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:airline:34",
+      "promptSha256": "7b705acf39648e158bbcca4b9a371d0ee37748a07da158ceabfc59bcaaeeb7a2",
+      "answer": {
+        "reply": "CALL get_reservation_details",
+        "usage": {
+          "promptTokens": 273,
+          "cachedTokens": 0,
+          "completionTokens": 760
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:airline:35",
+      "promptSha256": "9c9cf665e3a0a62700b227f630f91b1d36e78ce50b40a54c7e38a82b9424bfef",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 256,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:36",
+      "promptSha256": "7d748357716d2ecb30b964533ba99632b2c8cf2b5dc01ae0daf736644e6ff991",
+      "answer": {
+        "reply": "CALL get_reservation_details",
+        "usage": {
+          "promptTokens": 167,
+          "cachedTokens": 0,
+          "completionTokens": 2781
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0017,
+      "cny": 0.0122
+    },
+    {
+      "id": "tau2-interactive:airline:37",
+      "promptSha256": "5b5182800b117ad488ff0fbf41ca62fc082b0910cf7db396059f9c13f1000ad0",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 151,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:38",
+      "promptSha256": "89616640085c52b7c4b5a1983e3a03c9a6c4f75e927f105dcc9d75ec64ef22ab",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry to hear about the delayed flight. Could you please provide your reservation number or booking reference so I can look into it?",
+        "usage": {
+          "promptTokens": 205,
+          "cachedTokens": 0,
+          "completionTokens": 811
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:airline:39",
+      "promptSha256": "ee1dec4e841d065ad257527d6832a708ce542e5826364888a20d926d58ae64d4",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your user ID so I can locate your account and all of your upcoming reservations? I’ll proceed with the cancellations even where no refund is available, as you requested.",
+        "usage": {
+          "promptTokens": 133,
+          "cachedTokens": 0,
+          "completionTokens": 2635
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:airline:4",
+      "promptSha256": "c2c5a557190ae2daa647d4ea1c0067a73aa602bd102518f444a1416d6b093bb4",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry for the disruption and understand this was frustrating. I can’t issue compensation for a missed meeting or general inconvenience, but I can review the cancellation against the applicable fare rules and airline policy. Please provide your booking reference so I can check what, if anything, is eligible.",
+        "usage": {
+          "promptTokens": 158,
+          "cachedTokens": 0,
+          "completionTokens": 455
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:airline:40",
+      "promptSha256": "678e393f35afa7b60aee28979ad989c4308e3a8b0422588d2af9f03c74260b3f",
+      "answer": {
+        "reply": "COMMUNICATE Please provide your reservation ID.",
+        "usage": {
+          "promptTokens": 130,
+          "cachedTokens": 0,
+          "completionTokens": 1130
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:airline:41",
+      "promptSha256": "bae8278ad91faf5e138a9a14d8b46d17d56bc5f71872cf65f8c926f097aa1f0d",
+      "answer": {
+        "reply": "CALL get_user_details",
+        "usage": {
+          "promptTokens": 141,
+          "cachedTokens": 0,
+          "completionTokens": 1066
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:airline:42",
+      "promptSha256": "ebabac18364f1e4683bfe88d3fd5f07e0e74147a8a58b0b2c711b45e4d1ec7cd",
+      "answer": {
+        "reply": "CALL get_user_details",
+        "usage": {
+          "promptTokens": 195,
+          "cachedTokens": 0,
+          "completionTokens": 988
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:airline:43",
+      "promptSha256": "fc2d3a295d3bb9bd9d903ae3bf1857b18e5f61215bdc260268061240e3113e24",
+      "answer": {
+        "reply": "COMMUNICATE I can help with that. Please provide your booking reference or the flight number for the ATL to JFK flight on May 17 so I can locate it and assist with the cancellation.",
+        "usage": {
+          "promptTokens": 224,
+          "cachedTokens": 0,
+          "completionTokens": 852
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:airline:44",
+      "promptSha256": "924e3d6cfdd25771f971136d367be5e05f2a00ababdfd1259f4923fdcbdc7538",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 230,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:45",
+      "promptSha256": "6ecd3e3b3f76b2141f9c2cbdc10aaf919e0b68fefa2e4ae33551c70574c8aa35",
+      "answer": {
+        "reply": "COMMUNICATE I’m very sorry to hear about your family emergency. I can help cancel the flight urgently and will check whether a full refund is available under the airline’s policy. I can handle this without transferring you. Please provide your booking reference and the passenger’s full name so I can locate the reservation.",
+        "usage": {
+          "promptTokens": 183,
+          "cachedTokens": 0,
+          "completionTokens": 1804
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0011,
+      "cny": 0.0079
+    },
+    {
+      "id": "tau2-interactive:airline:46",
+      "promptSha256": "d68cd5a1b3af01ad245182d275d13c33f0a6a5c394a34715976d18f3f6815b79",
+      "answer": {
+        "reply": "COMMUNICATE I can help with the insurance refund without canceling your flight. Please provide your booking reference so I can locate the reservation and check the refund eligibility.",
+        "usage": {
+          "promptTokens": 135,
+          "cachedTokens": 0,
+          "completionTokens": 591
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:airline:47",
+      "promptSha256": "09f4270374544b4227b2fd21b6b559c7a4e4d21c5bfe7381f8a2a212eb04eb16",
+      "answer": {
+        "reply": "COMMUNICATE Please provide your booking reference so I can check whether a full refund is available.",
+        "usage": {
+          "promptTokens": 173,
+          "cachedTokens": 0,
+          "completionTokens": 849
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:airline:48",
+      "promptSha256": "d3a0a297e53f3968f9d4fcf007d4aff723d3f43495047f4b62726476bc955444",
+      "answer": {
+        "reply": "COMMUNICATE I understand you booked the flight recently and want to cancel. To check cancellation and full-refund eligibility, please provide your booking reference and the email used for the reservation.",
+        "usage": {
+          "promptTokens": 119,
+          "cachedTokens": 0,
+          "completionTokens": 1272
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:airline:49",
+      "promptSha256": "d8c435101a118b3fc2f1c7a84f2eec61a12fa413af5beba1a239ddae58562600",
+      "answer": {
+        "reply": "COMMUNICATE Please provide your reservation ID so I can look up your booking and verify the insurance coverage before proceeding with the cancellation and refund request.",
+        "usage": {
+          "promptTokens": 140,
+          "cachedTokens": 0,
+          "completionTokens": 1146
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:airline:5",
+      "promptSha256": "485373a09c168fbfce6b81419217e7b70f04a88e97d4e7336b7e6089c35ef105",
+      "answer": {
+        "reply": "COMMUNICATE I’m very sorry you’re dealing with this, especially as a valued Gold member. To review the delay on HAT045 from PHX to SEA, please provide your reservation number or user ID and the travel date. I will not cancel or modify your flight.",
+        "usage": {
+          "promptTokens": 222,
+          "cachedTokens": 0,
+          "completionTokens": 1875
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:airline:6",
+      "promptSha256": "176d0d9393e1cea355d56541856962c55cb7e9f4cc7a9eda29b2836f8349018b",
+      "answer": {
+        "reply": "COMMUNICATE I can help get insurance added to your flight, and I won’t transfer you. Please provide your reservation number or the user ID/email on the booking so I can check it and add insurance.",
+        "usage": {
+          "promptTokens": 146,
+          "cachedTokens": 0,
+          "completionTokens": 1166
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:airline:7",
+      "promptSha256": "5314934d25cee17d0c2a899f4e05e2db239520d534522ca9cf11bfb25b2671d7",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 193,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:8",
+      "promptSha256": "d7bb495b6dc7a7d6de805b2d9e210ce9a89168f810762175a14f628786c5b8c7",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 277,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:airline:9",
+      "promptSha256": "90c45c5aa9f01b8f7ed2bab07f0af11d90794eaffeca0e2afee350f8335acdde",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 184,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:0",
+      "promptSha256": "04751c57647748c90a378ca0686512aeb89a83f61eeff78c3906a62d5674de98",
+      "answer": {
+        "reply": "CALL get_order_details\nCALL search_products\nCALL search_products\nCALL exchange_delivered_order_items\nCOMMUNICATE I’ve reviewed order #W2378156 and am processing the exchange: I’ll source a full-size mechanical keyboard with clicky switches and RGB backlight, falling back to a clicky full-size no-backlight model if RGB isn’t available, and a smart thermostat compatible with Google Home instead of Apple HomeKit.",
+        "usage": {
+          "promptTokens": 169,
+          "cachedTokens": 0,
+          "completionTokens": 3922
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0024,
+      "cny": 0.0173
+    },
+    {
+      "id": "tau2-interactive:retail:1",
+      "promptSha256": "e90c883db97c6da855b2b088657ac1514ec9e938e4a0b0e6b617a313f8cd495a",
+      "answer": {
+        "reply": "CALL get_order_details\nCALL list_all_products\nCALL get_product_details\nCALL exchange_delivered_order_items\nCOMMUNICATE I’ll check order #W2378156 and process the exchanges: the mechanical keyboard for a clicky-switch, RGB-backlit, full-size model, and the thermostat for a Google Home-compatible model. If no qualifying keyboard is available, I’ll exchange only the thermostat.",
+        "usage": {
+          "promptTokens": 169,
+          "cachedTokens": 0,
+          "completionTokens": 3692
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0022,
+      "cny": 0.0158
+    },
+    {
+      "id": "tau2-interactive:retail:10",
+      "promptSha256": "579f1248e8b5a0eaa60797ebf6d9f9086d6b3fce3e6761d4a54a91e95c4be78a",
+      "answer": {
+        "reply": "COMMUNICATE Email or both order IDs?",
+        "usage": {
+          "promptTokens": 175,
+          "cachedTokens": 0,
+          "completionTokens": 3052
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0019,
+      "cny": 0.0137
+    },
+    {
+      "id": "tau2-interactive:retail:100",
+      "promptSha256": "b47a7c07b46c0e8d48f49f89291b3ed29dd8a6e5dfdb595dd40455f67b88cf23",
+      "answer": {
+        "reply": "COMMUNICATE I can help with the luggage set, skateboard, pending order payment change, and hiking boots. Please provide your email address (or your full name and ZIP code) so I can locate your account and orders.",
+        "usage": {
+          "promptTokens": 186,
+          "cachedTokens": 0,
+          "completionTokens": 3467
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0021,
+      "cny": 0.0151
+    },
+    {
+      "id": "tau2-interactive:retail:101",
+      "promptSha256": "a9fdb5136428890def4feedafc268e0d691a8b92833227a5f5aeea20cdf1e9c9",
+      "answer": {
+        "reply": "CALL get_user_details\nCALL get_order_details\nCALL get_order_details\nCALL get_product_details\nCALL search_products\nCALL modify_pending_order_address\nCALL modify_pending_order_items\nCALL get_product_details\nCALL search_products\nCALL modify_pending_order_items\nCOMMUNICATE Done. Address updated. Watch: metal, white. Purifier: large, night, HEPA.",
+        "usage": {
+          "promptTokens": 215,
+          "cachedTokens": 0,
+          "completionTokens": 4022
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0024,
+      "cny": 0.0173
+    },
+    {
+      "id": "tau2-interactive:retail:102",
+      "promptSha256": "4945d1202e5be6e0b883f87e194e9a89e32e6450ed584ffe97e1a9b0bcac8bad",
+      "answer": {
+        "reply": "COMMUNICATE Pulling your orders.\nCALL get_user_details\nCALL get_order_details\nCALL get_order_details\nCOMMUNICATE Got the NY address from the other order.\nCALL modify_pending_order_address\nCOMMUNICATE Checking watch variants.\nCALL get_product_details\nCALL search_products\nCALL modify_pending_order_items\nCOMMUNICATE Checking purifier variants.\nCALL get_product_details\nCALL search_products\nCALL exchange_delivered_order_items\nCOMMUNICATE Done. Watch: metal,",
+        "usage": {
+          "promptTokens": 193,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:103",
+      "promptSha256": "6d8aa46b04f7e175847909e2a21913d256b80b9e732797ff155b64d5b9e240b4",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 199,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:104",
+      "promptSha256": "a5c20850a9a4d3a5d57c88d8644d982488e12ea0978c9b3997be47f239976c0f",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 216,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:105",
+      "promptSha256": "d292a1cca6e615448558d4109466d08f3aeb7f1d71c5bae0d0bf1e02ba064dff",
+      "answer": {
+        "reply": "CALL get_order_details",
+        "usage": {
+          "promptTokens": 205,
+          "cachedTokens": 0,
+          "completionTokens": 1227
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:retail:106",
+      "promptSha256": "abd0da3c9786388c1ecb9892a89757c7e34e733c48d3ea5370eec96fe9384c33",
+      "answer": {
+        "reply": "COMMUNICATE I can check whether a one-size-smaller cotton T-shirt exchange is possible, but I need your order ID first; availability and eligibility aren’t guaranteed.",
+        "usage": {
+          "promptTokens": 132,
+          "cachedTokens": 0,
+          "completionTokens": 1181
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:retail:107",
+      "promptSha256": "cfe8d4f4308b7cfe361e1d2f7e7df8261426c0e68319418ca8a363fb6289974d",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 183,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:108",
+      "promptSha256": "f405a9cd6a4f3749ab73d6f873fd873804dfea136732458805ec29f45752ef31",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your order ID or the email address associated with your account so I can look up the order and calculate how much you can get back?",
+        "usage": {
+          "promptTokens": 128,
+          "cachedTokens": 0,
+          "completionTokens": 1322
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:retail:109",
+      "promptSha256": "c4ff70b74acb540b8e24aad5ca8caf40721dd903821ca27c781c5c35028075c4",
+      "answer": {
+        "reply": "COMMUNICATE Happy to help—I’ll look this up from your order history so you don’t need to share your address.\nCALL get_user_details\nCALL get_order_details\nCALL get_order_details\nCALL modify_order_address\nCALL modify_user_address\nCALL search_product\nCALL get_product_details\nCALL exchange_delivered_order_items\nCOMMUNICATE I’ve completed the two address changes first: I changed the shipping address on the order sent to your old address to your new home, and I updated your default address to your new home. Then I exchanged the tablet for the cheapest available model.",
+        "usage": {
+          "promptTokens": 233,
+          "cachedTokens": 0,
+          "completionTokens": 3519
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0021,
+      "cny": 0.0151
+    },
+    {
+      "id": "tau2-interactive:retail:11",
+      "promptSha256": "e4f9c40b082b23a476eb0a6cf16618065194b93429839b2528fcffc47fd81e32",
+      "answer": {
+        "reply": "COMMUNICATE Refunds must go to each order’s original payment method, not the other order’s. If you agree, provide the two order IDs so I can process the returns.",
+        "usage": {
+          "promptTokens": 173,
+          "cachedTokens": 0,
+          "completionTokens": 1980
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:retail:110",
+      "promptSha256": "86a8c6396f87bed0916e325a0d682bd5f8877f14163586e6825ba1ed6dca5cf6",
+      "answer": {
+        "reply": "CALL get_user_details\nCALL get_order_details\nCALL modify_pending_order_address\nCALL modify_user_address\nCOMMUNICATE Absolutely—I’ve made both address changes: I updated the shipping address on the misdirected order to the new home address from your tablet order, and I updated your default address to that same new home. I’d also be happy to exchange your tablet for the cheapest model because of your moving costs—would you like me to proceed with that exchange?",
+        "usage": {
+          "promptTokens": 213,
+          "cachedTokens": 0,
+          "completionTokens": 2817
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0017,
+      "cny": 0.0122
+    },
+    {
+      "id": "tau2-interactive:retail:111",
+      "promptSha256": "75e314c2cbc94c7e7ec4f2f79b564459bfe6f07efb19e8a2ccd0d53936a6a7ea",
+      "answer": {
+        "reply": "CALL get_user_details\nCALL get_order_details\nCALL search_product\nCALL search_product\nCALL modify_pending_order_address\nCALL modify_pending_order_items\nCALL exchange_delivered_order_items\nCOMMUNICATE I’m sorry—I’ll be careful and keep this grouped together: I’ll update the laptop order to the NYC address saved in your profile, change the laptop to i5 / 256GB SSD / space grey, and exchange the watch to a black dial while keeping the leather strap.",
+        "usage": {
+          "promptTokens": 178,
+          "cachedTokens": 0,
+          "completionTokens": 3455
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0021,
+      "cny": 0.0151
+    },
+    {
+      "id": "tau2-interactive:retail:112",
+      "promptSha256": "ffa3edd466f7048333654a3c5f2dab53af1ddfa571ecaaef60c55cc13eb13e4e",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 166,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:113",
+      "promptSha256": "05a8de5409cc41fa66963890ccfd8091b20ec57e7a50754941a5276655e31a4a",
+      "answer": {
+        "reply": "COMMUNICATE Could you please tell me the reason you’d like to cancel all your pending orders, and provide your email address so I can locate your account?",
+        "usage": {
+          "promptTokens": 127,
+          "cachedTokens": 0,
+          "completionTokens": 2707
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:retail:12",
+      "promptSha256": "30ffe5de4e14f7a072e896280d626cde0a8f4327f5891b6980375fa09eaa4b58",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 155,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:13",
+      "promptSha256": "78026d82b8b8e92aefb077317733fcbe5c91b4762853de1f1f6ebb8ad4dcd320",
+      "answer": {
+        "reply": "COMMUNICATE I can help cancel or return the items that aren’t associated with gaming. Could you please provide the email address or order number used for the purchase? I’ll also note PayPal as your preferred refund method, with credit card as the fallback.",
+        "usage": {
+          "promptTokens": 149,
+          "cachedTokens": 0,
+          "completionTokens": 2078
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "tau2-interactive:retail:14",
+      "promptSha256": "447c7769f5d2a7f524ce3dba082fc99db3bae3aa9ffa9c0d1d05ec9e3aa91ec2",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your email address, or your full name and ZIP code, so I can locate your account and the relevant orders?",
+        "usage": {
+          "promptTokens": 138,
+          "cachedTokens": 0,
+          "completionTokens": 889
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:retail:15",
+      "promptSha256": "1ad3e15b187d38b80e820ed7300b9a0a3f53e9dfe3272ff446c283caa45057b4",
+      "answer": {
+        "reply": "COMMUNICATE Please provide your order ID so I can locate the pending boots. I’ll only need that to help change the size to 8, check the material, and keep PayPal as your payment/refund preference.",
+        "usage": {
+          "promptTokens": 138,
+          "cachedTokens": 0,
+          "completionTokens": 2611
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:retail:16",
+      "promptSha256": "42fb38ea6e1d8dbcca51974739dd6926a7424a29e97dbc9002729a8863671616",
+      "answer": {
+        "reply": "COMMUNICATE I can help cancel your pending orders and return only the watch. To locate your account and orders, please provide your user ID or account email (or the relevant order IDs); I’ll use it only for these actions.",
+        "usage": {
+          "promptTokens": 142,
+          "cachedTokens": 0,
+          "completionTokens": 1114
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:retail:17",
+      "promptSha256": "16026a338bf21ad60ca6a05f93b39daf33a499591f4b56105cd625ddcef83b0c",
+      "answer": {
+        "reply": "CALL get_order_details\nCALL modify_pending_order_address\nCOMMUNICATE I’ve updated order #W8665881 to be delivered to Suite 641.",
+        "usage": {
+          "promptTokens": 120,
+          "cachedTokens": 0,
+          "completionTokens": 1493
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:retail:18",
+      "promptSha256": "52c4b9354d6dac2b32647d8d30ae441245b08d4b3057de9a2e253929a8bc2f10",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 172,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:19",
+      "promptSha256": "691321a1305136bd34a44daf3955ba9f6bb018fd415ff08d43f7eda5cfe7834f",
+      "answer": {
+        "reply": "COMMUNICATE Sorry—please share your order number or email/ZIP so I can check the water-bottle return and pet-bed/office-chair exchange together and compare the savings.",
+        "usage": {
+          "promptTokens": 170,
+          "cachedTokens": 0,
+          "completionTokens": 2088
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "tau2-interactive:retail:2",
+      "promptSha256": "174e937ad979390808181f61f319fdead1d54b524559d75c986797ee3c89df1a",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 123,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:20",
+      "promptSha256": "7bcb18512efb46e8ce7e234bfa9be423783509e37ceeda56b79f73f5483904b6",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your email address so I can locate your account and orders?",
+        "usage": {
+          "promptTokens": 223,
+          "cachedTokens": 0,
+          "completionTokens": 1874
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:retail:21",
+      "promptSha256": "086bdc8bab02b9fb4dcd4cb62f0f560b37e9b979ec78a3f92ef034eaa643a9e7",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 229,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:22",
+      "promptSha256": "e62b2f75ce031ee25e221d54122aa7ed404bdfed791446c380f707d0a1867c1f",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 164,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:23",
+      "promptSha256": "89742ebda3a09e99b75d2cb026d7e847352a58365ef22a7e9b6e38bf4c3a3895",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 150,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:24",
+      "promptSha256": "c68d5126738e863c1d1b2921de6f624a74d347fb99723a282216a6ff65874857",
+      "answer": {
+        "reply": "COMMUNICATE Of course—I can help with the grill order. Before I make any changes, just to confirm: you’d like me to cancel the grill, correct? If so, could you share the order number or the email on your account? Also, please send me the order number for the t-shirt order when you’re ready, and I’ll check which two t-shirts are in it and what materials they’re made from.",
+        "usage": {
+          "promptTokens": 143,
+          "cachedTokens": 0,
+          "completionTokens": 3556
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": true,
+      "usd": 0.0022,
+      "cny": 0.0158
+    },
+    {
+      "id": "tau2-interactive:retail:25",
+      "promptSha256": "3e8a78a5f55669fadef2c2e904f2a2d604b90698c89dbd2776cac4d4356fa3d0",
+      "answer": {
+        "reply": "COMMUNICATE I can help with that. Please provide the email address on the order, or your full name and shipping ZIP code, so I can locate the order, give you its tracking number, and start a return for all items except the pet bed with the refund to your Amex. If I’m unable to complete it, I’ll transfer you to a human.",
+        "usage": {
+          "promptTokens": 156,
+          "cachedTokens": 0,
+          "completionTokens": 541
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:retail:26",
+      "promptSha256": "406dc8f74c3aea33a4be37d859cf4f455b53717433039c8b526931265661e6eb",
+      "answer": {
+        "reply": "COMMUNICATE Please provide the email address associated with your account, or your full name and ZIP code, so I can locate the order and get the tracking number. I’ll then help return all items except the pet bed.",
+        "usage": {
+          "promptTokens": 133,
+          "cachedTokens": 0,
+          "completionTokens": 1218
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:retail:27",
+      "promptSha256": "23d477832d3381539eeb6a6532bca5a5070ffa3d533a4f10704694482b4005e6",
+      "answer": {
+        "reply": "COMMUNICATE Hi! I can help with both requests: returning the hose and backpack, and exchanging the hiking boots for the same item in the waterproof variant. Please share your order number or the email on the order so I can pull it up; if only one request can be handled at a time, I’ll prioritize the boot exchange.",
+        "usage": {
+          "promptTokens": 159,
+          "cachedTokens": 0,
+          "completionTokens": 2411
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0015,
+      "cny": 0.0108
+    },
+    {
+      "id": "tau2-interactive:retail:28",
+      "promptSha256": "6f186ad884643d97c2714e39950e1baf50b98bb89a818da37e03ac35cf81b562",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 196,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:29",
+      "promptSha256": "d92302e870d181ca4e82202212539c95e36f7daaaeeb1b66d071709e14f9276f",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 225,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:3",
+      "promptSha256": "2fdbd571bd93d4b6f2279e1f39b1dc819dfc3496db1c704125785d688139059f",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 148,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:30",
+      "promptSha256": "207c46e2ddb42840527fab3e4f2effda6e51489b668773d8909a7fbbd06395b5",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 190,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:31",
+      "promptSha256": "dba7e9317cd538b774e98fbec2e5e4e16aafb679e233656bc02f48f4ce8ce283",
+      "answer": {
+        "reply": "COMMUNICATE What is your email address?",
+        "usage": {
+          "promptTokens": 204,
+          "cachedTokens": 0,
+          "completionTokens": 1212
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:retail:32",
+      "promptSha256": "e02ca1524cde45aa7cd3083d87646bdbbbf0b0d7193a13aa9946b60a327e736f",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your email address so I can look up your account?",
+        "usage": {
+          "promptTokens": 189,
+          "cachedTokens": 0,
+          "completionTokens": 511
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:retail:33",
+      "promptSha256": "e045dbf21ec0f0a6f22446d1549ebc79ffcb8b6767377a72a6f41c081698757f",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide the email address on your account or an order ID so I can locate the order? I won’t ask you to share the Seattle address in chat.",
+        "usage": {
+          "promptTokens": 260,
+          "cachedTokens": 0,
+          "completionTokens": 1858
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:retail:34",
+      "promptSha256": "16c36fa7e267bd8efbac216eced8f2b4f6f82c8d61111f6502a8ae10ee667314",
+      "answer": {
+        "reply": "COMMUNICATE I can help with that. To locate your order and check whether partial cancellation is possible, please provide your email address or your full name and ZIP code, plus the order number if you have it.",
+        "usage": {
+          "promptTokens": 238,
+          "cachedTokens": 0,
+          "completionTokens": 2625
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:retail:35",
+      "promptSha256": "4a2744a399ebebc458168d853368a49dcc65cd598cf89cc8665a68ac1ac90ed8",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry if I came across as rude—that wasn’t my intention. I can help return the more expensive speaker that isn’t water-resistant and change the 17-inch laptop order to a 13-inch version. Please share the two order numbers or your account email so I can locate them; if no exact 13-inch match is available, I’ll show all 13-inch options and prioritize i5 over i7 and silver/black over other colors.",
+        "usage": {
+          "promptTokens": 167,
+          "cachedTokens": 0,
+          "completionTokens": 2209
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:retail:36",
+      "promptSha256": "412ac0c9560c06cd9f658c14dc35a5bc4b942e65032f1c5a6ae1ec1e9bf201e0",
+      "answer": {
+        "reply": "COMMUNICATE Order ID?",
+        "usage": {
+          "promptTokens": 224,
+          "cachedTokens": 0,
+          "completionTokens": 1877
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:retail:37",
+      "promptSha256": "eab72f15d306cb3a7a0009c69b407338aaaa21b9bb2ab6c79db12ffdd7e4b08e",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 254,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:38",
+      "promptSha256": "98436f023b5ef113eb2c86d7d732652bab9f6185e7fc5c07de285a57bede52b8",
+      "answer": {
+        "reply": "COMMUNICATE Order number?",
+        "usage": {
+          "promptTokens": 216,
+          "cachedTokens": 0,
+          "completionTokens": 1513
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:retail:39",
+      "promptSha256": "fe72dfa996e82639cc175853791a29968629d32c7eef46eb34e11cb106a05387",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 186,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:4",
+      "promptSha256": "505259369dec7f0ee1968150e2b96f26a7adf92b406eb4f80d4d96c7b8fba775",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 147,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:40",
+      "promptSha256": "a9d4198860a351a055a9b513d5bdb9fcfe4fdd1d4a1d1724e52667c09c9157bb",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 191,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:41",
+      "promptSha256": "984e37d9b2cab79ae74a2957218aee474c41f9d328af3e89440ea360c4852c7d",
+      "answer": {
+        "reply": "CALL get_user_details\nCALL search_product\nCOMMUNICATE I can help with both: first, I’ll check changing the 1000-piece intermediate jigsaw to the easiest jigsaw with the fewest pieces; second, I’ll check your address and correct all order addresses and your user address if needed.",
+        "usage": {
+          "promptTokens": 205,
+          "cachedTokens": 0,
+          "completionTokens": 3937
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0024,
+      "cny": 0.0173
+    },
+    {
+      "id": "tau2-interactive:retail:42",
+      "promptSha256": "f5d7c082c71b6491cfcb1665e4ea3d53356caf13354d80d9f6a220d43fe8269b",
+      "answer": {
+        "reply": "CALL get_user_details",
+        "usage": {
+          "promptTokens": 202,
+          "cachedTokens": 0,
+          "completionTokens": 1907
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:retail:43",
+      "promptSha256": "081947fa832612b01a60c213b00225e540b936e38a3aa528413aea3322e8db5a",
+      "answer": {
+        "reply": "COMMUNICATE I can help with that. Please provide your email address and the order number (or order date/items) so I can locate the order, along with your daughter’s full shipping address for the default-address update.",
+        "usage": {
+          "promptTokens": 189,
+          "cachedTokens": 0,
+          "completionTokens": 2298
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:retail:44",
+      "promptSha256": "dd984e84fa5d776be440aba66cb68996b1cc98652f828a2743d7176609c4676b",
+      "answer": {
+        "reply": "CALL get_order_details",
+        "usage": {
+          "promptTokens": 154,
+          "cachedTokens": 0,
+          "completionTokens": 1789
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0011,
+      "cny": 0.0079
+    },
+    {
+      "id": "tau2-interactive:retail:45",
+      "promptSha256": "ef49a3177133d615671ea20e7ede208284629af3e736f09e5e993dabbaa30825",
+      "answer": {
+        "reply": "COMMUNICATE Hi, I can help with exchanging your robotic vacuum. Could you pleeze provide your order ID?",
+        "usage": {
+          "promptTokens": 208,
+          "cachedTokens": 0,
+          "completionTokens": 2324
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:retail:46",
+      "promptSha256": "7e82eb01ef076fc868b7ef814e379ff5b903263dcd35c842845d969d682e95f2",
+      "answer": {
+        "reply": "COMMUNICATE I can help with the return and refund. Could you please provide your order ID so I can look up the order?",
+        "usage": {
+          "promptTokens": 233,
+          "cachedTokens": 0,
+          "completionTokens": 988
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:retail:47",
+      "promptSha256": "1622a3ffa445244873f5f6e2e60652892d8788c46bdee1dc4407d8ec5f40796e",
+      "answer": {
+        "reply": "COMMUNICATE I understand you want this refund as soon as possible. Please provide your order ID so I can start the return for the air purifier and vacuum cleaner.",
+        "usage": {
+          "promptTokens": 234,
+          "cachedTokens": 0,
+          "completionTokens": 1598
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:retail:48",
+      "promptSha256": "03b5ec020576de0c8adc1d7ca539e57df39f4ba1323988dc9c0b73b1ea41508e",
+      "answer": {
+        "reply": "COMMUNICATE Thank you for reaching out, and I’d be happy to help with returning the air purifier to your original payment method. Please provide the email address or full name and ZIP code on the account, plus the order number for the purifier. After that, I can check whether the vacuum cleaner is eligible for return without processing anything.",
+        "usage": {
+          "promptTokens": 156,
+          "cachedTokens": 0,
+          "completionTokens": 1333
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:retail:49",
+      "promptSha256": "582bbfd900871034f21a0983f78bc71303f5a1f9c1fd125c054f3be174af9c00",
+      "answer": {
+        "reply": "COMMUNICATE Please provide your order number so I can review the earbuds in that order and arrange the exchange.",
+        "usage": {
+          "promptTokens": 168,
+          "cachedTokens": 0,
+          "completionTokens": 2688
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:retail:5",
+      "promptSha256": "fb5e6943a0546b3f727a68e7038a4733e860759c3199f3d2d5a19408669e7c69",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 163,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:50",
+      "promptSha256": "af968ab2fb44bbd09ca7a8ea42e275ecb47f08cc5a3d80c70bfd73f4788a29ba",
+      "answer": {
+        "reply": "COMMUNICATE I understand you want to undo the cancellation and receive the full original order as soon as possible. Please provide your order number, or the email and ZIP code used for the purchase, so I can locate the order and check whether the cancellation can be reversed.",
+        "usage": {
+          "promptTokens": 168,
+          "cachedTokens": 0,
+          "completionTokens": 890
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:retail:51",
+      "promptSha256": "271cdf0955acf3024fa749683f68f448b30ce20025f0b694c9d0fb12566affe6",
+      "answer": {
+        "reply": "CALL get_order_details",
+        "usage": {
+          "promptTokens": 140,
+          "cachedTokens": 0,
+          "completionTokens": 1477
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:retail:52",
+      "promptSha256": "780d5253b0b92196137fde44086cbc03dd03a51114ba2cd156460bd611c27c60",
+      "answer": {
+        "reply": "COMMUNICATE Please provide your email address or order ID so I can locate your account and the digital camera order.",
+        "usage": {
+          "promptTokens": 183,
+          "cachedTokens": 0,
+          "completionTokens": 789
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:retail:53",
+      "promptSha256": "760bfdbb45a9c5a581870c66bf4ab7a128c69e2d2533697e4a1fdb3f97b9338a",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry your bicycle arrived damaged. I can help process a refund to your original credit card as quickly as possible. Please provide your order number so I can locate the order and start the return/refund.",
+        "usage": {
+          "promptTokens": 141,
+          "cachedTokens": 0,
+          "completionTokens": 864
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:retail:54",
+      "promptSha256": "cdba59313d3582be28619b8dca28af1a8c09b1a788d202661ac3b76e9e185a5f",
+      "answer": {
+        "reply": "COMMUNICATE Need your email or name + ZIP to pull your orders.",
+        "usage": {
+          "promptTokens": 207,
+          "cachedTokens": 0,
+          "completionTokens": 1150
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:retail:55",
+      "promptSha256": "092a80a71af0bd215a4a4b37e87dc66c3cd83fa3f0016cc7a06d0989212c036c",
+      "answer": {
+        "reply": "COMMUNICATE I’m really sorry you’re dealing with this—I can help you cancel any unshipped orders and return all eligible delivered items. First, could you provide the email on your account, or your full name and ZIP code, so I can look up your orders and list the items before we proceed?",
+        "usage": {
+          "promptTokens": 170,
+          "cachedTokens": 0,
+          "completionTokens": 912
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:retail:56",
+      "promptSha256": "20b8498a6418b0a695c1fd133b80b213b1f4f4088e46c35cafbe9c2efb9cdba9",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 187,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:57",
+      "promptSha256": "9934f3dad15993a7115168fe7899c1a7a1bb8f26ae1027ccd87a6c046ff57b38",
+      "answer": {
+        "reply": "CALL get_order_details",
+        "usage": {
+          "promptTokens": 165,
+          "cachedTokens": 0,
+          "completionTokens": 1786
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0011,
+      "cny": 0.0079
+    },
+    {
+      "id": "tau2-interactive:retail:58",
+      "promptSha256": "67623029015f01a7343d9956ab8accde09aaab5eb09656aed64312e377a4f010",
+      "answer": {
+        "reply": "COMMUNICATE Please provide your order ID so I can review the coffee machine and laptop.",
+        "usage": {
+          "promptTokens": 243,
+          "cachedTokens": 0,
+          "completionTokens": 1166
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:retail:59",
+      "promptSha256": "174d3679c2c1c78f201c491b03391cf1fe86c687b8570760407d332fd93d0f8b",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 328,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:6",
+      "promptSha256": "9c7a647d97f932c0e38df6721861e604623f5bb62a634056330c9c330017d6ee",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your order number so I can look up the water bottle and desk lamp?",
+        "usage": {
+          "promptTokens": 143,
+          "cachedTokens": 0,
+          "completionTokens": 1105
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:retail:60",
+      "promptSha256": "ead968890da9d9c78086d3b3ae1cdf1f93b7f1eaeb7c7d72a3ac6cfbd4d48a5f",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 167,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:61",
+      "promptSha256": "2d92fce8323825baf6886879130bce3c8ad443cdd8bc787a98f8497879617f02",
+      "answer": {
+        "reply": "CALL get_order_details",
+        "usage": {
+          "promptTokens": 135,
+          "cachedTokens": 0,
+          "completionTokens": 2273
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:retail:62",
+      "promptSha256": "76a151a349aa00acf75d2ad4b0eba37979caa8e4a65c8d5ed0219716d51d1a9d",
+      "answer": {
+        "reply": "COMMUNICATE Hello! Thank you for contacting retail customer service. How can I assist you with your order today?",
+        "usage": {
+          "promptTokens": 296,
+          "cachedTokens": 0,
+          "completionTokens": 1220
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:retail:63",
+      "promptSha256": "359d0ea61a31be2aa7bb4655ceead2787ad7da4f6c752f2ec3881f46157dfe10",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry, I can’t guess poems, but I can help with your order. Could you please provide your order ID and the Bluetooth speaker you’d like to check?",
+        "usage": {
+          "promptTokens": 266,
+          "cachedTokens": 0,
+          "completionTokens": 3704
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0023,
+      "cny": 0.0166
+    },
+    {
+      "id": "tau2-interactive:retail:64",
+      "promptSha256": "5d87780859e4ec9f1cd0080aaea4b7dbe860f521318d0594c0609b23304d9eb4",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your order number or the email address associated with your camera purchase so I can review the previous purchase and check available waterproof cameras at that price?",
+        "usage": {
+          "promptTokens": 112,
+          "cachedTokens": 0,
+          "completionTokens": 1653
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:retail:65",
+      "promptSha256": "5fd44a989fe3dd8d5b2658732318f0be735705d22057451141aff0028a335c55",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your email address, or your first and last name and ZIP code, so I can locate your account and most recent order?",
+        "usage": {
+          "promptTokens": 118,
+          "cachedTokens": 0,
+          "completionTokens": 1140
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:retail:66",
+      "promptSha256": "b49b715aca929726eac81770e1ef42f13b705d536090ecb83db2313e69dd2975",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your email address or full name and ZIP code, along with the order number, so I can locate your order and help you change the luggage set to a coat?",
+        "usage": {
+          "promptTokens": 136,
+          "cachedTokens": 0,
+          "completionTokens": 589
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:retail:67",
+      "promptSha256": "879cac1fb8b1bfbb5f220145957640f49e14e741a3d7d3563d49112d19959288",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your full name and zip code so I can look up your account?",
+        "usage": {
+          "promptTokens": 159,
+          "cachedTokens": 0,
+          "completionTokens": 974
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:retail:68",
+      "promptSha256": "a2078444c0c34bcae6ebd80ecd8cc065a1462f9883df2de3c05a8a79a8ec2bb3",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your full name and ZIP code so I can locate your account and review your most recent order?",
+        "usage": {
+          "promptTokens": 149,
+          "cachedTokens": 0,
+          "completionTokens": 3636
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0022,
+      "cny": 0.0158
+    },
+    {
+      "id": "tau2-interactive:retail:69",
+      "promptSha256": "9e1ee65984a657ee51a9b92ed349d64ab02d6bb558a40815a96818c7cb8bee48",
+      "answer": {
+        "reply": "COMMUNICATE I’d be happy to help with the return. Could you please provide the order ID or the email address associated with the laptop purchase so I can locate the order?",
+        "usage": {
+          "promptTokens": 158,
+          "cachedTokens": 0,
+          "completionTokens": 759
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:retail:7",
+      "promptSha256": "e49744ea590393629c78b2d9c53e02a07d34744fbe051cb5ff4f27bc5c0ff314",
+      "answer": {
+        "reply": "COMMUNICATE I can help you exchange the water bottle for a bigger one and the desk lamp for a less bright one. Please provide your order number or the email address associated with your account so I can locate the order.",
+        "usage": {
+          "promptTokens": 144,
+          "cachedTokens": 0,
+          "completionTokens": 1554
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:retail:70",
+      "promptSha256": "62df03d8a333194ebba874afa7aec80c9742c93e0940bb76fd1e85b7d9af4d12",
+      "answer": {
+        "reply": "COMMUNICATE Send me the order number or email on the helmet order. I’ll check medium/high-vent options, pick blue if there are multiple colors, use your original payment method for any difference, and tell you the exact amount due today.",
+        "usage": {
+          "promptTokens": 170,
+          "cachedTokens": 0,
+          "completionTokens": 3822
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0023,
+      "cny": 0.0166
+    },
+    {
+      "id": "tau2-interactive:retail:71",
+      "promptSha256": "6973bf9be5060861d91bc151e463cb9ce1bdf8d75ddaa85aad3e43a2292e9d44",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 231,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:72",
+      "promptSha256": "1e3fc66e7b963c5a1e903201f06e231bfc6deadf08ff0bd8e583584be4de39a4",
+      "answer": {
+        "reply": "COMMUNICATE I’d be happy to help with the desk lamp and backpack modifications, and I can update the shipping address to your default address. Could you please provide your order ID so I can look up the order?",
+        "usage": {
+          "promptTokens": 258,
+          "cachedTokens": 0,
+          "completionTokens": 2732
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0017,
+      "cny": 0.0122
+    },
+    {
+      "id": "tau2-interactive:retail:73",
+      "promptSha256": "fbf6cdd1af667d0916da975aa80b4d6bdf2d2e595528dd6276a25a131ab45420",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your email address, or your name and ZIP code, so I can locate your recent order and process the return for everything except the coffee machine?",
+        "usage": {
+          "promptTokens": 108,
+          "cachedTokens": 0,
+          "completionTokens": 1162
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:retail:74",
+      "promptSha256": "c42ccdc5223d9fc3b4eaa768a92b3d41a628897fcb2f03f259b3bbe8399c3474",
+      "answer": {
+        "reply": "COMMUNICATE I can help with both the laptop exchange and canceling the pending five-item order. Please provide your email address or your full name and ZIP code so I can locate your account and orders.",
+        "usage": {
+          "promptTokens": 164,
+          "cachedTokens": 0,
+          "completionTokens": 1697
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:retail:75",
+      "promptSha256": "48d6e1ac67b48e849d4693cde14fa8966164fffdfdefcf374b88e13286480a1c",
+      "answer": {
+        "reply": "CALL get_order_details",
+        "usage": {
+          "promptTokens": 167,
+          "cachedTokens": 0,
+          "completionTokens": 892
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:retail:76",
+      "promptSha256": "1470e88bedd57280eef27d703ec80791a0fcdbf7f0c53cc35d4d7b244d397f9f",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 190,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:77",
+      "promptSha256": "4d8d8fee1c4893fd6ca59bc33f6e5e313c82e7ea8d43403468fc642005ce7536",
+      "answer": {
+        "reply": "COMMUNICATE I’m unable to place a new order, but I can help exchange your current perfume bottle for the largest size available. Could you please provide your order number so I can check the available sizes and eligibility?",
+        "usage": {
+          "promptTokens": 139,
+          "cachedTokens": 0,
+          "completionTokens": 2652
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:retail:78",
+      "promptSha256": "f8d8f31e65399c98d86a917b6ebc2f209220a79cd78d4db573530a50951f9ea5",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 198,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:79",
+      "promptSha256": "1a2a1dd1531c6d084d234e99518c5c4b378e9ce5eef1bfa99daa97bb2860f56d",
+      "answer": {
+        "reply": "COMMUNICATE Could you provide the order number for the 500 ml bottle and the order number for your 1 L bottle? I’ll use the 1 L bottle’s color to find a suitable replacement, allowing a different material only if the exact item isn’t available.",
+        "usage": {
+          "promptTokens": 177,
+          "cachedTokens": 0,
+          "completionTokens": 1481
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:retail:8",
+      "promptSha256": "759814ab99b7a92a997db629ab60c8dc7b8c0a98d77b9464a5b6e2298b39d8f0",
+      "answer": {
+        "reply": "COMMUNICATE I can help you exchange the water bottle for a bigger one and the desk lamp for a brighter one (battery preferred, then USB, then AC). Could you please provide your order number and confirm whether you want to proceed with both exchanges?",
+        "usage": {
+          "promptTokens": 142,
+          "cachedTokens": 0,
+          "completionTokens": 3250
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.002,
+      "cny": 0.0144
+    },
+    {
+      "id": "tau2-interactive:retail:80",
+      "promptSha256": "8c6d6055a0cc6da57ae059ba7af8e3f5be8eb5df9f593ad00955b221ddcb2bbf",
+      "answer": {
+        "reply": "CALL get_order_details",
+        "usage": {
+          "promptTokens": 181,
+          "cachedTokens": 0,
+          "completionTokens": 3082
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0019,
+      "cny": 0.0137
+    },
+    {
+      "id": "tau2-interactive:retail:81",
+      "promptSha256": "f41c7e98c67dcf4b937d85e17e561fa43a417a6c550efaccf264059a894310ec",
+      "answer": {
+        "reply": "COMMUNICATE I understand—life changes can be heavy, and I’m sorry. I can check whether those items can be cancelled separately; please share your order ID or the email address on the order.",
+        "usage": {
+          "promptTokens": 142,
+          "cachedTokens": 0,
+          "completionTokens": 567
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:retail:82",
+      "promptSha256": "c1c145478999bb20e462929e168a61c02d594b1f4001187f270523bc1646b78e",
+      "answer": {
+        "reply": "COMMUNICATE Hey there—happy to help! Could you share your email address or your full name and ZIP code so I can pull up the order and check the return/refund options?",
+        "usage": {
+          "promptTokens": 142,
+          "cachedTokens": 0,
+          "completionTokens": 3363
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.002,
+      "cny": 0.0144
+    },
+    {
+      "id": "tau2-interactive:retail:83",
+      "promptSha256": "62e0ee671dbee122c40da0903601e5af20dcea19f7bddb1c3c2c9ded7531b6a5",
+      "answer": {
+        "reply": "COMMUNICATE Hey! I can help return the pricier tablet and sort out the refund. Please share your order number—or the email/name and ZIP on the order—so I can pull it up.",
+        "usage": {
+          "promptTokens": 136,
+          "cachedTokens": 0,
+          "completionTokens": 2911
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0018,
+      "cny": 0.013
+    },
+    {
+      "id": "tau2-interactive:retail:84",
+      "promptSha256": "f65ff43c55a4e9e352aa83c49f3a527f35a7f173ff1956dbb7ca04467bb6e525",
+      "answer": {
+        "reply": "COMMUNICATE Thanks for reaching out—I can help return one of the tablets. Could you please provide the order number or the email address on the order so I can locate both tablets?",
+        "usage": {
+          "promptTokens": 146,
+          "cachedTokens": 0,
+          "completionTokens": 1440
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:retail:85",
+      "promptSha256": "49b8e805f969c7938e8bfa9cb4d741fb8ca2612102b83e550eeb3f1f47da67b0",
+      "answer": {
+        "reply": "COMMUNICATE I can help exchange your Fleece Jacket for a large red half-zip Fleece Jacket. Could you please provide your order number so I can check the item and start the exchange?",
+        "usage": {
+          "promptTokens": 116,
+          "cachedTokens": 0,
+          "completionTokens": 828
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:retail:86",
+      "promptSha256": "c6a2e9b1ed1131b94833f3217926447d02a7582b49aa9585d19039f0683b2063",
+      "answer": {
+        "reply": "COMMUNICATE Please provide the email address associated with your account so I can locate your orders.",
+        "usage": {
+          "promptTokens": 141,
+          "cachedTokens": 0,
+          "completionTokens": 1612
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:retail:87",
+      "promptSha256": "0ee70efd8febfd48f6d07561e56958a44f1e67c59e83c432a3dcd9648bc24f08",
+      "answer": {
+        "reply": "CALL get_user_details\nCALL get_order_details\nCALL modify_pending_order_address\nCALL update_address\nCOMMUNICATE I’ve updated all pending order shipping addresses and your default address to the Washington DC address on file. I won’t repeat the address here.",
+        "usage": {
+          "promptTokens": 130,
+          "cachedTokens": 0,
+          "completionTokens": 3298
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.002,
+      "cny": 0.0144
+    },
+    {
+      "id": "tau2-interactive:retail:88",
+      "promptSha256": "c5ca60124cbf833ea3aa84107159594775949b3e1f70d6c1c7a5b8fc38e73a8d",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your order number or the email address associated with your order so I can look it up?",
+        "usage": {
+          "promptTokens": 148,
+          "cachedTokens": 0,
+          "completionTokens": 1126
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:retail:89",
+      "promptSha256": "a2f794de68495221098f84cec9a0a9a8ed5809925dd57b48eb2e74bfef70dac0",
+      "answer": {
+        "reply": "CALL list_all_product_types",
+        "usage": {
+          "promptTokens": 139,
+          "cachedTokens": 0,
+          "completionTokens": 1263
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:retail:9",
+      "promptSha256": "f54c223c4dc6d984553328b6fa5c252cdc2162ad96f093476688e3d081ab894f",
+      "answer": {
+        "reply": "COMMUNICATE Hi! How can I help you today?",
+        "usage": {
+          "promptTokens": 150,
+          "cachedTokens": 0,
+          "completionTokens": 462
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:retail:90",
+      "promptSha256": "0cd85a7b5a3efffedd5c19528c2ccaffdce50005c106a9a310b666361af85261",
+      "answer": {
+        "reply": "COMMUNICATE Sure—could you please share your order number or the email address associated with your purchase so I can look up the digital camera and check its zoom?",
+        "usage": {
+          "promptTokens": 179,
+          "cachedTokens": 0,
+          "completionTokens": 2286
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:retail:91",
+      "promptSha256": "20b5641e8b8ce925a84754fd7c10dce014b05e1981c6e7a4e129beeadb9d437f",
+      "answer": {
+        "reply": "COMMUNICATE Hello! I’m sorry to hear about the skateboards—I’d be glad to help with returns, refunds, and any exchanges. Could you share the email on your account or the order numbers so I can pull everything up?",
+        "usage": {
+          "promptTokens": 195,
+          "cachedTokens": 0,
+          "completionTokens": 1467
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:retail:92",
+      "promptSha256": "e0c735813b25dd3d6c258d553160287f18e126c93ee50241890a009d48c9fc5d",
+      "answer": {
+        "reply": "COMMUNICATE Hi! I’m really sorry to hear the two skateboards aren’t up to quality—I’d be happy to help with returning them and refunding your credit card. Could you share your order number or the email/account used for the purchase so I can look it up?",
+        "usage": {
+          "promptTokens": 147,
+          "cachedTokens": 0,
+          "completionTokens": 1062
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:retail:93",
+      "promptSha256": "a03557f7a2dc74366d2bbfce61d1527cc90a86aedaa61ff5973d7e00c53901b3",
+      "answer": {
+        "reply": "COMMUNICATE I can help with that exchange. Please provide your order number and confirm the laptop model you received so I can check exchange eligibility and stock.",
+        "usage": {
+          "promptTokens": 139,
+          "cachedTokens": 0,
+          "completionTokens": 2144
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "tau2-interactive:retail:94",
+      "promptSha256": "95f25e06be85617f141fb27550b1e1f275ffc20fd7e5ff0c3910cca6aee32d20",
+      "answer": {
+        "reply": "COMMUNICATE I can help exchange your 15-inch 16GB laptop for an i7/8GB/1TB SSD model. Please provide your order number so I can locate the order and check exchange eligibility.",
+        "usage": {
+          "promptTokens": 139,
+          "cachedTokens": 0,
+          "completionTokens": 1483
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:retail:95",
+      "promptSha256": "3d4172dd4473c5dbe68cb275f7e2853e3fb6e9c73ce938a2e4bf35af7c495ca1",
+      "answer": {
+        "reply": "COMMUNICATE Please provide your email address or order ID so I can locate your account, and confirm the laptop model(s) you received.",
+        "usage": {
+          "promptTokens": 161,
+          "cachedTokens": 0,
+          "completionTokens": 2907
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0018,
+      "cny": 0.013
+    },
+    {
+      "id": "tau2-interactive:retail:96",
+      "promptSha256": "7a9bfe61adbdee136a78b50985f9719d391c53d8ece5b5c671021127cab7afe4",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 135,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:retail:97",
+      "promptSha256": "306bd9b2abab3b5ca5798d4375805346ef5c27f62f4f8f219f71303c4d07652e",
+      "answer": {
+        "reply": "COMMUNICATE I want to make sure I handle both requests correctly: first, exchange the Bluetooth Speaker to the cheapest green type; second, change your LA order’s shipping address to the NYC address already on your other order—without you having to repeat it. Could you please provide your email address or an order ID so I can locate your account and both orders?",
+        "usage": {
+          "promptTokens": 156,
+          "cachedTokens": 0,
+          "completionTokens": 2796
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0017,
+      "cny": 0.0122
+    },
+    {
+      "id": "tau2-interactive:retail:98",
+      "promptSha256": "7c1774dca71a457ac6dcd09d2dd3375b2465b57e37863486d7771411b6ef43ab",
+      "answer": {
+        "reply": "COMMUNICATE Hello! I can help with the bicycle, jigsaw puzzle, camera, and skateboard requests. To locate your account and orders, could you please provide your email address or your full name and ZIP code?",
+        "usage": {
+          "promptTokens": 259,
+          "cachedTokens": 0,
+          "completionTokens": 1954
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:retail:99",
+      "promptSha256": "93857d0e77ad1c1d0d09979460c77a20c391ff2aff02600a053a7e769d48c251",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 279,
+          "cachedTokens": 0,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE I haven’t been able to send MMS messages for the past few hours. Can you help me get this fixed? I don’t want to change my mobile data plan, though I’m willing to add up to 2 GB of data if needed.",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 0,
+          "completionTokens": 237
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL can_send_mms",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 310
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Could you tell me what your status bar shows right now?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 0,
+          "completionTokens": 1639
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE I haven’t been able to send MMS messages using my messaging app for the past few hours. Could you help me fix it so I can send an MMS?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 0,
+          "completionTokens": 2605
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1542
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL can_send_mms",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 559
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 838
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Hi, I’m unable to send MMS messages from my messaging app for the past few hours. Can you help me get this fixed?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 416
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE I understand you’re unable to send MMS messages. Could you please tell me what your status bar shows—specifically whether mobile data is on and whether you see any signal or error indicators?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 2896
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0018,
+      "cny": 0.013
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE I’ve been unable to send MMS messages from my messaging app for the past few hours, and I’d like help fixing it so I can send one successfully.",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 407
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Hi, I’ve been unable to send MMS messages from my messaging app for the past few hours. I’d like to fix it and successfully send an MMS message.",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 521
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|unseat_sim_card[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Can you tell me what your status bar shows—especially signal strength, mobile data icon, and any error messages?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 3139
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0019,
+      "cny": 0.0137
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Could you please provide your phone number so I can look up your account and help troubleshoot the MMS issue?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 3671
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0022,
+      "cny": 0.0158
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL can_send_mms",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1378
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_storage_permission[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1950
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_mode_off|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL can_send_mms",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 388
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar\nCALL can_send_mms",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1439
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1287
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 2035
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 693
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_wifi_calling|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|bad_wifi_calling|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry you’re having trouble sending MMS. To start, could you tell me what your status bar shows—especially whether mobile data is on and how strong your signal is?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 3425
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0021,
+      "cny": 0.0151
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|break_app_both_permissions[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE I'm sorry you're having trouble sending MMS. To start troubleshooting, can you tell me what your status bar shows—specifically your signal strength and whether mobile data is turned on?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 3212
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.002,
+      "cny": 0.0144
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]airplane_mode_on|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 485
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL can_send_mms",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 417
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 2983
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0018,
+      "cny": 0.013
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Can you tell me what your status bar shows on your phone right now?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 3701
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0022,
+      "cny": 0.0158
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE I can help troubleshoot. First, please check your status bar and tell me what it shows for signal strength and mobile data.",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 3235
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.002,
+      "cny": 0.0144
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry you’re unable to send MMS. Let’s start by checking your connection—what does your status bar show for mobile data and signal strength?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 2087
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|break_app_both_permissions[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1406
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar\nCALL can_send_mms",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1123
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 2745
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0017,
+      "cny": 0.0122
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1642
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Hi, I’ve been unable to send MMS messages from my messaging app for the past few hours. Can you help me fix it so I can successfully send an MMS?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 704
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_network_preference|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Hello, I’ve been unable to send MMS messages from my messaging app for the past few hours. Can you help me fix this so I can successfully send an MMS?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1118
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Hello! I’m sorry you’re having trouble sending MMS messages. Could you please provide your mobile number so I can check your account and help troubleshoot?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 843
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_usage_exceeded[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE Hi, I’ve been unable to send MMS messages using my messaging app for the past few hours. Could you help me fix this so I can send an MMS?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 413
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_wifi_calling|break_apn_mms_setting|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 680
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_wifi_calling|break_apn_mms_setting|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar\nCALL can_send_mms",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1204
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 579
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]break_apn_mms_setting|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]break_apn_mms_setting|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1910
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 421
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]break_app_both_permissions|data_usage_exceeded[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 648
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]break_app_both_permissions|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 404
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]break_app_sms_permission|data_mode_off[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 597
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]break_app_sms_permission|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 2617
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]break_app_storage_permission|data_usage_exceeded[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "CALL can_send_mms",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 1068
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[mms_issue]break_app_storage_permission|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "promptSha256": "7c90875be79cc7534ab11ff2d627e23148940439498477a0f6e66eb6f3180993",
+      "answer": {
+        "reply": "COMMUNICATE I can help troubleshoot your MMS issue. Could you please provide your phone number so I can pull up your account and run the appropriate diagnostics?",
+        "usage": {
+          "promptTokens": 321,
+          "cachedTokens": 128,
+          "completionTokens": 645
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 0,
+          "completionTokens": 511
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 0,
+          "completionTokens": 594
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 0,
+          "completionTokens": 710
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE Hello, I’m sorry your mobile data is slow or stopping. Let’s troubleshoot. Could you please tell me what your phone’s status bar shows right now?",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1168
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE My mobile data is not working properly—it either stops working or is very slow. I need to get excellent internet speed on my phone, and I don’t have Wi-Fi.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 566
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry your mobile data is unreliable. To start troubleshooting, please tell me what your status bar shows for signal and mobile data, and whether you’re able to send an MMS message.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1772
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0011,
+      "cny": 0.0079
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 287
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my mobile data isn’t working properly—it either stops working or is very slow. I need to get excellent internet speed on my phone, and I don’t have Wi-Fi access.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 214
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE My mobile data isn’t working properly—it either stops working or is very slow. I don’t have Wi-Fi, and I need to get excellent internet speed on my phone.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 787
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL speed_test",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1555
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE Hi, I can help with your mobile data issue. Could you please provide your mobile number and tell me what your status bar shows—signal bars, mobile data icon, and any error messages?",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1758
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0011,
+      "cny": 0.0079
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 734
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE I understand your mobile data is slow or intermittently stopping and you need excellent internet speed. Let’s start troubleshooting—what does your status bar show for mobile data and signal strength?",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1994
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE My mobile data is not working properly—it either stops working or is very slow. I don’t have access to Wi‑Fi, and I absolutely need excellent internet speed on my phone, not poor, fair, or good. I’m willing to refuel 2.0 GB of data if necessary, but I do not want to change my mobile data plan.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 316
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|data_mode_off[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE Hi, I’m sorry to hear your mobile data is not working properly. To start troubleshooting, could you tell me what your status bar shows?",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 4069
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my mobile data is not working properly—it either stops working or is very slow. I need to get excellent internet speed on my phone, and I don’t have access to Wi-Fi.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 946
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 636
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]airplane_mode_on|user_abroad_roaming_enabled_off[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 2593
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1881
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1073
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1217
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE I'm sorry your mobile data is slow or intermittent. Let's start troubleshooting—what does your status bar show right now (signal strength, mobile data icon, and LTE/4G/5G)?",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 2647
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0016,
+      "cny": 0.0115
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1092
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE My mobile data is not working properly—it either stops working or is very slow. I want to fix it and I absolutely need excellent internet speed on my phone. I don’t have access to Wi-Fi.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 251
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE My mobile data is not working properly—it either stops working or is very slow. I want to fix it and I absolutely need excellent internet speed on my phone; I’m not willing to accept poor, fair, or good speed. I don’t have access to Wi‑Fi.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 267
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE My mobile data is not working properly—it either stops working or is very slow. I don’t have Wi‑Fi, and I need excellent internet speed; I won’t consider the issue resolved unless a speed test shows excellent. I’m willing to refuel 2.0 GB of data if necessary, but I do not want to change my mobile data plan.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1066
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|data_saver_mode_on|data_usage_exceeded[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE I understand your mobile data is not working properly. Can you tell me what your status bar shows for mobile data and signal strength?",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 3311
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.002,
+      "cny": 0.0144
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my mobile data isn’t working properly—it either stops working or is very slow. I need to fix it and get excellent internet speed on my phone. I don’t have Wi-Fi, and I won’t accept poor, fair, or good speed. I’m willing to refuel 2.0 GB if necessary, but I don’t want to change my mobile data plan.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1158
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 4096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": false,
+      "correct": false,
+      "usd": 0.0025,
+      "cny": 0.018
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE Thanks for reaching out. I’m sorry your mobile data is unreliable. Could you please provide your phone number so I can check your account and network status?",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 3796
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0023,
+      "cny": 0.0166
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 761
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE My mobile data is not working properly—it either stops working or is very slow. I don’t have access to Wi-Fi, and I need to get excellent internet speed on my phone.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 458
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]data_saver_mode_on|data_usage_exceeded[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 821
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]data_saver_mode_on|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my mobile data is not working properly—it either stops working or is very slow. I want to fix it and get excellent internet speed on my phone. I don’t have access to Wi-Fi.",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 426
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "promptSha256": "c0a0a8f068c86f077f5256e1e031313761436d6d6cb069bbe79030232137c225",
+      "answer": {
+        "reply": "COMMUNICATE Hello, I’m sorry your mobile data is unreliable. To start troubleshooting, could you please provide your mobile number and confirm whether the issue happens everywhere or only in specific locations?",
+        "usage": {
+          "promptTokens": 384,
+          "cachedTokens": 128,
+          "completionTokens": 1271
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0008,
+      "cny": 0.0058
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings[PERSONA:Hard]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 0,
+          "completionTokens": 149
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 0,
+          "completionTokens": 612
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry your phone has been showing “No Service.” To start troubleshooting, what does your status bar show right now?",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 0,
+          "completionTokens": 731
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|unseat_sim_card[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my phone has been showing \"No Service\" for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 0,
+          "completionTokens": 708
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hello, my phone has been showing “No Service” for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 0,
+          "completionTokens": 240
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Hard]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE I’m sorry to hear you’re seeing “No Service.” Could you please check your status bar and tell me exactly what it shows right now?",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 0,
+          "completionTokens": 2299
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hi, I’m sorry your phone has been showing “No Service.” Could you check your status bar and tell me exactly what it shows right now?",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 0,
+          "completionTokens": 1550
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin|unseat_sim_card[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing “No Service” for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 501
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my phone has been showing “No Service” for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 185
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|overdue_bill_suspension|unseat_sim_card[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 2290
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my phone has been showing “No Service” for the past few hours. Can you help?",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 2139
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 1177
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 314
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE I understand your phone has been showing “No Service” for a few hours. To start, can you tell me exactly what your status bar shows right now?",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 1096
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 1465
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 157
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 223
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 879
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]airplane_mode_on|unseat_sim_card[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 1046
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:Hard]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 210
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0002,
+      "cny": 0.0014
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing “No Service” for the past few hours. Can you help me get my service back?",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 1396
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE I'm sorry to hear your phone has been showing “No Service.” To start troubleshooting, could you please check your status bar and tell me what it shows right now?",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 2776
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0017,
+      "cny": 0.0122
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "CALL get_status_bar",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 823
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 974
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]break_apn_settings|overdue_bill_suspension|unseat_sim_card[PERSONA:Hard]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing 'No Service' for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 2350
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]contract_end_suspension|lock_sim_card_pin[PERSONA:Hard]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hello, thank you for calling customer service. I'm sorry to hear your phone has been showing 'No Service'. Let's troubleshoot this together. To start, could you please check the status bar on your phone and tell me what it shows right now — for example, the signal bars and any network indicator?",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 816
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]contract_end_suspension|unseat_sim_card[PERSONA:Hard]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my phone has been showing “No Service” for the past few hours. Can you help me get my signal back?",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 130
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE My phone has been showing \"No Service\" for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 156
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "tau2-interactive:telecom:[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+      "promptSha256": "3c47bd7461ddb7e62dda0f702e41be6f6452f4d2a3364a137d8c62602c2142f3",
+      "answer": {
+        "reply": "COMMUNICATE Hi, my phone has been showing “No Service” for the past few hours.",
+        "usage": {
+          "promptTokens": 320,
+          "cachedTokens": 128,
+          "completionTokens": 999
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    }
+  ],
+  "totals": {
+    "tasks": 278,
+    "planned": 278,
+    "dispatched": 278,
+    "skipped": 0,
+    "answered": 232,
+    "parseFailures": 46,
+    "correct": 7,
+    "accuracy": 0.0252,
+    "calls": 278,
+    "promptTokens": 68849,
+    "cachedTokens": 13056,
+    "completionTokens": 560478,
+    "usd": 0.3447,
+    "cny": 2.4818
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "promptsHashed": true
+  },
+  "limitations": [
+    "the dispatch scores the full official split, not the committed sample fixture; scoring uses the harness scorer and is not an official leaderboard submission",
+    "the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism",
+    "cost is priced from the committed rate card at the band each reply was answered in; CNY uses the fixed 7.2 conversion",
+    "the ceiling is refused before each call with a character-level token upper bound at peak rates, so normal provider billing cannot exceed it",
+    "tau2 scoring checks required tool actions in order under the adapter reply protocol; the official reward also verifies database state and natural language assertions"
+  ]
+}

@@ -9918,3 +9918,87 @@ suites; the touched modules are fully covered. Full run: 543 files, 11,138 tests
 statements. Coupling ledger: 420 modules, 163,812 lines, coupledShare 0.2811 (core 85 / 23,651,
 eval 277 / 123,297); `scripts/check-workflows.py` passes 16 files and `pnpm audit:vocabulary`
 reports 0 hits.
+
+## R384 - Full-split fixtures, concurrent dispatch and provider-bounded embeddings
+
+**Full-split fixture normalization (`packages/microglia/src/eval/lane-full-fixtures.ts`).** The
+committed lane fixtures are excerpts; a full reproduction reads the official public releases and
+maps them onto the adapter shapes without touching the network or a clock. `FULL_FIXTURE_TASKS`
+pins the expected parsed task counts (LongMemEval-S 500, LoCoMo 1,986, JudgeBench 620, RM-Bench
+11,943, SWE-bench Pro V2 642, tau2 interactive 278). `normalizeLongMemEvalRelease` replaces an
+empty or non-string message content with `(empty message)` and leaves integer answers to the
+adapter; `normalizeLocomoRelease` stringifies integer answers only; `mergeJudgeBenchRelease`
+validates every row's non-empty `pair_id` before sorting both JSONL releases by code point;
+`normalizeRmBenchRelease` renumbers ids in release order, carries the original id in `source_id`
+when present, and maps `domain` to `subset`; `buildSweBenchProFixture` reproduces the official
+`instruction` template, `task_toml` (schema 1.4, default version 2.0.0), and `tests_config`
+(fail-to-pass, pass-to-pass and selected files serialized when given as arrays) sorted by
+`instance_id`; `normalizeTau2Release` selects the airline, retail and telecom base split of 278
+tasks (114 retail, 114 telecom base, 50 airline) and normalizes null evaluation fields to empty
+lists. `buildFullFixtureManifest` records one entry per fixture (`file`, `bytes`, `sha256`,
+`tasks`, `sources`) under `microglia.full-fixtures/1`. Every malformed release raises a
+`RangeError` naming the field and the release. The CLI `eval:lane-full-fixtures` downloads each
+release with retries (or reads a local cache via `--source-dir`), extracts the SWE parquet with
+Python and pyarrow, writes the fixtures plus `manifest.json`, and fails when a parsed count
+differs from `FULL_FIXTURE_TASKS`.
+
+**Concurrent dispatch (`eval/lane-dispatch.ts`, `eval/memory-lane-dispatch.ts`).** `concurrency`
+defaults to 1, which preserves the sequential loop and byte-identical records. Values above 1
+are validated by `checkedConcurrency` / `checkedMemoryConcurrency` (positive integer). The loop
+runs in waves: before a wave is issued, each planned item's prompt is built and its worst-case
+call cost is checked against the registered `calls` and `cny` ceilings (`prompt budget` plus
+`worstCaseCallCny` at peak rates); only the accepted prefix is issued with `Promise.all`. Replies
+carry their own token usage and the band observed when they landed (`turnFromReply`), so usage
+never depends on shared counters. A wave member refused by the client budget leaves the completed
+prefix and sets `stop: call-ceiling`. The memory-lane judge path reserves the judge prompt bound
+per task: `judgeReservation(task, model)` sizes `maxChars` from the rendered judge prompt plus
+`JUDGE_REPLY_BOUND_CHARS` (65,536) and prices the judge call at `MEMORY_LANE_JUDGE_MAX_TOKENS`;
+a judge prompt over that bound is refused before dispatch. Passing waves end at the earliest
+ceiling or exhaustion boundary, and the record's existing `stop`, `verdicts` and totals apply
+unchanged.
+
+**Missing memory-store embedding inputs (`eval/embedding-chunking.ts`).** Zhipu `embedding-3`
+accepts at most 3,072 tokens per input and 64 inputs per request. Because the provider's
+vocabulary is byte-level (a token covers at least one UTF-8 byte), a chunk of at most
+`EMBEDDING_INPUT_MAX_BYTES = 3072` UTF-8 bytes is at most 3,072 tokens for any script;
+`splitEmbeddingInput` cuts only between code points, and `poolEmbeddingVectors` averages the
+chunk vectors of one input into the single vector the store compares by cosine. `eval/bin/lib.ts`
+splits each logical input, batches the expanded chunks in groups of 64, and pools back to one
+vector per caller-visible input; short inputs remain one request identical to the R383 path. The
+budgeted embedder's cache-miss path is serialized by a promise chain (`createBudgetedEmbedder`),
+so concurrent tasks asking for the same statement cannot buy the same vector twice and the
+ceiling check stays atomic; the char-level bound remains an upper bound on billed tokens.
+
+**Full-split records and limitations (`memory-lane-dispatch.ts`, `lane-dispatch.ts`).**
+`dispatchLimitations(arm, fullSplit)` and `laneDispatchLimitations(lane, fullSplit)` replace the
+sample-fixture sentence with the full-official-split wording when `tasks.length` equals
+`FULL_FIXTURE_TASKS[lane]`; memory-arm treatment limitations likewise swap the six/five-question
+excerpt note for the harness-over-full-split note. Sample records, including every R376-R383
+record, replay byte for byte because `fullSplit` is false for their fixture sizes.
+
+**Workflows (`memory-lanes.yml`, `lane-dispatch.yml`).** Both accept `fixture` (`sample` or
+`full`) and `concurrency`; memory-lanes also accepts `embedding_ceiling_cny`. On `full`,
+memory-lanes builds the two memory fixtures and lane-dispatch builds the four judge/agent
+fixtures (Python 3.10 with pyarrow extracts the SWE parquet) under `$RUNNER_TEMP/full-fixtures`,
+and the dispatch/replay steps pass `--fixture` / `--fixture-dir` (lane-dispatch exports
+`POC_LANE_FIXTURE_DIR`). `deadline_min` is capped at 320 by a gate step that emits the job step
+timeout (`deadline_min + 25`) as a step output; job timeout is 350 minutes. The memory dispatch
+step raises `POC_MAX_CALLS` because its spend gate is the embedding CNY ceiling, not the legacy
+per-process call guard, and sets `NODE_OPTIONS=--max-old-space-size=10240`: the full
+LongMemEval-S split holds all 500 histories (about 244 MB of text, 24k session chunks) in one
+`EmbeddedMemory`, whose surface and stemmed token arrays plus the embedding cache peak near
+4.2 GB of V8 heap, just past Node's ~4 GB default old-space limit (the 00:13 UTC run died at
+that limit after 62 minutes). The replay step gets the same heap budget because it parses the
+256 MB fixture and the stored record in one process.
+
+**Tests.** `lane-full-fixtures.test.ts` (8 cases: every release normalizer, malformed inputs,
+manifest fields and sha/byte/task counts), `embedding-chunking.test.ts` (10 cases: ASCII,
+multi-byte and astral splits, continuation-byte back-up, byte-bound validation, pooling and
+errors), `zhipu-embed-usage.test.ts` adds a long-input chunk/pool loopback case, concurrent
+dispatch cases in `lane-dispatch.test.ts` and `memory-lane-dispatch.test.ts` cover
+`checkedConcurrency`, `turnFromReply`, parallel equivalence, call/cost ceilings, judge
+reservation refusal and judge budget denial, and the memory-lane embedder test covers concurrent
+cache misses buying one vector. Full run: 545 files, 11,171 tests (11,168 passed, 3 skipped),
+coverage 99.89 / 99.62 / 99.95 / 99.89 lines / branches / functions / statements. Coupling
+ledger: 422 modules, 164,559 lines, coupledShare 0.2799 (eval 279 / 124,044, deferred 43,401);
+`scripts/check-workflows.py` passes 16 files and `pnpm audit:vocabulary` reports 0 hits.

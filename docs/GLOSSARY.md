@@ -5734,3 +5734,15 @@ clear it, while five of six primary tests are significant after Holm.
 - **embedding ceiling** - the per-run CNY cap checked before each embedding batch by a character-level upper bound (default 0.5); exceeding it aborts the run.
 - **text-level embedding cache** - `createBudgetedEmbedder`'s map from statement text to vector shared across tasks in a run, so a turn seen by several question namespaces is embedded once.
 - **lexical recall presets** - `LEXICAL_RECALL_PRESETS`, the 13 arms without a semantic half, used by the offline recall probe so R378-R380 records replay unchanged.
+
+## R384 - Full-split and concurrency terms
+
+- **full-split fixture** - a lane fixture normalized from the official public release by `lane-full-fixtures.ts` (`longmemeval-full.json`, `locomo-full.json`, `judgebench-full.json`, `rm-bench-full.json`, `swebench-pro-v2-full.json`, `tau2-interactive-full.json`).
+- **full fixture manifest** - `microglia.full-fixtures/1`: one entry per fixture with `file`, `bytes`, `sha256`, `tasks` and the source release metadata.
+- **fixture byte bound** - `EMBEDDING_INPUT_MAX_BYTES = 3072`: the largest UTF-8 byte length of one embedding input chunk, chosen because `embedding-3` accepts at most 3,072 tokens and a byte-level token covers at least one byte.
+- **chunked embedding** - splitting a long statement between code points into byte-bound chunks, embedding each chunk, and pooling the chunk vectors by their mean into one vector per statement (`splitEmbeddingInput`, `poolEmbeddingVectors`).
+- **dispatch wave** - the batch of up to `concurrency` tasks whose prompts are pre-checked against the ceilings and issued together by `Promise.all`; ceilings are checked before the wave, not per member.
+- **turn from reply** - `turnFromReply(reply, band)`: a dispatch turn whose token usage comes from the reply itself and whose billing band is read when that reply landed.
+- **judge reservation** - `judgeReservation(task, model)`: the per-task worst-case call bound and character bound (`judge prompt + JUDGE_REPLY_BOUND_CHARS = 65,536`) reserved for a LongMemEval judge call before the wave is issued.
+- **full-split limitation** - the record limitation wording substituted when the parsed task count equals `FULL_FIXTURE_TASKS[lane]`, replacing the sample-excerpt sentences while keeping sample records byte-identical.
+- **legacy call guard** - `POC_MAX_CALLS` in `eval/bin/lib.ts`; the memory-lane workflow raises it for full semantic runs because the per-run embedding CNY ceiling is the spend gate.
