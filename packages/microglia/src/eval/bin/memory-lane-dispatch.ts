@@ -133,6 +133,10 @@ async function main(): Promise<void> {
   const concurrency = numberFlag(flag, '--concurrency', 1);
   const rawLimit = flag('--limit');
   const limit = rawLimit === '' || rawLimit === '0' ? undefined : Number(rawLimit);
+  const rawOffset = flag('--offset');
+  const offset = rawOffset === '' || rawOffset === '0' ? undefined : Number(rawOffset);
+  const rawStride = flag('--stride');
+  const stride = rawStride === '' || rawStride === '1' ? undefined : Number(rawStride);
   const deadlineMin = numberFlag(flag, '--deadline-min', 10);
   const memory = memoryArmChoiceForLane(flag('--memory'), lane);
   const memoryName = typeof memory === 'string' ? memory : memory.name;
@@ -186,6 +190,8 @@ async function main(): Promise<void> {
         ...(budgeted === undefined ? {} : { embeddingCny: embeddingCeilingCny }),
       },
       ...(limit === undefined ? {} : { limit }),
+      ...(offset === undefined ? {} : { offset }),
+      ...(stride === undefined ? {} : { stride }),
       concurrency,
       ...(arm === undefined ? {} : { arm }),
       ...(budgeted === undefined ? {} : { embedding: budgeted.usage }),

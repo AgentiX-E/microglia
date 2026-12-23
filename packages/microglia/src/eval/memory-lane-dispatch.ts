@@ -149,6 +149,10 @@ export type DispatchSpec = {
   readonly ceiling: DispatchCeiling;
   readonly fixtureSha256: string;
   readonly limit?: number;
+  /** Tasks skipped from the head of the fixture; absent is zero, and only a nonzero value is recorded. */
+  readonly offset?: number;
+  /** Step between selected tasks; absent is one, and only a value above one is recorded. */
+  readonly stride?: number;
   /** Absent means the transcript is in the prompt; `memory-only` withholds it. */
   readonly evidence?: MemoryLaneEvidence;
   /** Stored embedding usage for arms that retrieve semantically; priced from `tokens`. */
@@ -224,6 +228,10 @@ export type MemoryLaneDispatchRecord = {
     readonly sha256: string;
     readonly tasks: number;
   };
+  /** Written only when the selection starts after the fixture head, so earlier records replay byte-identically. */
+  readonly offset?: number;
+  /** Written only when the selection skips tasks, so earlier records replay byte-identically. */
+  readonly stride?: number;
   readonly planned: number;
   readonly dispatched: number;
   readonly skipped: number;
@@ -422,10 +430,36 @@ function checkedEvidence(evidence: MemoryLaneEvidence | undefined): MemoryLaneEv
   return evidence;
 }
 
-function plannedCount(taskCount: number, limit: number | undefined): number {
-  const planned = limit === undefined ? taskCount : limit;
-  if (!Number.isInteger(planned) || planned < 1 || planned > taskCount) {
-    throw new RangeError(`limit must be an integer in [1, ${String(taskCount)}]`);
+/**
+ * First fixture task a dispatch selects. Zero is the only default; a negative, fractional or
+ * out-of-range start is refused rather than silently clamped to a different selection.
+ */
+function checkedOffset(taskCount: number, offset: number | undefined): number {
+  const start = offset ?? 0;
+  if (!Number.isInteger(start) || start < 0 || start >= taskCount) {
+    throw new RangeError(`offset must be an integer in [0, ${String(taskCount - 1)}]`);
+  }
+  return start;
+}
+
+function checkedStride(stride: number | undefined): number {
+  const step = stride ?? 1;
+  if (!Number.isInteger(step) || step < 1) {
+    throw new RangeError('stride must be a positive integer');
+  }
+  return step;
+}
+
+function plannedCount(
+  taskCount: number,
+  limit: number | undefined,
+  offset = 0,
+  stride = 1,
+): number {
+  const selectable = Math.floor((taskCount - 1 - offset) / stride) + 1;
+  const planned = limit === undefined ? selectable : limit;
+  if (!Number.isInteger(planned) || planned < 1 || planned > selectable) {
+    throw new RangeError(`limit must be an integer in [1, ${String(selectable)}]`);
   }
   return planned;
 }
@@ -631,14 +665,16 @@ export function buildMemoryLaneDispatchRecord(
   }
   const tasks = laneTasks(lane, fixtureText);
   const fullSplit = tasks.length === FULL_FIXTURE_TASKS[lane];
-  const planned = plannedCount(tasks.length, spec.limit);
+  const offset = checkedOffset(tasks.length, spec.offset);
+  const stride = checkedStride(spec.stride);
+  const planned = plannedCount(tasks.length, spec.limit, offset, stride);
   if (raw.length > planned) {
     throw new RangeError(`dispatch carries ${String(raw.length)} items for a plan of ${String(planned)}`);
   }
   const items: DispatchItemRecord[] = [];
   for (let index = 0; index < raw.length; index += 1) {
     const entry = raw[index]!;
-    const task = tasks[index]!;
+    const task = tasks[offset + index * stride]!;
     if (entry.taskId !== task.id) {
       throw new RangeError(`dispatch item ${String(index)} is ${entry.taskId}, but the fixture order is ${task.id}`);
     }
@@ -724,6 +760,8 @@ export function buildMemoryLaneDispatchRecord(
     },
     ...(embedding === undefined ? {} : { embedding }),
     fixture: { sha256: fixtureSha256, tasks: tasks.length },
+    ...(offset === 0 ? {} : { offset }),
+    ...(stride === 1 ? {} : { stride }),
     planned,
     dispatched,
     skipped: planned - dispatched,
@@ -810,6 +848,10 @@ export type MemoryLaneDispatchOptions = {
   readonly judge: boolean;
   readonly ceiling?: DispatchCeiling;
   readonly limit?: number;
+  /** Tasks skipped from the fixture head before the plan; absent is zero. */
+  readonly offset?: number;
+  /** Step between selected tasks; absent is one. */
+  readonly stride?: number;
   /** The memory arm; absent is the empty-pack baseline arm P0b ran. */
   readonly arm?: MemoryLaneArm;
   /** Read after the loop so embedding usage from the pack builder lands in the same record. */
@@ -879,7 +921,10 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
   );
   const fixtureSha256 = sha256Hex(options.fixtureText);
   const tasks = laneTasks(lane, options.fixtureText);
-  const planned = plannedCount(tasks.length, options.limit);
+  const offset = checkedOffset(tasks.length, options.offset);
+  const stride = checkedStride(options.stride);
+  const planned = plannedCount(tasks.length, options.limit, offset, stride);
+  const selected = Array.from({ length: planned }, (_, index) => tasks[offset + index * stride]!);
   const arm = options.arm ?? EMPTY_ARM;
   const evidence = arm.evidence ?? 'transcript';
   const style = answerStyleOf(arm.name);
@@ -887,7 +932,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
   const raw: RawDispatchItem[] = [];
   let stop: DispatchStop = 'completed';
   if (concurrency === 1) {
-  for (const task of tasks.slice(0, planned)) {
+  for (const task of selected) {
     const pack = await arm.packFor(task);
     const prompt = lanePrompt(lane, task, pack, evidence, style);
     const entry = (answer: DispatchTurnInput, judge?: DispatchTurnInput): RawDispatchItem => ({
@@ -948,7 +993,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
     let reservedCny = 0;
     let reservedCalls = 0;
     for (let start = 0; start < planned && stop === 'completed'; start += concurrency) {
-      const wave = tasks.slice(start, Math.min(start + concurrency, planned));
+      const wave = selected.slice(start, Math.min(start + concurrency, planned));
       const packs = await Promise.all(wave.map((task) => arm.packFor(task)));
       type Accepted = {
         readonly task: MemoryLaneTask;
@@ -1070,6 +1115,8 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
       fixtureSha256,
       ...(evidence === 'transcript' ? {} : { evidence }),
       ...(options.limit === undefined ? {} : { limit: options.limit }),
+      ...(offset === 0 ? {} : { offset }),
+      ...(stride === 1 ? {} : { stride }),
       ...embeddingUsageOf(options.embedding),
     },
     options.fixtureText,
@@ -1147,6 +1194,8 @@ export function replayMemoryLaneDispatch(
           : { embeddingCny: record.ceiling.embeddingCny }),
       },
       fixtureSha256: record.fixture.sha256,
+      ...(record.offset === undefined ? {} : { offset: record.offset }),
+      ...(record.stride === undefined ? {} : { stride: record.stride }),
       ...(record.planned === record.fixture.tasks ? {} : { limit: record.planned }),
       ...(record.embedding === undefined
         ? {}
@@ -1180,5 +1229,13 @@ export function memoryLaneDispatchLines(record: MemoryLaneDispatchRecord): strin
     `[memory-lane-dispatch] items answered=${String(record.totals.answered)} parseFailures=${String(record.totals.parseFailures)} correct=${String(record.totals.correct)} accuracy=${record.totals.accuracy.toFixed(4)} deterministicCorrect=${String(record.totals.deterministicCorrect)} judgeCorrect=${record.totals.judgeCorrect === null ? 'null' : String(record.totals.judgeCorrect)} metricMean=${formatNullable(record.totals.metricMean, 4)}`,
     `[memory-lane-dispatch] spend calls=${String(record.totals.calls)} promptTokens=${String(record.totals.promptTokens)} cachedTokens=${String(record.totals.cachedTokens)} completionTokens=${String(record.totals.completionTokens)} usd=${record.totals.usd.toFixed(4)} cny=${record.totals.cny.toFixed(4)}`,
     `[memory-lane-dispatch] verdicts ceilingRespected=${formatBool(record.verdicts.ceilingRespected)} planComplete=${formatBool(record.verdicts.planComplete)} judgeComplete=${formatBool(record.verdicts.judgeComplete)} promptsHashed=${formatBool(record.verdicts.promptsHashed)}`,
+    ...(record.offset === undefined && record.stride === undefined
+      ? []
+      : [
+          `[memory-lane-dispatch] selection ${[
+            ...(record.offset === undefined ? [] : [`offset=${String(record.offset)}`]),
+            ...(record.stride === undefined ? [] : [`stride=${String(record.stride)}`]),
+          ].join(' ')}`,
+        ]),
   ];
 }

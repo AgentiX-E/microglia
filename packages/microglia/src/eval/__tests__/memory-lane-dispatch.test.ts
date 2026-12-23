@@ -525,6 +525,108 @@ describe('record builder over synthetic fixtures', () => {
     expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
   });
 
+  it('applies an offset selection and replays it', () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2' })]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { offset: 1 }),
+      text,
+      [{ taskId: 'q-2', answer: turn('tea') }],
+      'completed',
+    );
+    expect(record.fixture.tasks).toBe(2);
+    expect(record.offset).toBe(1);
+    expect(record.planned).toBe(1);
+    expect(record.items[0]?.id).toBe('q-2');
+    expect(memoryLaneDispatchLines(record).at(-1)).toBe(
+      '[memory-lane-dispatch] selection offset=1',
+    );
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+  });
+
+  it('strides across tasks, records the step and replays the selection', () => {
+    const text = lmeFixture([
+      lmeRow(),
+      lmeRow({ question_id: 'q-2' }),
+      lmeRow({ question_id: 'q-3' }),
+    ]);
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { stride: 2 }),
+      text,
+      [
+        { taskId: 'q-1', answer: turn('tea') },
+        { taskId: 'q-3', answer: turn('tea') },
+      ],
+      'completed',
+    );
+    expect(record.stride).toBe(2);
+    expect(record.planned).toBe(2);
+    expect(record.items.map((item) => item.id)).toEqual(['q-1', 'q-3']);
+    expect(memoryLaneDispatchLines(record).at(-1)).toBe(
+      '[memory-lane-dispatch] selection stride=2',
+    );
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+    const both = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { offset: 1, stride: 2, limit: 1 }),
+      text,
+      [{ taskId: 'q-2', answer: turn('tea') }],
+      'completed',
+    );
+    expect(both.items[0]?.id).toBe('q-2');
+    expect(memoryLaneDispatchLines(both).at(-1)).toBe(
+      '[memory-lane-dispatch] selection offset=1 stride=2',
+    );
+    expect(JSON.stringify(replayMemoryLaneDispatch(both, text))).toBe(JSON.stringify(both));
+    for (const stride of [0, 0.5, -2]) {
+      expect(() =>
+        buildMemoryLaneDispatchRecord(
+          specFor('longmemeval-s', text, { stride }),
+          text,
+          [],
+          'completed',
+        ),
+      ).toThrow('stride must be a positive integer');
+    }
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('longmemeval-s', text, { stride: 2, limit: 3 }),
+        text,
+        [],
+        'completed',
+      ),
+    ).toThrow('limit must be an integer in [1, 2]');
+  });
+
+  it('keeps an absent or zero offset out of the record and refuses an out-of-range one', () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2' })]);
+    const zero = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { limit: 1, offset: 0 }),
+      text,
+      [{ taskId: 'q-1', answer: turn('tea') }],
+      'completed',
+    );
+    expect('offset' in zero).toBe(false);
+    expect(memoryLaneDispatchLines(zero)).toHaveLength(7);
+    const good = [{ taskId: 'q-2', answer: turn('tea') }];
+    for (const offset of [-1, 0.5, 2]) {
+      expect(() =>
+        buildMemoryLaneDispatchRecord(
+          specFor('longmemeval-s', text, { offset, limit: 1 }),
+          text,
+          good as never,
+          'completed',
+        ),
+      ).toThrow('offset must be an integer in [0, 1]');
+    }
+    expect(() =>
+      buildMemoryLaneDispatchRecord(
+        specFor('longmemeval-s', text, { offset: 1, limit: 2 }),
+        text,
+        good,
+        'completed',
+      ),
+    ).toThrow('limit must be an integer in [1, 1]');
+  });
+
   it('refuses malformed specs, fixtures and orders', () => {
     const text = lmeFixture([lmeRow()]);
     const good = [{ taskId: 'q-1', answer: turn('tea') }];
@@ -697,6 +799,36 @@ describe('paid dispatch over a real loopback provider', () => {
         expect(record.verdicts.planComplete).toBe(true);
         expect(JSON.stringify(replayMemoryLaneDispatch(record, longMemText))).toBe(JSON.stringify(record));
         expect(memoryLaneDispatchLines(record)).toHaveLength(7);
+      },
+    );
+  });
+
+  it('dispatches the task after the offset rather than the fixture head', async () => {
+    await withProvider(
+      (_prompt, _index, request) => successBody(lmeGold(request.messages[0]!.content)),
+      async (url, requests, prompts) => {
+        const client = clientAt(url, OFF_PEAK);
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client,
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 24, cny: 3 },
+          limit: 1,
+          offset: 1,
+        });
+        expect(requests).toHaveLength(1);
+        expect(prompts[0]).toContain(longMemTasks[1]!.question);
+        expect(record.offset).toBe(1);
+        expect(record.planned).toBe(1);
+        expect(record.items[0]?.id).toBe(longMemTasks[1]!.id);
+        expect(record.items[0]?.correct).toBe(true);
+        expect(JSON.stringify(replayMemoryLaneDispatch(record, longMemText))).toBe(
+          JSON.stringify(record),
+        );
+        expect(memoryLaneDispatchLines(record)).toHaveLength(8);
       },
     );
   });
