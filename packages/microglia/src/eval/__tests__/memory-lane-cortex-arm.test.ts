@@ -201,6 +201,7 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-stem-window-concise-time-dense',
       'cortex-notes-window-stem-time',
       'cortex-notes-window-stem-concise-time',
+      'cortex-notes-window-stem-time-hybrid-pre32',
     ]);
     expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
       weight: 0.5,
@@ -221,6 +222,18 @@ describe('memory arm presets and limitations', () => {
     expect(cortexArmPresetOf('cortex-notes-stem-window-concise-time')?.style).toBe('concise');
     expect(cortexArmPresetOf('cortex-notes-session-stem-time')?.granularity).toBe('session');
     expect(cortexArmPresetOf('cortex-notes-stem')).not.toHaveProperty('time');
+    expect(cortexArmPresetOf('cortex-notes-window-stem-time-hybrid-pre32')).toEqual({
+      name: 'cortex-notes-window-stem-time-hybrid-pre32',
+      granularity: 'window',
+      stemming: true,
+      limit: 16,
+      maxChars: 16000,
+      evidence: 'memory-only',
+      time: true,
+      semantic: { weight: 0.5, embeddingModel: 'embedding-3' },
+      prefilter: { k: 32 },
+    });
+    expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time-hybrid-pre32')).toBe(true);
     expect(laneChunkId('t', 7)).toBe('t#m0007');
   });
 
@@ -238,6 +251,13 @@ describe('memory arm presets and limitations', () => {
     );
     expect(memoryArmLimitations('cortex-notes-stem-window-concise').join(' ')).not.toContain(
       'relative time words are rewritten',
+    );
+    const prefiltered = memoryArmLimitations('cortex-notes-window-stem-time-hybrid-pre32');
+    expect(prefiltered).toContain(
+      "only the stemmed lexical top-32 window shortlist of the task's own cortex store is ingested into the embedding store, so the embedding bill follows the shortlist width; a chunk ranked below the shortlist cannot be recovered by cosine",
+    );
+    expect(prefiltered[prefiltered.length - 1]).toBe(
+      "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 time=normalized semantic=hybrid(embedding-3,weight=0.5) prefilter=lexical-top32",
     );
     const windowTime = memoryArmLimitations('cortex-notes-window-stem-time');
     expect(windowTime.join(' ')).toContain(
@@ -527,6 +547,74 @@ describe('the cortex-backed arm', () => {
     await arm.close();
     await expect(arm.packFor(lmeTask())).rejects.toThrow('Memory store is closed');
     expect(storage.closed).toBe(false);
+  });
+});
+
+describe('the prefiltered semantic arm', () => {
+  function wideTask(): LongMemEvalTask {
+    const history = Array.from({ length: 40 }, (_, index) => ({
+      role: index % 2 === 0 ? 'user' : 'assistant',
+      content: `Fact ${String(index)} mentions topic${String(index)} in session${String(index)}.`,
+      at: `2023/05/${String(1 + (index % 27)).padStart(2, '0')} (Mon) 10:${String(index % 60).padStart(2, '0')}`,
+      sessionId: `s${String(index)}`,
+    }));
+    return lmeTask({ history });
+  }
+
+  it('embeds only the lexical top-k shortlist instead of every window of the task', async () => {
+    const storage = new InMemoryCortexStorage();
+    const preset = cortexArmPresetOf('cortex-notes-window-stem-time-hybrid-pre32')!;
+    const embedded: string[] = [];
+    const arm = await openCortexLaneArm({
+      storage,
+      preset,
+      embedder: {
+        model: 'embedding-3',
+        embed: (texts) => {
+          embedded.push(...texts);
+          return Promise.resolve(texts.map(() => [1, 0]));
+        },
+      },
+    });
+    const task = wideTask();
+    try {
+      const pack = await arm.packFor(task);
+      expect(pack.ids.every((id) => id.startsWith(`${task.id}#m`))).toBe(true);
+      expect(pack.ids.length).toBeGreaterThan(0);
+      expect(embedded.length).toBeGreaterThan(0);
+      expect(embedded.length).toBeLessThanOrEqual(33);
+      const rows = await storage.query<CortexMemoryValue>(CORTEX_MEMORY_TABLE);
+      expect(rows.length).toBeGreaterThan(0);
+      expect(rows.length).toBeLessThanOrEqual(32);
+    } finally {
+      await arm.close();
+    }
+  });
+
+  it('refuses a prefilter without semantic retrieval and a non-positive shortlist', async () => {
+    const storage = new InMemoryCortexStorage();
+    const plain = {
+      name: 'bad-prefilter',
+      granularity: 'window',
+      stemming: true,
+      limit: 16,
+      maxChars: 16000,
+      evidence: 'memory-only',
+      time: true,
+      prefilter: { k: 8 },
+    } as unknown as Parameters<typeof openCortexLaneArm>[0]['preset'];
+    await expect(openCortexLaneArm({ storage, preset: plain })).rejects.toThrow(
+      'carries a prefilter without semantic retrieval',
+    );
+    const zero = cortexArmPresetOf('cortex-notes-window-stem-time-hybrid-pre32')!;
+    const bad = { ...zero, prefilter: { k: 0 } };
+    await expect(
+      openCortexLaneArm({
+        storage,
+        preset: bad,
+        embedder: { model: 'embedding-3', embed: () => Promise.resolve([]) },
+      }),
+    ).rejects.toThrow('prefilter k must be a positive integer');
   });
 });
 

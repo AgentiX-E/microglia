@@ -49,6 +49,7 @@ import {
 import {
   CortexJournal,
   EmbeddedMemory,
+  MemoryJournal,
   type CortexStorage,
   type MemoryEmbedder,
   type MemoryPort,
@@ -121,6 +122,20 @@ export type CortexArmSemantic = {
   readonly embeddingModel: string;
 };
 
+/**
+ * Lexical shortlist that bounds which chunks a semantic arm embeds.
+ *
+ * A semantic arm embeds every chunk a task ingests before cosine can rank anything. The shortlist
+ * asks the same cortex store for its stemmed BM25 top-k first and puts only those chunks into the
+ * hidden store that carries vectors, so the embedding bill follows the shortlist width rather than
+ * the whole task pool. The recall ceiling of each width is measured offline by the lexical
+ * prefilter gate; the arm's own reading is the paid counterpart.
+ */
+export type CortexArmPrefilter = {
+  /** Chunks the lexical shortlist lets through; the only chunks that are embedded. */
+  readonly k: number;
+};
+
 export type CortexArmPreset = {
   readonly name: string;
   readonly granularity: LaneGranularity;
@@ -136,6 +151,8 @@ export type CortexArmPreset = {
   readonly time?: boolean;
   /** Semantic half of retrieval; absent keeps the lexical-only ranking of every earlier arm. */
   readonly semantic?: CortexArmSemantic;
+  /** Embed only the lexical top-k shortlist; requires `semantic` and a granularity whose chunks it names. */
+  readonly prefilter?: CortexArmPrefilter;
 };
 
 /**
@@ -174,6 +191,13 @@ export type CortexArmPreset = {
  * the token-F1 lane. `cortex-notes-window-stem-concise-time` (granularity window, top 16, 16,000
  * characters, stemmed, time-normalised, concise) pairs against the turn arm the LoCoMo default
  * measured in R380; the two differ in the write unit and its budget, and both withhold the transcript.
+ *
+ * The R394 arm pairs the LongMemEval-S window default (`cortex-notes-window-stem-time`) with the
+ * hybrid half and the lexical prefilter: `cortex-notes-window-stem-time-hybrid-pre32` keeps the
+ * window default's write unit, depth, budget, stemming and time normalisation, adds cosine at weight
+ * 0.5, and embeds only the stemmed BM25 top-32 shortlist the lexical prefilter gate measured at
+ * 0.9652 evidence recall for 9.69% of the pool's characters, so the full-split pairing pays a
+ * shortlist's embedding bill rather than the whole pool's.
  */
 export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
@@ -195,6 +219,7 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-stem-window-concise-time-dense', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise', time: true, semantic: { weight: 1, embeddingModel: 'embedding-3' } },
   { name: 'cortex-notes-window-stem-time', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true },
   { name: 'cortex-notes-window-stem-concise-time', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', style: 'concise', time: true },
+  { name: 'cortex-notes-window-stem-time-hybrid-pre32', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' }, prefilter: { k: 32 } },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */
@@ -231,6 +256,8 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
     preset.semantic === undefined
       ? ''
       : ` semantic=${preset.semantic.weight === 1 ? 'dense' : 'hybrid'}(${preset.semantic.embeddingModel},weight=${String(preset.semantic.weight)})`;
+  const prefilterPart =
+    preset.prefilter === undefined ? '' : ` prefilter=lexical-top${String(preset.prefilter.k)}`;
   return fullTreatment([
     preset.granularity === 'session'
       ? EXTRACTION_SESSION
@@ -245,8 +272,13 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
       : [
           `retrieval blends embedding cosine (weight ${String(preset.semantic.weight)}) with BM25 through cortex's embedded store; the rendered pack is stored per item, so replay needs no embedding call`,
         ]),
+    ...(preset.prefilter === undefined
+      ? []
+      : [
+          `only the stemmed lexical top-${String(preset.prefilter.k)} window shortlist of the task's own cortex store is ingested into the embedding store, so the embedding bill follows the shortlist width; a chunk ranked below the shortlist cannot be recovered by cosine`,
+        ]),
     TREATMENT_LIMITATION,
-    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${windowCharsPart}${stylePart}${timePart}${semanticPart}`,
+    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${windowCharsPart}${stylePart}${timePart}${semanticPart}${prefilterPart}`,
   ], fullSplit);
 }
 
@@ -614,16 +646,43 @@ export async function openCortexLaneArm(options: OpenCortexLaneArmOptions): Prom
     }
     semanticOptions = { embedder, weight: preset.semantic.weight };
   }
+  if (preset.prefilter !== undefined) {
+    if (preset.semantic === undefined) {
+      throw new RangeError(`memory arm ${preset.name} carries a prefilter without semantic retrieval`);
+    }
+    if (!Number.isInteger(preset.prefilter.k) || preset.prefilter.k < 1) {
+      throw new RangeError(`memory arm ${preset.name} prefilter k must be a positive integer`);
+    }
+  }
   const journal = new CortexJournal({
     storage: options.storage,
     ...(options.admit === undefined ? {} : { admit: options.admit }),
   });
   const memory = await EmbeddedMemory.open(journal, semanticOptions);
+  /** The lexical store whose own BM25 names the shortlist; kept only for the prefiltered arms. */
+  const lexical =
+    preset.prefilter === undefined ? undefined : await EmbeddedMemory.open(new MemoryJournal());
   return {
     name: preset.name,
     evidence: preset.evidence,
     packFor: async (task: CortexLaneTask): Promise<MemoryLanePack> => {
-      await ingestLaneTask(memory, task, preset.granularity, preset.time === true);
+      if (preset.prefilter === undefined) {
+        await ingestLaneTask(memory, task, preset.granularity, preset.time === true);
+      } else {
+        await ingestLaneTask(lexical!, task, preset.granularity, preset.time === true);
+        const shortlist = await lexical!.search({
+          task: CORTEX_LANE_TASK,
+          text: task.question,
+          namespace: task.id,
+          limit: preset.prefilter.k,
+          ...(preset.stemming ? { stemming: true } : {}),
+        });
+        const items = laneChunkItems(task, preset.granularity, preset.time === true);
+        for (const hit of shortlist) {
+          const index = chunkIndexOf(task.id, hit.item.id);
+          await memory.putKnowledge(items[index]!);
+        }
+      }
       return cortexLanePack(memory, task, {
         limit: preset.limit,
         maxChars: preset.maxChars,
@@ -633,7 +692,10 @@ export async function openCortexLaneArm(options: OpenCortexLaneArmOptions): Prom
         ...(preset.time === true ? { time: true } : {}),
       });
     },
-    close: () => memory.close(),
+    close: async () => {
+      if (lexical !== undefined) await lexical.close();
+      await memory.close();
+    },
   };
 }
 
