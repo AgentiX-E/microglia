@@ -10104,3 +10104,49 @@ Coupling ledger: 424 modules, 165,946 lines, eval 281 modules / 125,406 lines, c
 layer table updated to eval 281 / 125,406.
 
 Full run: 547 files, 11,212 tests (11,209 passed, 3 skipped), coverage 99.89 / 99.62 / 99.95 / 99.89 lines / branches / functions / statements. Vitest now runs with `maxWorkers: 1`: R386 tripped the worker heartbeat timeout at 2 on a four-core CI runner with every file and test green, so the cap moved from 2 to 1 (local single-worker run 7m26s, exit 0).
+
+## R387 - Pack fit: the first-fit head rule and the pack-fit gate
+
+**The defect.** R386 left the 144 empty LongMemEval-S packs (0.288) of the R384 record explained as
+a ranking or threshold miss. Rebuilding the session chunks of the official fixture showed 499 of
+500 tasks have a session chunk longer than the 16,000-character budget, and replaying the lexical
+counterpart of the R384 arm (`cortex-notes-session-stem-time`) with the old rule reproduced the
+record: 136 empty packs and exactly 138 gold-in-pack rows. Every empty pack was the head of the
+ranking: `renderPackHits` stopped at the first line that would exceed the budget, so an oversized
+top hit returned before admitting any line and the prompt said there was no memory while the store
+held four hits.
+
+**The rule.** `renderPackHits` now skips an oversized hit while the pack is still empty and admits
+the first hit that fits as the head; after the head the stop rule is unchanged (a pack still never
+trades its best evidence for weaker later memories). `renderWindowedPack` applies the same head
+rule to turns. Existing budgets, limits and prompt formats are unchanged; only a pack that used to be
+empty can gain lines.
+
+**The gate (`eval/memory-pack-fit-gate.ts`).** A zero-call probe that derives one row per
+LongMemEval-S task by running the lexical arm in a fresh in-memory store (`ingestLaneTask` with the
+preset's granularity and time normalisation, then `memory.search` with the preset's limit and
+stemming), renders the old break pack and the production first-fit pack from the same hits, and
+checks the gold string with the R385 oracle. Row fields: `hits`, `headChars`, `headSkips`,
+`maxChars`, `breakUnits`, `breakChars`, `breakAvailable`, `fitUnits`, `fitChars`, `fitAvailable`.
+Nine verdicts are falsifiable by row perturbation; `replicationVerified` is their conjunction.
+`eval/bin/memory-pack-fit-gate.ts` supports `--write`, `--check` and `--derive` (`POC_PF_LME_FIXTURE`);
+the 500-row fixture is `eval/fixtures/memory-pack-fit-gate.json` and the record is
+`eval/results/poc-memory-pack-fit-r387.json`.
+
+**Readings.** Under the lexical arm the old rule gives 136 empty packs, 383 pack units and 138
+gold-in-pack; the first-fit rule gives 9 empty packs, 518 units and 156 gold-in-pack (availability
+0.276 -> 0.312, +3.60pp): 127 empty packs recovered, 18 rows gain the gold string, no row loses it,
+no pack breaches the budget, and the largest head skip is 4 (all four hits oversized in 9 tasks).
+By question type empty packs fall from 12 to 0 (single-session-preference), 21 to 0
+(single-session-user), 38 to 4 (multi-session), 48 to 4 (temporal-reasoning) and 17 to 1
+(knowledge-update); gold-in-pack rises in knowledge-update (22 -> 26) and multi-session (33 -> 40).
+
+**Gates.** 14 tests cover the byte-for-byte recompute, readings, lines, every verdict flip, a missing
+stratum, empty-hit tasks, every refusal branch, drift and tiny-fixture derivations, with
+100/100/100/100 module coverage; `memory-lane-cortex-arm.test.ts` gained the head-skip case (41
+tests). `host-arms.yml` greps the metric, the lane line and `replicationVerified: true`; `ci.yml`
+mirrors the `--check`; `pnpm check` chains the same command. Coupling ledger: 425 modules, 166,439
+lines, eval 282 modules / 125,899 lines, core coupled=0; README layer table updated to eval 282 /
+125,899.
+
+Full run: 548 files, 11,226 tests (11,223 passed, 3 skipped), coverage 99.9 / 99.62 / 99.95 / 99.9 lines / branches / functions / statements.

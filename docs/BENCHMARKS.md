@@ -1669,3 +1669,37 @@ What the readback says:
 - **The gate's identity is exact on both lanes:** `available === retrieved` (138 and 536). The lexical
   oracle over the rendered pack and the gold-bearing unit-id check agree row for row, so the split is
   not an artefact of two different match rules.
+
+## R387 - Pack fit: the empty pack was a rendering rule, not a ranking miss
+
+R386 reported 144 of 500 LongMemEval-S packs rendered empty (0.2880) and read it as a ranking or
+threshold miss. R387 found the cause in the renderer. `renderPackHits` walked the four hits best
+first and stopped at the first line that would exceed the character budget. A session-granularity
+chunk joins a session's turns verbatim and is routinely longer than the 16,000-character budget, so
+when the top-ranked chunk was oversized the loop broke before admitting any line: the store had four
+hits and the prompt said there was no memory.
+
+The rule now skips an oversized hit **only while the pack is empty** and admits the first hit that
+fits as the head; after the head the stop rule is unchanged, so a pack still never trades its best
+evidence for weaker later memories. The zero-call pack-fit gate replays the lexical counterpart of
+the R384 arm (`cortex-notes-session-stem-time`: session granularity, limit 4, 16,000 chars, time
+normalisation) over the official full fixture and renders both packs from the same hits.
+
+| rule | empty packs | non-empty | units in packs | gold in pack | availability |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| break at first overflow (pre-R387) | 136 (0.272) | 364 | 383 | 138 | 0.276 |
+| skip an oversized head, then stop (R387) | 9 (0.018) | 491 | 518 | 156 | 0.312 |
+
+- **127 of 136 empty packs are recovered** and **18 rows gain the gold string** (availability +3.60pp
+  on the lexical arm), with no row losing the gold string and no pack breaching the budget. Max head
+  skips is 4, the arm's hit limit: 9 tasks have all four hits oversized and stay empty.
+- By question type, `single-session-preference` 12 -> 0 empty, `single-session-user` 21 -> 0,
+  `multi-session` 38 -> 4, `temporal-reasoning` 48 -> 4, `knowledge-update` 17 -> 1, and
+  `single-session-assistant` stays at 0. Gold-in-pack rises most in knowledge-update (22 -> 26) and
+  multi-session (33 -> 40).
+- The lexical arm reproduces the R384 hybrid record closely on the old rule: 136 empty packs against
+  144 and exactly 138 gold-in-pack rows, so the probe measures the rule rather than a new treatment.
+- **Honest boundary.** This is a prompt-content change: the extra lines may help or add noise, and
+  the accuracy effect can only be measured by a paid dispatch on the same tasks. The gate reports
+  gold-in-pack (a lexical oracle and a floor), not accuracy. The probe runs the lexical arm with a
+  fresh store per task, not the shared-store hybrid ranking of R384.

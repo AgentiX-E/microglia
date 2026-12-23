@@ -5770,3 +5770,19 @@ several turns combined, which a retriever cannot do.
 **ingestion unit (lane chunk).** One written memory item: a single turn (`turn` granularity) or the
 verbatim turns of one session joined (`session` granularity), with relative time words resolved against
 the turn timestamp when the arm enables it.
+
+**head of a pack.** The first rendered memory line. Before R387 the head was only admitted when it fit
+the character budget; an oversized top hit left the pack empty even though later hits fit.
+
+**first-fit pack rule (head skip).** R387's rendering rule: skip hits that do not fit while the pack
+is still empty, admit the first hit that fits as the head, then stop at the first line that would
+exceed the budget. It keeps the no-weaker-memory rule after the head and removes empty packs caused by
+an oversized top hit.
+
+**oversized head.** A top-ranked memory line longer than the pack character budget (with the session
+granularity, a joined session chunk above 16,000 characters). In the R387 probe 136 of 500
+LongMemEval-S tasks had one, accounting for every empty pack under the old rule.
+
+**pack-fit gate.** The zero-call R387 readback that renders both the old break pack and the fixed
+first-fit pack from the same lexical-arm hits on the official LongMemEval-S fixture and reports
+recovered packs, gold-in-pack and budget compliance.

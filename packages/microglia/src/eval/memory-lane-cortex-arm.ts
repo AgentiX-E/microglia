@@ -386,10 +386,20 @@ export async function ingestLaneTask(
 }
 
 /**
- * Render the store's hits as a pack, stopping before a line that would exceed the budget.
+ * Render the store's hits as a pack, stopping before the first line that would exceed the budget.
  *
- * The stopping rule is `break`, not `continue`: hits arrive best first, and skipping an oversized hit
- * to reach a weaker one would make the pack depend on the length of memories that did not make it.
+ * The stopping rule is `stop`, not `skip`: hits arrive best first, and once one line is in the pack,
+ * skipping an oversized later hit to reach a weaker one would make the composition of the pack depend
+ * on the length of memories that did not make it.
+ *
+ * The one exception is the head. R387 measured 136 of 500 LongMemEval-S session packs (0.272) rendered
+ * empty while the store held four hits, because the top-ranked session chunk was longer than the
+ * 16,000-character budget and the old `break` returned before admitting any line. An empty pack is not
+ * a smaller pack: its prompt says there is no memory, and the store's second-ranked session is thrown
+ * away by the size of the first. So while nothing has been admitted yet, an oversized hit is skipped,
+ * and the first hit that fits becomes the pack's head; after that the stop rule is unchanged. In the
+ * R387 lexical probe this admits a head in 491 of 500 tasks, raises gold-in-pack from 138 to 156 rows
+ * and keeps the pack within budget (`memory-pack-fit-gate`).
  */
 export function renderPackHits(hits: readonly SearchHit[], maxChars: number = CORTEX_PACK_MAX_CHARS): MemoryLanePack {
   if (!Number.isInteger(maxChars) || maxChars < 0) {
@@ -400,7 +410,10 @@ export function renderPackHits(hits: readonly SearchHit[], maxChars: number = CO
   for (const hit of hits) {
     const line = `- ${oneLine(hit.item.statement)}`;
     const next = rendered === '' ? line : `${rendered}\n${line}`;
-    if (next.length > maxChars) break;
+    if (next.length > maxChars) {
+      if (ids.length === 0) continue;
+      break;
+    }
     rendered = next;
     ids.push(hit.item.id);
   }
@@ -478,6 +491,9 @@ export function renderWindowedPack(
       const line = `- ${oneLine(statements[turn]!)}`;
       const next = rendered === '' ? line : `${rendered}\n${line}`;
       if (next.length > maxChars) {
+        // Same head rule as `renderPackHits`: an oversized turn is skipped only while the pack is
+        // still empty; once one line is in, the first overflow ends the pack.
+        if (ids.length === 0) continue;
         full = true;
         break;
       }

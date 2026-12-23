@@ -311,14 +311,30 @@ describe('pack rendering', () => {
     expect(CORTEX_PACK_MAX_CHARS).toBe(4000);
   });
 
-  it('stops before a line that would exceed the budget instead of skipping it', () => {
+  it('stops before a line that would exceed the budget once the pack has a head', () => {
     const hits = hitsOf(items);
     const firstLineLength = '- [2023/05/19 (Fri) 10:00] (s1) user: I ordered tea.'.length;
     const pack = renderPackHits(hits, firstLineLength);
     expect(pack.ids).toEqual(['q-1#m0000']);
     expect(pack.rendered).toBe('- [2023/05/19 (Fri) 10:00] (s1) user: I ordered tea.');
+    // The second line is longer than the first, so neither fits in `firstLineLength - 1`.
     expect(renderPackHits(hits, firstLineLength - 1)).toEqual({ rendered: '', ids: [] });
     expect(renderPackHits(hits, 0)).toEqual({ rendered: '', ids: [] });
+  });
+
+  it('skips an oversized head hit and admits the first hit that fits, then stops at the next overflow', () => {
+    const longHead = laneTurnItems(
+      lmeTask({ history: [{ role: 'user', content: 'x'.repeat(600), at: '2023/05/19 (Fri) 10:00', sessionId: 's1' }, { role: 'user', content: 'I ordered tea.', at: '2023/05/19 (Fri) 10:01', sessionId: 's1' }, { role: 'user', content: 'y'.repeat(600), at: '2023/05/19 (Fri) 10:02', sessionId: 's1' }, { role: 'user', content: 'short.', at: '2023/05/19 (Fri) 10:03', sessionId: 's1' }] }),
+    );
+    const hits = hitsOf(longHead);
+    const headLine = `- [2023/05/19 (Fri) 10:00] (s1) user: ${'x'.repeat(600)}`.length;
+    const secondLine = `- [2023/05/19 (Fri) 10:01] (s1) user: I ordered tea.`.length;
+    const pack = renderPackHits(hits, headLine - 1);
+    expect(pack.ids).toEqual(['q-1#m0001']);
+    expect(pack.rendered).toBe('- [2023/05/19 (Fri) 10:01] (s1) user: I ordered tea.');
+    // Once the head is admitted the next line (10:02, 600 chars) does not fit and is not skipped.
+    expect(secondLine).toBeLessThan(headLine - 1);
+    expect(headLine).toBeGreaterThan(pack.rendered.length);
   });
 
   it('refuses a negative or fractional budget', () => {

@@ -1405,6 +1405,11 @@ jobs:
           grep -qF 'lane longmemeval-s: n=500 stored=259 (0.518) retrieved=138 (0.276) available=138 (0.276) correct=170 (0.34) missedStored=121 retrievalHeadroom=24.2pp useHeadroom=9.2pp saturated=0.102 notStoredShareOfWrong=0.5' "$RUNNER_TEMP/retrieval-gap.txt"
           grep -qF 'lane locomo10: n=1540 stored=662 (0.4299) retrieved=536 (0.3481) available=536 (0.3481) correct=889 (0.5773) missedStored=126 retrievalHeadroom=8.18pp useHeadroom=4.48pp saturated=0.5097 notStoredShareOfWrong=0.7435' "$RUNNER_TEMP/retrieval-gap.txt"
           grep -qF 'replicationVerified: true' "$RUNNER_TEMP/retrieval-gap.txt"
+          pnpm eval:memory-pack-fit-gate -- --check --record poc-memory-pack-fit-r387
+          pnpm eval:memory-pack-fit-gate -- --record poc-memory-pack-fit-r387 | tee "$RUNNER_TEMP/pack-fit.txt"
+          grep -qF 'metric: memory-pack-fit@head-skip/1' "$RUNNER_TEMP/pack-fit.txt"
+          grep -qF 'lane longmemeval-s: n=500 breakEmpty=136 fitEmpty=9 breakUnits=383 fitUnits=518 breakAvailable=138 fitAvailable=156 emptyRecovered=127 goldRecovered=18 availabilityGainPp=3.6 headSkips=225' "$RUNNER_TEMP/pack-fit.txt"
+          grep -qF 'replicationVerified: true' "$RUNNER_TEMP/pack-fit.txt"
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they

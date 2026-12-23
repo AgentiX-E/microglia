@@ -1,0 +1,135 @@
+{
+  "schema": "microglia.memory-pack-fit-gate/1",
+  "metric": "memory-pack-fit@head-skip/1",
+  "source": {
+    "path": "eval/fixtures/memory-pack-fit-gate.json",
+    "sha256": "bd4551d63c30e1610ecc5830591560da35575905e0c093b24435496fbc839d4c"
+  },
+  "sources": [
+    {
+      "lane": "longmemeval-s",
+      "fixture": "longmemeval-full.json",
+      "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+      "arm": "cortex-notes-session-stem-time",
+      "derivedBy": "pnpm eval:memory-pack-fit-gate -- --derive"
+    }
+  ],
+  "reading": {
+    "n": 500,
+    "breakEmpty": 136,
+    "fitEmpty": 9,
+    "breakNonEmpty": 364,
+    "fitNonEmpty": 491,
+    "breakUnits": 383,
+    "fitUnits": 518,
+    "breakAvailable": 138,
+    "fitAvailable": 156,
+    "availabilityBreak": 0.276,
+    "availabilityFit": 0.312,
+    "availabilityGainPp": 3.6,
+    "emptyRecovered": 127,
+    "goldRecovered": 18,
+    "goldLost": 0,
+    "oversizedHeads": 136,
+    "emptyHits": 0,
+    "headSkips": 225,
+    "headSkipMax": 4,
+    "budgetViolations": 0,
+    "maxChars": 16000,
+    "strata": {
+      "knowledge-update": {
+        "n": 78,
+        "breakEmpty": 17,
+        "fitEmpty": 1,
+        "breakAvailable": 22,
+        "fitAvailable": 26
+      },
+      "multi-session": {
+        "n": 133,
+        "breakEmpty": 38,
+        "fitEmpty": 4,
+        "breakAvailable": 33,
+        "fitAvailable": 40
+      },
+      "single-session-assistant": {
+        "n": 56,
+        "breakEmpty": 0,
+        "fitEmpty": 0,
+        "breakAvailable": 31,
+        "fitAvailable": 31
+      },
+      "single-session-preference": {
+        "n": 30,
+        "breakEmpty": 12,
+        "fitEmpty": 0,
+        "breakAvailable": 0,
+        "fitAvailable": 0
+      },
+      "single-session-user": {
+        "n": 70,
+        "breakEmpty": 21,
+        "fitEmpty": 0,
+        "breakAvailable": 37,
+        "fitAvailable": 41
+      },
+      "temporal-reasoning": {
+        "n": 133,
+        "breakEmpty": 48,
+        "fitEmpty": 4,
+        "breakAvailable": 15,
+        "fitAvailable": 18
+      }
+    }
+  },
+  "verdicts": {
+    "breakEmptyAboveQuarter": true,
+    "fitEmptyBelowTenth": true,
+    "firstFitShrinksEmpty": true,
+    "firstFitRecoversEmptyPacks": true,
+    "firstFitRaisesAvailability": true,
+    "firstFitLosesNoAvailableRow": true,
+    "firstFitRespectsBudget": true,
+    "headSkipsStayWithinLimit": true,
+    "breakEmptyEqualsOversizedHeads": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "render-rule",
+      "status": "measured",
+      "reason": "both packs rendered from the same hits: the old break rule and the fixed first-fit rule"
+    },
+    {
+      "name": "availability",
+      "status": "measured",
+      "reason": "gold string in the rendered pack under the R385 lexical oracle; a floor, not an annotator"
+    },
+    {
+      "name": "cost",
+      "status": "measured",
+      "reason": "zero calls: the lexical arm runs in an in-memory store on the committed full fixture"
+    },
+    {
+      "name": "accuracy",
+      "status": "not-comparable",
+      "reason": "a larger pack changes the prompt; any accuracy delta needs a paid dispatch on the same tasks"
+    }
+  ],
+  "reference": [
+    "R384 LongMemEval-S full record: eval/results/poc-memory-lane-full-lme-r384.json (500 tasks, hybrid session arm, 144 empty packs).",
+    "R386 retrieval-gap readback: eval/results/poc-memory-retrieval-gap-r386.json (emptyPackShare 0.288, budget-saturated share 0.102).",
+    "The lexical arm cortex-notes-session-stem-time is the lexical counterpart of the R384 hybrid arm: same session granularity, limit 4, 16,000-char budget and relative-time normalisation."
+  ],
+  "notes": [
+    "Each row renders two packs from the same hits: the pre-R387 break rule and the fixed first-fit rule.",
+    "The fixed rule skips oversized hits only while the pack is empty and then stops at the first overflow, so a pack never trades its head for weaker memories.",
+    "No model, embedding or network call is made."
+  ],
+  "limitations": [
+    "The probe runs the lexical arm (cortex-notes-session-stem-time), the lexical counterpart of the R384 hybrid arm; the hybrid ranking could rank a different chunk first.",
+    "A fresh in-memory store per task keeps BM25 statistics task-local; the R384 dispatch shared one store across a wave, so boost values are not byte-identical.",
+    "Gold-in-pack is the R385 lexical oracle: paraphrases undercount and coincidental short numbers overcount.",
+    "The fix adds memory lines to prompts that previously had none; whether the model uses them well is an accuracy question this zero-call gate cannot answer.",
+    "No model, embedding or network call was made for R387."
+  ]
+}
