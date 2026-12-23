@@ -1,0 +1,108 @@
+{
+  "schema": "microglia.memory-polarity-arm-gate/1",
+  "metric": "memory-polarity-arm@paired-accuracy-stratum/1",
+  "source": {
+    "path": "eval/fixtures/memory-polarity-arm-gate.json",
+    "sha256": "9e06951b584ee613935ca2c192671960b32a162ca877b794a337486dd1195d6d"
+  },
+  "config": {
+    "lane": "longmemeval-s",
+    "baselineArm": "cortex-notes-window-stem-time",
+    "treatmentArm": "cortex-notes-window-stem-time-polarity",
+    "stratum": "knowledge-update"
+  },
+  "arms": {
+    "baseline": {
+      "arm": "cortex-notes-window-stem-time",
+      "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+      "planned": 500,
+      "correct": 386,
+      "accuracy": 0.772,
+      "calls": 999,
+      "promptTokens": 1855850,
+      "completionTokens": 183003,
+      "llmCny": 2.4588,
+      "embeddingTokens": 0,
+      "embeddingCny": 0,
+      "totalCny": 2.4588,
+      "cnyPerTask": 0.0049
+    },
+    "treatment": {
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+      "planned": 500,
+      "correct": 401,
+      "accuracy": 0.802,
+      "calls": 998,
+      "promptTokens": 1873240,
+      "completionTokens": 196749,
+      "llmCny": 2.8649,
+      "embeddingTokens": 0,
+      "embeddingCny": 0,
+      "totalCny": 2.8649,
+      "cnyPerTask": 0.0057
+    }
+  },
+  "paired": {
+    "n": 500,
+    "bothCorrect": 380,
+    "baselineOnly": 6,
+    "treatmentOnly": 21,
+    "bothWrong": 93,
+    "gains": 21,
+    "losses": 6,
+    "deltaPp": 3,
+    "mcnemarP": 0.0059,
+    "baselineAccuracy": 0.772,
+    "treatmentAccuracy": 0.802
+  },
+  "stratum": {
+    "stratum": "knowledge-update",
+    "n": 78,
+    "bothCorrect": 66,
+    "baselineOnly": 1,
+    "treatmentOnly": 7,
+    "bothWrong": 4,
+    "gains": 7,
+    "losses": 1,
+    "deltaPp": 7.6923,
+    "mcnemarP": 0.0703,
+    "baselineAccuracy": 0.859,
+    "treatmentAccuracy": 0.9359
+  },
+  "cost": {
+    "baselineTotalCny": 2.4588,
+    "treatmentTotalCny": 2.8649,
+    "extraCny": 0.4061,
+    "extraCnyPerTask": 0.0008,
+    "promptGrowthShare": 0.0094,
+    "completionGrowthShare": 0.0751
+  },
+  "verdicts": {
+    "treatmentAccuracyAboveBaseline": true,
+    "pairedDeltaSignificant": true,
+    "stratumAccuracyAboveBaseline": true,
+    "stratumDeltaSignificant": false,
+    "strataConsistent": true,
+    "noEmbeddingBilled": true,
+    "promptOverheadBelowFivePercent": true,
+    "rowsAligned": true,
+    "spendConsistent": true,
+    "replicationVerified": true
+  },
+  "reference": [
+    "Baseline: R391 full LongMemEval-S window default record (eval/results/poc-memory-lane-full-lme-window-r391.json), arm cortex-notes-window-stem-time.",
+    "Treatment: R395 full LongMemEval-S polarity read-side arm record (eval/results/poc-memory-lane-full-lme-window-polarity-r395.json), arm cortex-notes-window-stem-time-polarity.",
+    "Stratum: the 78 knowledge-update task ids named by the R393 polarity gate fixture (eval/fixtures/memory-time-polarity-gate.json).",
+    "Pairing: exact McNemar on the 2x2 table of per-task correctness, recomputed from the two records."
+  ],
+  "notes": [
+    "This gate grades the paid read-side polarity arm against the committed default window arm on the same 500-task fixture, model and judge; no model or network call is made.",
+    "The treatment changes only the read side (a temporal frame line plus the order of up to three dated notes); ingestion, retrieval and the retrieved rows are unchanged."
+  ],
+  "limitations": [
+    "the baseline and treatment are full-split records scored through the harness judge arm on the same fixture, model and ceiling; a delta is a mechanism reading, not an official leaderboard submission",
+    "the treatment changes only the read side (frame line and order of up to three dated notes); ingestion, retrieval depth, budget and the retrieved rows are the default arm's",
+    "the stratum is the 78 knowledge-update tasks named by the R393 fixture; its McNemar test has low power at that size and is reported with the overall test rather than alone"
+  ]
+}

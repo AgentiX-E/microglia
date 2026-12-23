@@ -2107,3 +2107,60 @@ verdicts. `pairedDeltaSignificant` is false and is reported as such; `replicatio
 the three structural checks (rows aligned, counts consistent, spend consistent). Limits: the
 dense reference uses a different granularity and round, accuracy is a harness/judge mechanism
 reading rather than a leaderboard cell, and the shortlist cannot be recovered by cosine.
+
+
+## R395 - The read-side polarity arm on the full split, and its paired gate
+
+R393 measured that temporal twins reverse when the read side has no frame; R395 makes the read
+side act on that as a product policy. `memory/polarity-read.ts` classifies the question's frame
+(`past` on `initial`/`previously`/`before`/`used to`/`earlier`/...), parses dated lines in both
+committed formats, selects up to three dated lines sharing a content word with the question,
+orders them latest-first for a current question and earliest-first for a past one, and prepends a
+`Time frame: ... prefer the later/earlier one.` sentence. The new preset
+`cortex-notes-window-stem-time-polarity` keeps the LongMemEval-S window default and turns this on
+only at read time; ingestion, retrieval and the retrieved rows are unchanged.
+
+The zero-call `memory-polarity-read-gate` replayed the policy over the 78 knowledge-update tasks
+of the R391 full record (816 dated lines, 78 frames injected, gold in pack on 62): gold rank
+top-1 26 -> 36, top-3 50 -> 54, MRR 0.4934 -> 0.5852; 26 tasks improve and 13 worsen (past
+n=13: top-1 3 -> 5, MRR 0.3462 -> 0.4423; current n=65: top-1 23 -> 31, top-3 43 -> 48, MRR
+0.5229 -> 0.6138).
+
+The paid full-split dispatch (run 51386947231, deepseek-flash, judge on, same 500-task fixture
+sha256 `fbad039f...`, ceiling 1,500 calls / CNY 8) then read:
+
+| Arm | Correct | Accuracy | Deterministic | LLM CNY | Embedding CNY | Total CNY |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default lexical window (R391) | 386/500 | 0.7720 | 0.5880 | 2.4588 | 0 | 2.4588 |
+| Read-side polarity window (R395) | 401/500 | 0.8020 | 0.5920 | 2.8649 | 0 | 2.8649 |
+
+The paired table is 380 both-correct, 6 baseline-only, 21 treatment-only and 93 both-wrong:
++3.00pp, exact McNemar p = 0.0059; on the 78 knowledge-update tasks 73/78 (0.9359) against 67/78
+(0.8590), +7.69pp, 7 gained and 1 lost, p = 0.0703. Treatment used 998 calls, 1,873,240 prompt
+tokens, 7,673 cached tokens and 196,749 completion tokens against 999 calls, 1,855,850 prompt
+tokens, 317,309 cached tokens and 183,003 completion tokens: the extra CNY 0.4061 (+16.5%) is a
+prompt-cache effect of the head frame line (cached tokens collapsed from 17.1% to 0.4% of the
+prompt), not prompt growth (+0.94%, completion +7.51%). A cache-aware placement is not yet
+measured. Because the paired delta is significant on the full split, `memory-lane-defaults.json`
+promotes `longmemeval-s` to `cortex-notes-window-stem-time-polarity` (provenance R395,
+full-split binding R395) and the constant and test follow the manifest.
+
+The zero-call `memory-polarity-arm-gate` recomputes every row from the R391 and R395 records and
+the R393 stratum fixture; its verdicts are all true except `stratumDeltaSignificant` (the n=78
+stratum alone is under-powered, reported honestly). Limits: read side only, three head lines,
+dated lines only, judge accuracy drives the headline (deterministic +0.4pp), and the cache cost
+of the head frame is unmitigated.
+
+## R396 - Prefilter projection: no paid prefilter is worth buying
+
+`memory-prefilter-projection-gate` prices the prefiltered semantic options from the committed
+R392 lexical gate, R394 arm gate/record, R391 window record and R384/R392 LoCoMo records with no
+model call. On LongMemEval-S at K=16 the R394 arm's planned cheaper tier projects to 3,073,069
+embedding tokens = CNY 1.5366 and total CNY 4.0091 against the paid CNY 5.5809: saving CNY 1.5718
+(28.16%) for a 4.11pp coverage loss, but the accuracy gain is not significant (p = 0.1214), so
+`cheaperTierWorthPaying` is false. On LoCoMo the lexical default trails the R384 hybrid by
+4.99pp and the largest prefilter saving at K=4 is CNY 0.1945 = 4.98% of the CNY 3.9067 full-pool
+total, below the 5% threshold; K = 4/8/16/32 project CNY 0.0107/0.0213/0.0421/0.0831 of
+embedding and total CNY 3.7122/3.7228/3.7436/3.7846 (`paidPrefilterJustified = false`,
+`rateMatchesBilling = true`). The conclusion is a measured "do not buy": the product keeps the
+lexical defaults and a semantic prefilter remains an optional arm.

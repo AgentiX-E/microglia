@@ -5890,3 +5890,25 @@ cosine at weight 0.5 over the top-32 shortlist to the LongMemEval-S window defau
 (0.7720), +2pp with exact McNemar p = 0.1214, for CNY 3.1084 of embedding (6,216,709 tokens)
 instead of the dense-pool reference's CNY 32.6643 (10.5084x lower; total cost CNY 5.5809 against
 33.4657). The R392 projection of 6,330,349 tokens came within 1.80% of the measured bill.
+
+
+**read-side polarity arm (R395).** `cortex-notes-window-stem-time-polarity`: the LongMemEval-S
+window default plus a read-side pack rewrite (`memory/polarity-read.ts`) that picks up to three
+dated notes sharing a content word with the question, orders them latest-first for a current
+question and earliest-first for a past one, and prepends a `Time frame:` sentence. On the full
+500-task split it answered 401/500 (0.8020) against the lexical window arm's 386/500 (0.7720),
+21 gained and 6 lost, exact McNemar p = 0.0059; on the 78 knowledge-update tasks 0.9359 against
+0.8590, and the R395 zero-call read gate moved gold rank top-1 26 -> 36 and MRR 0.4934 -> 0.5852.
+LLM CNY 2.8649 against 2.4588 with no embedding; the extra CNY 0.4061 tracks a prompt-cache drop
+(cached tokens 317,309 -> 7,673), not prompt length (+0.94%). It is the LongMemEval-S default.
+
+**polarity read gate (R395).** The zero-call gate over the 78 knowledge-update tasks of the R391
+record: it replays `polarityReadPack` on every rendered pack and checks gold rank, frame
+integrity, line multiset preservation and the past/current split; 26 tasks improve and 13 worsen
+at n = 78, gold-in-pack 62, measured on 816 dated lines.
+
+**prefilter projection gate (R396).** The zero-call gate that prices the prefiltered semantic
+options from R392/R394/R391/R384 records: on LongMemEval-S K=16 the projected cheap tier saves
+CNY 1.5718 (28.16%) but loses 4.11pp coverage and is not worth paying; on LoCoMo the best
+prefilter saving is CNY 0.1945 (4.98%) below the 5% threshold, so `paidPrefilterJustified` is
+false and the lexical defaults stand.

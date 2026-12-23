@@ -10317,3 +10317,50 @@ an outcome (accuracy delta, significance, cost below reference, projection withi
 false and are reported honestly. The CLI exposes `--derive`, `--write` and `--check`; the module
 is exported from `eval/index.ts`, registered as `eval:memory-prefilter-arm-gate`, and wired into
 `check`, `ci.yml` and `host-arms.yml`.
+
+## R395 - The read-side polarity arm and its paired gate
+
+`packages/microglia/src/memory/polarity-read.ts` turns the R393 polarity mechanism into a
+product-side read policy. `questionPolarity(question)` classifies a question as `past` when it
+names a past frame (`initial`, `initially`, `previous`, `previously`, `before`, `used to`,
+`when I (just) started`, `earlier`, `originally`) and `current` otherwise. `polarityReadPack`
+reads the rendered pack's lines, parses dated heads in the two committed formats
+(`- [YYYY/MM/DD (Day) HH:MM ...]` for LongMemEval and `- [D1:3 @ 1:56 pm on 8 May, 2023]` for
+LoCoMo), keeps dated lines that share a content word with the question (stop-words and
+one-character words removed by `contentWords`), and when any remain prepends a frame sentence
+`Time frame: ... prefer the later/earlier one.` and moves at most `POLARITY_HEAD_LINES = 3`
+matching dated lines to the head, latest-first for a current question and earliest-first for a
+past one. A pack with no dated matching line is returned unchanged.
+
+`CortexArmPreset` gains `polarityRead?: boolean` and the preset
+`cortex-notes-window-stem-time-polarity` keeps the LongMemEval-S window default's configuration
+with `polarityRead: true`; `cortexLanePack` applies `polarityReadPack` only when
+`options.polarityRead === true`, and `memoryArmLimitations` records the read-side limit and a
+`read=polarity` configuration suffix.
+
+`memory-polarity-read-gate.ts` is the zero-call readback over the 78 knowledge-update tasks of
+the R391 window record: 816 lines, all dated, 78 frames injected, 62 gold-in-pack; gold rank
+top-1 26 -> 36, top-3 50 -> 54, MRR 0.4934 -> 0.5852; 26 tasks improve and 13 worsen (past
+n=13: top-1 3 -> 5, MRR 0.3462 -> 0.4423; current n=65: top-1 23 -> 31, top-3 43 -> 48, MRR
+0.5229 -> 0.6138). `memory-polarity-arm-gate.ts` pairs the committed R391 and R395 full-split
+records (exact McNemar overall and on the same knowledge-update stratum) and recomputes cost:
+treatment 401/500 = 0.8020 against baseline 386/500 = 0.7720, 380 both-correct, 6
+baseline-only, 21 treatment-only, +3.00pp, p = 0.0059; stratum 0.9359 against 0.8590 (+7.69pp,
+p = 0.0703); LLM CNY 2.8649 against 2.4588, no embedding, the CNY 0.4061 difference driven by a
+prompt-cache drop (cached tokens 317,309 -> 7,673) while prompt tokens grew 0.94%. The manifest
+promotes `longmemeval-s` to the polarity arm with R395 provenance and the full-split binding
+moves to the R395 record.
+
+## R396 - The prefilter projection gate
+
+`memory-prefilter-projection-gate.ts` prices the two semantic options from committed records
+without a model call. On LongMemEval-S at K=16 the R394 prefiltered arm (`paidTotal` CNY 5.5809)
+projects to CNY 1.5366 of embedding (3,073,069 tokens) and CNY 4.0091 total for a 4.11pp
+coverage loss: saving CNY 1.5718 = 28.16%, but `paidTierGainSignificant` is false (p = 0.1214)
+and `cheaperTierWorthPaying` is false. On LoCoMo the R392 lexical default trails the R384 hybrid
+by 4.99pp and the largest prefilter saving at K=4 is CNY 0.1945 = 4.98% of the full pool total
+(CNY 3.9067), below the 5% share threshold; K = 4/8/16/32 project CNY 0.0107/0.0213/0.0421/
+0.0831 of embedding and total CNY 3.7122/3.7228/3.7436/3.7846. The gate's verdicts therefore
+report `semanticArmTrailsDefault = true`, `maxSavingBelowOneCny = true`,
+`maxSavingShareBelowThreshold = true` and `paidPrefilterJustified = false`; the product keeps the
+lexical defaults and a semantic prefilter stays an optional measured arm.

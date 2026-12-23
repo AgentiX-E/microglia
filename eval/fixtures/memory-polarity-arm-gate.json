@@ -1,0 +1,3052 @@
+{
+  "schema": "microglia.memory-polarity-arm-gate/1",
+  "metric": "memory-polarity-arm@paired-accuracy-stratum/1",
+  "source": {
+    "path": "eval/fixtures/memory-polarity-arm-gate.json",
+    "sha256": "2635103c5c457a17bd97c7eaf0ddf0b263628bafc64f65895cdd84af1b2f52cc"
+  },
+  "config": {
+    "lane": "longmemeval-s",
+    "baselineArm": "cortex-notes-window-stem-time",
+    "treatmentArm": "cortex-notes-window-stem-time-polarity",
+    "stratum": "knowledge-update"
+  },
+  "arms": {
+    "baseline": {
+      "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+      "sha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+      "arm": "cortex-notes-window-stem-time",
+      "calls": 999,
+      "promptTokens": 1855850,
+      "completionTokens": 183003,
+      "llmCny": 2.4588,
+      "embeddingTokens": 0,
+      "embeddingCalls": 0,
+      "embeddingCny": 0
+    },
+    "treatment": {
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+      "sha256": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f",
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "calls": 998,
+      "promptTokens": 1873240,
+      "completionTokens": 196749,
+      "llmCny": 2.8649,
+      "embeddingTokens": 0,
+      "embeddingCalls": 0,
+      "embeddingCny": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "001be529",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "00ca467f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0100672e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "01493427",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "031748ae",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "031748ae_abs",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": true
+    },
+    {
+      "id": "06878be2",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "06db6396",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "06f04340",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "07741c44",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "07741c45",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "078150f1",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "07b6f563",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0862e8bf",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0862e8bf_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "08e075c7",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "08f4fc43",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0977f2af",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": true
+    },
+    {
+      "id": "099778bb",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "09ba9854",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "09ba9854_abs",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "09d032c9",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "0a34ad58",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "0a995998",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "0bb5a684",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0bc8ad92",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0bc8ad93",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0db4c65d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0ddfec37",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "0ddfec37_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "0e4e4c46",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "0e5e2d1a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0ea62687",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "0edc2aef",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "0f05491a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "10d9b85a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "10e09553",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "118b2229",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1192316e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "129d1232",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1568498a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "15745da0",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "15745da0_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "157a136e",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "16c90bf4",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "184da446",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "18bc8abd",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "18dcd5a5",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1903aded",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "195a1a1b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "19b5f2b3",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "19b5f2b3_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1a1907b4",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1a8a66a6",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1b9b7252",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1c0ddc50",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "1c549ce4",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1cea1afa",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "1d4da289",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1d4e3b97",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1da05512",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "1de5cff2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1e043500",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1f2b8d4f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "1faac195",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2133c1b5",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "2133c1b5_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "21436231",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "21d02d0d",
+      "baselineCorrect": true,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "22d2cb42",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "2311e44b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2311e44b_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2318644b",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "25e5aa4f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2698e78f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "2698e78f_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "26bdc477",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "27016adc",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "2788b940",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "28bcfaac",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "28dc39ac",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "29f2956b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "29f2956b_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2a1811e2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2b8f3739",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2bf43736",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2c63a862",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2ce6a0f2",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "2e6d26dc",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2ebe6c90",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "2ebe6c92",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "311778f1",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "32260d93",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "3249768e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "352ab8bd",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "35a27287",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "36580ce8",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "36b9f61e",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "370a8ff4",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "37d43f65",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "37f165cf",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "38146c39",
+      "baselineCorrect": true,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "3a704032",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "3b6f954b",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "3ba21379",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "3c1045c8",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "3d86fd0a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "3e321797",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "3f1e9474",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "3fdac837",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "3fe836c9",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "4100d0a0",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "41275add",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "41698283",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": true
+    },
+    {
+      "id": "42ec0761",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "4388e9dd",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "45dc21b6",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "46a3abf7",
+      "baselineCorrect": true,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "488d3006",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "4adc0475",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "4b24c848",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "4baee567",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "4bc144e2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "4c36ccef",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "4d6b87c8",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "4dfccbf7",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "4dfccbf8",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "4f54b7c9",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "4fd1909e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "5025383b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "505af2f5",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "50635ada",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "51a45a95",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "51b23612",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "51c32626",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "54026fce",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "545bd2b5",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "55241a1f",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "561fabcd",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "577d4d32",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "57f827a0",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "5809eb10",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "5831f84d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "58470ed2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "58bf7951",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "58ef2f1c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "59524333",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "5a4f22c0",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "5a7937c8",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "5c40ec5b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "5d3d2817",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "5e1b23de",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "60036106",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "60159905",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "603deb26",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "60472f9c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6071bd76",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "60bf93ed",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "60bf93ed_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "60d45044",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "618f13b2",
+      "baselineCorrect": true,
+      "treatmentCorrect": false,
+      "stratum": true
+    },
+    {
+      "id": "61f8c8f8",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6222b6eb",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6456829e",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "6456829e_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "65240037",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6613b389",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "66f24dbb",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "67e0d0f2",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "681a1674",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "69fee5aa",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "6a1eabeb",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "6a27ffc2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "6ade9755",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6ae235be",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6aeb4375",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "6aeb4375_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "6b168ec8",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6b7dfb22",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6c49646a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6cb6f249",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "6d550036",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "6e984301",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "6e984302",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "6f9b354f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "7024f17c",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "70b3e69b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "71017276",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "71017277",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "71315a70",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "7161e7e2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "71a3fd6b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "720133ac",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "726462e0",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "72e3ee87",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "73d42213",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "7401057b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "7405e8b1",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "7527f7e2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "75499fd8",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "75832dbd",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "75f70248",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "76d63226",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "778164c6",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "77eafa52",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "7a87bd0c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "7a8d0b71",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "7e00a6cb",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "7e974930",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "8077ef71",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "80ec1f4f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "80ec1f4f_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "81507db6",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "830ce83f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "8464fc84",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "852ce960",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "853b0a1d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8550ddae",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "85fa3a3f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "86b68151",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "86f00804",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8752c811",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "87f22b4a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "88432d0a",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "88432d0a_abs",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "89527b6b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8979f9ec",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "89941a93",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "89941a94",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "8a137a7f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8a2466db",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8aef76bc",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8b9d4367",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8c18457d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8cf4d046",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8cf51dda",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8e91e7d9",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "8e9d538c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8ebdbe50",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "8fb83627",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "91b15a6e",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "92a0aa75",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "945e3d21",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "94f70d80",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "95228167",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "95bcc1c8",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "982b5123",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "982b5123_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "993da5e2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "9a707b81",
+      "baselineCorrect": true,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "9a707b82",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "9aaed6a3",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "9bbe84a2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "9d25d4e0",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "9ea5eabc",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "9ee3ecd6",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "a06e4cfe",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a08a253f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a11281a2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a1cc6108",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "a1eacc2a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "a2f3aa27",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": true
+    },
+    {
+      "id": "a3045048",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a3332713",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a346bb18",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a3838d2b",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "a40e080f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a4996e51",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a82c026e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a89d7624",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a96c20ee",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "a96c20ee_abs",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "a9f6b44c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "aae3761f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "ac031881",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "ad7109d1",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "af082822",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "af8d2e46",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "afdc33df",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "affe2881",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "b01defab",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "b0479f84",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b29f3365",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b320f3f8",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b3c15d39",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b46e15ed",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b46e15ee",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b5ef892d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b6019101",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "b6025781",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b759caee",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b86304ba",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "b9cfe692",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "ba358f49",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "ba358f49_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "ba61f0b9",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "bb7c3b45",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "bbf86515",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "bc149d6b",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "bc8a6e93",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "bc8a6e93_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "bcbe585f",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "bf659f65",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c14c00dd",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c18a7dc8",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "c19f7a0b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c2ac3c61",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c4a1ceb8",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c4ea545c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "c4f10528",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c5e8278d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c6853660",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "c7cf7dfd",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c7dc5443",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "c8090214",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c8090214_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c8c3f81d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c8f1aeed",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c960da58",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "c9f37c46",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "caf03d32",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "caf9ead2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "cc06de0d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "cc539528",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "cc5ded98",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "cc6d1ec1",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "ccb36322",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "ce6d2d27",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "ceb54acb",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "cf22b7bf",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "d01c6aa8",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "d23cf73b",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "d24813b1",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "d3ab962e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "d52b4f67",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "d596882b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "d6062bb9",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "d6233ab6",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "d682f1a2",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "d7c942c3",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "d851d5ba",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "d905b33f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "dad224aa",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "db467c8c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "dc439ea3",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "dccbc061",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "dcfa8644",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "dd2973ad",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "dfde3500",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "e01b8e2f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e25c3b8d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e3038f8c",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "e3fc4d6e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e47becba",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e48988bc",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e493bb7c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "e4e14d04",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "e56a43b9",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e5ba910e_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e6041065",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e61a7584",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "e66b632c",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "e831120c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e8a79c70",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e9327a54",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "e982271f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "eac54adc",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "eac54add",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "eaca4986",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "eace081b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "ec81a493",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "ed4ddc30",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "edced276",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "edced276_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "eeda8a6d",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "eeda8a6d_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "ef66a6e5",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "ef9cf60a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "efc3f7c2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "f0853d11",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "f0e564bc",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "f35224e0",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "f4f1d8a4",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "f4f1d8a4_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "f523d9fe",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "f685340e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "f685340e_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "f8c5f88b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "f9e8c073",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": true
+    },
+    {
+      "id": "faba32e5",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "fca70973",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "fca762bc",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "fea54f57",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_0a05b494",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_0b2f1d21",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_15e38248",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_18c2b244",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_1916e0ea",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_194be4b3",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_1a1dc16d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_1d4ab0c9",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_1d80365e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_1e4a8aeb",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_1e4a8aec",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_213fd887",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_21adecb5",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2312f94c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2487a7cb",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2655b836",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2ba83207",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2c50253f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2d58bcd6",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2f56ae70",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2f584639",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2f8be40d",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_2f91af09",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_31ff4165",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_372c3eed",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_372c3eed_abs",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_385a5000",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_45189cb4",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_468eb063",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_468eb064",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_483dd43c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_4929293a",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_4929293b",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_4cd9eba1",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_4edbafa2",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_4ef30696",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_4fc4f797",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_5438fa52",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_5501fe77",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_59149c77",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_59149c78",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_59c863d7",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_5dcc0aab",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_61e13b3c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_65aabe59",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_68e94287",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_68e94288",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_6dc9b45b",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_6ed717ea",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_70e84552",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_70e84552_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_731e37d7",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_74aed68e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_76048e76",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_78cf46a3",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_7a0daae1",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_7abb270c",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_7bc6cf22",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_7ca326fa",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_7ddcf75f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_7de946e7",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_7f6b06db",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_7fce9456",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_8279ba02",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_8279ba03",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_85da3956",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_88806d6e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_8c8961ae",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_8e165409",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_93159ced",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_93159ced_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_93f6379c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_98f46fc6",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_9a159967",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_a1b77f9c",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_a2d1d1f6",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_a56e767c",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_ab202e7f",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_af6db32f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_b0863698",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_b4a80587",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_b5700ca0",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_b5700ca9",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_c27434e8",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_c27434e8_abs",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_cd90e484",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_d12ceb0e",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_d31cdae3",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_d6585ce8",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_d6585ce9",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_d84a3211",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_d9af6064",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_e05b82a6",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_e061b84f",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_e061b84g",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_e072b769",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_e414231e",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_e414231f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_ec93e27f",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_f2262a51",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_f420262c",
+      "baselineCorrect": false,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_f420262d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_f49edff3",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_fa19884c",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_fa19884d",
+      "baselineCorrect": true,
+      "treatmentCorrect": true,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_fe651585",
+      "baselineCorrect": true,
+      "treatmentCorrect": false,
+      "stratum": false
+    },
+    {
+      "id": "gpt4_fe651585_abs",
+      "baselineCorrect": false,
+      "treatmentCorrect": true,
+      "stratum": false
+    }
+  ],
+  "reference": [
+    "Baseline: R391 full LongMemEval-S window default record (eval/results/poc-memory-lane-full-lme-window-r391.json), arm cortex-notes-window-stem-time.",
+    "Treatment: R395 full LongMemEval-S polarity read-side arm record (eval/results/poc-memory-lane-full-lme-window-polarity-r395.json), arm cortex-notes-window-stem-time-polarity.",
+    "Stratum: the 78 knowledge-update task ids named by the R393 polarity gate fixture (eval/fixtures/memory-time-polarity-gate.json).",
+    "Pairing: exact McNemar on the 2x2 table of per-task correctness, recomputed from the two records."
+  ],
+  "notes": [
+    "This gate grades the paid read-side polarity arm against the committed default window arm on the same 500-task fixture, model and judge; no model or network call is made.",
+    "The treatment changes only the read side (a temporal frame line plus the order of up to three dated notes); ingestion, retrieval and the retrieved rows are unchanged."
+  ]
+}

@@ -40,6 +40,7 @@ LME_MEASURED = [
     ("R390 window unit (n=100)", 368388 / 100, 79.00, "poc-memory-lane-window-unit-r390.json"),
     ("R384 full hybrid (n=500, embed CNY 32.66)", (1172125 + 65328683) / 500, 34.00, "poc-memory-lane-full-lme-r384.json"),
     ("R394 full prefilter hybrid (n=500, embed CNY 3.11)", (1864190 + 6216709) / 500, 79.20, "poc-memory-lane-full-lme-window-hybrid-pre32-r394.json"),
+    ("R395 full polarity window (n=500)", 1873240 / 500, 80.20, "poc-memory-lane-full-lme-window-polarity-r395.json"),
 ]
 LOCOMO_MEASURED = [
     ("R392 cross-conv turn (n=100)", 118778 / 100, 53.20, "poc-memory-lane-locomo-crossconv-turn-r392.json"),
