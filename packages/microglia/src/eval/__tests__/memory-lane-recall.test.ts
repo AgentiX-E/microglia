@@ -289,6 +289,7 @@ describe('the recall record over the committed fixtures', () => {
     expect(LEXICAL_RECALL_PRESETS.map((preset) => preset.name)).toEqual([
       ...stored.lanes[0]!.arms.map((arm) => arm.arm),
       'cortex-notes-window-stem-time',
+      'cortex-notes-window-stem-concise-time',
     ]);
     expect(CORTEX_ARM_PRESETS.length).toBe(LEXICAL_RECALL_PRESETS.length + 4);
     expect(LEXICAL_RECALL_PRESETS.every((preset) => preset.semantic === undefined)).toBe(true);

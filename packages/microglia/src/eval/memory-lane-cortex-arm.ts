@@ -168,6 +168,12 @@ export type CortexArmPreset = {
  * turns. `cortex-notes-session-stem-time` carries the treatment to the session-granularity arm the
  * judge lane currently measures best; `cortex-notes-stem-window-time` is the plain-style control
  * for the concise LoCoMo arm so each lane's style choice stays isolated from the time treatment.
+ *
+ * The R391 arm is the LoCoMo counterpart of the LongMemEval-S write-unit winner: the 1,600-character
+ * window unit that R389 proved fits every gold unit under a 16,000-character budget, kept concise for
+ * the token-F1 lane. `cortex-notes-window-stem-concise-time` (granularity window, top 16, 16,000
+ * characters, stemmed, time-normalised, concise) pairs against the turn arm the LoCoMo default
+ * measured in R380; the two differ in the write unit and its budget, and both withhold the transcript.
  */
 export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
@@ -188,6 +194,7 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-stem-window-concise-time-hybrid', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' } },
   { name: 'cortex-notes-stem-window-concise-time-dense', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise', time: true, semantic: { weight: 1, embeddingModel: 'embedding-3' } },
   { name: 'cortex-notes-window-stem-time', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true },
+  { name: 'cortex-notes-window-stem-concise-time', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', style: 'concise', time: true },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */

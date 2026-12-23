@@ -200,6 +200,7 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-stem-window-concise-time-hybrid',
       'cortex-notes-stem-window-concise-time-dense',
       'cortex-notes-window-stem-time',
+      'cortex-notes-window-stem-concise-time',
     ]);
     expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
       weight: 0.5,
@@ -248,6 +249,15 @@ describe('memory arm presets and limitations', () => {
     expect(cortexArmPresetOf('cortex-notes-window-stem-time')?.limit).toBe(16);
     expect(cortexArmPresetOf('cortex-notes-window-stem-time')?.maxChars).toBe(16000);
     expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time')).toBe(false);
+    const windowConcise = memoryArmLimitations('cortex-notes-window-stem-concise-time');
+    expect(answerStyleOf('cortex-notes-window-stem-concise-time')).toBe('concise');
+    expect(windowConcise[windowConcise.length - 1]).toBe(
+      "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 style=concise time=normalized",
+    );
+    expect(windowConcise.join(' ')).toContain('1,600-character window');
+    expect(cortexArmPresetOf('cortex-notes-window-stem-concise-time')?.granularity).toBe('window');
+    expect(cortexArmPresetOf('cortex-notes-window-stem-concise-time')?.style).toBe('concise');
+    expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-concise-time')).toBe(false);
     const hybrid = memoryArmLimitations('cortex-notes-session-stem-time-hybrid');
     expect(hybrid[hybrid.length - 1]).toBe(
       "this arm's configuration: granularity=session retrieval=stemmed limit=4 maxChars=16000 time=normalized semantic=hybrid(embedding-3,weight=0.5)",
