@@ -305,7 +305,9 @@ jobs:
           pnpm eval:public-matrix -- --record poc-public-matrix-r381 | tee "$RUNNER_TEMP/matrix-r381.txt"
           grep -qF '[matrix] poc-public-matrix-r381 arms=9 contrasts=11 qcri=20/20 noise=2/3/6 dimensions=60/63 gaps=0 cost=$9.8271 (CNY 70.7555) calls=81719' "$RUNNER_TEMP/matrix-r381.txt"
           pnpm microglia eval --record poc-public-matrix-r381 | tee "$RUNNER_TEMP/eval-r381.txt"
-          grep -qF '[eval] poc-public-matrix-r381 lanes=3 arms=3 contrasts=11 cards=6 qcri=20/20 cost=$9.8271 (CNY 70.7555) calls=81719' "$RUNNER_TEMP/eval-r381.txt"
+          grep -qF '[eval] poc-public-matrix-r381 lanes=9 arms=9 contrasts=11 cards=12 qcri=20/20 cost=$9.8271 (CNY 70.7555) calls=81719' "$RUNNER_TEMP/eval-r381.txt"
+          grep -qF '[eval] lane judgebench arms=1 contrasts=0 cards=1 qcri=1/1' "$RUNNER_TEMP/eval-r381.txt"
+          grep -qF '[eval] lane longmemeval-s arms=1 contrasts=0 cards=1 qcri=1/1' "$RUNNER_TEMP/eval-r381.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381
@@ -1390,6 +1392,13 @@ jobs:
           grep -q 'oracle gold-table-hit auc=0.5752 z=+1.67 p=0.0955 holm=0.2864' "$RUNNER_TEMP/content.txt"
           grep -q 'stratum gold-table-hit=no n=254 gained=10 lost=23 delta=-5.12pp' "$RUNNER_TEMP/content.txt"
           grep -q 'verdict no-gate actionable=0' "$RUNNER_TEMP/content.txt"
+          pnpm eval:memory-availability-gate -- --check --record poc-memory-availability-r385
+          pnpm eval:memory-availability-gate -- --record poc-memory-availability-r385 | tee "$RUNNER_TEMP/memory-availability.txt"
+          grep -qF 'metric: memory-availability@oracle-in-pack/1' "$RUNNER_TEMP/memory-availability.txt"
+          grep -qF 'lane longmemeval-s: n=500 available=138 (0.276) correct=170 (0.34) acc|available=0.6667 acc|absent=0.2155 lift=45.12pp retrievalBound=0.8606 oracleCeiling=0.432 useHeadroom=9.2pp' "$RUNNER_TEMP/memory-availability.txt"
+          grep -qF 'lane locomo10: n=1540 available=536 (0.3481) correct=889 (0.5773) acc|available=0.8713 acc|absent=0.4203 lift=45.1pp retrievalBound=0.894 oracleCeiling=0.6221 useHeadroom=4.48pp' "$RUNNER_TEMP/memory-availability.txt"
+          grep -qF 'replay: episodes=12 noMemory=2 verbatimReplay=6 lastWriteWins=8 conflictKeyReversal=10 contextRefusal=10 reconstruct=12' "$RUNNER_TEMP/memory-availability.txt"
+          grep -qF 'replicationVerified: true' "$RUNNER_TEMP/memory-availability.txt"
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they

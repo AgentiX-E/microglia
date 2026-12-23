@@ -1559,6 +1559,18 @@ export type RecallQuery = {
   readonly text: string;
   readonly namespace: string;
   readonly scope?: Omit<KnowledgeScope, 'task'>;
+  /**
+   * Additional stored `reasonCode` values this request accepts.
+   *
+   * A host often records a rule under its own reason vocabulary (a grader bucket, an error code
+   * from an upstream service) and later recalls from a hook that knows only a closed failure
+   * class. A stored rule whose `reasonCode` is present and different is unreachable under the
+   * exact filter; listing the host reasons here makes the rule reachable without teaching the
+   * library that vocabulary. The exact `scope.reasonCode`, when present, is always accepted and
+   * joins the set. A stored scope that omits `reasonCode` still matches (the existing wildcard
+   * rule), and an absent or empty list leaves the query byte-identical to before.
+   */
+  readonly reasonCodes?: readonly string[];
   readonly budget?: number;
   readonly limit?: number;
   /**

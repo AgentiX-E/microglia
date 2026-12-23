@@ -1552,3 +1552,61 @@ notes-only arm, (c) SWE-bench Pro V2 and tau2 interactive being single-turn harn
 repository or simulator, and (d) RM-Bench having no domain weighting beyond its published cell
 matrix. The full-split records make the per-stratum gaps visible (multi-session, temporal, and
 LoCoMo adversarial are the clearest memory levers) without turning them into official scores.
+
+## R385 - Availability versus use on the two full memory splits
+
+This is a zero-call readback, not a new paid run. Each R384 full record item is joined with its
+official full fixture, and `available` means the normalised gold answer string appears in the
+rendered pack (short answers on token boundaries). That lexical oracle is a floor: paraphrases
+undercount availability and a coincidental short number overcounts it. `acc|available` and
+`acc|absent` split the headline accuracy by that oracle, and `retrieval-bound` is the share of
+wrong answers whose gold never reached the pack. The gate is
+`pnpm eval:memory-availability-gate -- --check --record poc-memory-availability-r385`; its record
+carries the fixture sha256 and the R384 record sha256 for both lanes.
+
+| lane | n answerable | available | availability | accuracy | acc&#124;available | acc&#124;absent | lift | retrieval-bound | oracle ceiling | use headroom |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LongMemEval-S | 500 | 138 | 0.2760 | 0.3400 | 0.6667 | 0.2155 | +45.12pp | 0.8606 | 0.4320 | 9.20pp |
+| LoCoMo (answerable) | 1,540 | 536 | 0.3481 | 0.5773 | 0.8713 | 0.4203 | +45.10pp | 0.8940 | 0.6221 | 4.48pp |
+
+**LongMemEval-S by question type.**
+
+| question type | n | available | availability | accuracy | acc&#124;available | acc&#124;absent | retrieval-bound |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| knowledge-update | 78 | 21 | 0.2692 | 0.3077 | 0.6190 | 0.1930 | 0.8519 |
+| multi-session | 133 | 33 | 0.2481 | 0.1353 | 0.1212 | 0.1400 | 0.7478 |
+| single-session-assistant | 56 | 31 | 0.5536 | 0.9821 | 1.0000 | 0.9600 | 1.0000 |
+| single-session-preference | 30 | 0 | 0.0000 | 0.1000 | - | 0.1000 | 1.0000 |
+| single-session-user | 70 | 37 | 0.5286 | 0.6571 | 0.9730 | 0.3030 | 0.9583 |
+| temporal-reasoning | 133 | 16 | 0.1203 | 0.1805 | 0.5000 | 0.1368 | 0.9266 |
+
+**LoCoMo by category.**
+
+| category | n | available | availability | accuracy | acc&#124;available | acc&#124;absent | retrieval-bound |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| multi-hop | 282 | 29 | 0.1028 | 0.3440 | 0.6207 | 0.3123 | 0.9405 |
+| temporal-reasoning | 321 | 82 | 0.2555 | 0.5421 | 0.8659 | 0.4310 | 0.9252 |
+| open-domain | 96 | 8 | 0.0833 | 0.2396 | 0.3750 | 0.2273 | 0.9315 |
+| single-hop | 841 | 417 | 0.4958 | 0.7075 | 0.8993 | 0.5189 | 0.8293 |
+| adversarial | 446 | 0 | 0.0000 | 0.1323 | - | 0.1323 | 1.0000 |
+
+What the readback says:
+
+- **Retrieval is the binding constraint.** 86.1% of LongMemEval-S wrong answers and 89.4% of LoCoMo
+  answerable wrong answers sit on items whose gold never reached the pack. The oracle ceiling is
+  0.4320 / 0.6221, so an improvement that only perfects use on the current packs would add 9.2pp /
+  4.5pp; improving availability moves the ceiling for both.
+- **The weakest strata are also the least available.** LongMemEval knowledge-update (0.2692),
+  temporal-reasoning (0.1203) and LoCoMo multi-hop (0.1028) / open-domain (0.0833) are where the
+  evidence is missing, which is why their headline scores are low. Single-hop (0.4958) and
+  single-session-assistant (0.5536) are the best-covered.
+- **Use is not uniformly positive.** LongMemEval multi-session has acc|available 0.1212 against
+  0.1400 when the gold is absent (lift -1.88pp): having the answer in the pack did not help that
+  stratum. LongMemEval single-session-user (+67.00pp) and temporal-reasoning (+36.32pp) show the
+  opposite. LoCoMo's adversarial stratum is an answer rate (0.1323) rather than an availability
+  reading because the subset has no gold.
+- **The twelve-episode replay is a mechanism demo, not a paper replication.** On the committed
+  domain-neutral episodes, success counts are noMemory 2, verbatimReplay 6, lastWriteWins 8,
+  conflictKeyReversal 10, contextRefusal 10, reconstruct 12 (of 12). Published TEPA and MemHarness
+  figures are not used as verdicts; only the recomputed counts are. The gate's verdicts are
+  falsifiable by row/episode perturbation and the record recomputes byte for byte.

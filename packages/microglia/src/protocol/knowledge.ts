@@ -59,30 +59,43 @@ export function dedupeKeyOf(
   );
 }
 
+/**
+ * Whether a stored scope is reachable from a recall query.
+ *
+ * An absent dimension on the stored scope matches any filter value; two present values that
+ * disagree reject. Rules learned under a host reason vocabulary can still be reached from a
+ * failure hook that knows only a closed failure class by listing the host reasons in
+ * `query.reasonCodes`; the exact `scope.reasonCode` joins that set, so a query with neither field
+ * keeps the pre-R385 behaviour.
+ */
 export function scopeMatches(scope: KnowledgeScope, query: RecallQuery): boolean {
   if (scope.task !== query.task) return false;
   const filter = query.scope;
-  if (!filter) return true;
-  if (filter.domain !== undefined && scope.domain !== undefined && scope.domain !== filter.domain) {
+  if (filter?.domain !== undefined && scope.domain !== undefined && scope.domain !== filter.domain) {
     return false;
   }
-  if (filter.intent !== undefined && scope.intent !== undefined && scope.intent !== filter.intent) {
+  if (filter?.intent !== undefined && scope.intent !== undefined && scope.intent !== filter.intent) {
     return false;
   }
-  if (filter.field !== undefined && scope.field !== undefined && scope.field !== filter.field) {
+  if (filter?.field !== undefined && scope.field !== undefined && scope.field !== filter.field) {
     return false;
   }
   if (
-    filter.schemaDigest !== undefined &&
+    filter?.schemaDigest !== undefined &&
     scope.schemaDigest !== undefined &&
     scope.schemaDigest !== filter.schemaDigest
   ) {
     return false;
   }
+  const allowedReasons = new Set<string>();
+  if (filter?.reasonCode !== undefined) allowedReasons.add(filter.reasonCode);
+  if (query.reasonCodes !== undefined) {
+    for (const code of query.reasonCodes) allowedReasons.add(code);
+  }
   if (
-    filter.reasonCode !== undefined &&
+    allowedReasons.size > 0 &&
     scope.reasonCode !== undefined &&
-    scope.reasonCode !== filter.reasonCode
+    !allowedReasons.has(scope.reasonCode)
   ) {
     return false;
   }

@@ -48,7 +48,7 @@ export type LaneInterval = {
 };
 
 export type LaneEvalLane = {
-  readonly lane: RequiredLane;
+  readonly lane: string;
   readonly arms: number;
   readonly contrasts: number;
   readonly rows: number;
@@ -168,14 +168,20 @@ export function evaluateLanes(record: PublicMatrixRecord): LaneEvalReport {
     throw new RangeError(`the record is missing required lane(s): ${missing.join(', ')}`);
   }
 
+  const extraLanes: string[] = [];
+  for (const row of [...record.arms, ...record.contrasts]) {
+    if ((REQUIRED_LANES as readonly string[]).includes(row.lane)) continue;
+    if (!extraLanes.includes(row.lane)) extraLanes.push(row.lane);
+  }
+
   const lanes: LaneEvalLane[] = [];
   let armsTotal = 0;
   let contrastsTotal = 0;
   let cardsTotal = 0;
-  for (const lane of REQUIRED_LANES) {
+  for (const lane of [...REQUIRED_LANES, ...extraLanes]) {
     const armRows = record.arms.filter((row) => row.lane === lane);
     const contrastRows = record.contrasts.filter((row) => row.lane === lane);
-    if (contrastRows.length === 0) {
+    if ((REQUIRED_LANES as readonly string[]).includes(lane) && contrastRows.length === 0) {
       throw new RangeError(`lane '${lane}' has no paired interval`);
     }
     const cards = new Map<string, HarnessCard>();

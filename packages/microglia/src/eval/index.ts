@@ -3662,6 +3662,7 @@ export * from './long-horizon-experience-gate.js';
 export * from './environment-drift-repair-gate.js';
 export * from './certmem-certain-answer-gate.js';
 export * from './monotonic-retrieval-gate.js';
+export * from './memory-availability-gate.js';
 export * from './memory-lane-adapters.js';
 export * from './memory-lane-dispatch.js';
 export * from './memory-lane-embedder.js';

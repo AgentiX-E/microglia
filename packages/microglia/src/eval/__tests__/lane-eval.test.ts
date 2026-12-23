@@ -180,6 +180,38 @@ describe('evaluateLanes', () => {
     }, /unknown noise state 'loud'/);
   });
 
+  it('projects every extra lane and all nine arms of the R381 matrix, required lanes first', () => {
+    const record = JSON.parse(
+      readFileSync(join(process.cwd(), 'eval', 'results', 'poc-public-matrix-r381.json'), 'utf8'),
+    ) as PublicMatrixRecord;
+    const report = evaluateLanes(record);
+    expect(report.totals).toEqual({
+      lanes: 9,
+      arms: 9,
+      contrasts: 11,
+      cards: 12,
+      qcriRows: 20,
+      qcriComplete: 20,
+    });
+    expect(report.lanes.slice(0, 3).map((lane) => lane.lane)).toEqual([...REQUIRED_LANES]);
+    expect(report.lanes.slice(3).map((lane) => lane.lane)).toEqual([
+      'longmemeval-s',
+      'locomo10',
+      'judgebench',
+      'rm-bench',
+      'swe-bench-pro-v2',
+      'tau2-interactive',
+    ]);
+    const judge = report.lanes.find((lane) => lane.lane === 'judgebench');
+    expect(judge).toMatchObject({ arms: 1, contrasts: 0, rows: 1, qcri: { rows: 1, complete: 1 } });
+    expect(judge?.intervals).toEqual([]);
+    expect(judge?.cards).toHaveLength(1);
+    expect(laneEvalLines(report)[0]).toBe(
+      '[eval] poc-public-matrix-r381 lanes=9 arms=9 contrasts=11 cards=12 qcri=20/20 ' +
+        'cost=$9.8271 (CNY 70.7555) calls=81719',
+    );
+  });
+
   it('refuses a record missing a required lane or a lane with no paired interval', () => {
     const missing = base();
     missing['contrasts'] = missing['contrasts'].filter((row: { lane: string }) => row.lane !== 'alfworld');

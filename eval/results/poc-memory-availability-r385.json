@@ -1,0 +1,382 @@
+{
+  "schema": "microglia.memory-availability-gate/1",
+  "metric": "memory-availability@oracle-in-pack/1",
+  "source": {
+    "path": "eval/fixtures/memory-availability-gate.json",
+    "sha256": "6702667cc916bc5ab63eb25bac74af2695e972547b0fa12afc13ee3820f36c57"
+  },
+  "sources": [
+    {
+      "lane": "longmemeval-s",
+      "record": "eval/results/poc-memory-lane-full-lme-r384.json",
+      "recordSha256": "8eef30c566151c63bbee409ef0ad9f2f2b32d78c7ff85ebee7f4c0b3e59df91e",
+      "fixture": "longmemeval-full.json",
+      "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+      "derivedBy": "pnpm eval:memory-availability-gate -- --derive"
+    },
+    {
+      "lane": "locomo10",
+      "record": "eval/results/poc-memory-lane-full-locomo-r384.json",
+      "recordSha256": "18c3d1980180bc34d062cec2c9be05b1b7bd84d4723175609999dfcaab4539ad",
+      "fixture": "locomo-full.json",
+      "fixtureSha256": "aae63643df2ff7cdba0c020e06dcc2a0ff40b8d88246c8e738608433127c5cf7",
+      "derivedBy": "pnpm eval:memory-availability-gate -- --derive"
+    }
+  ],
+  "lanes": {
+    "longmemeval-s": {
+      "lane": "longmemeval-s",
+      "n": 500,
+      "answerable": 500,
+      "available": 138,
+      "correct": 170,
+      "correctAvailable": 92,
+      "correctAbsent": 78,
+      "accuracy": 0.34,
+      "availabilityRate": 0.276,
+      "accuracyAvailable": 0.6667,
+      "accuracyAbsent": 0.2155,
+      "liftPp": 45.12,
+      "wrong": 330,
+      "wrongAbsent": 284,
+      "retrievalBoundShare": 0.8606,
+      "oracleCeiling": 0.432,
+      "useHeadroomPp": 9.2,
+      "strata": {
+        "knowledge-update": {
+          "n": 78,
+          "answerable": 78,
+          "available": 21,
+          "correct": 24,
+          "correctAvailable": 13,
+          "correctAbsent": 11,
+          "accuracy": 0.3077,
+          "availabilityRate": 0.2692,
+          "accuracyAvailable": 0.619,
+          "accuracyAbsent": 0.193,
+          "liftPp": 42.6,
+          "wrong": 54,
+          "wrongAbsent": 46,
+          "retrievalBoundShare": 0.8519,
+          "oracleCeiling": 0.4103,
+          "useHeadroomPp": 10.26
+        },
+        "multi-session": {
+          "n": 133,
+          "answerable": 133,
+          "available": 33,
+          "correct": 18,
+          "correctAvailable": 4,
+          "correctAbsent": 14,
+          "accuracy": 0.1353,
+          "availabilityRate": 0.2481,
+          "accuracyAvailable": 0.1212,
+          "accuracyAbsent": 0.14,
+          "liftPp": -1.88,
+          "wrong": 115,
+          "wrongAbsent": 86,
+          "retrievalBoundShare": 0.7478,
+          "oracleCeiling": 0.3534,
+          "useHeadroomPp": 21.81
+        },
+        "single-session-assistant": {
+          "n": 56,
+          "answerable": 56,
+          "available": 31,
+          "correct": 55,
+          "correctAvailable": 31,
+          "correctAbsent": 24,
+          "accuracy": 0.9821,
+          "availabilityRate": 0.5536,
+          "accuracyAvailable": 1,
+          "accuracyAbsent": 0.96,
+          "liftPp": 4,
+          "wrong": 1,
+          "wrongAbsent": 1,
+          "retrievalBoundShare": 1,
+          "oracleCeiling": 0.9821,
+          "useHeadroomPp": 0
+        },
+        "single-session-preference": {
+          "n": 30,
+          "answerable": 30,
+          "available": 0,
+          "correct": 3,
+          "correctAvailable": 0,
+          "correctAbsent": 3,
+          "accuracy": 0.1,
+          "availabilityRate": 0,
+          "accuracyAvailable": null,
+          "accuracyAbsent": 0.1,
+          "liftPp": null,
+          "wrong": 27,
+          "wrongAbsent": 27,
+          "retrievalBoundShare": 1,
+          "oracleCeiling": 0.1,
+          "useHeadroomPp": 0
+        },
+        "single-session-user": {
+          "n": 70,
+          "answerable": 70,
+          "available": 37,
+          "correct": 46,
+          "correctAvailable": 36,
+          "correctAbsent": 10,
+          "accuracy": 0.6571,
+          "availabilityRate": 0.5286,
+          "accuracyAvailable": 0.973,
+          "accuracyAbsent": 0.303,
+          "liftPp": 67,
+          "wrong": 24,
+          "wrongAbsent": 23,
+          "retrievalBoundShare": 0.9583,
+          "oracleCeiling": 0.6714,
+          "useHeadroomPp": 1.43
+        },
+        "temporal-reasoning": {
+          "n": 133,
+          "answerable": 133,
+          "available": 16,
+          "correct": 24,
+          "correctAvailable": 8,
+          "correctAbsent": 16,
+          "accuracy": 0.1805,
+          "availabilityRate": 0.1203,
+          "accuracyAvailable": 0.5,
+          "accuracyAbsent": 0.1368,
+          "liftPp": 36.32,
+          "wrong": 109,
+          "wrongAbsent": 101,
+          "retrievalBoundShare": 0.9266,
+          "oracleCeiling": 0.2406,
+          "useHeadroomPp": 6.01
+        }
+      }
+    },
+    "locomo10": {
+      "lane": "locomo10",
+      "n": 1540,
+      "answerable": 1540,
+      "available": 536,
+      "correct": 889,
+      "correctAvailable": 467,
+      "correctAbsent": 422,
+      "accuracy": 0.5773,
+      "availabilityRate": 0.3481,
+      "accuracyAvailable": 0.8713,
+      "accuracyAbsent": 0.4203,
+      "liftPp": 45.1,
+      "wrong": 651,
+      "wrongAbsent": 582,
+      "retrievalBoundShare": 0.894,
+      "oracleCeiling": 0.6221,
+      "useHeadroomPp": 4.48,
+      "strata": {
+        "multi-hop": {
+          "n": 282,
+          "answerable": 282,
+          "available": 29,
+          "correct": 97,
+          "correctAvailable": 18,
+          "correctAbsent": 79,
+          "accuracy": 0.344,
+          "availabilityRate": 0.1028,
+          "accuracyAvailable": 0.6207,
+          "accuracyAbsent": 0.3123,
+          "liftPp": 30.84,
+          "wrong": 185,
+          "wrongAbsent": 174,
+          "retrievalBoundShare": 0.9405,
+          "oracleCeiling": 0.383,
+          "useHeadroomPp": 3.9
+        },
+        "temporal-reasoning": {
+          "n": 321,
+          "answerable": 321,
+          "available": 82,
+          "correct": 174,
+          "correctAvailable": 71,
+          "correctAbsent": 103,
+          "accuracy": 0.5421,
+          "availabilityRate": 0.2555,
+          "accuracyAvailable": 0.8659,
+          "accuracyAbsent": 0.431,
+          "liftPp": 43.49,
+          "wrong": 147,
+          "wrongAbsent": 136,
+          "retrievalBoundShare": 0.9252,
+          "oracleCeiling": 0.5763,
+          "useHeadroomPp": 3.42
+        },
+        "open-domain": {
+          "n": 96,
+          "answerable": 96,
+          "available": 8,
+          "correct": 23,
+          "correctAvailable": 3,
+          "correctAbsent": 20,
+          "accuracy": 0.2396,
+          "availabilityRate": 0.0833,
+          "accuracyAvailable": 0.375,
+          "accuracyAbsent": 0.2273,
+          "liftPp": 14.77,
+          "wrong": 73,
+          "wrongAbsent": 68,
+          "retrievalBoundShare": 0.9315,
+          "oracleCeiling": 0.2917,
+          "useHeadroomPp": 5.21
+        },
+        "single-hop": {
+          "n": 841,
+          "answerable": 841,
+          "available": 417,
+          "correct": 595,
+          "correctAvailable": 375,
+          "correctAbsent": 220,
+          "accuracy": 0.7075,
+          "availabilityRate": 0.4958,
+          "accuracyAvailable": 0.8993,
+          "accuracyAbsent": 0.5189,
+          "liftPp": 38.04,
+          "wrong": 246,
+          "wrongAbsent": 204,
+          "retrievalBoundShare": 0.8293,
+          "oracleCeiling": 0.7574,
+          "useHeadroomPp": 4.99
+        },
+        "adversarial": {
+          "n": 446,
+          "answerable": 0,
+          "available": 0,
+          "correct": 59,
+          "correctAvailable": 0,
+          "correctAbsent": 59,
+          "accuracy": 0.1323,
+          "availabilityRate": 0,
+          "accuracyAvailable": null,
+          "accuracyAbsent": 0.1323,
+          "liftPp": null,
+          "wrong": 387,
+          "wrongAbsent": 387,
+          "retrievalBoundShare": 1,
+          "oracleCeiling": 0.1323,
+          "useHeadroomPp": 0
+        }
+      }
+    }
+  },
+  "replay": {
+    "episodes": 12,
+    "success": {
+      "noMemory": 2,
+      "verbatimReplay": 6,
+      "lastWriteWins": 8,
+      "conflictKeyReversal": 10,
+      "contextRefusal": 10,
+      "reconstruct": 12
+    },
+    "staleAnswers": {
+      "noMemory": 0,
+      "verbatimReplay": 6,
+      "lastWriteWins": 4,
+      "conflictKeyReversal": 0,
+      "contextRefusal": 0,
+      "reconstruct": 0
+    },
+    "byScenario": {
+      "contextMatch": {
+        "noMemory": 0,
+        "verbatimReplay": 4,
+        "lastWriteWins": 4,
+        "conflictKeyReversal": 4,
+        "contextRefusal": 4,
+        "reconstruct": 4
+      },
+      "contextShift": {
+        "noMemory": 2,
+        "verbatimReplay": 0,
+        "lastWriteWins": 0,
+        "conflictKeyReversal": 2,
+        "contextRefusal": 2,
+        "reconstruct": 4
+      },
+      "valueReversal": {
+        "noMemory": 0,
+        "verbatimReplay": 0,
+        "lastWriteWins": 2,
+        "conflictKeyReversal": 2,
+        "contextRefusal": 2,
+        "reconstruct": 2
+      },
+      "reversalReturn": {
+        "noMemory": 0,
+        "verbatimReplay": 2,
+        "lastWriteWins": 2,
+        "conflictKeyReversal": 2,
+        "contextRefusal": 2,
+        "reconstruct": 2
+      }
+    }
+  },
+  "verdicts": {
+    "lmeAvailabilityBelowHalf": true,
+    "locomoAvailabilityBelowHalf": true,
+    "lmeAvailabilityLiftPositive": true,
+    "locomoAvailabilityLiftPositive": true,
+    "lmeRetrievalDominates": true,
+    "locomoRetrievalDominates": true,
+    "lmeKnowledgeUpdateAvailabilityLow": true,
+    "lmeTemporalAvailabilityLow": true,
+    "lmeMultiSessionUseInversion": true,
+    "locomoTemporalUseHigh": true,
+    "locomoSingleHopUseHigh": true,
+    "locomoAdversarialFalseAnswers": true,
+    "replayConflictBeatsVerbatim": true,
+    "replayRefusalBeatsVerbatim": true,
+    "replayReconstructBeatsRefusal": true,
+    "replayNoMemoryLow": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "availability",
+      "status": "measured",
+      "reason": "lexical oracle over the rendered pack joined with the official full fixture"
+    },
+    {
+      "name": "use",
+      "status": "measured",
+      "reason": "conditional accuracy given availability; a lift is not causal proof"
+    },
+    {
+      "name": "adversarial",
+      "status": "measured",
+      "reason": "unanswerable stratum reported as an answer rate, not an availability rate"
+    },
+    {
+      "name": "replay",
+      "status": "synthetic",
+      "reason": "domain-neutral mechanism demo of conflict revocation and context refusal, not a paper replication"
+    },
+    {
+      "name": "on-policy",
+      "status": "not-comparable",
+      "reason": "changing the pack or prompt needs a paid lane dispatch; this gate is zero-call"
+    }
+  ],
+  "reference": [
+    "R384 full-split harness records and official fixtures; zero model, embedding or network calls.",
+    "Availability is a lexical oracle: the normalised gold answer string appears in the rendered pack."
+  ],
+  "notes": [
+    "Rows are derived from the committed R384 full records and the official full fixtures; the derivation is deterministic and re-runnable with --derive against the same hashes.",
+    "The replay is a deterministic mechanism demo of conflict-key reversal and context refusal, not a paper replication."
+  ],
+  "limitations": [
+    "Availability is a lexical oracle over the normalised gold answer string; paraphrases undercount it and coincidental short numbers overcount it.",
+    "Conditional accuracy measures association, not causal use: the model may answer from priors even when the pack lacks the gold.",
+    "The replay is a deterministic mechanism demo, not a replication of TEPA or MemHarness; published figures live only in reference.",
+    "No new paid lane was run for R385; all counts come from the committed R384 full records and the official full fixtures.",
+    "The LoCoMo adversarial stratum has no gold answer; its row is an answer rate and is excluded from the lane availability totals."
+  ]
+}

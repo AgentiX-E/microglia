@@ -5746,3 +5746,7 @@ clear it, while five of six primary tests are significant after Holm.
 - **judge reservation** - `judgeReservation(task, model)`: the per-task worst-case call bound and character bound (`judge prompt + JUDGE_REPLY_BOUND_CHARS = 65,536`) reserved for a LongMemEval judge call before the wave is issued.
 - **full-split limitation** - the record limitation wording substituted when the parsed task count equals `FULL_FIXTURE_TASKS[lane]`, replacing the sample-excerpt sentences while keeping sample records byte-identical.
 - **legacy call guard** - `POC_MAX_CALLS` in `eval/bin/lib.ts`; the memory-lane workflow raises it for full semantic runs because the per-run embedding CNY ceiling is the spend gate.
+- **reasonCodes** - optional `RecallQuery` list of stored `reasonCode` values a request accepts; the union with the exact `scope.reasonCode` closes the host reason reach gap while an absent stored code keeps matching as a wildcard.
+- **availability oracle (memory lanes)** - lexical test that the normalised gold answer string appears in the rendered pack; a floor (paraphrases undercount) reported beside conditional accuracy, never as a leaderboard score.
+- **retrieval-bound share** - fraction of wrong answers whose gold was absent from the pack; 0.8606 on LongMemEval-S and 0.8940 on answerable LoCoMo in the R385 readback.
+- **conflict-key reversal replay** - deterministic twelve-episode policy comparison of no memory, verbatim replay, last-write-wins, conflict-key revocation, context refusal and reconstruction; a mechanism demo, not a paper replication.

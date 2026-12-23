@@ -172,6 +172,29 @@ describe('scope matching is asymmetric, and the host reason reach gap', () => {
     await mg.close();
   });
 
+  it('reasonCodes closes the reach gap without a task-only pre-recall', async () => {
+    const { mg } = await host();
+    for (let i = 1; i <= 17; i += 1) await ratingTrace(mg, `trace-${i}`, 'grader_bucket_b');
+    // The failure hook carries its own closed class and lists the host reason it may accept.
+    const reached = await mg.recall({
+      task: TASK,
+      text: 'answers in this task are rejected for grader_bucket_b',
+      scope: { reasonCode: 'E_TIMEOUT' },
+      reasonCodes: ['grader_bucket_b'],
+    });
+    expect(reached.ids).toHaveLength(1);
+    expect(reached.rendered).toContain('grader_bucket_b');
+    // A code that is neither the exact filter nor listed stays rejected.
+    const refused = await mg.recall({
+      task: TASK,
+      text: 'answers in this task are rejected for grader_bucket_b',
+      scope: { reasonCode: 'E_TIMEOUT' },
+      reasonCodes: ['E_SCHEMA'],
+    });
+    expect(refused.ids).toEqual([]);
+    await mg.close();
+  });
+
   it('mapping a host reason to the failure class at record time closes the gap', async () => {
     const { mg } = await host();
     for (let i = 1; i <= 17; i += 1) await ratingTrace(mg, `trace-${i}`, 'E_TIMEOUT');

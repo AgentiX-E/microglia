@@ -126,6 +126,31 @@ describe('scope semantics', () => {
     ).toBe(false);
   });
 
+  it('accepts a stored reason listed in reasonCodes without a matching scope reasonCode', () => {
+    expect(
+      scopeMatches({ task: 't', reasonCode: 'host_bucket' }, { ...query, reasonCodes: ['host_bucket'] }),
+    ).toBe(true);
+    expect(
+      scopeMatches(
+        { task: 't', reasonCode: 'host_bucket' },
+        { ...query, scope: { reasonCode: 'closed_class' }, reasonCodes: ['host_bucket'] },
+      ),
+    ).toBe(true);
+    expect(
+      scopeMatches({ task: 't', reasonCode: 'other' }, { ...query, reasonCodes: ['host_bucket'] }),
+    ).toBe(false);
+  });
+
+  it('keeps the stored-absent wildcard and the empty-list behaviour', () => {
+    expect(scopeMatches({ task: 't' }, { ...query, reasonCodes: ['host_bucket'] })).toBe(true);
+    expect(
+      scopeMatches({ task: 't', reasonCode: 'host_bucket' }, { ...query, reasonCodes: [] }),
+    ).toBe(true);
+    expect(
+      scopeMatches({ task: 't', reasonCode: 'host_bucket' }, { ...query, scope: { domain: 'sales' } }),
+    ).toBe(true);
+  });
+
   it('counts every constrained dimension', () => {
     expect(
       specificity({ task: 't', domain: 'd', intent: 'i', field: 'f', reasonCode: 'r', schemaDigest: 's' }),

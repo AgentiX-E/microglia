@@ -153,6 +153,20 @@ if (await fails(first)) {
 note about a failure be found by a failure. A host that leaves it empty is retrieving notes about
 topics when what it has is a symptom.
 
+When the rule was recorded under the host's own reason vocabulary but the recall hook knows only a
+closed failure class, pass the acceptable stored reasons in `reasonCodes`. The exact
+`scope.reasonCode`, when present, is always accepted and joins the set; a stored scope without a
+`reasonCode` still matches as a wildcard:
+
+```ts
+const retry = await mg.recall({
+  task,
+  text: question,
+  scope: { reasonCode: code },          // the hook's closed class
+  reasonCodes: ['VALUE_MISMATCH'],      // host reasons the same hook may reach
+});
+```
+
 #### Inject only what the question is about
 
 A scope match is not a topical match. A rule filed under the same domain is returned even when the
@@ -624,12 +638,13 @@ The rules a host must get right, each enforced by code rather than convention:
    (no `schemaDigest`) therefore matches a recall carrying `schemaDigest`; a recall query that omits
    `reasonCode` matches a rule that carries one; a query carrying a *different* present `reasonCode`
    does not.
-5. **A host reason outside your failure-class vocabulary is a reach gap.** A rating reason and an
-   outcome code both become the rule's `reasonCode`. If a host records a grader bucket as the reason
-   and later recalls with a failure class as the filter, the two present values disagree and the rule
-   is unreachable. Close it at record time by mapping host reasons to the closed failure-class
-   vocabulary you already pass to `outcome`, or pre-recall without a `reasonCode` filter. No host
-   vocabulary needs to enter the library.
+5. **A host reason outside your failure-class vocabulary is a reach gap, closed by `reasonCodes`.**
+   A rating reason and an outcome code both become the rule's `reasonCode`. If a host records a
+   grader bucket as the reason and later recalls with a failure class as the filter, the two present
+   values disagree and the rule is unreachable. Close it at record time by mapping host reasons to
+   the closed failure-class vocabulary you already pass to `outcome`, pre-recall without a
+   `reasonCode` filter, or list the acceptable stored reasons in `recall({ ..., reasonCodes })` —
+   the exact `scope.reasonCode` joins that set and no host vocabulary enters the library.
 6. **Recall after a failure, before the repair turn.** Measured on the live lanes, packing before the
    first answer cost −3.7pp while packing after a failed answer gained 0.0pp; an empty `rendered`
    leaves the repair prompt byte-identical.
@@ -13061,3 +13076,27 @@ older records without the field keep the shared-ceiling check (`llm + embedding 
 The committed LongMemEval-S full record predates that field and shows `ceilingRespected=false`
 because its LLM ceiling (CNY 6) was smaller than its embedding spend (CNY 32.66), while its
 registered embedding ceiling was CNY 38; keep the record as written when replaying it.
+
+
+## R385 - Closing the host reason reach gap and choosing the next memory lever
+
+`recall` accepts an optional `reasonCodes` list beside `scope.reasonCode`. A stored rule whose
+`reasonCode` is present and different is still rejected unless it is listed; a stored scope that
+omits `reasonCode` keeps the wildcard behaviour. This is the supported fallback for a repair hook
+that knows only its closed failure class while the rule was recorded under a host grader bucket, so
+the record-time mapping is no longer the only way to reach it.
+
+The zero-call availability readback over the R384 full records answers a question the headline could
+not: was a wrong answer missing from the pack (retrieval) or in the pack and unused (use)? Joining
+each record item with its official full fixture and testing whether the normalised gold answer string
+appears in the rendered pack gives a lexical availability floor. LongMemEval-S is 138/500 (0.276)
+available; LoCoMo over its 1,540 answerable questions is 536/1,540 (0.348). Conditional accuracy is
+0.667 vs 0.216 on LongMemEval-S and 0.871 vs 0.420 on LoCoMo, and 86.1% / 89.4% of wrong answers sit
+on items whose gold is absent: retrieval is the binding constraint, use is the second lever.
+
+`microglia eval --record <name>` now projects every lane in a public-matrix record, not only the
+three R319 lanes: on `poc-public-matrix-r381` it reports 9 lanes, 9 arms, 11 contrasts, 12 cards and
+20/20 QCRI rows, with the six extra lanes listed after the required three. The required lanes still
+fail closed when a paired interval is missing. Run
+`pnpm eval:memory-availability-gate -- --check --record poc-memory-availability-r385` offline to
+recompute the table and the twelve-episode conflict-reversal / context-refusal replay.

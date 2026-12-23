@@ -10012,3 +10012,44 @@ independently when the field is present, so a semantic run can register an embed
 larger than its LLM allowance; records without the field keep the pre-R384 shared-ceiling rule
 (`llm + embedding <= cny`) and replay byte for byte. The CLI passes `--embedding-ceiling-cny`
 into `ceiling.embeddingCny` whenever it constructed a budgeted embedder.
+
+
+## R385 - Host reason reach fallback, the nine-arm eval projection and the availability readback
+
+Three threads close the non-paid remainder of R384 without touching the npm release or the official
+protocol run.
+
+**`reasonCodes` on `RecallQuery`.** `protocol/knowledge.ts` `scopeMatches` already treats an absent
+stored dimension as a wildcard and a present conflicting value as a rejection. R385 adds an optional
+`reasonCodes` list on the query: the accepted stored reason set is the union of the exact
+`scope.reasonCode` (when present) and `reasonCodes`. A stored scope that omits `reasonCode` still
+matches; a query with neither field keeps its pre-R385 bytes. This is the supported fallback for the
+host reach gap filed in issue #1: a repair hook carrying a closed failure class can reach a rule
+recorded under a host grader bucket by listing the host reason, without moving host vocabulary into
+library code. `edge-cases.test.ts` and `capture/__tests__/host-integration.test.ts` pin the direct
+reach, the rejection of an unlisted code, the stored-absent wildcard and the empty-list case.
+
+**`microglia eval` projects every lane.** `lane-eval.ts` used to iterate only the three R319 required
+lanes (`tau2-retail`, `bird-dev`, `alfworld`), so the R381 matrix's nine arms were reduced to three in
+the report. The required lanes still fail closed when they are missing or have no paired interval;
+after them, every other lane that appears in the arms or contrasts is projected in first-appearance
+order with its own cards, intervals (possibly empty) and QCRI row counts. On
+`poc-public-matrix-r381` the report is now `lanes=9 arms=9 contrasts=11 cards=12 qcri=20/20` with
+the same cost; the R319 and R324 records are unchanged. `host-arms.yml` greps the new summary and
+two of the extra lane lines, and `pnpm check` now runs the R381 projection too.
+
+**Memory availability and use gate (R385).** `eval/memory-availability-gate.ts` joins the committed
+R384 full records with the official full fixtures offline and builds the `available x correct` table
+per lane and stratum. `available` is a lexical oracle over the normalised gold answer string; the
+gate reports availability, conditional accuracy, lift, the share of wrong answers with the gold
+absent (retrieval-bound), the oracle ceiling and use headroom, plus a twelve-episode deterministic
+replay of conflict-key reversal (TEPA-style) and context refusal/reconstruction (MemHarness-style).
+`eval/bin/memory-availability-gate.ts` supports `--write`, `--check` and `--derive` (the last
+reproduces the rows from the records and fixtures; the fixture carries both sha256 pairs). The
+fixture is 374 KB with 2,486 rows and twelve episodes; the record is 12 KB. Reading: LongMemEval-S is
+0.276 available with 86.1% retrieval-bound wrong answers; LoCoMo answerable is 0.348 available with
+89.4% retrieval-bound. Verdicts are falsifiable by row or episode perturbation; the module has 18
+tests and 100/100/100/100 coverage, and the gate has CI greps and a `pnpm check` entry.
+
+Full run: 546 files, 11,194 tests (11,191 passed, 3 skipped), coverage 99.89 / 99.62 / 99.95 / 99.89 lines / branches / functions / statements.
+Coupling ledger: 423 modules, 165,332 lines, eval 280 modules / 124,792 lines, 66 deferred, core coupled=0; `scripts/check-workflows.py` passes 16 files and `pnpm audit:vocabulary` reports 0 hits.

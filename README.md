@@ -860,11 +860,11 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `protocol` | 25 | 7,897 | **0** |
+| `protocol` | 25 | 7,922 | **0** |
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 85 | 23,651 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 279 | 124,079 | 62, each with a written reason |
+| `eval` | 280 | 124,792 | 62, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,185 | 4, each with a written reason |
