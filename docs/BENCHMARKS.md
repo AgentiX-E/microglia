@@ -1703,3 +1703,82 @@ normalisation) over the official full fixture and renders both packs from the sa
   the accuracy effect can only be measured by a paid dispatch on the same tasks. The gate reports
   gold-in-pack (a lexical oracle and a floor), not accuracy. The probe runs the lexical arm with a
   fresh store per task, not the shared-store hybrid ranking of R384.
+
+## R388 - Evidence coverage: the pack held the answer string, not the evidence
+
+R386's retrieved bucket was defined by the lexical oracle: the gold answer string appears somewhere
+in the rendered pack. On LongMemEval-S that bucket scores 0.6667 overall and 0.1212 on its
+multi-session stratum, below the 0.2063 of rows whose answer was never stored at all. R388 replays
+both R384 full records against the official fixtures and asks a different question: does the pack
+carry every session (LongMemEval-S `answer_session_ids`) or turn (LoCoMo `evidence`) the answer
+annotates? Every ingestion unit of the R384 arm is mapped back to its session or turn and each
+answerable row is split into `complete`, `partial` and `none` evidence.
+
+| lane | n | complete | partial | none | acc complete | acc partial | acc none | headroom |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LongMemEval-S | 500 | 112 (0.224) | 201 (0.402) | 187 (0.374) | 0.9643 | 0.2438 | 0.0695 | 62.43pp |
+| LoCoMo (answerable) | 1,540 | 1,054 (0.6844) | 196 (0.1273) | 290 (0.1883) | 0.7353 | 0.3673 | 0.1448 | 15.80pp |
+
+- **Evidence completeness dominates accuracy, not the gold string.** When the pack carries every
+  annotated gold unit, accuracy is 0.9643 on LongMemEval-S and 0.7353 on LoCoMo. Partial evidence
+  drops to 0.2438 and 0.3673; no evidence sits at 0.0695 and 0.1448. The `retrieved` rows that
+  score well are overwhelmingly the single-evidence ones: on LongMemEval-S 69 of 70 single-evidence
+  retrieved rows are correct (0.9857) against 23 of 68 multi-evidence retrieved rows (0.3382).
+- **The multi-session inversion is a pack-composition failure.** LongMemEval-S multi-session
+  annotates 2-5 evidence sessions per question; the session arm admits one 16,000-character session
+  chunk per pack, so 132 of 133 multi-session questions have incomplete evidence (complete share
+  0.0075) and retrieved accuracy is 0.1212. Knowledge-update is the same shape: 0 of 78 rows have
+  complete evidence. The pack shows one session, the model extrapolates the count, and it is wrong;
+  showing it less memory would not help, and showing it only the gold string never was the point.
+- **LoCoMo's multi-hop and open-domain gap is the same lever, weaker.** Complete evidence covers
+  86.44% of single-hop questions and 22.0% of multi-hop questions (28 of 96 open-domain). Among
+  retrieved LoCoMo rows, complete evidence is 488 rows at 0.9037 and incomplete evidence is 48 rows
+  at 0.5417.
+- **The lexical oracle over-credits short answers.** Retrieved LongMemEval-S rows whose normalised
+  gold is at most two characters score 0.3023 (43 rows) against 0.8316 for longer gold (95 rows);
+  LoCoMo is 0.6667 (9 rows) against 0.8748 (527 rows). A one-digit answer matches any session that
+  contains the token, so the R386 retrieved count is an upper bound on evidence retrieval.
+- **What this implies for the next lever.** The highest-yield zero-cost target is the memory unit:
+  session chunks are too coarse for multi-session aggregation, and the budget cannot hold two of
+  them. A turn-level or sub-session write (summary per session, or evidence-sized units) with a
+  larger effective unit count is the candidate; the paid R388 paired run measures the first-fit
+  renderer effect separately and is reported below.
+- **Gate.** `memory-evidence-coverage-gate` is a zero-call gate: 15 tests, 100/100/100/100 module
+  coverage, 18 falsifiable verdicts, `--check` recomputes the record byte for byte, `host-arms.yml`
+  greps the metric, both lane lines and `replicationVerified: true`. No model, embedding or network
+  call is made; every count recomputes from the committed R384 records and official full fixtures.
+
+### R388 paid validation - the fixed renderer on the first 45 LongMemEval-S tasks
+
+The first-fit rule was validated zero-call on packs (R387); R388 bought the accuracy effect with a
+paired dispatch. The first 45 LongMemEval-S tasks were re-run on the R384 arm
+(`cortex-notes-session-stem-time-hybrid`, memory-only, judge on) with the fixed renderer, so each
+task pairs against its own old prompt and answer in the R384 full record. The run completed 45 of 45
+tasks (`stop: completed`, ceilings respected) for an LLM bill of CNY 0.2131 and an embedding bill of
+CNY 2.9315 (8,629 inputs, 5,863,009 tokens).
+
+| paired reading | old renderer (R384) | first-fit (R388) |
+| --- | ---: | ---: |
+| tasks | 45 | 45 |
+| judge-correct | 14 (0.3111) | 15 (0.3333) |
+| empty packs | 12 | 1 |
+| prompt changed | - | 11 (all were old empty packs) |
+| changed-pack correct | 1 of 11 | 2 of 11 |
+| unchanged tasks (identical prompt hash) | 13 of 34 | 13 of 34 |
+
+- **Direction.** One task gained and none lost: `06db6396` (knowledge-update, gold `5`) had an empty
+  pack under the old rule and answered "not enough information"; with the first-fit head it answered
+  `5` correctly. The other 11 recovered packs did not change correctness, and the 34 tasks whose
+  prompt hash did not change had identical correctness (13 of 34). The paired change is +1/45
+  (+2.2pp), exact McNemar p = 1.0: a directional mechanism reading at n=45, not a significant gain.
+- **One old empty pack stays empty**: `10d9b85a`, whose four hits are all longer than the 16,000
+  character budget (the R387 gate's `headSkipMax` case).
+- **Every changed prompt admitted exactly one memory line** (one original session chunk, 7,333 to
+  15,906 characters) inside the same budget; no pack breached it.
+- **Band caveat.** R384 ran at 04:00 UTC off-peak; this dispatch ran around 09:16 UTC, inside the
+  rate card's peak band, so its LLM bill is about 3x the off-peak rate for the same work (CNY 0.2131
+  for 90 calls against CNY 0.0744 for the old 45 answers off-peak). Embedding is flat-rate.
+- **Honest boundary.** n=45 is 9% of the split and the change is one task; the 11 recovered packs are
+  not enough to estimate a small accuracy effect. The record is a paired harness reading, not a
+  leaderboard cell, and the old answers come from a different day, so answer-side variance is not
+  controlled beyond the 34 identical prompts (which were identical in correctness).

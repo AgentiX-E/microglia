@@ -5786,3 +5786,24 @@ LongMemEval-S tasks had one, accounting for every empty pack under the old rule.
 **pack-fit gate.** The zero-call R387 readback that renders both the old break pack and the fixed
 first-fit pack from the same lexical-arm hits on the official LongMemEval-S fixture and reports
 recovered packs, gold-in-pack and budget compliance.
+
+**evidence coverage (complete / partial / none).** R388's split of an answerable task by whether the
+retrieved pack carries every annotated gold evidence unit: `complete` means every session
+(LongMemEval-S `answer_session_ids`) or turn (LoCoMo `evidence`) is represented by its ingestion unit
+id in the pack, `partial` means some, `none` means none. Complete evidence rows score 0.9643
+(LongMemEval-S) and 0.7353 (LoCoMo) against 0.2438 / 0.3673 for partial evidence.
+
+**evidence-coverage gate.** The zero-call R388 readback (`memory-evidence-coverage-gate`) that maps
+each R384 arm ingestion unit back to its session or turn, derives the coverage split from the
+official full fixtures and committed records, and reports accuracy by coverage plus the short-gold
+oracle contrast. It calls no model, embedding or network.
+
+**short-gold over-credit.** The lexical oracle's tendency to count a one- or two-character gold
+answer as retrieved whenever the token appears anywhere in the pack: retrieved LongMemEval-S rows
+with a short gold score 0.3023 against 0.8316 for longer gold. R386's retrieved count is therefore
+an upper bound on evidence retrieval.
+
+**paired first-fit validation (R388).** The paid re-dispatch of the first 45 LongMemEval-S tasks on
+the R384 arm with the fixed renderer, paired task by task against the R384 record: 12 empty packs
+become 1, 11 prompts change, correctness moves from 14 to 15 of 45 (one gained, none lost) for an
+LLM bill of CNY 0.2131 and an embedding bill of CNY 2.9315 at the peak band.

@@ -1410,6 +1410,12 @@ jobs:
           grep -qF 'metric: memory-pack-fit@head-skip/1' "$RUNNER_TEMP/pack-fit.txt"
           grep -qF 'lane longmemeval-s: n=500 breakEmpty=136 fitEmpty=9 breakUnits=383 fitUnits=518 breakAvailable=138 fitAvailable=156 emptyRecovered=127 goldRecovered=18 availabilityGainPp=3.6 headSkips=225' "$RUNNER_TEMP/pack-fit.txt"
           grep -qF 'replicationVerified: true' "$RUNNER_TEMP/pack-fit.txt"
+          pnpm eval:memory-evidence-coverage-gate -- --check --record poc-memory-evidence-coverage-r388
+          pnpm eval:memory-evidence-coverage-gate -- --record poc-memory-evidence-coverage-r388 | tee "$RUNNER_TEMP/evidence-coverage.txt"
+          grep -qF 'metric: memory-evidence-coverage@gold-units-in-pack/1' "$RUNNER_TEMP/evidence-coverage.txt"
+          grep -qF 'lane longmemeval-s: n=500 complete=112 (0.224) partial=201 (0.402) none=187 (0.374) correct=170 (0.34) accComplete=0.9643 accPartial=0.2438 accNone=0.0695 headroom=62.43pp retrieved=138 retrievedComplete=71 retrievedPartial=64 accRetrievedShort=0.3023 accRetrievedLong=0.8316 multiEvidence=324 multiEvidenceCompleteShare=0.0031' "$RUNNER_TEMP/evidence-coverage.txt"
+          grep -qF 'lane locomo10: n=1540 complete=1054 (0.6844) partial=196 (0.1273) none=290 (0.1883) correct=889 (0.5773) accComplete=0.7353 accPartial=0.3673 accNone=0.1448 headroom=15.8pp retrieved=536 retrievedComplete=488 retrievedPartial=15 accRetrievedShort=0.6667 accRetrievedLong=0.8748 multiEvidence=409 multiEvidenceCompleteShare=0.2494' "$RUNNER_TEMP/evidence-coverage.txt"
+          grep -qF 'replicationVerified: true' "$RUNNER_TEMP/evidence-coverage.txt"
 
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they

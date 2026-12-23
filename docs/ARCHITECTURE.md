@@ -10150,3 +10150,29 @@ lines, eval 282 modules / 125,899 lines, core coupled=0; README layer table upda
 125,899.
 
 Full run: 548 files, 11,226 tests (11,223 passed, 3 skipped), coverage 99.9 / 99.62 / 99.95 / 99.9 lines / branches / functions / statements.
+
+## R388 - Evidence coverage: joining annotated gold units to the pack
+
+The R386 retrieval-gap gate answers whether the gold string was written and retrieved. R388 adds the
+next readback beside it: whether the pack carried every session (LongMemEval-S `answer_session_ids`)
+or turn (LoCoMo `evidence`) the answer annotates. `eval/memory-evidence-coverage-gate.ts` derives
+one row per task from the R384 full records and the official fixtures, mapping every ingestion unit
+of the arm back to its session or turn and splitting each answerable row into `complete`, `partial`
+or `none` coverage, joined to the recorded correctness and the short-gold (<= 2 characters) flag.
+
+The module is pure: no store, model, embedding or network call. `eval/bin/memory-evidence-coverage-gate.ts`
+supports `--write`, `--check` and `--derive`; the committed fixture is
+`eval/fixtures/memory-evidence-coverage-gate.json` (2,486 rows) and the record is
+`eval/results/poc-memory-evidence-coverage-r388.json`. Eighteen verdicts are falsifiable one at a
+time and `replicationVerified` is their conjunction; `host-arms.yml` greps the metric, both lane
+lines and the verdict, and `ci.yml` / `pnpm check` mirror the `--check`. The readback shows that
+complete-evidence rows score 0.9643 (LongMemEval-S) and 0.7353 (LoCoMo) against 0.2438 / 0.3673 for
+partial evidence, and that LongMemEval-S multi-session is almost never complete (1 of 133) because a
+single 16,000-character session chunk consumes the pack budget.
+
+The R388 paid validation (`eval/results/poc-memory-lane-firstfit-r388.json`) re-ran the first 45
+LongMemEval-S tasks on the same arm as the R384 record with the fixed renderer; each task pairs
+against its own R384 prompt and answer. `memory-lane-firstfit-pair.test.ts` binds the reading to
+both records: 45/45 completed, 12 -> 1 empty packs, 11 prompt changes (each admitting exactly one
+line), 14 -> 15 correct (one gained, none lost), and the recorded spend. The paired change is a
+directional mechanism reading at n=45, not a significant gain.
