@@ -1,0 +1,789 @@
+{
+  "schema": "microglia.memory-polarity-read-gate/1",
+  "metric": "memory-polarity-read@knowledge-update/1",
+  "source": {
+    "path": "eval/fixtures/memory-polarity-read-gate.json",
+    "sha256": "a79897ff753595d72e3db2323f2229905869c672bd9b5d52e1372465474b61ea"
+  },
+  "config": {
+    "stratum": "knowledge-update",
+    "headLines": 3
+  },
+  "sources": [
+    {
+      "arm": "window",
+      "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+      "recordSha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+      "fixture": "longmemeval-full.json",
+      "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+      "derivedBy": "pnpm eval:memory-polarity-read-gate -- --derive"
+    }
+  ],
+  "rows": [
+    {
+      "id": "6a1eabeb",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "6aeb4375",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "830ce83f",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 5,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "852ce960",
+      "polarity": "current",
+      "correct": false,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "945e3d21",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 4,
+      "moved": true
+    },
+    {
+      "id": "d7c942c3",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 10,
+      "rankAfter": 10,
+      "moved": true
+    },
+    {
+      "id": "71315a70",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "89941a93",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "ce6d2d27",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "9ea5eabc",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "07741c44",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "a1eacc2a",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 4,
+      "rankAfter": 6,
+      "moved": true
+    },
+    {
+      "id": "184da446",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "031748ae",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "4d6b87c8",
+      "polarity": "current",
+      "correct": false,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 3,
+      "moved": true
+    },
+    {
+      "id": "0f05491a",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "08e075c7",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "f9e8c073",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "41698283",
+      "polarity": "current",
+      "correct": false,
+      "goldInPack": true,
+      "rankBefore": 4,
+      "rankAfter": 3,
+      "moved": true
+    },
+    {
+      "id": "2698e78f",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "b6019101",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "45dc21b6",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "5a4f22c0",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 4,
+      "moved": true
+    },
+    {
+      "id": "6071bd76",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "e493bb7c",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "618f13b2",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 4,
+      "rankAfter": 5,
+      "moved": true
+    },
+    {
+      "id": "72e3ee87",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "c4ea545c",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "01493427",
+      "polarity": "current",
+      "correct": false,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "6a27ffc2",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "2133c1b5",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "18bc8abd",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "db467c8c",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "7a87bd0c",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "e61a7584",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "1cea1afa",
+      "polarity": "current",
+      "correct": false,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "ed4ddc30",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "8fb83627",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "b01defab",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 9,
+      "rankAfter": 9,
+      "moved": true
+    },
+    {
+      "id": "22d2cb42",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "0e4e4c46",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "4b24c848",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "7e974930",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "603deb26",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "59524333",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 2,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "5831f84d",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "eace081b",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 4,
+      "rankAfter": 3,
+      "moved": true
+    },
+    {
+      "id": "affe2881",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 7,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "50635ada",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "e66b632c",
+      "polarity": "past",
+      "correct": false,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "0ddfec37",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 3,
+      "moved": true
+    },
+    {
+      "id": "f685340e",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "cc5ded98",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "dfde3500",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "69fee5aa",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "7401057b",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 5,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "cf22b7bf",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "a2f3aa27",
+      "polarity": "current",
+      "correct": false,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "c7dc5443",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 7,
+      "rankAfter": 7,
+      "moved": true
+    },
+    {
+      "id": "06db6396",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 6,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "3ba21379",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 2,
+      "moved": true
+    },
+    {
+      "id": "9bbe84a2",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "10e09553",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "dad224aa",
+      "polarity": "current",
+      "correct": false,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "ba61f0b9",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "42ec0761",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 11,
+      "rankAfter": 11,
+      "moved": true
+    },
+    {
+      "id": "5c40ec5b",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 1,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "c6853660",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "26bdc477",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": true,
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "moved": true
+    },
+    {
+      "id": "0977f2af",
+      "polarity": "past",
+      "correct": false,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "6aeb4375_abs",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "031748ae_abs",
+      "polarity": "past",
+      "correct": false,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "2698e78f_abs",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "2133c1b5_abs",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "0ddfec37_abs",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "f685340e_abs",
+      "polarity": "current",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "89941a94",
+      "polarity": "past",
+      "correct": true,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    },
+    {
+      "id": "07741c45",
+      "polarity": "current",
+      "correct": false,
+      "goldInPack": false,
+      "rankBefore": 0,
+      "rankAfter": 0,
+      "moved": true
+    }
+  ],
+  "readings": {
+    "n": 78,
+    "lines": 816,
+    "datedLines": 816,
+    "injected": 78,
+    "goldInPack": 62,
+    "top1Before": 26,
+    "top1After": 36,
+    "top3Before": 50,
+    "top3After": 54,
+    "mrrBefore": 0.4934,
+    "mrrAfter": 0.5852,
+    "improved": 26,
+    "worsened": 13,
+    "byPolarity": {
+      "past": {
+        "n": 13,
+        "goldInPack": 7,
+        "top1Before": 3,
+        "top1After": 5,
+        "top3Before": 7,
+        "top3After": 6,
+        "mrrBefore": 0.3462,
+        "mrrAfter": 0.4423
+      },
+      "current": {
+        "n": 65,
+        "goldInPack": 55,
+        "top1Before": 23,
+        "top1After": 31,
+        "top3Before": 43,
+        "top3After": 48,
+        "mrrBefore": 0.5229,
+        "mrrAfter": 0.6138
+      }
+    }
+  },
+  "verdicts": {
+    "datedParsingComplete": true,
+    "everyQuestionFramed": true,
+    "framePolarityMatched": true,
+    "contentPreserved": true,
+    "goldAvailabilityPreserved": true,
+    "aggregateHeadImproved": true,
+    "mrrImproved": true,
+    "replicationVerified": true
+  },
+  "reference": [
+    "Official LongMemEval-S full fixture (sha256 fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211), knowledge-update stratum of 78 tasks.",
+    "Committed full-split record of the R391 LongMemEval-S window arm (eval/results/poc-memory-lane-full-lme-window-r391.json).",
+    "Read policy: memory/polarity-read.ts — questionPolarity, parsePolarityPackLines, polarityReadPack, polarityFrame.",
+    "Gold-bearing line: the first evidence line whose pronoun- and article-invariant normalisation contains the gold value (memory-time-polarity-gate.valueMatches)."
+  ],
+  "notes": [
+    "This gate replays the product read-side polarity policy over the recorded window-arm packs; it makes no model, embedding or network call.",
+    "A rank is the 1-based position of the first gold-bearing evidence line among the pack lines; mrr is the mean reciprocal rank over all 78 rows, absent gold counting zero."
+  ],
+  "limitations": [
+    "the gold-bearing rank is a retrieval-readout of the recorded R391 window arm packs, not an answer accuracy; the answer effect is a paid pairing",
+    "the policy promotes dated notes that share a content word with the question, so a gold note with no lexical overlap can move down; those rows are counted as worsened, not filtered out",
+    "the packs are the R391 window arm's recorded render; a different retriever, budget or ingestion granularity changes the rank baseline and is not measured here",
+    "the frame raises the pole preference in the prompt; whether the LLM follows it is not observable offline and stays a paid readback"
+  ]
+}

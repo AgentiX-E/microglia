@@ -202,6 +202,7 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-window-stem-time',
       'cortex-notes-window-stem-concise-time',
       'cortex-notes-window-stem-time-hybrid-pre32',
+      'cortex-notes-window-stem-time-polarity',
     ]);
     expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
       weight: 0.5,
@@ -234,6 +235,17 @@ describe('memory arm presets and limitations', () => {
       prefilter: { k: 32 },
     });
     expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time-hybrid-pre32')).toBe(true);
+    expect(cortexArmPresetOf('cortex-notes-window-stem-time-polarity')).toEqual({
+      name: 'cortex-notes-window-stem-time-polarity',
+      granularity: 'window',
+      stemming: true,
+      limit: 16,
+      maxChars: 16000,
+      evidence: 'memory-only',
+      time: true,
+      polarityRead: true,
+    });
+    expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time-polarity')).toBe(false);
     expect(laneChunkId('t', 7)).toBe('t#m0007');
   });
 
@@ -259,6 +271,16 @@ describe('memory arm presets and limitations', () => {
     expect(prefiltered[prefiltered.length - 1]).toBe(
       "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 time=normalized semantic=hybrid(embedding-3,weight=0.5) prefilter=lexical-top32",
     );
+    const polarity = memoryArmLimitations('cortex-notes-window-stem-time-polarity');
+    expect(polarity.join(' ')).toContain(
+      "read-side polarity policy: the question's temporal frame is detected (past or current), up to three dated notes sharing a content word with the question are rendered first in the order that pole names, and one frame line states the preference; ingestion, retrieval and the retrieved rows are unchanged",
+    );
+    expect(polarity[polarity.length - 1]).toBe(
+      "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 time=normalized read=polarity",
+    );
+    const nonPolarity = memoryArmLimitations('cortex-notes-window-stem-time');
+    expect(nonPolarity.join(' ')).not.toContain('read-side polarity policy');
+    expect(nonPolarity[nonPolarity.length - 1]).not.toContain('read=polarity');
     const windowTime = memoryArmLimitations('cortex-notes-window-stem-time');
     expect(windowTime.join(' ')).toContain(
       'the cortex arm ingests one verbatim memory item per 1,600-character window of a transcript session, packing consecutive turns without splitting a turn or crossing a session (no model call)',
@@ -615,6 +637,62 @@ describe('the prefiltered semantic arm', () => {
         embedder: { model: 'embedding-3', embed: () => Promise.resolve([]) },
       }),
     ).rejects.toThrow('prefilter k must be a positive integer');
+  });
+});
+
+
+describe('the polarity-read arm', () => {
+  function polarityTask(question: string): LongMemEvalTask {
+    return lmeTask({
+      id: 'q-polarity',
+      question,
+      answer: 'in a shoe rack in my closet',
+      history: [
+        { role: 'user', content: 'I keep my old sneakers under my bed.', at: '2023/05/01 (Mon) 10:00', sessionId: 's1' },
+        { role: 'user', content: 'I moved my old sneakers into a shoe rack in my closet.', at: '2023/05/09 (Tue) 10:00', sessionId: 's2' },
+      ],
+    });
+  }
+
+  it('opens without an embedder and moves the latest matching note to the head for a current question', async () => {
+    const storage = new InMemoryCortexStorage();
+    const preset = cortexArmPresetOf('cortex-notes-window-stem-time-polarity')!;
+    const arm = await openCortexLaneArm({ storage, preset });
+    try {
+      expect(arm.name).toBe('cortex-notes-window-stem-time-polarity');
+      expect(arm.evidence).toBe('memory-only');
+      const pack = await arm.packFor(polarityTask('Where are my old sneakers now?'));
+      const lines = pack.rendered.split('\n');
+      expect(lines[0]).toContain('prefer the later one');
+      expect(lines[1]).toContain('shoe rack in my closet');
+      expect(lines).toHaveLength(3);
+    } finally {
+      await arm.close();
+    }
+  });
+
+  it('moves the earliest matching note to the head for a past question', async () => {
+    const storage = new InMemoryCortexStorage();
+    const arm = await openCortexLaneArm({ storage, preset: cortexArmPresetOf('cortex-notes-window-stem-time-polarity') });
+    try {
+      const pack = await arm.packFor(polarityTask('Where did I originally keep my old sneakers?'));
+      const lines = pack.rendered.split('\n');
+      expect(lines[0]).toContain('prefer the earlier one');
+      expect(lines[1]).toContain('under my bed');
+    } finally {
+      await arm.close();
+    }
+  });
+
+  it('leaves the default window arm frame-free and unchanged', async () => {
+    const storage = new InMemoryCortexStorage();
+    const arm = await openCortexLaneArm({ storage, preset: cortexArmPresetOf('cortex-notes-window-stem-time') });
+    try {
+      const pack = await arm.packFor(polarityTask('Where are my old sneakers now?'));
+      expect(pack.rendered).not.toContain('Time frame:');
+    } finally {
+      await arm.close();
+    }
   });
 });
 

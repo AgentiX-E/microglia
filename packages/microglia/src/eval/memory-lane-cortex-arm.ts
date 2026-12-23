@@ -50,6 +50,7 @@ import {
   CortexJournal,
   EmbeddedMemory,
   MemoryJournal,
+  polarityReadPack,
   type CortexStorage,
   type MemoryEmbedder,
   type MemoryPort,
@@ -153,6 +154,8 @@ export type CortexArmPreset = {
   readonly semantic?: CortexArmSemantic;
   /** Embed only the lexical top-k shortlist; requires `semantic` and a granularity whose chunks it names. */
   readonly prefilter?: CortexArmPrefilter;
+  /** Read the pack at the temporal pole the question names (memory/polarity-read): reorder + frame line. */
+  readonly polarityRead?: boolean;
 };
 
 /**
@@ -198,6 +201,12 @@ export type CortexArmPreset = {
  * 0.5, and embeds only the stemmed BM25 top-32 shortlist the lexical prefilter gate measured at
  * 0.9652 evidence recall for 9.69% of the pool's characters, so the full-split pairing pays a
  * shortlist's embedding bill rather than the whole pool's.
+ *
+ * The R395 arm keeps the LongMemEval-S window default and turns on the read-side polarity policy:
+ * `cortex-notes-window-stem-time-polarity` reads the question's temporal frame (past or current),
+ * moves the top three dates notes that share a content word with the question to the head in the
+ * order the pole names, and renders one frame line above them. Ingestion, retrieval depth, budget
+ * and the retrieved rows are the default arm's; the polarity read is the only change.
  */
 export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
@@ -220,6 +229,7 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-window-stem-time', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true },
   { name: 'cortex-notes-window-stem-concise-time', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', style: 'concise', time: true },
   { name: 'cortex-notes-window-stem-time-hybrid-pre32', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' }, prefilter: { k: 32 } },
+  { name: 'cortex-notes-window-stem-time-polarity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: true },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */
@@ -258,6 +268,7 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
       : ` semantic=${preset.semantic.weight === 1 ? 'dense' : 'hybrid'}(${preset.semantic.embeddingModel},weight=${String(preset.semantic.weight)})`;
   const prefilterPart =
     preset.prefilter === undefined ? '' : ` prefilter=lexical-top${String(preset.prefilter.k)}`;
+  const polarityPart = preset.polarityRead === true ? ' read=polarity' : '';
   return fullTreatment([
     preset.granularity === 'session'
       ? EXTRACTION_SESSION
@@ -277,8 +288,13 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
       : [
           `only the stemmed lexical top-${String(preset.prefilter.k)} window shortlist of the task's own cortex store is ingested into the embedding store, so the embedding bill follows the shortlist width; a chunk ranked below the shortlist cannot be recovered by cosine`,
         ]),
+    ...(preset.polarityRead === true
+      ? [
+          'read-side polarity policy: the question\'s temporal frame is detected (past or current), up to three dated notes sharing a content word with the question are rendered first in the order that pole names, and one frame line states the preference; ingestion, retrieval and the retrieved rows are unchanged',
+        ]
+      : []),
     TREATMENT_LIMITATION,
-    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${windowCharsPart}${stylePart}${timePart}${semanticPart}${prefilterPart}`,
+    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${windowCharsPart}${stylePart}${timePart}${semanticPart}${prefilterPart}${polarityPart}`,
   ], fullSplit);
 }
 
@@ -508,6 +524,8 @@ export type CortexLanePackOptions = {
   readonly granularity?: LaneGranularity;
   /** Whether the store's statements were normalised against each turn's timestamp. */
   readonly time?: boolean;
+  /** Read the rendered pack at the question's temporal pole (memory/polarity-read). */
+  readonly polarityRead?: boolean;
 };
 
 /** The id one ingestion unit carries: namespace-carrying so two tasks never collide. */
@@ -601,10 +619,12 @@ export async function cortexLanePack(
   });
   const hits = first;
   const window = options.window ?? 0;
-  if (window > 0 && (options.granularity ?? 'turn') === 'turn') {
-    return renderWindowedPack(task, hits, window, maxChars, options.time === true);
-  }
-  return renderPackHits(hits, maxChars);
+  const pack =
+    window > 0 && (options.granularity ?? 'turn') === 'turn'
+      ? renderWindowedPack(task, hits, window, maxChars, options.time === true)
+      : renderPackHits(hits, maxChars);
+  if (options.polarityRead !== true) return pack;
+  return { rendered: polarityReadPack(pack.rendered, task.question), ids: pack.ids };
 }
 
 /** The seam the dispatch drives: a named arm that answers the pack for each task, and can close. */
@@ -690,6 +710,7 @@ export async function openCortexLaneArm(options: OpenCortexLaneArmOptions): Prom
         granularity: preset.granularity,
         ...(preset.window === undefined ? {} : { window: preset.window }),
         ...(preset.time === true ? { time: true } : {}),
+        ...(preset.polarityRead === true ? { polarityRead: true } : {}),
       });
     },
     close: async () => {
