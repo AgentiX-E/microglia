@@ -777,7 +777,52 @@ export type MemoryLaneDispatchOptions = {
   readonly arm?: MemoryLaneArm;
   /** Read after the loop so embedding usage from the pack builder lands in the same record. */
   readonly embedding?: () => DispatchEmbeddingInput | undefined;
+  /** Tasks in flight at once; absent or 1 keeps the sequential dispatch every earlier record used. */
+  readonly concurrency?: number;
 };
+
+/** A positive integer pool width; refuses anything else rather than silently serializing it. */
+export function checkedMemoryConcurrency(value: number | undefined): number {
+  const concurrency = value ?? 1;
+  if (!Number.isInteger(concurrency) || concurrency < 1) {
+    throw new RangeError('concurrency must be a positive integer');
+  }
+  return concurrency;
+}
+
+/**
+ * Upper allowance, in characters, for the candidate reply a judge prompt embeds.
+ *
+ * The judge prompt is built from the task plus the model's parsed answer, whose length is bounded by
+ * the answer token allowance rather than known before the call. Reserving this much keeps a
+ * concurrent wave's pre-call ceiling check an upper bound; a reply longer than this allowance is
+ * refused rather than allowed to spend past a reservation the ceiling counted.
+ */
+export const JUDGE_REPLY_BOUND_CHARS = 65_536;
+
+function turnFromReply(reply: ChatReply, band: RateBand): DispatchTurnInput {
+  return {
+    reply: reply.text,
+    usage: {
+      promptTokens: reply.promptTokens,
+      cachedTokens: reply.cachedTokens,
+      completionTokens: reply.completionTokens,
+    },
+    band,
+    calls: reply.attempts,
+  };
+}
+
+type JudgeReservation = {
+  readonly maxChars: number;
+  readonly cny: number;
+};
+
+function judgeReservation(task: LongMemEvalTask, model: string): JudgeReservation {
+  const baseChars = longMemEvalJudgePrompt(task, { text: '' }).length;
+  const maxChars = baseChars + JUDGE_REPLY_BOUND_CHARS;
+  return { maxChars, cny: worstCaseCallCny(maxChars, MEMORY_LANE_JUDGE_MAX_TOKENS, model) };
+}
 
 /**
  * Run one lane against a real client, under the ceiling, and return the record.
@@ -801,8 +846,10 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
   const arm = options.arm ?? EMPTY_ARM;
   const evidence = arm.evidence ?? 'transcript';
   const style = answerStyleOf(arm.name);
+  const concurrency = checkedMemoryConcurrency(options.concurrency);
   const raw: RawDispatchItem[] = [];
   let stop: DispatchStop = 'completed';
+  if (concurrency === 1) {
   for (const task of tasks.slice(0, planned)) {
     const pack = await arm.packFor(task);
     const prompt = lanePrompt(lane, task, pack, evidence, style);
@@ -859,6 +906,122 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
       judge = turnOf(judgeBefore, options.client.usage, judgeReply, bandOf(options.now()));
     }
     raw.push(entry(answer, judge));
+  }
+  } else {
+    let reservedCny = 0;
+    let reservedCalls = 0;
+    for (let start = 0; start < planned && stop === 'completed'; start += concurrency) {
+      const wave = tasks.slice(start, Math.min(start + concurrency, planned));
+      const packs = await Promise.all(wave.map((task) => arm.packFor(task)));
+      type Accepted = {
+        readonly task: MemoryLaneTask;
+        readonly pack: MemoryLanePack;
+        readonly prompt: string;
+        readonly judgeRes?: JudgeReservation;
+      };
+      const accepted: Accepted[] = [];
+      let waveStop: DispatchStop | undefined;
+      for (let index = 0; index < wave.length; index += 1) {
+        const task = wave[index]!;
+        const pack = packs[index]!;
+        const prompt = lanePrompt(lane, task, pack, evidence, style);
+        const neededCalls = options.judge ? 2 : 1;
+        if (options.client.stats.calls + reservedCalls + neededCalls > ceiling.calls) {
+          waveStop = 'call-ceiling';
+          break;
+        }
+        const judgeRes =
+          options.judge && task.benchmark === LONG_MEM_EVAL_LANE
+            ? judgeReservation(task as LongMemEvalTask, model)
+            : undefined;
+        const worst =
+          worstCaseCallCny(prompt.length, MEMORY_LANE_ANSWER_MAX_TOKENS, model) +
+          (judgeRes === undefined ? 0 : judgeRes.cny);
+        if (spentCny(options.client, model) + reservedCny + worst > ceiling.cny) {
+          waveStop = 'cost-ceiling';
+          break;
+        }
+        reservedCny += worst;
+        reservedCalls += neededCalls;
+        accepted.push({ task, pack, prompt, ...(judgeRes === undefined ? {} : { judgeRes }) });
+      }
+      if (accepted.length === 0) {
+        stop = waveStop ?? 'completed';
+        break;
+      }
+      const answers = await Promise.all(
+        accepted.map(async (entry) => {
+          const reply = await budgetedChat(options.client, entry.prompt, MEMORY_LANE_ANSWER_MAX_TOKENS);
+          return reply === undefined ? undefined : { reply, band: bandOf(options.now()) };
+        }),
+      );
+      const answered: {
+        readonly answer: DispatchTurnInput;
+        readonly candidate: ReturnType<typeof parseMemoryLaneCandidate>;
+      }[] = [];
+      for (let index = 0; index < accepted.length; index += 1) {
+        const landed = answers[index];
+        if (landed === undefined) {
+          stop = 'call-ceiling';
+          break;
+        }
+        answered.push({
+          answer: turnFromReply(landed.reply, landed.band),
+          candidate: parseMemoryLaneCandidate(landed.reply.text),
+        });
+      }
+      const judgePlans: { readonly index: number; readonly prompt: string }[] = [];
+      if (options.judge) {
+        for (let index = 0; index < answered.length; index += 1) {
+          const candidate = answered[index]!.candidate;
+          if (candidate === undefined) continue;
+          const entry = accepted[index]!;
+          const judgePrompt = longMemEvalJudgePrompt(entry.task as LongMemEvalTask, candidate);
+          if (judgePrompt.length > entry.judgeRes!.maxChars) {
+            throw new RangeError(
+              `dispatch item ${entry.task.id}: judge prompt exceeds the reserved bound`,
+            );
+          }
+          judgePlans.push({ index, prompt: judgePrompt });
+        }
+      }
+      const judgeReplies = await Promise.all(
+        judgePlans.map(async (plan) => {
+          const reply = await budgetedChat(options.client, plan.prompt, MEMORY_LANE_JUDGE_MAX_TOKENS);
+          return reply === undefined ? undefined : { reply, band: bandOf(options.now()) };
+        }),
+      );
+      const judged = new Map<number, DispatchTurnInput>();
+      let judgeFailedAt: number | undefined;
+      for (let index = 0; index < judgePlans.length; index += 1) {
+        const landed = judgeReplies[index];
+        const plan = judgePlans[index]!;
+        if (landed === undefined) {
+          judgeFailedAt = plan.index;
+          stop = 'call-ceiling';
+          break;
+        }
+        judged.set(plan.index, turnFromReply(landed.reply, landed.band));
+      }
+      for (let index = 0; index < answered.length; index += 1) {
+        const entry = accepted[index]!;
+        const judgeTurn = judged.get(index);
+        raw.push({
+          taskId: entry.task.id,
+          answer: answered[index]!.answer,
+          ...(arm.name === DISPATCH_ARM_EMPTY ? {} : { pack: entry.pack }),
+          ...(judgeTurn === undefined ? {} : { judge: judgeTurn }),
+        });
+        if (judgeFailedAt === index) break;
+      }
+      reservedCny = 0;
+      reservedCalls = 0;
+      if (stop !== 'completed') break;
+      if (waveStop !== undefined) {
+        stop = waveStop;
+        break;
+      }
+    }
   }
   return buildMemoryLaneDispatchRecord(
     {

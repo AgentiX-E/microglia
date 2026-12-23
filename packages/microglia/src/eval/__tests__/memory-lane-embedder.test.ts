@@ -127,4 +127,25 @@ describe('the budgeted memory-lane embedder', () => {
       }),
     ).toThrow('embedding ceiling must be a positive number');
   });
+  it('serializes concurrent cache misses so one text is bought once', async () => {
+    let calls = 0;
+    let release: (() => void) | undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const budgeted = createBudgetedEmbedder({
+      model: 'embedding-3',
+      embed: async (texts) => {
+        calls += 1;
+        await gate;
+        return texts.map((text) => [text.length]);
+      },
+      meter: meterOf(0),
+    });
+    const first = budgeted.embedder.embed(['same']);
+    const second = budgeted.embedder.embed(['same']);
+    release?.();
+    await expect(Promise.all([first, second])).resolves.toEqual([[[4]], [[4]]]);
+    expect(calls).toBe(1);
+  });
 });

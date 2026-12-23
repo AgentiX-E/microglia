@@ -11,11 +11,13 @@ import {
   LANE_DISPATCH_METRIC,
   LANE_DISPATCH_SCHEMA,
   buildLaneDispatchRecord,
+  checkedConcurrency,
   dispatchLane,
   laneDispatchLaneOf,
   laneDispatchLimitations,
   laneDispatchLines,
   replayLaneDispatch,
+  turnFromReply,
   type LaneDispatchLane,
   type LaneDispatchRecord,
   type LaneDispatchSpec,
@@ -529,3 +531,183 @@ describe('live dispatch under a ceiling', () => {
     );
   });
 });
+
+describe('concurrent lane dispatch', () => {
+  it('validates the pool width and maps a reply without a shared usage delta', () => {
+    expect(checkedConcurrency(undefined)).toBe(1);
+    expect(checkedConcurrency(4)).toBe(4);
+    expect(() => checkedConcurrency(0)).toThrow('concurrency must be a positive integer');
+    expect(() => checkedConcurrency(1.5)).toThrow('concurrency must be a positive integer');
+    expect(
+      turnFromReply(
+        {
+          text: 'tea',
+          tokens: 3,
+          promptTokens: 2,
+          cachedTokens: 1,
+          completionTokens: 0,
+          attempts: 2,
+        },
+        'peak',
+      ),
+    ).toEqual({
+      reply: 'tea',
+      usage: { promptTokens: 2, cachedTokens: 1, completionTokens: 0 },
+      band: 'peak',
+      calls: 2,
+    });
+  });
+
+  it('keeps fixture order and byte-identical records across pool widths', async () => {
+    const sequential = await (async () => {
+      let record: LaneDispatchRecord | undefined;
+      await withProvider(
+        (_prompt, index) => successBody(goldReply('judgebench', index)),
+        async (url) => {
+          record = await dispatchLane({
+            lane: 'judgebench',
+            fixtureText: FIXTURES.judgebench,
+            client: clientAt(url, OFF_PEAK),
+            now: () => OFF_PEAK,
+            model: 'deepseek-flash',
+            ceiling: { calls: 10, cny: 3 },
+            limit: 3,
+          });
+        },
+      );
+      return record!;
+    })();
+    let record: LaneDispatchRecord | undefined;
+    await withProvider(
+      (prompt, index) => successBody(goldReply('judgebench', promptIndex(prompt))),
+      async (url) => {
+        record = await dispatchLane({
+          lane: 'judgebench',
+          fixtureText: FIXTURES.judgebench,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          ceiling: { calls: 10, cny: 3 },
+          limit: 3,
+          concurrency: 3,
+        });
+      },
+    );
+    expect(record).toEqual(sequential);
+    expect(record!.dispatched).toBe(3);
+    expect(record!.totals.correct).toBe(3);
+  });
+
+  it('stops a wave at the call ceiling and at the cost ceiling without a hole', async () => {
+    await withProvider(
+      () => successBody('Output (a)'),
+      async (url) => {
+        const callLimited = await dispatchLane({
+          lane: 'judgebench',
+          fixtureText: FIXTURES.judgebench,
+          client: clientAt(url, OFF_PEAK, { maxCalls: 10 }),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          ceiling: { calls: 2, cny: 3 },
+          limit: 3,
+          concurrency: 2,
+        });
+        expect(callLimited.stop).toBe('call-ceiling');
+        expect(callLimited.dispatched).toBe(2);
+        expect(callLimited.totals.calls).toBe(2);
+      },
+    );
+    await withProvider(
+      () => successBody('Output (a)'),
+      async (url) => {
+        const tiny = await dispatchLane({
+          lane: 'judgebench',
+          fixtureText: FIXTURES.judgebench,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          ceiling: { calls: 10, cny: 0.000001 },
+          limit: 1,
+          concurrency: 2,
+        });
+        expect(tiny.stop).toBe('cost-ceiling');
+        expect(tiny.dispatched).toBe(0);
+      },
+    );
+    const prompt = buildLaneDispatchRecord(
+      specFor('judgebench', { limit: 1 }),
+      FIXTURES.judgebench,
+      [raw(judgeBenchTasks(JSON.parse(FIXTURES.judgebench) as unknown)[0]!.id, 'Output (a)')],
+      'completed',
+    ).items[0]!.promptSha256;
+    expect(prompt).toHaveLength(64);
+    const firstWorst = worstCaseCallCny(
+      lanePromptForTest('judgebench', 0).length,
+      4096,
+      'deepseek-flash',
+    );
+    await withProvider(
+      () => successBody('Output (a)'),
+      async (url) => {
+        const costLimited = await dispatchLane({
+          lane: 'judgebench',
+          fixtureText: FIXTURES.judgebench,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          ceiling: { calls: 10, cny: firstWorst * 1.5 },
+          limit: 2,
+          concurrency: 2,
+        });
+        expect(costLimited.stop).toBe('cost-ceiling');
+        expect(costLimited.dispatched).toBe(1);
+        expect(costLimited.verdicts.ceilingRespected).toBe(true);
+      },
+    );
+  });
+
+  it('records the completed prefix when the client budget refuses one member of a wave', async () => {
+    await withProvider(
+      () => successBody('Output (a)'),
+      async (url) => {
+        const record = await dispatchLane({
+          lane: 'judgebench',
+          fixtureText: FIXTURES.judgebench,
+          client: clientAt(url, OFF_PEAK, { maxCalls: 1 }),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          ceiling: { calls: 10, cny: 3 },
+          limit: 2,
+          concurrency: 2,
+        });
+        expect(record.stop).toBe('call-ceiling');
+        expect(record.dispatched).toBe(1);
+        expect(record.items[0]!.id).toBe(judgeBenchTasks(JSON.parse(FIXTURES.judgebench) as unknown)[0]!.id);
+      },
+    );
+  });
+});
+
+function promptIndex(prompt: string): number {
+  const tasks = judgeBenchTasks(JSON.parse(FIXTURES.judgebench) as unknown);
+  return tasks.findIndex((task) => prompt.includes(task.question));
+}
+
+function lanePromptForTest(lane: LaneDispatchLane, index: number): string {
+  if (lane !== 'judgebench') throw new Error('test helper supports judgebench only');
+  const task = judgeBenchTasks(JSON.parse(FIXTURES.judgebench) as unknown)[index]!;
+  return [
+    'You are a helpful assistant in evaluating the quality of the outputs for a given instruction. Your goal is to select the best output for the given instruction.',
+    'Select the Output (a) or Output (b) that is better for the given instruction. The two outputs are generated by two different AI chatbots respectively.',
+    'Do NOT provide any explanation for your choice.',
+    'Do NOT say both / neither are good.',
+    'You should answer using ONLY "Output (a)" or "Output (b)". Do NOT output any other words.',
+    '# Instruction:',
+    task.question,
+    '# Output (a):',
+    task.responseA,
+    '# Output (b):',
+    task.responseB,
+    '# Which is better, Output (a) or Output (b)? Your response should be either "Output (a)" or "Output (b)":',
+  ].join('\n');
+}

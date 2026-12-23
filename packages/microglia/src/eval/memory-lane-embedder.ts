@@ -51,39 +51,61 @@ export function createBudgetedEmbedder(options: BudgetedEmbedderOptions): Budget
    * once per question.
    */
   const cache = new Map<string, readonly number[]>();
+  /**
+   * One embedding batch in flight at a time.
+   *
+   * A concurrent dispatch can ask for the same conversation turn from several waves at once. Two
+   * callers that both checked the cache before either batch landed would buy the same vectors twice;
+   * serializing the cache-miss path lets the second caller re-check after the first fills it, which
+   * keeps the text cache a cache rather than a hint.
+   */
+  let chain: Promise<void> = Promise.resolve();
+  const fill = async (texts: readonly string[]): Promise<readonly (readonly number[])[]> => {
+    const missing: string[] = [];
+    const seen = new Set<string>();
+    for (const text of texts) {
+      if (cache.has(text) || seen.has(text)) continue;
+      seen.add(text);
+      missing.push(text);
+    }
+    if (missing.length > 0) {
+      const chars = missing.reduce((sum, text) => sum + text.length, 0);
+      const boundCny = (chars * EMBEDDING_CNY_PER_MILLION_TOKENS) / 1_000_000;
+      const spentCny =
+        ((options.meter().tokens - before.tokens) * EMBEDDING_CNY_PER_MILLION_TOKENS) / 1_000_000;
+      if (spentCny + boundCny > ceiling + 1e-9) {
+        throw new RangeError(
+          `embedding ceiling CNY ${String(ceiling)} would be exceeded by a ${String(missing.length)}-input batch`,
+        );
+      }
+      const vectors = await options.embed(missing);
+      if (vectors.length !== missing.length) {
+        throw new RangeError(
+          `embedding provider returned ${String(vectors.length)} vectors for ${String(missing.length)} inputs`,
+        );
+      }
+      for (let index = 0; index < missing.length; index += 1) {
+        cache.set(missing[index]!, vectors[index]!);
+      }
+    }
+    return texts.map((text) => cache.get(text)!);
+  };
   return {
     embedder: {
       model: options.model,
       embed: async (texts) => {
         if (texts.length === 0) return [];
-        const missing: string[] = [];
-        const pending = new Set<string>();
-        for (const text of texts) {
-          if (cache.has(text) || pending.has(text)) continue;
-          pending.add(text);
-          missing.push(text);
+        let release: (() => void) | undefined;
+        const previous = chain;
+        chain = new Promise<void>((resolve) => {
+          release = resolve;
+        });
+        await previous;
+        try {
+          return await fill(texts);
+        } finally {
+          release?.();
         }
-        if (missing.length > 0) {
-          const chars = missing.reduce((sum, text) => sum + text.length, 0);
-          const boundCny = (chars * EMBEDDING_CNY_PER_MILLION_TOKENS) / 1_000_000;
-          const spentCny =
-            ((options.meter().tokens - before.tokens) * EMBEDDING_CNY_PER_MILLION_TOKENS) / 1_000_000;
-          if (spentCny + boundCny > ceiling + 1e-9) {
-            throw new RangeError(
-              `embedding ceiling CNY ${String(ceiling)} would be exceeded by a ${String(missing.length)}-input batch`,
-            );
-          }
-          const vectors = await options.embed(missing);
-          if (vectors.length !== missing.length) {
-            throw new RangeError(
-              `embedding provider returned ${String(vectors.length)} vectors for ${String(missing.length)} inputs`,
-            );
-          }
-          for (let index = 0; index < missing.length; index += 1) {
-            cache.set(missing[index]!, vectors[index]!);
-          }
-        }
-        return texts.map((text) => cache.get(text)!);
       },
     },
     usage: () => {

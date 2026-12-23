@@ -28,6 +28,7 @@ import {
   type LaneDispatchRecord,
 } from '../lane-dispatch.js';
 import { LlmClient } from '../model-client.js';
+import { FULL_FIXTURE_FILES, type FullFixtureLane } from '../lane-full-fixtures.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RESULT_DIR =
@@ -58,8 +59,17 @@ function readText(path: string, label: string): string {
   }
 }
 
-function fixtureFor(lane: LaneDispatchLane): string {
-  return readText(join(FIXTURE_DIR, FIXTURE_FILES[lane]), `${lane} fixture`);
+type FixtureKind = 'sample' | 'full';
+
+function fixtureKindOf(value: string): FixtureKind {
+  if (value === '' || value === 'sample') return 'sample';
+  if (value === 'full') return 'full';
+  fail(`fixture must be sample or full, not ${value}`);
+}
+
+function fixtureFor(lane: LaneDispatchLane, kind: FixtureKind): string {
+  const file = kind === 'full' ? FULL_FIXTURE_FILES[lane as FullFixtureLane] : FIXTURE_FILES[lane];
+  return readText(join(FIXTURE_DIR, file), `${lane} fixture`);
 }
 
 function numberFlag(flag: (name: string) => string, name: string, fallback: number): number {
@@ -76,6 +86,7 @@ async function main(): Promise<void> {
   const has = (name: string): boolean => argv.includes(name);
   const recordName = flag('--record') || RECORD_NAME;
   const recordPath = join(RESULT_DIR, `${recordName}.json`);
+  const fixtureKind = fixtureKindOf(flag('--fixture'));
 
   if (has('--check')) {
     const text = readText(recordPath, 'record');
@@ -88,7 +99,7 @@ async function main(): Promise<void> {
     if (typeof stored.lane !== 'string') {
       fail(`record ${recordName} names no lane`);
     }
-    const rebuilt = replayLaneDispatch(stored, fixtureFor(laneDispatchLaneOf(stored.lane)));
+    const rebuilt = replayLaneDispatch(stored, fixtureFor(laneDispatchLaneOf(stored.lane), fixtureKind));
     if (JSON.stringify(stored) !== JSON.stringify(rebuilt)) {
       fail(`record ${recordName} drifted from its replay`);
     }
@@ -101,6 +112,7 @@ async function main(): Promise<void> {
   const model = flag('--model') || 'deepseek-flash';
   const ceilingCalls = numberFlag(flag, '--ceiling-calls', LANE_DISPATCH_CALL_CEILING);
   const ceilingCny = numberFlag(flag, '--ceiling-cny', LANE_DISPATCH_COST_CEILING_CNY);
+  const concurrency = numberFlag(flag, '--concurrency', 1);
   const rawLimit = flag('--limit');
   const limit = rawLimit === '' || rawLimit === '0' ? undefined : Number(rawLimit);
   const deadlineMin = numberFlag(flag, '--deadline-min', 10);
@@ -117,11 +129,12 @@ async function main(): Promise<void> {
   });
   const record = await dispatchLane({
     lane,
-    fixtureText: fixtureFor(lane),
+    fixtureText: fixtureFor(lane, fixtureKind),
     client,
     now: clock,
     model,
     ceiling: { calls: ceilingCalls, cny: ceilingCny },
+    concurrency,
     ...(limit === undefined ? {} : { limit }),
   });
   for (const line of laneDispatchLines(record)) process.stdout.write(`${line}\n`);

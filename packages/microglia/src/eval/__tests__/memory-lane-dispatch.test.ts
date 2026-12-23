@@ -9,11 +9,13 @@ import {
   DISPATCH_ARM_EMPTY,
   DISPATCH_CREDENTIAL_NAME,
   DISPATCH_LIMITATIONS,
+  MEMORY_LANE_ANSWER_MAX_TOKENS,
   MEMORY_LANE_CALL_CEILING,
   MEMORY_LANE_COST_CEILING_CNY,
   MEMORY_LANE_DISPATCH_METRIC,
   MEMORY_LANE_DISPATCH_SCHEMA,
   buildMemoryLaneDispatchRecord,
+  checkedMemoryConcurrency,
   dispatchCredential,
   dispatchLimitations,
   dispatchMemoryLane,
@@ -1511,6 +1513,205 @@ describe('embedding usage in the record', () => {
           judge: false,
         });
         expect(record).not.toHaveProperty('embedding');
+      },
+    );
+  });
+});
+
+describe('concurrent memory-lane dispatch', () => {
+  it('validates the pool width', () => {
+    expect(checkedMemoryConcurrency(undefined)).toBe(1);
+    expect(checkedMemoryConcurrency(3)).toBe(3);
+    expect(() => checkedMemoryConcurrency(0)).toThrow('concurrency must be a positive integer');
+    expect(() => checkedMemoryConcurrency(2.5)).toThrow('concurrency must be a positive integer');
+  });
+
+  it('matches the sequential record without a judge across pool widths', async () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2', question: 'What did the user drink?' })]);
+    const run = async (concurrency: number): Promise<string> => {
+      let record: unknown;
+      await withProvider(
+        () => successBody('tea'),
+        async (url) => {
+          record = await dispatchMemoryLane({
+            lane: 'longmemeval-s',
+            fixtureText: text,
+            client: clientAt(url, OFF_PEAK),
+            now: () => OFF_PEAK,
+            model: 'deepseek-flash',
+            judge: false,
+            ceiling: { calls: 10, cny: 3 },
+            concurrency,
+          });
+        },
+      );
+      return JSON.stringify(record);
+    };
+    const sequential = await run(1);
+    const concurrent = await run(2);
+    expect(concurrent).toBe(sequential);
+    expect(JSON.parse(concurrent).dispatched).toBe(2);
+  });
+
+  it('judges parsed answers in a concurrent wave and skips an unparsed one', async () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2', question: 'What did the user drink?' })]);
+    let record: unknown;
+    await withProvider(
+      (prompt) => {
+        if (prompt.includes('Model Response:')) return successBody('yes');
+        if (prompt.includes('drink')) return successBody('   ');
+        return successBody('tea');
+      },
+      async (url) => {
+        record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: true,
+          ceiling: { calls: 10, cny: 3 },
+          concurrency: 2,
+        });
+      },
+    );
+    const cast = record as {
+      dispatched: number;
+      totals: { judgeCorrect: number | null };
+      verdicts: { judgeComplete: boolean; ceilingRespected: boolean };
+      items: { judge?: unknown; parsed: boolean }[];
+    };
+    expect(cast.dispatched).toBe(2);
+    expect(cast.items[0]!.parsed).toBe(true);
+    expect(cast.items[0]!.judge).toBeDefined();
+    expect(cast.items[1]!.parsed).toBe(false);
+    expect(cast.items[1]!.judge).toBeUndefined();
+    expect(cast.totals.judgeCorrect).toBe(1);
+    expect(cast.verdicts.judgeComplete).toBe(true);
+    expect(cast.verdicts.ceilingRespected).toBe(true);
+  });
+
+  it('stops a concurrent wave at the call and cost ceilings and records its prefix', async () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2', question: 'What did the user drink?' })]);
+    await withProvider(
+      () => successBody('tea'),
+      async (url) => {
+        const callLimited = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 1, cny: 3 },
+          concurrency: 2,
+        });
+        expect(callLimited.stop).toBe('call-ceiling');
+        expect(callLimited.dispatched).toBe(1);
+      },
+    );
+    await withProvider(
+      () => successBody('tea'),
+      async (url) => {
+        const tiny = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 10, cny: 0.000001 },
+          concurrency: 2,
+        });
+        expect(tiny.stop).toBe('cost-ceiling');
+        expect(tiny.dispatched).toBe(0);
+      },
+    );
+    const task = longMemEvalTasks(JSON.parse(text) as unknown)[0]!;
+    const prompt = renderLongMemEvalPrompt(task, { rendered: '', ids: [] }, 'transcript', 'plain');
+    const worst = worstCaseCallCny(prompt.length, MEMORY_LANE_ANSWER_MAX_TOKENS, 'deepseek-flash');
+    await withProvider(
+      () => successBody('tea'),
+      async (url) => {
+        const costLimited = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 10, cny: worst * 1.5 },
+          concurrency: 2,
+        });
+        expect(costLimited.stop).toBe('cost-ceiling');
+        expect(costLimited.dispatched).toBe(1);
+        expect(costLimited.verdicts.ceilingRespected).toBe(true);
+      },
+    );
+  });
+
+  it('records the completed prefix when a concurrent answer is refused by the client budget', async () => {
+    const text = lmeFixture([lmeRow(), lmeRow({ question_id: 'q-2', question: 'What did the user drink?' })]);
+    await withProvider(
+      () => successBody('tea'),
+      async (url) => {
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK, { maxCalls: 1 }),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 10, cny: 3 },
+          concurrency: 2,
+        });
+        expect(record.stop).toBe('call-ceiling');
+        expect(record.dispatched).toBe(1);
+        expect(record.items[0]!.id).toBe('q-1');
+      },
+    );
+  });
+
+  it('keeps an answer-only item when the concurrent judge call is refused', async () => {
+    const text = lmeFixture([lmeRow()]);
+    await withProvider(
+      (prompt) => successBody(prompt.includes('Model Response:') ? 'yes' : 'tea'),
+      async (url) => {
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK, { maxCalls: 1 }),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: true,
+          ceiling: { calls: 10, cny: 3 },
+          concurrency: 2,
+        });
+        expect(record.stop).toBe('call-ceiling');
+        expect(record.dispatched).toBe(1);
+        expect(record.items[0]!.judge).toBeUndefined();
+        expect(record.verdicts.judgeComplete).toBe(false);
+      },
+    );
+  });
+
+  it('refuses a concurrent judge prompt that outgrows its reservation', async () => {
+    const text = lmeFixture([lmeRow()]);
+    await withProvider(
+      () => successBody('x'.repeat(66_000)),
+      async (url) => {
+        await expect(
+          dispatchMemoryLane({
+            lane: 'longmemeval-s',
+            fixtureText: text,
+            client: clientAt(url, OFF_PEAK),
+            now: () => OFF_PEAK,
+            model: 'deepseek-flash',
+            judge: true,
+            ceiling: { calls: 10, cny: 3 },
+            concurrency: 2,
+          }),
+        ).rejects.toThrow('judge prompt exceeds the reserved bound');
       },
     );
   });

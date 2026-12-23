@@ -40,6 +40,15 @@ on:
         required: false
         default: 'poc-lane-dispatch-r381'
 
+      fixture:
+        description: 'Fixture kind: sample (committed excerpt) or full (official split fetched and normalized before dispatch)'
+        required: false
+        default: 'sample'
+      concurrency:
+        description: 'Tasks in flight at once; 1 preserves the sequential dispatch of earlier records'
+        required: false
+        default: '1'
+
 permissions:
   contents: read
 
@@ -47,7 +56,7 @@ jobs:
   dispatch:
     name: judge and agent lanes - paid dispatch under ceiling
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -76,13 +85,33 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Prepare the full lane fixtures
+        if: ${{ github.event.inputs.fixture == 'full' }}
+        run: |
+          set -euo pipefail
+          python3 -c "import pyarrow" 2>/dev/null || python3 -m pip install --quiet --disable-pip-version-check pyarrow
+          pnpm eval:lane-full-fixtures -- --lanes judgebench,rm-bench,swe-bench-pro-v2,tau2-interactive --out-dir "$RUNNER_TEMP/full-fixtures"
+
       - name: Ask the host whether it serves the model
         env:
           SOTA_MODEL: ${{ github.event.inputs.model }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: pnpm eval:backbone-probe --out eval/results/.volatile/backbone-probe.json
 
+      - name: Require a deadline the job can honour
+        id: deadline
+        env:
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+        run: |
+          set -euo pipefail
+          if [ "$DEADLINE_MIN" -gt 320 ]; then
+            echo "::error::deadline_min ${DEADLINE_MIN} cannot fit the job: the job limit is 350 minutes and the step needs 25 of headroom, so the largest deadline this lane may take is 320"
+            exit 1
+          fi
+          echo "timeout=$((DEADLINE_MIN + 25))" >> "$GITHUB_OUTPUT"
+
       - name: Dispatch under the pre-registered ceiling
+        timeout-minutes: ${{ fromJSON(steps.deadline.outputs.timeout) }}
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           LANE: ${{ github.event.inputs.lane }}
@@ -92,14 +121,26 @@ jobs:
           LIMIT: ${{ github.event.inputs.limit }}
           DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
           RECORD: ${{ github.event.inputs.record }}
+          FIXTURE: ${{ github.event.inputs.fixture }}
+          CONCURRENCY: ${{ github.event.inputs.concurrency }}
+          FIXTURE_DIR: ${{ runner.temp }}/full-fixtures
         run: |
           set -euo pipefail
-          pnpm eval:lane-dispatch -- --lane "$LANE" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --limit "$LIMIT" --deadline-min "$DEADLINE_MIN" --record "$RECORD" --write
+          if [ "$FIXTURE" = "full" ]; then
+            export POC_LANE_FIXTURE_DIR="$FIXTURE_DIR"
+          fi
+          pnpm eval:lane-dispatch -- --lane "$LANE" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --limit "$LIMIT" --deadline-min "$DEADLINE_MIN" --record "$RECORD" --fixture "$FIXTURE" --concurrency "$CONCURRENCY" --write
 
       - name: Replay the record from its stored replies
         env:
           RECORD: ${{ github.event.inputs.record }}
-        run: pnpm eval:lane-dispatch -- --check --record "$RECORD"
+          FIXTURE: ${{ github.event.inputs.fixture }}
+          FIXTURE_DIR: ${{ runner.temp }}/full-fixtures
+        run: |
+          set -euo pipefail
+          if [ "$FIXTURE" = "full" ]; then export POC_LANE_FIXTURE_DIR="$FIXTURE_DIR"; fi
+          pnpm eval:lane-dispatch -- --check --record "$RECORD" --fixture "$FIXTURE"
+
 
       - name: Upload the dispatch record
         uses: actions/upload-artifact@v4

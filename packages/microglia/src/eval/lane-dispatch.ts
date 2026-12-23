@@ -474,7 +474,39 @@ export type LaneDispatchOptions = {
   readonly model: string;
   readonly ceiling?: LaneDispatchCeiling;
   readonly limit?: number;
+  /** Tasks in flight at once; absent or 1 keeps the sequential dispatch every earlier record used. */
+  readonly concurrency?: number;
 };
+
+/** A positive integer pool width; refuses anything else rather than silently serializing it. */
+export function checkedConcurrency(value: number | undefined): number {
+  const concurrency = value ?? 1;
+  if (!Number.isInteger(concurrency) || concurrency < 1) {
+    throw new RangeError('concurrency must be a positive integer');
+  }
+  return concurrency;
+}
+
+/**
+ * Turn a concurrent reply into the item's turn without reading a shared usage delta.
+ *
+ * The sequential path attributes a reply's usage by subtracting the client's running usage;
+ * concurrent replies overlap in that running total, so the reply's own token counts are the only
+ * per-call facts. The client copies those same numbers from the provider response, and the band is
+ * read from the same clock the client bills with when the reply lands.
+ */
+export function turnFromReply(reply: ChatReply, band: RateBand): LaneDispatchTurnInput {
+  return {
+    reply: reply.text,
+    usage: {
+      promptTokens: reply.promptTokens,
+      cachedTokens: reply.cachedTokens,
+      completionTokens: reply.completionTokens,
+    },
+    band,
+    calls: reply.attempts,
+  };
+}
 
 /**
  * Run one lane against a real client, under the ceiling, and return the record.
@@ -488,35 +520,84 @@ export async function dispatchLane(options: LaneDispatchOptions): Promise<LaneDi
   const ceiling = checkedCeiling(
     options.ceiling ?? { calls: LANE_DISPATCH_CALL_CEILING, cny: LANE_DISPATCH_COST_CEILING_CNY },
   );
+  const concurrency = checkedConcurrency(options.concurrency);
   const fixtureSha256 = sha256Hex(options.fixtureText);
   const tasks = laneTasks(lane, options.fixtureText);
   const planned = plannedCount(tasks.length, options.limit);
   const raw: RawLaneDispatchItem[] = [];
   let stop: LaneDispatchStop = 'completed';
-  for (const task of tasks.slice(0, planned)) {
-    const prompt = lanePrompt(lane, task);
-    if (options.client.stats.calls + 1 > ceiling.calls) {
-      stop = 'call-ceiling';
-      break;
+  if (concurrency === 1) {
+    for (const task of tasks.slice(0, planned)) {
+      const prompt = lanePrompt(lane, task);
+      if (options.client.stats.calls + 1 > ceiling.calls) {
+        stop = 'call-ceiling';
+        break;
+      }
+      if (
+        spentCny(options.client, model) +
+          worstCaseCallCny(prompt.length, LANE_DISPATCH_MAX_TOKENS, model) >
+        ceiling.cny
+      ) {
+        stop = 'cost-ceiling';
+        break;
+      }
+      const before = options.client.usage;
+      const reply = await budgetedChat(options.client, prompt, LANE_DISPATCH_MAX_TOKENS);
+      if (reply === undefined) {
+        stop = 'call-ceiling';
+        break;
+      }
+      raw.push({
+        taskId: task.id,
+        answer: turnOf(before, options.client.usage, reply, bandOf(options.now())),
+      });
     }
-    if (
-      spentCny(options.client, model) +
-        worstCaseCallCny(prompt.length, LANE_DISPATCH_MAX_TOKENS, model) >
-      ceiling.cny
-    ) {
-      stop = 'cost-ceiling';
-      break;
+  } else {
+    let reservedCny = 0;
+    for (let start = 0; start < planned && stop === 'completed'; start += concurrency) {
+      const wave = tasks.slice(start, Math.min(start + concurrency, planned));
+      const prompts = wave.map((task) => lanePrompt(lane, task));
+      const accepted: { readonly task: LaneDispatchTask; readonly prompt: string; readonly worst: number }[] = [];
+      let waveStop: LaneDispatchStop | undefined;
+      for (let index = 0; index < wave.length; index += 1) {
+        const prompt = prompts[index]!;
+        if (options.client.stats.calls + accepted.length + 1 > ceiling.calls) {
+          waveStop = 'call-ceiling';
+          break;
+        }
+        const worst = worstCaseCallCny(prompt.length, LANE_DISPATCH_MAX_TOKENS, model);
+        if (spentCny(options.client, model) + reservedCny + worst > ceiling.cny) {
+          waveStop = 'cost-ceiling';
+          break;
+        }
+        reservedCny += worst;
+        accepted.push({ task: wave[index]!, prompt, worst });
+      }
+      if (accepted.length === 0) {
+        stop = waveStop ?? 'completed';
+        break;
+      }
+      const replies = await Promise.all(
+        accepted.map(async (entry) => {
+          const reply = await budgetedChat(options.client, entry.prompt, LANE_DISPATCH_MAX_TOKENS);
+          return reply === undefined ? undefined : { reply, band: bandOf(options.now()) };
+        }),
+      );
+      for (let index = 0; index < accepted.length; index += 1) {
+        const landed = replies[index];
+        if (landed === undefined) {
+          stop = 'call-ceiling';
+          break;
+        }
+        raw.push({ taskId: accepted[index]!.task.id, answer: turnFromReply(landed.reply, landed.band) });
+      }
+      reservedCny = 0;
+      if (stop !== 'completed') break;
+      if (waveStop !== undefined) {
+        stop = waveStop;
+        break;
+      }
     }
-    const before = options.client.usage;
-    const reply = await budgetedChat(options.client, prompt, LANE_DISPATCH_MAX_TOKENS);
-    if (reply === undefined) {
-      stop = 'call-ceiling';
-      break;
-    }
-    raw.push({
-      taskId: task.id,
-      answer: turnOf(before, options.client.usage, reply, bandOf(options.now())),
-    });
   }
   return buildLaneDispatchRecord(
     {

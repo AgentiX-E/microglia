@@ -38,6 +38,7 @@ import { createBudgetedEmbedder } from '../memory-lane-embedder.js';
 import { memoryArmChoiceForLane } from '../memory-lane-defaults.js';
 import { LlmClient } from '../model-client.js';
 import { embed, embeddingMeter, zhipuEmbeddingModel } from './lib.js';
+import { FULL_FIXTURE_FILES, type FullFixtureLane } from '../lane-full-fixtures.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RESULT_DIR =
@@ -51,6 +52,7 @@ const LOCOMO_FIXTURE =
   process.env['POC_LOCOMO_FIXTURE'] ??
   join(HERE, '../../../../../eval/fixtures/lanes/locomo-sample.json');
 const RECORD_NAME = 'poc-memory-lane-dispatch-r376';
+const FIXTURE_DIR = process.env['POC_FIXTURE_DIR'] ?? join(HERE, '../../../../../eval/fixtures/lanes');
 
 function fail(message: string): never {
   process.stderr.write(`[memory-lane-dispatch] ${message}\n`);
@@ -65,8 +67,25 @@ function readText(path: string, label: string): string {
   }
 }
 
-function fixtureFor(lane: MemoryLaneName): string {
-  return readText(lane === LONG_MEM_EVAL_LANE ? LONGMEM_FIXTURE : LOCOMO_FIXTURE, `${lane} fixture`);
+type FixtureKind = 'sample' | 'full';
+
+function fixtureKindOf(value: string): FixtureKind {
+  if (value === '' || value === 'sample') return 'sample';
+  if (value === 'full') return 'full';
+  fail(`fixture must be sample or full, not ${value}`);
+}
+
+function fixtureFor(lane: MemoryLaneName, kind: FixtureKind, dir: string): string {
+  const override = lane === LONG_MEM_EVAL_LANE ? LONGMEM_FIXTURE : LOCOMO_FIXTURE;
+  const envName = lane === LONG_MEM_EVAL_LANE ? 'POC_LONGMEM_FIXTURE' : 'POC_LOCOMO_FIXTURE';
+  if ((process.env[envName] ?? '').trim() !== '') return readText(override, `${lane} fixture`);
+  const file =
+    kind === 'full'
+      ? FULL_FIXTURE_FILES[lane as FullFixtureLane]
+      : lane === LONG_MEM_EVAL_LANE
+        ? 'longmemeval-oracle-sample.json'
+        : 'locomo-sample.json';
+  return readText(join(dir, file), `${lane} fixture`);
 }
 
 function numberFlag(flag: (name: string) => string, name: string, fallback: number): number {
@@ -83,6 +102,8 @@ async function main(): Promise<void> {
   const has = (name: string): boolean => argv.includes(name);
   const recordName = flag('--record') || RECORD_NAME;
   const recordPath = join(RESULT_DIR, `${recordName}.json`);
+  const fixtureKind = fixtureKindOf(flag('--fixture'));
+  const fixtureDir = flag('--fixture-dir') || FIXTURE_DIR;
 
   if (has('--check')) {
     const text = readText(recordPath, 'record');
@@ -95,7 +116,7 @@ async function main(): Promise<void> {
     if (typeof stored.lane !== 'string') {
       fail(`record ${recordName} names no lane`);
     }
-    const rebuilt = replayMemoryLaneDispatch(stored, fixtureFor(memoryLaneNameOf(stored.lane)));
+    const rebuilt = replayMemoryLaneDispatch(stored, fixtureFor(memoryLaneNameOf(stored.lane), fixtureKind, fixtureDir));
     if (JSON.stringify(stored) !== JSON.stringify(rebuilt)) {
       fail(`record ${recordName} drifted from its replay`);
     }
@@ -109,6 +130,7 @@ async function main(): Promise<void> {
   const judge = has('--judge');
   const ceilingCalls = numberFlag(flag, '--ceiling-calls', MEMORY_LANE_CALL_CEILING);
   const ceilingCny = numberFlag(flag, '--ceiling-cny', MEMORY_LANE_COST_CEILING_CNY);
+  const concurrency = numberFlag(flag, '--concurrency', 1);
   const rawLimit = flag('--limit');
   const limit = rawLimit === '' || rawLimit === '0' ? undefined : Number(rawLimit);
   const deadlineMin = numberFlag(flag, '--deadline-min', 10);
@@ -153,13 +175,14 @@ async function main(): Promise<void> {
   try {
     const record = await dispatchMemoryLane({
       lane,
-      fixtureText: fixtureFor(lane),
+      fixtureText: fixtureFor(lane, fixtureKind, fixtureDir),
       client,
       now: clock,
       model,
       judge,
       ceiling: { calls: ceilingCalls, cny: ceilingCny },
       ...(limit === undefined ? {} : { limit }),
+      concurrency,
       ...(arm === undefined ? {} : { arm }),
       ...(budgeted === undefined ? {} : { embedding: budgeted.usage }),
     });
