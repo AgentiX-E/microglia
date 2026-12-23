@@ -1678,6 +1678,7 @@ jobs:
           pnpm eval:noise-floor -- --check
           pnpm microglia eval --record poc-public-matrix-r319
           pnpm microglia eval --record poc-public-matrix-r381
+          pnpm eval:memory-retrieval-gap-gate -- --check --record poc-memory-retrieval-gap-r386
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
           pnpm eval:harm-audit -- --check --record poc-harm-audit-r320

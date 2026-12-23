@@ -1610,3 +1610,62 @@ What the readback says:
   conflictKeyReversal 10, contextRefusal 10, reconstruct 12 (of 12). Published TEPA and MemHarness
   figures are not used as verdicts; only the recomputed counts are. The gate's verdicts are
   falsifiable by row/episode perturbation and the record recomputes byte for byte.
+
+## R386 - Written, retrieved, or never written: splitting the retrieval gap
+
+R385 called the missing-evidence bottleneck "retrieval", but that word merged two failures: an evidence
+unit that was written to memory and never retrieved, and an answer that was never verbatim in any
+ingested unit at all. R386 rebuilds the ingestion units the R384 arms wrote (`laneChunks` with each
+arm's granularity and relative-time normalisation) from the official full fixtures and joins them by
+id to the committed R384 records. No model, embedding or network call was made.
+
+| lane | n | stored | retrieved | available | correct | missed stored | retrieval headroom | use headroom | packs saturated | empty packs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LongMemEval-S | 500 | 259 (0.5180) | 138 (0.2760) | 138 (0.2760) | 170 (0.3400) | 121 | 24.20pp | 9.20pp | 0.1020 | 0.2880 |
+| LoCoMo (answerable) | 1,540 | 662 (0.4299) | 536 (0.3481) | 536 (0.3481) | 889 (0.5773) | 126 | 8.18pp | 4.48pp | 0.5097 | 0 |
+
+**LongMemEval-S by question type.**
+
+| question type | n | stored | retrieved | available | accuracy | missed stored | retrieved accuracy | not-stored accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| knowledge-update | 78 | 0.7692 | 0.2692 | 0.2692 | 0.3077 | 39 of 60 | 0.6190 | 0.5556 |
+| multi-session | 133 | 0.5263 | 0.2481 | 0.2481 | 0.1353 | 37 of 70 | 0.1212 | 0.2063 |
+| single-session-assistant | 56 | 0.5536 | 0.5536 | 0.5536 | 0.9821 | 0 | 1.0000 | 0.9600 |
+| single-session-preference | 30 | 0.0000 | 0.0000 | 0.0000 | 0.1000 | 0 | - | 0.1000 |
+| single-session-user | 70 | 0.8143 | 0.5286 | 0.5286 | 0.6571 | 20 of 57 | 0.9730 | 0.7692 |
+| temporal-reasoning | 133 | 0.3083 | 0.1203 | 0.1203 | 0.1805 | 25 of 41 | 0.5000 | 0.1739 |
+
+**LoCoMo by category.**
+
+| category | n | stored | retrieved | available | accuracy | missed stored | retrieved accuracy | not-stored accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| multi-hop | 282 | 0.2482 | 0.1028 | 0.1028 | 0.3440 | 41 of 70 | 0.6207 | 0.3349 |
+| temporal-reasoning | 321 | 0.3240 | 0.2555 | 0.2555 | 0.5421 | 22 of 104 | 0.8659 | 0.4516 |
+| open-domain | 96 | 0.1458 | 0.0833 | 0.0833 | 0.2396 | 6 of 14 | 0.3750 | 0.2195 |
+| single-hop | 841 | 0.5636 | 0.4958 | 0.4958 | 0.7075 | 57 of 474 | 0.8993 | 0.5640 |
+| adversarial | 446 | 0 | 0 | 0 | 0.1323 | 0 | - | 0.1323 |
+
+What the readback says:
+
+- **Stored is not retrieved.** On LongMemEval-S 259 answerable rows have the gold string in a written
+  unit, but only 138 of them reach the pack: 121 stored answers were missed, giving a retrieval
+  headroom of 24.2pp against the 9.2pp use headroom. Knowledge-update is the clearest ranking miss:
+  60 of 78 rows are stored, only 21 are retrieved, and 70.4% of its wrong answers are stored-but-missed.
+  On LoCoMo 126 stored answers are missed (headroom 8.18pp against 4.48pp use), so retrieval is still
+  the larger lever, but by a smaller margin.
+- **A large share needs synthesis, not better ranking.** 50.0% of LongMemEval-S wrong answers and
+  74.35% of LoCoMo wrong answers are not verbatim in any ingested unit. LoCoMo multi-hop (0.2482
+  stored), open-domain (0.1458) and LongMemEval temporal-reasoning (0.3083) are write/synthesis
+  problems: a reranker cannot reach a string that was never written.
+- **Empty packs are not a budget artefact.** 144 of 500 LongMemEval-S packs (0.2880) contain no unit
+  at all, while only 10.2% of its packs reach 95% of the character budget. The session arm's miss is
+  a ranking/threshold miss rather than a capacity cliff; LoCoMo is different: 50.97% of packs are at
+  the budget ceiling.
+- **Retrieved evidence is used where it is retrieved, except multi-session.** Accuracy is 0.6667 on
+  retrieved rows against 0.0165 on stored-but-missed rows in LongMemEval-S, and 0.8713 against 0.2222
+  in LoCoMo. The exception is LongMemEval-S multi-session, where retrieved accuracy is 0.1212, below
+  the 0.2063 of rows whose answer was never stored: the same use inversion R385 reported, now localised
+  to the retrieved bucket.
+- **The gate's identity is exact on both lanes:** `available === retrieved` (138 and 536). The lexical
+  oracle over the rendered pack and the gold-bearing unit-id check agree row for row, so the split is
+  not an artefact of two different match rules.

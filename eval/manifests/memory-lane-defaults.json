@@ -19,8 +19,28 @@
     }
   },
   "notYet": {
-    "longmemeval-s-split": "The six-question fixture excerpt is a mechanism reading, not the full LongMemEval-S split; the arm stays a default for this harness until the full-split dispatch is bought.",
-    "locomo10-split": "The five-question conv-26 excerpt is a mechanism reading, not the full LoCoMo10 split; the arm stays a default for this harness until the full-split dispatch is bought.",
+    "longmemeval-s-split": "R384 bought the full-split dispatch with the hybrid session arm (cortex-notes-session-stem-time-hybrid): 500 tasks, judge accuracy 0.3400 and deterministic 0.2840, LLM CNY 0.8014 plus embedding CNY 32.6643. The default stays the lexical arm because the full split ran the hybrid arm only: no paired full-split lexical-vs-hybrid contrast exists, and the R383 fixture ablation found no semantic gain over lexical.",
+    "locomo10-split": "R384 bought the full-split dispatch with the hybrid window-concise-time arm (cortex-notes-stem-window-concise-time-hybrid): 1,986 questions, accuracy 0.4773 and token-F1 0.4517, LLM CNY 3.7015 plus embedding CNY 0.2052. The default stays the lexical arm pending a paired full-split contrast; the R383 fixture ablation tied on F1 at higher total cost.",
     "window-arm-on-judge-lane": "R380 cortex-notes-stem-window-time reached judge 4/6 (deterministic 2/6) at 6,178 prompt tokens against the session arm's 5/6 (3/6) at 10,944: the lower-cost window arm loses one evidence session (edced276 answer_60e8941a_1) and stays a cheaper alternative, not the default."
+  },
+  "fullSplit": {
+    "longmemeval-s": {
+      "measuredIn": "R384",
+      "measuredArm": "cortex-notes-session-stem-time-hybrid",
+      "n": 500,
+      "accuracy": 0.34,
+      "embeddingCny": 32.6643,
+      "promoted": false,
+      "reason": "measured with the hybrid arm only; no paired full-split lexical contrast"
+    },
+    "locomo10": {
+      "measuredIn": "R384",
+      "measuredArm": "cortex-notes-stem-window-concise-time-hybrid",
+      "n": 1986,
+      "accuracy": 0.4773,
+      "embeddingCny": 0.2052,
+      "promoted": false,
+      "reason": "measured with the hybrid arm only; no paired full-split lexical contrast"
+    }
   }
 }

@@ -5750,3 +5750,23 @@ clear it, while five of six primary tests are significant after Holm.
 - **availability oracle (memory lanes)** - lexical test that the normalised gold answer string appears in the rendered pack; a floor (paraphrases undercount) reported beside conditional accuracy, never as a leaderboard score.
 - **retrieval-bound share** - fraction of wrong answers whose gold was absent from the pack; 0.8606 on LongMemEval-S and 0.8940 on answerable LoCoMo in the R385 readback.
 - **conflict-key reversal replay** - deterministic twelve-episode policy comparison of no memory, verbatim replay, last-write-wins, conflict-key revocation, context refusal and reconstruction; a mechanism demo, not a paper replication.
+
+**stored (ingestion-unit presence).** In the memory retrieval-gap gate, the gold answer string appears
+in at least one ingestion unit the evaluated arm wrote. It is a property of the written memory, not of
+the rendered pack, and shares the normalised lexical oracle with `available`.
+
+**retrieval-gap gate.** The zero-call R386 readback that joins the written units of the R384 arms with
+the retrieved pack ids and splits every answerable row into `stored x retrieved x available x correct`.
+It separates a ranking miss (`stored && !retrieved`) from a write/synthesis gap (`!stored`).
+
+**retrieval headroom.** The share of rows whose answer is stored or already available minus the share
+whose answer is available, in percentage points: the availability gain a perfect retriever could reach
+on the current written memory. Compare `use headroom` from the availability gate.
+
+**write/synthesis-bound share.** Among wrong answers, the share whose gold string is not verbatim in
+any ingested unit. One turn can state a fact; multi-hop, temporal and open-domain questions often need
+several turns combined, which a retriever cannot do.
+
+**ingestion unit (lane chunk).** One written memory item: a single turn (`turn` granularity) or the
+verbatim turns of one session joined (`session` granularity), with relative time words resolved against
+the turn timestamp when the arm enables it.

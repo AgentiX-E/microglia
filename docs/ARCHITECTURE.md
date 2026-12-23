@@ -10053,3 +10053,54 @@ tests and 100/100/100/100 coverage, and the gate has CI greps and a `pnpm check`
 
 Full run: 546 files, 11,194 tests (11,191 passed, 3 skipped), coverage 99.89 / 99.62 / 99.95 / 99.89 lines / branches / functions / statements.
 Coupling ledger: 423 modules, 165,332 lines, eval 280 modules / 124,792 lines, 66 deferred, core coupled=0; `scripts/check-workflows.py` passes 16 files and `pnpm audit:vocabulary` reports 0 hits.
+
+## R386 - Splitting the retrieval gap and binding the full-split measurements
+
+**Retrieval-gap gate (`eval/memory-retrieval-gap-gate.ts`).** A zero-call readback that rebuilds the
+ingestion units the R384 memory arms wrote and joins them to the committed full records by id. The
+module pins each record's arm in `RG_ARMS` (`longmemeval-s`:
+`cortex-notes-session-stem-time-hybrid`, session granularity, 4 units, 16,000 chars; `locomo10`:
+`cortex-notes-stem-window-concise-time-hybrid`, turn granularity, 8 units, 4,000 chars) and refuses a
+record from any other arm, so the rebuilt units cannot silently drift from the arm that was measured.
+For every row it stores `lane`, `stratum`, `answerable`, `available`, `correct`, `stored`, `retrieved`,
+`goldChunks`, `packUnits`, `packChars` and `maxChars`. `stored` scans the rebuilt `laneChunks`
+statements with the same lexical oracle as R385; `retrieved` asks whether any gold-bearing chunk id
+(`laneChunkId`) is in `pack.ids`. Ingestion units are cached by the shared history array, so the 1,986
+LoCoMo questions over five conversations rebuild each conversation's turns once.
+
+`buildMemoryRetrievalGapGate` computes per-lane and per-stratum readings: stored/retrieved/available
+counts and rates, `retrievedGivenStored`, `missedStored` and its share of stored rows and of wrong
+answers, the not-stored share of wrong answers, wrong-stored-retrieved share, conditional accuracy on
+retrieved / missed-stored / not-stored buckets, `retrievalHeadroomPp`, `useHeadroomPp`,
+`packCharsMean`, `packUnitsMean`, `emptyPackShare` and `budgetSaturatedShare` (>= 95% of the character
+budget). Twenty-one verdicts are falsifiable by row perturbation; `replicationVerified` is their
+conjunction, exactly as R385. `eval/bin/memory-retrieval-gap-gate.ts` supports `--write`, `--check`
+and `--derive`; `--derive` needs `POC_RG_LME_FIXTURE` and `POC_RG_LOCOMO_FIXTURE` and regenerates the
+710 KB fixture (2,486 rows) from the official full fixtures and the committed records. The 16 KB
+record is `eval/results/poc-memory-retrieval-gap-r386.json`.
+
+**Readings.** LongMemEval-S stores the gold string for 259 of 500 answerable rows (0.518) and retrieves
+138 (0.276): 121 stored answers are missed, retrieval headroom 24.20pp against 9.20pp use headroom,
+144 empty packs (0.288), knowledge-update 60 stored / 21 retrieved. LoCoMo stores 662 of 1,540 (0.4299)
+and retrieves 536 (0.3481): 126 missed, retrieval headroom 8.18pp against 4.48pp use, 50.97% of packs
+at the budget ceiling. Wrong answers that are not verbatim in any unit are 50.0% (LongMemEval-S) and
+74.35% (LoCoMo). Retrieved accuracy beats missed-stored accuracy on both lanes (0.6667 vs 0.0165;
+0.8713 vs 0.2222), except LongMemEval-S multi-session where retrieved accuracy 0.1212 is below the
+0.2063 of never-stored rows. `available === retrieved` on both lanes (138 and 536).
+
+**Full-split measurement binding (`eval/manifests/memory-lane-defaults.json`).** The manifest's
+`notYet` text still claimed the full-split dispatch had not been bought after R384 had bought it. The
+manifest now carries a `fullSplit` block per lane (`measuredIn` R384, measured arm, `n`, `accuracy`,
+`embeddingCny`, `promoted: false`, reason) and the test reads both committed R384 records and asserts
+`measuredArm`, `n`, `accuracy` and `embeddingCny` agree. The lexical defaults are deliberately not
+promoted: the full split ran the hybrid arm only, so no paired full-split lexical-vs-hybrid contrast
+exists and R383's fixture ablation found no semantic gain; the record is evidence, not a default flip.
+
+**Gates.** The fixture recomputes byte for byte from its bytes; 17 tests cover readings, every verdict
+flip, null cells, tiny adapter-valid derivations and every refusal branch, with 100/100/100/100 module
+coverage. `host-arms.yml` greps the metric, both lane lines and `replicationVerified: true`; the CI
+mirror runs `--check --record poc-memory-retrieval-gap-r386`; `pnpm check` chains the same command.
+Coupling ledger: 424 modules, 165,946 lines, eval 281 modules / 125,406 lines, core coupled=0; README
+layer table updated to eval 281 / 125,406.
+
+Full run: 547 files, 11,212 tests (11,209 passed, 3 skipped), coverage 99.89 / 99.62 / 99.95 / 99.89 lines / branches / functions / statements.

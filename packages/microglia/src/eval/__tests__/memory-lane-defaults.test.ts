@@ -24,12 +24,23 @@ const manifestPath = fileURLToPath(
   new URL('../../../../../eval/manifests/memory-lane-defaults.json', import.meta.url),
 );
 
+type FullSplit = {
+  readonly measuredIn: string;
+  readonly measuredArm: string;
+  readonly n: number;
+  readonly accuracy: number;
+  readonly embeddingCny: number;
+  readonly promoted: boolean;
+  readonly reason: string;
+};
+
 type Manifest = {
   readonly schema: string;
   readonly status: string;
   readonly defaults: Record<MemoryLaneName, string>;
   readonly provenance: Record<MemoryLaneName, { readonly value: string; readonly measuredIn: string; readonly evidence: string }>;
   readonly notYet: Record<string, string>;
+  readonly fullSplit: Record<MemoryLaneName, FullSplit>;
 };
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as Manifest;
@@ -68,6 +79,39 @@ describe('the per-lane defaults are the measured defaults', () => {
       expect(entry.evidence.length).toBeGreaterThan(40);
     }
     expect(Object.keys(manifest.notYet).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('binds the full-split measurements to the committed R384 records and does not promote them', () => {
+    const files: Record<MemoryLaneName, string> = {
+      'longmemeval-s': 'poc-memory-lane-full-lme-r384.json',
+      locomo10: 'poc-memory-lane-full-locomo-r384.json',
+    };
+    for (const lane of LANES) {
+      const entry = manifest.fullSplit[lane];
+      const record = JSON.parse(
+        readFileSync(
+          fileURLToPath(
+            new URL(`../../../../../eval/results/${files[lane]}`, import.meta.url),
+          ),
+          'utf8',
+        ),
+      ) as {
+        readonly arm: string;
+        readonly planned: number;
+        readonly totals: { readonly accuracy: number };
+        readonly embedding: { readonly cny: number };
+      };
+      expect(entry.measuredIn).toBe('R384');
+      expect(entry.measuredArm).toBe(record.arm);
+      expect(entry.n).toBe(record.planned);
+      expect(entry.accuracy).toBe(record.totals.accuracy);
+      expect(entry.embeddingCny).toBe(record.embedding.cny);
+      expect(entry.promoted).toBe(false);
+      expect(entry.measuredArm).not.toBe(manifest.defaults[lane]);
+      expect(entry.reason.length).toBeGreaterThan(20);
+    }
+    expect(manifest.notYet['longmemeval-s-split']).not.toContain('until the full-split dispatch is bought');
+    expect(manifest.notYet['locomo10-split']).not.toContain('until the full-split dispatch is bought');
   });
 });
 
