@@ -1417,6 +1417,15 @@ jobs:
           grep -qF 'lane locomo10: n=1540 complete=1054 (0.6844) partial=196 (0.1273) none=290 (0.1883) correct=889 (0.5773) accComplete=0.7353 accPartial=0.3673 accNone=0.1448 headroom=15.8pp retrieved=536 retrievedComplete=488 retrievedPartial=15 accRetrievedShort=0.6667 accRetrievedLong=0.8748 multiEvidence=409 multiEvidenceCompleteShare=0.2494' "$RUNNER_TEMP/evidence-coverage.txt"
           grep -qF 'replicationVerified: true' "$RUNNER_TEMP/evidence-coverage.txt"
 
+          pnpm eval:memory-unit-budget-gate -- --check --record poc-memory-unit-budget-r389
+          pnpm eval:memory-unit-budget-gate -- --record poc-memory-unit-budget-r389 | tee "$RUNNER_TEMP/unit-budget.txt"
+          grep -qF 'metric: memory-unit-budget@subsession-window/1' "$RUNNER_TEMP/unit-budget.txt"
+          grep -qF 'lane longmemeval-s: n=500 answerable=500 budget=16000 evidenceRefs=948 sessionCapacityFit=122 (0.244) windowCapacityFit=500 (1)' "$RUNNER_TEMP/unit-budget.txt"
+          grep -qF '  window: meanUnits=10.478 meanChars=14842.598 empty=0 evidenceHit=843 recall=0.8892 complete=422 (0.844) gold=226 (0.452)' "$RUNNER_TEMP/unit-budget.txt"
+          grep -qF 'lane locomo10: n=1986 answerable=1540 budget=16000 evidenceRefs=2345 sessionCapacityFit=1490 (0.9675) windowCapacityFit=1539 (0.9994)' "$RUNNER_TEMP/unit-budget.txt"
+          grep -qF '  window: meanUnits=10.7377 meanChars=15211.8649 empty=0 evidenceHit=1849 recall=0.7885 complete=1254 (0.8143) gold=606 (0.3935)' "$RUNNER_TEMP/unit-budget.txt"
+          grep -qF 'replicationVerified: true' "$RUNNER_TEMP/unit-budget.txt"
+
       - name: The store guard, on the shapes it will meet
         # R309 moved this script's question from "did the two arms build the same store?" to "were they
         # served one store?", so the shapes it must refuse grew: two digests, two files with one digest, a

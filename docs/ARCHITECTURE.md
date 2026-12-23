@@ -10176,3 +10176,25 @@ against its own R384 prompt and answer. `memory-lane-firstfit-pair.test.ts` bind
 both records: 45/45 completed, 12 -> 1 empty packs, 11 prompt changes (each admitting exactly one
 line), 14 -> 15 correct (one gained, none lost), and the recorded spend. The paired change is a
 directional mechanism reading at n=45, not a significant gain.
+
+## R389 - The memory unit budget: a 1,600-character window and a candidate arm
+
+`eval/memory-unit-budget-gate.ts` closes the R388 question of why complete evidence is rare. It
+replays one task through three write units at a fixed retrieval budget (top 16 hits, 16,000
+characters, stemming, time normalisation): `turn`, `session`, and `window` — consecutive turns of
+one session packed into `CORTEX_WINDOW_CHARS = 1,600` characters, never splitting a turn or crossing
+a session. Each row pairs the three designs with the annotated gold units (LongMemEval-S sessions,
+LoCoMo turns), the gold-string oracle and the capacity ceiling: the summed line lengths of the
+cheapest gold-unit selection against the budget. Derivation runs the in-memory cortex store over
+the official full fixtures with no model, embedding or network call; `--write`, `--check` and
+`--derive` match the other zero-call gates, and the committed fixture is 2,486 rows.
+
+`laneChunks` now accepts `window` granularity and an optional `windowChars` width; the preset
+registry gains `cortex-notes-window-stem-time` (lexical, notes-only, limit 16, 16,000 characters,
+time normalised) as the candidate arm for a paired paid dispatch. The window record is
+`eval/results/poc-memory-unit-budget-r389.json`. The reading: on LongMemEval-S only 122 of 500
+tasks can fit every gold session under the session unit against 500 under the window unit; packed
+evidence recall rises 0.3618 -> 0.8892 and complete packs 0.226 -> 0.844. On LoCoMo's exact
+turn-level annotations the window unit beats both session and turn on recall (0.7885 vs 0.6989 and
+0.5697). `host-arms.yml` greps the metric, lane lines and window lines; `ci.yml` and `pnpm check`
+mirror the `--check`.

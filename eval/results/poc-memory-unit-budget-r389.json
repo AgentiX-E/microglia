@@ -1,0 +1,263 @@
+{
+  "schema": "microglia.memory-unit-budget-gate/1",
+  "metric": "memory-unit-budget@subsession-window/1",
+  "source": {
+    "path": "eval/fixtures/memory-unit-budget-gate.json",
+    "sha256": "19ffe29dcf1921ef5ebeb82c74cde45047c1618b108fb2e70184829d010ecf32"
+  },
+  "config": {
+    "limit": 16,
+    "maxChars": 16000,
+    "windowChars": 1600,
+    "stemming": true,
+    "time": true
+  },
+  "sources": [
+    {
+      "lane": "longmemeval-s",
+      "fixture": "longmemeval-full.json",
+      "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+      "derivedBy": "pnpm eval:memory-unit-budget-gate -- --derive"
+    },
+    {
+      "lane": "locomo10",
+      "fixture": "locomo-full.json",
+      "fixtureSha256": "aae63643df2ff7cdba0c020e06dcc2a0ff40b8d88246c8e738608433127c5cf7",
+      "derivedBy": "pnpm eval:memory-unit-budget-gate -- --derive"
+    }
+  ],
+  "lanes": {
+    "longmemeval-s": {
+      "n": 500,
+      "answerable": 500,
+      "budget": 16000,
+      "evidenceRefs": 948,
+      "turn": {
+        "meanUnits": 12.032,
+        "meanChars": 14473.062,
+        "emptyShare": 0,
+        "evidenceHit": 848,
+        "evidenceRecall": 0.8945,
+        "complete": 426,
+        "completeShare": 0.852,
+        "gold": 222,
+        "goldShare": 0.444
+      },
+      "session": {
+        "meanUnits": 1.058,
+        "meanChars": 12307.336,
+        "emptyShare": 0,
+        "evidenceHit": 343,
+        "evidenceRecall": 0.3618,
+        "complete": 113,
+        "completeShare": 0.226,
+        "gold": 158,
+        "goldShare": 0.316
+      },
+      "window": {
+        "meanUnits": 10.478,
+        "meanChars": 14842.598,
+        "emptyShare": 0,
+        "evidenceHit": 843,
+        "evidenceRecall": 0.8892,
+        "complete": 422,
+        "completeShare": 0.844,
+        "gold": 226,
+        "goldShare": 0.452
+      },
+      "sessionCapacityFit": 122,
+      "sessionCapacityFitShare": 0.244,
+      "windowCapacityFit": 500,
+      "windowCapacityFitShare": 1,
+      "strata": {
+        "knowledge-update": {
+          "n": 78,
+          "sessionRecall": 0.4103,
+          "windowRecall": 0.9872,
+          "sessionCompleteShare": 0,
+          "windowCompleteShare": 0.9744
+        },
+        "multi-session": {
+          "n": 133,
+          "sessionRecall": 0.2791,
+          "windowRecall": 0.8459,
+          "sessionCompleteShare": 0.0075,
+          "windowCompleteShare": 0.6917
+        },
+        "single-session-assistant": {
+          "n": 56,
+          "sessionRecall": 1,
+          "windowRecall": 1,
+          "sessionCompleteShare": 1,
+          "windowCompleteShare": 1
+        },
+        "single-session-preference": {
+          "n": 30,
+          "sessionRecall": 0.1,
+          "windowRecall": 0.8333,
+          "sessionCompleteShare": 0.1,
+          "windowCompleteShare": 0.8333
+        },
+        "single-session-user": {
+          "n": 70,
+          "sessionRecall": 0.6286,
+          "windowRecall": 1,
+          "sessionCompleteShare": 0.6286,
+          "windowCompleteShare": 1
+        },
+        "temporal-reasoning": {
+          "n": 133,
+          "sessionRecall": 0.274,
+          "windowRecall": 0.8459,
+          "sessionCompleteShare": 0.0677,
+          "windowCompleteShare": 0.7744
+        }
+      }
+    },
+    "locomo10": {
+      "n": 1986,
+      "answerable": 1540,
+      "budget": 16000,
+      "evidenceRefs": 2345,
+      "turn": {
+        "meanUnits": 15.9955,
+        "meanChars": 3190.724,
+        "emptyShare": 0,
+        "evidenceHit": 1336,
+        "evidenceRecall": 0.5697,
+        "complete": 937,
+        "completeShare": 0.6084,
+        "gold": 482,
+        "goldShare": 0.313
+      },
+      "session": {
+        "meanUnits": 3.3721,
+        "meanChars": 13693.7851,
+        "emptyShare": 0,
+        "evidenceHit": 1639,
+        "evidenceRecall": 0.6989,
+        "complete": 1153,
+        "completeShare": 0.7487,
+        "gold": 571,
+        "goldShare": 0.3708
+      },
+      "window": {
+        "meanUnits": 10.7377,
+        "meanChars": 15211.8649,
+        "emptyShare": 0,
+        "evidenceHit": 1849,
+        "evidenceRecall": 0.7885,
+        "complete": 1254,
+        "completeShare": 0.8143,
+        "gold": 606,
+        "goldShare": 0.3935
+      },
+      "sessionCapacityFit": 1490,
+      "sessionCapacityFitShare": 0.9675,
+      "windowCapacityFit": 1539,
+      "windowCapacityFitShare": 0.9994,
+      "strata": {
+        "multi-hop": {
+          "n": 282,
+          "sessionRecall": 0.4733,
+          "windowRecall": 0.6371,
+          "sessionCompleteShare": 0.2447,
+          "windowCompleteShare": 0.422
+        },
+        "temporal-reasoning": {
+          "n": 321,
+          "sessionRecall": 0.8396,
+          "windowRecall": 0.9064,
+          "sessionCompleteShare": 0.838,
+          "windowCompleteShare": 0.9034
+        },
+        "open-domain": {
+          "n": 96,
+          "sessionRecall": 0.4112,
+          "windowRecall": 0.4873,
+          "sessionCompleteShare": 0.375,
+          "windowCompleteShare": 0.4479
+        },
+        "single-hop": {
+          "n": 841,
+          "sessionRecall": 0.9251,
+          "windowRecall": 0.9542,
+          "sessionCompleteShare": 0.9263,
+          "windowCompleteShare": 0.9536
+        },
+        "adversarial": {
+          "n": 446,
+          "sessionRecall": 0.9348,
+          "windowRecall": 0.9543,
+          "sessionCompleteShare": 0.935,
+          "windowCompleteShare": 0.9552
+        }
+      }
+    }
+  },
+  "verdicts": {
+    "windowRecallBeatsSessionOnLongMemEval": true,
+    "windowCompleteBeatsSessionOnLongMemEval": true,
+    "windowGoldBeatsSessionOnLongMemEval": true,
+    "windowRecallNearTurnOnLongMemEval": true,
+    "windowGoldBeatsTurnOnLongMemEval": true,
+    "locomoWindowRecallBeatsSession": true,
+    "locomoWindowRecallBeatsTurn": true,
+    "locomoWindowCompleteBeatsSession": true,
+    "locomoWindowCompleteBeatsTurn": true,
+    "locomoWindowGoldBeatsSession": true,
+    "locomoWindowGoldBeatsTurn": true,
+    "windowCapacityFitsEveryLongMemEval": true,
+    "sessionCapacityFailsMostLongMemEval": true,
+    "everyWindowPackRespectsBudget": true,
+    "windowPacksAreNeverEmpty": true,
+    "windowFillsLongMemEvalBudget": true,
+    "windowPacksMoreUnitsThanSession": true,
+    "budgetHeldConstantAcrossRows": true,
+    "windowRaisesCompleteOnEveryLocomoStratum": true,
+    "replicationVerified": true
+  },
+  "dimensions": [
+    {
+      "name": "write-units",
+      "status": "measured",
+      "reason": "turn, session and 1,600-character window units rebuilt from the official fixtures and ingested through the lexical cortex store"
+    },
+    {
+      "name": "fixed-budget",
+      "status": "measured",
+      "reason": "every design retrieves top 16 hits under a 16,000-character pack budget with stemming and relative-time normalisation held constant"
+    },
+    {
+      "name": "evidence-coverage",
+      "status": "measured",
+      "reason": "annotated gold sessions (LongMemEval) or turns (LoCoMo) represented in the pack, complete share and gold-string share paired per task"
+    },
+    {
+      "name": "capacity-ceiling",
+      "status": "measured",
+      "reason": "cheapest gold-unit selection summed against the budget: whether a design can be complete for any ranking"
+    },
+    {
+      "name": "on-policy",
+      "status": "not-comparable",
+      "reason": "the window unit changes the rendered prompt and the embedding workload; its accuracy effect needs a paired dispatch"
+    }
+  ],
+  "reference": [
+    "Official full fixtures: LongMemEval-S (500 tasks) and LoCoMo (10 conversations, 1,986 questions).",
+    "R388 evidence-coverage readback (eval/results/poc-memory-evidence-coverage-r388.json): complete-evidence accuracy 0.9643 LongMemEval-S and 0.7353 LoCoMo against 0.2438 / 0.3673 partial, with LongMemEval-S multi-session complete 1 of 133 and knowledge-update 0 of 78.",
+    "R384 full records establish the session arm's pack composition; this gate replays the same cortex store offline with turn, session and 1,600-character window write units at a fixed top-16 hit limit and 16,000-character budget."
+  ],
+  "notes": [
+    "Every row pairs three write units for one official task at the same recovery budget; no model, embedding or network call is made.",
+    "The capacity columns are a budget ceiling: whether the cheapest gold-unit selection fits, independent of ranking."
+  ],
+  "limitations": [
+    "The lexical replay uses the in-memory cortex store and no embedder: it measures the write unit at a fixed lexical retrieval budget, not the R384 hybrid arm's semantic ranking.",
+    "LongMemEval annotates evidence sessions, not turns; a pack that holds any window of an evidence session counts as representing it, which can over-credit a window that does not carry the answering sentence. LoCoMo annotates exact evidence turns, so its recall is a strict turn-level reading.",
+    "The capacity columns choose the cheapest gold unit per evidence session (or the fixed window of each evidence turn): they are a budget ceiling, not the ranking's outcome.",
+    "The window unit is a candidate treatment and has no paid accuracy record; the current lane defaults still name the measured arms and are not changed by this gate.",
+    "No model, embedding or network call is made; rows recompute from the official full fixtures and the record refuses drift."
+  ]
+}

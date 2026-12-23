@@ -15,6 +15,7 @@ import {
   CORTEX_MEMORY_ARM,
   CORTEX_PACK_LIMIT,
   CORTEX_PACK_MAX_CHARS,
+  CORTEX_WINDOW_CHARS,
   answerStyleOf,
   cortexArmNeedsEmbedding,
   cortexArmPresetOf,
@@ -198,6 +199,7 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-session-stem-time-dense',
       'cortex-notes-stem-window-concise-time-hybrid',
       'cortex-notes-stem-window-concise-time-dense',
+      'cortex-notes-window-stem-time',
     ]);
     expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
       weight: 0.5,
@@ -236,6 +238,16 @@ describe('memory arm presets and limitations', () => {
     expect(memoryArmLimitations('cortex-notes-stem-window-concise').join(' ')).not.toContain(
       'relative time words are rewritten',
     );
+    const windowTime = memoryArmLimitations('cortex-notes-window-stem-time');
+    expect(windowTime.join(' ')).toContain(
+      'the cortex arm ingests one verbatim memory item per 1,600-character window of a transcript session, packing consecutive turns without splitting a turn or crossing a session (no model call)',
+    );
+    expect(windowTime[windowTime.length - 1]).toBe(
+      "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 time=normalized",
+    );
+    expect(cortexArmPresetOf('cortex-notes-window-stem-time')?.limit).toBe(16);
+    expect(cortexArmPresetOf('cortex-notes-window-stem-time')?.maxChars).toBe(16000);
+    expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time')).toBe(false);
     const hybrid = memoryArmLimitations('cortex-notes-session-stem-time-hybrid');
     expect(hybrid[hybrid.length - 1]).toBe(
       "this arm's configuration: granularity=session retrieval=stemmed limit=4 maxChars=16000 time=normalized semantic=hybrid(embedding-3,weight=0.5)",
@@ -289,6 +301,59 @@ describe('turn statements and items', () => {
     expect(items.map((item) => item.id)).toEqual(['conv-1:q0#m0000', 'conv-1:q0#m0001']);
     expect(items[1]?.namespace).toBe('conv-1:q0');
     expect(items[1]?.statement).toContain('[image: a white cat]');
+  });
+});
+
+describe('window granularity', () => {
+  const taskWithSessions = lmeTask({
+    history: [
+      { role: 'user', content: 'I ordered tea.', at: '2023/05/19 (Fri) 10:00', sessionId: 's1' },
+      { role: 'user', content: 'I also ordered cake.', at: '2023/05/19 (Fri) 10:01', sessionId: 's1' },
+      { role: 'user', content: 'The cake was fresh.', at: '2023/05/19 (Fri) 10:02', sessionId: 's1' },
+      { role: 'user', content: 'Later I bought bread.', at: '2023/05/20 (Sat) 09:00', sessionId: 's2' },
+    ],
+  });
+
+  it('joins consecutive turns of one session until the next line would exceed the window', () => {
+    const statements = laneTurnStatements(taskWithSessions, false);
+    const windowChars = statements[0]!.length + 1 + statements[1]!.length;
+    expect(windowChars).toBeLessThan(CORTEX_WINDOW_CHARS);
+    const chunks = laneChunks(taskWithSessions, 'window', false, windowChars);
+    expect(chunks.map((chunk) => chunk.turns)).toEqual([[0, 1], [2], [3]]);
+    expect(chunks[0]!.statement).toBe(`${statements[0]}\n${statements[1]}`);
+    expect(chunks[2]!.statement).toBe(statements[3]);
+  });
+
+  it('never splits a turn longer than the window and never crosses a session boundary', () => {
+    const long = lmeTask({
+      history: [
+        { role: 'user', content: 'x'.repeat(400), at: '2023/05/19 (Fri) 10:00', sessionId: 's1' },
+        { role: 'user', content: 'short.', at: '2023/05/19 (Fri) 10:01', sessionId: 's1' },
+        { role: 'user', content: 'next session.', at: '2023/05/20 (Sat) 09:00', sessionId: 's2' },
+      ],
+    });
+    const chunks = laneChunks(long, 'window', false, 200);
+    expect(chunks.map((chunk) => chunk.turns)).toEqual([[0], [1], [2]]);
+    expect(chunks[0]!.statement).toContain('x'.repeat(400));
+    expect(chunks[1]!.statement).not.toContain('next session');
+  });
+
+  it('uses the declared default window width and refuses a non-positive width', () => {
+    expect(CORTEX_WINDOW_CHARS).toBe(1600);
+    const defaults = laneChunks(taskWithSessions, 'window');
+    expect(defaults).toHaveLength(2);
+    expect(defaults.map((chunk) => chunk.turns)).toEqual([[0, 1, 2], [3]]);
+    expect(() => laneChunks(taskWithSessions, 'window', false, 0)).toThrow(
+      'windowChars must be a positive integer',
+    );
+    expect(() => laneChunks(taskWithSessions, 'window', false, 1.5)).toThrow(
+      'windowChars must be a positive integer',
+    );
+  });
+
+  it('keeps the original session and turn chunking unchanged', () => {
+    expect(laneChunks(taskWithSessions, 'session').map((chunk) => chunk.turns)).toEqual([[0, 1, 2], [3]]);
+    expect(laneChunks(taskWithSessions, 'turn').map((chunk) => chunk.turns)).toEqual([[0], [1], [2], [3]]);
   });
 });
 

@@ -1782,3 +1782,54 @@ CNY 2.9315 (8,629 inputs, 5,863,009 tokens).
   not enough to estimate a small accuracy effect. The record is a paired harness reading, not a
   leaderboard cell, and the old answers come from a different day, so answer-side variance is not
   controlled beyond the 34 identical prompts (which were identical in correctness).
+
+## R389 - The write unit: sub-session windows let one pack carry the evidence
+
+R388 showed the pack that carries every annotated gold unit answers at 0.9643 (LongMemEval-S) and
+0.7353 (LoCoMo), and that a LongMemEval-S session arm was complete for 1 of 133 multi-session
+questions because one 16,000-character session chunk drains the budget. R389 holds retrieval and the
+pack budget fixed — top 16 hits, 16,000 characters, Porter stemming, relative-time normalisation —
+and moves only the write unit: `turn` (one memory per transcript turn), `session` (one per session)
+and `window` (consecutive turns of one session packed into a 1,600-character unit, never splitting a
+turn or crossing a session). Every design is replayed through the same cortex store over the
+official full fixtures, so each row pairs the three designs on one task.
+
+| lane | design | mean units | mean chars | evidence recall | complete | gold in pack |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| LongMemEval-S (500) | turn | 12.03 | 14,473 | 0.8945 | 0.852 | 0.444 |
+| | session | 1.06 | 12,307 | 0.3618 | 0.226 | 0.316 |
+| | window | 10.48 | 14,843 | 0.8892 | 0.844 | 0.452 |
+| LoCoMo (1,540 answerable) | turn | 16.00 | 3,191 | 0.5697 | 0.6084 | 0.313 |
+| | session | 3.37 | 13,694 | 0.6989 | 0.7487 | 0.3708 |
+| | window | 10.74 | 15,212 | 0.7885 | 0.8143 | 0.3935 |
+
+- **The session unit is a budget-capacity failure, not a ranking failure.** The cheapest session
+  chunk selection that carries every annotated gold session fits the 16,000-character budget on
+  only 122 of 500 LongMemEval-S tasks (0.244), while the cheapest window selection fits on all 500.
+  The measured packs follow: evidence recall rises from 0.3618 to 0.8892, complete packs from 0.226
+  to 0.844 and gold-in-pack from 0.316 to 0.452. Multi-session moves from complete 0.0075 to 0.6917
+  and knowledge-update from 0 to 0.9744.
+- **LoCoMo annotates exact evidence turns, and there the window unit beats both neighbours.** Recall
+  is 0.7885 against 0.6989 (session) and 0.5697 (turn); complete packs 0.8143 against 0.7487 and
+  0.6084; gold in pack 0.3935 against 0.3708 and 0.3130. Every LoCoMo stratum improves on the
+  session unit, including multi-hop (complete 0.2447 to 0.4220) and open-domain (0.3750 to 0.4479).
+  A turn unit wastes the top-16 hit limit on short turns (mean 3,191 characters packed); a session
+  unit wastes the budget on one session; a 1,600-character window keeps turn-level precision with
+  enough context to be useful and lets five to ten units from several sessions into one pack.
+- **On LongMemEval-S the turn and window units tie within half a point on recall** (0.8945 vs
+  0.8892), and the window unit carries slightly more gold in pack (0.452 vs 0.444). The LongMemEval
+  annotation is session-level, so a pack that holds *any* unit of a gold session is counted as
+  representing it; that over-credits both turn and window rows and is why the LoCoMo turn-level
+  recall is the sharper reading. The session row is not affected by that leniency: its one unit per
+  session is the whole session.
+- **No empty packs and no budget breach.** With the R387 first-fit head rule, all 2,486 tasks render
+  at least one line and every window pack stays at or below 16,000 characters (mean 14,843 on
+  LongMemEval-S, 15,212 on LoCoMo); the window pack fills the budget far better than the session
+  pack on LongMemEval-S (12,307) and packs ten times the units (10.48 vs 1.06).
+- **Gate and candidate arm.** `memory-unit-budget-gate` is a zero-call gate: 17 tests, module
+  coverage 100/100/100/100, 19 falsifiable verdicts, `--check` recomputes the record byte for byte,
+  `host-arms.yml` greps the metric, both lane lines, both window lines and the verdict. The module
+  also adds the lexical candidate arm `cortex-notes-window-stem-time` (limit 16, 16,000 characters,
+  1,600-character window, stemming and time normalisation, notes-only); lane defaults are unchanged
+  until a paired paid dispatch measures the accuracy effect. No model, embedding or network call is
+  made by the gate.

@@ -81,6 +81,8 @@ const EXTRACTION_TURN =
   'the cortex arm ingests one verbatim memory item per transcript turn (no model call) and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store';
 const EXTRACTION_SESSION =
   'the cortex arm ingests one verbatim memory item per transcript session (no model call) and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store';
+const EXTRACTION_WINDOW =
+  'the cortex arm ingests one verbatim memory item per 1,600-character window of a transcript session, packing consecutive turns without splitting a turn or crossing a session (no model call), and retrieves a lexical top-k pack under a character budget; the rendered pack is stored per item so the prompt hash replays without the store';
 const ADMISSION_LIMITATION =
   'cortex\'s admission gate decides which rows are visible: an item whose value is under the gate is withheld at open, and the pack reflects the rows that survived';
 const NOTES_ONLY_LIMITATION =
@@ -106,7 +108,10 @@ export const CORTEX_ARM_LIMITATIONS: readonly string[] = [
 ];
 
 /** How a lane transcript becomes memory items. */
-export type LaneGranularity = 'turn' | 'session';
+export type LaneGranularity = 'turn' | 'session' | 'window';
+
+/** Characters of transcript one `window` ingestion unit may hold before the next turn opens a unit. */
+export const CORTEX_WINDOW_CHARS = 1600;
 
 /** One named memory treatment: what is ingested, how it is retrieved and what the prompt shows. */
 export type CortexArmSemantic = {
@@ -182,6 +187,7 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-session-stem-time-dense', granularity: 'session', stemming: true, limit: 4, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 1, embeddingModel: 'embedding-3' } },
   { name: 'cortex-notes-stem-window-concise-time-hybrid', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' } },
   { name: 'cortex-notes-stem-window-concise-time-dense', granularity: 'turn', stemming: true, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'memory-only', window: 1, style: 'concise', time: true, semantic: { weight: 1, embeddingModel: 'embedding-3' } },
+  { name: 'cortex-notes-window-stem-time', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */
@@ -211,6 +217,7 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
   }
   if (preset.name === CORTEX_MEMORY_ARM) return fullTreatment(CORTEX_ARM_LIMITATIONS, fullSplit);
   const windowPart = preset.window === undefined ? '' : ` window=${String(preset.window)}`;
+  const windowCharsPart = preset.granularity === 'window' ? ` windowChars=${String(CORTEX_WINDOW_CHARS)}` : '';
   const stylePart = preset.style === undefined ? '' : ` style=${preset.style}`;
   const timePart = preset.time === true ? ' time=normalized' : '';
   const semanticPart =
@@ -218,7 +225,11 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
       ? ''
       : ` semantic=${preset.semantic.weight === 1 ? 'dense' : 'hybrid'}(${preset.semantic.embeddingModel},weight=${String(preset.semantic.weight)})`;
   return fullTreatment([
-    preset.granularity === 'session' ? EXTRACTION_SESSION : EXTRACTION_TURN,
+    preset.granularity === 'session'
+      ? EXTRACTION_SESSION
+      : preset.granularity === 'window'
+        ? EXTRACTION_WINDOW
+        : EXTRACTION_TURN,
     ADMISSION_LIMITATION,
     ...(preset.evidence === 'memory-only' ? [NOTES_ONLY_LIMITATION] : []),
     ...(preset.time === true ? [TIME_NORMALIZED_LIMITATION] : []),
@@ -228,7 +239,7 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
           `retrieval blends embedding cosine (weight ${String(preset.semantic.weight)}) with BM25 through cortex's embedded store; the rendered pack is stored per item, so replay needs no embedding call`,
         ]),
     TREATMENT_LIMITATION,
-    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${stylePart}${timePart}${semanticPart}`,
+    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${windowCharsPart}${stylePart}${timePart}${semanticPart}`,
   ], fullSplit);
 }
 
@@ -310,10 +321,14 @@ export function laneChunks(
   task: CortexLaneTask,
   granularity: LaneGranularity = 'turn',
   time = false,
+  windowChars: number = CORTEX_WINDOW_CHARS,
 ): readonly LaneChunk[] {
   const statements = laneTurnStatements(task, time);
   if (granularity === 'turn') {
     return statements.map((statement, index) => ({ statement, turns: [index] }));
+  }
+  if (!Number.isInteger(windowChars) || windowChars < 1) {
+    throw new RangeError('windowChars must be a positive integer');
   }
   const groups = new Map<string, number[]>();
   for (let index = 0; index < statements.length; index += 1) {
@@ -324,10 +339,32 @@ export function laneChunks(
     if (existing === undefined) groups.set(session, [index]);
     else existing.push(index);
   }
-  return [...groups.values()].map((turns) => ({
-    statement: turns.map((index) => statements[index]!).join('\n'),
-    turns,
-  }));
+  if (granularity === 'session') {
+    return [...groups.values()].map((turns) => ({
+      statement: turns.map((index) => statements[index]!).join('\n'),
+      turns,
+    }));
+  }
+  const windows: LaneChunk[] = [];
+  for (const turns of groups.values()) {
+    let current: number[] = [];
+    let chars = 0;
+    for (const index of turns) {
+      const statement = statements[index]!;
+      const next = chars === 0 ? statement.length : chars + 1 + statement.length;
+      if (current.length > 0 && next > windowChars) {
+        windows.push({ statement: current.map((turn) => statements[turn]!).join('\n'), turns: current });
+        current = [];
+        chars = 0;
+      }
+      chars = chars === 0 ? statement.length : chars + 1 + statement.length;
+      current.push(index);
+    }
+    if (current.length > 0) {
+      windows.push({ statement: current.map((turn) => statements[turn]!).join('\n'), turns: current });
+    }
+  }
+  return windows;
 }
 
 /**
@@ -343,8 +380,9 @@ export function laneChunkItems(
   task: CortexLaneTask,
   granularity: LaneGranularity = 'turn',
   time = false,
+  windowChars: number = CORTEX_WINDOW_CHARS,
 ): readonly KnowledgeItem[] {
-  return laneChunks(task, granularity, time).map((chunk, index) =>
+  return laneChunks(task, granularity, time, windowChars).map((chunk, index) =>
     createKnowledgeItem(
       {
         namespace: task.id,
@@ -379,8 +417,9 @@ export async function ingestLaneTask(
   task: CortexLaneTask,
   granularity: LaneGranularity = 'turn',
   time = false,
+  windowChars: number = CORTEX_WINDOW_CHARS,
 ): Promise<number> {
-  const items = laneChunkItems(task, granularity, time);
+  const items = laneChunkItems(task, granularity, time, windowChars);
   for (const item of items) await memory.putKnowledge(item);
   return items.length;
 }

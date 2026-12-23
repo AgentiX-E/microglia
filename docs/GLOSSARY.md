@@ -5807,3 +5807,23 @@ an upper bound on evidence retrieval.
 the R384 arm with the fixed renderer, paired task by task against the R384 record: 12 empty packs
 become 1, 11 prompts change, correctness moves from 14 to 15 of 45 (one gained, none lost) for an
 LLM bill of CNY 0.2131 and an embedding bill of CNY 2.9315 at the peak band.
+
+**write unit (turn / session / window).** The granularity at which a lane transcript becomes memory
+items. R389 compares `turn` (one memory per turn), `session` (one per session) and `window`
+(consecutive turns of one session packed into a 1,600-character unit, never splitting a turn or
+crossing a session) at the same top-16, 16,000-character retrieval budget.
+
+**capacity ceiling.** For one task, the summed rendered length of the cheapest selection of gold
+units (the session chunk, or the shortest window, for each annotated evidence unit) against the
+pack budget. A design whose cheapest gold selection exceeds the budget cannot be complete for any
+ranking: on LongMemEval-S the session unit fits on 122 of 500 tasks and the window unit on all 500.
+
+**memory-unit-budget gate.** The zero-call R389 replay (`memory-unit-budget-gate`) that runs turn,
+session and 1,600-character window units through the lexical cortex store over the official full
+fixtures at a fixed budget, reporting evidence recall, complete packs, gold-in-pack and the
+capacity ceiling. It calls no model, embedding or network.
+
+**window arm (`cortex-notes-window-stem-time`).** The lexical notes-only candidate arm R389 adds to
+`CORTEX_ARM_PRESETS`: window granularity (1,600 characters), top 16 hits, 16,000-character budget,
+stemmed and time-normalised retrieval. It has no paid accuracy record yet; lane defaults still name
+the measured arms.

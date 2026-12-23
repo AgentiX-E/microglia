@@ -286,7 +286,10 @@ describe('the recall record over the committed fixtures', () => {
     );
     expect(JSON.stringify(stored)).toBe(JSON.stringify(built));
     expect(stored.lanes[0]!.arms).toHaveLength(13);
-    expect(stored.lanes[0]!.arms.map((arm) => arm.arm)).toEqual(LEXICAL_RECALL_PRESETS.map((preset) => preset.name));
+    expect(LEXICAL_RECALL_PRESETS.map((preset) => preset.name)).toEqual([
+      ...stored.lanes[0]!.arms.map((arm) => arm.arm),
+      'cortex-notes-window-stem-time',
+    ]);
     expect(CORTEX_ARM_PRESETS.length).toBe(LEXICAL_RECALL_PRESETS.length + 4);
     expect(LEXICAL_RECALL_PRESETS.every((preset) => preset.semantic === undefined)).toBe(true);
   });
