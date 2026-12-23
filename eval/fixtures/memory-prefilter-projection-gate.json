@@ -1,0 +1,101 @@
+{
+  "schema": "microglia.memory-prefilter-projection-gate/1",
+  "metric": "memory-prefilter-projection@cost-saving/1",
+  "source": {
+    "path": "eval/fixtures/memory-prefilter-projection-gate.json",
+    "sha256": "dbbf337b8c5a331a66c6800e9a3c77890f186aa8d6ef919118325bc7852476df"
+  },
+  "config": {
+    "embeddingRateCnyPerMillionTokens": 0.5,
+    "maxSavingShare": 0.05
+  },
+  "sources": [
+    {
+      "label": "lexical-prefilter-r392",
+      "path": "eval/results/poc-memory-lexical-prefilter-r392.json",
+      "sha256": "2d71ede19bec935934b32a31540b9631ec4d231116a03f65be3b3c93c1d5c612"
+    },
+    {
+      "label": "lme-prefilter-arm-r394",
+      "path": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-r394.json",
+      "sha256": "08e34ea65c974349d3a904001c808c41550db49d568e6c3dbd5e669153f5fd94"
+    },
+    {
+      "label": "lme-prefilter-gate-r394",
+      "path": "eval/results/poc-memory-prefilter-arm-gate-r394.json",
+      "sha256": "78201e8a26d46a8cd1513bcb1d9048bd63b8cfacf2dfd39f4d133591fa5bcde9"
+    },
+    {
+      "label": "lme-window-r391",
+      "path": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+      "sha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141"
+    },
+    {
+      "label": "locomo-hybrid-r384",
+      "path": "eval/results/poc-memory-lane-full-locomo-r384.json",
+      "sha256": "18c3d1980180bc34d062cec2c9be05b1b7bd84d4723175609999dfcaab4539ad"
+    },
+    {
+      "label": "locomo-window-r392",
+      "path": "eval/results/poc-memory-lane-full-locomo-window-r392.json",
+      "sha256": "33e1c7bcbac2681b86997095bd15040b8b6aa7b2bbf98eab45c5e7d160f1f9dd"
+    }
+  ],
+  "longmemeval": {
+    "lane": "longmemeval-s",
+    "tasks": 500,
+    "paidK": 32,
+    "paidCharShare": 0.0969,
+    "paidCoverage": 0.9652,
+    "paidSemanticAccuracy": 0.792,
+    "baselineAccuracy": 0.772,
+    "paidPairedP": 0.1214,
+    "paidEmbeddingTokens": 6216709,
+    "paidEmbeddingCny": 3.1084,
+    "paidLlmCny": 2.4725,
+    "cheaperK": 16,
+    "cheaperCharShare": 0.0479,
+    "cheaperCoverage": 0.9241
+  },
+  "locomo": {
+    "lane": "locomo10",
+    "tasks": 1986,
+    "defaultAccuracy": 0.5272,
+    "semanticAccuracy": 0.4773,
+    "poolEmbeddingTokens": 410340,
+    "poolEmbeddingCny": 0.2052,
+    "llmCny": 3.7015,
+    "ks": [
+      {
+        "k": 4,
+        "coverage": 0.702,
+        "charShare": 0.052
+      },
+      {
+        "k": 8,
+        "coverage": 0.7829,
+        "charShare": 0.1036
+      },
+      {
+        "k": 16,
+        "coverage": 0.8504,
+        "charShare": 0.2054
+      },
+      {
+        "k": 32,
+        "coverage": 0.9115,
+        "charShare": 0.4049
+      }
+    ]
+  },
+  "reference": [
+    "R392 lexical prefilter gate: evidence recall and character share of the stemmed BM25 shortlist at K=4/8/16/32 for both lanes.",
+    "R394 prefilter arm gate and record: LongMemEval-S top-32 prefiltered hybrid window arm, 396/500 = 0.7920 against the R391 window default 0.7720, exact McNemar p = 0.1214, LLM CNY 2.4725 plus embedding CNY 3.1084 (6,216,709 tokens).",
+    "R384 full LoCoMo hybrid record: 948/1,986 = 0.4773, LLM CNY 3.7015 plus embedding CNY 0.2052 (410,340 tokens).",
+    "R392 full LoCoMo window default record: 1,047/1,986 = 0.5272."
+  ],
+  "notes": [
+    "This gate projects what a cheaper prefilter tier on LongMemEval-S and a prefiltered semantic arm on LoCoMo would save, and decides whether either paid run is justified.",
+    "The projection multiplies the measured embedding bill by the character share ratio from R392; no model, embedding or network call is made."
+  ]
+}
