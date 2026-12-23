@@ -87,6 +87,14 @@ const NOTES_ONLY_LIMITATION =
   'the transcript is withheld in this arm: the rendered memory notes are the only evidence the answer sees';
 const TREATMENT_LIMITATION =
   'the arm is a treatment, not a leaderboard cell: the fixture is a six-question and five-question excerpt, so a delta between arms is a mechanism reading at that size';
+const TREATMENT_LIMITATION_FULL =
+  'the arm is a treatment scored by the harness over the full official split, not an official leaderboard submission; a delta between arms is a mechanism reading at that size';
+
+/** Replace the sample-fixture treatment note when the record covers the full official split. */
+function fullTreatment(lines: readonly string[], fullSplit: boolean): readonly string[] {
+  if (!fullSplit) return lines;
+  return lines.map((line) => (line === TREATMENT_LIMITATION ? TREATMENT_LIMITATION_FULL : line));
+}
 const TIME_NORMALIZED_LIMITATION =
   'relative time words are rewritten against each turn\'s timestamp at ingestion (protocol/time.ts); ambiguous spans such as "last weekend" or "a few days ago" are left verbatim';
 
@@ -196,12 +204,12 @@ export function cortexArmNeedsEmbedding(name: string): boolean {
  * the name: the R377 arm returns its frozen three-line list, every arm added after it carries one
  * configuration line so a record read on its own says which treatment produced it.
  */
-export function memoryArmLimitations(arm: string): readonly string[] {
+export function memoryArmLimitations(arm: string, fullSplit = false): readonly string[] {
   const preset = cortexArmPresetOf(arm);
   if (preset === undefined) {
     throw new RangeError(`unknown memory arm: ${arm}`);
   }
-  if (preset.name === CORTEX_MEMORY_ARM) return CORTEX_ARM_LIMITATIONS;
+  if (preset.name === CORTEX_MEMORY_ARM) return fullTreatment(CORTEX_ARM_LIMITATIONS, fullSplit);
   const windowPart = preset.window === undefined ? '' : ` window=${String(preset.window)}`;
   const stylePart = preset.style === undefined ? '' : ` style=${preset.style}`;
   const timePart = preset.time === true ? ' time=normalized' : '';
@@ -209,7 +217,7 @@ export function memoryArmLimitations(arm: string): readonly string[] {
     preset.semantic === undefined
       ? ''
       : ` semantic=${preset.semantic.weight === 1 ? 'dense' : 'hybrid'}(${preset.semantic.embeddingModel},weight=${String(preset.semantic.weight)})`;
-  return [
+  return fullTreatment([
     preset.granularity === 'session' ? EXTRACTION_SESSION : EXTRACTION_TURN,
     ADMISSION_LIMITATION,
     ...(preset.evidence === 'memory-only' ? [NOTES_ONLY_LIMITATION] : []),
@@ -221,7 +229,7 @@ export function memoryArmLimitations(arm: string): readonly string[] {
         ]),
     TREATMENT_LIMITATION,
     `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${stylePart}${timePart}${semanticPart}`,
-  ];
+  ], fullSplit);
 }
 
 /**

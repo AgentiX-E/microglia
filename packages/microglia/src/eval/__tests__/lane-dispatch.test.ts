@@ -185,6 +185,36 @@ describe('lane names, limitations and pricing', () => {
     }
   });
 
+  it('replaces the sample wording when the dispatch covers the full official split', () => {
+    for (const lane of LANE_DISPATCH_LANES) {
+      const lines = laneDispatchLimitations(lane, true);
+      expect(lines).toHaveLength(5);
+      expect(lines[0]).toContain('the dispatch scores the full official split');
+      expect(lines.join(' ')).not.toContain('fixture-sized sample');
+    }
+    expect(laneDispatchLimitations('judgebench', true)[4]).toContain('620-pair release');
+    expect(laneDispatchLimitations('rm-bench', true)[4]).toContain('11,943 pairwise cells');
+    expect(laneDispatchLimitations('swe-bench-pro-v2', true)[4]).toBe(
+      laneDispatchLimitations('swe-bench-pro-v2')[4],
+    );
+    const sample = judgeBenchTasks(JSON.parse(FIXTURES.judgebench) as unknown)[0]!;
+    const fullRows = Array.from({ length: 620 }, (_, index) => ({
+      ...(JSON.parse(FIXTURES.judgebench) as Record<string, unknown>[])[0]!,
+      pair_id: `pair-${String(index)}`,
+    }));
+    expect(sample.id).not.toBe('');
+    const fullText = JSON.stringify(fullRows);
+    const record = buildLaneDispatchRecord(
+      specFor('judgebench', { fixtureSha256: sha(fullText) }),
+      fullText,
+      [],
+      'completed',
+    );
+    expect(record.fixture.tasks).toBe(620);
+    expect(record.planned).toBe(620);
+    expect(record.limitations).toEqual(laneDispatchLimitations('judgebench', true));
+  });
+
   it('declares the default ceiling constants the CLI falls back to', () => {
     expect(LANE_DISPATCH_CALL_CEILING).toBe(120);
     expect(LANE_DISPATCH_COST_CEILING_CNY).toBe(3);

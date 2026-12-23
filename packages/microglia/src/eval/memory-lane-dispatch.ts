@@ -33,6 +33,7 @@
  * is recorded as the judge model and is not claimed to be the official judge.
  */
 import { createHash } from 'node:crypto';
+import { FULL_FIXTURE_TASKS } from './lane-full-fixtures.js';
 import { MicrogliaError } from '@agentix-e/microglia';
 import {
   EMPTY_BANDED,
@@ -249,9 +250,15 @@ export const DISPATCH_LIMITATIONS: readonly string[] = [
  * contradict its arm. The selection is a function of the arm name alone, so a replay rebuilds the same
  * list without asking which storage the live run opened.
  */
-export function dispatchLimitations(arm: string): readonly string[] {
-  if (arm === DISPATCH_ARM_EMPTY) return DISPATCH_LIMITATIONS;
-  return [...DISPATCH_LIMITATIONS.filter((line) => line !== EMPTY_PACK_LIMITATION), ...memoryArmLimitations(arm)];
+export function dispatchLimitations(arm: string, fullSplit = false): readonly string[] {
+  const base = fullSplit
+    ? [
+        'the dispatch scores the full official split, not the committed sample fixture; scoring uses the harness scorer and is not an official leaderboard submission',
+        ...DISPATCH_LIMITATIONS.slice(1),
+      ]
+    : DISPATCH_LIMITATIONS;
+  if (arm === DISPATCH_ARM_EMPTY) return base;
+  return [...base.filter((line) => line !== EMPTY_PACK_LIMITATION), ...memoryArmLimitations(arm, fullSplit)];
 }
 
 /** The seam a memory arm plugs into: a name for the record and a pack per task. */
@@ -609,6 +616,7 @@ export function buildMemoryLaneDispatchRecord(
     throw new RangeError(`fixture sha256 mismatch: record names ${spec.fixtureSha256}, fixture is ${fixtureSha256}`);
   }
   const tasks = laneTasks(lane, fixtureText);
+  const fullSplit = tasks.length === FULL_FIXTURE_TASKS[lane];
   const planned = plannedCount(tasks.length, spec.limit);
   if (raw.length > planned) {
     throw new RangeError(`dispatch carries ${String(raw.length)} items for a plan of ${String(planned)}`);
@@ -712,7 +720,7 @@ export function buildMemoryLaneDispatchRecord(
       cny: totalCny,
     },
     verdicts,
-    limitations: dispatchLimitations(spec.arm),
+    limitations: dispatchLimitations(spec.arm, fullSplit),
   };
 }
 

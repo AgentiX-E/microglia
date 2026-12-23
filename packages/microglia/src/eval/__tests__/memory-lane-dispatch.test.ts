@@ -1181,6 +1181,22 @@ describe('memory arm packs in the record', () => {
     ).toThrow('pack must carry a rendered string and string ids');
   });
 
+  it('replaces the sample wording when the record covers the full official split', () => {
+    const text = lmeFixture(Array.from({ length: 500 }, (_, index) => lmeRow({ question_id: `q-${String(index)}` })));
+    const empty = buildMemoryLaneDispatchRecord(specFor('longmemeval-s', text), text, [], 'completed');
+    expect(empty.fixture.tasks).toBe(500);
+    expect(empty.limitations[0]).toContain('the dispatch scores the full official split');
+    expect(empty.limitations.join(' ')).not.toContain('fixture-sized sample');
+    const arm = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { arm: CORTEX_MEMORY_ARM }),
+      text,
+      [],
+      'completed',
+    );
+    expect(arm.limitations.join(' ')).not.toContain('six-question and five-question excerpt');
+    expect(arm.limitations.join(' ')).toContain('harness over the full official split');
+  });
+
   it('selects limitations by arm and catches a record whose item lost its pack', () => {
     expect(dispatchLimitations(DISPATCH_ARM_EMPTY)).toEqual(DISPATCH_LIMITATIONS);
     const text = lmeFixture([lmeRow()]);

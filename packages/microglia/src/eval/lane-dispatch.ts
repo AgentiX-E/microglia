@@ -16,6 +16,7 @@
  * that names the right actions are necessary, not sufficient, for an official pass.
  */
 import { createHash } from 'node:crypto';
+import { FULL_FIXTURE_TASKS } from './lane-full-fixtures.js';
 import { MicrogliaError } from '@agentix-e/microglia';
 import {
   EMPTY_BANDED,
@@ -209,9 +210,22 @@ export function laneDispatchLaneOf(value: string): LaneDispatchLane {
   return known;
 }
 
+const LANE_DISPATCH_FULL_NOTE: Partial<Readonly<Record<LaneDispatchLane, string>>> = {
+  judgebench:
+    'JudgeBench scoring compares the parsed Output (a)/Output (b) choice with the official pair label, as utils/metrics.py does; this record covers the full 620-pair release',
+  'rm-bench':
+    'RM-Bench scoring is the per-cell chosen-vs-rejected comparison under the official 3x3 accuracy matrix; this record covers the full 1,327-row release flattened to 11,943 pairwise cells',
+};
+
 /** The limitations a record carries, by lane: the shared four plus the lane's own scoring note. */
-export function laneDispatchLimitations(lane: LaneDispatchLane): readonly string[] {
-  return [...LANE_DISPATCH_LIMITATIONS_BASE, LANE_DISPATCH_LANE_LIMITATIONS[lane]];
+export function laneDispatchLimitations(lane: LaneDispatchLane, fullSplit = false): readonly string[] {
+  const base = fullSplit
+    ? [
+        'the dispatch scores the full official split, not the committed sample fixture; scoring uses the harness scorer and is not an official leaderboard submission',
+        ...LANE_DISPATCH_LIMITATIONS_BASE.slice(1),
+      ]
+    : LANE_DISPATCH_LIMITATIONS_BASE;
+  return [...base, (fullSplit ? LANE_DISPATCH_FULL_NOTE[lane] : undefined) ?? LANE_DISPATCH_LANE_LIMITATIONS[lane]];
 }
 
 function laneTasks(lane: LaneDispatchLane, fixtureText: string): readonly LaneDispatchTask[] {
@@ -334,6 +348,7 @@ export function buildLaneDispatchRecord(
     throw new RangeError(`fixture sha256 mismatch: record names ${spec.fixtureSha256}, fixture is ${fixtureSha256}`);
   }
   const tasks = laneTasks(lane, fixtureText);
+  const fullSplit = tasks.length === FULL_FIXTURE_TASKS[lane];
   const planned = plannedCount(tasks.length, spec.limit);
   if (raw.length > planned) {
     throw new RangeError(`dispatch carries ${String(raw.length)} items for a plan of ${String(planned)}`);
@@ -414,7 +429,7 @@ export function buildLaneDispatchRecord(
       planComplete: dispatched === planned,
       promptsHashed: items.every((item) => item.promptSha256.length === 64),
     },
-    limitations: laneDispatchLimitations(lane),
+    limitations: laneDispatchLimitations(lane, fullSplit),
   };
 }
 
