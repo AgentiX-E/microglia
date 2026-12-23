@@ -10103,4 +10103,4 @@ mirror runs `--check --record poc-memory-retrieval-gap-r386`; `pnpm check` chain
 Coupling ledger: 424 modules, 165,946 lines, eval 281 modules / 125,406 lines, core coupled=0; README
 layer table updated to eval 281 / 125,406.
 
-Full run: 547 files, 11,212 tests (11,209 passed, 3 skipped), coverage 99.89 / 99.62 / 99.95 / 99.89 lines / branches / functions / statements.
+Full run: 547 files, 11,212 tests (11,209 passed, 3 skipped), coverage 99.89 / 99.62 / 99.95 / 99.89 lines / branches / functions / statements. Vitest now runs with `maxWorkers: 1`: R386 tripped the worker heartbeat timeout at 2 on a four-core CI runner with every file and test green, so the cap moved from 2 to 1 (local single-worker run 7m26s, exit 0).
