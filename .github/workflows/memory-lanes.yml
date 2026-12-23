@@ -159,6 +159,9 @@ jobs:
           CONCURRENCY: ${{ github.event.inputs.concurrency }}
           EMBEDDING_CEILING_CNY: ${{ github.event.inputs.embedding_ceiling_cny }}
           FIXTURE_DIR: ${{ runner.temp }}/full-fixtures
+          # A semantic full lane issues two embed calls per task; the spend ceiling is the
+          # embedding CNY gate, not this legacy per-process call guard.
+          POC_MAX_CALLS: '1000000'
         run: |
           set -euo pipefail
           args=(--lane "$LANE" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --limit "$LIMIT" --deadline-min "$DEADLINE_MIN" --record "$RECORD" --memory "$MEMORY_LAYER" --fixture "$FIXTURE" --concurrency "$CONCURRENCY" --embedding-ceiling-cny "$EMBEDDING_CEILING_CNY" --write)

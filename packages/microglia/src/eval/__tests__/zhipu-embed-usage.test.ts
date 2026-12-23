@@ -91,6 +91,39 @@ describe('the eval embedding client usage meter', () => {
     );
   });
 
+  it('splits over-long inputs at the byte bound and pools their vectors back to one per input', async () => {
+    const long = 'a'.repeat(3072 * 2 + 10);
+    await withZhipu(
+      (request) => ({
+        body: {
+          data: request.input.map((text, index) => ({
+            index,
+            embedding: [Buffer.byteLength(text, 'utf8')],
+          })),
+          usage: { prompt_tokens: request.input.length * 3072 },
+        },
+      }),
+      async (url, requests) => {
+        process.env['ZHIPU_URL'] = url;
+        const lib = await import('../bin/lib.js');
+        const before = lib.embeddingMeter();
+        const vectors = await lib.embed(['short', long]);
+        expect(requests).toHaveLength(1);
+        expect(requests[0]!.input.map((text) => Buffer.byteLength(text, 'utf8'))).toEqual([
+          5, 3072, 3072, 10,
+        ]);
+        expect(vectors).toEqual([
+          [5],
+          [(3072 + 3072 + 10) / 3],
+        ]);
+        const after = lib.embeddingMeter();
+        expect(after.calls - before.calls).toBe(1);
+        expect(after.inputs - before.inputs).toBe(4);
+        expect(after.tokens - before.tokens).toBe(4 * 3072);
+      },
+    );
+  });
+
   it('refuses a reply that carries no usage block', async () => {
     await withZhipu(
       () => ({ body: { data: [{ index: 0, embedding: [1] }] } }),

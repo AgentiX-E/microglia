@@ -16,6 +16,8 @@ import {
   resolveChatConfig,
   retryAfterMs,
   splitClaim,
+  splitEmbeddingInput,
+  poolEmbeddingVectors,
 } from '@agentix-e/microglia/eval';
 import { RateLimiter, retryDelayMs } from '@agentix-e/microglia/transport';
 import type { Tau2PhaseUsage } from '@agentix-e/microglia/eval';
@@ -334,11 +336,23 @@ async function embedBatch(batch: readonly string[]): Promise<number[][]> {
 export async function embed(inputs: readonly string[]): Promise<number[][]> {
   if (inputs.length === 0) return [];
   admit();
-  const vectors: number[][] = [];
-  for (let start = 0; start < inputs.length; start += ZHIPU_BATCH) {
-    vectors.push(...(await embedBatch(inputs.slice(start, start + ZHIPU_BATCH))));
+  // One provider input is limited to 3072 tokens; split each text on the matching byte bound and
+  // pool the pieces back into one vector per caller-visible input.
+  const chunks: string[] = [];
+  const spans: { readonly start: number; readonly count: number }[] = [];
+  for (const input of inputs) {
+    const parts = splitEmbeddingInput(input);
+    spans.push({ start: chunks.length, count: parts.length });
+    chunks.push(...parts);
   }
-  return vectors;
+  const vectors: number[][] = [];
+  for (let start = 0; start < chunks.length; start += ZHIPU_BATCH) {
+    vectors.push(...(await embedBatch(chunks.slice(start, start + ZHIPU_BATCH))));
+  }
+  return spans.map(({ start, count }) => {
+    if (count === 1) return vectors[start]!;
+    return [...poolEmbeddingVectors(vectors.slice(start, start + count))];
+  });
 }
 
 export function cosine(a: readonly number[], b: readonly number[]): number {
