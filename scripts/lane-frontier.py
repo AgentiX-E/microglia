@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Per-leaderboard accuracy against prompt cost, for the two memory lanes (LongMemEval-S, LoCoMo).
 
-Left column of each row: what microglia measured on the committed fixture excerpt, one point per
-committed dispatch record (file name printed beside the point). The x coordinate is the record's own
-prompt token total divided by the questions it answered -- the browser bill, not an estimate -- and
-the y coordinate is the lane's own reported metric: the LLM-judge accuracy for LongMemEval-S and the
-official token-F1 mean for LoCoMo. n is 6 and 5 questions: these are mechanism readings, not
-leaderboard cells, and the panel says so.
+Left column of each row: what microglia measured on committed dispatch records (file name printed
+beside the point). The x coordinate is the record's own billed token total divided by the questions
+it answered -- prompt plus any embedding tokens, the browser bill rather than an estimate -- and the
+y coordinate is the lane's own reported metric: the LLM-judge accuracy for LongMemEval-S and the
+official token-F1 mean for LoCoMo. The records range from 100-task pairs to full splits; these are
+mechanism readings, not leaderboard cells, and the panel says so.
 
 Right column: the published leaderboard numbers for the same lane, marked by product type (open-source
 self-hosted vs closed-source cloud) and labelled with the published token cost where the vendor or
@@ -35,19 +35,17 @@ GRID = "#e4e4ea"
 # --------------------------------------------------------------------- measured (microglia excerpt)
 # Every tuple: (label, prompt tokens per question, metric percent, record file).
 LME_MEASURED = [
-    ("R376 transcript baseline", 10978 / 6, 83.33, "poc-memory-lane-dispatch-r376.json"),
-    ("R377 cortex transcript", 14421 / 6, 83.33, "poc-memory-lane-cortex-r377.json"),
-    ("R378 notes session+stem", 10783 / 6, 83.33, "poc-memory-lane-notes-session-stem-lme-r378.json"),
-    ("R380 window+time (plain)", 6178 / 6, 66.67, "poc-memory-lane-window-time-lme-r380.json"),
-    ("R380 session+stem+time (default)", 10944 / 6, 83.33, "poc-memory-lane-session-stem-time-lme-r380.json"),
+    ("R390 session unit (n=100)", 316412 / 100, 37.00, "poc-memory-lane-window-session-r390.json"),
+    ("R391 full window (n=500)", 1855850 / 500, 77.20, "poc-memory-lane-full-lme-window-r391.json"),
+    ("R390 window unit (n=100)", 368388 / 100, 79.00, "poc-memory-lane-window-unit-r390.json"),
+    ("R384 full hybrid (n=500, embed CNY 32.66)", (1172125 + 65328683) / 500, 34.00, "poc-memory-lane-full-lme-r384.json"),
 ]
 LOCOMO_MEASURED = [
-    ("R376 transcript baseline", 119162 / 5, 26.96, "poc-memory-lane-dispatch-locomo-r376.json"),
-    ("R377 cortex transcript", 121512 / 5, 27.86, "poc-memory-lane-cortex-locomo-r377.json"),
-    ("R378 notes session+stem", 20727 / 5, 23.10, "poc-memory-lane-notes-session-stem-locomo-r378.json"),
-    ("R379 window (plain)", 5946 / 5, 28.15, "poc-memory-lane-window-locomo-r379.json"),
-    ("R379 window+concise", 6081 / 5, 63.81, "poc-memory-lane-window-concise-locomo-r379.json"),
-    ("R380 window+concise+time (default)", 6093 / 5, 83.81, "poc-memory-lane-window-concise-time-locomo-r380.json"),
+    ("R392 cross-conv turn (n=100)", 118778 / 100, 53.20, "poc-memory-lane-locomo-crossconv-turn-r392.json"),
+    ("R391 turn concise (n=100)", 118941 / 100, 47.27, "poc-memory-lane-locomo-concise-r391.json"),
+    ("R392 cross-conv window (n=100)", 458032 / 100, 56.00, "poc-memory-lane-locomo-crossconv-window-r392.json"),
+    ("R391 window concise (n=100)", 445445 / 100, 56.50, "poc-memory-lane-locomo-window-concise-r391.json"),
+    ("R384 full hybrid (n=1986, embed CNY 0.21)", (2349990 + 410340) / 1986, 45.17, "poc-memory-lane-full-locomo-r384.json"),
 ]
 
 # --------------------------------------------------------------------- published leaderboards
@@ -67,12 +65,12 @@ LOCOMO_PUBLISHED = [
 ]
 
 PANELS = [
-    ("LongMemEval-S: measured on the six-question excerpt (judge accuracy, n=6)",
-     LME_MEASURED, 6, "center right", [1000, 1500, 2000, 2500],
+    ("LongMemEval-S: committed records (judge accuracy; n per label)",
+     LME_MEASURED, "upper left", [3000, 4000, 10000, 30000, 100000],
      "LongMemEval-S: published leaderboard (judge accuracy)",
      LME_PUBLISHED),
-    ("LoCoMo: measured on the five-question excerpt (official F1 mean, n=5)",
-     LOCOMO_MEASURED, 5, "upper right", [1500, 4000, 10000, 25000],
+    ("LoCoMo: committed records (official F1 mean; n per label)",
+     LOCOMO_MEASURED, "upper left", [1000, 2000, 4000, 8000, 16000],
      "LoCoMo: published leaderboard (official F1 mean)",
      LOCOMO_PUBLISHED),
 ]
@@ -84,7 +82,6 @@ def measured_panel(
     ax: plt.Axes,
     title: str,
     points: list[tuple[str, float, float, str]],
-    n: int,
     legend_anchor: str,
     xticks: list[int],
 ) -> None:
@@ -112,7 +109,7 @@ def measured_panel(
     ax.set_xticks(xticks)
     ax.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax.set_xlabel("prompt tokens per question (log scale)", fontsize=8.2, color=MUTED)
+    ax.set_xlabel("billed tokens per question (prompt + embedding, log scale)", fontsize=8.2, color=MUTED)
     ax.set_ylabel("metric (%)", fontsize=8.2, color=MUTED)
     ax.set_title(title, fontsize=9.2, color=INK, loc="left")
     ax.tick_params(labelsize=7.4, colors=MUTED)
@@ -123,7 +120,7 @@ def measured_panel(
     ax.text(
         0.99,
         0.015,
-        f"fixture excerpt n={n}; mechanism reading, not a leaderboard cell",
+        "committed dispatch records; mechanism readings, not leaderboard cells",
         transform=ax.transAxes,
         ha="right",
         va="bottom",
@@ -164,8 +161,8 @@ def published_panel(ax: plt.Axes, title: str, rows: list[tuple[str, float, str, 
 
 def main() -> None:
     fig, axes = plt.subplots(2, 2, figsize=(13.2, 8.4), gridspec_kw={"width_ratios": [1.25, 1.0]})
-    for row, (m_title, m_points, n, anchor, ticks, p_title, p_rows) in enumerate(PANELS):
-        measured_panel(axes[row][0], m_title, m_points, n, anchor, ticks)
+    for row, (m_title, m_points, anchor, ticks, p_title, p_rows) in enumerate(PANELS):
+        measured_panel(axes[row][0], m_title, m_points, anchor, ticks)
         published_panel(axes[row][1], p_title, p_rows)
 
     legend = [

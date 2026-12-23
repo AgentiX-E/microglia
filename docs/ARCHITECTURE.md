@@ -10234,3 +10234,29 @@ LoCoMo counterpart of the LongMemEval-S window arm, and two `memory-lanes` dispa
 0.5880, CNY 2.4588, no embedding) are pinned by `memory-lane-r391-records.test.ts`. The LoCoMo
 default now resolves to the window concise arm, and `memory-lanes.yml` prepares only the lane a
 run dispatches instead of downloading both full fixtures.
+
+## R392 - Offset/stride selection, the lexical prefilter gate and the full-split LoCoMo binding
+
+`memory-lane-dispatch.ts` grows two selection options, `offset` and `stride`
+(`checkedOffset`, `checkedStride`, `plannedCount`). A record writes them only when they differ
+from the default (0 and 1), replays them through the same index arithmetic
+(`tasks[offset + i * stride]`) and appends a `[memory-lane-dispatch] selection offset=... stride=...`
+line, so a cross-conversation sample is as reproducible as a contiguous head. The CLI accepts
+`--offset` and `--stride` and `memory-lanes.yml` exposes both inputs; the dispatch tests cover the
+record, replay, refusal and loopback paths (67 tests).
+
+`memory-lexical-prefilter-gate.ts` is the zero-call cost gate for semantic retrieval. It reuses
+`laneChunks` / `ingestLaneTask` to build the window-unit store per task, searches with the question
+text at k in 4, 8, 16, 32 under stemming, and checks whether annotated gold refs fall in the top-k
+chunks, reporting recall, complete packs, mean hits, candidate characters and share of the pool,
+plus whole-pool coverage. It derives from the full fixtures, writes `eval/fixtures/memory-lexical-prefilter-gate.json`
+and `eval/results/poc-memory-lexical-prefilter-r392.json`, and is wired into `pnpm check`, `ci.yml`
+and `host-arms.yml` (metric line, both lane k=16 lines and the verdict pair). The module makes no
+model, embedding or network call.
+
+The cross-conversation pair (`eval/results/poc-memory-lane-locomo-crossconv-{turn,window}-r392.json`,
+pinned by `memory-lane-r392-crossconv.test.ts`) and the full-split LoCoMo window record
+(`eval/results/poc-memory-lane-full-locomo-window-r392.json`, pinned by `memory-lane-r392-full-locomo.test.ts`) update `fullSplit['locomo10']` in
+`eval/manifests/memory-lane-defaults.json` to R392 with the default arm and `promoted: true`; the
+defaults test reads the record and checks accuracy, n and embedding spend. `scripts/lane-frontier.py`
+adds the R390-R392 measured points and redraws `docs/benchmarks/lane-frontier.svg`.

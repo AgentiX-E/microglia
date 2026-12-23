@@ -5855,3 +5855,21 @@ as the LoCoMo default.
 **full-split window record (R391).** The 500-task LongMemEval-S record on the default lexical
 window arm: judge 0.7720 (386/500), deterministic 0.5880 (294/500), CNY 2.4588 of LLM calls and no
 embedding, against the R384 hybrid session record's judge 0.3400 and CNY 32.6643 embedding bill.
+
+**cross-conversation LoCoMo sample (R392).** The 100 LoCoMo tasks selected with `offset=199` and
+`stride=18` over the full split, spanning the nine conversations outside `conv-26` (conv-30 through
+conv-50). The lexical turn and window defaults answer 57 and 61 tasks
+respectively (gain 10, loss 6, exact McNemar p = 0.4545), spending CNY 0.8726 with no
+embedding.
+
+**lexical prefilter gate (R392).** The zero-call replay of the window-unit store that searches
+with the question text at k = 4, 8, 16, 32 under stemming and measures whether annotated gold
+evidence refs sit in the top-k chunks. At k=4 it keeps 76.5% of
+LongMemEval-S and 70.2% of LoCoMo gold recall while rendering only
+1.0% and 5.2% of the pool
+characters; it is a bound on the embedding cost a lexical shortlist could skip.
+
+**full-split LoCoMo window record (R392).** The 1,986-task LoCoMo record on the default lexical
+window concise arm: 1,047 correct (0.5272), mean token F1 0.4971,
+CNY 9.8863 of LLM calls and no embedding, 0 empty packs. It replaces the R384 hybrid
+arm as the `fullSplit['locomo10']` binding in `memory-lane-defaults`.

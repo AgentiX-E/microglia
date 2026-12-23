@@ -1950,3 +1950,81 @@ Both are lexical arms with no embedder.
   pack shape. The LoCoMo pair is the first 100 tasks of the full split, which are all questions of
   conversation `conv-26`, not a cross-conversation sample and not a full-split cell. No official
   leaderboard submission is implied.
+
+## R392 - Cross-conversation LoCoMo pairing, the lexical prefilter gate, and the full-split LoCoMo window record
+
+R391 paired the turn and window arms on the first 100 LoCoMo tasks, all of which belong to one
+conversation (`conv-26`), so the evidence that the 1,600-character window unit helps was confined
+to a single dialogue. R392 adds a selection mechanism to the dispatch (`offset` and `stride`, with
+records that write those fields only when non-default and replay them) and spends two dispatches
+across the other nine conversations: `offset=199`, `stride=18`, `limit=100`, giving conv-30 6,
+conv-41 11, conv-42 14, conv-43 14, conv-44 9, conv-47 10, conv-48 14, conv-49 10 and conv-50 12
+tasks. Both arms are the lexical defaults with no embedder.
+
+| cross-conversation LoCoMo pair (9 conversations, 100 tasks) | turn (`cortex-notes-stem-window-concise-time`) | window (`cortex-notes-window-stem-concise-time`) |
+| --- | ---: | ---: |
+| correct (token F1 >= 0.5) | 57 (0.57) | 61 (0.61) |
+| mean token F1 | 0.532 | 0.560 |
+| parsed / parse failures | 99 / 1 | 100 / 0 |
+| mean pack ids | 19.35 | 10.68 |
+| mean pack characters | 3,682 | 15,185 |
+| empty packs | 0 | 0 |
+| LLM calls | 100 | 100 |
+| prompt tokens (cached) | 118,778 (20,480) | 458,032 (9,088) |
+| completion tokens | 33,923 | 31,112 |
+| LLM bill (CNY) | 0.2534 | 0.6192 |
+
+- **Paired change.** 10 tasks gained and 6 lost (`conv-41:q75`, `conv-41:q165`, `conv-44:q46`,
+  `conv-44:q136`, `conv-48:q166`, `conv-50:q37`); 51 stayed correct and 33 stayed wrong. The
+  paired difference is +4pp with exact McNemar p = 0.4545, not significant at 0.05. Per conversation
+  the window arm wins conv-30/43/47/49, the turn arm wins conv-41/44/50, and conv-42/48 tie. Both
+  arms completed with all four ceiling verdicts true and spent CNY 0.8726 in total, with no
+  embedding.
+- **Reading.** The direction is the same as the +9pp single-conversation result, but the effect is
+  smaller and not significant when the sample spans nine conversations: the window-unit advantage
+  is positive on cross-conversation material and depends on the conversation mix.
+
+The second zero-call stage is the lexical prefilter gate (`memory-lexical-prefilter-gate`): for
+each task it ingests the 1,600-character window units into the cortex `EmbeddedMemory` store and
+issues the real lexical search (`limit=k`, `stemming: true`) at k in 4, 8, 16, 32, asking whether
+the annotated gold evidence refs land in the top-k chunks. It reports recall of gold refs, complete
+packs, hits and candidate characters against the whole pool. No model, embedding or network call is
+made; the committed fixture (sha256 `ef4ee81b...`, 2,007,365 bytes) and record
+(`eval/results/poc-memory-lexical-prefilter-r392.json`) are recomputed byte for byte by `--check`.
+
+| lane | k | evidence recall | complete | mean hits | mean candidate chars | share of pool chars |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| longmemeval-s | 4 | 0.7648 | 350 (0.7000) | 4.0000 | 5,253 | 0.0103 |
+| longmemeval-s | 8 | 0.8639 | 408 (0.8160) | 7.9920 | 11,600 | 0.0226 |
+| longmemeval-s | 16 | 0.9241 | 443 (0.8860) | 15.9300 | 24,522 | 0.0479 |
+| longmemeval-s | 32 | 0.9652 | 472 (0.9440) | 31.6100 | 49,629 | 0.0969 |
+| locomo10 | 4 | 0.7020 | 1515 (0.7644) | 4.0000 | 5,721 | 0.0520 |
+| locomo10 | 8 | 0.7829 | 1636 (0.8254) | 8.0000 | 11,391 | 0.1036 |
+| locomo10 | 16 | 0.8504 | 1733 (0.8744) | 15.9919 | 22,592 | 0.2054 |
+| locomo10 | 32 | 0.9115 | 1813 (0.9147) | 31.9198 | 44,529 | 0.4049 |
+
+- **Pool shape.** LongMemEval-S: 500 tasks, 948 annotated refs, 383.662 chunks per task, full pool
+  coverage 1; LoCoMo: 1,986 tasks (1,982 applicable), 2,815 refs, 85.6047 chunks per task, full
+  pool coverage 0.9968 (25 refs across 9 tasks are not in any window). All seven verdicts
+  (`coverageNonDecreasing`, `completeNonDecreasing`, `charShareNonDecreasing`, `hitsBounded`,
+  `charsBounded`, `fullPoolCoverageAboveNinetyNine`, `replicationVerified`) are true.
+- **Cost lever.** At k=4 the shortlist keeps 76.5% of LongMemEval-S and
+  70.2% of LoCoMo gold recall while rendering only
+  1.0% and 5.2% of the pool's
+  characters; k=16 reaches 92.4% / 85.0%
+  at 4.8% / 20.5%. This is the upper
+  bound of a lexical prefilter for embedding cost (R384 spent CNY 32.6643 on LongMemEval-S
+  embeddings and R388 CNY 2.9315 on 45 hybrid tasks), not yet a re-rank accuracy reading.
+
+- **Full-split LoCoMo record.** The default lexical window concise arm (`cortex-notes-window-stem-concise-time`) answers
+  1,047 of 1,986 tasks (0.5272) with mean token F1 0.4971,
+  7 parse failures, 1,987 LLM calls, prompt 9,098,840
+  (cached 2,196,201), completion 551,796, CNY 9.8863 and no
+  embedding; mean pack 10.72 ids / 15,213 characters, 0 empty packs. The
+  earlier full-split record is R384's hybrid window concise arm at 0.4773 accuracy and 0.4517 F1
+  with CNY 3.7015 of LLM calls plus CNY 0.2052 of embeddings; that contrast is not a same-run pair.
+  The manifest now binds `fullSplit['locomo10']` to this record with `promoted: true`, pinned by
+  `memory-lane-r392-full-locomo.test.ts`; the first
+  attempt (run `51339791712`, concurrency 8) was terminated in the dispatch step after about 3.5
+  minutes without a record, and the re-dispatch (run `51341728177`, concurrency 4, deadline 280)
+  completed.

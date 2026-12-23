@@ -84,7 +84,7 @@ describe('the per-lane defaults are the measured defaults', () => {
   it('binds the full-split measurements to the committed records and promotes only the measured default', () => {
     const specs: Record<MemoryLaneName, { readonly file: string; readonly measuredIn: string; readonly promoted: boolean }> = {
       'longmemeval-s': { file: 'poc-memory-lane-full-lme-window-r391.json', measuredIn: 'R391', promoted: true },
-      locomo10: { file: 'poc-memory-lane-full-locomo-r384.json', measuredIn: 'R384', promoted: false },
+      locomo10: { file: 'poc-memory-lane-full-locomo-window-r392.json', measuredIn: 'R392', promoted: true },
     };
     for (const lane of LANES) {
       const entry = manifest.fullSplit[lane];

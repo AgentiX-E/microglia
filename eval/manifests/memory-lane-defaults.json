@@ -20,7 +20,7 @@
   },
   "notYet": {
     "longmemeval-s-split": "R384 bought the full-split dispatch with the hybrid session arm (cortex-notes-session-stem-time-hybrid): 500 tasks, judge accuracy 0.3400 and deterministic 0.2840, LLM CNY 0.8014 plus embedding CNY 32.6643. R391 is the full-split record on the default lexical window arm: judge 0.7720 and deterministic 0.5880, LLM CNY 2.4588 and no embedding. A paired same-run contrast against the hybrid arm is still missing.",
-    "locomo10-split": "R384 bought the full-split dispatch with the hybrid window-concise-time arm (cortex-notes-stem-window-concise-time-hybrid): 1,986 questions, accuracy 0.4773 and token-F1 0.4517, LLM CNY 3.7015 plus embedding CNY 0.2052. The default is now the lexical window-unit arm measured on the first 100 tasks in R391; a paired full-split contrast is still missing.",
+    "locomo10-split": "R392 bought the full-split dispatch on the default lexical window concise arm (cortex-notes-window-stem-concise-time): 1,986 questions, accuracy 0.5272, mean token F1 0.4971, LLM CNY 9.8863 and no embedding. R384's full-split record is the hybrid window concise arm (cortex-notes-stem-window-concise-time-hybrid): 1,986 questions, accuracy 0.4773 and token-F1 0.4517 for LLM CNY 3.7015 plus embedding CNY 0.2052. A paired same-run contrast against the hybrid arm is still missing.",
     "window-arm-on-judge-lane": "R380 cortex-notes-stem-window-time reached judge 4/6 (deterministic 2/6) at 6,178 prompt tokens against the session arm's 5/6 (3/6) at 10,944: the lower-cost window arm loses one evidence session (edced276 answer_60e8941a_1) and stays a cheaper alternative, not the default."
   },
   "fullSplit": {
@@ -34,13 +34,13 @@
       "reason": "full official split on the default lexical window arm: judge 0.772 and deterministic 0.588, no embedding"
     },
     "locomo10": {
-      "measuredIn": "R384",
-      "measuredArm": "cortex-notes-stem-window-concise-time-hybrid",
+      "measuredIn": "R392",
+      "measuredArm": "cortex-notes-window-stem-concise-time",
       "n": 1986,
-      "accuracy": 0.4773,
-      "embeddingCny": 0.2052,
-      "promoted": false,
-      "reason": "measured with the hybrid arm only; no paired full-split lexical contrast"
+      "accuracy": 0.5272,
+      "embeddingCny": 0,
+      "promoted": true,
+      "reason": "full official split on the default lexical window concise arm: accuracy 0.5272 and mean token F1 0.4971, no embedding"
     }
   }
 }

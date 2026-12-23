@@ -1,0 +1,167 @@
+{
+  "schema": "microglia.memory-lexical-prefilter-gate/1",
+  "metric": "memory-lexical-prefilter@shortlist-recall/1",
+  "source": {
+    "path": "eval/fixtures/memory-lexical-prefilter-gate.json",
+    "sha256": "ef4ee81b9eda5c174bd91e8fec95ee600fd447cb7725ce0a480e59ab105d53b8"
+  },
+  "config": {
+    "granularity": "window",
+    "windowChars": 1600,
+    "stemming": true,
+    "time": true,
+    "ks": [
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "lanes": [
+    {
+      "lane": "longmemeval-s",
+      "tasks": 500,
+      "applicable": 500,
+      "evidenceRefs": 948,
+      "fullCoveredRefs": 948,
+      "fullCoverage": 1,
+      "meanChunks": 383.662,
+      "meanChunkChars": 512124,
+      "ks": [
+        {
+          "k": 4,
+          "applicable": 500,
+          "evidenceRefs": 948,
+          "evidenceCovered": 725,
+          "coverage": 0.7648,
+          "complete": 350,
+          "completeShare": 0.7,
+          "meanHits": 4,
+          "meanCandidateChars": 5253,
+          "charShare": 0.0103
+        },
+        {
+          "k": 8,
+          "applicable": 500,
+          "evidenceRefs": 948,
+          "evidenceCovered": 819,
+          "coverage": 0.8639,
+          "complete": 408,
+          "completeShare": 0.816,
+          "meanHits": 7.992,
+          "meanCandidateChars": 11600,
+          "charShare": 0.0226
+        },
+        {
+          "k": 16,
+          "applicable": 500,
+          "evidenceRefs": 948,
+          "evidenceCovered": 876,
+          "coverage": 0.9241,
+          "complete": 443,
+          "completeShare": 0.886,
+          "meanHits": 15.93,
+          "meanCandidateChars": 24522,
+          "charShare": 0.0479
+        },
+        {
+          "k": 32,
+          "applicable": 500,
+          "evidenceRefs": 948,
+          "evidenceCovered": 915,
+          "coverage": 0.9652,
+          "complete": 472,
+          "completeShare": 0.944,
+          "meanHits": 31.61,
+          "meanCandidateChars": 49629,
+          "charShare": 0.0969
+        }
+      ]
+    },
+    {
+      "lane": "locomo10",
+      "tasks": 1986,
+      "applicable": 1982,
+      "evidenceRefs": 2815,
+      "fullCoveredRefs": 2806,
+      "fullCoverage": 0.9968,
+      "meanChunks": 85.6047,
+      "meanChunkChars": 109967,
+      "ks": [
+        {
+          "k": 4,
+          "applicable": 1982,
+          "evidenceRefs": 2815,
+          "evidenceCovered": 1976,
+          "coverage": 0.702,
+          "complete": 1515,
+          "completeShare": 0.7644,
+          "meanHits": 4,
+          "meanCandidateChars": 5721,
+          "charShare": 0.052
+        },
+        {
+          "k": 8,
+          "applicable": 1982,
+          "evidenceRefs": 2815,
+          "evidenceCovered": 2204,
+          "coverage": 0.7829,
+          "complete": 1636,
+          "completeShare": 0.8254,
+          "meanHits": 8,
+          "meanCandidateChars": 11391,
+          "charShare": 0.1036
+        },
+        {
+          "k": 16,
+          "applicable": 1982,
+          "evidenceRefs": 2815,
+          "evidenceCovered": 2394,
+          "coverage": 0.8504,
+          "complete": 1733,
+          "completeShare": 0.8744,
+          "meanHits": 15.9919,
+          "meanCandidateChars": 22592,
+          "charShare": 0.2054
+        },
+        {
+          "k": 32,
+          "applicable": 1982,
+          "evidenceRefs": 2815,
+          "evidenceCovered": 2566,
+          "coverage": 0.9115,
+          "complete": 1813,
+          "completeShare": 0.9147,
+          "meanHits": 31.9198,
+          "meanCandidateChars": 44529,
+          "charShare": 0.4049
+        }
+      ]
+    }
+  ],
+  "verdicts": {
+    "coverageNonDecreasing": true,
+    "completeNonDecreasing": true,
+    "charShareNonDecreasing": true,
+    "hitsBounded": true,
+    "charsBounded": true,
+    "fullPoolCoverageAboveNinetyNine": true,
+    "replicationVerified": true
+  },
+  "reference": [
+    "Official full splits normalized by eval:lane-full-fixtures: LongMemEval-S 500 tasks (sha256 fbad039f...), LoCoMo 1,986 tasks (sha256 aae63643...).",
+    "Annotated gold evidence: LongMemEval-S answer_session_ids and LoCoMo evidence dia ids, as carried by memory-lane-adapters.ts.",
+    "Write unit and retrieval store: the R391 default window arm (1,600-character windows, Porter stemming, relative-time normalisation) opened through cortex EmbeddedMemory.",
+    "Cost baseline: R384 hybrid full-split embedding spend (LongMemEval-S CNY 32.6643, LoCoMo CNY 0.2052) and the R383 semantic embedding rate CNY 0.5 per million tokens."
+  ],
+  "notes": [
+    "This gate asks how much annotated gold evidence survives a lexical top-K shortlist before any cosine reranker runs; it makes no model, embedding or network call.",
+    "The character share is candidate text over the whole task pool: it is the fraction of embedding characters a prefilter would still pay for."
+  ],
+  "limitations": [
+    "the recall is an upper bound on what a semantic reranker can recover after the lexical shortlist: it never measures the cosine reranker itself",
+    "a shortlist of K chunks is the lexical retriever's own top-K under the same cortex store the dispatch arm opens, so the reading describes the treatment the record names",
+    "evidence refs are annotated gold units (sessions for LongMemEval-S, dia ids for LoCoMo); a task with no annotated refs is excluded from the denominator",
+    "embedding-character share prices candidate text only; provider tokenisation and batch discounts are not modelled"
+  ]
+}

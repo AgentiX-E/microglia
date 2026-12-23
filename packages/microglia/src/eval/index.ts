@@ -3667,6 +3667,7 @@ export * from './memory-retrieval-gap-gate.js';
 export * from './memory-pack-fit-gate.js';
 export * from './memory-evidence-coverage-gate.js';
 export * from './memory-complete-calibration-gate.js';
+export * from './memory-lexical-prefilter-gate.js';
 export * from './memory-unit-budget-gate.js';
 export * from './memory-lane-adapters.js';
 export * from './memory-lane-dispatch.js';
