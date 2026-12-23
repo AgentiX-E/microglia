@@ -10198,3 +10198,15 @@ evidence recall rises 0.3618 -> 0.8892 and complete packs 0.226 -> 0.844. On LoC
 turn-level annotations the window unit beats both session and turn on recall (0.7885 vs 0.6989 and
 0.5697). `host-arms.yml` greps the metric, lane lines and window lines; `ci.yml` and `pnpm check`
 mirror the `--check`.
+
+## R390 - Paired validation of the window arm and default adoption
+
+Two lexical dispatches (`memory-lanes` runs `51309378941` and `51309390466`) replayed the first 100
+LongMemEval-S tasks with `cortex-notes-session-stem-time` and `cortex-notes-window-stem-time` under
+identical model, judge and ceilings (limit 100, top-16/16,000-character packs, no embedder). The
+paired records are `eval/results/poc-memory-lane-window-session-r390.json` and
+`eval/results/poc-memory-lane-window-unit-r390.json`; `memory-lane-window-pair.test.ts` binds the
+reading (37 -> 79 judge-correct, 43 gained, 1 lost, exact McNemar p = 5.1e-12), the spend (CNY
+0.2167 + 0.5479, no embedding) and the pack composition (1.06 -> 10.37 units, 12,307 -> 14,810
+characters). `eval/manifests/memory-lane-defaults.json` and `MEMORY_LANE_DEFAULTS` now resolve the
+LongMemEval-S default to the window arm so `memory_layer: auto` dispatches it.

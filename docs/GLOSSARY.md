@@ -5827,3 +5827,14 @@ capacity ceiling. It calls no model, embedding or network.
 `CORTEX_ARM_PRESETS`: window granularity (1,600 characters), top 16 hits, 16,000-character budget,
 stemmed and time-normalised retrieval. It has no paid accuracy record yet; lane defaults still name
 the measured arms.
+
+**window-arm paired validation (R390).** The two lexical dispatches over the first 100
+LongMemEval-S tasks that pair `cortex-notes-window-stem-time` against
+`cortex-notes-session-stem-time`: judge-correct rises from 37 to 79 (43 gained, 1 lost, exact
+McNemar p = 5.1e-12) for CNY 0.7646 of LLM calls and no embedding calls; `memory-lane-defaults`
+promotes the window arm as the LongMemEval-S default.
+
+**write-unit default.** The LongMemEval-S default in `memory-lane-defaults` is now
+`cortex-notes-window-stem-time` (1,600-character windows, top 16 hits, 16,000 characters, stemmed
+and time-normalised, notes-only); the LoCoMo default stays
+`cortex-notes-stem-window-concise-time` until that lane has its own paired dispatch.

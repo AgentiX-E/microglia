@@ -26,7 +26,7 @@ export const MEMORY_LANE_DEFAULTS_SCHEMA = 'microglia.memory-lane-defaults/1';
 
 /** Per-lane arm names, restated from the manifest and checked by a test in both repositories. */
 export const MEMORY_LANE_DEFAULTS: Readonly<Record<MemoryLaneName, string>> = {
-  'longmemeval-s': 'cortex-notes-session-stem-time',
+  'longmemeval-s': 'cortex-notes-window-stem-time',
   locomo10: 'cortex-notes-stem-window-concise-time',
 };
 

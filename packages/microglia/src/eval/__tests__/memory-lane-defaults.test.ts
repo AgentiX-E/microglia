@@ -128,7 +128,7 @@ describe('resolving a memory choice for one lane', () => {
       cortexArmPresetOf('cortex-notes'),
     );
     expect(memoryArmChoiceForLane('auto', 'longmemeval-s')).toBe(
-      cortexArmPresetOf('cortex-notes-session-stem-time'),
+      cortexArmPresetOf('cortex-notes-window-stem-time'),
     );
     expect(memoryArmChoiceForLane('auto', 'locomo10')).toBe(
       cortexArmPresetOf('cortex-notes-stem-window-concise-time'),

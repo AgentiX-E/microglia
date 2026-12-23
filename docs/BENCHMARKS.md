@@ -1833,3 +1833,52 @@ official full fixtures, so each row pairs the three designs on one task.
   1,600-character window, stemming and time normalisation, notes-only); lane defaults are unchanged
   until a paired paid dispatch measures the accuracy effect. No model, embedding or network call is
   made by the gate.
+
+## R390 - Paired validation: the 1,600-character window arm answers 79 of 100 against 37 for session
+
+R389 measured the write unit zero-call: at a fixed top-16 hit limit and 16,000-character budget the
+1,600-character window unit carries every gold session on LongMemEval-S while the session unit fits
+on 122 of 500. R390 bought the accuracy effect with two lexical dispatches over the same first 100
+LongMemEval-S tasks (runs `51309378941` and `51309390466`, `deepseek-flash`, judge on, full
+fixture) so each task pairs the session default against the window arm on the same question, model
+and judge. Neither arm calls an embedder.
+
+| paired reading | session (`cortex-notes-session-stem-time`) | window (`cortex-notes-window-stem-time`) |
+| --- | ---: | ---: |
+| tasks | 100 | 100 |
+| judge-correct | 37 (0.37) | 79 (0.79) |
+| deterministic correct | 27 | 59 |
+| mean pack units | 1.06 | 10.37 |
+| mean pack characters | 12,307 | 14,810 |
+| empty packs | 2 | 0 |
+| LLM calls | 200 | 200 |
+| prompt tokens | 316,412 | 368,388 |
+| completion tokens | 24,810 | 35,048 |
+| LLM bill (CNY) | 0.2167 | 0.5479 |
+| embedding bill | 0 | 0 |
+
+- **Paired change.** 43 tasks gained and 1 lost (`07741c45`); 36 stayed correct and 20 stayed wrong.
+  The paired difference is +42/100 (+42pp), exact McNemar p = 5.1e-12. By stratum: knowledge-update
+  8 -> 19 of 22, multi-session 2 -> 15 of 26, single-session-user 11 -> 17 of 17,
+  temporal-reasoning 2 -> 9 of 10, single-session-preference 2 -> 7 of 13; single-session-assistant
+  was already 12 of 12. Both arms completed with all four ceiling verdicts true and no parse
+  failures.
+- **Cost.** The pair cost CNY 0.7646 in LLM calls with no embedding calls. The window arm's pack is
+  larger by 2,503 characters on average (14,810 vs 12,307) and packs 10.37 units against 1.06; the
+  window arm's prompt bill is about 2.5x the session arm's (CNY 0.5479 vs 0.2167), mostly because
+  the session prompts were cached (219,511 cached of 316,412 prompt tokens against 1,152 cached of
+  368,388), still well under one cent per question at peak.
+- **Mechanism vs outcome.** R389 predicted the direction from the budget-capacity ceiling and the
+  R388 evidence-coverage split (complete packs answer at 0.9643): the window arm fits roughly ten
+  evidence windows in the budget where the session arm fits one session. The paid pair confirms the
+  outcome at 100 tasks; the zero-call gates and the paid records agree on the same mechanism.
+- **Default adoption.** `eval/manifests/memory-lane-defaults.json` and `MEMORY_LANE_DEFAULTS` now
+  name `cortex-notes-window-stem-time` as the LongMemEval-S default (previous:
+  `cortex-notes-session-stem-time`), so a dispatch with `memory_layer: auto` runs the measured window
+  arm. LoCoMo's default is unchanged; its turn-level `concise` arm awaits a paired dispatch on that
+  lane, though R389 shows the same direction on exact evidence turns (0.7885 vs 0.6989).
+- **Binding and boundary.** `memory-lane-window-pair.test.ts` pins both records to these numbers,
+  the spend and the pack composition. The reading is 100 of 500 LongMemEval-S tasks (the first 100
+  in canonical order), not a full-split cell; the full split's only paid record is the R384 hybrid
+  session arm (0.3400), so a full-split window or hybrid contrast is the next paid step. No official
+  leaderboard submission is implied.
