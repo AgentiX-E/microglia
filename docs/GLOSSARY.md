@@ -6022,3 +6022,11 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **promotion rule (validity arm)** - the pre-registered rule under which the validity preset would
   replace the polarity default: at least +1.00pp accuracy, paired McNemar p < 0.05, and a
   cold-adjusted surcharge of at most CNY 0.50. It is not met by R410.
+
+## R411 terms
+
+- **coverage ceiling (oracle projection)** - the mean accuracy obtained by reassigning every row
+  that misses at least one official citation its category's complete-citation accuracy; an upper
+  bound on what perfect citation recall can contribute, computed without a model or embedding call.
+- **complete-row accuracy** - within a LoCoMo category, the accuracy of the rows whose rendered
+  pack carries every official citation for the question.

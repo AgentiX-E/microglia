@@ -10583,3 +10583,17 @@ computes the exact McNemar table, six question-type strata and the recorded and 
 bills, and applies the pre-registered promotion rule. On these records the span loses 1.40pp
 (p = 0.2295) for CNY 0.0835 recorded (CNY 0.2297 cold), so the lane default stays the polarity arm
 and the preset remains an explicit ablation.
+
+## R411 - Coverage-ceiling oracle projection gate
+
+`eval/memory-locomo-coverage-ceiling-gate.ts` reads the R406 citation-gate fixture and projects an
+oracle ceiling: every row missing at least one official citation is reassigned its category's
+complete-citation accuracy, and the mean of projected rows bounds what perfect citation coverage
+could reach. The config registers `splitTasks=1986`, `maxProjectedGainPp=5` and the external
+`sotaReferenceAccuracy=0.947`; no model or embedding is called. On the R406 rows the projection is
+1,128.9139/1,986 = 0.5684 against a base of 1,047/1,986 = 0.5272 (+4.12pp), 37.86pp below the
+reference. Eight verdicts hold (`rowsAligned`, `baseMatchesRecordedScore`,
+`everyMissingRowProjected`, `projectedCeilingAboveBase`, `projectedGainBelowFivePoints`,
+`projectedCeilingBelowSixtyPercent`, `projectionBelowSotaReference`, `replicationVerified`).
+`eval/bin/memory-locomo-coverage-ceiling-gate.ts --derive` writes the fixture from the R406 fixture
+and record; `--check` rebuilds `poc-memory-locomo-coverage-ceiling-gate-r411` byte for byte.

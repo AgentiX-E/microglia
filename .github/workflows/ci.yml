@@ -1702,6 +1702,7 @@ jobs:
           pnpm eval:memory-combined-arm-gate -- --check --record poc-memory-combined-arm-gate-r408
           pnpm eval:memory-locomo-bridge-projection -- --check --record poc-memory-locomo-bridge-projection-gate-r409
           pnpm eval:memory-validity-arm-gate -- --check --record poc-memory-validity-arm-gate-r410
+          pnpm eval:memory-locomo-coverage-ceiling-gate -- --check --record poc-memory-locomo-coverage-ceiling-gate-r411
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
           pnpm eval:harm-audit -- --check --record poc-harm-audit-r320

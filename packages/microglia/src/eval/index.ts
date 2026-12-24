@@ -3697,3 +3697,4 @@ export * from './memory-locomo-citation-gate.js';
 export * from './memory-combined-arm-gate.js';
 export * from './memory-locomo-bridge-projection.js';
 export * from './memory-validity-arm-gate.js';
+export * from './memory-locomo-coverage-ceiling-gate.js';

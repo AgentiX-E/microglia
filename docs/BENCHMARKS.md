@@ -2474,3 +2474,25 @@ The paired table is 385 both correct, 16 base-only, 9 validity-only, 90 both wro
 CNY 0.0835 recorded (CNY 0.2297 cold-adjusted, 1.0291x). The promotion rule registered before the
 reading (at least +1.00pp, paired p < 0.05, cold surcharge at most CNY 0.50) is not met, so the
 lane default stays the lexical + polarity arm; the validity preset remains a measured ablation.
+
+## R411 - LoCoMo citation-coverage ceiling: an oracle reaches 0.5684, 37.86pp below the 0.947 reference
+
+R406 measured 526 official citations missing from the rendered LoCoMo packs (2,289 of 2,815
+recalled, 0.8131) and R409 showed a one-hop entity bridge recovers only 9 of them. R411 bounds what
+perfect citation coverage could buy: each of the 1,986 rows missing at least one citation is
+reassigned its category's complete-citation accuracy, and the resulting oracle mean is recorded with
+no model or embedding call.
+
+| reading | value |
+| --- | ---: |
+| questions / base correct / base accuracy | 1,986 / 1,047 / 0.5272 |
+| oracle projected correct / accuracy | 1,128.9139 / 0.5684 |
+| projected gain | +4.12pp |
+| gap to the published 0.9470 reference | 37.86pp |
+
+Per category: cat1 complete accuracy 0.5207, 161 missing rows, +16.67pp; cat2 0.6495, 30 rows,
++41.62pp; cat3 0.5417, 48 rows, +39.59pp; cat4 0.8042, 39 rows, +72.73pp; cat5 0.1014, 22 rows,
+-21.68pp. The registered verdicts (`projectedGainBelowFivePoints=true`,
+`projectedCeilingBelowSixtyPercent=true`, `projectionBelowSotaReference=true`) say citation coverage
+is not the binding constraint: even perfect citation recall stays below 57% accuracy, so the next
+lever is answer/read quality and memory selection, not more retrieval coverage.
