@@ -1700,6 +1700,7 @@ jobs:
           pnpm eval:memory-validity-interval-field-gate -- --check --record poc-memory-validity-interval-field-gate-r405
           pnpm eval:memory-locomo-citation-gate -- --check --record poc-memory-locomo-citation-gate-r406
           pnpm eval:memory-combined-arm-gate -- --check --record poc-memory-combined-arm-gate-r408
+          pnpm eval:memory-locomo-bridge-projection -- --check --record poc-memory-locomo-bridge-projection-gate-r409
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
           pnpm eval:harm-audit -- --check --record poc-harm-audit-r320
