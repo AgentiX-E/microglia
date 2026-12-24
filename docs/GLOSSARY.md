@@ -6030,3 +6030,11 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   bound on what perfect citation recall can contribute, computed without a model or embedding call.
 - **complete-row accuracy** - within a LoCoMo category, the accuracy of the rows whose rendered
   pack carries every official citation for the question.
+
+## R412 terms
+
+- **rescue product policy** - the model-free read policy in `memory/premise-rescue.ts`: named
+  participant turns sharing a question stem are selected and parsed SUPPORTED releases a parent
+  abstention; unparsed or UNSUPPORTED keeps it.
+- **error-budget decomposition** - mutually exclusive counts of wrong rows as adversarial,
+  answerable-complete-citation, or answerable-missing-citation before and after the rescue policy.

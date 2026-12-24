@@ -862,9 +862,9 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 |---|---|---|---|
 | `protocol` | 25 | 7,922 | **0** |
 | `evaluator` | 6 | 2,557 | **0** |
-| `core` | 87 | 23,953 | **0** |
+| `core` | 88 | 24,091 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 306 | 138,370 | 62, each with a written reason |
+| `eval` | 307 | 138,781 | 62, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,185 | 4, each with a written reason |

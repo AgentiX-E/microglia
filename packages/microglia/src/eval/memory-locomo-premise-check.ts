@@ -40,6 +40,7 @@ import { createHash } from 'node:crypto';
 import { addToBand, billOf, type BandedUsage, type RateBand, type TokenUsage } from './cost.js';
 import { CNY_PER_USD, worstCaseCallCny } from './memory-lane-dispatch.js';
 import { contentWords } from '../memory/index.js';
+import { parsePremiseRescueLabel } from '../memory/premise-rescue.js';
 import { stemToken } from '../protocol/index.js';
 import {
   locomoPackTurns,
@@ -192,16 +193,10 @@ export function buildPremiseCheckPrompt(question: string, evidence: readonly Loc
 }
 
 /**
- * Parse the one-word verdict. `UNSUPPORTED` is tested before `SUPPORTED` because it contains it;
- * only leading letters are inspected so markdown emphasis or a trailing period does not decide the
- * label, while a sentence that begins with another word stays unparsed.
+ * Parse the one-word verdict with the product-side rescue parser, so the evaluation probe and the
+ * shipped policy accept exactly the same leading-letter grammar.
  */
-export function parsePremiseCheckLabel(reply: string): PremiseCheckLabel {
-  const leading = reply.replace(/^[^A-Za-z]+/, '');
-  if (/^UNSUPPORTED\b/i.test(leading)) return 'unsupported';
-  if (/^SUPPORTED\b/i.test(leading)) return 'supported';
-  return 'unparsed';
-}
+export const parsePremiseCheckLabel: (reply: string) => PremiseCheckLabel = parsePremiseRescueLabel;
 
 export type PremiseProbeUsage = {
   readonly promptTokens: number;

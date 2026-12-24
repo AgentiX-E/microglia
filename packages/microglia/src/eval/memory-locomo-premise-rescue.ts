@@ -35,9 +35,13 @@
  */
 import { createHash } from 'node:crypto';
 import { CNY_PER_USD, worstCaseCallCny } from './memory-lane-dispatch.js';
-import { contentWords } from '../memory/index.js';
-import { stemToken } from '../protocol/index.js';
 import { locomoPackTurns, type LocomoPackTurn, type PremiseLocomoCategory } from './memory-locomo-premise-gate.js';
+import {
+  buildPremiseRescuePrompt as productPremiseRescuePrompt,
+  premiseRescueNamedSpeakers,
+  premiseRescueReleasesAbstention,
+  selectPremiseRescueEvidence,
+} from '../memory/premise-rescue.js';
 import { parsePremiseCheckLabel, type PremiseCheckLabel, type PremiseProbeItem, premiseProbeTotals } from './memory-locomo-premise-check.js';
 
 export const PREMISE_RESCUE_SCHEMA = 'microglia.memory-locomo-premise-rescue/1';
@@ -129,21 +133,12 @@ function validateConfig(raw: unknown): PremiseRescueConfig {
   return { ...(value as unknown as PremiseRescueConfig) };
 }
 
-/** Escape a participant name for a case-insensitive word-boundary test. */
-function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/** The participants a question names exactly once (case-insensitive word boundary). */
-export function rescueNamedSpeakers(question: string, speakers: readonly string[]): readonly string[] {
-  return speakers.filter((name) => new RegExp(`\\b${escapeRegExp(name)}\\b`, 'i').test(question));
-}
+/** The participants a question names at a word boundary, from the product-side policy. */
+export const rescueNamedSpeakers = premiseRescueNamedSpeakers;
 
 /**
- * The turns one rescue read sees: rendered turns spoken by the question's named participant whose
- * text shares at least one stemmed content word with the question, ranked by that shared count with
- * document order for ties, truncated to `maxTurnChars`. Speaker names are removed from the question
- * terms; turns from a speaker the question does not name are excluded.
+ * The turns one rescue read sees: the rendered pack is parsed into turns and passed through the
+ * same product-side selector the host uses, with the record's registered limits.
  */
 export function rescueEvidence(
   rendered: string,
@@ -151,54 +146,14 @@ export function rescueEvidence(
   speakers: readonly string[],
   config: PremiseRescueConfig = PREMISE_RESCUE_CONFIG,
 ): readonly LocomoPackTurn[] {
-  const named = rescueNamedSpeakers(question, speakers);
-  if (named.length === 0) return [];
-  const namedLower = new Set(named.map((name) => name.toLowerCase()));
-  const speakerStems = new Set(speakers.flatMap((name) => contentWords(name).map((word) => stemToken(word))));
-  const questionTerms = new Set(
-    [...new Set(contentWords(question).map((word) => stemToken(word)))].filter(
-      (term) => !speakerStems.has(term),
-    ),
-  );
-  const scored = locomoPackTurns(rendered).map((turn, index) => {
-    const turnTerms = new Set(contentWords(turn.text).map((word) => stemToken(word)));
-    let overlap = 0;
-    for (const term of questionTerms) if (turnTerms.has(term)) overlap += 1;
-    return { turn, index, overlap, named: namedLower.has(turn.speaker.toLowerCase()) };
+  return selectPremiseRescueEvidence(locomoPackTurns(rendered), question, speakers, {
+    maxTurns: config.evidenceTurns,
+    maxTurnChars: config.maxTurnChars,
   });
-  return scored
-    .filter((entry) => entry.named && entry.overlap > 0)
-    .sort((left, right) => right.overlap - left.overlap || left.index - right.index)
-    .slice(0, config.evidenceTurns)
-    .map((entry) => ({
-      speaker: entry.turn.speaker,
-      text:
-        entry.turn.text.length > config.maxTurnChars
-          ? entry.turn.text.slice(0, config.maxTurnChars)
-          : entry.turn.text,
-    }));
 }
 
-/** The exact rescue prompt sent to the model. */
-export function buildPremiseRescuePrompt(
-  question: string,
-  evidence: readonly LocomoPackTurn[],
-  speakers: readonly string[],
-): string {
-  const named = rescueNamedSpeakers(question, speakers);
-  const names = named.length === 0 ? 'the participant named in the question' : named.join(' and ');
-  const lines = [
-    `You check whether remembered conversation turns spoken by ${names} address a question that names ${names}.`,
-    `Turns spoken by ${names}:`,
-    ...(evidence.length === 0
-      ? ['(no turn spoken by the named participant shares a content word with the question)']
-      : evidence.map((turn, index) => `${String(index + 1)}. ${turn.speaker}: ${turn.text}`)),
-    `Question: ${question}`,
-    `Answer SUPPORTED if any of these turns mentions or addresses what the question asks about, even indirectly. Answer UNSUPPORTED if they do not.`,
-    'Reply with one word only: SUPPORTED or UNSUPPORTED.',
-  ];
-  return lines.join('\n');
-}
+/** The exact rescue prompt sent to the model, shared byte for byte with the product policy. */
+export const buildPremiseRescuePrompt = productPremiseRescuePrompt;
 
 export type PremiseRescueProbeSource = { readonly path: string; readonly sha256: string };
 
@@ -520,8 +475,13 @@ function readingsOf(input: PremiseRescueInput): PremiseRescueReadings {
   const adversarial = stratumOf(rows, true);
   const answerable = stratumOf(rows, false);
   const parentRule = ruleOf('parentCheckRule', rows, () => true, splitTasks);
-  const rescueRule = ruleOf('rescueRule', rows, (row) => row.label !== 'supported', splitTasks);
-  const rescued = rows.filter((row) => row.label === 'supported');
+  const rescueRule = ruleOf(
+    'rescueRule',
+    rows,
+    (row) => !premiseRescueReleasesAbstention(row.label),
+    splitTasks,
+  );
+  const rescued = rows.filter((row) => premiseRescueReleasesAbstention(row.label));
   const answerableCorrect = rescued.filter((row) => !row.adversarial && row.correctBefore).length;
   const adversarialWrongBefore = rescued.filter((row) => row.adversarial && !row.correctBefore).length;
   const answerableAbstain = adversarial.n - adversarial.supported;

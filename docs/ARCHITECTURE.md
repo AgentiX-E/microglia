@@ -10597,3 +10597,20 @@ reference. Eight verdicts hold (`rowsAligned`, `baseMatchesRecordedScore`,
 `projectedCeilingBelowSixtyPercent`, `projectionBelowSotaReference`, `replicationVerified`).
 `eval/bin/memory-locomo-coverage-ceiling-gate.ts --derive` writes the fixture from the R406 fixture
 and record; `--check` rebuilds `poc-memory-locomo-coverage-ceiling-gate-r411` byte for byte.
+
+## R412 - Rescue policy productization and error-budget gate
+
+`memory/premise-rescue.ts` owns the pure product-side rescue policy: `premiseRescueNamedSpeakers`
+finds named participants, `selectPremiseRescueEvidence` ranks that participant's turns by shared
+question stems with document order for ties and truncates them to two turns of 400 characters,
+`buildPremiseRescuePrompt` renders the exact binary check prompt, `parsePremiseRescueLabel` parses
+leading SUPPORTED/UNSUPPORTED letters, and `premiseRescueReleasesAbstention` releases only on
+SUPPORTED. R401's parser and R404's evidence/prompt/rule now call this module, so the evaluation and
+the shipped surface cannot drift. `eval/memory-locomo-rescue-product-gate.ts` joins the R399 premise
+fixture, R406 citation fixture, R401 check fixture and R404 rescue fixture over all 1,986 rows,
+recomputes the base/final error budget (adversarial, answerable-complete, answerable-missing), the
+policy's gains/losses/precision and the layered CNY cost, and checks ten verdicts. On the committed
+fixtures the final split is 1,208/1,986 = 0.6083, and the residual error budget is 410 answerable
+complete-citation errors, 219 answerable missing-citation errors and 149 adversarial errors.
+`bin/memory-locomo-rescue-product-gate.ts --derive` rebuilds the joined fixture from the four
+upstream fixtures, and `--check` rebuilds `poc-memory-locomo-rescue-product-gate-r412` byte for byte.

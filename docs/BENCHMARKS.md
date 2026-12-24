@@ -2496,3 +2496,35 @@ Per category: cat1 complete accuracy 0.5207, 161 missing rows, +16.67pp; cat2 0.
 `projectedCeilingBelowSixtyPercent=true`, `projectionBelowSotaReference=true`) say citation coverage
 is not the binding constraint: even perfect citation recall stays below 57% accuracy, so the next
 lever is answer/read quality and memory selection, not more retrieval coverage.
+
+## R412 - Rescue policy productization and LoCoMo error-budget decomposition
+
+R411 bounded what perfect citation coverage could add to the R392 baseline (+4.12pp, ceiling 0.5684).
+R412 joins the committed R399 premise rows (1,986), R406 citation rows (1,986), R401 premise-check
+rows (667) and R404 rescue rows (575) and applies the product-side rescue policy in
+`memory/premise-rescue.ts`: a question must name a participant, at most two turns that participant
+spoke and that share a question content stem are rendered (truncated to 400 characters), and a
+parsed SUPPORTED releases the parent abstention. No model or embedding call is made.
+
+| reading | value |
+| --- | ---: |
+| base correct / accuracy | 1,047 / 1,986 = 0.5272 |
+| final correct / accuracy | 1,208 / 1,986 = 0.6083 (+8.11pp) |
+| gap to the 0.9470 reference | 33.87pp |
+| rescue policy released / abstained | 145 / 430 |
+| adversarial gains / answerable losses | 247 / 86 (delta +161, precision 0.6372) |
+| layered cost: base / check / rescue | CNY 9.8863 + 0.1591 + 0.1224 = 10.1678 |
+
+Error budget over all 1,986 rows (mutually exclusive):
+
+| stratum | n | base errors | final errors |
+| --- | ---: | ---: | ---: |
+| answerable, citation complete | 1,262 | 339 | 410 |
+| answerable, citation missing | 278 | 204 | 219 |
+| adversarial, citation complete | 424 | 381 | 142 |
+| adversarial, citation missing | 22 | 15 | 7 |
+| **total** | **1,986** | **939** | **778** |
+
+The final error budget is dominated by 410 answerable rows whose citations are complete: reading and
+memory selection, not retrieval coverage, is the main remaining lever. The rescue policy buys 247
+adversarial gains at a cost of 86 answerable losses, so better premise precision is the second lever.
