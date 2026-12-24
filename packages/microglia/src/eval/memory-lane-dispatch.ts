@@ -65,6 +65,18 @@ import {
   type MemoryLanePack,
 } from './memory-lane-adapters.js';
 import { answerStyleOf, memoryArmLimitations } from './memory-lane-cortex-arm.js';
+import { locomoPackTurns } from './memory-locomo-premise-gate.js';
+import {
+  buildPremiseCheckPrompt,
+  buildPremiseRescuePrompt,
+  parsePremiseRescueLabel,
+  premiseAttributionFlag,
+  premiseRescueOutcome,
+  selectPremiseCheckEvidence,
+  selectPremiseRescueEvidence,
+  type PremiseRescueLabel,
+  type PremiseRescueOutcome,
+} from '../memory/premise-rescue.js';
 import { LlmClient, restModelOf, type ChatReply } from './model-client.js';
 
 export const MEMORY_LANE_DISPATCH_SCHEMA = 'microglia.memory-lane-dispatch/1';
@@ -92,6 +104,11 @@ export const MEMORY_LANE_EMBEDDING_CEILING_CNY = 0.5;
  */
 export const MEMORY_LANE_ANSWER_MAX_TOKENS = 4096;
 export const MEMORY_LANE_JUDGE_MAX_TOKENS = 512;
+/** One-word check allowance for the staged premise-rescue read policy (R401/R404 measured 16). */
+export const MEMORY_LANE_READ_MAX_TOKENS = 16;
+/** The read policies a dispatch can register; the first is the R404/R412 measured two-stage check. */
+export const READ_POLICIES = ['premise-rescue'] as const;
+export type ReadPolicy = (typeof READ_POLICIES)[number];
 /** The arm every P0b dispatch runs: the lane's own transcript, no distilled memory pack. */
 export const DISPATCH_ARM_EMPTY = 'no-memory-baseline';
 /** The only credential a memory-lane dispatch reads, by name. */
@@ -118,6 +135,10 @@ export type RawDispatchItem = {
   readonly taskId: string;
   readonly answer: DispatchTurnInput;
   readonly judge?: DispatchTurnInput;
+  /** First-stage premise-check reply when the read policy flagged the row. */
+  readonly check?: DispatchTurnInput;
+  /** Rescue-check reply when the first-stage premise check said UNSUPPORTED. */
+  readonly rescueTurn?: DispatchTurnInput;
   /** The rendered memory pack the prompt carried; absent only for the empty-pack baseline arm. */
   readonly pack?: MemoryLanePack;
 };
@@ -157,6 +178,34 @@ export type DispatchSpec = {
   readonly evidence?: MemoryLaneEvidence;
   /** Stored embedding usage for arms that retrieve semantically; priced from `tokens`. */
   readonly embedding?: DispatchEmbeddingInput;
+  /** Optional staged read policy applied after the base answer; absent keeps earlier records byte-identical. */
+  readonly readPolicy?: ReadPolicy;
+};
+
+export type DispatchRescueStage = DispatchTurnInput & {
+  readonly promptSha256: string;
+  readonly label: PremiseRescueLabel;
+};
+
+export type DispatchRescueOutcome = PremiseRescueOutcome | 'incomplete';
+
+export type DispatchRescueRecord = {
+  readonly check?: DispatchRescueStage;
+  readonly rescue?: DispatchRescueStage;
+  readonly outcome: DispatchRescueOutcome;
+};
+
+export type DispatchReadPolicyTotals = {
+  readonly flagged: number;
+  readonly checkSupported: number;
+  readonly checkUnsupported: number;
+  readonly checkUnparsed: number;
+  readonly rescueSupported: number;
+  readonly rescueUnsupported: number;
+  readonly rescueUnparsed: number;
+  readonly released: number;
+  readonly abstained: number;
+  readonly incomplete: number;
 };
 
 export type DispatchItemRecord = {
@@ -165,6 +214,7 @@ export type DispatchItemRecord = {
   readonly pack?: { readonly rendered: string; readonly ids: readonly string[] };
   readonly answer: DispatchTurnInput;
   readonly judge?: DispatchTurnInput & { readonly promptSha256: string };
+  readonly rescue?: DispatchRescueRecord;
   readonly parsed: boolean;
   readonly deterministicCorrect: boolean;
   readonly judgeVerdict: JudgeVerdict | null;
@@ -193,6 +243,8 @@ export type DispatchTotals = {
   readonly completionTokens: number;
   readonly usd: number;
   readonly cny: number;
+  /** Present only when the dispatch registered a read policy. */
+  readonly readPolicy?: DispatchReadPolicyTotals;
 };
 
 export type DispatchVerdicts = {
@@ -200,6 +252,8 @@ export type DispatchVerdicts = {
   readonly planComplete: boolean;
   readonly judgeComplete: boolean;
   readonly promptsHashed: boolean;
+  /** Present only when the dispatch registered a read policy. */
+  readonly readPolicyComplete?: boolean;
 };
 
 export type MemoryLaneDispatchRecord = {
@@ -211,6 +265,8 @@ export type MemoryLaneDispatchRecord = {
   readonly evidence?: MemoryLaneEvidence;
   readonly model: string;
   readonly judge: boolean;
+  /** Written only when a staged read policy ran, so earlier records replay byte-identically. */
+  readonly readPolicy?: ReadPolicy;
   readonly ceiling: {
     readonly calls: number;
     readonly cny: number;
@@ -244,6 +300,8 @@ export type MemoryLaneDispatchRecord = {
 
 const EMPTY_PACK_LIMITATION =
   'the arm carries an empty memory pack: this validates the paid dispatch path, not the memory mechanism';
+const READ_POLICY_LIMITATION =
+  'the premise-rescue read policy adds up to two 16-token check calls on deterministically flagged LoCoMo rows and scores an abstained row as correct only in category 5, matching the R404/R412 counterfactual';
 
 export const DISPATCH_LIMITATIONS: readonly string[] = [
   'the dispatch scores the fixture-sized sample, not a full split; its accuracy is a harness check, not a leaderboard cell',
@@ -262,15 +320,37 @@ export const DISPATCH_LIMITATIONS: readonly string[] = [
  * contradict its arm. The selection is a function of the arm name alone, so a replay rebuilds the same
  * list without asking which storage the live run opened.
  */
-export function dispatchLimitations(arm: string, fullSplit = false): readonly string[] {
-  const base = fullSplit
+export function dispatchLimitations(
+  arm: string,
+  fullSplit = false,
+  readPolicy?: ReadPolicy,
+): readonly string[] {
+  const scoped = fullSplit
     ? [
         'the dispatch scores the full official split, not the committed sample fixture; scoring uses the harness scorer and is not an official leaderboard submission',
         ...DISPATCH_LIMITATIONS.slice(1),
       ]
     : DISPATCH_LIMITATIONS;
+  const base = readPolicy === undefined ? scoped : [...scoped, READ_POLICY_LIMITATION];
   if (arm === DISPATCH_ARM_EMPTY) return base;
   return [...base.filter((line) => line !== EMPTY_PACK_LIMITATION), ...memoryArmLimitations(arm, fullSplit)];
+}
+
+/** Validate a registered read policy; `undefined` means none ran. */
+export function checkedReadPolicy(value: ReadPolicy | undefined): ReadPolicy | undefined {
+  if (value === undefined) return undefined;
+  if (!(READ_POLICIES as readonly string[]).includes(value)) {
+    throw new RangeError(`unknown read policy: ${String(value)}`);
+  }
+  return value;
+}
+
+/** Resolve a CLI or workflow value: empty and `none` mean no policy, a registered name wins. */
+export function readPolicyOf(value: string): ReadPolicy | undefined {
+  const raw = value.trim();
+  if (raw === '' || raw === 'none') return undefined;
+  if ((READ_POLICIES as readonly string[]).includes(raw)) return raw as ReadPolicy;
+  throw new RangeError(`unknown read policy: ${value}`);
 }
 
 /** The seam a memory arm plugs into: a name for the record and a pack per task. */
@@ -596,6 +676,20 @@ function lmeItem(
   };
 }
 
+function rescueStageOf(
+  input: DispatchTurnInput,
+  prompt: string,
+): DispatchRescueStage {
+  return {
+    reply: input.reply,
+    usage: { ...input.usage },
+    band: input.band,
+    calls: input.calls,
+    promptSha256: sha256Hex(prompt),
+    label: parsePremiseRescueLabel(input.reply),
+  };
+}
+
 function locomoItem(
   task: LocomoTask,
   raw: RawDispatchItem,
@@ -603,6 +697,10 @@ function locomoItem(
   evidence: MemoryLaneEvidence,
   model: string,
   style: AnswerStyle,
+  readPolicy: ReadPolicy | undefined,
+  stop: DispatchStop,
+  index: number,
+  rawCount: number,
 ): DispatchItemRecord {
   if (raw.judge !== undefined) {
     throw new RangeError(`dispatch item ${task.id}: locomo10 takes no judge turn`);
@@ -610,9 +708,74 @@ function locomoItem(
   const promptSha256 = sha256Hex(renderLocomoPrompt(task, pack ?? EMPTY_PACK, evidence, style));
   const candidate = parseMemoryLaneCandidate(raw.answer.reply);
   const parsed = candidate !== undefined;
-  const metric = candidate === undefined ? 0 : locomoItemMetric(task, candidate.text);
-  const deterministicCorrect = candidate !== undefined && scoreLocomoCandidate(task, candidate);
-  const cost = turnCost([{ usage: raw.answer.usage, band: raw.answer.band }], model);
+  let rescueRecord: DispatchRescueRecord | undefined;
+  let outcome: DispatchRescueOutcome = 'outside';
+  if (readPolicy === 'premise-rescue') {
+    const turns = locomoPackTurns(pack === undefined ? '' : pack.rendered);
+    const speakers = [...new Set(task.history.map((message) => message.speaker))];
+    const flagged = premiseAttributionFlag(turns, task.question, speakers);
+    if (!flagged) {
+      if (raw.check !== undefined || raw.rescueTurn !== undefined) {
+        throw new RangeError(`dispatch item ${task.id}: a rescue stage was recorded for an unflagged row`);
+      }
+    } else if (raw.check === undefined) {
+      if (!(index === rawCount - 1 && stop !== 'completed')) {
+        throw new RangeError(`dispatch item ${task.id}: premise check turn missing`);
+      }
+      rescueRecord = { outcome: 'incomplete' };
+    } else {
+      const checkPrompt = buildPremiseCheckPrompt(
+        task.question,
+        selectPremiseCheckEvidence(turns, task.question, speakers),
+      );
+      const check = rescueStageOf(raw.check, checkPrompt);
+      if (check.label !== 'unsupported') {
+        if (raw.rescueTurn !== undefined) {
+          throw new RangeError(
+            `dispatch item ${task.id}: a rescue turn was recorded for a check that did not abstain`,
+          );
+        }
+        rescueRecord = { check, outcome: premiseRescueOutcome(true, check.label) };
+      } else if (raw.rescueTurn === undefined) {
+        if (!(index === rawCount - 1 && stop !== 'completed')) {
+          throw new RangeError(`dispatch item ${task.id}: rescue turn missing`);
+        }
+        rescueRecord = { check, outcome: 'incomplete' };
+      } else {
+        const rescuePrompt = buildPremiseRescuePrompt(
+          task.question,
+          selectPremiseRescueEvidence(turns, task.question, speakers),
+          speakers,
+        );
+        const rescue = rescueStageOf(raw.rescueTurn, rescuePrompt);
+        rescueRecord = { check, rescue, outcome: premiseRescueOutcome(true, check.label, rescue.label) };
+      }
+    }
+    if (rescueRecord !== undefined) outcome = rescueRecord.outcome;
+  } else if (raw.check !== undefined || raw.rescueTurn !== undefined) {
+    throw new RangeError(`dispatch item ${task.id}: a rescue stage was recorded for a run without a read policy`);
+  }
+  const abstained = outcome === 'abstained';
+  const metric = abstained
+    ? task.category === 5
+      ? 1
+      : 0
+    : candidate === undefined
+      ? 0
+      : locomoItemMetric(task, candidate.text);
+  const deterministicCorrect = abstained
+    ? task.category === 5
+    : candidate !== undefined && scoreLocomoCandidate(task, candidate);
+  const pricedTurns: { readonly usage: TokenUsage; readonly band: RateBand }[] = [
+    { usage: raw.answer.usage, band: raw.answer.band },
+  ];
+  if (rescueRecord?.check !== undefined) {
+    pricedTurns.push({ usage: rescueRecord.check.usage, band: rescueRecord.check.band });
+  }
+  if (rescueRecord?.rescue !== undefined) {
+    pricedTurns.push({ usage: rescueRecord.rescue.usage, band: rescueRecord.rescue.band });
+  }
+  const cost = turnCost(pricedTurns, model);
   return {
     id: task.id,
     promptSha256,
@@ -623,6 +786,7 @@ function locomoItem(
       band: raw.answer.band,
       calls: raw.answer.calls,
     },
+    ...(rescueRecord === undefined ? {} : { rescue: rescueRecord }),
     parsed,
     deterministicCorrect,
     judgeVerdict: null,
@@ -632,6 +796,51 @@ function locomoItem(
     usd: cost.usd,
     cny: cost.cny,
   };
+}
+
+function readPolicyTotalsOf(items: readonly DispatchItemRecord[]): DispatchReadPolicyTotals {
+  const totals: {
+    flagged: number;
+    checkSupported: number;
+    checkUnsupported: number;
+    checkUnparsed: number;
+    rescueSupported: number;
+    rescueUnsupported: number;
+    rescueUnparsed: number;
+    released: number;
+    abstained: number;
+    incomplete: number;
+  } = {
+    flagged: 0,
+    checkSupported: 0,
+    checkUnsupported: 0,
+    checkUnparsed: 0,
+    rescueSupported: 0,
+    rescueUnsupported: 0,
+    rescueUnparsed: 0,
+    released: 0,
+    abstained: 0,
+    incomplete: 0,
+  };
+  for (const item of items) {
+    const rescue = item.rescue;
+    if (rescue === undefined) continue;
+    totals.flagged += 1;
+    if (rescue.check !== undefined) {
+      if (rescue.check.label === 'supported') totals.checkSupported += 1;
+      else if (rescue.check.label === 'unsupported') totals.checkUnsupported += 1;
+      else totals.checkUnparsed += 1;
+    }
+    if (rescue.rescue !== undefined) {
+      if (rescue.rescue.label === 'supported') totals.rescueSupported += 1;
+      else if (rescue.rescue.label === 'unsupported') totals.rescueUnsupported += 1;
+      else totals.rescueUnparsed += 1;
+    }
+    if (rescue.outcome === 'released') totals.released += 1;
+    else if (rescue.outcome === 'abstained') totals.abstained += 1;
+    else if (rescue.outcome === 'incomplete') totals.incomplete += 1;
+  }
+  return totals;
 }
 
 /**
@@ -650,6 +859,11 @@ export function buildMemoryLaneDispatchRecord(
   const lane = memoryLaneNameOf(spec.lane);
   const model = pricedDispatchModel(spec.model);
   const ceiling = checkedCeiling(spec.ceiling);
+  const readPolicy = checkedReadPolicy(spec.readPolicy);
+  if (readPolicy !== undefined) {
+    if (lane !== LOCOMO_LANE) throw new RangeError('readPolicy is only defined for locomo10');
+    if (spec.judge) throw new RangeError('readPolicy is not defined with judge');
+  }
   if (spec.judge && lane !== LONG_MEM_EVAL_LANE) {
     throw new RangeError('judge is only defined for longmemeval-s');
   }
@@ -692,7 +906,18 @@ export function buildMemoryLaneDispatchRecord(
             raw.length,
             style,
           )
-        : locomoItem(task as LocomoTask, entry, packForArm(entry, spec.arm), evidence, model, style),
+        : locomoItem(
+            task as LocomoTask,
+            entry,
+            packForArm(entry, spec.arm),
+            evidence,
+            model,
+            style,
+            readPolicy,
+            stop,
+            index,
+            raw.length,
+          ),
     );
   }
 
@@ -706,6 +931,14 @@ export function buildMemoryLaneDispatchRecord(
     if (item.judge !== undefined) {
       turns.push({ usage: item.judge.usage, band: item.judge.band });
       calls += item.judge.calls;
+    }
+    if (item.rescue?.check !== undefined) {
+      turns.push({ usage: item.rescue.check.usage, band: item.rescue.check.band });
+      calls += item.rescue.check.calls;
+    }
+    if (item.rescue?.rescue !== undefined) {
+      turns.push({ usage: item.rescue.rescue.usage, band: item.rescue.rescue.band });
+      calls += item.rescue.rescue.calls;
     }
   }
   const banded = bandedOfTurns(turns);
@@ -739,6 +972,12 @@ export function buildMemoryLaneDispatchRecord(
     planComplete: dispatched === planned,
     judgeComplete: !spec.judge || items.every((item) => !item.parsed || item.judge !== undefined),
     promptsHashed: items.every((item) => item.promptSha256.length === 64),
+    ...(readPolicy === undefined
+      ? {}
+      : {
+          readPolicyComplete:
+            stop === 'completed' && items.every((item) => item.rescue?.outcome !== 'incomplete'),
+        }),
   };
   return {
     schema: MEMORY_LANE_DISPATCH_SCHEMA,
@@ -748,6 +987,7 @@ export function buildMemoryLaneDispatchRecord(
     ...(evidence === 'memory-only' ? { evidence } : {}),
     model,
     judge: spec.judge,
+    ...(readPolicy === undefined ? {} : { readPolicy }),
     ceiling: {
       calls: ceiling.calls,
       cny: ceiling.cny,
@@ -785,9 +1025,10 @@ export function buildMemoryLaneDispatchRecord(
       completionTokens: totalUsage.completionTokens,
       usd: totalUsd,
       cny: totalCny,
+      ...(readPolicy === undefined ? {} : { readPolicy: readPolicyTotalsOf(items) }),
     },
     verdicts,
-    limitations: dispatchLimitations(spec.arm, fullSplit),
+    limitations: dispatchLimitations(spec.arm, fullSplit, readPolicy),
   };
 }
 
@@ -858,6 +1099,8 @@ export type MemoryLaneDispatchOptions = {
   readonly embedding?: () => DispatchEmbeddingInput | undefined;
   /** Tasks in flight at once; absent or 1 keeps the sequential dispatch every earlier record used. */
   readonly concurrency?: number;
+  /** Optional staged read policy; defined for LoCoMo at concurrency one. */
+  readonly readPolicy?: ReadPolicy;
 };
 
 /** A positive integer pool width; refuses anything else rather than silently serializing it. */
@@ -913,6 +1156,11 @@ function judgeReservation(task: LongMemEvalTask, model: string): JudgeReservatio
 export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Promise<MemoryLaneDispatchRecord> {
   const lane = memoryLaneNameOf(options.lane);
   const model = pricedDispatchModel(options.model);
+  const readPolicy = checkedReadPolicy(options.readPolicy);
+  if (readPolicy !== undefined) {
+    if (lane !== LOCOMO_LANE) throw new RangeError('readPolicy is only defined for locomo10');
+    if (options.judge) throw new RangeError('readPolicy is not defined with judge');
+  }
   if (options.judge && lane !== LONG_MEM_EVAL_LANE) {
     throw new RangeError('judge is only defined for longmemeval-s');
   }
@@ -929,17 +1177,27 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
   const evidence = arm.evidence ?? 'transcript';
   const style = answerStyleOf(arm.name);
   const concurrency = checkedMemoryConcurrency(options.concurrency);
+  if (readPolicy !== undefined && concurrency !== 1) {
+    throw new RangeError('readPolicy requires concurrency 1');
+  }
   const raw: RawDispatchItem[] = [];
   let stop: DispatchStop = 'completed';
   if (concurrency === 1) {
   for (const task of selected) {
     const pack = await arm.packFor(task);
     const prompt = lanePrompt(lane, task, pack, evidence, style);
-    const entry = (answer: DispatchTurnInput, judge?: DispatchTurnInput): RawDispatchItem => ({
+    const entry = (
+      answer: DispatchTurnInput,
+      judge?: DispatchTurnInput,
+      check?: DispatchTurnInput,
+      rescueTurn?: DispatchTurnInput,
+    ): RawDispatchItem => ({
       taskId: task.id,
       answer,
       ...(arm.name === DISPATCH_ARM_EMPTY ? {} : { pack }),
       ...(judge === undefined ? {} : { judge }),
+      ...(check === undefined ? {} : { check }),
+      ...(rescueTurn === undefined ? {} : { rescueTurn }),
     });
     if (options.client.stats.calls + 1 > ceiling.calls) {
       stop = 'call-ceiling';
@@ -961,6 +1219,70 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
     }
     const answer = turnOf(before, options.client.usage, reply, bandOf(options.now()));
     const candidate = parseMemoryLaneCandidate(reply.text);
+    let checkTurn: DispatchTurnInput | undefined;
+    let rescueTurn: DispatchTurnInput | undefined;
+    if (readPolicy === 'premise-rescue') {
+      const locomoTask = task as LocomoTask;
+      const turns = locomoPackTurns(pack.rendered);
+      const speakers = [...new Set(locomoTask.history.map((message) => message.speaker))];
+      if (premiseAttributionFlag(turns, locomoTask.question, speakers)) {
+        const checkPrompt = buildPremiseCheckPrompt(
+          locomoTask.question,
+          selectPremiseCheckEvidence(turns, locomoTask.question, speakers),
+        );
+        if (options.client.stats.calls + 1 > ceiling.calls) {
+          raw.push(entry(answer));
+          stop = 'call-ceiling';
+          break;
+        }
+        if (
+          spentCny(options.client, model) +
+            worstCaseCallCny(checkPrompt.length, MEMORY_LANE_READ_MAX_TOKENS, model) >
+          ceiling.cny
+        ) {
+          raw.push(entry(answer));
+          stop = 'cost-ceiling';
+          break;
+        }
+        const checkBefore = options.client.usage;
+        const checkReply = await budgetedChat(options.client, checkPrompt, MEMORY_LANE_READ_MAX_TOKENS);
+        if (checkReply === undefined) {
+          raw.push(entry(answer));
+          stop = 'call-ceiling';
+          break;
+        }
+        checkTurn = turnOf(checkBefore, options.client.usage, checkReply, bandOf(options.now()));
+        if (parsePremiseRescueLabel(checkReply.text) === 'unsupported') {
+          const rescuePrompt = buildPremiseRescuePrompt(
+            locomoTask.question,
+            selectPremiseRescueEvidence(turns, locomoTask.question, speakers),
+            speakers,
+          );
+          if (options.client.stats.calls + 1 > ceiling.calls) {
+            raw.push(entry(answer, undefined, checkTurn));
+            stop = 'call-ceiling';
+            break;
+          }
+          if (
+            spentCny(options.client, model) +
+              worstCaseCallCny(rescuePrompt.length, MEMORY_LANE_READ_MAX_TOKENS, model) >
+            ceiling.cny
+          ) {
+            raw.push(entry(answer, undefined, checkTurn));
+            stop = 'cost-ceiling';
+            break;
+          }
+          const rescueBefore = options.client.usage;
+          const rescueReply = await budgetedChat(options.client, rescuePrompt, MEMORY_LANE_READ_MAX_TOKENS);
+          if (rescueReply === undefined) {
+            raw.push(entry(answer, undefined, checkTurn));
+            stop = 'call-ceiling';
+            break;
+          }
+          rescueTurn = turnOf(rescueBefore, options.client.usage, rescueReply, bandOf(options.now()));
+        }
+      }
+    }
     let judge: DispatchTurnInput | undefined;
     if (options.judge && candidate !== undefined) {
       const judgePrompt = longMemEvalJudgePrompt(task as LongMemEvalTask, candidate);
@@ -987,7 +1309,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
       }
       judge = turnOf(judgeBefore, options.client.usage, judgeReply, bandOf(options.now()));
     }
-    raw.push(entry(answer, judge));
+    raw.push(entry(answer, judge, checkTurn, rescueTurn));
   }
   } else {
     let reservedCny = 0;
@@ -1028,7 +1350,8 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
         accepted.push({ task, pack, prompt, ...(judgeRes === undefined ? {} : { judgeRes }) });
       }
       if (accepted.length === 0) {
-        stop = waveStop ?? 'completed';
+        // The reservation loop leaves the accepted list empty only after it sets a stop reason.
+        stop = waveStop!;
         break;
       }
       const answers = await Promise.all(
@@ -1117,6 +1440,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
       ...(options.limit === undefined ? {} : { limit: options.limit }),
       ...(offset === 0 ? {} : { offset }),
       ...(stride === 1 ? {} : { stride }),
+      ...(readPolicy === undefined ? {} : { readPolicy }),
       ...embeddingUsageOf(options.embedding),
     },
     options.fixtureText,
@@ -1161,6 +1485,34 @@ export function replayMemoryLaneDispatch(
       band: item.answer.band,
       calls: item.answer.calls,
     },
+    ...(item.rescue?.check === undefined
+      ? {}
+      : {
+          check: {
+            reply: item.rescue.check.reply,
+            usage: {
+              promptTokens: item.rescue.check.usage.promptTokens,
+              cachedTokens: item.rescue.check.usage.cachedTokens,
+              completionTokens: item.rescue.check.usage.completionTokens,
+            },
+            band: item.rescue.check.band,
+            calls: item.rescue.check.calls,
+          },
+        }),
+    ...(item.rescue?.rescue === undefined
+      ? {}
+      : {
+          rescueTurn: {
+            reply: item.rescue.rescue.reply,
+            usage: {
+              promptTokens: item.rescue.rescue.usage.promptTokens,
+              cachedTokens: item.rescue.rescue.usage.cachedTokens,
+              completionTokens: item.rescue.rescue.usage.completionTokens,
+            },
+            band: item.rescue.rescue.band,
+            calls: item.rescue.rescue.calls,
+          },
+        }),
     ...(item.pack === undefined
       ? {}
       : { pack: { rendered: item.pack.rendered, ids: [...item.pack.ids] } }),
@@ -1185,6 +1537,7 @@ export function replayMemoryLaneDispatch(
       arm: record.arm,
       model: record.model,
       ...(record.evidence === undefined ? {} : { evidence: record.evidence }),
+      ...(record.readPolicy === undefined ? {} : { readPolicy: record.readPolicy }),
       judge: record.judge,
       ceiling: {
         calls: record.ceiling.calls,
@@ -1228,7 +1581,12 @@ export function memoryLaneDispatchLines(record: MemoryLaneDispatchRecord): strin
     `[memory-lane-dispatch] fixture sha256=${record.fixture.sha256} tasks=${String(record.fixture.tasks)} planned=${String(record.planned)} dispatched=${String(record.dispatched)} skipped=${String(record.skipped)} stop=${record.stop}`,
     `[memory-lane-dispatch] items answered=${String(record.totals.answered)} parseFailures=${String(record.totals.parseFailures)} correct=${String(record.totals.correct)} accuracy=${record.totals.accuracy.toFixed(4)} deterministicCorrect=${String(record.totals.deterministicCorrect)} judgeCorrect=${record.totals.judgeCorrect === null ? 'null' : String(record.totals.judgeCorrect)} metricMean=${formatNullable(record.totals.metricMean, 4)}`,
     `[memory-lane-dispatch] spend calls=${String(record.totals.calls)} promptTokens=${String(record.totals.promptTokens)} cachedTokens=${String(record.totals.cachedTokens)} completionTokens=${String(record.totals.completionTokens)} usd=${record.totals.usd.toFixed(4)} cny=${record.totals.cny.toFixed(4)}`,
-    `[memory-lane-dispatch] verdicts ceilingRespected=${formatBool(record.verdicts.ceilingRespected)} planComplete=${formatBool(record.verdicts.planComplete)} judgeComplete=${formatBool(record.verdicts.judgeComplete)} promptsHashed=${formatBool(record.verdicts.promptsHashed)}`,
+    ...(record.readPolicy === undefined || record.totals.readPolicy === undefined
+      ? []
+      : [
+          `[memory-lane-dispatch] readPolicy name=${record.readPolicy} flagged=${String(record.totals.readPolicy.flagged)} checkSupported=${String(record.totals.readPolicy.checkSupported)} checkUnsupported=${String(record.totals.readPolicy.checkUnsupported)} checkUnparsed=${String(record.totals.readPolicy.checkUnparsed)} rescueSupported=${String(record.totals.readPolicy.rescueSupported)} rescueUnsupported=${String(record.totals.readPolicy.rescueUnsupported)} rescueUnparsed=${String(record.totals.readPolicy.rescueUnparsed)} released=${String(record.totals.readPolicy.released)} abstained=${String(record.totals.readPolicy.abstained)} incomplete=${String(record.totals.readPolicy.incomplete)}`,
+        ]),
+    `[memory-lane-dispatch] verdicts ceilingRespected=${formatBool(record.verdicts.ceilingRespected)} planComplete=${formatBool(record.verdicts.planComplete)} judgeComplete=${formatBool(record.verdicts.judgeComplete)} promptsHashed=${formatBool(record.verdicts.promptsHashed)}${record.verdicts.readPolicyComplete === undefined ? '' : ` readPolicyComplete=${formatBool(record.verdicts.readPolicyComplete)}`}`,
     ...(record.offset === undefined && record.stride === undefined
       ? []
       : [

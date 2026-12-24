@@ -10,12 +10,12 @@
  * would re-implement it and drift from the record. This module owns the pure, model-free half in the
  * portable memory layer:
  *
+ *   - `premiseAttributionFlag` is the deterministic gate that selects rows for the check at all;
  *   - `premiseRescueNamedSpeakers` finds the participant names a question mentions;
- *   - `selectPremiseRescueEvidence` ranks that participant's turns by shared question stems and
- *     truncates them to the measured limits;
- *   - `buildPremiseRescuePrompt` renders the exact binary check prompt;
+ *   - `selectPremiseCheckEvidence` and `selectPremiseRescueEvidence` rank the turns a check reads;
+ *   - `buildPremiseCheckPrompt` and `buildPremiseRescuePrompt` render the exact binary prompts;
  *   - `parsePremiseRescueLabel` parses `SUPPORTED` / `UNSUPPORTED` leading letters only;
- *   - `premiseRescueReleasesAbstention` turns the label into the release decision.
+ *   - `premiseRescueOutcome` maps the gate plus the two labels to the staged decision.
  *
  * ## Boundary
  *
@@ -23,7 +23,8 @@
  * it already retrieved, asks its own model with the returned prompt, and uses the parsed label to
  * decide whether to keep an abstention. The policy is intentionally narrow: the question must name
  * a participant, only turns that participant spoke and that share at least one question stem are
- * eligible, and an unparsed or unsupported reply keeps the abstention.
+ * eligible, a non-UNSUPPORTED premise check leaves the answer untouched, and an unparsed or
+ * unsupported rescue reply keeps the abstention.
  */
 import { contentWords } from './polarity-read.js';
 import { stemToken } from '../protocol/index.js';
@@ -45,6 +46,77 @@ export const PREMISE_RESCUE_EVIDENCE_LIMITS: PremiseRescueEvidenceLimits = {
 };
 
 export type PremiseRescueLabel = 'supported' | 'unsupported' | 'unparsed';
+
+/** The three outcomes the measured staged policy can assign to one row. */
+export type PremiseRescueOutcome = 'outside' | 'released' | 'abstained';
+
+/**
+ * The deterministic attribution gate R399 measured: the question names exactly one participant and
+ * the turn with the highest question-stem overlap was spoken by the other one. Ties keep the first
+ * turn in document order, and a row with no overlapping turn is not flagged.
+ */
+export function premiseAttributionFlag(
+  turns: readonly PremiseRescueEvidenceTurn[],
+  question: string,
+  speakers: readonly string[],
+): boolean {
+  const named = premiseRescueNamedSpeakers(question, speakers);
+  if (named.length !== 1) return false;
+  const speakerStems = new Set(speakers.flatMap((name) => contentWords(name).map((word) => stemToken(word))));
+  const questionTerms = new Set(
+    [...new Set(contentWords(question).map((word) => stemToken(word)))].filter(
+      (term) => !speakerStems.has(term),
+    ),
+  );
+  let bestOverlap = 0;
+  let bestSpeaker = '';
+  for (const turn of turns) {
+    const turnTerms = new Set(contentWords(turn.text).map((word) => stemToken(word)));
+    let overlap = 0;
+    for (const term of questionTerms) if (turnTerms.has(term)) overlap += 1;
+    if (overlap > bestOverlap) {
+      bestOverlap = overlap;
+      bestSpeaker = turn.speaker;
+    }
+  }
+  return bestOverlap > 0 && bestSpeaker !== named[0];
+}
+
+/**
+ * The turns the first-stage premise check sees — every speaker's turns ranked by shared question stems
+ * with document order for ties, truncated to `limits.maxTurnChars`. Participant name stems are
+ * removed from the question terms so a name cannot rank a turn by itself.
+ */
+export function selectPremiseCheckEvidence(
+  turns: readonly PremiseRescueEvidenceTurn[],
+  question: string,
+  speakers: readonly string[],
+  limits: PremiseRescueEvidenceLimits = PREMISE_RESCUE_EVIDENCE_LIMITS,
+): readonly PremiseRescueEvidenceTurn[] {
+  const speakerStems = new Set(speakers.flatMap((name) => contentWords(name).map((word) => stemToken(word))));
+  const questionTerms = new Set(
+    [...new Set(contentWords(question).map((word) => stemToken(word)))].filter(
+      (term) => !speakerStems.has(term),
+    ),
+  );
+  return turns
+    .map((turn, index) => {
+      const turnTerms = new Set(contentWords(turn.text).map((word) => stemToken(word)));
+      let overlap = 0;
+      for (const term of questionTerms) if (turnTerms.has(term)) overlap += 1;
+      return { turn, index, overlap };
+    })
+    .filter((entry) => entry.overlap > 0)
+    .sort((left, right) => right.overlap - left.overlap || left.index - right.index)
+    .slice(0, limits.maxTurns)
+    .map((entry) => ({
+      speaker: entry.turn.speaker,
+      text:
+        entry.turn.text.length > limits.maxTurnChars
+          ? entry.turn.text.slice(0, limits.maxTurnChars)
+          : entry.turn.text,
+    }));
+}
 
 function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -98,6 +170,24 @@ export function selectPremiseRescueEvidence(
     }));
 }
 
+/** The exact first-stage premise-check prompt sent to the model. */
+export function buildPremiseCheckPrompt(
+  question: string,
+  evidence: readonly PremiseRescueEvidenceTurn[],
+): string {
+  const lines = [
+    'You verify the premise of a question against remembered conversation turns from a long-term memory store.',
+    'Memory turns:',
+    ...(evidence.length === 0
+      ? ['(no remembered turn shares a content word with the question)']
+      : evidence.map((turn, index) => `${String(index + 1)}. ${turn.speaker}: ${turn.text}`)),
+    `Question: ${question}`,
+    'Answer SUPPORTED only if the remembered turns show the person the question names doing or saying what it asks about. If the turns attribute the event to another participant, or do not show the question\'s premise, answer UNSUPPORTED.',
+    'Reply with one word only: SUPPORTED or UNSUPPORTED.',
+  ];
+  return lines.join('\n');
+}
+
 /** The exact rescue prompt sent to the model. */
 export function buildPremiseRescuePrompt(
   question: string,
@@ -134,4 +224,23 @@ export function parsePremiseRescueLabel(reply: string): PremiseRescueLabel {
 /** A rescue check releases a parent abstention only when it parsed as SUPPORTED. */
 export function premiseRescueReleasesAbstention(label: PremiseRescueLabel): boolean {
   return label === 'supported';
+}
+
+/**
+ * The staged decision R404 measured and R412 priced:
+ *
+ *   - a row the attribution gate did not flag stays `outside`;
+ *   - a flagged row whose premise check did not say `unsupported` (including a missing, supported
+ *     or unparsed label) also stays `outside`, so the base answer is untouched;
+ *   - a flagged row whose premise check said `unsupported` is `released` when the rescue check
+ *     said `supported`, and `abstained` otherwise (unsupported, unparsed or absent).
+ */
+export function premiseRescueOutcome(
+  flagged: boolean,
+  checkLabel?: PremiseRescueLabel,
+  rescueLabel?: PremiseRescueLabel,
+): PremiseRescueOutcome {
+  if (!flagged) return 'outside';
+  if (checkLabel !== 'unsupported') return 'outside';
+  return rescueLabel === 'supported' ? 'released' : 'abstained';
 }

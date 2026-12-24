@@ -40,7 +40,7 @@
  * the official fixture; malformed or missing fields stay as recorded rather than being repaired.
  */
 import { createHash } from 'node:crypto';
-import { contentWords } from '../memory/index.js';
+import { contentWords, premiseAttributionFlag } from '../memory/index.js';
 import { stemToken } from '../protocol/index.js';
 
 export const PREMISE_LOCOMO_GATE_SCHEMA = 'microglia.memory-locomo-premise-gate/1';
@@ -564,16 +564,7 @@ export function locomoPremiseFeatures(
   const namedSpeaker = named.length === 1;
   let mismatch = false;
   if (namedSpeaker) {
-    let bestOverlap = 0;
-    let bestSpeaker = '';
-    for (const turn of locomoPackTurns(rendered)) {
-      const overlap = questionTerms.filter((term) => stemSet(turn.text).has(term)).length;
-      if (overlap > bestOverlap) {
-        bestOverlap = overlap;
-        bestSpeaker = turn.speaker;
-      }
-    }
-    mismatch = bestOverlap > 0 && bestSpeaker !== named[0];
+    mismatch = premiseAttributionFlag(locomoPackTurns(rendered), question, speakers);
   }
   return {
     replyAbstains,

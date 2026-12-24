@@ -6038,3 +6038,15 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   abstention; unparsed or UNSUPPORTED keeps it.
 - **error-budget decomposition** - mutually exclusive counts of wrong rows as adversarial,
   answerable-complete-citation, or answerable-missing-citation before and after the rescue policy.
+
+## R413 terms
+
+- **read policy (`premise-rescue`)** - the staged, model-costed read path attached to a LoCoMo
+  dispatch record: a premise check for flagged rows and a rescue probe only after an UNSUPPORTED
+  check.
+- **attribution flag** - true when a question names exactly one participant and the speaker with
+  the highest question-stem overlap is another participant; the prompt-side gate for the check
+  stage.
+- **staged outcome** - `outside` (not flagged), `released` (check UNSUPPORTED and rescue
+  SUPPORTED, the parent abstention is withdrawn), `abstained` (otherwise), or `incomplete`
+  (a call or cost ceiling stopped the stage mid-row).

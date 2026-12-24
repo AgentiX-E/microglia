@@ -67,6 +67,10 @@ on:
         description: 'Per-run embedding ceiling in CNY checked before every embed batch'
         required: false
         default: '0.5'
+      read_policy:
+        description: 'Staged read policy after the base answer: none (default) or premise-rescue (LoCoMo, concurrency 1, no judge)'
+        required: false
+        default: 'none'
 
 permissions:
   contents: read
@@ -171,6 +175,7 @@ jobs:
           FIXTURE: ${{ github.event.inputs.fixture }}
           CONCURRENCY: ${{ github.event.inputs.concurrency }}
           EMBEDDING_CEILING_CNY: ${{ github.event.inputs.embedding_ceiling_cny }}
+          READ_POLICY: ${{ github.event.inputs.read_policy }}
           FIXTURE_DIR: ${{ runner.temp }}/full-fixtures
           # A semantic full lane issues two embed calls per task; the spend ceiling is the
           # embedding CNY gate, not this legacy per-process call guard.
@@ -182,7 +187,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=10240
         run: |
           set -euo pipefail
-          args=(--lane "$LANE" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --limit "$LIMIT" --offset "$OFFSET" --stride "$STRIDE" --deadline-min "$DEADLINE_MIN" --record "$RECORD" --memory "$MEMORY_LAYER" --fixture "$FIXTURE" --concurrency "$CONCURRENCY" --embedding-ceiling-cny "$EMBEDDING_CEILING_CNY" --write)
+          args=(--lane "$LANE" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --limit "$LIMIT" --offset "$OFFSET" --stride "$STRIDE" --deadline-min "$DEADLINE_MIN" --record "$RECORD" --memory "$MEMORY_LAYER" --fixture "$FIXTURE" --concurrency "$CONCURRENCY" --embedding-ceiling-cny "$EMBEDDING_CEILING_CNY" --read-policy "$READ_POLICY" --write)
           if [ "$FIXTURE" = "full" ]; then args+=(--fixture-dir "$FIXTURE_DIR"); fi
           if [ "$JUDGE" = "true" ]; then args+=(--judge); fi
           pnpm eval:memory-lane-dispatch -- "${args[@]}"

@@ -39,14 +39,12 @@
 import { createHash } from 'node:crypto';
 import { addToBand, billOf, type BandedUsage, type RateBand, type TokenUsage } from './cost.js';
 import { CNY_PER_USD, worstCaseCallCny } from './memory-lane-dispatch.js';
-import { contentWords } from '../memory/index.js';
-import { parsePremiseRescueLabel } from '../memory/premise-rescue.js';
-import { stemToken } from '../protocol/index.js';
 import {
-  locomoPackTurns,
-  type LocomoPackTurn,
-  type PremiseLocomoCategory,
-} from './memory-locomo-premise-gate.js';
+  buildPremiseCheckPrompt as productPremiseCheckPrompt,
+  parsePremiseRescueLabel,
+  selectPremiseCheckEvidence,
+} from '../memory/premise-rescue.js';
+import { locomoPackTurns, type LocomoPackTurn, type PremiseLocomoCategory } from './memory-locomo-premise-gate.js';
 
 export const PREMISE_CHECK_SCHEMA = 'microglia.memory-locomo-premise-check/1';
 export const PREMISE_CHECK_PROBE_SCHEMA = 'microglia.memory-locomo-premise-probe/1';
@@ -152,44 +150,15 @@ export function premiseCheckEvidence(
   speakers: readonly string[],
   config: PremiseCheckConfig = PREMISE_CHECK_CONFIG,
 ): readonly LocomoPackTurn[] {
-  const speakerStems = new Set(speakers.flatMap((name) => contentWords(name).map((word) => stemToken(word))));
-  const questionTerms = new Set(
-    [...new Set(contentWords(question).map((word) => stemToken(word)))].filter(
-      (term) => !speakerStems.has(term),
-    ),
-  );
-  const scored = locomoPackTurns(rendered).map((turn, index) => {
-    const turnTerms = new Set(contentWords(turn.text).map((word) => stemToken(word)));
-    let overlap = 0;
-    for (const term of questionTerms) if (turnTerms.has(term)) overlap += 1;
-    return { turn, index, overlap };
+  return selectPremiseCheckEvidence(locomoPackTurns(rendered), question, speakers, {
+    maxTurns: config.evidenceTurns,
+    maxTurnChars: config.maxTurnChars,
   });
-  return scored
-    .filter((entry) => entry.overlap > 0)
-    .sort((left, right) => right.overlap - left.overlap || left.index - right.index)
-    .slice(0, config.evidenceTurns)
-    .map((entry) => ({
-      speaker: entry.turn.speaker,
-      text:
-        entry.turn.text.length > config.maxTurnChars
-          ? entry.turn.text.slice(0, config.maxTurnChars)
-          : entry.turn.text,
-    }));
 }
 
-/** The exact one-prompt check sent to the model. */
+/** The exact one-prompt check sent to the model, shared byte for byte with the product policy. */
 export function buildPremiseCheckPrompt(question: string, evidence: readonly LocomoPackTurn[]): string {
-  const lines = [
-    'You verify the premise of a question against remembered conversation turns from a long-term memory store.',
-    'Memory turns:',
-    ...(evidence.length === 0
-      ? ['(no remembered turn shares a content word with the question)']
-      : evidence.map((turn, index) => `${String(index + 1)}. ${turn.speaker}: ${turn.text}`)),
-    `Question: ${question}`,
-    'Answer SUPPORTED only if the remembered turns show the person the question names doing or saying what it asks about. If the turns attribute the event to another participant, or do not show the question\'s premise, answer UNSUPPORTED.',
-    'Reply with one word only: SUPPORTED or UNSUPPORTED.',
-  ];
-  return lines.join('\n');
+  return productPremiseCheckPrompt(question, evidence);
 }
 
 /**

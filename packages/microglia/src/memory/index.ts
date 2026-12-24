@@ -63,14 +63,19 @@ export {
 export { MIN_EVIDENCE, assessRead, assessWrite, tally } from './admission.js';
 export {
   PREMISE_RESCUE_EVIDENCE_LIMITS,
+  buildPremiseCheckPrompt,
   buildPremiseRescuePrompt,
   parsePremiseRescueLabel,
+  premiseAttributionFlag,
   premiseRescueNamedSpeakers,
+  premiseRescueOutcome,
   premiseRescueReleasesAbstention,
+  selectPremiseCheckEvidence,
   selectPremiseRescueEvidence,
   type PremiseRescueEvidenceLimits,
   type PremiseRescueEvidenceTurn,
   type PremiseRescueLabel,
+  type PremiseRescueOutcome,
 } from './premise-rescue.js';
 export {
   formatValidityField,

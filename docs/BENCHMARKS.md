@@ -2528,3 +2528,37 @@ Error budget over all 1,986 rows (mutually exclusive):
 The final error budget is dominated by 410 answerable rows whose citations are complete: reading and
 memory selection, not retrieval coverage, is the main remaining lever. The rescue policy buys 247
 adversarial gains at a cost of 86 answerable losses, so better premise precision is the second lever.
+
+## R413 - Staged premise-rescue read policy on lane dispatch
+
+R412 proved the rescue policy on recorded probes; R413 moves it into the shipped read path.
+`memory/premise-rescue.ts` now also owns `premiseAttributionFlag` (exactly one named participant
+and the highest shared-stem speaker is someone else), `selectPremiseCheckEvidence` (all-speaker
+turns ranked by shared question stems, two turns of 400 characters, participant name stems
+removed), `buildPremiseCheckPrompt`, and `premiseRescueOutcome` (`outside` / `released` /
+`abstained`). The R399 premise gate and the R401 premise-check probe call these functions instead
+of carrying private copies.
+
+`eval/memory-lane-dispatch.ts` accepts `readPolicy: 'premise-rescue'` (LoCoMo, `judge: false`,
+concurrency 1). For each flagged row the loop sends the check prompt with a 16-token cap; only an
+UNSUPPORTED check sends the rescue prompt, whose SUPPORTED releases the parent abstention.
+Records gain `readPolicy`, `item.rescue` stages with prompt hashes, `totals.readPolicy`, and
+`verdicts.readPolicyComplete`; records without a policy stay byte-identical and replay from the
+recorded stages. The new zero-call gate `eval/memory-locomo-rescue-dispatch-gate.ts` joins the
+R399/R401/R404/R412 fixtures and checks eleven verdicts against the recorded staged record.
+
+| reading | value |
+| --- | ---: |
+| questions / base correct / base accuracy | 1,986 / 1,047 / 0.5272 |
+| staged final correct / accuracy | 1,208 / 1,986 = 0.6083 (+8.11pp) |
+| gap to the published 0.9470 reference | 33.87pp |
+| flagged rows / check calls / supported / unsupported | 667 / 667 / 92 / 575 |
+| rescue calls / supported / unsupported | 575 / 145 / 430 |
+| released / abstained / incomplete | 145 / 430 / 0 |
+| staged cost: base + check + rescue | CNY 9.8863 + 0.1591 + 0.1224 = 10.1678 |
+| incremental read cost / per correct answer | CNY 0.2815 / CNY 0.0017 |
+
+The staged run reproduces the R412 split row for row; the residual error budget is unchanged at
+410 answerable-complete-citation errors, 219 answerable-missing-citation errors and 149
+adversarial errors. All eleven verdicts hold, including `outcomesMatchProductGate=true`,
+`stagedPolicyPositive=true`, `gapToSotaAboveThirtyPoints=true` and `replicationVerified=true`.

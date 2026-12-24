@@ -8,7 +8,8 @@
  * second needs no key, no network and no model and replays every derived field from the stored
  * replies. Both print the same readback lines. `--memory` takes `none` (the default empty-pack
  * baseline), `cortex` (the R377 arm) or one of the named presets in `CORTEX_ARM_PRESETS` (for example
- * `cortex-notes-session-stem`). Any memory arm requires `CORTEX_STORAGE_DIST` pointing at
+ * `cortex-notes-session-stem`). `--read-policy` takes `none` (default) or `premise-rescue` (the staged
+ * LoCoMo check wired in R413, concurrency 1, no judge). Any memory arm requires `CORTEX_STORAGE_DIST` pointing at
  * cortex-storage's built sqlite module.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,6 +24,7 @@ import {
   dispatchMemoryLane,
   memoryLaneDispatchLines,
   memoryLaneNameOf,
+  readPolicyOf,
   replayMemoryLaneDispatch,
   type MemoryLaneDispatchRecord,
   type MemoryLaneName,
@@ -138,6 +140,7 @@ async function main(): Promise<void> {
   const rawStride = flag('--stride');
   const stride = rawStride === '' || rawStride === '1' ? undefined : Number(rawStride);
   const deadlineMin = numberFlag(flag, '--deadline-min', 10);
+  const readPolicy = readPolicyOf(flag('--read-policy'));
   const memory = memoryArmChoiceForLane(flag('--memory'), lane);
   const memoryName = typeof memory === 'string' ? memory : memory.name;
   const embeddingCeilingCny = numberFlag(
@@ -193,6 +196,7 @@ async function main(): Promise<void> {
       ...(offset === undefined ? {} : { offset }),
       ...(stride === undefined ? {} : { stride }),
       concurrency,
+      ...(readPolicy === undefined ? {} : { readPolicy }),
       ...(arm === undefined ? {} : { arm }),
       ...(budgeted === undefined ? {} : { embedding: budgeted.usage }),
     });

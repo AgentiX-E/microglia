@@ -10614,3 +10614,35 @@ fixtures the final split is 1,208/1,986 = 0.6083, and the residual error budget 
 complete-citation errors, 219 answerable missing-citation errors and 149 adversarial errors.
 `bin/memory-locomo-rescue-product-gate.ts --derive` rebuilds the joined fixture from the four
 upstream fixtures, and `--check` rebuilds `poc-memory-locomo-rescue-product-gate-r412` byte for byte.
+
+## R413 - Staged read policy in the dispatch loop
+
+`memory/premise-rescue.ts` is the single implementation of the staged policy: `premiseAttributionFlag`
+decides whether a question names exactly one participant while the best shared-stem speaker is
+someone else, `selectPremiseCheckEvidence` renders the all-speaker check evidence, the rescue
+evidence selection helpers serve the second stage, `buildPremiseCheckPrompt` and the rescue prompt
+builder render the two probes, `parsePremiseRescueLabel` parses SUPPORTED/UNSUPPORTED, and
+`premiseRescueOutcome` maps `(flagged, checkLabel, rescueLabel)` to `outside`, `released` or
+`abstained`. R399 and R401 import these functions rather than maintaining copies.
+
+`eval/memory-lane-dispatch.ts` adds an optional `readPolicy` (`'premise-rescue'`) validated as
+LoCoMo-only, no judge, concurrency 1. The sequential loop answers first, evaluates the attribution
+flag on the rendered pack turns, and on a flagged row sends the check probe under the call/cost
+reservation with a 16-token cap; only an UNSUPPORTED label sends the rescue probe. Truncation keeps
+the staged prefix and marks the item `incomplete`, so `verdicts.readPolicyComplete` is false when a
+ceiling stopped the wave mid-policy. `item.rescue` records each stage's turn, prompt hash and
+label; totals and the seventh output line aggregate flagged, check, rescue, released, abstained and
+incomplete counts; replay rebuilds the raw stages from the record and reproduces the record byte for
+byte. Records written before the field omit it and remain identical. The CLI gains `--read-policy`
+and the `memory-lanes.yml` workflow gains a `read_policy` input; tests cover full staged runs,
+truncations, validation errors, and a paid loopback dispatch replayed byte for byte. Coverage of
+the dispatch module reaches 100% on statements, branches, functions and lines.
+
+`eval/memory-locomo-rescue-dispatch-gate.ts` (schema
+`microglia.memory-locomo-rescue-dispatch-gate/1`, metric
+`memory-locomo-rescue-dispatch@staged-policy/1`) joins the R399 premise, R401 check, R404 rescue
+and R412 product fixtures and their records, recomputes the staged outcomes, counts, error budget
+and layered cost, and checks eleven verdicts. On the committed fixtures the staged final is
+1,208/1,986 = 0.6083 against 1,047/1,986 = 0.5272, with 145 released, 430 abstained and zero
+incomplete rows. `bin/memory-locomo-rescue-dispatch-gate.ts --derive` writes the joined fixture and
+`--check` rebuilds `poc-memory-locomo-rescue-dispatch-gate-r413` byte for byte.

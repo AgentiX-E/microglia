@@ -833,6 +833,37 @@ describe('paid dispatch over a real loopback provider', () => {
     );
   });
 
+  it('dispatches a strided selection and records the step', async () => {
+    const text = lmeFixture([
+      lmeRow(),
+      lmeRow({ question_id: 'q-2', question: 'What did the user drink?' }),
+      lmeRow({ question_id: 'q-3', question: 'What did the user eat?' }),
+    ]);
+    await withProvider(
+      () => successBody('tea'),
+      async (url, requests) => {
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 10, cny: 3 },
+          stride: 2,
+        });
+        expect(requests).toHaveLength(2);
+        expect(record.stride).toBe(2);
+        expect(record.planned).toBe(2);
+        expect(record.items.map((item) => item.id)).toEqual(['q-1', 'q-3']);
+        expect(memoryLaneDispatchLines(record).at(-1)).toBe(
+          '[memory-lane-dispatch] selection stride=2',
+        );
+        expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+      },
+    );
+  });
+
   it('uses the default ceilings when the caller registers none', async () => {
     await withProvider(
       (_prompt, _index, request) => successBody(lmeGold(request.messages[0]!.content)),
@@ -1918,6 +1949,42 @@ describe('concurrent memory-lane dispatch', () => {
             concurrency: 2,
           }),
         ).rejects.toThrow('judge prompt exceeds the reserved bound');
+      },
+    );
+  });
+
+  it('carries a memory pack through a concurrent wave and replays it', async () => {
+    const text = lmeFixture([
+      lmeRow(),
+      lmeRow({ question_id: 'q-2', question: 'What did the user drink?' }),
+    ]);
+    const pack = {
+      rendered: '- [2023/05/20 (Sat) 18:06] (s1) user: I ordered tea.',
+      ids: ['q-1#m0000'],
+    };
+    const arm = {
+      name: 'cortex-notes',
+      evidence: 'memory-only' as const,
+      packFor: async () => pack,
+    };
+    await withProvider(
+      () => successBody('tea'),
+      async (url) => {
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: text,
+          client: clientAt(url, OFF_PEAK),
+          now: () => OFF_PEAK,
+          model: 'deepseek-flash',
+          judge: false,
+          ceiling: { calls: 10, cny: 3 },
+          concurrency: 2,
+          arm,
+        });
+        expect(record.dispatched).toBe(2);
+        expect(record.items.map((item) => item.pack)).toEqual([pack, pack]);
+        expect(record.items.every((item) => item.correct)).toBe(true);
+        expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
       },
     );
   });
