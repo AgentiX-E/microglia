@@ -2218,3 +2218,32 @@ present for 683; per category top-1 falls 14 to 8 (multi-hop), 86 to 22 (tempora
 multi-hop stratum (132/282 rows carry only part of the annotated evidence; accuracy 0.5207
 complete against 0.4015 partial) and refusal on the 446 adversarial rows (0.1323), not another
 reorder.
+
+
+## R399 - LoCoMo adversarial premise gate: support and grounding fail, attribution flips carry signal
+
+The R392 window-arm record scores 0.5272 over all 1,986 LoCoMo questions; its adversarial stratum
+(category 5, 446 questions whose true reply is "no information available") is the largest hole at
+50/446 = 0.1121 against 997/1,540 = 0.6474 on the answerable rows. The zero-call
+`memory-locomo-premise-gate` measures three deterministic features over the very packs and replies
+the arm recorded and prices each as an abstain filter (a flagged adversarial row that was wrong
+adds one, a flagged answerable row that was right loses one):
+
+| feature | rank AUC (low points at adversarial) | rule at the fixed threshold | flagged | tp / fp | net correct |
+| --- | ---: | --- | ---: | ---: | ---: |
+| support (question stems found in pack) | 0.5454 | ratio < 0.5 | 12 | 1 / 11 | -1 |
+| grounding (reply stems found in pack) | 0.5647 | ratio < 0.5 | 93 | 39 / 54 | -6 |
+| attribution (top-overlap turn spoken by the other participant) | 0.7258 | flag | 667 | 306 / 361 | +58 (+2.92pp) |
+
+Support and grounding do not separate the strata: adversarial questions name conversation topics
+almost as often as answerable ones (mean support 0.9103 against 0.9273) and replies are short values
+whose stems are rarely in the notes either. Attribution is the one feature that tracks the LoCoMo
+construction: 306/446 adversarial questions are flagged (68.6%) against 361/1,540 answerable rows
+(23.4%), 442 of 446 adversarial questions name exactly one participant and 1,371 of 1,540 answerable
+ones do. The net +58 is still small because 361 answerable rows are false positives; the gate keeps
+all 12 verdicts true (support and grounding features below 0.6 and 0.65, their rules non-positive,
+attribution rule positive yet below five points, flag rate lifting, abstention rare at 50/446,
+headroom +19.94pp). Abstaining on attribution alone is therefore not shipped as an arm; the gate
+records that 254 of 446 adversarial replies share a token with the official `adversarial_answer`
+and that the model already abstains on 50 of them, so the next lever is a premise-check read, not a
+threshold.

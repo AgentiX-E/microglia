@@ -5934,3 +5934,12 @@ replays the LongMemEval-S read policies on 1,542 answerable questions. The head 
 (`polarityReadPack`) lowers gold top-1 from 491 to 103 and MRR from 0.3615 to 0.1732; the tail
 policy (`polarityAppendPack`) leaves the ranks unchanged. LoCoMo therefore ships no polarity read
 arm; the gate records why (dated lines, speaker-name overlap, 1.36% past questions).
+
+
+**premise gate (R399).** The zero-call gate that measures whether a model-free read-time feature can
+tell LoCoMo's 446 adversarial questions (true reply "no information available") from the 1,540
+answerable ones inside the R392 window-arm packs. Support (AUC 0.5454) and grounding (0.5647) fail;
+attribution (the top-overlap turn is spoken by the other participant) reaches 0.7258, flags 68.6% of
+adversarial rows against 23.4% of answerable rows, and abstaining on it nets +58 correct (+2.92pp)
+against 361 false positives. The gate records a 19.94pp headroom if the adversarial stratum were
+answered correctly.

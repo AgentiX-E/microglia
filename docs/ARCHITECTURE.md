@@ -10408,3 +10408,20 @@ the line statistics (16,527 dated lines, 1,542 frames injected), the per-categor
 10 recomputable verdicts, and its derivation reads the official `locomo-full.json` and the R392
 record (both hashed in the fixture). The reading is a rank readout, not an answer accuracy; the
 444 answerless/adversarial rows are outside the gate.
+
+
+## R399 - The zero-call premise gate: which model-free features see an unanswerable question
+
+`memory-locomo-premise-gate.ts` (schema `microglia.memory-locomo-premise-gate/1`, metric
+`memory-locomo-premise@zero-call-support/1`) reads all 1,986 R392 window-arm items (1,540 answerable,
+446 adversarial) and derives eight integer/boolean features per item from the rendered pack, the
+question, the recorded reply, the two participant names and the fixture's `adversarial_answer`:
+support hits/terms, grounded hits/terms, named speaker, subject mismatch, reply abstains (the
+official category-5 phrase test), and reply matches adversarial. The record computes exact rational
+rank AUCs with cross-multiplied hits/terms (ties count one half), two strata summaries, and three
+fixed a-priori abstain rules priced against recorded correctness. The module exports
+`locomoPackTurns` (splits a rendered window pack into `[D#:# @ ...] speaker: text` turns) and
+`locomoPremiseFeatures` so the derivation and the tests share one implementation. The attribution
+feature is the only one that lifts (AUC 0.7258, flag rate 68.6% against 23.4%, net +58 correct);
+support (0.5454) and grounding (0.5647) are rejected as thresholds. The record is recomputed byte
+for byte by `--check`; the fixture hashes both the official `locomo-full.json` and the R392 record.
