@@ -2271,3 +2271,66 @@ characters of mostly unrelated turns to every question (precision 0.15-0.23%); a
 expansion reaches 37.3% at a mean 25,321 characters per question, and even a perfect question-term
 lookup would cover 33.9%. All 12 verdicts hold, so no completion arm is dispatched: the gap calls
 for a better first-stage selection, not post-hoc expansion.
+
+
+## R401 - LoCoMo premise check: a one-word read recovers the adversarial stratum
+
+R399 measured the model-free attribution rule at +58 correct (+2.92pp) on 667 flagged rows (306
+adversarial / 361 answerable) and left a +19.94pp adversarial headroom. R401 puts one read where the
+rule pointed: a single prompt per flagged row asks whether the remembered turns support the
+question's premise, over the top two content-overlap turns truncated to 400 characters, 16 output
+tokens, thinking off. The paid probe cost CNY 0.1591 for 667 calls (136,879 prompt tokens, 2,576
+completion tokens, USD 0.0221), CNY 0.0002 per flagged row.
+
+| policy | flagged | gained | lost | net correct | delta | precision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| attribution rule (abstain on all 667) | 667 | 279 | 221 | +58 | +2.92pp | 0.4588 |
+| LLM premise check (abstain on UNSUPPORTED) | 575 | 276 | 159 | **+117** | **+5.89pp** | **0.5270** |
+
+The single check labels 303/306 adversarial rows UNSUPPORTED (recall 0.9902, 3 false negatives) and
+272/361 answerable rows UNSUPPORTED (precision 0.5270, accuracy 0.5877, zero unparsed). It beats the
+attribution rule by 59 correct and captures 98.92% of the +14.05pp ceiling inside the flagged rows,
+lifting the whole 1,986-question split from 1,047 to 1,164 (0.5272 to 0.5861). All 11 verdicts hold.
+The next lever is a cheaper read for the 361 answerable false positives, not another threshold.
+
+
+## R402 - Validity interval gate: both deletion policies erase gold on both lanes
+
+Dated notes, read with the existing line-timestamp parser and gold matched with the time-polarity
+value matcher, show what the two candidate write-side deletion policies would cost. Over both lanes
+(LongMemEval-S 500 tasks, 5,229 dated notes; LoCoMo 1,986 tasks, 159,420 dated notes):
+
+| lane | rows | gold present | gold only older | gold only newer | latest-only retains | oldest-only retains | interval retains |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LongMemEval-S | 500 | 239 | 100 | 147 | 314 (-17.4pp) | 265 (-27.2pp) | 401 |
+| LoCoMo | 1,986 | 431 | 262 | 278 | 812 (-11.83pp) | 803 (-12.29pp) | 1,047 |
+
+Among rows that were correct before, 87 LongMemEval-S answers (and 235 LoCoMo answers) cite gold
+that appears only in an older dated note, and 136 (244) cite gold only in a newer note. A latest-only
+or oldest-only validity window therefore deletes gold-bearing notes under both policies on both
+lanes; the interval reading keeps every note. Knowledge-update is the sharpest stratum (78 rows, 46
+gold-only-newer, 17 gold-only-older). All 10 verdicts hold; the gate makes no model or embedding
+call. A write-side interval field is the design to test next, against a paid accuracy replay.
+
+
+## R403 - Hybrid versus polarity: the embedding half does not earn its bill
+
+Three LongMemEval-S records share one 500-task fixture, model and judge; R391 lexical window scores
+386/500, R394 prefiltered hybrid scores 396/500 at CNY 5.5809 (LLM 2.4725 + embedding 3.1084), and
+R395 read-side polarity scores 401/500 at CNY 2.8649 with no embedding. Pairing them item by item:
+
+| pair | both / from-only / to-only / both-wrong | delta | exact McNemar p |
+| --- | --- | ---: | ---: |
+| polarity vs lexical | 380 / 6 / 21 / 93 | +3.00pp | 0.0059 |
+| hybrid vs lexical | 374 / 12 / 22 / 92 | +2.00pp | 0.1214 |
+| polarity vs hybrid | 378 / 18 / 23 / 81 | +1.00pp | 0.5327 |
+
+The +1.00pp polarity edge over hybrid (23 gains against 18 losses) is indistinguishable from noise,
+while hybrid costs 1.948x the polarity bill (embedding is 55.70% of its total, surcharge CNY 2.7160;
+cold-adjusted surcharge CNY 3.0676, cold LLM bills 2.7946 / 2.8322 / 2.8730). Per question type the
+two treatments split: knowledge-update 67 / 68 / 73, multi-session 74 / 77 / 77,
+single-session-assistant 55 / 56 / 56, single-session-preference 15 / 18 / 18,
+single-session-user 68 / 68 / 70, temporal-reasoning 107 / 109 / 107. All 11 verdicts hold: the
+lexical-plus-polarity default is the LongMemEval-S configuration to ship, and embedding stays a
+measured option rather than the default path. A combined arm (hybrid retrieval plus polarity read)
+is not measured here.

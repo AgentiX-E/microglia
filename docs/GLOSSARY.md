@@ -5951,3 +5951,26 @@ Accuracy is 0.5724 with all evidence present, 0.3473 partial, 0.1756 none, so pe
 worth +4.51pp. Same-session neighbour turns recover 9.9-17.3% at precision 0.15-0.23% and +1,625 to
 +4,092 characters per question; whole adjacent sessions recover 37.3% at +25,321 characters per
 question; the question-term lexical ceiling is 33.9%. No completion arm is dispatched.
+
+
+
+**premise check (R401).** The read-side probe that asks a single yes/no question per row the R399
+attribution rule flagged: are the remembered turns behind the question's premise? One prompt per
+flagged row (667 rows; top two content-overlap turns, 400 characters each, 16 output tokens) cost
+CNY 0.1591 and lifted the whole LoCoMo split by +117 correct (+5.89pp), against +58 for abstaining on
+the rule alone, capturing 98.92% of the +14.05pp ceiling inside the flagged rows.
+
+
+**validity interval (R402).** The write-side policy question: if a fact has dated notes, does the
+latest note override the older ones (deletion) or do all notes stay inside their validity interval?
+`memory-validity-interval-gate` prices both deletion policies against gold presence on the two
+committed rendered pack sets: a latest-only view would have retained 314 of 401 LongMemEval-S and
+812 of 1,047 LoCoMo correct answers (losses of 17.4pp and 11.83pp), an oldest-only view 265 and 803
+(27.2pp and 12.29pp). The interval retains all.
+
+
+**hybrid-polarity gate (R403).** The zero-call pairing of the R391 lexical, R394 hybrid and R395
+polarity LongMemEval-S records on the same 500 tasks. Polarity beats hybrid by +1.00pp (p=0.5327,
+not significant) while hybrid costs 1.948x the polarity bill (embedding is 55.70% of its total);
+polarity beats lexical by +3.00pp (p=0.0059), hybrid by +2.00pp (p=0.1214). The default ships
+lexical plus polarity, with embedding as a measured option.

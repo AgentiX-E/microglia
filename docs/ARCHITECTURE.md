@@ -10442,3 +10442,50 @@ three neighbour policies with recovered share, added turns/chars, gold added and
 adjacent-session expansion and the lexical ceiling, plus a +4.51pp completion headroom. The gate
 rejects post-hoc expansion (recover share at most 17.3%, precision at most 0.23%, 1,625-4,092
 characters added per question) and keeps twelve recomputable verdicts.
+
+
+## R401 - The premise check: one read on the rows the attribution rule flagged
+
+`memory-locomo-premise-check.ts` (schema `microglia.memory-locomo-premise-check/1`, metric
+`memory-locomo-premise-check@read-policy/1`, probe schema `microglia.memory-locomo-premise-probe/1`)
+takes the 667 R392 rows the R399 attribution rule flags (306 adversarial / 361 answerable) and asks
+one question per row: do the remembered turns support the question's premise? `premiseCheckEvidence`
+picks the top two turns by shared-stem count against the question (speaker names removed, document
+order for ties) and truncates each to 400 characters; `buildPremiseCheckPrompt` emits the question,
+the evidence and one line requiring "SUPPORTED" or "UNSUPPORTED"; `parsePremiseCheckLabel` maps a
+free-form reply to `supported` / `unsupported` / `unparsed` with UNSUPPORTED checked first so
+"UNSUPPORTED" cannot parse as "SUPPORTED". `premiseProbeTotals` prices a probe at the committed rate
+card (peak and off-peak bands), and `buildPremiseProbeRecord` enforces the ceiling, the planned
+count, prompt hashes and label parsing before any result can be recorded. The paid run cost CNY
+0.1591 (667 calls) and its result feeds `memory-locomo-premise-check-gate.json`; the record keeps
+both rules side by side (attribution +58, LLM check +117, better by 59; recall 0.9902, precision
+0.5270), the +14.05pp ceiling and the 98.92% share of it captured. Eleven recomputable verdicts;
+the fixture hashes the R392 record and the R401 probe record.
+
+
+## R402 - The validity interval gate: deletion policies priced against dated notes
+
+`memory-validity-interval-gate.ts` (schema `microglia.memory-validity-interval-gate/1`, metric
+`memory-validity-interval@write-deletion-cost/1`) parses dated notes from the two committed rendered
+pack sets (LongMemEval-S `- [YYYY/MM/DD ...]` lines, LoCoMo `[D#:# @ ...]` markers) and matches them
+to the question's content-word stems (`valueMatches` for the gold value, speaker names removed).
+`validityNotes` returns the parsed turns with timestamps, `validityQuestionTerms` the stem set, and
+`validityRowOf` the per-row flags (`goldPresent`, `goldInLatest`, `goldInOldest`, `goldOnlyOlder`,
+`goldOnlyNewer`). The readings price a latest-only deletion policy and an oldest-only deletion policy
+against the recorded correctness on both lanes: LongMemEval-S retains 314 / 265 of 401, LoCoMo 812 /
+803 of 1,047; the interval reading retains all. Ten recomputable verdicts, and the fixture hashes
+the R395 and R392 records plus both official fixtures.
+
+
+## R403 - The hybrid-polarity gate: pairing three LongMemEval-S arms on one fixture
+
+`memory-hybrid-polarity-gate.ts` (schema `microglia.memory-hybrid-polarity-gate/1`, metric
+`memory-hybrid-polarity@paired-accuracy-cost/1`) joins the R391 lexical, R394 hybrid and R395
+polarity records item by item on 500 tasks, joins question types from the official fixture,
+recomputes the three exact McNemar tables and prices each arm's recorded and cold-adjusted LLM bill.
+`buildMemoryHybridPolarityGate` emits per-arm accuracy and bills, the three pairings, six
+question-type strata and a cost block (embedding bill, surcharge, multiple, embedding share).
+Eleven verdicts hold: polarity beats hybrid and lexical, the polarity-over-hybrid and hybrid-over-
+lexical gaps are not significant, polarity-over-lexical is (p=0.0059), hybrid pays for embedding and
+polarity costs less. `hybridPolaritySourceOf` and `--check` rebuild the record byte for byte from
+the fixture, which hashes the three arm records.

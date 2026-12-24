@@ -1693,6 +1693,9 @@ jobs:
           pnpm eval:memory-locomo-polarity-gate -- --check --record poc-memory-locomo-polarity-gate-r398
           pnpm eval:memory-locomo-premise-gate -- --check --record poc-memory-locomo-premise-gate-r399
           pnpm eval:memory-locomo-completion-gate -- --check --record poc-memory-locomo-completion-gate-r400
+          pnpm eval:memory-locomo-premise-check -- --check --record poc-memory-locomo-premise-check-r401
+          pnpm eval:memory-validity-interval-gate -- --check --record poc-memory-validity-interval-r402
+          pnpm eval:memory-hybrid-polarity-gate -- --check --record poc-memory-hybrid-polarity-gate-r403
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
           pnpm eval:harm-audit -- --check --record poc-harm-audit-r320
