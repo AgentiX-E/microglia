@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 443,
+  "scanned": 446,
   "totals": {
-    "modules": 443,
-    "lines": 176325,
+    "modules": 446,
+    "lines": 177319,
     "adapterLines": 1956,
     "deferredLines": 44397,
-    "coupledShare": 0.2622
+    "coupledShare": 0.2607
   },
   "layers": [
     {
@@ -31,9 +31,9 @@
     },
     {
       "layer": "core",
-      "productionModules": 86,
-      "modules": 86,
-      "lines": 23855,
+      "productionModules": 87,
+      "modules": 87,
+      "lines": 23953,
       "adapterLines": 0,
       "deferredLines": 0,
       "coupled": 0
@@ -49,9 +49,9 @@
     },
     {
       "layer": "eval",
-      "productionModules": 299,
-      "modules": 299,
-      "lines": 135581,
+      "productionModules": 301,
+      "modules": 301,
+      "lines": 136477,
       "adapterLines": 0,
       "deferredLines": 43573,
       "coupled": 62
@@ -100,7 +100,7 @@
     {
       "from": "eval",
       "to": "core",
-      "files": 93,
+      "files": 94,
       "upward": false
     },
     {
@@ -112,7 +112,7 @@
     {
       "from": "eval",
       "to": "protocol",
-      "files": 39,
+      "files": 40,
       "upward": false
     },
     {
@@ -1320,7 +1320,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "443 modules, 66 deferred with a reason"
+      "detail": "446 modules, 66 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1332,8 +1332,8 @@
       "id": "V74-core-is-scenario-free",
       "pass": true,
       "blocking": true,
-      "detail": "86 core modules, zero scenario words in code"
+      "detail": "87 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 176325 production lines across 443 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 86; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 177319 production lines across 446 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 87; 11 package edges, 0 of them upward."
 }
