@@ -1,0 +1,122 @@
+name: memory-premise-check
+
+# R401 — one cheap read-side premise check on the LoCoMo attribution-flagged rows.
+#
+# The check is a gate on a deterministic rule's firing set: the R399 attribution rule flags 667 of
+# 1,986 LoCoMo questions. This dispatch sends one short prompt per flagged row under two ceilings
+# (HTTP attempts and CNY), writes the raw replies, and replays every prompt digest, label and total
+# from the stored replies before upload. The gate fixture and record are derived offline from the
+# uploaded raw probe record; this workflow never publishes an accuracy.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Model id on the committed rate card (deepseek-flash)'
+        required: false
+        default: 'deepseek-flash'
+      ceiling_calls:
+        description: 'Pre-registered HTTP-attempt ceiling'
+        required: false
+        default: '1600'
+      ceiling_cny:
+        description: 'Pre-registered CNY ceiling; a call whose peak-rate worst case would overshoot it is refused'
+        required: false
+        default: '3'
+      deadline_min:
+        description: 'Wall-clock limit in minutes passed to the client as a deadline'
+        required: false
+        default: '20'
+      record:
+        description: 'Record name written under eval/results and uploaded'
+        required: false
+        default: 'poc-memory-locomo-premise-probe-r401'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: memory premise check - paid probe under ceiling
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Require the provider key before the first call
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+            echo "::error::DEEPSEEK_API_KEY is not configured for this repository"
+            exit 10
+          fi
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Prepare the full LoCoMo fixture
+        run: |
+          set -euo pipefail
+          pnpm eval:lane-full-fixtures -- --lanes locomo10 --out-dir "$RUNNER_TEMP/full-fixtures"
+
+      - name: Ask the host whether it serves the model
+        env:
+          SOTA_MODEL: ${{ github.event.inputs.model }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: pnpm eval:backbone-probe --out eval/results/.volatile/backbone-probe.json
+
+      - name: Require a deadline the job can honour
+        id: deadline
+        env:
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+        run: |
+          set -euo pipefail
+          if [ "$DEADLINE_MIN" -gt 40 ]; then
+            echo "::error::deadline_min ${DEADLINE_MIN} cannot fit the job: the job limit is 60 minutes and the step needs 15 of headroom, so the largest deadline this lane may take is 40"
+            exit 1
+          fi
+          echo "timeout=$((DEADLINE_MIN + 15))" >> "$GITHUB_OUTPUT"
+
+      - name: Run the premise check under the pre-registered ceiling
+        timeout-minutes: ${{ fromJSON(steps.deadline.outputs.timeout) }}
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MODEL: ${{ github.event.inputs.model }}
+          CEILING_CALLS: ${{ github.event.inputs.ceiling_calls }}
+          CEILING_CNY: ${{ github.event.inputs.ceiling_cny }}
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          RECORD: ${{ github.event.inputs.record }}
+          POC_LPCHK_LOCOMO_FIXTURE: ${{ runner.temp }}/full-fixtures/locomo-full.json
+          POC_LPCHK_RECORD: eval/results/poc-memory-lane-full-locomo-window-r392.json
+        run: |
+          set -euo pipefail
+          pnpm eval:memory-locomo-premise-check -- --run --record "$RECORD" --model "$MODEL" --ceiling-calls "$CEILING_CALLS" --ceiling-cny "$CEILING_CNY" --deadline-min "$DEADLINE_MIN" --write
+
+      - name: Replay the probe from its stored replies
+        env:
+          RECORD: ${{ github.event.inputs.record }}
+          POC_LPCHK_LOCOMO_FIXTURE: ${{ runner.temp }}/full-fixtures/locomo-full.json
+          POC_LPCHK_RECORD: eval/results/poc-memory-lane-full-locomo-window-r392.json
+        run: |
+          set -euo pipefail
+          pnpm eval:memory-locomo-premise-check -- --check-probe --record "$RECORD"
+
+      - name: Upload the probe record
+        uses: actions/upload-artifact@v4
+        with:
+          name: memory-premise-probe
+          path: eval/results/${{ github.event.inputs.record }}.json

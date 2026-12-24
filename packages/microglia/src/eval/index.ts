@@ -3677,6 +3677,7 @@ export * from './memory-polarity-placement-gate.js';
 export * from './memory-locomo-polarity-gate.js';
 export * from './memory-locomo-premise-gate.js';
 export * from './memory-locomo-completion-gate.js';
+export * from './memory-locomo-premise-check.js';
 export * from './memory-unit-budget-gate.js';
 export * from './memory-lane-adapters.js';
 export * from './memory-lane-dispatch.js';

@@ -231,7 +231,8 @@
     "eval:memory-polarity-placement-gate": "tsx packages/microglia/src/eval/bin/memory-polarity-placement-gate.ts",
     "eval:memory-locomo-polarity-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-polarity-gate.ts",
     "eval:memory-locomo-premise-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-premise-gate.ts",
-    "eval:memory-locomo-completion-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-completion-gate.ts"
+    "eval:memory-locomo-completion-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-completion-gate.ts",
+    "eval:memory-locomo-premise-check": "tsx packages/microglia/src/eval/bin/memory-locomo-premise-check.ts"
   },
   "devDependencies": {
     "@agentix-e/microglia": "workspace:*",
