@@ -2394,3 +2394,36 @@ accuracy gap between rows with and without missing evidence; open-domain recall 
 missing turns are not near misses: 209/323 (64.71%) share zero content stem with the question after
 speaker names are removed, and 267/323 (82.66%) were spoken by a participant the question names —
 the turns a lexical window dropped for lack of shared vocabulary. All 12 verdicts hold.
+
+
+## R407 - Combined arm: hybrid-pre32 retrieval plus the polarity read ties the polarity default
+
+R407 is the arm no previous record measured: the R394 top-32 embedding prefilter and the R395
+read-side polarity placement on the same full 500-task LongMemEval-S split, one fixture, one model,
+one judge. It scores **401/500 (0.8020)** with 999 calls, 1,881,607 prompt tokens (368,889 cached),
+195,597 completion tokens, USD 0.3454 (CNY 2.4869) plus embedding-3 6,216,709 tokens / 1,000 calls /
+CNY 3.1084, ceiling 1,500 calls and CNY 5 + CNY 4 embedding. Total **CNY 5.5953**.
+
+The R408 gate pairs the four committed arms on the same 500 tasks:
+
+| arm | correct | accuracy | LLM CNY | cold LLM CNY | embedding CNY | total CNY |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R391 lexical | 386 | 0.7720 | 2.4588 | 2.7946 | 0 | 2.4588 |
+| R394 hybrid | 396 | 0.7920 | 2.4725 | 2.8322 | 3.1084 | 5.5809 |
+| R395 polarity | 401 | 0.8020 | 2.8649 | 2.8730 | 0 | 2.8649 |
+| R407 combined | 401 | 0.8020 | 2.4869 | 2.8773 | 3.1084 | **5.5953** |
+
+| pair | both / from-only / to-only / both-wrong | delta | exact McNemar p |
+| --- | --- | ---: | ---: |
+| combined vs polarity | 382 / 19 / 19 / 80 | 0.00pp | 1.0000 |
+| combined vs hybrid | 389 / 7 / 12 / 92 | +1.00pp | 0.3593 |
+| combined vs lexical | 372 / 14 / 29 / 85 | +3.00pp | 0.0315 |
+
+The combined arm swaps 19 answers each way against polarity — zero net correct — while paying the
+full embedding bill: surcharge CNY 2.7304 (cold CNY 3.1127) over polarity, 1.9531x its total bill,
+embedding 55.55% of its cost. Its embedding tokens and calls match R394 exactly, so the prefilter
+is identical. By question type the small shifts cancel (multi-session 77 to 78, preference 18 to 20,
+single-session-user 70 to 68, temporal 107 to 106, knowledge-update 73 flat, assistant 56 flat).
+All 12 verdicts hold: the shipping LongMemEval-S default stays lexical plus polarity; embedding
+remains a measured option. The R408 gate is zero-call and recomputes byte for byte from the four
+records.

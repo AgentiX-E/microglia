@@ -5992,3 +5992,14 @@ row), restorable byte for byte, at an upper bound of CNY 2.1089 with gold presen
 2,815 cited turns are present (0.8131). Missing citations concentrate in multi-hop (323 of 526, on
 161 of 282 rows; recall 0.6346, accuracy gap 16.67pp); 64.71% share no content stem with the question
 and 82.66% were spoken by a participant the question names.
+
+
+**combined arm (R407).** The LongMemEval-S preset that applies both measured halves at once: the
+R394 embedding top-32 prefilter and the R395 polarity head placement. It scores 401/500 (0.8020) at
+CNY 2.4869 LLM plus CNY 3.1084 embedding (CNY 5.5953 total), exactly tying the polarity default.
+
+
+**combined-arm gate (R408).** The zero-call four-arm pairing of R391 lexical, R394 hybrid, R395
+polarity and R407 combined on the same 500 tasks. Combined vs polarity is 382/19/19/80 (0.00pp,
+p=1.0000); combined vs lexical is +3.00pp (p=0.0315); combined costs 1.9531x polarity with
+embedding at 55.55% of its bill. The default stays lexical plus polarity.

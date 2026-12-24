@@ -10530,3 +10530,27 @@ speaker (`missingNamedSpeaker`). `bin/memory-locomo-citation-gate.ts --derive` j
 with the official fixture and emits the gate fixture; twelve verdicts hold (aggregate recall 0.8131,
 multi-hop 0.6346, open-domain 0.4700, missing accuracy gap 16.67pp on category 1, 64.71% zero-overlap
 and 82.66% named-speaker among missing turns).
+
+
+## R407 - The combined arm preset: prefiltered hybrid retrieval with the polarity read
+
+`CORTEX_ARM_PRESETS` carries one more entry, `cortex-notes-window-stem-time-hybrid-pre32-polarity`:
+the window default, stemming, concise style, normalised time, semantic retrieval (`embedding-3`,
+weight 0.5), the lexical top-32 prefilter and the head polarity read. It is the only preset that
+composes both measured halves; the other semantic preset remains `cortex-notes-window-stem-time-hybrid-pre32`.
+The full-split LongMemEval-S record is `eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-polarity-r407.json`
+(401/500, CNY 2.4869 LLM + CNY 3.1084 embedding; `--check` replays it byte for byte given the full
+fixture). `memory-lane-recall.test.ts` counts the preset list against the lexical defaults.
+
+
+## R408 - The combined-arm gate: what the second half adds on top of the polarity default
+
+`memory-combined-arm-gate.ts` (schema `microglia.memory-combined-arm-gate/1`, metric
+`memory-combined-arm@add-on-accuracy-cost/1`) joins the R391 lexical, R394 hybrid, R395 polarity and
+R407 combined LongMemEval-S records item by item on the same 500-task fixture, recomputes the three
+combined-arm exact McNemar tables, six question-type strata and each arm's recorded and
+cold-adjusted LLM bill beside its embedding bill. `bin/memory-combined-arm-gate.ts --derive` writes
+`eval/fixtures/memory-combined-arm-gate.json`; `--check` rebuilds `poc-memory-combined-arm-gate-r408`
+byte for byte. Twelve verdicts hold: the combined arm ties polarity (382/19/19/80, p=1.0000), does
+not beat hybrid significantly (p=0.3593), beats lexical (p=0.0315), costs 1.9531x polarity, and its
+embedding tokens match the hybrid arm exactly, so the shipping default stays lexical plus polarity.

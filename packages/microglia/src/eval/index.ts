@@ -3694,3 +3694,4 @@ export * from './judge-lane-adapters.js';
 export * from './agent-lane-adapters.js';
 export * from './memory-validity-interval-field-gate.js';
 export * from './memory-locomo-citation-gate.js';
+export * from './memory-combined-arm-gate.js';

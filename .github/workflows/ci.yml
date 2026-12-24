@@ -1699,6 +1699,7 @@ jobs:
           pnpm eval:memory-locomo-premise-rescue -- --check --record poc-memory-locomo-premise-rescue-gate-r404
           pnpm eval:memory-validity-interval-field-gate -- --check --record poc-memory-validity-interval-field-gate-r405
           pnpm eval:memory-locomo-citation-gate -- --check --record poc-memory-locomo-citation-gate-r406
+          pnpm eval:memory-combined-arm-gate -- --check --record poc-memory-combined-arm-gate-r408
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
           pnpm eval:harm-audit -- --check --record poc-harm-audit-r320
