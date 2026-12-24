@@ -57,6 +57,7 @@ import {
   type MemoryPort,
   type SearchHit,
 } from '../memory/index.js';
+import { validityFieldAnnotatedPack } from './memory-validity-pack.js';
 import type {
   AnswerStyle,
   LocomoTask,
@@ -163,6 +164,13 @@ export type CortexArmPreset = {
    * prompt prefix and provider-side prompt caching stays intact.
    */
   readonly polarityRead?: 'head' | 'tail';
+  /**
+   * Annotate the question-matching dated notes of the rendered pack with their validity spans
+   * (`memory-validity-pack`): each matching note ends with ` [valid_from=...,valid_to=...|open]`.
+   * Note order, retrieval and the retrieved notes are unchanged; the span is read from the note
+   * timestamps of the question's candidate key.
+   */
+  readonly validityField?: boolean;
 };
 
 /**
@@ -218,6 +226,11 @@ export type CortexArmPreset = {
  * The R407 arm composes both measured halves on the same write unit: the R394 prefiltered hybrid
  * retrieval (`semantic` weight 0.5 over the stemmed lexical top-32 shortlist) and the R395 read-side
  * polarity policy. It adds no third treatment; it tests whether the two gains stack or overlap.
+ *
+ * The R410 arm keeps the LongMemEval-S window default (`cortex-notes-window-stem-time-polarity`) and
+ * adds the read-side validity field the R405 gate priced: each question-matching dated note ends
+ * with its validity span, no note is deleted and no other byte of the pack changes. The same
+ * renderer serves both lanes, so the LoCoMo default can take the same treatment unchanged.
  */
 export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
@@ -243,6 +256,7 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-window-stem-time-polarity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: 'head' },
   { name: 'cortex-notes-window-stem-time-polarity-tail', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: 'tail' },
   { name: 'cortex-notes-window-stem-time-hybrid-pre32-polarity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' }, prefilter: { k: 32 }, polarityRead: 'head' },
+  { name: 'cortex-notes-window-stem-time-polarity-validity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: 'head', validityField: true },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */
@@ -287,6 +301,7 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
       : preset.polarityRead === 'tail'
         ? ' read=polarity-tail'
         : ' read=polarity';
+  const validityPart = preset.validityField === true ? ' validity=spans' : '';
   return fullTreatment([
     preset.granularity === 'session'
       ? EXTRACTION_SESSION
@@ -316,8 +331,13 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
           'read-side polarity frame: the question\'s temporal frame is detected (past or current) and one frame line is appended below the notes when a dated note shares a content word with the question; note order, ingestion, retrieval and the retrieved rows are unchanged, so a repeated pack keeps its prompt prefix',
         ]
       : []),
+    ...(preset.validityField === true
+      ? [
+          'read-side validity field: every question-matching dated note of the rendered pack ends with its validity span (valid_from=..., valid_to=... or open) computed from the note timestamps of the question\'s candidate key; note order, retrieval and the retrieved notes are unchanged',
+        ]
+      : []),
     TREATMENT_LIMITATION,
-    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${windowCharsPart}${stylePart}${timePart}${semanticPart}${prefilterPart}${polarityPart}`,
+    `this arm's configuration: granularity=${preset.granularity} retrieval=${preset.stemming ? 'stemmed' : 'surface'} limit=${String(preset.limit)} maxChars=${String(preset.maxChars)}${windowPart}${windowCharsPart}${stylePart}${timePart}${semanticPart}${prefilterPart}${polarityPart}${validityPart}`,
   ], fullSplit);
 }
 
@@ -549,6 +569,8 @@ export type CortexLanePackOptions = {
   readonly time?: boolean;
   /** Read the rendered pack at the question's temporal pole (memory/polarity-read). */
   readonly polarityRead?: 'head' | 'tail';
+  /** Annotate each question-matching dated note with its validity span (memory-validity-pack). */
+  readonly validityField?: boolean;
 };
 
 /** The id one ingestion unit carries: namespace-carrying so two tasks never collide. */
@@ -646,12 +668,20 @@ export async function cortexLanePack(
     window > 0 && (options.granularity ?? 'turn') === 'turn'
       ? renderWindowedPack(task, hits, window, maxChars, options.time === true)
       : renderPackHits(hits, maxChars);
-  if (options.polarityRead === undefined) return pack;
-  const rendered =
+  let rendered = pack.rendered;
+  if (options.validityField === true) {
+    const lane = isLongMemEval(task) ? 'longmemeval-s' : 'locomo10';
+    const speakers = isLongMemEval(task)
+      ? []
+      : [...new Set(task.history.map((message) => message.speaker))];
+    rendered = validityFieldAnnotatedPack(rendered, lane, task.question, speakers).annotated;
+  }
+  if (options.polarityRead === undefined) return { rendered, ids: pack.ids };
+  const read =
     options.polarityRead === 'tail'
-      ? polarityAppendPack(pack.rendered, task.question)
-      : polarityReadPack(pack.rendered, task.question);
-  return { rendered, ids: pack.ids };
+      ? polarityAppendPack(rendered, task.question)
+      : polarityReadPack(rendered, task.question);
+  return { rendered: read, ids: pack.ids };
 }
 
 /** The seam the dispatch drives: a named arm that answers the pack for each task, and can close. */
@@ -738,6 +768,7 @@ export async function openCortexLaneArm(options: OpenCortexLaneArmOptions): Prom
         ...(preset.window === undefined ? {} : { window: preset.window }),
         ...(preset.time === true ? { time: true } : {}),
         ...(preset.polarityRead === undefined ? {} : { polarityRead: preset.polarityRead }),
+        ...(preset.validityField === true ? { validityField: true } : {}),
       });
     },
     close: async () => {

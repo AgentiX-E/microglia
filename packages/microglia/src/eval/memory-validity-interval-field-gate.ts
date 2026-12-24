@@ -37,30 +37,18 @@
 import { createHash } from 'node:crypto';
 import { CNY_PER_USD } from './memory-lane-dispatch.js';
 import { RATE_CARD } from './cost.js';
-import { contentWords, lineTimestamp } from '../memory/index.js';
-import { stemToken } from '../protocol/index.js';
-import {
-  formatValidityField,
-  validityFieldsFor,
-  type ValidityField,
-} from '../memory/validity-interval.js';
-import { validityNotes, validityQuestionTerms, type ValidityIntervalLane } from './memory-validity-interval-gate.js';
+import type { ValidityIntervalLane } from './memory-validity-interval-gate.js';
+import { VALIDITY_FIELD_CONFIG, type ValidityFieldConfig } from './memory-validity-pack.js';
 
 export const VALIDITY_FIELD_SCHEMA = 'microglia.memory-validity-interval-field-gate/1';
 export const VALIDITY_FIELD_METRIC = 'memory-validity-interval-field@write-render-cost/1';
 
-export type ValidityFieldConfig = {
-  readonly minOverlap: number;
-  readonly maxMeanExtraCharsPerRow: number;
-  readonly maxExtraCnyUpperBound: number;
-};
-
-export const VALIDITY_FIELD_CONFIG: ValidityFieldConfig = {
-  minOverlap: 2,
-  maxMeanExtraCharsPerRow: 600,
-  maxExtraCnyUpperBound: 3,
-};
-
+export {
+  VALIDITY_FIELD_CONFIG,
+  stripValidityAnnotations,
+  validityFieldAnnotatedPack,
+} from './memory-validity-pack.js';
+export type { AnnotatedPack, ValidityFieldConfig } from './memory-validity-pack.js';
 export const VALIDITY_FIELD_LIMITATIONS: readonly string[] = [
   'the candidate key is the question\'s own matching set because a rendered pack carries no store-level fact key; production writes would key each field by the fact the note updates',
   'the annotation adds characters to the prompt and the cost is a peak-rate upper bound computed from those characters, not a measured bill; this gate dispatches no model',
@@ -69,8 +57,6 @@ export const VALIDITY_FIELD_LIMITATIONS: readonly string[] = [
 ];
 
 const SHA256 = /^[0-9a-f]{64}$/;
-const LOCOMO_MARKER = /\[D\d+:\d+ @ [^\]]+\]/g;
-const ANNOTATION = /\s\[valid_from=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z,valid_to=(?:\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z|open)\]/g;
 
 function round4(value: number): number {
   return Math.round(value * 10000) / 10000;
@@ -89,106 +75,6 @@ function isNonNegativeInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0;
 }
 
-function noteStems(text: string): ReadonlySet<string> {
-  return new Set(contentWords(text).map((word) => stemToken(word)));
-}
-
-function overlapCount(terms: ReadonlySet<string>, stems: ReadonlySet<string>): number {
-  let overlap = 0;
-  for (const term of terms) if (stems.has(term)) overlap += 1;
-  return overlap;
-}
-
-/** Remove the annotation suffixes this gate inserts, restoring the rendered pack byte for byte. */
-export function stripValidityAnnotations(annotated: string): string {
-  return annotated.replace(ANNOTATION, '');
-}
-
-export type AnnotatedPack = {
-  readonly annotated: string;
-  readonly matchingNotes: number;
-  readonly closedIntervals: number;
-  readonly openIntervals: number;
-};
-
-function fieldCounts(fields: readonly ValidityField[]): Pick<AnnotatedPack, 'closedIntervals' | 'openIntervals'> {
-  return {
-    closedIntervals: fields.filter((field) => field.validTo !== null).length,
-    openIntervals: fields.filter((field) => field.validTo === null).length,
-  };
-}
-
-/**
- * Annotate the question-matching dated notes of one rendered pack with their validity spans.
- *
- * LongMemEval-S notes are lines starting `- [`; LoCoMo notes are the slices opened by its
- * `[D#:# @ ...]` markers. Notes whose timestamp cannot be parsed are left untouched. Everything not
- * matching the question keeps its bytes and order, and `stripValidityAnnotations(annotated)` equals
- * the input rendered pack for every input.
- */
-export function validityFieldAnnotatedPack(
-  rendered: string,
-  lane: ValidityIntervalLane,
-  question: string,
-  speakers: readonly string[],
-  config: ValidityFieldConfig = VALIDITY_FIELD_CONFIG,
-): AnnotatedPack {
-  if (!Number.isInteger(config.minOverlap) || config.minOverlap < 1) {
-    throw new RangeError('minOverlap must be a positive integer');
-  }
-  const notes = validityNotes(rendered, lane);
-  const terms = validityQuestionTerms(question, speakers);
-  const minOverlap = terms.size >= config.minOverlap ? config.minOverlap : Math.max(1, terms.size);
-  const matches =
-    terms.size === 0
-      ? []
-      : notes.filter((note) => overlapCount(terms, noteStems(note.text)) >= minOverlap);
-  const fields = validityFieldsFor(matches.map((note) => ({ key: 'question', timestamp: note.timestamp, text: note.text })));
-  const suffixByNote = new Map<string, string>();
-  for (const [index, note] of matches.entries()) {
-    const field = fields[index]!;
-    suffixByNote.set(
-      `${String(note.timestamp)}\u0000${note.text}`,
-      ` [${formatValidityField({ validFrom: field.validFrom, validTo: field.validTo })}]`,
-    );
-  }
-  const suffixOf = (timestamp: number, text: string): string | undefined =>
-    suffixByNote.get(`${String(timestamp)}\u0000${text}`);
-  let annotated = '';
-  if (lane === 'longmemeval-s') {
-    annotated = rendered
-      .split('\n')
-      .map((line) => {
-        if (!line.startsWith('- [')) return line;
-        const timestamp = lineTimestamp(line);
-        if (timestamp === null) return line;
-        const suffix = suffixOf(timestamp, line);
-        return suffix === undefined ? line : `${line}${suffix}`;
-      })
-      .join('\n');
-  } else {
-    const markers = [...rendered.matchAll(LOCOMO_MARKER)];
-    let cursor = 0;
-    for (const [index, marker] of markers.entries()) {
-      const start = marker.index! + marker[0].length;
-      const next = markers[index + 1];
-      const end = next === undefined ? rendered.length : next.index!;
-      annotated += rendered.slice(cursor, end);
-      cursor = end;
-      const timestamp = lineTimestamp(`- ${marker[0]}`);
-      if (timestamp === null) continue;
-      const noteText = rendered.slice(start, end);
-      const suffix = suffixOf(timestamp, noteText);
-      if (suffix !== undefined) annotated += suffix;
-    }
-    annotated += rendered.slice(cursor);
-  }
-  return {
-    annotated,
-    matchingNotes: matches.length,
-    ...fieldCounts(fields),
-  };
-}
 
 export type ValidityFieldRow = {
   readonly id: string;

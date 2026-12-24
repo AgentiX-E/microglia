@@ -40,6 +40,7 @@ import {
   type LongMemEvalTask,
 } from '../memory-lane-adapters.js';
 import type { SearchHit } from '../../memory/index.js';
+import { stripValidityAnnotations } from '../memory-validity-pack.js';
 
 const LONG_MEM_FIXTURE = resolve(__dirname, '../../../../../eval/fixtures/lanes/longmemeval-oracle-sample.json');
 const LOCOMO_FIXTURE = resolve(__dirname, '../../../../../eval/fixtures/lanes/locomo-sample.json');
@@ -205,6 +206,7 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-window-stem-time-polarity',
       'cortex-notes-window-stem-time-polarity-tail',
       'cortex-notes-window-stem-time-hybrid-pre32-polarity',
+      'cortex-notes-window-stem-time-polarity-validity',
     ]);
     expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
       weight: 0.5,
@@ -277,6 +279,23 @@ describe('memory arm presets and limitations', () => {
     expect(combinedArm.join(' ')).toContain('lexical top-32 window shortlist');
     expect(combinedArm[combinedArm.length - 1]).toBe(
       "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 time=normalized semantic=hybrid(embedding-3,weight=0.5) prefilter=lexical-top32 read=polarity",
+    );
+    expect(cortexArmPresetOf('cortex-notes-window-stem-time-polarity-validity')).toEqual({
+      name: 'cortex-notes-window-stem-time-polarity-validity',
+      granularity: 'window',
+      stemming: true,
+      limit: 16,
+      maxChars: 16000,
+      evidence: 'memory-only',
+      time: true,
+      polarityRead: 'head',
+      validityField: true,
+    });
+    expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time-polarity-validity')).toBe(false);
+    const validityArm = memoryArmLimitations('cortex-notes-window-stem-time-polarity-validity');
+    expect(validityArm.join(' ')).toContain('read-side validity field');
+    expect(validityArm[validityArm.length - 1]).toBe(
+      "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 time=normalized read=polarity validity=spans",
     );
     expect(laneChunkId('t', 7)).toBe('t#m0007');
   });
@@ -1184,5 +1203,91 @@ describe('extraction-time date resolution', () => {
     });
     expect(() => laneTurnStatements(broken, true)).toThrow('unsupported timestamp: sometime yesterday');
     expect(laneTurnStatements(broken)[0]).toContain('yesterday');
+  });
+});
+
+describe('the validity-field arm', () => {
+  it('annotates matching dated notes with closed and open validity spans and keeps the rest byte-identical', async () => {
+    const memory = await EmbeddedMemory.open(new MemoryJournal());
+    const task = lmeTask({
+      id: 'q-validity',
+      question: 'Did I study adoption agencies in spring?',
+      history: [
+        { role: 'user', content: 'I studied adoption agencies in spring.', at: '2023/05/01 (Mon) 10:00', sessionId: 's1' },
+        { role: 'user', content: 'I studied adoption agencies again later.', at: '2023/06/01 (Thu) 10:00', sessionId: 's2' },
+      ],
+    });
+    try {
+      await ingestLaneTask(memory, task);
+      const base = await cortexLanePack(memory, task);
+      const annotated = await cortexLanePack(memory, task, { validityField: true });
+      expect(annotated.ids).toEqual(base.ids);
+      expect(annotated.rendered).toContain('[valid_from=2023-05-01T10:00Z,valid_to=2023-06-01T10:00Z]');
+      expect(annotated.rendered).toContain('[valid_from=2023-06-01T10:00Z,valid_to=open]');
+      expect(stripValidityAnnotations(annotated.rendered)).toBe(base.rendered);
+      const read = await cortexLanePack(memory, task, { validityField: true, polarityRead: 'head' });
+      expect(read.rendered).toContain('valid_from=');
+      expect(read.ids).toEqual(base.ids);
+    } finally {
+      await memory.close();
+    }
+  });
+
+  it('annotates LoCoMo notes while excluding the speakers from the question terms', async () => {
+    const memory = await EmbeddedMemory.open(new MemoryJournal());
+    const task = locomoTask({
+      id: 'conv-1:q-validity',
+      question: 'Which adoption agencies did Ann study?',
+      history: [
+        {
+          role: 'user',
+          content: 'I studied adoption agencies.',
+          at: '1:56 pm on 8 May, 2023',
+          sessionId: 'session_1',
+          diaId: 'D1:1',
+          speaker: 'Ann',
+        },
+        {
+          role: 'user',
+          content: 'I studied adoption agencies later too.',
+          at: '1:57 pm on 9 May, 2023',
+          sessionId: 'session_2',
+          diaId: 'D2:1',
+          speaker: 'Ann',
+        },
+      ],
+    });
+    try {
+      await ingestLaneTask(memory, task);
+      const annotated = await cortexLanePack(memory, task, { validityField: true });
+      expect(annotated.rendered).toMatch(/\[valid_from=[^\]]+\]/);
+      expect(annotated.rendered).not.toContain('valid_from=null');
+    } finally {
+      await memory.close();
+    }
+  });
+
+  it('serves the validity preset through the cortex-backed arm', async () => {
+    const storage = new InMemoryCortexStorage();
+    const arm = await openCortexLaneArm({
+      storage,
+      preset: cortexArmPresetOf('cortex-notes-window-stem-time-polarity-validity')!,
+    });
+    const task = lmeTask({
+      id: 'q-arm-validity',
+      question: 'Did I study adoption agencies in spring?',
+      history: [
+        { role: 'user', content: 'I studied adoption agencies in spring.', at: '2023/05/01 (Mon) 10:00', sessionId: 's1' },
+        { role: 'user', content: 'I studied adoption agencies again later.', at: '2023/06/01 (Thu) 10:00', sessionId: 's2' },
+      ],
+    });
+    try {
+      expect(arm.name).toBe('cortex-notes-window-stem-time-polarity-validity');
+      const pack = await arm.packFor(task);
+      expect(pack.rendered).toContain('valid_from=2023-05-01T10:00Z');
+      expect(pack.ids).toEqual(['q-arm-validity#m0000', 'q-arm-validity#m0001']);
+    } finally {
+      await arm.close();
+    }
   });
 });
