@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 442,
+  "scanned": 443,
   "totals": {
-    "modules": 442,
-    "lines": 175692,
+    "modules": 443,
+    "lines": 176325,
     "adapterLines": 1956,
-    "deferredLines": 44392,
-    "coupledShare": 0.2631
+    "deferredLines": 44397,
+    "coupledShare": 0.2622
   },
   "layers": [
     {
@@ -49,11 +49,11 @@
     },
     {
       "layer": "eval",
-      "productionModules": 298,
-      "modules": 298,
-      "lines": 134948,
+      "productionModules": 299,
+      "modules": 299,
+      "lines": 135581,
       "adapterLines": 0,
-      "deferredLines": 43568,
+      "deferredLines": 43573,
       "coupled": 62
     },
     {
@@ -100,7 +100,7 @@
     {
       "from": "eval",
       "to": "core",
-      "files": 92,
+      "files": 93,
       "upward": false
     },
     {
@@ -112,7 +112,7 @@
     {
       "from": "eval",
       "to": "protocol",
-      "files": 38,
+      "files": 39,
       "upward": false
     },
     {
@@ -526,7 +526,7 @@
       "pkg": "eval",
       "module": "memory-lane-cortex-arm",
       "path": "packages/microglia/src/eval/memory-lane-cortex-arm.ts",
-      "lines": 768,
+      "lines": 773,
       "words": [
         "sqlite"
       ],
@@ -1320,7 +1320,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "442 modules, 66 deferred with a reason"
+      "detail": "443 modules, 66 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1335,5 +1335,5 @@
       "detail": "86 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 175692 production lines across 442 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 86; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 176325 production lines across 443 modules: 7 adapter modules in `sql`, 66 deferred with a reason, and `core` at 0 coupled modules of 86; 11 package edges, 0 of them upward."
 }

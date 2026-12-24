@@ -3678,6 +3678,7 @@ export * from './memory-locomo-polarity-gate.js';
 export * from './memory-locomo-premise-gate.js';
 export * from './memory-locomo-completion-gate.js';
 export * from './memory-locomo-premise-check.js';
+export * from './memory-locomo-premise-rescue.js';
 export * from './memory-validity-interval-gate.js';
 export * from './memory-hybrid-polarity-gate.js';
 export * from './memory-unit-budget-gate.js';

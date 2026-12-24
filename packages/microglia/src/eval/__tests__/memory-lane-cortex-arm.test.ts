@@ -204,6 +204,7 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-window-stem-time-hybrid-pre32',
       'cortex-notes-window-stem-time-polarity',
       'cortex-notes-window-stem-time-polarity-tail',
+      'cortex-notes-window-stem-time-hybrid-pre32-polarity',
     ]);
     expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
       weight: 0.5,
@@ -258,6 +259,25 @@ describe('memory arm presets and limitations', () => {
       polarityRead: 'tail',
     });
     expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time-polarity-tail')).toBe(false);
+    expect(cortexArmPresetOf('cortex-notes-window-stem-time-hybrid-pre32-polarity')).toEqual({
+      name: 'cortex-notes-window-stem-time-hybrid-pre32-polarity',
+      granularity: 'window',
+      stemming: true,
+      limit: 16,
+      maxChars: 16000,
+      evidence: 'memory-only',
+      time: true,
+      semantic: { weight: 0.5, embeddingModel: 'embedding-3' },
+      prefilter: { k: 32 },
+      polarityRead: 'head',
+    });
+    expect(cortexArmNeedsEmbedding('cortex-notes-window-stem-time-hybrid-pre32-polarity')).toBe(true);
+    const combinedArm = memoryArmLimitations('cortex-notes-window-stem-time-hybrid-pre32-polarity');
+    expect(combinedArm.join(' ')).toContain('read-side polarity policy');
+    expect(combinedArm.join(' ')).toContain('lexical top-32 window shortlist');
+    expect(combinedArm[combinedArm.length - 1]).toBe(
+      "this arm's configuration: granularity=window retrieval=stemmed limit=16 maxChars=16000 windowChars=1600 time=normalized semantic=hybrid(embedding-3,weight=0.5) prefilter=lexical-top32 read=polarity",
+    );
     expect(laneChunkId('t', 7)).toBe('t#m0007');
   });
 

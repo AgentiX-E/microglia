@@ -233,6 +233,7 @@
     "eval:memory-locomo-premise-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-premise-gate.ts",
     "eval:memory-locomo-completion-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-completion-gate.ts",
     "eval:memory-locomo-premise-check": "tsx packages/microglia/src/eval/bin/memory-locomo-premise-check.ts",
+    "eval:memory-locomo-premise-rescue": "tsx packages/microglia/src/eval/bin/memory-locomo-premise-rescue.ts",
     "eval:memory-validity-interval-gate": "tsx packages/microglia/src/eval/bin/memory-validity-interval-gate.ts",
     "eval:memory-hybrid-polarity-gate": "tsx packages/microglia/src/eval/bin/memory-hybrid-polarity-gate.ts"
   },

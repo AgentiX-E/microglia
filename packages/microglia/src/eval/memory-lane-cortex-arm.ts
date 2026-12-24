@@ -214,6 +214,10 @@ export type CortexArmPreset = {
  * moves the top three dates notes that share a content word with the question to the head in the
  * order the pole names, and renders one frame line above them. Ingestion, retrieval depth, budget
  * and the retrieved rows are the default arm's; the polarity read is the only change.
+ *
+ * The R407 arm composes both measured halves on the same write unit: the R394 prefiltered hybrid
+ * retrieval (`semantic` weight 0.5 over the stemmed lexical top-32 shortlist) and the R395 read-side
+ * polarity policy. It adds no third treatment; it tests whether the two gains stack or overlap.
  */
 export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
@@ -238,6 +242,7 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-window-stem-time-hybrid-pre32', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' }, prefilter: { k: 32 } },
   { name: 'cortex-notes-window-stem-time-polarity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: 'head' },
   { name: 'cortex-notes-window-stem-time-polarity-tail', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: 'tail' },
+  { name: 'cortex-notes-window-stem-time-hybrid-pre32-polarity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' }, prefilter: { k: 32 }, polarityRead: 'head' },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */
