@@ -2247,3 +2247,27 @@ headroom +19.94pp). Abstaining on attribution alone is therefore not shipped as 
 records that 254 of 446 adversarial replies share a token with the official `adversarial_answer`
 and that the model already abstains on 50 of them, so the next lever is a premise-check read, not a
 threshold.
+
+
+## R400 - LoCoMo completion gate: the coverage gap is real, local expansion is too noisy
+
+The R392 window-arm record leaves 298 of its 1,986 questions short of their annotated evidence
+(167 partial, 131 none; 525 of 2,821 valid references missing, 2 malformed tokens in the official
+strings). Accuracy tracks coverage: 0.5724 with all evidence present, 0.3473 on partial and 0.1756
+on none, so perfect completion is worth at most +4.51pp overall; 323 of the missing references
+(61.5%) sit in the multi-hop category (161 of its 282 questions). The zero-call
+`memory-locomo-completion-gate` prices three model-free expansions on the recorded packs:
+
+| expansion | recovered / 525 | questions helped | added turns | added chars | mean chars/question | precision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| same-session neighbour turns +/-1 (cap 32) | 52 (9.9%) | 52 | 22,746 | 3,227,264 | 1,625 | 0.23% |
+| same-session neighbour turns +/-2 (cap 32) | 77 (14.7%) | 74 | 44,938 | 6,035,195 | 3,039 | 0.17% |
+| same-session neighbour turns +/-4 (cap 32) | 91 (17.3%) | 85 | 61,930 | 8,126,694 | 4,092 | 0.15% |
+| chronologically adjacent sessions (whole) | 196 (37.3%) | 131 | - | 50,288,089 | 25,321 | - |
+| question-term lexical ceiling | 178 (33.9%) | - | - | - | - | - |
+
+Neighbour expansion recovers under a fifth of the missing references while adding over a thousand
+characters of mostly unrelated turns to every question (precision 0.15-0.23%); adjacent-session
+expansion reaches 37.3% at a mean 25,321 characters per question, and even a perfect question-term
+lookup would cover 33.9%. All 12 verdicts hold, so no completion arm is dispatched: the gap calls
+for a better first-stage selection, not post-hoc expansion.

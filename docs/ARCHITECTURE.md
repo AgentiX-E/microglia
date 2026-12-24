@@ -10425,3 +10425,20 @@ fixed a-priori abstain rules priced against recorded correctness. The module exp
 feature is the only one that lifts (AUC 0.7258, flag rate 68.6% against 23.4%, net +58 correct);
 support (0.5454) and grounding (0.5647) are rejected as thresholds. The record is recomputed byte
 for byte by `--check`; the fixture hashes both the official `locomo-full.json` and the R392 record.
+
+
+## R400 - The completion gate: how far local expansion gets on recorded LoCoMo packs
+
+`memory-locomo-completion-gate.ts` (schema `microglia.memory-locomo-completion-gate/1`, metric
+`memory-locomo-completion@evidence-expansion/1`) reads all 1,986 R392 window-arm items and derives
+per-row evidence references, malformed tokens, missing references, three same-session neighbour
+expansions (offsets 1, 2, 4, cap 32 turns, ranked by distance to any retrieved turn), a whole
+adjacent-session expansion (sessions immediately before and after each retrieved session), and the
+question-term lexical ceiling. `locomoCompletionFeatures` is the shared implementation used by the
+derivation and the tests; it takes the rendered pack, the question, the speaker names, the official
+evidence list and the conversation's turn map. The record groups rows into four coverage buckets
+(all 1,684 at 0.5724, partial 167 at 0.3473, none 131 at 0.1756, no-evidence 4), five category rows,
+three neighbour policies with recovered share, added turns/chars, gold added and precision, the
+adjacent-session expansion and the lexical ceiling, plus a +4.51pp completion headroom. The gate
+rejects post-hoc expansion (recover share at most 17.3%, precision at most 0.23%, 1,625-4,092
+characters added per question) and keeps twelve recomputable verdicts.

@@ -5943,3 +5943,11 @@ attribution (the top-overlap turn is spoken by the other participant) reaches 0.
 adversarial rows against 23.4% of answerable rows, and abstaining on it nets +58 correct (+2.92pp)
 against 361 false positives. The gate records a 19.94pp headroom if the adversarial stratum were
 answered correctly.
+
+
+**completion gate (R400).** The zero-call gate over the R392 LoCoMo window-arm record that prices
+post-hoc evidence expansion against the 525 missing annotated evidence references (298 questions).
+Accuracy is 0.5724 with all evidence present, 0.3473 partial, 0.1756 none, so perfect completion is
+worth +4.51pp. Same-session neighbour turns recover 9.9-17.3% at precision 0.15-0.23% and +1,625 to
++4,092 characters per question; whole adjacent sessions recover 37.3% at +25,321 characters per
+question; the question-term lexical ceiling is 33.9%. No completion arm is dispatched.
