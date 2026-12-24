@@ -50,6 +50,7 @@ LOCOMO_MEASURED = [
     ("R391 window concise (n=100)", 445445 / 100, 56.50, "poc-memory-lane-locomo-window-concise-r391.json"),
     ("R384 full hybrid (n=1986, embed CNY 0.21)", (2349990 + 410340) / 1986, 45.17, "poc-memory-lane-full-locomo-r384.json"),
     ("R401 premise check (n=1986, +CNY 0.16)", (9098840 + 136879) / 1986, 58.61, "poc-memory-locomo-premise-check-r401.json"),
+    ("R404 named-participant rescue (n=1986, +CNY 0.28)", (9098840 + 136879 + 104908) / 1986, 60.83, "poc-memory-locomo-premise-rescue-gate-r404.json"),
 ]
 
 # --------------------------------------------------------------------- published leaderboards

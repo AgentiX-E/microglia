@@ -2334,3 +2334,63 @@ single-session-user 68 / 68 / 70, temporal-reasoning 107 / 109 / 107. All 11 ver
 lexical-plus-polarity default is the LongMemEval-S configuration to ship, and embedding stays a
 measured option rather than the default path. A combined arm (hybrid retrieval plus polarity read)
 is not measured here.
+
+
+## R404 - Premise rescue: reading only the named participant's turns lifts the flagged yield
+
+R401's single check abstained on 575 rows and gained +117 correct (1,047 to 1,164, 0.5272 to
+0.5861). R404 re-reads only the rows whose question names a participant, restricting evidence to
+turns that participant spoke and that share a content stem with the rest of the question (top two
+turns, 400 characters each, 16 output tokens, thinking off). The paid probe cost CNY 0.1224 for 575
+calls (104,908 prompt tokens, 2,155 completion tokens, USD 0.0170), CNY 0.0002 per rescue row.
+
+| rule | flagged | gained | lost | delta | accuracy | precision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| parent premise check (R401) | 575 | 276 | 159 | +117 (+5.89pp) | 0.5861 | 0.5270 |
+| named-participant rescue (R404) | 430 | 247 | 86 | **+161 (+8.11pp)** | **0.6083** | **0.6372** |
+
+The rescue abstains on 145 rows the parent check had called SUPPORTED — 29 adversarial (all wrong
+before) and 116 answerable (73 correct before), a net +44 over the parent. It still abstains on
+274/303 adversarial rows (90.43%) while flagging 42.65% of answerable rows. All 11 verdicts hold
+(rescue positive, beats parent, stays under ten points, probe under CNY 2); the split reaches 1,208
+correct (0.6083). All 156 remaining false positives are answerable rows; the R406 citation gate
+measures what the rendered pack is missing for those rows.
+
+
+## R405 - Validity interval field: annotating every matching note stays under CNY 2.11
+
+R402 showed both deletion policies erase gold, so R405 writes the interval instead: every note that
+matches the question terms (at least two stems, or one when the question has only one) receives a
+`[valid_from=<UTC minute>,valid_to=<next distinct minute>|open]` suffix per key, keeping every
+note in place. Over the two committed rendered pack sets (2,486 rows, 2,312 annotated):
+
+| lane | rows | annotated | matching notes | closed | open | extra chars | mean extra/row | gold before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LongMemEval-S | 500 | 496 | 4,461 | 3,124 | 1,337 | 241,357 | 482.7 | 244 → 244 |
+| LoCoMo | 1,986 | 1,816 | 13,327 | 10,397 | 2,930 | 734,876 | 370.0 | 683 → 683 |
+
+Stripping the annotation restores every row byte for byte, and gold presence is unchanged on both
+lanes. At the peak miss rate (USD 0.30 per million tokens) the 976,233 extra characters cost at most
+976,233 tokens, USD 0.2929 (CNY 2.1089). Nine verdicts hold; no model call was made. The annotated
+packs are ready for a paid replay against the R392 and R395 arms.
+
+
+## R406 - LoCoMo citation recall: missing evidence is unrelated and spoken by a named participant
+
+Each official LoCoMo question carries the evidence turns that answer it. R406 checks them against
+the rendered pack of the R392 arm (1,986 questions, 2,815 cited turns): 2,289 cited turns are
+present (recall 0.8131), 526 are missing.
+
+| category | n | accuracy | cited | present | missing | recall | rows missing | accuracy with missing | accuracy complete | gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 multi-hop | 282 | 0.4255 | 884 | 561 | 323 | 0.6346 | 161 | 0.3540 | 0.5207 | 16.67pp |
+| 2 temporal | 321 | 0.6106 | 375 | 341 | 34 | 0.9093 | 30 | 0.2333 | 0.6495 | 41.62pp |
+| 3 open-domain | 96 | 0.3438 | 200 | 94 | 106 | 0.4700 | 48 | 0.1458 | 0.5417 | 39.59pp |
+| 4 single-hop | 841 | 0.7705 | 896 | 856 | 40 | 0.9554 | 39 | 0.0769 | 0.8042 | 72.73pp |
+| 5 adversarial | 446 | 0.1121 | 460 | 437 | 23 | 0.9500 | 22 | 0.3182 | 0.1014 | -21.68pp |
+
+Multi-hop carries 323 of the 526 missing citations across 161 of its 282 rows (57.09%) and a 16.67pp
+accuracy gap between rows with and without missing evidence; open-domain recall is 0.47. The
+missing turns are not near misses: 209/323 (64.71%) share zero content stem with the question after
+speaker names are removed, and 267/323 (82.66%) were spoken by a participant the question names —
+the turns a lexical window dropped for lack of shared vocabulary. All 12 verdicts hold.

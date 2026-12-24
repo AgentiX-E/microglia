@@ -5974,3 +5974,21 @@ polarity LongMemEval-S records on the same 500 tasks. Polarity beats hybrid by +
 not significant) while hybrid costs 1.948x the polarity bill (embedding is 55.70% of its total);
 polarity beats lexical by +3.00pp (p=0.0059), hybrid by +2.00pp (p=0.1214). The default ships
 lexical plus polarity, with embedding as a measured option.
+
+
+**premise rescue (R404).** The second LoCoMo read, run on the rows the R401 check flagged: instead of
+all turns around the question, it shows only turns spoken by a participant the question names and
+overlapping the question's remainder. It abstains on 145 rows the parent had kept, lifting the split
+from 1,047 to 1,208 correct (+161, 0.6083) at CNY 0.1224 for 575 calls — net +44 over the parent.
+
+
+**validity interval field (R405).** The write-side annotation of R402's interval reading: each matching
+dated note keeps its position and gains `[valid_from=<minute>,valid_to=<next minute>|open]`. Over
+2,486 rows and 17,788 matching notes the annotation adds 976,233 characters (mean 482.7 / 370.0 per
+row), restorable byte for byte, at an upper bound of CNY 2.1089 with gold presence unchanged.
+
+
+**citation gate (R406).** The LoCoMo evidence-recall gate against the R392 rendered pack: 2,289 of
+2,815 cited turns are present (0.8131). Missing citations concentrate in multi-hop (323 of 526, on
+161 of 282 rows; recall 0.6346, accuracy gap 16.67pp); 64.71% share no content stem with the question
+and 82.66% were spoken by a participant the question names.

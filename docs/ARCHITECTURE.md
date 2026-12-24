@@ -10489,3 +10489,44 @@ Eleven verdicts hold: polarity beats hybrid and lexical, the polarity-over-hybri
 lexical gaps are not significant, polarity-over-lexical is (p=0.0059), hybrid pays for embedding and
 polarity costs less. `hybridPolaritySourceOf` and `--check` rebuild the record byte for byte from
 the fixture, which hashes the three arm records.
+
+
+## R404 - The premise rescue: a named-participant read for the flagged LoCoMo rows
+
+`memory-locomo-premise-rescue.ts` (schema `microglia.memory-locomo-premise-rescue/1`, probe schema
+`microglia.memory-locomo-premise-rescue-probe/1`, metric
+`memory-locomo-premise-rescue@read-policy/1`) re-reads the 575 rows the R401 check flagged. The
+prompt names the participants the question mentions and shows only turns those participants spoke
+whose content stems overlap the question's remainder (`rescueEvidence`, ranked by overlap then
+index, top two, 400 characters); `rescueNamedSpeakers` finds the named speakers case-insensitively.
+The paid probe is a separate record (`bin/memory-locomo-premise-rescue.ts --run --record`, then
+`--derive`, then `--check`), gated at 700 calls and CNY 2 per run. `memory-locomo-premise-rescue-gate.json`
+hashes the parent fixture and the probe; eleven verdicts recompute the +161 delta, the 145 kept rows
+(29 adversarial, 116 answerable, net +44 over the parent) and the CNY 0.1224 probe cost.
+
+
+## R405 - The validity interval field: writing intervals into the rendered pack
+
+`memory/validity-interval.ts` is the write-side primitive: `validityFieldsFor` groups entries by key,
+orders distinct timestamps and gives each entry `validFrom` (its timestamp) and `validTo` (the next
+distinct timestamp, `null` for the newest); `formatValidityField` renders `valid_from=…,valid_to=…|open`.
+`memory-validity-interval-field-gate.ts` (schema `microglia.memory-validity-interval-field-gate/1`,
+metric `memory-validity-interval-field@write-render-cost/1`) annotates every note that matches the
+question terms (`validityNotes` + `validityQuestionTerms`, at least two stems, one when only one) with
+the suffix, keeps every row in place (`stripValidityAnnotations` restores it byte for byte), and
+prices the growth at the peak miss rate. `bin/memory-validity-interval-field-gate.ts --derive` builds
+the fixture and record from the two committed rendered pack sets; nine verdicts hold and the upper
+bound is CNY 2.1089 for 976,233 extra characters.
+
+
+## R406 - The LoCoMo citation gate: what evidence the rendered pack drops
+
+`memory-locomo-citation-gate.ts` (schema `microglia.memory-locomo-citation-gate/1`, metric
+`memory-locomo-citation@evidence-recall/1`) maps each official LoCoMo evidence id (`D#:#`) to the
+rendered pack of the R392 arm and records whether it is present, per question and per category. For
+missing evidence it adds two descriptors computed after speaker-name removal: whether the turn shares
+zero content stems with the question (`missingZeroOverlap`) and whether the question names the turn's
+speaker (`missingNamedSpeaker`). `bin/memory-locomo-citation-gate.ts --derive` joins the R392 record
+with the official fixture and emits the gate fixture; twelve verdicts hold (aggregate recall 0.8131,
+multi-hop 0.6346, open-domain 0.4700, missing accuracy gap 16.67pp on category 1, 64.71% zero-overlap
+and 82.66% named-speaker among missing turns).
