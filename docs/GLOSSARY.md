@@ -6003,3 +6003,22 @@ CNY 2.4869 LLM plus CNY 3.1084 embedding (CNY 5.5953 total), exactly tying the p
 polarity and R407 combined on the same 500 tasks. Combined vs polarity is 382/19/19/80 (0.00pp,
 p=1.0000); combined vs lexical is +3.00pp (p=0.0315); combined costs 1.9531x polarity with
 embedding at 55.55% of its bill. The default stays lexical plus polarity.
+
+
+## R409 terms
+
+- **anchor turn** - a conversation turn named by a `[D#:# @ ...]` marker in a rendered pack; its
+  content stems are the seed set a bridge expansion may follow.
+- **entity-bridge projection** - a model-free estimate of which missing official citations a
+  one-hop expansion from the anchor turns would recover, ranked by shared content stems with
+  speaker names excluded and capped at `topK` turns per question.
+
+
+## R410 terms
+
+- **validity span field** - the read-side annotation `[valid_from=<UTC minute>,valid_to=<UTC minute
+  or open>]` appended to a question-matching dated note; the span closes at the next distinct note
+  timestamp of the same candidate key and opens on the newest note.
+- **promotion rule (validity arm)** - the pre-registered rule under which the validity preset would
+  replace the polarity default: at least +1.00pp accuracy, paired McNemar p < 0.05, and a
+  cold-adjusted surcharge of at most CNY 0.50. It is not met by R410.

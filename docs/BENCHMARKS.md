@@ -2427,3 +2427,50 @@ single-session-user 70 to 68, temporal 107 to 106, knowledge-update 73 flat, ass
 All 12 verdicts hold: the shipping LongMemEval-S default stays lexical plus polarity; embedding
 remains a measured option. The R408 gate is zero-call and recomputes byte for byte from the four
 records.
+
+
+## R409 - LoCoMo citation bridge projection: one-hop entity expansion recovers 9 of 526 missing citations
+
+R406 showed the default LoCoMo window pack carries 2,289 of 2,815 official evidence turns
+(recall 0.8131); 323 of the 526 missing are multi-hop, 64.71% share no content stem with the
+question and 82.66% were spoken by a participant the question names. R409 projects one model-free
+remedy: for each question, the turns its rendered pack carries are anchors; every other turn of
+the conversation is scored by how many content stems it shares with the anchors (speaker names
+excluded), ranked by shared stems then dialogue order, and the top two are taken as bridge turns.
+A missing official citation inside those two turns is counted as recovered.
+
+| reading | value |
+| --- | ---: |
+| questions / cited / present / missing | 1,986 / 2,815 / 2,289 / 526 |
+| recall -> projected recall | 0.8131 -> 0.8163 (+0.32pp) |
+| missing citations recovered | 9 / 526 (1.71%) |
+| multi-hop recall (n=282, 323 missing) | 0.6346 -> 0.6414; recovered 6 |
+| zero-overlap missing recovered | 2 / 209 (0.96%) |
+| named-participant missing recovered | 6 / 267 (2.25%) |
+| multi-hop rows with every citation carried | 121 -> 123 |
+| injected characters / peak-rate CNY upper bound | 1,551,746 / 3.3516 |
+
+The registered promotion floors (5% of missing citations, 5% of zero-overlap missing, one point of
+recall, CNY 3) are not met: `bridgeNotPromoted=true`, `costExceedsCeiling=true`. No paid bridge arm
+was dispatched. A missing citation is not a one-hop shared-entity neighbour of the pack, so the next
+lever is retrieval coverage itself rather than pack expansion.
+
+
+## R410 - Read-side validity spans on the polarity default: 394/500, 1.40pp below the default
+
+R405 priced appending a validity span (`valid_from=..., valid_to=...`) to every question-matching
+dated note of the rendered pack: 482.7 extra characters per annotated LongMemEval-S row and gold
+containment unchanged. R410 is the paid replay of that treatment: the arm
+`cortex-notes-window-stem-time-polarity-validity` keeps the polarity window default's ingestion,
+retrieval, polarity read and budget, and only appends the span to matching notes.
+
+| arm | correct | accuracy | prompt tokens | LLM CNY | cold LLM CNY |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R395 polarity default | 401/500 | 0.8020 | 1,873,240 | 2.8649 | 2.8730 |
+| R410 polarity + validity span | 394/500 | 0.7880 | 1,997,701 | 2.9484 | 3.1027 |
+
+The paired table is 385 both correct, 16 base-only, 9 validity-only, 90 both wrong: 9 gains against
+16 losses, delta -1.40pp, exact McNemar p = 0.2295. The span adds 124,461 prompt tokens (+6.64%),
+CNY 0.0835 recorded (CNY 0.2297 cold-adjusted, 1.0291x). The promotion rule registered before the
+reading (at least +1.00pp, paired p < 0.05, cold surcharge at most CNY 0.50) is not met, so the
+lane default stays the lexical + polarity arm; the validity preset remains a measured ablation.

@@ -10554,3 +10554,32 @@ cold-adjusted LLM bill beside its embedding bill. `bin/memory-combined-arm-gate.
 byte for byte. Twelve verdicts hold: the combined arm ties polarity (382/19/19/80, p=1.0000), does
 not beat hybrid significantly (p=0.3593), beats lexical (p=0.0315), costs 1.9531x polarity, and its
 embedding tokens match the hybrid arm exactly, so the shipping default stays lexical plus polarity.
+
+
+## R409 - Entity-bridge projection gate
+
+`eval/memory-locomo-bridge-projection.ts` projects a one-hop entity bridge over a recorded pack
+without a model or embedding call. The rendered pack markers name its anchor turns; other turns of
+the conversation are ranked by shared content stems with the anchors (speaker names excluded) and
+the top `topK` (2) form the bridge; a missing official citation in that set is recovered. The gate
+records per-category recall before and after, the multi-hop zero-overlap and named-participant
+recovery, a character and peak-rate CNY upper bound, and the registered promotion floors. On the
+R392 record it recovers 9 of 526 missing citations (2 of 209 zero-overlap) at a CNY 3.3516 upper
+bound, below the floors, so no paid bridge arm is justified. `eval/bin/memory-locomo-bridge-projection.ts`
+derives the fixture from the R392 record and the official LoCoMo fixture and recomputes the record
+byte for byte.
+
+
+## R410 - Validity-field read preset and its paired gate
+
+`eval/memory-validity-pack.ts` holds the read-side span renderer shared by the R405 cost gate and
+the R410 arm: `validityFieldAnnotatedPack` appends ` [valid_from=...,valid_to=...]` to every
+question-matching dated note of a rendered pack and `stripValidityAnnotations` restores the input
+byte for byte. A cortex arm opts in through the `validityField` preset dimension; the R410 preset
+`cortex-notes-window-stem-time-polarity-validity` keeps the polarity window default and adds the
+span, deriving the LoCoMo speakers from the task history when the lane is `locomo10`.
+`eval/memory-validity-arm-gate.ts` pairs the R395 default and R410 record on the same 500 tasks,
+computes the exact McNemar table, six question-type strata and the recorded and cold-adjusted LLM
+bills, and applies the pre-registered promotion rule. On these records the span loses 1.40pp
+(p = 0.2295) for CNY 0.0835 recorded (CNY 0.2297 cold), so the lane default stays the polarity arm
+and the preset remains an explicit ablation.

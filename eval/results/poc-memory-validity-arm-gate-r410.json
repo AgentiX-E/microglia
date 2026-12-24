@@ -1,0 +1,3172 @@
+{
+  "schema": "microglia.memory-validity-arm-gate/1",
+  "metric": "memory-validity-arm@paired-accuracy-cost/1",
+  "source": {
+    "path": "eval/fixtures/memory-validity-arm-gate.json",
+    "sha256": "393eadbce986e85c63649b433a01a70bf0e3f7e83238a1d6db652bfd7f18851c"
+  },
+  "config": {
+    "lane": "longmemeval-s",
+    "baseArm": "cortex-notes-window-stem-time-polarity",
+    "validityArm": "cortex-notes-window-stem-time-polarity-validity",
+    "promotionDeltaPp": 1,
+    "promotionAlpha": 0.05,
+    "maxColdSurchargeCny": 0.5
+  },
+  "fixture": {
+    "path": "longmemeval-full.json",
+    "sha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "tasks": 500,
+    "model": "deepseek-flash",
+    "judge": true
+  },
+  "arms": {
+    "base": {
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+      "sha256": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f",
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "calls": 998,
+      "promptTokens": 1873240,
+      "cachedTokens": 7673,
+      "completionTokens": 196749,
+      "llmCny": 2.8649,
+      "coldAdjustedCny": 2.873
+    },
+    "validity": {
+      "record": "eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json",
+      "sha256": "4fc6cb49ca796ddcaa4e09a980cea08cf57849ac7879001709e20cdd6fcd9e81",
+      "arm": "cortex-notes-window-stem-time-polarity-validity",
+      "calls": 997,
+      "promptTokens": 1997701,
+      "cachedTokens": 145789,
+      "completionTokens": 218853,
+      "llmCny": 2.9484,
+      "coldAdjustedCny": 3.1027
+    }
+  },
+  "rows": [
+    {
+      "id": "001be529",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "00ca467f",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0100672e",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "01493427",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "031748ae",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "031748ae_abs",
+      "questionType": "knowledge-update",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "06878be2",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "06db6396",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "06f04340",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "07741c44",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "07741c45",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "078150f1",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "07b6f563",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0862e8bf",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0862e8bf_abs",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "08e075c7",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "08f4fc43",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0977f2af",
+      "questionType": "knowledge-update",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "099778bb",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "09ba9854",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "09ba9854_abs",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "09d032c9",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "0a34ad58",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "0a995998",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "0bb5a684",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0bc8ad92",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0bc8ad93",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0db4c65d",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0ddfec37",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0ddfec37_abs",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0e4e4c46",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0e5e2d1a",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0ea62687",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "0edc2aef",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "0f05491a",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "10d9b85a",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "10e09553",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "118b2229",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1192316e",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "129d1232",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1568498a",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "15745da0",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "15745da0_abs",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "157a136e",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "16c90bf4",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "184da446",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "18bc8abd",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "18dcd5a5",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1903aded",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "195a1a1b",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "19b5f2b3",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "19b5f2b3_abs",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1a1907b4",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1a8a66a6",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1b9b7252",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1c0ddc50",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": true
+    },
+    {
+      "id": "1c549ce4",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1cea1afa",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1d4da289",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1d4e3b97",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1da05512",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "1de5cff2",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1e043500",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1f2b8d4f",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "1faac195",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2133c1b5",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2133c1b5_abs",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "21436231",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "21d02d0d",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "22d2cb42",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2311e44b",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2311e44b_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2318644b",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "25e5aa4f",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2698e78f",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2698e78f_abs",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "26bdc477",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "27016adc",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "2788b940",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "28bcfaac",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "28dc39ac",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "29f2956b",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "29f2956b_abs",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2a1811e2",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2b8f3739",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2bf43736",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2c63a862",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2ce6a0f2",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "2e6d26dc",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2ebe6c90",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "2ebe6c92",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "311778f1",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "32260d93",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "3249768e",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "352ab8bd",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "35a27287",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "36580ce8",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "36b9f61e",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "370a8ff4",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "37d43f65",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "37f165cf",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "38146c39",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": true
+    },
+    {
+      "id": "3a704032",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": true
+    },
+    {
+      "id": "3b6f954b",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "3ba21379",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "3c1045c8",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "3d86fd0a",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "3e321797",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "3f1e9474",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "3fdac837",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "3fe836c9",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4100d0a0",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "41275add",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "41698283",
+      "questionType": "knowledge-update",
+      "baseCorrect": false,
+      "validityCorrect": true
+    },
+    {
+      "id": "42ec0761",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4388e9dd",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "45dc21b6",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "46a3abf7",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "488d3006",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4adc0475",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4b24c848",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4baee567",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4bc144e2",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4c36ccef",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4d6b87c8",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4dfccbf7",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4dfccbf8",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4f54b7c9",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "4fd1909e",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "5025383b",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "505af2f5",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "50635ada",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "51a45a95",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "51b23612",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "51c32626",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "54026fce",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "545bd2b5",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "55241a1f",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "561fabcd",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "577d4d32",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "57f827a0",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": true
+    },
+    {
+      "id": "5809eb10",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "5831f84d",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "58470ed2",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "58bf7951",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "58ef2f1c",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "59524333",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "5a4f22c0",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "5a7937c8",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "5c40ec5b",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "5d3d2817",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "5e1b23de",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "60036106",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "60159905",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "603deb26",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "60472f9c",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6071bd76",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "60bf93ed",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "60bf93ed_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "60d45044",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "618f13b2",
+      "questionType": "knowledge-update",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "61f8c8f8",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6222b6eb",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6456829e",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "6456829e_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "65240037",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6613b389",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "66f24dbb",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "67e0d0f2",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "681a1674",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "69fee5aa",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6a1eabeb",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6a27ffc2",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6ade9755",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6ae235be",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6aeb4375",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6aeb4375_abs",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6b168ec8",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6b7dfb22",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6c49646a",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6cb6f249",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": true
+    },
+    {
+      "id": "6d550036",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": true
+    },
+    {
+      "id": "6e984301",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "6e984302",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "6f9b354f",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "7024f17c",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "70b3e69b",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "71017276",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "71017277",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "71315a70",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "7161e7e2",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "71a3fd6b",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "720133ac",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "726462e0",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "72e3ee87",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "73d42213",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "7401057b",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "7405e8b1",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": true
+    },
+    {
+      "id": "7527f7e2",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "75499fd8",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "75832dbd",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "75f70248",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "76d63226",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "778164c6",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "77eafa52",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "7a87bd0c",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "7a8d0b71",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "7e00a6cb",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "7e974930",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8077ef71",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "80ec1f4f",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "80ec1f4f_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "81507db6",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "830ce83f",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8464fc84",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "852ce960",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "853b0a1d",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8550ddae",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "85fa3a3f",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "86b68151",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "86f00804",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8752c811",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "87f22b4a",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "88432d0a",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "88432d0a_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "89527b6b",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8979f9ec",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "89941a93",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "89941a94",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8a137a7f",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8a2466db",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8aef76bc",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8b9d4367",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8c18457d",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8cf4d046",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8cf51dda",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8e91e7d9",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "8e9d538c",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8ebdbe50",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "8fb83627",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "91b15a6e",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "92a0aa75",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "945e3d21",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "94f70d80",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "95228167",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "95bcc1c8",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "982b5123",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "982b5123_abs",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "993da5e2",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "9a707b81",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "9a707b82",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "9aaed6a3",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "9bbe84a2",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "9d25d4e0",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "9ea5eabc",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "9ee3ecd6",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "a06e4cfe",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a08a253f",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a11281a2",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a1cc6108",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "a1eacc2a",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a2f3aa27",
+      "questionType": "knowledge-update",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "a3045048",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "a3332713",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a346bb18",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a3838d2b",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "a40e080f",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a4996e51",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a82c026e",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a89d7624",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a96c20ee",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "a96c20ee_abs",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "a9f6b44c",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "aae3761f",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "ac031881",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "ad7109d1",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "af082822",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "af8d2e46",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "afdc33df",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "affe2881",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b01defab",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b0479f84",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b29f3365",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b320f3f8",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b3c15d39",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b46e15ed",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b46e15ee",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b5ef892d",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b6019101",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b6025781",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b759caee",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b86304ba",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "b9cfe692",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "ba358f49",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "ba358f49_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "ba61f0b9",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "bb7c3b45",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "bbf86515",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "bc149d6b",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "bc8a6e93",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "bc8a6e93_abs",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "bcbe585f",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "bf659f65",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "c14c00dd",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c18a7dc8",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "c19f7a0b",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c2ac3c61",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c4a1ceb8",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c4ea545c",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c4f10528",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c5e8278d",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c6853660",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c7cf7dfd",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c7dc5443",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c8090214",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c8090214_abs",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "c8c3f81d",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c8f1aeed",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c960da58",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "c9f37c46",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "caf03d32",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "caf9ead2",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "cc06de0d",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "cc539528",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "cc5ded98",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "cc6d1ec1",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "ccb36322",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "ce6d2d27",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "ceb54acb",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "cf22b7bf",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "d01c6aa8",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "d23cf73b",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "d24813b1",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "d3ab962e",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "d52b4f67",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "d596882b",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "d6062bb9",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "d6233ab6",
+      "questionType": "single-session-preference",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "d682f1a2",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "d7c942c3",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "d851d5ba",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "d905b33f",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "dad224aa",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "db467c8c",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "dc439ea3",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "dccbc061",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "dcfa8644",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "dd2973ad",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "dfde3500",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e01b8e2f",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e25c3b8d",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e3038f8c",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "e3fc4d6e",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e47becba",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e48988bc",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e493bb7c",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e4e14d04",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "e56a43b9",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e5ba910e_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e6041065",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e61a7584",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e66b632c",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e831120c",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e8a79c70",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e9327a54",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "e982271f",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "eac54adc",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "eac54add",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "eaca4986",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "eace081b",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "ec81a493",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "ed4ddc30",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "edced276",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "edced276_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "eeda8a6d",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "eeda8a6d_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "ef66a6e5",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "ef9cf60a",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "efc3f7c2",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f0853d11",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f0e564bc",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f35224e0",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f4f1d8a4",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f4f1d8a4_abs",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f523d9fe",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f685340e",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f685340e_abs",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f8c5f88b",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "f9e8c073",
+      "questionType": "knowledge-update",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "faba32e5",
+      "questionType": "single-session-user",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "fca70973",
+      "questionType": "single-session-preference",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "fca762bc",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "fea54f57",
+      "questionType": "single-session-assistant",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_0a05b494",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_0b2f1d21",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_15e38248",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_18c2b244",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_1916e0ea",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_194be4b3",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_1a1dc16d",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_1d4ab0c9",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_1d80365e",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_1e4a8aeb",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_1e4a8aec",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_213fd887",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_21adecb5",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_2312f94c",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_2487a7cb",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_2655b836",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_2ba83207",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_2c50253f",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_2d58bcd6",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_2f56ae70",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_2f584639",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_2f8be40d",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_2f91af09",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_31ff4165",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_372c3eed",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_372c3eed_abs",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_385a5000",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_45189cb4",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_468eb063",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_468eb064",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_483dd43c",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_4929293a",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_4929293b",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_4cd9eba1",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_4edbafa2",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_4ef30696",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_4fc4f797",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_5438fa52",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_5501fe77",
+      "questionType": "multi-session",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_59149c77",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_59149c78",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_59c863d7",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_5dcc0aab",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_61e13b3c",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_65aabe59",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_68e94287",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_68e94288",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_6dc9b45b",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_6ed717ea",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_70e84552",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_70e84552_abs",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_731e37d7",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_74aed68e",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_76048e76",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_78cf46a3",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_7a0daae1",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_7abb270c",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_7bc6cf22",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_7ca326fa",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_7ddcf75f",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_7de946e7",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_7f6b06db",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_7fce9456",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_8279ba02",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_8279ba03",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_85da3956",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_88806d6e",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_8c8961ae",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_8e165409",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_93159ced",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_93159ced_abs",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_93f6379c",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_98f46fc6",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_9a159967",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_a1b77f9c",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_a2d1d1f6",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_a56e767c",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_ab202e7f",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_af6db32f",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_b0863698",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_b4a80587",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_b5700ca0",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_b5700ca9",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_c27434e8",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_c27434e8_abs",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_cd90e484",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_d12ceb0e",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_d31cdae3",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_d6585ce8",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_d6585ce9",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_d84a3211",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_d9af6064",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_e05b82a6",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_e061b84f",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_e061b84g",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_e072b769",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_e414231e",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_e414231f",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_ec93e27f",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_f2262a51",
+      "questionType": "multi-session",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_f420262c",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": false
+    },
+    {
+      "id": "gpt4_f420262d",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_f49edff3",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_fa19884c",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_fa19884d",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_fe651585",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": false,
+      "validityCorrect": true
+    },
+    {
+      "id": "gpt4_fe651585_abs",
+      "questionType": "temporal-reasoning",
+      "baseCorrect": true,
+      "validityCorrect": false
+    }
+  ],
+  "readings": {
+    "n": 500,
+    "arms": {
+      "base": {
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+        "planned": 500,
+        "correct": 401,
+        "accuracy": 0.802,
+        "calls": 998,
+        "promptTokens": 1873240,
+        "cachedTokens": 7673,
+        "llmCny": 2.8649,
+        "coldAdjustedCny": 2.873
+      },
+      "validity": {
+        "arm": "cortex-notes-window-stem-time-polarity-validity",
+        "record": "eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json",
+        "planned": 500,
+        "correct": 394,
+        "accuracy": 0.788,
+        "calls": 997,
+        "promptTokens": 1997701,
+        "cachedTokens": 145789,
+        "llmCny": 2.9484,
+        "coldAdjustedCny": 3.1027
+      }
+    },
+    "pairing": {
+      "from": "cortex-notes-window-stem-time-polarity",
+      "to": "cortex-notes-window-stem-time-polarity-validity",
+      "n": 500,
+      "bothCorrect": 385,
+      "fromOnly": 16,
+      "toOnly": 9,
+      "bothWrong": 90,
+      "gains": 9,
+      "losses": 16,
+      "deltaPp": -1.4,
+      "mcnemarP": 0.2295,
+      "fromAccuracy": 0.802,
+      "toAccuracy": 0.788
+    },
+    "strata": [
+      {
+        "questionType": "knowledge-update",
+        "n": 78,
+        "baseCorrect": 73,
+        "validityCorrect": 72
+      },
+      {
+        "questionType": "multi-session",
+        "n": 133,
+        "baseCorrect": 77,
+        "validityCorrect": 78
+      },
+      {
+        "questionType": "single-session-assistant",
+        "n": 56,
+        "baseCorrect": 56,
+        "validityCorrect": 56
+      },
+      {
+        "questionType": "single-session-preference",
+        "n": 30,
+        "baseCorrect": 18,
+        "validityCorrect": 17
+      },
+      {
+        "questionType": "single-session-user",
+        "n": 70,
+        "baseCorrect": 70,
+        "validityCorrect": 68
+      },
+      {
+        "questionType": "temporal-reasoning",
+        "n": 133,
+        "baseCorrect": 107,
+        "validityCorrect": 103
+      }
+    ],
+    "cost": {
+      "baseTotalCny": 2.8649,
+      "validityTotalCny": 2.9484,
+      "surchargeCny": 0.0835,
+      "coldBaseCny": 2.873,
+      "coldValidityCny": 3.1027,
+      "coldSurchargeCny": 0.2297,
+      "costMultiple": 1.0291,
+      "extraPromptTokens": 124461
+    }
+  },
+  "verdicts": {
+    "rowsAligned": true,
+    "fixtureTasksComplete": true,
+    "baseArmNameMatches": true,
+    "validityArmNameMatches": true,
+    "validityReadsMorePromptTokens": true,
+    "validityAccuracyNotAboveBase": true,
+    "validityVsBaseNotSignificant": true,
+    "promotionFloorNotMet": true,
+    "coldSurchargeBelowCeiling": true,
+    "shippingDefaultStaysPolarity": true,
+    "replicationVerified": true
+  },
+  "reference": [
+    "Base: R395 full LongMemEval-S polarity head-placement record (eval/results/poc-memory-lane-full-lme-window-polarity-r395.json), arm cortex-notes-window-stem-time-polarity.",
+    "Validity: R410 full LongMemEval-S polarity record with read-side validity spans on matching dated notes (eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json), arm cortex-notes-window-stem-time-polarity-validity.",
+    "Fixture: the official LongMemEval-S 500-task fixture (sha256 fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211), which supplies each task question_type.",
+    "Pairing: exact McNemar on the 2x2 table of per-task correctness; the cold-adjusted bill re-prices every cached prompt token at the miss rate of the committed rate card.",
+    "Promotion rule (registered before the reading): replace the lane default only if the validity arm gains at least 1.00pp on accuracy with paired p < 0.05 and a cold-adjusted surcharge of at most CNY 0.50."
+  ],
+  "notes": [
+    "This gate joins two committed LongMemEval-S records on the same 500 tasks, fixture, model and judge; no model, embedding or network call is made.",
+    "The validity arm keeps the polarity window default's write unit, retrieval, polarity read and budget, and only appends a validity span to each question-matching dated note of the rendered pack; the span adds prompt characters and no embedding call.",
+    "The gate recomputes the paired table, six question-type strata and the recorded and cold-adjusted bills, then applies the promotion rule against the polarity default."
+  ],
+  "limitations": [
+    "the two records ran in different rounds and warm-cache conditions; recorded bills are compared as recorded beside a cold-adjusted LLM bill that is a counterfactual",
+    "the gate pairs the recorded arms; the validity span is computed from the question's matching notes at render time and neither the span key nor the overlap floor is retuned",
+    "the cold-adjusted LLM bill re-prices cached prompt tokens at the miss rate of the committed rate card using the record FX; no embedding call is made by either arm",
+    "the promotion rule was registered before the reading and is one-sided: an arm that ties or loses on accuracy or fails the cost ceiling stays out of the lane default"
+  ]
+}
