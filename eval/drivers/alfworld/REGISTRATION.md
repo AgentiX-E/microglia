@@ -3821,3 +3821,32 @@ the same unseen section (133/134, R186), a 0.74pp difference of one game that th
 and **per-game spend fell by 52%** relative to the control (fewer turns to finish: mean 15.8 steps instead
 of 36.0). It does not say the distilled bank beats the hand-written bank: that needs a paired dispatch. `measured-effects.json` carries the row; `poc-public-matrix-r426.json` carries the contrast
 `alfworld/anyline-vs-none-anyline` with its own 134-game Harness Card.
+
+# R427 — the distilled bank on the second backbone, held for off-peak
+
+**Registered** 25 Dec, before the dispatch. R426 bought the distilled bank's `deepseek-flash` row
+(132/134 = 98.51% against 74/134 = 55.22%, +43.28pp). The published cross-backbone row (R323) was bought
+with the hand-written `bank-putscope-2.json` on `deepseek-v4-pro` (43.80% against 5.84%, +37.96pp, with a
+31.25% harm share). What is missing is the same treatment on the other backbone: does a bank distilled by
+`distill.py` read as a benefit on a second model at all, or was R426 a property of the flash draw?
+
+**Design.** Same bank `banks/bank-44754440122.json` (4 entries, 1,312 rendered characters, sha256
+`b3e0b1eb29ca6a05fe2334aae26b6e6c6c2a2b93a951f1d6fd89f718b0dd8992`), arms `["none","always-in"]`, reader
+`any-line`, `max_steps` 50, `backbone=deepseek-v4-pro`, one sweep over the 134 held-out games (4 shards).
+Dispatched with `not_before=10:00` UTC so the paid step runs at off-peak (the provider bills double inside
+weekday 01:00-04:00 and 06:00-10:00 UTC; runner minutes are free, peak tokens are not).
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | pooled delta >= +15pp and the 95% CI excludes 0 | the interval covers 0: the distilled bank does not transfer across backbones |
+| 2 | engagement >= 70% and harm share <= 25% | harm above 25% (as R323's hand-written pro row read 31.25%): the bank is not shippable on pro |
+| 3 | treatment absolute success >= 43.8% (R323's hand-written pro reading) | below 43.8%: the distilled bank reads worse than the hand-written one on this backbone |
+
+**What it cannot say.** It is not a contrast against R323: different bank, different round, and a
+cross-dispatch difference is a difference of two draws; the pair against `none` inside this dispatch is
+the only contrast. A third model needs a second provider credential, which the lane does not hold.
+
+**Ceiling.** <= CNY 20 (forecast CNY 14-17 at off-peak, scaled from R323's CNY 32.99 over 274 games and
+2 arms at off-peak).
