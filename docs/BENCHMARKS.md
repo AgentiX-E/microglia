@@ -2715,3 +2715,43 @@ All eight verdicts hold, including `identityMatchesStagedGate=true`,
 `monthYearGainsMatchNetDelta=true` and `replicationVerified=true`;
 `eval/fixtures/memory-locomo-answer-shaping-gate.json` and
 `eval/results/poc-memory-locomo-answer-shaping-gate-r417.json` recompute byte for byte.
+
+## R418 - Full staged premise-rescue replay: 1,195/1,986 = 0.6017 for CNY 6.4382
+
+R418 dispatched the full 1,986-question LoCoMo split through `memory-lanes.yml` with
+`readPolicy: premise-rescue` on the R414 fix commit `afe9112d` (run `51696881768`, `stop:
+completed`, 3,231 calls under the 3,400-call / CNY 26 ceiling, concurrency 1, `deepseek-flash`,
+no judge). Unlike R414 every probe parsed: 667 flagged rows split 89 supported / 578 unsupported,
+and 578 rescue calls split 144 supported (released) / 434 unsupported (abstained), with
+`checkUnparsed=0` and `rescueUnparsed=0`.
+
+| reading | R414 (probes starved) | R418 (staged, actual) |
+| --- | ---: | ---: |
+| answered / parse failures | 1,977 / 9 | 1,978 / 8 |
+| base replies scored without policy | 1,033 (0.5201) | 1,031 (0.5191) |
+| final correct / accuracy | 1,033 / 0.5201 | **1,195 / 0.6017** |
+| metric mean | 0.4938 | 0.5745 |
+| flagged / check supported / unsupported | 667 / 0 / 667 | 667 / 89 / 578 |
+| released / abstained / incomplete | 0 / 0 / 0 | 144 / 434 / 0 |
+| calls / prompt / cached / completion | 2,653 / 9,254,294 / 8,555,408 / 618,637 | 3,231 / 9,342,338 / 8,726,102 / 589,100 |
+| USD / CNY | 0.5017 / 3.6122 | 0.8942 / **6.4382** |
+
+Policy lifts the fresh sample from 1,031 to 1,195 (+164, +8.26pp): abstention flips 251 base-wrong
+adversarial rows to correct while costing 87 answerable rows that were base-correct (all flagged,
+check and rescue unsupported). By stage, the 434 abstained rows score 275/434 = 0.6336, of which
+275 are adversarial; the 144 released rows keep the reply and score 75/144 = 0.5208 (74
+answerable, 1 adversarial base-correct); the 89 check-supported rows score 59/89 = 0.6629.
+Categories: cat1 97/282 = 0.3440, cat2 183/321 = 0.5701, cat3 24/96 = 0.2500, cat4 596/841 =
+0.7087, cat5 295/446 = 0.6614.
+
+R418 is a fresh answer arm, not a replay of R392's replies: base 1,031 against R392's 1,047 and
+staged 1,195 against R413's counterfactual 1,208, with probe counts 89/578/144/434 against
+92/575/145/430. The difference is answer-sample drift between days, not policy failure; the
+record replayed byte for byte locally with `--check --fixture full`.
+
+Cost is CNY 6.4382 (USD 0.8942), of which answer calls are CNY 5.9184 and the read policy is CNY
+0.5198 for 1,245 short thinking-off calls (CNY 0.275 if every call had been off-peak). Cache hit
+is 93.4% on prompt tokens, but 2,845 of 3,231 calls fell in the peak band (88.05%), which is why
+the same prompt volume costs 1.78x R414's all-off-peak CNY 3.6122. Incremental policy cost is CNY
+0.0032 per net correct. The policy remains opt-in (`read_policy: none` default) until a registered
+promotion gate; R418 is the executable evidence that the two-stage path runs end to end.

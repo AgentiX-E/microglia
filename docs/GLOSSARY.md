@@ -6088,3 +6088,16 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   on the recorded replies it gains 17 and loses 4, all category 2, for 1,221/1,986 = 0.6148.
 - **firstClause shaper** - keeps the text before the first `;`, em dash or spaced hyphen clause;
   neutral on the recorded replies (1,208, one gain and one loss).
+
+## R418 terms
+
+- **staged premise-rescue replay (R418)** - the paid full-split dispatch with
+  `readPolicy: premise-rescue` after the R414 thinking fix; 1,195/1,986 = 0.6017, 3,231 calls,
+  CNY 6.4382, all 667 checks and 578 rescues parsed.
+- **policy lift over a fresh sample** - the same R418 replies scored without policy reach 1,031 =
+  0.5191, so the staged policy adds 164 correct: 251 adversarial rows flipped by abstention minus
+  87 answerable rows lost.
+- **peak-band share** - the fraction of billed calls answered in the peak band; 2,845 of 3,231 =
+  88.05% for R418, which bills at twice the off-peak rate and explains the bill against R414.
+- **incremental read cost per correct** - the policy-only CNY 0.5198 divided by the 164 net
+  correct gained = CNY 0.0032.

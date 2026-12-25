@@ -10727,3 +10727,26 @@ to 33.22 points. `bin/memory-locomo-answer-shaping-gate.ts --derive` writes the 
 from the R392 replies and R413 outcomes; `--check` rebuilds
 `poc-memory-locomo-answer-shaping-gate-r417` byte for byte. No model, embedding or network call is
 made.
+
+## R418 - Staged replay record: premise-rescue runs end to end
+
+`eval/results/poc-memory-lane-full-locomo-staged-r418.json` is the paid full-split record of the
+R414 fix (run `51696881768`, commit `afe9112d`, `memory-lanes.yml`, 3,400-call / CNY 26 ceiling,
+concurrency 1, no judge). The record keeps the dispatch schema unchanged; every item carries
+`answer`, the parsed `rescue.check` and `rescue.rescue` stages with prompt hashes and usage, the
+`outcome` (`outside`, `released`, `abstained`) and the recomputed correctness. `readPolicy` totals
+read flagged 667, checkSupported 89, checkUnsupported 578, checkUnparsed 0, rescueSupported 144,
+rescueUnsupported 434, rescueUnparsed 0, released 144, abstained 434, incomplete 0; all five
+verdicts hold. The answer arm is the same protocol as R392 (default thinking, 4,096-token cap),
+the probes run with per-call `thinking: 'off'` and a 16-token cap.
+
+The record measured 1,195/1,986 = 0.6017 (`metricMean` 0.5745) for 3,231 calls, CNY 6.4382; the
+answer calls alone cost CNY 5.9184 and the policy CNY 0.5198. 88.05% of calls fell in the peak
+band, which explains the bill against R414's all-off-peak CNY 3.6122. With the recorded replies
+scored without policy the same sample reaches 1,031 = 0.5191, so the staged policy adds 164
+correct (+8.26pp): 251 adversarial rows gained by two-stage abstention against 87 answerable rows
+lost (flagged, both probes unsupported). R413's counterfactual 1,208 is computed on R392's replies
+(base 1,047) and differs by sample drift, not by policy: check/rescue counts are 89/578/144/434
+against 92/575/145/430. The record replays locally with
+`pnpm eval:memory-lane-dispatch -- --check --record poc-memory-lane-full-locomo-staged-r418
+--fixture full --fixture-dir <full fixtures>`. The policy stays opt-in until a promotion gate.
