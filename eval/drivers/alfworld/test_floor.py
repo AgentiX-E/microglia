@@ -290,6 +290,13 @@ class DriveTest(unittest.TestCase):
         self.assertEqual(len(episode["observe_chars"]), 3)
         self.assertEqual(episode["admitted_at_reset"], 2)
 
+    def test_the_opening_is_the_full_reset_observation_a_retriever_would_read(self):
+        # R431: the text a pack retriever reads at the opening is the full reset observation. It is kept whole
+        # rather than cut at 120 like `last_line`, because a retriever scores words that a tail would lose.
+        opening = "You are in the middle of a room.\n\nYour task is to: put a mug on the desk."
+        episode = self.drive([scripted(steps=1, observations=[opening, "step 1"], dones=[True])])
+        self.assertEqual(episode["opening"], opening)
+
     def test_a_gamefile_that_arrives_unwrapped_is_accepted(self):
         # The batch wrapper shapes every info value as a one-element list, but `extra.gamefile` is injected by a
         # wrapper this repository does not own. This is a shape tolerance, not a fallback: a missing key raises.
@@ -375,6 +382,16 @@ class CompareTest(unittest.TestCase):
         detail = comparison["first_mismatch"]
         self.assertEqual((detail["episode"], detail["field"]), (1, "won"))
         self.assertEqual((detail["first"], detail["second"]), (first[1]["won"], second[1]["won"]))
+
+    def test_a_diverged_opening_is_reported_as_its_own_field(self):
+        # An observation whose length matches but whose text differs would pass `observe_fingerprint`; the
+        # opening text is compared so the determinism pass sees the words, not only how many there were.
+        first = floor.pass_over(11, 0, 5, "pass 1", shell_for(self.games()))
+        second = [dict(episode) for episode in first]
+        second[0]["opening"] = second[0]["opening"] + " "
+        comparison = floor.compare(first, second)
+        self.assertEqual(comparison["mismatches"], 1)
+        self.assertEqual(comparison["first_mismatch"]["field"], "opening")
 
     def test_a_shorter_second_pass_is_compared_on_what_it_has(self):
         first = floor.pass_over(11, 0, 5, "pass 1", shell_for(self.games()))

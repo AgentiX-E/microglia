@@ -4063,3 +4063,37 @@ and the episodic bank is a strong fallback when no distillation is available (it
 transcripts with no model call in the loop). This pass is a different draw from the one behind
 `bank-44754440122` (69 wins against 76), so the 7-game gap is not a paired contrast; a paired
 distilled-vs-episodic dispatch would need both banks in one run, which the arm model does not support.
+
+
+# R431 — the held-out openings fixture for a cortex task-success pair (registered 26 Dec, zero model calls)
+
+**What this is.** The next step on the cortex x microglia line is a task-success pair on this lane where
+cortex is the memory base and microglia is the delivery. R428 recorded why the LME-S adoption arm is not
+where that is bought, and named the missing piece: the 134 held-out games' opening observations. The
+driver retrieves its pack once, at the opening, from `last` (agent.py), so a pack any policy would choose
+can be computed offline and injected as a fixed per-game pack — but the sweep artefacts record only
+`observe_chars`, never the text, and the training pass's `--record-transcripts` covers valid_seen, not the
+held-out split.
+
+**The change.** `floor.py` now records `opening` on every episode: the full reset observation, verbatim,
+not cut at 120 characters the way `last_line` is. The determinism pass compares it, so an opening that
+changes between two passes is a mismatch rather than an invisible difference of the same length. It costs
+no model call, the floor job runs on every push, and the artefact it uploads is the fixture.
+
+**What it does not claim.** No task-success number moves this round. The floor's wins come from the
+environment's own random command walker and are not a model baseline. The fixture is evidence that the
+input a retriever sees can be read back byte for byte, nothing more.
+
+**The pair it unlocks (registered design, no dispatch).** Three arms on the same 134 held-out games,
+`deepseek-flash`, `any-line`: `none` (the R430 control, 69/134 = 51.49%), `retrieved`
+`@k1+kind+anyline` with microglia's lexical anchor over the 69-transcript episodic bank (R430, 125/134 =
+93.28%), and `cortex` where the candidate list comes from cortex's own storage and BM25 ranking
+(`CortexJournal` + `EmbeddedMemory`, the path `memory-lane-cortex-arm.ts` already drives) and microglia
+renders the same pack. Only the retriever changes. Paired delta `cortex` vs `retrieved` at n=134 has an
+MDE of 16.73pp (R430), so the pair can only resolve a large gap; if the two retrievers agree on most
+games the honest reading is "cortex's base reproduces microglia's selection at this n", not a ranking.
+Predictions: (1) `cortex` >= 80% on the held-out games; (2) the pack overlap with `retrieved` is >= 70%
+of games; (3) `cortex` does not beat `retrieved` by more than the MDE. Ceiling <= CNY 10 for one sweep;
+the fixture itself is CNY 0.
+
+**Cost.** This round CNY 0 (no model call; the floor job prices itself at zero calls).

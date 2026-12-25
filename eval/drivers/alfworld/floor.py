@@ -190,6 +190,10 @@ def drive(env, draw: Draw, max_steps: int) -> "dict":
     # `extra.gamefile` is injected by a wrapper this repository does not own, so the string
     # form is accepted too. This is a shape tolerance, not a fallback: a missing key still
     # raises rather than being guessed at.
+    # R431: the opening is the text a retriever reads at the first turn (agent.py selects its pack from `last`
+    # at the opening). It is kept whole rather than cut at 120 like `last_line`, because lexical scoring loses
+    # every word a tail would drop, and this pass costs nothing so the fixture is free.
+    opening = str(observation[0])
     raw_gamefile = info["extra.gamefile"]
     gamefile = game_key(raw_gamefile[0] if isinstance(raw_gamefile, (list, tuple)) else raw_gamefile)
     admitted_at_reset = len(info.get("admissible_commands", [[]])[0])
@@ -219,6 +223,7 @@ def drive(env, draw: Draw, max_steps: int) -> "dict":
         won = bool(info.get("won", [False])[0])
     return {
         "gamefile": gamefile,
+        "opening": opening,
         "won": won,
         "steps": steps,
         "admitted_at_reset": admitted_at_reset,
@@ -257,7 +262,7 @@ def compare(first: "list[dict]", second: "list[dict]") -> "dict":
     mismatches = []
     for index in range(min(len(first), len(second))):
         left, right = first[index], second[index]
-        for field in ("gamefile", "won", "steps", "digest", "observe_fingerprint"):
+        for field in ("gamefile", "opening", "won", "steps", "digest", "observe_fingerprint"):
             if left[field] != right[field]:
                 mismatches.append(
                     {"episode": index, "field": field, "first": left[field], "second": right[field]}
