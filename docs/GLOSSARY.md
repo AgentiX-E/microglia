@@ -6198,4 +6198,5 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   `lossesHalved` or `perCategoryNetNonNegative`; R424 lands at 1,241/1,986 = 0.6249 with losses
   39, gains 249, 29 new-only vs 7 previous-only (p=0.0003125512) and cat1-4 still net-negative,
   so the default read policy stays opt-in.
-- **sota gap** - the distance from the 0.947 reference: 32.2126 percentage points at 0.6249.
+- **sota gap** - withdrawn by R425: the 0.947 reference and the 32.2126pp gap were a LoCoMo against
+  LongMemEval-S comparison and the LoCoMo lane is cortex's scoreboard, not this repository's.
