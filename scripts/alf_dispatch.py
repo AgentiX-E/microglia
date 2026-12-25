@@ -26,8 +26,10 @@ Usage:
 """
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -38,7 +40,7 @@ REPO = "AgentiX-E/microglia"
 WORKFLOW = "alfworld.yml"
 # The arms `aggregate.py` groups by. `sham` is a real arm: it carries a bank whose rules have been permuted
 # into other rules, which is what separates "a rule bank helps" from "a longer prompt helps".
-ARMS = ("none", "always-in", "retrieved", "sham")
+ARMS = ("none", "always-in", "retrieved", "sham", "packs")
 CONTROL = "none"
 # The six task kinds the ALFWorld split publishes, which is all `--distill-kinds` may name.
 TASK_KINDS = ("put", "clean", "heat", "cool", "examine", "puttwo")
@@ -71,6 +73,9 @@ def parser():
     result.add_argument("--shard", default="0/1")
     result.add_argument("--max-steps", dest="max_steps", default="50")
     result.add_argument("--rules", default="")
+    # R432: the per-game pack fixture the `packs` arm replays. A path like `--rules`, checked here for the same
+    # reason: a bad path would otherwise surface in twelve jobs after the environment install.
+    result.add_argument("--packs", default="")
     # The backbone this dispatch buys its pass on. Empty is the lane's default model; a bare `<model-id>` is
     # another model on the same host, priced from its own row of the rate card. A provider prefix is refused
     # here because the lane holds one credential and one endpoint: a prefix would move the name and not the host.
@@ -246,6 +251,57 @@ def check(arguments, tree=None):
             f"--games {arguments.games} is more than {section} publishes ({SPLIT_SIZES[section]}); the pass would "
             "be shortened and its rate would read like a full one"
         )
+    wants_packs = "packs" in named or arguments.arm == "packs"
+    if wants_packs and not arguments.packs:
+        raise Refused("the packs arm replays one fixed pick per game, so it needs --packs naming the fixture")
+    if arguments.packs and not wants_packs:
+        raise Refused("--packs is the packs arm's fixture; a dispatch with no packs arm has nothing to replay")
+    if arguments.packs and not (arguments.sweep or arguments.games):
+        raise Refused("--packs changes what a pass carries, so it needs --sweep or --games to drive")
+    if arguments.packs:
+        if not arguments.rules:
+            raise Refused("--packs replays entries of a bank, so it needs --rules naming that bank")
+        packs_path = Path(arguments.packs)
+        if not packs_path.is_absolute() and tree is not None:
+            packs_path = Path(tree) / arguments.packs
+        if not packs_path.is_file():
+            raise Refused(
+                f"--packs {arguments.packs} is not a file in this tree (it resolves to {packs_path}); the workflow "
+                "runs from the repository root rather than from the lane's own directory"
+            )
+        try:
+            fixture = json.loads(packs_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise Refused(f"--packs {arguments.packs} is not readable JSON: {error}") from error
+        if not isinstance(fixture, dict) or fixture.get("schema") != "microglia.alfworld-packs/1":
+            raise Refused(f"--packs {arguments.packs} is not a microglia.alfworld-packs/1 fixture")
+        selector = fixture.get("selector")
+        if not isinstance(selector, str) or not re.match(r"^[a-z0-9][a-z0-9.-]*$", selector):
+            raise Refused(f"--packs {arguments.packs} carries selector {selector!r}, which is not a label token")
+        source = fixture.get("source") if isinstance(fixture.get("source"), dict) else {}
+        if source.get("split") != section:
+            raise Refused(
+                f"--packs {arguments.packs} was built for {source.get('split')!r}, and this dispatch drives {section!r}"
+            )
+        games = fixture.get("games")
+        covered = len(games) if isinstance(games, list) else 0
+        if covered != SPLIT_SIZES[section]:
+            raise Refused(
+                f"--packs {arguments.packs} covers {covered} games, and {section} publishes {SPLIT_SIZES[section]}: a "
+                "fixture from another split or a calibration cannot replay a whole split's rate"
+            )
+        bank_source = source.get("bank") if isinstance(source.get("bank"), dict) else {}
+        recorded_bank = bank_source.get("sha256")
+        rules_path = Path(arguments.rules)
+        if not rules_path.is_absolute() and tree is not None:
+            rules_path = Path(tree) / arguments.rules
+        if tree is not None and rules_path.is_file():
+            actual_bank = hashlib.sha256(rules_path.read_bytes()).hexdigest()
+            if recorded_bank != actual_bank:
+                raise Refused(
+                    f"--packs {arguments.packs} was built from bank {str(recorded_bank)[:16]}, and --rules "
+                    f"{arguments.rules} is {actual_bank[:16]}: the picks would name another bank's entries"
+                )
     if arguments.chain and section != HELD_OUT:
         # The chain's bank is distilled from `valid_seen`, so a chain that scored it there would report a rate
         # nobody can interpret. A hand-written bank on `valid_seen` is a different purchase and is allowed.
@@ -312,9 +368,16 @@ def check(arguments, tree=None):
         # dispatch that names neither a sweep nor a calibration has no such step. Refused here rather than dropped,
         # because a payload that says `guard` and a run that is not armed is the one failure this flag can produce.
         raise Refused("--guard-commandless changes what the driver answers, so it needs a pass to change: name --sweep or --games")
-    if arguments.state_admissible and not (arguments.sweep or arguments.games):
-        # The same refusal as the other two renderers: a flag that reaches no job is a flag nobody bought.
-        raise Refused("--state-admissible changes what the driver answers, so it needs a pass to change: name --sweep or --games")
+    if arguments.state_admissible:
+        # R433: the dispatch menu is at GitHub's twenty-five-input cap and a twenty-sixth input makes the workflow
+        # unparseable (`check-workflows.py` owns that cap and caught it once). `state_admissible` (R194/R195, a
+        # closed renderer line) moved off the menu onto the repository variable `ALFWORLD_STATE_ADMISSIBLE`, the
+        # arrangement R323 gave `trace`, and the slot it freed carries `packs` (R432).
+        raise Refused(
+            "--state-admissible no longer travels as a dispatch input: the menu is at GitHub's twenty-five-input "
+            "cap, so it is the repository variable ALFWORLD_STATE_ADMISSIBLE now; set it to 'true' and dispatch, or "
+            "unset it for an unarmed pass"
+        )
     if arguments.ledger_counts and not (arguments.sweep or arguments.games):
         # The counted renderer is read by the same step the ledger is, so it gets the same refusal rather than a silent
         # drop that would leave the buyer believing a mode was bought.
@@ -378,7 +441,7 @@ def payload(arguments):
         ("guard_commandless", "true" if arguments.guard_commandless else ""),
         ("state_ledger", "true" if arguments.state_ledger else ""),
         ("state_ledger_counts", "true" if arguments.ledger_counts else ""),
-        ("state_admissible", "true" if arguments.state_admissible else ""),
+        ("packs", arguments.packs),
         ("split", arguments.split),
         # The size travels with the section, because the workflow's join tiles to it and a section without its
         # published size is a sweep whose twelve jobs drive one number and whose reading checks another.

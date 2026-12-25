@@ -71,7 +71,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from floor import DATA_ROOT, SPLIT, Draw, build_env, digest_of, game_key, wilson  # noqa: E402
 
-ARMS = ("none", "always-in", "retrieved", "sham")
+ARMS = ("none", "always-in", "retrieved", "sham", "packs")
 # The registered retrieval budget. Named as a constant because the arm's label is derived from it: the two have to
 # agree, or `retrieved` at its own default would be labelled as if it were a contrast.
 DEFAULT_TOP_K = 3
@@ -183,6 +183,11 @@ ANY_LINE_PARSER = "any-line"
 PARSERS = (REFERENCE_PARSER, ANY_LINE_PARSER)
 # How a channel is spelled inside a label, which is a token and not a sentence: `always-in@anyline`.
 PARSER_TOKENS = {ANY_LINE_PARSER: "anyline"}
+# R432: the per-game pack fixture's schema and the grammar of the selector token it carries into the arm label.
+# The selector names the retriever that chose the packs, so `packs@cortex-bm25+anyline` and `packs@anchor+anyline`
+# are two labels rather than one arm spanning two prompt-selection rules.
+PACKS_SCHEMA = "microglia.alfworld-packs/1"
+SELECTOR_TOKEN = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
 
 # Three thoughts in a row is what the competitor's own examples contain at their most deliberate, so a
 # run of three is counted rather than punished. What is punished is spending without stepping: a thought
@@ -620,6 +625,7 @@ def arm_label(
     state_ledger: bool = False,
     ledger_counts: bool = False,
     state_admissible: bool = False,
+    packs: str = "",
 ) -> str:
     """The arm's identity, including only the knobs that were moved off its registered values.
 
@@ -659,7 +665,13 @@ def arm_label(
             moved.append(f"k{top_k}")
         if gate_share > 0:
             moved.append(f"g{gate_share:g}")
-    if gate_kind and arm != "none":
+    if arm == "packs":
+        # R432: the retriever that chose the packs is the whole treatment. Two fixtures under one `packs` label
+        # would be two prompts under one rate for the reason two banks under one label are (AUDIT 34.269).
+        moved.append(packs or "unnamed")
+    if gate_kind and arm not in ("none", "packs"):
+        # The packs arm's gate is baked into the fixture when it is built, over the same kind-gated pool the
+        # anchor reads; a `kind` token on its label would name a knob the pass never turns.
         moved.append("kind")
     if parser != REFERENCE_PARSER:
         moved.append(PARSER_TOKENS.get(parser, parser.replace("-", "")))
@@ -891,6 +903,7 @@ def run_episode(
     state_ledger: bool = False,
     ledger_counts: bool = False,
     state_admissible: bool = False,
+    packs: "dict | None" = None,
 ) -> dict:
     """One game, driven by one arm. Returns the episode record; never a partly-filled one.
 
@@ -1012,6 +1025,19 @@ def run_episode(
                 # spend its budget on rules that were never applicable.
                 pool = applicable(rules, rule_kinds, kind) if gate_kind else rules
                 selected = anchor(last, pool, top_k, gate_share)
+            elif arm == "packs":
+                # R432: the entry was chosen offline by the retriever the fixture names, over the same kind-gated
+                # pool the anchor reads, so this arm replays a fixed pick and never looks at the observation.
+                # Only the retriever changes between it and `retrieved@k1+kind`; the rendering below is the same
+                # `render_pack`, which is what makes the two prompts differ in the chosen transcript and nothing.
+                if packs is None:
+                    raise LaneError("arm packs needs the per-game pack fixture: --packs is what it replays")
+                if gamefile not in packs["by_game"]:
+                    raise LaneError(f"{gamefile} has no pick in the pack fixture: a fixture from another split cannot be replayed")
+                entry = packs["by_game"][gamefile]
+                if entry is not None and entry >= len(rules):
+                    raise LaneError(f"{gamefile}'s pick is entry {entry}, and the bank this pass was handed has {len(rules)} entries")
+                selected = [] if entry is None else [rules[entry]]
             pack_entries = len(selected)
             pack = render_pack(selected)
             pack_chars = len(pack)
@@ -1375,7 +1401,65 @@ def bank_digest_of(rules: "list[str]", kinds: "list[list[str]] | None" = None) -
     return digest_of([f"{','.join(sorted(tags))}|{text}" for text, tags in zip(rules, tagged)])
 
 
-def pass_header(arguments, rules: "list[str]", total: int, kinds: "list[list[str]] | None" = None) -> dict:
+def load_packs(path: "Path | str", *, bank_sha: str, split: str) -> dict:
+    """The per-game pack fixture a `packs` pass replays, held against the bank and the split it names.
+
+    R432. `retrieved` chooses its entries in the driver from the observation; `packs` carries the entry a
+    retriever chose offline (`alfworld-cortex-packs.ts` / R432's fixture), so a comparison of two retrievers
+    differs in what was chosen and in nothing else. A fixture is a promise about a bank, a split and a
+    corpus size, and all three are checked here — before the first call — because a pass that discovers on
+    game sixty that its fixture was built from another bank has already paid for fifty-nine.
+    """
+    raw = Path(path).read_bytes()
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise LaneError(f"{path} is not JSON: {error}") from error
+    if not isinstance(payload, dict):
+        raise LaneError(f"{path} is not an object")
+    if payload.get("schema") != PACKS_SCHEMA:
+        raise LaneError(f"{path} carries schema {payload.get('schema')!r}, not {PACKS_SCHEMA!r}")
+    selector = payload.get("selector")
+    if not isinstance(selector, str) or not SELECTOR_TOKEN.match(selector):
+        raise LaneError(f"{path} carries selector {selector!r}, which is not a label token")
+    source = payload.get("source")
+    if not isinstance(source, dict):
+        raise LaneError(f"{path} carries no source block")
+    bank = source.get("bank")
+    if not isinstance(bank, dict) or not isinstance(bank.get("sha256"), str):
+        raise LaneError(f"{path} does not record the bank it was built from")
+    if bank["sha256"] != bank_sha:
+        raise LaneError(
+            f"{path} was built from bank {bank['sha256'][:16]}, and this pass hands it {bank_sha[:16]}: the picks "
+            "would name entries of a bank that is not the one rendered"
+        )
+    recorded_split = source.get("split")
+    if recorded_split != split:
+        raise LaneError(f"{path} was built for {recorded_split!r}, and this pass drives {split!r}")
+    games = payload.get("games")
+    if not isinstance(games, list) or not games:
+        raise LaneError(f"{path} carries no games")
+    published = SPLIT_SIZES[split]
+    if len(games) != published:
+        raise LaneError(
+            f"{path} covers {len(games)} games, and {split} publishes {published}: a fixture from another split "
+            "or a calibration cannot replay a whole split's rate"
+        )
+    by_game: "dict[str, int | None]" = {}
+    for index, game in enumerate(games):
+        if not isinstance(game, dict) or not isinstance(game.get("gamefile"), str) or not game["gamefile"]:
+            raise LaneError(f"{path} game {index} has no gamefile")
+        gamefile = game["gamefile"]
+        if gamefile in by_game:
+            raise LaneError(f"{path} names {gamefile} twice")
+        entry = game.get("entry")
+        if entry is not None and (isinstance(entry, bool) or not isinstance(entry, int) or entry < 0):
+            raise LaneError(f"{path}: {gamefile}'s entry is {entry!r}, which is not a bank index or null")
+        by_game[gamefile] = entry
+    return {"selector": selector, "digest": hashlib.sha256(raw).hexdigest()[:16], "by_game": by_game}
+
+
+def pass_header(arguments, rules: "list[str]", total: int, kinds: "list[list[str]] | None" = None, packs: "dict | None" = None) -> dict:
     """Everything that has to be equal for two artefacts to be two halves of one pass.
 
     Written once and compared field by field on resume, because a resumed pass that appended games to a file
@@ -1397,7 +1481,7 @@ def pass_header(arguments, rules: "list[str]", total: int, kinds: "list[list[str
         "max_steps": arguments.max_steps,
         "top_k": arguments.top_k if arguments.arm == "retrieved" else None,
         "gate_share": arguments.gate_share if arguments.arm == "retrieved" else None,
-        "gate_kind": bool(arguments.gate_kind) if arguments.arm != "none" else None,
+        "gate_kind": bool(arguments.gate_kind) if arguments.arm not in ("none", "packs") else None,
         # What a reading groups on. `arm` stays the family so that every artefact before this field is still
         # comparable; the label is what distinguishes two configurations of the same family.
         "arm_label": arm_label(
@@ -1410,6 +1494,7 @@ def pass_header(arguments, rules: "list[str]", total: int, kinds: "list[list[str
             bool(arguments.state_ledger),
             bool(arguments.ledger_counts),
             bool(arguments.state_admissible),
+            packs["selector"] if packs else "",
         ),
         # The channel travels in the header as well as in every episode: a reader opening the file sees which reader
         # drove it before seeing a single score (AUDIT 34.262).
@@ -1427,6 +1512,10 @@ def pass_header(arguments, rules: "list[str]", total: int, kinds: "list[list[str
         # R185 swaps a bank under an unchanged label at an unchanged length. Without this field the two artefacts
         # differ only by run id, and a join of them would print one rate over two prompts.
         "bank_digest": bank_digest_of(rules, kinds) if rules else "",
+        # R432: the fixture a `packs` pass replayed, beside the bank it names. Empty on every other arm; a label
+        # that spanned two fixtures would be two prompts under one rate, which the join refuses like two banks.
+        "packs_selector": packs["selector"] if packs else "",
+        "packs_digest": packs["digest"] if packs else "",
         "games_requested": total,
     }
 
@@ -1541,7 +1630,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Drive one ALFWorld arm and bill it")
     parser.add_argument("--arm", choices=ARMS, default="none")
     parser.add_argument("--policy", choices=POLICIES, default="model")
-    parser.add_argument("--rules", default="", help="a rendered rule bank; required by always-in and retrieved")
+    parser.add_argument("--rules", default="", help="a rendered rule bank; required by always-in, retrieved, sham and packs")
+    parser.add_argument(
+        "--packs",
+        default="",
+        help="a per-game pack fixture for the packs arm (R432): the entry index a retriever chose offline for each game",
+    )
     parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K, help="entries the retrieved arm may carry")
     parser.add_argument(
         "--gate-share",
@@ -1632,6 +1726,10 @@ def main() -> int:
 
     if arguments.arm != "none" and not arguments.rules:
         fail(f"--arm {arguments.arm} needs --rules; an empty bank is a different arm and is not assumed")
+    if arguments.arm == "packs" and not arguments.packs:
+        fail("--arm packs replays the per-game picks of --packs; without a fixture there is no pick to replay")
+    if arguments.packs and arguments.arm != "packs":
+        fail("--packs is the packs arm's fixture; an arm that selects its own entries would ignore it")
     if arguments.policy != "model" and arguments.shard != "0/1":
         fail("a sharded pass must be a model pass: the seed policy's sequence is a whole-pass sequence")
 
@@ -1655,6 +1753,18 @@ def main() -> int:
     if arguments.arm == "sham":
         # Permuted after the cap, so the sham has exactly as many entries as `always-in` would render.
         rules = sham_entries(rules)
+    packs: "dict | None" = None
+    if arguments.packs:
+        # The bank's own bytes are the reference the fixture recorded, so the check is against the file this
+        # pass will render from rather than against a path a reassignment could change under it.
+        try:
+            packs = load_packs(
+                arguments.packs,
+                bank_sha=hashlib.sha256(Path(arguments.rules).read_bytes()).hexdigest(),
+                split=arguments.split,
+            )
+        except (OSError, LaneError) as error:
+            fail(str(error))
 
     examples = load_examples()
     card = load_rate_card()
@@ -1678,7 +1788,7 @@ def main() -> int:
         f"arm={arguments.arm} policy={arguments.policy} split={arguments.split} games={start}..{stop - 1} of {total} "
         f"max_steps={arguments.max_steps} rules={len(rules)} model={arguments.model if arguments.policy == 'model' else '-'}"
     )
-    header = pass_header(arguments, rules, total, rule_kinds)
+    header = pass_header(arguments, rules, total, rule_kinds, packs)
     if arguments.resume and arguments.policy != "model":
         fail(
             "--resume is a model-pass flag: the seed policy draws from one stream for the whole slice, so the "
@@ -1725,6 +1835,7 @@ def main() -> int:
             arguments.state_ledger,
             arguments.ledger_counts,
             arguments.state_admissible,
+            packs,
         )
         # Checked before the write, so a file on disk never holds one game twice: the checkpoint is the
         # evidence, and evidence that has to be re-checked before it can be trusted is not evidence.

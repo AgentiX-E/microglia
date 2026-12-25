@@ -37,7 +37,7 @@ import math
 import sys
 from pathlib import Path
 
-ARMS = ("none", "always-in", "retrieved", "sham")
+ARMS = ("none", "always-in", "retrieved", "sham", "packs")
 
 # The two readers `agent.py` can drive, restated here because the join does not import the driver: it is run against
 # artefacts on a laptop, and the driver imports the environment. The pair is small, fixed, and the disagreement it
@@ -130,6 +130,9 @@ def load_slices(
     caps: "dict[str, int]" = {}
     label_caps: "dict[str, set[int]]" = {}
     label_banks: "dict[str, set[str]]" = {}
+    # R432: the pack fixture a `packs` arm replayed, which is the retriever's identity the way the bank is the
+    # prompt's. Empty for every other arm, so the set is `{""}` there and one label spanning two fixtures fails.
+    label_packs: "dict[str, set[str]]" = {}
     # Which backbone drove each slice. A label is one harness, and two backbones under one label would pool two
     # models into one rate; two arms of one pair on two backbones would call a model difference a treatment delta.
     label_models: "dict[str, set[str | None]]" = {}
@@ -180,6 +183,10 @@ def load_slices(
         if not isinstance(bank, str):
             fail(f"{path}: summary.bank_digest is {bank!r}, which is not a bank digest")
         label_banks.setdefault(label, set()).add(bank)
+        packs = summary.get("packs_digest", "")
+        if not isinstance(packs, str):
+            fail(f"{path}: summary.packs_digest is {packs!r}, which is not a fixture digest")
+        label_packs.setdefault(label, set()).add(packs)
         model = summary.get("model")
         if model is not None and (not isinstance(model, str) or model == ""):
             fail(f"{path}: summary.model is {model!r}, which is not a model id")
@@ -438,6 +445,15 @@ def load_slices(
         fail(
             f"one arm cannot span two banks ({listed}); a label is one pack, so re-drive the slice or give the new "
             "bank a label of its own rather than averaging two prompts into one rate"
+        )
+    # The pack fixture is the same rule one field over: two retrievers under one `packs` label would average two
+    # prompt-selection rules into one rate, and the selector token the label carries is what should have differed.
+    swapped_packs = sorted(label for label, seen in label_packs.items() if len(seen) > 1)
+    if swapped_packs:
+        listed = ", ".join(f"{label}: {sorted(label_packs[label])}" for label in swapped_packs)
+        fail(
+            f"one arm cannot span two pack fixtures ({listed}); a label is one prompt, so re-drive the slice or "
+            "give the new fixture a selector of its own rather than averaging two prompts into one rate"
         )
     # The backbone is the sixth knob and the largest: a label that spans two models averages two readers of the
     # same prompt into one rate, and the pool would be reported as a treatment's when half of it was arithmetic.
@@ -1033,7 +1049,7 @@ def empty_pack_reason(arm: str, counts: dict) -> "str | None":
         if nonempty:
             return f"arm none carried entries in {nonempty} of {counts['games']} games"
         return None
-    if family not in ("always-in", "sham", "retrieved"):
+    if family not in ("always-in", "sham", "retrieved", "packs"):
         # A renamed arm is a cross-dispatch pairing the operator stated, and its name no longer carries the
         # family the check would key on; the rename is printed as provenance and this function stays quiet.
         return None

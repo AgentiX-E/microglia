@@ -9,12 +9,21 @@ unnoticed. No model is called and no score is claimed.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import sys
 import unittest
 from collections import Counter
 from pathlib import Path
 
-OPENINGS = Path(__file__).resolve().parent / "openings-51815599059.json"
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import agent  # noqa: E402
+
+OPENINGS = HERE / "openings-51815599059.json"
+BANK = HERE / "banks" / "bank-experience-51799345180.json"
+PACKS = HERE / "packs-cortex-51815599059.json"
 
 # The six task kinds the held-out split carries, in the order the task-kind counts sum to 134.
 EXPECTED_KINDS = {
@@ -64,6 +73,40 @@ class OpeningsFixtureTest(unittest.TestCase):
         counts = Counter(kind_of(game["gamefile"]) for game in load()["games"])
         self.assertEqual(dict(counts), EXPECTED_KINDS)
         self.assertEqual(sum(EXPECTED_KINDS.values()), 134)
+
+
+class PacksFixtureTest(unittest.TestCase):
+    """R432: the offline cortex picks held against both fixtures they name, and against the driver's kind table."""
+
+    def load(self) -> dict:
+        return json.loads(PACKS.read_text(encoding="utf-8"))
+
+    def test_the_fixture_names_the_bank_and_openings_it_was_built_from(self):
+        document = self.load()
+        self.assertEqual(document["schema"], "microglia.alfworld-packs/1")
+        self.assertEqual(document["selector"], "cortex-bm25")
+        self.assertEqual(document["source"]["bank"]["sha256"], hashlib.sha256(BANK.read_bytes()).hexdigest())
+        self.assertEqual(document["source"]["openings"]["sha256"], hashlib.sha256(OPENINGS.read_bytes()).hexdigest())
+        self.assertEqual(document["source"]["bank"]["entries"], len(json.loads(BANK.read_text(encoding="utf-8"))["entries"]))
+        self.assertEqual(document["source"]["split"], "eval_out_of_distribution")
+
+    def test_every_opening_game_has_one_pick_and_no_other_game_does(self):
+        picks = self.load()["games"]
+        self.assertEqual(len(picks), 134)
+        self.assertEqual({pick["gamefile"] for pick in picks}, {game["gamefile"] for game in load()["games"]})
+        self.assertEqual(self.load()["stats"]["games"], 134)
+        self.assertEqual(self.load()["stats"]["with_entry"] + self.load()["stats"]["empty"], 134)
+
+    def test_each_pick_names_a_bank_entry_or_none_and_the_kind_the_driver_reads(self):
+        entries = json.loads(BANK.read_text(encoding="utf-8"))["entries"]
+        for pick in self.load()["games"]:
+            self.assertEqual(pick["task_kind"], agent.task_kind_of(pick["gamefile"]), pick["gamefile"])
+            if pick["entry"] is None:
+                self.assertIsNone(pick["score"])
+            else:
+                self.assertTrue(0 <= pick["entry"] < len(entries), pick["gamefile"])
+                self.assertIn(pick["task_kind"], entries[pick["entry"]]["kinds"], pick["gamefile"])
+                self.assertIsInstance(pick["score"], float)
 
 
 if __name__ == "__main__":

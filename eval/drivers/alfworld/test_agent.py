@@ -14,6 +14,7 @@ dispatch nobody cancels.
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import http.client
 import io
 import json
@@ -3774,6 +3775,251 @@ class AdmissibleCountersTest(unittest.TestCase):
         self.assertEqual(episode["admissible_meta_fires"], 0)
         self.assertEqual(episode["admissible_exampleless_fires"], 0)
 
+
+
+
+class LoadPacksTest(unittest.TestCase):
+    """R432's fixture loader: a pick per game, checked against the bank, split and size it names."""
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.sha = "a" * 64
+
+    def write(self, payload) -> Path:
+        path = Path(self.directory.name) / "packs-under-test.json"
+        text = payload if isinstance(payload, str) else json.dumps(payload)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def fixture(self, **overrides):
+        games = [{"gamefile": f"g{i}", "task_kind": "put", "entry": None if i % 2 else 0} for i in range(134)]
+        payload = {
+            "schema": "microglia.alfworld-packs/1",
+            "selector": "cortex-bm25",
+            "source": {"bank": {"sha256": self.sha}, "split": "eval_out_of_distribution"},
+            "games": games,
+        }
+        payload.update(overrides)
+        return self.write(payload)
+
+    def load(self, **overrides):
+        return agent.load_packs(self.fixture(**overrides), bank_sha=self.sha, split="eval_out_of_distribution")
+
+    def refused(self, **overrides):
+        with self.assertRaises(agent.LaneError) as caught:
+            self.load(**overrides)
+        return str(caught.exception)
+
+    def test_a_fixture_loads_its_selector_digest_and_per_game_picks(self):
+        record = self.load()
+        self.assertEqual(record["selector"], "cortex-bm25")
+        self.assertEqual(len(record["digest"]), 16)
+        self.assertEqual(record["by_game"]["g0"], 0)
+        self.assertIsNone(record["by_game"]["g1"])
+
+    def test_the_digest_is_the_fixture_bytes_not_its_parsed_shape(self):
+        path = self.fixture()
+        direct = agent.load_packs(path, bank_sha=self.sha, split="eval_out_of_distribution")
+        self.assertEqual(direct["digest"], hashlib.sha256(path.read_bytes()).hexdigest()[:16])
+
+    def test_a_file_that_is_not_json_or_not_an_object_is_refused(self):
+        with self.assertRaises(agent.LaneError):
+            agent.load_packs(self.write("not json"), bank_sha=self.sha, split="eval_out_of_distribution")
+        with self.assertRaises(agent.LaneError):
+            agent.load_packs(self.write("[]"), bank_sha=self.sha, split="eval_out_of_distribution")
+
+    def test_the_schema_and_selector_are_checked(self):
+        self.assertIn("schema", self.refused(schema="microglia.alfworld-packs/0"))
+        self.assertIn("label token", self.refused(selector="Cortex BM25"))
+        self.assertIn("label token", self.refused(selector=None))
+
+    def test_the_fixture_must_name_a_bank_a_split_and_a_corpus_size(self):
+        self.assertIn("source", self.refused(source=None))
+        self.assertIn("does not record the bank", self.refused(source={"split": "eval_out_of_distribution"}))
+        self.assertIn("bank", self.refused(source={"bank": {"sha256": "b" * 64}, "split": "eval_out_of_distribution"}))
+        self.assertIn("built for", self.refused(source={"bank": {"sha256": self.sha}, "split": "eval_in_distribution"}))
+        self.assertIn("carries no games", self.refused(games=[]))
+        self.assertIn("publishes 134", self.refused(games=[{"gamefile": "g0", "entry": 0}]))
+
+    def test_a_game_without_a_name_a_duplicate_or_a_bad_index_is_refused(self):
+        games = [{"gamefile": f"g{i}", "entry": 0} for i in range(134)]
+        self.assertIn("no gamefile", self.refused(games=[{"entry": 0}] + games[1:]))
+        self.assertIn("no gamefile", self.refused(games=[{"gamefile": "", "entry": 0}] + games[1:]))
+        self.assertIn("twice", self.refused(games=games[:-1] + [games[0]]))
+        self.assertIn("bank index", self.refused(games=[{"gamefile": "g0", "entry": True}] + games[1:]))
+        self.assertIn("bank index", self.refused(games=[{"gamefile": "g0", "entry": -1}] + games[1:]))
+        self.assertIn("bank index", self.refused(games=[{"gamefile": "g0", "entry": "0"}] + games[1:]))
+
+
+class PacksArmTest(unittest.TestCase):
+    """R432's `packs` arm: the fixed entry the fixture names, rendered exactly as `retrieved` renders its own."""
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.examples = agent.load_examples()
+        self.world = FakeWorld()  # a `put` game
+        self.rules = ["check inventory after take", "open the container first"]
+
+    def packs_of(self, entry, **overrides):
+        by_game = {floor.game_key(self.world.gamefile): entry}
+        record = {"selector": "cortex-bm25", "digest": "0" * 16, "by_game": by_game}
+        record.update(overrides)
+        return record
+
+    def drive(self, **overrides):
+        arguments = {
+            "arm": "packs",
+            "policy": "first",
+            "examples": self.examples,
+            "rules": self.rules,
+            "rule_kinds": [["put"], ["heat"]],
+            "draw": agent.Draw(7),
+            "max_steps": 50,
+            "top_k": 3,
+            "model": "deepseek-flash",
+            "api_key": "",
+            "timeout": 1.0,
+        }
+        arguments.update(overrides)
+        return agent.run_episode(self.world, **arguments)
+
+    def test_the_arm_carries_the_entry_the_fixture_names(self):
+        episode = self.drive(packs=self.packs_of(1))
+        self.assertTrue(episode["won"])
+        self.assertEqual(episode["pack_entries"], 1)
+        self.assertEqual(episode["pack_chars"], len(agent.render_pack([self.rules[1]])))
+        self.assertEqual(episode["pack_digest"], agent.digest_of([self.rules[1]]))
+
+    def test_the_arm_reads_the_pick_and_not_the_observation(self):
+        # Entry 1 shares no word with the fake room's opening; a driver that quietly fell back to the anchor
+        # would pick entry 0 here, and the pack it rendered would be the other one.
+        episode = self.drive(packs=self.packs_of(1), top_k=1, gate_kind=True)
+        self.assertEqual(episode["pack_chars"], len(agent.render_pack([self.rules[1]])))
+
+    def test_an_empty_pick_carries_nothing(self):
+        episode = self.drive(packs=self.packs_of(None))
+        self.assertEqual(episode["pack_entries"], 0)
+        self.assertEqual(episode["pack_chars"], 0)
+        self.assertEqual(episode["pack_digest"], "")
+
+    def test_a_game_the_fixture_does_not_name_raises(self):
+        with self.assertRaises(agent.LaneError):
+            self.drive(packs=self.packs_of(0, by_game={}))
+
+    def test_an_entry_past_the_end_of_the_bank_raises(self):
+        with self.assertRaises(agent.LaneError):
+            self.drive(packs=self.packs_of(2))
+
+    def test_the_arm_cannot_be_driven_without_its_fixture(self):
+        with self.assertRaises(agent.LaneError):
+            self.drive()
+
+    def test_the_label_names_the_selector_and_not_the_gate(self):
+        self.assertEqual(
+            agent.arm_label("packs", 3, 0.0, True, "any-line", packs="cortex-bm25"), "packs@cortex-bm25+anyline"
+        )
+        self.assertEqual(agent.arm_label("packs", 1, 0.0, False, agent.REFERENCE_PARSER, packs="cortex-bm25"), "packs@cortex-bm25")
+        self.assertEqual(agent.arm_label("packs", 1, 0.0, True, packs=""), "packs@unnamed")
+
+
+class PacksMainTest(unittest.TestCase):
+    """The `packs` arm through `main`: the summary fields, the fixture checks before the first call, and the label."""
+
+    def setUp(self):
+        self.original_build = agent.build_env
+        self.original_chat = agent.chat
+        self.world = FakeWorld()
+        agent.build_env = lambda batch_size=1, train_eval="eval_out_of_distribution": (self.world, 1)
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.out = Path(self.directory.name) / "agent.json"
+        self.rules = Path(self.directory.name) / "bank.json"
+        self.rules.write_text(
+            json.dumps({"entries": [{"text": "check inventory after take", "kinds": ["put"]},
+                                    {"text": "open the container first", "kinds": ["heat"]}]}),
+            encoding="utf-8",
+        )
+        self.sha = hashlib.sha256(self.rules.read_bytes()).hexdigest()
+
+    def tearDown(self):
+        agent.build_env = self.original_build
+        agent.chat = self.original_chat
+
+    def fixture(self, **overrides):
+        games = [{"gamefile": floor.game_key(self.world.gamefile), "task_kind": "put", "entry": 0, "score": 1.0}]
+        games += [{"gamefile": f"json_2.1.1/valid_unseen/pick_and_place_simple-G{i}-None-C-1/trial/game.tw-pddl",
+                   "task_kind": "put", "entry": 0, "score": 1.0} for i in range(133)]
+        payload = {
+            "schema": "microglia.alfworld-packs/1",
+            "selector": "cortex-bm25",
+            "source": {"bank": {"sha256": self.sha}, "split": "eval_out_of_distribution"},
+            "games": games,
+        }
+        payload.update(overrides)
+        path = Path(self.directory.name) / "packs.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return path
+
+    def run_main(self, argv):
+        original = sys.argv
+        sys.argv = ["agent.py"] + argv
+        try:
+            return agent.main()
+        finally:
+            sys.argv = original
+
+    def test_a_packs_pass_records_its_selector_digest_and_label(self):
+        packs = self.fixture()
+        code = self.run_main([
+            "--arm", "packs", "--packs", str(packs), "--rules", str(self.rules),
+            "--policy", "first", "--games", "1", "--out", str(self.out),
+        ])
+        self.assertEqual(code, 0)
+        summary = json.loads(self.out.read_text(encoding="utf-8"))["summary"]
+        self.assertEqual(summary["arm"], "packs")
+        self.assertEqual(summary["arm_label"], "packs@cortex-bm25")
+        self.assertEqual(summary["packs_selector"], "cortex-bm25")
+        self.assertEqual(summary["packs_digest"], hashlib.sha256(packs.read_bytes()).hexdigest()[:16])
+        self.assertIsNone(summary["top_k"])
+        self.assertIsNone(summary["gate_kind"])
+        self.assertEqual(summary["wins"], 1)
+        episodes = json.loads(self.out.read_text(encoding="utf-8"))["episodes"]
+        self.assertEqual(episodes[0]["pack_entries"], 1)
+
+    def test_a_packs_pass_without_its_fixture_is_refused_before_the_first_call(self):
+        with self.assertRaises(SystemExit) as caught:
+            self.run_main(["--arm", "packs", "--rules", str(self.rules), "--policy", "first", "--games", "1", "--out", str(self.out)])
+        self.assertEqual(caught.exception.code, 1)
+        self.assertFalse(self.out.exists())
+
+    def test_a_fixture_handed_to_another_arm_is_refused(self):
+        with self.assertRaises(SystemExit) as caught:
+            self.run_main([
+                "--arm", "always-in", "--rules", str(self.rules), "--packs", str(self.fixture()),
+                "--policy", "first", "--games", "1", "--out", str(self.out),
+            ])
+        self.assertEqual(caught.exception.code, 1)
+
+    def test_a_fixture_built_from_another_bank_is_refused_before_the_first_call(self):
+        other = Path(self.directory.name) / "other.json"
+        other.write_text(self.rules.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+        with self.assertRaises(SystemExit) as caught:
+            self.run_main([
+                "--arm", "packs", "--packs", str(self.fixture()), "--rules", str(other),
+                "--policy", "first", "--games", "1", "--out", str(self.out),
+            ])
+        self.assertEqual(caught.exception.code, 1)
+        self.assertFalse(self.out.exists())
+
+    def test_a_missing_fixture_file_is_refused_before_the_first_call(self):
+        with self.assertRaises(SystemExit) as caught:
+            self.run_main([
+                "--arm", "packs", "--packs", str(Path(self.directory.name) / "absent.json"), "--rules", str(self.rules),
+                "--policy", "first", "--games", "1", "--out", str(self.out),
+            ])
+        self.assertEqual(caught.exception.code, 1)
 
 
 if __name__ == "__main__":

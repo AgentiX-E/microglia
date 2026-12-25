@@ -10,6 +10,7 @@ Run: python3 scripts/test_alf_dispatch.py
 """
 
 import contextlib
+import hashlib
 import io
 import json
 import shutil
@@ -202,20 +203,13 @@ class RefusalTest(unittest.TestCase):
         # It implies the ledger on the driver's side, so a payload that named only the mode is still a legal purchase.
         self.assertNotIn("state_ledger", lane.payload(arguments("--sweep", "true", "--state-ledger-counts")))
 
-    def test_the_admissible_renderer_travels_with_the_dispatch(self):
-        # R194's third renderer: the same turn, the other half of the truth. Its own input, its own label token, and a
-        # payload that names it only when it was asked for -- a dispatch that always carried it would arm a treatment
-        # nobody registered.
-        self.assertEqual(
-            lane.payload(arguments("--sweep", "true", "--state-admissible"))["state_admissible"], "true"
-        )
+    def test_the_admissible_renderer_moved_off_the_dispatch_menu(self):
+        # R433: the dispatch menu is at GitHub's twenty-five-input cap and a twenty-sixth input makes the workflow
+        # unparseable, so `state_admissible` (R194/R195, a closed renderer line) is the repository variable
+        # `ALFWORLD_STATE_ADMISSIBLE` now, as `trace` is since R323, and its slot carries `packs` (R432).
+        message = self.refused("--sweep", "true", "--rules", "b.json", "--state-admissible")
+        self.assertIn("ALFWORLD_STATE_ADMISSIBLE", message)
         self.assertNotIn("state_admissible", lane.payload(arguments("--sweep", "true")))
-        # It is a renderer of the same state rather than a mode of the list, so it does not drag `state_ledger` with it:
-        # the arm the driver builds is `@ledger-admissible-task`, which is neither the list nor the count.
-        self.assertNotIn("state_ledger", lane.payload(arguments("--sweep", "true", "--state-admissible")))
-
-    def test_an_admissible_renderer_with_no_pass_to_change_is_refused(self):
-        self.assertIn("needs a pass to change", self.refused("--state-admissible"))
 
     def test_a_counted_ledger_with_no_pass_to_change_is_refused(self):
         self.assertIn("needs a pass to change", self.refused("--state-ledger-counts"))
@@ -607,6 +601,104 @@ class RulesPathTest(unittest.TestCase):
         # keeps the other forty cases in this file readable.
         named = lane.check(arguments("--sweep", "true", "--arms", '["none","always-in"]', "--rules", "b.json"))
         self.assertEqual(named, ["none", "always-in"])
+
+
+class PacksFixtureTest(unittest.TestCase):
+    """The `packs` arm's fixture checks, the pre-flight of R432/R433's three-arm retriever pair."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.lane = self.root / "eval" / "drivers" / "alfworld"
+        self.lane.mkdir(parents=True)
+        self.bank = self.lane / "bank.json"
+        self.bank.write_text(json.dumps({"entries": [{"text": "x", "kinds": ["put"]}]}), encoding="utf-8")
+        self.bank_sha = hashlib.sha256(self.bank.read_bytes()).hexdigest()
+        self.write_fixture()
+
+    def write_fixture(self, **overrides):
+        payload = {
+            "schema": "microglia.alfworld-packs/1",
+            "selector": "cortex-bm25",
+            "source": {"bank": {"sha256": self.bank_sha}, "split": "eval_out_of_distribution"},
+            "games": [{"gamefile": f"g{i}", "entry": 0} for i in range(134)],
+        }
+        payload.update(overrides)
+        (self.lane / "packs.json").write_text(json.dumps(payload), encoding="utf-8")
+
+    def refuse(self, *argv):
+        with self.assertRaises(lane.Refused) as caught:
+            lane.check(arguments(*argv), tree=self.root)
+        return str(caught.exception)
+
+    def test_a_packs_arm_without_a_fixture_is_refused(self):
+        message = self.refuse("--sweep", "true", "--arms", '["none","packs"]', "--rules", "eval/drivers/alfworld/bank.json")
+        self.assertIn("--packs", message)
+
+    def test_a_fixture_with_no_packs_arm_has_nowhere_to_replay(self):
+        message = self.refuse(
+            "--sweep", "true", "--arms", '["none","always-in"]', "--rules", "eval/drivers/alfworld/bank.json",
+            "--packs", "eval/drivers/alfworld/packs.json",
+        )
+        self.assertIn("no packs arm", message)
+
+    def test_a_fixture_without_a_bank_is_refused(self):
+        message = self.refuse("--arm", "packs", "--games", "134", "--packs", "eval/drivers/alfworld/packs.json")
+        self.assertIn("needs --rules", message)
+
+    def test_a_fixture_with_no_pass_to_drive_is_refused(self):
+        message = self.refuse(
+            "--arm", "packs", "--rules", "eval/drivers/alfworld/bank.json", "--packs", "eval/drivers/alfworld/packs.json"
+        )
+        self.assertIn("needs --sweep or --games", message)
+
+    def test_a_fixture_path_that_does_not_resolve_is_refused_with_the_path_it_resolved_to(self):
+        message = self.refuse(
+            "--sweep", "true", "--arms", '["none","packs"]', "--rules", "eval/drivers/alfworld/bank.json",
+            "--packs", "packs.json",
+        )
+        self.assertIn("not a file in this tree", message)
+
+    def test_a_fixture_of_another_schema_or_selector_is_refused(self):
+        self.write_fixture(schema="microglia.alfworld-packs/0")
+        self.assertIn("microglia.alfworld-packs/1", self.refuse(
+            "--sweep", "true", "--arms", '["none","packs"]', "--rules", "eval/drivers/alfworld/bank.json",
+            "--packs", "eval/drivers/alfworld/packs.json",
+        ))
+        self.write_fixture(selector="Cortex BM25")
+        self.assertIn("label token", self.refuse(
+            "--sweep", "true", "--arms", '["none","packs"]', "--rules", "eval/drivers/alfworld/bank.json",
+            "--packs", "eval/drivers/alfworld/packs.json",
+        ))
+
+    def test_a_fixture_for_another_split_or_another_corpus_size_is_refused(self):
+        self.write_fixture(source={"bank": {"sha256": self.bank_sha}, "split": "eval_in_distribution"})
+        self.assertIn("was built for", self.refuse(
+            "--sweep", "true", "--arms", '["none","packs"]', "--rules", "eval/drivers/alfworld/bank.json",
+            "--packs", "eval/drivers/alfworld/packs.json",
+        ))
+        self.write_fixture(games=[{"gamefile": "g0", "entry": 0}])
+        self.assertIn("covers 1 games", self.refuse(
+            "--sweep", "true", "--arms", '["none","packs"]', "--rules", "eval/drivers/alfworld/bank.json",
+            "--packs", "eval/drivers/alfworld/packs.json",
+        ))
+
+    def test_a_fixture_built_from_another_bank_is_refused(self):
+        self.write_fixture(source={"bank": {"sha256": "0" * 64}, "split": "eval_out_of_distribution"})
+        message = self.refuse(
+            "--sweep", "true", "--arms", '["none","packs"]', "--rules", "eval/drivers/alfworld/bank.json",
+            "--packs", "eval/drivers/alfworld/packs.json",
+        )
+        self.assertIn("another bank's entries", message)
+
+    def test_a_complete_packs_sweep_passes_and_carries_its_fixture(self):
+        argv = (
+            "--sweep", "true", "--arms", '["none","packs"]', "--rules", "eval/drivers/alfworld/bank.json",
+            "--packs", "eval/drivers/alfworld/packs.json",
+        )
+        self.assertEqual(lane.check(arguments(*argv), tree=self.root), ["none", "packs"])
+        self.assertEqual(lane.payload(arguments(*argv))["packs"], "eval/drivers/alfworld/packs.json")
+        self.assertNotIn("packs", lane.payload(arguments("--sweep", "true", "--rules", "b.json", "--arms", '["none","sham"]')))
 
 
 class MainTest(unittest.TestCase):

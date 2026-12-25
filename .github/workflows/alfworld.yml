@@ -95,8 +95,8 @@ on:
         description: 'true is R193''s renderer: each named command carries how many times the episode tried it, and a turn whose history is unchanged by the last line is answered with the observation alone'
         required: false
         default: ''
-      state_admissible:
-        description: 'true is R194''s renderer: a turn that moved nothing is answered with how many commands the world admits here and one of them; recorded as admissible_mean, admissible_max and admissible_sample'
+      packs:
+        description: 'path to a per-game pack fixture (R432), relative to the repository root; the packs arm replays its entry per game'
         required: false
         default: ''
       train_shards:
@@ -474,6 +474,7 @@ jobs:
           SHARD: ${{ inputs.shard }}
           MAX_STEPS: ${{ inputs.max_steps }}
           RULES: ${{ inputs.rules }}
+          PACKS: ${{ inputs.packs }}
           # The trace knob moved to a repository variable when the backbone took its workflow_dispatch slot
           # (R323): GitHub caps a dispatch at twenty-five inputs, and backbone is the one a dispatch must name.
           TRACE: ${{ vars.ALFWORLD_TRACE || '0' }}
@@ -483,7 +484,9 @@ jobs:
           GUARD: ${{ inputs.guard_commandless }}
           LEDGER: ${{ inputs.state_ledger }}
           LEDGER_COUNTS: ${{ inputs.state_ledger_counts }}
-          ADMISSIBLE: ${{ inputs.state_admissible }}
+          # R433: `state_admissible` moved off the dispatch menu (at GitHub's twenty-five-input cap) onto the
+          # repository variable `ALFWORLD_STATE_ADMISSIBLE`, as `trace` did; its slot carries `packs` (R432).
+          ADMISSIBLE: ${{ vars.ALFWORLD_STATE_ADMISSIBLE || '' }}
         run: |
           set -euo pipefail
           if [ -z "${DEEPSEEK_API_KEY}" ]; then
@@ -524,6 +527,7 @@ jobs:
           if [ -n "${LEDGER_COUNTS}" ]; then args+=(--state-ledger-counts); fi
           if [ -n "${ADMISSIBLE}" ]; then args+=(--state-admissible); fi
           if [ -n "${RULES}" ]; then args+=(--rules "${RULES}"); fi
+          if [ -n "${PACKS}" ]; then args+=(--packs "${PACKS}"); fi
           python eval/drivers/alfworld/agent.py "${args[@]}" \
             --out "$RUNNER_TEMP/arm.json" | tee "$RUNNER_TEMP/arm.log"
 
@@ -836,6 +840,7 @@ jobs:
           GAMES: ${{ inputs.games }}
           MAX_STEPS: ${{ inputs.max_steps }}
           RULES: ${{ inputs.rules }}
+          PACKS: ${{ inputs.packs }}
           TOP_K: ${{ inputs.top_k }}
           GATE_SHARE: ${{ inputs.gate_share }}
           GATE_KIND: ${{ inputs.gate_kind }}
@@ -846,7 +851,9 @@ jobs:
           GUARD: ${{ inputs.guard_commandless }}
           LEDGER: ${{ inputs.state_ledger }}
           LEDGER_COUNTS: ${{ inputs.state_ledger_counts }}
-          ADMISSIBLE: ${{ inputs.state_admissible }}
+          # R433: `state_admissible` moved off the dispatch menu (at GitHub's twenty-five-input cap) onto the
+          # repository variable `ALFWORLD_STATE_ADMISSIBLE`, as `trace` did; its slot carries `packs` (R432).
+          ADMISSIBLE: ${{ vars.ALFWORLD_STATE_ADMISSIBLE || '' }}
         run: |
           set -euo pipefail
           if [ -z "${DEEPSEEK_API_KEY}" ]; then
@@ -914,6 +921,7 @@ jobs:
               exit 1
             fi
             args+=(--rules "${RULES}")
+            if [ -n "${PACKS}" ]; then args+=(--packs "${PACKS}"); fi
           fi
           python eval/drivers/alfworld/agent.py "${args[@]}" \
             --out "$RUNNER_TEMP/arm-${ARM}-${SHARD}.json" | tee "$RUNNER_TEMP/arm-${ARM}-${SHARD}.log"

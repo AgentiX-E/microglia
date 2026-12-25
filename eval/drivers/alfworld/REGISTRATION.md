@@ -4102,3 +4102,99 @@ the fixture itself is CNY 0.
 134/134 openings, mean 462 chars (358-526). The fixture is committed beside the driver as
 `openings-51815599059.json` (`microglia.alfworld-openings/1`); `test_openings.py` (4 tests) pins the shape
 and cross-checks the task-kind counts (31/24/23/21/18/17) against the games the R430 reading counted.
+
+
+# R432 — the offline cortex retriever fixture (registered and run 26 Dec, zero model calls)
+
+**What this is.** R431's registered pair changes the retriever and nothing else: cortex's own storage and
+BM25 propose one entry per held-out game from the 69-transcript episodic bank, and microglia renders the
+same pack. The proposal is a pure function of two committed files (`banks/bank-experience-51799345180.json`
+and `openings-51815599059.json`), so it is computed offline and committed as a fixture rather than paid for
+inside a sweep.
+
+**The change.** `packages/microglia/src/eval/alfworld-cortex-packs.ts` builds the fixture: each bank entry
+is written into a `CortexJournal` over cortex's `Storage` (`InMemoryCortexStorage` offline, the same journal
+`memory-lane-cortex-arm.ts` drives) as one `exemplar` knowledge item under a namespace named for its task
+kind, with the lane's own item shape (trust 0.95, weight 0.9, `host-asserted`, fixed clock). Each game asks
+the store for its top one hit under its own kind's namespace — the same kind-gated pool
+`retrieved@k1+kind` reads — with the opening verbatim as the query. `bin/alfworld-cortex-packs.ts` writes
+`packs-cortex-51815599059.json` (`microglia.alfworld-packs/1`) and `--check` recomputes it against the two
+inputs' bytes. The fixture records the bank and openings hashes, the selector token `cortex-bm25`, the
+retrieval block and, per game, the kind, the bank entry index (or null) and the rounded BM25 score.
+Refusals: wrong schema, empty or untagged entry, unknown kind tag, unparsable JSON, empty openings, a
+duplicate game, an opening without `Your task is to:`, a game path naming none of the six kinds, a selector
+that is not a label token.
+
+**The result.** 134/134 games pick an entry (0 empty), by kind 31 clean / 21 cool / 18 examine / 23 heat /
+24 put / 17 puttwo — the same counts the R430 reading counted. No model is called: CNY 0.
+
+**Overlap with R430's anchor (offline, the R431 prediction 2).** Comparing each pick's transcript digest
+(`sha256(text)[:16]`, the driver's `pack_digest`) with the `pack_digest` per game recorded by the R430
+`arm-retrieved-*` shards: **78/134 = 58.21% of games chose the same transcript** (clean 16/31, cool 13/21,
+examine 7/18, heat 16/23, put 15/24, puttwo 11/17). **The registered threshold of >= 70% is falsified**:
+cortex's BM25 and microglia's anchor agree on the majority of games but disagree on 42% of them, so the
+paid pair is a test of two different retriever choices and not only a reproduction check.
+
+**Tests.** `packages/microglia/src/eval/__tests__/alfworld-cortex-packs.test.ts` (17 tests; 100% of the
+module's lines and branches) pins the kind pool, the empty pick, provenance, determinism, the two-kinds
+entry, the selector token and every refusal, and asserts that the committed fixture recomputes to itself
+from the two inputs. `test_openings.py` (7 tests) cross-checks the fixture's per-game `task_kind` against
+the driver's own `task_kind_of` — the two prefix tables drift-detected at the boundary.
+
+**Cost.** CNY 0.
+
+
+# R433 — the `packs` arm and the dispatch menu's twenty-sixth input (registered 26 Dec, zero model calls)
+
+**The arm.** `agent.py` gains `packs`: at the opening it looks up the game in the fixture (`--packs`),
+takes the bank entry the fixture names (or nothing when the pick is null), and renders it with the same
+`render_pack` the `retrieved` arm uses. It never reads the observation and ignores `top_k`/`gate_share`; a
+game missing from the fixture, a pick past the end of the bank, or an arm driven without a fixture raises
+before the first call. `load_packs` checks the fixture against the bank's own bytes
+(`source.bank.sha256`), the split, the split's published size (134) and the selector's label grammar, in
+`main` before any call is made. The label is `packs@<selector>` plus the parser token
+(`packs@cortex-bm25+anyline`); the selector is the retriever's identity, so two fixtures under one label
+are refused by `aggregate.py`'s new one-fixture-per-label guard, as two banks are. The fixture's digest and
+selector travel in the summary (`packs_selector`, `packs_digest`); `top_k` and `gate_kind` are null for
+this arm, because the gate is baked into the fixture. `aggregate.py` treats `packs` as a pack arm in
+`empty_pack_reason`, so an empty pack is refused rather than read as the control.
+
+**The input the menu could not hold.** `alfworld.yml` already declares exactly the twenty-five
+`workflow_dispatch` inputs GitHub will parse; the twenty-sixth makes the file unparseable
+(`scripts/check-workflows.py` owns that cap). `state_admissible` (R194/R195, a closed renderer line) moves
+off the menu onto the repository variable `ALFWORLD_STATE_ADMISSIBLE`, the arrangement R323 gave `trace`,
+and its slot carries `packs`. `scripts/alf_dispatch.py` refuses `--state-admissible` with that sentence,
+validates `--packs` (schema, selector, split, size, the bank's sha256) before the API call, and sends
+`packs` in the payload.
+
+**Tests.** `test_agent.py`: `LoadPacksTest` (15 tests, every refusal), `PacksArmTest` (7 tests: the fixed
+entry, the pick read instead of the observation, the empty pick, the missing game, the out-of-range pick,
+no fixture, the label), `PacksMainTest` (4 tests: the summary fields and the pre-call refusals);
+`test_aggregate.py`: `PacksFixtureTest` (4 tests: one label two fixtures, the join with its control, the
+empty pack, a non-string digest); `scripts/test_alf_dispatch.py`: `PacksFixtureTest` (9 tests) and the
+admissible-renderer refusal rewritten for the variable. Python drivers measured at 99.5% (agent.py) and
+99.0% (aggregate.py) lines+branches.
+
+**Cost.** CNY 0.
+
+
+# R434 — the three-arm retriever pair (registered 26 Dec, before dispatch)
+
+**Design.** One sweep over the 134 held-out games, `deepseek-flash`, `any-line`, off-peak:
+`arms = ["none", "retrieved", "packs"]`, `rules = banks/bank-experience-51799345180.json`,
+`packs = packs-cortex-51815599059.json`, `top_k = 1`, `gate_kind = true`. `none` is the control,
+`retrieved@k1+kind+anyline` is microglia's lexical anchor over the same bank (R430 as a paired arm in the
+same dispatch), and `packs@cortex-bm25+anyline` is cortex's BM25 choice replayed from the fixture. The
+three arms differ in the one entry the prompt carries and in nothing else: same bank, same renderer, same
+channel, same step cap.
+
+**Predictions (fixed before the dispatch):**
+1. `packs@cortex-bm25+anyline` wins >= 80% of 134 games (>= 108).
+2. The paired delta `packs` vs `retrieved` lies within the R430 MDE of 16.73pp in absolute value: the two
+   retrievers disagreed on 42% of games offline, and the prediction is that the disagreement changes
+   outcomes by less than the paired resolution, not that one retriever dominates.
+3. Engagement against `none` >= 70% of games and harm share <= 25% (R430's anchor read 92.54% / 3.23%).
+4. Ceiling <= CNY 10; expected three arms x 134 held-out games on flash, off-peak (~$0.5-0.7).
+
+**What it would not say.** At n = 134 the pair cannot rank two retrievers that agree in outcome on most
+games; a non-significant delta is reported as "no resolved difference at this n", not as equivalence.

@@ -1009,6 +1009,90 @@ class CarriedTest(unittest.TestCase):
         self.assertIn("vs none not counted", printed)
 
 
+
+class PacksFixtureTest(unittest.TestCase):
+    """R432/R433: the fixture is the retriever's identity, and a packs arm is a pack arm like any other."""
+
+    def setUp(self):
+        self.paths = []
+
+    def tearDown(self):
+        for path in self.paths:
+            path.unlink(missing_ok=True)
+
+    def write(self, name: str, payload: dict) -> Path:
+        path = HERE / name
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        self.paths.append(path)
+        return path
+
+    def test_one_label_cannot_span_two_pack_fixtures(self):
+        # Two retrievers under one `packs@…` label would average two prompt-selection rules into one rate, the
+        # defect the bank digest refuses one field over.
+        left = self.write(
+            "packs-a.json",
+            {
+                "summary": summary("packs", arm_label="packs@cortex-bm25", packs_digest="aaaa1111", bank_digest="bbbb"),
+                "episodes": [episode("g1", True, pack_entries=1)],
+            },
+        )
+        right = self.write(
+            "packs-b.json",
+            {
+                "summary": summary("packs", arm_label="packs@cortex-bm25", packs_digest="cccc2222", bank_digest="bbbb"),
+                "episodes": [episode("g2", True, pack_entries=1)],
+            },
+        )
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed), self.assertRaises(SystemExit):
+            aggregate.load_slices([left, right])
+        self.assertIn("cannot span two pack fixtures", printed.getvalue())
+
+    def test_a_packs_arm_joins_its_control_and_reads_as_engaged(self):
+        treatment = self.write(
+            "packs-c.json",
+            {
+                "summary": summary("packs", arm_label="packs@cortex-bm25", packs_digest="aaaa1111", bank_digest="bbbb"),
+                "episodes": [
+                    episode("g1", True, digest="t1", pack_entries=1),
+                    episode("g2", False, digest="t2", pack_entries=1),
+                ],
+            },
+        )
+        control = self.write(
+            "packs-d.json",
+            {"summary": summary("none"), "episodes": [episode("g1", False), episode("g2", False, digest="t2")]},
+        )
+        grouped = aggregate.load_slices([treatment, control])
+        self.assertEqual(sorted(grouped), ["none", "packs@cortex-bm25"])
+        report = aggregate.engagement(
+            aggregate.tile(grouped["packs@cortex-bm25"], 2, "packs@cortex-bm25"),
+            aggregate.tile(grouped["none"], 2, "none"),
+        )
+        self.assertEqual(report["diverged"], 1)
+        self.assertEqual(report["helped"], 1)
+        counts = aggregate.carried(grouped["packs@cortex-bm25"])
+        self.assertIsNone(aggregate.empty_pack_reason("packs@cortex-bm25", counts))
+
+    def test_a_packs_arm_that_carried_nothing_is_refused_like_any_pack_arm(self):
+        counts = aggregate.carried([episode("g1", True, pack_entries=0), episode("g2", False, pack_entries=0)])
+        reason = aggregate.empty_pack_reason("packs@cortex-bm25", counts)
+        self.assertIn("empty pack in 2 of 2 games", reason)
+
+    def test_a_packs_digest_that_is_not_a_string_is_refused(self):
+        odd = self.write(
+            "packs-e.json",
+            {
+                "summary": summary("packs", arm_label="packs@cortex-bm25", packs_digest=7),
+                "episodes": [episode("g1", True)],
+            },
+        )
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed), self.assertRaises(SystemExit):
+            aggregate.load_slices([odd])
+        self.assertIn("packs_digest", printed.getvalue())
+
+
 class MainTest(unittest.TestCase):
     def setUp(self):
         self.paths = []
