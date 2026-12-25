@@ -6239,3 +6239,19 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **off-peak hold** - `not_before` on a dispatch: R427's wait step ran 07:59:32 -> 10:00:00 UTC so the
   paid sweep ran with the provider's normal rates (`usd_in_other_band` is the double-rate counterfactual,
   4.7564 against 2.3782).
+
+
+## R429 terms
+
+- **pro-aligned distillation** - a bank distilled from the target backbone's own `valid_seen` pass rather than
+  from another model's: R429's pro pass won 8/140 and yielded 3 entries (751 rendered characters), against the
+  flash pass's 76/140 and 4 entries (1,312).
+- **aligned contrast id** - `alfworld/anyline-vs-none-anyline@deepseek-v4-pro-aligned`: the same model and arms
+  as R427 with a different bank, so the id and the card key (`model|sample|aligned`) separate the two
+  134-game pro readings.
+- **chained backbone dispatch** - `alf_dispatch.py --train 140 --chain true --backbone deepseek-v4-pro`:
+  training, distillation and sweep in one run with the bank taken from that run's artefact; requires the
+  training step to read `ALFWORLD_MODEL`.
+- **five-minute dispatch poll** - the run listing can lag a `workflow_dispatch` by minutes (seven for R429);
+  the dispatcher now waits five minutes before saying no run appeared, and a dispatch is not re-posted while
+  the first may still be listed.

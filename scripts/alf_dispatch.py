@@ -448,14 +448,16 @@ def main(argv=None, token=None, call=call, sleep=time.sleep):
     before = {run["id"] for run in call("GET", f"/repos/{REPO}/actions/runs?per_page=10", token)["workflow_runs"]}
     call("POST", f"/repos/{REPO}/actions/workflows/{WORKFLOW}/dispatches", token, {"ref": "master", "inputs": inputs})
     print(f"[alf] dispatched inputs={json.dumps(inputs)}", flush=True)
-    for _ in range(12):
+    # GitHub's run listing can lag a dispatch by minutes (R429: seven minutes), and a read that stopped after
+    # sixty seconds called a live dispatch lost; five minutes is the wait before that sentence is printed.
+    for _ in range(60):
         sleep(5)
         runs = call("GET", f"/repos/{REPO}/actions/runs?per_page=10", token)["workflow_runs"]
         for run in runs:
             if run["id"] not in before and run["name"] == "alfworld":
                 print(f"[alf] run {run['id']} {run['status']} {run['html_url']}")
                 return 0
-    sys.stderr.write("dispatched, but no new run appeared; check the actions page\n")
+    sys.stderr.write("dispatched, but no new run appeared within five minutes; check the actions page before re-dispatching\n")
     return 1
 
 

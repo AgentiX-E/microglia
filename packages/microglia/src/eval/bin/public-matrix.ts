@@ -47,8 +47,10 @@ const ALFWORLD_R188 = 'eval/results/history/alfworld-r188-reading.json';
 const ALFWORLD_R323 = 'eval/results/history/alfworld-r323-reading.json';
 const ALFWORLD_R426 = 'eval/results/history/alfworld-r426-reading.json';
 const ALFWORLD_R427 = 'eval/results/history/alfworld-r427-reading.json';
+const ALFWORLD_R429 = 'eval/results/history/alfworld-r429-reading.json';
 const R426_RECORD = 'poc-public-matrix-r426';
 const R427_RECORD = 'poc-public-matrix-r427';
+const R429_RECORD = 'poc-public-matrix-r429';
 const R324_RECORD = 'poc-public-matrix-r324';
 const R381_RECORD = 'poc-public-matrix-r381';
 
@@ -761,6 +763,7 @@ const ALFWORLD_REQUIRED: Readonly<Record<string, readonly string[]>> = {
   [ALFWORLD_R323]: ['always-in@kind+anyline->none@anyline'],
   [ALFWORLD_R426]: ['always-in@anyline->none@anyline'],
   [ALFWORLD_R427]: ['always-in@anyline->none@anyline'],
+  [ALFWORLD_R429]: ['always-in@anyline->none@anyline'],
 };
 
 const ALFWORLD_PRO_COMMAND =
@@ -782,7 +785,15 @@ const ALFWORLD_R427_COMMAND =
 
 // The readings whose sweep covered one corpus section (134 held-out games) instead of both; each is
 // its own sample and no two-section entry may share its denominator.
-const SINGLE_SECTION: ReadonlySet<string> = new Set([ALFWORLD_R426, ALFWORLD_R427]);
+// R429 is the bank distilled from deepseek-v4-pro's own 140-game training pass and scored on the
+// same 134 held-out games; the command carries the chain, the training size, the backbone and the
+// off-peak hold, so the whole round is reproducible from the record.
+const ALFWORLD_R429_COMMAND =
+  "gh workflow run alfworld.yml -f train=140 -f chain=true -f arms='[\"none\",\"always-in\"]' " +
+  '-f parser=any-line -f backbone=deepseek-v4-pro -f not_before=10:00; ' +
+  'python3 eval/drivers/alfworld/aggregate.py (R429 reading-r429.json)';
+
+const SINGLE_SECTION: ReadonlySet<string> = new Set([ALFWORLD_R426, ALFWORLD_R427, ALFWORLD_R429]);
 
 function buildAlfworld(entries: readonly { readonly path: string; readonly raw: unknown }[], sources: MatrixSource[]): ContrastInput[] {
   const parsed: AlfEntry[] = [];
@@ -888,7 +899,12 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
   if (sample === 0) fail('ALFWorld readings carry no games');
 
   const cards = new Map<string, HarnessCard>();
-  const cardKey = (entry: AlfEntry): string => `${entry.model}|${String(entry.sample)}`;
+  // R429 shares R427's model and sample but not its bank, so it gets its own card: a card keyed only on
+  // model and sample would hand the aligned reading the R427 command.
+  const cardKey = (entry: AlfEntry): string =>
+    entry.path === ALFWORLD_R429
+      ? `${entry.model}|${String(entry.sample)}|aligned`
+      : `${entry.model}|${String(entry.sample)}`;
   for (const entry of parsed) {
     if (cards.has(cardKey(entry))) continue;
     cards.set(
@@ -912,7 +928,9 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
             ? ALFWORLD_R426_COMMAND
             : entry.path === ALFWORLD_R427
               ? ALFWORLD_R427_COMMAND
-              : entry.model === 'deepseek-flash'
+              : entry.path === ALFWORLD_R429
+                ? ALFWORLD_R429_COMMAND
+                : entry.model === 'deepseek-flash'
                 ? ALFWORLD_COMMAND
                 : ALFWORLD_PRO_COMMAND,
       }),
@@ -941,7 +959,14 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
       }).state;
       const baseId = `alfworld/${slug(reading.treatment)}-vs-${slug(reading.control)}`;
       contrasts.push({
-        id: entry.model === 'deepseek-flash' ? baseId : `${baseId}@${entry.model}`,
+        // R429 reuses R427's model and arms with a different bank (distilled on pro's own pass), so its
+        // id carries `-aligned`: two rows with one id would collide in the matrix.
+        id:
+          entry.model === 'deepseek-flash'
+            ? baseId
+            : entry.path === ALFWORLD_R429
+              ? `${baseId}@${entry.model}-aligned`
+              : `${baseId}@${entry.model}`,
         lane: 'alfworld',
         model: entry.model,
         contrast: `${reading.treatment} vs ${reading.control}`,
@@ -1027,19 +1052,30 @@ function buildRecord(name: string): PublicMatrixRecord {
   // reading on deepseek-v4-pro (its own Harness Card and the fourth ALFWorld contrast). R381 is
   // R324 plus the six lane arm rows the memory and lane dispatch records now support, with no gaps.
   // R427 adds the distilled bank's deepseek-v4-pro reading on the same 134 held-out games R426 used.
-  if (name === R324_RECORD || name === R381_RECORD || name === R426_RECORD || name === R427_RECORD) {
+  // R429 adds the pro-aligned distillation: the bank from deepseek-v4-pro's own valid_seen pass, scored
+  // on the same 134 held-out games, with its own card and contrast.
+  if (
+    name === R324_RECORD ||
+    name === R381_RECORD ||
+    name === R426_RECORD ||
+    name === R427_RECORD ||
+    name === R429_RECORD
+  ) {
     alfworldRaw.push({ path: ALFWORLD_R323, raw: readJson(ALFWORLD_R323) });
   }
-  if (name === R426_RECORD || name === R427_RECORD) {
+  if (name === R426_RECORD || name === R427_RECORD || name === R429_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R426, raw: readJson(ALFWORLD_R426) });
   }
-  if (name === R427_RECORD) {
+  if (name === R427_RECORD || name === R429_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R427, raw: readJson(ALFWORLD_R427) });
+  }
+  if (name === R429_RECORD) {
+    alfworldRaw.push({ path: ALFWORLD_R429, raw: readJson(ALFWORLD_R429) });
   }
   const alfworldContrasts = buildAlfworld(alfworldRaw, sources);
   const replayRaw = readJson(REPLAY_PATH);
   const dimensions = buildDimensions(replayRaw);
-  const laneArms = name === R381_RECORD || name === R426_RECORD || name === R427_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
+  const laneArms = name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
   return buildPublicMatrix({
     id: name,
     command:
@@ -1048,7 +1084,7 @@ function buildRecord(name: string): PublicMatrixRecord {
     arms: [...tau.arms, ...laneArms],
     contrasts: [...tau.contrasts, ...birdContrasts, ...birdFullContrasts, ...alfworldContrasts],
     dimensions,
-    gaps: name === R381_RECORD || name === R426_RECORD || name === R427_RECORD ? [] : GAPS,
+    gaps: name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD ? [] : GAPS,
   });
 }
 

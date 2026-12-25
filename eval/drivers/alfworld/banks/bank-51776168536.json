@@ -1,0 +1,66 @@
+{
+  "bill": {
+    "band": "off_peak",
+    "pricing": {
+      "card": "deepseek-rate-card",
+      "matches": true,
+      "pricedAs": "deepseek-flash"
+    },
+    "rates": {
+      "hit": 0.003,
+      "miss": 0.15,
+      "out": 0.6
+    },
+    "usd": 0.000939,
+    "usd_in_other_band": 0.001877
+  },
+  "calls": 1,
+  "cap": 20,
+  "elapsed_s": 1.5,
+  "entries": [
+    {
+      "text": "When the task requires using a tool or appliance (e.g., desklamp, sinkbasin, fridge), locate it early and note its position so you can return to it after acquiring the target object.",
+      "votes": 2
+    },
+    {
+      "text": "If a container is closed, open it before checking its contents; if an action like taking or using an object fails, retry the command once before moving on.",
+      "votes": 2
+    },
+    {
+      "text": "For multi-step tasks (e.g., clean/cool then place), complete each subgoal in order: acquire the object, perform the required transformation at the appropriate fixture, then deliver it to the final destination.",
+      "votes": 2
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "chunks": 1,
+    "critique_num": 8,
+    "episodes": 8,
+    "kinds": null,
+    "model": "deepseek-flash",
+    "prompt": "all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2",
+    "train_split": "eval_in_distribution"
+  },
+  "stats": {
+    "applied": 3,
+    "by_kind": {
+      "ADD": 3,
+      "AGREE": 0,
+      "EDIT": 0,
+      "REMOVE": 0
+    },
+    "culled": 0,
+    "empty_replies": 0,
+    "operations": 4,
+    "peak": 3,
+    "rejected": 1,
+    "retries": 0
+  },
+  "usage": {
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 5614,
+    "completion_tokens": 161,
+    "prompt_tokens": 5614
+  }
+}

@@ -3919,3 +3919,54 @@ this dispatch. A third model needs a second provider credential, which the lane 
 **Ceiling.** <= CNY 30 (forecast CNY 25-28): the 140-game pro training pass is one arm at R427's measured pro rate
 (USD 1.2632 for 134 games -> ~USD 1.32), the ten-call distillation is the default flash model (USD 0.0134 in
 R169), and the 134-game two-arm pro sweep is R427's measured CNY 17.1230 at off-peak.
+
+# R429 readback (run 51776168536, 25 Dec) - +0.00pp; pro's own training pass won 8 of 140, the distilled bank moved nothing
+
+The chained run (commit `1e60da70`, dispatched 11:14:11 UTC, finished 12:54 UTC, every job green) trained
+`deepseek-v4-pro` on the 140 `valid_seen` games, distilled the bank with the same prompt, and swept 134 held-out
+games on the same backbone. Reading `eval/results/history/alfworld-r429-reading.json` (sha256
+`7ab9080fa6d661e20d279e1f48173f13f0a2871da08ad5a4e10511ee2e78c78e`), bank
+`eval/drivers/alfworld/banks/bank-51776168536.json` (sha256
+`36ff8caf17ab4db32930c3dcc20b27b80141c2174909c72e249e3c65c691d327`):
+
+**What the training pass produced.** 8 won episodes out of 140 driven (train shards 2, 3, 1, 2; 5.71%), distilled
+in 1 critique into **3 entries, 546 characters raw / 751 rendered** (cap 20; 4 operations parsed, 3 applied, 1
+rejected; identity `substring`; distiller model `deepseek-flash`). R426's flash pass had won 76 of 140 and yielded
+4 entries / 1,312 rendered characters. The bank is a shorter block, so a comparison to R427's bank is bounded by
+length as well as by the draw.
+
+| | `none@anyline` | `always-in@anyline` |
+| --- | ---: | ---: |
+| wins | 6 / 134 (4.48%) | 6 / 134 (4.48%) |
+| calls | 6,466 | 6,477 |
+| USD | 1.2128 | 1.1460 |
+| CNY per game | 0.0652 | 0.0616 |
+
+Paired delta **+0.00 pp**, bootstrap 95% CI **[-4.48, +3.73]**, p = 1.0, MDE 5.91 pp, discordant 4 treatment-only
+and 4 control-only, engagement 133/134 (99.25%) with harm share 3.01% (4/133) and helped 4/133 (3.01%). By kind:
+`cool` 2/21 vs 0/21, `examine` 3/18 vs 5/18, `heat` 1/23 vs 1/23, `clean` 0/31 vs 0/31, `put` 0/24 vs 0/24,
+`puttwo` 0/17 vs 0/17. By strata: hard 4/128 vs 0/128 (+3.12 pp), easy 2/6 vs 6/6 (-66.67 pp). Bill: training
+$1.1892 over 6,709 calls (CNY 8.5623), distillation $0.000939 (CNY 0.0068), sweep $2.3587 over 12,943 calls
+(CNY 16.9828) = **$3.5489, CNY 25.5520** total, under the registered CNY 30 ceiling (forecast CNY 25-28), all in
+the off-peak band. `measured-effects.json` carries the row; `poc-public-matrix-r429.json` carries the contrast
+`alfworld/anyline-vs-none-anyline@deepseek-v4-pro-aligned` (9 arms / 14 contrasts / QCRI 23/23 / gaps 0).
+
+**Predictions, graded.** 1 **refuted**: delta +0.00 pp against the registered +15 pp bar and the interval covers
+0 (p = 1.0). 2 **refuted**: treatment 4.48% is far below the 25% bar. 3 confirmed: engagement 99.25% >= 70%,
+harm share 3.01% <= 25%.
+
+**Pre-dispatch fixes this round required.** The workflow's training step read no backbone, so a chained
+backbone dispatch would have trained on flash under a pro label; it now carries `ALFWORLD_MODEL: ${{ inputs.backbone }}`
+with the provider-prefix refusal, and `test_cli.py` asserts every step that drives a model pass names the variable.
+`alf_dispatch.py` refused `--backbone` with `--chain` because its guard read `--sweep or --games`; it now accepts
+`--chain` (`test_alf_dispatch.py`). The run listing lagged the dispatch by seven minutes, the first dispatch's
+60-second poll reported no run, and a second POST produced a duplicate run `51776482304`; it was cancelled at
+11:22:34 UTC with all four training shards stopped at `Initializing AlfredTWEnv...` before any model call (zero
+cost), and the poll now waits five minutes before declaring a dispatch lost.
+
+**What the row buys.** The pro-aligned flywheel is a null at a tighter resolution than R427: R427's flash-distilled
+bank read +8.96 pp on pro (MDE 9.81 pp) and this pro-distilled bank read +0.00 pp (MDE 5.91 pp). The bank was
+distilled from 8 winning trajectories where the flash pass had 76 - the pro lane's own unprompted win rate (8/140 =
+5.71%) is itself close to the held-out control (4.48%), leaving the flywheel almost nothing to learn from. It is
+not a paired contrast against R427 or R323 (different bank, different round); the paired contrast is against
+`none` inside this dispatch.

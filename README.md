@@ -1916,6 +1916,8 @@ adopted arm is not bought twice: `AssembleOptions` has no free-text pack hook, t
 CNY 32.66, and the remaining knowledge-update errors sit below cortex's six-question detectability floor.
 The record is `eval/results/history/cortex-gain-r428.json`; zero calls, CNY 0.
 
+**Does a bank distilled from `deepseek-v4-pro`'s own pass move that model? (R429).** No: **6/134 vs 6/134 (4.48%), paired +0.00pp [-4.48, +3.73], p = 1.0**, MDE 5.91pp, discordant 4/4, harm share 3.01%, engagement 99.25%. The 140-game pro training pass won only **8 episodes (5.71%)**, distilled into 3 entries / 751 rendered characters (the flash pass had won 76 and yielded 4 / 1,312), so the flywheel had almost nothing to learn from and the shorter bank moved nothing. Chained dispatch (train -> distill -> sweep) on one commit, $3.5489 = **CNY 25.5520** all off-peak (ceiling CNY 30). Two of three registered predictions refuted; the contrast `alfworld/anyline-vs-none-anyline@deepseek-v4-pro-aligned` is `UNRESOLVED noise=unresolved` in `poc-public-matrix-r429.json` with its own card. The reading is `eval/results/history/alfworld-r429-reading.json`; the bank is `banks/bank-51776168536.json`.
+
 **Does the distilled bank transfer to a second backbone? (R427).** Partly, and below this lane's resolution.
 On `deepseek-v4-pro` the same `bank-44754440122.json` reads **18/134 (13.43%) against 6/134 (4.48%)**,
 paired **+8.96pp [2.24, 15.67], p = 0.0118**, MDE 9.81pp, harm share 3.76%, engagement 99.25%, bill CNY

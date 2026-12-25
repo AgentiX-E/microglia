@@ -3064,3 +3064,38 @@ round).
 noise 3/4/6, 60/63 dimensions, gaps 0, $12.9391 = CNY 93.1619, 101,216 calls) whose contrast
 `alfworld/anyline-vs-none-anyline@deepseek-v4-pro` carries its own 134-game card; `poc-public-matrix-r426`
 and the earlier matrices remain byte-reproducible. Cumulative committed record spend CNY 176.3071.
+
+
+## R429 - the pro-aligned distilled bank: +0.00pp; pro's own training pass won 8 of 140
+
+**What was measured.** R427's flash-distilled bank read +8.96pp on `deepseek-v4-pro` (MDE 9.81pp). R429 held
+the distillation fixed (same prompt, `distill.py` default `deepseek-flash`, cap 20, critique-num 8, identity
+`substring`, reader `any-line`, arms `none` + `always-in`, 134 held-out games) and moved only the trajectories:
+a chained 140-game `valid_seen` pass driven by `deepseek-v4-pro` (run 51776168536, commit `1e60da70`, 11:14 ->
+12:54 UTC, all jobs green, off-peak).
+
+| arm | wins | rate | calls | USD | CNY per game |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `none@anyline` | 6/134 | 0.0448 | 6,466 | 1.2128 | 0.0652 |
+| `always-in@anyline` | 6/134 | 0.0448 | 6,477 | 1.1460 | 0.0616 |
+
+Paired delta **+0.00pp** [-4.48, +3.73], p = 1.0, MDE 5.91pp, discordant 4 treatment-only / 4 control-only,
+engagement 99.25% (133/134), harm share 3.01% (4/133), helped 3.01% (4/133). Kinds: `cool` 2/21 (0/21),
+`examine` 3/18 (5/18), `heat` 1/23 (1/23), `clean` 0/31 (0/31), `put` 0/24 (0/24), `puttwo` 0/17 (0/17);
+strata hard 4/128 vs 0/128 (+3.12pp), easy 2/6 vs 6/6 (-66.67pp). Bank: distilled from **8 won episodes of
+140** (shards 2/3/1/2; 5.71%) in 1 critique into **3 entries, 546 raw / 751 rendered characters** (4 operations
+parsed, 3 applied, 1 rejected), against R426's 76 won episodes -> 4 entries / 1,312 rendered characters. Bill:
+training $1.1892 / 6,709 calls (CNY 8.5623), distillation $0.000939 (CNY 0.0068), sweep $2.3587 / 12,943 calls
+(CNY 16.9828) = **$3.5489 / CNY 25.5520**, under the CNY 30 ceiling.
+
+**Predictions.** 1 refuted (0.00pp against the +15pp bar, CI covers 0); 2 refuted (4.48% against the 25% bar);
+3 confirmed (engagement, harm). The pro lane's unprompted win rate (8/140 = 5.71%) is close to its held-out
+control (4.48%), so the aligned flywheel had eight trajectories to learn from; the result is a null at a
+tighter resolution than R427 (MDE 5.91pp against 9.81pp), not a contrast against R427 or R323.
+
+**Artefacts.** `eval/results/history/alfworld-r429-reading.json` (sha256 `7ab9080f...c78e`),
+`banks/bank-51776168536.json` (sha256 `36ff8caf...d327`), `measured-effects.json` row R429,
+`poc-public-matrix-r429.json` (9 arms, 14 contrasts, QCRI 23/23, noise 3/5/6, 60/63 dimensions, gaps 0,
+$15.2978 = CNY 110.1445, 114,159 calls) with contrast
+`alfworld/anyline-vs-none-anyline@deepseek-v4-pro-aligned`; `r426`/`r427` and earlier matrices stay
+byte-reproducible. Cumulative committed record spend CNY 201.8591.

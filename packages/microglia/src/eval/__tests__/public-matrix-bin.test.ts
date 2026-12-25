@@ -20,6 +20,7 @@ const ALF_R188 = 'eval/results/history/alfworld-r188-reading.json';
 const ALF_R323 = 'eval/results/history/alfworld-r323-reading.json';
 const ALF_R426 = 'eval/results/history/alfworld-r426-reading.json';
 const ALF_R427 = 'eval/results/history/alfworld-r427-reading.json';
+const ALF_R429 = 'eval/results/history/alfworld-r429-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -1269,6 +1270,77 @@ function r427Workspace(mutate: (doc: Record<string, any>) => void = () => undefi
   for (const [path, doc] of Object.entries(docs)) writeAt(source, path, doc);
   return { out, source };
 }
+
+const R429_DOC: Record<string, any> = {
+  bill: { usd: 0.6, calls: 600 },
+  readings: [
+    {
+      model: 'deepseek-v4-pro',
+      treatment: 'always-in@anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'always-in@anyline': 6, 'none@anyline': 6 },
+      rate: { 'always-in@anyline': 6 / 134, 'none@anyline': 6 / 134 },
+      paired: { delta: 0.0, ci_low: -0.0448, ci_high: 0.0373, p_two_sided: 1.0, seed: 20261120 },
+      mde: 0.0591,
+      discordant: { total: 8, treatment_only: 4, control_only: 4 },
+    },
+  ],
+};
+
+function r429Workspace(mutate: (doc: Record<string, any>) => void = () => undefined): { out: string; source: string } {
+  const fx = fixture();
+  fx.alfworld[ALF_R323] = R323_DOC;
+  fx.alfworld[ALF_R426] = JSON.parse(JSON.stringify(R426_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R427] = JSON.parse(JSON.stringify(R427_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R429] = JSON.parse(JSON.stringify(R429_DOC)) as Record<string, any>;
+  mutate(fx.alfworld[ALF_R429]!);
+  const { out, source } = workspace(fx);
+  const docs = laneRecords();
+  for (const [path, doc] of Object.entries(docs)) writeAt(source, path, doc);
+  return { out, source };
+}
+
+describe('the R429 public matrix', () => {
+  it('carries the pro-aligned distilled bank as its own single-section card and recomputes', async () => {
+    const { out, source } = r429Workspace();
+    const name = 'poc-public-matrix-r429';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    const row = record['contrasts'].find((item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline@deepseek-v4-pro-aligned');
+    expect(row).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-v4-pro',
+      candidateArm: 'always-in@anyline',
+      baselineArm: 'none@anyline',
+      verdict: 'UNRESOLVED',
+      noise: { state: 'unresolved' },
+      cost: { tasks: 134 },
+    });
+    expect(row.card).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-v4-pro',
+      sample: 134,
+      split: 'eval_out_of_distribution valid_unseen (134 games)',
+    });
+    expect(row.card.command).toContain('chain=true');
+    expect(row.card.command).toContain('backbone=deepseek-v4-pro');
+    expect(row.qcri.ok).toBe(true);
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+  });
+
+  it('refuses a reading whose wins disagree with its own denominator', async () => {
+    const { out, source } = r429Workspace((doc) => {
+      doc['readings'][0]['wins'] = { 'always-in@anyline': 7, 'none@anyline': 6 };
+      doc['readings'][0]['rate'] = { 'always-in@anyline': 7 / 134, 'none@anyline': 6 / 134 };
+    });
+    const result = await runAsync(['--record', 'poc-public-matrix-r429', '--write'], out, source);
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/rate|wins|disagree/i);
+  });
+});
 
 describe('the R427 public matrix', () => {
   it('carries the distilled bank on both backbones as separate cards and recomputes', async () => {

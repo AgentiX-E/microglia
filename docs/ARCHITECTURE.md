@@ -10963,3 +10963,16 @@ R426), so `poc-public-matrix-r427` carries the flash and pro cards side by side 
 contrast id suffixed `@deepseek-v4-pro`. The reading is +8.96pp [2.24, 15.67], p = 0.0118, MDE 9.81pp:
 the CI excludes zero while the effect sits under the lane's resolution, so the verdict is `UNRESOLVED`
 with `noise=unresolved`, not `BENEFIT`. The matrix is checked in `pnpm check` and `host-arms.yml`.
+
+
+## R429 - the pro-aligned bank, its own card key, and the backbone on the training step
+
+R429 is the first chained dispatch that names a backbone: the workflow's `distill-train` step now carries
+`ALFWORLD_MODEL` from `inputs.backbone` with the provider-prefix refusal (it read no backbone before, so a
+chain would have trained on flash under a pro label), and `alf_dispatch.py` accepts `--backbone` with
+`--chain` (its guard read `--sweep or --games`). The matrix builder treats R429 as a third `SINGLE_SECTION`
+entry; because it shares R427's model and sample, its contrast id is suffixed
+`@deepseek-v4-pro-aligned` and its card key adds `|aligned`, so two 134-game pro cards do not collapse into
+one command string. The reading is +0.00pp [-4.48, +3.73], p = 1.0, MDE 5.91pp: `UNRESOLVED noise=unresolved`.
+The dispatch script's run poll now waits five minutes before reporting a lost dispatch (the listing lagged
+R429's POST by seven minutes).

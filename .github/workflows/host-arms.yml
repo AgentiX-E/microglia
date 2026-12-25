@@ -321,6 +321,12 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-v4-pro delta=8.96pp [2.24, 15.67] p=0.0118 mde=9.81pp UNRESOLVED noise=unresolved' "$RUNNER_TEMP/matrix-r427.txt"
           pnpm microglia eval --record poc-public-matrix-r427 | tee "$RUNNER_TEMP/eval-r427.txt"
           grep -qF '[eval] poc-public-matrix-r427 lanes=9 arms=9 contrasts=13 cards=14 qcri=22/22 cost=$12.9391 (CNY 93.1619) calls=101216' "$RUNNER_TEMP/eval-r427.txt"
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r429
+          pnpm eval:public-matrix -- --record poc-public-matrix-r429 | tee "$RUNNER_TEMP/matrix-r429.txt"
+          grep -qF '[matrix] poc-public-matrix-r429 arms=9 contrasts=14 qcri=23/23 noise=3/5/6 dimensions=60/63 gaps=0 cost=$15.2978 (CNY 110.1445) calls=114159' "$RUNNER_TEMP/matrix-r429.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-v4-pro-aligned delta=0.00pp [-4.48, 3.73] p=1.0000 mde=5.91pp UNRESOLVED noise=unresolved' "$RUNNER_TEMP/matrix-r429.txt"
+          pnpm microglia eval --record poc-public-matrix-r429 | tee "$RUNNER_TEMP/eval-r429.txt"
+          grep -qF '[eval] poc-public-matrix-r429 lanes=9 arms=9 contrasts=14 cards=15 qcri=23/23 cost=$15.2978 (CNY 110.1445) calls=114159' "$RUNNER_TEMP/eval-r429.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

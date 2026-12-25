@@ -780,6 +780,31 @@ class PollTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("no new run appeared", err)
 
+    def test_a_run_indexed_late_is_still_found_and_not_considered_absent(self):
+        """GitHub's run listing lags the dispatch by minutes, and a minute's poll called that absent.
+
+        R429's dispatch at 11:14:11 UTC returned 204 and the run was not listed for seven minutes; a poll that
+        stopped after twelve five-second reads declared it lost, and a second POST was made by hand, producing a
+        duplicate run that had to be cancelled. The read loop now waits five minutes before saying so.
+        """
+        state = {"listed": 0}
+
+        def call(method, path, token, body=None):
+            if method == "POST":
+                return {}
+            if path.endswith("/git/ref/heads/master"):
+                return {"object": {"sha": "a" * 40}}
+            if "ci.yml/runs" in path:
+                return {"workflow_runs": [{"head_sha": "a" * 40, "status": "completed", "conclusion": "success"}]}
+            state["listed"] += 1
+            if state["listed"] <= 15:
+                return {"workflow_runs": [{"id": 1, "name": "alfworld"}]}
+            return {"workflow_runs": [{"id": 2, "name": "alfworld", "status": "queued", "html_url": "late"}]}
+
+        code, out, _ = self.run_main(call)
+        self.assertEqual(code, 0)
+        self.assertIn("run 2", out)
+
 
 class BoundaryTest(unittest.TestCase):
     """The ends of the two numeric knobs, which are accepted rather than clamped."""

@@ -61,6 +61,16 @@
     "round": "R427",
     "games": 134,
     "p": 0.0118
+  },
+  {
+    "bank": "eval/drivers/alfworld/banks/bank-51776168536.json",
+    "rendered_chars": 751,
+    "delta_pp": 0.0,
+    "quantity": "bank vs no bank, one dispatch",
+    "comparison": "the pro-aligned distilled bank against `none`, R429, 134 held-out games on deepseek-v4-pro, 4 against 4 discordant, p = 1.0",
+    "round": "R429",
+    "games": 134,
+    "p": 1.0
   }
 ],
   "kinds": {
