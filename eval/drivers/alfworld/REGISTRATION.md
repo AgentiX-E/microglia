@@ -3747,7 +3747,7 @@ backbones and larger on the weaker one, while the weaker backbone stays far belo
 The easy-stratum harm (−5 games) is the first cross-backbone warning that the pack is scoped to failure modes and is
 read by games that already succeed; it is the next mechanism question, not a refutation of the pooled gain.
 
-# R426 — the flywheel's own bank, at the resolution the 274-game split can buy
+# R426 — the flywheel's own bank, on the published channel
 
 **Registered** 25 Dec, before the dispatch. The two published gains on this lane — R186's +24.45pp
 (deepseek-flash) and R323's +37.96pp (deepseek-v4-pro) — are carried by `banks/bank-putscope-2.json`, a
@@ -3755,27 +3755,32 @@ read by games that already succeed; it is the next mechanism question, not a ref
 **distilled from won episodes** (`distill.py`) is the product, and the published table has never carried a
 line for it.
 
-What already exists at 134 games: replicate A (run `44754440122`, bank distilled from 76 won episodes of
-`eval_in_distribution`) read +14.18pp, and replicate B (`44754650978`, 6 rules from 82 won) read +14.93pp,
-both on the default reader. Neither is a 274-game reading and neither is on the `any-line` channel every
-published row now uses. This registration buys the missing row: the same committed bank on the full split.
+What already exists: replicate A (run `44754440122`, bank distilled from 76 won episodes of
+`eval_in_distribution`) read +14.18pp at 134 held-out games on the **default** reader, next to replicate B's
++14.93pp. Neither is on the `any-line` channel every published row now uses, and only replicate A's bank was
+committed (`banks/bank-44754440122.json`), so this registration buys the one missing cell: the committed
+distilled bank under the published harness.
+
+**Why 134 and not 274.** `alf_dispatch.py` refuses `--split eval_in_distribution` for a bank whose
+provenance names that section: a bank distilled on `valid_seen` cannot be scored on `valid_seen`. A 274-game
+read is therefore unavailable for a distilled bank by construction, and the held-out 134 is the whole
+legitimate split for it.
 
 **Design.** Bank `banks/bank-44754440122.json` (4 entries, 1,103 text characters, sha256
 `b3e0b1eb29ca6a05fe2334aae26b6e6c6c2a2b93a951f1d6fd89f718b0dd8992`; untagged, so no `--gate-kind`), arms
-`["none","always-in"]`, reader `any-line` (the channel of R183/R186/R323), `max_steps` 50, default bank cap 20.
-Two sweeps in one pair of dispatches: `eval_out_of_distribution` (134) and `eval_in_distribution` (140), so
-the pooled reading is **274 games**. No fresh distillation, no new bank.
+`["none","always-in"]`, reader `any-line` (the channel of R183/R186/R323), `max_steps` 50, default bank cap 20,
+one sweep over `eval_out_of_distribution` (134 games). No fresh distillation, no new bank.
 
 **Predictions (before the money).**
 
 | # | registered | refuted if |
 | --- | --- | --- |
-| 1 | pooled delta >= +10pp and the 95% CI excludes 0 | the interval covers 0: the distilled bank does not pay at n=274, and the published row stays hand-written |
-| 2 | both sections are positive | the gain lives in one section only: the statement is scoped to that section |
-| 3 | engagement >= 70% and harm share <= 25% | harm share above 25%: the bank is not shippable whatever the pooled delta |
+| 1 | delta >= +8pp and the 95% CI excludes 0 | the interval covers 0: the distilled bank does not pay on the published channel, and the published row stays hand-written |
+| 2 | engagement >= 70% and harm share <= 25% | harm share above 25%: the bank is not shippable whatever the pooled delta calls it |
+| 3 | the pooled delta is smaller than R199's +14.18pp (reference reader) | a larger delta: the `any-line` reader does not compress the bank's contribution the way the higher control rate predicts |
 
 **What it cannot say.** A cross-dispatch difference against the hand-written bank is not a contrast (the
 control moved 8–11 wins between identical dispatches, and 5 games on 274 is this lane's measured draw
 movement), so a distilled-vs-written comparison needs a paired dispatch and is not claimed here.
 
-**Ceiling.** <= CNY 10; forecast CNY 5–6 from R183 (2 arms x 274 games, `any-line`, CNY 5.90).
+**Ceiling.** <= CNY 5; forecast CNY 2–3 from R183 (2 arms x 134 games, `any-line`).
