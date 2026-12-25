@@ -10786,3 +10786,53 @@ recorded labels; `bestRefinementDelta` is compared with `refinementHeadroomShare
 gain. `--derive` writes `eval/fixtures/memory-locomo-read-policy-residual-gate.json`; `--check`
 rebuilds `poc-memory-locomo-read-policy-residual-gate-r420` byte for byte. The module and its
 record tests cover 100/100/100/100.
+
+
+## R421 - Read-policy headroom gate: zero-call evidence-visibility accounting for the 667 flagged rows
+
+`eval/memory-locomo-read-policy-headroom-gate.ts` (schema
+`microglia.memory-locomo-read-policy-headroom-gate/1`, metric
+`memory-locomo-read-policy@evidence-headroom/1`) replays the R418 flags and asks, for the 87
+policy losses, whether the gold answer stems are visible in the rendered pack and in the
+evidence windows the check and rescue stages actually read. Visibility is computed with the
+product stemmer: a row's gold stems match a window when any gold stem equals a stem of the
+selected turn text. Current limits are two turns at 400 characters; the wider trial registered
+for R422 is four turns at 300 characters, any speaker for the check and named-only for the
+rescue. The probe plan prices the 434 R418 abstained rows through the product prompt builders:
+434 check prompts plus at most 434 rescue prompts, 868 calls, worst case CNY 2.4947 at peak
+rates, expected CNY 0.40-0.90, inside a 900-call / CNY 3 ceiling. Readings publish the
+stratum counts (loss 87, gain 251, abstained answerable wrong 72, released 144, outside 89),
+gold-pack visibility (81 of 87), current visibility (check 31, rescue 25, either 36), wider
+visibility (check 38, rescue 47, either 53), the newly exposed rows (check 7, rescue 22, either
+17), the rows still unseen even wider (34) and the pre-registered thresholds (losses <= 77 to
+qualify as precision-candidate, <= 43 for the halving target). `--derive` writes
+`eval/fixtures/memory-locomo-read-policy-headroom-gate.json`; `--check` rebuilds
+`poc-memory-locomo-read-policy-headroom-gate-r421` byte for byte. The module and its record
+tests cover 100/100/100/100.
+
+
+## R422 - Evidence-widened read-probe gate: wider evidence recovers 27 losses for 3 gains
+
+`eval/memory-locomo-read-policy-evidence-gate.ts` (schema
+`microglia.memory-locomo-read-policy-evidence-gate/1`, metric
+`memory-locomo-read-policy@evidence-widened-probe/1`; probe schema
+`microglia.memory-locomo-read-policy-evidence-probe/1`, metric
+`memory-locomo-read-policy@evidence-probe/1`) owns the wider evidence selection and the gate.
+`selectPolicyEvidence` ranks pack turns by shared stemmed question words after participant name
+stems are removed, keeps only turns with positive overlap, ties by document order, optionally
+restricts to the named participant's turns, and truncates to the registered four turns x 300
+characters. The probe record stores each reply, prompt digest, tokens, band and call count;
+totals, ceiling and plan verdicts recompute from items. The gate joins the 434 re-probed rows
+with the 233 untouched flagged rows into the 667-row policy, prices the paired 2x2 against
+staged and base, checks nine criteria and yields `promote`, `precision-candidate` or `hold`.
+The paid probe ran as workflow run `51722023817`: 864 calls, 434 check + 430 rescue items,
+40 supported / 824 unsupported / 0 unparsed, USD 0.0388 = CNY 0.2794 all off-peak. The price
+is final 1,219/1,986 = 0.6138 (+24 over staged, +188 over base): losses 60 (from 87), gains 248
+(from 251), paired vs staged 27 new-only / 3 staged-only (p=8.43e-6), per-category loss shares
+all inside 0.20 (cat1 0.1034, cat2 0.041, cat3 0.1724, cat4 0.0541). Decision:
+`precision-candidate`, failing `lossesHalved` (60 > 43) and `perCategoryNetNonNegative`
+(cat1 -12, cat2 -8, cat3 -5, cat4 -35, cat5 +248). `--derive` writes
+`eval/fixtures/memory-locomo-read-policy-evidence-gate.json`; `--check` rebuilds
+`poc-memory-locomo-read-policy-evidence-gate-r422` byte for byte, and `--check-probe` replays
+every prompt digest, label and total from the stored replies. The module and record tests cover
+100/100/100/100.

@@ -11,8 +11,8 @@
  * Before paying for a wider-evidence probe, this gate asks with no model call:
  *
  *   - how much evidence the two stages currently see versus what the wider selection would see
- *     (top four turns, 300 characters each: any speaker for the check, named speaker for the
- *     rescue);
+ *     (top four turns, 300 characters each, any speaker for the check and the named speaker for
+ *     the rescue);
  *   - whether the answer's stemmed content words are already visible to the stages on the loss
  *     stratum: 31 rows in the check evidence and 25 in the rescue evidence, against 81 whose pack
  *     contains the gold words and 47 whose wider rescue evidence would contain them;

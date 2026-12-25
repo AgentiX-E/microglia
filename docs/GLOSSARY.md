@@ -6137,3 +6137,37 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **lexical attestation** - the share of a reply's content stems that appear in the rendered pack
   (`attestFull`) or in the rescue evidence (`replyInRescue`); it separates neither the 87 policy
   losses from the 251 policy gains (79/87 and 224/251 fully attested).
+
+
+## R421 terms
+
+- **evidence headroom** - the count of policy losses whose gold stems appear in a candidate
+  evidence window though the staged policy never read it; R421 finds 17 of 87 losses newly
+  visible when the two stages widen from two turns / 400 characters to four turns / 300.
+- **gold pack visibility** - whether any gold answer stem equals a stem of the rendered pack;
+  81 of the 87 R418 policy losses pass, and none of the 251 policy gains do (category 5 has no
+  gold answer words).
+- **wider probe plan** - the registered R422 dispatch over the 434 abstained rows: 868 calls at
+  most, CNY 2.4947 worst case at peak rates, CNY 0.40-0.90 expected, inside a 900-call / CNY 3
+  ceiling.
+- **precision-candidate threshold** - the pre-registered bar for R422: staged losses <= 77,
+  every answerable category loss share <= 0.20, exact McNemar p < 0.001 versus base, net gain
+  >= 164, and losses <= 43 for the halving target.
+
+
+## R422 terms
+
+- **wider evidence selection** - the pure ranker that scores pack turns by shared stemmed
+  question words after removing participant name stems, keeps positive overlap only, and keeps
+  the top four turns truncated to 300 characters; `selectWiderCheckEvidence` allows any speaker
+  and `selectWiderRescueEvidence` restricts to the question's named participant.
+- **evidence probe** - the paid 434-row re-read of the R418 abstained rows under a 900-call /
+  CNY 3 ceiling; run 51722023817 made 864 calls for CNY 0.2794 all off-peak with 40 supported,
+  824 unsupported and 0 unparsed labels.
+- **precision-candidate** - the R422 decision when every criterion holds except either
+  `lossesHalved` or `perCategoryNetNonNegative`; R422 lands at 1,219/1,986 with losses 60,
+  gains 248, 27 new-only vs 3 staged-only (p=8.43e-6) and all four answerable categories still
+  net-negative, so the default read policy stays opt-in.
+- **answerable loss share** - the count of answerable losses in a category divided by that
+  category's base-correct count; R422's are 0.1034 (cat1), 0.041 (cat2), 0.1724 (cat3) and
+  0.0541 (cat4), all at or below the registered 0.20 bound.

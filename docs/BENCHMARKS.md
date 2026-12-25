@@ -2837,3 +2837,65 @@ is a rubric or evidence-selection problem for a paid probe, not a flag-threshold
 `eval/fixtures/memory-locomo-read-policy-residual-gate.json` and
 `eval/results/poc-memory-locomo-read-policy-residual-gate-r420.json` recompute byte for byte; all
 15 verdicts hold.
+
+
+## R421 - Read-policy headroom gate: 17 losses sit in wider evidence, probe priced at CNY 2.4947 worst case
+
+R421 accounts for the evidence the two read stages never see, with no model call
+(`eval/memory-locomo-read-policy-headroom-gate.ts`, schema
+`microglia.memory-locomo-read-policy-headroom-gate/1`, metric
+`memory-locomo-read-policy@evidence-headroom/1`). Of the 87 policy losses, 81 carry gold stems
+inside the rendered pack; the current two-turn / 400-character windows expose 31 via the check,
+25 via the rescue and 36 via either. Widening both stages to four turns / 300 characters - any
+speaker for the check, named speaker only for the rescue - exposes 38 / 47 / 53, so 17 losses
+that are currently invisible become visible (7 through the check, 22 through the rescue, 17
+through either). Thirty-four losses remain outside even the wider selection. The 251 gains
+have no gold stems in the pack at all (category 5 carries no gold answer), so no evidence
+change can classify them by lexical match and the wider probe is a precision test on the
+abstained rows, not a full re-dispatch.
+
+The registered probe plan covers the 434 R418 abstained rows: 434 check prompts plus at most
+434 rescue prompts (868 calls), worst case CNY 2.4947 at peak rates, expected CNY 0.40-0.90,
+inside the 900-call / CNY 3 ceiling. Pre-registered thresholds for R422: a `precision-candidate`
+needs staged loss count <= 77 (ten losses recovered), <= 43 for the halving target, at most 20%
+loss share per answerable category, exact McNemar p < 0.001 against base and net gain >= 164
+over base. `eval/fixtures/memory-locomo-read-policy-headroom-gate.json` and
+`eval/results/poc-memory-locomo-read-policy-headroom-gate-r421.json` recompute byte for byte;
+all 9 verdicts hold.
+
+
+## R422 - Evidence-widened read probe: 27 losses recovered for 3 gains, precision-candidate at 0.6138
+
+R422 widens both read stages from two turns x 400 characters to four turns x 300 characters
+(check any speaker, rescue named speaker only) on the 434 R418 abstained rows while keeping the
+product prompt wording and parser unchanged
+(`eval/memory-locomo-read-policy-evidence-gate.ts`, schema
+`microglia.memory-locomo-read-policy-evidence-gate/1`, metric
+`memory-locomo-read-policy@evidence-widened-probe/1`). The paid probe (workflow run
+`51722023817`, `memory-locomo-read-policy-evidence.yml`, ceiling 900 calls / CNY 3) spent 864
+calls (434 check, 430 rescue; 4 check rows were supported and skipped rescue) with 245,481
+prompt / 512 cached / 3,416 completion tokens, USD 0.0388 = CNY 0.2794, entirely off-peak;
+labels were 40 supported, 824 unsupported, 0 unparsed, and every replay verdict held.
+
+On the 667-row policy the wider evidence scores 1,219/1,986 = 0.6138: +24 over staged 1,195
+(+1.2085pp) and +188 over base 1,031 (+9.4663pp). Losses fall from 87 to 60 and gains from 251
+to 248; the paired staged comparison is 1,192 both, 27 new-only, 3 staged-only, 400 both-wrong,
+exact McNemar p=8.43e-6, and against base 971 both, 248 new-only, 60 staged-only, 707 both-wrong,
+p=2.64e-28. Category readings: cat1 116->104 (-12), cat2 195->187 (-8), cat3 29->24 (-5),
+cat4 647->612 (-35), cat5 44->292 (+248, three below staged 295). Every answerable loss share
+stays within the 20% bound (0.1034, 0.041, 0.1724, 0.0541), so `answerableHarmBounded` holds.
+
+The registered decision is `precision-candidate`: `probeCeilingRespected`, `unparsedWithinBound`,
+`beatsStaged`, `lossesReduced`, `answerableHarmBounded`, `mcnemarSignificantVsBase` and
+`netGainAtLeastStaged` hold, while `lossesHalved` (60 > 43) and `perCategoryNetNonNegative`
+(cat1-4 remain net-negative because every abstention there is a loss while gains only arise
+from category 5) fail. The default read policy therefore stays opt-in. The wider evidence adds
+27 recovered losses at the cost of 3 lost gains, so its precision is high; the remaining 60
+losses are 35 cat4, 12 cat1, 8 cat2 and 5 cat3, and the next step is a rubric or evidence
+signal that avoids answerable abstentions rather than widening the window further.
+
+`eval/fixtures/memory-locomo-read-policy-evidence-gate.json` and
+`eval/results/poc-memory-locomo-read-policy-evidence-gate-r422.json` recompute byte for byte;
+`eval/results/poc-memory-locomo-read-policy-evidence-probe-r422.json` replays from its stored
+replies; all 8 verdicts hold. The probe cost CNY 0.2794 (cumulative committed record spend
+CNY 153.6415).
