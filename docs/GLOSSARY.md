@@ -6267,3 +6267,21 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   or its treatment, so its Harness Card is keyed apart and carries the episodic command.
 - **`experience.py`** - the deterministic builder from `train-<shard>.json` shards to a bank; refuses anything
   that would hide a missing transcript or a doubled game, and writes nothing until the bank validates.
+
+
+## R432-R434 terms
+
+- **packs fixture** - `packs-cortex-51815599059.json` (`microglia.alfworld-packs/1`): one pick per held-out
+  game computed offline by asking cortex's store and BM25 within the game's kind namespace; written by
+  `alfworld-cortex-packs` and rebuilt by `--check`.
+- **`packs` arm** - the policy-agnostic treatment that replays the fixture's per-game pick through the same
+  renderer and ignores the observation; its label is `packs@<selector>` and its `gate_kind` is null because
+  the kind gate is baked into the fixture.
+- **cortex BM25 selector** - `cortex-bm25`, the label token of the fixture built from `CortexJournal` over
+  `InMemoryCortexStorage` + `EmbeddedMemory` with `namespace = task kind`, `limit = 1`.
+- **`|packs` card key** - `deepseek-flash|134|packs`: R434 shares R426/R430's model and sample but not its
+  fixture, so its Harness Card is keyed apart and carries the packs command.
+- **`@deepseek-flash-packs` contrast suffix** - R434 re-runs the R430 anchor inside a matrix that already
+  carries R430, so its contrast ids carry the suffix to avoid a duplicate row id.
+- **offline overlap** - the share of held-out games where the cortex BM25 pick equals the microglia lexical
+  anchor's pick: 78/134 = 58.21% (R432).

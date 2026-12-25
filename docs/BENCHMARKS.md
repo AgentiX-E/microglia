@@ -3135,3 +3135,42 @@ distilled-vs-episodic gap is a cross-dispatch comparison (69 wins this pass agai
 4/5/6, 60/63 dimensions, gaps 0, $15.6965 = CNY 113.0151, 121,667 calls) with contrast
 `alfworld/retrieved-k1+kind+anyline-vs-none-anyline`; earlier matrices stay byte-reproducible. Cumulative
 committed record spend CNY 206.9404.
+
+## R432-R434 - the cortex BM25 pack fixture and the three-arm retriever pair: 120/134 vs 122/134, -1.49pp (-6.72, +2.99)
+
+R432 builds the fixture offline with zero model calls: the 69-entry episodic bank
+(`banks/bank-experience-51799345180.json`) is written into cortex's `CortexJournal` over
+`InMemoryCortexStorage` + `EmbeddedMemory` as knowledge items (`namespace = task kind`, `kind = exemplar`,
+trust 0.95, weight 0.9), and each of the 134 held-out openings is searched with BM25 limited to the game's
+kind namespace (`limit: 1`). `packs-cortex-51815599059.json` carries 134/134 picks (by kind clean 31, cool 21,
+examine 18, heat 23, put 24, puttwo 17; sha256 prefix `4499cbca`); the picks overlap the R430 lexical anchor on
+78/134 = 58.21% of games. R433 adds the `packs` arm to `agent.py`/`aggregate.py`/`alf_dispatch.py` and moves
+`state_admissible` off the dispatch menu onto `vars.ALFWORLD_STATE_ADMISSIBLE` (GitHub caps dispatch inputs at
+25); the arm label is `packs@cortex-bm25+anyline`, `gate_kind` is recorded as null because the gate is baked
+into the fixture, and the summary carries `packs_selector` and `packs_digest`.
+
+R434 is one three-arm sweep over the 134 held-out games on `deepseek-flash`, `any-line`, off-peak
+(run `51838892681`, commit `b9bf265f`):
+
+| arm | wins | rate | calls | USD | CNY per game |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `none@anyline` | 74/134 | 55.22% | 4,754 | 0.2384 | 0.0128 |
+| `retrieved@k1+kind+anyline` | 122/134 | 91.04% | 2,617 | 0.1311 | 0.0070 |
+| `packs@cortex-bm25+anyline` | 120/134 | 89.55% | 2,772 | 0.1504 | 0.0081 |
+
+`packs` vs `none`: +34.33pp [24.63, 44.03], p = 0.0, MDE 16.46pp, discordant 54/8, engagement 125/134
+(93.28%), harm 8/125 (6.40%), pack mean 3,591 characters. `retrieved` vs `none`: +35.82pp [26.12, 45.52],
+p = 0.0, discordant 55/7, harm 7/125 (5.60%), pack mean 3,646 characters. `packs` vs `retrieved`:
+**-1.49pp [-6.72, +2.99], p = 0.6564**, MDE 7.24pp, discordant 5/7 (12 games), identical outcomes on
+66/134 (49.25%), diverged 68/134 (50.75%), harm 7/68 (10.29%), helped 5/68 (7.35%). All four registered
+predictions confirmed: packs >= 80% (89.55%), pair within +/-16.73pp, engagement >= 70% with harm <= 25%,
+round <= CNY 10. Sweep bill $0.5199 / 10,143 calls = CNY 3.7433 (off_peak, cache hit 93.5%); a first dispatch
+(`51834119653`) lost its four `retrieved` shards to an unconditional `--packs` pass and paid $0.3928 =
+CNY 2.8281 for `none` and `packs` only (not pooled); round total $0.9127 = **CNY 6.5714**.
+
+**Read.** Two retrievers that pick different entries on half the games still land within 1.5pp of each other:
+at n = 134 this is "no resolved difference at this n", not equivalence. The four-sentence distilled bank
+remains the lane's strongest flash reading (132/134, R426); the episodic route paid off in cost and needs no
+model call to build. Artefacts: `eval/results/history/alfworld-r434-reading.json`,
+`measured-effects.json` rows R434, `poc-public-matrix-r434.json` (9 arms, 18 contrasts, QCRI 27/27, noise
+6/6/6, 60/63 dimensions, gaps 0, $16.2164 = CNY 116.7584, 131,810 calls).

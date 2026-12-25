@@ -42,47 +42,67 @@
       "games": 274,
       "p": 0.66
     },
-  {
-    "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
-    "rendered_chars": 1312,
-    "delta_pp": 43.28,
-    "quantity": "bank vs no bank, one dispatch",
-    "comparison": "the distilled bank against `none`, R426, 134 held-out games, 58 against 0, p < 0.001",
-    "round": "R426",
-    "games": 134,
-    "p": 0.0
-  },
-  {
-    "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
-    "rendered_chars": 1312,
-    "delta_pp": 8.96,
-    "quantity": "bank vs no bank, one dispatch",
-    "comparison": "the distilled bank against `none`, R427, 134 held-out games on deepseek-v4-pro, 17 against 5, p = 0.0118",
-    "round": "R427",
-    "games": 134,
-    "p": 0.0118
-  },
-  {
-    "bank": "eval/drivers/alfworld/banks/bank-51776168536.json",
-    "rendered_chars": 751,
-    "delta_pp": 0.0,
-    "quantity": "bank vs no bank, one dispatch",
-    "comparison": "the pro-aligned distilled bank against `none`, R429, 134 held-out games on deepseek-v4-pro, 4 against 4 discordant, p = 1.0",
-    "round": "R429",
-    "games": 134,
-    "p": 1.0
-  },
-  {
-    "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
-    "rendered_chars": 3646,
-    "delta_pp": 41.79,
-    "quantity": "bank vs no bank, one dispatch",
-    "comparison": "the episodic bank (69 winning transcripts, one retrieved per game by kind) against `none`, R430, 134 held-out games on deepseek-flash, 60 against 4 discordant, p = 0.0",
-    "round": "R430",
-    "games": 134,
-    "p": 0.0
-  }
-],
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
+      "rendered_chars": 1312,
+      "delta_pp": 43.28,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the distilled bank against `none`, R426, 134 held-out games, 58 against 0, p < 0.001",
+      "round": "R426",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
+      "rendered_chars": 1312,
+      "delta_pp": 8.96,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the distilled bank against `none`, R427, 134 held-out games on deepseek-v4-pro, 17 against 5, p = 0.0118",
+      "round": "R427",
+      "games": 134,
+      "p": 0.0118
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51776168536.json",
+      "rendered_chars": 751,
+      "delta_pp": 0.0,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the pro-aligned distilled bank against `none`, R429, 134 held-out games on deepseek-v4-pro, 4 against 4 discordant, p = 1.0",
+      "round": "R429",
+      "games": 134,
+      "p": 1.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
+      "rendered_chars": 3646,
+      "delta_pp": 41.79,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the episodic bank (69 winning transcripts, one retrieved per game by kind) against `none`, R430, 134 held-out games on deepseek-flash, 60 against 4 discordant, p = 0.0",
+      "round": "R430",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
+      "rendered_chars": 3591,
+      "delta_pp": 34.33,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the episodic bank replayed through cortex's own BM25 retriever (packs fixture) against `none`, R434, 134 held-out games on deepseek-flash, 54 against 8 discordant, p = 0.0",
+      "round": "R434",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
+      "rendered_chars": 3646,
+      "delta_pp": 35.82,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the episodic bank retrieved per game by kind (the microglia lexical anchor, R430's arm re-run in the R434 dispatch) against `none`, R434, 134 held-out games on deepseek-flash, 55 against 7 discordant, p = 0.0",
+      "round": "R434",
+      "games": 134,
+      "p": 0.0
+    }
+  ],
   "kinds": {
     "note": "R177's per-kind table for the one 489-character sentence, which is the only cell in this record where one entry's effect was read on all six kinds in one dispatch. It is here because it is the counterexample a vocabulary-based admission rule has to survive: the entry names neither `heat` nor `clean`, and it won 28.2 and 22.4 pp on them.",
     "bank": "eval/drivers/alfworld/banks/bank-putmove-1.json",

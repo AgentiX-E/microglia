@@ -4198,3 +4198,55 @@ channel, same step cap.
 
 **What it would not say.** At n = 134 the pair cannot rank two retrievers that agree in outcome on most
 games; a non-significant delta is reported as "no resolved difference at this n", not as equivalence.
+
+# R434 readback (run 51838892681, 26 Dec 04:17 GMT+8) — packs 120/134 = 89.55%, retrieved 122/134 = 91.04%; paired Δ −1.49pp [−6.72, +2.99]
+
+The first dispatch (`51834119653`, commit `a3cbd0ee`, 26 Dec 03:08 GMT+8) failed: the workflow handed
+`--packs` to every treatment arm and `agent.py` refused it on the four `retrieved` shards before the first
+call (`--packs is the packs arm's fixture; an arm that selects its own entries would ignore it`). The
+`none` (4 shards, 69/134) and `packs` (4 shards, 117/134) arms had already run: **$0.3928 = CNY 2.8281**
+spent, retrieved 0 calls. That run is not a registered reading and is not in `measured-effects.json`. The
+fix (`b9bf265f`) appends `--packs` only when `ARM == "packs"` in both the calibration and sweep steps and
+pins it with `test_cli.py::test_only_the_packs_arm_is_handed_the_packs_fixture`.
+
+The re-dispatch (`51838892681`, commit `b9bf265f`, 26 Dec 03:48→04:17 GMT+8, 12 arm shards + unit jobs
+green) read `eval/results/history/alfworld-r434-reading.json`:
+
+| | `none@anyline` | `retrieved@k1+kind+anyline` | `packs@cortex-bm25+anyline` |
+| --- | ---: | ---: | ---: |
+| wins | 74 / 134 (55.22%) | **122 / 134 (91.04%)** | **120 / 134 (89.55%)** |
+| calls | 4,754 | 2,617 | 2,772 |
+| USD | 0.2384 | 0.1311 | 0.1504 |
+| CNY per game | 0.0128 | 0.0070 | 0.0081 |
+| pack chars (mean, min–max) | 0 | 3,646 (1,420–7,154) | 3,591 (1,420–7,076) |
+
+**packs vs none.** Paired delta **+34.33 pp**, CI **[+24.63, +44.03]**, p = 0.0, MDE 16.46 pp, discordant
+54 treatment-only / 8 control-only; engagement 125/134 (93.28%), harm share 6.40% (8/125), helped 43.20%
+(54/125), identical 9. By kind: clean 29/31 vs 11/31 (+58.06 pp), cool 19/21 vs 12/21 (+33.33), examine
+17/18 vs 17/18 (+0.00), heat 16/23 vs 19/23 (−13.04), put 24/24 vs 6/24 (+75.00), puttwo 15/17 vs 9/17
+(+35.29). By strata: easy 66/74 vs 74/74 (−10.81), hard 54/60 vs 0/60 (+90.00).
+
+**retrieved vs none.** Paired delta **+35.82 pp**, CI **[+26.12, +45.52]**, p = 0.0, discordant 55/7;
+engagement 125/134 (93.28%), harm 5.60% (7/125); by kind clean 31/31 vs 11/31 (+64.52), cool +33.33,
+examine 16/18 vs 17/18 (−5.56), heat −13.04, put +75.00, puttwo 16/17 vs 9/17 (+41.18); strata easy
+67/74 vs 74/74 (−9.46), hard 55/60 vs 0/60 (+91.67).
+
+**packs vs retrieved (the registered pair).** Paired delta **−1.49 pp**, CI **[−6.72, +2.99]**, p = 0.6564,
+MDE 7.24 pp, discordant 5 packs-only / 7 retrieved-only (12 games); outcomes identical on 66/134 (49.25%),
+diverged on 68 (50.75%), delta among diverged −2.94 pp; harm 7/68 (10.29%), helped 5/68 (7.35%). By kind:
+clean 29/31 vs 31/31 (−6.45), cool 19/21 vs 19/21 (0.00), examine 17/18 vs 16/18 (+5.56), heat 16/23 vs
+16/23 (0.00), put 24/24 vs 24/24 (0.00), puttwo 15/17 vs 16/17 (−5.88). **No resolved difference at this n.**
+
+**Predictions, graded.** 1 confirmed (89.55% >= 80%); 2 confirmed (−1.49 pp within ±16.73 pp, and the CI is
+well inside it); 3 confirmed (93.28% >= 70%, 6.40% <= 25%); 4 confirmed (sweep $0.5199 = CNY 3.7433;
+whole round including the failed dispatch $0.9127 = CNY 6.5714 <= CNY 10). All off-peak (the other band
+would have been $1.0398); cache hit rate 93.5%.
+
+**Honest boundaries.** ① The first dispatch is a paid failure, reported above and not pooled; ② the two
+retrievers picked different entries on 58.21% of games offline (R432) and 50.75% diverged in outcome here,
+yet only 12 games changed verdict — at n = 134 a non-significant delta is "no resolved difference at this
+n", not equivalence; ③ the control moved 69 -> 74 wins between R430 and R434 (same bank, same channel), so
+contrasts are read within the dispatch, not across dispatches; ④ pack length is matched (mean 3,591 vs
+3,646 characters), so length is not a confounder for this pair; ⑤ `packs` replays a per-game fixture
+chosen offline without reading the observation, while `retrieved` ranks by lexical overlap with the
+opening — both gate on task kind; ⑥ no keys/PAT in the repository, no skipped tests.

@@ -10994,3 +10994,34 @@ The matrix builder treats R430 as a fourth `SINGLE_SECTION` reading with its own
 (`deepseek-flash|134|episodic`) and its own contrast id
 `alfworld/retrieved-k1+kind+anyline-vs-none-anyline`; the command names the bank, the budget, the gate, the
 channel and the split size.
+
+
+## R432-R434 - the cortex gives the retriever its own arm
+
+`packages/microglia/src/eval/alfworld-cortex-packs.ts` (bin `alfworld-cortex-packs.ts`) answers one question
+without calling a model: if cortex's own store and lexical retriever chose the example for each game, which
+entry would it pick? It writes the 69 episodic bank entries into cortex's `CortexJournal` over
+`InMemoryCortexStorage` + `EmbeddedMemory` (`createKnowledgeItem`, `namespace = task kind`,
+`scope: {task: 'alfworld.experience'}`, `kind: 'exemplar'`, trust 0.95, weight 0.9, fixed `PACKS_NOW`), then
+searches each of the 134 held-out openings with `task = 'alfworld.experience'`, `text = opening`,
+`namespace = taskKindOf(gamefile)`, `limit: 1`. The fixture carries `schema: microglia.alfworld-packs/1`,
+the selector `cortex-bm25`, source sha256s, stats and one pick per game; `--check` rebuilds it and refuses a
+byte of drift, and `pnpm check` + `host-arms.yml` both run it. It calls no model: the fixture is a pure
+function of the bank and the openings file.
+
+`agent.py` gains the policy-agnostic `packs` arm: at the start of each game it looks up the fixture entry by
+`gamefile`, renders that one bank entry through the same `render_pack`, and ignores the observation (the
+kind gate is already baked into the fixture, so `gate_kind` is recorded as null and the label carries only
+`packs@<selector>` plus other moved tokens). `load_packs` refuses a wrong schema, a selector that is not a
+label token, a bank sha mismatch, a split mismatch, a games count that is not 134, duplicate or empty
+gamefiles and non-integer entries. `aggregate.py` learns the arm, checks that one label cannot span two pack
+fixtures, and keeps pack length beside the paired reading. `alf_dispatch.py` pre-checks the fixture against
+the bank and section; the workflow's twenty-sixth input is `packs` (R433), which cost `state_admissible` its
+dispatch slot (it moved to `vars.ALFWORLD_STATE_ADMISSIBLE`). The workflow hands `--packs` only to the
+`packs` arm; `test_cli.py::test_only_the_packs_arm_is_handed_the_packs_fixture` pins that after the first
+R434 dispatch lost its retrieved shards to an unconditional pass.
+
+The matrix builder treats R434 as another `SINGLE_SECTION` reading (`9 arms, 18 contrasts`), gives it a
+`|packs` card key (`deepseek-flash|134|packs`) and suffixes its contrast ids with `@deepseek-flash-packs`
+(R434 re-runs the R430 anchor in the same matrix that already carries R430). Its command names the fixture
+and the three arms.

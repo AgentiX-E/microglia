@@ -22,6 +22,7 @@ const ALF_R426 = 'eval/results/history/alfworld-r426-reading.json';
 const ALF_R427 = 'eval/results/history/alfworld-r427-reading.json';
 const ALF_R429 = 'eval/results/history/alfworld-r429-reading.json';
 const ALF_R430 = 'eval/results/history/alfworld-r430-reading.json';
+const ALF_R434 = 'eval/results/history/alfworld-r434-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -1369,6 +1370,108 @@ describe('the R430 public matrix', () => {
       doc['readings'][0]['rate'] = { 'retrieved@k1+kind+anyline': 126 / 134, 'none@anyline': 69 / 134 };
     });
     const result = await runAsync(['--record', 'poc-public-matrix-r430', '--write'], out, source);
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/rate|wins|disagree/i);
+  });
+});
+
+const R434_DOC: Record<string, any> = {
+  bill: { usd: 0.5199, calls: 10143 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'packs@cortex-bm25+anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'packs@cortex-bm25+anyline': 120, 'none@anyline': 74 },
+      rate: { 'packs@cortex-bm25+anyline': 120 / 134, 'none@anyline': 74 / 134 },
+      paired: { delta: 0.3433, ci_low: 0.2463, ci_high: 0.4403, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1646,
+      discordant: { total: 62, treatment_only: 54, control_only: 8 },
+    },
+    {
+      model: 'deepseek-flash',
+      treatment: 'retrieved@k1+kind+anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'retrieved@k1+kind+anyline': 122, 'none@anyline': 74 },
+      rate: { 'retrieved@k1+kind+anyline': 122 / 134, 'none@anyline': 74 / 134 },
+      paired: { delta: 0.3582, ci_low: 0.2612, ci_high: 0.4552, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1646,
+      discordant: { total: 62, treatment_only: 55, control_only: 7 },
+    },
+    {
+      model: 'deepseek-flash',
+      treatment: 'packs@cortex-bm25+anyline',
+      control: 'retrieved@k1+kind+anyline',
+      games: 134,
+      wins: { 'packs@cortex-bm25+anyline': 120, 'retrieved@k1+kind+anyline': 122 },
+      rate: { 'packs@cortex-bm25+anyline': 120 / 134, 'retrieved@k1+kind+anyline': 122 / 134 },
+      paired: { delta: -0.0149, ci_low: -0.0672, ci_high: 0.0299, p_two_sided: 0.6564, seed: 20261120 },
+      mde: 0.0724,
+      discordant: { total: 12, treatment_only: 5, control_only: 7 },
+    },
+  ],
+};
+
+function r434Workspace(mutate: (doc: Record<string, any>) => void = () => undefined): { out: string; source: string } {
+  const fx = fixture();
+  fx.alfworld[ALF_R323] = R323_DOC;
+  fx.alfworld[ALF_R426] = JSON.parse(JSON.stringify(R426_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R427] = JSON.parse(JSON.stringify(R427_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R429] = JSON.parse(JSON.stringify(R429_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R430] = JSON.parse(JSON.stringify(R430_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R434] = JSON.parse(JSON.stringify(R434_DOC)) as Record<string, any>;
+  mutate(fx.alfworld[ALF_R434]!);
+  const { out, source } = workspace(fx);
+  const docs = laneRecords();
+  for (const [path, doc] of Object.entries(docs)) writeAt(source, path, doc);
+  return { out, source };
+}
+
+describe('the R434 public matrix', () => {
+  it('carries the packs pair beside the anchor on its own card and recomputes', async () => {
+    const { out, source } = r434Workspace();
+    const name = 'poc-public-matrix-r434';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    const row = record['contrasts'].find(
+      (item: { id: string }) =>
+        item.id === 'alfworld/packs-cortex-bm25+anyline-vs-none-anyline@deepseek-flash-packs',
+    );
+    expect(row).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      candidateArm: 'packs@cortex-bm25+anyline',
+      baselineArm: 'none@anyline',
+      verdict: 'BENEFIT',
+      cost: { tasks: 134 },
+    });
+    expect(row.card).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      sample: 134,
+      split: 'eval_out_of_distribution valid_unseen (134 games)',
+    });
+    expect(row.card.command).toContain('packs-cortex-51815599059.json');
+    expect(row.qcri.ok).toBe(true);
+    const pair = record['contrasts'].find(
+      (item: { id: string }) =>
+        item.id ===
+        'alfworld/packs-cortex-bm25+anyline-vs-retrieved-k1+kind+anyline@deepseek-flash-packs',
+    );
+    expect(pair).toMatchObject({ verdict: 'UNRESOLVED', noise: { state: 'unresolved' } });
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+  });
+
+  it('refuses a packs reading whose wins disagree with its own denominator', async () => {
+    const { out, source } = r434Workspace((doc) => {
+      doc['readings'][0]['wins'] = { 'packs@cortex-bm25+anyline': 121, 'none@anyline': 74 };
+      doc['readings'][0]['rate'] = { 'packs@cortex-bm25+anyline': 121 / 134, 'none@anyline': 74 / 134 };
+    });
+    const result = await runAsync(['--record', 'poc-public-matrix-r434', '--write'], out, source);
     expect(result.code).toBe(1);
     expect(result.out).toMatch(/rate|wins|disagree/i);
   });
