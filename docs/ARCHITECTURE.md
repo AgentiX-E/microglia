@@ -10919,3 +10919,21 @@ external host driver in `eval/` only - **no product-side coupling to nl2charts**
 product stays scenario-agnostic and `task` stays a free-form string; (3) the cortex x microglia gain: a
 paired pack-injection ablation on cortex's LongMemEval-S harness asking what the delivery layer adds on top
 of 93.4.
+
+## R426 - the ALFWorld line restarts with the flywheel's own bank
+
+After the R425 retraction the first active line is ALFWorld, and its first question is whether the
+product the flywheel actually ships - a rule bank **distilled from won episodes** by `distill.py` - pays
+on the published channel. R426 registered and dispatched `banks/bank-44754440122.json` (4 entries, 1,312
+rendered characters, distilled from 76 `valid_seen` wins) on `any-line`, arms `none` / `always-in`, over
+the 134 held-out games; the contamination guard in `alf_dispatch.py` refuses scoring a bank on the section
+its provenance names, so 274 games is unavailable for a distilled bank by construction and 134 is the whole
+legitimate split.
+
+Result: **132/134 (98.51%) against 74/134 (55.22%), +43.28pp [35.07, 51.49], p = 0.0, harm 0.0, engagement
+96.27%**, bill CNY 5.2834, per-game CNY 0.0127 against 0.0267. The `public-matrix` builder now takes a
+single-section entry: `buildAlfworld` keys Harness Cards by `model|sample` (so the distilled bank's card
+says `eval_out_of_distribution valid_unseen (134 games)` and carries its own dispatch command) while the
+two-section entries stay byte-identical; `poc-public-matrix-r426.json` adds
+`alfworld/anyline-vs-none-anyline` and is checked in `pnpm check` and `host-arms.yml`. The next ALFWorld
+questions are a third backbone on the distilled bank and the `retrieved` arm at a resolvable size.

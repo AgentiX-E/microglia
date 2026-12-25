@@ -302,12 +302,19 @@ jobs:
           grep -qF '[eval] poc-public-matrix-r324 lanes=3 arms=3 contrasts=11 cards=6 qcri=14/14 cost=$9.7714 (CNY 70.3543) calls=81624' "$RUNNER_TEMP/eval-r324.txt"
           grep -qF 'alfworld/kind+anyline-vs-none-anyline@deepseek-v4-pro none@anyline->always-in@kind+anyline delta=+37.96pp [31.75, 44.16] p=0.0000 mde=10.92pp BENEFIT noise=significant' "$RUNNER_TEMP/eval-r324.txt"
           pnpm eval:public-matrix -- --check --record poc-public-matrix-r381
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r426
           pnpm eval:public-matrix -- --record poc-public-matrix-r381 | tee "$RUNNER_TEMP/matrix-r381.txt"
           grep -qF '[matrix] poc-public-matrix-r381 arms=9 contrasts=11 qcri=20/20 noise=2/3/6 dimensions=60/63 gaps=0 cost=$9.8271 (CNY 70.7555) calls=81719' "$RUNNER_TEMP/matrix-r381.txt"
           pnpm microglia eval --record poc-public-matrix-r381 | tee "$RUNNER_TEMP/eval-r381.txt"
           grep -qF '[eval] poc-public-matrix-r381 lanes=9 arms=9 contrasts=11 cards=12 qcri=20/20 cost=$9.8271 (CNY 70.7555) calls=81719' "$RUNNER_TEMP/eval-r381.txt"
           grep -qF '[eval] lane judgebench arms=1 contrasts=0 cards=1 qcri=1/1' "$RUNNER_TEMP/eval-r381.txt"
           grep -qF '[eval] lane longmemeval-s arms=1 contrasts=0 cards=1 qcri=1/1' "$RUNNER_TEMP/eval-r381.txt"
+          pnpm eval:public-matrix -- --record poc-public-matrix-r426 | tee "$RUNNER_TEMP/matrix-r426.txt"
+          grep -qF '[matrix] poc-public-matrix-r426 arms=9 contrasts=12 qcri=21/21 noise=3/3/6 dimensions=60/63 gaps=0 cost=$10.5609 (CNY 76.0389) calls=88652' "$RUNNER_TEMP/matrix-r426.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline delta=43.28pp [35.07, 51.49] p=0.0000 mde=15.92pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r426.txt"
+          pnpm microglia eval --record poc-public-matrix-r426 | tee "$RUNNER_TEMP/eval-r426.txt"
+          grep -qF '[eval] poc-public-matrix-r426 lanes=9 arms=9 contrasts=12 cards=13 qcri=21/21 cost=$10.5609 (CNY 76.0389) calls=88652' "$RUNNER_TEMP/eval-r426.txt"
+          grep -qF '[eval] lane longmemeval-s arms=1 contrasts=0 cards=1 qcri=1/1' "$RUNNER_TEMP/eval-r426.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

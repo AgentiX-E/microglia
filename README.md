@@ -1898,6 +1898,15 @@ different Harness Cards and different dispatch commands, and the package states
 there is no pinned ALFWorld submission schema here like the tau2 board, so a rank would be uncheckable.
 Zero model calls, CNY 0.
 
+**Does the flywheel's own distilled bank pay on the published channel? (R426).** Yes. A bank distilled by
+`distill.py` from 76 won episodes (`banks/bank-44754440122.json`, 4 entries, 1,312 rendered characters) was
+registered and dispatched over the 134 held-out games on `any-line` (run 51735076775): **132/134 (98.51%)
+against 74/134 (55.22%), +43.28pp [35.07, 51.49], p = 0.0, harm 0.0, engagement 96.27%**, bill CNY 5.2834.
+The bank arm also used 2,116 calls against 4,817 and finished in 15.79 steps against 35.95 — **CNY 0.0127
+per game against 0.0267, a 52% cut**. The reading lives at `eval/results/history/alfworld-r426-reading.json`;
+its contrast `alfworld/anyline-vs-none-anyline` is in `poc-public-matrix-r426.json` with its own 134-game
+Harness Card. It does not claim to beat the hand-written bank (99.25% on the same unseen section, one game).
+
 **How do I see what a single averaged success rate hides? (R326).** The zero-call command
 `pnpm eval:gain-regression -- --record poc-gain-regression-r326 --write` reads only the certified
 `poc-public-matrix-r324.json` and the per-game `alfworld-audit-r324.json`. It pairs the memory arm

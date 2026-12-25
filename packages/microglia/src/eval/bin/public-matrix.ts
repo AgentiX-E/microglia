@@ -45,6 +45,8 @@ const REPLAY_PATH = 'eval/results/negative-effect-replay.json';
 const ALFWORLD_R186 = 'eval/results/history/alfworld-r186-reading.json';
 const ALFWORLD_R188 = 'eval/results/history/alfworld-r188-reading.json';
 const ALFWORLD_R323 = 'eval/results/history/alfworld-r323-reading.json';
+const ALFWORLD_R426 = 'eval/results/history/alfworld-r426-reading.json';
+const R426_RECORD = 'poc-public-matrix-r426';
 const R324_RECORD = 'poc-public-matrix-r324';
 const R381_RECORD = 'poc-public-matrix-r381';
 
@@ -163,6 +165,7 @@ type AlfEntry = {
   readonly path: string;
   readonly cost: CostLine;
   readonly model: string;
+  readonly sample: number;
   readonly readings: readonly AlfReading[];
 };
 
@@ -754,12 +757,18 @@ const ALFWORLD_REQUIRED: Readonly<Record<string, readonly string[]>> = {
   [ALFWORLD_R186]: ['always-in@kind+anyline->none@anyline', 'always-in@kind+anyline->always-in@anyline'],
   [ALFWORLD_R188]: ['always-in@turn->always-in@turnplacebo'],
   [ALFWORLD_R323]: ['always-in@kind+anyline->none@anyline'],
+  [ALFWORLD_R426]: ['always-in@anyline->none@anyline'],
 };
 
 const ALFWORLD_PRO_COMMAND =
   'gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140 -f backbone=deepseek-v4-pro; ' +
   'gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134 -f backbone=deepseek-v4-pro; ' +
   'python3 eval/drivers/alfworld/aggregate.py (R323 reading-r323.json)';
+
+const ALFWORLD_R426_COMMAND =
+  "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' " +
+  '-f rules=eval/drivers/alfworld/banks/bank-44754440122.json -f parser=any-line; ' +
+  'python3 eval/drivers/alfworld/aggregate.py (R426 reading-r426.json)';
 
 function buildAlfworld(entries: readonly { readonly path: string; readonly raw: unknown }[], sources: MatrixSource[]): ContrastInput[] {
   const parsed: AlfEntry[] = [];
@@ -793,6 +802,10 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
     if (entryModel === null) fail(`${entry.path}: the readings carry no model and the path has no legacy default`);
     const readings: AlfReading[] = [];
     const seenPairs = new Set<string>();
+    // R426 ran one section (134 held-out games) instead of the two-section 274; a section is its own sample,
+    // and it is the only entry allowed to carry a different denominator.
+    const singleSection = entry.path === ALFWORLD_R426;
+    let entrySample = 0;
     for (const item of doc.readings) {
       const reading = asObject(item, `${entry.path}: reading`) as unknown as AlfReading;
       const treatment = reading.treatment;
@@ -801,8 +814,13 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
       if (typeof control !== 'string' || control.trim() === '') fail(`${entry.path}: control must be a non-empty string`);
       if (treatment === control) fail(`${entry.path}: treatment and control must differ`);
       const games = positiveInt(reading.games, `${entry.path}: games`);
-      if (sample === 0) sample = games;
-      if (games !== sample) fail(`${entry.path}: games ${String(games)} disagrees with ${String(sample)}`);
+      if (singleSection) {
+        if (entrySample === 0) entrySample = games;
+        if (games !== entrySample) fail(`${entry.path}: games ${String(games)} disagrees with ${String(entrySample)}`);
+      } else {
+        if (sample === 0) sample = games;
+        if (games !== sample) fail(`${entry.path}: games ${String(games)} disagrees with ${String(sample)}`);
+      }
       const wins = asObject(reading.wins, `${entry.path}: wins`) as Record<string, number>;
       const rate = asObject(reading.rate, `${entry.path}: rate`) as Record<string, number>;
       const winT = wholeNumber(wins[treatment], `${entry.path}: wins[treatment]`);
@@ -850,28 +868,38 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
     for (const required of ALFWORLD_REQUIRED[entry.path] ?? []) {
       if (!seenPairs.has(required)) fail(`${entry.path}: missing registered comparison '${required}'`);
     }
-    parsed.push({ path: entry.path, cost: costLine(usd, calls, sample), model: entryModel, readings });
+    const entryGames = singleSection ? entrySample : sample;
+    parsed.push({ path: entry.path, cost: costLine(usd, calls, entryGames), model: entryModel, sample: entryGames, readings });
   }
   if (sample === 0) fail('ALFWorld readings carry no games');
 
   const cards = new Map<string, HarnessCard>();
+  const cardKey = (entry: AlfEntry): string => `${entry.model}|${String(entry.sample)}`;
   for (const entry of parsed) {
-    if (cards.has(entry.model)) continue;
+    if (cards.has(cardKey(entry))) continue;
     cards.set(
-      entry.model,
+      cardKey(entry),
       harnessCard({
         lane: 'alfworld',
         benchmark: 'ALFWorld json_2.1.1',
         datasetVersion: 'json_2.1.1',
-        split: `valid_seen 140 + valid_unseen 134 (${String(sample)} games)`,
-        sample,
+        split:
+          entry.path === ALFWORLD_R426
+            ? `eval_out_of_distribution valid_unseen (${String(entry.sample)} games)`
+            : `valid_seen 140 + valid_unseen 134 (${String(entry.sample)} games)`,
+        sample: entry.sample,
         arms: [...arms].sort(),
         model: entry.model,
         promptVersion: 'ExpeL prompts/alfworld.py@2b2093ef',
         scorer: { kind: 'execution', version: 'json_2.1.1' },
         sampling: { temperature: 0, seed, trials: 1, k: null },
         memoryLayer: 'microglia rule bank (rendered whole per episode)',
-        command: entry.model === 'deepseek-flash' ? ALFWORLD_COMMAND : ALFWORLD_PRO_COMMAND,
+        command:
+          entry.path === ALFWORLD_R426
+            ? ALFWORLD_R426_COMMAND
+            : entry.model === 'deepseek-flash'
+              ? ALFWORLD_COMMAND
+              : ALFWORLD_PRO_COMMAND,
       }),
     );
   }
@@ -914,7 +942,7 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
         mdePp,
         verdict,
         cost: entry.cost,
-        card: cards.get(entry.model) as HarnessCard,
+        card: cards.get(cardKey(entry)) as HarnessCard,
         rawTrajectoryRef: entry.path,
       });
     }
@@ -983,13 +1011,16 @@ function buildRecord(name: string): PublicMatrixRecord {
   // R319's record stays byte-reproducible; R324 is the same matrix plus the R323 cross-backbone
   // reading on deepseek-v4-pro (its own Harness Card and the fourth ALFWorld contrast). R381 is
   // R324 plus the six lane arm rows the memory and lane dispatch records now support, with no gaps.
-  if (name === R324_RECORD || name === R381_RECORD) {
+  if (name === R324_RECORD || name === R381_RECORD || name === R426_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R323, raw: readJson(ALFWORLD_R323) });
+  }
+  if (name === R426_RECORD) {
+    alfworldRaw.push({ path: ALFWORLD_R426, raw: readJson(ALFWORLD_R426) });
   }
   const alfworldContrasts = buildAlfworld(alfworldRaw, sources);
   const replayRaw = readJson(REPLAY_PATH);
   const dimensions = buildDimensions(replayRaw);
-  const laneArms = name === R381_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
+  const laneArms = name === R381_RECORD || name === R426_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
   return buildPublicMatrix({
     id: name,
     command:
@@ -998,7 +1029,7 @@ function buildRecord(name: string): PublicMatrixRecord {
     arms: [...tau.arms, ...laneArms],
     contrasts: [...tau.contrasts, ...birdContrasts, ...birdFullContrasts, ...alfworldContrasts],
     dimensions,
-    gaps: name === R381_RECORD ? [] : GAPS,
+    gaps: name === R381_RECORD || name === R426_RECORD ? [] : GAPS,
   });
 }
 

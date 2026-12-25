@@ -6200,3 +6200,15 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   so the default read policy stays opt-in.
 - **sota gap** - withdrawn by R425: the 0.947 reference and the 32.2126pp gap were a LoCoMo against
   LongMemEval-S comparison and the LoCoMo lane is cortex's scoreboard, not this repository's.
+
+## R426 terms
+
+- **distilled rule bank** - a bank produced by `distill.py` from won episodes rather than written by hand;
+  `banks/bank-44754440122.json` (4 entries, 1,312 rendered characters) was distilled from 76
+  `eval_in_distribution` wins. R426 read it at 132/134 = 98.51% against 74/134 = 55.22% on the 134 held-out
+  games, +43.28pp [35.07, 51.49].
+- **single-section entry (public matrix)** - an ALFWorld reading whose games cover one corpus section
+  (R426: `eval_out_of_distribution`, 134) instead of the two-section 274; it gets its own Harness Card
+  keyed by `model|sample` and its own dispatch command, and no other entry may share its denominator.
+- **per-game bill cut** - the cost side of R426: the bank arm used 2,116 calls against 4,817 and 15.79
+  mean steps against 35.95, CNY 0.0127 per game against 0.0267 (-52%).

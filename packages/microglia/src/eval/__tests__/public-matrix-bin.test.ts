@@ -18,6 +18,7 @@ const REPLAY = 'eval/results/negative-effect-replay.json';
 const ALF_R186 = 'eval/results/history/alfworld-r186-reading.json';
 const ALF_R188 = 'eval/results/history/alfworld-r188-reading.json';
 const ALF_R323 = 'eval/results/history/alfworld-r323-reading.json';
+const ALF_R426 = 'eval/results/history/alfworld-r426-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -1147,6 +1148,94 @@ describe('the R381 public matrix', () => {
       const result = await runAsync(['--record', 'poc-public-matrix-r381', '--write'], out, source);
       if (result.code !== 1) throw new Error(`${item.label}: accepted (${result.out})`);
       if (!item.expected.test(result.out)) throw new Error(`${item.label}: unexpected message: ${result.out}`);
+    }
+  });
+});
+
+const R426_DOC: Record<string, any> = {
+  bill: { usd: 0.1, calls: 100 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'always-in@anyline': 132, 'none@anyline': 74 },
+      rate: { 'always-in@anyline': 132 / 134, 'none@anyline': 74 / 134 },
+      paired: { delta: 0.4328, ci_low: 0.3507, ci_high: 0.5149, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1592,
+      discordant: { total: 58, treatment_only: 58, control_only: 0 },
+    },
+  ],
+};
+
+function r426Workspace(mutate: (doc: Record<string, any>) => void = () => undefined, laneMutate: (docs: Record<string, Record<string, any>>) => void = () => undefined): { out: string; source: string } {
+  const fx = fixture();
+  fx.alfworld[ALF_R323] = R323_DOC;
+  fx.alfworld[ALF_R426] = JSON.parse(JSON.stringify(R426_DOC)) as Record<string, any>;
+  mutate(fx.alfworld[ALF_R426]!);
+  const { out, source } = workspace(fx);
+  const docs = laneRecords();
+  laneMutate(docs);
+  for (const [path, doc] of Object.entries(docs)) writeAt(source, path, doc);
+  return { out, source };
+}
+
+describe('the R426 public matrix', () => {
+  it('carries the single-section distilled-bank contrast with its own 134-game card and recomputes', async () => {
+    const { out, source } = r426Workspace();
+    const name = 'poc-public-matrix-r426';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    expect(written.out).toContain(`[matrix] ${name} arms=9 contrasts=10 qcri=19/19`);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    const row = record['contrasts'].find((item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline');
+    expect(row).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      candidateArm: 'always-in@anyline',
+      baselineArm: 'none@anyline',
+      verdict: 'BENEFIT',
+      noise: { state: 'significant' },
+      cost: { tasks: 134 },
+    });
+    expect(row.card).toMatchObject({
+      lane: 'alfworld',
+      sample: 134,
+      split: 'eval_out_of_distribution valid_unseen (134 games)',
+    });
+    expect(row.card.command).toContain('bank-44754440122.json');
+    expect(row.qcri.ok).toBe(true);
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+    expect(checked.out).toContain('the public matrix recomputes to itself');
+  });
+
+  it('refuses a single-section reading that disagrees with itself or drops the registered comparison', async () => {
+    const cases: { label: string; mutate: (doc: Record<string, any>) => void; expected: RegExp }[] = [
+      {
+        label: 'games disagree within the entry',
+        mutate: (doc) => {
+          doc['readings'].push({ ...doc['readings'][0], games: 130, wins: { 'always-in@anyline': 128, 'none@anyline': 72 }, rate: { 'always-in@anyline': 128 / 130, 'none@anyline': 72 / 130 } });
+        },
+        expected: /games 130 disagrees with 134/,
+      },
+      {
+        label: 'missing registered pair',
+        mutate: (doc) => {
+          doc['readings'][0]['control'] = 'always-in@anyline';
+          doc['readings'][0]['wins'] = { 'always-in@anyline': 132 };
+          doc['readings'][0]['rate'] = { 'always-in@anyline': 132 / 134 };
+          doc['readings'][0]['discordant'] = { total: 0, treatment_only: 0, control_only: 0 };
+        },
+        expected: /treatment and control must differ/,
+      },
+    ];
+    for (const item of cases) {
+      const { out, source } = r426Workspace(item.mutate);
+      const result = await runAsync(['--record', 'poc-public-matrix-r426', '--write'], out, source);
+      expect(result.code).toBe(1);
+      expect(result.out).toMatch(item.expected);
     }
   });
 });

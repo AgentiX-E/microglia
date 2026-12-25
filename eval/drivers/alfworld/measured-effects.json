@@ -41,6 +41,16 @@
       "round": "R188",
       "games": 274,
       "p": 0.66
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
+      "rendered_chars": 1312,
+      "delta_pp": 43.28,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the distilled bank against `none`, R426, 134 held-out games, 58 against 0, p < 0.001",
+      "round": "R426",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {
@@ -49,12 +59,48 @@
     "round": "R177",
     "games": 274,
     "cells": [
-      {"kind": "cool", "delta_pp": 30.4, "won": 43, "of": 46, "control": 29},
-      {"kind": "heat", "delta_pp": 28.2, "won": 38, "of": 39, "control": 27},
-      {"kind": "put", "delta_pp": 27.1, "won": 24, "of": 59, "control": 8},
-      {"kind": "puttwo", "delta_pp": 24.4, "won": 38, "of": 41, "control": 28},
-      {"kind": "clean", "delta_pp": 22.4, "won": 53, "of": 58, "control": 40},
-      {"kind": "examine", "delta_pp": -12.9, "won": 27, "of": 31, "control": 31}
+      {
+        "kind": "cool",
+        "delta_pp": 30.4,
+        "won": 43,
+        "of": 46,
+        "control": 29
+      },
+      {
+        "kind": "heat",
+        "delta_pp": 28.2,
+        "won": 38,
+        "of": 39,
+        "control": 27
+      },
+      {
+        "kind": "put",
+        "delta_pp": 27.1,
+        "won": 24,
+        "of": 59,
+        "control": 8
+      },
+      {
+        "kind": "puttwo",
+        "delta_pp": 24.4,
+        "won": 38,
+        "of": 41,
+        "control": 28
+      },
+      {
+        "kind": "clean",
+        "delta_pp": 22.4,
+        "won": 53,
+        "of": 58,
+        "control": 40
+      },
+      {
+        "kind": "examine",
+        "delta_pp": -12.9,
+        "won": 27,
+        "of": 31,
+        "control": 31
+      }
     ]
   }
 }

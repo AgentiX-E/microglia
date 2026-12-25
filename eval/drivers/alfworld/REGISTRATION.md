@@ -3784,3 +3784,40 @@ control moved 8–11 wins between identical dispatches, and 5 games on 274 is th
 movement), so a distilled-vs-written comparison needs a paired dispatch and is not claimed here.
 
 **Ceiling.** <= CNY 5; forecast CNY 2–3 from R183 (2 arms x 134 games, `any-line`).
+
+## R426 readback (run 51735076775, 25 Dec) — +43.28 pp, 98.51% vs 55.22%
+
+The sweep finished in 23 minutes and 50 seconds; every one of the eight arm slices, the agreement job
+and the bill job passed. Reading `eval/results/history/alfworld-r426-reading.json` (sha256
+`52c01c74a1b6c3ef9e030633d3aaf7340e790bda69aefb69d5c0fd904dde7c1e`), the pair on the 134 held-out games:
+
+| | `none@anyline` | `always-in@anyline` |
+| --- | ---: | ---: |
+| wins | 74 / 134 (55.22%) | **132 / 134 (98.51%)** |
+| calls | 4,817 | 2,116 |
+| USD | 0.4975 | 0.2363 |
+| CNY per game | 0.0267 | **0.0127** |
+
+Paired delta **+43.28 pp**, bootstrap 95% CI **[+35.07, +51.49]** (10,000 rounds, seed 20261120),
+p = 0.0, exact McNemar p = 6.94e-18; MDE at that discordance 15.92 pp; discordant 58 treatment-only and
+0 control-only; engagement 129/134 (96.27%) with harm share **0.0** and helped 58/129 (44.96%). By kind:
+`clean` 14 -> 31/31, `cool` 13 -> 21/21, `heat` 17 -> 23/23, `examine` 17 -> 18/18, `put` 6 -> 24/24,
+`puttwo` 7 -> 15/17. By strata: easy 74/74 on both arms (delta 0.0), hard 0/60 -> **58/60 (+96.67 pp)**.
+Bill $0.7338 over 6,933 calls = **CNY 5.2834**, under the registered CNY 5 ceiling. Pack carried: 4 entries,
+1,312 rendered characters per game, digest `362044521801f942`.
+
+**Predictions, graded.** 1 confirmed (delta >= +8pp and the interval excludes 0); 2 confirmed (engagement
+96.27% >= 70%, harm 0.0 <= 25%); **3 refuted** — the pooled delta is larger, not smaller, than R199's
++14.18pp. The registered reason for predicting compression was that the higher control rate leaves less
+headroom; the control here was *lower* (55.22% against R199's 59.70%), because R199 ran the default
+`reference` reader on the same bank, so the prediction compared an `any-line` treatment against a
+`reference` control. The refutation is recorded rather than explained away: the published channel
+(`any-line`) is the one this row is on, and a paired distilled-vs-written comparison is still not a
+contrast (two dispatches).
+
+What the row buys: the flywheel's own product (a bank distilled by `distill.py` from 76 won episodes)
+is now measured on the published channel. Its 98.51% sits beside the hand-written bank's 99.25% on
+the same unseen section (133/134, R186), a 0.74pp difference of one game that this lane cannot resolve,
+and **per-game spend fell by 52%** relative to the control (fewer turns to finish: mean 15.8 steps instead
+of 36.0). It does not say the distilled bank beats the hand-written bank: that needs a paired dispatch. `measured-effects.json` carries the row; `poc-public-matrix-r426.json` carries the contrast
+`alfworld/anyline-vs-none-anyline` with its own 134-game Harness Card.

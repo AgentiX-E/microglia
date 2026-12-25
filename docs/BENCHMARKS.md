@@ -2969,3 +2969,36 @@ product reading changes. No further LoCoMo or LongMemEval paid probe is dispatch
 sample -0.71pp (read-time filter -0.20pp); tau2 null. Cumulative committed record spend CNY 153.9007, of
 which about CNY 150 went to the frozen memory-lane line and none of it to the next three lines: ALFWorld,
 an external-host nl2charts end-to-end delta (no product coupling), and the cortex x microglia gain.
+
+## R426 - the flywheel's own bank on the published channel: +43.28pp, 98.51% vs 55.22%, cost -52%
+
+**What was measured.** R186's +24.45pp and R323's +37.96pp are carried by `banks/bank-putscope-2.json`, a
+551-character bank written by hand. The flywheel's product is a bank distilled from won episodes by
+`distill.py`; R426 put `banks/bank-44754440122.json` (4 entries, 1,312 rendered characters, sha256
+`b3e0b1eb29ca6a05fe2334aae26b6e6c6c2a2b93a951f1d6fd89f718b0dd8992`, distilled from 76 won episodes of
+`valid_seen`) on the published `any-line` channel over the 134 held-out games (`workflow_dispatch` run
+51735076775, 4 shards x 2 arms, 23m50s).
+
+| arm | wins | rate | mean steps | calls | USD | CNY |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `none@anyline` | 74/134 | 0.5522 | 35.95 | 4,817 | 0.4975 | 3.5820 |
+| `always-in@anyline` | 132/134 | **0.9851** | 15.79 | 2,116 | 0.2363 | 1.7014 |
+
+Paired delta **+43.28pp** [35.07, 51.49] (bootstrap 10,000 rounds), p = 0.0 (exact McNemar 6.94e-18),
+MDE 15.92pp, discordant 58 treatment-only / 0 control-only, engagement 96.27% (129/134), harm share 0.0.
+Strata: easy 74/74 both arms (0.0pp), hard 0/60 -> 58/60 (+96.67pp). Kinds: `clean` 31/31, `cool` 21/21,
+`heat` 23/23, `examine` 18/18, `put` 24/24, `puttwo` 15/17. Bill $0.7338 over 6,933 calls = **CNY 5.2834**
+(ceiling CNY 5, under it), and the bank arm costs **CNY 0.0127 per game against 0.0267** — a 52% cut,
+because it finishes in 15.79 steps instead of 35.95.
+
+**Predictions.** Two of three confirmed; the third (delta smaller than R199's +14.18pp) is **refuted**:
+the control here was 55.22% against R199's 59.70% because R199 read the same bank on the default
+`reference` reader, and the published channel is `any-line`. Recorded, not smoothed over.
+
+**Artefacts.** `eval/results/history/alfworld-r426-reading.json` (sha256 `52c01c74...7c1e`),
+`eval/drivers/alfworld/measured-effects.json` row R426, and `eval/results/poc-public-matrix-r426.json`
+(9 arms, 12 contrasts, QCRI 21/21, noise 3/3/6, 60/63 dimensions, gaps 0, $10.5609 = CNY 76.0389,
+88,652 calls) whose contrast `alfworld/anyline-vs-none-anyline` carries its own 134-game Harness Card;
+`poc-public-matrix-r319`, `r324` and `r381` remain byte-reproducible. The reading does not say the
+distilled bank beats the hand-written bank (98.51% vs the 99.25% that bank read on the same unseen
+section — one game, unresolvable here); a paired dispatch would be needed.
