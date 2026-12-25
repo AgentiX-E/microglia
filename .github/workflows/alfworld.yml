@@ -165,6 +165,7 @@ jobs:
           python eval/drivers/alfworld/test_cycles.py
           python eval/drivers/alfworld/test_distill.py
           python eval/drivers/alfworld/test_experience.py
+          python eval/drivers/alfworld/test_openings.py
           python eval/drivers/alfworld/test_wait.py
 
       - name: Report the bill
