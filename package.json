@@ -247,6 +247,8 @@
     "eval:memory-locomo-read-policy-residual-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-read-policy-residual-gate.ts",
     "eval:memory-locomo-read-policy-headroom-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-read-policy-headroom-gate.ts",
     "eval:memory-locomo-read-policy-evidence-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-read-policy-evidence-gate.ts",
+    "eval:memory-locomo-read-policy-seeded-headroom-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-read-policy-seeded-headroom-gate.ts",
+    "eval:memory-locomo-read-policy-seeded-gate": "tsx packages/microglia/src/eval/bin/memory-locomo-read-policy-seeded-gate.ts",
     "eval:memory-validity-arm-gate": "tsx packages/microglia/src/eval/bin/memory-validity-arm-gate.ts",
     "eval:memory-validity-interval-gate": "tsx packages/microglia/src/eval/bin/memory-validity-interval-gate.ts",
     "eval:memory-validity-interval-field-gate": "tsx packages/microglia/src/eval/bin/memory-validity-interval-field-gate.ts",
