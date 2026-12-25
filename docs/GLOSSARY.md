@@ -6051,6 +6051,13 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   SUPPORTED, the parent abstention is withdrawn), `abstained` (otherwise), or `incomplete`
   (a call or cost ceiling stopped the stage mid-row).
 
+## R414 terms
+
+- **staged replay (R414)** - the paid full-split dispatch with `readPolicy: premise-rescue`; all
+  667 flagged rows produced empty 16-token check replies, so no stage changed an outcome.
+- **probe thinking mode** - the per-call `thinking` override on `LlmClient.chat`: the check and
+  rescue calls send `thinking: {type: 'disabled'}` while answers and judges keep the client
+  default, so a thinking-by-default provider cannot starve a 16-token probe.
 ## R415 terms
 
 - **substrate availability** - the share of answerable rows whose gold-answer content stems appear

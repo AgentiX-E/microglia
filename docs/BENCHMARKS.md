@@ -2563,6 +2563,39 @@ The staged run reproduces the R412 split row for row; the residual error budget 
 adversarial errors. All eleven verdicts hold, including `outcomesMatchProductGate=true`,
 `stagedPolicyPositive=true`, `gapToSotaAboveThirtyPoints=true` and `replicationVerified=true`.
 
+## R414 - Paid full staged replay: 16-token probes starved by default thinking
+
+R414 dispatched the full 1,986-row LoCoMo split through `memory-lanes.yml` with
+`readPolicy: premise-rescue`, `deepseek-flash`, ceilings 3,400 calls / CNY 26 and concurrency 1,
+and completed under the ceiling. The record is committed at
+`eval/results/poc-memory-lane-full-locomo-staged-r414.json` and replays byte for byte with
+`--check --fixture full --fixture-dir /tmp/full-fixtures`.
+
+| reading | R392 (window arm) | R414 (staged replay) |
+| --- | ---: | ---: |
+| answered / parse failures | 1,979 / 7 | 1,977 / 9 |
+| correct / accuracy | 1,047 / 0.5272 | 1,033 / 0.5201 |
+| calls | 1,987 | 2,653 |
+| prompt / cached tokens | 9,098,840 / 2,196,201 | 9,254,294 / 8,555,408 |
+| completion tokens | 551,796 | 618,637 |
+| spend (USD / CNY) | 1.3731 / 9.8863 | 0.5017 / 3.6122 |
+
+The staged policy did not execute: all 667 flagged rows issued a check call, every check reply was
+empty (`checkUnparsed=667`, `completionTokens=16` on each), zero rescue calls were made and
+`released=abstained=0`, so the staged final equals the base 1,033/1,986 = 0.5201. The root cause
+is the probe thinking mode: the R401/R404 probe CLIs construct `LlmClient` with `thinking: 'off'`,
+while the dispatch client left thinking at the provider default; the current default spends the
+entire 16-token completion allowance before emitting any content. R414 also shows the answer
+sample is not bit-stable across serving days (−14 correct, 9 parse failures against 7) and that
+prefix caching cut prompt spend to 92.5% cached (CNY 3.6122, −63% against R392).
+
+Fix: `LlmClient.chat` accepts a per-call `thinking` override, and `budgetedChat` passes `'off'`
+only for the check and rescue calls, leaving answer and judge calls on the client default so the
+R392 comparison is unchanged. The loopback read-policy test now asserts that stage requests carry
+`thinking: {type: 'disabled'}` and answer requests omit it; `model-client.ts` and
+`memory-lane-dispatch.ts` stay at 100% on all four coverage dimensions. R418 re-dispatches the
+same full staged run on this fix.
+
 ## R415 - Raw-evidence and governance contrast: where the pack's availability comes from
 
 The staged error budget leaves 778 errors, and the question is whether they are a retrieval-coverage

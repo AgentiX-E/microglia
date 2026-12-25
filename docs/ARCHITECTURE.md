@@ -10647,6 +10647,24 @@ and layered cost, and checks eleven verdicts. On the committed fixtures the stag
 incomplete rows. `bin/memory-locomo-rescue-dispatch-gate.ts --derive` writes the joined fixture and
 `--check` rebuilds `poc-memory-locomo-rescue-dispatch-gate-r413` byte for byte.
 
+## R414 - Staged replay record and per-call probe thinking
+
+`eval/results/poc-memory-lane-full-locomo-staged-r414.json` is the first real dispatch record
+carrying `readPolicy: premise-rescue`: 1,986 rows, `stop: completed`, 2,653 calls, USD 0.5017 /
+CNY 3.6122 (92.5% prompt-cache hits), base 1,033/1,986 = 0.5201. Every one of the 667 check replies
+was empty (`checkUnparsed=667`), so no rescue call ran and the staged outcome stayed outside. The
+cause is that `LlmClientOptions.thinking` defaults to unset (provider default, which currently
+thinks) while the R401/R404 probe CLIs explicitly set `thinking: 'off'`; a 16-token cap is
+consumed by thinking before content.
+
+`LlmClient.chat(prompt, maxTokens, temperature, thinking?)` now accepts a per-call thinking mode
+that overrides the client option for that call only; `budgetedChat` forwards it, and the dispatch
+read policy passes `'off'` for the check and rescue probes while answers and judges keep the
+client default. The loopback provider test asserts the request bodies: stage calls carry
+`thinking: {type: 'disabled'}`, answer calls omit the field. This preserves the R392 answer
+protocol byte for byte while making the one-word probes usable under a thinking-by-default
+provider.
+
 ## R415 - Raw-evidence and governance contrast gate
 
 `eval/memory-locomo-raw-evidence-gate.ts` (schema
