@@ -4097,3 +4097,8 @@ of games; (3) `cortex` does not beat `retrieved` by more than the MDE. Ceiling <
 the fixture itself is CNY 0.
 
 **Cost.** This round CNY 0 (no model call; the floor job prices itself at zero calls).
+
+**Artifact.** The push run `51815599059` (success, 0 model calls) uploaded `alfworld-floor/floor.json` with
+134/134 openings, mean 462 chars (358-526). The fixture is committed beside the driver as
+`openings-51815599059.json` (`microglia.alfworld-openings/1`); `test_openings.py` (4 tests) pins the shape
+and cross-checks the task-kind counts (31/24/23/21/18/17) against the games the R430 reading counted.

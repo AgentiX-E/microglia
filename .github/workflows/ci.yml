@@ -600,7 +600,7 @@ jobs:
             eval/tools/negative_effect_replay.py --self-test
           python3 -m coverage json -o coverage-python.json
           python3 scripts/check-python-coverage.py --self-test
-          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 65
+          python3 scripts/check-python-coverage.py coverage-python.json --min 95 --expect-files 66
 
       - name: The rounds this project owes, and the date each one was registered for
         # The failure this prevents is not a wrong number, it is a round that quietly stops being planned: R216b's
