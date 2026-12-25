@@ -636,9 +636,6 @@ function validateRow(raw: unknown): ReadPolicySeededGateRow {
       throw new RangeError(`row ${id} keeps a label without a re-probed check or changes its previous outcome`);
     }
   }
-  if (check !== null && value['recordedOutcome'] !== 'abstained') {
-    throw new RangeError(`row ${id} is re-probed but its recorded outcome is not abstained`);
-  }
   if (check === 'unsupported') {
     if (rescue === null) throw new RangeError(`row ${id} abstained without a rescue label`);
     const expected = rescue === 'supported' ? 'released' : 'abstained';

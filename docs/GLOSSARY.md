@@ -6171,3 +6171,31 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **answerable loss share** - the count of answerable losses in a category divided by that
   category's base-correct count; R422's are 0.1034 (cat1), 0.041 (cat2), 0.1724 (cat3) and
   0.0541 (cat4), all at or below the registered 0.20 bound.
+
+
+## R423 terms
+
+- **answer-seeded evidence** - the ranker that scores each pack turn by shared stems with the
+  question (weight 1) plus shared stems with the base reply (weight 2), skips abstention replies,
+  keeps positive scores only and truncates to four turns x 300 characters; the rescue variant
+  keeps only the named participant's turns. It lifts loss gold-evidence visibility from 9 / 27 /
+  31 (check / rescue / either) to 67 / 71 / 75 while gain witness coverage rises from 179 / 14 /
+  185 to 217 / 21 / 220.
+- **attribution-strict rescue prompt** - the R423 rescue wording that answers SUPPORTED only
+  when the remembered turns show the named speakers doing or saying what the question asks, and
+  UNSUPPORTED when the turns merely react to or discuss the topic; it guards the wider seeded
+  evidence against weak topical matches.
+- **seeded probe plan** - the registered R424 dispatch over the 434 abstained rows: 562,263 check
+  characters and 526,618 rescue characters, at most 868 calls, CNY 2.5924 worst case at peak
+  rates, CNY 0.30-0.70 expected, inside a 900-call / CNY 3 ceiling.
+
+## R424 terms
+
+- **seeded probe** - the paid 434-row re-read under the R423 answer-seeded ranker and
+  attribution-strict rescue prompt; run 51727332104 made 810 calls (434 check, 376 rescue) for
+  CNY 0.2592 all off-peak with 75 supported, 735 unsupported and 0 unparsed labels.
+- **precision-candidate (R424)** - the decision when every criterion holds except
+  `lossesHalved` or `perCategoryNetNonNegative`; R424 lands at 1,241/1,986 = 0.6249 with losses
+  39, gains 249, 29 new-only vs 7 previous-only (p=0.0003125512) and cat1-4 still net-negative,
+  so the default read policy stays opt-in.
+- **sota gap** - the distance from the 0.947 reference: 32.2126 percentage points at 0.6249.

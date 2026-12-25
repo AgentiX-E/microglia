@@ -2899,3 +2899,58 @@ signal that avoids answerable abstentions rather than widening the window furthe
 `eval/results/poc-memory-locomo-read-policy-evidence-probe-r422.json` replays from its stored
 replies; all 8 verdicts hold. The probe cost CNY 0.2794 (cumulative committed record spend
 CNY 153.6415).
+
+
+## R423 - Answer-seeded read-policy headroom: loss visibility 31 -> 75 at zero calls
+
+R423 is a zero-call headroom gate over the 434 R418 abstained rows
+(`eval/memory-locomo-read-policy-seeded-headroom-gate.ts`, schema
+`microglia.memory-locomo-read-policy-seeded-headroom/1`, metric
+`memory-locomo-read-policy@answer-seeded-headroom/1`), split into loss 87, gain 251 and neutral
+96. The R422 question-only ranker exposes gold evidence for only 9 losses through the check, 27
+through the rescue and 31 through either (85 of 87 have gold evidence in the pack), because many
+questions share no stem with their gold turn. Seeding the ranker with the base reply - question
+stems weight 1, reply stems weight 2, abstention replies excluded, four turns x 300 characters
+and named-only turns for the rescue - raises loss visibility to 67 / 71 / 75 without silencing
+gains, whose witness coverage goes from 179 / 14 / 185 to 217 / 21 / 220 (243 in pack). A
+registered attribution-strict rescue prompt requires the named speakers to have done or said what
+the question asks rather than merely discussing it, so the extra visible turns cannot be mined
+as weak topical hints.
+
+The probe plan covers the 434 rows: check prompts total 562,263 characters (max 1,728) and
+rescue prompts 526,618 (max 1,675), at most 868 calls, CNY 2.5924 worst case at peak rates,
+CNY 0.30-0.70 expected, inside the 900-call / CNY 3 ceiling. Thresholds: losses <= 50 for a
+candidate, <= 30 for halving, answerable loss share <= 0.20 per category, exact McNemar
+p < 0.001 against base and previous, net gain >= 164, unparsed <= 0.01.
+`eval/fixtures/memory-locomo-read-policy-seeded-headroom-gate.json` and
+`eval/results/poc-memory-locomo-read-policy-seeded-headroom-gate-r423.json` recompute byte for
+byte; all 9 verdicts hold.
+
+
+## R424 - Answer-seeded read probe: 1,241/1,986 = 0.6249, +22 over previous, precision-candidate
+
+R424 sends the seeded check to the 434 abstained rows and the attribution-strict seeded rescue
+only after an UNSUPPORTED check, keeping the 233 released and outside rows
+(`eval/memory-locomo-read-policy-seeded-gate.ts`, probe schema
+`microglia.memory-locomo-read-policy-seeded-probe/1`, gate schema
+`microglia.memory-locomo-read-policy-seeded-gate/1`). Workflow run `51727332104` spent 810 calls
+(434 check, 376 rescue; 58 supported checks skipped rescue) with 238,057 prompt / 10,868 cached /
+3,165 completion tokens, USD 0.0360 = CNY 0.2592, entirely off-peak; labels were 75 supported,
+735 unsupported, 0 unparsed and every replay verdict held.
+
+On the 667-row policy the seeded probe scores 1,241/1,986 = 0.6249: +22 over previous 1,219
+(+1.1078pp), +46 over staged 1,195 (+2.3162pp) and +210 over base 1,031 (+10.5740pp). Losses
+fall from 60 previous (87 staged) to 39 while gains rise from 248 to 249. The paired previous
+comparison is 1,212 both, 29 new-only, 7 previous-only, 374 both-wrong, exact McNemar
+p=0.0003125512; against base it is 992 / 249 / 39 / 706, p=1.298743e-38. Category readings: cat1
+116->110 (-6), cat2 195->184 (-11), cat3 29->25 (-4), cat4 647->629 (-18), cat5 44->293 (+249);
+answerable loss shares are 0.0517, 0.0564, 0.1379 and 0.0278.
+
+The decision is `precision-candidate`: `lossesHalved` (39 > 30) and `perCategoryNetNonNegative`
+(cat1-4 stay net-negative because every abstention there is a loss while gains arise only from
+category 5) fail while the other nine criteria hold, so the default read policy stays opt-in.
+`sotaGapPp` is 32.2126 against the 0.947 reference. `eval/fixtures/memory-locomo-read-policy-seeded-gate.json`
+and `eval/results/poc-memory-locomo-read-policy-seeded-gate-r424.json` recompute byte for byte;
+`eval/results/poc-memory-locomo-read-policy-seeded-probe-r424.json` replays from its stored
+replies; all 9 gate verdicts and 4 probe verdicts hold. The probe cost CNY 0.2592 (cumulative
+committed record spend CNY 153.9007).

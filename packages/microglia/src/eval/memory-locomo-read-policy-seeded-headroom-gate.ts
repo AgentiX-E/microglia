@@ -202,7 +202,7 @@ export function selectSeededEvidence(
     }));
 }
 
-/** The seeded check evidence: any speaker, top four turns, 300 characters each. */
+/** The seeded check evidence picks from every speaker, top four turns, 300 characters each. */
 export function selectSeededCheckEvidence(
   turns: readonly LocomoPackTurn[],
   question: string,
@@ -431,7 +431,7 @@ function validateConfig(raw: unknown): ReadPolicySeededHeadroomConfig {
       throw new RangeError(`config.${field} does not match the registered seeded headroom constants`);
     }
   }
-  return { ...(value as unknown as ReadPolicySeededHeadroomConfig) };
+  return { ...READ_POLICY_SEEDED_CONFIG };
 }
 
 function validateProbe(raw: unknown): ReadPolicySeededProbe {

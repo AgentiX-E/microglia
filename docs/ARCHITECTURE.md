@@ -10836,3 +10836,56 @@ all inside 0.20 (cat1 0.1034, cat2 0.041, cat3 0.1724, cat4 0.0541). Decision:
 `poc-memory-locomo-read-policy-evidence-gate-r422` byte for byte, and `--check-probe` replays
 every prompt digest, label and total from the stored replies. The module and record tests cover
 100/100/100/100.
+
+## R423 - Answer-seeded read-policy headroom gate: seeding the ranker with the base reply
+
+`eval/memory-locomo-read-policy-seeded-headroom-gate.ts` (schema
+`microglia.memory-locomo-read-policy-seeded-headroom/1`, metric
+`memory-locomo-read-policy@answer-seeded-headroom/1`) is a zero-call headroom gate over the 434
+R418 abstained rows joined from the R422 fixture: loss 87, gain 251, neutral 96. The R422
+question-only ranker leaves most losses invisible because the gold turn often shares no stem with
+the question (for example, the question names martial arts while the gold turn says kickboxing).
+`selectSeededEvidence` scores each turn by shared stems with the question (weight 1) plus shared
+stems with the base reply (weight 2), drops abstention replies from seeding, keeps positive
+scores only, breaks ties by document order, and truncates to four turns x 300 characters; the
+rescue variant keeps only the named participant's turns. On the 87 loss rows, gold evidence is in
+the pack for 85, visible to the current question-only windows for 9 check / 27 rescue / 31
+either, and visible under answer seeding for 67 / 71 / 75. The 251 gain rows keep their witness
+coverage (pack 243, current 179 / 14 / 185, seeded 217 / 21 / 220), so the ranker does not
+silence the adversarial signal. `buildAttributionRescuePrompt` registers an attribution-strict
+rescue prompt that asks whether the named speakers actually did or said what the question asks,
+not whether they merely discussed it. The registered probe plan prices 434 check prompts plus at
+most 434 rescue prompts: 562,263 check characters, 526,618 rescue characters, 1,728 and 1,675
+maximum characters, 868 calls, CNY 2.5924 worst case at peak rates, CNY 0.30-0.70 expected,
+inside a 900-call / CNY 3 ceiling. Thresholds: losses <= 50 for a candidate, <= 30 for halving,
+per-category answerable loss share <= 0.20, exact McNemar p < 0.001 against base and previous,
+unparsed <= 0.01 and net gain >= 164. `--derive` writes
+`eval/fixtures/memory-locomo-read-policy-seeded-headroom-gate.json`; `--check` rebuilds
+`poc-memory-locomo-read-policy-seeded-headroom-gate-r423` byte for byte. The module and record
+tests cover 100/100/100/100.
+
+## R424 - Answer-seeded read probe: 1,241/1,986 = 0.6249, precision-candidate
+
+`eval/memory-locomo-read-policy-seeded-gate.ts` owns the paid probe record (schema
+`microglia.memory-locomo-read-policy-seeded-probe/1`, metric
+`memory-locomo-read-policy@seeded-probe/1`) and the 667-row gate (schema
+`microglia.memory-locomo-read-policy-seeded-gate/1`, metric
+`memory-locomo-read-policy@seeded-gate/1`). The probe sends the seeded check to the 434
+abstained rows and sends the attribution-strict seeded rescue only after an UNSUPPORTED check;
+the 233 staged released and outside rows keep their recorded decision. Workflow run `51727332104`
+(`memory-locomo-read-policy-seeded.yml`, ceiling 900 calls / CNY 3) spent 810 calls (434 check +
+376 rescue; 58 supported checks skipped rescue) with 238,057 prompt / 10,868 cached / 3,165
+completion tokens, USD 0.0360 = CNY 0.2592 all off-peak; labels were 75 supported, 735
+unsupported and 0 unparsed, and all four replay verdicts held. The gate recomputes the paired 2x2
+against previous and base, checks eleven criteria and yields `promote`, `precision-candidate` or
+`hold`. The price is final 1,241/1,986 = 0.6249 (+22 over previous 1,219, +46 over staged 1,195,
++210 over base 1,031): losses 39 (from 60 previous and 87 staged), gains 249 (from 248 and 251);
+paired vs previous 1,212 both / 29 new-only / 7 previous-only / 374 both-wrong with exact
+McNemar p=0.0003125512, paired vs base 992 / 249 / 39 / 706 with p=1.298743e-38. Category
+readings: cat1 116->110 (-6), cat2 195->184 (-11), cat3 29->25 (-4), cat4 647->629 (-18), cat5
+44->293 (+249). The decision is `precision-candidate`: `lossesHalved` (39 > 30) and
+`perCategoryNetNonNegative` fail while every other criterion holds, so the default read policy
+stays opt-in. `--derive` writes `eval/fixtures/memory-locomo-read-policy-seeded-gate.json`;
+`--check` rebuilds `poc-memory-locomo-read-policy-seeded-gate-r424` byte for byte and
+`--check-probe` replays every prompt digest, label and total from the stored replies. The module
+and record tests cover 100/100/100/100.

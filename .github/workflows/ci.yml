@@ -1712,6 +1712,8 @@ jobs:
           pnpm eval:memory-locomo-read-policy-residual-gate -- --check --record poc-memory-locomo-read-policy-residual-gate-r420
           pnpm eval:memory-locomo-read-policy-headroom-gate -- --check --record poc-memory-locomo-read-policy-headroom-gate-r421
           pnpm eval:memory-locomo-read-policy-evidence-gate -- --check --record poc-memory-locomo-read-policy-evidence-gate-r422
+          pnpm eval:memory-locomo-read-policy-seeded-headroom-gate -- --check --record poc-memory-locomo-read-policy-seeded-headroom-gate-r423
+          pnpm eval:memory-locomo-read-policy-seeded-gate -- --check --record poc-memory-locomo-read-policy-seeded-gate-r424
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
           pnpm eval:harm-audit -- --check --record poc-harm-audit-r320
