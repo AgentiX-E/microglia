@@ -2954,3 +2954,18 @@ and `eval/results/poc-memory-locomo-read-policy-seeded-gate-r424.json` recompute
 `eval/results/poc-memory-locomo-read-policy-seeded-probe-r424.json` replays from its stored
 replies; all 9 gate verdicts and 4 probe verdicts hold. The probe cost CNY 0.2592 (cumulative
 committed record spend CNY 153.9007).
+
+## R425 - Retraction and freeze
+
+**Withdrawn.** The `sotaGapPp` figures and competitor tables in the R418-R424 entries above are retracted.
+The LoCoMo reading 1,241/1,986 = 0.6249 is a notes-only closed-book result scored by a declared F1 >= 0.5
+binarisation, it is cortex's scoreboard under this repository's own ownership test, and it is not comparable
+with cortex's LongMemEval-S 93.4-93.5 (500 questions, official judge, retrieval budget). The records remain
+committed and byte-recomputable, handed to cortex; the default read policy was never promoted, so no
+product reading changes. No further LoCoMo or LongMemEval paid probe is dispatched.
+
+**The active scoreboard** is the task-success delta at fixed model and prompt, plus cost: ALFWorld
+`always-in@kind+anyline` vs `none` at +24.45pp (flash) and +37.96pp (pro), 274 games; BIRD train out of
+sample -0.71pp (read-time filter -0.20pp); tau2 null. Cumulative committed record spend CNY 153.9007, of
+which about CNY 150 went to the frozen memory-lane line and none of it to the next three lines: ALFWorld,
+an external-host nl2charts end-to-end delta (no product coupling), and the cortex x microglia gain.

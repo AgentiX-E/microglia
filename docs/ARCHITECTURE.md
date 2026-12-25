@@ -10889,3 +10889,33 @@ stays opt-in. `--derive` writes `eval/fixtures/memory-locomo-read-policy-seeded-
 `--check` rebuilds `poc-memory-locomo-read-policy-seeded-gate-r424` byte for byte and
 `--check-probe` replays every prompt digest, label and total from the stored replies. The module
 and record tests cover 100/100/100/100.
+
+## R425 - Scope retraction: the memory-lane scoreboard belongs to cortex
+
+R373-R424 built and then optimised the memory lane (LoCoMo, LongMemEval) inside `eval/`. That was a scope
+error and it is retracted. The ownership test this repository already states in the section above is
+binding: a score from **asking the store directly** (LoCoMo, LongMemEval, a QA F1) is cortex's, and a
+**task success rate at fixed model and fixed prompt** is microglia's. The lane existed to close
+`public-matrix` gaps (R373); from R391 it became an optimisation target, and 52 iterations and about
+CNY 150 of committed record spend (97% of the CNY 153.90 cumulative) followed it, while the last paid
+experiment on microglia's own scoreboard was R323 (ALFWorld, second backbone, CNY 32.99).
+
+The LoCoMo reading 0.6249 and cortex's LongMemEval-S 93.4-93.5 are not the same quantity on three axes:
+dataset (LoCoMo 1,986 questions including 446 adversarial vs LongMemEval-S 500), scoring (the declared
+F1 >= 0.5 binarisation in `memory-lane-adapters.ts` vs an official LLM judge), and read (a notes-only
+closed-book prompt, "using only notes remembered from it", against a reader with a 24k-48k token
+retrieval budget). Ranking the first against the second was a category error, so the `sotaGapPp` rows and
+the competitor tables of R418-R424 are withdrawn; the fixtures, probes and gate records stay committed and
+byte-recomputable as evidence of that lane and are handed to cortex. The default read policy was never
+promoted (it is absent in the dispatch), so the product is unchanged.
+
+**The one active scoreboard is the task-success delta at fixed model and prompt, plus cost.** Its current
+readings: ALFWorld `always-in@kind+anyline` against `none` at +24.45pp (deepseek-flash) and +37.96pp
+(deepseek-v4-pro) over 274 games; BIRD train out of sample at -0.71pp with the read-time filter at -0.20pp;
+tau2 at a null. No further LoCoMo or LongMemEval paid probe is dispatched from this repository. The next
+three lines, in the order the user fixed on 25 Dec, are: (1) ALFWorld (resolve the `retrieved` arm, add a
+third backbone, lower per-game cost); (2) an nl2charts end-to-end task-success delta measured through an
+external host driver in `eval/` only - **no product-side coupling to nl2charts**, which has shipped, so the
+product stays scenario-agnostic and `task` stays a free-form string; (3) the cortex x microglia gain: a
+paired pack-injection ablation on cortex's LongMemEval-S harness asking what the delivery layer adds on top
+of 93.4.
