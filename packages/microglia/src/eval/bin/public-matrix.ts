@@ -46,7 +46,9 @@ const ALFWORLD_R186 = 'eval/results/history/alfworld-r186-reading.json';
 const ALFWORLD_R188 = 'eval/results/history/alfworld-r188-reading.json';
 const ALFWORLD_R323 = 'eval/results/history/alfworld-r323-reading.json';
 const ALFWORLD_R426 = 'eval/results/history/alfworld-r426-reading.json';
+const ALFWORLD_R427 = 'eval/results/history/alfworld-r427-reading.json';
 const R426_RECORD = 'poc-public-matrix-r426';
+const R427_RECORD = 'poc-public-matrix-r427';
 const R324_RECORD = 'poc-public-matrix-r324';
 const R381_RECORD = 'poc-public-matrix-r381';
 
@@ -758,6 +760,7 @@ const ALFWORLD_REQUIRED: Readonly<Record<string, readonly string[]>> = {
   [ALFWORLD_R188]: ['always-in@turn->always-in@turnplacebo'],
   [ALFWORLD_R323]: ['always-in@kind+anyline->none@anyline'],
   [ALFWORLD_R426]: ['always-in@anyline->none@anyline'],
+  [ALFWORLD_R427]: ['always-in@anyline->none@anyline'],
 };
 
 const ALFWORLD_PRO_COMMAND =
@@ -769,6 +772,17 @@ const ALFWORLD_R426_COMMAND =
   "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' " +
   '-f rules=eval/drivers/alfworld/banks/bank-44754440122.json -f parser=any-line; ' +
   'python3 eval/drivers/alfworld/aggregate.py (R426 reading-r426.json)';
+
+// R427 repeats the R426 sweep on the second backbone with the same bank; the command carries the
+// backbone and the off-peak hold, so a reader can reproduce the run rather than a paraphrase of it.
+const ALFWORLD_R427_COMMAND =
+  "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' " +
+  '-f rules=eval/drivers/alfworld/banks/bank-44754440122.json -f parser=any-line -f backbone=deepseek-v4-pro ' +
+  "-f not_before=10:00; python3 eval/drivers/alfworld/aggregate.py (R427 reading-r427.json)";
+
+// The readings whose sweep covered one corpus section (134 held-out games) instead of both; each is
+// its own sample and no two-section entry may share its denominator.
+const SINGLE_SECTION: ReadonlySet<string> = new Set([ALFWORLD_R426, ALFWORLD_R427]);
 
 function buildAlfworld(entries: readonly { readonly path: string; readonly raw: unknown }[], sources: MatrixSource[]): ContrastInput[] {
   const parsed: AlfEntry[] = [];
@@ -804,7 +818,7 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
     const seenPairs = new Set<string>();
     // R426 ran one section (134 held-out games) instead of the two-section 274; a section is its own sample,
     // and it is the only entry allowed to carry a different denominator.
-    const singleSection = entry.path === ALFWORLD_R426;
+    const singleSection = SINGLE_SECTION.has(entry.path);
     let entrySample = 0;
     for (const item of doc.readings) {
       const reading = asObject(item, `${entry.path}: reading`) as unknown as AlfReading;
@@ -883,10 +897,9 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
         lane: 'alfworld',
         benchmark: 'ALFWorld json_2.1.1',
         datasetVersion: 'json_2.1.1',
-        split:
-          entry.path === ALFWORLD_R426
-            ? `eval_out_of_distribution valid_unseen (${String(entry.sample)} games)`
-            : `valid_seen 140 + valid_unseen 134 (${String(entry.sample)} games)`,
+        split: SINGLE_SECTION.has(entry.path)
+          ? `eval_out_of_distribution valid_unseen (${String(entry.sample)} games)`
+          : `valid_seen 140 + valid_unseen 134 (${String(entry.sample)} games)`,
         sample: entry.sample,
         arms: [...arms].sort(),
         model: entry.model,
@@ -897,9 +910,11 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
         command:
           entry.path === ALFWORLD_R426
             ? ALFWORLD_R426_COMMAND
-            : entry.model === 'deepseek-flash'
-              ? ALFWORLD_COMMAND
-              : ALFWORLD_PRO_COMMAND,
+            : entry.path === ALFWORLD_R427
+              ? ALFWORLD_R427_COMMAND
+              : entry.model === 'deepseek-flash'
+                ? ALFWORLD_COMMAND
+                : ALFWORLD_PRO_COMMAND,
       }),
     );
   }
@@ -1011,16 +1026,20 @@ function buildRecord(name: string): PublicMatrixRecord {
   // R319's record stays byte-reproducible; R324 is the same matrix plus the R323 cross-backbone
   // reading on deepseek-v4-pro (its own Harness Card and the fourth ALFWorld contrast). R381 is
   // R324 plus the six lane arm rows the memory and lane dispatch records now support, with no gaps.
-  if (name === R324_RECORD || name === R381_RECORD || name === R426_RECORD) {
+  // R427 adds the distilled bank's deepseek-v4-pro reading on the same 134 held-out games R426 used.
+  if (name === R324_RECORD || name === R381_RECORD || name === R426_RECORD || name === R427_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R323, raw: readJson(ALFWORLD_R323) });
   }
-  if (name === R426_RECORD) {
+  if (name === R426_RECORD || name === R427_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R426, raw: readJson(ALFWORLD_R426) });
+  }
+  if (name === R427_RECORD) {
+    alfworldRaw.push({ path: ALFWORLD_R427, raw: readJson(ALFWORLD_R427) });
   }
   const alfworldContrasts = buildAlfworld(alfworldRaw, sources);
   const replayRaw = readJson(REPLAY_PATH);
   const dimensions = buildDimensions(replayRaw);
-  const laneArms = name === R381_RECORD || name === R426_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
+  const laneArms = name === R381_RECORD || name === R426_RECORD || name === R427_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
   return buildPublicMatrix({
     id: name,
     command:
@@ -1029,7 +1048,7 @@ function buildRecord(name: string): PublicMatrixRecord {
     arms: [...tau.arms, ...laneArms],
     contrasts: [...tau.contrasts, ...birdContrasts, ...birdFullContrasts, ...alfworldContrasts],
     dimensions,
-    gaps: name === R381_RECORD || name === R426_RECORD ? [] : GAPS,
+    gaps: name === R381_RECORD || name === R426_RECORD || name === R427_RECORD ? [] : GAPS,
   });
 }
 
