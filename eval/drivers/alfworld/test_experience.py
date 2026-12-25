@@ -173,6 +173,34 @@ class RefusalTest(unittest.TestCase):
         bad[0]["episodes"][0]["task_kind"] = "washing"
         self.assertIn("washing", self.refused(bad))
 
+    def test_an_empty_pass_is_refused(self):
+        self.assertIn("no shards", self.refused([]))
+
+    def test_a_shard_without_a_summary_is_refused(self):
+        self.assertIn("no summary", self.refused([{"episodes": []}]))
+
+    def test_an_episode_without_a_gamefile_is_refused(self):
+        bad = shards()
+        bad[0]["episodes"][0].pop("gamefile")
+        self.assertIn("without a gamefile", self.refused(bad))
+
+    def test_two_models_in_one_bank_are_refused(self):
+        bad = shards()
+        bad[1]["summary"]["model"] = "deepseek-v4-pro"
+        self.assertIn("more than one model", self.refused(bad))
+
+    def test_a_shard_that_names_no_model_is_banked_and_says_so(self):
+        shard_payloads = shards()
+        shard_payloads[0]["summary"].pop("model")
+        shard_payloads[1]["summary"].pop("model")
+        bank = experience.build_bank(shard_payloads)
+        self.assertIsNone(bank["source"]["model"])
+
+    def test_a_sha_list_that_does_not_line_up_with_the_shards_is_refused(self):
+        with self.assertRaises(experience.ExperienceError) as caught:
+            experience.build_bank(shards(), raw=[("train-0.json", b"{}")])
+        self.assertIn("cannot line up", str(caught.exception))
+
     def test_two_wins_whose_transcripts_swallow_one_another_are_refused_by_the_bank_validator(self):
         bad = shards()
         bad[1]["episodes"][0]["trajectory"] = transcripts()["a"] + "\n> go to desk 1"
