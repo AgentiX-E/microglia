@@ -3882,3 +3882,40 @@ What the row buys: the same bank's six rows have a different shape on each backb
 almost every kind (132/134) while R427 on pro lands on `heat`/`hard` and hurts the one easy game it fired
 on. `measured-effects.json` carries the row; `poc-public-matrix-r427.json` carries the contrast
 `alfworld/anyline-vs-none-anyline@deepseek-v4-pro` (9 arms / 13 contrasts / QCRI 22/22 / gaps 0).
+
+# R429 — a bank distilled from `deepseek-v4-pro`'s own training pass
+
+**Registered** 25 Dec, before the dispatch. R427 bought the flash-distilled bank on `deepseek-v4-pro`: +8.96pp
+(18/134 against 6/134, p = 0.0118) — real, below the 9.81pp resolution, and 30.37pp below the hand-written bank's
+43.80% on the same backbone (R323, cross-dispatch). Two readings are confounded in that row: the backbone, and the
+model whose trajectories the four rules were distilled from. R429 holds the bank's distillation fixed and moves only
+the trajectories: a fresh 140-game `valid_seen` pass driven by `deepseek-v4-pro`, distilled by the same prompt, and
+scored on the same 134 held-out games on the same backbone.
+
+**Design.** One chained dispatch: `train=140` on `eval_in_distribution` in four fixed slices of 35, `backbone=deepseek-v4-pro`,
+arms `["none","always-in"]`, reader `any-line` (the channel of R183/R186/R323/R426/R427), `max_steps` 50, one sweep
+over the 134 held-out games in four sliced jobs. The training pass runs `agent.py --arm none --policy model
+--record-transcripts` and the workflow's `distill-train` step carries `ALFWORLD_MODEL` from the dispatch (fixed in
+the same change: the training step read no backbone, so a chained backbone dispatch would have trained on flash
+under a pro label; `test_cli.py` now asserts every `--policy model` step names the variable and refuses a prefixed
+backbone). `distill.py` keeps its default model (`deepseek-flash`), `--cap 20`, `--critique-num 8` and identity
+`substring`, identical to the bank R426/R427 used, so the distiller is held fixed. The sweep takes the bank from the
+same run's artefact (`rules` empty). `not_before=10:00` UTC (dispatch lands inside the 10:00-01:00 off-peak band;
+the provider bills double inside weekday 01:00-04:00 and 06:00-10:00 UTC).
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | pooled delta >= +15pp and the 95% CI excludes 0 | the interval covers 0, or the delta is below +15pp: pro-aligned trajectories do not buy the transfer the flash bank did not |
+| 2 | treatment absolute success >= 25% on `any-line` | below 25%: the pro bank does not close the 30.37pp gap to the hand-written bank (R427's flash bank read 13.43%) |
+| 3 | engagement >= 70% and harm share <= 25% | harm share above 25%: the bank is not shippable on pro whatever the pooled delta calls it |
+
+**What it cannot say.** It is not a paired contrast against R427's flash-distilled bank or R323's hand-written
+bank: different bank, different round, and a cross-dispatch difference on 134 games is a difference of two draws
+(this lane's control moved 8-11 wins between identical dispatches). The paired contrast is against `none` inside
+this dispatch. A third model needs a second provider credential, which the lane does not hold.
+
+**Ceiling.** <= CNY 30 (forecast CNY 25-28): the 140-game pro training pass is one arm at R427's measured pro rate
+(USD 1.2632 for 134 games -> ~USD 1.32), the ten-call distillation is the default flash model (USD 0.0134 in
+R169), and the 134-game two-arm pro sweep is R427's measured CNY 17.1230 at off-peak.

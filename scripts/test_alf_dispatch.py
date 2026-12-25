@@ -480,7 +480,24 @@ class SplitTest(unittest.TestCase):
 
     def test_a_backbone_with_no_pass_to_drive_is_refused(self):
         message = self.refuse("--backbone", "deepseek-v4-pro")
-        self.assertIn("--sweep or --games", message)
+        self.assertIn("--sweep", message)
+        self.assertIn("--chain", message)
+
+    def test_a_backbone_with_a_chain_is_accepted_and_named(self):
+        """A chain drives a training pass and a sweep, so it is a pass the backbone has to reach (R429).
+
+        The guard read `sweep or games` and refused every chained backbone dispatch, which is the one shape a
+        backbone-aligned distillation is; the training step also had to carry the variable, which the workflow's
+        own suite checks.
+        """
+        inputs = lane.payload(arguments("--train", "140", "--chain", "true", "--backbone", "deepseek-v4-pro"))
+        self.assertEqual(inputs["backbone"], "deepseek-v4-pro")
+        named = lane.check(
+            arguments("--train", "140", "--chain", "true", "--backbone", "deepseek-v4-pro",
+                      "--arms", '["none","always-in"]', "--parser", "any-line"),
+            tree=self.root,
+        )
+        self.assertEqual(named, ["none", "always-in"])
 
     def test_a_bare_model_id_on_a_driven_pass_is_accepted(self):
         named = lane.check(

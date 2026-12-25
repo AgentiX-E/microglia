@@ -603,11 +603,20 @@ jobs:
           TRAIN: ${{ inputs.train }}
           KINDS: ${{ inputs.distill_kinds }}
           SHARD: ${{ matrix.shard }}
+          # The backbone reaches the training pass for the sweep's reason and one more: a chain that trained on
+          # the default model and swept on `deepseek-v4-pro` would distil a bank from one model's trajectories
+          # and read it on another's, with every artefact naming the same model (R429).
+          ALFWORLD_MODEL: ${{ inputs.backbone }}
         run: |
           set -euo pipefail
           if [ -z "${DEEPSEEK_API_KEY}" ]; then
             echo "::error::a training pass needs DEEPSEEK_API_KEY"
             exit 1
+          fi
+          if [ -n "${ALFWORLD_MODEL:-}" ]; then
+            case "${ALFWORLD_MODEL}" in
+              *:*) echo "::error::backbone=${ALFWORLD_MODEL} names a provider prefix this lane has no credential for"; exit 1 ;;
+            esac
           fi
           # Four fixed slices, matching the matrix below. An input would be a number a dispatch could set
           # to two while the matrix still ran four, and two of the four would drive overlapping games.

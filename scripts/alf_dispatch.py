@@ -167,10 +167,11 @@ def check(arguments, tree=None):
             )
         if any(character.isspace() for character in backbone):
             raise Refused(f"--backbone {arguments.backbone!r} is not one model id; it carries whitespace")
-        if not (arguments.sweep or arguments.games):
-            # A backbone swaps the model a driven pass calls; a dispatch with neither a sweep nor a calibration has
-            # no pass for it to reach, and a flag that travels to no job is a configuration nobody bought.
-            raise Refused("--backbone changes the model a pass calls, so it needs --sweep or --games to drive")
+        if not (arguments.sweep or arguments.games or arguments.chain):
+            # A backbone swaps the model a driven pass calls; a dispatch with no sweep, calibration or chain has no
+            # pass for it to reach, and a flag that travels to no job is a configuration nobody bought. The chain is
+            # a driven pass too: it trains on `valid_seen` before it sweeps (R429).
+            raise Refused("--backbone changes the model a pass calls, so it needs --sweep, --games or --chain to drive")
     named = sweep_arms(arguments.arms) if arguments.arms else []
     if arguments.control_run:
         # The flag used to be accepted and sent, and the workflow declared no such input, so it was dropped

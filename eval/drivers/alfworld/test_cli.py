@@ -211,6 +211,42 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(defaults["split_games"], "134", "the default size has to be the held-out section's own")
 
 
+    @staticmethod
+    def model_step_blocks() -> "list[list[str]]":
+        """Every step block whose shell drives a model pass, which is every block that names `--policy model`."""
+        lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
+        starts = [index for index, line in enumerate(lines) if line.startswith("      - name:")]
+        blocks: "list[list[str]]" = []
+        for position, start in enumerate(starts):
+            end = starts[position + 1] if position + 1 < len(starts) else len(lines)
+            block = lines[start:end]
+            if any("drivers/alfworld/agent.py" in line for line in block) and any(
+                "--policy model" in line for line in block
+            ):
+                blocks.append(block)
+        return blocks
+
+    def test_every_step_that_drives_a_model_carries_the_dispatched_backbone(self):
+        """A backbone dispatch has to reach every pass it pays for, not only the sweep's twelve jobs.
+
+        The training step drives `agent.py` with the default model unless `ALFWORLD_MODEL` is set, so a chained
+        dispatch that named `backbone=deepseek-v4-pro` would train the bank on flash and score it on pro while
+        every label said the same model. The three steps that drive a model pass are read out of the workflow
+        rather than listed here: a fourth pass added without the variable fails on the next build.
+        """
+        blocks = self.model_step_blocks()
+        self.assertGreaterEqual(len(blocks), 3, "this rule is about the calibration, training and sweep steps")
+        for block in blocks:
+            text = "\n".join(block)
+            with self.subTest(step=block[0].strip()):
+                self.assertIn(
+                    "ALFWORLD_MODEL: ${{ inputs.backbone }}",
+                    text,
+                    "a pass that does not read inputs.backbone buys the default model under a backbone label",
+                )
+                self.assertIn("names a provider prefix", text, "the pass has to refuse a prefixed backbone too")
+
+
 class SuiteTest(unittest.TestCase):
     def test_every_suite_here_is_a_suite_the_ci_runs(self):
         declared = set(re.findall(r"for suite in ([^;]+);", CI.read_text(encoding="utf-8"))[0].split())
