@@ -260,6 +260,21 @@ describe('LlmClient', () => {
     expect(onBody.thinking).toEqual({ type: 'enabled' });
   });
 
+  it('lets one call override the client thinking mode without changing its default', async () => {
+    const { instance, seen } = client([ok('x'), ok('y'), ok('z')], { thinking: 'on' });
+    await instance.chat('hi', 16, 0, 'off');
+    await instance.chat('hi');
+    const offBody = JSON.parse(seen[0]?.split(' ').slice(1).join(' ') ?? '{}') as { thinking?: unknown };
+    const onBody = JSON.parse(seen[1]?.split(' ').slice(1).join(' ') ?? '{}') as { thinking?: unknown };
+    expect(offBody.thinking).toEqual({ type: 'disabled' });
+    expect(onBody.thinking).toEqual({ type: 'enabled' });
+
+    const plain = client([ok('p')]);
+    await plain.instance.chat('hi', 16, 0, 'off');
+    const plainBody = JSON.parse(plain.seen[0]?.split(' ').slice(1).join(' ') ?? '{}') as { thinking?: unknown };
+    expect(plainBody.thinking).toEqual({ type: 'disabled' });
+  });
+
   it('treats a missing choice as an empty reply rather than throwing', async () => {
     const { instance } = client([{ status: 200, body: {} }]);
     const reply = await instance.chat('hi');

@@ -398,6 +398,7 @@ type ProviderRequest = {
   readonly messages: readonly { readonly role: string; readonly content: string }[];
   readonly max_tokens: number;
   readonly temperature: number;
+  readonly thinking?: unknown;
 };
 
 type ProviderReply = { readonly status?: number; readonly body: unknown };
@@ -498,6 +499,11 @@ describe('paid dispatch over a loopback provider with the staged read policy', (
       expect(requests).toHaveLength(14);
       expect(prompts.filter((prompt) => prompt.startsWith('You verify the premise'))).toHaveLength(5);
       expect(prompts.filter((prompt) => prompt.startsWith('You check whether remembered'))).toHaveLength(3);
+      for (const [index, request] of requests.entries()) {
+        const prompt = prompts[index] ?? '';
+        const stage = prompt.startsWith('You verify the premise') || prompt.startsWith('You check whether remembered');
+        expect(request.thinking).toEqual(stage ? { type: 'disabled' } : undefined);
+      }
       expect(record.stop).toBe('completed');
       expect(record.dispatched).toBe(6);
       expect(record.readPolicy).toBe('premise-rescue');

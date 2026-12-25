@@ -299,7 +299,8 @@ export class LlmClient {
    * The default stays 0. Every published number was produced at 0, and a silent change would move
    * the baseline under the comparison.
    */
-  public async chat(prompt: string, maxTokens = 700, temperature = 0): Promise<ChatReply> {
+  public async chat(prompt: string, maxTokens = 700, temperature = 0, thinking?: 'off' | 'on'): Promise<ChatReply> {
+    const thinkingMode = thinking ?? this.options.thinking;
     const fetchImpl = this.options.fetchImpl ?? fetch;
     const sleep = this.options.sleep ?? (async (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)));
     const random = this.options.random ?? Math.random;
@@ -353,9 +354,9 @@ export class LlmClient {
             messages: [{ role: 'user', content: prompt }],
             temperature,
             max_tokens: maxTokens,
-            ...(this.options.thinking === undefined
+            ...(thinkingMode === undefined
               ? {}
-              : { thinking: { type: this.options.thinking === 'off' ? 'disabled' : 'enabled' } }),
+              : { thinking: { type: thinkingMode === 'off' ? 'disabled' : 'enabled' } }),
           }),
           signal: AbortSignal.timeout(timeout),
         });

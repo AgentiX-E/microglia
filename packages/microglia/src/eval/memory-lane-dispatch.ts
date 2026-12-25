@@ -1070,9 +1070,14 @@ function spentCny(client: LlmClient, model: string): number {
   return billOf(client.usage, model).usd * CNY_PER_USD;
 }
 
-async function budgetedChat(client: LlmClient, prompt: string, maxTokens: number): Promise<ChatReply | undefined> {
+async function budgetedChat(
+  client: LlmClient,
+  prompt: string,
+  maxTokens: number,
+  thinking?: 'off' | 'on',
+): Promise<ChatReply | undefined> {
   try {
-    return await client.chat(prompt, maxTokens, 0);
+    return await client.chat(prompt, maxTokens, 0, thinking);
   } catch (error) {
     if (error instanceof MicrogliaError && error.code === 'MG_E_BUDGET_EXCEEDED') return undefined;
     throw error;
@@ -1245,7 +1250,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
           break;
         }
         const checkBefore = options.client.usage;
-        const checkReply = await budgetedChat(options.client, checkPrompt, MEMORY_LANE_READ_MAX_TOKENS);
+        const checkReply = await budgetedChat(options.client, checkPrompt, MEMORY_LANE_READ_MAX_TOKENS, 'off');
         if (checkReply === undefined) {
           raw.push(entry(answer));
           stop = 'call-ceiling';
@@ -1273,7 +1278,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
             break;
           }
           const rescueBefore = options.client.usage;
-          const rescueReply = await budgetedChat(options.client, rescuePrompt, MEMORY_LANE_READ_MAX_TOKENS);
+          const rescueReply = await budgetedChat(options.client, rescuePrompt, MEMORY_LANE_READ_MAX_TOKENS, 'off');
           if (rescueReply === undefined) {
             raw.push(entry(answer, undefined, checkTurn));
             stop = 'call-ceiling';
