@@ -3033,3 +3033,34 @@ absence of a free-text pack hook in `AssembleOptions` put a fresh paid ablation 
 latest cortex contract check: `MemoryValue` 13 fields, `Fact` 11 fields, identical to the structural copy);
 `microglia-docs/figures/r428-cortex-gain.svg`. Zero model calls, CNY 0; cumulative committed record spend
 CNY 159.1841.
+
+## R427 - the distilled bank on the second backbone: +8.96pp, below resolution and below the hand-written bank
+
+**What was measured.** R426 read the flywheel's distilled bank (`bank-44754440122`, 4 entries, 1,312
+rendered characters) on `deepseek-flash` at +43.28pp. R427 ran the same bank, arms, reader (`any-line`),
+step cap and 134 held-out games on `deepseek-v4-pro`, held to the off-peak band with `not_before=10:00` UTC
+(run 51751288317, 4 shards x 2 arms, finished 10:46 UTC).
+
+| arm | wins | rate | mean calls / game | USD | CNY per game |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `none@anyline` | 6/134 | 0.0448 | 48.2 | 1.2632 | 0.0679 |
+| `always-in@anyline` | 18/134 | **0.1343** | 45.6 | 1.1150 | 0.0599 |
+
+Paired delta **+8.96pp** [2.24, 15.67], p = 0.0118, MDE 9.81pp, discordant 17 treatment-only / 5
+control-only, engagement 99.25% (133/134), harm share 3.76% (5/133), helped 12.78% (17/133). Kinds:
+`clean` 3/31 (0/31), `cool` 3/21 (1/21), `heat` 8/23 (1/23), `examine` 0/18 (4/18), `put` 0/24 (0/24),
+`puttwo` 4/17 (0/17); strata hard 17/128 vs 0/128, easy 1/6 vs 6/6. Bill $2.3782 / 12,564 calls = **CNY
+17.1230** (ceiling CNY 20).
+
+**Predictions.** 1 refuted on magnitude (CI excludes 0 and p = 0.0118, but +8.96pp is below the +15pp bar
+and below the 9.81pp MDE, so the matrix row is UNRESOLVED); 2 confirmed (engagement, harm); 3 refuted
+(13.43% against the 43.8% bar set by the hand-written bank on this backbone). The transfer is real and
+sub-resolution: the flash-distilled bank moves a second backbone a little, and on `deepseek-v4-pro` it sits
+30.37pp below the hand-written `bank-putscope-2` cross-dispatch (not a contrast: different bank, different
+round).
+
+**Artefacts.** `eval/results/history/alfworld-r427-reading.json` (sha256 `7113d261...3349`),
+`measured-effects.json` row R427, `poc-public-matrix-r427.json` (9 arms, 13 contrasts, QCRI 22/22,
+noise 3/4/6, 60/63 dimensions, gaps 0, $12.9391 = CNY 93.1619, 101,216 calls) whose contrast
+`alfworld/anyline-vs-none-anyline@deepseek-v4-pro` carries its own 134-game card; `poc-public-matrix-r426`
+and the earlier matrices remain byte-reproducible. Cumulative committed record spend CNY 176.3071.

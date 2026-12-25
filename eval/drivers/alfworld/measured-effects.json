@@ -42,17 +42,27 @@
       "games": 274,
       "p": 0.66
     },
-    {
-      "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
-      "rendered_chars": 1312,
-      "delta_pp": 43.28,
-      "quantity": "bank vs no bank, one dispatch",
-      "comparison": "the distilled bank against `none`, R426, 134 held-out games, 58 against 0, p < 0.001",
-      "round": "R426",
-      "games": 134,
-      "p": 0.0
-    }
-  ],
+  {
+    "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
+    "rendered_chars": 1312,
+    "delta_pp": 43.28,
+    "quantity": "bank vs no bank, one dispatch",
+    "comparison": "the distilled bank against `none`, R426, 134 held-out games, 58 against 0, p < 0.001",
+    "round": "R426",
+    "games": 134,
+    "p": 0.0
+  },
+  {
+    "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
+    "rendered_chars": 1312,
+    "delta_pp": 8.96,
+    "quantity": "bank vs no bank, one dispatch",
+    "comparison": "the distilled bank against `none`, R427, 134 held-out games on deepseek-v4-pro, 17 against 5, p = 0.0118",
+    "round": "R427",
+    "games": 134,
+    "p": 0.0118
+  }
+],
   "kinds": {
     "note": "R177's per-kind table for the one 489-character sentence, which is the only cell in this record where one entry's effect was read on all six kinds in one dispatch. It is here because it is the counterexample a vocabulary-based admission rule has to survive: the entry names neither `heat` nor `clean`, and it won 28.2 and 22.4 pp on them.",
     "bank": "eval/drivers/alfworld/banks/bank-putmove-1.json",

@@ -6228,3 +6228,14 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **contract copy** - `memory/cortex-contract.ts`, the structural copy of cortex's `MemoryValue` (13 fields)
   and `Fact` (11 fields), checked field by field against cortex `db228a95` in R428 and by the weekly
   `cortex` workflow build.
+
+## R427 terms
+
+- **cross-backbone transfer** - the same distilled bank run on a second model: R426's flash reading
+  (132/134 = 98.51%) against R427's pro reading (18/134 = 13.43%, +8.96pp over its own 4.48% control).
+- **below-resolution gain** - a paired interval that excludes zero while the delta is smaller than the
+  lane's MDE (R427: +8.96pp against MDE 9.81pp); the public matrix records it as `UNRESOLVED` with
+  `noise=unresolved`, which is a statement about what 134 games can resolve, not about the sign.
+- **off-peak hold** - `not_before` on a dispatch: R427's wait step ran 07:59:32 -> 10:00:00 UTC so the
+  paid sweep ran with the provider's normal rates (`usd_in_other_band` is the double-rate counterfactual,
+  4.7564 against 2.3782).

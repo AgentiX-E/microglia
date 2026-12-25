@@ -3850,3 +3850,35 @@ the only contrast. A third model needs a second provider credential, which the l
 
 **Ceiling.** <= CNY 20 (forecast CNY 14-17 at off-peak, scaled from R323's CNY 32.99 over 274 games and
 2 arms at off-peak).
+
+# R427 readback (run 51751288317, 25 Dec) - +8.96pp on deepseek-v4-pro; transfer is real but small, below resolution and far below the hand-written bank
+
+The off-peak hold worked (wait step 07:59:32 -> 10:00:00 UTC); the sweep finished at 10:46 UTC with every
+arm slice, agreement and bill job green. Reading `eval/results/history/alfworld-r427-reading.json`
+(sha256 `7113d2615683aecd8e70810ff538bbd02d00c2ac090f66017e1317dd97393349`):
+
+| | `none@anyline` | `always-in@anyline` |
+| --- | ---: | ---: |
+| wins | 6 / 134 (4.48%) | **18 / 134 (13.43%)** |
+| calls | 6,453 | 6,111 |
+| USD | 1.2632 | 1.1150 |
+| CNY per game | 0.0679 | **0.0599** |
+
+Paired delta **+8.96 pp**, bootstrap 95% CI **[+2.24, +15.67]**, p = 0.0118, MDE 9.81 pp, discordant
+17 treatment-only and 5 control-only, engagement 133/134 (99.25%) with harm share 3.76% (5/133) and
+helped 17/133 (12.78%). By kind: `clean` 3/31 (control 0/31), `cool` 3/21 (1/21), `heat` 8/23 (1/23),
+`examine` 0/18 (4/18), `put` 0/24 (0/24), `puttwo` 4/17 (0/17). By strata: hard 17/128 vs 0/128
+(+13.28 pp), easy 1/6 vs 6/6 (-83.33 pp). Bill $2.3782 over 12,564 calls = **CNY 17.1230** (ceiling CNY 20).
+
+**Predictions, graded.** 1 **refuted** on magnitude: the CI excludes 0 and p = 0.0118, but the delta is
++8.96 pp against the registered +15 pp bar (and below the 9.81 pp MDE, so the public matrix carries the
+row as UNRESOLVED). 2 confirmed: engagement 99.25% >= 70%, harm 3.76% <= 25%. 3 **refuted**: treatment
+13.43% is far below the 43.8% bar set by R323's hand-written bank on the same backbone. The reading says
+the flywheel's flash-distilled bank transfers to a second backbone at a small, sub-resolution gain, and
+that on `deepseek-v4-pro` it reads 30.37 pp below the hand-written bank — a cross-dispatch comparison,
+not a contrast, consistent with what it cannot say above.
+
+What the row buys: the same bank's six rows have a different shape on each backbone — R426 on flash lifted
+almost every kind (132/134) while R427 on pro lands on `heat`/`hard` and hurts the one easy game it fired
+on. `measured-effects.json` carries the row; `poc-public-matrix-r427.json` carries the contrast
+`alfworld/anyline-vs-none-anyline@deepseek-v4-pro` (9 arms / 13 contrasts / QCRI 22/22 / gaps 0).

@@ -10954,3 +10954,12 @@ embedding measured CNY 32.6643 (R384) and the adopted arm's remaining KU errors 
 cortex's own six-question detectability floor. The contract copy in `memory/cortex-contract.ts` still
 matches latest cortex field by field (`MemoryValue` 13, `Fact` 11). A next step on this line belongs on the
 task-success metric (cortex as memory substrate plus microglia delivery), not on the closed read side.
+
+## R427 - the distilled bank's second backbone is a single-section reading with its own card
+
+R427 repeated the R426 sweep on `deepseek-v4-pro`: same bank, arms, reader, cap and 134 held-out games,
+held to the off-peak band. The matrix builder gained the path as a `SINGLE_SECTION` entry (shared with
+R426), so `poc-public-matrix-r427` carries the flash and pro cards side by side (`model|sample` keys) and a
+contrast id suffixed `@deepseek-v4-pro`. The reading is +8.96pp [2.24, 15.67], p = 0.0118, MDE 9.81pp:
+the CI excludes zero while the effect sits under the lane's resolution, so the verdict is `UNRESOLVED`
+with `noise=unresolved`, not `BENEFIT`. The matrix is checked in `pnpm check` and `host-arms.yml`.

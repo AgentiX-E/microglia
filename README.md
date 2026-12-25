@@ -1916,6 +1916,16 @@ adopted arm is not bought twice: `AssembleOptions` has no free-text pack hook, t
 CNY 32.66, and the remaining knowledge-update errors sit below cortex's six-question detectability floor.
 The record is `eval/results/history/cortex-gain-r428.json`; zero calls, CNY 0.
 
+**Does the distilled bank transfer to a second backbone? (R427).** Partly, and below this lane's resolution.
+On `deepseek-v4-pro` the same `bank-44754440122.json` reads **18/134 (13.43%) against 6/134 (4.48%)**,
+paired **+8.96pp [2.24, 15.67], p = 0.0118**, MDE 9.81pp, harm share 3.76%, engagement 99.25%, bill CNY
+17.1230 (off-peak hold from 07:59 to 10:00 UTC). The interval excludes zero but the effect is smaller than
+the MDE, so the matrix row is `UNRESOLVED`; the treatment is 30.37pp below the hand-written bank's 43.80%
+on the same backbone (R323, 274 games, cross-dispatch). Two of three registered predictions were refuted
+and recorded. The reading is `eval/results/history/alfworld-r427-reading.json`; its contrast
+`alfworld/anyline-vs-none-anyline@deepseek-v4-pro` is in `poc-public-matrix-r427.json` with its own 134-game
+card.
+
 **How do I see what a single averaged success rate hides? (R326).** The zero-call command
 `pnpm eval:gain-regression -- --record poc-gain-regression-r326 --write` reads only the certified
 `poc-public-matrix-r324.json` and the per-game `alfworld-audit-r324.json`. It pairs the memory arm
