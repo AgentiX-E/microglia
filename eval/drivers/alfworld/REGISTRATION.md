@@ -3970,3 +3970,49 @@ distilled from 8 winning trajectories where the flash pass had 76 - the pro lane
 5.71%) is itself close to the held-out control (4.48%), leaving the flywheel almost nothing to learn from. It is
 not a paired contrast against R427 or R323 (different bank, different round); the paired contrast is against
 `none` inside this dispatch.
+
+# R430 — the episodic bank: the winning transcripts themselves, retrieved per game
+
+**Registered** 25 Dec, before the dispatch. R426 measured the distilled rules bank (`distill.py`, 4 rules,
+1,312 rendered characters from 76 won episodes of `eval_in_distribution`) at **132/134 = 98.51%** against
+74/134 = 55.22% on `deepseek-flash`, `any-line`. That bank is a **summary**: a critique call kept four
+sentences and discarded the episodes. R430 measures the other half of the product statement — *experience
+itself* — with no model in the loop: every winning episode of the same kind of 140-game pass becomes a bank
+entry whose text is its transcript verbatim, tagged with the task kind it won; `retrieved` with `--top-k 1`
+and `--gate-kind` retrieves one winning example of the game's own kind per game from that bank.
+
+**Why a re-run pass.** `--record-transcripts` was on for the 140-game pass whose wins fed `bank-44754440122`
+(run `44754440122`, 20 Nov), but that run's workflow did not upload the shard artefacts; the bank is the only
+surviving trace. R430 therefore buys one fresh 140-game `eval_in_distribution` pass on the default backbone
+(the **training** purchase; it also produces `alfworld-train-<shard>.json` with transcripts), builds the bank
+from those artefacts with `experience.py` (deterministic, zero model calls), commits it, and then sweeps 134
+held-out games with `["none","retrieved"]`.
+
+**Design.** Training: `--train 140` (4 shards of 35, `--arm none --policy model --record-transcripts`), default
+backbone, current off-peak band. Bank: `experience.py --input train-{0,1,2,3}.json` — keeps `won == true`
+episodes only, sorted by gamefile, one entry per win (`text` = transcript, `votes` 1, `kinds` = [task_kind]);
+refuses a shard without transcripts, a won episode without a trajectory, duplicate games, a pass with no wins,
+another split or a bank arm. Sweep: `--sweep true --rules eval/drivers/alfworld/banks/bank-experience-<run>.json
+--arms '["none","retrieved"]' --top-k 1 --gate-kind --parser any-line`, `max_steps` 50, `eval_out_of_distribution`
+(134 games). The kind gate is the selection signal (`R174.2`: the overlap gate admitted nothing on this corpus,
+the task kind is known before the first call); within the kind pool the lexical anchor ranks by word overlap
+with the first observation, ties by bank order.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | treatment absolute success >= 80% on 134 held-out games | below 80%: raw experience retrieved per game does not recover the distilled bank's transfer on this backbone |
+| 2 | paired delta >= +25pp against `none@anyline` and the 95% CI excludes 0 | the interval covers 0, or the delta is below +25pp |
+| 3 | treatment **below** R426's distilled-rules bank (132/134 = 98.51%) by at least 2 games (<= 130/134) | >= 131/134: episodic retrieval is at least a tie with the distilled summary at this n, and the four-sentence summary was buying nothing the transcripts did not already carry |
+| 4 | engagement >= 70% and harm share <= 25% | harm share above 25%: the pack is not shippable whatever the pooled delta calls it |
+
+**What it cannot say.** Prediction 3 is a **cross-dispatch** comparison against R426 (its own control moved
+8-11 wins between identical dispatches, and this pass is a second 140-game draw): it is a registered
+expectation, not a paired contrast. The paired contrast is against `none@anyline` inside this dispatch. A longer
+pack is a cost confounder: the retrieved transcript is ~2-4k characters against the four rules' 1,312, so a
+win-rate difference is not a cost claim; bill per game is reported beside it.
+
+**Ceiling.** <= CNY 12 (forecast CNY 8-10): 140-game flash training pass at R426's control rate (~USD 0.52 =
+CNY 3.7), the 10-call distill job that always follows a train input (~CNY 0.01), and the 134-game two-arm sweep
+(~CNY 5.3). All in the current off-peak band.
