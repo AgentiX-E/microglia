@@ -71,6 +71,16 @@
     "round": "R429",
     "games": 134,
     "p": 1.0
+  },
+  {
+    "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
+    "rendered_chars": 3646,
+    "delta_pp": 41.79,
+    "quantity": "bank vs no bank, one dispatch",
+    "comparison": "the episodic bank (69 winning transcripts, one retrieved per game by kind) against `none`, R430, 134 held-out games on deepseek-flash, 60 against 4 discordant, p = 0.0",
+    "round": "R430",
+    "games": 134,
+    "p": 0.0
   }
 ],
   "kinds": {

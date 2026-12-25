@@ -4016,3 +4016,50 @@ win-rate difference is not a cost claim; bill per game is reported beside it.
 **Ceiling.** <= CNY 12 (forecast CNY 8-10): 140-game flash training pass at R426's control rate (~USD 0.52 =
 CNY 3.7), the 10-call distill job that always follows a train input (~CNY 0.01), and the 134-game two-arm sweep
 (~CNY 5.3). All in the current off-peak band.
+
+# R430 readback (runs 51799345180 and 51804949650, 25 Dec) — 125/134 = 93.28%; episodic retrieval is 7 games behind the four distilled rules
+
+Two runs, registered before either was paid for. The training pass (`51799345180`, commit `646be8b0`, dispatched
+14:26 UTC, finished 14:51 UTC, all jobs green) drove 140 `eval_in_distribution` games on `deepseek-flash` with
+`--record-transcripts`: **69 won** (shards 16/21/14/18, 49.29%), 5,204 calls, $0.2946 = **CNY 2.1211**. The
+10-call distill job that always follows a train input ran too ($0.0124 = CNY 0.0895, 5 rules) and is not
+committed: R430's treatment is the transcripts. `experience.py` built the bank from the four shards:
+`eval/drivers/alfworld/banks/bank-experience-51799345180.json` (sha256
+`d69f28b8eda160fb289ce313f502368d7634271dd4fae5435e862bdaa9017fcd`), **69 entries, 221,033 characters raw,
+mean 3,203** (min 957, max 7,421), by kind clean 17 / cool 15 / examine 13 / heat 9 / put 7 / puttwo 8; each
+entry is one winning transcript verbatim tagged with its kind. The sweep (`51804949650`, commit `a51f31e2`,
+dispatched 15:10 UTC, finished 15:44 UTC, 8 arm jobs + agreement + bill green) read
+`eval/results/history/alfworld-r430-reading.json` (sha256
+`105937c21a0de92b18afa34f017af2d7d6c450c299c525e5ee68fb0c6fa2d3eb`):
+
+| | `none@anyline` | `retrieved@k1+kind+anyline` |
+| --- | ---: | ---: |
+| wins | 69 / 134 (51.49%) | **125 / 134 (93.28%)** |
+| calls | 4,936 | 2,572 |
+| USD | 0.2528 | 0.1459 |
+| CNY per game | 0.0136 | **0.0078** |
+
+Paired delta **+41.79 pp**, bootstrap 95% CI **[+32.09, +51.49]**, p = 0.0, MDE 16.73 pp, discordant 60
+treatment-only and 4 control-only; engagement 124/134 (92.54%), harm share 3.23% (4/124), helped 48.39%
+(60/124); pack carried 1 entry per game (134/134), mean **3,646 characters** (min 1,420, max 7,154). By kind:
+clean 31/31 vs 17/31 (+45.16 pp), put 24/24 vs 3/24 (+87.50), heat 18/23 vs 19/23 (−4.35), cool 21/21 vs 7/21
+(+66.67), examine 17/18 vs 15/18 (+11.11), puttwo 14/17 vs 8/17 (+35.29). By strata: hard 60/65 vs 0/65
+(+92.31 pp), easy 65/69 vs 69/69 (−5.80). Bill: sweep $0.3987 over 7,508 calls = **CNY 2.8709**; whole round
+$0.7057 = **CNY 5.0813**, under the CNY 12 ceiling (forecast 8–10), all off-peak. `measured-effects.json`
+carries the row; `poc-public-matrix-r430.json` carries the contrast
+`alfworld/retrieved-k1+kind+anyline-vs-none-anyline` (9 arms / 15 contrasts / QCRI 24/24 / noise 4/5/6 /
+60/63 dimensions / gaps 0) with its own `|episodic` card key.
+
+**Predictions, graded.** 1 confirmed (93.28% >= 80%); 2 confirmed (+41.79 pp >= +25 pp, CI excludes 0);
+3 **confirmed** (125/134 is 7 games below R426's 132/134 = 98.51%, i.e. below by at least 2); 4 confirmed
+(engagement 92.54% >= 70%, harm 3.23% <= 25%).
+
+**What the row buys.** Per-game cost fell 42% against the control (fewer turns: 17–21 mean steps against 36),
+so retrieving one worked example per game is cheaper *and* strong — but it is **7 games behind the four-rule
+distilled bank** (125 against 132 of 134) while carrying **2.8× the prompt** (mean 3,646 characters against
+1,312). This is the cross-dispatch comparison prediction 3 was registered about: the summary is not free-riding
+on the draw. The two readings together say the flywheel's cheaper half is the distilled bank on this backbone,
+and the episodic bank is a strong fallback when no distillation is available (its 93.28% comes from raw
+transcripts with no model call in the loop). This pass is a different draw from the one behind
+`bank-44754440122` (69 wins against 76), so the 7-game gap is not a paired contrast; a paired
+distilled-vs-episodic dispatch would need both banks in one run, which the arm model does not support.

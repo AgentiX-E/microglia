@@ -10976,3 +10976,21 @@ entry; because it shares R427's model and sample, its contrast id is suffixed
 one command string. The reading is +0.00pp [-4.48, +3.73], p = 1.0, MDE 5.91pp: `UNRESOLVED noise=unresolved`.
 The dispatch script's run poll now waits five minutes before reporting a lost dispatch (the listing lagged
 R429's POST by seven minutes).
+
+
+## R430 - the episodic bank, its own browser key, and a deterministic bank builder
+
+`eval/drivers/alfworld/experience.py` turns a `--record-transcripts` training pass into a bank the lane's own
+loader reads: won episodes only, sorted by gamefile (shard order cannot move the draw), `text` is the transcript
+verbatim, `votes` 1, `kinds` [task_kind], `render: "transcript"` (the flag `validate_bank` requires for
+multi-line entries), and `source` carries the four shard sha256s, the pass's episode/win counts, model, run id
+and `train_split`. It refuses a shard without transcripts, a won episode without a trajectory, duplicate games,
+a pass with no wins, another split, a bank arm, or two models; the built payload goes through
+`distill.validate_bank` before it is written. No model is called in building a bank.
+
+The treatment is the existing `retrieved` arm with `--top-k 1 --gate-kind`, so the sweep needed no driver
+change: the kind gate narrows the 69-entry pool to the game's own kind and the lexical anchor ranks within it.
+The matrix builder treats R430 as a fourth `SINGLE_SECTION` reading with its own `|episodic` card key
+(`deepseek-flash|134|episodic`) and its own contrast id
+`alfworld/retrieved-k1+kind+anyline-vs-none-anyline`; the command names the bank, the budget, the gate, the
+channel and the split size.

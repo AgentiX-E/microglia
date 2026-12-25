@@ -327,6 +327,13 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-v4-pro-aligned delta=0.00pp [-4.48, 3.73] p=1.0000 mde=5.91pp UNRESOLVED noise=unresolved' "$RUNNER_TEMP/matrix-r429.txt"
           pnpm microglia eval --record poc-public-matrix-r429 | tee "$RUNNER_TEMP/eval-r429.txt"
           grep -qF '[eval] poc-public-matrix-r429 lanes=9 arms=9 contrasts=14 cards=15 qcri=23/23 cost=$15.2978 (CNY 110.1445) calls=114159' "$RUNNER_TEMP/eval-r429.txt"
+          # R430: the episodic bank (winning transcripts retrieved per game by kind) on the flash channel.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r430
+          pnpm eval:public-matrix -- --record poc-public-matrix-r430 | tee "$RUNNER_TEMP/matrix-r430.txt"
+          grep -qF '[matrix] poc-public-matrix-r430 arms=9 contrasts=15 qcri=24/24 noise=4/5/6 dimensions=60/63 gaps=0 cost=$15.6965 (CNY 113.0151) calls=121667' "$RUNNER_TEMP/matrix-r430.txt"
+          grep -qF 'alfworld/retrieved-k1+kind+anyline-vs-none-anyline delta=41.79pp [32.09, 51.49] p=0.0000 mde=16.73pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r430.txt"
+          pnpm microglia eval --record poc-public-matrix-r430 | tee "$RUNNER_TEMP/eval-r430.txt"
+          grep -qF '[eval] poc-public-matrix-r430 lanes=9 arms=9 contrasts=15 cards=16 qcri=24/24 cost=$15.6965 (CNY 113.0151) calls=121667' "$RUNNER_TEMP/eval-r430.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

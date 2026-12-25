@@ -3099,3 +3099,39 @@ tighter resolution than R427 (MDE 5.91pp against 9.81pp), not a contrast against
 $15.2978 = CNY 110.1445, 114,159 calls) with contrast
 `alfworld/anyline-vs-none-anyline@deepseek-v4-pro-aligned`; `r426`/`r427` and earlier matrices stay
 byte-reproducible. Cumulative committed record spend CNY 201.8591.
+
+
+## R430 - the episodic bank: 125/134 = 93.28% against 51.49%; 7 games behind the four distilled rules
+
+**What was measured.** Whether the *episodes* themselves, retrieved per game, do the work the four distilled
+rules do (R426: 132/134 = 98.51% against 74/134 = 55.22% on the same backbone). A fresh 140-game
+`eval_in_distribution` pass on `deepseek-flash` recorded its transcripts (run 51799345180, commit `646be8b0`):
+69 wins, 5,204 calls, $0.2946 = CNY 2.1211. `experience.py` built `banks/bank-experience-51799345180.json`
+(sha256 `d69f28b8...7fcd`) — 69 entries, one winning transcript verbatim each, tagged with the task kind it won
+(clean 17, cool 15, examine 13, heat 9, put 7, puttwo 8; 221,033 characters raw, mean 3,203) — with no model in
+the loop. The sweep (run 51804949650, commit `a51f31e2`) read `["none","retrieved"]`, `--top-k 1 --gate-kind
+--parser any-line` on 134 held-out games.
+
+| arm | wins | rate | calls | USD | CNY per game |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `none@anyline` | 69/134 | 51.49% | 4,936 | 0.2528 | 0.0136 |
+| `retrieved@k1+kind+anyline` | 125/134 | 93.28% | 2,572 | 0.1459 | 0.0078 |
+
+Paired delta **+41.79pp** [+32.09, +51.49], p = 0.0, MDE 16.73pp, discordant 60 treatment-only / 4
+control-only, engagement 92.54% (124/134), harm share 3.23% (4/124), helped 48.39% (60/124). One entry carried
+per game (134/134), mean pack **3,646 characters** (min 1,420, max 7,154). Kinds: clean 31/31 vs 17/31,
+put 24/24 vs 3/24, heat 18/23 vs 19/23, cool 21/21 vs 7/21, examine 17/18 vs 15/18, puttwo 14/17 vs 8/17.
+Strata: hard 60/65 vs 0/65 (+92.31pp), easy 65/69 vs 69/69 (-5.80pp). Bill: sweep $0.3987 / 7,508 calls =
+CNY 2.8709; round total $0.7057 = **CNY 5.0813** (ceiling CNY 12), off-peak. Predictions: 1 confirmed (>=80%),
+2 confirmed (+25pp and CI excludes 0), 3 confirmed (<=130/134; read 125), 4 confirmed (engagement, harm).
+
+**Read.** Summarising the episodes into four sentences is what the product's cheaper half does best on this
+backbone: the distilled bank is 7 games ahead at 1,312 rendered characters against 3,646, and this
+distilled-vs-episodic gap is a cross-dispatch comparison (69 wins this pass against 76 in the pass behind
+`bank-44754440122`). The episodic route is nevertheless strong for one reason a summary cannot match: it needs
+**no model call to build**, and it cut per-game spend 42% by shortening episodes. Artefacts:
+`eval/results/history/alfworld-r430-reading.json` (sha256 `105937c2...d3eb`),
+`measured-effects.json` row R430, `poc-public-matrix-r430.json` (9 arms, 15 contrasts, QCRI 24/24, noise
+4/5/6, 60/63 dimensions, gaps 0, $15.6965 = CNY 113.0151, 121,667 calls) with contrast
+`alfworld/retrieved-k1+kind+anyline-vs-none-anyline`; earlier matrices stay byte-reproducible. Cumulative
+committed record spend CNY 206.9404.

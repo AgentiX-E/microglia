@@ -48,9 +48,11 @@ const ALFWORLD_R323 = 'eval/results/history/alfworld-r323-reading.json';
 const ALFWORLD_R426 = 'eval/results/history/alfworld-r426-reading.json';
 const ALFWORLD_R427 = 'eval/results/history/alfworld-r427-reading.json';
 const ALFWORLD_R429 = 'eval/results/history/alfworld-r429-reading.json';
+const ALFWORLD_R430 = 'eval/results/history/alfworld-r430-reading.json';
 const R426_RECORD = 'poc-public-matrix-r426';
 const R427_RECORD = 'poc-public-matrix-r427';
 const R429_RECORD = 'poc-public-matrix-r429';
+const R430_RECORD = 'poc-public-matrix-r430';
 const R324_RECORD = 'poc-public-matrix-r324';
 const R381_RECORD = 'poc-public-matrix-r381';
 
@@ -764,6 +766,7 @@ const ALFWORLD_REQUIRED: Readonly<Record<string, readonly string[]>> = {
   [ALFWORLD_R426]: ['always-in@anyline->none@anyline'],
   [ALFWORLD_R427]: ['always-in@anyline->none@anyline'],
   [ALFWORLD_R429]: ['always-in@anyline->none@anyline'],
+  [ALFWORLD_R430]: ['retrieved@k1+kind+anyline->none@anyline'],
 };
 
 const ALFWORLD_PRO_COMMAND =
@@ -793,7 +796,16 @@ const ALFWORLD_R429_COMMAND =
   '-f parser=any-line -f backbone=deepseek-v4-pro -f not_before=10:00; ' +
   'python3 eval/drivers/alfworld/aggregate.py (R429 reading-r429.json)';
 
-const SINGLE_SECTION: ReadonlySet<string> = new Set([ALFWORLD_R426, ALFWORLD_R427, ALFWORLD_R429]);
+// R430 is the episodic bank: the winning transcripts themselves, retrieved per game by the kind gate and
+// the lexical anchor, scored on the same 134 held-out games on deepseek-flash; the command carries the
+// bank, the retrieval budget, the gate and the channel.
+const ALFWORLD_R430_COMMAND =
+  "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"retrieved\"]' " +
+  '-f rules=eval/drivers/alfworld/banks/bank-experience-51799345180.json -f top_k=1 -f gate_kind=true ' +
+  '-f parser=any-line -f split=eval_out_of_distribution -f split_games=134; ' +
+  'python3 eval/drivers/alfworld/aggregate.py (R430 reading-r430.json)';
+
+const SINGLE_SECTION: ReadonlySet<string> = new Set([ALFWORLD_R426, ALFWORLD_R427, ALFWORLD_R429, ALFWORLD_R430]);
 
 function buildAlfworld(entries: readonly { readonly path: string; readonly raw: unknown }[], sources: MatrixSource[]): ContrastInput[] {
   const parsed: AlfEntry[] = [];
@@ -904,7 +916,9 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
   const cardKey = (entry: AlfEntry): string =>
     entry.path === ALFWORLD_R429
       ? `${entry.model}|${String(entry.sample)}|aligned`
-      : `${entry.model}|${String(entry.sample)}`;
+      : entry.path === ALFWORLD_R430
+        ? `${entry.model}|${String(entry.sample)}|episodic`
+        : `${entry.model}|${String(entry.sample)}`;
   for (const entry of parsed) {
     if (cards.has(cardKey(entry))) continue;
     cards.set(
@@ -930,7 +944,9 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
               ? ALFWORLD_R427_COMMAND
               : entry.path === ALFWORLD_R429
                 ? ALFWORLD_R429_COMMAND
-                : entry.model === 'deepseek-flash'
+                : entry.path === ALFWORLD_R430
+                  ? ALFWORLD_R430_COMMAND
+                  : entry.model === 'deepseek-flash'
                 ? ALFWORLD_COMMAND
                 : ALFWORLD_PRO_COMMAND,
       }),
@@ -1059,23 +1075,28 @@ function buildRecord(name: string): PublicMatrixRecord {
     name === R381_RECORD ||
     name === R426_RECORD ||
     name === R427_RECORD ||
-    name === R429_RECORD
+    name === R429_RECORD ||
+    name === R430_RECORD
   ) {
     alfworldRaw.push({ path: ALFWORLD_R323, raw: readJson(ALFWORLD_R323) });
   }
-  if (name === R426_RECORD || name === R427_RECORD || name === R429_RECORD) {
+  if (name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R426, raw: readJson(ALFWORLD_R426) });
   }
-  if (name === R427_RECORD || name === R429_RECORD) {
+  if (name === R427_RECORD || name === R429_RECORD || name === R430_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R427, raw: readJson(ALFWORLD_R427) });
   }
-  if (name === R429_RECORD) {
+  if (name === R429_RECORD || name === R430_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R429, raw: readJson(ALFWORLD_R429) });
+  }
+  // R430 adds the episodic bank: winning transcripts retrieved per game by kind on the flash channel.
+  if (name === R430_RECORD) {
+    alfworldRaw.push({ path: ALFWORLD_R430, raw: readJson(ALFWORLD_R430) });
   }
   const alfworldContrasts = buildAlfworld(alfworldRaw, sources);
   const replayRaw = readJson(REPLAY_PATH);
   const dimensions = buildDimensions(replayRaw);
-  const laneArms = name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
+  const laneArms = name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
   return buildPublicMatrix({
     id: name,
     command:
@@ -1084,7 +1105,7 @@ function buildRecord(name: string): PublicMatrixRecord {
     arms: [...tau.arms, ...laneArms],
     contrasts: [...tau.contrasts, ...birdContrasts, ...birdFullContrasts, ...alfworldContrasts],
     dimensions,
-    gaps: name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD ? [] : GAPS,
+    gaps: name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD ? [] : GAPS,
   });
 }
 

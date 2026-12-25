@@ -6255,3 +6255,15 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **five-minute dispatch poll** - the run listing can lag a `workflow_dispatch` by minutes (seven for R429);
   the dispatcher now waits five minutes before saying no run appeared, and a dispatch is not re-posted while
   the first may still be listed.
+
+
+## R430 terms
+
+- **episodic bank** - a bank whose entries are winning transcripts verbatim, one per win, tagged with the task
+  kind (`experience.py`); R430's has 69 entries / 221,033 characters from a 140-game `valid_seen` pass.
+- **`retrieved@k1+kind+anyline`** - the R430 treatment: the kind gate first, then the lexical anchor on the first
+  observation, one entry carried per game, on the `any-line` channel.
+- **`|episodic` card key** - `deepseek-flash|134|episodic`: R430 shares R426's model and sample but not its bank
+  or its treatment, so its Harness Card is keyed apart and carries the episodic command.
+- **`experience.py`** - the deterministic builder from `train-<shard>.json` shards to a bank; refuses anything
+  that would hide a missing transcript or a doubled game, and writes nothing until the bank validates.
