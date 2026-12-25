@@ -527,7 +527,7 @@ jobs:
           if [ -n "${LEDGER_COUNTS}" ]; then args+=(--state-ledger-counts); fi
           if [ -n "${ADMISSIBLE}" ]; then args+=(--state-admissible); fi
           if [ -n "${RULES}" ]; then args+=(--rules "${RULES}"); fi
-          if [ -n "${PACKS}" ]; then args+=(--packs "${PACKS}"); fi
+          if [ "${ARM}" = "packs" ] && [ -n "${PACKS}" ]; then args+=(--packs "${PACKS}"); fi
           python eval/drivers/alfworld/agent.py "${args[@]}" \
             --out "$RUNNER_TEMP/arm.json" | tee "$RUNNER_TEMP/arm.log"
 
@@ -921,7 +921,10 @@ jobs:
               exit 1
             fi
             args+=(--rules "${RULES}")
-            if [ -n "${PACKS}" ]; then args+=(--packs "${PACKS}"); fi
+            # R434: the fixture is the packs arm's alone; agent.py refuses it on any other arm (run
+            # 51834119653 lost four retrieved shards to an unconditional pass), so the workflow hands it
+            # only to the arm that replays it.
+            if [ "${ARM}" = "packs" ] && [ -n "${PACKS}" ]; then args+=(--packs "${PACKS}"); fi
           fi
           python eval/drivers/alfworld/agent.py "${args[@]}" \
             --out "$RUNNER_TEMP/arm-${ARM}-${SHARD}.json" | tee "$RUNNER_TEMP/arm-${ARM}-${SHARD}.log"

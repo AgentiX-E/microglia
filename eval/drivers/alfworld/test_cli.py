@@ -246,6 +246,20 @@ class WorkflowTest(unittest.TestCase):
                 )
                 self.assertIn("names a provider prefix", text, "the pass has to refuse a prefixed backbone too")
 
+    def test_only_the_packs_arm_is_handed_the_packs_fixture(self):
+        """Run 51834119653 lost four retrieved shards before the first call.
+
+        The sweep handed `--packs` to every treatment arm and `agent.py` refused a fixture an arm that selects
+        its own entries would ignore. The rule is structural, so the next dispatch cannot reintroduce the
+        unconditional pass: every line that appends `--packs` does so only when `ARM` is the packs arm.
+        """
+        lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
+        appends = [line for line in lines if "--packs" in line and "args+=(--packs" in line]
+        self.assertGreaterEqual(len(appends), 2, "this rule is about the calibration and sweep steps")
+        for line in appends:
+            with self.subTest(line=line.strip()):
+                self.assertIn('"${ARM}" = "packs"', line, "the fixture reached an arm that does not replay it")
+
 
 class SuiteTest(unittest.TestCase):
     def test_every_suite_here_is_a_suite_the_ci_runs(self):
