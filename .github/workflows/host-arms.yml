@@ -1454,6 +1454,9 @@ jobs:
           pnpm eval:memory-locomo-coverage-ceiling-gate -- --check --record poc-memory-locomo-coverage-ceiling-gate-r411
           pnpm eval:memory-locomo-rescue-product-gate -- --check --record poc-memory-locomo-rescue-product-gate-r412
           pnpm eval:memory-locomo-rescue-dispatch-gate -- --check --record poc-memory-locomo-rescue-dispatch-gate-r413
+          pnpm eval:memory-locomo-raw-evidence-gate -- --check --record poc-memory-locomo-raw-evidence-gate-r415
+          pnpm eval:memory-locomo-read-residual-gate -- --check --record poc-memory-locomo-read-residual-gate-r416
+          pnpm eval:memory-locomo-answer-shaping-gate -- --check --record poc-memory-locomo-answer-shaping-gate-r417
           pnpm eval:memory-lexical-prefilter-gate -- --record poc-memory-lexical-prefilter-r392 | tee "$RUNNER_TEMP/lexical-prefilter.txt"
           grep -qF '[memory-lexical-prefilter] lane=longmemeval-s k=16 coverage=0.9241 complete=443/500 completeShare=0.8860 meanHits=15.93 charShare=0.0479 meanCandidateChars=24522' "$RUNNER_TEMP/lexical-prefilter.txt"
           grep -qF '[memory-lexical-prefilter] lane=locomo10 k=16 coverage=0.8504 complete=1733/1982 completeShare=0.8744 meanHits=15.99 charShare=0.2054 meanCandidateChars=22592' "$RUNNER_TEMP/lexical-prefilter.txt"

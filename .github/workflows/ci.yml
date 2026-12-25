@@ -1705,6 +1705,9 @@ jobs:
           pnpm eval:memory-locomo-coverage-ceiling-gate -- --check --record poc-memory-locomo-coverage-ceiling-gate-r411
           pnpm eval:memory-locomo-rescue-product-gate -- --check --record poc-memory-locomo-rescue-product-gate-r412
           pnpm eval:memory-locomo-rescue-dispatch-gate -- --check --record poc-memory-locomo-rescue-dispatch-gate-r413
+          pnpm eval:memory-locomo-raw-evidence-gate -- --check --record poc-memory-locomo-raw-evidence-gate-r415
+          pnpm eval:memory-locomo-read-residual-gate -- --check --record poc-memory-locomo-read-residual-gate-r416
+          pnpm eval:memory-locomo-answer-shaping-gate -- --check --record poc-memory-locomo-answer-shaping-gate-r417
           pnpm eval:backflow -- --check --record poc-backflow-r318
           pnpm microglia backflow --record poc-backflow-r318
           pnpm eval:harm-audit -- --check --record poc-harm-audit-r320

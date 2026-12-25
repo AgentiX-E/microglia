@@ -10646,3 +10646,66 @@ and layered cost, and checks eleven verdicts. On the committed fixtures the stag
 1,208/1,986 = 0.6083 against 1,047/1,986 = 0.5272, with 145 released, 430 abstained and zero
 incomplete rows. `bin/memory-locomo-rescue-dispatch-gate.ts --derive` writes the joined fixture and
 `--check` rebuilds `poc-memory-locomo-rescue-dispatch-gate-r413` byte for byte.
+
+## R415 - Raw-evidence and governance contrast gate
+
+`eval/memory-locomo-raw-evidence-gate.ts` (schema
+`microglia.memory-locomo-raw-evidence-gate/1`, metric
+`memory-raw-evidence@governance-contrast/1`) is a zero-call gate over three substrates for the
+gold-answer lexical availability of the full LoCoMo split. Each row records category, adversarial
+flag, whether the base and staged records answered it, whether the citation was missing, the count
+of content-word gold stems, and how many of those stems appear in the governed rendered pack
+(`packHits`), the official LoCoMo evidence turns (`rawEvidenceHits`) and the raw transcript
+(`rawTranscriptHits`), plus the row's relative-time flag and rendered turn counts (packTurns,
+datedTurns). The module validates every field, computes per-substrate availability at the declared
+0.5 threshold, per-substrate oracle accuracy and headroom, the union oracle, category and temporal
+slice readings, the residual error split, and twelve verdicts, of which `replicationVerified` joins
+the rest.
+
+The readings show the governed pack covers 1,402/1,535 = 0.9134 of answerable rows (oracle 0.8701,
++26.18pp over the staged 0.6083), ahead of the official evidence turns at 0.7121 and the raw
+transcript at 0.8521. The official evidence turns add zero rows beyond the pack; the raw transcript
+adds 45. On the 717 relative-time rows the pack is available on 541 against 459 raw-transcript and
+329 evidence-turn rows, and all 159,420 rendered turns carry a dated marker. Of 778 staged errors,
+585 have a substrate-available gold and 193 do not (151 of those have no content-word gold), so
+reading and selection dominate the residual error budget.
+
+`bin/memory-locomo-raw-evidence-gate.ts --derive` reads the official fixture, the R392 full-split
+record and the R413 staged fixture/record, and writes the 1,986-row fixture; `--check --record
+poc-memory-locomo-raw-evidence-gate-r415` rebuilds the record byte for byte. The gate is exported
+from `eval/index.ts`, wired into the `check` chain and the CI and host-arm workflows.
+
+## R416 - Read-residual taxonomy gate
+
+`eval/memory-locomo-read-residual-gate.ts` (schema
+`microglia.memory-locomo-read-residual-gate/1`, metric
+`memory-locomo-read-residual@error-taxonomy/1`) classifies each recorded residual row into one of
+ten exclusive buckets from its staged outcome, adversarial flag, base-correct verdict and lexical
+reply/gold relation: policy losses first (base correct, outcome abstained), then for base-wrong
+answerable rows goldless, abstention wording, exact gold substring, >= 0.5 gold-stem share,
+partial stems, no stems, and for adversarial rows unflagged / released / outside. The module
+validates every row field and the outcome-consistency invariant, computes bucket counts, shares,
+pack-available counts, per-category splits and residual levers, and checks twelve verdicts. The
+committed record reads: residual 778 = 86 policy losses + 9 exact substring + 80 majority stems +
+187 partial + 239 none + 24 abstentions + 4 goldless + 117 unflagged + 29 released + 3 outside,
+with 520 residual rows carrying pack-available gold (0.6684) and 226 missing citations.
+`bin/memory-locomo-read-residual-gate.ts --derive` reads the official fixture, the R392 base
+record, the R413 staged fixture/record and the R415 raw-evidence fixture/record; `--check`
+rebuilds `poc-memory-locomo-read-residual-gate-r416` byte for byte.
+
+## R417 - Answer-shaping post-processing gate
+
+`eval/memory-locomo-answer-shaping-gate.ts` (schema
+`microglia.memory-locomo-answer-shaping-gate/1`, metric
+`memory-locomo-answer-shaping@postprocess-ablation/1`) re-scores recorded replies under two fixed
+lexical shapers against the official LoCoMo item metric and the 0.5 threshold: `firstClause`
+keeps the text before the first clause separator (`;`, em dash, spaced hyphen), and `monthYear`
+replaces a reply containing a `Month YYYY` span with its first such span. Abstained rows keep
+their staged abstention verdict. On the 1,986 rows the identity control reproduces the R413 staged
+1,208/1,986 = 0.6083, `firstClause` is neutral (1,208, +1 gain / -1 loss), and `monthYear` reaches
+1,221/1,986 = 0.6148 (+13: 17 gains and 4 losses, all inside 180 matched rows and all in category
+2, where 184 becomes 197 and 176 rows match). The gap to the 0.9470 reference narrows from 33.87
+to 33.22 points. `bin/memory-locomo-answer-shaping-gate.ts --derive` writes the 1,986-row fixture
+from the R392 replies and R413 outcomes; `--check` rebuilds
+`poc-memory-locomo-answer-shaping-gate-r417` byte for byte. No model, embedding or network call is
+made.

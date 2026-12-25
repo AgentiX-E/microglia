@@ -3700,3 +3700,6 @@ export * from './memory-validity-arm-gate.js';
 export * from './memory-locomo-coverage-ceiling-gate.js';
 export * from './memory-locomo-rescue-product-gate.js';
 export * from './memory-locomo-rescue-dispatch-gate.js';
+export * from './memory-locomo-raw-evidence-gate.js';
+export * from './memory-locomo-read-residual-gate.js';
+export * from './memory-locomo-answer-shaping-gate.js';

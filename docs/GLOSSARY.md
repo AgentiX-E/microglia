@@ -6050,3 +6050,34 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **staged outcome** - `outside` (not flagged), `released` (check UNSUPPORTED and rescue
   SUPPORTED, the parent abstention is withdrawn), `abstained` (otherwise), or `incomplete`
   (a call or cost ceiling stopped the stage mid-row).
+
+## R415 terms
+
+- **substrate availability** - the share of answerable rows whose gold-answer content stems appear
+  in at least half of the candidate tokens of a substrate: the governed pack, the official evidence
+  turns, or the raw transcript. A lexical floor, not a reader accuracy.
+- **governance marker** - the absolute-date and speaker attribution the governed pack writes onto
+  every rendered turn (`[D<n>:<m> @ <date>]`); 1.0000 coverage over 159,420 turns.
+- **temporal pack lift** - the availability advantage of the governed pack over the raw transcript
+  on rows whose question contains a relative-time expression (541 vs 459 of 717 rows).
+- **residual error availability** - the split of remaining errors by whether any substrate holds
+  the gold tokens: 585 of 778 have at least one available substrate, 193 have none.
+
+## R416 terms
+
+- **policy loss** - an answerable row the base answered correctly but the staged premise-rescue
+  policy abstained on; 86 rows, all with the attribution flag raised and both probes unsupported.
+- **answer-trim candidate** - a base-wrong reply that already contains the gold string
+  (`exact_gold_substring`) or at least half its content stems (`gold_stems_majority`) yet scores
+  below the 0.5 threshold; 89 rows, of which 87 have pack-available gold.
+- **adversarial uncertainty** - the 149 residual adversarial rows by attribution flag and staged
+  outcome: 117 unflagged, 29 flagged and released, 3 flagged with a supported check.
+
+## R417 terms
+
+- **answer shaping** - fixed lexical post-processing of a recorded reply, re-scored with the
+  official LoCoMo item metric without a model call.
+- **monthYear shaper** - replaces a reply containing a `Month YYYY` span with its first such span;
+  on the recorded replies it gains 17 and loses 4, all category 2, for 1,221/1,986 = 0.6148.
+- **firstClause shaper** - keeps the text before the first `;`, em dash or spaced hyphen clause;
+  neutral on the recorded replies (1,208, one gain and one loss).

@@ -2562,3 +2562,123 @@ The staged run reproduces the R412 split row for row; the residual error budget 
 410 answerable-complete-citation errors, 219 answerable-missing-citation errors and 149
 adversarial errors. All eleven verdicts hold, including `outcomesMatchProductGate=true`,
 `stagedPolicyPositive=true`, `gapToSotaAboveThirtyPoints=true` and `replicationVerified=true`.
+
+## R415 - Raw-evidence and governance contrast: where the pack's availability comes from
+
+The staged error budget leaves 778 errors, and the question is whether they are a retrieval-coverage
+problem or a reading problem. R415 answers the first half with no model call: for every answerable
+row it asks lexical gold-answer availability (content-stem overlap at the declared 0.5 threshold)
+in three substrates — the governed rendered pack, the official LoCoMo evidence turns, and the raw
+transcript — and contrasts them on temporal-governance markers. The gate
+`eval/memory-locomo-raw-evidence-gate.ts` (schema `microglia.memory-locomo-raw-evidence-gate/1`,
+metric `memory-raw-evidence@governance-contrast/1`) joins the R392 full-split record with the R413
+staged fixture and checks twelve verdicts.
+
+| reading | value |
+| --- | ---: |
+| questions / base correct / base accuracy | 1,986 / 1,047 / 0.5272 |
+| staged final correct / accuracy (R413) | 1,208 / 0.6083 (+8.11pp) |
+| gap to the 0.9470 reference | 33.87pp |
+| answerable rows with content-word gold | 1,535 |
+
+Availability by substrate (gold row is available when at least half its gold content stems appear):
+
+| substrate | available | availability | correct among available | oracle correct | oracle accuracy | headroom | only rows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| governed pack | 1,402 / 1,535 | 0.9134 | 882 (0.6291) | 1,728 | 0.8701 | +26.18pp | 169 |
+| official evidence turns | 1,093 / 1,535 | 0.7121 | 704 (0.6441) | 1,597 | 0.8041 | +19.59pp | 0 |
+| raw transcript | 1,308 / 1,535 | 0.8521 | 768 (0.5872) | 1,748 | 0.8802 | +27.19pp | 45 |
+| union of all three | — | — | — | 1,793 | 0.9028 | +29.46pp | — |
+
+The official evidence turns add no row the pack does not already cover (only rows 0: they are a
+strict subset of the governed pack's lexical availability), while the raw transcript adds 45 rows
+the pack misses. But the raw transcript loses on the governance contrast: across the 717 rows whose
+question contains a relative-time expression, the pack is available on 541, the raw transcript on
+459 and the official evidence turns on 329. The pack's absolute-date resolution and speaker
+attribution — all 159,420 rendered turns carry a dated marker, coverage 1.0000 — are where its
+availability advantage comes from, not the raw text itself. The temporal pack lift is positive in
+this slice, so the governance markers earn their place.
+
+| category | n | gold rows | pack available | evidence turns available | raw transcript available | final correct |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 (multi-hop) | 282 | 278 | 239 | 225 | 266 | 102 |
+| 2 (temporal) | 321 | 321 | 287 | 55 | 139 | 184 |
+| 3 (open-domain) | 96 | 96 | 53 | 16 | 66 | 28 |
+| 4 (single-hop) | 841 | 838 | 822 | 797 | 835 | 597 |
+| 5 (adversarial) | 446 | 2 | 1 | 0 | 2 | 297 |
+
+Of the 778 residual errors, 151 have no content-word gold at all, 520 have pack-available gold, 389
+have official-evidence-available gold, 585 (75.2%) have at least one substrate available and 193
+(24.8%) have none across all three. Coverage is therefore not the binding constraint on the
+remaining errors: about three quarters of them have the answer tokens in the pack the model
+already reads, which points the next iteration at reading, answer selection and ranking rather
+than at adding graph memory or embeddings.
+
+All twelve verdicts hold (`rowsAligned`, `baseMatchesRecordedScore`, `finalMatchesStagedGate`,
+`packAvailabilityAboveRawEvidence`, `temporalPackLiftPositive`, `packOnlyRowsPositive`,
+`rawEvidenceAddsNoRows`, `rawTranscriptAddsRows`, `combinedOracleAboveFinal`,
+`mostResidualErrorsAvailable`, `governanceMarkersComplete`, `replicationVerified`). Fixture
+`eval/fixtures/memory-locomo-raw-evidence-gate.json` (1,986 rows) and record
+`eval/results/poc-memory-locomo-raw-evidence-gate-r415.json` recompute byte for byte with
+`--check`; no model, embedding or network call is made.
+
+## R416 - Residual read-error taxonomy: policy losses, verbosity and missing stems
+
+R415 showed the pack covers 1,402/1,535 answerable rows, so the remaining question is what the
+reader did with the pack it saw. `eval/memory-locomo-read-residual-gate.ts` (schema
+`microglia.memory-locomo-read-residual-gate/1`, metric `memory-locomo-read-residual@error-taxonomy/1`)
+joins the recorded R392 base replies, the official gold answers and the R413 staged outcomes and
+sorts every one of the 778 residual errors into one exclusive lexical bucket with no model call.
+
+| bucket | n | share of residual | pack available |
+| --- | ---: | ---: | ---: |
+| policy_loss (base correct, staged abstained) | 86 | 0.1105 | 80 |
+| exact_gold_substring | 9 | 0.0116 | 8 |
+| gold_stems_majority | 80 | 0.1028 | 79 |
+| gold_stems_partial | 187 | 0.2404 | 168 |
+| gold_stems_none | 239 | 0.3072 | 167 |
+| abstention_reply | 24 | 0.0308 | 17 |
+| goldless | 4 | 0.0051 | 0 |
+| adversarial_unflagged | 117 | 0.1504 | 0 |
+| adversarial_released | 29 | 0.0373 | 1 |
+| adversarial_outside | 3 | 0.0039 | 0 |
+| **total** | **778** | | **520** |
+
+The actionable levers: 86 answerable rows were answered correctly by the base and then abstained
+on by the staged policy (all of them raised the attribution flag and got unsupported labels on
+both probes); 89 rows carry the gold string or at least half its content stems inside the reply
+yet fall below the 0.5 F1 threshold (verbosity/formatting); 187 carry part of the gold stems; 239
+carry none. The 149 residual adversarial rows are dominated by 117 rows the attribution flag never
+raised, plus 29 flagged rows the rescue probe released and 3 flagged rows whose check was
+supported. Category 5 holds all 149 adversarial errors, category 4 carries 244 residual errors
+(51 policy losses), and category 1 carries 180.
+
+All twelve verdicts hold, including `bucketsPartitionResidual=true` (the buckets sum to 778 and
+their pack-available counts sum to 520, matching R415), `policyLossMatchesAnswerableLoss=true`
+(86), `mostResidualPackAvailable=true` (520/778 = 0.6684) and `replicationVerified=true`.
+Fixture `eval/fixtures/memory-locomo-read-residual-gate.json` and record
+`eval/results/poc-memory-locomo-read-residual-gate-r416.json` recompute byte for byte.
+
+## R417 - Answer-shaping ablation: month-year extraction buys 13 rows at zero cost
+
+R416 found 89 residual rows whose reply already contains the gold string or its majority stems.
+`eval/memory-locomo-answer-shaping-gate.ts` (schema
+`microglia.memory-locomo-answer-shaping-gate/1`, metric
+`memory-locomo-answer-shaping@postprocess-ablation/1`) re-scores fixed lexical rewrites of the
+recorded replies with the official LoCoMo item metric and no model call.
+
+| shaper | correct / 1,986 | accuracy | delta | gains | losses | matched rows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| identity (R413 staged control) | 1,208 | 0.6083 | 0 | 0 | 0 | 0 |
+| firstClause | 1,208 | 0.6083 | 0 | 1 | 1 | 0 |
+| monthYear | 1,221 | 0.6148 | +13 | 17 | 4 | 180 |
+
+`monthYear` replaces a reply containing a `Month YYYY` span with its first such span; the 17
+gains are verbose temporal ranges such as "Week of 12 June 2023 to 18 June 2023" whose gold is
+"June 2023", and the 4 losses are weekly ranges whose gold names specific days. All 17 gains and 4
+losses sit in category 2, which moves from 184 to 197 correct (176 of 321 rows matched); categories
+1, 3, 4 and 5 are unchanged. The gap to the 0.9470 reference narrows from 33.87 to 33.22 points.
+All eight verdicts hold, including `identityMatchesStagedGate=true`,
+`monthYearGainsMatchNetDelta=true` and `replicationVerified=true`;
+`eval/fixtures/memory-locomo-answer-shaping-gate.json` and
+`eval/results/poc-memory-locomo-answer-shaping-gate-r417.json` recompute byte for byte.
