@@ -2755,3 +2755,85 @@ is 93.4% on prompt tokens, but 2,845 of 3,231 calls fell in the peak band (88.05
 the same prompt volume costs 1.78x R414's all-off-peak CNY 3.6122. Incremental policy cost is CNY
 0.0032 per net correct. The policy remains opt-in (`read_policy: none` default) until a registered
 promotion gate; R418 is the executable evidence that the two-stage path runs end to end.
+
+## R419 - Read-policy promotion gate: conditional, blocked by per-category net regression
+
+R419 applies a promotion rule fixed before this readout to the R418 staged record
+(`eval/memory-locomo-read-policy-promotion-gate.ts`, schema
+`microglia.memory-locomo-read-policy-promotion-gate/1`, metric
+`memory-locomo-read-policy@promotion-decision/1`). The rule asks for exact two-sided McNemar
+significance on the discordant pairs, at least +5pp net accuracy, check/rescue parse failures at
+most 1%, the policy increment at most CNY 0.01 per net correct with the recorded bill matching,
+no answerable category losing more than 20% of its base-correct rows, and no answerable category
+ending net-negative. The decision is `promote` when every criterion holds, `conditional` when
+only the per-category net guard fails, and `hold` otherwise.
+
+| reading | value |
+| --- | ---: |
+| split / base correct / final correct | 1,986 / 1,031 (0.5191) / 1,195 (0.6017) |
+| net gain | +164 (+8.2578pp) |
+| paired both / policy-only / base-only / both wrong | 944 / 251 / 87 / 704 |
+| exact McNemar p (two-sided) | 1.405684e-19 |
+| stage counts flagged / check 89-578-0 / rescue 144-434-0 | 667 / 89-578-0 / 144-434-0 |
+| released / abstained / outside-flagged | 144 / 434 / 89 |
+| answerable base -> final | 987 -> 900 (-87) |
+| adversarial base -> final | 44 -> 295 (+251) |
+| category deltas (base -> final) | cat1 116->97, cat2 195->183, cat3 29->24, cat4 647->596, cat5 44->295 |
+| warm cost answer / policy / total | CNY 5.9184 / 0.5198 / 6.4382 (USD 0.8942) |
+| cold cost answer / policy / total | CNY 23.2546 / 0.5335 / 23.7881 (USD 3.3039) |
+| policy CNY per net correct / share of total | 0.003170 / 0.0807 |
+| policy calls / peak calls / peak share | 1,245 / 1,105 / 0.8876 |
+
+Every criterion holds except `perCategoryNetNonNegative`: all four answerable categories drop
+(cat1 19, cat2 12, cat3 5, cat4 51 base-correct rows lost; loss shares 0.1638, 0.0615, 0.1724,
+0.0788, all inside the 20% harm bound) while category 5 supplies the whole headline gain. The
+recorded decision is therefore `conditional`: the default stays `read_policy: none`, the blocking
+criterion is `perCategoryNetNonNegative`, and R420 takes up the precision guard this decision asks
+for. Cold cost is reported beside the warm bill because 93.4% of prompt tokens were cache hits;
+a fresh uncached dispatch of the same tokens would cost CNY 23.7881. Three row-level invariants
+are enforced by validation: outcome agrees with the staged labels, `finalCorrect` is the
+adversarial verdict for an abstained row and the base verdict otherwise, and unflagged rows carry
+no policy usage. `eval/fixtures/memory-locomo-read-policy-promotion-gate.json` and
+`eval/results/poc-memory-locomo-read-policy-promotion-gate-r419.json` recompute byte for byte.
+
+## R420 - Read-policy residual gate: 791 errors sorted, oracle 1,312, zero-call refinements refuted
+
+R420 sorts the R418 residual errors against the 667 attribution flags with no model call
+(`eval/memory-locomo-read-policy-residual-gate.ts`, schema
+`microglia.memory-locomo-read-policy-residual-gate/1`, metric
+`memory-locomo-read-policy@residual-diagnosis/1`). The five residual buckets sum to 791:
+unflagged wrong 533, outside-flagged wrong 30, released wrong 69, abstained answerable wrong 72,
+and policy loss 87 (plus 251 policy gains). The 12-cell decision table (outcome x base x final)
+partitions all 1,986 rows; the largest cells are outside/base-correct/final-correct 845 and
+outside/base-wrong/final-wrong 563.
+
+The flag set reaches 306 of 446 adversarial rows (precision 0.4588, recall 0.6861; 245 flagged
+rows were base-correct) and leaves 140 adversarial rows unflagged (19 base-correct). With a
+perfect keep-or-abstain choice on the same flag set the split would score 1,312/1,986 = 0.6606,
++117 over the staged 1,195: 87 recoverable policy losses plus 30 flagged adversarial rows the
+policy left wrong. That is the headroom a gate refinement could chase, and ten fixed zero-call
+refinements are scored counterfactually on the same rows:
+
+| refinement | kind | kept flag rows | final correct | delta | saved losses | lost gains |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| identity | identity | - | 1,195 | 0 | 0 | 0 |
+| flagMarginAtLeastOne | flag | 409 | 1,160 | -35 | 36 | 71 |
+| flagMarginAtLeastTwo | flag | 126 | 1,102 | -93 | 74 | 167 |
+| flagSumOtherStrict | flag | 400 | 1,185 | -10 | 46 | 56 |
+| flagCntOtherStrict | flag | 344 | 1,154 | -41 | 48 | 89 |
+| flagNamedZeroOnly | flag | 8 | 1,034 | -161 | 85 | 246 |
+| releaseFullyAttested | release | - | 1,050 | -145 | 79 | 224 |
+| releaseReplyAtLeastEightTerms | release | - | 1,197 | +2 | 3 | 1 |
+| releaseReplyAtLeastTenTerms | release | - | 1,196 | +1 | 1 | 0 |
+| releaseEmptyRescueEvidence | release | - | 1,192 | -3 | 2 | 5 |
+| releaseAttestedInRescue | release | - | 1,142 | -53 | 22 | 75 |
+
+The best refinement (`releaseReplyAtLeastEightTerms`) recovers 3 losses and loses 1 gain, +2
+rows, below the registered 5% headroom threshold (0.05 x 117 = 5.85 rows). Every negative
+refinement trades fewer losses for more lost gains: the 87 policy losses and the 251 policy gains
+agree in lexical attestation (79 of 87 losses fully attested against 224 of 251 gains), in reply
+length and in rescue-evidence presence, so no zero-call lexical rule separates them. The residual
+is a rubric or evidence-selection problem for a paid probe, not a flag-threshold problem.
+`eval/fixtures/memory-locomo-read-policy-residual-gate.json` and
+`eval/results/poc-memory-locomo-read-policy-residual-gate-r420.json` recompute byte for byte; all
+15 verdicts hold.

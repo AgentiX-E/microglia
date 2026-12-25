@@ -10750,3 +10750,39 @@ lost (flagged, both probes unsupported). R413's counterfactual 1,208 is computed
 against 92/575/145/430. The record replays locally with
 `pnpm eval:memory-lane-dispatch -- --check --record poc-memory-lane-full-locomo-staged-r418
 --fixture full --fixture-dir <full fixtures>`. The policy stays opt-in until a promotion gate.
+
+## R419 - Read-policy promotion gate: a registered decision rule over per-row outcomes and tokens
+
+`eval/memory-locomo-read-policy-promotion-gate.ts` (schema
+`microglia.memory-locomo-read-policy-promotion-gate/1`, metric
+`memory-locomo-read-policy@promotion-decision/1`) turns the R418 staged record plus the LoCoMo
+full fixture into 1,986 rows. Each row carries the category, the recomputed no-policy base verdict
+from `locomoItemMetric`, the recorded staged verdict, the check/rescue labels and outcome, the
+answer band and usage, and the policy peak/off-peak usage. `--derive` writes
+`eval/fixtures/memory-locomo-read-policy-promotion-gate.json`; `--check` rebuilds
+`poc-memory-locomo-read-policy-promotion-gate-r419` byte for byte. The readings compute the paired
+2x2, `exactMcNemarP` (binomial tail in log space, rounded to six decimal places of scientific
+notation for byte stability), per-category gains/losses/net, answerable and adversarial deltas,
+warm and cold bills through `eval/cost.billOf` with prompt cache priced at the miss rate for cold,
+and the eight registered criteria whose conjunction yields `promote`, `conditional` or `hold`.
+Validation enforces the staged invariants row by row (label/outcome agreement, final verdict from
+outcome and category 5, zero policy usage on unflagged rows). The module and its record tests
+cover 100/100/100/100.
+
+## R420 - Read-policy residual gate: turn-feature derivation and counterfactual refinements
+
+`eval/memory-locomo-read-policy-residual-gate.ts` (schema
+`microglia.memory-locomo-read-policy-residual-gate/1`, metric
+`memory-locomo-read-policy@residual-diagnosis/1`) replays the R418 rows and adds the pack turn
+features the refinements read: the max/sum/count of question-stem overlap per speaker from
+`locomoPackTurns` with `contentWords` and `stemToken`, full lexical attestation of the reply in
+the pack, reply content-word count, the `selectPremiseRescueEvidence` turn count (capped at the
+product two-turn limit) and how many reply stems appear in that evidence. Validation enforces
+the staged invariants, zero features on unflagged rows, the two-turn evidence cap and the reply
+coverage bounds. Readings produce the five-bucket residual partition, the 12-cell decision table,
+stage counts, flag precision/recall, the flag-set oracle, and the eleven-row refinement table
+(identity, five flag refinements, five release refinements) scored counterfactually against the
+recorded labels; `bestRefinementDelta` is compared with `refinementHeadroomShare` of the oracle
+gain. `--derive` writes `eval/fixtures/memory-locomo-read-policy-residual-gate.json`; `--check`
+rebuilds `poc-memory-locomo-read-policy-residual-gate-r420` byte for byte. The module and its
+record tests cover 100/100/100/100.

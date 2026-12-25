@@ -6101,3 +6101,39 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   88.05% for R418, which bills at twice the off-peak rate and explains the bill against R414.
 - **incremental read cost per correct** - the policy-only CNY 0.5198 divided by the 164 net
   correct gained = CNY 0.0032.
+
+## R419 terms
+
+- **promotion gate** - a decision rule fixed before a readout that maps a staged record onto
+  `promote`, `conditional` or `hold`; R419 registers exact McNemar p < 0.001, net gain >= 5pp,
+  parse failures <= 1%, policy cost <= CNY 0.01 per net correct, <= 20% answerable loss share
+  and no answerable category net-negative.
+- **conditional decision** - every promotion criterion holds except the per-answerable-category
+  net guard; the default stays `read_policy: none` and the blocking criterion is recorded.
+- **per-category net guard** - the criterion that no answerable category ends with fewer correct
+  rows than it had without the policy; R418 fails it in all four answerable categories
+  (cat1 -19, cat2 -12, cat3 -5, cat4 -51) while category 5 gains 251.
+- **discordant pairs** - the paired 2x2 cells where exactly one of the base and staged verdicts is
+  correct: policy-only correct 251, base-only correct 87; the exact two-sided McNemar p uses those
+  two cells (1.405684e-19 for R418).
+- **cold cost** - the bill with every prompt token priced at the cache-miss rate; CNY 23.7881 for
+  R418 against the warm recorded CNY 6.4382, because 93.4% of prompt tokens were cache hits.
+
+## R420 terms
+
+- **attribution residual gate** - a zero-call replay that partitions the residual errors of a
+  staged record against its attribution flags and scores candidate rule refinements on the same
+  rows; R420 partitions 791 errors into unflagged 533, outside-flagged 30, released 69,
+  abstained answerable 72 and policy loss 87.
+- **flag-set oracle** - a perfect keep-or-abstain choice applied to the recorded flag set:
+  1,312/1,986 = 0.6606 for R418, +117 over staged 1,195 (87 recoverable policy losses and 30
+  flagged adversarial rows left wrong).
+- **flag precision and recall** - the attacked rows relative to flagged rows (306/667 = 0.4588)
+  and to all adversarial rows (306/446 = 0.6861); 140 adversarial rows were never flagged.
+- **zero-call refinement** - a fixed rule that changes which flagged rows carry the policy or
+  which abstained rows are released, scored counterfactually on the recorded labels; the best of
+  R420's ten rules gains only +2 rows (`releaseReplyAtLeastEightTerms`) against a 5.85-row
+  headroom threshold.
+- **lexical attestation** - the share of a reply's content stems that appear in the rendered pack
+  (`attestFull`) or in the rescue evidence (`replyInRescue`); it separates neither the 87 policy
+  losses from the 251 policy gains (79/87 and 224/251 fully attested).
