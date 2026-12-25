@@ -3002,3 +3002,34 @@ the control here was 55.22% against R199's 59.70% because R199 read the same ban
 `poc-public-matrix-r319`, `r324` and `r381` remain byte-reproducible. The reading does not say the
 distilled bank beats the hand-written bank (98.51% vs the 99.25% that bank read on the same unseen
 section — one game, unresolvable here); a paired dispatch would be needed.
+
+## R428 - what microglia adds on top of cortex: +3.00pp on a cortex-backed LongMemEval-S harness
+
+**What was measured.** The third line is the gain the delivery layer gives the memory substrate. Existing
+records already carry that paired reading: the LongMemEval-S notes harness (500 questions, `deepseek-flash`,
+`judge=true`) ingests the transcript into a **cortex** store through `CortexJournal`/`EmbeddedMemory`, lets
+cortex's own lexical retrieval and admission gate choose the notes, and withholds the transcript so the
+rendered pack is the only evidence. On that fixed harness the microglia read-side polarity pack (R395) reads
+**401/500 = 80.20% against 386/500 = 77.20%** for the same cortex store with no pack (R391): **+3.00pp
+paired, 21 gains / 6 losses, exact McNemar p = 0.0059**.
+
+| arm | correct / 500 | rate | paired vs R391 | bill CNY |
+| --- | ---: | ---: | --- | ---: |
+| R391 cortex store only (`cortex-notes-window-stem-time`) | 386 | 0.7720 | baseline | 2.4588 |
+| R397 + tail frame-only | 394 | 0.7880 | +1.60pp (19/11, p = 0.20) | 1.1318 |
+| R394 hybrid-pre32 retrieval (no pack) | 396 | 0.7920 | +2.00pp | 2.4725 |
+| **R395 + polarity read pack (head)** | **401** | **0.8020** | **+3.00pp (21/6, p = 0.0059)** | 2.8649 |
+| R407 hybrid-pre32 + polarity pack | 401 | 0.8020 | +3.00pp (29/14, p = 0.032); flat vs R395 (p = 1.0) | 2.4869 |
+| R410 + validity field preset | 394 | 0.7880 | -1.40pp vs R395 (p = 0.23) | 2.9484 |
+
+**What it is not.** The harness withholds the transcript, so 77.20% is not cortex's adopted transcript arm
+(467/500 = 93.40%, run 45923435343) and the +3.00pp is not "93.4 -> 96.4". It is a delivery-layer reading
+at fixed retrieval, reader and budget, and microglia claims no cortex rank. Cortex's own terminal audit
+(`db228a95`, 25 Dec: 33 wrongs = reader-selection 12 + delivery 21, all registered axes closed) and the
+absence of a free-text pack hook in `AssembleOptions` put a fresh paid ablation on the adopted arm below its
+6-question detectability floor, so it is not bought.
+
+**Artefacts.** `eval/results/history/cortex-gain-r428.json` (source record sha256s, six paired recomputations,
+latest cortex contract check: `MemoryValue` 13 fields, `Fact` 11 fields, identical to the structural copy);
+`microglia-docs/figures/r428-cortex-gain.svg`. Zero model calls, CNY 0; cumulative committed record spend
+CNY 159.1841.

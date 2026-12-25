@@ -6212,3 +6212,19 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   keyed by `model|sample` and its own dispatch command, and no other entry may share its denominator.
 - **per-game bill cut** - the cost side of R426: the bank arm used 2,116 calls against 4,817 and 15.79
   mean steps against 35.95, CNY 0.0127 per game against 0.0267 (-52%).
+
+## R428 terms
+
+- **polarity read pack** - the model-free read-side policy (`memory/polarity-read.ts`) that reads the
+  question's temporal frame (`past` or `current`), moves the matching-pole notes to the head of the pack
+  and prefixes a frame line. On the LME-S notes harness it is the pack whose +3.00pp (401 vs 386, 21/6,
+  p = 0.0059) is R428's substrate gain.
+- **notes harness** - the LongMemEval-S arm whose evidence is the rendered cortex notes only (transcript
+  withheld, `evidence: memory-only`); 77.20% is its base, not cortex's 93.40% adopted transcript arm.
+- **substrate gain** - the paired delta a microglia pack adds on top of cortex's storage and retrieval
+  with reader, fixture and budget held fixed (R428: +3.00pp); a delivery-layer reading, never a cortex rank.
+- **not bought twice** - R428's settlement for cortex's adopted arm: no pack hook in `AssembleOptions`,
+  haystack embedding CNY 32.6643, and a KU error population below the six-question detectability floor.
+- **contract copy** - `memory/cortex-contract.ts`, the structural copy of cortex's `MemoryValue` (13 fields)
+  and `Fact` (11 fields), checked field by field against cortex `db228a95` in R428 and by the weekly
+  `cortex` workflow build.

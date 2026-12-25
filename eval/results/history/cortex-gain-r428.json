@@ -1,0 +1,140 @@
+{
+  "schema": "microglia.cortex-gain-reading/1",
+  "round": "R428",
+  "board": "LongMemEval-S notes harness (cortex storage + retrieval, transcript withheld, judge=true)",
+  "model": "deepseek-flash",
+  "note": "Not cortex's scoreboard: this harness withholds the transcript, so the base is 77.20% and not 93.40% (the adopted transcript arm 45923435343). It measures the delivery layer (the microglia read pack) on top of cortex's storage and retrieval with the reader, fixture and budget held fixed.",
+  "cortex_latest_checked": {
+    "sha": "db228a95",
+    "date": "2026-12-25T08:01:09Z",
+    "memory_value_fields": 13,
+    "fact_fields": 11,
+    "matches_structural_copy": true
+  },
+  "arms": {
+    "r391": {
+      "record": "poc-memory-lane-full-lme-window-r391.json",
+      "arm": "cortex-notes-window-stem-time",
+      "judge": true,
+      "total": 500,
+      "correct": 386,
+      "accuracy": 0.772,
+      "calls": 999,
+      "cny": 2.4588
+    },
+    "r394": {
+      "record": "poc-memory-lane-full-lme-window-hybrid-pre32-r394.json",
+      "arm": "cortex-notes-window-stem-time-hybrid-pre32",
+      "judge": true,
+      "total": 500,
+      "correct": 396,
+      "accuracy": 0.792,
+      "calls": 999,
+      "cny": 2.4725
+    },
+    "r395": {
+      "record": "poc-memory-lane-full-lme-window-polarity-r395.json",
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "judge": true,
+      "total": 500,
+      "correct": 401,
+      "accuracy": 0.802,
+      "calls": 998,
+      "cny": 2.8649
+    },
+    "r397": {
+      "record": "poc-memory-lane-full-lme-window-polarity-tail-r397.json",
+      "arm": "cortex-notes-window-stem-time-polarity-tail",
+      "judge": true,
+      "total": 500,
+      "correct": 394,
+      "accuracy": 0.788,
+      "calls": 999,
+      "cny": 1.1318
+    },
+    "r407": {
+      "record": "poc-memory-lane-full-lme-window-hybrid-pre32-polarity-r407.json",
+      "arm": "cortex-notes-window-stem-time-hybrid-pre32-polarity",
+      "judge": true,
+      "total": 500,
+      "correct": 401,
+      "accuracy": 0.802,
+      "calls": 999,
+      "cny": 2.4869
+    },
+    "r410": {
+      "record": "poc-memory-lane-full-lme-polarity-validity-r410.json",
+      "arm": "cortex-notes-window-stem-time-polarity-validity",
+      "judge": true,
+      "total": 500,
+      "correct": 394,
+      "accuracy": 0.788,
+      "calls": 997,
+      "cny": 2.9484
+    }
+  },
+  "pairs": [
+    {
+      "from": "r391",
+      "to": "r395",
+      "paired": 500,
+      "gains": 21,
+      "losses": 6,
+      "delta_pp": 3.0,
+      "exact_mcnemar_p": 0.0059246123
+    },
+    {
+      "from": "r391",
+      "to": "r397",
+      "paired": 500,
+      "gains": 19,
+      "losses": 11,
+      "delta_pp": 1.6,
+      "exact_mcnemar_p": 0.2004884221
+    },
+    {
+      "from": "r391",
+      "to": "r407",
+      "paired": 500,
+      "gains": 29,
+      "losses": 14,
+      "delta_pp": 3.0,
+      "exact_mcnemar_p": 0.0315394974
+    },
+    {
+      "from": "r394",
+      "to": "r407",
+      "paired": 500,
+      "gains": 12,
+      "losses": 7,
+      "delta_pp": 1.0,
+      "exact_mcnemar_p": 0.3592834473
+    },
+    {
+      "from": "r395",
+      "to": "r407",
+      "paired": 500,
+      "gains": 19,
+      "losses": 19,
+      "delta_pp": 0.0,
+      "exact_mcnemar_p": 1.0
+    },
+    {
+      "from": "r395",
+      "to": "r410",
+      "paired": 500,
+      "gains": 9,
+      "losses": 16,
+      "delta_pp": -1.4,
+      "exact_mcnemar_p": 0.2295229435
+    }
+  ],
+  "sources_sha256": {
+    "poc-memory-lane-full-lme-window-r391.json": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+    "poc-memory-lane-full-lme-window-hybrid-pre32-r394.json": "08e34ea65c974349d3a904001c808c41550db49d568e6c3dbd5e669153f5fd94",
+    "poc-memory-lane-full-lme-window-polarity-r395.json": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f",
+    "poc-memory-lane-full-lme-window-polarity-tail-r397.json": "44a945cae2ed86b644865677228d36a321c754f50042b432648f90fe7f91fbf6",
+    "poc-memory-lane-full-lme-window-hybrid-pre32-polarity-r407.json": "47a2b8e8c2b4b4f14a2bd64b4ad9edc2b2023f557719b55ab40724c3dceb3f00",
+    "poc-memory-lane-full-lme-polarity-validity-r410.json": "4fc6cb49ca796ddcaa4e09a980cea08cf57849ac7879001709e20cdd6fcd9e81"
+  }
+}

@@ -10937,3 +10937,20 @@ says `eval_out_of_distribution valid_unseen (134 games)` and carries its own dis
 two-section entries stay byte-identical; `poc-public-matrix-r426.json` adds
 `alfworld/anyline-vs-none-anyline` and is checked in `pnpm check` and `host-arms.yml`. The next ALFWorld
 questions are a third backbone on the distilled bank and the `retrieved` arm at a resolvable size.
+
+## R428 - the substrate gain is read from existing records, and the adopted arm is not bought twice
+
+The third line is the gain the delivery layer gives the memory substrate. The records already hold it:
+on the LongMemEval-S notes harness - cortex storage and retrieval (`CortexJournal`, `EmbeddedMemory`,
+admission gate), 500 questions, `deepseek-flash`, `judge=true`, transcript withheld - the microglia read-side
+polarity pack reads 401/500 = 80.20% against 386/500 = 77.20% for the same cortex store alone (+3.00pp,
+21 gains / 6 losses, exact McNemar p = 0.0059). Tail placement (+1.60pp) and the validity field (-1.40pp)
+are not adopted, and hybrid retrieval plus the pack ties the polarity arm at 1.95x the bill.
+
+The settlement for this line names what is *not* bought: a fresh paired ablation on cortex's adopted arm
+(93.40%). `AssembleOptions` in cortex `db228a95` has no free-text pack field, so injection would require
+changing cortex's product code (outside the handoff boundary) or patching the instrument; the full haystack
+embedding measured CNY 32.6643 (R384) and the adopted arm's remaining KU errors (~10 questions) sit below
+cortex's own six-question detectability floor. The contract copy in `memory/cortex-contract.ts` still
+matches latest cortex field by field (`MemoryValue` 13, `Fact` 11). A next step on this line belongs on the
+task-success metric (cortex as memory substrate plus microglia delivery), not on the closed read side.

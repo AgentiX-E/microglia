@@ -1907,6 +1907,15 @@ per game against 0.0267, a 52% cut**. The reading lives at `eval/results/history
 its contrast `alfworld/anyline-vs-none-anyline` is in `poc-public-matrix-r426.json` with its own 134-game
 Harness Card. It does not claim to beat the hand-written bank (99.25% on the same unseen section, one game).
 
+**What does microglia add on top of cortex? (R428).** On the LongMemEval-S notes harness - cortex storage
+and retrieval, 500 questions, `deepseek-flash`, judge on, transcript withheld - the microglia polarity read
+pack reads **401/500 (80.20%) against 386/500 (77.20%)** for the same cortex store alone: **+3.00pp paired,
+21 gains / 6 losses, p = 0.0059**, at CNY 2.8649 against 2.4588. That harness withholds the transcript, so
+77.20% is not cortex's 93.40% adopted arm and this is a delivery-layer reading, not a cortex rank. The
+adopted arm is not bought twice: `AssembleOptions` has no free-text pack hook, the haystack embedding is
+CNY 32.66, and the remaining knowledge-update errors sit below cortex's six-question detectability floor.
+The record is `eval/results/history/cortex-gain-r428.json`; zero calls, CNY 0.
+
 **How do I see what a single averaged success rate hides? (R326).** The zero-call command
 `pnpm eval:gain-regression -- --record poc-gain-regression-r326 --write` reads only the certified
 `poc-public-matrix-r324.json` and the per-game `alfworld-audit-r324.json`. It pairs the memory arm
