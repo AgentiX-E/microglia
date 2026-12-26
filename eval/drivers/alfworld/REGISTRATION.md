@@ -4565,3 +4565,56 @@ bit-exact, so each arm is one draw per game.
 
 **Ceiling.** <= CNY 6 (forecast CNY 2.3-3.0, no training and no distillation: 2 arms x 134 games at R437's
 sweep rates, the 5-rule treatment ~13% shorter than R437's).
+
+## R438 readback (run 51895652330, 26 Dec 12:17→12:40 GMT+8) — single-rule ablation: without the move fallback the union bank is 65/134 = 48.51% (−3.73pp vs none, p = 0.43)
+
+The standalone sweep (`51895652330`, commit `30d88451`, created 04:17:47 UTC, completed 04:40:59 UTC,
+all jobs green) drove the ablated bank
+(`eval/drivers/alfworld/banks/bank-51885712602-no-move.json`, sha256
+`16d4acecafd4fa9e8359f0be1be54ea6a8a3235ea564fefa639c12c1498afb43`; 5 rules, 1,104 rendered characters,
+digest `5e32cf107d47d239`) against its own `none` control on the 134 held-out games (`deepseek-flash`,
+`any-line`, cap 50, off-peak — weekend). Every arm episode carries `pack_chars` 1,104 and `pack_entries` 5
+(digest `99ef3b09378a98e3`).
+
+| | `none@anyline` | `always-in@anyline` (5 rules, no move) |
+| --- | ---: | ---: |
+| wins | 70 / 134 (52.24%) | **65 / 134 (48.51%)** |
+| calls | 4,902 | 4,997 |
+| USD | 0.244410 | 0.263467 |
+| CNY per game | 0.0131 | 0.0142 |
+| pack chars (mean, min–max) | 0 | 1,104 (1,104–1,104), 5 entries |
+
+**Ablated bank vs none (the registered pair).** Paired delta **−3.73 pp**, CI **[−12.69, +4.48]**, p = 0.4336,
+MDE 12.37 pp, discordant 15 treatment-only / 20 control-only; identical 13/134 (9.70%), diverged 121/134
+(90.30%); engagement 90.30%, **harm share 16.53% (20/121)**, helped 15/121 (12.40%). By kind: clean 18/31 vs
+17/31 (+3.23 pp), put 4/24 vs 4/24 (0.00), heat 15/23 vs 14/23 (+4.35), cool 9/21 vs 12/21 (−14.29),
+examine 13/18 vs 15/18 (−11.11), puttwo 6/17 vs 8/17 (−11.76). By strata: hard 15/64 vs 0/64 (+23.44), easy
+50/70 vs 70/70 (−28.57). Refusals per call 0.2592 vs 0.2450; rumination 11.31 vs 11.77 thoughts per game
+(14 vs 13 heavy); `budget_exhausted` 69 vs 64.
+
+**Predictions, graded (1/4 confirmed).** 1 **refuted** (−3.73 pp, CI covers 0; registered ≥ +30 pp with CI
+excluding 0); 2 **refuted** (65/134 against the registered ≥ 125/134); 3 **refuted** (harm 16.53% > 3.5%);
+4 **confirmed** (distil 0 + sweep $0.5079 = **CNY 3.6569**, under the CNY 6 ceiling, above the CNY 2.3–3.0
+forecast because the losing arm ran long: 9,899 calls against the ~7,000 forecast; cache hit rate 92.44%;
+other band $1.0158 = CNY 7.3138).
+
+**Post hoc, same shards, zero calls.** ① The removed entry is the only rule in the bank that names the
+working placement phrasing: R437's six-rule arm used `move` in 113/134 episodes (111 won), this dispatch's
+five-rule arm in 56/134 (49 won) — the control's 56/134 (53 won); command mix put 768 / move 62 vs the
+control's 776 / 64 (R437 six-rule: 152 / 129). Kind `put` fell from 24/24 in R437 to 4/24, the control's
+4/24. ② The remaining five rules alone reproduce the control (65 vs 70 wins, 69 vs 64 at cap, 1,295 vs
+1,201 invalid actions); the cross-dispatch drop from R437's 132/134 to 65/134 is 67 games with the control
+steady (72 → 70). ③ So the union bank's benefit is concentrated in entry 4 — the `move <object> to
+<location>` fallback the union distiller proposed — consistent with R435's verb census (move-used episodes
+won 100/103 = 97.09% vs 20/31 = 64.52%). ④ Entry 4 alone was not run here; the one-rule confirmation is the
+next registered step (R439).
+
+**Honest boundaries.** ① Predictions 2 and 3 compare against R437 across dispatches (the control moved
+72 → 70); only prediction 1 and the harm share are paired within this dispatch. ② The five surviving rules
+are one critique draw's entries, not a re-distillation. ③ The ablated bank renders 168 fewer characters, so
+the drop mixes the removed rule with a shorter prompt (though the arm matches the control's statistics).
+④ Temperature zero is not bit-exact: each arm is one draw per game and the cross-dispatch comparison rides
+on that. ⑤ No keys/PAT in the repository, no skipped tests.
+
+**Cost.** This round paid **CNY 3.6569** (sweep, no training, no distillation); cumulative success-record
+**CNY 221.6131**; cash including the R434 failed dispatch **CNY 224.4412**.

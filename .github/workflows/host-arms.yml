@@ -356,6 +356,13 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-union delta=44.78pp [36.57, 52.99] p=0.0000 mde=16.20pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r437.txt"
           pnpm microglia eval --record poc-public-matrix-r437 | tee "$RUNNER_TEMP/eval-r437.txt"
           grep -qF '[eval] poc-public-matrix-r437 lanes=9 arms=9 contrasts=20 cards=19 qcri=29/29 cost=$16.9287 (CNY 121.8869) calls=146054' "$RUNNER_TEMP/eval-r437.txt"
+          # R438: the single-rule ablation of the union bank, its move fallback removed, paired with its own control.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r438
+          pnpm eval:public-matrix -- --record poc-public-matrix-r438 | tee "$RUNNER_TEMP/matrix-r438.txt"
+          grep -qF '[matrix] poc-public-matrix-r438 arms=9 contrasts=21 qcri=30/30 noise=8/7/6 dimensions=60/63 gaps=0 cost=$17.4366 (CNY 125.5438) calls=155953' "$RUNNER_TEMP/matrix-r438.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-no-move delta=-3.73pp [-12.69, 4.48] p=0.4336 mde=12.37pp UNRESOLVED noise=unresolved' "$RUNNER_TEMP/matrix-r438.txt"
+          pnpm microglia eval --record poc-public-matrix-r438 | tee "$RUNNER_TEMP/eval-r438.txt"
+          grep -qF '[eval] poc-public-matrix-r438 lanes=9 arms=9 contrasts=21 cards=20 qcri=30/30 cost=$17.4366 (CNY 125.5438) calls=155953' "$RUNNER_TEMP/eval-r438.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

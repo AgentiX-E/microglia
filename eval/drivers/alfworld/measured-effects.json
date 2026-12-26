@@ -121,6 +121,16 @@
       "round": "R437",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51885712602-no-move.json",
+      "rendered_chars": 1104,
+      "delta_pp": -3.73,
+      "quantity": "single-rule ablation: ablated bank vs no bank, one dispatch",
+      "comparison": "the five surviving rules of R437's union bank after removing the move <object> to <location> fallback (entry 4 of 6), rendered whole against `none`, R438, 134 held-out games on deepseek-flash, 15 against 20 discordant, p = 0.4336; R437's full six-rule bank was 132/134 with the same control at 72",
+      "round": "R438",
+      "games": 134,
+      "p": 0.4336
     }
   ],
   "kinds": {

@@ -6319,3 +6319,13 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   copy; fixed by `train-<run>-<shard>.json` names and pinned by `test_cli.py`.
 - **`-union` row suffix** - the public-matrix id suffix for the R437 contrast
   (`alfworld/anyline-vs-none-anyline@deepseek-flash-union`); its card key carries `|union`.
+
+## R438 terms
+
+- **single-rule ablation** - removing exactly one entry of a distilled bank (here R437's fourth, the
+  `move <object> to <location>` fallback), keeping the rest byte-identical, and re-pairing the ablated
+  bank with its own control on the held-out split.
+- **`bank-51885712602-no-move.json`** - the R438 ablated bank: R437's six-rule union bank minus entry 4
+  (5 rules, 1,104 rendered characters, bank digest `99ef3b09378a98e3`, pack digest `5e32cf107d47d239`).
+- **`-no-move` row suffix** - the public-matrix id suffix for the R438 contrast
+  (`alfworld/anyline-vs-none-anyline@deepseek-flash-no-move`); its card key carries `|no-move`.

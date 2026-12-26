@@ -3275,3 +3275,38 @@ Artefacts: `eval/results/history/alfworld-r437-reading.json` (sha256 `afd743d4..
 `eval/drivers/alfworld/banks/bank-51885712602.json` (sha256 `9a397257...`),
 `poc-public-matrix-r437.json` (9 arms / 20 contrasts / QCRI 29/29 / noise 8/6/6 / 60/63 dimensions /
 gaps 0 / $16.9287 = CNY 121.8869 / 146,054 calls).
+
+## R438 - single-rule ablation: removing the `move` fallback drops the union bank to 65/134 = 48.51%
+
+R438 removed entry 4 of R437's six-rule bank -- the `move <object> to <location>` fallback the union
+distiller proposed -- and kept the other five rules byte-identical: 5 entries, 1,104 rendered characters,
+digest `5e32cf107d47d239`, bank sha256 `16d4acecafd4fa9e8359f0be1be54ea6a8a3235ea564fefa639c12c1498afb43`.
+The standalone held-out sweep (`51895652330`, commit `30d88451`, `deepseek-flash`, `any-line`, cap 50,
+off-peak; every arm episode carries `pack_chars` 1,104 and `pack_entries` 5) reads:
+
+| | `none@anyline` | `always-in@anyline` (5 rules, no move) |
+| --- | ---: | ---: |
+| wins | 70/134 (52.24%) | **65/134 (48.51%)** |
+| calls | 4,902 | 4,997 |
+| USD | 0.244410 | 0.263467 |
+| CNY per game | 0.0131 | 0.0142 |
+| pack | - | 5 entries, 1,104 chars per game, digest `5e32cf107d47d239` |
+
+Paired delta **-3.73 pp [-12.69, +4.48], p = 0.4336**, MDE 12.37pp, discordant 15 treatment-only / 20
+control-only (35), identical 13/134 (9.70%), diverged 121/134 (90.30%), engagement 90.30%,
+**harm 16.53% (20/121)**, helped 12.40% (15/121). By kind: clean 18/31 vs 17/31 (+3.23), put 4/24 vs 4/24
+(0.00), heat 15/23 vs 14/23 (+4.35), cool 9/21 vs 12/21 (-14.29), examine 13/18 vs 15/18 (-11.11),
+puttwo 6/17 vs 8/17 (-11.76). Strata: hard 15/64 vs 0/64 (+23.44), easy 50/70 vs 70/70 (-28.57). Refusals
+per call 0.2592 vs 0.2450; rumination 11.31 vs 11.77 thoughts per game; `budget_exhausted` 69 vs 64.
+
+**Predictions (1/4 confirmed).** (1) delta >= +30pp with CI excluding 0: refuted, -3.73pp; (2) >= 125/134:
+refuted, 65; (3) harm <= 3.5%: refuted, 16.53%; (4) bill <= CNY 6: $0.5079 = **CNY 3.6569** (off-peak;
+other band $1.0158 = CNY 7.3138), confirmed.
+
+**Read.** Entry 4 is the only rule naming a working placement phrasing (`move` used in 56/134 episodes
+here and 56/134 in the control against 113/134 in R437's six-rule arm); without it the five survivors
+reproduce the control's statistics, so the union bank's benefit is concentrated in that one rule
+(cross-dispatch drop 132 -> 65 with the control steady 72 -> 70). A one-rule confirmation (R439) is the
+next step. Artefacts: `eval/results/history/alfworld-r438-reading.json` (sha256 `d14a32cf...`),
+`eval/drivers/alfworld/banks/bank-51885712602-no-move.json`, `poc-public-matrix-r438.json` (9 arms / 21
+contrasts / QCRI 30/30 / noise 8/7/6 / 60/63 dimensions / gaps 0 / $17.4366 = CNY 125.5438 / 155,953 calls).

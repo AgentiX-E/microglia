@@ -11075,3 +11075,21 @@ no `bank_only`), so it coexists with R426's, R434's and R436's flash cards witho
 dimensions / gaps 0 / $16.9287 = CNY 121.8869 / 146,054 calls); `host-arms.yml` checks it and greps the
 summary and the `union` row; `public-matrix-bin.test.ts` pins the row, its card, R436's unchanged
 `bank_only` command, R426's unchanged card, the recompute and the wins/rate refusal (26 tests).
+
+## R438 - the single-rule ablation: the union bank without its move fallback
+
+R438 adds no code module or workflow input: it commits a derived bank
+`eval/drivers/alfworld/banks/bank-51885712602-no-move.json` (R437's `bank-51885712602.json` minus entry 4,
+its `move <object> to <location>` fallback; 5 rules, 1,104 rendered characters, digest `5e32cf107d47d239`)
+and runs a standalone sweep (`--sweep true --rules ... --parser any-line`) so the ablated bank is paired
+with its own control on the 134 held-out games. The reading is
+`eval/results/history/alfworld-r438-reading.json` (paired `always-in@anyline` vs `none@anyline`: 65 vs 70
+wins, `-3.73pp`, p = 0.4336, harm 16.53%). In the public matrix, `ALFWORLD_R438` joins
+`ALFWORLD_REQUIRED` with the same `always-in@anyline->none@anyline` pair; its contrast id carries the
+`@deepseek-flash-no-move` suffix and its harness card the `...|134|no-move` key with
+`ALFWORLD_R438_COMMAND` (`sweep=true`, `bank-51885712602-no-move.json`, no `train=`), so it coexists with
+R426's, R434's, R436's and R437's flash cards without collision. `poc-public-matrix-r438.json` is the
+record (9 arms / 21 contrasts / QCRI 30/30 / noise 8/7/6 / 60/63 dimensions / gaps 0 / $17.4366 = CNY
+125.5438 / 155,953 calls); `host-arms.yml` checks it and greps the summary and the `no-move` row;
+`public-matrix-bin.test.ts` pins the row, its card, R437's unchanged `train=140` command, the recompute
+and the wins/rate refusal (28 tests).
