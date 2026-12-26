@@ -5087,3 +5087,75 @@ cheapest single-entry test in the set. ⑤ Temperature zero is not bit-exact.
 
 **Ceiling.** <= CNY 10 (forecast CNY 7.5-8.0: three 2-arm sweeps x 134 games; R442's one 2-arm sweep at a
 1,699-character pack billed CNY 2.5589).
+
+
+## R443 readback (runs 51937419762 / 51937449514 / 51937480490, commit 81ca4aa9, 26 Dec 18:53→19:36 GMT+8) — the restore ablation: the single navigation-loop rule lifts the top six to 133/134 = 99.25% with harm 0.00% (4/6 predictions confirmed, 2 refuted)
+
+Three standalone sweeps dispatched in parallel (runs `51937419762` take, `51937449514` place, `51937480490`
+navigate; commit `81ca4aa9`, CI `51935659130` success 10:53:23 UTC; created 10:53:36 / 10:53:54 / 10:54:12 UTC,
+completed 11:14:15 / 11:23:00 / 11:36:47 UTC, all jobs success; no training, no distillation) each carried
+R442's six highest-vote rules verbatim (1,699 rendered characters, votes 22/14/13/12/11/8, digest `8f3bfe33`)
+plus one task-phase slice of the twelve dropped seeded rules, beside its own `none` control on the 134 held-out
+games (`deepseek-flash`, `any-line`, cap 50, off-peak):
+
+| | take bank | place bank | navigate bank |
+| --- | ---: | ---: | ---: |
+| entries / rendered chars | 11 / 3,019 | 12 / 3,467 | 7 / 1,962 |
+| extra entries over the cull | 5 (8, 10, 12, 13, 15) | 6 (7, 9, 11, 14, 17, 18) | 1 (16) |
+| extra votes | 4, 4, 3, 2, 2 | 5, 4, 3, 2, 2, 2 | 2 |
+| bank sha256 | `b17fd82f…46f960e9` | `e6b9d019…a452980d` | `2667c648…a00148915` |
+| bank digest / pack digest | `8bf7a2f2` / `329d45e807e18a2b` | `4a427c8f` / `241ded2b1d6a1f46` | `aad3f57b` / `4c6e75936db80934` |
+| wins vs `none` | **129/134 (96.27%)** vs 81/134 (60.45%) | **131/134 (97.76%)** vs 75/134 (55.97%) | **133/134 (99.25%)** vs 72/134 (53.73%) |
+| paired delta (95% CI) | +35.82 pp [26.87, 44.78] | +41.79 pp [32.84, 50.75] | +45.52 pp [37.31, 54.48] |
+| p / MDE | 0.0 / 15.37 pp | 0.0 / 16.20 pp | 0.0 / 16.33 pp |
+| discordant (t/c) | 51 / 3 (54) | 58 / 2 (60) | 61 / 0 (61) |
+| harm share (diverged) | 2.36% (3/127) | 1.57% (2/127) | **0.00% (0/129)** |
+| helped (diverged) | 40.16% (51/127) | 45.67% (58/127) | 47.29% (61/129) |
+| identical / diverged | 7 / 127 (94.78%) | 7 / 127 (94.78%) | 5 / 129 (96.27%) |
+| calls / USD | 7,139 / $0.3569 | 6,940 / $0.3486 | 7,115 / $0.3502 |
+| cache hit rate | 92.17% | 92.22% | 92.07% |
+
+Wins by kind (treatment vs `none`): take clean 30/31 vs 17/31, cool 19/21 vs 14/21, examine 17/18 vs 15/18,
+heat 23/23 vs 19/23, put 24/24 vs 8/24, puttwo 16/17 vs 8/17; place clean 31/31 vs 14/31, cool 20/21 vs 13/21,
+examine 17/18 vs 16/18, heat 22/23 vs 20/23, put 24/24 vs 7/24, puttwo 17/17 vs 5/17; navigate clean 31/31 vs
+13/31, cool 21/21 vs 10/21, examine 18/18 vs 18/18, heat 23/23 vs 20/23, put 24/24 vs 4/24, puttwo 16/17 vs
+7/17. By strata: take hard 51/53 vs 0/53, easy 78/81 vs 81/81; place hard 58/59 vs 0/59, easy 73/75 vs 75/75;
+navigate hard 61/62 vs 0/62, easy 72/72 vs 72/72. Refusals per call (invalid actions / call): take 0.1634 vs
+0.2410, place 0.1359 vs 0.2390, navigate 0.1286 vs 0.2242; rumination (thoughts per game): 4.39 / 3.72 / 3.60
+against 11.02 / 10.92 / 11.76; recovered actions 55 / 50 / 52 against 234 / 296 / 220. Every loss in all three
+treatment arms (5, 3 and 1 games) hit the 50-step cap; the single navigate loss is the `puttwo` game
+`pick_two_obj_and_place-KeyChain-None-Safe-219`.
+
+**Predictions, graded (4/6 confirmed, 2 refuted).** 1 **confirmed**: at least one restore bank reaches
+129/134 (129, 131, 133). 2 **refuted**: the place slice is not the largest (place 131 >= take 129 but
+navigate 133 > place 131). 3 **refuted**: a restore bank does reach the full eighteen-rule bank — navigate
+133 >= 132 — and exceeds it; 4 **confirmed**: all three paired deltas >= +30 pp with CI excluding 0 (+35.82,
++41.79, +45.52). 5 **confirmed**: at least one harm share <= 2.5% (take 2.36%, place 1.57%, navigate 0.00%);
+6 **confirmed**: the three 2-arm sweeps billed $1.0557 = **CNY 7.6010** (21,194 calls; no train, no distill)
+under the CNY 10 ceiling (forecast CNY 7.5-8.0).
+
+**Post hoc, same shards, zero calls.** ① Against R442's culled 128/134 (cross-dispatch) the restores add 1
+(take), 3 (place) and 5 (navigate) wins; against R441's full eighteen-rule 132/134 (cross-dispatch) navigate
+adds 1, place loses 1, take loses 3. ② Navigate restores the four wins R442 lost by kind (put 23->24, cool
+20->21, examine 17->18, puttwo 15->16) and removes all harm (4/126 -> 0/129, discordant 61/0), at 1,962
+rendered characters — the smallest prompt among the three and smaller than the unculled 5,054. ③ The slice
+that wins is the single lowest-vote rule restored (entry 16, votes 2, 263 rendered chars: "If navigation
+commands like 'go to <location>' produce no response, do not repeat them blindly; verify your current
+location with 'look' and use the observed facing/adjacency information to choose a reachable target or
+rephrase the movement before continuing"): a rare-failure loop breaker that the critique voted down twice
+over. Vote rank is therefore not merely an imperfect curator (R442) but in this case an anti-correlated one:
+the lowest-voted dropped rule carries the entire restoration, matching the literature's warning that
+frequency-of-edit signals miss long-tail failure modes (MemRefine, `arXiv:2606.13177`; CURATOR,
+`arXiv:2606.25115`; `arXiv:2605.12978`; `arXiv:2610.17544`). ④ The navigate bank is the lane's best reading
+to date: **133/134 = 99.25%**, one `puttwo` game `pick_two_obj_and_place-KeyChain-None-Safe-219` from
+perfect, at 7 entries / 1,962 rendered characters; the three-dispatch round cost CNY 7.6010 over 804
+arm-games (CNY 0.0095 per arm-game) and the navigate treatment itself made 2,217 calls.
+
+**Honest boundaries.** ① The three sweeps ran concurrently; each delta is paired within its own dispatch,
+while comparisons between the three banks and against R442/R441 are across dispatches and unpaired.
+② The twelve dropped rules were partitioned once, by task phase read from their text before the sweep; a
+slice that loses can hide a winning entry and the slice that wins can hide a harmful one — no per-entry
+leave-one-out within place was run. 3 The navigate bank is the top-six prefix plus one entry, so its contrast
+is a single-entry addition to a 1,699-character prefix, and its 133/134 is one sample of 134 held-out games
+(the 95% CI on 133/134 is roughly 95.5-99.9%); no replication pass was bought. ④ Temperature zero is not
+bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.

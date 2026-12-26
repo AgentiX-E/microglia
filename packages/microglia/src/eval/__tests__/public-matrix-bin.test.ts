@@ -30,6 +30,9 @@ const ALF_R439 = 'eval/results/history/alfworld-r439-reading.json';
 const ALF_R440 = 'eval/results/history/alfworld-r440-reading.json';
 const ALF_R441 = 'eval/results/history/alfworld-r441-reading.json';
 const ALF_R442 = 'eval/results/history/alfworld-r442-reading.json';
+const ALF_R443_TAKE = 'eval/results/history/alfworld-r443-take-reading.json';
+const ALF_R443_PLACE = 'eval/results/history/alfworld-r443-place-reading.json';
+const ALF_R443_NAVIGATE = 'eval/results/history/alfworld-r443-navigate-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -2155,6 +2158,112 @@ describe('the R442 public matrix', () => {
       doc['readings'][0]['rate'] = { 'always-in@anyline': 129 / 134, 'none@anyline': 73 / 134 };
     });
     const result = await runAsync(['--record', 'poc-public-matrix-r442', '--write'], out, source);
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/rate|wins|disagree/i);
+  });
+});
+
+
+function restoreDoc(wins: number, control: number, delta: number, low: number, high: number, mde: number, total: number, treatmentOnly: number, controlOnly: number, usd: number, calls: number): Record<string, any> {
+  return {
+    bill: { usd, calls },
+    readings: [
+      {
+        model: 'deepseek-flash',
+        treatment: 'always-in@anyline',
+        control: 'none@anyline',
+        games: 134,
+        wins: { 'always-in@anyline': wins, 'none@anyline': control },
+        rate: { 'always-in@anyline': wins / 134, 'none@anyline': control / 134 },
+        paired: { delta, ci_low: low, ci_high: high, p_two_sided: 0.0, seed: 20261120 },
+        mde,
+        discordant: { total, treatment_only: treatmentOnly, control_only: controlOnly },
+      },
+    ],
+  };
+}
+
+const R443_TAKE_DOC: Record<string, any> = restoreDoc(129, 81, 0.3582, 0.2687, 0.4478, 0.1537, 54, 51, 3, 0.3569, 7139);
+const R443_PLACE_DOC: Record<string, any> = restoreDoc(131, 75, 0.4179, 0.3284, 0.5075, 0.162, 60, 58, 2, 0.3486, 6940);
+const R443_NAVIGATE_DOC: Record<string, any> = restoreDoc(133, 72, 0.4552, 0.3731, 0.5448, 0.1633, 61, 61, 0, 0.3502, 7115);
+
+function r443Workspace(mutate: (doc: Record<string, any>) => void = () => undefined): { out: string; source: string } {
+  const fx = fixture();
+  fx.alfworld[ALF_R323] = R323_DOC;
+  fx.alfworld[ALF_R426] = JSON.parse(JSON.stringify(R426_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R427] = JSON.parse(JSON.stringify(R427_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R429] = JSON.parse(JSON.stringify(R429_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R430] = JSON.parse(JSON.stringify(R430_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R434] = JSON.parse(JSON.stringify(R434_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R436] = JSON.parse(JSON.stringify(R436_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R437] = JSON.parse(JSON.stringify(R437_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R438] = JSON.parse(JSON.stringify(R438_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R439] = JSON.parse(JSON.stringify(R439_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R440] = JSON.parse(JSON.stringify(R440_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R441] = JSON.parse(JSON.stringify(R441_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R442] = JSON.parse(JSON.stringify(R442_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_TAKE] = JSON.parse(JSON.stringify(R443_TAKE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_PLACE] = JSON.parse(JSON.stringify(R443_PLACE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_NAVIGATE] = JSON.parse(JSON.stringify(R443_NAVIGATE_DOC)) as Record<string, any>;
+  mutate(fx.alfworld[ALF_R443_NAVIGATE]!);
+  const built = workspace(fx);
+  for (const [path, doc] of Object.entries(laneRecords())) writeAt(built.source, path, doc);
+  return built;
+}
+
+describe('the R443 public matrix', () => {
+  it('carries the three task-phase restores as their own cards with recompute', async () => {
+    const { out, source } = r443Workspace();
+    const name = 'poc-public-matrix-r443';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    const banks = [
+      ['take', 'bank-51920731165-restore-take.json'],
+      ['place', 'bank-51920731165-restore-place.json'],
+      ['navigate', 'bank-51920731165-restore-navigate.json'],
+    ] as const;
+    for (const [suffix, bank] of banks) {
+      const row = record['contrasts'].find(
+        (item: { id: string }) => item.id === `alfworld/anyline-vs-none-anyline@deepseek-flash-restore-${suffix}`,
+      );
+      expect(row).toMatchObject({
+        lane: 'alfworld',
+        model: 'deepseek-flash',
+        candidateArm: 'always-in@anyline',
+        baselineArm: 'none@anyline',
+        verdict: 'BENEFIT',
+        noise: { state: 'significant' },
+        cost: { tasks: 134 },
+      });
+      expect(row.card).toMatchObject({
+        lane: 'alfworld',
+        model: 'deepseek-flash',
+        sample: 134,
+        split: 'eval_out_of_distribution valid_unseen (134 games)',
+      });
+      expect(row.card.command).toContain('sweep=true');
+      expect(row.card.command).toContain(bank);
+      expect(row.card.command).toContain('split=eval_out_of_distribution');
+      expect(row.card.command).not.toContain('train=');
+      expect(row.card.command).not.toContain('distill_mode=');
+      expect(row.qcri.ok).toBe(true);
+    }
+    const top6 = record['contrasts'].find(
+      (item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline@deepseek-flash-top6',
+    );
+    expect(top6.card.command).toContain('bank-51920731165-top6.json');
+    expect(top6.card.command).not.toContain('restore-');
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+  });
+
+  it('refuses a restore reading whose wins disagree with its own denominator', async () => {
+    const { out, source } = r443Workspace((doc) => {
+      doc['readings'][0]['wins']['always-in@anyline'] = 134;
+      doc['readings'][0]['rate']['always-in@anyline'] = 134 / 134;
+    });
+    const result = await runAsync(['--record', 'poc-public-matrix-r443', '--write'], out, source);
     expect(result.code).toBe(1);
     expect(result.out).toMatch(/rate|wins|disagree/i);
   });

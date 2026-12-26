@@ -3464,3 +3464,20 @@ to outcomes, `arXiv:2606.25115`, `arXiv:2606.13177`, `arXiv:2505.16067`, `arXiv:
 `099f9d9aad1d219a82015f9db3d41e854fbda4ee369e366fa511616a5d1fb115`),
 `eval/drivers/alfworld/banks/bank-51920731165-top6.json`, `poc-public-matrix-r442.json` (9 arms / 25 contrasts
 / QCRI 34/34 / noise 12/7/6 / 60/63 dimensions / gaps 0 / $18.8257 = CNY 135.5454 / 183,493 calls).
+
+## R443 - the task-phase restore ablation: the top-six cull plus the single navigation-loop rule reads 133/134 = 99.25% with harm 0.00%
+
+R443 partitions the twelve seeded rules R442 dropped into the task phase each governs (`take` 8/10/12/13/15, `place` 7/9/11/14/17/18, `navigate` 16) and restores one slice verbatim to R442's six-rule cull (1,699 rendered characters, digest `8f3bfe33`) in three parallel standalone sweeps: runs `51937419762` / `51937449514` / `51937480490`, commit `81ca4aa9`, CI `51935659130` success, 10:53:36-11:36:47 UTC, all jobs success, no training, no distillation; $1.0557 = CNY 7.6010 over 21,194 calls. Each bank is paired against its own `none` control on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak):
+
+| restore bank (entries / rendered chars / extra votes) | wins | paired delta | harm | bill |
+| --- | ---: | ---: | ---: | ---: |
+| **navigate** (7 / 1,962 / 2) | **133/134 (99.25%)** | +45.52pp [37.31, 54.48] | **0.00% (0/129)** | $0.3502 / 7,115 calls |
+| place (12 / 3,467 / 5,4,3,2,2,2) | 131/134 (97.76%) | +41.79pp [32.84, 50.75] | 1.57% (2/127) | $0.3486 / 6,940 calls |
+| take (11 / 3,019 / 4,4,3,2,2) | 129/134 (96.27%) | +35.82pp [26.87, 44.78] | 2.36% (3/127) | $0.3569 / 7,139 calls |
+| none (control) | 72 / 75 / 81 of 134 (53.73 / 55.97 / 60.45%) | - | - | - |
+| R442 cull (6 / 1,699; cross-dispatch) | 128/134 (95.52%) | +41.04pp | 3.17% (4/126) | CNY 2.5589 |
+| R441 seeded (18 / 5,054; cross-dispatch) | 132/134 (98.51%) | +35.82pp | 1.60% (2/125) | CNY 2.5205 |
+
+navigate wins by kind 31/31 clean, 21/21 cool, 18/18 examine, 23/23 heat, 24/24 put, 16/17 puttwo: the four wins R442 lost are restored and all harm is removed (discordant 61/0). Its single loss hits the 50-step cap (`puttwo`, `KeyChain-None-Safe-219`). Predictions: 1 (some restore >= 129) confirmed; 2 (place largest) refuted, navigate > place; 3 (all <= 131) refuted, navigate 133 beats the eighteen-rule bank; 4 (all deltas >= +30pp, CI excluding 0) confirmed; 5 (some harm <= 2.5%) confirmed; 6 (round <= CNY 10) confirmed, CNY 7.6010.
+
+**Takeaway.** Vote rank is an anti-correlated curator here: the single lowest-vote dropped rule (entry 16, 263 rendered characters) carries the whole restoration. The best bank in the lane is now 7 entries / 1,962 rendered characters at 133/134 = 99.25%; one `puttwo` game (`pick_two_obj_and_place-KeyChain-None-Safe-219`) remains.

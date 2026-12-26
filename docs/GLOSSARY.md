@@ -6372,3 +6372,19 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   R441's 5,054), votes 22/14/13/12/11/8, pack digest `8f3bfe33`.
 - **`-top6` row suffix** - the public-matrix id suffix for the R442 cull
   (`alfworld/anyline-vs-none-anyline@deepseek-flash-top6`); its card key carries `|top6`.
+
+## R443 terms
+
+- **task-phase restore bank** - R443's ablation: R442's six highest-vote rules plus one verbatim slice of the
+  twelve dropped R441 rules, sliced by the task phase the rule governs (take, place, navigate); the three
+  banks together hold each of the eighteen parent entries exactly once.
+- **`bank-51920731165-restore-take.json` / `-restore-place.json` / `-restore-navigate.json`** - the three R443
+  banks: 11 / 12 / 7 entries, 3,019 / 3,467 / 1,962 rendered characters, sha256 `b17fd82f…`, `e6b9d019…`,
+  `2667c648…`; the navigate bank restores entry 16 alone (votes 2, 263 characters).
+- **`-restore-take` / `-restore-place` / `-restore-navigate` row suffixes** - the public-matrix id suffixes for
+  the R443 banks (`alfworld/anyline-vs-none-anyline@deepseek-flash-restore-navigate`); their card keys carry
+  `|restore-take`, `|restore-place`, `|restore-navigate`.
+- **navigation-loop rule (entry 16)** - "If navigation commands like `go to <location>` produce no response, do
+  not repeat them blindly; verify your current location with `look` and use the observed facing/adjacency
+  information to choose a reachable target or rephrase the movement before continuing"; the lowest-voted
+  dropped rule and the whole of R443's gain (top six + it = 133/134, harm 0.00%).

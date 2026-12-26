@@ -11169,3 +11169,28 @@ card key `...|134|top6`, with `ALFWORLD_R442_COMMAND` (`sweep=true`, `rules=...+
 contrasts / QCRI 34/34 / noise 12/7/6 / 60/63 dimensions / gaps 0 / $18.8257 = CNY 135.5454 / 183,493 calls);
 `host-arms.yml` checks it and greps the summary and the `top6` row; `public-matrix-bin.test.ts` pins it (36
 tests). No Python module changed; `test_banks.py` 77 tests.
+
+## R443 - the task-phase restore of the twelve dropped seeded rules
+
+R443 adds no module: it is one data ablation in three banks, each R442's top-six prefix verbatim
+(`bank-51920731165-top6.json`, 1,699 rendered characters) plus one task-phase slice of the twelve dropped
+R441 rules verbatim with votes. `bank-51920731165-restore-take.json` (11 entries, 3,019 rendered chars,
+sha256 `b17fd82f…46f960e9`, pack digest `329d45e807e18a2b`, entries 8/10/12/13/15), `…-restore-place.json`
+(12 entries, 3,467 chars, sha256 `e6b9d019…a452980d`, pack digest `241ded2b1d6a1f46`, entries
+7/9/11/14/17/18) and `…-restore-navigate.json` (7 entries, 1,962 chars, sha256 `2667c648…a00148915`, pack
+digest `4c6e75936db80934`, entry 16 alone, votes 2); each `source` block records `parent`, `base`,
+`base_sha256`, `parent_entries` 18, `base_entries` 6, `restored_entries`, `restored_positions`,
+`restored_votes`, `phase` and `registration` R443. `test_banks.py` (`RestoreAblationTest`, 6 tests) pins the
+prefix-plus-slice shape, the partition of the twelve (disjoint union, 6 + 12 = 18), provenance, the three
+rendered sizes, the single-rule navigate bank and `validate_bank`; `test_banks.py` 83 tests. The three
+standalone sweeps (`--sweep true --rules …bank-51920731165-restore-{take,place,navigate}.json --arms
+'["none","always-in"]' --parser any-line`) were dispatched in parallel and read into
+`eval/results/history/alfworld-r443-{take,place,navigate}-reading.json` (129 / 131 / 133 wins against 81 / 75
+/ 72; +35.82 / +41.79 / +45.52 pp; harm 2.36% / 1.57% / 0.00%). In the public matrix `ALFWORLD_R443_TAKE`,
+`ALFWORLD_R443_PLACE` and `ALFWORLD_R443_NAVIGATE` join `ALFWORLD_REQUIRED`; their contrast ids carry
+`@deepseek-flash-restore-take` / `-restore-place` / `-restore-navigate`, their card keys `…|134|restore-take`
+/ `-restore-place` / `-restore-navigate`, with `ALFWORLD_R443_*_COMMAND` (`sweep=true`, the bank path,
+`split=eval_out_of_distribution`, `split_games=134`); `poc-public-matrix-r443.json` is the record (9 arms / 28
+contrasts / QCRI 37/37 / noise 15/7/6 / 60/63 dimensions / gaps 0 / $19.8814 = CNY 143.1464 / 204,687 calls);
+`host-arms.yml` checks it and greps the summary and the three restore rows; `public-matrix-bin.test.ts` pins
+it (38 tests).
