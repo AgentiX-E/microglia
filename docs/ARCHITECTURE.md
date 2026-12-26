@@ -11110,3 +11110,23 @@ R438's flash cards without collision. `poc-public-matrix-r439.json` is the recor
 QCRI 31/31 / noise 9/7/6 / 60/63 dimensions / gaps 0 / $17.7876 = CNY 128.071 / 163,102 calls);
 `host-arms.yml` checks it and greps the summary and the `move-only` row; `public-matrix-bin.test.ts` pins
 the row, its card, R438's unchanged `no-move` command, the recompute and the wins/rate refusal (30 tests).
+
+## R440 - the failure contrast: the competitor's compare critique over kind-matched pairs
+
+R440 adds no module: `distill.py --contrast` runs the competitor's `compare_existing_rules` critique
+(`LeapLabTHU/ExpeL@e41ec9a2`: `SYSTEM_CRITIQUE_EXISTING_RULES_INSTRUCTION` and
+`human_critique_existing_rules_template`) once per kind-matched success/failure pair, reading the task line
+from the failed trajectory, re-reading the two paid training passes (`bank_only`, `train_run_ids`) and
+claiming nothing in `train_run_ids` beyond the 140-game tiling check. Because the splits drive each game once,
+the pairing is kind-matched across instances (successes sorted by game and cycled per kind) and the deviation
+is recorded in `source.mode`. The workflow is at GitHub's 25-input cap, so `distill_kinds` and `--contrast`
+share one input, `distill_mode` (`contrast`, `kinds=put,cool`, or `contrast+kinds=...`), composed by
+`alf_dispatch.distill_mode_of`. The bank `eval/drivers/alfworld/banks/bank-51912525969.json` (14 rules, 5,015
+rendered characters, digest `910ed28c`) is paired with its own control in `eval/results/history/alfworld-r440-reading.json`
+(130 vs 77 wins, +39.55pp, p = 0.0, harm 2.42%). In the public matrix `ALFWORLD_R440` joins
+`ALFWORLD_REQUIRED`; its contrast id carries `@deepseek-flash-contrast`, its card key `...|134|contrast`, with
+`ALFWORLD_R440_COMMAND` (`train=140`, `bank_only=true`, `chain=true`, `distill_mode=contrast`, no sweep input).
+`poc-public-matrix-r440.json` is the record (9 arms / 23 contrasts / QCRI 32/32 / noise 10/7/6 / 60/63
+dimensions / gaps 0 / $18.1249 = CNY 130.4996 / 169,611 calls); `host-arms.yml` checks it and greps the summary
+and the `contrast` row; `public-matrix-bin.test.ts` pins it (32 tests). Python coverage of `distill.py` stays at
+99% lines and branches.

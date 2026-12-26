@@ -3346,3 +3346,38 @@ games while the other five rules without it fell to 65/134 (R438): the union ban
 Artefacts: `eval/results/history/alfworld-r439-reading.json` (sha256 `66bcaf09245bb7125608c6cd8b35230e18de859efdceb351e31b963b7cf04146`),
 `eval/drivers/alfworld/banks/bank-51885712602-move-only.json`, `poc-public-matrix-r439.json` (9 arms / 22
 contrasts / QCRI 31/31 / noise 9/7/6 / 60/63 dimensions / gaps 0 / $17.7876 = CNY 128.071 / 163,102 calls).
+
+## R440 - the failure contrast: ExpeL's compare critique over kind-matched pairs reads 130/134 = 97.01%, harm 2.42%
+
+R440 ran the competitor's missing path: 56 games neither paid flash training pass won (`put` 23, `puttwo` 14,
+`cool` 8, `heat` 6, `clean` 5) were each paired with a kind-matched win and critiqued with
+`compare_existing_rules` verbatim (`LeapLabTHU/ExpeL@e41ec9a2`), one call per pair, existing-rules feedback,
+cap 20 (56 calls, $0.046338 = CNY 0.3336). The bank (`eval/drivers/alfworld/banks/bank-51912525969.json`,
+sha256 `942f8195...e0b19609`; 14 rules, 5,015 rendered characters, digest `910ed28c`) was paired with its own
+control on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak):
+
+| | `none@anyline` | `always-in@anyline` (14 contrast rules) |
+| --- | ---: | ---: |
+| wins | 77/134 (57.46%) | **130/134 (97.01%)** |
+| calls | 4,738 | 1,771 |
+| USD | 0.237003 | 0.100283 |
+| CNY per game | 0.0127 | 0.0054 |
+| pack | - | 14 entries, 5,015 chars per game, digest `910ed28c` |
+
+Paired delta **+39.55 pp [+30.60, +48.51], p = 0.0**, MDE 16.06pp, discordant 56 treatment-only / 3
+control-only (59), identical 10/134 (7.46%), diverged 124/134 (92.54%), engagement 92.54%,
+**harm 2.42% (3/124)**, helped 45.16% (56/124). By kind: clean 30/31 vs 20/31 (+32.26), put 24/24 vs 4/24
+(+83.33), heat 23/23 vs 19/23 (+17.39), cool 21/21 vs 12/21 (+42.86), examine 18/18 vs 15/18 (+16.67), puttwo
+14/17 vs 7/17 (+41.18). Strata: hard 56/57 vs 0/57 (+98.25), easy 74/77 vs 77/77 (-3.90). `budget_exhausted`
+4 vs 57; invalid actions 178 vs 1,169; rumination 2.81 vs 10.96 thoughts per game. Treatment used `move` in
+112/134 episodes (109 won) against the control's 63 (60 won).
+
+**Predictions (4/4 confirmed).** (1) delta >= +30pp with CI excluding 0: confirmed, +39.55pp [30.60, 48.51];
+(2) >= 126/134: confirmed, 130; (3) harm <= 3.5%: confirmed, 2.42%; (4) whole round <= CNY 6: distill $0.046338
++ sweep $0.3373 = **CNY 2.7622**, confirmed.
+
+The failure contrast recovers the one-rule tier and no more: 130/134 equals R439's single 361-character `move`
+rule and sits two games under R437's six-rule union bank (132/134), at 5,015 rendered characters against 361.
+Artefacts: `eval/results/history/alfworld-r440-reading.json` (sha256 `18696f15...30b75c2a`),
+`eval/drivers/alfworld/banks/bank-51912525969.json`, `poc-public-matrix-r440.json` (9 arms / 23 contrasts /
+QCRI 32/32 / noise 10/7/6 / 60/63 dimensions / gaps 0 / $18.1249 = CNY 130.4996 / 169,611 calls).

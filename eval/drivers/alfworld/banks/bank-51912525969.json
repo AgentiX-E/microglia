@@ -1,0 +1,114 @@
+{
+  "bill": {
+    "band": "off_peak",
+    "pricing": {
+      "card": "deepseek-rate-card",
+      "matches": true,
+      "pricedAs": "deepseek-flash"
+    },
+    "rates": {
+      "hit": 0.003,
+      "miss": 0.15,
+      "out": 0.6
+    },
+    "usd": 0.046338,
+    "usd_in_other_band": 0.092675
+  },
+  "calls": 56,
+  "cap": 20,
+  "elapsed_s": 110.9,
+  "entries": [
+    {
+      "text": "When the environment returns \"Nothing happens\" for every command, treat it as a terminal failure state rather than retrying indefinitely; stop and report the blockage instead of exhausting remaining steps.",
+      "votes": 46
+    },
+    {
+      "text": "When a \"put\" action fails, systematically try the alternate preposition (\"in\" vs \"on\"), the alternate verb (\"move X to Y\"), and the exact task phrasing before concluding the receptacle is invalid; if all variants fail, verify via inventory that you still hold the object, and if the target appears occupied, attempt to clear it by taking the occupying objects before retrying.",
+      "votes": 33
+    },
+    {
+      "text": "Track step budget explicitly; when a placement action fails, do not sweep through many candidate receptacles one by one\u2014pick a single valid open receptacle, try the full set of placement phrasings there, and if all fail, stop and report rather than relocating and retrying across every container.",
+      "votes": 28
+    },
+    {
+      "text": "When a command returns \"Nothing happens,\" do not re-issue the same command or assume the environment is broken; first verify the previous action's effect (e.g., via inventory or look), then try a single differently-phrased valid command. If that also returns \"Nothing happens,\" immediately switch to the alternate verb form (e.g., \"move X to Y\") that succeeded in prior similar tasks; if that fails too, terminate with a concise failure report rather than probing with unrelated commands or emitting repeated \"think\" steps.",
+      "votes": 26
+    },
+    {
+      "text": "When a \"think\" step produces no new information or repeats a prior conclusion, do not emit further \"think\" commands; instead, issue a concrete untried action or terminate the episode with a concise failure report. Never emit a \"think\" that merely restates the same diagnosis more than once\u2014after the first such conclusion, either act or stop.",
+      "votes": 12
+    },
+    {
+      "text": "When searching for an object across many containers, prioritize high-probability surfaces (tables, countertops, sinkbasins) before opening large numbers of cabinets or drawers; if a container is unreachable or a \"go to\" command returns \"Nothing happens,\" do not retry it\u2014immediately pivot to the next untried location and reserve steps for the placement action.",
+      "votes": 7
+    },
+    {
+      "text": "When a \"go to\" command returns \"Nothing happens\" for a location, do not retry it or emit a \"think\" about it; immediately pivot to the next untried location and reserve remaining steps for the placement action, since unreachable locations will not become reachable through repetition.",
+      "votes": 4
+    },
+    {
+      "text": "When a \"take\" action fails, first confirm you are at the object's location and that the object is visible/accessible (e.g., open containers), then retry with the exact object name before trying alternate phrasings.",
+      "votes": 3
+    },
+    {
+      "text": "When a search sweep through many containers is not finding the target object, stop the exhaustive enumeration early and re-check the most likely surfaces and already-opened containers before continuing, since the object may have been missed or misnamed; do not spend the entire step budget opening every cabinet and drawer. Critically, when the target objects are finally located, immediately take them and perform the placement\u2014do not let the search consume the budget so that the task's core action is never attempted.",
+      "votes": 3
+    },
+    {
+      "text": "When a \"take\" action fails on an object that is visibly present, do not assume it is untakeable after one or two attempts; instead, try the exact object name with the location specified, and if it still fails, treat the object as fixed/immovable and pivot to an alternative object or approach rather than repeatedly attempting to remove it.",
+      "votes": 2
+    },
+    {
+      "text": "When a \"take\" action fails on a visibly present object, do not assume the environment is broken or the object is untakeable; first verify you are at the correct location and that the object is accessible, then retry with the exact object name and location specified, and if it still fails, pivot to an alternative object or approach rather than repeatedly attempting the same command.",
+      "votes": 2
+    },
+    {
+      "text": "When a \"take\" action fails on a visibly present object, do not conclude the environment is broken; first try the exact object name with the location specified (e.g., \"take X from Y\"), and if that succeeds, proceed directly to the placement step without further exploration.",
+      "votes": 2
+    },
+    {
+      "text": "When a search over many candidate containers yields no target object, do not exhaustively enumerate every container; instead, re-check the most likely surfaces and containers already visited (including opened ones) and consider that the object may be named differently (e.g., \"mug\" vs \"cup\") before continuing the sweep.",
+      "votes": 2
+    },
+    {
+      "text": "When a \"take\" action fails on a visibly present object, do not assume it is untakeable after one or two attempts; retry with the exact object name and location specified, and if it still fails, treat the object as fixed/immovable and pivot to an alternative object or approach rather than repeatedly attempting to remove it.",
+      "votes": 1
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "chunks": 56,
+    "critique_num": 8,
+    "episodes": 84,
+    "failures": 56,
+    "kinds": null,
+    "mode": "kind-matched success/failure contrast",
+    "model": "deepseek-flash",
+    "pairs": 56,
+    "prompt": "compare_existing_rules@LeapLabTHU/ExpeL:e41ec9a2",
+    "successes": 84,
+    "train_split": "eval_in_distribution"
+  },
+  "stats": {
+    "applied": 161,
+    "by_kind": {
+      "ADD": 14,
+      "AGREE": 131,
+      "EDIT": 14,
+      "REMOVE": 2
+    },
+    "culled": 0,
+    "empty_replies": 3,
+    "operations": 163,
+    "peak": 14,
+    "rejected": 2,
+    "retries": 0
+  },
+  "usage": {
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 253457,
+    "completion_tokens": 13865,
+    "prompt_tokens": 253457
+  }
+}

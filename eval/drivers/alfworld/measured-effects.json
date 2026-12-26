@@ -141,6 +141,16 @@
       "round": "R439",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51912525969.json",
+      "rendered_chars": 5015,
+      "delta_pp": 39.55,
+      "quantity": "failure-contrast bank vs no bank, one dispatch",
+      "comparison": "ExpeL compare_existing_rules critique over 56 kind-matched success/failure pairs from the two paid flash training passes (14 rules, 5,015 rendered characters) against `none`, R440, 134 held-out games on deepseek-flash, 56 against 3 discordant, p = 0.0; R439's single move rule (361 chars) was 130/134 and R437's six-rule union bank 132/134",
+      "round": "R440",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

@@ -6338,3 +6338,14 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   rendered characters, runtime bank digest `89894f4d`, pack digest `b2cb0d0fef0a2fc`).
 - **`-move-only` row suffix** - the public-matrix id suffix for the R439 contrast
   (`alfworld/anyline-vs-none-anyline@deepseek-flash-move-only`); its card key carries `|move-only`.
+
+## R440 terms
+
+- **failure contrast** - the competitor's `compare_existing_rules` critique, pairing a won trial with a lost
+  one; here kind-matched across instances because every split drives each game once.
+- **`distill_mode`** - the single workflow input carrying `contrast`, `kinds=<a,b>`, or `contrast+kinds=<a,b>`
+  (the workflow is at GitHub's 25-input cap; `distill_kinds` folded into it).
+- **`bank-51912525969.json`** - the R440 contrast bank: 14 rules, 5,015 rendered characters, runtime digest
+  `910ed28c`, 56 compare critiques, distill bill $0.046338.
+- **`-contrast` row suffix** - the public-matrix id suffix for the R440 contrast
+  (`alfworld/anyline-vs-none-anyline@deepseek-flash-contrast`); its card key carries `|contrast`.

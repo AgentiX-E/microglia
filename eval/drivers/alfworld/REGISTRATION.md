@@ -4751,3 +4751,61 @@ critique per pair, cap 20, no re-distillation. ⑤ Temperature zero is not bit-e
 
 **Ceiling.** <= CNY 6 (forecast CNY 2.8-3.8: distill 56 ~3.4k-token prompts ~CNY 0.25 worst case at the
 rate card, sweep 2 arms x 134 at R439's per-arm cost ~CNY 2.5-3.1).
+
+
+## R440 readback (run 51912525969, commit cc2205ff, 26 Dec 14:59→15:25 GMT+8) — the failure contrast: 14 rules from 56 kind-matched success/failure critiques read 130/134 = 97.01% (+39.55pp, p = 0.0, harm 2.42%)
+
+The chained dispatch (`51912525969`, commit `cc2205ff`, created 06:59:55 UTC, completed 07:25:18 UTC, all jobs
+success; distill job 07:00:04→07:02:24 UTC) ran no training: it re-read the two paid training passes'
+slices (`51799345180`, `51885712602`; 8 files, 140 games, union 84 wins), took the 56 games neither pass won
+(`put` 23, `puttwo` 14, `cool` 8, `heat` 6, `clean` 5), paired each with a kind-matched win and ran the
+competitor's `compare_existing_rules` critique once per pair (56 calls, cap 20, identity substring,
+`distill_mode=contrast`). The bank it wrote (`eval/drivers/alfworld/banks/bank-51912525969.json`, sha256
+`942f8195…e0b19609`; 14 rules, 5,015 rendered characters, digest `910ed28c`, 161 operations applied, 14 ADD /
+131 AGREE / 14 EDIT / 2 REMOVE, 3 empty replies, 0 retries, distill bill $0.046338 = CNY 0.3336, other band
+$0.092675) was paired with its own `none` control on the 134 held-out games (`deepseek-flash`, `any-line`, cap
+50, off-peak):
+
+| | `none@anyline` | `always-in@anyline` (14 contrast rules) |
+| --- | ---: | ---: |
+| wins | 77 / 134 (57.46%) | **130 / 134 (97.01%)** |
+| calls | 4,738 | 1,771 |
+| USD | 0.237003 | 0.100283 |
+| CNY per game | 0.0127 | 0.0054 |
+| pack chars (mean, min–max) | 0 | 5,015 (5,015–5,015), 14 entries |
+
+**Failure-contrast bank vs none (the registered pair).** Paired delta **+39.55 pp [+30.60, +48.51]**, p = 0.0,
+MDE 16.06 pp, discordant 56 treatment-only / 3 control-only (59); identical 10/134 (7.46%), diverged 124/134
+(92.54%); engagement 92.54%, **harm share 2.42% (3/124)**, helped 45.16% (56/124). By kind: clean 30/31 vs
+20/31 (+32.26 pp), put 24/24 vs 4/24 (+83.33), heat 23/23 vs 19/23 (+17.39), cool 21/21 vs 12/21 (+42.86),
+examine 18/18 vs 15/18 (+16.67), puttwo 14/17 vs 7/17 (+41.18). By strata: hard 56/57 vs 0/57 (+98.25), easy
+74/77 vs 77/77 (−3.90). Refusals per call 0.1005 vs 0.2467; rumination 2.81 vs 10.96 thoughts per game (1 vs 7
+heavy); `budget_exhausted` 4 vs 57; invalid actions 178 vs 1,169. Treatment used `move` in 112/134 episodes
+(109 won) against the control's 63 (60 won); put commands 140 vs 739.
+
+**Predictions, graded (4/4 confirmed).** 1 **confirmed** (+39.55 pp, CI [+30.60, +48.51] excludes 0); 2
+**confirmed** (130/134 >= 126/134); 3 **confirmed** (harm 2.42% <= 3.5%); 4 **confirmed** (distill $0.046338 +
+sweep $0.3373 = $0.383638 = **CNY 2.7622**, under the CNY 6 ceiling and just under the CNY 2.8–3.8 forecast;
+6,509 sweep calls, cache hit 92.03%; other band $0.6746 = CNY 4.8571).
+
+**Post hoc, same shards, zero calls.** ① The failure contrast recovers the one-rule tier and no more: 130/134
+equals R439's single `move` rule (361 chars, 130/134), sits two games under R437's six-rule union bank
+(132/134) and three games under R426's hand-written bank (132/134) — 14 rules and 5,015 characters buy no
+extra wins over one 361-character rule and cost more prompt per episode (5,015 vs 361 chars). ② The 14 rules
+are loop-breaking/search advice (`Nothing happens` handling, alternate prepositions, stop retrying, reserve
+budget) with the `move` fallback embedded in rules 2 and 4; the executable command rule remains the active
+ingredient. 3 harmed games (2.42%) against R439's 2 (1.60%): the larger bank adds one extra loss. ③ So the
+failed trajectories carry no rule that beats the one-rule bank; they mostly restate the loop/why failures and
+the same `move` fallback, which matches the literature's warning that failure-driven abstractions add noise
+without new executable content (memory negative effect). ④ Next: an ablation of the contrast bank without the
+move-fallback wording, or an evidence-linked rule format, is the natural follow-up; R439's one-rule bank stays
+the cost-effective product recommendation.
+
+**Honest boundaries.** ① ExpeL contrasts two attempts at the same task; this lane's splits drive each game
+once, so the contrast is kind-matched across instances (registered variant; task line from the failed game). ②
+One failure per both-fail game (earliest sorted slice), not every failed attempt. ③ One critique per pair, no
+re-distillation, cap 20, substring identity. ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the
+repository, no skipped tests.
+
+**Cost.** This round paid **CNY 2.7622** (distill CNY 0.3336 + sweep CNY 2.4286); cumulative success-record
+**CNY 226.9025**; cash including the R434 failed dispatch **CNY 229.7306**.
