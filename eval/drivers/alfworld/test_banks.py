@@ -922,5 +922,33 @@ class RestoreAblationTest(unittest.TestCase):
             self.assertEqual(distill.validate_bank(payload_of(name)), [], name)
 
 
+class NavigateSeedTest(unittest.TestCase):
+    """R444 seeds the puttwo contrast critique on the R443 navigate bank.
+
+    The seed is the lane's best reading (7 rules, 1,962 rendered characters, 133/134) and the round asks
+    whether the competitor's compare prompt adds one executable rule for the last loss. `distill.seed_bank`
+    is the function the chained dispatch will call: a seed it refuses is a dispatch that spends money on a
+    bank it cannot write, so its contract is pinned here rather than discovered in a failed job.
+    """
+
+    NAVIGATE = "bank-51920731165-restore-navigate.json"
+
+    def test_the_navigate_bank_is_a_valid_contrast_seed_with_its_votes(self):
+        entries, info = distill.seed_bank(str(BANKS / self.NAVIGATE))
+        self.assertEqual(len(entries), 7)
+        self.assertEqual([entry["votes"] for entry in entries], [22, 14, 13, 12, 11, 8, 2])
+        self.assertEqual(info["entries"], 7)
+        self.assertEqual(info["bank"], self.NAVIGATE)
+        self.assertEqual(info["sha256"], hashlib.sha256((BANKS / self.NAVIGATE).read_bytes()).hexdigest())
+        self.assertEqual(distill.validate_bank(payload_of(self.NAVIGATE)), [])
+
+    def test_the_seed_is_the_verbatim_navigate_restore_with_its_provenance(self):
+        entries, _ = distill.seed_bank(str(BANKS / self.NAVIGATE))
+        payload = payload_of(self.NAVIGATE)
+        self.assertEqual([entry["text"] for entry in entries], [entry["text"] for entry in payload["entries"]])
+        self.assertEqual(payload["source"]["registration"], "R443")
+        self.assertEqual(payload["source"]["phase"], "navigate")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

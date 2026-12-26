@@ -5159,3 +5159,50 @@ leave-one-out within place was run. 3 The navigate bank is the top-six prefix pl
 is a single-entry addition to a 1,699-character prefix, and its 133/134 is one sample of 134 held-out games
 (the 95% CI on 133/134 is roughly 95.5-99.9%); no replication pass was bought. ④ Temperature zero is not
 bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.
+
+
+# R444 — the reproduction of the seven-rule navigate bank, and a puttwo contrast refinement seeded on it
+
+**Registered** 26 Dec, before the dispatches. R443 read **133/134 = 99.25%** at 7 rules / 1,962 rendered
+characters with harm 0.00% (0/129) and left one loss: `puttwo`, `pick_two_obj_and_place-KeyChain-None-Safe-219`
+(50-step `budget_exhausted`, its 46 commands a search of five drawers, four cabinets, twelve shelves and a
+sidetable for two keychains, three failed `put keychain 1 in/on safe 1` phrasings at steps 38-40, and the
+second keychain taken only at step 44 with the step cap at 50). Two questions sit on that one reading: is
+133/134 the bank or this sample, and can the competitor's compare prompt, seeded on this bank and shown the
+fourteen `puttwo` failures against same-kind wins, write the one executable rule the last game needs?
+
+**Design.** Two dispatches, one standalone sweep and one chained refinement, in parallel. No training (the
+chained dispatch re-reads the two already-paid `valid_seen` passes), cap 20, identity substring,
+`deepseek-flash`, `any-line`, cap 50, off-peak, the same 134 held-out games:
+
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line`
+`alf_dispatch.py --train 140 --bank-only true --train-run-ids 51799345180,51885712602 --chain true --distill-contrast --distill-kinds puttwo --distill-seed eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line`
+
+(R444a re-runs the seven-rule bank verbatim — same file, sha256 digest `4c6e75936db80934`, votes
+22/14/13/12/11/8/2 — to test whether the 133/134 repeats. R444b passes the same bank as `EXISTING RULES`
+to ExpeL's `compare_existing_rules` prompt verbatim over the 14 `puttwo` failure pairs from runs
+`51799345180` (R437) and `51885712602` (R438), 14 critique calls, and sweeps the written bank its artefact
+carries; the bank is committed from the artefact before the sweep is read.)
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | R444a reproduction reads >= 131/134 (98.51%) | <= 130/134 |
+| 2 | R444a paired `always-in - none` >= +35 pp with 95% CI excluding 0, and harm <= 2.5% | interval covers 0, delta < +35 pp, or harm > 2.5% |
+| 3 | R444b keeps the seed: all 7 seed rules survive and at least one operation adds or edits a rule (the written bank is not the seed) | any seed rule is missing, or the written bank equals the seed |
+| 4 | R444b written bank: 7-14 entries and <= 3,000 rendered characters | > 14 entries or > 3,000 rendered chars |
+| 5 | R444b sweep reads >= 131/134 | <= 130/134 |
+| 6 | at least one of the two dispatches wins the last game (`pick_two_obj_and_place-KeyChain-None-Safe-219`): 134/134 | both <= 133/134 |
+| 7 | the whole round (two 2-arm sweeps, 14 critique calls, no train) bills <= CNY 10 | > CNY 10 |
+
+**What it cannot say.** ① R444a is a second sample of the same bank on the same 134 games: at 133/134 a
+repeat is binomial, so one pass separates a bank that reads 98-100% from one that reads mid-90s, not a
+bank at 99.25% from one at 97%. ② R444b's critique was seeded on the brain (navigate) before the last
+loss was known to stay lost; if the critique adds several rules the sweep measures the refined bank as a
+whole, not the added entry alone. ③ The two dispatches share the provider's rate limit and run
+concurrently; each delta is paired against its own `none` control. ④ Temperature zero is not bit-exact.
+⑤ No keys/PAT in the repository, no skipped tests.
+
+**Ceiling.** <= CNY 10 (forecast CNY 5.0-7.0: two 2-arm sweeps at R443's CNY 2.5 each plus 14 critique
+calls at R441's CNY 0.0336).
