@@ -5268,3 +5268,60 @@ characters (1,962 -> 3,147) and bought a swapped loss, not a win.
 ② Both sweeps ran concurrently; each delta is paired against its own control. ③ R444a is a second sample of
 one bank on one split, not a new bank. ④ The refinement is one critique pass seeded once; it was not tuned
 on the sweep outcome. ⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.
+
+
+# R445 — the single-change ablation of the R444b refined bank: four leave-one-out cells and the one-word revert
+
+**Registered** 26 Dec, before the dispatches. R444b's eleven-rule bank (`bank-51952004169.json`, 3,147 rendered
+characters) read **133/134 = 99.25%**, the same as its seven-rule seed (`bank-51920731165-restore-navigate.json`,
+1,962 characters), and swapped which of the split's two `pick_two_obj_and_place-KeyChain-None-Safe-219` trials is
+lost: the seed loses `...trial_T20190909_011803_423115` at the 50-step cap and wins `...012027_782483` in 49 steps,
+the refined bank wins `...423115` in 49 steps and loses `...782483` at the cap. The refined bank differs from its
+seed in three ways at once: it **adds four rules** (its entries 7, 9, 10 and 11), it **edits one word** of the seed's
+step-budget rule (seed 6: "if one placement is blocked" -> "if a placement is blocked", similarity 0.9946), and it
+sorts the entries by critique vote. Which of the three carries the behavioural flip is not identified by R444.
+
+This round isolates the four additions and the one word, leaving the vote order as a shared constant of the refined
+cell family:
+
+| cell | bank | entries | rendered chars | parent change |
+| --- | --- | ---: | ---: | --- |
+| `loo-altverb` | `bank-51952004169-loo-altverb.json` | 10 | 2,876 | entry 7 removed ("test the alternate placement verb immediately") |
+| `loo-verify` | `bank-51952004169-loo-verify.json` | 10 | 2,808 | entry 9 removed ("verify the receptacle's status with look or inventory") |
+| `loo-firstrecep` | `bank-51952004169-loo-firstrecep.json` | 10 | 2,893 | entry 10 removed ("test the alternate placement verb at that same receptacle") |
+| `loo-multiinst` | `bank-51952004169-loo-multiinst.json` | 10 | 2,822 | entry 11 removed ("multiple instances of a receptacle type") |
+| `wordone` | `bank-51952004169-wordone.json` | 11 | 3,149 | entry 3 reverted to the seed text ("a" -> "one"); all else byte for byte |
+
+Every entry in the five cells is a byte-for-byte slice of the refined bank except the one reverted word, and every
+added rule originated in the fourteen `puttwo` failure contrasts of the two already-paid `valid_seen` passes (runs
+`51799345180` and `51885712602`) — nothing in this round is derived from held-out outcomes.
+
+**Design.** Five parallel standalone sweeps, no training and no distillation, cap 20, identity substring,
+`deepseek-flash`, `any-line`, cap 50, off-peak, the same 134 held-out games, each paired against its own `none`
+control:
+
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51952004169-loo-altverb.json --arms '["none","always-in"]' --parser any-line`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51952004169-loo-verify.json --arms '["none","always-in"]' --parser any-line`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51952004169-loo-firstrecep.json --arms '["none","always-in"]' --parser any-line`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51952004169-loo-multiinst.json --arms '["none","always-in"]' --parser any-line`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51952004169-wordone.json --arms '["none","always-in"]' --parser any-line`
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | every leave-one-out bank carries 10 entries and renders < 3,000 characters | any cell != 10 entries or >= 3,000 rendered chars |
+| 2 | every leave-one-out sweep reads a paired `always-in - none` delta >= +35 pp with its 95% CI excluding 0, and harm <= 2.5% | any delta < +35 pp, CI covers 0, or harm > 2.5% |
+| 3 | at least one leave-one-out bank reads >= 133/134 (removing one added rule never lands below the seed's 133/134) | all four read <= 132/134 |
+| 4 | at least one of the five banks reads 134/134 (the residual loss is a single-rule behaviour) | all five read <= 133/134 |
+| 5 | the one-word revert reads >= 132/134 (a one-word synonym moves the score by at most one game) | `wordone` reads <= 131/134 |
+| 6 | the whole round (five 2-arm sweeps, no train, no distil) bills <= CNY 16 | > CNY 16 |
+
+**What it cannot say.** ① The five sweeps run concurrently and share the provider's rate limit; each delta is paired
+against its own control, and comparisons among the cells and against R444b/the seed are across dispatches and
+unpaired. ② All four leave-one-out cells keep the seed's six verbatim rules and the refined bank's vote order, so an
+effect of order (or of a seed rule) is not isolated — only the one word is. ③ The split holds two trials of one
+`KeyChain-None-Safe-219` task; "the last game" is one of two. ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in
+the repository, no skipped tests.
+
+**Ceiling.** <= CNY 16 (forecast CNY 10.5-13: five 2-arm sweeps at R444a's $0.3431 = CNY 2.4703 each over 134 games).

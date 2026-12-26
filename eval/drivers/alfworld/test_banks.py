@@ -1002,5 +1002,100 @@ class RefinedBankTest(unittest.TestCase):
         self.assertEqual(len(added), 5)  # the four ADD rules plus the one-word edit of seed 6
 
 
+class RefinementAblationTest(unittest.TestCase):
+    """R445: leave-one-out ablation of the R444b refined bank, plus the one-word revert.
+
+    R444b's 11-rule bank read 133/134 (the same as its 7-rule seed) and swapped which of the two
+    `KeyChain-None-Safe-219` trials is lost. It differs from the seed in three ways at once: four added
+    rules, one word of the seed's step-budget rule ("one" -> "a"), and vote order. This grid removes one
+    added rule at a time from the refined bank (four cells of 10 entries) and, as a fifth cell, reverts
+    the one word, so each cell differs from the refined bank in exactly one change.
+    """
+
+    PARENT = "bank-51952004169.json"
+    SEED = "bank-51920731165-restore-navigate.json"
+    LOO = {
+        "bank-51952004169-loo-altverb.json": 7,
+        "bank-51952004169-loo-verify.json": 9,
+        "bank-51952004169-loo-firstrecep.json": 10,
+        "bank-51952004169-loo-multiinst.json": 11,
+    }
+    WORDONE = "bank-51952004169-wordone.json"
+    RENDERED = {
+        "bank-51952004169-loo-altverb.json": 2876,
+        "bank-51952004169-loo-verify.json": 2808,
+        "bank-51952004169-loo-firstrecep.json": 2893,
+        "bank-51952004169-loo-multiinst.json": 2822,
+    }
+
+    def test_each_leave_one_out_is_the_refined_bank_minus_exactly_one_entry(self):
+        parent = payload_of(self.PARENT)["entries"]
+        for name, position in self.LOO.items():
+            entries = payload_of(name)["entries"]
+            self.assertEqual(entries, parent[: position - 1] + parent[position:], name)
+
+    def test_the_four_dropped_entries_are_the_four_rules_the_refinement_added(self):
+        parent = payload_of(self.PARENT)["entries"]
+        seed_texts = {entry["text"] for entry in payload_of(self.SEED)["entries"]}
+        added = {entry["text"] for entry in parent if entry["text"] not in seed_texts}
+        self.assertEqual(len(added), 5)  # four additions plus the one-word edit
+        dropped = {parent[position - 1]["text"] for position in self.LOO.values()}
+        self.assertEqual(len(dropped), 4)
+        self.assertTrue(dropped < added)
+        self.assertEqual(sorted(self.LOO.values()), [7, 9, 10, 11])
+
+    def test_each_ablation_records_its_parent_position_and_votes(self):
+        parent_sha = hashlib.sha256((BANKS / self.PARENT).read_bytes()).hexdigest()
+        parent = payload_of(self.PARENT)["entries"]
+        for name, position in self.LOO.items():
+            source = payload_of(name)["source"]
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.PARENT}")
+            self.assertEqual(source["parent_entries"], 11)
+            self.assertEqual(source["parent_sha256"], parent_sha)
+            self.assertEqual(source["removed_position"], position)
+            self.assertEqual(source["removed_votes"], parent[position - 1]["votes"])
+            self.assertEqual(
+                source["removed_text_sha256"],
+                hashlib.sha256(parent[position - 1]["text"].encode("utf-8")).hexdigest(),
+            )
+            self.assertEqual(source["registration"], "R445")
+
+    def test_each_ablation_validates_renders_its_own_size_and_is_a_distinct_bank(self):
+        digests = set()
+        for name, rendered in self.RENDERED.items():
+            payload = payload_of(name)
+            self.assertEqual(distill.validate_bank(payload), [], name)
+            self.assertEqual(len(payload["entries"]), 10, name)
+            texts = [entry["text"] for entry in payload["entries"]]
+            self.assertEqual(len(driver.render_pack(texts)), rendered, name)
+            digests.add(driver.bank_digest_of(texts, [[] for _ in texts]))
+        self.assertEqual(len(digests), 4)
+
+    def test_the_wordone_bank_reverts_only_the_one_word(self):
+        parent = payload_of(self.PARENT)["entries"]
+        seed = payload_of(self.SEED)["entries"]
+        payload = payload_of(self.WORDONE)
+        self.assertEqual(distill.validate_bank(payload), [])
+        self.assertEqual(len(payload["entries"]), 11)
+        entries = payload["entries"]
+        self.assertEqual(entries[:2] + entries[3:], parent[:2] + parent[3:])
+        self.assertEqual(entries[2]["text"], seed[5]["text"])
+        self.assertEqual(entries[2]["votes"], parent[2]["votes"])
+        self.assertEqual(
+            entries[2]["text"].replace("one placement is blocked", "a placement is blocked"),
+            parent[2]["text"],
+        )
+        self.assertEqual(len(driver.render_pack([entry["text"] for entry in entries])), 3149)
+        source = payload["source"]
+        self.assertEqual(source["registration"], "R445")
+        self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.PARENT}")
+        self.assertEqual(source["parent_entries"], 11)
+        self.assertEqual(
+            source["parent_sha256"],
+            hashlib.sha256((BANKS / self.PARENT).read_bytes()).hexdigest(),
+        )
+        self.assertEqual(source["reverted_position"], 3)
+        self.assertEqual(source["reverted_word"], "a -> one")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
