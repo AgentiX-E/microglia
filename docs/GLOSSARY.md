@@ -6404,3 +6404,19 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **two KeyChain-Safe-219 trials** - the split holds two `valid_unseen` trials of
   `pick_two_obj_and_place-KeyChain-None-Safe-219` (`...011803_423115`, `...012027_782483`); both are 50-step
   boundary games and the two banks win complementary ones, so neither dispatch reaches 134/134.
+
+## R445 terms
+
+- **leave-one-out cell** - a bank that is the R444b refined bank (`bank-51952004169.json`, 11 entries) with exactly
+  one of its four added rules removed; the four cells (`-loo-altverb`, `-loo-verify`, `-loo-firstrecep`,
+  `-loo-multiinst`) are 10 entries each and render 2,808-2,893 characters.
+- **`wordone` revert** - the refined bank with entry 3 restored to the seed's wording (`a placement is blocked` ->
+  `one placement is blocked`); 11 entries, 3,149 rendered characters. It reads 132/134 and loses both
+  `KeyChain-None-Safe-219` trials, so the one-word R444b edit is behaviourally active.
+- **rumination tail** - the residual loss class at 99.25%: a game that reaches the 50-step cap with 9-40
+  thought-only turns (`thoughts` in the arm record), seen in four leave-one-out cells on four distinct tasks.
+- **`loo-*` / `-wordone` row suffixes** - the public-matrix id suffixes for R445's five rows
+  (`alfworld/anyline-vs-none-anyline@deepseek-flash-loo-altverb` etc.); card keys end `|loo-altverb` etc.
+- **`ALFWORLD_CARD_TOKENS` / `ALFWORLD_COMMANDS` / `ALFWORLD_ID_SUFFIXES`** - the three lookup tables that
+  replaced the nested card-token, command and id-suffix chains in `public-matrix.ts`; a new reading adds a row to
+  each table instead of another nesting level.

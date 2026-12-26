@@ -408,6 +408,17 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-refine delta=47.01pp [38.06, 55.22] p=0.0000 mde=16.60pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r444.txt"
           pnpm microglia eval --record poc-public-matrix-r444 | tee "$RUNNER_TEMP/eval-r444.txt"
           grep -qF '[eval] poc-public-matrix-r444 lanes=9 arms=9 contrasts=30 cards=29 qcri=39/39 cost=$20.5787 (CNY 148.1669) calls=218703' "$RUNNER_TEMP/eval-r444.txt"
+          # R445: the single-change ablation of the R444b refined bank (four leave-one-out cells and the one-word revert).
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r445
+          pnpm eval:public-matrix -- --record poc-public-matrix-r445 | tee "$RUNNER_TEMP/matrix-r445.txt"
+          grep -qF '[matrix] poc-public-matrix-r445 arms=9 contrasts=35 qcri=44/44 noise=22/7/6 dimensions=60/63 gaps=0 cost=$22.305 (CNY 160.5963) calls=253303' "$RUNNER_TEMP/matrix-r445.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-loo-altverb delta=44.03pp [35.07, 52.99] p=0.0000 mde=16.33pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r445.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-loo-verify delta=43.28pp [35.07, 52.24] p=0.0000 mde=15.92pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r445.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-loo-firstrecep delta=44.78pp [36.57, 52.99] p=0.0000 mde=16.20pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r445.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-loo-multiinst delta=44.03pp [35.82, 52.99] p=0.0000 mde=16.33pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r445.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-wordone delta=39.55pp [31.34, 47.76] p=0.0000 mde=15.22pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r445.txt"
+          pnpm microglia eval --record poc-public-matrix-r445 | tee "$RUNNER_TEMP/eval-r445.txt"
+          grep -qF '[eval] poc-public-matrix-r445 lanes=9 arms=9 contrasts=35 cards=34 qcri=44/44 cost=$22.305 (CNY 160.5963) calls=253303' "$RUNNER_TEMP/eval-r445.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

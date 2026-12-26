@@ -11216,3 +11216,23 @@ chain=true distill_mode=contrast+kinds=puttwo+seed=…`). `poc-public-matrix-r44
 30 contrasts / QCRI 39/39 / noise 17/7/6 / 60/63 dimensions / gaps 0 / $20.5787 = CNY 148.1669 / 218,703
 calls); `host-arms.yml` checks it and greps the summary and the two rows; `public-matrix-bin.test.ts` pins it
 (40 tests).
+
+## R445 - the single-change ablation of the refined bank
+
+R445 adds no module: five reading files, five banks and the matrix wiring for the four leave-one-out cells of
+`bank-51952004169.json` and its one-word revert. Banks: `eval/drivers/alfworld/banks/bank-51952004169-loo-altverb.json`
+(entry 7 removed, 10 entries, 2,876 rendered characters), `...-loo-verify.json` (entry 9 removed, 2,808),
+`...-loo-firstrecep.json` (entry 10 removed, 2,893), `...-loo-multiinst.json` (entry 11 removed, 2,822) and
+`...-wordone.json` (entry 3 restored to the seed text, 11 entries, 3,149). Each carries `source.registration =
+R445`, `parent`, `parent_entries = 11`, `parent_sha256`, and for the leave-one-out cells `removed_position`,
+`removed_votes`, `removed_text_sha256` (the revert carries `reverted_position`, `reverted_word`,
+`reverted_text_sha256`). `test_banks.py` gains `RefinementAblationTest` (5 tests; 94 total). The five readings
+`eval/results/history/alfworld-r445-{loo-altverb,loo-verify,loo-firstrecep,loo-multiinst,wordone}-reading.json`
+enter the public matrix through `ALFWORLD_R445_*` constants (contrast ids `@deepseek-flash-loo-altverb`,
+`-loo-verify`, `-loo-firstrecep`, `-loo-multiinst`, `-wordone`; card keys `…|134|loo-altverb` etc.; commands
+`ALFWORLD_R445_*_COMMAND` are standalone sweeps of each bank). The three nested presentation chains in
+`public-matrix.ts` (card token, harness-card command, contrast id suffix) are replaced by table lookups
+(`ALFWORLD_CARD_TOKENS`, `ALFWORLD_COMMANDS`, `ALFWORLD_ID_SUFFIXES`) so a reading is one row rather than one
+more nesting level; `poc-public-matrix-r445.json` is the record (9 arms / 35 contrasts / QCRI 44/44 / noise
+22/7/6 / 60/63 dimensions / gaps 0 / $22.3050 = CNY 160.5963 / 253,303 calls); `host-arms.yml` checks it and greps
+the summary and the five rows; `public-matrix-bin.test.ts` pins it (42 tests).

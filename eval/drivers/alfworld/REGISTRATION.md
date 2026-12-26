@@ -5325,3 +5325,63 @@ effect of order (or of a seed rule) is not isolated — only the one word is. �
 the repository, no skipped tests.
 
 **Ceiling.** <= CNY 16 (forecast CNY 10.5-13: five 2-arm sweeps at R444a's $0.3431 = CNY 2.4703 each over 134 games).
+
+
+## R445 readback (runs 51962303525 / 51962350955 / 51962399621 / 51962447270 / 51962489375, commit 0ed412c1, 26 Dec 22:37→23:28 GMT+8) — the single-change ablation of the R444b refined bank: four leave-one-out cells read 132-133/134 with harm <= 0.78%; every cell wins both KeyChain trials, one word shifts two games (5/6 predictions confirmed, 1 refuted)
+
+Five parallel standalone sweeps (commit `0ed412c1`, CI `51960520474` success 14:22:07→14:37 UTC; runs created
+14:37:38 / 14:38:04 / 14:38:30 / 14:38:57 / 14:39:19 UTC and completed 15:02:21 / 15:10:20 / 15:13:13 / 15:25:21 /
+15:28:38 UTC; all jobs success; no training, no distillation), each paired against its own `none` control on the
+same 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak; 34,600 calls total):
+
+| cell (entries / rendered chars) | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `loo-altverb` (10 / 2,876) | **133/134 = 99.25%** vs 74/134 | +44.03pp [35.07, 52.99] | 0.0 / 16.33pp | 60 / 1 | 0.78% (1/128) | 6,917 / $0.3475 (CNY 2.5020) |
+| `loo-verify` (10 / 2,808) | **133/134 = 99.25%** vs 75/134 | +43.28pp [35.07, 52.24] | 0.0 / 15.92pp | 58 / 0 | 0.00% (0/128) | 6,841 / $0.3414 (CNY 2.4581) |
+| `loo-firstrecep` (10 / 2,893) | **132/134 = 98.51%** vs 72/134 | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 60 / 0 | 0.00% (0/127) | 7,039 / $0.3495 (CNY 2.5164) |
+| `loo-multiinst` (10 / 2,822) | **133/134 = 99.25%** vs 74/134 | +44.03pp [35.82, 52.99] | 0.0 / 16.33pp | 60 / 1 | 0.78% (1/128) | 6,928 / $0.3395 (CNY 2.4444) |
+| `wordone` (11 / 3,149) | **132/134 = 98.51%** vs 79/134 | +39.55pp [31.34, 47.76] | 0.0 / 15.22pp | 53 / 0 | 0.00% (0/129) | 6,875 / $0.3484 (CNY 2.5085) |
+
+Cache hit rate 92.00-92.28%. Helped (diverged): 60/128, 58/128, 60/127, 60/128, 53/129; identical/diverged 6/128,
+6/128, 7/127, 6/128, 5/129. By kind (treatment vs `none`): altverb clean 31/31 vs 14/31, cool 20/21 vs 13/21,
+examine 18/18 vs 17/18, heat 23/23 vs 18/23, put 24/24 vs 4/24, puttwo 17/17 vs 8/17; verify clean 30/31 vs 17/31,
+cool 21/21 vs 13/21, examine 18/18 vs 17/18, heat 23/23 vs 18/23, put 24/24 vs 4/24, puttwo 17/17 vs 6/17;
+firstrecep clean 30/31 vs 14/31, cool 21/21 vs 10/21, examine 18/18 vs 17/18, heat 23/23 vs 20/23, put 23/24 vs
+4/24, puttwo 17/17 vs 7/17; multiinst clean 31/31 vs 16/31, cool 21/21 vs 12/21, examine 18/18 vs 15/18, heat
+23/23 vs 18/23, put 24/24 vs 4/24, puttwo 16/17 vs 9/17; wordone clean 31/31 vs 15/31, cool 21/21 vs 13/21,
+examine 18/18 vs 16/18, heat 23/23 vs 19/23, put 24/24 vs 7/24, puttwo 15/17 vs 9/17. By strata: altverb hard
+60/60 vs 0/60, easy 73/74 vs 74/74; verify hard 58/59 vs 0/59, easy 75/75 vs 75/75; firstrecep hard 60/62 vs 0/62,
+easy 72/72 vs 72/72; multiinst hard 60/60 vs 0/60, easy 73/74 vs 74/74; wordone hard 53/55 vs 0/55, easy 79/79 vs
+79/79. Thoughts per game (treatment vs `none`): 3.35/11.78, 3.36/11.38, 3.66/11.16, 3.53/10.91, 3.42/11.68.
+Invalid actions per call: 0.0961/0.2348, 0.0912/0.2424, 0.0944/0.2393, 0.0871/0.2463, 0.0877/0.2352.
+
+**Predictions, graded (5/6 confirmed, 1 refuted).** 1 **confirmed**: every leave-one-out bank is 10 entries and
+renders 2,808-2,893 characters (< 3,000). 2 **confirmed**: all four deltas >= +35 pp with CI excluding 0, harm
+0.78% / 0.00% / 0.00% / 0.78% (<= 2.5%). 3 **confirmed**: three of four leave-one-out cells read 133/134 (>= 133).
+4 **refuted**: none of the five banks reaches 134/134 (max 133/134). 5 **confirmed**: `wordone` reads 132/134
+(>= 132). 6 **confirmed**: the round billed $1.7263 = **CNY 12.4294** under the CNY 16 ceiling.
+
+**Post hoc, same shards, zero calls.** ① Every leave-one-out cell wins **both** `KeyChain-None-Safe-219` trials
+(altverb 47/49 steps, verify 34/49, firstrecep 47/49, multiinst 47/49; all 4 thought turns): removing any single
+one of the four added rules moves the pair from R444b's split decision back to two wins. ② Each cell's residual
+loss is then a rumination game at the 50-step cap — `cool Mug-None-CoffeeMachine-10` 28 thoughts (altverb, also
+the harmed game), `clean Cloth-None-Cabinet-424` 18 thoughts (verify), `clean Bowl-None-Cabinet-10` 9 thoughts and
+`put SaltShaker-None-Drawer-10` 29 thoughts (firstrecep), `puttwo SoapBar-None-GarbageCan-424` 40 thoughts
+(multiinst, also the harmed game) — five distinct tasks, no cell sharing another's loss. ③ The one-word revert
+`wordone` loses **both** KeyChain trials (13 and 15 thought turns), so the R444b edit (`one` -> `a`) is
+behaviourally active: a semantically identical single word shifts two near-cap games and one net win (132 vs
+133 against R444b, cross-dispatch). ④ Dropping the first-receptacle rule is the only cell one win below R444b's
+133; the other three tie. ⑤ The residual single game at 99.25% is a rare rumination tail (9-40 thought-only
+turns) rather than a fixed missing rule, consistent with R188 (a turn-budget sentence against its own placebo was
+inert, -0.73 pp); at <= 1% error the last 1-2 games move +/-1 with prompt surface changes (rule order, one word,
+one added entry), not with rule content.
+
+**Adjudication.** `loo-verify`, `loo-altverb` and `loo-multiinst` read 133/134 = 99.25% at 2,808-2,876 rendered
+characters, tying the R443/R444a navigate bank and R444b refine bank at a shorter prompt (R444b's 3,147 chars
+included the rule removed here); `loo-firstrecep` and `wordone` read 132/134 = 98.51%. No bank exceeds 133/134.
+
+**Honest boundaries.** ① Five sweeps ran concurrently on the shared provider rate limit; each delta is paired
+against its own control, and comparisons among cells and against R444b/the seed are across dispatches, unpaired.
+② All four leave-one-out cells share the refined bank's vote order and six verbatim seed rules, so an order
+effect is not isolated; only the one word is. ③ The split holds two trials of one `KeyChain-None-Safe-219` task.
+④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.

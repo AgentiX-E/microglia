@@ -221,6 +221,56 @@
    "round": "R444",
    "games": 134,
    "p": 0.0
+  },
+  {
+   "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-altverb.json",
+   "rendered_chars": 2876,
+   "delta_pp": 44.03,
+   "quantity": "the R444b refined bank with the alternate-verb-now rule removed vs no bank, one dispatch",
+   "comparison": "the 10-rule leave-one-out cell dropping entry 7 (the immediate alternate placement verb rule, 6 votes, 266 text chars; 2,876 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 60 against 1 discordant, p = 0.0; 133/134 = 99.25% with harm 0.78% (1/128), both KeyChain-Safe-219 trials won and the single loss is a 28-thought cool game",
+   "round": "R445",
+   "games": 134,
+   "p": 0.0
+  },
+  {
+   "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-verify.json",
+   "rendered_chars": 2808,
+   "delta_pp": 43.28,
+   "quantity": "the R444b refined bank with the receptacle-verify rule removed vs no bank, one dispatch",
+   "comparison": "the 10-rule leave-one-out cell dropping entry 9 (verify the receptacle's status with look or inventory, 3 votes, 334 text chars; 2,808 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 58 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/128), both KeyChain-Safe-219 trials won and the single loss is an 18-thought clean game",
+   "round": "R445",
+   "games": 134,
+   "p": 0.0
+  },
+  {
+   "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-firstrecep.json",
+   "rendered_chars": 2893,
+   "delta_pp": 44.78,
+   "quantity": "the R444b refined bank with the alternate-verb-at-first-receptacle rule removed vs no bank, one dispatch",
+   "comparison": "the 10-rule leave-one-out cell dropping entry 10 (test the alternate placement verb at the same receptacle first, 2 votes, 249 text chars; 2,893 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/127), both KeyChain-Safe-219 trials won and the two losses are a 9-thought clean game and a 29-thought put game",
+   "round": "R445",
+   "games": 134,
+   "p": 0.0
+  },
+  {
+   "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-multiinst.json",
+   "rendered_chars": 2822,
+   "delta_pp": 44.03,
+   "quantity": "the R444b refined bank with the multiple-instances rule removed vs no bank, one dispatch",
+   "comparison": "the 10-rule leave-one-out cell dropping entry 11 (multiple instances of a named receptacle type, 2 votes, 320 text chars; 2,822 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 60 against 1 discordant, p = 0.0; 133/134 = 99.25% with harm 0.78% (1/128), both KeyChain-Safe-219 trials won and the single loss is a 40-thought puttwo game",
+   "round": "R445",
+   "games": 134,
+   "p": 0.0
+  },
+  {
+   "bank": "eval/drivers/alfworld/banks/bank-51952004169-wordone.json",
+   "rendered_chars": 3149,
+   "delta_pp": 39.55,
+   "quantity": "the R444b refined bank with the one-word edit reverted vs no bank, one dispatch",
+   "comparison": "the 11-rule refined bank with entry 3 restored from \"a placement is blocked\" to the seed's \"one placement is blocked\" (3,149 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 53 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/129), both KeyChain-Safe-219 trials lost at 13 and 15 thought turns",
+   "round": "R445",
+   "games": 134,
+   "p": 0.0
   }
  ],
  "kinds": {

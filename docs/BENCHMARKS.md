@@ -3498,3 +3498,19 @@ Two parallel dispatches on the same 134 held-out games (`deepseek-flash`, `any-l
 The split holds two trials of `pick_two_obj_and_place-KeyChain-None-Safe-219`. The navigate bank wins `...012027_782483` (48-49 steps) and loses `...011803_423115` (50-step cap) in R443 and R444a alike; the refined bank wins `...011803_423115` (49 steps) and loses `...012027_782483` (50-step cap). So the last missing win is one of two near-cap instances, not one fixed game. The refinement (14 `puttwo` contrast calls, 45 operations, ADD 4 / AGREE 40 / EDIT 1 / REMOVE 0, peak 11) keeps six seed rules verbatim, edits seed 6 by one word (`one` -> `a`), and adds four rules (`eval/drivers/alfworld/banks/bank-51952004169.json`, sha256 `19da9fcb…`). Predictions: 1, 2, 3, 5, 7 confirmed; 4 refuted (3,147 rendered chars > 3,000 ceiling); 6 refuted (no dispatch reaches 134/134). Round cost CNY 5.0522.
 
 **Takeaway.** The lane's best reading is stable across two dispatches (133/134, harm 0.00%, discordant 61/0 and 63/0); the remaining gap is a step-cap boundary on two sibling trials, and a critique pass that adds rules can flip which of the two survives without lifting the ceiling.
+
+## R445 - the single-change ablation of the R444b refined bank: four leave-one-out cells and the one-word revert
+
+Five parallel standalone sweeps on the same 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak; commit `0ed412c1`, CI `51960520474` success; runs `51962303525`, `51962350955`, `51962399621`, `51962447270`, `51962489375`, no training, no distillation):
+
+| cell (entries / rendered chars) | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm | bill |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `loo-altverb` (10 / 2,876) | **133/134 (99.25%)** vs 74/134 | +44.03pp [35.07, 52.99] | 0.0 / 16.33pp | 60 / 1 | 0.78% (1/128) | $0.3475 (CNY 2.5020) |
+| `loo-verify` (10 / 2,808) | **133/134 (99.25%)** vs 75/134 | +43.28pp [35.07, 52.24] | 0.0 / 15.92pp | 58 / 0 | 0.00% (0/128) | $0.3414 (CNY 2.4581) |
+| `loo-firstrecep` (10 / 2,893) | **132/134 (98.51%)** vs 72/134 | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 60 / 0 | 0.00% (0/127) | $0.3495 (CNY 2.5164) |
+| `loo-multiinst` (10 / 2,822) | **133/134 (99.25%)** vs 74/134 | +44.03pp [35.82, 52.99] | 0.0 / 16.33pp | 60 / 1 | 0.78% (1/128) | $0.3395 (CNY 2.4444) |
+| `wordone` (11 / 3,149) | **132/134 (98.51%)** vs 79/134 | +39.55pp [31.34, 47.76] | 0.0 / 15.22pp | 53 / 0 | 0.00% (0/129) | $0.3484 (CNY 2.5085) |
+
+Every cell removes one of R444b's four added rules from the 11-rule refined bank (`bank-51952004169.json`) or, for `wordone`, reverts its one-word edit (`a placement is blocked` -> `one placement is blocked`). All four leave-one-out cells win **both** `KeyChain-None-Safe-219` trials and each loses a 50-step rumination game instead: `loo-altverb` loses cool `Mug-None-CoffeeMachine-10` (28 thoughts, also the harmed game); `loo-verify` loses clean `Cloth-None-Cabinet-424` (18 thoughts); `loo-firstrecep` loses clean `Bowl-None-Cabinet-10` (9 thoughts) and put `SaltShaker-None-Drawer-10` (29 thoughts); `loo-multiinst` loses puttwo `SoapBar-None-GarbageCan-424` (40 thoughts, also the harmed game). `wordone` loses both KeyChain trials (13 and 15 thoughts). Predictions: 1, 2, 3, 5, 6 confirmed; 4 refuted (no cell reaches 134/134). Round cost CNY 12.4294.
+
+**Takeaway.** At the 99.25% ceiling the last one or two games are a rumination tail (9-40 thought-only turns at the 50-step cap) and a surface-sensitivity boundary: every 7-11 rule bank tested reads 132-133/134 with harm <= 0.78%, and one word of rule text shifts two near-cap games. No rule removal lifts the ceiling.
