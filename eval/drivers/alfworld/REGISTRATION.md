@@ -4452,3 +4452,18 @@ competitor's failure-contrast path remains absent; ⑤ temperature zero is not b
 
 **Ceiling.** <= CNY 10 (forecast CNY 2.6-3.5: 12-14 critique calls over the union at R436's wording, then
 2 arms x 134 games at R436's per-arm rates CNY ~2.59).
+
+**Amendment before dispatch (26 Dec 10:36 GMT+8, zero calls made).** This section first registered a union
+with run `44754440122` (R426's 76-win pass). Checking its artefacts before paying showed that the 20 Nov
+pass uploaded only `alfworld-bank` and arm shards — no `alfworld-train-*` slices exist for it, as R430's
+readback already noted — so the fetch step could only have re-read `51799345180` and produced a
+single-pass bank identical in pool to R436. The operative design is therefore: **this dispatch drives a
+second `deepseek-flash` training pass on the same 140 `eval_in_distribution` games** (`--train 140`,
+`--record-transcripts`), the fetch step unions this pass's four slices with the four retained slices of
+`51799345180` (`--train-run-ids 51799345180`) under distinct `train-<run>-<shard>.json` names, and
+`distill.py` distils one bank from the union of distinct won games (`--expect-games 140`; a game won in
+both attempts is represented once, by `51799345180`'s trajectory, in sorted file order). Predictions 1, 3
+and 4 are unchanged; prediction 2 is raised to **>= 130/134** — the union adds a second within-policy
+attempt per task, so 130 (one game above R436's 129) tests that the extra wins move the bank rather than
+merely reproduce it. Ceiling stays CNY 10; forecast CNY 4-5.5 (second training pass ~CNY 2.1, distill
+~CNY 0.02, sweep ~CNY 2.6).
