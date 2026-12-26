@@ -4467,3 +4467,60 @@ and 4 are unchanged; prediction 2 is raised to **>= 130/134** — the union adds
 attempt per task, so 130 (one game above R436's 129) tests that the extra wins move the bank rather than
 merely reproduce it. Ceiling stays CNY 10; forecast CNY 4-5.5 (second training pass ~CNY 2.1, distill
 ~CNY 0.02, sweep ~CNY 2.6).
+
+## R437 readback (run 51885712602, 26 Dec 10:44→11:32 GMT+8) — union of two flash passes: 132/134 = 98.51%, +44.78pp, harm 0.0%
+
+The chained dispatch (`51885712602`, commit `85be87f3`, 02:44:02→03:32:40 UTC, all jobs green) drove a
+second `deepseek-flash` pass on the 140 `eval_in_distribution` games, united its slices with the retained
+`51799345180` slices under distinct names, distilled one bank, and paired it with its own control on the
+134 held-out games (off-peak).
+
+**The union.** Second pass: **63 won / 140** (shards 14+18+15+16), 5,455 calls, $0.281451 = **CNY 2.0264**.
+With `51799345180`'s 69 wins (48 games won in both) the union is **84 distinct won games** — the largest
+winning pool this lane has distilled from (R426's other pass had 76, R436's 69). The distiller took 11
+critique calls over 84 episodes (44 operations parsed and applied: 6 ADD, 36 AGREE, 2 EDIT; peak 6;
+**6 rules**, 1,055 text characters / **1,272 rendered per game**, digest `a68d2729`, bank sha256
+`9a39725726b18405f09f4ce7e9c78916320998ecb32dd73b20849f9bbb147681`), billed $0.013887 = CNY 0.1000.
+Committed as `eval/drivers/alfworld/banks/bank-51885712602.json`; reading
+`eval/results/history/alfworld-r437-reading.json` (sha256
+`afd743d428d03d55521cb6735da31e096ef54973c0f9bc7b184cb214df0b5991`).
+
+| | `none@anyline` | `always-in@anyline` |
+| --- | ---: | ---: |
+| wins | 72 / 134 (53.73%) | **132 / 134 (98.51%)** |
+| calls | 4,886 | 2,199 |
+| USD | 0.248368 | 0.106346 |
+| CNY per game | 0.0133 | **0.0057** |
+| pack chars (mean, min–max) | 0 | 1,272 (1,272–1,272), 6 entries |
+
+**always-in vs none (the registered pair).** Paired delta **+44.78 pp**, CI **[+36.57, +52.99]**, p = 0.0,
+MDE 16.20 pp, discordant 60 treatment-only / 0 control-only; identical 9/134 (6.72%), diverged 125/134
+(93.28%); engagement 93.28%, **harm share 0.0% (0/125)**, helped 60/125 (48.0%). By kind: clean 31/31 vs
+19/31 (+38.71 pp), put 24/24 vs 4/24 (+83.33), heat 23/23 vs 18/23 (+21.74), cool 21/21 vs 12/21 (+42.86),
+examine 18/18 vs 16/18 (+11.11), puttwo 15/17 vs 3/17 (+70.59). By strata: hard 60/62 vs 0/62 (+96.77),
+easy 72/72 vs 72/72 (0.0). Refusals per call 0.1123 vs 0.2431; rumination 3.78 vs 11.9 thoughts per game;
+`budget_exhausted` 2 vs 62.
+
+**Predictions, graded (4/4 confirmed).** 1 (+44.78 pp >= +30 pp, CI excludes 0); 2 (132/134 >= 130/134
+registered in the amendment; ties R426's 132 and is 3 games above R436's 129); 3 (harm 0.0% <= 3.5%);
+4 (training $0.281451 + distill $0.013887 + sweep $0.3547 = **$0.650038 = CNY 4.6803**, inside the
+forecast CNY 4–5.5 and under the CNY 10 ceiling; other band $1.1881 = CNY 8.5546).
+
+**Post hoc, same shards, zero calls.** ① Both losses are `puttwo` games that stopped at the 50-step cap
+(`budget_exhausted` 2/2). ② The sixth rule is a `move <object> to <location>` fallback ("If a put action
+fails, retry the same action once before trying alternate phrasings; if standard \"put\" commands fail,
+use \"move <object> to <location>\" to place it") — the fallback R435 named was not written by hand; the
+distiller of the union's 84 wins proposed it itself. That rule's isolated contribution is not measured
+here (single bank, no ablation). ③ Compared with R436's single-pass bank, the control moved 73 -> 72 and
+the treatment 129 -> 132 (+3 against a +1 control move): cross-dispatch and inside this dispatch's MDE
+16.20 pp, so the reading is "the union reproduces and does not resolve a difference", not a paired contest.
+
+**Honest boundaries.** ① Prediction 2 compares against R436 across dispatches; only prediction 1 is
+paired; ② the critique draw is not bit-deterministic, so 6 rules / peak 6 is a new draw; 3 both passes are
+single samples per task (one unprompted attempt each), and a game won in both is represented once, by
+`51799345180`'s trajectory in sorted file order; ④ temperature zero is not bit-exact; ⑤ the competitor's
+failure-contrast path is still absent (no same-task failure is paired into a critique); ⑥ no keys/PAT in
+the repository, no skipped tests.
+
+**Cost.** This round paid **CNY 4.6803**; cumulative success-record **CNY 217.9562**; cash including the
+R434 failed dispatch **CNY 220.7843**.

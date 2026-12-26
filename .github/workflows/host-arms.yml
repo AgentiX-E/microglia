@@ -349,6 +349,13 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-samepool delta=41.79pp [32.84, 50.75] p=0.0000 mde=16.46pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r436.txt"
           pnpm microglia eval --record poc-public-matrix-r436 | tee "$RUNNER_TEMP/eval-r436.txt"
           grep -qF '[eval] poc-public-matrix-r436 lanes=9 arms=9 contrasts=19 cards=18 qcri=28/28 cost=$16.574 (CNY 119.3331) calls=138969' "$RUNNER_TEMP/eval-r436.txt"
+          # R437: a second flash pass unioned with the retained 51799345180 slices, distilled into one bank.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r437
+          pnpm eval:public-matrix -- --record poc-public-matrix-r437 | tee "$RUNNER_TEMP/matrix-r437.txt"
+          grep -qF '[matrix] poc-public-matrix-r437 arms=9 contrasts=20 qcri=29/29 noise=8/6/6 dimensions=60/63 gaps=0 cost=$16.9287 (CNY 121.8869) calls=146054' "$RUNNER_TEMP/matrix-r437.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-union delta=44.78pp [36.57, 52.99] p=0.0000 mde=16.20pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r437.txt"
+          pnpm microglia eval --record poc-public-matrix-r437 | tee "$RUNNER_TEMP/eval-r437.txt"
+          grep -qF '[eval] poc-public-matrix-r437 lanes=9 arms=9 contrasts=20 cards=19 qcri=29/29 cost=$16.9287 (CNY 121.8869) calls=146054' "$RUNNER_TEMP/eval-r437.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

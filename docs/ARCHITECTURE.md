@@ -11058,3 +11058,20 @@ with R426's flash row or card. `poc-public-matrix-r436.json` is the record (9 ar
 28/28 / 7,6,6 noise / 60/63 dimensions / gaps 0 / $16.574 = CNY 119.3331 / 138,969 calls); `host-arms.yml`
 checks it and greps the summary and the `samepool` row; `public-matrix-bin.test.ts` pins the row, its card,
 the R426 card's unchanged command, the recompute and the wins/rate refusal (24 tests).
+
+## R437 - the union bank: two flash passes on one training slice, one compact bank
+
+R437 adds no package module: it reuses the chained dispatch (`--train 140 --train-run-ids 51799345180
+--chain true`) and fixes the multi-run fetch in `alfworld.yml` so each run's shards land as
+`train-<run>-<shard>.json` (structural + behavioural test in `eval/drivers/alfworld/test_cli.py`, 14 tests).
+The distiller reads the union of distinct won games (84) and writes
+`eval/drivers/alfworld/banks/bank-51885712602.json` (6 rules, 11 critique calls, peak 6); the reading is
+`eval/results/history/alfworld-r437-reading.json` (paired `always-in@anyline` vs `none@anyline`, 134 games,
+`+44.78pp`, harm 0.0%). In the public matrix, `ALFWORLD_R437` joins `ALFWORLD_REQUIRED` with the same
+`always-in@anyline->none@anyline` pair; its contrast id carries the `@deepseek-flash-union` suffix and its
+harness card the `...|134|union` key with `ALFWORLD_R437_COMMAND` (`train=140`, `train_run_ids=51799345180`,
+no `bank_only`), so it coexists with R426's, R434's and R436's flash cards without collision.
+`poc-public-matrix-r437.json` is the record (9 arms / 20 contrasts / QCRI 29/29 / noise 8/6/6 / 60/63
+dimensions / gaps 0 / $16.9287 = CNY 121.8869 / 146,054 calls); `host-arms.yml` checks it and greps the
+summary and the `union` row; `public-matrix-bin.test.ts` pins the row, its card, R436's unchanged
+`bank_only` command, R426's unchanged card, the recompute and the wins/rate refusal (26 tests).

@@ -24,6 +24,7 @@ const ALF_R429 = 'eval/results/history/alfworld-r429-reading.json';
 const ALF_R430 = 'eval/results/history/alfworld-r430-reading.json';
 const ALF_R434 = 'eval/results/history/alfworld-r434-reading.json';
 const ALF_R436 = 'eval/results/history/alfworld-r436-reading.json';
+const ALF_R437 = 'eval/results/history/alfworld-r437-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -1552,6 +1553,90 @@ describe('the R436 public matrix', () => {
       doc['readings'][0]['rate'] = { 'always-in@anyline': 130 / 134, 'none@anyline': 73 / 134 };
     });
     const result = await runAsync(['--record', 'poc-public-matrix-r436', '--write'], out, source);
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/rate|wins|disagree/i);
+  });
+});
+
+const R437_DOC: Record<string, any> = {
+  bill: { usd: 0.3547, calls: 7085 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'always-in@anyline': 132, 'none@anyline': 72 },
+      rate: { 'always-in@anyline': 132 / 134, 'none@anyline': 72 / 134 },
+      paired: { delta: 0.4478, ci_low: 0.3657, ci_high: 0.5299, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.162,
+      discordant: { total: 60, treatment_only: 60, control_only: 0 },
+    },
+  ],
+};
+
+function r437Workspace(mutate: (doc: Record<string, any>) => void = () => undefined): { out: string; source: string } {
+  const fx = fixture();
+  fx.alfworld[ALF_R323] = R323_DOC;
+  fx.alfworld[ALF_R426] = JSON.parse(JSON.stringify(R426_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R427] = JSON.parse(JSON.stringify(R427_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R429] = JSON.parse(JSON.stringify(R429_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R430] = JSON.parse(JSON.stringify(R430_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R434] = JSON.parse(JSON.stringify(R434_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R436] = JSON.parse(JSON.stringify(R436_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R437] = JSON.parse(JSON.stringify(R437_DOC)) as Record<string, any>;
+  mutate(fx.alfworld[ALF_R437]!);
+  const { out, source } = workspace(fx);
+  const docs = laneRecords();
+  for (const [path, doc] of Object.entries(docs)) writeAt(source, path, doc);
+  return { out, source };
+}
+
+describe('the R437 public matrix', () => {
+  it('carries the union-distilled bank as its own card with the union id suffix and recomputes', async () => {
+    const { out, source } = r437Workspace();
+    const name = 'poc-public-matrix-r437';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    const row = record['contrasts'].find(
+      (item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline@deepseek-flash-union',
+    );
+    expect(row).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      candidateArm: 'always-in@anyline',
+      baselineArm: 'none@anyline',
+      verdict: 'BENEFIT',
+      noise: { state: 'significant' },
+      cost: { tasks: 134 },
+    });
+    expect(row.card).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      sample: 134,
+      split: 'eval_out_of_distribution valid_unseen (134 games)',
+    });
+    expect(row.card.command).toContain('train=140');
+    expect(row.card.command).toContain('train_run_ids=51799345180');
+    expect(row.card.command).not.toContain('bank_only=true');
+    expect(row.qcri.ok).toBe(true);
+    const r436 = record['contrasts'].find(
+      (item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline@deepseek-flash-samepool',
+    );
+    expect(r436.card.command).toContain('bank_only=true');
+    const r426 = record['contrasts'].find((item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline');
+    expect(r426.card.command).not.toContain('train_run_ids=51799345180');
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+  });
+
+  it('refuses a union reading whose wins disagree with its own denominator', async () => {
+    const { out, source } = r437Workspace((doc) => {
+      doc['readings'][0]['wins'] = { 'always-in@anyline': 133, 'none@anyline': 72 };
+      doc['readings'][0]['rate'] = { 'always-in@anyline': 133 / 134, 'none@anyline': 72 / 134 };
+    });
+    const result = await runAsync(['--record', 'poc-public-matrix-r437', '--write'], out, source);
     expect(result.code).toBe(1);
     expect(result.out).toMatch(/rate|wins|disagree/i);
   });

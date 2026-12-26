@@ -3239,3 +3239,39 @@ inside this dispatch's MDE. Post hoc: all 5 losses stopped at the 50-step cap; t
 `eval/results/history/alfworld-r436-reading.json` (sha256 `1b0f3906...`),
 `eval/drivers/alfworld/banks/bank-51878004782.json` (sha256 `1e5571d2...`),
 `poc-public-matrix-r436.json` (9 arms / 19 contrasts / QCRI 28/28 / cost $16.574 = CNY 119.3331 / 138,969 calls).
+
+## R437 - the union of two flash passes: 132/134 = 98.51%, +44.78pp, harm 0.0%
+
+R437 drove a second `deepseek-flash` pass on the same 140 `eval_in_distribution` games (63 wins, 5,455
+calls, $0.281451 = CNY 2.0264), united its slices with the retained `51799345180` slices (69 wins; 48
+shared games; **84 distinct wins**) and distilled one bank in 11 critique calls ($0.013887 = CNY 0.1000):
+6 rules, 1,055 text / 1,272 rendered characters, digest `a68d2729`. The dispatch also fixed a silent
+overwrite: every run names its slices `train-0..3.json`, so the fetch step now keeps the run id in the
+name (`train-<run>-<shard>.json`), pinned by a `test_cli.py` test that ran the step's own shell against a
+stand-in `gh` (failed 4 != 8 before the fix).
+
+| | `none@anyline` | `always-in@anyline` |
+| --- | ---: | ---: |
+| wins | 72/134 (53.73%) | **132/134 (98.51%)** |
+| calls | 4,886 | 2,199 |
+| USD | 0.248368 | 0.106346 |
+| CNY per game | 0.0133 | **0.0057** |
+| pack | - | 6 entries, 1,272 chars per game, digest `a68d2729` |
+
+Paired delta **+44.78 pp [36.57, 52.99], p = 0.0**, MDE 16.20pp, discordant 60/0, engagement 93.28%,
+harm **0.0% (0/125)**, helped 48.0%. By kind: clean +38.71, put +83.33, heat +21.74, cool +42.86,
+examine +11.11, puttwo +70.59. Strata: hard 60/62 vs 0/62 (+96.77), easy 72/72 vs 72/72 (0.0).
+
+**Predictions (4/4 confirmed).** ① delta >= +30pp and CI excludes 0: +44.78pp [36.57, 52.99]; ② wins >=
+130/134: 132 (ties R426, 3 above R436); ③ harm <= 3.5%: 0.0%; ④ bill <= CNY 10: $0.281451 + $0.013887 +
+$0.3547 = **CNY 4.6803** (forecast CNY 4–5.5; other band CNY 8.5546).
+
+**Read.** The union's 84-win pool produced a sixth rule that is a `move <object> to <location>` fallback —
+proposed by the distiller itself, not hand-written (its isolated effect is not measured; single bank). Both
+losses are `puttwo` games that stopped at the 50-step cap. R437 ties R426's 132/134 on the flash channel
+with a 1,272-character pack and zero harm; cross-dispatch comparison with R436 (129 -> 132 against a
+73 -> 72 control move) is inside this dispatch's MDE and is not claimed as a paired difference.
+Artefacts: `eval/results/history/alfworld-r437-reading.json` (sha256 `afd743d4...`),
+`eval/drivers/alfworld/banks/bank-51885712602.json` (sha256 `9a397257...`),
+`poc-public-matrix-r437.json` (9 arms / 20 contrasts / QCRI 29/29 / noise 8/6/6 / 60/63 dimensions /
+gaps 0 / $16.9287 = CNY 121.8869 / 146,054 calls).

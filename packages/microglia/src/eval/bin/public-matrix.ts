@@ -51,12 +51,14 @@ const ALFWORLD_R429 = 'eval/results/history/alfworld-r429-reading.json';
 const ALFWORLD_R430 = 'eval/results/history/alfworld-r430-reading.json';
 const ALFWORLD_R434 = 'eval/results/history/alfworld-r434-reading.json';
 const ALFWORLD_R436 = 'eval/results/history/alfworld-r436-reading.json';
+const ALFWORLD_R437 = 'eval/results/history/alfworld-r437-reading.json';
 const R426_RECORD = 'poc-public-matrix-r426';
 const R427_RECORD = 'poc-public-matrix-r427';
 const R429_RECORD = 'poc-public-matrix-r429';
 const R430_RECORD = 'poc-public-matrix-r430';
 const R434_RECORD = 'poc-public-matrix-r434';
 const R436_RECORD = 'poc-public-matrix-r436';
+const R437_RECORD = 'poc-public-matrix-r437';
 const R324_RECORD = 'poc-public-matrix-r324';
 const R381_RECORD = 'poc-public-matrix-r381';
 
@@ -777,6 +779,7 @@ const ALFWORLD_REQUIRED: Readonly<Record<string, readonly string[]>> = {
     'packs@cortex-bm25+anyline->retrieved@k1+kind+anyline',
   ],
   [ALFWORLD_R436]: ['always-in@anyline->none@anyline'],
+  [ALFWORLD_R437]: ['always-in@anyline->none@anyline'],
 };
 
 const ALFWORLD_PRO_COMMAND =
@@ -831,6 +834,13 @@ const ALFWORLD_R436_COMMAND =
   "-f chain=true -f arms='[\"none\",\"always-in\"]' -f parser=any-line; " +
   'python3 eval/drivers/alfworld/aggregate.py (R436 reading-r436.json)';
 
+// R437 drives a second flash training pass on the same 140 games, unions its slices with the retained
+// 51799345180 slices (distinct `train-<run>-<shard>.json` names) and distils one compact bank.
+const ALFWORLD_R437_COMMAND =
+  "gh workflow run alfworld.yml -f train=140 -f train_run_ids=51799345180 " +
+  "-f chain=true -f arms='[\"none\",\"always-in\"]' -f parser=any-line; " +
+  'python3 eval/drivers/alfworld/aggregate.py (R437 reading-r437.json)';
+
 const SINGLE_SECTION: ReadonlySet<string> = new Set([
   ALFWORLD_R426,
   ALFWORLD_R427,
@@ -838,6 +848,7 @@ const SINGLE_SECTION: ReadonlySet<string> = new Set([
   ALFWORLD_R430,
   ALFWORLD_R434,
   ALFWORLD_R436,
+  ALFWORLD_R437,
 ]);
 
 function buildAlfworld(entries: readonly { readonly path: string; readonly raw: unknown }[], sources: MatrixSource[]): ContrastInput[] {
@@ -955,7 +966,9 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
           ? `${entry.model}|${String(entry.sample)}|packs`
           : entry.path === ALFWORLD_R436
             ? `${entry.model}|${String(entry.sample)}|samepool`
-            : `${entry.model}|${String(entry.sample)}`;
+            : entry.path === ALFWORLD_R437
+              ? `${entry.model}|${String(entry.sample)}|union`
+              : `${entry.model}|${String(entry.sample)}`;
   for (const entry of parsed) {
     if (cards.has(cardKey(entry))) continue;
     cards.set(
@@ -987,7 +1000,9 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
                     ? ALFWORLD_R434_COMMAND
                     : entry.path === ALFWORLD_R436
                       ? ALFWORLD_R436_COMMAND
-                      : entry.model === 'deepseek-flash'
+                      : entry.path === ALFWORLD_R437
+                        ? ALFWORLD_R437_COMMAND
+                        : entry.model === 'deepseek-flash'
                 ? ALFWORLD_COMMAND
                 : ALFWORLD_PRO_COMMAND,
       }),
@@ -1020,17 +1035,20 @@ function buildAlfworld(entries: readonly { readonly path: string; readonly raw: 
         // id carries `-aligned`: two rows with one id would collide in the matrix. R434 re-runs the R430
         // anchor beside the packs arm in one matrix that also carries R430, so its rows carry `-packs`.
         // R436 re-distils the R430 pass's own 69 wins into a compact bank and pairs it with its own control,
-        // so its row reuses the flash arms without colliding with R426's row: `-samepool`.
+        // so its row reuses the flash arms without colliding with R426's row: `-samepool`. R437 unions a
+        // second flash pass with the same retained slices, so its row carries `-union`.
         id:
           entry.path === ALFWORLD_R436
             ? `${baseId}@${entry.model}-samepool`
-            : entry.model === 'deepseek-flash' && entry.path !== ALFWORLD_R434
-              ? baseId
-              : entry.path === ALFWORLD_R429
-                ? `${baseId}@${entry.model}-aligned`
-                : entry.path === ALFWORLD_R434
-                  ? `${baseId}@${entry.model}-packs`
-                  : `${baseId}@${entry.model}`,
+            : entry.path === ALFWORLD_R437
+              ? `${baseId}@${entry.model}-union`
+              : entry.model === 'deepseek-flash' && entry.path !== ALFWORLD_R434
+                ? baseId
+                : entry.path === ALFWORLD_R429
+                  ? `${baseId}@${entry.model}-aligned`
+                  : entry.path === ALFWORLD_R434
+                    ? `${baseId}@${entry.model}-packs`
+                    : `${baseId}@${entry.model}`,
         lane: 'alfworld',
         model: entry.model,
         contrast: `${reading.treatment} vs ${reading.control}`,
@@ -1126,7 +1144,8 @@ function buildRecord(name: string): PublicMatrixRecord {
     name === R429_RECORD ||
     name === R430_RECORD ||
     name === R434_RECORD ||
-    name === R436_RECORD
+    name === R436_RECORD ||
+    name === R437_RECORD
   ) {
     alfworldRaw.push({ path: ALFWORLD_R323, raw: readJson(ALFWORLD_R323) });
   }
@@ -1136,32 +1155,37 @@ function buildRecord(name: string): PublicMatrixRecord {
     name === R429_RECORD ||
     name === R430_RECORD ||
     name === R434_RECORD ||
-    name === R436_RECORD
+    name === R436_RECORD ||
+    name === R437_RECORD
   ) {
     alfworldRaw.push({ path: ALFWORLD_R426, raw: readJson(ALFWORLD_R426) });
   }
-  if (name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD) {
+  if (name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R427, raw: readJson(ALFWORLD_R427) });
   }
-  if (name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD) {
+  if (name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R429, raw: readJson(ALFWORLD_R429) });
   }
   // R430 adds the episodic bank: winning transcripts retrieved per game by kind on the flash channel.
-  if (name === R430_RECORD || name === R434_RECORD || name === R436_RECORD) {
+  if (name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R430, raw: readJson(ALFWORLD_R430) });
   }
   // R434 adds the cortex BM25 pack fixture beside the R430 anchor in one three-arm dispatch.
-  if (name === R434_RECORD || name === R436_RECORD) {
+  if (name === R434_RECORD || name === R436_RECORD || name === R437_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R434, raw: readJson(ALFWORLD_R434) });
   }
   // R436 adds the compact bank re-distilled from the R430 pass's own 69 wins, paired with its control.
-  if (name === R436_RECORD) {
+  if (name === R436_RECORD || name === R437_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R436, raw: readJson(ALFWORLD_R436) });
+  }
+  // R437 adds the bank distilled from two flash passes unioned on the same 140 training games.
+  if (name === R437_RECORD) {
+    alfworldRaw.push({ path: ALFWORLD_R437, raw: readJson(ALFWORLD_R437) });
   }
   const alfworldContrasts = buildAlfworld(alfworldRaw, sources);
   const replayRaw = readJson(REPLAY_PATH);
   const dimensions = buildDimensions(replayRaw);
-  const laneArms = name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
+  const laneArms = name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
   return buildPublicMatrix({
     id: name,
     command:
@@ -1170,7 +1194,7 @@ function buildRecord(name: string): PublicMatrixRecord {
     arms: [...tau.arms, ...laneArms],
     contrasts: [...tau.contrasts, ...birdContrasts, ...birdFullContrasts, ...alfworldContrasts],
     dimensions,
-    gaps: name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD ? [] : GAPS,
+    gaps: name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD ? [] : GAPS,
   });
 }
 

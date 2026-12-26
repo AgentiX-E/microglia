@@ -111,6 +111,16 @@
       "round": "R436",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51885712602.json",
+      "rendered_chars": 1272,
+      "delta_pp": 44.78,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the six-rule bank distilled from the union of two flash training passes on the same 140 games (84 distinct wins: 69 from 51799345180 plus 63 from 51885712602, overlap 48), R437, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0",
+      "round": "R437",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

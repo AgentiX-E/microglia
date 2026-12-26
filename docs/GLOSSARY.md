@@ -6310,3 +6310,12 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **`-samepool` row suffix** - the public-matrix id suffix for the R436 contrast
   (`alfworld/anyline-vs-none-anyline@deepseek-flash-samepool`), whose card key carries `|samepool` so the
   row does not collide with R426's flash card.
+
+## R437 terms
+
+- **union bank** - a rule bank distilled from the distinct won games of two training passes on the same
+  140-game slice (`bank-51885712602.json`: 84 wins, 6 rules, 1,272 rendered characters).
+- **slice-name collision** - the defect where two runs' `train-0..3.json` files overwrite each other on
+  copy; fixed by `train-<run>-<shard>.json` names and pinned by `test_cli.py`.
+- **`-union` row suffix** - the public-matrix id suffix for the R437 contrast
+  (`alfworld/anyline-vs-none-anyline@deepseek-flash-union`); its card key carries `|union`.

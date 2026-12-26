@@ -1,0 +1,78 @@
+{
+  "bill": {
+    "band": "off_peak",
+    "pricing": {
+      "card": "deepseek-rate-card",
+      "matches": true,
+      "pricedAs": "deepseek-flash"
+    },
+    "rates": {
+      "hit": 0.003,
+      "miss": 0.15,
+      "out": 0.6
+    },
+    "usd": 0.013887,
+    "usd_in_other_band": 0.027773
+  },
+  "calls": 11,
+  "cap": 20,
+  "elapsed_s": 13.7,
+  "entries": [
+    {
+      "text": "To solve a task, first identify the target object and the tool (e.g., desklamp) needed, then search likely locations for the target object before searching for the tool.",
+      "votes": 12
+    },
+    {
+      "text": "When searching for an object, check likely containers and surfaces systematically (e.g., drawers, shelves, desks, sidetables, dressers) and open closed containers before concluding an object is absent.",
+      "votes": 12
+    },
+    {
+      "text": "Once the target object is found and taken, go directly to a previously observed tool location rather than searching again, and use the tool to complete the task.",
+      "votes": 11
+    },
+    {
+      "text": "If a put action fails, retry the same action once before trying alternate phrasings; if standard \"put\" commands fail, use \"move <object> to <location>\" to place it.",
+      "votes": 11
+    },
+    {
+      "text": "If a tool is visible at the same location as the target object, take the target object first, then use the tool immediately without unnecessary travel.",
+      "votes": 2
+    },
+    {
+      "text": "When a task requires multiple instances of the same object, remember the locations of previously observed instances and return to them after placing the first object, rather than searching all locations again.",
+      "votes": 2
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "chunks": 11,
+    "critique_num": 8,
+    "episodes": 84,
+    "kinds": null,
+    "model": "deepseek-flash",
+    "prompt": "all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2",
+    "train_split": "eval_in_distribution"
+  },
+  "stats": {
+    "applied": 44,
+    "by_kind": {
+      "ADD": 6,
+      "AGREE": 36,
+      "EDIT": 2,
+      "REMOVE": 0
+    },
+    "culled": 0,
+    "empty_replies": 0,
+    "operations": 44,
+    "peak": 6,
+    "rejected": 0,
+    "retries": 0
+  },
+  "usage": {
+    "cache_hit_tokens": 10112,
+    "cache_miss_tokens": 84656,
+    "completion_tokens": 1930,
+    "prompt_tokens": 94768
+  }
+}
