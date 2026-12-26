@@ -3205,3 +3205,37 @@ transcript won 120/134 and harmed 6.40%. Artefacts:
 `eval/results/history/alfworld-audit-r434.json` (3 cells x 134 games, `microglia.alfworld-harm-audit/1`),
 `eval/results/poc-alfworld-harm-census-r435.json` (`microglia.alfworld-harm-census/1`), 20 module
 tests + 7 bin tests, module coverage 100% lines/branches/functions/statements; cost CNY 0.
+
+## R436 - the compact form from the same 69 wins: 129/134 = 96.27%, +41.79pp, harm 2.36%
+
+R435 said the negative memory effect was the worked-example form, not memory as such, and its form contrast
+was cross-dispatch and confounded by the training pass. R436 removes the pass confound: it re-reads the
+already-paid R430 slices (`run 51799345180`, 69 wins; `--bank-only true --train-run-ids 51799345180`) with
+the registered ExpeL settings, distils a fresh compact bank in 9 critique calls ($0.002431), and pairs it
+with its own control on the same 134 held-out games (`run 51878004782`, commit `756e3012`, off-peak).
+
+| | `none@anyline` | `always-in@anyline` |
+| --- | ---: | ---: |
+| wins | 73/134 (54.48%) | **129/134 (96.27%)** |
+| calls | 4,847 | 2,312 |
+| USD | 0.244689 | 0.112911 |
+| CNY per game | 0.0131 | **0.0061** |
+| pack | - | 6 entries, 1,437 chars per game, digest `c344ddb6` |
+
+Paired delta **+41.79 pp [32.84, 50.75], p = 0.0**, MDE 16.46pp, discordant 59/3, identical 7/134,
+engagement 94.78%, harm share **2.36% (3/127)**, helped 46.46%. By kind: clean 31/31 vs 10/31 (+67.74pp),
+put 24/24 vs 3/24 (+87.50pp), heat 22/23 vs 21/23 (+4.35pp), cool 19/21 vs 13/21 (+28.57pp), examine 16/18 vs
+18/18 (−11.11pp), puttwo 17/17 vs 8/17 (+52.94pp). By strata: hard 59/61 vs 0/61 (+96.72pp), easy 70/73 vs
+73/73 (−4.11pp).
+
+**Predictions (4/4 confirmed).** ① delta >= +30pp and CI excludes 0: +41.79pp [32.84, 50.75]; ② >= 126/134:
+129 (9 games above the same-pool episodic pack's 120/134); ③ harm <= 3.5%: 2.36%; ④ <= CNY 10:
+$0.3576 sweep + $0.002431 distill = **CNY 2.5922** (off-peak; other band $0.7201 = CNY 5.1847).
+
+**Read.** The compact form reproduces at the same pool (96.27% vs 89.55% episodic, harm 2.36% vs 6.40%),
+at half the per-game cost of the control; R426's other-pass four-rule bank remains 3 games higher (132/134)
+inside this dispatch's MDE. Post hoc: all 5 losses stopped at the 50-step cap; the 3 harmed games are two
+`examine` and one `heat`, the 2 both-lost games are `cool`. Artefacts:
+`eval/results/history/alfworld-r436-reading.json` (sha256 `1b0f3906...`),
+`eval/drivers/alfworld/banks/bank-51878004782.json` (sha256 `1e5571d2...`),
+`poc-public-matrix-r436.json` (9 arms / 19 contrasts / QCRI 28/28 / cost $16.574 = CNY 119.3331 / 138,969 calls).

@@ -1,0 +1,78 @@
+{
+  "bill": {
+    "band": "off_peak",
+    "pricing": {
+      "card": "deepseek-rate-card",
+      "matches": true,
+      "pricedAs": "deepseek-flash"
+    },
+    "rates": {
+      "hit": 0.003,
+      "miss": 0.15,
+      "out": 0.6
+    },
+    "usd": 0.002431,
+    "usd_in_other_band": 0.004862
+  },
+  "calls": 9,
+  "cap": 20,
+  "elapsed_s": 11.7,
+  "entries": [
+    {
+      "text": "When searching for an object, prioritize likely locations based on object type (e.g., alarmclock in desk/sidetable/dresser/drawer/bed/safe, bowl in drawer/shelf/desk/dresser/garbagecan/bed, cd in drawer/desk/sidetable/shelf/garbagecan, box in drawer/dresser/sidetable/diningtable/garbagecan, keychain in drawer/desk/dresser/shelf/bed/garbagecan) and check them systematically one by one.",
+      "votes": 9
+    },
+    {
+      "text": "When a container (drawer) is closed, open it before checking its contents; if a location yields nothing, move on to the next likely location without repeating failed actions.",
+      "votes": 9
+    },
+    {
+      "text": "Once the target object is found, take it immediately before searching for the tool (e.g., desklamp), unless the tool is already visible at the same location.",
+      "votes": 8
+    },
+    {
+      "text": "If a desklamp is already visible at the current location or a previously visited location, remember its location and return to it after acquiring the target object to use it.",
+      "votes": 8
+    },
+    {
+      "text": "When placing an object into a receptacle, if the standard \"put\" action fails, use \"move <object> to <receptacle>\" to place it successfully.",
+      "votes": 3
+    },
+    {
+      "text": "When a task requires multiple instances of the same object type, collect and place each instance one at a time, returning to previously identified locations to retrieve remaining instances.",
+      "votes": 2
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "chunks": 9,
+    "critique_num": 8,
+    "episodes": 69,
+    "kinds": null,
+    "model": "deepseek-flash",
+    "prompt": "all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2",
+    "train_split": "eval_in_distribution"
+  },
+  "stats": {
+    "applied": 33,
+    "by_kind": {
+      "ADD": 6,
+      "AGREE": 26,
+      "EDIT": 1,
+      "REMOVE": 0
+    },
+    "culled": 0,
+    "empty_replies": 0,
+    "operations": 36,
+    "peak": 6,
+    "rejected": 3,
+    "retries": 0
+  },
+  "usage": {
+    "cache_hit_tokens": 68992,
+    "cache_miss_tokens": 6336,
+    "completion_tokens": 2123,
+    "prompt_tokens": 75328
+  }
+}

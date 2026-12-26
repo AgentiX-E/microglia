@@ -4354,3 +4354,58 @@ so the sweep's games are one draw per arm.
 
 **Ceiling.** <= CNY 10 (forecast CNY 3.5-4.5: 9 critique calls at R426's own wording, then 2 arms x 134
 games at R426's per-arm rates).
+
+## R436 readback (run 51878004782, 26 Dec 09:32→09:54 GMT+8) — compact 6-rule bank from the same 69 wins: 129/134 = 96.27%, +41.79 pp, harm 2.36%
+
+The chained dispatch (`51878004782`, commit `756e3012`, dispatched 01:32 UTC; the bank job finished in
+38 s, the eight sweep shards by 01:53:47 UTC) re-read the already-paid slices of run `51799345180`
+(`--bank-only true --train-run-ids 51799345180`, no new training game driven) and distilled them with the
+registered ExpeL settings. It produced **6 rules from 9 critique calls** (36 operations parsed, 33 applied,
+3 rejected; 6 ADD, 26 AGREE, 1 EDIT, 0 REMOVE; peak 6; 1,220 text characters; 1,437 rendered characters
+per game; bank sha256 `1e5571d2f4b619c40bcafcb061e8cc777abd66fe2d0c83d958e42a192b66500c`, pack digest
+`c344ddb6`; distill bill $0.002431 = CNY 0.0175). The bank is committed as
+`eval/drivers/alfworld/banks/bank-51878004782.json`; the reading is
+`eval/results/history/alfworld-r436-reading.json` (sha256
+`1b0f390613f34c33fb5cbab2a5e0fb50e0b116dd9acdfa460eb3f7557eddb775`).
+
+| | `none@anyline` | `always-in@anyline` |
+| --- | ---: | ---: |
+| wins | 73 / 134 (54.48%) | **129 / 134 (96.27%)** |
+| calls | 4,847 | 2,312 |
+| USD | 0.244689 | 0.112911 |
+| CNY per game | 0.0131 | **0.0061** |
+| pack chars (mean, min–max) | 0 | 1,437 (1,437–1,437), 6 entries |
+
+**always-in vs none (the registered pair).** Paired delta **+41.79 pp**, CI **[+32.84, +50.75]**, p = 0.0,
+MDE 16.46 pp, discordant 59 treatment-only / 3 control-only; identical 7/134 (5.22%), diverged 127/134
+(94.78%); engagement 94.78%, harm share **2.36%** (3/127), helped 59/127 (46.46%). By kind: clean 31/31 vs
+10/31 (+67.74 pp), put 24/24 vs 3/24 (+87.50), heat 22/23 vs 21/23 (+4.35), cool 19/21 vs 13/21 (+28.57),
+examine 16/18 vs 18/18 (−11.11), puttwo 17/17 vs 8/17 (+52.94). By strata: hard 59/61 vs 0/61 (+96.72),
+easy 70/73 vs 73/73 (−4.11). Refusals per call 0.1471 vs 0.2399; rumination 4.1 vs 11.29 thoughts per
+game (2 vs 15 heavy); `budget_exhausted` 5 vs 61.
+
+**Predictions, graded.** 1 confirmed (+41.79 pp >= +30 pp, CI excludes 0); 2 confirmed (129/134 >= 126/134,
+9 games above the same-pool episodic pack's 120/134 in R434); 3 confirmed (harm 3/127 = 2.36% <= 3.5%,
+and at most half of 6.40%); 4 confirmed (distill $0.002431 + sweep $0.3576 = $0.360031 = **CNY 2.5922**,
+below even the CNY 3.5–4.5 forecast and the CNY 10 ceiling; off-peak, other band would have been
+$0.7201 = CNY 5.1847; sweep cache hit rate 91.89%).
+
+**Post hoc, not registered (same shards, zero calls).** ① Every one of the bank arm's five losses stopped
+at the 50-step cap (`budget_exhausted` 5/5; the control had 61); mean calls 17.25 vs 36.17. ② The three
+harmed games are two `examine` (Bowl/Mug with DeskLamp-308) and one `heat` (Mug -> CoffeeMachine); the two
+games both arms lost are both `cool` (Mug -> CoffeeMachine, Tomato -> Microwave). ③ Against R426's four-rule
+bank from the other pass (132/134; 4 rules, 1,103 text characters, 76 wins), this bank is 3 games lower
+with the control almost fixed (73 here vs 74 there) — cross-dispatch and inside this dispatch's MDE
+(16.46 pp), so not a resolved difference. ④ Form: compact banks harm 0.00% (R426) and 2.36% (R436) against
+the same-pool episodic pack's 6.40% (R434 `packs`) and 5.60% (`retrieved`).
+
+**Honest boundaries.** ① Predictions 2 and 3 compare against R434's episodic arm from another dispatch
+(the control moved 73 -> 74 between the two dispatches; only prediction 1 is paired); ② the critique draw
+is not bit-deterministic: 6 rules / peak 6 over the same 69 wins, so the bank's wording and length are a
+new draw, not a re-render of R426's; ③ one critique per chunk of eight in split order, no failure contrast
+(valid_seen has one attempt per task); 4 temperature zero is not bit-exact; ⑤ the run completed success at 01:59:12 UTC, after this readback was taken from the eight
+completed arm shards and the bank job; ⑥ no keys/PAT in the
+repository, no skipped tests.
+
+**Cost.** This round paid **CNY 2.5922**; cumulative success-record **CNY 213.2759**; cash including the
+R434 failed dispatch **CNY 216.1040**.

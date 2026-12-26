@@ -6298,3 +6298,15 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **harm by control quartile** - the 74 control-won games split into four equal-count buckets by the
   control's own call count; harm reported per bucket so a slow-tail effect shows as a rising rate.
 - **harm share** - harmed games over diverged games of the same arm (not over all 134).
+
+## R436 terms
+
+- **same-pool bank** - the six-rule bank distilled from the same 69 wins of run `51799345180` whose
+  transcripts are the R434 episodic bank (`bank-experience-51799345180.json`); committed as
+  `eval/drivers/alfworld/banks/bank-51878004782.json`.
+- **bank-only re-distillation** - `--bank-only true --train-run-ids <run>`: re-reads a paid training
+  pass's slices with `distill.py` and drives no game; in a `--chain true` dispatch the bank it writes
+  feeds the sweep in the same run.
+- **`-samepool` row suffix** - the public-matrix id suffix for the R436 contrast
+  (`alfworld/anyline-vs-none-anyline@deepseek-flash-samepool`), whose card key carries `|samepool` so the
+  row does not collide with R426's flash card.

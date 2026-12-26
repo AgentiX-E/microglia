@@ -101,6 +101,16 @@
       "round": "R434",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51878004782.json",
+      "rendered_chars": 1437,
+      "delta_pp": 41.79,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the six-rule bank re-distilled from the R430 pass's 69 wins (bank-only, no new training game) rendered whole against `none`, R436, 134 held-out games on deepseek-flash, 59 against 3 discordant, p = 0.0",
+      "round": "R436",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

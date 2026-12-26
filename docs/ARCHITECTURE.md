@@ -11042,3 +11042,19 @@ and Wilson intervals, and six findings whose `holds` booleans are recomputed on 
 record refuses a reading that disagrees with the audit (games, wins, harmed), and `--check` rebuilds
 the whole record byte-for-byte from the committed files. The command is named in `pnpm check` and in
 `host-arms.yml`, which also greps the summary line and the recompute line. It calls no provider.
+
+## R436 - re-distilling the same pass without re-driving it: the compact bank chains to its own sweep
+
+R436 adds no module: it uses the lane's existing `--bank-only` + `--train-run-ids` path in one chained
+dispatch (`alfworld.yml`: the bank job reads the earlier run's four training slices with `gh run download`,
+`distill.py` writes the bank, and the sweep job takes it from the `alfworld-bank` artefact), producing
+`eval/drivers/alfworld/banks/bank-51878004782.json` (6 rules, 9 calls, peak 6) and
+`eval/results/history/alfworld-r436-reading.json` (paired `always-in@anyline` vs `none@anyline`, 134 games,
+`+41.79pp`, harm 2.36%). In the public matrix, `ALFWORLD_R436` joins the cumulative record builder
+(`buildRecord`) with `ALFWORLD_REQUIRED` pair `always-in@anyline->none@anyline`; its contrast id carries the
+`@deepseek-flash-samepool` suffix and its harness card the `...|134|samepool` key with
+`ALFWORLD_R436_COMMAND` (`bank_only=true`, `train_run_ids=51799345180`, `chain=true`), so it cannot collide
+with R426's flash row or card. `poc-public-matrix-r436.json` is the record (9 arms / 19 contrasts / QCRI
+28/28 / 7,6,6 noise / 60/63 dimensions / gaps 0 / $16.574 = CNY 119.3331 / 138,969 calls); `host-arms.yml`
+checks it and greps the summary and the `samepool` row; `public-matrix-bin.test.ts` pins the row, its card,
+the R426 card's unchanged command, the recompute and the wins/rate refusal (24 tests).
