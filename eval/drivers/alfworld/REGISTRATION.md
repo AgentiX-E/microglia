@@ -4653,3 +4653,55 @@ R437's and 743 fewer than R438's ablated bank, so any difference rides on prompt
 
 **Ceiling.** <= CNY 6 (forecast CNY 2.3-3.2: 2 arms x 134 games at R437's per-arm rates, the one-rule
 treatment short enough to finish like R437's 2,199-call arm).
+
+
+## R439 readback (run 51903069065, 26 Dec 13:28→14:01 GMT+8) — the one-rule confirmation: the `move` fallback alone is 130/134 = 97.01% (+44.03pp vs none, p = 0.0)
+
+The standalone sweep (`51903069065`, commit `e0f7a41d`, created 05:28:51 UTC, completed 06:01:06 UTC, all
+jobs green) drove the one-rule bank
+(`eval/drivers/alfworld/banks/bank-51885712602-move-only.json`, sha256
+`96d25f6a7fcd9adb66effd389819c32d0fab2e85302777aee7e83645b988e6c0`; 1 rule, 361 rendered characters, pack
+digest `b2cb0d0fef0a2fc`) against its own `none` control on the 134 held-out games (`deepseek-flash`,
+`any-line`, cap 50, off-peak — weekend). Every arm episode carries `pack_chars` 361 and `pack_entries` 1
+(runtime bank digest `89894f4d`).
+
+| | `none@anyline` | `always-in@anyline` (1 rule: the move fallback) |
+| --- | ---: | ---: |
+| wins | 71 / 134 (52.99%) | **130 / 134 (97.01%)** |
+| calls | 4,915 | 2,234 |
+| USD | 0.247254 | 0.103786 |
+| CNY per game | 0.0133 | 0.0056 |
+| pack chars (mean, min–max) | 0 | 361 (361–361), 1 entry |
+
+**One-rule bank vs none (the registered pair).** Paired delta **+44.03 pp**, CI **[+35.07, +52.99]**, p = 0.0,
+MDE 16.60 pp, discordant 61 treatment-only / 2 control-only (63 total); identical 9/134 (6.72%), diverged
+125/134 (93.28%); engagement 93.28%, **harm share 1.60% (2/125)**, helped 61/125 (48.80%). By kind: clean
+31/31 vs 15/31 (+51.61 pp), put 24/24 vs 3/24 (+87.50), heat 23/23 vs 21/23 (+8.70), cool 21/21 vs 12/21
+(+42.86), examine 16/18 vs 15/18 (+5.56), puttwo 15/17 vs 5/17 (+58.82). By strata: hard 61/63 vs 0/63
+(+96.83), easy 69/71 vs 71/71 (−2.82). Refusals per call 0.1482 vs 0.2460; rumination 4.04 vs 11.24
+thoughts per game (0 vs 17 heavy); `budget_exhausted` 4 vs 63; invalid actions 331 vs 1,209.
+
+**Predictions, graded (4/4 confirmed).** 1 **confirmed** (+44.03 pp, CI [+35.07, +52.99] excludes 0); 2
+**confirmed** (130/134 >= 126/134; the single 361-character rule recovers R437's six-rule bank's 132/134
+across dispatches); 3 **confirmed** (harm 1.60% <= 3.5%); 4 **confirmed** (sweep $0.3510 = **CNY 2.5272**,
+inside the CNY 2.3–3.2 forecast and under the CNY 6 ceiling; 7,149 calls, cache hit rate 91.68%; other band
+$0.7021 = CNY 5.0551).
+
+**Post hoc, same shards, zero calls.** ① The rule acts exactly as its wording says: the treatment arm used
+`move` in 113/134 episodes (111 won), the control in 56/134 (54 won); command mix put 180 / move 129 vs the
+control's 784 / 61 (R437 six-rule: 152 / 129; R438 five-rule: 768 / 62 vs control 776 / 64). ② All 61 helped
+games are kind `put` (recovered actions 61 vs 277); the arm finishes kind `put` at 24/24 against the control's
+3/24. ③ The two harmed games are both kind `examine`, neither used `move`, and both ran to the 49–50 step cap
+(`budget_exhausted`); harm 1.60%. ④ So the union bank's entire gain sits in this one rule: one rule at 361
+rendered characters reaches 130/134 where six rules at 1,272 reached 132/134 (R437) and the other five
+without it fell to 65/134 (R438). ⑤ R437 and R439 agree on `move` command count (129) and differ by two games
+(132 vs 130) with the control steady at 71–72.
+
+**Honest boundaries.** ① Prediction 2 compares against R437 across dispatches (control 71/134 here; R437's
+control 72/134); predictions 1, 3 and 4 are within-dispatch. ② The rule is one critique draw's wording, not
+a re-distillation. ③ The one-rule bank renders 911 fewer characters than R437's six-rule bank, so content
+and prompt length are not separable; the wording, however, names the action the arm takes. ④ Temperature
+zero is not bit-exact: each arm is one draw per game. ⑤ No keys/PAT in the repository, no skipped tests.
+
+**Cost.** This round paid **CNY 2.5272** (sweep, no training, no distillation); cumulative success-record
+**CNY 224.1403**; cash including the R434 failed dispatch **CNY 226.9684**.

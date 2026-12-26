@@ -1,0 +1,3700 @@
+{
+  "schema": "microglia.public-matrix/1",
+  "id": "poc-public-matrix-r439",
+  "command": "pnpm eval:public-matrix -- --record poc-public-matrix-r439 --write",
+  "sources": [
+    {
+      "path": "eval/results/history/r315-official-arm-reference.json",
+      "cost": {
+        "usd": 0.3336,
+        "cny": 2.4019,
+        "calls": 2588,
+        "tasks": 40
+      }
+    },
+    {
+      "path": "eval/results/history/r315-swapped-arm-reference.json",
+      "cost": {
+        "usd": 0.706,
+        "cny": 5.0832,
+        "calls": 4993,
+        "tasks": 74
+      }
+    },
+    {
+      "path": "eval/results/history/r315-official-arm-held.json",
+      "cost": {
+        "usd": 0.3308,
+        "cny": 2.3818,
+        "calls": 2604,
+        "tasks": 40
+      }
+    },
+    {
+      "path": "eval/results/history/r315-swapped-arm-held.json",
+      "cost": {
+        "usd": 0.698,
+        "cny": 5.0256,
+        "calls": 4933,
+        "tasks": 74
+      }
+    },
+    {
+      "path": "eval/results/history/r315-official-arm-memory.json",
+      "cost": {
+        "usd": 0.3348,
+        "cny": 2.4106,
+        "calls": 2617,
+        "tasks": 40
+      }
+    },
+    {
+      "path": "eval/results/history/r315-swapped-arm-memory.json",
+      "cost": {
+        "usd": 0.6953,
+        "cny": 5.0062,
+        "calls": 4912,
+        "tasks": 74
+      }
+    },
+    {
+      "path": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json",
+      "cost": {
+        "usd": 0.3519,
+        "cny": 2.5337,
+        "calls": 4248,
+        "tasks": 800
+      }
+    },
+    {
+      "path": "eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json",
+      "cost": {
+        "usd": 0.4603,
+        "cny": 3.3142,
+        "calls": 5173,
+        "tasks": 1534
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r186-reading.json",
+      "cost": {
+        "usd": 0.8575,
+        "cny": 6.174,
+        "calls": 17916,
+        "tasks": 274
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r188-reading.json",
+      "cost": {
+        "usd": 0.4209,
+        "cny": 3.0305,
+        "calls": 8983,
+        "tasks": 274
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r323-reading.json",
+      "cost": {
+        "usd": 4.5823,
+        "cny": 32.9926,
+        "calls": 22657,
+        "tasks": 274
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r426-reading.json",
+      "cost": {
+        "usd": 0.7338,
+        "cny": 5.2834,
+        "calls": 6933,
+        "tasks": 134
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r427-reading.json",
+      "cost": {
+        "usd": 2.3782,
+        "cny": 17.123,
+        "calls": 12564,
+        "tasks": 134
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r429-reading.json",
+      "cost": {
+        "usd": 2.3587,
+        "cny": 16.9826,
+        "calls": 12943,
+        "tasks": 134
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r430-reading.json",
+      "cost": {
+        "usd": 0.3987,
+        "cny": 2.8706,
+        "calls": 7508,
+        "tasks": 134
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r434-reading.json",
+      "cost": {
+        "usd": 0.5199,
+        "cny": 3.7433,
+        "calls": 10143,
+        "tasks": 134
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r436-reading.json",
+      "cost": {
+        "usd": 0.3576,
+        "cny": 2.5747,
+        "calls": 7159,
+        "tasks": 134
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r437-reading.json",
+      "cost": {
+        "usd": 0.3547,
+        "cny": 2.5538,
+        "calls": 7085,
+        "tasks": 134
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r438-reading.json",
+      "cost": {
+        "usd": 0.5079,
+        "cny": 3.6569,
+        "calls": 9899,
+        "tasks": 134
+      }
+    },
+    {
+      "path": "eval/results/history/alfworld-r439-reading.json",
+      "cost": {
+        "usd": 0.351,
+        "cny": 2.5272,
+        "calls": 7149,
+        "tasks": 134
+      }
+    },
+    {
+      "path": "eval/results/poc-memory-lane-session-stem-time-lme-r380.json",
+      "cost": {
+        "usd": 0.0044,
+        "cny": 0.0317,
+        "calls": 12,
+        "tasks": 6
+      }
+    },
+    {
+      "path": "eval/results/poc-memory-lane-window-concise-time-locomo-r380.json",
+      "cost": {
+        "usd": 0.0023,
+        "cny": 0.0166,
+        "calls": 5,
+        "tasks": 5
+      }
+    },
+    {
+      "path": "eval/results/poc-lane-dispatch-judgebench-r381.json",
+      "cost": {
+        "usd": 0.0104,
+        "cny": 0.0749,
+        "calls": 17,
+        "tasks": 17
+      }
+    },
+    {
+      "path": "eval/results/poc-lane-dispatch-rm-bench-r381.json",
+      "cost": {
+        "usd": 0.0304,
+        "cny": 0.2189,
+        "calls": 54,
+        "tasks": 54
+      }
+    },
+    {
+      "path": "eval/results/poc-lane-dispatch-swe-bench-pro-v2-r381.json",
+      "cost": {
+        "usd": 0.0053,
+        "cny": 0.0382,
+        "calls": 3,
+        "tasks": 3
+      }
+    },
+    {
+      "path": "eval/results/poc-lane-dispatch-tau2-interactive-r381.json",
+      "cost": {
+        "usd": 0.0029,
+        "cny": 0.0209,
+        "calls": 4,
+        "tasks": 4
+      }
+    }
+  ],
+  "census": {
+    "lanes": [
+      {
+        "lane": "alfworld",
+        "arms": 0,
+        "contrasts": 15
+      },
+      {
+        "lane": "bird-dev",
+        "arms": 0,
+        "contrasts": 4
+      },
+      {
+        "lane": "judgebench",
+        "arms": 1,
+        "contrasts": 0
+      },
+      {
+        "lane": "locomo10",
+        "arms": 1,
+        "contrasts": 0
+      },
+      {
+        "lane": "longmemeval-s",
+        "arms": 1,
+        "contrasts": 0
+      },
+      {
+        "lane": "rm-bench",
+        "arms": 1,
+        "contrasts": 0
+      },
+      {
+        "lane": "swe-bench-pro-v2",
+        "arms": 1,
+        "contrasts": 0
+      },
+      {
+        "lane": "tau2-interactive",
+        "arms": 1,
+        "contrasts": 0
+      },
+      {
+        "lane": "tau2-retail",
+        "arms": 3,
+        "contrasts": 3
+      }
+    ],
+    "rows": 31,
+    "arms": 9,
+    "contrasts": 22,
+    "qcri": {
+      "rows": 31,
+      "complete": 31,
+      "failed": 0
+    },
+    "dimensions": 63,
+    "decisive": 60,
+    "declaredInert": 3,
+    "gaps": 0,
+    "noise": {
+      "significant": 9,
+      "unresolved": 7,
+      "resolvedNull": 6
+    },
+    "cost": {
+      "usd": 17.7876,
+      "cny": 128.071,
+      "calls": 163102
+    }
+  },
+  "arms": [
+    {
+      "id": "tau2-crossfit/reference",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "arm": "reference",
+      "metric": "pass^4",
+      "accuracy": 0.6929824561403509,
+      "n": 114,
+      "cost": {
+        "usd": 1.0396,
+        "cny": 7.4851,
+        "calls": 7581,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": null,
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "53526248961e728e"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-reference.json, eval/results/history/r315-swapped-arm-reference.json",
+      "interval": {
+        "low": 0.6031740428559286,
+        "high": 0.7702089790476766
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "tau2-crossfit/held",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "arm": "held",
+      "metric": "pass^4",
+      "accuracy": 0.7368421052631579,
+      "n": 114,
+      "cost": {
+        "usd": 1.0288,
+        "cny": 7.4074,
+        "calls": 7537,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-held.json, eval/results/history/r315-swapped-arm-held.json",
+      "interval": {
+        "low": 0.6492423994505676,
+        "high": 0.8090004001584021
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "tau2-crossfit/memory",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "arm": "memory",
+      "metric": "pass^4",
+      "accuracy": 0.7456140350877193,
+      "n": 114,
+      "cost": {
+        "usd": 1.0301,
+        "cny": 7.4167,
+        "calls": 7529,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-memory.json, eval/results/history/r315-swapped-arm-memory.json",
+      "interval": {
+        "low": 0.6585681933372213,
+        "high": 0.8166465618128215
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "longmemeval-s:cortex-notes-session-stem-time",
+      "lane": "longmemeval-s",
+      "model": "deepseek-flash",
+      "arm": "cortex-notes-session-stem-time",
+      "metric": "llm-judge-accuracy",
+      "accuracy": 0.8333,
+      "n": 6,
+      "cost": {
+        "usd": 0.0044,
+        "cny": 0.0317,
+        "calls": 12,
+        "tasks": 6
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "longmemeval-s",
+        "benchmark": "LongMemEval-S",
+        "datasetVersion": "dd921a64aaf59e71c66ffdefe6e3dc7cba0c7005dd5957963249d6cf4a80556f",
+        "split": "fixture-excerpt",
+        "sample": 6,
+        "arms": [
+          "cortex-notes-session-stem-time"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "memory-lane-prompt/longmemeval-s/plain/v1",
+        "scorer": {
+          "kind": "judge",
+          "version": "longmemeval-judge-port/1"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek-flash",
+          "judgePromptVersion": "longmemeval-judge-prompt/1",
+          "targetModel": "deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": null,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "cortex:SqliteStorage:notes-only",
+        "command": "gh workflow run memory-lanes.yml -f lane=longmemeval-s -f judge=true -f memory_layer=cortex-notes-session-stem-time -f record=poc-memory-lane-session-stem-time-lme-r380",
+        "harnessHash": "8980f0e88ef6f7f2"
+      },
+      "rawTrajectoryRef": "eval/results/poc-memory-lane-session-stem-time-lme-r380.json",
+      "interval": {
+        "low": 0.43646694290172683,
+        "high": 0.9699362207826897
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "locomo10:cortex-notes-stem-window-concise-time",
+      "lane": "locomo10",
+      "model": "deepseek-flash",
+      "arm": "cortex-notes-stem-window-concise-time",
+      "metric": "official-f1-threshold-accuracy",
+      "accuracy": 0.8,
+      "n": 5,
+      "cost": {
+        "usd": 0.0023,
+        "cny": 0.0166,
+        "calls": 5,
+        "tasks": 5
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "locomo10",
+        "benchmark": "LoCoMo",
+        "datasetVersion": "309dcd141547620436aee37e469e3f73784b89e8a91ce1556bcfb42f34f5bf03",
+        "split": "fixture-excerpt",
+        "sample": 5,
+        "arms": [
+          "cortex-notes-stem-window-concise-time"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "memory-lane-prompt/locomo10/concise/v1",
+        "scorer": {
+          "kind": "deterministic",
+          "version": "locomo-official-f1/1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": null,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "cortex:SqliteStorage:notes-only",
+        "command": "gh workflow run memory-lanes.yml -f lane=locomo10 -f memory_layer=cortex-notes-stem-window-concise-time -f record=poc-memory-lane-window-concise-time-locomo-r380",
+        "harnessHash": "67e64210324fa5be"
+      },
+      "rawTrajectoryRef": "eval/results/poc-memory-lane-window-concise-time-locomo-r380.json",
+      "interval": {
+        "low": 0.3755346297625253,
+        "high": 0.9637758913675698
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "judgebench:no-memory-baseline",
+      "lane": "judgebench",
+      "model": "deepseek-flash",
+      "arm": "no-memory-baseline",
+      "metric": "pair-accuracy",
+      "accuracy": 0.9412,
+      "n": 17,
+      "cost": {
+        "usd": 0.0104,
+        "cny": 0.0749,
+        "calls": 17,
+        "tasks": 17
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "judgebench",
+        "benchmark": "JudgeBench",
+        "datasetVersion": "60d56da38ecaf4264b6fcfe930ec02e3c2753eb756a7015dd41e3aa6638e0e9f",
+        "split": "fixture-excerpt",
+        "sample": 17,
+        "arms": [
+          "no-memory-baseline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "judgebench-prompt/1",
+        "scorer": {
+          "kind": "official-pair-label",
+          "version": "judgebench-metrics/1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": null,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": null,
+        "command": "gh workflow run lane-dispatch.yml -f lane=judgebench -f record=poc-lane-dispatch-judgebench-r381",
+        "harnessHash": "bb98ac0e55dc4ae8"
+      },
+      "rawTrajectoryRef": "eval/results/poc-lane-dispatch-judgebench-r381.json",
+      "interval": {
+        "low": 0.7302109218338334,
+        "high": 0.9895467558343559
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "rm-bench:no-memory-baseline",
+      "lane": "rm-bench",
+      "model": "deepseek-flash",
+      "arm": "no-memory-baseline",
+      "metric": "pairwise-cell-accuracy",
+      "accuracy": 0.7593,
+      "n": 54,
+      "cost": {
+        "usd": 0.0304,
+        "cny": 0.2189,
+        "calls": 54,
+        "tasks": 54
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "rm-bench",
+        "benchmark": "RM-Bench",
+        "datasetVersion": "29d64c9c60a92a6212e267355867ce609658123bcf44de6720763b67b46148de",
+        "split": "fixture-excerpt",
+        "sample": 54,
+        "arms": [
+          "no-memory-baseline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "rm-bench-prompt/1",
+        "scorer": {
+          "kind": "official-pairwise-matrix",
+          "version": "rm-bench-3x3/1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": null,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": null,
+        "command": "gh workflow run lane-dispatch.yml -f lane=rm-bench -f record=poc-lane-dispatch-rm-bench-r381",
+        "harnessHash": "f01abccdd6ed4fef"
+      },
+      "rawTrajectoryRef": "eval/results/poc-lane-dispatch-rm-bench-r381.json",
+      "interval": {
+        "low": 0.63056866646988,
+        "high": 0.8535892467461812
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "swe-bench-pro-v2:no-memory-baseline",
+      "lane": "swe-bench-pro-v2",
+      "model": "deepseek-flash",
+      "arm": "no-memory-baseline",
+      "metric": "structural-precheck-accuracy",
+      "accuracy": 0,
+      "n": 3,
+      "cost": {
+        "usd": 0.0053,
+        "cny": 0.0382,
+        "calls": 3,
+        "tasks": 3
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "swe-bench-pro-v2",
+        "benchmark": "SWE-bench Pro V2",
+        "datasetVersion": "d93d7d5a5eb6d85384ec76ee2add288e2f0df2b3d417006dabe6d592972b4544",
+        "split": "fixture-excerpt",
+        "sample": 3,
+        "arms": [
+          "no-memory-baseline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "swe-bench-pro-v2-prompt/1",
+        "scorer": {
+          "kind": "structural-precheck",
+          "version": "swe-bench-pro-v2-precheck/1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": null,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": null,
+        "command": "gh workflow run lane-dispatch.yml -f lane=swe-bench-pro-v2 -f record=poc-lane-dispatch-swe-bench-pro-v2-r381",
+        "harnessHash": "3ebb853ba92a6ead"
+      },
+      "rawTrajectoryRef": "eval/results/poc-lane-dispatch-swe-bench-pro-v2-r381.json",
+      "interval": {
+        "low": 0,
+        "high": 0.5614970317550455
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "tau2-interactive:no-memory-baseline",
+      "lane": "tau2-interactive",
+      "model": "deepseek-flash",
+      "arm": "no-memory-baseline",
+      "metric": "action-precheck-accuracy",
+      "accuracy": 0,
+      "n": 4,
+      "cost": {
+        "usd": 0.0029,
+        "cny": 0.0209,
+        "calls": 4,
+        "tasks": 4
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-interactive",
+        "benchmark": "tau2-bench interactive",
+        "datasetVersion": "c988f12ac32558ef35fc9f92900da956fa6394003d237da1df2454da17fb9737",
+        "split": "fixture-excerpt",
+        "sample": 4,
+        "arms": [
+          "no-memory-baseline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "tau2-interactive-prompt/1",
+        "scorer": {
+          "kind": "structural-precheck",
+          "version": "tau2-action-check/1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": null,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": null,
+        "command": "gh workflow run lane-dispatch.yml -f lane=tau2-interactive -f record=poc-lane-dispatch-tau2-interactive-r381",
+        "harnessHash": "66069b2f6e2574e9"
+      },
+      "rawTrajectoryRef": "eval/results/poc-lane-dispatch-tau2-interactive-r381.json",
+      "interval": {
+        "low": 0,
+        "high": 0.4898908364545973
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "id": "tau2-crossfit/knowledge",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "contrast": "knowledge (reference -> held)",
+      "metric": "pass^4",
+      "baselineArm": "reference",
+      "candidateArm": "held",
+      "baselineAccuracy": 0.6929824561403509,
+      "candidateAccuracy": 0.7368421052631579,
+      "deltaPp": 4.385964912280701,
+      "ciLowPp": -2.631578947368421,
+      "ciHighPp": 11.403508771929824,
+      "p": 0.3323059082031274,
+      "mdePp": 10.134159616649724,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 1.0288,
+        "cny": 7.4074,
+        "calls": 7537,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-held.json, eval/results/history/r315-official-arm-reference.json, eval/results/history/r315-swapped-arm-held.json, eval/results/history/r315-swapped-arm-reference.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 10.134159616649724,
+        "effectToMde": 0.4328,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "tau2-crossfit/selection",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "contrast": "selection (held -> memory)",
+      "metric": "pass^4",
+      "baselineArm": "held",
+      "candidateArm": "memory",
+      "baselineAccuracy": 0.7368421052631579,
+      "candidateAccuracy": 0.7456140350877193,
+      "deltaPp": 0.8771929824561403,
+      "ciLowPp": -7.017543859649122,
+      "ciHighPp": 8.771929824561402,
+      "p": 0.999999999999997,
+      "mdePp": 10.713714771755233,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 1.0301,
+        "cny": 7.4167,
+        "calls": 7529,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-memory.json, eval/results/history/r315-official-arm-held.json, eval/results/history/r315-swapped-arm-memory.json, eval/results/history/r315-swapped-arm-held.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 10.713714771755233,
+        "effectToMde": 0.0819,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "tau2-crossfit/net",
+      "lane": "tau2-retail",
+      "model": "deepseek/deepseek-flash",
+      "contrast": "net (reference -> memory)",
+      "metric": "pass^4",
+      "baselineArm": "reference",
+      "candidateArm": "memory",
+      "baselineAccuracy": 0.6929824561403509,
+      "candidateAccuracy": 0.7456140350877193,
+      "deltaPp": 5.263157894736842,
+      "ciLowPp": -3.508771929824561,
+      "ciHighPp": 13.157894736842104,
+      "p": 0.30745625495910117,
+      "mdePp": 12.041175893470992,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 1.0301,
+        "cny": 7.4167,
+        "calls": 7529,
+        "tasks": 114
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "tau2-retail",
+        "benchmark": "tau2-bench retail",
+        "datasetVersion": "v1.0.1@fc0055dc4e0a",
+        "split": "official+official-swapped (114 tasks)",
+        "sample": 114,
+        "arms": [
+          "reference",
+          "held",
+          "memory"
+        ],
+        "model": "deepseek/deepseek-flash",
+        "promptVersion": "v1.0.1 built-in agent prompt",
+        "scorer": {
+          "kind": "tau2-reward",
+          "version": "fc0055dc4e0a"
+        },
+        "judge": {
+          "kind": "same-source",
+          "judgeModel": "deepseek/deepseek-flash",
+          "judgePromptVersion": null,
+          "targetModel": "deepseek/deepseek-flash"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 300,
+          "trials": 4,
+          "k": 4
+        },
+        "memoryLayer": "cortex:SqliteStorage:admit=0.5",
+        "command": "gh workflow run host-arms.yml -f task_split=official -f test_tasks=40 -f train_tasks=74 -f trials=4 -f temperature=0 -f memory_layer=cortex -f store_file=eval/stores/r309-retail.json; gh workflow run host-arms.yml -f task_split=official-swapped -f test_tasks=74 -f train_tasks=40 -f trials=4 -f temperature=0 -f memory_layer=cortex; pnpm eval:crossfit-arms -- --fold official=eval/results/history/r315-official-arm- --fold swapped=eval/results/history/r315-swapped-arm- --record poc-crossfit-arms-r315 --write",
+        "harnessHash": "ff29ae720d515908"
+      },
+      "rawTrajectoryRef": "eval/results/history/r315-official-arm-memory.json, eval/results/history/r315-official-arm-reference.json, eval/results/history/r315-swapped-arm-memory.json, eval/results/history/r315-swapped-arm-reference.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 12.041175893470992,
+        "effectToMde": 0.4371,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "bird-dev/full-vs-none",
+      "lane": "bird-dev",
+      "model": "deepseek-flash",
+      "contrast": "full vs none",
+      "metric": "EX",
+      "baselineArm": "none",
+      "candidateArm": "full",
+      "baselineAccuracy": 0.60875,
+      "candidateAccuracy": 0.61375,
+      "deltaPp": 0.5,
+      "ciLowPp": -1.625,
+      "ciHighPp": 2.625,
+      "p": 0.7239481457468754,
+      "mdePp": 2.971969801327059,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.3519,
+        "cny": 2.5337,
+        "calls": 4248,
+        "tasks": 800
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "bird-dev",
+        "benchmark": "BIRD dev",
+        "datasetVersion": "BIRD dev@d98b0e3fd87106e9",
+        "split": "dev (5-fold cross-fit)",
+        "sample": 800,
+        "arms": [
+          "none",
+          "full",
+          "full-declarative",
+          "full-one"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "sql-prompt/3",
+        "scorer": {
+          "kind": "execution",
+          "version": "multiset"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": null,
+          "seed": 7,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia sota rule store",
+        "command": "gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R300-aggregate-screen",
+        "harnessHash": "ff7a7c2ae63b9fac"
+      },
+      "rawTrajectoryRef": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json#per_case",
+      "noise": {
+        "state": "resolved-null",
+        "mdePp": 2.971969801327059,
+        "effectToMde": 0.1682,
+        "fivePpResolvable": true
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "bird-dev/full-one-vs-none",
+      "lane": "bird-dev",
+      "model": "deepseek-flash",
+      "contrast": "full-one vs none",
+      "metric": "EX",
+      "baselineArm": "none",
+      "candidateArm": "full-one",
+      "baselineAccuracy": 0.60875,
+      "candidateAccuracy": 0.59625,
+      "deltaPp": -1.25,
+      "ciLowPp": -3.375,
+      "ciHighPp": 0.75,
+      "p": 0.274990396170978,
+      "mdePp": 2.8882354907451715,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.3519,
+        "cny": 2.5337,
+        "calls": 4248,
+        "tasks": 800
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "bird-dev",
+        "benchmark": "BIRD dev",
+        "datasetVersion": "BIRD dev@d98b0e3fd87106e9",
+        "split": "dev (5-fold cross-fit)",
+        "sample": 800,
+        "arms": [
+          "none",
+          "full",
+          "full-declarative",
+          "full-one"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "sql-prompt/3",
+        "scorer": {
+          "kind": "execution",
+          "version": "multiset"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": null,
+          "seed": 7,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia sota rule store",
+        "command": "gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R300-aggregate-screen",
+        "harnessHash": "ff7a7c2ae63b9fac"
+      },
+      "rawTrajectoryRef": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json#per_case",
+      "noise": {
+        "state": "resolved-null",
+        "mdePp": 2.8882354907451715,
+        "effectToMde": 0.4328,
+        "fivePpResolvable": true
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "bird-dev/full-declarative-vs-none",
+      "lane": "bird-dev",
+      "model": "deepseek-flash",
+      "contrast": "full-declarative vs none",
+      "metric": "EX",
+      "baselineArm": "none",
+      "candidateArm": "full-declarative",
+      "baselineAccuracy": 0.60875,
+      "candidateAccuracy": 0.61125,
+      "deltaPp": 0.25,
+      "ciLowPp": -1.875,
+      "ciHighPp": 2.25,
+      "p": 0.9049745264594206,
+      "mdePp": 2.9304017429355995,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.3519,
+        "cny": 2.5337,
+        "calls": 4248,
+        "tasks": 800
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "bird-dev",
+        "benchmark": "BIRD dev",
+        "datasetVersion": "BIRD dev@d98b0e3fd87106e9",
+        "split": "dev (5-fold cross-fit)",
+        "sample": 800,
+        "arms": [
+          "none",
+          "full",
+          "full-declarative",
+          "full-one"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "sql-prompt/3",
+        "scorer": {
+          "kind": "execution",
+          "version": "multiset"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": null,
+          "seed": 7,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia sota rule store",
+        "command": "gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R300-aggregate-screen",
+        "harnessHash": "ff7a7c2ae63b9fac"
+      },
+      "rawTrajectoryRef": "eval/results/poc-sota-bird-dev-R300-aggregate-screen.json#per_case",
+      "noise": {
+        "state": "resolved-null",
+        "mdePp": 2.9304017429355995,
+        "effectToMde": 0.0853,
+        "fivePpResolvable": true
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "bird-dev-full/full-vs-none",
+      "lane": "bird-dev",
+      "model": "deepseek-flash",
+      "contrast": "full vs none",
+      "metric": "EX",
+      "baselineArm": "none",
+      "candidateArm": "full",
+      "baselineAccuracy": 0.5528031290743155,
+      "candidateAccuracy": 0.5508474576271186,
+      "deltaPp": -0.1955671447196871,
+      "ciLowPp": -1.8252933507170794,
+      "ciHighPp": 1.4341590612777053,
+      "p": 0.8763306838961302,
+      "mdePp": 2.346306498397633,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.4603,
+        "cny": 3.3142,
+        "calls": 5173,
+        "tasks": 1534
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "bird-dev",
+        "benchmark": "BIRD dev",
+        "datasetVersion": "BIRD dev@d98b0e3fd87106e9",
+        "split": "dev (5-fold cross-fit, full learning)",
+        "sample": 1534,
+        "arms": [
+          "none",
+          "full"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "sql-prompt/3",
+        "scorer": {
+          "kind": "execution",
+          "version": "multiset"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": null,
+          "seed": 7,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia sota rule store",
+        "command": "gh workflow run sota.yml --repo AgentiX-E/microglia -f split=dev -f prereg=R319-bird-dev-bill -f deadline_min=200 -f ceiling_calls=12000",
+        "harnessHash": "9353a0f2247607bc"
+      },
+      "rawTrajectoryRef": "eval/results/poc-sota-bird-dev-R319-bird-dev-bill.json#per_case",
+      "noise": {
+        "state": "resolved-null",
+        "mdePp": 2.346306498397633,
+        "effectToMde": 0.0834,
+        "fivePpResolvable": true
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/kind+anyline-vs-none-anyline",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "always-in@kind+anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@kind+anyline",
+      "baselineAccuracy": 0.718978102189781,
+      "candidateAccuracy": 0.9635036496350365,
+      "deltaPp": 24.45,
+      "ciLowPp": 18.98,
+      "ciHighPp": 29.93,
+      "p": 0,
+      "mdePp": 8.97,
+      "verdict": "BENEFIT",
+      "cost": {
+        "usd": 0.8575,
+        "cny": 6.174,
+        "calls": 17916,
+        "tasks": 274
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "valid_seen 140 + valid_unseen 134 (274 games)",
+        "sample": 274,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R186 reading-r186.json, R188 reading-r188.json)",
+        "harnessHash": "767747a7240a74c9"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r186-reading.json",
+      "noise": {
+        "state": "significant",
+        "mdePp": 8.97,
+        "effectToMde": 2.7258,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/kind+anyline-vs-anyline",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "always-in@kind+anyline vs always-in@anyline",
+      "metric": "success@1",
+      "baselineArm": "always-in@anyline",
+      "candidateArm": "always-in@kind+anyline",
+      "baselineAccuracy": 0.9379562043795621,
+      "candidateAccuracy": 0.9635036496350365,
+      "deltaPp": 2.55,
+      "ciLowPp": 0,
+      "ciHighPp": 5.47,
+      "p": 0.0806,
+      "mdePp": 3.96,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.8575,
+        "cny": 6.174,
+        "calls": 17916,
+        "tasks": 274
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "valid_seen 140 + valid_unseen 134 (274 games)",
+        "sample": 274,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R186 reading-r186.json, R188 reading-r188.json)",
+        "harnessHash": "767747a7240a74c9"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r186-reading.json",
+      "noise": {
+        "state": "resolved-null",
+        "mdePp": 3.96,
+        "effectToMde": 0.6439,
+        "fivePpResolvable": true
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/turn-vs-turnplacebo",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "always-in@turn vs always-in@turnplacebo",
+      "metric": "success@1",
+      "baselineArm": "always-in@turnplacebo",
+      "candidateArm": "always-in@turn",
+      "baselineAccuracy": 0.9708029197080292,
+      "candidateAccuracy": 0.9635036496350365,
+      "deltaPp": -0.73,
+      "ciLowPp": -3.28,
+      "ciHighPp": 1.82,
+      "p": 0.655,
+      "mdePp": 3.54,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.4209,
+        "cny": 3.0305,
+        "calls": 8983,
+        "tasks": 274
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "valid_seen 140 + valid_unseen 134 (274 games)",
+        "sample": 274,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R186 reading-r186.json, R188 reading-r188.json)",
+        "harnessHash": "767747a7240a74c9"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r188-reading.json",
+      "noise": {
+        "state": "resolved-null",
+        "mdePp": 3.54,
+        "effectToMde": 0.2062,
+        "fivePpResolvable": true
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/kind+anyline-vs-none-anyline@deepseek-v4-pro",
+      "lane": "alfworld",
+      "model": "deepseek-v4-pro",
+      "contrast": "always-in@kind+anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@kind+anyline",
+      "baselineAccuracy": 0.058394160583941604,
+      "candidateAccuracy": 0.43795620437956206,
+      "deltaPp": 37.96,
+      "ciLowPp": 31.75,
+      "ciHighPp": 44.16,
+      "p": 0,
+      "mdePp": 10.92,
+      "verdict": "BENEFIT",
+      "cost": {
+        "usd": 4.5823,
+        "cny": 32.9926,
+        "calls": 22657,
+        "tasks": 274
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "valid_seen 140 + valid_unseen 134 (274 games)",
+        "sample": 274,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-v4-pro",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f split=eval_in_distribution -f split_games=140 -f backbone=deepseek-v4-pro; gh workflow run alfworld.yml -f split=eval_out_of_distribution -f split_games=134 -f backbone=deepseek-v4-pro; python3 eval/drivers/alfworld/aggregate.py (R323 reading-r323.json)",
+        "harnessHash": "211c24da233e4a84"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r323-reading.json",
+      "noise": {
+        "state": "significant",
+        "mdePp": 10.92,
+        "effectToMde": 3.4762,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/anyline-vs-none-anyline",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "always-in@anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@anyline",
+      "baselineAccuracy": 0.5522388059701493,
+      "candidateAccuracy": 0.9850746268656716,
+      "deltaPp": 43.28,
+      "ciLowPp": 35.07,
+      "ciHighPp": 51.49,
+      "p": 0,
+      "mdePp": 15.92,
+      "verdict": "BENEFIT",
+      "cost": {
+        "usd": 0.7338,
+        "cny": 5.2834,
+        "calls": 6933,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' -f rules=eval/drivers/alfworld/banks/bank-44754440122.json -f parser=any-line; python3 eval/drivers/alfworld/aggregate.py (R426 reading-r426.json)",
+        "harnessHash": "7ebff2ad826a30df"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r426-reading.json",
+      "noise": {
+        "state": "significant",
+        "mdePp": 15.92,
+        "effectToMde": 2.7186,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/anyline-vs-none-anyline@deepseek-v4-pro",
+      "lane": "alfworld",
+      "model": "deepseek-v4-pro",
+      "contrast": "always-in@anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@anyline",
+      "baselineAccuracy": 0.04477611940298507,
+      "candidateAccuracy": 0.13432835820895522,
+      "deltaPp": 8.96,
+      "ciLowPp": 2.24,
+      "ciHighPp": 15.67,
+      "p": 0.0118,
+      "mdePp": 9.81,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 2.3782,
+        "cny": 17.123,
+        "calls": 12564,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-v4-pro",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' -f rules=eval/drivers/alfworld/banks/bank-44754440122.json -f parser=any-line -f backbone=deepseek-v4-pro -f not_before=10:00; python3 eval/drivers/alfworld/aggregate.py (R427 reading-r427.json)",
+        "harnessHash": "1874787b515c3739"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r427-reading.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 9.81,
+        "effectToMde": 0.9134,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/anyline-vs-none-anyline@deepseek-v4-pro-aligned",
+      "lane": "alfworld",
+      "model": "deepseek-v4-pro",
+      "contrast": "always-in@anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@anyline",
+      "baselineAccuracy": 0.04477611940298507,
+      "candidateAccuracy": 0.04477611940298507,
+      "deltaPp": 0,
+      "ciLowPp": -4.48,
+      "ciHighPp": 3.73,
+      "p": 1,
+      "mdePp": 5.91,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 2.3587,
+        "cny": 16.9826,
+        "calls": 12943,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-v4-pro",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f train=140 -f chain=true -f arms='[\"none\",\"always-in\"]' -f parser=any-line -f backbone=deepseek-v4-pro -f not_before=10:00; python3 eval/drivers/alfworld/aggregate.py (R429 reading-r429.json)",
+        "harnessHash": "4254b0f990d8015f"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r429-reading.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 5.91,
+        "effectToMde": 0,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/retrieved-k1+kind+anyline-vs-none-anyline",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "retrieved@k1+kind+anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "retrieved@k1+kind+anyline",
+      "baselineAccuracy": 0.5149253731343284,
+      "candidateAccuracy": 0.9328358208955224,
+      "deltaPp": 41.79,
+      "ciLowPp": 32.09,
+      "ciHighPp": 51.49,
+      "p": 0,
+      "mdePp": 16.73,
+      "verdict": "BENEFIT",
+      "cost": {
+        "usd": 0.3987,
+        "cny": 2.8706,
+        "calls": 7508,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"retrieved\"]' -f rules=eval/drivers/alfworld/banks/bank-experience-51799345180.json -f top_k=1 -f gate_kind=true -f parser=any-line -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R430 reading-r430.json)",
+        "harnessHash": "59cf8a3c80633982"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r430-reading.json",
+      "noise": {
+        "state": "significant",
+        "mdePp": 16.73,
+        "effectToMde": 2.4979,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/packs-cortex-bm25+anyline-vs-none-anyline@deepseek-flash-packs",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "packs@cortex-bm25+anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "packs@cortex-bm25+anyline",
+      "baselineAccuracy": 0.5522388059701493,
+      "candidateAccuracy": 0.8955223880597015,
+      "deltaPp": 34.33,
+      "ciLowPp": 24.63,
+      "ciHighPp": 44.03,
+      "p": 0,
+      "mdePp": 16.46,
+      "verdict": "BENEFIT",
+      "cost": {
+        "usd": 0.5199,
+        "cny": 3.7433,
+        "calls": 10143,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"retrieved\",\"packs\"]' -f rules=eval/drivers/alfworld/banks/bank-experience-51799345180.json -f packs=eval/drivers/alfworld/packs-cortex-51815599059.json -f top_k=1 -f gate_kind=true -f parser=any-line -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R434 reading-r434.json)",
+        "harnessHash": "3af85af90d67aafb"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r434-reading.json",
+      "noise": {
+        "state": "significant",
+        "mdePp": 16.46,
+        "effectToMde": 2.0857,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/retrieved-k1+kind+anyline-vs-none-anyline@deepseek-flash-packs",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "retrieved@k1+kind+anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "retrieved@k1+kind+anyline",
+      "baselineAccuracy": 0.5522388059701493,
+      "candidateAccuracy": 0.9104477611940298,
+      "deltaPp": 35.82,
+      "ciLowPp": 26.12,
+      "ciHighPp": 45.52,
+      "p": 0,
+      "mdePp": 16.46,
+      "verdict": "BENEFIT",
+      "cost": {
+        "usd": 0.5199,
+        "cny": 3.7433,
+        "calls": 10143,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"retrieved\",\"packs\"]' -f rules=eval/drivers/alfworld/banks/bank-experience-51799345180.json -f packs=eval/drivers/alfworld/packs-cortex-51815599059.json -f top_k=1 -f gate_kind=true -f parser=any-line -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R434 reading-r434.json)",
+        "harnessHash": "3af85af90d67aafb"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r434-reading.json",
+      "noise": {
+        "state": "significant",
+        "mdePp": 16.46,
+        "effectToMde": 2.1762,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/packs-cortex-bm25+anyline-vs-retrieved-k1+kind+anyline@deepseek-flash-packs",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "packs@cortex-bm25+anyline vs retrieved@k1+kind+anyline",
+      "metric": "success@1",
+      "baselineArm": "retrieved@k1+kind+anyline",
+      "candidateArm": "packs@cortex-bm25+anyline",
+      "baselineAccuracy": 0.9104477611940298,
+      "candidateAccuracy": 0.8955223880597015,
+      "deltaPp": -1.49,
+      "ciLowPp": -6.72,
+      "ciHighPp": 2.99,
+      "p": 0.6564,
+      "mdePp": 7.24,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.5199,
+        "cny": 3.7433,
+        "calls": 10143,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"retrieved\",\"packs\"]' -f rules=eval/drivers/alfworld/banks/bank-experience-51799345180.json -f packs=eval/drivers/alfworld/packs-cortex-51815599059.json -f top_k=1 -f gate_kind=true -f parser=any-line -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R434 reading-r434.json)",
+        "harnessHash": "3af85af90d67aafb"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r434-reading.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 7.24,
+        "effectToMde": 0.2058,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/anyline-vs-none-anyline@deepseek-flash-samepool",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "always-in@anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@anyline",
+      "baselineAccuracy": 0.5447761194029851,
+      "candidateAccuracy": 0.9626865671641791,
+      "deltaPp": 41.79,
+      "ciLowPp": 32.84,
+      "ciHighPp": 50.75,
+      "p": 0,
+      "mdePp": 16.46,
+      "verdict": "BENEFIT",
+      "cost": {
+        "usd": 0.3576,
+        "cny": 2.5747,
+        "calls": 7159,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f train=140 -f bank_only=true -f train_run_ids=51799345180 -f chain=true -f arms='[\"none\",\"always-in\"]' -f parser=any-line; python3 eval/drivers/alfworld/aggregate.py (R436 reading-r436.json)",
+        "harnessHash": "3b767dcd5f1954f3"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r436-reading.json",
+      "noise": {
+        "state": "significant",
+        "mdePp": 16.46,
+        "effectToMde": 2.5389,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/anyline-vs-none-anyline@deepseek-flash-union",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "always-in@anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@anyline",
+      "baselineAccuracy": 0.5373134328358209,
+      "candidateAccuracy": 0.9850746268656716,
+      "deltaPp": 44.78,
+      "ciLowPp": 36.57,
+      "ciHighPp": 52.99,
+      "p": 0,
+      "mdePp": 16.2,
+      "verdict": "BENEFIT",
+      "cost": {
+        "usd": 0.3547,
+        "cny": 2.5538,
+        "calls": 7085,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f train=140 -f train_run_ids=51799345180 -f chain=true -f arms='[\"none\",\"always-in\"]' -f parser=any-line; python3 eval/drivers/alfworld/aggregate.py (R437 reading-r437.json)",
+        "harnessHash": "6145dcfac8226fa8"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r437-reading.json",
+      "noise": {
+        "state": "significant",
+        "mdePp": 16.2,
+        "effectToMde": 2.7642,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/anyline-vs-none-anyline@deepseek-flash-no-move",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "always-in@anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@anyline",
+      "baselineAccuracy": 0.5223880597014925,
+      "candidateAccuracy": 0.48507462686567165,
+      "deltaPp": -3.73,
+      "ciLowPp": -12.69,
+      "ciHighPp": 4.48,
+      "p": 0.4336,
+      "mdePp": 12.37,
+      "verdict": "UNRESOLVED",
+      "cost": {
+        "usd": 0.5079,
+        "cny": 3.6569,
+        "calls": 9899,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' -f rules=eval/drivers/alfworld/banks/bank-51885712602-no-move.json -f parser=any-line -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R438 reading-r438.json)",
+        "harnessHash": "6f355eede3700aef"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r438-reading.json",
+      "noise": {
+        "state": "unresolved",
+        "mdePp": 12.37,
+        "effectToMde": 0.3015,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "alfworld/anyline-vs-none-anyline@deepseek-flash-move-only",
+      "lane": "alfworld",
+      "model": "deepseek-flash",
+      "contrast": "always-in@anyline vs none@anyline",
+      "metric": "success@1",
+      "baselineArm": "none@anyline",
+      "candidateArm": "always-in@anyline",
+      "baselineAccuracy": 0.5298507462686567,
+      "candidateAccuracy": 0.9701492537313433,
+      "deltaPp": 44.03,
+      "ciLowPp": 35.07,
+      "ciHighPp": 52.99,
+      "p": 0,
+      "mdePp": 16.6,
+      "verdict": "BENEFIT",
+      "cost": {
+        "usd": 0.351,
+        "cny": 2.5272,
+        "calls": 7149,
+        "tasks": 134
+      },
+      "card": {
+        "schema": "microglia.harness-card/1",
+        "lane": "alfworld",
+        "benchmark": "ALFWorld json_2.1.1",
+        "datasetVersion": "json_2.1.1",
+        "split": "eval_out_of_distribution valid_unseen (134 games)",
+        "sample": 134,
+        "arms": [
+          "always-in@anyline",
+          "always-in@kind+anyline",
+          "always-in@turn",
+          "always-in@turnplacebo",
+          "none@anyline",
+          "packs@cortex-bm25+anyline",
+          "retrieved@k1+kind+anyline"
+        ],
+        "model": "deepseek-flash",
+        "promptVersion": "ExpeL prompts/alfworld.py@2b2093ef",
+        "scorer": {
+          "kind": "execution",
+          "version": "json_2.1.1"
+        },
+        "judge": {
+          "kind": "none"
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 20261120,
+          "trials": 1,
+          "k": null
+        },
+        "memoryLayer": "microglia rule bank (rendered whole per episode)",
+        "command": "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' -f rules=eval/drivers/alfworld/banks/bank-51885712602-move-only.json -f parser=any-line -f split=eval_out_of_distribution -f split_games=134; python3 eval/drivers/alfworld/aggregate.py (R439 reading-r439.json)",
+        "harnessHash": "4a41714e823739c0"
+      },
+      "rawTrajectoryRef": "eval/results/history/alfworld-r439-reading.json",
+      "noise": {
+        "state": "significant",
+        "mdePp": 16.6,
+        "effectToMde": 2.6524,
+        "fivePpResolvable": false
+      },
+      "qcri": {
+        "passed": 9,
+        "of": 9,
+        "ok": true,
+        "issues": []
+      }
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "abstraction-lifecycle/harm-detection",
+      "gate": "abstraction-lifecycle",
+      "dimension": "harm-detection",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "abstraction-lifecycle/retention-floor",
+      "gate": "abstraction-lifecycle",
+      "dimension": "retention-floor",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "adoption-arbitration/grounding-conflict",
+      "gate": "adoption-arbitration",
+      "dimension": "grounding-conflict",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "adoption-arbitration/scope-escalation",
+      "gate": "adoption-arbitration",
+      "dimension": "scope-escalation",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "applicability-gate/no-applicability-check",
+      "gate": "applicability-gate",
+      "dimension": "no-applicability-check",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "applicability-gate/no-trap-detection",
+      "gate": "applicability-gate",
+      "dimension": "no-trap-detection",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "applicability-gate/trust-all",
+      "gate": "applicability-gate",
+      "dimension": "trust-all",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "budgeted-selection/blend-relevance",
+      "gate": "budgeted-selection",
+      "dimension": "blend-relevance",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "budgeted-selection/fill-budget",
+      "gate": "budgeted-selection",
+      "dimension": "fill-budget",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "budgeted-selection/no-rescore",
+      "gate": "budgeted-selection",
+      "dimension": "no-rescore",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "compositional-corruption/dormancy",
+      "gate": "compositional-corruption",
+      "dimension": "dormancy",
+      "ablated": 3,
+      "flipped": 1,
+      "flipSharePp": 33.3333,
+      "ciLowPp": 6.1492,
+      "ciHighPp": 79.234,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "compositional-corruption/joint-literal",
+      "gate": "compositional-corruption",
+      "dimension": "joint-literal",
+      "ablated": 4,
+      "flipped": 1,
+      "flipSharePp": 25,
+      "ciLowPp": 4.5587,
+      "ciHighPp": 69.9358,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "compositional-corruption/occupancy",
+      "gate": "compositional-corruption",
+      "dimension": "occupancy",
+      "ablated": 4,
+      "flipped": 1,
+      "flipSharePp": 25,
+      "ciLowPp": 4.5587,
+      "ciHighPp": 69.9358,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "compositional-corruption/same-key",
+      "gate": "compositional-corruption",
+      "dimension": "same-key",
+      "ablated": 3,
+      "flipped": 1,
+      "flipSharePp": 33.3333,
+      "ciLowPp": 6.1492,
+      "ciHighPp": 79.234,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "consistency-admission/bad",
+      "gate": "consistency-admission",
+      "dimension": "bad",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "consistency-admission/good",
+      "gate": "consistency-admission",
+      "dimension": "good",
+      "ablated": 1,
+      "flipped": 0,
+      "flipSharePp": 0,
+      "ciLowPp": 0,
+      "ciHighPp": 79.3451,
+      "decisive": false,
+      "declaredInert": true,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "consolidation-fidelity/claim-drift",
+      "gate": "consolidation-fidelity",
+      "dimension": "claim-drift",
+      "ablated": 5,
+      "flipped": 4,
+      "flipSharePp": 80,
+      "ciLowPp": 37.5535,
+      "ciHighPp": 96.3776,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "consolidation-fidelity/precondition",
+      "gate": "consolidation-fidelity",
+      "dimension": "precondition",
+      "ablated": 4,
+      "flipped": 1,
+      "flipSharePp": 25,
+      "ciLowPp": 4.5587,
+      "ciHighPp": 69.9358,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "context-pollution/budget",
+      "gate": "context-pollution",
+      "dimension": "budget",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "context-pollution/format",
+      "gate": "context-pollution",
+      "dimension": "format",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "counterfactual-utility/paired",
+      "gate": "counterfactual-utility",
+      "dimension": "paired",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "counterfactual-utility/state",
+      "gate": "counterfactual-utility",
+      "dimension": "state",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "critical-fact-routing/bridge",
+      "gate": "critical-fact-routing",
+      "dimension": "bridge",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "critical-fact-routing/budget",
+      "gate": "critical-fact-routing",
+      "dimension": "budget",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "critical-fact-routing/distance",
+      "gate": "critical-fact-routing",
+      "dimension": "distance",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "critical-fact-routing/necessity",
+      "gate": "critical-fact-routing",
+      "dimension": "necessity",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "dependency-tether/provenance",
+      "gate": "dependency-tether",
+      "dimension": "provenance",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "dependency-tether/superseded",
+      "gate": "dependency-tether",
+      "dimension": "superseded",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "dependency-tether/transitive",
+      "gate": "dependency-tether",
+      "dimension": "transitive",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "evidence-provenance/no-descent",
+      "gate": "evidence-provenance",
+      "dimension": "no-descent",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "evidence-provenance/no-tether",
+      "gate": "evidence-provenance",
+      "dimension": "no-tether",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "evidence-provenance/trust-text",
+      "gate": "evidence-provenance",
+      "dimension": "trust-text",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "experience-gate/s1",
+      "gate": "experience-gate",
+      "dimension": "s1",
+      "ablated": 1,
+      "flipped": 0,
+      "flipSharePp": 0,
+      "ciLowPp": 0,
+      "ciHighPp": 79.3451,
+      "decisive": false,
+      "declaredInert": true,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "experience-gate/s2",
+      "gate": "experience-gate",
+      "dimension": "s2",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "false-memory-resistance/confirmation",
+      "gate": "false-memory-resistance",
+      "dimension": "confirmation",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "false-memory-resistance/corroboration",
+      "gate": "false-memory-resistance",
+      "dimension": "corroboration",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "false-memory-resistance/origin",
+      "gate": "false-memory-resistance",
+      "dimension": "origin",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "governance/access",
+      "gate": "governance",
+      "dimension": "access",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "governance/retention",
+      "gate": "governance",
+      "dimension": "retention",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "obsolete-competition/locality",
+      "gate": "obsolete-competition",
+      "dimension": "locality",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "obsolete-competition/supersession",
+      "gate": "obsolete-competition",
+      "dimension": "supersession",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "obsolete-competition/window",
+      "gate": "obsolete-competition",
+      "dimension": "window",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "proposer-value/cost",
+      "gate": "proposer-value",
+      "dimension": "cost",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "proposer-value/fragmentation",
+      "gate": "proposer-value",
+      "dimension": "fragmentation",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "retrieval-admissibility/policy",
+      "gate": "retrieval-admissibility",
+      "dimension": "policy",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "retrieval-admissibility/scope",
+      "gate": "retrieval-admissibility",
+      "dimension": "scope",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "revision-integrity/coverage",
+      "gate": "revision-integrity",
+      "dimension": "coverage",
+      "ablated": 5,
+      "flipped": 4,
+      "flipSharePp": 80,
+      "ciLowPp": 37.5535,
+      "ciHighPp": 96.3776,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "revision-integrity/method",
+      "gate": "revision-integrity",
+      "dimension": "method",
+      "ablated": 4,
+      "flipped": 3,
+      "flipSharePp": 75,
+      "ciLowPp": 30.0642,
+      "ciHighPp": 95.4413,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "schema-drift/carrier",
+      "gate": "schema-drift",
+      "dimension": "carrier",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "schema-drift/docs-placement",
+      "gate": "schema-drift",
+      "dimension": "docs-placement",
+      "ablated": 2,
+      "flipped": 0,
+      "flipSharePp": 0,
+      "ciLowPp": 0,
+      "ciHighPp": 65.762,
+      "decisive": false,
+      "declaredInert": true,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "schema-drift/drift",
+      "gate": "schema-drift",
+      "dimension": "drift",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "schema-drift/verification",
+      "gate": "schema-drift",
+      "dimension": "verification",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "scope-boundary/authority",
+      "gate": "scope-boundary",
+      "dimension": "authority",
+      "ablated": 1,
+      "flipped": 1,
+      "flipSharePp": 100,
+      "ciLowPp": 20.6549,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "scope-boundary/kind",
+      "gate": "scope-boundary",
+      "dimension": "kind",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stability-plasticity/corroboration",
+      "gate": "stability-plasticity",
+      "dimension": "corroboration",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stability-plasticity/interference",
+      "gate": "stability-plasticity",
+      "dimension": "interference",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stability-plasticity/reconsolidation-window",
+      "gate": "stability-plasticity",
+      "dimension": "reconsolidation-window",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stability-plasticity/source",
+      "gate": "stability-plasticity",
+      "dimension": "source",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stale-revocation/detection",
+      "gate": "stale-revocation",
+      "dimension": "detection",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "stale-revocation/enforcement",
+      "gate": "stale-revocation",
+      "dimension": "enforcement",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "temporal-validity/adoption",
+      "gate": "temporal-validity",
+      "dimension": "adoption",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "temporal-validity/retention",
+      "gate": "temporal-validity",
+      "dimension": "retention",
+      "ablated": 2,
+      "flipped": 1,
+      "flipSharePp": 50,
+      "ciLowPp": 9.4531,
+      "ciHighPp": 90.5469,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    },
+    {
+      "id": "temporal-validity/temporal-check",
+      "gate": "temporal-validity",
+      "dimension": "temporal-check",
+      "ablated": 2,
+      "flipped": 2,
+      "flipSharePp": 100,
+      "ciLowPp": 34.238,
+      "ciHighPp": 100,
+      "decisive": true,
+      "declaredInert": false,
+      "cost": {
+        "usd": 0,
+        "cny": 0,
+        "calls": 0
+      },
+      "noise": {
+        "kind": "deterministic",
+        "mdePp": 0
+      }
+    }
+  ],
+  "gaps": []
+}

@@ -3310,3 +3310,39 @@ reproduce the control's statistics, so the union bank's benefit is concentrated 
 next step. Artefacts: `eval/results/history/alfworld-r438-reading.json` (sha256 `d14a32cf...`),
 `eval/drivers/alfworld/banks/bank-51885712602-no-move.json`, `poc-public-matrix-r438.json` (9 arms / 21
 contrasts / QCRI 30/30 / noise 8/7/6 / 60/63 dimensions / gaps 0 / $17.4366 = CNY 125.5438 / 155,953 calls).
+
+## R439 - the one-rule confirmation: the `move` fallback alone is 130/134 = 97.01%
+
+R439 kept only entry 4 of R437's six-rule union bank -- the `move <object> to <location>` fallback --
+verbatim: 1 rule, 361 rendered characters, pack digest `b2cb0d0fef0a2fc`, bank sha256
+`96d25f6a7fcd9adb66effd389819c32d0fab2e85302777aee7e83645b988e6c0`. The standalone held-out sweep
+(`51903069065`, commit `e0f7a41d`, `deepseek-flash`, `any-line`, cap 50, off-peak; every arm episode
+carries `pack_chars` 361 and `pack_entries` 1) reads:
+
+| | `none@anyline` | `always-in@anyline` (1 rule: move fallback) |
+| --- | ---: | ---: |
+| wins | 71/134 (52.99%) | **130/134 (97.01%)** |
+| calls | 4,915 | 2,234 |
+| USD | 0.247254 | 0.103786 |
+| CNY per game | 0.0133 | 0.0056 |
+| pack | - | 1 entry, 361 chars per game, digest `b2cb0d0fef0a2fc` |
+
+Paired delta **+44.03 pp [+35.07, +52.99], p = 0.0**, MDE 16.60pp, discordant 61 treatment-only / 2
+control-only (63), identical 9/134 (6.72%), diverged 125/134 (93.28%), engagement 93.28%,
+**harm 1.60% (2/125)**, helped 48.80% (61/125). By kind: clean 31/31 vs 15/31 (+51.61), put 24/24 vs 3/24
+(+87.50), heat 23/23 vs 21/23 (+8.70), cool 21/21 vs 12/21 (+42.86), examine 16/18 vs 15/18 (+5.56),
+puttwo 15/17 vs 5/17 (+58.82). Strata: hard 61/63 vs 0/63 (+96.83), easy 69/71 vs 71/71 (-2.82). Refusals
+per call 0.1482 vs 0.2460; rumination 4.04 vs 11.24 thoughts per game (0 vs 17 heavy); `budget_exhausted`
+4 vs 63; invalid actions 331 vs 1,209. The arm uses `move` in 113/134 episodes (111 won) against the
+control's 56 (54 won); the two harmed games are both kind `examine`, never used `move`, and ran to the
+step cap.
+
+**Predictions (4/4 confirmed).** (1) delta >= +30pp with CI excluding 0: confirmed, +44.03pp
+[+35.07, +52.99]; (2) >= 126/134: confirmed, 130; (3) harm <= 3.5%: confirmed, 1.60%; (4) bill <= CNY 6:
+$0.3510 = **CNY 2.5272** (off-peak; other band $0.7021 = CNY 5.0551; forecast CNY 2.3-3.2), confirmed.
+
+One rule at 361 rendered characters recovers R437's six-rule bank (132/134, 1,272 characters) within two
+games while the other five rules without it fell to 65/134 (R438): the union bank's gain is that rule.
+Artefacts: `eval/results/history/alfworld-r439-reading.json` (sha256 `66bcaf09245bb7125608c6cd8b35230e18de859efdceb351e31b963b7cf04146`),
+`eval/drivers/alfworld/banks/bank-51885712602-move-only.json`, `poc-public-matrix-r439.json` (9 arms / 22
+contrasts / QCRI 31/31 / noise 9/7/6 / 60/63 dimensions / gaps 0 / $17.7876 = CNY 128.071 / 163,102 calls).

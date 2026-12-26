@@ -131,6 +131,16 @@
       "round": "R438",
       "games": 134,
       "p": 0.4336
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51885712602-move-only.json",
+      "rendered_chars": 361,
+      "delta_pp": 44.03,
+      "quantity": "single-rule bank vs no bank, one dispatch",
+      "comparison": "R437's union bank entry 4 alone (the move <object> to <location> fallback) rendered whole against `none`, R439, 134 held-out games on deepseek-flash, 61 against 2 discordant, p = 0.0; the six-rule bank was 132/134 and the five-rule ablated bank 65/134",
+      "round": "R439",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

@@ -6329,3 +6329,12 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   (5 rules, 1,104 rendered characters, bank digest `99ef3b09378a98e3`, pack digest `5e32cf107d47d239`).
 - **`-no-move` row suffix** - the public-matrix id suffix for the R438 contrast
   (`alfworld/anyline-vs-none-anyline@deepseek-flash-no-move`); its card key carries `|no-move`.
+
+## R439 terms
+
+- **one-rule confirmation** - keeping exactly one entry of a distilled bank (here R437's fourth, the
+  `move <object> to <location>` fallback) and re-pairing it with its own control on the held-out split.
+- **`bank-51885712602-move-only.json`** - the R439 one-rule bank: R437's entry 4 alone (1 rule, 361
+  rendered characters, runtime bank digest `89894f4d`, pack digest `b2cb0d0fef0a2fc`).
+- **`-move-only` row suffix** - the public-matrix id suffix for the R439 contrast
+  (`alfworld/anyline-vs-none-anyline@deepseek-flash-move-only`); its card key carries `|move-only`.
