@@ -4306,3 +4306,51 @@ applied to any arm.
 `packages/microglia/src/eval/bin/alfworld-harm-census.ts`, `alfworld-harm-census.test.ts` (20),
 `alfworld-harm-census-bin.test.ts` (7), `package.json` (`eval:alfworld-harm-census` in the check
 chain), `.github/workflows/host-arms.yml` (check + two grep assertions).
+
+# R436 — the compact form from the same 69 wins: re-distilling the R430 pass and pairing it with its control
+
+**Registered** 26 Dec, before the dispatch. R435's post hoc census left one mechanism sentence on the record:
+the negative memory effect in R434 was not "memory" as such but the **worked-example form** in the tail of
+slow-but-solvable games — the R426 distilled four-rule bank (1,312 rendered characters, win built from ten
+critique calls) harmed 0 of 129 diverged games and won 132/134, while whole winning transcripts (mean 3,591
+characters, zero build calls) harmed 6.40% and won 120/134, and four heat harms turned on one 1,957-character
+transcript that ended before the placement it was supposed to teach. That census was descriptive and
+cross-dispatch. R436 is the registered confirmation it asked for, and it removes the pool confound as well:
+it distils a rule bank from the **same 140-game `valid_seen` pass whose 69 winning transcripts are the
+episodic bank** (`bank-experience-51799345180.json`), then pairs the compact bank with its own control on
+the 134 held-out games in one dispatch.
+
+**Why the same pool matters.** R426's bank came from another training pass (run `44754440122`, 76 wins) and
+R434's episodic bank from run `51799345180` (69 wins): the R435 form contrast differed in form *and* in the
+episodes it summarised, so a reader could always attribute the difference to the pass. This round re-reads
+the already-paid slices of `51799345180` with `--bank-only` and `--train-run-ids` (no game is re-driven,
+no training dollar is spent twice): one pass, two renderings — distilled rules (this sweep) against verbatim
+transcripts (R434's `packs@cortex-bm25+anyline`).
+
+**Design.** One chained dispatch without a fresh training pass:
+`--train 140 --bank-only true --train-run-ids 51799345180 --chain true --arms '["none","always-in"]' --parser any-line`.
+`distill.py` at its registered settings (cap 20, `success_critique_num` 8, identity `substring`, model
+`deepseek-flash`, prompt `all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2`, all kinds), one critique per
+chunk of eight over the 69 wins (9 calls), then a two-arm sweep on `eval_out_of_distribution` (134 games,
+`any-line`, `max_steps` 50, off-peak) with the bank taken from this run's own artefact. No hand rule, no
+bank in the repository, no new code path.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | paired `always-in − none` >= +30 pp and the 95% CI excludes 0 | the interval covers 0: the compact bank from this pool does not replicate |
+| 2 | `always-in` wins >= 126/134, at least 6 games above the same-pool episodic pack (120/134, R434) | <= 123/134: fewer than 4 games above, compact form is not resolved better at this n |
+| 3 | harm share <= 3.5% (<= 4 of the diverged games), at most half the episodic pack's 6.40% | > 3.5%: the compact rendering does not cure the tail harm |
+| 4 | the whole dispatch (distil + sweep) bills <= CNY 10, forecast <= CNY 5 | > CNY 10 |
+
+**What it cannot say.** ① The form contrast in predictions 2 and 3 compares this dispatch against R434's
+episodic arm, which is a **cross-dispatch** row (the control moved 69 -> 74 wins between R430 and R434);
+only prediction 1 is a paired contrast, so a confirmation is "compact better than episodic at this n on
+a different dispatch", not a mixed-model estimate; ② the critique draw is not bit-deterministic, so the
+number of rules and their wording are a new draw even over the same wins; ③ `valid_seen` has one attempt
+per task, so the competitor's failure-contrast pass is still absent; ④ temperature zero is not bit-exact,
+so the sweep's games are one draw per arm.
+
+**Ceiling.** <= CNY 10 (forecast CNY 3.5-4.5: 9 critique calls at R426's own wording, then 2 arms x 134
+games at R426's per-arm rates).
