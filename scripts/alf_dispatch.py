@@ -95,6 +95,10 @@ def parser():
     # workflow input (`distill_mode`) because the workflow is at GitHub's 25-input cap.
     result.add_argument("--distill-kinds", dest="distill_kinds", default="")
     result.add_argument("--distill-contrast", dest="distill_contrast", action="store_true")
+    # R441: the bank the contrast pass refines. ExpeL's compare template takes the current list as EXISTING
+    # RULES; seeding it with a scored bank turns the round from extraction into refinement. Like the other two
+    # distillation switches it travels inside `distill_mode`, because the workflow is at GitHub's 25-input cap.
+    result.add_argument("--distill-seed", dest="distill_seed", default="")
     # The sweep's arm list, its retrieval budget and its read-time gate. They are dispatch flags rather
     # than file edits because the three contrasts still owed differ from the registered sweep in exactly
     # these strings, and a contrast that has to be typed into a file is a contrast nobody runs twice.
@@ -219,6 +223,27 @@ def check(arguments, tree=None):
             raise Refused("--bank-only drives no slice, so --train-shards would name games nobody drives")
     if arguments.distill_contrast and not arguments.train:
         raise Refused("--distill-contrast distils a bank, so it needs --train (or --bank-only) to build one")
+    if arguments.distill_seed:
+        if not arguments.train:
+            raise Refused("--distill-seed seeds a bank build, so it needs --train (or --bank-only) to build one")
+        if not arguments.distill_contrast:
+            raise Refused("--distill-seed seeds the contrast critique, so it needs --distill-contrast")
+        if "+" in arguments.distill_seed:
+            raise Refused("--distill-seed travels inside the distill_mode input, so its path may not contain '+'")
+        if tree is not None and not os.path.isabs(arguments.distill_seed):
+            candidate = Path(tree) / arguments.distill_seed
+            if not candidate.is_file():
+                beside_the_driver = Path(tree) / "eval" / "drivers" / "alfworld" / arguments.distill_seed
+                hint = (
+                    f"; the same path inside the lane is eval/drivers/alfworld/{arguments.distill_seed}"
+                    if beside_the_driver.is_file()
+                    else ""
+                )
+                raise Refused(
+                    f"--distill-seed {arguments.distill_seed} is not a file in this tree (it resolves to "
+                    f"{candidate}); the workflow runs from the repository root rather than from the lane's own "
+                    f"directory{hint}"
+                )
     if arguments.distill_kinds:
         if not arguments.train:
             raise Refused("--distill-kinds filters the bank, so it needs --train (or --bank-only) to build one")
@@ -418,12 +443,14 @@ def check(arguments, tree=None):
 
 
 def distill_mode_of(arguments) -> str:
-    """The one workflow input that carries both distillation switches, empty when neither is named."""
+    """The one workflow input that carries all three distillation switches, empty when none is named."""
     parts: "list[str]" = []
     if arguments.distill_contrast:
         parts.append("contrast")
     if arguments.distill_kinds:
         parts.append("kinds=" + ",".join(item.strip() for item in arguments.distill_kinds.split(",") if item.strip()))
+    if arguments.distill_seed:
+        parts.append("seed=" + arguments.distill_seed)
     return "+".join(parts)
 
 

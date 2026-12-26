@@ -4809,3 +4809,54 @@ repository, no skipped tests.
 
 **Cost.** This round paid **CNY 2.7622** (distill CNY 0.3336 + sweep CNY 2.4286); cumulative success-record
 **CNY 226.9025**; cash including the R434 failed dispatch **CNY 229.7306**.
+
+
+# R441 — the seeded refinement: ExpeL's compare critique refining the union bank on the `puttwo` residual failures
+
+**Registered** 26 Dec, before the dispatch. R440 ran the compare critique from an **empty** list, which is
+ExpeL's extraction pass: 14 rules from 56 contrasts reached 130/134 = 97.01%, tying the one-rule `move`
+bank and staying two games under R437's six-rule union (132/134 = 98.51%). The competition's critique
+template takes the current rules as `EXISTING RULES` and returns `AGREE/EDIT/REMOVE/ADD` operations that
+refine that list; R441 is that refinement pass, seeded with the union bank and aimed at the only class
+where the union still loses: `puttwo` (two of the union's two failures are `pick_two_obj_and_place`,
+KeyChain into Safe, both failing on the `put` phrasing). The registered question is whether the failed
+`puttwo` trajectories add one executable rule to the bank that is already best (132/134) instead of
+rewriting a list from nothing.
+
+**Design.** Re-use the two paid training passes (`51799345180`, `51885712602`; 140 `valid_seen` games,
+union 84 wins, 56 failures; `puttwo` failures = 14). With `--contrast --kinds puttwo` the successes and
+failures are both filtered to `puttwo`, so each of the 14 failures is paired with a same-kind win (sorted by
+game, cycled) and the pair is critiqued once with the competitor's `compare_existing_rules` prompt verbatim
+(`LeapLabTHU/ExpeL@e41ec9a2`), with `--seed-bank eval/drivers/alfworld/banks/bank-51885712602.json` (R437's
+six-rule union bank, 1,272 rendered chars, sha256 `9a397257…b147681`) loaded as `EXISTING
+RULES` with its votes retained; cap 20, identity substring, one call per pair. Chained dispatch, no training:
+
+`gh workflow run alfworld.yml -f train=140 -f bank_only=true -f train_run_ids=51799345180,51885712602 -f chain=true -f distill_mode='contrast+kinds=puttwo+seed=eval/drivers/alfworld/banks/bank-51885712602.json' -f arms='["none","always-in"]' -f parser=any-line`
+
+(`--distill-seed` plus `--distill-contrast` plus `--distill-kinds puttwo` on `alf_dispatch.py`; all three
+switches travel in the one `distill_mode` input because the workflow sits at GitHub's 25-input cap, and the
+workflow splits on `+`.) The sweep pairs `always-in@anyline` (the refined bank) against `none@anyline` on
+the 134 held-out games (`eval_out_of_distribution`, cap 50, off-peak). The written bank is committed from
+the run's artifact before the sweep is read.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | the refine pass keeps the seed: all six seed rules survive in the written bank, and at least one operation lands on them (a seed rule edited, removed, or a new rule added) | any seed rule is culled, or the written bank equals the seed (no operation applied) |
+| 2 | written bank: 6-12 entries and <= 2,500 rendered characters | > 12 entries or > 2,500 rendered chars |
+| 3 | paired `always-in − none` >= +30 pp and the 95% CI excludes 0 | interval covers 0 or delta < +30 pp |
+| 4 | `always-in` wins >= 132/134 (98.51%): the refined bank is no worse than the bank it refines | <= 131/134 |
+| 5 | harm share <= 2.5% of the diverged games | > 2.5% |
+| 6 | whole round (14 contrast critiques + 2-arm sweep) bills <= CNY 6, forecast CNY 2.5-3.5 | > CNY 6 |
+
+**What it cannot say.** ① The sweep pairs the refined bank against its own `none`; the comparison against
+R437's 132/134 is across dispatches and cannot be paired, so a tie or a one-to-two-game difference is
+descriptive rather than a tested delta. ② The refine pass is registered as the mechanism allows it: if the
+critic removes or edits the `move` fallback the round reports that bank and the harm it causes rather than
+protecting the rule. ③ One failure per double-failure `puttwo` game (earliest sorted slice), 14 critiques,
+cap 20, substring identity. ④ The seed carries the votes R437's distill gave it. ⑤ Temperature zero is not
+bit-exact.
+
+**Ceiling.** <= CNY 6 (forecast CNY 2.5-3.5: 14 puttwo contrast prompts ~CNY 0.3 worst case at the rate
+card, sweep 2 arms x 134 at R440's per-arm cost ~CNY 2.4-3.1).

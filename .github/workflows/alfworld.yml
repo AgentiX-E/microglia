@@ -112,7 +112,7 @@ on:
         required: false
         default: ''
       distill_mode:
-        description: 'how the bank is distilled: empty uses every won episode; kinds=put,cool keeps those kinds; contrast pairs failures with same-kind wins via ExpeL''s compare prompt (contrast+kinds=... combines them)'
+        description: 'how the bank is distilled: empty uses every won episode; kinds=put,cool keeps those kinds; contrast pairs failures with same-kind wins via ExpeL''s compare prompt; seed=<bank path> refines that bank instead of writing the list from scratch (contrast+kinds=...+seed=... combines them)'
         required: false
         default: ''
       split:
@@ -743,11 +743,18 @@ jobs:
           # `kinds=<a,b>` names the kinds the success path distils from.
           KINDS=""
           CONTRAST=""
+          SEED=""
           case "${MODE}" in
             *contrast*) CONTRAST="true" ;;
           esac
           case "${MODE}" in
             *kinds=*) KINDS="${MODE#*kinds=}"; KINDS="${KINDS%%+*}" ;;
+          esac
+          # R441: the bank the contrast critique refines. Every switch travels in the one `distill_mode` input
+          # because GitHub refuses a workflow with more than 25 `workflow_dispatch` inputs and this file is at
+          # the cap; `+` separates them, so the dispatcher refuses a seed path that contains one.
+          case "${MODE}" in
+            *seed=*) SEED="${MODE#*seed=}"; SEED="${SEED%%+*}" ;;
           esac
           # `--kinds` is empty for the registered bank and names task kinds for the control the placebo could not
           # build: the same shape and a different vocabulary. Run `44763220821` earned the bank's delta with the
@@ -762,6 +769,9 @@ jobs:
           )
           if [ "${CONTRAST}" = "true" ]; then
             args+=(--contrast)
+          fi
+          if [ -n "${SEED}" ]; then
+            args+=(--seed-bank "${SEED}")
           fi
           python eval/drivers/alfworld/distill.py "${args[@]}" | tee "$RUNNER_TEMP/bank.log"
 

@@ -40,6 +40,7 @@ Exit codes are the report: 0 the bank was written, 1 the lane cannot report one.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -306,6 +307,40 @@ def validate_bank(payload: dict) -> "list[str]":
     if isinstance(cap, int) and len(entries) > cap + OVERFLOW_MARGIN:
         defects.append(f"{len(entries)} entries exceed the cap of {cap} by more than {OVERFLOW_MARGIN}")
     return defects
+
+
+def seed_bank(path: str) -> "tuple[list[dict], dict]":
+    """The rules a contrast critique starts from, with the provenance a refined bank records for them.
+
+    ExpeL's compare pass reads the current list as EXISTING RULES and returns operations that refine it: an
+    empty list is the extraction pass (R440), a scored bank is the refinement pass (R441). The seed is held
+    to `validate_bank`'s contract before a critique is paid for, because a seed a dispatch would refuse is a
+    round that spends money on a bank that cannot be written. `text_chars` counts the rule text alone (the
+    header and numbering a pack adds are `pack_chars` in the sweep, a different measure). Votes are required rather than defaulted: the
+    refinement arithmetic reads them (`AGREE` adds one, `REMOVE` subtracts), so a seed without them is not
+    the list either neighbour would produce.
+    """
+    source = Path(path)
+    if not source.is_file():
+        driver.fail(f"--seed-bank names {path}, which is not a file")
+    raw = source.read_bytes()
+    payload = json.loads(raw.decode("utf-8"))
+    defects = validate_bank(payload)
+    if defects:
+        driver.fail(f"--seed-bank {path} is not a bank a dispatch could read: " + "; ".join(defects))
+    entries: "list[dict]" = []
+    for entry in payload["entries"]:
+        seeded = {"text": entry["text"], "votes": entry["votes"]}
+        if entry.get("kinds"):
+            seeded["kinds"] = list(entry["kinds"])
+        entries.append(seeded)
+    info = {
+        "bank": source.name,
+        "entries": len(entries),
+        "text_chars": sum(len(entry["text"]) for entry in renderable(entries, payload.get("cap"))),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+    }
+    return entries, info
 
 
 def bank_length(payload: dict) -> int:
@@ -690,15 +725,21 @@ def build_contrast_bank(
     identity: str = "substring",
     trace: int = 0,
     chat_fn=None,
+    seed: "list[dict] | None" = None,
 ) -> dict:
-    """One compare critique per pair, feeding the list back in, and report what each reply did to it."""
+    """One compare critique per pair, feeding the list back in, and report what each reply did to it.
+
+    `seed` starts the list at an existing bank (the refinement pass); empty starts it at nothing (the
+    extraction pass R440 ran). The peak is measured from the seed, because a list that begins at six rules
+    has already spent six of the cap.
+    """
     caller = chat_fn or driver.chat
-    bank: "list[dict]" = []
+    bank: "list[dict]" = [dict(entry) for entry in (seed or [])]
     stats = {
         "applied": 0,
         "rejected": 0,
         "culled": 0,
-        "peak": 0,
+        "peak": len(bank),
         "empty_replies": 0,
         "operations": 0,
         "retries": 0,
@@ -761,11 +802,18 @@ def main() -> int:
         action="store_true",
         help="distil from success/failure contrasts with the competitor's compare prompt instead of successes alone",
     )
+    parser.add_argument(
+        "--seed-bank",
+        default="",
+        help="a bank the contrast pass refines as EXISTING RULES instead of writing the list from scratch (needs --contrast)",
+    )
     arguments = parser.parse_args()
 
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if api_key == "":
         driver.fail("distillation needs DEEPSEEK_API_KEY; there is no offline bank")
+    if arguments.seed_bank and not arguments.contrast:
+        driver.fail("--seed-bank seeds the contrast critique, so it needs --contrast")
 
     files = [Path(path) for path in arguments.episodes]
     covered = tiled(files, arguments.expect_games)
@@ -774,7 +822,11 @@ def main() -> int:
         driver.fail("no won episode carried a trajectory, so there is nothing to distil from")
 
     contrast: "dict | None" = None
+    seed_info: "dict | None" = None
     if arguments.contrast:
+        seed_entries: "list[dict]" = []
+        if arguments.seed_bank:
+            seed_entries, seed_info = seed_bank(arguments.seed_bank)
         lost = failures(files)
         if arguments.kinds:
             named = [item.strip() for item in arguments.kinds.split(",") if item.strip()]
@@ -787,6 +839,11 @@ def main() -> int:
             f"distilling from {len(pairs)} success/failure contrast(s) over {len(won)} won and {len(lost)} failed "
             f"episodes of {covered}, cap {arguments.cap}, identity {arguments.identity}"
         )
+        if seed_info:
+            print(
+                f"seeding the critique with {seed_info['entries']} rule(s) / {seed_info['text_chars']} text "
+                f"char(s) from {seed_info['bank']}"
+            )
         began = time.monotonic()
         result = build_contrast_bank(
             pairs,
@@ -796,6 +853,7 @@ def main() -> int:
             arguments.timeout,
             arguments.identity,
             arguments.trace,
+            seed=seed_entries,
         )
         elapsed = time.monotonic() - began
     else:
@@ -859,12 +917,18 @@ def main() -> int:
     if contrast:
         payload["source"].update(
             {
-                "mode": "kind-matched success/failure contrast",
+                "mode": (
+                    "kind-matched success/failure contrast seeded with an existing bank"
+                    if seed_info
+                    else "kind-matched success/failure contrast"
+                ),
                 "failures": contrast["failures"],
                 "successes": contrast["successes"],
                 "pairs": contrast["pairs"],
             }
         )
+        if seed_info:
+            payload["source"]["seed"] = seed_info
     defects = validate_bank(payload)
     if defects:
         driver.fail("the bank this run wrote is not one a dispatch could read: " + "; ".join(defects))

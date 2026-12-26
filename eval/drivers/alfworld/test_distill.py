@@ -16,7 +16,9 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import hashlib
 import os
+import shutil
 import sys
 import unittest
 import urllib.error
@@ -716,9 +718,6 @@ class CallerContractTest(unittest.TestCase):
         self.assertEqual(result["usage"]["prompt_tokens"], 900)
 
 
-if __name__ == "__main__":
-    unittest.main(verbosity=1)
-
 
 class ContrastPromptTest(unittest.TestCase):
     """The competitor's success/failure contrast, verbatim and with its own suffix rule."""
@@ -1038,3 +1037,259 @@ class ContrastMainTest(unittest.TestCase):
         finally:
             sys.argv = original
             only_wins.unlink(missing_ok=True)
+
+
+class SeedBankTest(unittest.TestCase):
+    """The bank a contrast critique starts from, and what `seed_bank` refuses before a call is paid for."""
+
+    def setUp(self):
+        self.dir = HERE / "seed-under-test"
+        self.dir.mkdir(exist_ok=True)
+
+    def tearDown(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def write_seed(self, entries, name: str = "seed.json") -> Path:
+        path = self.dir / name
+        path.write_text(json.dumps({"schema": distill.SCHEMA, "entries": entries, "cap": 20}), encoding="utf-8")
+        return path
+
+    def test_a_seed_bank_loads_its_rules_with_votes_length_and_hash(self):
+        path = self.write_seed(
+            [
+                {"text": "Open the safe first.", "votes": 4},
+                {"text": "Go to the receptacle before putting.", "votes": 2},
+            ]
+        )
+        entries, info = distill.seed_bank(str(path))
+        self.assertEqual(
+            [entry["text"] for entry in entries],
+            ["Open the safe first.", "Go to the receptacle before putting."],
+        )
+        self.assertEqual([entry["votes"] for entry in entries], [4, 2])
+        self.assertEqual(info["bank"], "seed.json")
+        self.assertEqual(info["entries"], 2)
+        self.assertEqual(info["text_chars"], len("Open the safe first.") + len("Go to the receptacle before putting."))
+        self.assertEqual(info["sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
+
+    def test_a_seeded_rule_keeps_its_kind_tags(self):
+        path = self.write_seed([{"text": "Open the safe first.", "votes": 3, "kinds": ["puttwo"]}])
+        entries, _ = distill.seed_bank(str(path))
+        self.assertEqual(entries[0]["kinds"], ["puttwo"])
+
+    def test_a_seed_a_dispatch_could_not_read_is_refused(self):
+        path = self.write_seed(
+            [
+                {"text": "Open the safe first.", "votes": 4},
+                {"text": "Open the safe first. Open the safe first.", "votes": 1},
+            ]
+        )
+        with self.assertRaises(SystemExit) as caught:
+            distill.seed_bank(str(path))
+        self.assertEqual(caught.exception.code, 1)
+
+    def test_a_missing_seed_file_is_refused(self):
+        with self.assertRaises(SystemExit) as caught:
+            distill.seed_bank(str(self.dir / "absent.json"))
+        self.assertEqual(caught.exception.code, 1)
+
+    def test_a_seed_rule_without_votes_is_refused_rather_than_defaulted(self):
+        path = self.write_seed([{"text": "Open the safe first."}])
+        with self.assertRaises(SystemExit) as caught:
+            distill.seed_bank(str(path))
+        self.assertEqual(caught.exception.code, 1)
+
+
+class ContrastSeedBuildTest(unittest.TestCase):
+    """The contrast pass fed a bank it already has: ExpeL's refine step, not its extraction step."""
+
+    def pairs(self, count: int) -> "list[dict]":
+        return [
+            {
+                "task": f"task {index}",
+                "success": {"gamefile": f"s{index}", "task_kind": "puttwo", "trajectory": f"success {index}"},
+                "failure": {"gamefile": f"f{index}", "task_kind": "puttwo", "trajectory": f"failure {index}"},
+                "kind": "puttwo",
+            }
+            for index in range(count)
+        ]
+
+    def script(self, replies):
+        remaining = list(replies)
+        seen = []
+
+        def chat(messages, model, api_key, timeout):
+            seen.append(messages)
+            return (
+                remaining.pop(0),
+                {"prompt_tokens": 1_000, "completion_tokens": 50, "prompt_cache_hit_tokens": 800, "prompt_cache_miss_tokens": 200},
+                0,
+            )
+
+        return chat, seen
+
+    def seed(self):
+        return [
+            {"text": "Open the safe first.", "votes": 4},
+            {"text": "Go to the receptacle before putting.", "votes": 2},
+        ]
+
+    def test_each_critique_reads_the_seed_rules_as_existing_rules(self):
+        chat, seen = self.script(["AGREE 1: Open the safe first."])
+        distill.build_contrast_bank(self.pairs(1), 20, "deepseek-flash", "k", 1.0, chat_fn=chat, seed=self.seed())
+        self.assertIn("1. Open the safe first.\n2. Go to the receptacle before putting.", seen[0][1]["content"])
+
+    def test_an_edit_lands_on_the_seed_rule_and_keeps_its_support(self):
+        chat, _ = self.script(["EDIT 2: Go to the receptacle before putting an object in it."])
+        result = distill.build_contrast_bank(
+            self.pairs(1), 20, "deepseek-flash", "k", 1.0, chat_fn=chat, seed=self.seed()
+        )
+        self.assertEqual(len(result["bank"]), 2)
+        by_text = {entry["text"]: entry["votes"] for entry in result["bank"]}
+        self.assertEqual(by_text["Open the safe first."], 4)
+        self.assertEqual(by_text["Go to the receptacle before putting an object in it."], 3)
+
+    def test_an_add_lands_beside_the_seed_rules(self):
+        chat, _ = self.script(["ADD 1: After taking the second object, go to the receptacle before putting it."])
+        result = distill.build_contrast_bank(
+            self.pairs(1), 20, "deepseek-flash", "k", 1.0, chat_fn=chat, seed=self.seed()
+        )
+        self.assertEqual(len(result["bank"]), 3)
+        self.assertEqual(
+            {entry["text"] for entry in result["bank"]},
+            {
+                "Open the safe first.",
+                "Go to the receptacle before putting.",
+                "After taking the second object, go to the receptacle before putting it.",
+            },
+        )
+
+    def test_the_peak_counts_the_seed_entries(self):
+        chat, _ = self.script(["ADD 1: After taking the second object, go to the receptacle before putting it."])
+        seed = [{"text": f"Seed rule number {index} is distinct.", "votes": 2} for index in range(24)]
+        result = distill.build_contrast_bank(self.pairs(1), 20, "deepseek-flash", "k", 1.0, chat_fn=chat, seed=seed)
+        self.assertEqual(result["stats"]["peak"], 25)
+
+
+class ContrastSeedMainTest(unittest.TestCase):
+    """`--contrast --seed-bank` writes the refined bank and names the bank that seeded it."""
+
+    def setUp(self):
+        self.out = HERE / "seeded-bank-under-test.json"
+        self.episodes = HERE / "seeded-episodes-under-test.json"
+        self.seed = HERE / "seed-main-under-test.json"
+        self.original_chat = driver.chat
+        self.key = os.environ.get("DEEPSEEK_API_KEY")
+
+    def tearDown(self):
+        driver.chat = self.original_chat
+        for path in (self.out, self.episodes, self.seed):
+            path.unlink(missing_ok=True)
+        if self.key is None:
+            os.environ.pop("DEEPSEEK_API_KEY", None)
+        else:
+            os.environ["DEEPSEEK_API_KEY"] = self.key
+
+    def episodes_with_puttwo_and_put(self) -> Path:
+        payload = {
+            "episodes": [
+                {
+                    "gamefile": "valid_seen/pick_two_obj_and_place-win-0/game.tw-pddl",
+                    "won": True,
+                    "task_kind": "puttwo",
+                    "trajectory": "Your task is to: put two soapbar in garbagecan.\n> go to garbagecan 1\nOK.",
+                },
+                {
+                    "gamefile": "valid_seen/pick_two_obj_and_place-fail-0/game.tw-pddl",
+                    "won": False,
+                    "task_kind": "puttwo",
+                    "trajectory": "Your task is to: put two soapbar in garbagecan.\n> put soapbar 2 in garbagecan 1\nNothing happens.",
+                },
+                {
+                    "gamefile": "valid_seen/pick_and_place-win-0/game.tw-pddl",
+                    "won": True,
+                    "task_kind": "put",
+                    "trajectory": "Your task is to: put a cup on the desk.\n> put cup 1 on desk 1\nOK.",
+                },
+                {
+                    "gamefile": "valid_seen/pick_and_place-fail-0/game.tw-pddl",
+                    "won": False,
+                    "task_kind": "put",
+                    "trajectory": "Your task is to: put a cup on the desk.\n> go to desk 1\nOK.",
+                },
+            ]
+        }
+        self.episodes.write_text(json.dumps(payload), encoding="utf-8")
+        return self.episodes
+
+    def run_main(self, argv):
+        original = sys.argv
+        sys.argv = ["distill.py"] + argv
+        try:
+            return distill.main()
+        finally:
+            sys.argv = original
+
+    def replies(self, *answers):
+        remaining = list(answers)
+        driver.chat = lambda messages, model, api_key, timeout: (
+            remaining.pop(0),
+            {"prompt_tokens": 1_000, "completion_tokens": 50, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 1_000},
+            0,
+        )
+
+    def test_a_seeded_puttwo_contrast_records_the_bank_it_refined(self):
+        os.environ["DEEPSEEK_API_KEY"] = "test-key"
+        self.seed.write_text(
+            json.dumps({"schema": distill.SCHEMA, "cap": 20, "entries": [{"text": "Open the safe first.", "votes": 4}]}),
+            encoding="utf-8",
+        )
+        self.replies("AGREE 1: Open the safe first.")
+        self.assertEqual(
+            self.run_main(
+                [
+                    "--episodes", str(self.episodes_with_puttwo_and_put()), "--contrast", "--kinds", "puttwo",
+                    "--seed-bank", str(self.seed), "--out", str(self.out),
+                ]
+            ),
+            0,
+        )
+        payload = json.loads(self.out.read_text(encoding="utf-8"))
+        source = payload["source"]
+        self.assertEqual(source["prompt"], "compare_existing_rules@LeapLabTHU/ExpeL:e41ec9a2")
+        self.assertEqual(source["mode"], "kind-matched success/failure contrast seeded with an existing bank")
+        self.assertEqual(source["seed"]["bank"], self.seed.name)
+        self.assertEqual(source["seed"]["entries"], 1)
+        self.assertEqual(source["seed"]["text_chars"], len("Open the safe first."))
+        self.assertEqual(source["pairs"], 1)
+        self.assertEqual(source["failures"], 1)
+        self.assertEqual([entry["text"] for entry in payload["entries"]], ["Open the safe first."])
+        self.assertEqual(payload["entries"][0]["votes"], 5)
+
+    def test_a_seed_without_contrast_is_refused(self):
+        os.environ["DEEPSEEK_API_KEY"] = "test-key"
+        self.seed.write_text(
+            json.dumps({"schema": distill.SCHEMA, "cap": 20, "entries": [{"text": "Open the safe first.", "votes": 4}]}),
+            encoding="utf-8",
+        )
+        with self.assertRaises(SystemExit) as caught:
+            self.run_main(
+                ["--episodes", str(self.episodes_with_puttwo_and_put()), "--seed-bank", str(self.seed), "--out", str(self.out)]
+            )
+        self.assertEqual(caught.exception.code, 1)
+
+    def test_a_missing_seed_is_refused_before_a_call(self):
+        os.environ["DEEPSEEK_API_KEY"] = "test-key"
+        driver.chat = lambda *args: self.fail("a missing seed must be refused before any call is paid for")
+        with self.assertRaises(SystemExit) as caught:
+            self.run_main(
+                [
+                    "--episodes", str(self.episodes_with_puttwo_and_put()), "--contrast",
+                    "--seed-bank", str(self.seed), "--out", str(self.out),
+                ]
+            )
+        self.assertEqual(caught.exception.code, 1)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

@@ -358,6 +358,72 @@ class PayloadTest(unittest.TestCase):
         inputs = lane.payload(arguments("--sweep", "true", "--rules", "b.json", "--arms", '["none","sham"]'))
         self.assertEqual(json.loads(inputs["arms"]), ["none", "sham"])
 
+    def test_a_seeded_contrast_bank_is_carried_in_the_distill_mode_input(self):
+        inputs = lane.payload(
+            arguments(
+                "--bank-only", "true", "--train", "140", "--train-run-ids", "1,2",
+                "--distill-contrast", "--distill-kinds", "puttwo",
+                "--distill-seed", "eval/drivers/alfworld/banks/bank-51885712602.json",
+            )
+        )
+        self.assertEqual(
+            inputs["distill_mode"],
+            "contrast+kinds=puttwo+seed=eval/drivers/alfworld/banks/bank-51885712602.json",
+        )
+
+    def test_a_seed_without_a_contrast_pass_is_refused(self):
+        with self.assertRaises(lane.Refused) as caught:
+            lane.check(arguments("--train", "140", "--distill-seed", "b.json"), tree=None)
+        self.assertIn("--distill-contrast", str(caught.exception))
+
+    def test_a_seed_without_a_bank_build_is_refused(self):
+        with self.assertRaises(lane.Refused) as caught:
+            lane.check(arguments("--distill-contrast", "--distill-seed", "b.json"), tree=None)
+        self.assertIn("needs --train", str(caught.exception))
+
+    def test_a_seed_path_that_cannot_travel_in_the_mode_input_is_refused(self):
+        with self.assertRaises(lane.Refused) as caught:
+            lane.check(
+                arguments("--train", "140", "--distill-contrast", "--distill-seed", "banks/a+b.json"), tree=None
+            )
+        self.assertIn("+", str(caught.exception))
+
+
+class SeedPathTest(unittest.TestCase):
+    """`--distill-seed` is resolved against the checkout the workflow runs from, like `--rules`."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.banks = self.root / "eval" / "drivers" / "alfworld" / "banks"
+        self.banks.mkdir(parents=True)
+        (self.banks / "bank-seed.json").write_text("{}", encoding="utf-8")
+
+    def test_a_seed_path_that_does_not_resolve_is_refused_with_the_path_that_would(self):
+        with self.assertRaises(lane.Refused) as caught:
+            lane.check(
+                arguments("--train", "140", "--distill-contrast", "--distill-seed", "banks/bank-seed.json"),
+                tree=self.root,
+            )
+        message = str(caught.exception)
+        self.assertIn("repository root", message)
+        self.assertIn("eval/drivers/alfworld/banks/bank-seed.json", message)
+
+    def test_the_lane_relative_seed_path_is_accepted(self):
+        named = lane.check(
+            arguments(
+                "--train", "140", "--distill-contrast",
+                "--distill-seed", "eval/drivers/alfworld/banks/bank-seed.json",
+            ),
+            tree=self.root,
+        )
+        self.assertEqual(named, [])
+
+    def test_without_a_tree_the_seed_path_is_not_checked_at_all(self):
+        named = lane.check(
+            arguments("--train", "140", "--distill-contrast", "--distill-seed", "b.json"), tree=None
+        )
+        self.assertEqual(named, [])
 
 class AgainstTest(unittest.TestCase):
     """A sweep that is half of a comparison bought earlier, which is the comparison this lane trusts."""
