@@ -850,5 +850,77 @@ class TopVoteCullTest(unittest.TestCase):
         self.assertTrue(any('use "move <object> to <location>"' in rule for rule in rules))
 
 
+class RestoreAblationTest(unittest.TestCase):
+    """R443's banks: R442's top-six cull plus one task-phase slice of the twelve dropped rules.
+
+    R442 showed the dropped rules are not noise: without them the cull loses four wins and doubles harm
+    (128/134, 4/126 harmed against the unculled 132/134, 2/125). The open question is which of the twelve
+    carries those wins. The three banks restore them grouped by the task phase they govern — take,
+    place, navigate — on top of the same six-rule verbatim prefix, so the whole sweep is a three-arm
+    ablation of one partition and no rule text is written by this round. Between them the three banks
+    contain each of the eighteen parent entries exactly once.
+    """
+
+    PARENT = "bank-51920731165.json"
+    BASE = "bank-51920731165-top6.json"
+    PHASES = {
+        "bank-51920731165-restore-take.json": [8, 10, 12, 13, 15],
+        "bank-51920731165-restore-place.json": [7, 9, 11, 14, 17, 18],
+        "bank-51920731165-restore-navigate.json": [16],
+    }
+    RENDERED = {
+        "bank-51920731165-restore-take.json": 3019,
+        "bank-51920731165-restore-place.json": 3467,
+        "bank-51920731165-restore-navigate.json": 1962,
+    }
+    DROPPED = 12
+
+    def test_each_restore_bank_is_the_top_six_then_its_phase_verbatim(self):
+        base = payload_of(self.BASE)["entries"]
+        parent = payload_of(self.PARENT)["entries"]
+        for name, positions in self.PHASES.items():
+            entries = payload_of(name)["entries"]
+            self.assertEqual(entries, base + [parent[p - 1] for p in positions], name)
+
+    def test_the_three_phases_partition_the_twelve_dropped_rules(self):
+        base_texts = {entry["text"] for entry in payload_of(self.BASE)["entries"]}
+        dropped = {i for i, entry in enumerate(payload_of(self.PARENT)["entries"], 1) if entry["text"] not in base_texts}
+        self.assertEqual(len(dropped), self.DROPPED)
+        union: "set[int]" = set()
+        for name, positions in self.PHASES.items():
+            self.assertFalse(union & set(positions), name)
+            union |= set(positions)
+        self.assertEqual(union, dropped)
+        self.assertEqual(6 + sum(len(v) for v in self.PHASES.values()), 18)
+
+    def test_each_restore_bank_records_its_parent_and_slice(self):
+        for name, positions in self.PHASES.items():
+            source = payload_of(name)["source"]
+            parent = payload_of(self.PARENT)["entries"]
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.PARENT}")
+            self.assertEqual(source["base"], f"eval/drivers/alfworld/banks/{self.BASE}")
+            self.assertEqual(source["parent_entries"], 18)
+            self.assertEqual(source["base_entries"], 6)
+            self.assertEqual(source["restored_entries"], len(positions))
+            self.assertEqual(source["restored_positions"], positions)
+            self.assertEqual(source["restored_votes"], [parent[p - 1]["votes"] for p in positions])
+            self.assertEqual(source["registration"], "R443")
+            self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.PARENT).read_bytes()).hexdigest())
+
+    def test_the_three_packs_render_the_sizes_the_price_is_computed_from(self):
+        for name, rendered in self.RENDERED.items():
+            rules = [entry["text"] for entry in payload_of(name)["entries"]]
+            self.assertEqual(len(driver.render_pack(rules)), rendered, name)
+
+    def test_the_navigate_bank_restores_only_the_navigation_rule(self):
+        rules = [entry["text"] for entry in payload_of("bank-51920731165-restore-navigate.json")["entries"]]
+        self.assertEqual(len(rules), 7)
+        self.assertTrue(rules[-1].startswith("If navigation commands like"))
+
+    def test_every_restore_bank_validates(self):
+        for name in self.PHASES:
+            self.assertEqual(distill.validate_bank(payload_of(name)), [], name)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

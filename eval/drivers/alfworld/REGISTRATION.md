@@ -5036,3 +5036,54 @@ bought: a lower or higher k is not tested, and a loss at one cut does not prove 
 R441's critique votes carried by the parent bank; the harness does not re-tally them. ④ The kept six are the
 parent's order, so the prompt is a prefix-subset of R441's. ⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT
 in the repository, no skipped tests.
+
+
+# R443 — the restore ablation: R442's six-rule cull plus one task-phase slice of the twelve dropped rules
+
+**Registered** 26 Dec, before the dispatches. R442 culled R441's eighteen seeded rules to the six highest
+votes and lost four wins while harm doubled (128/134, 4/126 harmed against 132/134, 2/125 unculled): the
+twelve dropped rules (2-5 votes, 3,355 rendered chars) are not noise, and vote rank is not a value signal.
+R443 asks which part of the dropped twelve carries those four wins. The twelve rules are partitioned by
+the task phase they govern — **take** (entries 8, 10, 12, 13, 15: multi-instance collection,
+take-failure retries, tool ordering, immediate placement), **place** (entries 7, 9, 11, 14, 17, 18:
+alternate placement verbs, receptacle verification, placement loop breaking) and **navigate** (entry 16:
+the navigation-loop breaker). Three banks each hold R442's top six verbatim as a prefix plus one phase
+slice, verbatim with votes; the three banks together contain each of the eighteen parent entries exactly
+once, so the round writes no rule text of its own and is a single partition ablation.
+
+**Design.** Three standalone sweeps, no training, no distillation, no paid build, dispatched in parallel
+against the same held-out split (134 games, `eval_out_of_distribution`, cap 50, off-peak, `any-line`,
+`deepseek-flash`):
+
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-take.json --arms '["none","always-in"]' --parser any-line`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-place.json --arms '["none","always-in"]' --parser any-line`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line`
+
+Each bank is committed before the dispatches: `bank-51920731165-restore-take.json` (11 entries, 3,019
+rendered chars), `bank-51920731165-restore-place.json` (12 entries, 3,467 rendered chars),
+`bank-51920731165-restore-navigate.json` (7 entries, 1,962 rendered chars); every bank carries votes and
+a `source` block with the parent sha256 and its `phase`, `restored_positions`, `restored_votes`. Each
+dispatch pairs `always-in@anyline` against its own `none@anyline`, so every delta is paired inside its
+dispatch; the three deltas are then compared against each other as descriptive cross-dispatch numbers.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | at least one restore bank recovers a win over R442's top six: max of the three >= 129/134 | all three <= 128/134 |
+| 2 | the place slice is the largest contributor: place >= 129/134 and place >= take and place >= navigate | place <= 128 or any other bank > place |
+| 3 | no restore bank reaches the full eighteen-rule bank: all three <= 131/134 | any bank >= 132/134 |
+| 4 | every restore bank's paired `always-in - none` >= +30 pp and its 95% CI excludes 0 | any interval covers 0 or delta < +30 pp |
+| 5 | at least one restore bank brings harm share back to <= 2.5% of its diverged games (<= 3/125) | all three > 2.5% |
+| 6 | the whole round (three 2-arm sweeps, no train, no distill) bills <= CNY 10 | > CNY 10 |
+
+**What it cannot say.** ① Banks partition the dropped twelve by a task-phase reading of their text, one
+partition, not a per-entry leave-one-out; a phase that loses can still hide a winning entry and a phase
+that wins can still hide a harmful one. ② Each bank's delta is paired against its own `none`; comparisons
+between banks (predictions 2 and 3) are across dispatches. ③ Running three sweeps in parallel shares the
+provider's rate limit; a 429 retry is a retry, not a different treatment. ④ The `navigate` bank adds one
+rule (263 rendered characters) to a 1,699-character prefix, so its contrast against top six is the
+cheapest single-entry test in the set. ⑤ Temperature zero is not bit-exact.
+
+**Ceiling.** <= CNY 10 (forecast CNY 7.5-8.0: three 2-arm sweeps x 134 games; R442's one 2-arm sweep at a
+1,699-character pack billed CNY 2.5589).
