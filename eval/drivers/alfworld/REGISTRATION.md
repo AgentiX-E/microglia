@@ -5385,3 +5385,52 @@ against its own control, and comparisons among cells and against R444b/the seed 
 ② All four leave-one-out cells share the refined bank's vote order and six verbatim seed rules, so an order
 effect is not isolated; only the one word is. ③ The split holds two trials of one `KeyChain-None-Safe-219` task.
 ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.
+
+
+
+# R446 — making the seven-rule navigate bank shorter per game: kind-gated access and a three-rule minimal bank
+
+**Registered** 27 Dec, before the dispatches. R443's seven-rule navigate bank (`bank-51920731165-restore-navigate.json`,
+1,962 rendered characters, votes 22/14/13/12/11/8/2) reads 133/134 = 99.25% and reproduced that reading in R444a;
+R445's five single-change ablations of the refined bank all landed at 132-133/134, with each cell's residual loss a
+different 9-40 thought rumination game at the 50-step cap. No cell has reached 134/134, and the evidence says the
+residual is not a missing sentence: rule content at this margin moves the score by zero. This round changes two things
+that are not the rule text, in parallel:
+
+| cell | bank | entries | whole-bank rendered chars | per-game rendered chars |
+| --- | --- | ---: | ---: | ---: |
+| `gatekind` | `bank-51920731165-navigate-gatekind.json` | 7 | 1,962 (same texts, order and votes) | **1,624** on put/puttwo (5 entries), **1,794** on clean/heat/cool/examine (6 entries), mean 1,742 |
+| `minimal3` | `bank-51920731165-minimal3.json` | 3 | 1,064 | 1,064 |
+
+The gate bank tags three of the seven entries, each by the object its own text names: entry 1 names the "put"/"move"
+verb and is tagged `["put", "puttwo"]`; entries 4 and 5 name a tool and are tagged
+`["clean", "heat", "cool", "examine"]`; entries 2 (search), 3 (placement diagnosis), 6 (step budget) and 7
+(navigation) stay untagged, so the kind gate never removes them. Under `--gate-kind`, a put or puttwo game (which has
+no tool) drops entries 4 and 5, and a clean/heat/cool/examine game (which never needs the alternative "move" phrasing
+of "put") drops entry 1. The minimal bank keeps entries 1, 3 and 6 verbatim with their votes and drops the four
+non-placement rules (2 search, 4 tool identification, 5 tool location, 7 navigation).
+
+**Design.** Two parallel standalone sweeps, no training and no distillation, cap 20, identity substring,
+`deepseek-flash`, `any-line`, cap 50, off-peak, the same 134 held-out games, each paired against its own `none`
+control:
+
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-gatekind.json --arms '["none","always-in"]' --parser any-line --gate-kind true`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-minimal3.json --arms '["none","always-in"]' --parser any-line`
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | the gate-kind bank is the navigate bank byte for byte plus `kinds` on entries 1, 4 and 5 and renders 1,624 (put/puttwo) and 1,794 (clean/heat/cool/examine), mean 1,742 | any text, vote, tag or per-kind length differs |
+| 2 | the gate-kind sweep reads a paired `always-in@kind+anyline - none@anyline` delta >= +38 pp with its 95% CI excluding 0 and harm <= 2.5% | delta < +38 pp, CI covers 0, or harm > 2.5% |
+| 3 | the gate-kind bank reads >= 131/134 (dropping the two rules whose object the kind lacks costs at most two games) | <= 130/134 |
+| 4 | the minimal bank carries 3 entries, renders 1,064 characters and validates | other count or length, or a validator defect |
+| 5 | the minimal bank reads >= 130/134 (the placement cluster and the budget rule alone stay within three games of the seven-rule bank at 54% of its characters) | <= 129/134 |
+| 6 | the whole round (two 2-arm sweeps, no train, no distil) bills <= CNY 8 | > CNY 8 |
+
+**What it cannot say.** ① The two sweeps run concurrently; each delta is paired against its own control, and
+comparisons against R443/R444a's 133/134 are across dispatches and unpaired. ② All three banks keep the source order;
+an order effect is not isolated. ③ The kind tags are a design input fixed here, not a measured optimum; other tag
+assignments are untested. ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.
+
+**Ceiling.** <= CNY 8 (forecast CNY 4.9-5.2: two 2-arm sweeps at R444a's $0.3431 = CNY 2.4703 each over 134 games).

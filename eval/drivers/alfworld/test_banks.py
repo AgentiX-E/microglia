@@ -1097,5 +1097,88 @@ class RefinementAblationTest(unittest.TestCase):
         self.assertEqual(source["reverted_position"], 3)
         self.assertEqual(source["reverted_word"], "a -> one")
 
+class ConditionalAccessTest(unittest.TestCase):
+    """R446: the two single-change ways to make the navigate bank *shorter per game* rather than shorter.
+
+    R443's seven-rule navigate bank reads 133/134 at 1,962 rendered characters, and R445 showed that dropping
+    one of the refined bank's four extra rules keeps the score. Neither round asked whether the same seven
+    rules can reach the game with fewer characters on the turn: the kind gate removes the rules whose object
+    the game's task kind does not have (no tool in a put or puttwo task; no "put" verb in a tool task), and
+    the minimal bank asks whether the three placement-and-budget rules carry the reading alone.
+    """
+
+    SEED = "bank-51920731165-restore-navigate.json"
+    GATE = "bank-51920731165-navigate-gatekind.json"
+    MINIMAL = "bank-51920731165-minimal3.json"
+    PUT_KINDS = ["put", "puttwo"]
+    TOOL_KINDS = ["clean", "heat", "cool", "examine"]
+
+    def test_the_kind_gate_bank_is_the_navigate_bank_plus_tags_only(self):
+        seed = payload_of(self.SEED)
+        gate = payload_of(self.GATE)
+        self.assertEqual(distill.validate_bank(gate), [])
+        self.assertEqual(len(gate["entries"]), 7)
+        self.assertEqual([entry["text"] for entry in gate["entries"]], [entry["text"] for entry in seed["entries"]])
+        self.assertEqual([entry["votes"] for entry in gate["entries"]], [entry["votes"] for entry in seed["entries"]])
+        tags = {position: entry["kinds"] for position, entry in enumerate(gate["entries"], 1) if entry.get("kinds")}
+        self.assertEqual(tags, {1: self.PUT_KINDS, 4: self.TOOL_KINDS, 5: self.TOOL_KINDS})
+        self.assertEqual(len(driver.render_pack([entry["text"] for entry in gate["entries"]])), 1962)
+
+    def test_the_kind_gate_selects_fewer_rules_and_characters_for_every_kind(self):
+        gate = payload_of(self.GATE)
+        texts = [entry["text"] for entry in gate["entries"]]
+        tags = [entry.get("kinds") or [] for entry in gate["entries"]]
+        for kind in self.PUT_KINDS + self.TOOL_KINDS:
+            with self.subTest(kind=kind):
+                chosen = [text for text, tag in zip(texts, tags) if not tag or kind in tag]
+                expected = len(chosen) * [None]
+                rendered = len(driver.render_pack(chosen))
+                self.assertLess(rendered, 1962)
+                if kind in self.PUT_KINDS:
+                    self.assertEqual((len(chosen), rendered), (5, 1624))
+                else:
+                    self.assertEqual((len(chosen), rendered), (6, 1794))
+                self.assertEqual(len(expected), 5 if kind in self.PUT_KINDS else 6)
+
+    def test_the_kind_gate_bank_is_a_distinct_bank_from_its_source(self):
+        seed = payload_of(self.SEED)["entries"]
+        gate = payload_of(self.GATE)
+        texts = [entry["text"] for entry in gate["entries"]]
+        self.assertNotEqual(
+            driver.bank_digest_of(texts, [entry.get("kinds") or [] for entry in gate["entries"]]),
+            driver.bank_digest_of([entry["text"] for entry in seed], [[] for _ in seed]),
+        )
+        source = gate["source"]
+        self.assertEqual(source["registration"], "R446")
+        self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.SEED}")
+        self.assertEqual(source["parent_entries"], 7)
+        self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.SEED).read_bytes()).hexdigest())
+        self.assertEqual(source["tagged_positions"], [1, 4, 5])
+
+    def test_the_minimal_bank_keeps_the_three_placement_rules_verbatim(self):
+        seed = payload_of(self.SEED)["entries"]
+        minimal = payload_of(self.MINIMAL)
+        self.assertEqual(distill.validate_bank(minimal), [])
+        self.assertEqual(len(minimal["entries"]), 3)
+        self.assertEqual(minimal["entries"], [seed[0], seed[2], seed[5]])
+        self.assertEqual([entry["votes"] for entry in minimal["entries"]], [22, 13, 8])
+        self.assertEqual(len(driver.render_pack([entry["text"] for entry in minimal["entries"]])), 1064)
+        source = minimal["source"]
+        self.assertEqual(source["registration"], "R446")
+        self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.SEED}")
+        self.assertEqual(source["parent_entries"], 7)
+        self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.SEED).read_bytes()).hexdigest())
+        self.assertEqual(source["removed_positions"], [2, 4, 5, 7])
+        self.assertEqual(source["removed_votes"], [14, 12, 11, 2])
+
+    def test_the_minimal_bank_records_the_sha256_of_every_removed_rule(self):
+        seed = payload_of(self.SEED)["entries"]
+        source = payload_of(self.MINIMAL)["source"]
+        expected = {
+            str(position): hashlib.sha256(seed[position - 1]["text"].encode("utf-8")).hexdigest()
+            for position in (2, 4, 5, 7)
+        }
+        self.assertEqual(source["removed_text_sha256"], expected)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
