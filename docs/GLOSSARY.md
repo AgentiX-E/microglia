@@ -6436,3 +6436,21 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   tag assignment, not every assignment of kinds.
 - **`-gatekind` / `-minimal3` row suffixes** - the public-matrix id suffixes for R446's two rows; the gate-kind
   row's base id is `alfworld/kind+anyline-vs-none-anyline` because the arm label carries the `kind` token.
+
+
+## R447 terms
+
+- **corrected kind boundary** - `bank-51920731165-navigate-kindfix.json`: the seven navigate rules byte for byte
+  with `kinds` only on entries 4 and 5, so entry 1 (the `put`/`move` rule) reaches every game; under `--gate-kind`
+  put/puttwo games read 5 entries / 1,624 characters and tool games read all 7 / 1,962. It reads 131/134 = 97.76%
+  against its own control (74/134).
+- **state-conditioned repair** - the answer-side pair `--guard-commandless --state-ledger` (R189/R191) applied to
+  both arms of a sweep: a commandless reply is answered `OK. Reply with one command only.` and a no-move turn is
+  answered with the observation plus the last three attempted commands. On top of the seven-rule bank it reads
+  134/134 = 100.00% against `none` under the same flags (70/134).
+- **guard relapse** - a guarded turn (one that fired the commandless guard) whose next reply again carried no
+  command (`guard_relapsed` of `guard_checked`); statepair's treatment relapses 0 of 304 checked against the
+  control's 92 of 1,258.
+- **`-kindfix` / `-statepair` row suffixes** - the public-matrix id suffixes for R447's two rows; the statepair
+  base id is `alfworld/anyline+guard+ledger-vs-none-anyline+guard+ledger` because the arm label carries the
+  `guard` and `ledger` tokens.

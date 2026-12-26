@@ -11256,3 +11256,23 @@ R445's five rows because the R445 push block is conditioned on `R445_RECORD || R
 its own two files. `poc-public-matrix-r446.json` holds 9 arms / 37 contrasts / QCRI 46/46 / noise 24/7/6 / 60/63
 dimensions / gaps 0 / $23.0450 = CNY 165.9243 / 268,047 calls; `host-arms.yml` checks it and greps the summary
 and both rows; `public-matrix-bin.test.ts` pins it (44 tests).
+
+
+## R447 - the corrected kind boundary and the state-conditioned repair on the seven-rule frontier
+
+No new package or export. One bank derives from `eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json`
+(7 entries, 1,962 rendered characters): `bank-51920731165-navigate-kindfix.json` is the same seven entries with
+`kinds: ["clean","heat","cool","examine"]` on entries 4 and 5 only (entry 1 unconditional), so `--gate-kind`
+keeps 5 entries / 1,624 chars on put/puttwo and all 7 / 1,962 chars on tool kinds; it carries
+`source.tagged_positions [4,5]`, `parent`, `parent_entries = 7`, `parent_sha256`, `registration = R447` and
+`test_banks.py` gains `CorrectedBoundaryTest` (3 tests; 102 total). The statepair cell needs no new bank: the
+existing `--guard-commandless --state-ledger` flags are turned on in both arms of the frontier sweep. The two
+readings `eval/results/history/alfworld-r447-{kindfix,statepair}-reading.json` enter the public matrix as
+`ALFWORLD_R447_KINDFIX` / `ALFWORLD_R447_STATEPAIR`, with commands `ALFWORLD_R447_*_COMMAND` (kindfix carries
+`-f gate_kind=true`; statepair carries `-f guard_commandless=true -f state_ledger=true`), card tokens `kindfix` /
+`statepair`, id suffixes `-kindfix` / `-statepair`, and required comparisons
+`always-in@kind+anyline->none@anyline` / `always-in@anyline+guard+ledger->none@anyline+guard+ledger`. The R447
+record inherits R446's two rows because the R446 push block is conditioned on `R446_RECORD || R447_RECORD`; the
+R447 block loads its own two files. `poc-public-matrix-r447.json` holds 9 arms / 39 contrasts / QCRI 48/48 /
+noise 26/7/6 / 60/63 dimensions / gaps 0 / $23.7376 = CNY 170.9110 / 281,934 calls; `host-arms.yml` checks it and
+greps the summary and both rows; `public-matrix-bin.test.ts` pins it (46 tests).

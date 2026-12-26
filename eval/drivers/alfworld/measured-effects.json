@@ -1,346 +1,366 @@
 {
- "schema": "microglia.alfworld-measured-effects/1",
- "note": "Every measured delta this lane has read, with the comparison it is. R190's first registration named four banks and one delta each, and the deltas turned out to be three different quantities plus one row that belonged to a run which drove no games; a correlation over that table is a correlation over nothing. So each row here carries a `quantity`, which is what a rank correlation is allowed to vary one of, and a `comparison`, which is the sentence a reader needs. `score_bank.py --effects` refuses a row without either. Only deltas read in a single dispatch against a control drawn in that dispatch are admitted: a difference between two rounds is a difference of two draws, and this lane has measured draw-to-draw movement at five games on 274.",
- "banks": [
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-putscope-2.json",
-   "rendered_chars": 551,
-   "delta_pp": 24.45,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the scoped bank against `none`, R186, 274 games, 72 wins against 5 losses, p < 0.001",
-   "round": "R186",
-   "games": 274,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-putmove-1.json",
-   "rendered_chars": 489,
-   "delta_pp": 21.9,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the single 489-character sentence against `none`, R177, 274 games, 223 against 163, p < 0.001",
-   "round": "R177",
-   "games": 274,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-perkind-6.json",
-   "rendered_chars": 324,
-   "delta_pp": 6.72,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the six-sentence store against its own `none`, R175, 134 games, 100 against 91",
-   "round": "R175",
-   "games": 134,
-   "p": 0.11
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-turnbudget-1.json",
-   "rendered_chars": 814,
-   "delta_pp": -0.73,
-   "quantity": "bank vs its word-permuted placebo, one dispatch",
-   "comparison": "the turn-budget sentence against the same sentence with its words shuffled, R188, 274 games, 264 against 266, p = 0.66",
-   "round": "R188",
-   "games": 274,
-   "p": 0.66
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
-   "rendered_chars": 1312,
-   "delta_pp": 43.28,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the distilled bank against `none`, R426, 134 held-out games, 58 against 0, p < 0.001",
-   "round": "R426",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
-   "rendered_chars": 1312,
-   "delta_pp": 8.96,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the distilled bank against `none`, R427, 134 held-out games on deepseek-v4-pro, 17 against 5, p = 0.0118",
-   "round": "R427",
-   "games": 134,
-   "p": 0.0118
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51776168536.json",
-   "rendered_chars": 751,
-   "delta_pp": 0.0,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the pro-aligned distilled bank against `none`, R429, 134 held-out games on deepseek-v4-pro, 4 against 4 discordant, p = 1.0",
-   "round": "R429",
-   "games": 134,
-   "p": 1.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
-   "rendered_chars": 3646,
-   "delta_pp": 41.79,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the episodic bank (69 winning transcripts, one retrieved per game by kind) against `none`, R430, 134 held-out games on deepseek-flash, 60 against 4 discordant, p = 0.0",
-   "round": "R430",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
-   "rendered_chars": 3591,
-   "delta_pp": 34.33,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the episodic bank replayed through cortex's own BM25 retriever (packs fixture) against `none`, R434, 134 held-out games on deepseek-flash, 54 against 8 discordant, p = 0.0",
-   "round": "R434",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
-   "rendered_chars": 3646,
-   "delta_pp": 35.82,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the episodic bank retrieved per game by kind (the microglia lexical anchor, R430's arm re-run in the R434 dispatch) against `none`, R434, 134 held-out games on deepseek-flash, 55 against 7 discordant, p = 0.0",
-   "round": "R434",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51878004782.json",
-   "rendered_chars": 1437,
-   "delta_pp": 41.79,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the six-rule bank re-distilled from the R430 pass's 69 wins (bank-only, no new training game) rendered whole against `none`, R436, 134 held-out games on deepseek-flash, 59 against 3 discordant, p = 0.0",
-   "round": "R436",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51885712602.json",
-   "rendered_chars": 1272,
-   "delta_pp": 44.78,
-   "quantity": "bank vs no bank, one dispatch",
-   "comparison": "the six-rule bank distilled from the union of two flash training passes on the same 140 games (84 distinct wins: 69 from 51799345180 plus 63 from 51885712602, overlap 48), R437, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0",
-   "round": "R437",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51885712602-no-move.json",
-   "rendered_chars": 1104,
-   "delta_pp": -3.73,
-   "quantity": "single-rule ablation: ablated bank vs no bank, one dispatch",
-   "comparison": "the five surviving rules of R437's union bank after removing the move <object> to <location> fallback (entry 4 of 6), rendered whole against `none`, R438, 134 held-out games on deepseek-flash, 15 against 20 discordant, p = 0.4336; R437's full six-rule bank was 132/134 with the same control at 72",
-   "round": "R438",
-   "games": 134,
-   "p": 0.4336
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51885712602-move-only.json",
-   "rendered_chars": 361,
-   "delta_pp": 44.03,
-   "quantity": "single-rule bank vs no bank, one dispatch",
-   "comparison": "R437's union bank entry 4 alone (the move <object> to <location> fallback) rendered whole against `none`, R439, 134 held-out games on deepseek-flash, 61 against 2 discordant, p = 0.0; the six-rule bank was 132/134 and the five-rule ablated bank 65/134",
-   "round": "R439",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51912525969.json",
-   "rendered_chars": 5015,
-   "delta_pp": 39.55,
-   "quantity": "failure-contrast bank vs no bank, one dispatch",
-   "comparison": "ExpeL compare_existing_rules critique over 56 kind-matched success/failure pairs from the two paid flash training passes (14 rules, 5,015 rendered characters) against `none`, R440, 134 held-out games on deepseek-flash, 56 against 3 discordant, p = 0.0; R439's single move rule (361 chars) was 130/134 and R437's six-rule union bank 132/134",
-   "round": "R440",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51920731165.json",
-   "rendered_chars": 5054,
-   "delta_pp": 35.82,
-   "quantity": "seeded refinement bank vs no bank, one dispatch",
-   "comparison": "R437's six-rule union bank as EXISTING RULES, refined by ExpeL's compare_existing_rules critique on the 14 puttwo failures (10 puttwo wins, 18 rules, 5,054 rendered characters) against `none`, R441, 134 held-out games on deepseek-flash, 50 against 2 discordant, p = 0.0; ties R437's 132/134 at four times the prompt",
-   "round": "R441",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51920731165-top6.json",
-   "rendered_chars": 1699,
-   "delta_pp": 41.04,
-   "quantity": "vote-culled seeded bank vs no bank, one dispatch",
-   "comparison": "R441's 18-rule seeded bank culled to its six highest-vote entries (votes 22/14/13/12/11/8, 6 rules, 1,699 rendered characters) against `none`, R442, 134 held-out games on deepseek-flash, 59 against 4 discordant, p = 0.0; loses four wins and doubles harm against the unculled 132/134",
-   "round": "R442",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-take.json",
-   "rendered_chars": 3019,
-   "delta_pp": 35.82,
-   "quantity": "top-six cull plus the take-phase slice of the twelve dropped rules vs no bank, one dispatch",
-   "comparison": "R442's six highest-vote rules (1,699 rendered characters) plus the take slice (5 entries 8/10/12/13/15, votes 4/4/3/2/2: multi-instance collection, take-failure retries, tool ordering, immediate placement; 3,019 rendered characters) against `none`, R443, 134 held-out games on deepseek-flash, 51 against 3 discordant, p = 0.0; 129/134 = 96.27%, harm 2.36% (3/127), one win over the top-six cull and three below the full seeded bank",
-   "round": "R443",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-place.json",
-   "rendered_chars": 3467,
-   "delta_pp": 41.79,
-   "quantity": "top-six cull plus the place-phase slice of the twelve dropped rules vs no bank, one dispatch",
-   "comparison": "R442's six highest-vote rules (1,699 rendered characters) plus the place slice (6 entries 7/9/11/14/17/18, votes 5/4/3/2/2/2: alternate placement verbs, receptacle verification, placement loop breaking; 3,467 rendered characters) against `none`, R443, 134 held-out games on deepseek-flash, 58 against 2 discordant, p = 0.0; 131/134 = 97.76%, harm 1.57% (2/127), three wins over the top-six cull and one below the full seeded bank",
-   "round": "R443",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
-   "rendered_chars": 1962,
-   "delta_pp": 45.52,
-   "quantity": "top-six cull plus the single navigation-loop rule vs no bank, one dispatch",
-   "comparison": "R442's six highest-vote rules (1,699 rendered characters) plus the navigate slice (entry 16 alone, votes 2, the navigation-loop breaker; 7 entries, 1,962 rendered characters) against `none`, R443, 134 held-out games on deepseek-flash, 61 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/129), five wins over the top-six cull and one over every earlier bank",
-   "round": "R443",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
-   "rendered_chars": 1962,
-   "delta_pp": 45.52,
-   "quantity": "the navigate bank reproduced on the same 134 games vs no bank, one dispatch",
-   "comparison": "R443's seven-rule navigate bank (1,962 rendered characters) re-run verbatim on the same 134 held-out games against `none`, R444a reproduction, 134 games on deepseek-flash, 61 against 0 discordant, p = 0.0; 133/134 = 99.25% again with harm 0.00% (0/128) and the same single loss (`pick_two_obj_and_place-KeyChain-None-Safe-219`, trial `...423115`, 50-step cap)",
-   "round": "R444",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51952004169.json",
-   "rendered_chars": 3147,
-   "delta_pp": 47.01,
-   "quantity": "the puttwo contrast refinement seeded on the navigate bank vs no bank, one dispatch",
-   "comparison": "the 11-rule bank the 14-pair puttwo contrast critique wrote from the navigate seed (4 ADD, 1 EDIT, 0 REMOVE, 3,147 rendered characters; 6 seed rules verbatim, seed 6 edited one word) against `none`, R444b, 134 held-out games on deepseek-flash, 63 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/127), the sibling trial `...782483` lost while the R443 loss `...423115` is won",
-   "round": "R444",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-altverb.json",
-   "rendered_chars": 2876,
-   "delta_pp": 44.03,
-   "quantity": "the R444b refined bank with the alternate-verb-now rule removed vs no bank, one dispatch",
-   "comparison": "the 10-rule leave-one-out cell dropping entry 7 (the immediate alternate placement verb rule, 6 votes, 266 text chars; 2,876 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 60 against 1 discordant, p = 0.0; 133/134 = 99.25% with harm 0.78% (1/128), both KeyChain-Safe-219 trials won and the single loss is a 28-thought cool game",
-   "round": "R445",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-verify.json",
-   "rendered_chars": 2808,
-   "delta_pp": 43.28,
-   "quantity": "the R444b refined bank with the receptacle-verify rule removed vs no bank, one dispatch",
-   "comparison": "the 10-rule leave-one-out cell dropping entry 9 (verify the receptacle's status with look or inventory, 3 votes, 334 text chars; 2,808 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 58 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/128), both KeyChain-Safe-219 trials won and the single loss is an 18-thought clean game",
-   "round": "R445",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-firstrecep.json",
-   "rendered_chars": 2893,
-   "delta_pp": 44.78,
-   "quantity": "the R444b refined bank with the alternate-verb-at-first-receptacle rule removed vs no bank, one dispatch",
-   "comparison": "the 10-rule leave-one-out cell dropping entry 10 (test the alternate placement verb at the same receptacle first, 2 votes, 249 text chars; 2,893 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/127), both KeyChain-Safe-219 trials won and the two losses are a 9-thought clean game and a 29-thought put game",
-   "round": "R445",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-multiinst.json",
-   "rendered_chars": 2822,
-   "delta_pp": 44.03,
-   "quantity": "the R444b refined bank with the multiple-instances rule removed vs no bank, one dispatch",
-   "comparison": "the 10-rule leave-one-out cell dropping entry 11 (multiple instances of a named receptacle type, 2 votes, 320 text chars; 2,822 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 60 against 1 discordant, p = 0.0; 133/134 = 99.25% with harm 0.78% (1/128), both KeyChain-Safe-219 trials won and the single loss is a 40-thought puttwo game",
-   "round": "R445",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51952004169-wordone.json",
-   "rendered_chars": 3149,
-   "delta_pp": 39.55,
-   "quantity": "the R444b refined bank with the one-word edit reverted vs no bank, one dispatch",
-   "comparison": "the 11-rule refined bank with entry 3 restored from \"a placement is blocked\" to the seed's \"one placement is blocked\" (3,149 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 53 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/129), both KeyChain-Safe-219 trials lost at 13 and 15 thought turns",
-   "round": "R445",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-gatekind.json",
-   "rendered_chars": 1742,
-   "delta_pp": 38.81,
-   "quantity": "the seven-rule navigate bank with kind tags on entries 1, 4 and 5, read through the kind gate vs no bank, one dispatch",
-   "comparison": "the kind-gated navigate bank (7 entries, 1,962 whole-bank chars; 1,624 rendered on the 41 put/puttwo games and 1,794 on the 93 tool games, mean 1,742) against `none`, R446, 134 held-out games on deepseek-flash, 54 against 2 discordant, p = 0.0; 123/134 = 91.79% with harm 1.57% (2/127), ten wins below the ungated 7-rule bank",
-   "round": "R446",
-   "games": 134,
-   "p": 0.0
-  },
-  {
-   "bank": "eval/drivers/alfworld/banks/bank-51920731165-minimal3.json",
-   "rendered_chars": 1064,
-   "delta_pp": 38.06,
-   "quantity": "the three placement-and-budget rules of the navigate bank (entries 1, 3, 6) vs no bank, one dispatch",
-   "comparison": "the three-rule minimal bank (1,064 rendered characters, 54% of the seven-rule bank) against `none`, R446, 134 held-out games on deepseek-flash, 54 against 3 discordant, p = 0.0; 129/134 = 96.27% with harm 2.42% (3/124), four wins below the seven-rule bank",
-   "round": "R446",
-   "games": 134,
-   "p": 0.0
+  "schema": "microglia.alfworld-measured-effects/1",
+  "note": "Every measured delta this lane has read, with the comparison it is. R190's first registration named four banks and one delta each, and the deltas turned out to be three different quantities plus one row that belonged to a run which drove no games; a correlation over that table is a correlation over nothing. So each row here carries a `quantity`, which is what a rank correlation is allowed to vary one of, and a `comparison`, which is the sentence a reader needs. `score_bank.py --effects` refuses a row without either. Only deltas read in a single dispatch against a control drawn in that dispatch are admitted: a difference between two rounds is a difference of two draws, and this lane has measured draw-to-draw movement at five games on 274.",
+  "banks": [
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-putscope-2.json",
+      "rendered_chars": 551,
+      "delta_pp": 24.45,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the scoped bank against `none`, R186, 274 games, 72 wins against 5 losses, p < 0.001",
+      "round": "R186",
+      "games": 274,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-putmove-1.json",
+      "rendered_chars": 489,
+      "delta_pp": 21.9,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the single 489-character sentence against `none`, R177, 274 games, 223 against 163, p < 0.001",
+      "round": "R177",
+      "games": 274,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-perkind-6.json",
+      "rendered_chars": 324,
+      "delta_pp": 6.72,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the six-sentence store against its own `none`, R175, 134 games, 100 against 91",
+      "round": "R175",
+      "games": 134,
+      "p": 0.11
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-turnbudget-1.json",
+      "rendered_chars": 814,
+      "delta_pp": -0.73,
+      "quantity": "bank vs its word-permuted placebo, one dispatch",
+      "comparison": "the turn-budget sentence against the same sentence with its words shuffled, R188, 274 games, 264 against 266, p = 0.66",
+      "round": "R188",
+      "games": 274,
+      "p": 0.66
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
+      "rendered_chars": 1312,
+      "delta_pp": 43.28,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the distilled bank against `none`, R426, 134 held-out games, 58 against 0, p < 0.001",
+      "round": "R426",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-44754440122.json",
+      "rendered_chars": 1312,
+      "delta_pp": 8.96,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the distilled bank against `none`, R427, 134 held-out games on deepseek-v4-pro, 17 against 5, p = 0.0118",
+      "round": "R427",
+      "games": 134,
+      "p": 0.0118
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51776168536.json",
+      "rendered_chars": 751,
+      "delta_pp": 0.0,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the pro-aligned distilled bank against `none`, R429, 134 held-out games on deepseek-v4-pro, 4 against 4 discordant, p = 1.0",
+      "round": "R429",
+      "games": 134,
+      "p": 1.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
+      "rendered_chars": 3646,
+      "delta_pp": 41.79,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the episodic bank (69 winning transcripts, one retrieved per game by kind) against `none`, R430, 134 held-out games on deepseek-flash, 60 against 4 discordant, p = 0.0",
+      "round": "R430",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
+      "rendered_chars": 3591,
+      "delta_pp": 34.33,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the episodic bank replayed through cortex's own BM25 retriever (packs fixture) against `none`, R434, 134 held-out games on deepseek-flash, 54 against 8 discordant, p = 0.0",
+      "round": "R434",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-experience-51799345180.json",
+      "rendered_chars": 3646,
+      "delta_pp": 35.82,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the episodic bank retrieved per game by kind (the microglia lexical anchor, R430's arm re-run in the R434 dispatch) against `none`, R434, 134 held-out games on deepseek-flash, 55 against 7 discordant, p = 0.0",
+      "round": "R434",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51878004782.json",
+      "rendered_chars": 1437,
+      "delta_pp": 41.79,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the six-rule bank re-distilled from the R430 pass's 69 wins (bank-only, no new training game) rendered whole against `none`, R436, 134 held-out games on deepseek-flash, 59 against 3 discordant, p = 0.0",
+      "round": "R436",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51885712602.json",
+      "rendered_chars": 1272,
+      "delta_pp": 44.78,
+      "quantity": "bank vs no bank, one dispatch",
+      "comparison": "the six-rule bank distilled from the union of two flash training passes on the same 140 games (84 distinct wins: 69 from 51799345180 plus 63 from 51885712602, overlap 48), R437, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0",
+      "round": "R437",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51885712602-no-move.json",
+      "rendered_chars": 1104,
+      "delta_pp": -3.73,
+      "quantity": "single-rule ablation: ablated bank vs no bank, one dispatch",
+      "comparison": "the five surviving rules of R437's union bank after removing the move <object> to <location> fallback (entry 4 of 6), rendered whole against `none`, R438, 134 held-out games on deepseek-flash, 15 against 20 discordant, p = 0.4336; R437's full six-rule bank was 132/134 with the same control at 72",
+      "round": "R438",
+      "games": 134,
+      "p": 0.4336
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51885712602-move-only.json",
+      "rendered_chars": 361,
+      "delta_pp": 44.03,
+      "quantity": "single-rule bank vs no bank, one dispatch",
+      "comparison": "R437's union bank entry 4 alone (the move <object> to <location> fallback) rendered whole against `none`, R439, 134 held-out games on deepseek-flash, 61 against 2 discordant, p = 0.0; the six-rule bank was 132/134 and the five-rule ablated bank 65/134",
+      "round": "R439",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51912525969.json",
+      "rendered_chars": 5015,
+      "delta_pp": 39.55,
+      "quantity": "failure-contrast bank vs no bank, one dispatch",
+      "comparison": "ExpeL compare_existing_rules critique over 56 kind-matched success/failure pairs from the two paid flash training passes (14 rules, 5,015 rendered characters) against `none`, R440, 134 held-out games on deepseek-flash, 56 against 3 discordant, p = 0.0; R439's single move rule (361 chars) was 130/134 and R437's six-rule union bank 132/134",
+      "round": "R440",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165.json",
+      "rendered_chars": 5054,
+      "delta_pp": 35.82,
+      "quantity": "seeded refinement bank vs no bank, one dispatch",
+      "comparison": "R437's six-rule union bank as EXISTING RULES, refined by ExpeL's compare_existing_rules critique on the 14 puttwo failures (10 puttwo wins, 18 rules, 5,054 rendered characters) against `none`, R441, 134 held-out games on deepseek-flash, 50 against 2 discordant, p = 0.0; ties R437's 132/134 at four times the prompt",
+      "round": "R441",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-top6.json",
+      "rendered_chars": 1699,
+      "delta_pp": 41.04,
+      "quantity": "vote-culled seeded bank vs no bank, one dispatch",
+      "comparison": "R441's 18-rule seeded bank culled to its six highest-vote entries (votes 22/14/13/12/11/8, 6 rules, 1,699 rendered characters) against `none`, R442, 134 held-out games on deepseek-flash, 59 against 4 discordant, p = 0.0; loses four wins and doubles harm against the unculled 132/134",
+      "round": "R442",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-take.json",
+      "rendered_chars": 3019,
+      "delta_pp": 35.82,
+      "quantity": "top-six cull plus the take-phase slice of the twelve dropped rules vs no bank, one dispatch",
+      "comparison": "R442's six highest-vote rules (1,699 rendered characters) plus the take slice (5 entries 8/10/12/13/15, votes 4/4/3/2/2: multi-instance collection, take-failure retries, tool ordering, immediate placement; 3,019 rendered characters) against `none`, R443, 134 held-out games on deepseek-flash, 51 against 3 discordant, p = 0.0; 129/134 = 96.27%, harm 2.36% (3/127), one win over the top-six cull and three below the full seeded bank",
+      "round": "R443",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-place.json",
+      "rendered_chars": 3467,
+      "delta_pp": 41.79,
+      "quantity": "top-six cull plus the place-phase slice of the twelve dropped rules vs no bank, one dispatch",
+      "comparison": "R442's six highest-vote rules (1,699 rendered characters) plus the place slice (6 entries 7/9/11/14/17/18, votes 5/4/3/2/2/2: alternate placement verbs, receptacle verification, placement loop breaking; 3,467 rendered characters) against `none`, R443, 134 held-out games on deepseek-flash, 58 against 2 discordant, p = 0.0; 131/134 = 97.76%, harm 1.57% (2/127), three wins over the top-six cull and one below the full seeded bank",
+      "round": "R443",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 45.52,
+      "quantity": "top-six cull plus the single navigation-loop rule vs no bank, one dispatch",
+      "comparison": "R442's six highest-vote rules (1,699 rendered characters) plus the navigate slice (entry 16 alone, votes 2, the navigation-loop breaker; 7 entries, 1,962 rendered characters) against `none`, R443, 134 held-out games on deepseek-flash, 61 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/129), five wins over the top-six cull and one over every earlier bank",
+      "round": "R443",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 45.52,
+      "quantity": "the navigate bank reproduced on the same 134 games vs no bank, one dispatch",
+      "comparison": "R443's seven-rule navigate bank (1,962 rendered characters) re-run verbatim on the same 134 held-out games against `none`, R444a reproduction, 134 games on deepseek-flash, 61 against 0 discordant, p = 0.0; 133/134 = 99.25% again with harm 0.00% (0/128) and the same single loss (`pick_two_obj_and_place-KeyChain-None-Safe-219`, trial `...423115`, 50-step cap)",
+      "round": "R444",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51952004169.json",
+      "rendered_chars": 3147,
+      "delta_pp": 47.01,
+      "quantity": "the puttwo contrast refinement seeded on the navigate bank vs no bank, one dispatch",
+      "comparison": "the 11-rule bank the 14-pair puttwo contrast critique wrote from the navigate seed (4 ADD, 1 EDIT, 0 REMOVE, 3,147 rendered characters; 6 seed rules verbatim, seed 6 edited one word) against `none`, R444b, 134 held-out games on deepseek-flash, 63 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/127), the sibling trial `...782483` lost while the R443 loss `...423115` is won",
+      "round": "R444",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-altverb.json",
+      "rendered_chars": 2876,
+      "delta_pp": 44.03,
+      "quantity": "the R444b refined bank with the alternate-verb-now rule removed vs no bank, one dispatch",
+      "comparison": "the 10-rule leave-one-out cell dropping entry 7 (the immediate alternate placement verb rule, 6 votes, 266 text chars; 2,876 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 60 against 1 discordant, p = 0.0; 133/134 = 99.25% with harm 0.78% (1/128), both KeyChain-Safe-219 trials won and the single loss is a 28-thought cool game",
+      "round": "R445",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-verify.json",
+      "rendered_chars": 2808,
+      "delta_pp": 43.28,
+      "quantity": "the R444b refined bank with the receptacle-verify rule removed vs no bank, one dispatch",
+      "comparison": "the 10-rule leave-one-out cell dropping entry 9 (verify the receptacle's status with look or inventory, 3 votes, 334 text chars; 2,808 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 58 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/128), both KeyChain-Safe-219 trials won and the single loss is an 18-thought clean game",
+      "round": "R445",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-firstrecep.json",
+      "rendered_chars": 2893,
+      "delta_pp": 44.78,
+      "quantity": "the R444b refined bank with the alternate-verb-at-first-receptacle rule removed vs no bank, one dispatch",
+      "comparison": "the 10-rule leave-one-out cell dropping entry 10 (test the alternate placement verb at the same receptacle first, 2 votes, 249 text chars; 2,893 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/127), both KeyChain-Safe-219 trials won and the two losses are a 9-thought clean game and a 29-thought put game",
+      "round": "R445",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51952004169-loo-multiinst.json",
+      "rendered_chars": 2822,
+      "delta_pp": 44.03,
+      "quantity": "the R444b refined bank with the multiple-instances rule removed vs no bank, one dispatch",
+      "comparison": "the 10-rule leave-one-out cell dropping entry 11 (multiple instances of a named receptacle type, 2 votes, 320 text chars; 2,822 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 60 against 1 discordant, p = 0.0; 133/134 = 99.25% with harm 0.78% (1/128), both KeyChain-Safe-219 trials won and the single loss is a 40-thought puttwo game",
+      "round": "R445",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51952004169-wordone.json",
+      "rendered_chars": 3149,
+      "delta_pp": 39.55,
+      "quantity": "the R444b refined bank with the one-word edit reverted vs no bank, one dispatch",
+      "comparison": "the 11-rule refined bank with entry 3 restored from \"a placement is blocked\" to the seed's \"one placement is blocked\" (3,149 rendered characters) against `none`, R445, 134 held-out games on deepseek-flash, 53 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/129), both KeyChain-Safe-219 trials lost at 13 and 15 thought turns",
+      "round": "R445",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-gatekind.json",
+      "rendered_chars": 1742,
+      "delta_pp": 38.81,
+      "quantity": "the seven-rule navigate bank with kind tags on entries 1, 4 and 5, read through the kind gate vs no bank, one dispatch",
+      "comparison": "the kind-gated navigate bank (7 entries, 1,962 whole-bank chars; 1,624 rendered on the 41 put/puttwo games and 1,794 on the 93 tool games, mean 1,742) against `none`, R446, 134 held-out games on deepseek-flash, 54 against 2 discordant, p = 0.0; 123/134 = 91.79% with harm 1.57% (2/127), ten wins below the ungated 7-rule bank",
+      "round": "R446",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-minimal3.json",
+      "rendered_chars": 1064,
+      "delta_pp": 38.06,
+      "quantity": "the three placement-and-budget rules of the navigate bank (entries 1, 3, 6) vs no bank, one dispatch",
+      "comparison": "the three-rule minimal bank (1,064 rendered characters, 54% of the seven-rule bank) against `none`, R446, 134 held-out games on deepseek-flash, 54 against 3 discordant, p = 0.0; 129/134 = 96.27% with harm 2.42% (3/124), four wins below the seven-rule bank",
+      "round": "R446",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-kindfix.json",
+      "rendered_chars": 1858.6,
+      "delta_pp": 42.54,
+      "quantity": "the seven-rule navigate bank with kind tags only on entries 4 and 5 (the corrected boundary: entry 1 reaches every game), read through the kind gate vs no bank, one dispatch",
+      "comparison": "the corrected kind-gated navigate bank (7 entries, 1,962 whole-bank chars; 1,624 rendered on the 41 put/puttwo games and 1,962 on the 93 tool games, mean 1,858.6) against `none`, R447, 134 held-out games on deepseek-flash, 58 against 1 discordant, p = 0.0; 131/134 = 97.76% with harm 0.78% (1/128), two wins below the ungated 7-rule frontier",
+      "round": "R447",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 47.76,
+      "quantity": "the seven-rule navigate bank read under the state-conditioned repair (guard commandless and state ledger on both arms), vs the same repair without a bank, one dispatch",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) with `--guard-commandless --state-ledger` in both arms against `none` under the same flags, R447, 134 held-out games on deepseek-flash, 64 against 0 discordant, p = 0.0; 134/134 = 100.00% with harm 0.00% (0/128), the first cell to solve every held-out game",
+      "round": "R447",
+      "games": 134,
+      "p": 0.0
+    }
+  ],
+  "kinds": {
+    "note": "R177's per-kind table for the one 489-character sentence, which is the only cell in this record where one entry's effect was read on all six kinds in one dispatch. It is here because it is the counterexample a vocabulary-based admission rule has to survive: the entry names neither `heat` nor `clean`, and it won 28.2 and 22.4 pp on them.",
+    "bank": "eval/drivers/alfworld/banks/bank-putmove-1.json",
+    "round": "R177",
+    "games": 274,
+    "cells": [
+      {
+        "kind": "cool",
+        "delta_pp": 30.4,
+        "won": 43,
+        "of": 46,
+        "control": 29
+      },
+      {
+        "kind": "heat",
+        "delta_pp": 28.2,
+        "won": 38,
+        "of": 39,
+        "control": 27
+      },
+      {
+        "kind": "put",
+        "delta_pp": 27.1,
+        "won": 24,
+        "of": 59,
+        "control": 8
+      },
+      {
+        "kind": "puttwo",
+        "delta_pp": 24.4,
+        "won": 38,
+        "of": 41,
+        "control": 28
+      },
+      {
+        "kind": "clean",
+        "delta_pp": 22.4,
+        "won": 53,
+        "of": 58,
+        "control": 40
+      },
+      {
+        "kind": "examine",
+        "delta_pp": -12.9,
+        "won": 27,
+        "of": 31,
+        "control": 31
+      }
+    ]
   }
- ],
- "kinds": {
-  "note": "R177's per-kind table for the one 489-character sentence, which is the only cell in this record where one entry's effect was read on all six kinds in one dispatch. It is here because it is the counterexample a vocabulary-based admission rule has to survive: the entry names neither `heat` nor `clean`, and it won 28.2 and 22.4 pp on them.",
-  "bank": "eval/drivers/alfworld/banks/bank-putmove-1.json",
-  "round": "R177",
-  "games": 274,
-  "cells": [
-   {
-    "kind": "cool",
-    "delta_pp": 30.4,
-    "won": 43,
-    "of": 46,
-    "control": 29
-   },
-   {
-    "kind": "heat",
-    "delta_pp": 28.2,
-    "won": 38,
-    "of": 39,
-    "control": 27
-   },
-   {
-    "kind": "put",
-    "delta_pp": 27.1,
-    "won": 24,
-    "of": 59,
-    "control": 8
-   },
-   {
-    "kind": "puttwo",
-    "delta_pp": 24.4,
-    "won": 38,
-    "of": 41,
-    "control": 28
-   },
-   {
-    "kind": "clean",
-    "delta_pp": 22.4,
-    "won": 53,
-    "of": 58,
-    "control": 40
-   },
-   {
-    "kind": "examine",
-    "delta_pp": -12.9,
-    "won": 27,
-    "of": 31,
-    "control": 31
-   }
-  ]
- }
 }

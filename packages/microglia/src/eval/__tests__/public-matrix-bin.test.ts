@@ -42,6 +42,8 @@ const ALF_R445_LOO_MULTIINST = 'eval/results/history/alfworld-r445-loo-multiinst
 const ALF_R445_WORDONE = 'eval/results/history/alfworld-r445-wordone-reading.json';
 const ALF_R446_GATEKIND = 'eval/results/history/alfworld-r446-gatekind-reading.json';
 const ALF_R446_MINIMAL3 = 'eval/results/history/alfworld-r446-minimal3-reading.json';
+const ALF_R447_KINDFIX = 'eval/results/history/alfworld-r447-kindfix-reading.json';
+const ALF_R447_STATEPAIR = 'eval/results/history/alfworld-r447-statepair-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -2597,3 +2599,144 @@ describe('the R446 public matrix', () => {
     expect(result.out).toMatch(/rate|wins|disagree/i);
   });
 });
+
+const R447_KINDFIX_DOC: Record<string, any> = {
+  bill: { usd: 0.3514, calls: 7125 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@kind+anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'always-in@kind+anyline': 131, 'none@anyline': 74 },
+      rate: { 'always-in@kind+anyline': 131 / 134, 'none@anyline': 74 / 134 },
+      paired: { delta: 0.4254, ci_low: 0.3358, ci_high: 0.5149, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1606,
+      discordant: { total: 59, treatment_only: 58, control_only: 1 },
+    },
+  ],
+};
+const R447_STATEPAIR_DOC: Record<string, any> = {
+  bill: { usd: 0.3412, calls: 6762 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@anyline+guard+ledger',
+      control: 'none@anyline+guard+ledger',
+      games: 134,
+      wins: { 'always-in@anyline+guard+ledger': 134, 'none@anyline+guard+ledger': 70 },
+      rate: { 'always-in@anyline+guard+ledger': 134 / 134, 'none@anyline+guard+ledger': 70 / 134 },
+      paired: { delta: 0.4776, ci_low: 0.3955, ci_high: 0.5597, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1673,
+      discordant: { total: 64, treatment_only: 64, control_only: 0 },
+    },
+  ],
+};
+
+function r447Workspace(mutate: (doc: Record<string, any>) => void = () => undefined): { out: string; source: string } {
+  const fx = fixture();
+  fx.alfworld[ALF_R323] = R323_DOC;
+  fx.alfworld[ALF_R426] = JSON.parse(JSON.stringify(R426_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R427] = JSON.parse(JSON.stringify(R427_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R429] = JSON.parse(JSON.stringify(R429_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R430] = JSON.parse(JSON.stringify(R430_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R434] = JSON.parse(JSON.stringify(R434_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R436] = JSON.parse(JSON.stringify(R436_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R437] = JSON.parse(JSON.stringify(R437_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R438] = JSON.parse(JSON.stringify(R438_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R439] = JSON.parse(JSON.stringify(R439_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R440] = JSON.parse(JSON.stringify(R440_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R441] = JSON.parse(JSON.stringify(R441_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R442] = JSON.parse(JSON.stringify(R442_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_TAKE] = JSON.parse(JSON.stringify(R443_TAKE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_PLACE] = JSON.parse(JSON.stringify(R443_PLACE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_NAVIGATE] = JSON.parse(JSON.stringify(R443_NAVIGATE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R444_REPRO] = JSON.parse(JSON.stringify(R444_REPRO_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R444_REFINE] = JSON.parse(JSON.stringify(R444_REFINE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_LOO_ALTVERB] = JSON.parse(JSON.stringify(R445_ALTVERB_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_LOO_VERIFY] = JSON.parse(JSON.stringify(R445_VERIFY_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_LOO_FIRSTRECEP] = JSON.parse(JSON.stringify(R445_FIRSTRECEP_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_LOO_MULTIINST] = JSON.parse(JSON.stringify(R445_MULTIINST_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_WORDONE] = JSON.parse(JSON.stringify(R445_WORDONE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R446_GATEKIND] = JSON.parse(JSON.stringify(R446_GATEKIND_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R446_MINIMAL3] = JSON.parse(JSON.stringify(R446_MINIMAL3_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R447_KINDFIX] = JSON.parse(JSON.stringify(R447_KINDFIX_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R447_STATEPAIR] = JSON.parse(JSON.stringify(R447_STATEPAIR_DOC)) as Record<string, any>;
+  mutate(fx.alfworld[ALF_R447_STATEPAIR]!);
+  const built = workspace(fx);
+  for (const [path, doc] of Object.entries(laneRecords())) writeAt(built.source, path, doc);
+  return built;
+}
+
+describe('the R447 public matrix', () => {
+  it('carries the corrected kind boundary and the state-conditioned repair as their own cards over the inherited rows', async () => {
+    const { out, source } = r447Workspace();
+    const name = 'poc-public-matrix-r447';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+
+    const kindfix = record['contrasts'].find(
+      (item: { id: string }) => item.id === 'alfworld/kind+anyline-vs-none-anyline@deepseek-flash-kindfix',
+    );
+    expect(kindfix).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      candidateArm: 'always-in@kind+anyline',
+      baselineArm: 'none@anyline',
+      verdict: 'BENEFIT',
+      noise: { state: 'significant' },
+      cost: { tasks: 134 },
+    });
+    expect(kindfix.card).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      sample: 134,
+      split: 'eval_out_of_distribution valid_unseen (134 games)',
+    });
+    expect(kindfix.card.command).toContain('sweep=true');
+    expect(kindfix.card.command).toContain('bank-51920731165-navigate-kindfix.json');
+    expect(kindfix.card.command).toContain('gate_kind=true');
+    expect(kindfix.card.command).not.toContain('train=');
+    expect(kindfix.qcri.ok).toBe(true);
+
+    const statepair = record['contrasts'].find(
+      (item: { id: string }) =>
+        item.id ===
+        'alfworld/anyline+guard+ledger-vs-none-anyline+guard+ledger@deepseek-flash-statepair',
+    );
+    expect(statepair).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      candidateArm: 'always-in@anyline+guard+ledger',
+      baselineArm: 'none@anyline+guard+ledger',
+      verdict: 'BENEFIT',
+      noise: { state: 'significant' },
+      cost: { tasks: 134 },
+    });
+    expect(statepair.card.command).toContain('bank-51920731165-restore-navigate.json');
+    expect(statepair.card.command).toContain('guard_commandless=true');
+    expect(statepair.card.command).toContain('state_ledger=true');
+    expect(statepair.card.command).not.toContain('gate_kind=true');
+    expect(statepair.card.command).not.toContain('train=');
+    expect(statepair.qcri.ok).toBe(true);
+
+    const inherited = record['contrasts'].find(
+      (item: { id: string }) => item.id === 'alfworld/kind+anyline-vs-none-anyline@deepseek-flash-gatekind',
+    );
+    expect(inherited).toBeTruthy();
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+  });
+
+  it('refuses a state-pair reading whose wins disagree with its own denominator', async () => {
+    const { out, source } = r447Workspace((doc) => {
+      doc['readings'][0]['wins']['none@anyline+guard+ledger'] = 72;
+      doc['readings'][0]['rate']['none@anyline+guard+ledger'] = 72 / 134;
+    });
+    const result = await runAsync(['--record', 'poc-public-matrix-r447', '--write'], out, source);
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/rate|wins|disagree|delta/i);
+  });
+});
+

@@ -427,6 +427,14 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-minimal3 delta=38.06pp [29.10, 47.01] p=0.0000 mde=15.79pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r446.txt"
           pnpm microglia eval --record poc-public-matrix-r446 | tee "$RUNNER_TEMP/eval-r446.txt"
           grep -qF '[eval] poc-public-matrix-r446 lanes=9 arms=9 contrasts=37 cards=36 qcri=46/46 cost=$23.045 (CNY 165.9243) calls=268047' "$RUNNER_TEMP/eval-r446.txt"
+          # R447: the corrected kind boundary and the state-conditioned repair on the seven-rule navigate bank.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r447
+          pnpm eval:public-matrix -- --record poc-public-matrix-r447 | tee "$RUNNER_TEMP/matrix-r447.txt"
+          grep -qF '[matrix] poc-public-matrix-r447 arms=9 contrasts=39 qcri=48/48 noise=26/7/6 dimensions=60/63 gaps=0 cost=$23.7376 (CNY 170.911) calls=281934' "$RUNNER_TEMP/matrix-r447.txt"
+          grep -qF 'alfworld/kind+anyline-vs-none-anyline@deepseek-flash-kindfix delta=42.54pp [33.58, 51.49] p=0.0000 mde=16.06pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r447.txt"
+          grep -qF 'alfworld/anyline+guard+ledger-vs-none-anyline+guard+ledger@deepseek-flash-statepair delta=47.76pp [39.55, 55.97] p=0.0000 mde=16.73pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r447.txt"
+          pnpm microglia eval --record poc-public-matrix-r447 | tee "$RUNNER_TEMP/eval-r447.txt"
+          grep -qF '[eval] poc-public-matrix-r447 lanes=9 arms=9 contrasts=39 cards=38 qcri=48/48 cost=$23.7376 (CNY 170.911) calls=281934' "$RUNNER_TEMP/eval-r447.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

@@ -3540,3 +3540,30 @@ puttwo 15/17 vs 9/17. Predictions 1, 2, 4, 6 confirmed; 3 (gatekind >= 131) and 
 **Takeaway.** Prompt length is not the residual's binding term: cutting the pack from 1,962 to 1,624-1,794
 characters by kind or to 1,064 by triage loses 4-10 games, so the seven-rule navigate bank stays the default
 and the negative result closes this tag assignment rather than the whole kind-gate family.
+
+
+## R447 - the corrected kind boundary reads 131/134 and the state-conditioned repair reads 134/134 = 100%
+
+Two parallel standalone sweeps on the same 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak;
+commit `09abc671`; runs `51984302189` / `51984336679`; no training, no distillation; 13,887 calls,
+$0.6927 = CNY 4.9871):
+
+| cell (entries / rendered chars per game) | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `kindfix` (7 tagged; 5 / 1,624 on 41 put/puttwo, 7 / 1,962 on 93 tool) | **131/134 = 97.76%** vs 74/134 | +42.54pp [33.58, 51.49] | 0.0 / 16.06pp | 58 / 1 | 0.78% (1/128) | 7,125 / $0.3514 (CNY 2.5303) |
+| `statepair` (7 / 1,962, guard+ledger on both arms) | **134/134 = 100.00%** vs 70/134 | +47.76pp [39.55, 55.97] | 0.0 / 16.73pp | 64 / 0 | 0.00% (0/128) | 6,762 / $0.3412 (CNY 2.4568) |
+
+The corrected kind boundary tags only entries 4 and 5 (`["clean","heat","cool","examine"]`) and lets entry 1
+reach every game: put/puttwo games read 5 rules / 1,624 characters (their winning slice) and tool games read the
+whole 7-rule / 1,962-character bank. The state-conditioned repair turns `--guard-commandless --state-ledger` on
+in both arms and pairs the bank against `none` under the same flags. By kind (treatment vs `none`): kindfix clean
+31/31 vs 17/31, cool 21/21 vs 11/21, examine 18/18 vs 15/18, heat 22/23 vs 20/23, put 24/24 vs 4/24, puttwo 15/17
+vs 7/17; statepair clean 31/31 vs 15/31, cool 21/21 vs 9/21, examine 18/18 vs 18/18, heat 23/23 vs 13/23, put
+24/24 vs 8/24, puttwo 17/17 vs 7/17. Guard fires (treatment vs control): statepair 304 (0 relapsed of 304) vs
+1,280 (92 relapsed of 1,258); ledger fires/chars 212/19,579 vs 1,234/122,375. Predictions 1, 3, 4, 5, 6, 7
+confirmed; 2 (kindfix >= 132) refuted.
+
+**Takeaway.** Correcting the boundary recovers eight of R446's ten lost wins but still sits two wins below the
+ungated 7-rule bank (prompt length stays non-binding at the 99% tier). The state-conditioned repair closes the
+last held-out game: 134/134 = 100%, zero harm, zero heavy rumination, zero relapses of the guard. It is one draw,
+and a 2x2 attribution against the same bank without the flags is the next test.

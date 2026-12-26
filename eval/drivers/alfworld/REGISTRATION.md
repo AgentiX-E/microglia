@@ -5542,3 +5542,70 @@ and not the stack's own contribution against the same bank without it. ⑤ Tempe
 
 **Ceiling.** <= CNY 10 (forecast CNY 5.2-6.6: the kindfix sweep at R446's gatekind price CNY 2.8 and the
 statepair sweep forecast CNY 2.4-3.8 for two arms over 134 games).
+
+
+## R447 readback (runs 51984302189 / 51984336679, commit 09abc671, 27 Dec 01:42→02:07 GMT+8) — the corrected kind boundary reads 131/134 and the state-conditioned repair reads 134/134 = 100%: the first cell to solve every held-out game (6/7 predictions confirmed, 1 refuted)
+
+Two parallel standalone sweeps (commit `09abc671`, CI `51982402411` success 17:26:26→17:42 UTC; both
+dispatched 17:42 UTC = 01:42 GMT+8; kindfix run completed 18:06:46 UTC = 02:06:46 GMT+8, statepair run
+completed 18:07:40 UTC = 02:07:40 GMT+8; all paid arm jobs success; no training, no distillation), each
+paired against its own `none` control on the same 134 held-out games (`deepseek-flash`, `any-line`, cap 50,
+off-peak; 13,887 calls total):
+
+| cell (entries / rendered chars per game) | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `kindfix` (7 tagged; 5 / 1,624 on 41 put/puttwo, 7 / 1,962 on 93 tool) | **131/134 = 97.76%** vs 74/134 | +42.54pp [33.58, 51.49] | 0.0 / 16.06pp | 58 / 1 | 0.78% (1/128) | 7,125 / $0.3514 (CNY 2.5303) |
+| `statepair` (7 / 1,962, guard+ledger on both arms) | **134/134 = 100.00%** vs 70/134 | +47.76pp [39.55, 55.97] | 0.0 / 16.73pp | 64 / 0 | 0.00% (0/128) | 6,762 / $0.3412 (CNY 2.4568) |
+
+Cache hit 92.16% / 92.54%. Helped (diverged): 58/128 (45.31%) and 64/128 (50.00%); identical/diverged 6/128
+and 6/128. Carried: kindfix mean 6.388 entries (`{5: 41, 7: 93}`), pack chars `1,624 x41, 1,962 x93` exactly
+as registered; statepair 7 entries, `1,962 x134` in both arms' treatment and 0 in the control. By kind
+(treatment vs `none`): kindfix clean 31/31 vs 17/31, cool 21/21 vs 11/21, examine 18/18 vs 15/18, heat 22/23
+vs 20/23, put 24/24 vs 4/24, puttwo 15/17 vs 7/17; statepair clean 31/31 vs 15/31, cool 21/21 vs 9/21,
+examine 18/18 vs 18/18, heat 23/23 vs 13/23, put 24/24 vs 8/24, puttwo 17/17 vs 7/17. By strata: kindfix hard
+58/60 vs 0/60 (delta 0.9667), easy 73/74 vs 74/74 (-0.0135); statepair hard 64/64 vs 0/64 (1.0), easy 70/70
+vs 70/70 (0.0). Rumination per game (treatment vs `none`): kindfix 3.81 vs 11.0 (1 vs 11 heavy); statepair
+2.27 vs 9.55 (0 vs 18 heavy). Guard fires (treatment vs control): kindfix 0 / 0; statepair 304 (0 relapsed of
+304 checked) vs 1,280 (92 relapsed of 1,258 checked; 7.31%). Ledger fires / chars added: statepair 212 /
+19,579 vs 1,234 / 122,375. Refusals per call: kindfix 0.1365 vs 0.2417; statepair 0.1059 vs 0.2592.
+
+**Predictions, graded (6/7 confirmed, 1 refuted).** 1 **confirmed**: the corrected bank is the navigate bank
+byte for byte plus `kinds` only on entries 4 and 5, and renders 1,624 on put/puttwo (41 games) and 1,962 on
+clean/heat/cool/examine (93 games), mean 1,858.6. 2 **refuted**: kindfix reads **131/134**, one win below the
+registered >= 132 floor (two below R443/R444a's 133/134, cross-dispatch). 3 **confirmed**: kindfix delta
++42.54pp >= +38pp, CI [33.58, 51.49] excludes 0, harm 0.78% <= 2.5%. 4 **confirmed**: the statepair sweep
+carries `always-in@anyline+guard+ledger` and `none@anyline+guard+ledger`, the seven-entry 1,962-character pack
+in all 134 games, 304 guard fires and 212 ledger fires in the treatment arm. 5 **confirmed**: statepair reads
+**134/134 = 100.00%**, one win above the registered >= 133 floor and the first cell to solve every held-out
+game. 6 **confirmed**: statepair delta +47.76pp >= +38pp, CI [39.55, 55.97] excludes 0, harm 0.00% <= 2.5%.
+7 **confirmed**: the round billed $0.6927 = **CNY 4.9871** <= CNY 10 (forecast 5.2-6.6; 4.1% under the
+forecast, inside the ceiling).
+
+**Post hoc, same shards, zero calls.** ① Restoring entry 1 to the tool kinds recovers eight of the ten wins
+R446's gate lost (123 -> 131): clean returns to 31/31 (R446 26/31), cool to 21/21 (R446 17/21), examine 18/18,
+put 24/24; the two remaining wins sit in heat (22/23 vs the frontier's 23/23) and puttwo (15/17 vs 16/17),
+both single-draw sampling differences rather than a mechanism. ② Even the corrected gate is a small
+negative against the ungated frontier at the 99% tier: the 338 characters saved on 41 put/puttwo games buy
+no wins, and the 1,962-character pack stays the default when no state repair is present. ③ The
+state-conditioned repair closes the residual game: puttwo reads 17/17 (the only kind below the frontier
+without it), the treatment has **zero** heavy rumination games against 18 in the control, and the guard's
+interruption is never relapsed (0 of 304 checked vs 92 of 1,258 = 7.31% under the control). ④ The control's
+own behaviour shows the stack doing work on its own side too: `none`+guard+ledger reads 70/134 = 52.24%
+against R443's bare `none` 72/134 = 53.73% (cross-dispatch), and its 1,280 guard fires plus 122,375 ledger
+characters are the price of answering every commandless/no-move turn without a rule pack to steer it. ⑤ With
+134/134 there is no held-out game left at this cap on this backbone: the standing default for a single draw
+is the seven-rule bank under `--guard-commandless --state-ledger`, and the unbounded next question is
+replication (a second draw) and a 2x2 attribution that isolates the guard+ledger stack against the same
+bank without it.
+
+**Adjudication.** kindfix is a negative against the ungated frontier and closes the kind-tag design thread
+(R446 + R447: no tag assignment tried reads the frontier at fewer characters). statepair is the new
+frontier at 134/134 = 100% on the held-out split with zero harm and no heavy rumination, and the standing
+default now carries the state-conditioned repair.
+
+**Honest boundaries.** ① The two sweeps ran concurrently; each delta is paired against its own control and
+the 134/134 is one draw (95% CI on 134/134 is ~97.3-100% if it were binomial; the paired CI [39.55, 55.97]
+is the one the sweep can state). ② The statepair sweep turns guard and ledger on in both arms, so it
+isolates the bank under the stack and not the stack's own contribution against the bank without it; R443's
+133/134 differs from it in both the dispatch and the flags. ③ The kind tags are a design input fixed before
+the run. ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.
