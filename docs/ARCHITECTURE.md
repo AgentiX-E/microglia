@@ -11152,3 +11152,20 @@ its card key `...|134|seeded`, with `ALFWORLD_R441_COMMAND` (`train=140`, `bank_
 dimensions / gaps 0 / $18.4703 = CNY 132.9865 / 176,319 calls); `host-arms.yml` checks it and greps the
 summary and the `seeded` row; `public-matrix-bin.test.ts` pins it (34 tests). Python coverage of `distill.py`
 stays at 99% lines and branches; `test_distill.py` 80 tests, `test_alf_dispatch.py` 107 tests.
+
+## R442 - the vote-budget cull of the seeded bank
+
+R442 adds no module: it is a data ablation (`eval/drivers/alfworld/banks/bank-51920731165-top6.json`, the six
+highest-vote entries of R441's seeded bank verbatim with votes: 6 rules, 1,482 text / 1,699 rendered
+characters, digest `8f3bfe33`, runtime digest `0849f0a542db154f`, sha256
+`0139cb21…05c67d3`; `source.parent`, `parent_sha256`, `parent_entries` 18, `dropped_entries` 12,
+`dropped_votes`, `kept_votes`, `registration` R442), pinned by `test_banks.py` (`TopVoteCullTest`, 4 tests:
+verbatim top-six, provenance, 1,699 vs 5,054 rendered characters, the move-fallback rule kept). The sweep
+`--sweep true --rules …bank-51920731165-top6.json --arms '["none","always-in"]' --parser any-line` is paired in
+`eval/results/history/alfworld-r442-reading.json` (128 vs 73 wins, +41.04pp, p = 0.0, harm 3.17%). In the
+public matrix `ALFWORLD_R442` joins `ALFWORLD_REQUIRED`; its contrast id carries `@deepseek-flash-top6`, its
+card key `...|134|top6`, with `ALFWORLD_R442_COMMAND` (`sweep=true`, `rules=...+top6.json`,
+`split=eval_out_of_distribution`, `split_games=134`); `poc-public-matrix-r442.json` is the record (9 arms / 25
+contrasts / QCRI 34/34 / noise 12/7/6 / 60/63 dimensions / gaps 0 / $18.8257 = CNY 135.5454 / 183,493 calls);
+`host-arms.yml` checks it and greps the summary and the `top6` row; `public-matrix-bin.test.ts` pins it (36
+tests). No Python module changed; `test_banks.py` 77 tests.

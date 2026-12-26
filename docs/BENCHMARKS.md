@@ -3421,3 +3421,46 @@ diagnosis and loop breaking. Artefacts: `eval/results/history/alfworld-r441-read
 `6664fffa0e336139109661d5d9c63a3906c818b1a5f61097d9bf4e5959b247a5`),
 `eval/drivers/alfworld/banks/bank-51920731165.json`, `poc-public-matrix-r441.json` (9 arms / 24 contrasts /
 QCRI 33/33 / noise 11/7/6 / 60/63 dimensions / gaps 0 / $18.4703 = CNY 132.9865 / 176,319 calls).
+
+
+## R442 - the vote-budget cull: R441's six highest-vote seeded rules read 128/134 = 95.52%, harm 3.17%, losing four wins against the unculled bank
+
+R442 is the budget ablation of R441's seeded refinement: the written bank (18 rules, 5,054 rendered chars) is
+culled to its six highest-vote entries verbatim with their votes (votes 22/14/13/12/11/8; 1,482 text / **1,699
+rendered characters**, 33.6% of the unculled pack; `bank-51920731165-top6.json`, sha256 `0139cb21…05c67d3`,
+pack digest `8f3bfe33`, runtime digest `0849f0a542db154f`). A standalone sweep (run `51928861141`, commit
+`130f3a18`, 09:33:55→10:05:27 UTC, all jobs success; no training, no distillation; $0.3554 = CNY 2.5589)
+paired the bank with its own `none` control on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50,
+off-peak):
+
+| | `none@anyline` | `always-in@anyline` (6 highest-vote seeded rules) |
+| --- | ---: | ---: |
+| wins | 73/134 (54.48%) | **128/134 (95.52%)** |
+| calls | 4,827 | 2,347 |
+| USD | 0.242795 | 0.112558 |
+| CNY per game | 0.0130 | 0.0060 |
+| pack | - | 6 entries, 1,699 chars per game, digest `8f3bfe33` |
+
+Paired delta **+41.04 pp [+32.09, +50.75], p = 0.0**, MDE 16.60pp, discordant 59 treatment-only / 4
+control-only (63), identical 8/134 (5.97%), diverged 126/134 (94.03%), engagement 94.03%, **harm 3.17%
+(4/126)**, helped 46.83% (59/126). By kind: clean 31/31 vs 13/31, put 23/24 vs 5/24, heat 22/23 vs 20/23, cool
+20/21 vs 11/21, examine 17/18 vs 16/18, puttwo 15/17 vs 8/17. Strata: hard 59/61 vs 0/61, easy 69/73 vs
+73/73; budget_exhausted 6 vs 61; rumination 4.34 vs 11.42 thoughts per game; recovered 54 vs 268; treatment
+used `move` in 113/134 games (108 won) vs 61/134 (55 won).
+
+**Predictions (3/6 confirmed, 3 refuted).** (1) >= 130/134: **refuted**, 128; (2) >= 132/134: **refuted**,
+128; (3) delta >= +30pp with CI excluding 0: confirmed; (4) harm <= 2.5%: **refuted**, 3.17% (4/126); (5)
+`puttwo` + `heat` >= 37/40: confirmed (15 + 22 = 37); (6) bill <= CNY 6: confirmed, CNY 2.5589 (forecast CNY
+1.8-3.0).
+
+Against R441's unculled 132/134 the cull trades four wins away (put 24->23, cool 21->20, examine 18->17,
+puttwo 16->15) and doubles harm: the twelve dropped 2-5-vote rules (3,355 rendered chars) are the ones that
+name multi-instance reruns, the navigation loop breaker, the alternate placement verb and receptacle
+verification. All six treatment failures hit the 50-step cap; the four harmed games include an `examine` loop
+of `go to drawer 3` and a `puttwo` soapbar loop. Vote rank is not a sufficient curator: it counts critique
+edits, not downstream worth (`arXiv:2605.12978`, `arXiv:2610.17544`; budget curation needs a value signal tied
+to outcomes, `arXiv:2606.25115`, `arXiv:2606.13177`, `arXiv:2505.16067`, `arXiv:2607.17545`). Artefacts:
+`eval/results/history/alfworld-r442-reading.json` (sha256
+`099f9d9aad1d219a82015f9db3d41e854fbda4ee369e366fa511616a5d1fb115`),
+`eval/drivers/alfworld/banks/bank-51920731165-top6.json`, `poc-public-matrix-r442.json` (9 arms / 25 contrasts
+/ QCRI 34/34 / noise 12/7/6 / 60/63 dimensions / gaps 0 / $18.8257 = CNY 135.5454 / 183,493 calls).

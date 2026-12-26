@@ -4976,3 +4976,63 @@ votes), so the prompt is a prefix-subset of R441's. ⑤ Temperature zero is not 
 
 **Ceiling.** <= CNY 6 (forecast CNY 1.8-3.0: 2 arms x 134 at a 1,699-character pack; R439's 2-arm sweep
 billed CNY 2.53 at a 361-character pack and R441's CNY 2.52 at 5,054 characters).
+
+
+
+## R442 readback (run 51928861141, commit 130f3a18, 26 Dec 17:33→18:05 GMT+8) — the vote-budget cull: six highest-vote rules read 128/134 = 95.52% (+41.04pp, p = 0.0, harm 3.17%), three predictions refuted (1, 2, 4)
+
+The standalone sweep (`51928861141`, commit `130f3a18`, created 09:33:55 UTC, completed 10:05:27 UTC, all jobs
+success; no training, no distillation) carried R441's eighteen-rule seeded bank culled to its six highest-vote
+entries (`eval/drivers/alfworld/banks/bank-51920731165-top6.json`, sha256
+`0139cb21494292ab34f07f732d4798dea8f5db1b0c12777eb167a266f05c67d3`; 6 rules, 1,482 text chars / **1,699
+rendered characters** = 33.6% of R441's 5,054, votes 22/14/13/12/11/8, pack digest `8f3bfe33`, runtime digest
+`0849f0a542db154f`; 12 entries dropped with 2-5 votes each, 3,355 rendered chars) beside its own `none`
+control on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak):
+
+| | `none@anyline` | `always-in@anyline` (6 highest-vote seeded rules) |
+| --- | ---: | ---: |
+| wins | 73 / 134 (54.48%) | **128 / 134 (95.52%)** |
+| calls | 4,827 | 2,347 |
+| USD | 0.242795 | 0.112558 |
+| CNY per game | 0.0130 | 0.0060 |
+| pack chars (mean, min-max) | 0 | 1,699 (1,699-1,699), 6 entries |
+
+**Vote cull vs none (the registered pair).** Paired delta **+41.04 pp [+32.09, +50.75]**, p = 0.0, MDE 16.60
+pp, discordant 59 treatment-only / 4 control-only (63); identical 8/134 (5.97%), diverged 126/134 (94.03%);
+engagement 94.03%, **harm share 3.17% (4/126)**, helped 46.83% (59/126). By kind: clean 31/31 vs 13/31, put
+23/24 vs 5/24, heat 22/23 vs 20/23, cool 20/21 vs 11/21, examine 17/18 vs 16/18, puttwo 15/17 vs 8/17. By
+strata: hard 59/61 vs 0/61, easy 69/73 vs 73/73. `budget_exhausted` 6 vs 61; refusals per call 0.1521 vs
+0.2360; rumination 4.34 vs 11.42 thoughts per game (heavy 4 vs 12); invalid actions 357 vs 1,139; mean steps
+17.51 vs 36.02; recovered 54 vs 268; treatment used `move` in 113/134 games (108 won) against the control's
+61/134 (55 won); commands put 225 vs 749, move 133 vs 69.
+
+**Predictions, graded (3/6 confirmed, 3 refuted).** 1 **refuted**: 128/134 is below 130 (<= 129), so the
+twelve dropped rules earn four wins rather than at most two. 2 **refuted**: 128 < 132, the top six do not
+tie the unculled bank. 3 **confirmed**: +41.04 pp, CI excludes 0. 4 **refuted**: harm 4/126 = 3.17% > 2.5%.
+5 **confirmed**: `puttwo` + `heat` = 15 + 22 = 37/40 >= 37. 6 **confirmed**: the round billed $0.3554 =
+**CNY 2.5589** under the CNY 6 ceiling and inside the CNY 1.8-3.0 forecast (7,174 calls, cache hit 92.06%;
+other band $0.7107 = CNY 5.1170).
+
+**Post hoc, same shards, zero calls.** ① Against R441's unculled 132/134 the cull loses four games by kind:
+put 24->23, cool 21->20, examine 18->17, puttwo 16->15 (heat stays 22/23); the dropped twelve rules (3,355
+rendered chars) thus bought four wins and less than half the harm (1.60% -> 3.17%). ② All six treatment
+failures hit the 50-step cap. The four harmed games: an `examine` loop of `go to drawer 3` without `move`
+(the dropped entry 16 - "If navigation commands like 'go to <location>' produce no response, do not repeat
+them blindly" - addresses exactly that loop); a `cool` game repeating `cool lettuce 1 with fridge 1` then
+put/move; a `heat` game ending `drop tomato 1` / `put tomato 1 in garbagecan 1`; a `puttwo` game repeating
+`put soapbar 3 in garbagecan 1`. ③ The kept six are the R441 parent's prefix (votes 22, 14, 13, 12, 11, 8):
+the `move` fallback retry rule, the container-search rule, the repeated-placement diagnosis, the
+identify-target-and-tool rule, the go-directly-after-taking rule and the step-budget rule; the dropped twelve
+are the multi-instance rewrite (puttwo), the navigation loop breaker (examine), the alternate-verb and
+receptacle-verification rules (cool/heat). Vote rank is therefore not a sufficient curator on this harness:
+it tracks how often a critique edited an entry rather than what that entry is worth in a play trace, matching
+the literature's warning about success/failure counters (`arXiv:2605.12978`, `arXiv:2610.17544`) and the
+budget-curation line's own condition that eviction needs a value signal tied to outcomes (CURATOR
+`arXiv:2606.25115`, MemRefine `arXiv:2606.13177`, `arXiv:2505.16067`, `arXiv:2607.17545`).
+
+**Honest boundaries.** ① The comparison against R441's 132/134 and R437's 132/134 is across dispatches and
+cannot be paired; predictions 3, 4 and the harm share are paired within this dispatch. ② One cut (top six) is
+bought: a lower or higher k is not tested, and a loss at one cut does not prove monotonicity in k. ③ Votes are
+R441's critique votes carried by the parent bank; the harness does not re-tally them. ④ The kept six are the
+parent's order, so the prompt is a prefix-subset of R441's. ⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT
+in the repository, no skipped tests.

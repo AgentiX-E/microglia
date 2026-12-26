@@ -6362,3 +6362,13 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   runtime digest `591ae979`, 14 compare critiques over the `puttwo` failures, distill bill $0.004672.
 - **`-seeded` row suffix** - the public-matrix id suffix for the R441 refinement
   (`alfworld/anyline-vs-none-anyline@deepseek-flash-seeded`); its card key carries `|seeded`.
+
+
+## R442 terms
+
+- **vote-budget cull** - R442's ablation: drop the twelve lower-vote entries of R441's 18-rule seeded bank,
+  keeping the six highest-vote rules verbatim with their votes.
+- **`bank-51920731165-top6.json`** - the R442 culled bank: 6 rules, 1,699 rendered characters (33.6% of
+  R441's 5,054), votes 22/14/13/12/11/8, pack digest `8f3bfe33`.
+- **`-top6` row suffix** - the public-matrix id suffix for the R442 cull
+  (`alfworld/anyline-vs-none-anyline@deepseek-flash-top6`); its card key carries `|top6`.

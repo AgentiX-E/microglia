@@ -384,6 +384,13 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-seeded delta=35.82pp [26.87, 44.03] p=0.0000 mde=15.08pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r441.txt"
           pnpm microglia eval --record poc-public-matrix-r441 | tee "$RUNNER_TEMP/eval-r441.txt"
           grep -qF '[eval] poc-public-matrix-r441 lanes=9 arms=9 contrasts=24 cards=23 qcri=33/33 cost=$18.4703 (CNY 132.9865) calls=176319' "$RUNNER_TEMP/eval-r441.txt"
+          # R442: the vote-budget cull of the seeded bank to its six highest-vote entries.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r442
+          pnpm eval:public-matrix -- --record poc-public-matrix-r442 | tee "$RUNNER_TEMP/matrix-r442.txt"
+          grep -qF '[matrix] poc-public-matrix-r442 arms=9 contrasts=25 qcri=34/34 noise=12/7/6 dimensions=60/63 gaps=0 cost=$18.8257 (CNY 135.5454) calls=183493' "$RUNNER_TEMP/matrix-r442.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-top6 delta=41.04pp [32.09, 50.75] p=0.0000 mde=16.60pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r442.txt"
+          pnpm microglia eval --record poc-public-matrix-r442 | tee "$RUNNER_TEMP/eval-r442.txt"
+          grep -qF '[eval] poc-public-matrix-r442 lanes=9 arms=9 contrasts=25 cards=24 qcri=34/34 cost=$18.8257 (CNY 135.5454) calls=183493' "$RUNNER_TEMP/eval-r442.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

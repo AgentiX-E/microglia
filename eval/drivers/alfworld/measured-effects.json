@@ -161,6 +161,16 @@
       "round": "R441",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-top6.json",
+      "rendered_chars": 1699,
+      "delta_pp": 41.04,
+      "quantity": "vote-culled seeded bank vs no bank, one dispatch",
+      "comparison": "R441's 18-rule seeded bank culled to its six highest-vote entries (votes 22/14/13/12/11/8, 6 rules, 1,699 rendered characters) against `none`, R442, 134 held-out games on deepseek-flash, 59 against 4 discordant, p = 0.0; loses four wins and doubles harm against the unculled 132/134",
+      "round": "R442",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {
