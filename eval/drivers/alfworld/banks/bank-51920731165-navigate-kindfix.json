@@ -1,0 +1,59 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "If a put action fails, retry the same action once before trying alternate phrasings; if standard \"put\" commands fail, use \"move <object> to <location>\" to place it.",
+      "votes": 22
+    },
+    {
+      "text": "When searching for an object, check likely containers and surfaces systematically (e.g., drawers, shelves, desks, sidetables, dressers) and open closed containers before concluding an object is absent; if a location is empty or unhelpful, move on promptly rather than revisiting it repeatedly.",
+      "votes": 14
+    },
+    {
+      "text": "When a placement action repeatedly fails at a location, stop retrying and diagnose the cause (e.g., wrong receptacle type, closed container, or incorrect verb) before spending more steps; if the cause cannot be resolved quickly, try the alternate placement verb once and then move on to complete the remaining task steps.",
+      "votes": 13
+    },
+    {
+      "text": "To solve a task, first identify the target object and the tool (e.g., desklamp) needed, then search likely locations for the target object before searching for the tool.",
+      "votes": 12,
+      "kinds": [
+        "clean",
+        "heat",
+        "cool",
+        "examine"
+      ]
+    },
+    {
+      "text": "Once the target object is found and taken, go directly to a previously observed tool location rather than searching again, and use the tool to complete the task.",
+      "votes": 11,
+      "kinds": [
+        "clean",
+        "heat",
+        "cool",
+        "examine"
+      ]
+    },
+    {
+      "text": "Track the step budget and prioritize completing the core task sequence (find, take, place) over exhaustive exploration; if one placement is blocked, secure the remaining required objects first so the task can still be finished within the step limit, and avoid spending many steps testing multiple similar receptacles or phrasings when the placement verb itself may be wrong.",
+      "votes": 8
+    },
+    {
+      "text": "If navigation commands like \"go to <location>\" produce no response, do not repeat them blindly; verify your current location with \"look\" and use the observed facing/adjacency information to choose a reachable target or rephrase the movement before continuing.",
+      "votes": 2
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "kind": "kind-gated access with the corrected boundary",
+    "note": "R447: the seven navigate rules byte for byte in the same order and votes; only entries 4 and 5 carry kinds (the two tool rules stay with clean/heat/cool/examine); entry 1 names the put/move verb and is unconditional, because R446's gate showed it carries clean, cool and heat as well; entries 2, 3, 6, 7 unconditional",
+    "parent": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+    "parent_entries": 7,
+    "parent_sha256": "2667c64895bb47ac64675938e55720ea557c5b3b397fca765d1b723a00148915",
+    "tagged_positions": [
+      4,
+      5
+    ],
+    "registration": "R447"
+  }
+}

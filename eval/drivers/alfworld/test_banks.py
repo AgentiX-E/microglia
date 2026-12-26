@@ -1180,5 +1180,73 @@ class ConditionalAccessTest(unittest.TestCase):
         }
         self.assertEqual(source["removed_text_sha256"], expected)
 
+class CorrectedBoundaryTest(unittest.TestCase):
+    """R447: the corrected kind boundary keeps the put rule everywhere and gates only the tool rules.
+
+    R446's gate tagged entry 1 (`put`/`puttwo`) as well as entries 4 and 5, so a tool game read six entries and
+    lost ten wins (clean 26/31, cool 17/21, heat 22/23). The corrected boundary tags only entries 4 and 5:
+    the put/move rule reaches every game, the two tool rules stay with the four tool kinds, and under
+    `--gate-kind` a put/puttwo game reads 5 entries (1,624 characters) while a tool game reads all 7 (1,962).
+    """
+
+    SEED = "bank-51920731165-restore-navigate.json"
+    GATE = "bank-51920731165-navigate-gatekind.json"
+    FIX = "bank-51920731165-navigate-kindfix.json"
+    PUT_KINDS = ["put", "puttwo"]
+    TOOL_KINDS = ["clean", "heat", "cool", "examine"]
+
+    def test_the_corrected_bank_is_the_navigate_bank_with_only_the_tool_tags(self):
+        seed = payload_of(self.SEED)
+        fix = payload_of(self.FIX)
+        self.assertEqual(distill.validate_bank(fix), [])
+        self.assertEqual(len(fix["entries"]), 7)
+        self.assertEqual([entry["text"] for entry in fix["entries"]], [entry["text"] for entry in seed["entries"]])
+        self.assertEqual([entry["votes"] for entry in fix["entries"]], [entry["votes"] for entry in seed["entries"]])
+        tags = {position: entry["kinds"] for position, entry in enumerate(fix["entries"], 1) if entry.get("kinds")}
+        self.assertEqual(tags, {4: self.TOOL_KINDS, 5: self.TOOL_KINDS})
+        self.assertEqual(len(driver.render_pack([entry["text"] for entry in fix["entries"]])), 1962)
+
+    def test_the_corrected_boundary_reads_the_same_put_slice_and_the_full_tool_pack(self):
+        fix = payload_of(self.FIX)
+        gate = payload_of(self.GATE)
+        texts = [entry["text"] for entry in fix["entries"]]
+        tags = [entry.get("kinds") or [] for entry in fix["entries"]]
+        gate_texts = [entry["text"] for entry in gate["entries"]]
+        gate_tags = [entry.get("kinds") or [] for entry in gate["entries"]]
+        for kind in self.PUT_KINDS + self.TOOL_KINDS:
+            with self.subTest(kind=kind):
+                chosen = [text for text, tag in zip(texts, tags) if not tag or kind in tag]
+                rendered = len(driver.render_pack(chosen))
+                if kind in self.PUT_KINDS:
+                    self.assertEqual((len(chosen), rendered), (5, 1624))
+                    self.assertEqual(
+                        chosen,
+                        [text for text, tag in zip(gate_texts, gate_tags) if not tag or kind in tag],
+                    )
+                else:
+                    self.assertEqual((len(chosen), rendered), (7, 1962))
+                    self.assertEqual(chosen, texts)
+
+    def test_the_corrected_bank_is_a_distinct_bank_from_its_source(self):
+        seed = payload_of(self.SEED)["entries"]
+        fix = payload_of(self.FIX)
+        texts = [entry["text"] for entry in fix["entries"]]
+        fix_digest = driver.bank_digest_of(texts, [entry.get("kinds") or [] for entry in fix["entries"]])
+        self.assertNotEqual(fix_digest, driver.bank_digest_of([entry["text"] for entry in seed], [[] for _ in seed]))
+        gate = payload_of(self.GATE)
+        self.assertNotEqual(
+            fix_digest,
+            driver.bank_digest_of(
+                [entry["text"] for entry in gate["entries"]],
+                [entry.get("kinds") or [] for entry in gate["entries"]],
+            ),
+        )
+        source = fix["source"]
+        self.assertEqual(source["registration"], "R447")
+        self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.SEED}")
+        self.assertEqual(source["parent_entries"], 7)
+        self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.SEED).read_bytes()).hexdigest())
+        self.assertEqual(source["tagged_positions"], [4, 5])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

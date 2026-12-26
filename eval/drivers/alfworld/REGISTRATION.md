@@ -5489,3 +5489,56 @@ against its own control, and comparisons to R443/R444a's 133/134 are across disp
 three banks keep the source order; an order effect is not isolated. ③ The kind tags are a design input fixed
 before the run, not a measured optimum; the negative result closes this tag assignment, not every assignment.
 ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.
+
+
+# R447 — the corrected kind boundary and the state-conditioned repair on the seven-rule frontier
+
+**Registered** 27 Dec, before the dispatches. R446 tagged three entries for the kind gate and lost ten wins: a
+clean, cool or heat game read six entries and never saw entry 1 (`put` retry / `move <object> to <location>`),
+the rule that carried those kinds in R443's 133/134 frontier. The natural correction is to gate only the two
+tool rules (entries 4 and 5) and let entry 1 reach every game: a put or puttwo game then reads the same five
+entries it already won 40/41 with, while a tool game reads the whole 1,962-character navigate bank. In
+parallel, the frontier's unchanged residual is a single 50-step rumination game (133/134 across R443 and
+R444a), and R191's state-side pair — a commandless answer that names the requirement (`--guard-commandless`)
+plus a no-move answer that lists the last three tried commands (`--state-ledger`) — was never read on top of
+the seven-rule bank. This round buys both cells in two parallel standalone sweeps:
+
+| cell | bank | entries | per-game rendered chars | harness |
+| --- | --- | ---: | ---: | --- |
+| `kindfix` | `bank-51920731165-navigate-kindfix.json` | 7 | **1,624** on put/puttwo (5 entries, 41 games), **1,962** on clean/heat/cool/examine (7 entries, 93 games) | `--gate-kind true` |
+| `statepair` | `bank-51920731165-restore-navigate.json` | 7 | 1,962 everywhere | `--guard-commandless --state-ledger` on both arms |
+
+The corrected bank is the R443 navigate bank byte for byte in the same order and votes; only entries 4 and 5
+carry `kinds: ["clean", "heat", "cool", "examine"]`, and `source.tagged_positions` is `[4, 5]`. For `statepair`
+both arms of the sweep carry the two answer-side flags, so the paired contrast measures the bank under the
+state-conditioned repair and the absolute reading measures the combined stack against the 133/134 frontier
+(cross-dispatch).
+
+**Design.** Two parallel standalone sweeps, no training and no distillation, cap 20, identity substring,
+`deepseek-flash`, `any-line`, cap 50, off-peak, the same 134 held-out games, each paired against its own `none`
+control:
+
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-kindfix.json --arms '["none","always-in"]' --parser any-line --gate-kind true`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line --guard-commandless --state-ledger`
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | the corrected bank is the navigate bank byte for byte plus `kinds` only on entries 4 and 5 and renders 1,624 on put/puttwo (41 games) and 1,962 on clean/heat/cool/examine (93 games), mean 1,858.6 | any text, vote, tag or per-kind length differs |
+| 2 | the corrected kind gate reads >= 132/134 (restoring entry 1 to the tool kinds recovers the ten wins R446 lost) | <= 131/134 |
+| 3 | the corrected kind gate's paired `always-in@kind+anyline - none@anyline` delta is >= +38 pp with its 95% CI excluding 0 and harm <= 2.5% | delta < +38 pp, CI covers 0, or harm > 2.5% |
+| 4 | the statepair sweep carries the labels `always-in@anyline+guard+ledger` and `none@anyline+guard+ledger`, the seven-entry 1,962-character pack in all 134 games, and at least one `guard_fires` or `ledger_fires` in the treatment arm | any label, pack or fire count differs |
+| 5 | the statepair treatment reads >= 133/134 (the state-conditioned repair on top of the seven-rule bank costs no wins) | <= 132/134 |
+| 6 | the statepair paired delta is >= +38 pp with its 95% CI excluding 0 and harm <= 2.5% | delta < +38 pp, CI covers 0, or harm > 2.5% |
+| 7 | the whole round (two 2-arm sweeps, no train, no distil) bills <= CNY 10 | > CNY 10 |
+
+**What it cannot say.** ① The two sweeps run concurrently; each delta is paired against its own control, and
+comparisons against R443/R444a's 133/134 are across dispatches and unpaired. ② All banks keep the source order;
+an order effect is not isolated. ③ The kind tags are a design input fixed here, not a measured optimum. ④ The
+statepair sweep turns both answer-side flags on in both arms, so it isolates the bank under the state stack
+and not the stack's own contribution against the same bank without it. ⑤ Temperature zero is not bit-exact.
+⑥ No keys/PAT in the repository, no skipped tests.
+
+**Ceiling.** <= CNY 10 (forecast CNY 5.2-6.6: the kindfix sweep at R446's gatekind price CNY 2.8 and the
+statepair sweep forecast CNY 2.4-3.8 for two arms over 134 games).
