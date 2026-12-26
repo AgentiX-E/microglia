@@ -20,6 +20,7 @@ Three groups of tests, in the order the lane needs them:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import unittest
@@ -802,6 +803,51 @@ class TurnBudgetBankTest(unittest.TestCase):
         # absence of the treatment's own opening rather than as a grammar test, because the claim is about this pair.
         placebo = payload_of(self.PLACEBO)["entries"][2]["text"]
         self.assertNotIn("Every reply must end with a command", placebo)
+
+
+class TopVoteCullTest(unittest.TestCase):
+    """R442's bank: R441's eighteen seeded rules culled to the six entries the critique voted highest.
+
+    R441's seeded refinement wrote 18 rules / 5,054 rendered characters and only tied the six-rule union at
+    132/134; its registered prediction of 6-12 entries was refuted. The open question is whether the twelve
+    lower-vote rules earn their 3,355 characters at all. The cull keeps the top six by vote verbatim with
+    their votes, so this round is a budget ablation of the written bank and moves no text of its own.
+    """
+
+    PARENT = "bank-51920731165.json"
+    NAME = "bank-51920731165-top6.json"
+    RENDERED = 1699
+    KEPT = 6
+    DROPPED = 12
+
+    def test_the_bank_is_the_parent_top_six_by_vote_verbatim(self):
+        parent = payload_of(self.PARENT)["entries"]
+        top = sorted(parent, key=lambda entry: -entry["votes"])[: self.KEPT]
+        kept = payload_of(self.NAME)["entries"]
+        self.assertEqual(len(kept), self.KEPT)
+        self.assertEqual(kept, top)
+
+    def test_the_bank_records_what_it_dropped(self):
+        source = payload_of(self.NAME)["source"]
+        self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.PARENT}")
+        self.assertEqual(source["parent_entries"], 18)
+        self.assertEqual(source["dropped_entries"], self.DROPPED)
+        self.assertEqual(source["registration"], "R442")
+        self.assertEqual(
+            source["parent_sha256"],
+            hashlib.sha256((BANKS / self.PARENT).read_bytes()).hexdigest(),
+        )
+
+    def test_the_pack_is_1699_characters_a_third_of_the_parents_5054(self):
+        rules = [entry["text"] for entry in payload_of(self.NAME)["entries"]]
+        parent_rules = [entry["text"] for entry in payload_of(self.PARENT)["entries"]]
+        self.assertEqual(len(driver.render_pack(rules)), self.RENDERED)
+        self.assertEqual(len(driver.render_pack(parent_rules)), 5054)
+        self.assertLess(len(driver.render_pack(rules)) * 10, len(driver.render_pack(parent_rules)) * 4)
+
+    def test_the_move_fallback_rule_is_kept(self):
+        rules = [entry["text"] for entry in payload_of(self.NAME)["entries"]]
+        self.assertTrue(any('use "move <object> to <location>"' in rule for rule in rules))
 
 
 if __name__ == "__main__":

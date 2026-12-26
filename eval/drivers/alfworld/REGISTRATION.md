@@ -4925,3 +4925,54 @@ Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped
 
 **Cost.** This round paid **CNY 2.5205** (distill CNY 0.0336 + sweep CNY 2.4869); cumulative success-record
 **CNY 229.4230**; cash including the R434 failed dispatch **CNY 232.2511**.
+
+
+# R442 — the vote-budget ablation: R441's eighteen seeded rules culled to the six highest-vote entries
+
+**Registered** 26 Dec, before the dispatch. R441's seeded refinement wrote 18 rules / 5,054 rendered
+characters from 14 `puttwo` contrasts and only tied the six-rule union (132/134 = 98.51%), refuting its
+own prediction 2 (6-12 entries, <= 2,500 rendered chars). R442 asks the budget question that refutation
+left open: do the twelve lower-vote rules (2-5 votes each, 3,355 rendered characters) earn their bytes?
+The cull keeps the top six entries of the written bank verbatim with their votes (votes 22, 14, 13, 12,
+11, 8; 1,482 text chars / **1,699 rendered characters**; including the `move <object> to <location>`
+fallback rule at votes 22) and drops entries 7-18. The registered question is whether vote rank is a
+usable curator under a memory budget — the literature warns both ways: vote tallies are edited by the
+critique itself so they can measure editing rather than quality (`arXiv:2605.12978`, and the
+change-detector critique of success/failure counters in `arXiv:2610.17544`), while budget-curated memory
+work argues eviction by net value per byte can shed low-value bytes without losing accuracy (CURATOR,
+`arXiv:2606.25115`; MemRefine, `arXiv:2606.13177`; retain-or-consolidate budget curves, `arXiv:2607.17545`;
+write-gate quality over memory size, `arXiv:2505.16067`).
+
+**Design.** Standalone sweep, no training, no distillation, no paid build:
+
+`gh workflow run alfworld.yml -f sweep=true -f rules=eval/drivers/alfworld/banks/bank-51920731165-top6.json -f arms='["none","always-in"]' -f parser=any-line`
+
+(dispatcher: `alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-top6.json
+--arms '["none","always-in"]' --parser any-line`). The culled bank is committed before the dispatch
+(`eval/drivers/alfworld/banks/bank-51920731165-top6.json`, sha256
+`0139cb21494292ab34f07f732d4798dea8f5db1b0c12777eb167a266f05c67d3`; 6 entries, votes kept; rendered pack
+1,699 characters = 33.6% of R441's 5,054), and the sweep pairs `always-in@anyline` against `none@anyline`
+on the same 134 held-out games (`eval_out_of_distribution`, cap 50, off-peak). The harness does not read
+votes at run: the bank is a treatment because its text is a prefix-subset of R441's bank, and the cull is
+the registered ablation.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | `always-in` wins >= 130/134 (within 2 wins of R441's 132): the twelve dropped rules earn at most 2 wins | <= 129/134 |
+| 2 | `always-in` wins >= 132/134 (98.51%): the top six tie the unculled bank at 33.6% of the prompt | <= 131/134 |
+| 3 | paired `always-in - none` >= +30 pp and the 95% CI excludes 0 | interval covers 0 or delta < +30 pp |
+| 4 | harm share <= 2.5% of the diverged games (<= 3/125) | > 2.5% |
+| 5 | `puttwo` + `heat` wins >= 37/40 combined (R441 16/17 + 22/23 = 38; at most one class win traded away) | <= 36/40 |
+| 6 | whole round (2-arm sweep, no train, no distill) bills <= CNY 6 | > CNY 6 |
+
+**What it cannot say.** ① The comparison with R441/R437 is across dispatches and cannot be paired;
+predictions 1, 2 and 5 are descriptive against those published rates while 3 and 4 are paired within
+this dispatch. ② One cut (top six) is bought: a lower or higher k is not tested, and a tie at one cut
+does not prove monotonicity in k. ③ Votes are R441's critique votes carried by the parent bank; the
+harness does not re-tally them. ④ The kept six are the parent bank's own order (already descending by
+votes), so the prompt is a prefix-subset of R441's. ⑤ Temperature zero is not bit-exact.
+
+**Ceiling.** <= CNY 6 (forecast CNY 1.8-3.0: 2 arms x 134 at a 1,699-character pack; R439's 2-arm sweep
+billed CNY 2.53 at a 361-character pack and R441's CNY 2.52 at 5,054 characters).
