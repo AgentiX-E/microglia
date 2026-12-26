@@ -33,6 +33,8 @@ const ALF_R442 = 'eval/results/history/alfworld-r442-reading.json';
 const ALF_R443_TAKE = 'eval/results/history/alfworld-r443-take-reading.json';
 const ALF_R443_PLACE = 'eval/results/history/alfworld-r443-place-reading.json';
 const ALF_R443_NAVIGATE = 'eval/results/history/alfworld-r443-navigate-reading.json';
+const ALF_R444_REPRO = 'eval/results/history/alfworld-r444-repro-reading.json';
+const ALF_R444_REFINE = 'eval/results/history/alfworld-r444-refine-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -2264,6 +2266,106 @@ describe('the R443 public matrix', () => {
       doc['readings'][0]['rate']['always-in@anyline'] = 134 / 134;
     });
     const result = await runAsync(['--record', 'poc-public-matrix-r443', '--write'], out, source);
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/rate|wins|disagree/i);
+  });
+});
+
+
+const R444_REPRO_DOC: Record<string, any> = restoreDoc(133, 72, 0.4552, 0.3731, 0.5373, 0.1633, 61, 61, 0, 0.3431, 7026);
+const R444_REFINE_DOC: Record<string, any> = restoreDoc(133, 70, 0.4701, 0.3806, 0.5522, 0.166, 63, 63, 0, 0.3542, 6990);
+
+function r444Workspace(mutate: (doc: Record<string, any>) => void = () => undefined): { out: string; source: string } {
+  const fx = fixture();
+  fx.alfworld[ALF_R323] = R323_DOC;
+  fx.alfworld[ALF_R426] = JSON.parse(JSON.stringify(R426_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R427] = JSON.parse(JSON.stringify(R427_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R429] = JSON.parse(JSON.stringify(R429_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R430] = JSON.parse(JSON.stringify(R430_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R434] = JSON.parse(JSON.stringify(R434_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R436] = JSON.parse(JSON.stringify(R436_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R437] = JSON.parse(JSON.stringify(R437_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R438] = JSON.parse(JSON.stringify(R438_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R439] = JSON.parse(JSON.stringify(R439_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R440] = JSON.parse(JSON.stringify(R440_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R441] = JSON.parse(JSON.stringify(R441_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R442] = JSON.parse(JSON.stringify(R442_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_TAKE] = JSON.parse(JSON.stringify(R443_TAKE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_PLACE] = JSON.parse(JSON.stringify(R443_PLACE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_NAVIGATE] = JSON.parse(JSON.stringify(R443_NAVIGATE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R444_REPRO] = JSON.parse(JSON.stringify(R444_REPRO_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R444_REFINE] = JSON.parse(JSON.stringify(R444_REFINE_DOC)) as Record<string, any>;
+  mutate(fx.alfworld[ALF_R444_REFINE]!);
+  const built = workspace(fx);
+  for (const [path, doc] of Object.entries(laneRecords())) writeAt(built.source, path, doc);
+  return built;
+}
+
+describe('the R444 public matrix', () => {
+  it('carries the navigate reproduction and the seeded refinement as their own cards', async () => {
+    const { out, source } = r444Workspace();
+    const name = 'poc-public-matrix-r444';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+
+    const repro = record['contrasts'].find(
+      (item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline@deepseek-flash-repro',
+    );
+    expect(repro).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      candidateArm: 'always-in@anyline',
+      baselineArm: 'none@anyline',
+      verdict: 'BENEFIT',
+      noise: { state: 'significant' },
+      cost: { tasks: 134 },
+    });
+    expect(repro.card).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      sample: 134,
+      split: 'eval_out_of_distribution valid_unseen (134 games)',
+    });
+    expect(repro.card.command).toContain('sweep=true');
+    expect(repro.card.command).toContain('bank-51920731165-restore-navigate.json');
+    expect(repro.card.command).not.toContain('chain=true');
+    expect(repro.card.command).not.toContain('distill_mode=');
+    expect(repro.qcri.ok).toBe(true);
+
+    const refine = record['contrasts'].find(
+      (item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline@deepseek-flash-refine',
+    );
+    expect(refine).toMatchObject({
+      lane: 'alfworld',
+      model: 'deepseek-flash',
+      candidateArm: 'always-in@anyline',
+      baselineArm: 'none@anyline',
+      verdict: 'BENEFIT',
+      noise: { state: 'significant' },
+      cost: { tasks: 134 },
+    });
+    expect(refine.card.command).toContain('chain=true');
+    expect(refine.card.command).toContain('distill_mode=contrast+kinds=puttwo+seed=eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json');
+    expect(refine.qcri.ok).toBe(true);
+
+    const navigate = record['contrasts'].find(
+      (item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline@deepseek-flash-restore-navigate',
+    );
+    expect(navigate.card.command).toContain('sweep=true');
+    expect(navigate.card.key ?? navigate.card.command).toBeTruthy();
+    expect(JSON.stringify(navigate.card)).not.toBe(JSON.stringify(repro.card));
+
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+  });
+
+  it('refuses a refinement reading whose wins disagree with its own denominator', async () => {
+    const { out, source } = r444Workspace((doc) => {
+      doc['readings'][0]['wins']['always-in@anyline'] = 134;
+      doc['readings'][0]['rate']['always-in@anyline'] = 134 / 134;
+    });
+    const result = await runAsync(['--record', 'poc-public-matrix-r444', '--write'], out, source);
     expect(result.code).toBe(1);
     expect(result.out).toMatch(/rate|wins|disagree/i);
   });

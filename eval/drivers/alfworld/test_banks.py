@@ -950,5 +950,57 @@ class NavigateSeedTest(unittest.TestCase):
         self.assertEqual(payload["source"]["phase"], "navigate")
 
 
+class RefinedBankTest(unittest.TestCase):
+    """R444: the puttwo contrast critique seeded on the navigate bank wrote an 11-rule bank, 4 added / 1 edited.
+
+    R443's seven-rule bank read 133/134 twice (R443 and the R444 reproduction) and left one loss: `puttwo`,
+    `pick_two_obj_and_place-KeyChain-None-Safe-219` (trial `...423115`) at the 50-step cap. The refinement pass
+    re-read the two paid `valid_seen` passes' 14 puttwo failure pairs against same-kind wins with the navigate
+    bank as EXISTING RULES. The written bank (11 entries, 3,147 rendered chars) keeps six seed rules verbatim
+    and edits the seventh by one word, adds four rules, and reads 133/134 again on the sweep.
+    """
+
+    REFINED = "bank-51952004169.json"
+    SEED = "bank-51920731165-restore-navigate.json"
+
+    def test_the_refined_bank_is_written_and_valid(self):
+        payload = payload_of(self.REFINED)
+        self.assertEqual(distill.validate_bank(payload), [])
+        self.assertEqual(len(payload["entries"]), 11)
+        self.assertEqual(len(driver.render_pack([e["text"] for e in payload["entries"]])), 3147)
+
+    def test_the_refined_bank_records_the_critique_it_came_from(self):
+        payload = payload_of(self.REFINED)
+        source = payload["source"]
+        self.assertEqual(source["seed"]["bank"], self.SEED)
+        self.assertEqual(source["seed"]["entries"], 7)
+        self.assertEqual(source["seed"]["sha256"], hashlib.sha256((BANKS / self.SEED).read_bytes()).hexdigest())
+        self.assertEqual(source["pairs"], 14)
+        self.assertEqual(source["failures"], 14)
+        self.assertEqual(source["successes"], 10)
+        self.assertEqual(source["kinds"], ["puttwo"])
+        self.assertEqual(payload["calls"], 14)
+        self.assertEqual(payload["cap"], 20)
+        self.assertEqual(payload["stats"]["by_kind"], {"ADD": 4, "AGREE": 40, "EDIT": 1, "REMOVE": 0})
+        self.assertEqual(payload["stats"]["culled"], 0)
+
+    def test_six_seed_rules_survive_verbatim_and_the_seventh_is_edited_by_one_word(self):
+        seed = [e["text"] for e in payload_of(self.SEED)["entries"]]
+        refined = [e["text"] for e in payload_of(self.REFINED)["entries"]]
+        self.assertEqual(len([text for text in seed if text in refined]), 6)
+        missing = [text for text in seed if text not in refined]
+        self.assertEqual(len(missing), 1)
+        edited = [text for text in refined if text not in seed and text.startswith(missing[0][:100])]
+        self.assertEqual(len(edited), 1)
+        self.assertEqual(edited[0].replace("a placement is blocked", "one placement is blocked"), missing[0])
+
+    def test_the_refined_bank_carries_its_votes_and_adds_four_rules(self):
+        refined = payload_of(self.REFINED)["entries"]
+        self.assertEqual([e["votes"] for e in refined], [32, 24, 20, 15, 12, 11, 6, 4, 3, 2, 2])
+        seed_texts = {e["text"] for e in payload_of(self.SEED)["entries"]}
+        added = [e["text"] for e in refined if e["text"] not in seed_texts]
+        self.assertEqual(len(added), 5)  # the four ADD rules plus the one-word edit of seed 6
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

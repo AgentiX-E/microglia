@@ -11194,3 +11194,25 @@ standalone sweeps (`--sweep true --rules …bank-51920731165-restore-{take,place
 contrasts / QCRI 37/37 / noise 15/7/6 / 60/63 dimensions / gaps 0 / $19.8814 = CNY 143.1464 / 204,687 calls);
 `host-arms.yml` checks it and greps the summary and the three restore rows; `public-matrix-bin.test.ts` pins
 it (38 tests).
+
+## R444 - the navigate reproduction and the puttwo-seeded refinement of the seven-rule bank
+
+R444 adds no module: two reading files, one distilled bank and the matrix wiring for the reproduction of
+R443's navigate bank and the contrast refinement seeded on it. `eval/drivers/alfworld/banks/bank-51952004169.json`
+is what the 14-pair `puttwo` compare critique wrote from `bank-51920731165-restore-navigate.json` as EXISTING
+RULES: 11 entries, 3,147 rendered characters, sha256
+`19da9fcb9305ca03fe3fcf706ee635de49129ce512ec9e2def686b7bc24d5fff`, pack digest `9615a88f60541599`, votes
+32/24/20/15/12/11/6/4/3/2/2, source seed `{bank: bank-51920731165-restore-navigate.json, entries: 7, sha256:
+2667c648…, text_chars: 1741}`, pairs 14, failures 14, successes 10, stats ADD 4 / AGREE 40 / EDIT 1 / REMOVE 0,
+culled 0, peak 11, calls 14, cap 20, identity substring. `test_banks.py` gains `NavigateSeedTest` (the seed is
+a valid contrast seed with votes 22/14/13/12/11/8/2 and the verbatim navigate restore) and `RefinedBankTest`
+(entries/rendered size, provenance, six verbatim + one-word edit, votes and adds); `test_banks.py` 89 tests.
+The two readings `eval/results/history/alfworld-r444-{repro,refine}-reading.json` (133/134 vs 72 and 133/134
+vs 70; +45.52pp [37.31, 53.73] and +47.01pp [38.06, 55.22]; harm 0.00%) enter the public matrix as
+`ALFWORLD_R444_REPRO` and `ALFWORLD_R444_REFINE` (contrast ids `@deepseek-flash-repro` / `-refine`, card keys
+`…|134|repro` / `…|134|refine`, commands `ALFWORLD_R444_REPRO_COMMAND` — standalone sweep of the navigate bank
+— and `ALFWORLD_R444_REFINE_COMMAND` — chained `train=140 bank_only=true train_run_ids=51799345180,51885712602
+chain=true distill_mode=contrast+kinds=puttwo+seed=…`). `poc-public-matrix-r444.json` is the record (9 arms /
+30 contrasts / QCRI 39/39 / noise 17/7/6 / 60/63 dimensions / gaps 0 / $20.5787 = CNY 148.1669 / 218,703
+calls); `host-arms.yml` checks it and greps the summary and the two rows; `public-matrix-bin.test.ts` pins it
+(40 tests).

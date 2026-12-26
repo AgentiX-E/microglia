@@ -400,6 +400,14 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-restore-navigate delta=45.52pp [37.31, 54.48] p=0.0000 mde=16.33pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r443.txt"
           pnpm microglia eval --record poc-public-matrix-r443 | tee "$RUNNER_TEMP/eval-r443.txt"
           grep -qF '[eval] poc-public-matrix-r443 lanes=9 arms=9 contrasts=28 cards=27 qcri=37/37 cost=$19.8814 (CNY 143.1464) calls=204687' "$RUNNER_TEMP/eval-r443.txt"
+          # R444: the navigate reproduction and the puttwo-seeded refinement of the seven-rule bank.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r444
+          pnpm eval:public-matrix -- --record poc-public-matrix-r444 | tee "$RUNNER_TEMP/matrix-r444.txt"
+          grep -qF '[matrix] poc-public-matrix-r444 arms=9 contrasts=30 qcri=39/39 noise=17/7/6 dimensions=60/63 gaps=0 cost=$20.5787 (CNY 148.1669) calls=218703' "$RUNNER_TEMP/matrix-r444.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-repro delta=45.52pp [37.31, 53.73] p=0.0000 mde=16.33pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r444.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-refine delta=47.01pp [38.06, 55.22] p=0.0000 mde=16.60pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r444.txt"
+          pnpm microglia eval --record poc-public-matrix-r444 | tee "$RUNNER_TEMP/eval-r444.txt"
+          grep -qF '[eval] poc-public-matrix-r444 lanes=9 arms=9 contrasts=30 cards=29 qcri=39/39 cost=$20.5787 (CNY 148.1669) calls=218703' "$RUNNER_TEMP/eval-r444.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

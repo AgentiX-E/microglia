@@ -201,6 +201,26 @@
    "round": "R443",
    "games": 134,
    "p": 0.0
+  },
+  {
+   "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+   "rendered_chars": 1962,
+   "delta_pp": 45.52,
+   "quantity": "the navigate bank reproduced on the same 134 games vs no bank, one dispatch",
+   "comparison": "R443's seven-rule navigate bank (1,962 rendered characters) re-run verbatim on the same 134 held-out games against `none`, R444a reproduction, 134 games on deepseek-flash, 61 against 0 discordant, p = 0.0; 133/134 = 99.25% again with harm 0.00% (0/128) and the same single loss (`pick_two_obj_and_place-KeyChain-None-Safe-219`, trial `...423115`, 50-step cap)",
+   "round": "R444",
+   "games": 134,
+   "p": 0.0
+  },
+  {
+   "bank": "eval/drivers/alfworld/banks/bank-51952004169.json",
+   "rendered_chars": 3147,
+   "delta_pp": 47.01,
+   "quantity": "the puttwo contrast refinement seeded on the navigate bank vs no bank, one dispatch",
+   "comparison": "the 11-rule bank the 14-pair puttwo contrast critique wrote from the navigate seed (4 ADD, 1 EDIT, 0 REMOVE, 3,147 rendered characters; 6 seed rules verbatim, seed 6 edited one word) against `none`, R444b, 134 held-out games on deepseek-flash, 63 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/127), the sibling trial `...782483` lost while the R443 loss `...423115` is won",
+   "round": "R444",
+   "games": 134,
+   "p": 0.0
   }
  ],
  "kinds": {

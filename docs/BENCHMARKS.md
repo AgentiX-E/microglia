@@ -3481,3 +3481,20 @@ R443 partitions the twelve seeded rules R442 dropped into the task phase each go
 navigate wins by kind 31/31 clean, 21/21 cool, 18/18 examine, 23/23 heat, 24/24 put, 16/17 puttwo: the four wins R442 lost are restored and all harm is removed (discordant 61/0). Its single loss hits the 50-step cap (`puttwo`, `KeyChain-None-Safe-219`). Predictions: 1 (some restore >= 129) confirmed; 2 (place largest) refuted, navigate > place; 3 (all <= 131) refuted, navigate 133 beats the eighteen-rule bank; 4 (all deltas >= +30pp, CI excluding 0) confirmed; 5 (some harm <= 2.5%) confirmed; 6 (round <= CNY 10) confirmed, CNY 7.6010.
 
 **Takeaway.** Vote rank is an anti-correlated curator here: the single lowest-vote dropped rule (entry 16, 263 rendered characters) carries the whole restoration. The best bank in the lane is now 7 entries / 1,962 rendered characters at 133/134 = 99.25%; one `puttwo` game (`pick_two_obj_and_place-KeyChain-None-Safe-219`) remains.
+
+## R444 - the navigate bank reproduces 133/134 and the puttwo-seeded refinement reads 133/134 by a different single loss
+
+Two parallel dispatches on the same 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak; commit `515f769d`, CI `51950174183` success; runs `51951969560` and `51952004169`, no training):
+
+| | R444a reproduction (7 entries / 1,962 chars) | R444b refinement (11 entries / 3,147 chars) |
+| --- | ---: | ---: |
+| wins vs `none` | **133/134 (99.25%)** vs 72/134 (53.73%) | **133/134 (99.25%)** vs 70/134 (52.24%) |
+| paired delta (95% CI) | +45.52pp [37.31, 53.73] | +47.01pp [38.06, 55.22] |
+| p / MDE | 0.0 / 16.33pp | 0.0 / 16.60pp |
+| discordant (t/c) | 61 / 0 | 63 / 0 |
+| harm | **0.00% (0/128)** | **0.00% (0/127)** |
+| bill | $0.3431 / 7,026 calls | $0.3542 / 6,990 calls + distill 14 calls $0.004395 |
+
+The split holds two trials of `pick_two_obj_and_place-KeyChain-None-Safe-219`. The navigate bank wins `...012027_782483` (48-49 steps) and loses `...011803_423115` (50-step cap) in R443 and R444a alike; the refined bank wins `...011803_423115` (49 steps) and loses `...012027_782483` (50-step cap). So the last missing win is one of two near-cap instances, not one fixed game. The refinement (14 `puttwo` contrast calls, 45 operations, ADD 4 / AGREE 40 / EDIT 1 / REMOVE 0, peak 11) keeps six seed rules verbatim, edits seed 6 by one word (`one` -> `a`), and adds four rules (`eval/drivers/alfworld/banks/bank-51952004169.json`, sha256 `19da9fcb…`). Predictions: 1, 2, 3, 5, 7 confirmed; 4 refuted (3,147 rendered chars > 3,000 ceiling); 6 refuted (no dispatch reaches 134/134). Round cost CNY 5.0522.
+
+**Takeaway.** The lane's best reading is stable across two dispatches (133/134, harm 0.00%, discordant 61/0 and 63/0); the remaining gap is a step-cap boundary on two sibling trials, and a critique pass that adds rules can flip which of the two survives without lifting the ceiling.

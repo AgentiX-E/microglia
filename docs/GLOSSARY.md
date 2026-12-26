@@ -6388,3 +6388,19 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   not repeat them blindly; verify your current location with `look` and use the observed facing/adjacency
   information to choose a reachable target or rephrase the movement before continuing"; the lowest-voted
   dropped rule and the whole of R443's gain (top six + it = 133/134, harm 0.00%).
+
+## R444 terms
+
+- **navigate reproduction** - R444a: the seven-rule navigate bank re-run verbatim on the same 134 held-out
+  games beside a fresh `none` control; reads 133/134 = 99.25% with harm 0.00% (0/128) and the same single
+  loss, `pick_two_obj_and_place-KeyChain-None-Safe-219` trial `...011803_423115`.
+- **puttwo-seeded refinement** - R444b: ExpeL's `compare_existing_rules` critique over the 14 `puttwo`
+  failure pairs with the navigate bank as EXISTING RULES, written as `bank-51952004169.json` (11 entries,
+  3,147 rendered characters) and swept beside its own control; reads 133/134 = 99.25%, harm 0.00% (0/127).
+- **`bank-51952004169.json`** - the R444b written bank, sha256 `19da9fcb…`, pack digest `9615a88f60541599`;
+  six seed rules verbatim, seed 6 edited one word (`one` -> `a`), four added (votes 32/24/20/15/12/11/6/4/3/2/2).
+- **`-repro` / `-refine` row suffixes** - the public-matrix id suffixes for R444's two rows
+  (`alfworld/anyline-vs-none-anyline@deepseek-flash-repro`, `…-refine`); card keys end `|repro` and `|refine`.
+- **two KeyChain-Safe-219 trials** - the split holds two `valid_unseen` trials of
+  `pick_two_obj_and_place-KeyChain-None-Safe-219` (`...011803_423115`, `...012027_782483`); both are 50-step
+  boundary games and the two banks win complementary ones, so neither dispatch reaches 134/134.

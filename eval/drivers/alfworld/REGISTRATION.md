@@ -5206,3 +5206,65 @@ concurrently; each delta is paired against its own `none` control. ④ Temperatu
 
 **Ceiling.** <= CNY 10 (forecast CNY 5.0-7.0: two 2-arm sweeps at R443's CNY 2.5 each plus 14 critique
 calls at R441's CNY 0.0336).
+
+
+## R444 readback (runs 51951969560 / 51952004169, commit 515f769d, 26 Dec 21:06→21:38 GMT+8) — the navigate bank reproduces 133/134 and the puttwo-seeded refinement reads 133/134 by a different single loss (5/7 predictions confirmed, 2 refuted)
+
+Two dispatches ran in parallel (commit `515f769d`, CI `51950174183` success 13:03:XX UTC; run `51951969560`
+created 13:06:37Z, completed 13:38:42Z; run `51952004169` created 13:06:56Z, completed 13:32:07Z; all jobs
+success; no training) beside their own `none` controls on the same 134 held-out games (`deepseek-flash`,
+`any-line`, cap 50, off-peak):
+
+| | R444a reproduction (navigate, 7 entries / 1,962 chars) | R444b refinement (11 entries / 3,147 chars) |
+| --- | ---: | ---: |
+| wins vs `none` | **133/134 (99.25%)** vs 72/134 (53.73%) | **133/134 (99.25%)** vs 70/134 (52.24%) |
+| paired delta (95% CI) | +45.52 pp [37.31, 53.73] | +47.01 pp [38.06, 55.22] |
+| p / MDE | 0.0 / 16.33 pp | 0.0 / 16.60 pp |
+| discordant (t/c) | 61 / 0 (61) | 63 / 0 (63) |
+| harm share (diverged) | **0.00% (0/128)** | **0.00% (0/127)** |
+| helped (diverged) | 47.66% (61/128) | 49.61% (63/127) |
+| identical / diverged | 6 / 128 | 7 / 127 |
+| calls / USD | 7,026 / $0.3431 (CNY 2.4703) | 6,990 / $0.3542 (CNY 2.5502) + distill 14 calls $0.004395 (CNY 0.0316) |
+| cache hit rate | 92.18% | 92.03% |
+| bank digest / pack digest | `4c6e75936db80934` (unchanged) | `9615a88f60541599` |
+
+The single loss is a pair of trials, not one game: the split's `valid_unseen` holds **two** trials of
+`pick_two_obj_and_place-KeyChain-None-Safe-219` (`...trial_T20190909_011803_423115` and `...012027_782483`).
+The navigate bank (R443 and R444a alike) wins `...782483` in 48-49 steps and loses `...423115` at the 50-step
+cap; the refined bank wins `...423115` in 49 steps and loses `...782483` at the cap. So both dispatches read
+133/134 with harm zero and the last missing win is one of two near-cap instances, not one fixed game.
+
+**The refinement (14 critique calls, 21.9 s, $0.004395).** `distill.py` loaded the seven-rule navigate bank
+as EXISTING RULES (1,741 text chars, sha256 `2667c648…a00148915`) and critiqued the 14 `puttwo` failure
+pairs from the two paid `valid_seen` passes (10 successes, 14 failures): 45 operations, 45 applied,
+ADD 4 / AGREE 40 / EDIT 1 / REMOVE 0, peak 11, 0 culled, 0 retries. Six seed rules survive verbatim, the
+seventh (seed 6, the step-budget rule) is edited by one word (`one` -> `a placement is blocked`, similarity
+0.9946), and four rules are added (alternate-verb fallbacks, receptacle-status checks, multi-instance
+pricing for named receptacles). The written bank is `eval/drivers/alfworld/banks/bank-51952004169.json`, sha256 `19da9fcb9305ca03fe3fcf706ee635de49129ce512ec9e2def686b7bc24d5fff`;
+votes 32/24/20/15/12/11/6/4/3/2/2.
+
+Wins by kind (treatment vs `none`): R444a clean 31/31 vs 15/31, cool 21/21 vs 9/21, examine 18/18 vs 17/18,
+heat 23/23 vs 20/23, put 24/24 vs 4/24, puttwo 16/17 vs 7/17; R444b clean 31/31 vs 11/31, cool 21/21 vs
+11/21, examine 18/18 vs 17/18, heat 23/23 vs 20/23, put 24/24 vs 5/24, puttwo 16/17 vs 6/17. By strata:
+R444a hard 61/62 vs 0/62, easy 72/72 vs 72/72; R444b hard 63/64 vs 0/64, easy 70/70 vs 70/70. Invalid
+actions per call: R444a 0.1355 vs 0.2252; R444b 0.0877 vs 0.2353. Thoughts per game: 3.67 / 3.46 vs
+11.62 / 11.75.
+
+**Predictions, graded (5/7 confirmed, 2 refuted).** 1 **confirmed**: R444a reads 133/134 >= 131. 2
+**confirmed**: +45.52 pp [37.31, 53.73], harm 0.00%. 3 **confirmed**: all seven seed rules survive (six
+verbatim, one edited by a word) and 45 operations landed (4 ADD, 1 EDIT). 4 **refuted**: 11 entries is
+inside 7-14 but **3,147 rendered characters** exceeds the 3,000 ceiling. 5 **confirmed**: R444b reads
+133/134 >= 131. 6 **refuted**: neither dispatch reaches 134/134 (both 133/134). 7 **confirmed**: the round
+billed $0.701695 = **CNY 5.0522** under the CNY 10 ceiling.
+
+**Post hoc, same shards, zero calls.** ① The navigate bank's 133/134 is reproduced exactly (R443, R444a:
+same wins, same single loss, 48-49 vs 50 steps) — the bank is a 99.25% reading on this split, not a single
+lucky pass. ② The refined bank buys back the R443 loss (`...423115`) and loses the sibling (`...782483`), so
+the refinement flipped the binding constraint rather than removing it — both failures are step-cap failures
+on the same two-instance puttwo task. ③ No prediction 4 char ceiling: the 4 added rules cost 1,185 rendered
+characters (1,962 -> 3,147) and bought a swapped loss, not a win.
+
+**Honest boundaries.** ① Two trials of one task folder sit in the split; the "last game" is one of two.
+② Both sweeps ran concurrently; each delta is paired against its own control. ③ R444a is a second sample of
+one bank on one split, not a new bank. ④ The refinement is one critique pass seeded once; it was not tuned
+on the sweep outcome. ⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.
