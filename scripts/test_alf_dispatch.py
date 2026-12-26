@@ -291,6 +291,24 @@ class PayloadTest(unittest.TestCase):
         self.assertNotIn("train_run_ids", inputs)
         self.assertEqual(inputs["games"], "134")
 
+    def test_a_failure_contrast_bank_is_carried_in_the_distill_mode_input(self):
+        inputs = lane.payload(
+            arguments("--bank-only", "true", "--train", "140", "--train-run-ids", "1,2", "--distill-contrast")
+        )
+        self.assertEqual(inputs["distill_mode"], "contrast")
+        self.assertEqual(inputs["bank_only"], "true")
+        with self.assertRaises(lane.Refused) as caught:
+            lane.check(arguments("--distill-contrast"), tree=None)
+        self.assertIn("needs --train", str(caught.exception))
+
+    def test_the_distill_mode_input_carries_kinds_and_contrast_together(self):
+        self.assertEqual(
+            lane.distill_mode_of(arguments("--distill-kinds", "put, cool", "--distill-contrast")),
+            "contrast+kinds=put,cool",
+        )
+        self.assertEqual(lane.distill_mode_of(arguments("--distill-kinds", "heat")), "kinds=heat")
+        self.assertEqual(lane.distill_mode_of(arguments()), "")
+
     def test_a_named_input_is_carried_verbatim(self):
         inputs = lane.payload(
             arguments(

@@ -89,7 +89,12 @@ def parser():
     result.add_argument("--bank-only", dest="bank_only", default="")
     # The task kinds a bank is distilled from. Empty is the registered bank; naming two is the only control this
     # lane can build for what a bank *says*, since a permutation keeps every word the bank had.
+    # R440: the failure contrast. ExpeL's compare prompt pairs a won trial with a lost one; the workflow passes
+    # the flag through to `distill.py`, where the pairing is kind-matched because every split drives each game
+    # once. It names a bank build, so it travels with --train like --distill-kinds. Both switches share one
+    # workflow input (`distill_mode`) because the workflow is at GitHub's 25-input cap.
     result.add_argument("--distill-kinds", dest="distill_kinds", default="")
+    result.add_argument("--distill-contrast", dest="distill_contrast", action="store_true")
     # The sweep's arm list, its retrieval budget and its read-time gate. They are dispatch flags rather
     # than file edits because the three contrasts still owed differ from the registered sweep in exactly
     # these strings, and a contrast that has to be typed into a file is a contrast nobody runs twice.
@@ -212,6 +217,8 @@ def check(arguments, tree=None):
             raise Refused("--bank-only reads its slices from --train-run-ids, and none were named")
         if arguments.train_shards:
             raise Refused("--bank-only drives no slice, so --train-shards would name games nobody drives")
+    if arguments.distill_contrast and not arguments.train:
+        raise Refused("--distill-contrast distils a bank, so it needs --train (or --bank-only) to build one")
     if arguments.distill_kinds:
         if not arguments.train:
             raise Refused("--distill-kinds filters the bank, so it needs --train (or --bank-only) to build one")
@@ -410,6 +417,16 @@ def check(arguments, tree=None):
     return named
 
 
+def distill_mode_of(arguments) -> str:
+    """The one workflow input that carries both distillation switches, empty when neither is named."""
+    parts: "list[str]" = []
+    if arguments.distill_contrast:
+        parts.append("contrast")
+    if arguments.distill_kinds:
+        parts.append("kinds=" + ",".join(item.strip() for item in arguments.distill_kinds.split(",") if item.strip()))
+    return "+".join(parts)
+
+
 def payload(arguments):
     """The workflow's inputs, with every unnamed one left at the workflow's own default.
 
@@ -432,7 +449,7 @@ def payload(arguments):
         ("train_shards", arguments.train_shards),
         ("train_run_ids", arguments.train_run_ids),
         ("bank_only", arguments.bank_only),
-        ("distill_kinds", arguments.distill_kinds),
+        ("distill_mode", distill_mode_of(arguments)),
         ("arms", arguments.arms),
         ("top_k", arguments.top_k),
         ("gate_share", arguments.gate_share),

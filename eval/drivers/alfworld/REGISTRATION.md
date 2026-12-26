@@ -4705,3 +4705,49 @@ zero is not bit-exact: each arm is one draw per game. ⑤ No keys/PAT in the rep
 
 **Cost.** This round paid **CNY 2.5272** (sweep, no training, no distillation); cumulative success-record
 **CNY 224.1403**; cash including the R434 failed dispatch **CNY 226.9684**.
+
+
+# R440 — the failure contrast: ExpeL's `compare_existing_rules` critique on kind-matched success/failure pairs
+
+**Registered** 26 Dec, before the dispatch. R437's union bank (six rules, 132/134 = 98.51%) and R439's
+one-rule confirmation (the `move` fallback alone, 130/134 = 97.01%) were distilled from the **successful**
+trajectories of two paid flash training passes alone: the competitor's first critique pass, which pairs a
+successful trial with a failed trial of the same task, had no same-task failure to pair and was carried as a
+missing path in every bank so far. R439 also concentrated the union bank's whole gain in one executable
+command rule, leaving open whether the failed trajectories contain anything else — or whether critiquing
+them adds noise that hurts (the memory-negative-effect question).
+
+**Design.** Re-use the two paid training passes (`51799345180`: 69 wins, `51885712602`: 63 wins; 8 slices,
+140 `valid_seen` games, union 84 wins) with no new training game. The 56 games neither pass solved are the
+failures (`put` 23, `puttwo` 14, `cool` 8, `heat` 6, `clean` 5; `examine` 0). Each failed game is paired with
+a won game of the same task kind, successes sorted by game and cycled per kind, and the pair is critiqued
+with the competitor's `compare_existing_rules` prompt verbatim (`prompts/alfworld.py`
+`SYSTEM_CRITIQUE_EXISTING_RULES_INSTRUCTION`, `prompts/templates/human.py`
+`human_critique_existing_rules_template`, `LeapLabTHU/ExpeL@e41ec9a2`), one call per pair in sorted failure
+order with the existing-rules list fed back, cap 20, identity substring. The task named in `TRIAL TASK` is
+the failed game's own `Your task is to: ...` line. Chained dispatch, no training:
+
+`gh workflow run alfworld.yml -f train=140 -f bank_only=true -f train_run_ids=51799345180,51885712602 -f chain=true -f distill_mode=contrast -f arms='["none","always-in"]' -f parser=any-line`
+
+(`--distill-contrast` on `alf_dispatch.py`; the workflow's `distill_mode` input carries both this switch and
+`kinds=...` because the workflow sits at GitHub's 25-input cap.) The sweep pairs `always-in@anyline` (the
+contrast bank) against `none@anyline` on the 134 held-out games (`eval_out_of_distribution`, cap 50,
+off-peak). The bank is committed from the run's artifact before the sweep is read.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | paired `always-in − none` >= +30 pp and the 95% CI excludes 0 | the interval covers 0 or delta < +30 pp |
+| 2 | `always-in` wins >= 126/134 (94.0%): the failure contrast recovers the one-rule/union tier | <= 125/134 |
+| 3 | harm share <= 3.5% of the diverged games | > 3.5% |
+| 4 | whole round (56 contrast critiques + 2-arm sweep) bills <= CNY 6, forecast CNY 2.8-3.8 | > CNY 6 |
+
+**What it cannot say.** ① ExpeL contrasts two attempts at the *same* task; every split drives each game
+once, so the contrast here is kind-matched across instances (a different prompt input, registered as a
+variant). ② One failure per both-fail game (the earliest slice in sorted run order), not every failed
+attempt. ③ `TRIAL TASK` is the failure's task, the success is a different instance of the same kind. ④ One
+critique per pair, cap 20, no re-distillation. ⑤ Temperature zero is not bit-exact.
+
+**Ceiling.** <= CNY 6 (forecast CNY 2.8-3.8: distill 56 ~3.4k-token prompts ~CNY 0.25 worst case at the
+rate card, sweep 2 arms x 134 at R439's per-arm cost ~CNY 2.5-3.1).

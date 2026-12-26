@@ -718,3 +718,323 @@ class CallerContractTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
+
+
+class ContrastPromptTest(unittest.TestCase):
+    """The competitor's success/failure contrast, verbatim and with its own suffix rule."""
+
+    def test_the_system_line_is_the_competitors_compare_instruction(self):
+        messages = distill.compare_messages([], "put a mug on the desk", "success trial", "failure trial", 20)
+        self.assertEqual(messages[0]["role"], "system")
+        self.assertEqual(
+            messages[0]["content"],
+            "You will be given two previous task trials in which you were placed in a household environment and a "
+            "task to complete: one successful and one unsuccessful trial. You failed the trial because you reached "
+            "the maximum allowed number of steps without completing the task.",
+        )
+
+    def test_the_human_message_carries_both_trials_the_task_and_the_rules(self):
+        bank = [{"text": "Open the cabinet first.", "votes": 2}]
+        messages = distill.compare_messages(bank, "put a mug on the desk", "SUCCESS BODY", "FAIL BODY", 20)
+        human = messages[1]["content"]
+        for piece in (
+            "TRIAL TASK:\nput a mug on the desk",
+            "SUCCESSFUL TRIAL:\nSUCCESS BODY",
+            "FAILED TRIAL:\nFAIL BODY",
+            "Here are the EXISTING RULES:\n1. Open the cabinet first.",
+            "GENERAL and HIGH LEVEL critiques of the failed trial",
+        ):
+            self.assertIn(piece, human)
+        self.assertTrue(human.endswith(distill.CRITIQUE_SUFFIX_NOT_FULL))
+
+    def test_a_full_list_gets_the_remove_first_suffix(self):
+        bank = [{"text": f"Rule {index}.", "votes": 2} for index in range(20)]
+        messages = distill.compare_messages(bank, "task", "ok", "fail", 20)
+        self.assertTrue(messages[1]["content"].endswith(distill.CRITIQUE_SUFFIX_FULL))
+
+
+class ContrastDataTest(unittest.TestCase):
+    """Which episodes are failures, how their task is read, and how a pair is chosen."""
+
+    def episode(self, name: str, won: bool, kind: str, task: str = "put a mug on the desk") -> dict:
+        return {
+            "gamefile": f"json_2.1.1/valid_seen/{name}/game.tw-pddl",
+            "won": won,
+            "task_kind": kind,
+            "trajectory": f"You are in the middle of a room.\n\nYour task is to: {task}.\n> go to desk 1\nOK.",
+        }
+
+    def write(self, episodes: list, path: Path) -> Path:
+        path.write_text(json.dumps({"episodes": episodes}), encoding="utf-8")
+        return path
+
+    def test_a_game_won_in_any_artifact_is_not_a_failure(self):
+        good = self.episode("a", False, "put")
+        retried = self.episode("a", True, "put")
+        other = self.episode("b", False, "cool")
+        first = self.write([good, other], HERE / "contrast-a.json")
+        second = self.write([retried], HERE / "contrast-b.json")
+        try:
+            lost = distill.failures([first, second])
+            self.assertEqual([item["gamefile"].split("/")[2] for item in lost], ["b"])
+        finally:
+            first.unlink(missing_ok=True)
+            second.unlink(missing_ok=True)
+
+    def test_failures_are_deduplicated_and_sorted_by_game(self):
+        episodes = [self.episode("b", False, "put"), self.episode("a", False, "put"), self.episode("b", False, "put")]
+        path = self.write(episodes, HERE / "contrast-c.json")
+        try:
+            lost = distill.failures([path])
+            self.assertEqual([item["gamefile"].split("/")[2] for item in lost], ["a", "b"])
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_a_failure_without_a_trajectory_is_refused(self):
+        broken = self.episode("a", False, "put")
+        broken["trajectory"] = ""
+        path = self.write([broken], HERE / "contrast-d.json")
+        try:
+            with self.assertRaises(SystemExit) as caught:
+                distill.failures([path])
+            self.assertEqual(caught.exception.code, 1)
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_the_task_line_is_read_from_the_trajectory(self):
+        episode = self.episode("a", True, "put", task="put a mug on the desk")
+        self.assertEqual(distill.task_of(episode), "put a mug on the desk")
+
+    def test_the_task_falls_back_to_the_kind_when_the_line_is_absent(self):
+        episode = dict(self.episode("a", True, "put"), trajectory="No task line here.")
+        self.assertEqual(distill.task_of(episode), "put")
+
+    def test_pairs_are_kind_matched_and_cycled_deterministically(self):
+        success_a = self.episode("s1", True, "put")
+        success_b = self.episode("s2", True, "put")
+        fail_a = self.episode("f1", False, "put")
+        fail_b = self.episode("f2", False, "put")
+        fail_c = self.episode("f3", False, "put")
+        pairs = distill.contrast_pairs([success_b, success_a], [fail_c, fail_a, fail_b])
+        self.assertEqual([pair["failure"]["gamefile"].split("/")[2] for pair in pairs], ["f1", "f2", "f3"])
+        self.assertEqual([pair["success"]["gamefile"].split("/")[2] for pair in pairs], ["s1", "s2", "s1"])
+        self.assertEqual([pair["kind"] for pair in pairs], ["put", "put", "put"])
+
+    def test_a_failure_kind_without_a_success_is_refused(self):
+        success = self.episode("s1", True, "put")
+        fail = self.episode("f1", False, "cool")
+        with self.assertRaises(SystemExit) as caught:
+            distill.contrast_pairs([success], [fail])
+        self.assertEqual(caught.exception.code, 1)
+
+
+    def test_an_episode_without_a_kind_is_classified_from_its_directory(self):
+        success = {
+            "gamefile": "json_2.1.1/valid_seen/pick_and_place-mug/trial_t/game.tw-pddl",
+            "won": True,
+            "trajectory": "Your task is to: put a mug on the desk.\n> put mug on desk\nOK.",
+        }
+        fail = {
+            "gamefile": "json_2.1.1/valid_seen/pick_and_place-cup/trial_t/game.tw-pddl",
+            "won": False,
+            "trajectory": "Your task is to: put a cup on the desk.\n> go to desk\nOK.",
+        }
+        pairs = distill.contrast_pairs([success], [fail])
+        self.assertEqual(pairs[0]["kind"], "put")
+        self.assertEqual(pairs[0]["task"], "put a cup on the desk")
+
+
+class ContrastBuildTest(unittest.TestCase):
+    """The contrast pass itself, against a scripted provider."""
+
+    def pairs(self, count: int) -> "list[dict]":
+        return [
+            {
+                "task": f"task {index}",
+                "success": {"gamefile": f"s{index}", "task_kind": "put", "trajectory": f"success {index}"},
+                "failure": {"gamefile": f"f{index}", "task_kind": "put", "trajectory": f"failure {index}"},
+                "kind": "put",
+            }
+            for index in range(count)
+        ]
+
+    def script(self, replies):
+        remaining = list(replies)
+        seen = []
+
+        def chat(messages, model, api_key, timeout):
+            seen.append(messages)
+            return (
+                remaining.pop(0),
+                {"prompt_tokens": 1_000, "completion_tokens": 50, "prompt_cache_hit_tokens": 800, "prompt_cache_miss_tokens": 200},
+                0,
+            )
+
+        return chat, seen
+
+    def test_one_critique_per_pair_and_the_second_sees_the_first_replys_rules(self):
+        chat, seen = self.script(
+            [
+                "ADD 1: Try move <object> to <location> when put fails.",
+                "AGREE 1: Try move <object> to <location> when put fails.",
+            ]
+        )
+        result = distill.build_contrast_bank(self.pairs(2), 20, "deepseek-flash", "k", 1.0, chat_fn=chat)
+        self.assertEqual(result["calls"], 2)
+        self.assertEqual(len(result["bank"]), 1)
+        self.assertEqual(result["bank"][0]["votes"], 3)
+        self.assertIn("1. Try move <object> to <location> when put fails.", seen[1][1]["content"])
+        self.assertIn("FAILED TRIAL:\nfailure 1", seen[1][1]["content"])
+
+    def test_a_reply_with_no_operation_is_counted_rather_than_crashing(self):
+        chat, _ = self.script(["The list is complete.", "ADD 1: Open the drawer first."])
+        result = distill.build_contrast_bank(self.pairs(2), 20, "deepseek-flash", "k", 1.0, chat_fn=chat)
+        self.assertEqual(result["stats"]["empty_replies"], 1)
+        self.assertEqual(len(result["bank"]), 1)
+
+    def test_a_trace_prints_the_operations_of_the_first_contrasts(self):
+        chat, _ = self.script(["ADD 1: Open the drawer first."])
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            distill.build_contrast_bank(self.pairs(1), 20, "deepseek-flash", "k", 1.0, trace=1, chat_fn=chat)
+        self.assertIn("[contrast 1/1] 1 operation(s)", printed.getvalue())
+
+    def test_retries_are_summed_into_the_contrast_pass(self):
+        remaining = ["ADD 1: Check the drawer first."]
+
+        def chat(messages, model, api_key, timeout):
+            return remaining.pop(0), {"prompt_tokens": 10, "completion_tokens": 2, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 10}, 3
+
+        result = distill.build_contrast_bank(self.pairs(1), 20, "m", "k", 1.0, "substring", 0, chat)
+        self.assertEqual(result["stats"]["retries"], 3)
+        self.assertEqual(result["calls"], 1)
+
+
+class ContrastMainTest(unittest.TestCase):
+    """`--contrast` writes the compare-sourced bank and refuses a pass with no failures."""
+
+    def setUp(self):
+        self.out = HERE / "contrast-bank-under-test.json"
+        self.episodes = HERE / "contrast-episodes-under-test.json"
+        self.original_chat = driver.chat
+        self.key = os.environ.get("DEEPSEEK_API_KEY")
+
+    def tearDown(self):
+        driver.chat = self.original_chat
+        self.out.unlink(missing_ok=True)
+        self.episodes.unlink(missing_ok=True)
+        if self.key is None:
+            os.environ.pop("DEEPSEEK_API_KEY", None)
+        else:
+            os.environ["DEEPSEEK_API_KEY"] = self.key
+
+    def episodes_with(self, count: int) -> Path:
+        episodes = []
+        for index in range(count):
+            episodes.append(
+                {
+                    "gamefile": f"valid_seen/pick_and_place-win-{index}/game.tw-pddl",
+                    "won": True,
+                    "task_kind": "put",
+                    "trajectory": f"Your task is to: put object {index} on desk.\n> put object {index} on desk\nOK.",
+                }
+            )
+            episodes.append(
+                {
+                    "gamefile": f"valid_seen/pick_and_place-fail-{index}/game.tw-pddl",
+                    "won": False,
+                    "task_kind": "put",
+                    "trajectory": f"Your task is to: put object {index} on desk.\n> go to desk 1\nOK.",
+                }
+            )
+        self.episodes.write_text(json.dumps({"episodes": episodes}), encoding="utf-8")
+        return self.episodes
+
+    def test_a_contrast_bank_names_the_compare_prompt_and_its_pairs(self):
+        os.environ["DEEPSEEK_API_KEY"] = "test-key"
+        remaining = ["ADD 1: Use move <object> to <location> after two failed puts.", "ADD 2: Open the drawer first."]
+        driver.chat = lambda messages, model, api_key, timeout: (
+            remaining.pop(0),
+            {"prompt_tokens": 1_000, "completion_tokens": 50, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 1_000},
+            0,
+        )
+        original = sys.argv
+        sys.argv = ["distill.py", "--episodes", str(self.episodes_with(2)), "--contrast", "--out", str(self.out)]
+        try:
+            self.assertEqual(distill.main(), 0)
+        finally:
+            sys.argv = original
+        payload = json.loads(self.out.read_text(encoding="utf-8"))
+        self.assertEqual(payload["source"]["prompt"], "compare_existing_rules@LeapLabTHU/ExpeL:e41ec9a2")
+        self.assertEqual(payload["source"]["pairs"], 2)
+        self.assertEqual(payload["source"]["failures"], 2)
+        self.assertEqual(payload["source"]["successes"], 2)
+        self.assertEqual(payload["calls"], 2)
+        self.assertEqual(len(payload["entries"]), 2)
+
+    def test_distill_kinds_filter_the_failures_contrasted(self):
+        os.environ["DEEPSEEK_API_KEY"] = "test-key"
+        episodes = self.episodes_with(1)
+        payload = json.loads(episodes.read_text(encoding="utf-8"))
+        payload["episodes"].append(
+            {
+                "gamefile": "valid_seen/pick_cool_then_place-cool-fail-0/game.tw-pddl",
+                "won": False,
+                "task_kind": "cool",
+                "trajectory": "Your task is to: cool a cup.\n> go to fridge 1\nOK.",
+            }
+        )
+        payload["episodes"].append(
+            {
+                "gamefile": "valid_seen/pick_cool_then_place-win-0/game.tw-pddl",
+                "won": True,
+                "task_kind": "cool",
+                "trajectory": "Your task is to: cool a cup.\n> cool cup\nOK.",
+            }
+        )
+        episodes.write_text(json.dumps(payload), encoding="utf-8")
+        driver.chat = lambda messages, model, api_key, timeout: (
+            "ADD 1: Open the drawer before cooling.",
+            {"prompt_tokens": 1_000, "completion_tokens": 50, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 1_000},
+            0,
+        )
+        original = sys.argv
+        sys.argv = [
+            "distill.py", "--episodes", str(episodes), "--contrast", "--kinds", "put", "--out", str(self.out)
+        ]
+        try:
+            self.assertEqual(distill.main(), 0)
+        finally:
+            sys.argv = original
+        payload = json.loads(self.out.read_text(encoding="utf-8"))
+        self.assertEqual(payload["source"]["failures"], 1)
+        self.assertEqual(payload["source"]["pairs"], 1)
+        self.assertEqual(payload["calls"], 1)
+
+    def test_a_pass_without_failures_is_refused_rather_than_written(self):
+        os.environ["DEEPSEEK_API_KEY"] = "test-key"
+        only_wins = self.episodes.with_name("contrast-wins-under-test.json")
+        only_wins.write_text(
+            json.dumps(
+                {
+                    "episodes": [
+                        {
+                            "gamefile": "valid_seen/w/game.tw-pddl",
+                            "won": True,
+                            "task_kind": "put",
+                            "trajectory": "Your task is to: put x on desk.\n> put x on desk\nOK.",
+                        }
+                    ]
+                }
+            ),
+            encoding="utf-8",
+        )
+        original = sys.argv
+        sys.argv = ["distill.py", "--episodes", str(only_wins), "--contrast", "--out", str(self.out)]
+        try:
+            with self.assertRaises(SystemExit) as caught:
+                distill.main()
+            self.assertEqual(caught.exception.code, 1)
+        finally:
+            sys.argv = original
+            only_wins.unlink(missing_ok=True)

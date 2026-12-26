@@ -111,8 +111,8 @@ on:
         description: 'true distils the bank from train_run_ids and drives no training slice; train still sets the slice size'
         required: false
         default: ''
-      distill_kinds:
-        description: 'comma separated task kinds the bank is distilled from; empty uses every won episode'
+      distill_mode:
+        description: 'how the bank is distilled: empty uses every won episode; kinds=put,cool keeps those kinds; contrast pairs failures with same-kind wins via ExpeL''s compare prompt (contrast+kinds=... combines them)'
         required: false
         default: ''
       split:
@@ -607,7 +607,6 @@ jobs:
           ALFWORLD_DATA: /home/runner/.cache/alfworld
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           TRAIN: ${{ inputs.train }}
-          KINDS: ${{ inputs.distill_kinds }}
           SHARD: ${{ matrix.shard }}
           # The backbone reaches the training pass for the sweep's reason and one more: a chain that trained on
           # the default model and swept on `deepseek-v4-pro` would distil a bank from one model's trajectories
@@ -731,7 +730,7 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           TRAIN: ${{ inputs.train }}
-          KINDS: ${{ inputs.distill_kinds }}
+          MODE: ${{ inputs.distill_mode }}
         run: |
           set -euo pipefail
           if [ -z "${DEEPSEEK_API_KEY}" ]; then
@@ -739,16 +738,32 @@ jobs:
             exit 1
           fi
           ls "$RUNNER_TEMP/slices"
+          # One input carries both switches because GitHub refuses a workflow more than 25 `workflow_dispatch`
+          # inputs and this file was at the cap: `contrast` selects the success/failure compare pass, and
+          # `kinds=<a,b>` names the kinds the success path distils from.
+          KINDS=""
+          CONTRAST=""
+          case "${MODE}" in
+            *contrast*) CONTRAST="true" ;;
+          esac
+          case "${MODE}" in
+            *kinds=*) KINDS="${MODE#*kinds=}"; KINDS="${KINDS%%+*}" ;;
+          esac
           # `--kinds` is empty for the registered bank and names task kinds for the control the placebo could not
           # build: the same shape and a different vocabulary. Run `44763220821` earned the bank's delta with the
           # bank's own words permuted, so a bank about two task kinds is the cheapest way to ask whether any of it
           # is about what the block says.
-          python eval/drivers/alfworld/distill.py \
-            --episodes "$RUNNER_TEMP"/slices/train-*.json \
-            --expect-games "${TRAIN}" \
-            --cap 20 --critique-num 8 \
-            --kinds "${KINDS}" \
-            --out "$RUNNER_TEMP/bank.json" | tee "$RUNNER_TEMP/bank.log"
+          args=(
+            --episodes "$RUNNER_TEMP"/slices/train-*.json
+            --expect-games "${TRAIN}"
+            --cap 20 --critique-num 8
+            --kinds "${KINDS}"
+            --out "$RUNNER_TEMP/bank.json"
+          )
+          if [ "${CONTRAST}" = "true" ]; then
+            args+=(--contrast)
+          fi
+          python eval/drivers/alfworld/distill.py "${args[@]}" | tee "$RUNNER_TEMP/bank.log"
 
       - name: Upload the bank
         if: always()

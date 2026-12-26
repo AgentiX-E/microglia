@@ -364,6 +364,38 @@ CRITIQUE_SUFFIX_FULL = (
 )
 CRITIQUE_SUFFIX_NOT_FULL = "Below are the operations you do to the above list of EXISTING RULES:\n"
 
+# `prompts/alfworld.py` (`SYSTEM_CRITIQUE_EXISTING_RULES_INSTRUCTION`) and
+# `prompts/templates/human.py` (`human_critique_existing_rules_template`) at LeapLabTHU/ExpeL: the
+# competitor's success/failure contrast, verbatim. ExpeL calls it once per (success, failed attempt) pair of
+# the same task; our splits drive every game once, so `contrast_pairs` matches a failed game with a won game
+# of the same task kind, and the deviation is registered beside the result rather than left implicit.
+SYSTEM_CRITIQUE_COMPARE = (
+    "You will be given two previous task trials in which you were placed in a household environment and a task "
+    "to complete: one successful and one unsuccessful trial. You failed the trial because you reached the "
+    "maximum allowed number of steps without completing the task."
+)
+
+HUMAN_CRITIQUE_COMPARE = """{instruction}
+Here are the two previous trials to compare and critique:
+TRIAL TASK:
+{task}
+
+SUCCESSFUL TRIAL:
+{success_history}
+
+FAILED TRIAL:
+{fail_history}
+
+Here are the EXISTING RULES:
+{existing_rules}
+
+By examining and contrasting to the successful trial, and the list of existing rules, you can perform the following operations: add, edit, remove, or agree so that the new list of rules are GENERAL and HIGH LEVEL critiques of the failed trial or proposed way of Thought so they can be used to avoid similar failures when encountered with different questions in the future. Have an emphasis on critiquing how to perform better Thought and Action. Follow the below format:
+
+""" + OPERATION_FORMAT
+
+COMPARE_PROMPT_SOURCE = "compare_existing_rules@LeapLabTHU/ExpeL:e41ec9a2"
+TASK_LINE = re.compile(r"Your task is to:\s*(.+?)\.\s*(?:\n|$)")
+
 
 def numbered(bank: "list[dict]") -> str:
     """The list as the prompt renders it: `1. rule` per line, and an empty string for an empty bank."""
@@ -381,6 +413,24 @@ def critique_messages(bank: "list[dict]", trials: str, cap: "int | None") -> "li
     full = cap is not None and cap <= len(bank)
     return [
         {"role": "system", "content": SYSTEM_CRITIQUE},
+        {"role": "user", "content": human + (CRITIQUE_SUFFIX_FULL if full else CRITIQUE_SUFFIX_NOT_FULL)},
+    ]
+
+
+def compare_messages(
+    bank: "list[dict]", task: str, success_history: str, fail_history: str, cap: "int | None"
+) -> "list[dict]":
+    """The two messages of one contrast critique: the competitor's compare template and its suffix rule."""
+    human = HUMAN_CRITIQUE_COMPARE.format(
+        instruction="",
+        task=task,
+        success_history=success_history,
+        fail_history=fail_history,
+        existing_rules=numbered(bank),
+    )
+    full = cap is not None and cap <= len(bank)
+    return [
+        {"role": "system", "content": SYSTEM_CRITIQUE_COMPARE},
         {"role": "user", "content": human + (CRITIQUE_SUFFIX_FULL if full else CRITIQUE_SUFFIX_NOT_FULL)},
     ]
 
@@ -412,6 +462,88 @@ def successes(episode_files: "list[Path]") -> "list[dict]":
                 )
             seen[game] = episode
     return [seen[game] for game in sorted(seen)]
+
+
+def failures(episode_files: "list[Path]") -> "list[dict]":
+    """Every game no artifact won, one deterministic failure per game, sorted by game.
+
+    Union semantics: a game won in any artifact is not a failure, because the bank must contrast a failure
+    with what actually solved the kind rather than with a trial that also failed. Files are read in sorted
+    path order, so which attempt of a game that failed twice becomes the failure is reproducible.
+    """
+    games: "dict[str, dict]" = {}
+    for path in sorted(episode_files, key=lambda item: str(item)):
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+        for episode in payload.get("episodes", []):
+            game = episode.get("gamefile")
+            if not isinstance(game, str):
+                continue
+            record = games.setdefault(game, {"won": False, "failed": None})
+            if episode.get("won"):
+                record["won"] = True
+            elif record["failed"] is None:
+                record["failed"] = episode
+    lost: "list[dict]" = []
+    for game in sorted(games):
+        record = games[game]
+        if record["won"] or record["failed"] is None:
+            continue
+        episode = record["failed"]
+        trajectory = episode.get("trajectory")
+        if not isinstance(trajectory, str) or trajectory.strip() == "":
+            driver.fail(
+                f"{game} was not won and carries no trajectory: the pass was driven without "
+                "--record-transcripts, so there is no failure to contrast against"
+            )
+        lost.append(episode)
+    return lost
+
+
+def task_of(episode: dict) -> str:
+    """The task line the trajectory opens with, or the episode's kind when no line was recorded.
+
+    ExpeL's compare prompt names the TRIAL TASK beside both trials; the task is the text after
+    `Your task is to:`, which every ALFWorld trajectory carries in its first observation.
+    """
+    trajectory = episode.get("trajectory") or ""
+    match = TASK_LINE.search(trajectory)
+    if match:
+        return match.group(1).strip()
+    return str(episode.get("task_kind") or "task")
+
+
+def contrast_pairs(won: "list[dict]", lost: "list[dict]") -> "list[dict]":
+    """One (success, failure) pair per failed game, matched on task kind and cycled deterministically.
+
+    The competitor contrasts two attempts at one task; a split with one attempt per game has no such pair,
+    so the nearest available contrast is a failure and a win of the same task kind. Successes are sorted by
+    game and cycled per kind, so the pairing is a function of the artifacts and not of a seed.
+    """
+    by_kind: "dict[str, list[dict]]" = {}
+    for episode in sorted(won, key=lambda item: item["gamefile"]):
+        kind = str(episode.get("task_kind") or driver.task_kind_of(episode["gamefile"]))
+        by_kind.setdefault(kind, []).append(episode)
+    pairs: "list[dict]" = []
+    cursor: "dict[str, int]" = {}
+    for episode in sorted(lost, key=lambda item: item["gamefile"]):
+        kind = str(episode.get("task_kind") or driver.task_kind_of(episode["gamefile"]))
+        candidates = by_kind.get(kind, [])
+        if not candidates:
+            driver.fail(
+                f"the failed {kind} game {episode['gamefile']} has no won episode of its kind to contrast "
+                "with: a contrast against another kind is a different prompt"
+            )
+        index = cursor.get(kind, 0)
+        pairs.append(
+            {
+                "task": task_of(episode),
+                "success": candidates[index % len(candidates)],
+                "failure": episode,
+                "kind": kind,
+            }
+        )
+        cursor[kind] = index + 1
+    return pairs
 
 
 def sections(episode_files: "list[Path]") -> "str | None":
@@ -549,6 +681,60 @@ def build_bank(
     return {"bank": bank, "stats": stats, "usage": usage, "calls": calls}
 
 
+def build_contrast_bank(
+    pairs: "list[dict]",
+    cap: "int",
+    model: str,
+    api_key: str,
+    timeout: float,
+    identity: str = "substring",
+    trace: int = 0,
+    chat_fn=None,
+) -> dict:
+    """One compare critique per pair, feeding the list back in, and report what each reply did to it."""
+    caller = chat_fn or driver.chat
+    bank: "list[dict]" = []
+    stats = {
+        "applied": 0,
+        "rejected": 0,
+        "culled": 0,
+        "peak": 0,
+        "empty_replies": 0,
+        "operations": 0,
+        "retries": 0,
+        "by_kind": {"ADD": 0, "EDIT": 0, "AGREE": 0, "REMOVE": 0},
+    }
+    usage = {"prompt_tokens": 0, "completion_tokens": 0, "cache_hit_tokens": 0, "cache_miss_tokens": 0}
+    calls = 0
+    for index, pair in enumerate(pairs, 1):
+        messages = compare_messages(
+            bank,
+            pair["task"],
+            pair["success"]["trajectory"].strip(),
+            pair["failure"]["trajectory"].strip(),
+            cap,
+        )
+        reply, reported, retried = caller(messages, model, api_key, timeout)
+        calls += 1
+        stats["retries"] += retried
+        for key, value in driver.usage_numbers(reported).items():
+            usage[key] += value
+        operations = parse_operations(reply)
+        if not operations:
+            stats["empty_replies"] += 1
+        if trace and index <= trace:
+            print(f"  [contrast {index}/{len(pairs)}] {len(operations)} operation(s); reply {reply[:200]!r}")
+        report = merge_operations(bank, operations, identity=identity, cap=cap)
+        bank = report["bank"]
+        stats["operations"] += len(operations)
+        for key in ("applied", "rejected", "culled"):
+            stats[key] += report[key]
+        for kind, count in report["by_kind"].items():
+            stats["by_kind"][kind] += count
+        stats["peak"] = max(stats["peak"], report["peak"])
+    return {"bank": bank, "stats": stats, "usage": usage, "calls": calls}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Distil a rule bank from won ALFWorld episodes")
     parser.add_argument("--episodes", nargs="+", required=True, help="arm json files to read trajectories from")
@@ -570,6 +756,11 @@ def main() -> int:
         default=0,
         help="the training slice's size; a union of artefacts that does not tile it is refused (0 skips the check)",
     )
+    parser.add_argument(
+        "--contrast",
+        action="store_true",
+        help="distil from success/failure contrasts with the competitor's compare prompt instead of successes alone",
+    )
     arguments = parser.parse_args()
 
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
@@ -578,27 +769,52 @@ def main() -> int:
 
     files = [Path(path) for path in arguments.episodes]
     covered = tiled(files, arguments.expect_games)
-    won = successes(files)
+    won = kept(successes(files), arguments.kinds)
     if not won:
         driver.fail("no won episode carried a trajectory, so there is nothing to distil from")
-    won = kept(won, arguments.kinds)
 
-    chunk_list = chunks_of(won, arguments.critique_num)
-    print(
-        f"distilling from {len(won)} won episodes of {covered} driven in {len(chunk_list)} critique(s) of up to "
-        f"{arguments.critique_num}, cap {arguments.cap}, identity {arguments.identity}"
-    )
-    began = time.monotonic()
-    result = build_bank(
-        chunk_list,
-        arguments.cap,
-        arguments.model,
-        api_key,
-        arguments.timeout,
-        arguments.identity,
-        arguments.trace,
-    )
-    elapsed = time.monotonic() - began
+    contrast: "dict | None" = None
+    if arguments.contrast:
+        lost = failures(files)
+        if arguments.kinds:
+            named = [item.strip() for item in arguments.kinds.split(",") if item.strip()]
+            lost = [episode for episode in lost if driver.task_kind_of(episode["gamefile"]) in named]
+        if not lost:
+            driver.fail("no failed episode carried a trajectory, so there is no contrast to critique")
+        pairs = contrast_pairs(won, lost)
+        contrast = {"failures": len(lost), "successes": len(won), "pairs": len(pairs)}
+        print(
+            f"distilling from {len(pairs)} success/failure contrast(s) over {len(won)} won and {len(lost)} failed "
+            f"episodes of {covered}, cap {arguments.cap}, identity {arguments.identity}"
+        )
+        began = time.monotonic()
+        result = build_contrast_bank(
+            pairs,
+            arguments.cap,
+            arguments.model,
+            api_key,
+            arguments.timeout,
+            arguments.identity,
+            arguments.trace,
+        )
+        elapsed = time.monotonic() - began
+    else:
+        chunk_list = chunks_of(won, arguments.critique_num)
+        print(
+            f"distilling from {len(won)} won episodes of {covered} driven in {len(chunk_list)} critique(s) of up to "
+            f"{arguments.critique_num}, cap {arguments.cap}, identity {arguments.identity}"
+        )
+        began = time.monotonic()
+        result = build_bank(
+            chunk_list,
+            arguments.cap,
+            arguments.model,
+            api_key,
+            arguments.timeout,
+            arguments.identity,
+            arguments.trace,
+        )
+        elapsed = time.monotonic() - began
 
     if not result["bank"]:
         driver.fail("every critique replied without an operation the parser accepts, so the bank is empty")
@@ -621,15 +837,15 @@ def main() -> int:
         "cap": arguments.cap,
         "identity": arguments.identity,
         "source": {
-            "episodes": len(won),
-            "chunks": len(chunk_list),
+            "episodes": contrast["successes"] if contrast else len(won),
+            "chunks": contrast["pairs"] if contrast else len(chunk_list),
             "critique_num": arguments.critique_num,
             "kinds": sorted(item.strip() for item in arguments.kinds.split(",") if item.strip()) or None,
             # Which section the trajectories came from. `None` for an artefact written before the field, and
             # `check-split-sizes.py`'s siblings refuse to score such a bank on a named section rather than guess.
             "train_split": sections(files),
             "model": arguments.model,
-            "prompt": "all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2",
+            "prompt": COMPARE_PROMPT_SOURCE if contrast else "all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2",
         },
         "stats": result["stats"],
         "usage": result["usage"],
@@ -640,6 +856,15 @@ def main() -> int:
     # Refused here rather than discovered by the next dispatch: a bank is quoted at its own length and
     # its own entry count, and a bank that fails this check would spend a run's money reporting a win
     # rate for a pack nobody registered.
+    if contrast:
+        payload["source"].update(
+            {
+                "mode": "kind-matched success/failure contrast",
+                "failures": contrast["failures"],
+                "successes": contrast["successes"],
+                "pairs": contrast["pairs"],
+            }
+        )
     defects = validate_bank(payload)
     if defects:
         driver.fail("the bank this run wrote is not one a dispatch could read: " + "; ".join(defects))
