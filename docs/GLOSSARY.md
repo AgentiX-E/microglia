@@ -6285,3 +6285,16 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   carries R430, so its contrast ids carry the suffix to avoid a duplicate row id.
 - **offline overlap** - the share of held-out games where the cortex BM25 pick equals the microglia lexical
   anchor's pick: 78/134 = 58.21% (R432).
+
+## R435 terms
+
+- **harm census** - `poc-alfworld-harm-census-r435.json`: the zero-call arithmetic over the R434
+  audit and readings that says how the memory arms' losses end, where they concentrate and how the
+  memory form changes the harm share.
+- **harm audit (R434)** - `eval/results/history/alfworld-audit-r434.json`
+  (`microglia.alfworld-harm-audit/1`): 3 cells x 134 compact episode rows plus each shard's sha256.
+- **`uses_move`** - whether an episode ever issued `move <object> to <receptacle>`, the phrasing that
+  completes a receptacle goal when `put` answers "Nothing happens.".
+- **harm by control quartile** - the 74 control-won games split into four equal-count buckets by the
+  control's own call count; harm reported per bucket so a slow-tail effect shows as a rising rate.
+- **harm share** - harmed games over diverged games of the same arm (not over all 134).

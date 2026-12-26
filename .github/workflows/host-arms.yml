@@ -355,6 +355,9 @@ jobs:
           pnpm eval:alfworld-cortex-packs -- --check | tee "$RUNNER_TEMP/cortex-packs.txt"
           grep -qF '[alfworld-cortex-packs] games=134 with_entry=134 empty=0 selector=cortex-bm25 by_kind={"clean":31,"cool":21,"examine":18,"heat":23,"put":24,"puttwo":17}' "$RUNNER_TEMP/cortex-packs.txt"
           grep -qF '[alfworld-cortex-packs] eval/drivers/alfworld/packs-cortex-51815599059.json: the fixture recomputes to itself' "$RUNNER_TEMP/cortex-packs.txt"
+          pnpm eval:alfworld-harm-census -- --check | tee "$RUNNER_TEMP/harm-census.txt"
+          grep -qF '[alfworld-harm-census] packs=120/134 harmed=8 at_cap=14/14 retrieved=122/134 harmed=7 at_cap=12/12 overlap=4 jaccard=0.363636 distilled_harm=0 packs_harm=0.064 retrieved_harm=0.056 fisher=0.00306 findings=6/6' "$RUNNER_TEMP/harm-census.txt"
+          grep -qF '[alfworld-harm-census] eval/results/poc-alfworld-harm-census-r435.json: the census recomputes to itself' "$RUNNER_TEMP/harm-census.txt"
           pnpm eval:gain-regression -- --check --record poc-gain-regression-r326
           pnpm eval:gain-regression -- --record poc-gain-regression-r326 | tee "$RUNNER_TEMP/gain-regression.txt"
           grep -qF '[gain-regression] poc-gain-regression-r326 models=deepseek-flash,deepseek-v4-pro games=548 gain=181 regression=10 discordant=191' "$RUNNER_TEMP/gain-regression.txt"

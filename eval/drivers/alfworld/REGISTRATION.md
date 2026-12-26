@@ -4250,3 +4250,59 @@ contrasts are read within the dispatch, not across dispatches; ④ pack length i
 3,646 characters), so length is not a confounder for this pair; ⑤ `packs` replays a per-game fixture
 chosen offline without reading the observation, while `retrieved` ranks by lexical overlap with the
 opening — both gate on task kind; ⑥ no keys/PAT in the repository, no skipped tests.
+
+# R435 — the harm census of R434 (26 Dec, zero model calls; descriptive, not pre-registered)
+
+R434 read +34.33 pp for `packs` and +35.82 pp for `retrieved` against `none`, and both memory arms lost
+games the control won. This round reads the archived R434 shards (`51838892681`) with no model call to
+say how those losses end and where they concentrate. **It is post hoc**: no hypothesis below was
+registered before the shards were read, and the record says so in `limitations`. Nothing here is a
+confirmatory test.
+
+`eval/results/history/alfworld-audit-r434.json` compacts the 12 shards into 3 cells x 134 games
+(`microglia.alfworld-harm-audit/1`: `gamefile`, `task_kind`, `won`, `calls`, `steps`,
+`invalid_actions`, `budget_exhausted`, `pack_chars`, `pack_digest`, `uses_move`, plus each shard's
+sha256). `poc-alfworld-harm-census-r435.json` (`microglia.alfworld-harm-census/1`) is the arithmetic
+over it and the two readings; `--check` rebuilds both the record and every finding from committed
+bytes, and the audit is cross-checked against the R434 reading (games, wins and harmed must agree on
+both arms before a record is returned). Tests: module 20, bin 7, module 100% lines/branches/functions.
+
+**Findings (all six hold).** ① **Every** memory-arm loss ended at the 50-step cap: packs 14/14
+(`budget_exhausted` 12), retrieved 12/12 (`budget_exhausted` 12). None of the 26 losses was an early
+wrong commit; all were runs that ran out of steps. ② Harm rises with the control's own effort: split
+the 74 control-won games into four equal-count quartiles by control calls (6–19, 19–22, 22–29,
+29–45), packs harm 0, 1, 1, 6 (30.00% in Q4) and retrieved 1, 0, 2, 4 (22.22% in Q4). The memory arms
+are *faster* on the control-won set on average (mean calls 19.58 and 18.86 against 23.70) but have a
+heavier tail (p90 50 and 48 against 37); harm is that tail crossing 50. ③ The two arms share 4 of
+11 harmed games (jaccard 0.3636; packs 4 only, retrieved 3 only), so harm is not one arm's accident.
+④ **Form matters more than choice**: the R426 distilled four-rule bank harmed 0 of 129 diverged games
+(0.0%, CI [0, 2.89%]) against packs 8/125 = 6.40% (Fisher p = 0.00306) and retrieved 7/125 = 5.60%
+(p = 0.006405); the two episodic arms do not differ (p = 1.0). Both rows share a control on the
+number of wins (none 74/134 in R426 and in R434), but it is still a cross-dispatch comparison.
+⑤ The verb: on the 8 games packs harmed, the control issued `move <object> to <receptacle>` on 7 and
+packs on 1; across the arm, episodes that ever issued `move` won 100/103 (97.09%) against 20/31
+(64.52%) without it. `put` alone answers "Nothing happens." on these receptacle goals, and the
+1,957-character heat transcript (digest `341d0afa6551967b`, shared by all four heat harms) ends
+before any placement, so the template it teaches never shows the command that ends those games.
+⑥ All four heat harms in both arms are the same kind: 4 of the 19 heat games the control won.
+
+**Read.** The negative memory effect in R434 is not memory as such: it is the *worked-example form*
+in the tail of slow-but-solvable games. Four distilled rules (four entries, 1,312 rendered characters,
+ten calls to build) harmed none and won 132/134; a whole successful transcript (one entry, mean 3,591
+characters, zero calls to build) harmed 6.40% and won 120/134. Any next paid arm should therefore
+test the compact-rule form, or a pack that names the `move` fallback, before it tests another
+retriever.
+
+**Honest boundaries.** ① Post hoc, not registered; ② temperature zero is not bit-deterministic and
+no counterfactual replay was made, so the co-occurrence of cap/verb with a harm is not a causal
+claim; ③ the R426 row is a cross-dispatch comparison; ④ the harm share is bounded over the diverged
+games of each arm, not over all 134; ⑤ the verb difference is a description of traces, not a fix
+applied to any arm.
+
+**Cost.** CNY 0 (zero model calls; the record is arithmetic over committed files).
+
+**Artefacts.** `eval/results/history/alfworld-audit-r434.json`,
+`eval/results/poc-alfworld-harm-census-r435.json`, `packages/microglia/src/eval/alfworld-harm-census.ts`,
+`packages/microglia/src/eval/bin/alfworld-harm-census.ts`, `alfworld-harm-census.test.ts` (20),
+`alfworld-harm-census-bin.test.ts` (7), `package.json` (`eval:alfworld-harm-census` in the check
+chain), `.github/workflows/host-arms.yml` (check + two grep assertions).

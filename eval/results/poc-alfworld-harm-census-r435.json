@@ -1,0 +1,506 @@
+{
+  "schema": "microglia.alfworld-harm-census/1",
+  "id": "poc-alfworld-harm-census-r435",
+  "command": "pnpm eval:alfworld-harm-census -- --write --slices <dir of arm-*.json shards>",
+  "sources": [
+    {
+      "path": "eval/results/history/alfworld-audit-r434.json",
+      "sha256": "c42e80b24ba4aadd095082321a719d3623c23400a946d50fcb75a97c012e517f"
+    },
+    {
+      "path": "eval/results/history/alfworld-r426-reading.json",
+      "sha256": "52c01c74a1b6c3ef9e030633d3aaf7340e790bda69aefb69d5c0fd904dde7c1e"
+    },
+    {
+      "path": "eval/results/history/alfworld-r434-reading.json",
+      "sha256": "8d50a8abb938c5cc2dd4cb057aef304ad6019334b23920bb4705a2cffd75247e"
+    }
+  ],
+  "metric": "harm-census@alfworld@success@1",
+  "max_steps": 50,
+  "audit_id": "alfworld-audit-r434",
+  "arms": {
+    "packs@cortex-bm25+anyline": {
+      "arm": "packs@cortex-bm25+anyline",
+      "games": 134,
+      "wins": 120,
+      "losses": 14,
+      "losses_at_cap": 14,
+      "losses_budget_exhausted": 12,
+      "harmed": 8,
+      "harmed_by_kind": {
+        "examine": 1,
+        "clean": 1,
+        "cool": 1,
+        "heat": 4,
+        "puttwo": 1
+      },
+      "harm_rows": [
+        {
+          "gamefile": "json_2.1.1/valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862/game.tw-pddl",
+          "task_kind": "examine",
+          "control_calls": 34,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 37,
+          "budget_exhausted": true,
+          "pack_chars": 1794,
+          "pack_digest": "f134412330ec8cbe",
+          "control_used_move": false,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080800_275989/game.tw-pddl",
+          "task_kind": "clean",
+          "control_calls": 34,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 10,
+          "budget_exhausted": true,
+          "pack_chars": 3040,
+          "pack_digest": "bc815ac41af0d941",
+          "control_used_move": true,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114656_768805/game.tw-pddl",
+          "task_kind": "cool",
+          "control_calls": 30,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 9,
+          "budget_exhausted": true,
+          "pack_chars": 1489,
+          "pack_digest": "c63613271ea17e80",
+          "control_used_move": true,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083429_887065/game.tw-pddl",
+          "task_kind": "heat",
+          "control_calls": 33,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 10,
+          "budget_exhausted": true,
+          "pack_chars": 1957,
+          "pack_digest": "341d0afa6551967b",
+          "control_used_move": true,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021100_341887/game.tw-pddl",
+          "task_kind": "heat",
+          "control_calls": 43,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 12,
+          "budget_exhausted": true,
+          "pack_chars": 1957,
+          "pack_digest": "341d0afa6551967b",
+          "control_used_move": true,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381/game.tw-pddl",
+          "task_kind": "heat",
+          "control_calls": 38,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 9,
+          "budget_exhausted": true,
+          "pack_chars": 1957,
+          "pack_digest": "341d0afa6551967b",
+          "control_used_move": true,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225046_020282/game.tw-pddl",
+          "task_kind": "heat",
+          "control_calls": 26,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 19,
+          "budget_exhausted": true,
+          "pack_chars": 1957,
+          "pack_digest": "341d0afa6551967b",
+          "control_used_move": true,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190908_010306_215435/game.tw-pddl",
+          "task_kind": "puttwo",
+          "control_calls": 20,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 20,
+          "budget_exhausted": false,
+          "pack_chars": 6093,
+          "pack_digest": "d2199f8a5eacd384",
+          "control_used_move": true,
+          "treatment_used_move": true
+        }
+      ],
+      "harm_by_control_quartile": [
+        {
+          "quartile": 1,
+          "games": 19,
+          "harmed": 0,
+          "rate": 0,
+          "min_calls": 6,
+          "max_calls": 19
+        },
+        {
+          "quartile": 2,
+          "games": 18,
+          "harmed": 1,
+          "rate": 0.055556,
+          "min_calls": 19,
+          "max_calls": 22
+        },
+        {
+          "quartile": 3,
+          "games": 19,
+          "harmed": 1,
+          "rate": 0.052632,
+          "min_calls": 22,
+          "max_calls": 29
+        },
+        {
+          "quartile": 4,
+          "games": 18,
+          "harmed": 6,
+          "rate": 0.333333,
+          "min_calls": 29,
+          "max_calls": 45
+        }
+      ],
+      "control_on_won": {
+        "calls": {
+          "mean": 23.702703,
+          "median": 22,
+          "p90": 37,
+          "max": 45
+        },
+        "used_move": 55
+      },
+      "treatment_on_won": {
+        "calls": {
+          "mean": 19.581081,
+          "median": 15,
+          "p90": 50,
+          "max": 50
+        },
+        "used_move": 48
+      },
+      "verbs": {
+        "use_move": {
+          "games": 103,
+          "wins": 100,
+          "rate": 0.970874
+        },
+        "no_move": {
+          "games": 31,
+          "wins": 20,
+          "rate": 0.645161
+        }
+      },
+      "harmed_move": {
+        "control_used_move": 7,
+        "treatment_used_move": 1
+      },
+      "pack_chars": {
+        "mean": 3591.179104,
+        "min": 1420,
+        "max": 7076
+      }
+    },
+    "retrieved@k1+kind+anyline": {
+      "arm": "retrieved@k1+kind+anyline",
+      "games": 134,
+      "wins": 122,
+      "losses": 12,
+      "losses_at_cap": 12,
+      "losses_budget_exhausted": 12,
+      "harmed": 7,
+      "harmed_by_kind": {
+        "examine": 1,
+        "cool": 2,
+        "heat": 4
+      },
+      "harm_rows": [
+        {
+          "gamefile": "json_2.1.1/valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862/game.tw-pddl",
+          "task_kind": "examine",
+          "control_calls": 34,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 38,
+          "budget_exhausted": true,
+          "pack_chars": 1420,
+          "pack_digest": "183cda54e6fd9ea3",
+          "control_used_move": false,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183807_477267/game.tw-pddl",
+          "task_kind": "cool",
+          "control_calls": 23,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 13,
+          "budget_exhausted": true,
+          "pack_chars": 4244,
+          "pack_digest": "ca853abd58f563c4",
+          "control_used_move": true,
+          "treatment_used_move": true
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183853_958104/game.tw-pddl",
+          "task_kind": "cool",
+          "control_calls": 10,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 3,
+          "budget_exhausted": true,
+          "pack_chars": 3249,
+          "pack_digest": "ee01346a08314af5",
+          "control_used_move": false,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083429_887065/game.tw-pddl",
+          "task_kind": "heat",
+          "control_calls": 33,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 12,
+          "budget_exhausted": true,
+          "pack_chars": 1957,
+          "pack_digest": "341d0afa6551967b",
+          "control_used_move": true,
+          "treatment_used_move": false
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113523_123938/game.tw-pddl",
+          "task_kind": "heat",
+          "control_calls": 22,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 10,
+          "budget_exhausted": true,
+          "pack_chars": 3899,
+          "pack_digest": "1327cd02064f83c6",
+          "control_used_move": true,
+          "treatment_used_move": true
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021100_341887/game.tw-pddl",
+          "task_kind": "heat",
+          "control_calls": 43,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 11,
+          "budget_exhausted": true,
+          "pack_chars": 1957,
+          "pack_digest": "341d0afa6551967b",
+          "control_used_move": true,
+          "treatment_used_move": true
+        },
+        {
+          "gamefile": "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381/game.tw-pddl",
+          "task_kind": "heat",
+          "control_calls": 38,
+          "calls": 50,
+          "steps": 50,
+          "invalid_actions": 7,
+          "budget_exhausted": true,
+          "pack_chars": 1957,
+          "pack_digest": "341d0afa6551967b",
+          "control_used_move": true,
+          "treatment_used_move": false
+        }
+      ],
+      "harm_by_control_quartile": [
+        {
+          "quartile": 1,
+          "games": 19,
+          "harmed": 1,
+          "rate": 0.052632,
+          "min_calls": 6,
+          "max_calls": 19
+        },
+        {
+          "quartile": 2,
+          "games": 18,
+          "harmed": 0,
+          "rate": 0,
+          "min_calls": 19,
+          "max_calls": 22
+        },
+        {
+          "quartile": 3,
+          "games": 19,
+          "harmed": 2,
+          "rate": 0.105263,
+          "min_calls": 22,
+          "max_calls": 29
+        },
+        {
+          "quartile": 4,
+          "games": 18,
+          "harmed": 4,
+          "rate": 0.222222,
+          "min_calls": 29,
+          "max_calls": 45
+        }
+      ],
+      "control_on_won": {
+        "calls": {
+          "mean": 23.702703,
+          "median": 22,
+          "p90": 37,
+          "max": 45
+        },
+        "used_move": 55
+      },
+      "treatment_on_won": {
+        "calls": {
+          "mean": 18.864865,
+          "median": 15,
+          "p90": 48,
+          "max": 50
+        },
+        "used_move": 53
+      },
+      "verbs": {
+        "use_move": {
+          "games": 109,
+          "wins": 105,
+          "rate": 0.963303
+        },
+        "no_move": {
+          "games": 25,
+          "wins": 17,
+          "rate": 0.68
+        }
+      },
+      "harmed_move": {
+        "control_used_move": 5,
+        "treatment_used_move": 3
+      },
+      "pack_chars": {
+        "mean": 3646.477612,
+        "min": 1420,
+        "max": 7154
+      }
+    }
+  },
+  "overlap": {
+    "packs_harmed": 8,
+    "retrieved_harmed": 7,
+    "shared": 4,
+    "packs_only": 4,
+    "retrieved_only": 3,
+    "union": 11,
+    "jaccard": 0.363636
+  },
+  "form": {
+    "rows": [
+      {
+        "label": "distilled-4-rules@anyline (R426)",
+        "arm": "always-in@anyline",
+        "source": "eval/results/history/alfworld-r426-reading.json",
+        "entries": 4,
+        "chars": 1312,
+        "games": 134,
+        "wins": 132,
+        "rate": 0.985075,
+        "harmed": 0,
+        "diverged": 129,
+        "harm_share": 0,
+        "harm_share_ci": [
+          0,
+          0.028918
+        ]
+      },
+      {
+        "label": "episodic@packs-cortex-bm25+anyline (R434)",
+        "arm": "packs@cortex-bm25+anyline",
+        "source": "eval/results/history/alfworld-r434-reading.json",
+        "entries": 1,
+        "chars": 3591.179104,
+        "games": 134,
+        "wins": 120,
+        "rate": 0.895522,
+        "harmed": 8,
+        "diverged": 125,
+        "harm_share": 0.064,
+        "harm_share_ci": [
+          0.032784,
+          0.121215
+        ]
+      },
+      {
+        "label": "episodic@retrieved@k1+kind+anyline (R434)",
+        "arm": "retrieved@k1+kind+anyline",
+        "source": "eval/results/history/alfworld-r434-reading.json",
+        "entries": 1,
+        "chars": 3646.477612,
+        "games": 134,
+        "wins": 122,
+        "rate": 0.910448,
+        "harmed": 7,
+        "diverged": 125,
+        "harm_share": 0.056,
+        "harm_share_ci": [
+          0.027388,
+          0.111088
+        ]
+      }
+    ],
+    "fisher": {
+      "distilled_vs_packs": 0.00306,
+      "distilled_vs_retrieved": 0.006405,
+      "packs_vs_retrieved": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "cap",
+      "holds": true,
+      "statement": "every memory-arm loss ended at the 50-step cap: packs 14/14 (budget_exhausted 12), retrieved 12/12 (budget_exhausted 12)"
+    },
+    {
+      "id": "tail",
+      "holds": true,
+      "statement": "harm rises with control effort: packs Q1 0/19 (0) to Q4 6/18 (0.333333), retrieved Q1 1/19 (0.052632) to Q4 4/18 (0.222222)"
+    },
+    {
+      "id": "overlap",
+      "holds": true,
+      "statement": "the arms share 4 of 11 harmed games (jaccard 0.363636): packs 4 only, retrieved 3 only"
+    },
+    {
+      "id": "form",
+      "holds": true,
+      "statement": "the distilled four-rule bank harmed 0/129 (0) against packs 8/125 (0.064), Fisher p 0.00306; retrieved 7/125 (0.056), p 0.006405"
+    },
+    {
+      "id": "verb",
+      "holds": true,
+      "statement": "on the 8 games packs harmed, the control issued move on 7 and packs on 1; win rate with move 0.970874 (100/103) against 0.645161 (20/31) without it"
+    },
+    {
+      "id": "control-parity",
+      "holds": true,
+      "statement": "the R426 distilled row and the R434 episodic rows share a control: none won 74/134 in R426 and 74/134 in R434"
+    }
+  ],
+  "limitations": [
+    "Descriptive post-hoc forensics over an archived paid dispatch: no statement here was registered before the R434 shards were read, so no p-value in this record is confirmatory.",
+    "The shards are archived runs at temperature zero, which is not bit-deterministic; no counterfactual replay was run, so co-occurrence of the step cap or of the move verb with a harm is not a causal claim.",
+    "The distilled row is a cross-dispatch comparison (R426 against R434): both controls won the same number of games, but they are separate draws.",
+    "The harm share is bounded over the diverged games of each arm (packs 125, retrieved 125, distilled 129), not over all 134; a non-significant Fisher between the two episodic arms (1) is no resolved difference at this n, not equivalence."
+  ]
+}

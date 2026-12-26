@@ -11025,3 +11025,20 @@ The matrix builder treats R434 as another `SINGLE_SECTION` reading (`9 arms, 18 
 `|packs` card key (`deepseek-flash|134|packs`) and suffixes its contrast ids with `@deepseek-flash-packs`
 (R434 re-runs the R430 anchor in the same matrix that already carries R430). Its command names the fixture
 and the three arms.
+
+
+## R435 - the harm census reads the shards without calling a model
+
+`packages/microglia/src/eval/alfworld-harm-census.ts` (bin `alfworld-harm-census.ts`) compacts the 12
+archived shards of R434 into `eval/results/history/alfworld-audit-r434.json`
+(`microglia.alfworld-harm-audit/1`) and derives `poc-alfworld-harm-census-r435.json`
+(`microglia.alfworld-harm-census/1`) from that audit plus the R426/R434 readings. The audit rows keep
+`gamefile`, `task_kind`, `won`, `calls`, `steps`, `invalid_actions`, `budget_exhausted`, `pack_chars`,
+`pack_digest` and `uses_move` (any command line starting with `move `), with each shard's sha256 in
+`source.shards`. The census is arithmetic: cap-sized losses, harm rows paired by gamefile, harm per
+quartile of control calls, calls statistics with move use on the control-won set, move-verb win rates,
+the harm share of the distilled R426 bank against both episodic arms with a two-sided Fisher exact p
+and Wilson intervals, and six findings whose `holds` booleans are recomputed on every build. The
+record refuses a reading that disagrees with the audit (games, wins, harmed), and `--check` rebuilds
+the whole record byte-for-byte from the committed files. The command is named in `pnpm check` and in
+`host-arms.yml`, which also greps the summary line and the recompute line. It calls no provider.

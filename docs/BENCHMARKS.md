@@ -3174,3 +3174,34 @@ remains the lane's strongest flash reading (132/134, R426); the episodic route p
 model call to build. Artefacts: `eval/results/history/alfworld-r434-reading.json`,
 `measured-effects.json` rows R434, `poc-public-matrix-r434.json` (9 arms, 18 contrasts, QCRI 27/27, noise
 6/6/6, 60/63 dimensions, gaps 0, $16.2164 = CNY 116.7584, 131,810 calls).
+
+## R435 - the harm census: negative memory is a step-cap tail, and the distilled form harms none
+
+R434 lost 8 games to `packs` and 7 to `retrieved` that `none` won. R435 reads the archived shards
+(run `51838892681`) with zero model calls; it is post hoc, not a registered test.
+
+| reading | packs@cortex-bm25+anyline | retrieved@k1+kind+anyline | always-in@anyline (R426) |
+| --- | ---: | ---: | ---: |
+| wins | 120/134 | 122/134 | 132/134 |
+| losses at the 50-step cap | **14/14** (budget_exhausted 12) | **12/12** (budget_exhausted 12) | - |
+| harmed games | 8 | 7 | **0** / 129 diverged |
+| harm share (diverged) | 6.40% | 5.60% | **0.00%** |
+| Fisher vs distilled | 0.00306 | 0.006405 | - |
+| harmed by control-call quartile (Q1..Q4) | 0, 1, 1, 6 | 1, 0, 2, 4 | - |
+| mean / p90 calls on the 74 control-won games | 19.58 / 50 | 18.86 / 48 | - (control 23.70 / 37) |
+| episodes issuing `move` (wins) | 103 (100) | 109 (105) | - |
+| episodes without `move` (wins) | 31 (20) | 25 (17) | - |
+
+**Findings.** ① Every memory-arm loss ended at the step cap; ② harm rises with control effort;
+③ the arms share 4 of 11 harmed games (jaccard 0.3636); ④ the distilled four-rule bank (4 entries,
+1,312 rendered characters, 10 calls to build) harmed none, the episodic arms (1 entry, mean 3,591 and
+3,646 characters, zero calls to build) harmed 6.40% and 5.60%; ⑤ on the 8 packs-harmed games the
+control issued `move <object> to <receptacle>` on 7 and packs on 1; ⑥ heat games are 4 of the 19
+control-won heat games in both arms, against one 1,957-character transcript.
+
+**Read.** The negative memory effect in R434 is the *worked-example form* in the tail of slow but
+solvable games, not memory as such: four distilled rules won 132/134 and harmed none, one whole
+transcript won 120/134 and harmed 6.40%. Artefacts:
+`eval/results/history/alfworld-audit-r434.json` (3 cells x 134 games, `microglia.alfworld-harm-audit/1`),
+`eval/results/poc-alfworld-harm-census-r435.json` (`microglia.alfworld-harm-census/1`), 20 module
+tests + 7 bin tests, module coverage 100% lines/branches/functions/statements; cost CNY 0.
