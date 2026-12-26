@@ -261,6 +261,72 @@ class WorkflowTest(unittest.TestCase):
                 self.assertIn('"${ARM}" = "packs"', line, "the fixture reached an arm that does not replay it")
 
 
+    def test_slices_downloaded_from_several_prior_runs_keep_their_run_id(self):
+        """A union of passes is only a union if each run's shard keeps a distinct file name.
+
+        `train_run_ids` accepts a comma-separated list, but every run names its slices `train-0.json`
+        through `train-3.json`, so copying them into one directory flattened two passes of the same 140
+        games onto four files and the second run silently replaced the first. This runs the step's own
+        shell script against a stand-in `gh` and counts what lands in `slices/`.
+        """
+        import json
+        import os
+        import tempfile
+        import yaml
+
+        workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+        step = next(
+            item
+            for item in workflow["jobs"]["distill-bank"]["steps"]
+            if item.get("name") == "Fetch the slices an earlier dispatch already paid for"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "bin" / "gh"
+            fake.parent.mkdir()
+            fake.write_text(
+                "#!/bin/sh\n"
+                "run=\"$2\"; name=\"\"; dir=\"\"\n"
+                "shift 2\n"
+                "while [ $# -gt 0 ]; do\n"
+                "  case \"$1\" in\n"
+                "    --name) name=\"$2\"; shift 2 ;;\n"
+                "    --dir) dir=\"$2\"; shift 2 ;;\n"
+                "    *) shift ;;\n"
+                "  esac\n"
+                "done\n"
+                "mkdir -p \"$dir\"\n"
+                "shard=${name#alfworld-train-}\n"
+                "printf '{\"episodes\":[{\"gamefile\":\"run%s-shard%s-a\",\"won\":true},"
+                "{\"gamefile\":\"run%s-shard%s-b\",\"won\":true}]}' "
+                "\"$run\" \"$shard\" \"$run\" \"$shard\" > \"$dir/train-${shard}.json\"\n",
+                encoding="utf-8",
+            )
+            fake.chmod(0o755)
+            runner = Path(tmp) / "step.sh"
+            runner.write_text(step["run"], encoding="utf-8")
+            environment = {
+                "PATH": f"{fake.parent}:{os.environ.get('PATH', '')}",
+                "RUNNER_TEMP": str(Path(tmp) / "rt"),
+                "PRIOR_RUNS": "111,222",
+                "GITHUB_REPOSITORY": "AgentiX-E/microglia",
+                "GH_TOKEN": "stand-in",
+            }
+            completed = subprocess.run(
+                ["bash", str(runner)], env=environment, capture_output=True, text=True, timeout=30
+            )
+            self.assertEqual(completed.returncode, 0, completed.stderr or completed.stdout)
+            slices = sorted((Path(tmp) / "rt" / "slices").glob("train-*.json"))
+            games = {
+                episode["gamefile"]
+                for path in slices
+                for episode in json.loads(path.read_text(encoding="utf-8"))["episodes"]
+            }
+            self.assertEqual(len(slices), 8, "two runs times four shards is eight slices, not four overwritten")
+            self.assertEqual(len(games), 8, "a union that kept one run's shard has lost the other pass")
+            self.assertIn("train-111-0.json", {path.name for path in slices})
+            self.assertIn("train-222-3.json", {path.name for path in slices})
+
+
 class SuiteTest(unittest.TestCase):
     def test_every_suite_here_is_a_suite_the_ci_runs(self):
         declared = set(re.findall(r"for suite in ([^;]+);", CI.read_text(encoding="utf-8"))[0].split())

@@ -709,8 +709,14 @@ jobs:
           # after two runs had contributed all four slices.
           mkdir -p "$RUNNER_TEMP/slices"
           # Only the artefacts move across: the logs of the other run describe another pass and would be read
-          # beside this one's.
-          find "$RUNNER_TEMP/prior" -name 'train-*.json' -exec cp {} "$RUNNER_TEMP/slices/" \;
+          # beside this one's. Every run names its shards `train-0.json`..`train-3.json`, so copying them
+          # under their own names flattened a two-run union onto the second run's four files: `train_run_ids`
+          # accepted a list and the union silently dropped every earlier pass. The run id is kept in the name
+          # (`train-<run>-<shard>.json`) so `distill.py`'s glob reads all of them.
+          find "$RUNNER_TEMP/prior" -name 'train-*.json' -print0 | sort -z | while IFS= read -r -d '' slice; do
+            run_dir="$(basename "$(dirname "${slice}")")"
+            cp "${slice}" "$RUNNER_TEMP/slices/train-${run_dir}.json"
+          done
           # A run id that contributes nothing is the mistake this step is most likely to have made, so it is
           # reported as itself rather than left to `distill.py`, whose own refusal would name a union of zero
           # against a slice of 140 and send the reader looking at the driver.

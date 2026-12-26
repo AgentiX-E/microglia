@@ -4409,3 +4409,46 @@ repository, no skipped tests.
 
 **Cost.** This round paid **CNY 2.5922**; cumulative success-record **CNY 213.2759**; cash including the
 R434 failed dispatch **CNY 216.1040**.
+
+# R437 — the union of both paid passes: distilling from every win of two attempts on the same 140 games
+
+**Registered** 26 Dec, before the dispatch. R436 reproduced the compact form at 129/134 (96.27%) from the
+69 wins of `51799345180`, and R426 reached 132/134 (98.51%) from the 76 wins of `44754440122`; both passes
+trained on the same 140 `eval_in_distribution` games, each with one unprompted `none` attempt per task.
+The two win sets are therefore two draws from the same task pool, and their union is the most winning
+trajectories this lane has already paid for. R437 distils a bank from the **union** at zero new training
+cost (`--bank-only true --train-run-ids 44754440122,51799345180`) and pairs it with its own control on
+the 134 held-out games in one dispatch.
+
+**Bug found before the dispatch, fixed under test.** `train_run_ids` accepted a comma-separated list, but
+every run names its slices `train-0.json`..`train-3.json` and the fetch step copied them into one
+directory, so a two-run union kept only the last run's four files. `test_cli.py` now runs the step's own
+shell against a stand-in `gh` and requires eight distinct slices (`train-<run>-<shard>.json`) and eight
+distinct games; it failed on the old step (4 != 8) before the fix. `distill.py` deduplicates wins by
+`gamefile` in sorted file order, so a game won in both passes is represented once, by the later pass
+(`51799345180`); `--expect-games 140` checks the union still tiles the slice.
+
+**Design.** One chained dispatch: `--train 140 --bank-only true --train-run-ids 44754440122,51799345180
+--chain true --arms '["none","always-in"]' --parser any-line`. The distiller runs at its registered
+settings (cap 20, `success_critique_num` 8, identity `substring`, model `deepseek-flash`, prompt
+`all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2`, all kinds) over the union's winning episodes;
+the sweep then reads the bank built in this run on `eval_out_of_distribution` (134 games, `max_steps` 50,
+off-peak). No hand rule, no bank in the repository, no new code path beyond the copy fix above.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | paired `always-in − none` >= +30 pp and the 95% CI excludes 0 | the interval covers 0 |
+| 2 | `always-in` wins >= 129/134: the union is not below R436's single-pass bank (129/134) | <= 128/134: adding the second pass's wins worsened the bank |
+| 3 | harm share <= 3.5% of the diverged games | > 3.5% |
+| 4 | the whole dispatch (distil + sweep) bills <= CNY 10, forecast <= CNY 3.5 | > CNY 10 |
+
+**What it cannot say.** ① Predictions 2 compares against R436's 129/134 across dispatches (the control
+moved 73 -> 74 between R430 and the earlier rounds; only prediction 1 is paired); ② the critique draw is
+not bit-deterministic, so rule wording and count are a new draw; ③ duplicates are resolved by file order,
+not by trajectory length or quality; ④ the split gives one unprompted attempt per task, so the
+competitor's failure-contrast path remains absent; ⑤ temperature zero is not bit-exact.
+
+**Ceiling.** <= CNY 10 (forecast CNY 2.6-3.5: 12-14 critique calls over the union at R436's wording, then
+2 arms x 134 games at R436's per-arm rates CNY ~2.59).
