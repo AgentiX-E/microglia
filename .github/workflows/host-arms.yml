@@ -419,6 +419,14 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-wordone delta=39.55pp [31.34, 47.76] p=0.0000 mde=15.22pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r445.txt"
           pnpm microglia eval --record poc-public-matrix-r445 | tee "$RUNNER_TEMP/eval-r445.txt"
           grep -qF '[eval] poc-public-matrix-r445 lanes=9 arms=9 contrasts=35 cards=34 qcri=44/44 cost=$22.305 (CNY 160.5963) calls=253303' "$RUNNER_TEMP/eval-r445.txt"
+          # R446: the seven-rule navigate bank read shorter per game (kind-gated access and the three-rule minimal bank).
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r446
+          pnpm eval:public-matrix -- --record poc-public-matrix-r446 | tee "$RUNNER_TEMP/matrix-r446.txt"
+          grep -qF '[matrix] poc-public-matrix-r446 arms=9 contrasts=37 qcri=46/46 noise=24/7/6 dimensions=60/63 gaps=0 cost=$23.045 (CNY 165.9243) calls=268047' "$RUNNER_TEMP/matrix-r446.txt"
+          grep -qF 'alfworld/kind+anyline-vs-none-anyline@deepseek-flash-gatekind delta=38.81pp [29.85, 47.76] p=0.0000 mde=15.65pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r446.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-minimal3 delta=38.06pp [29.10, 47.01] p=0.0000 mde=15.79pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r446.txt"
+          pnpm microglia eval --record poc-public-matrix-r446 | tee "$RUNNER_TEMP/eval-r446.txt"
+          grep -qF '[eval] poc-public-matrix-r446 lanes=9 arms=9 contrasts=37 cards=36 qcri=46/46 cost=$23.045 (CNY 165.9243) calls=268047' "$RUNNER_TEMP/eval-r446.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

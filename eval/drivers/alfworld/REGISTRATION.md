@@ -5434,3 +5434,58 @@ an order effect is not isolated. ③ The kind tags are a design input fixed here
 assignments are untested. ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.
 
 **Ceiling.** <= CNY 8 (forecast CNY 4.9-5.2: two 2-arm sweeps at R444a's $0.3431 = CNY 2.4703 each over 134 games).
+
+
+## R446 readback (runs 51975508429 / 51975549832, commit ddc30f60, 27 Dec 00:29→00:50 GMT+8) — reading the seven-rule navigate bank shorter per game: the kind gate reads 123/134 and the three-rule minimal bank 129/134; both cost wins against the 133/134 frontier (4/6 predictions confirmed, 2 refuted)
+
+Two parallel standalone sweeps (commit `ddc30f60`, CI `51973278752` success 16:11:04→16:29:xx UTC; both
+dispatched 16:29:26 / 16:29:48 UTC = 00:29 GMT+8; minimal3 run completed 16:50:25 UTC = 00:50:25 GMT+8; all
+eight paid arm jobs success; no training, no distillation), each paired against its own `none` control on the
+same 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak; 14,744 calls total):
+
+| cell (entries / rendered chars per game) | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gatekind` (7 tagged; 5 / 1,624 on 41 put/puttwo, 6 / 1,794 on 93 tool) | **123/134 = 91.79%** vs 71/134 | +38.81pp [29.85, 47.76] | 0.0 / 15.65pp | 54 / 2 | 1.57% (2/127) | 7,784 / $0.395 (CNY 2.8440) |
+| `minimal3` (3 / 1,064) | **129/134 = 96.27%** vs 78/134 | +38.06pp [29.10, 47.01] | 0.0 / 15.79pp | 54 / 3 | 2.42% (3/124) | 6,960 / $0.345 (CNY 2.4840) |
+
+Cache hit 92.18% / 91.90%. Helped (diverged): 54/127 (42.52%) and 54/124 (43.55%); identical/diverged
+7/127 and 10/124. Carried: gatekind mean 5.694 entries (`{5: 41, 6: 93}`), pack chars `1,624 x41, 1,794 x93`
+exactly as registered; minimal3 3 entries, `1,064 x134`. By kind (treatment vs `none`): gatekind clean 26/31
+vs 13/31, cool 17/21 vs 12/21, examine 18/18 vs 18/18, heat 22/23 vs 16/23, put 24/24 vs 3/24, puttwo 16/17
+vs 9/17; minimal3 clean 31/31 vs 18/31, cool 21/21 vs 10/21, examine 16/18 vs 17/18, heat 22/23 vs 20/23,
+put 24/24 vs 4/24, puttwo 15/17 vs 9/17. By strata: gatekind hard 54/63 vs 0/63 (delta 0.8571), easy 69/71 vs
+71/71 (-0.0282); minimal3 hard 54/56 vs 0/56 (0.9643), easy 75/78 vs 78/78 (-0.0385). Rumination per game
+(treatment vs `none`): 6.21/11.41 and 4.20/11.19.
+
+**Predictions, graded (4/6 confirmed, 2 refuted).** 1 **confirmed**: the gate-kind bank is the navigate bank
+byte for byte plus `kinds` on entries 1, 4 and 5, and renders 1,624 (put/puttwo, 41 games) and 1,794
+(clean/heat/cool/examine, 93 games), mean 1,742. 2 **confirmed**: gate-kind delta +38.81pp >= +38pp, CI
+[29.85, 47.76] excludes 0, harm 1.57% <= 2.5%. 3 **refuted**: gate-kind reads **123/134**, below the
+registered >= 131 floor (it is ten wins below R443/R444a's 133/134, cross-dispatch). 4 **confirmed**: the
+minimal bank carries 3 entries, validates, renders 1,064. 5 **refuted**: minimal3 reads **129/134**, one game
+below the registered >= 130 floor (four wins below the 133/134 frontier, cross-dispatch). 6 **confirmed**:
+the round billed $0.740 = **CNY 5.3280** <= CNY 8 (forecast 4.9-5.2; 1.5% over the forecast, inside ceiling).
+
+**Post hoc, same shards, zero calls.** ① Both shorter packs pay for the characters they save: the
+kind-gated arm loses most on the two tool kinds whose final placement still reads a "put" verb — clean
+26/31 vs minimal3's 31/31 and cool 17/21 vs 21/21 — so entry 1 (`put` retry, `move <object> to <location>`)
+was gating out advice those tasks use; the kind tag was a wrong boundary. ② The three-rule minimal bank
+keeps clean (31/31), put (24/24) and cool (21/21) whole but drops examine to 16/18 and heat to 22/23: the
+tool identification and tool-location rules (entries 4, 5) are worth ~4 wins on the 41 tool games they were
+removed from. ③ The two arms' paired deltas are statistically indistinguishable from each other (+38.81 vs
++38.06pp) while their absolute readings differ by six games (123 vs 129) because their own controls drew 71
+vs 78 — the control-side noise at 134 games is ±4-5 wins and the within-round comparison is unpaired. ④ The
+seven-rule navigate bank at 1,962 characters stays the standing default at 133/134: **shortening the pack by
+removing rules (by kind or by rule triage) is not free at the 99% tier**; prompt cost is not the residual's
+binding term.
+
+**Adjudication.** Both cells are negative against the frontier and keep the seven-rule navigate bank as the
+best default; the kind gate's boundary is a design error (entry 1 is not specific to the kinds that name
+"put") and the minimal bank is a clean negative for the placement-only hypothesis (entries 2, 4, 5, 7 are
+worth four wins at this tier).
+
+**Honest boundaries.** ① The two sweeps ran concurrently on the shared provider limit; each delta is paired
+against its own control, and comparisons to R443/R444a's 133/134 are across dispatches and unpaired. ② All
+three banks keep the source order; an order effect is not isolated. ③ The kind tags are a design input fixed
+before the run, not a measured optimum; the negative result closes this tag assignment, not every assignment.
+④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.

@@ -271,6 +271,26 @@
    "round": "R445",
    "games": 134,
    "p": 0.0
+  },
+  {
+   "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-gatekind.json",
+   "rendered_chars": 1742,
+   "delta_pp": 38.81,
+   "quantity": "the seven-rule navigate bank with kind tags on entries 1, 4 and 5, read through the kind gate vs no bank, one dispatch",
+   "comparison": "the kind-gated navigate bank (7 entries, 1,962 whole-bank chars; 1,624 rendered on the 41 put/puttwo games and 1,794 on the 93 tool games, mean 1,742) against `none`, R446, 134 held-out games on deepseek-flash, 54 against 2 discordant, p = 0.0; 123/134 = 91.79% with harm 1.57% (2/127), ten wins below the ungated 7-rule bank",
+   "round": "R446",
+   "games": 134,
+   "p": 0.0
+  },
+  {
+   "bank": "eval/drivers/alfworld/banks/bank-51920731165-minimal3.json",
+   "rendered_chars": 1064,
+   "delta_pp": 38.06,
+   "quantity": "the three placement-and-budget rules of the navigate bank (entries 1, 3, 6) vs no bank, one dispatch",
+   "comparison": "the three-rule minimal bank (1,064 rendered characters, 54% of the seven-rule bank) against `none`, R446, 134 held-out games on deepseek-flash, 54 against 3 discordant, p = 0.0; 129/134 = 96.27% with harm 2.42% (3/124), four wins below the seven-rule bank",
+   "round": "R446",
+   "games": 134,
+   "p": 0.0
   }
  ],
  "kinds": {
