@@ -6420,3 +6420,19 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **`ALFWORLD_CARD_TOKENS` / `ALFWORLD_COMMANDS` / `ALFWORLD_ID_SUFFIXES`** - the three lookup tables that
   replaced the nested card-token, command and id-suffix chains in `public-matrix.ts`; a new reading adds a row to
   each table instead of another nesting level.
+
+
+## R446 terms
+
+- **kind-gated access pack** - `bank-51920731165-navigate-gatekind.json`: the seven navigate rules byte for byte
+  with `kinds` on entries 1, 4 and 5, read under `--gate-kind`, so each game carries only the rules whose kinds
+  include its task kind (5 entries / 1,624 characters on put and puttwo, 6 / 1,794 on clean, heat, cool, examine).
+  It reads 123/134 = 91.79% against its own control (71/134).
+- **three-rule minimal pack** - `bank-51920731165-minimal3.json`: the navigate bank's placement retry (entry 1),
+  placement diagnosis (entry 3) and step-budget rule (entry 6) alone, 3 entries / 1,064 characters (54% of the
+  bank); reads 129/134 = 96.27% against its own control (78/134).
+- **kind tag as a design input** - the `kinds` list on a bank entry is a pre-registered choice, not a measured
+  optimum; R446's negative result (entry 1's `put`/`move` advice still helps clean and cool tasks) closes this
+  tag assignment, not every assignment of kinds.
+- **`-gatekind` / `-minimal3` row suffixes** - the public-matrix id suffixes for R446's two rows; the gate-kind
+  row's base id is `alfworld/kind+anyline-vs-none-anyline` because the arm label carries the `kind` token.

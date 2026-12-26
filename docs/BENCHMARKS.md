@@ -3514,3 +3514,29 @@ Five parallel standalone sweeps on the same 134 held-out games (`deepseek-flash`
 Every cell removes one of R444b's four added rules from the 11-rule refined bank (`bank-51952004169.json`) or, for `wordone`, reverts its one-word edit (`a placement is blocked` -> `one placement is blocked`). All four leave-one-out cells win **both** `KeyChain-None-Safe-219` trials and each loses a 50-step rumination game instead: `loo-altverb` loses cool `Mug-None-CoffeeMachine-10` (28 thoughts, also the harmed game); `loo-verify` loses clean `Cloth-None-Cabinet-424` (18 thoughts); `loo-firstrecep` loses clean `Bowl-None-Cabinet-10` (9 thoughts) and put `SaltShaker-None-Drawer-10` (29 thoughts); `loo-multiinst` loses puttwo `SoapBar-None-GarbageCan-424` (40 thoughts, also the harmed game). `wordone` loses both KeyChain trials (13 and 15 thoughts). Predictions: 1, 2, 3, 5, 6 confirmed; 4 refuted (no cell reaches 134/134). Round cost CNY 12.4294.
 
 **Takeaway.** At the 99.25% ceiling the last one or two games are a rumination tail (9-40 thought-only turns at the 50-step cap) and a surface-sensitivity boundary: every 7-11 rule bank tested reads 132-133/134 with harm <= 0.78%, and one word of rule text shifts two near-cap games. No rule removal lifts the ceiling.
+
+
+## R446 - reading the seven-rule navigate bank shorter per game: the kind gate reads 123/134 and the three-rule minimal bank 129/134
+
+Two single-change shortenings of the standing default (`bank-51920731165-restore-navigate.json`: 7 rules, 1,962
+rendered characters, 133/134 = 99.25%) were bought as parallel standalone sweeps on the same 134 held-out games
+(`deepseek-flash`, `any-line`, cap 50, off-peak; commit `ddc30f60`; runs `51975508429` / `51975549832`; no
+training, no distillation; 14,744 calls, $0.740 = CNY 5.3280):
+
+| cell (entries / rendered chars per game) | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gatekind` (7 tagged; 5 / 1,624 on 41 put/puttwo, 6 / 1,794 on 93 tool) | **123/134 = 91.79%** vs 71/134 | +38.81pp [29.85, 47.76] | 0.0 / 15.65pp | 54 / 2 | 1.57% (2/127) | 7,784 / $0.3950 (CNY 2.8440) |
+| `minimal3` (3 / 1,064) | **129/134 = 96.27%** vs 78/134 | +38.06pp [29.10, 47.01] | 0.0 / 15.79pp | 54 / 3 | 2.42% (3/124) | 6,960 / $0.3450 (CNY 2.4840) |
+
+The gate pack tags entries 1 (`put`/`move` verb), 4 and 5 (a tool) with kinds and runs `--gate-kind`, so a put
+or puttwo game (no tool) reads 5 rules / 1,624 characters and a clean/heat/cool/examine game (no "put" verb
+phase in the tag scheme) reads 6 / 1,794. The minimal pack keeps only entries 1, 3 and 6 (placement retry,
+placement diagnosis, step budget) verbatim with votes. Both are BENEFIT against `none`; both fall short of the
+untagged seven-rule bank by 10 and 4 wins (cross-dispatch). By kind (treatment vs `none`): gatekind clean 26/31
+vs 13/31, cool 17/21 vs 12/21, examine 18/18, heat 22/23 vs 16/23, put 24/24 vs 3/24, puttwo 16/17 vs 9/17;
+minimal3 clean 31/31 vs 18/31, cool 21/21 vs 10/21, examine 16/18 vs 17/18, heat 22/23 vs 20/23, put 24/24,
+puttwo 15/17 vs 9/17. Predictions 1, 2, 4, 6 confirmed; 3 (gatekind >= 131) and 5 (minimal3 >= 130) refuted.
+
+**Takeaway.** Prompt length is not the residual's binding term: cutting the pack from 1,962 to 1,624-1,794
+characters by kind or to 1,064 by triage loses 4-10 games, so the seven-rule navigate bank stays the default
+and the negative result closes this tag assignment rather than the whole kind-gate family.

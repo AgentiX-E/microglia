@@ -11236,3 +11236,23 @@ enter the public matrix through `ALFWORLD_R445_*` constants (contrast ids `@deep
 more nesting level; `poc-public-matrix-r445.json` is the record (9 arms / 35 contrasts / QCRI 44/44 / noise
 22/7/6 / 60/63 dimensions / gaps 0 / $22.3050 = CNY 160.5963 / 253,303 calls); `host-arms.yml` checks it and greps
 the summary and the five rows; `public-matrix-bin.test.ts` pins it (42 tests).
+
+
+## R446 - the two shorter packs of the seven-rule navigate bank
+
+No new package or export. Two banks derive from `eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json`
+(7 entries, 1,962 rendered characters): `bank-51920731165-navigate-gatekind.json` is the same seven entries with
+`kinds` on entries 1 (`["put","puttwo"]`), 4 and 5 (`["clean","heat","cool","examine"]`), read with
+`--gate-kind true` so each game keeps 5 entries (put/puttwo, 1,624 chars) or 6 (tool kinds, 1,794 chars);
+`bank-51920731165-minimal3.json` keeps entries 1, 3, 6 (votes 22, 13, 8; 1,064 chars) and records
+`removed_positions [2,4,5,7]` with per-position `removed_text_sha256`. Both carry `source.registration = R446`,
+`parent`, `parent_entries = 7`, `parent_sha256`. `test_banks.py` gains `ConditionalAccessTest` (5 tests; 99
+total). The two readings
+`eval/results/history/alfworld-r446-{gatekind,minimal3}-reading.json` enter the public matrix as
+`ALFWORLD_R446_GATEKIND` / `ALFWORLD_R446_MINIMAL3`, with commands `ALFWORLD_R446_*_COMMAND` (gatekind carries
+`-f gate_kind=true`), card tokens `gatekind` / `minimal3`, id suffixes `-gatekind` / `-minimal3`, and required
+comparisons `always-in@kind+anyline->none@anyline` / `always-in@anyline->none@anyline`. The R446 record inherits
+R445's five rows because the R445 push block is conditioned on `R445_RECORD || R446_RECORD`; the R446 block loads
+its own two files. `poc-public-matrix-r446.json` holds 9 arms / 37 contrasts / QCRI 46/46 / noise 24/7/6 / 60/63
+dimensions / gaps 0 / $23.0450 = CNY 165.9243 / 268,047 calls; `host-arms.yml` checks it and greps the summary
+and both rows; `public-matrix-bin.test.ts` pins it (44 tests).
