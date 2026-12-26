@@ -6349,3 +6349,16 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   `910ed28c`, 56 compare critiques, distill bill $0.046338.
 - **`-contrast` row suffix** - the public-matrix id suffix for the R440 contrast
   (`alfworld/anyline-vs-none-anyline@deepseek-flash-contrast`); its card key carries `|contrast`.
+
+## R441 terms
+
+- **seeded refinement** - ExpeL's `compare_existing_rules` critique whose `EXISTING RULES` is an existing
+  bank (loaded with its votes and kind tags) rather than an empty list; its operations refine that bank.
+- **`--seed-bank`** - `distill.py` switch naming the bank a contrast critique refines; validated through
+  `validate_bank` before any call, recorded in `source.seed` (`bank`, `entries`, `text_chars`, `sha256`).
+- **`--distill-seed`** - `alf_dispatch.py` switch carrying the seed path inside `distill_mode` as
+  `seed=<path>`; refused without `--distill-contrast` and `--train`, and a path containing `+` is refused.
+- **`bank-51920731165.json`** - the R441 seeded-refinement bank: 18 rules, 5,054 rendered characters,
+  runtime digest `591ae979`, 14 compare critiques over the `puttwo` failures, distill bill $0.004672.
+- **`-seeded` row suffix** - the public-matrix id suffix for the R441 refinement
+  (`alfworld/anyline-vs-none-anyline@deepseek-flash-seeded`); its card key carries `|seeded`.

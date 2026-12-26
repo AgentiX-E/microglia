@@ -3381,3 +3381,43 @@ rule and sits two games under R437's six-rule union bank (132/134), at 5,015 ren
 Artefacts: `eval/results/history/alfworld-r440-reading.json` (sha256 `18696f15...30b75c2a`),
 `eval/drivers/alfworld/banks/bank-51912525969.json`, `poc-public-matrix-r440.json` (9 arms / 23 contrasts /
 QCRI 32/32 / noise 10/7/6 / 60/63 dimensions / gaps 0 / $18.1249 = CNY 130.4996 / 169,611 calls).
+
+## R441 - the seeded refinement: ExpeL's compare critique refining the six-rule union bank on 14 `puttwo` failures reads 132/134 = 98.51%, harm 1.60%
+
+R441 is the competitor's refinement pass rather than its extraction pass: R437's six-rule union bank
+(`eval/drivers/alfworld/banks/bank-51885712602.json`, 1,055 text chars / 1,272 rendered, sha256
+`9a397257...b147681`) was passed to `compare_existing_rules` as `EXISTING RULES` with its votes, and the
+critique ran on the 14 `puttwo` games neither paid flash pass won, each paired with one of the 10 `puttwo`
+wins (14 calls, $0.004672 = CNY 0.0336; `distill_mode=contrast+kinds=puttwo+seed=<bank>`). The written bank
+(`eval/drivers/alfworld/banks/bank-51920731165.json`, sha256 `d16f6fd8...cafcd5cd`) holds 18 rules, 4,780 text
+chars / **5,054 rendered characters**, digest `591ae979` (12 ADD / 33 AGREE / 8 EDIT / 0 REMOVE, 0 culled, 0
+rejected, peak 18) and was paired with its own control on the 134 held-out games (`deepseek-flash`,
+`any-line`, cap 50, off-peak):
+
+| | `none@anyline` | `always-in@anyline` (18 seeded-refinement rules) |
+| --- | ---: | ---: |
+| wins | 84/134 (62.69%) | **132/134 (98.51%)** |
+| calls | 4,633 | 2,075 |
+| USD | 0.231848 | 0.113555 |
+| CNY per game | 0.0125 | 0.0061 |
+| pack | - | 18 entries, 5,054 chars per game, digest `591ae979` |
+
+Paired delta **+35.82 pp [+26.87, +44.03], p = 0.0**, MDE 15.08pp, discordant 50 treatment-only / 2
+control-only (52), identical 9/134 (6.72%), diverged 125/134 (93.28%), engagement 93.28%,
+**harm 1.60% (2/125)**, helped 40.00% (50/125). By kind: clean 31/31 vs 15/31, put 24/24 vs 7/24, heat 22/23 vs
+20/23, cool 21/21 vs 16/21, examine 18/18 vs 18/18, puttwo 16/17 vs 8/17. Strata: hard 50/50 vs 0/50, easy
+82/84 vs 84/84; recovered 40 vs 249; rumination 3.81 vs 10.78 thoughts per game.
+
+**Predictions (5/6 confirmed, 1 refuted).** (1) the seed survives and an operation lands on it: confirmed
+(no rule culled; 33 AGREE; 4/6 seed rules verbatim, seed 2 edited into a superset, seed 6 rewritten); (2) 6-12
+entries <= 2,500 rendered chars: **refuted**, 18 entries / 5,054 chars (12 rules added); (3) delta >= +30pp
+with CI excluding 0: confirmed; (4) >= 132/134: confirmed, 132; (5) harm <= 2.5%: confirmed, 1.60%; (6) bill
+<= CNY 6: distill $0.004672 + sweep $0.3454 = $0.350072 = **CNY 2.5205** (forecast CNY 2.5-3.5), confirmed.
+
+The tie hides a trade: `puttwo` 15/17 -> 16/17 (+1, the class the round aimed at) and `heat` 23/23 -> 22/23
+(-1). The union bank's active ingredient, `If a put action fails, retry ... use "move <object> to
+<location>" to place it.`, survived verbatim (votes raised to 22); the 12 added rules restate placement
+diagnosis and loop breaking. Artefacts: `eval/results/history/alfworld-r441-reading.json` (sha256
+`6664fffa0e336139109661d5d9c63a3906c818b1a5f61097d9bf4e5959b247a5`),
+`eval/drivers/alfworld/banks/bank-51920731165.json`, `poc-public-matrix-r441.json` (9 arms / 24 contrasts /
+QCRI 33/33 / noise 11/7/6 / 60/63 dimensions / gaps 0 / $18.4703 = CNY 132.9865 / 176,319 calls).

@@ -4860,3 +4860,68 @@ bit-exact.
 
 **Ceiling.** <= CNY 6 (forecast CNY 2.5-3.5: 14 puttwo contrast prompts ~CNY 0.3 worst case at the rate
 card, sweep 2 arms x 134 at R440's per-arm cost ~CNY 2.4-3.1).
+
+
+## R441 readback (run 51920731165, commit 94f5652b, 26 Dec 16:17→16:41 GMT+8) — the seeded refinement: 18 rules from 14 `puttwo` contrasts read 132/134 = 98.51% (+35.82pp, p = 0.0, harm 1.60%), tying the seed at four times the prompt
+
+The chained dispatch (`51920731165`, commit `94f5652b`, created 08:17:55 UTC, completed 08:41:09 UTC, all jobs
+success; distill job 08:18:12→08:19:06 UTC) ran no training: it re-read the two paid training passes'
+slices (`51799345180`, `51885712602`; 140 games, union 84 wins), took the 14 `puttwo` failures, paired each
+with one of the 10 `puttwo` wins (sorted by game, cycled) and ran the competitor's
+`compare_existing_rules` critique once per pair **seeded with R437's six-rule union bank**
+(`eval/drivers/alfworld/banks/bank-51885712602.json`, sha256 `9a397257…b147681`, 1,055 text chars) as
+`EXISTING RULES` with its votes (`distill_mode=contrast+kinds=puttwo+seed=eval/drivers/alfworld/banks/bank-51885712602.json`,
+cap 20, identity substring, 14 calls). The bank it wrote (`eval/drivers/alfworld/banks/bank-51920731165.json`,
+sha256 `d16f6fd8…cafcd5cd`; 18 rules, 4,780 text chars / **5,054 rendered characters**, digest `591ae979`,
+53 operations applied: 12 ADD / 33 AGREE / 8 EDIT / 0 REMOVE, 0 culled, 0 rejected, 0 empty replies, 0
+retries, peak 18; distill bill $0.004672 = CNY 0.0336, other band $0.009344) was paired with its own
+`none` control on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak):
+
+| | `none@anyline` | `always-in@anyline` (18 seeded-refinement rules) |
+| --- | ---: | ---: |
+| wins | 84 / 134 (62.69%) | **132 / 134 (98.51%)** |
+| calls | 4,633 | 2,075 |
+| USD | 0.231848 | 0.113555 |
+| CNY per game | 0.0125 | 0.0061 |
+| pack chars (mean, min–max) | 0 | 5,054 (5,054–5,054), 18 entries |
+
+**Seeded refinement vs none (the registered pair).** Paired delta **+35.82 pp [+26.87, +44.03]**, p = 0.0,
+MDE 15.08 pp, discordant 50 treatment-only / 2 control-only (52); identical 9/134 (6.72%), diverged 125/134
+(93.28%); engagement 93.28%, **harm share 1.60% (2/125)**, helped 40.00% (50/125). By kind: clean 31/31 vs
+15/31, put 24/24 vs 7/24, heat 22/23 vs 20/23, cool 21/21 vs 16/21, examine 18/18 vs 18/18, puttwo 16/17 vs
+8/17. By strata: hard 50/50 vs 0/50, easy 82/84 vs 84/84. Refusals per call 0.1094 vs 0.2199; rumination
+3.81 vs 10.78 thoughts per game; recovered 40 vs 249.
+
+**Predictions, graded (5/6 confirmed, 1 refuted).** 1 **confirmed** under its registered refute rule (no
+seed rule was culled, `culled` 0, and the critique operated on the seed; 33 AGREE). Nuance stated rather
+than smoothed: 4/6 seed rules are verbatim in the written bank, seed 2 was EDITed into a superset (original
+retained as substring), and seed 6 was rewritten (the multiple-instance rule became "take all instances
+found together immediately, then place them one by one"). 2 **refuted**: the written bank is 18 entries /
+5,054 rendered characters against the registered 6-12 entries / <= 2,500; the critic added 12 rules on a
+six-rule seed. 3 **confirmed** (+35.82 pp, CI excludes 0); 4 **confirmed** (132/134 >= 132/134); 5
+**confirmed** (harm 1.60% <= 2.5%); 6 **confirmed** (distill $0.004672 + sweep $0.3454 = $0.350072 =
+**CNY 2.5205**, under the CNY 6 ceiling, within the CNY 2.5-3.5 forecast; 6,708 sweep calls, cache hit
+92.15%; other band $0.6908 = CNY 4.9738).
+
+**Post hoc, same shards, zero calls.** ① The refinement ties its seed: R437's six-rule union bank read
+132/134 = 98.51% at 1,272 rendered characters and 0 harm (0/125), this 18-rule refinement reads the same
+132/134 at **5,054 rendered characters**. ② The tie hides a trade: by kind the refinement moved `puttwo`
+15/17 → 16/17 (+1) and lost `heat` 23/23 → 22/23 (-1); the `puttwo` gain the round was aimed at arrived,
+and cost one `heat` game. ③ The critic responded to an open-ended "ADD if very insightful" prompt with 12
+new rules (18 entries, 4.8x the seed's text), most of them placement/diagnosis advice restating loop
+breaking; the one rule that carried the union bank's whole gain (`If a put action fails, retry ... use
+"move <object> to <location>" to place it.`) survived verbatim with its votes raised to 22. ④ So on this
+harness the refinement pass buys no net wins over the bank it refines: the one-rule `move` fallback (R439,
+361 chars -> 130/134) and the six-rule union (R437, 1,272 chars -> 132/134) remain the cost-effective
+memories; the literature-bound hypothesis that failure-contrast critique adds only a little executable
+content beyond the existing rule set is what this round measured.
+
+**Honest boundaries.** ① The seed's votes are retained and the critique's operations apply as the mechanism
+allows them; 2 seed rules were edited (one rewritten). ② ExpeL contrasts two attempts at one task; this
+lane's splits drive each game once, so the contrast is kind-matched across instances (registered variant). ③
+One failure per double-failure `puttwo` game, 14 pairs, one critique per pair, cap 20, substring identity.
+④ The comparison to R437's 132/134 is cross-dispatch and cannot be paired; the tie is descriptive. ⑤
+Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.
+
+**Cost.** This round paid **CNY 2.5205** (distill CNY 0.0336 + sweep CNY 2.4869); cumulative success-record
+**CNY 229.4230**; cash including the R434 failed dispatch **CNY 232.2511**.

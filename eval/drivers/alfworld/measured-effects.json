@@ -151,6 +151,16 @@
       "round": "R440",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165.json",
+      "rendered_chars": 5054,
+      "delta_pp": 35.82,
+      "quantity": "seeded refinement bank vs no bank, one dispatch",
+      "comparison": "R437's six-rule union bank as EXISTING RULES, refined by ExpeL's compare_existing_rules critique on the 14 puttwo failures (10 puttwo wins, 18 rules, 5,054 rendered characters) against `none`, R441, 134 held-out games on deepseek-flash, 50 against 2 discordant, p = 0.0; ties R437's 132/134 at four times the prompt",
+      "round": "R441",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

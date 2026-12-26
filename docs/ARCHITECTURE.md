@@ -11130,3 +11130,25 @@ rendered characters, digest `910ed28c`) is paired with its own control in `eval/
 dimensions / gaps 0 / $18.1249 = CNY 130.4996 / 169,611 calls); `host-arms.yml` checks it and greps the summary
 and the `contrast` row; `public-matrix-bin.test.ts` pins it (32 tests). Python coverage of `distill.py` stays at
 99% lines and branches.
+
+## R441 - the seeded refinement: the compare critique refining an existing bank
+
+R441 adds no module: `distill.py --seed-bank <bank>` loads a bank through `validate_bank` (so a seed a
+dispatch would refuse is refused before a critique is paid for), keeps its `text`, `votes` and optional
+`kinds`, and starts `build_contrast_bank` from it so the compare prompt's `EXISTING RULES` is that bank and
+its operations refine the list (peak measured from the seed). `source.seed` records the bank name, entry
+count, `text_chars` and sha256, and `source.mode` becomes `kind-matched success/failure contrast seeded with
+an existing bank`. `alf_dispatch.py` adds `--distill-seed`, refused without `--distill-contrast` and
+`--train`, refused if the path contains `+` (it travels inside `distill_mode`), and resolved against the
+checkout like `--rules`; `distill_mode_of` composes `contrast+kinds=puttwo+seed=<bank>` and the workflow
+step splits on `+` (`SEED` -> `--seed-bank`). The workflow's `distill_mode` description names the third
+switch and the input count stays at 25. The bank `eval/drivers/alfworld/banks/bank-51920731165.json` (18
+rules, 5,054 rendered characters, digest `591ae979`) is paired with its own control in
+`eval/results/history/alfworld-r441-reading.json` (132 vs 84 wins, +35.82pp, p = 0.0, harm 1.60%). In the
+public matrix `ALFWORLD_R441` joins `ALFWORLD_REQUIRED`; its contrast id carries `@deepseek-flash-seeded`,
+its card key `...|134|seeded`, with `ALFWORLD_R441_COMMAND` (`train=140`, `bank_only=true`, `chain=true`,
+`distill_mode=contrast+kinds=puttwo+seed=eval/drivers/alfworld/banks/bank-51885712602.json`).
+`poc-public-matrix-r441.json` is the record (9 arms / 24 contrasts / QCRI 33/33 / noise 11/7/6 / 60/63
+dimensions / gaps 0 / $18.4703 = CNY 132.9865 / 176,319 calls); `host-arms.yml` checks it and greps the
+summary and the `seeded` row; `public-matrix-bin.test.ts` pins it (34 tests). Python coverage of `distill.py`
+stays at 99% lines and branches; `test_distill.py` 80 tests, `test_alf_dispatch.py` 107 tests.
