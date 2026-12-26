@@ -4618,3 +4618,38 @@ on that. ⑤ No keys/PAT in the repository, no skipped tests.
 
 **Cost.** This round paid **CNY 3.6569** (sweep, no training, no distillation); cumulative success-record
 **CNY 221.6131**; cash including the R434 failed dispatch **CNY 224.4412**.
+
+# R439 — the one-rule confirmation: the `move` fallback alone
+
+**Registered** 26 Dec, before the dispatch. R438 removed entry 4 of R437's six-rule union bank (the
+`move <object> to <location>` fallback) and the ablated five-rule bank fell to 65/134 = 48.51% against
+`none` 70/134 (paired −3.73 pp, p = 0.4336, harm 16.53%), while R437's six-rule bank was 132/134 (98.51%)
+with the control at 72/134. The remaining five rules reproduced the control's statistics (`move` used in
+56/134 episodes against the control's 56; 113/134 with the rule), so the union bank's gain looks
+concentrated in that one rule. R439 keeps **only** entry 4 — 164 characters, 361 rendered, digest
+`b2cb0d0f9ef0a2fc` — and pairs the one-rule bank with its own control on the same 134 held-out games.
+
+**Design.** Standalone sweep, no training and no distillation:
+`--sweep true --rules eval/drivers/alfworld/banks/bank-51885712602-move-only.json --arms '["none","always-in"]'
+--parser any-line` on `eval_out_of_distribution` (134 games, `max_steps` 50, off-peak). Bank
+`eval/drivers/alfworld/banks/bank-51885712602-move-only.json` (sha256
+`96d25f6a7fcd9adb66effd389819c32d0fab2e85302777aee7e83645b988e6c0`) holds R437's entry 4 verbatim and
+nothing else.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | paired `always-in − none` >= +30 pp and the 95% CI excludes 0 | the interval covers 0 |
+| 2 | `always-in` wins >= 126/134 (94.0%): the single 164-character rule recovers the six-rule bank's 132/134 | <= 125/134 |
+| 3 | harm share <= 3.5% of the diverged games: the one-rule bank restores R437's zero-harm profile | > 3.5% |
+| 4 | the whole dispatch bills <= CNY 6, forecast CNY 2.3-3.2 | > CNY 6 |
+
+**What it cannot say.** ① Prediction 2 compares against R437's 132/134 across dispatches (R438 control
+70/134, R437 72/134); only prediction 1 and the harm share are paired inside this dispatch. ② The rule is
+one critique draw's wording, not a re-distillation. ③ The one-rule bank renders 911 fewer characters than
+R437's and 743 fewer than R438's ablated bank, so any difference rides on prompt length as well as content.
+④ Temperature zero is not bit-exact.
+
+**Ceiling.** <= CNY 6 (forecast CNY 2.3-3.2: 2 arms x 134 games at R437's per-arm rates, the one-rule
+treatment short enough to finish like R437's 2,199-call arm).

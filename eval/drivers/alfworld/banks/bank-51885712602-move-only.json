@@ -1,0 +1,25 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "If a put action fails, retry the same action once before trying alternate phrasings; if standard \"put\" commands fail, use \"move <object> to <location>\" to place it.",
+      "votes": 11
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "episodes": 84,
+    "kept_entry": 4,
+    "kept_text": "If a put action fails, retry the same action once before trying alternate phrasings; if standard \"put\" commands fail, use \"move <object> to <location>\" to place it.",
+    "kind": "single-rule ablation, one-rule complement",
+    "model": "deepseek-flash",
+    "note": "R437's union bank entry 4 alone (the move <object> to <location> fallback the union distiller proposed), verbatim; the single-rule confirmation of R438",
+    "parent": "eval/drivers/alfworld/banks/bank-51885712602.json",
+    "parent_entries": 6,
+    "parent_sha256": "9a39725726b18405f09f4ce7e9c78916320998ecb32dd73b20849f9bbb147681",
+    "prompt": "all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2",
+    "registration": "R439",
+    "train_split": "eval_in_distribution"
+  }
+}
