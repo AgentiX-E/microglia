@@ -1,0 +1,41 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "To solve a task, first identify the target object and the tool (e.g., desklamp) needed, then search likely locations for the target object before searching for the tool.",
+      "votes": 12
+    },
+    {
+      "text": "When searching for an object, check likely containers and surfaces systematically (e.g., drawers, shelves, desks, sidetables, dressers) and open closed containers before concluding an object is absent.",
+      "votes": 12
+    },
+    {
+      "text": "Once the target object is found and taken, go directly to a previously observed tool location rather than searching again, and use the tool to complete the task.",
+      "votes": 11
+    },
+    {
+      "text": "If a tool is visible at the same location as the target object, take the target object first, then use the tool immediately without unnecessary travel.",
+      "votes": 2
+    },
+    {
+      "text": "When a task requires multiple instances of the same object, remember the locations of previously observed instances and return to them after placing the first object, rather than searching all locations again.",
+      "votes": 2
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "episodes": 84,
+    "kind": "single-rule ablation",
+    "model": "deepseek-flash",
+    "note": "R437's union bank verbatim except entry 4 (the move fallback the union distiller proposed); the other five entries are byte-identical and renumber 1-5",
+    "parent": "eval/drivers/alfworld/banks/bank-51885712602.json",
+    "parent_entries": 6,
+    "parent_sha256": "9a39725726b18405f09f4ce7e9c78916320998ecb32dd73b20849f9bbb147681",
+    "prompt": "all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2",
+    "registration": "R438",
+    "removed_entry": 4,
+    "removed_text": "If a put action fails, retry the same action once before trying alternate phrasings; if standard \"put\" commands fail, use \"move <object> to <location>\" to place it.",
+    "train_split": "eval_in_distribution"
+  }
+}

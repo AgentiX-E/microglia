@@ -4524,3 +4524,44 @@ the repository, no skipped tests.
 
 **Cost.** This round paid **CNY 4.6803**; cumulative success-record **CNY 217.9562**; cash including the
 R434 failed dispatch **CNY 220.7843**.
+
+# R438 — single-rule ablation: what does the `move <object> to <location>` fallback contribute?
+
+**Registered** 26 Dec, before the dispatch. R437's union bank (6 rules, 1,272 rendered characters) reached
+132/134 = 98.51% (+44.78 pp over `none`, harm share 0.0%) and its fourth entry is an autonomously proposed
+`move <object> to <location>` fallback ("If a put action fails, retry the same action once before trying
+alternate phrasings; if standard \"put\" commands fail, use \"move <object> to <location>\" to place it") —
+the workaround R435's harm census named. That rule has never been measured alone: R437 read the six rules
+whole. R438 removes only that entry (entry 4 of 6; the ablated bank is 5 rules and 1,104 rendered
+characters, the other five entries byte-identical) and buys a two-arm sweep on the 134 held-out games with
+its own control, so the question "does the fallback earn its place in the bank?" gets a paired control and
+an ablated treatment of its own.
+
+**Design.** One standalone sweep, no new training pass and no new code path:
+`--sweep true --rules eval/drivers/alfworld/banks/bank-51885712602-no-move.json --arms '["none","always-in"]'
+--parser any-line` on `eval_out_of_distribution` (134 games, `max_steps` 50, off-peak; the dispatch is on a
+weekend, when the rate card charges off-peak all day). Bank
+`eval/drivers/alfworld/banks/bank-51885712602-no-move.json` (sha256
+`16d4acecafd4fa9e8359f0be1be54ea6a8a3235ea564fefa639c12c1498afb43`) is R437's
+`bank-51885712602.json` (sha256 `9a39725726b18405f09f4ce7e9c78916320998ecb32dd73b20849f9bbb147681`) with
+entry 4 removed and nothing else changed; the renderer renumbers the remaining five entries 1-5.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | paired `always-in − none` >= +30 pp and the 95% CI excludes 0 | the interval covers 0: the ablated bank does not replicate the bank's gain |
+| 2 | `always-in` wins >= 125/134 (93.3%): removing one of six rules does not collapse the bank (a drop of at most 7 games from R437's 132) | <= 124/134: the removed fallback carried a larger share than one rule of six at this n |
+| 3 | harm share <= 3.5% of the diverged games | > 3.5%: removing the fallback exposes tail harms |
+| 4 | the whole dispatch bills <= CNY 6, forecast CNY 2.3-3.0 | > CNY 6 |
+
+**What it cannot say.** ① Prediction 2 compares the ablated arm against R437's 132/134 **across dispatches**
+(the control moved 72/134 in R437; only prediction 1 and the harm share are paired inside this dispatch),
+so a difference inside one dispatch's MDE (16.20 pp in R437) is not a resolved effect of the removed rule;
+② the five remaining rules are copied verbatim from a bank whose critique draw is not bit-deterministic, so
+this measures this draw's fallback, not the fallback as a class; ③ the ablated bank has 168 fewer rendered
+characters, so any drop mixes the removed instruction with the shorter prompt; ④ temperature zero is not
+bit-exact, so each arm is one draw per game.
+
+**Ceiling.** <= CNY 6 (forecast CNY 2.3-3.0, no training and no distillation: 2 arms x 134 games at R437's
+sweep rates, the 5-rule treatment ~13% shorter than R437's).
