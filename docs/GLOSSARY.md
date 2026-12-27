@@ -6580,3 +6580,17 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   kind-tagged sibling (fixture `packs-cortex-navigate-r456.json`, picks 0/3/6 at 110/12/12); distinct from R434's
   `-packs`. R456: 128/134 = 95.52%, −2.99pp [−6.72, +0.00] against the seven-rule block (p = 0.1276).
 - **`-wrongrules` / `-poison2` / `-poison4` row suffixes** - the public-matrix id suffixes of the three R455 rows.
+
+
+- **poison5 / poison6 / poison7 (dose banks)** - the seven clean navigate rules verbatim with five, six or seven
+  appended wrong rules (votes 0; 12/13/14 entries; renders 2,985 / 3,201 / 3,419; digests `5225ffc0` /
+  `fbbe553e` / `a78b3470`). R457: 131/134 = 97.76% each — the curve is flat from one wrong entry to seven.
+- **dose curve (wrong-entry)** - one wrong entry inside the seven (R454, 132/134), two and four (R455,
+  132/134 each), five, six and seven (R457, 131/134 each): flat; the collapse is the all-wrong block (R455
+  `wrongrules`, 43/134 = 32.09%). The curve turns on block-level usability, not on a count of wrong entries.
+- **lexical-visibility partition** - splitting the seven-rule bank by what cortex's BM25 returns in its top
+  three over the 134 openings: `seen4` = entries 0, 2, 3, 6 (4 entries, 1,122 chars, digest `f9abd802`);
+  `unseen3` = entries 1, 4, 5 (3 entries, 1,033 chars, digest `dd229aef`). R458: 133/134 = 99.25% and
+  113/134 = 84.33%.
+- **seen4 / unseen3** - the R458 readings, card tokens and row suffixes (`-seen4`, `-unseen3`); `R457_RECORD`
+  and `R458_RECORD` are `poc-public-matrix-r457` and `poc-public-matrix-r458`.

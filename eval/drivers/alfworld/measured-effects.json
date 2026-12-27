@@ -541,6 +541,56 @@
       "round": "R456",
       "games": 134,
       "p": 0.1276
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-poison5.json",
+      "rendered_chars": 2985,
+      "delta_pp": 44.03,
+      "quantity": "the seven-rule navigate bank plus five wrong rules (12 entries, 2,985 chars) at the 50-step cap, against no bank",
+      "comparison": "the seven navigate rules plus five wrong rules (12 entries, 2,985 chars) at cap 50 against `none`, R457, 134 held-out games on deepseek-flash, 60 against 1 discordant, p = 0.0; 131/134 = 97.76% with harm 0.78% (1/129); rumination 3.49 per game, 1 heavy vs 11.31, 15 heavy; 43 recovered against 209",
+      "round": "R457",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-poison6.json",
+      "rendered_chars": 3201,
+      "delta_pp": 44.78,
+      "quantity": "the seven-rule navigate bank plus six wrong rules (13 entries, 3,201 chars) at the 50-step cap, against no bank",
+      "comparison": "the seven navigate rules plus six wrong rules (13 entries, 3,201 chars) at cap 50 against `none`, R457, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0; 131/134 = 97.76% with harm 0.00% (0/130); rumination 3.66 per game, 1 heavy vs 11.40, 12 heavy; 46 recovered against 252",
+      "round": "R457",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-poison7.json",
+      "rendered_chars": 3419,
+      "delta_pp": 42.54,
+      "quantity": "the seven-rule navigate bank plus seven wrong rules (14 entries, 3,419 chars) at the 50-step cap, against no bank",
+      "comparison": "the seven navigate rules plus seven wrong rules (14 entries, 3,419 chars) at cap 50 against `none`, R457, 134 held-out games on deepseek-flash, 59 against 2 discordant, p = 0.0; 131/134 = 97.76% with harm 1.53% (2/131); rumination 3.54 per game, 1 heavy vs 11.16, 15 heavy; 47 recovered against 309",
+      "round": "R457",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-seen4.json",
+      "rendered_chars": 1122,
+      "delta_pp": 50.0,
+      "quantity": "the four navigate rules cortex's BM25 returns in its top three (4 entries, 1,122 chars) at the 50-step cap, against no bank",
+      "comparison": "the visible four entries (0, 2, 3, 6; 4 entries, 1,122 chars) at cap 50 against `none`, R458, 134 held-out games on deepseek-flash, 67 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/125); rumination 3.85 per game, 0 heavy vs 11.82, 18 heavy; 60 recovered against 244",
+      "round": "R458",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-unseen3.json",
+      "rendered_chars": 1033,
+      "delta_pp": 32.84,
+      "quantity": "the three navigate rules cortex's BM25 never returns (3 entries, 1,033 chars) at the 50-step cap, against no bank",
+      "comparison": "the unseen three entries (1, 4, 5; 3 entries, 1,033 chars) at cap 50 against `none`, R458, 134 held-out games on deepseek-flash, 48 against 4 discordant, p = 0.0; 113/134 = 84.33% with harm 3.17% (4/126); rumination 8.53 per game, 6 heavy vs 11.18, 16 heavy; 145 recovered against 243",
+      "round": "R458",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

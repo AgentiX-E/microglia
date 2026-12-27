@@ -3780,3 +3780,43 @@ packs vs always-in −2.99pp [−6.72, +0.00], p = 0.1276, MDE 5.12pp, discordan
 This is the third task-success point of cortex and microglia together, and the first on the bank the lane ships:
 cortex's own storage and BM25 recover 97% of the block's wins with one entry. `poc-public-matrix-r456.json`
 (9 arms / 62 contrasts / 55 cards / QCRI 71/71 / $30.2704 = CNY 217.9473 / 411,686 calls).
+
+
+## R457 - the wrong-entry curve at five, six and seven wrong rules: 131/134 = 97.76% each, flat
+
+Three parallel 2-arm sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no
+training; pre-registration `bdc46c35`, CI `52108927705`, runs `52110843900` / `52110882309` / `52110916942`,
+21,548 calls, $1.0771 = CNY 7.7551):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `poison5` (12 / 2,985; seven clean + 5 wrong) | **131 / 134** | **97.76%** | +44.03pp [35.07, 52.99] | 0.0 / 16.33pp | 0.78% (1/129) |
+| `poison6` (13 / 3,201; seven clean + 6 wrong) | **131 / 134** | **97.76%** | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 0.00% (0/130) |
+| `poison7` (14 / 3,419; seven clean + 7 wrong) | **131 / 134** | **97.76%** | +42.54pp [33.58, 51.49] | 0.0 / 16.33pp | 1.53% (2/131) |
+
+Own controls 72/134 (53.73%), 71/134 (52.99%), 74/134 (55.22%). Bank digests `5225ffc0`, `fbbe553e`,
+`a78b3470`; every arm carries its bank's entries and characters in all 134 games; zero guard and zero ledger
+fires. With R454 (one wrong, 132/134) and R455 (two and four, 132/134) the curve is flat from one to seven
+wrong entries — equal counts of clean and wrong rules still read 97.76%. 4/5 predictions confirmed (4 refuted:
+the turn at seven was registered at <= 127). `poc-public-matrix-r457.json` (9 arms / 62 contrasts / 57 cards /
+QCRI 71/71 / $30.8928 = CNY 222.4287 / 423,860 calls); `measured-effects.json` 59 rows.
+
+
+## R458 - the lexical-visibility partition: seen4 133/134 = 99.25%, unseen3 113/134 = 84.33%
+
+Two parallel 2-arm sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no
+training; pre-registration `bdc46c35`, CI `52108927705`, runs `52110949971` / `52110981916`, 15,762 calls,
+$0.7948 = CNY 5.7226):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `seen4` (4 / 1,122; entries 0, 2, 3, 6) | **133 / 134** | **99.25%** | +50.00pp [41.04, 58.21] | 0.0 / 17.12pp | 0.00% (0/125) |
+| `unseen3` (3 / 1,033; entries 1, 4, 5) | **113 / 134** | **84.33%** | +32.84pp [23.88, 41.79] | 0.0 / 15.08pp | 3.17% (4/126) |
+
+Own controls 66/134 (49.25%), 69/134 (51.49%). Bank digests `f9abd802`, `dd229aef`. The partition is defined
+by what cortex's BM25 returns in its top three over the 134 openings (a permutation of {0, 2, 6} on put-like
+games, {2, 3, 6} on examine games; entries 1, 4, 5 never appear). The visible four alone hold the frontier
+rate at 57% of the prompt length with zero harm, and win puttwo 16/17 where the single pick won 12/17.
+4/6 predictions confirmed (3 and 5 refuted: `unseen3` read 113, not >= 124; the halves differ by 20 games, not
+<= 8). `poc-public-matrix-r458.json` (9 arms / 61 contrasts / 56 cards / QCRI 70/70 / $30.6105 = CNY 220.396 /
+418,074 calls); `measured-effects.json` 59 rows.

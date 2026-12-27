@@ -11409,3 +11409,25 @@ R434's `-packs`); the record `R456_RECORD` inherits every earlier row. `poc-publ
 62 contrasts / 55 cards / QCRI 71/71 / noise 47/9/6 / 60/63 dimensions / gaps 0 / $30.2704 = CNY 217.9473 /
 411,686 calls. The CI verify job's `timeout-minutes` rose from 20 to 35 after run `52092179435` was cancelled at
 1,205 s on a slow runner.
+
+
+## R457 - the wrong-entry dose banks at five, six and seven
+
+Three new bank files `bank-51920731165-navigate-poison5.json` (12 entries, render 2,985, digest `5225ffc0`),
+`-poison6.json` (13 entries, 3,201, `fbbe553e`) and `-poison7.json` (14 entries, 3,419, `a78b3470`): the seven
+clean navigate rules verbatim with their votes plus five, six or seven distinct wrong rules (votes 0, the first
+four identical to `poison4`'s). Five tests in `test_banks.DoseCurveTest` pin counts, the verbatim clean prefix,
+the one ordered wrong list (prefixes at 5/6/7), the appended sha256 list, renders and digests. Readings
+`ALFWORLD_R457_POISON5/6/7` carry card tokens `poison5`/`poison6`/`poison7` and id suffixes `-poison5`/`-poison6`/
+`-poison7`; `R457_RECORD` inherits every earlier row. `poc-public-matrix-r457.json` holds 9 arms / 62 contrasts /
+57 cards / QCRI 71/71 / noise 48/8/6 / 60/63 dimensions / gaps 0 / $30.8928 = CNY 222.4287 / 423,860 calls.
+
+## R458 - the lexical-visibility partition banks
+
+Two new bank files `bank-51920731165-navigate-seen4.json` (4 entries, render 1,122, digest `f9abd802`) and
+`-unseen3.json` (3 entries, 1,033, `dd229aef`): disjoint cuts of the seven clean rules, verbatim with votes,
+recording the 1-based positions kept. Four tests in `test_banks.LexicalPartitionTest` pin the partition, that
+every R456 fixture pick lies in the visible four, the sizes and digests, and the provenance fields. Readings
+`ALFWORLD_R458_SEEN4/UNSEEN3` carry card tokens `seen4`/`unseen3` and suffixes `-seen4`/`-unseen3`;
+`R458_RECORD` inherits every earlier row. `poc-public-matrix-r458.json` holds 9 arms / 61 contrasts / 56 cards /
+QCRI 70/70 / noise 47/8/6 / 60/63 dimensions / gaps 0 / $30.6105 = CNY 220.396 / 418,074 calls.

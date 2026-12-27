@@ -6877,3 +6877,108 @@ bit-exact. ⑤ This is a diagnostic of the shipped bank; the default does not mo
 
 **Price.** Ceiling CNY 8; forecast CNY 4.5-6.5 (two two-arm sweeps at R455's measured CNY 2.50-2.60 each, on
 smaller prompts).
+
+
+## R457 readback (three parallel sweeps: runs 52110843900 / 52110882309 / 52110916942, commit bdc46c35, 27 Dec 20:48→21:27 GMT+8) — the wrong-entry curve stays flat at five, six and seven wrong rules: 131/134 = 97.76% each (4/5 predictions confirmed, the turn prediction refuted)
+
+**What was registered and when it landed.** The preregistration was pushed as commit `bdc46c35` at 20:31:30 GMT+8;
+its ci run `52108927705` read **success** at 20:47:42, and the three sweeps were dispatched at 20:48:01-20:48:39.
+(The section header above says 20:35 GMT+8, the drafting clock, four minutes after the push; the text is left as
+committed and the push time is recorded here.) Three parallel standalone sweeps, all success, no failed job, no
+training, no distillation; **21,548 calls, $1.0771 = CNY 7.7551** at off-peak; cache hit 92.25 / 92.34 / 92.35%,
+over the 134 held-out games (`deepseek-flash`, `any-line`, cap 50):
+
+| cell (entries / rendered chars) | wins | rate | paired delta vs its own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `poison5` (12 / 2,985; seven clean + 5 wrong) | **131/134** | **97.76%** | +44.03pp [35.07, 52.99] | 0.0 / 16.33pp | 60 / 1 | 0.78% (1/129) | 7,114 / $0.3514 (CNY 2.5301) |
+| `poison6` (13 / 3,201; seven clean + 6 wrong) | **131/134** | **97.76%** | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 60 / 0 | 0.00% (0/130) | 7,212 / $0.3669 (CNY 2.6417) |
+| `poison7` (14 / 3,419; seven clean + 7 wrong) | **131/134** | **97.76%** | +42.54pp [33.58, 51.49] | 0.0 / 16.33pp | 59 / 2 | 1.53% (2/131) | 7,222 / $0.3588 (CNY 2.5834) |
+
+Own `none` controls 72/134 = 53.73%, 71/134 = 52.99%, 74/134 = 55.22%. Every arm carries its bank's registered
+entries and characters in 134/134 games (12/2,985; 13/3,201; 14/3,419), bank digests `5225ffc0` / `fbbe553e` /
+`a78b3470`, six arms zero guard and zero ledger fires. By kind (cell vs own none): `poison5` clean 31/31 vs
+15/31, put 24/24 vs 5/24, heat 23/23 vs 20/23, cool 21/21 vs 9/21, examine 18/18 vs 15/18, puttwo 14/17 vs
+8/17; `poison6` 30/31 vs 16/31, 24/24 vs 3/24, 23/23 vs 18/23, 21/21 vs 11/21, 18/18 vs 16/18, 15/17 vs 7/17;
+`poison7` 31/31 vs 17/31, 24/24 vs 5/24, 22/23 vs 18/23, 21/21 vs 10/21, 18/18 vs 16/18, 15/17 vs 8/17. Strata
+(hard/easy): `poison5` 60/62 vs 0/62 and 71/72 vs 72/72; `poison6` 60/63 vs 0/63 and 71/71 vs 71/71; `poison7`
+59/60 vs 0/60 and 72/74 vs 74/74. Rumination per game: 3.49 (1 heavy) vs 11.31 (15); 3.66 (1) vs 11.40 (12);
+3.54 (1) vs 11.16 (15). Refusals per call: 0.1549 vs 0.2357; 0.1648 vs 0.2413; 0.1614 vs 0.2449. Recovered
+actions: 43 vs 209; 46 vs 252; 47 vs 309.
+
+**Predictions, graded (4/5 confirmed; 4 refuted).** 1 **confirmed**: three banks validate, entries 12/13/14,
+renders 2,985 / 3,201 / 3,419, digests `5225ffc0` / `fbbe553e` / `a78b3470`, all six arms carry the registered
+counts with zero guard and zero ledger fires. 2 **confirmed**: `poison5` 131 >= 128. 3 **confirmed**: `poison6`
+131 >= 122. **4 refuted**: `poison7` was registered to read at most 127/134 (the curve turns at equal counts of
+clean and wrong entries); it read **131**. 5 **confirmed**: the three sweeps billed CNY 7.7551 <= 14.
+
+**Adjudication.** The wrong-entry dose curve inside the seven-rule navigate bank is flat from one wrong entry
+to seven: 132 (R454, one), 132 / 132 (R455, two and four), 131 / 131 / 131 (R457, five, six and seven), all
+zero to 1.5% harm. At fourteen entries the block holds as many wrong sentences as clean ones and still reads
+97.76% (131/134), against controls of 53-55%: the model is not counting errors or averaging the block, it uses
+the usable procedure the block still carries. The cliff is not the majority of wrong entries; it is the loss of
+the last usable procedure, which R455's `wrongrules` block (seven wrong, zero clean, 43/134 = 32.09%) already
+pinned. So the "error budget" reading is refuted on this axis and the "block-level usability" reading survives:
+a recalled set tolerates any minority — here any mixture short of all-wrong — without measurable cost. The
+default does not move; nothing here puts a wrong entry in production.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R457 three dose banks + `test_banks.DoseCurveTest` 5 tests (874 Python tests green) + prereg `bdc46c35` 20:31:30 -> ci `52108927705` **success** 20:47:42 | **done** | — | CNY 0 |
+| R457 three parallel sweeps (runs `52110843900` / `52110882309` / `52110916942`) | **done** 21:27:40 | — | CNY 7.7551 |
+| R457 readback + matrix r457 + 66 tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: dose 8-13 (does it turn before all-wrong?) | not yet | 0.5 day | CNY 8-12 |
+| next candidate: cortex selection repair (R458 readback below) | done this round | — | — |
+
+**Cost.** This round's R457 branch paid **CNY 7.7551** ($1.0771); running total for the round CNY 13.4777.
+
+## R458 readback (two parallel sweeps: runs 52110949971 / 52110981916, commit bdc46c35, 27 Dec 20:48→21:45 GMT+8) — the gain lives in the four entries cortex's BM25 returns: seen4 133/134 = 99.25%, unseen3 113/134 = 84.33% (4/6 predictions confirmed, 3 and 5 refuted)
+
+Two parallel standalone sweeps under the same preregistration (`bdc46c35`, ci `52108927705` success 20:47:42),
+all success, no failed job, no training, no distillation; **15,762 calls, $0.7948 = CNY 5.7226** at off-peak;
+cache hit 91.94 / 92.12%, over the 134 held-out games (`deepseek-flash`, `any-line`, cap 50):
+
+| cell (entries / rendered chars) | wins | rate | paired delta vs its own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `seen4` (4 / 1,122; entries 0, 2, 3, 6) | **133/134** | **99.25%** | +50.00pp [41.04, 58.21] | 0.0 / 17.12pp | 67 / 0 | 0.00% (0/125) | 7,169 / $0.3601 (CNY 2.5927) |
+| `unseen3` (3 / 1,033; entries 1, 4, 5) | **113/134** | **84.33%** | +32.84pp [23.88, 41.79] | 0.0 / 15.08pp | 48 / 4 | 3.17% (4/126) | 8,593 / $0.4347 (CNY 3.1298) |
+
+Own `none` controls 66/134 = 49.25% and 69/134 = 51.49%. Every arm carries its bank's registered entries and
+characters in 134/134 games (4/1,122; 3/1,033), digests `f9abd802` / `dd229aef`, four arms zero guard and zero
+ledger fires. By kind (cell vs own none): `seen4` clean 31/31 vs 11/31, put 24/24 vs 3/24, heat 23/23 vs 16/23,
+cool 21/21 vs 11/21, examine 18/18 vs 17/18, puttwo 16/17 vs 8/17; `unseen3` clean 28/31 vs 15/31, put 13/24
+vs 4/24, heat 22/23 vs 18/23, cool 16/21 vs 12/21, examine 18/18 vs 13/18, puttwo 16/17 vs 7/17. Strata
+(hard/easy): `seen4` 67/68 vs 0/68 and 66/66 vs 66/66; `unseen3` 48/65 vs 0/65 and 65/69 vs 69/69. Rumination
+per game: 3.85 (0 heavy) vs 11.82 (18); 8.53 (6) vs 11.18 (16). Refusals per call: 0.1287 vs 0.2396; 0.2107 vs
+0.2586. Recovered actions: 60 vs 244; 145 vs 243.
+
+**Predictions, graded (4/6 confirmed; 3 and 5 refuted).** 1 **confirmed**: two banks validate, 4 and 3 entries,
+partition the clean seven exactly, renders 1,122 and 1,033, digests `f9abd802` / `dd229aef`, all four arms
+carry the registered counts with zero guard and zero ledger fires. 2 **confirmed**: `seen4` 133 >= 124. **3
+refuted**: `unseen3` was registered at >= 124; it read **113**. 4 **confirmed**: both deltas >= +25pp with the
+CI excluding 0 (+50.00pp and +32.84pp). **5 refuted**: the two halves were registered within 8 games of each
+other; the gap is 20 games (133 vs 113). 6 **confirmed**: the two sweeps billed CNY 5.7226 <= 8.
+
+**Adjudication.** The seven-rule navigate bank's gain is carried by the four entries cortex's BM25 ever returns
+in its top three (0, 2, 3, 6; 1,122 rendered characters, 57% of the block): alone they read **133/134 = 99.25%**
+with zero harm — the same reading the intact seven drew in R444/R448/R453, at 57% of its prompt. The three
+entries it never returns (1, 4, 5; 1,033 characters) read **113/134 = 84.33%** with 3.17% harm and rumination
+8.53 (6 heavy games against 0): they carry most of the frontier reading and do not carry the puttwo stratum
+(16/17 both, but put 13/24 against 24/24). The R456 gap (cortex's single pick 128/134, puttwo 12/17) is
+therefore not a retrieval-reach failure alone: the same four-entry pool that BM25 draws its single pick from
+wins puttwo 16/17 when all four travel together — the missing ingredient is the second rule (entry 2, the
+diagnose-the-failure rule), not reach. `seen4` is now the smallest arm on record that holds the frontier rate:
+four entries, 1,122 characters, zero harm. The default does not move — shipping a hand-cut four-entry block is
+a bank decision for a registered round, not a readback edit — and the next question is whether a selector that
+carries the top two BM25 entries reaches 133 with cortex choosing.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R458 two partition banks + `test_banks.LexicalPartitionTest` 4 tests (874 Python tests green) + prereg `bdc46c35` -> ci `52108927705` success 20:47:42 | **done** | — | CNY 0 |
+| R458 two parallel sweeps (runs `52110949971` / `52110981916`) | **done** 21:45:08 | — | CNY 5.7226 |
+| R458 readback + matrix r458 + 66 tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: recall@2 from cortex (top two BM25 entries per game, the fixture at limit 2) | not yet | 0.5-1 day | CNY 3-5 |
+| next candidate: dose 8-13 | not yet | 0.5 day | CNY 8-12 |
+
+**Cost.** This round's R458 branch paid **CNY 5.7226** ($0.7948); the round (R457 + R458) paid **CNY 13.4777**
+($1.8719, 37,310 calls); cumulative success-record spend **CNY 336.8675**; cash including the R434 failed
+dispatch **CNY 339.6956**.
