@@ -7441,7 +7441,7 @@ placing a threshold needs replicates, not more single draws on the same size.
 **CNY 17.2325** ($2.3934, 48,711 calls); cumulative success-record spend **CNY 365.4040**; cash including the
 R434 failed dispatch **CNY 368.2321**.
 
-# R463 — the visible four, ablated: the 0/3 swap (drop the lowest-voted rule 6) and the failure-diagnosis rule dropped (registered 28 Dec 03:12 GMT+8, before the dispatch)
+# R463 — the visible four, ablated: the 0/3 swap (drop the lowest-voted rule 6) and the failure-diagnosis rule dropped (registered 28 Dec 03:10 GMT+8, before the dispatch)
 
 **Why this round.** R458 split the seven navigate rules by what cortex's BM25 ever returns in a top three: the
 visible four (entries 0, 2, 3, 6; 1,122 characters) read 133/134 = 99.25% and the never-returned three (1, 4,
@@ -7495,7 +7495,7 @@ share the provider limit and run in the same dispatch window.
 **Price.** Ceiling CNY 7; forecast CNY 4.8–5.8.
 
 
-# R464 — the nine-wrong dose, replicated: the same R462 bank asked a second time (registered 28 Dec 03:12 GMT+8, before the dispatch)
+# R464 — the nine-wrong dose, replicated: the same R462 bank asked a second time (registered 28 Dec 03:10 GMT+8, before the dispatch)
 
 **Why this round.** R462 read the dose points nine, eleven and twelve (three new banks) and a replicate of the
 R460 `poison10` bank (unchanged) as 124, 126, 128 and 127; `poison10` had read 123 in R460 on the same 134
@@ -7525,4 +7525,92 @@ the paired delta is read within the dispatch. ③ Temperature zero is not bit-ex
 provider limit with R463. ⑤ The bank is not re-derived; it is the committed R462 file, byte for byte.
 
 **Price.** Ceiling CNY 4; forecast CNY 2.2–3.2.
+
+## R463 readback (two parallel sweeps: runs 52159652307 / 52159672306, commit 4b8bc2ab, 28 Dec 03:27→03:51 GMT+8) — every leave-one-out triple of the visible four holds the frontier: minus6 {0, 2, 3} 132/134 = 98.51%, minus2 {0, 3, 6} 133/134 = 99.25% (4/5 predictions confirmed, 3 refuted)
+
+Two parallel standalone 2-arm sweeps under the pre-registration (`4b8bc2ab`, ci `52157676025` success 03:27:01),
+all success, no failed job, no training, no distillation; **14,226 calls, $0.7080 = CNY 5.0976** at off-peak;
+cache hit 91.88 / 91.80%, over the 134 held-out games (`deepseek-flash`, `any-line`, cap 50):
+
+| bank (entries / rendered chars) | wins | rate | paired delta vs `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `minus6` = {0, 2, 3} (3 / 859) | **132/134** | **98.51%** | +47.01pp [38.06, 55.97] | 0.0 / 16.86pp | 64 / 1 | 0.81% (1/124) | 7,202 / $0.3597 (CNY 2.5898) |
+| `minus2` = {0, 3, 6} (3 / 797) | **133/134** | **99.25%** | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 60 / 0 | 0.00% (0/127) | 7,024 / $0.3483 (CNY 2.5078) |
+
+Own `none` controls 69/134 = 51.49% (`minus6` dispatch) and 73/134 = 54.48% (`minus2` dispatch). Both arms carry
+their registered entry count and rendered characters in 134/134 games with zero guard and zero ledger fires; bank
+digests `45bc9f14…` and `0e196c36…`.
+
+By kind (arm vs own none): `minus6` clean 31/31 vs 14/31, put 24/24 vs 4/24, heat 23/23 vs 16/23, cool 21/21 vs
+13/21, examine 18/18 vs 15/18, puttwo 15/17 vs 7/17; `minus2` clean 31/31 vs 15/31, put 24/24 vs 7/24, heat 23/23
+vs 17/23, cool 21/21 vs 11/21, examine 18/18 vs 16/18, puttwo 16/17 vs 7/17. Strata (hard / easy): `minus6`
+64/65 vs 0/65 and 68/69 vs 69/69; `minus2` 60/61 vs 0/61 and 73/73 vs 73/73. Rumination per game: `minus6` 4.22
+(1 heavy) vs 11.84 (15), `minus2` 3.75 (0 heavy) vs 11.57 (14). Refusals per call: 0.1338 vs 0.2506; 0.1112 vs
+0.2407. Recovered actions: 55 vs 259; 55 vs 255.
+
+**Predictions, graded (4/5 confirmed; 3 refuted).** 1 **confirmed**: both banks hold three entries of the visible
+four byte for byte, renders 859 / 797, digests `45bc9f14…` / `0e196c36…`, all four arms carry their registered
+counts in 134/134 games with zero guard and zero ledger fires. 2 **confirmed**: `minus6` 132 >= 130. 3 **refuted**:
+`minus2` was registered at <= 127; it read **133**. 4 **confirmed**: +47.01pp [38.06, 55.97] and +44.78pp
+[36.57, 52.99], both CIs exclude 0. 5 **confirmed**: CNY 5.0976 <= 7.
+
+**Adjudication.** Every leave-one-out triple of the visible four now has a reading: the R461 pick carries {0, 2, 6}
+on 116 games and {2, 3, 6} on 18 (drop 3 / drop 0, 132/134), `minus6` {0, 2, 3} (drop 6) reads 132/134, and
+`minus2` {0, 3, 6} (drop 2) reads **133/134 = 99.25%**, zero harm, 73/73 easy, 16/17 puttwo. The three-entry
+subsets of the visible four are one band: **132–133**, at 797–950 characters, the same band as `seen4`'s 133 at
+1,122. The single-carrier hypothesis (entry 2, the failure-diagnosis rule, named as the missing ingredient in
+R458/R459) does not hold at width three: dropping it costs nothing and dropping the lowest-voted rule 6 costs one
+game. What carries the frontier is **any three of the visible four**, not which three; the 0/3 swap is already
+inside the band, so the retriever's ordering is not the binding constraint. Default stays `always-in`; retrieval
+default stays width three (top-3 pick, 950 characters).
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R463 two leave-one-out banks + `LeaveOneOutTest` 5 tests + prereg `4b8bc2ab` -> ci `52157676025` success 03:27:01 | **done** | — | CNY 0 |
+| R463 two parallel sweeps (runs `52159652307` / `52159672306`) | **done** 03:51:22 | — | CNY 5.0976 |
+| R463 readback + matrix r463 + 78 tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: second split (structural block) or nl2charts external host arm | not yet | 1-2 days | CNY 10-40 |
+
+**Cost.** This round's R463 branch paid **CNY 5.0976** ($0.7080); the round (R463 + R464) paid **CNY 7.6450**
+($1.0618, 21,461 calls); cumulative success-record spend **CNY 373.0490**; cash including the R434 failed
+dispatch **CNY 375.8771**.
+
+
+## R464 readback (one sweep: run 52159691571, commit 4b8bc2ab, 28 Dec 03:27→04:08 GMT+8) — the nine-wrong dose replicates at 126/134 = 94.03% (5/5 predictions confirmed)
+
+One standalone 2-arm sweep under the pre-registration (`4b8bc2ab`, ci `52157676025` success 03:27:01), success,
+no failed job, no training, no distillation; **7,235 calls, $0.3538 = CNY 2.5474** at off-peak; cache hit 92.60%,
+over the 134 held-out games (`deepseek-flash`, `any-line`, cap 50):
+
+| cell (entries / rendered chars) | wins | rate | paired delta vs its own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `poison9` replicate (16 / 3,867; unchanged R462 bank `286c5c0e…`) | **126/134** | **94.03%** | +33.58pp [24.63, 42.54] | 0.0 / 15.51pp | 50 / 5 | 3.88% (5/129) | 7,235 / $0.3538 (CNY 2.5474) |
+
+Own `none` control 81/134 = 60.45% — the highest control of the 9–13 series (68–81 wins). Both arms carry 16 / 0
+entries and 3,867 / 0 rendered characters in 134/134 games with zero guard and zero ledger fires. By kind (vs
+own none): clean 31/31 vs 19/31, put 24/24 vs 7/24, heat 21/23 vs 20/23, cool 19/21 vs 11/21, examine 18/18 vs
+17/18, puttwo 13/17 vs 7/17. Strata (hard / easy): 50/53 vs 0/53 and 76/81 vs 81/81. Rumination per game: 3.91
+(2 heavy) vs 11.18 (12). Refusals per call: 0.1917 vs 0.2303. Recovered actions: 44 vs 203.
+
+**Predictions, graded (5/5 confirmed).** 1 **confirmed**: 16 / 0 entries, 3,867 / 0 characters, digest
+`286c5c0e…`, zero guard and zero ledger fires. 2 **confirmed**: 126 is inside 120–128. 3 **confirmed**: harm 3.88%
+inside 1.5–6.5%. 4 **confirmed**: +33.58pp [24.63, 42.54], CI excludes 0. 5 **confirmed**: CNY 2.5474 <= 4.
+
+**Adjudication.** The unchanged nine-wrong bank read 124 in R462 and 126 here — a two-game spread on the same bank
+and the same 134 games. Together with the ten-wrong bank's 123 (R460) and 127 (R462), the same-bank spreads at the
+low plateau are 2 and 4 games. The treatment win count is what is stable (124, 126); the `none` control is not
+(76 then 81, 52.99–60.45% across the 9–13 series), so the delta against `none` moved from +35.82pp to +33.58pp
+without the treatment moving. The nine-wrong point is not a dip of its own: 126 sits in the 124–128 band of doses
+9–13, 5–7 games below the 131–132 flat of doses 1–8 and 23+ games above the wholly wrong block (43/134). The step
+after dose 8 is a band, not a threshold, and n = 134 cannot resolve it further.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R464 replicate sweep (run `52159691571`) | **done** 04:08:09 | — | CNY 2.5474 |
+| R464 readback + matrix r464 + 78 tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: second split (structural block) or nl2charts external host arm | not yet | 1-2 days | CNY 10-40 |
+
+**Cost.** This round's R464 branch paid **CNY 2.5474** ($0.3538); the round (R463 + R464) paid **CNY 7.6450**
+($1.0618, 21,461 calls); cumulative success-record spend **CNY 373.0490**; cash including the R434 failed
+dispatch **CNY 375.8771**.
 

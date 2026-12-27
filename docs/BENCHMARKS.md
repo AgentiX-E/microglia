@@ -3905,3 +3905,38 @@ six consecutive doses 8–13 now read **131, 124, 123/127, 126, 128, 126** — a
 one-to-eight stretch, still 23+ games above the all-wrong block (43/134). 4/5 predictions confirmed (2
 refuted: `poison9` registered at >= 128, read 124). `poc-public-matrix-r462.json` (9 arms / 63 contrasts /
 58 cards / QCRI 72/72 / $31.2961 = CNY 225.3324 / 432,191 calls); `measured-effects.json` 72 rows.
+
+
+## R463 - the visible four ablated by one entry: minus6 132/134 (98.51%), minus2 133/134 (99.25%)
+
+Two parallel 2-arm sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no
+training; pre-registration `4b8bc2ab`, CI `52157676025`, runs `52159652307` / `52159672306`, 14,226 calls,
+$0.7080 = CNY 5.0976):
+
+| bank (entries / chars) | wins | rate | delta vs own none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `minus6` = {0, 2, 3} (3 / 859; the 0/3 swap) | **132 / 134** | **98.51%** | +47.01pp [38.06, 55.97] | 0.0 / 16.86pp | 0.81% (1/124) |
+| `minus2` = {0, 3, 6} (3 / 797; failure-diagnosis dropped) | **133 / 134** | **99.25%** | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 0.00% (0/127) |
+
+Own `none` controls 69/134 (51.49%) and 73/134 (54.48%). Bank digests `45bc9f14` / `0e196c36`, each three of
+the R458 visible four byte for byte with their votes (`parent_sha256` of `seen4` `214e36dc…`). Every
+leave-one-out triple now has a reading: the R461 pick carries {0, 2, 6} on 116 games and {2, 3, 6} on 18
+(drop 3 / drop 0, 132), `minus6` (drop 6) 132, `minus2` (drop 2) 133 — the band is **132–133** at 797–950
+characters, the same band as `seen4`'s 133 at 1,122. The single-carrier hypothesis for entry 2 does not
+hold at width three. 4/5 predictions confirmed (3 refuted: `minus2` registered at <= 127, read 133).
+`poc-public-matrix-r463.json` (9 arms / 61 contrasts / 56 cards / QCRI 70/70 / $30.5237 = CNY 219.7711 /
+416,538 calls); `measured-effects.json` 75 rows.
+
+## R464 - the nine-wrong dose replicated: 126/134 (94.03%), 5/5 predictions confirmed
+
+One 2-arm sweep on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no training;
+pre-registration `4b8bc2ab`, CI `52157676025`, run `52159691571`, 7,235 calls, $0.3538 = CNY 2.5474):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `poison9` replicate (16 / 3,867; unchanged R462 bank) | **126 / 134** | **94.03%** | +33.58pp [24.63, 42.54] | 0.0 / 15.51pp | 3.88% (5/129) |
+
+Own `none` control 81/134 (60.45%) — the highest of the 9–13 series. The same bank read 124 in R462 (two-game
+spread); the ten-wrong bank read 123 then 127 (four games). The treatment count is stable (124, 126) while the
+`none` control drifts (76 then 81), so the delta moves without the treatment moving. `poc-public-matrix-r464.json`
+(9 arms / 60 contrasts / 55 cards / QCRI 69/69 / $30.1695 = CNY 217.2209 / 409,547 calls).

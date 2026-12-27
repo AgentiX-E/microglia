@@ -6621,3 +6621,12 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **R461_RECORD / R462_RECORD** - `poc-public-matrix-r461` and `poc-public-matrix-r462`; R461's required
   contrasts include the two null `packs@cortex-bm25-k3+anyline` / `-k4` vs `always-in@anyline` pairs, R462's
   the four dose rows (including `-poison10rep`).
+- **minus6 / minus2 (leave-one-out banks)** - R463 triples of the R458 visible four: `minus6` = {0, 2, 3}
+  (the 0/3 swap; render 859, digest `45bc9f14`), `minus2` = {0, 3, 6} (failure-diagnosis rule dropped; render
+  797, digest `0e196c36`). R463: 132/134 (98.51%) and 133/134 (99.25%); every leave-one-out triple of the
+  visible four sits in 132-133.
+- **poison9rep** - the R464 replicate of the unchanged R462 `poison9` bank (16 entries, 3,867 chars, digest
+  `286c5c0e`); token `poison9rep`, suffix `-poison9rep`. R464: 126/134 (94.03%) against own `none` 81/134
+  (60.45%), +33.58pp [24.63, 42.54], harm 3.88% (5/129).
+- **R463_RECORD / R464_RECORD** - `poc-public-matrix-r463` (the two leave-one-out rows, 61 contrasts) and
+  `poc-public-matrix-r464` (the replicate row, 60 contrasts).

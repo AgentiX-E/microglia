@@ -721,6 +721,36 @@
       "round": "R462",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-minus6.json",
+      "rendered_chars": 859,
+      "delta_pp": 47.01,
+      "quantity": "the four visible navigate rules minus the lowest-voted one (3 entries, 859 chars, the 0/3 swap) at the 50-step cap, against no bank",
+      "comparison": "the visible four minus entry 6 (3 entries, 859 chars) at cap 50 against `none`, R463, 134 held-out games on deepseek-flash, 64 against 1 discordant, p = 0.0; 132/134 = 98.51% with harm 0.81% (1/124); rumination 4.22 per game, 1 heavy vs 11.84, 15 heavy; 55 recovered against 259",
+      "round": "R463",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-minus2.json",
+      "rendered_chars": 797,
+      "delta_pp": 44.78,
+      "quantity": "the four visible navigate rules minus the failure-diagnosis one (3 entries, 797 chars) at the 50-step cap, against no bank",
+      "comparison": "the visible four minus entry 2 (3 entries, 797 chars) at cap 50 against `none`, R463, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/127); rumination 3.75 per game, 0 heavy vs 11.57, 14 heavy; 55 recovered against 255",
+      "round": "R463",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-poison9.json",
+      "rendered_chars": 3867,
+      "delta_pp": 33.58,
+      "quantity": "the seven-rule navigate bank plus nine wrong rules (16 entries, 3,867 chars), replicate of the R462 nine-wrong cell, at the 50-step cap, against no bank",
+      "comparison": "the seven navigate rules plus nine wrong rules (16 entries, 3,867 chars) at cap 50 against `none`, R464 replicate, 134 held-out games on deepseek-flash, 50 against 5 discordant, p = 0.0; 126/134 = 94.03% with harm 3.88% (5/129); rumination 3.91 per game, 2 heavy vs 11.18, 12 heavy; 44 recovered against 203",
+      "round": "R464",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

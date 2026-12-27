@@ -568,6 +568,21 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison10rep delta=39.55pp [30.60, 48.51] p=0.0000 mde=16.33pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r462.txt"
           pnpm microglia eval --record poc-public-matrix-r462 | tee "$RUNNER_TEMP/eval-r462.txt"
           grep -qF '[eval] poc-public-matrix-r462 lanes=9 arms=9 contrasts=63 cards=58 qcri=72/72 cost=$31.2961 (CNY 225.3324) calls=432191' "$RUNNER_TEMP/eval-r462.txt"
+          # R463: the visible four ablated by one entry, the 0/3 swap (minus six) and the failure-diagnosis drop (minus two).
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r463
+          pnpm eval:public-matrix -- --record poc-public-matrix-r463 | tee "$RUNNER_TEMP/matrix-r463.txt"
+          grep -qF '[matrix] poc-public-matrix-r463 arms=9 contrasts=61 qcri=70/70 noise=47/8/6 dimensions=60/63 gaps=0 cost=$30.5237 (CNY 219.7711) calls=416538' "$RUNNER_TEMP/matrix-r463.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-minus6 delta=47.01pp [38.06, 55.97] p=0.0000 mde=16.86pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r463.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-minus2 delta=44.78pp [36.57, 52.99] p=0.0000 mde=16.20pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r463.txt"
+          pnpm microglia eval --record poc-public-matrix-r463 | tee "$RUNNER_TEMP/eval-r463.txt"
+          grep -qF '[eval] poc-public-matrix-r463 lanes=9 arms=9 contrasts=61 cards=56 qcri=70/70 cost=$30.5237 (CNY 219.7711) calls=416538' "$RUNNER_TEMP/eval-r463.txt"
+          # R464: the nine-wrong dose replicated on the unchanged R462 bank.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r464
+          pnpm eval:public-matrix -- --record poc-public-matrix-r464 | tee "$RUNNER_TEMP/matrix-r464.txt"
+          grep -qF '[matrix] poc-public-matrix-r464 arms=9 contrasts=60 qcri=69/69 noise=46/8/6 dimensions=60/63 gaps=0 cost=$30.1695 (CNY 217.2209) calls=409547' "$RUNNER_TEMP/matrix-r464.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison9rep delta=33.58pp [24.63, 42.54] p=0.0000 mde=15.51pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r464.txt"
+          pnpm microglia eval --record poc-public-matrix-r464 | tee "$RUNNER_TEMP/eval-r464.txt"
+          grep -qF '[eval] poc-public-matrix-r464 lanes=9 arms=9 contrasts=60 cards=55 qcri=69/69 cost=$30.1695 (CNY 217.2209) calls=409547' "$RUNNER_TEMP/eval-r464.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

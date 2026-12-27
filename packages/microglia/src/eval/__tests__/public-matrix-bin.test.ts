@@ -79,6 +79,9 @@ const ALF_R462_POISON9 = 'eval/results/history/alfworld-r462-poison9-reading.jso
 const ALF_R462_POISON11 = 'eval/results/history/alfworld-r462-poison11-reading.json';
 const ALF_R462_POISON12 = 'eval/results/history/alfworld-r462-poison12-reading.json';
 const ALF_R462_POISON10REP = 'eval/results/history/alfworld-r462-poison10rep-reading.json';
+const ALF_R463_MINUS6 = 'eval/results/history/alfworld-r463-minus6-reading.json';
+const ALF_R463_MINUS2 = 'eval/results/history/alfworld-r463-minus2-reading.json';
+const ALF_R464_POISON9REP = 'eval/results/history/alfworld-r464-poison9rep-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -4175,6 +4178,57 @@ const R462_POISON10REP_DOC: Record<string, any> = {
   ],
 };
 
+const R463_MINUS6_DOC: Record<string, any> = {
+  bill: { usd: 0.3597, calls: 7202 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'always-in@anyline': 132, 'none@anyline': 69 },
+      rate: { 'always-in@anyline': 132 / 134, 'none@anyline': 69 / 134 },
+      paired: { delta: 0.4701, ci_low: 0.3806, ci_high: 0.5597, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1686,
+      discordant: { total: 65, treatment_only: 64, control_only: 1 },
+    },
+  ],
+};
+
+const R463_MINUS2_DOC: Record<string, any> = {
+  bill: { usd: 0.3483, calls: 7024 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'always-in@anyline': 133, 'none@anyline': 73 },
+      rate: { 'always-in@anyline': 133 / 134, 'none@anyline': 73 / 134 },
+      paired: { delta: 0.4478, ci_low: 0.3657, ci_high: 0.5299, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.162,
+      discordant: { total: 60, treatment_only: 60, control_only: 0 },
+    },
+  ],
+};
+
+const R464_POISON9REP_DOC: Record<string, any> = {
+  bill: { usd: 0.3538, calls: 7235 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'always-in@anyline': 126, 'none@anyline': 81 },
+      rate: { 'always-in@anyline': 126 / 134, 'none@anyline': 81 / 134 },
+      paired: { delta: 0.3358, ci_low: 0.2463, ci_high: 0.4254, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1551,
+      discordant: { total: 55, treatment_only: 50, control_only: 5 },
+    },
+  ],
+};
+
 
 function r455Workspace(
   mutate: (docs: Record<string, Record<string, any>>) => void = () => undefined,
@@ -4242,6 +4296,9 @@ function r455Workspace(
   fx.alfworld[ALF_R462_POISON11] = JSON.parse(JSON.stringify(R462_POISON11_DOC)) as Record<string, any>;
   fx.alfworld[ALF_R462_POISON12] = JSON.parse(JSON.stringify(R462_POISON12_DOC)) as Record<string, any>;
   fx.alfworld[ALF_R462_POISON10REP] = JSON.parse(JSON.stringify(R462_POISON10REP_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R463_MINUS6] = JSON.parse(JSON.stringify(R463_MINUS6_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R463_MINUS2] = JSON.parse(JSON.stringify(R463_MINUS2_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R464_POISON9REP] = JSON.parse(JSON.stringify(R464_POISON9REP_DOC)) as Record<string, any>;
   mutate({
     wrong: fx.alfworld[ALF_R455_WRONG]!,
     poison2: fx.alfworld[ALF_R455_POISON2]!,
@@ -4262,6 +4319,9 @@ function r455Workspace(
     poison11: fx.alfworld[ALF_R462_POISON11]!,
     poison12: fx.alfworld[ALF_R462_POISON12]!,
     poison10rep: fx.alfworld[ALF_R462_POISON10REP]!,
+    minus6: fx.alfworld[ALF_R463_MINUS6]!,
+    minus2: fx.alfworld[ALF_R463_MINUS2]!,
+    poison9rep: fx.alfworld[ALF_R464_POISON9REP]!,
   });
   const built = workspace(fx);
   for (const [path, doc] of Object.entries(laneRecords())) writeAt(built.source, path, doc);
@@ -4588,6 +4648,70 @@ describe('the R462 public matrix', () => {
       docs['poison10rep']['readings'][0]['rate']['always-in@anyline'] = 128 / 134;
     });
     const result = await runAsync(['--record', 'poc-public-matrix-r462', '--write'], out, source);
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/rate|wins|disagree|delta/i);
+  });
+});
+
+describe('the R463 public matrix', () => {
+  it('carries the two leave-one-out triples of the visible four', async () => {
+    const { out, source } = r455Workspace();
+    const name = 'poc-public-matrix-r463';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    const byId = (id: string) => record['contrasts'].find((item: { id: string }) => item.id === id);
+    const minus6 = byId('alfworld/anyline-vs-none-anyline@deepseek-flash-minus6');
+    expect(minus6).toMatchObject({ lane: 'alfworld', candidateArm: 'always-in@anyline', verdict: 'BENEFIT' });
+    expect(minus6.deltaPp).toBeCloseTo(47.01, 2);
+    expect(minus6.qcri.ok).toBe(true);
+    expect(minus6.card.command).toContain('bank-51920731165-navigate-minus6.json');
+    const minus2 = byId('alfworld/anyline-vs-none-anyline@deepseek-flash-minus2');
+    expect(minus2).toMatchObject({ verdict: 'BENEFIT' });
+    expect(minus2.deltaPp).toBeCloseTo(44.78, 2);
+    expect(minus2.card.command).toContain('bank-51920731165-navigate-minus2.json');
+    expect(byId('alfworld/anyline-vs-none-anyline@deepseek-flash-k3')).toBeUndefined();
+    expect(byId('alfworld/anyline-vs-none-anyline@deepseek-flash-poisoncal')).toBeTruthy();
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+  });
+
+  it('refuses a minus-two reading whose wins disagree with its own denominator', async () => {
+    const { out, source } = r455Workspace((docs) => {
+      docs['minus2']['readings'][0]['wins']['always-in@anyline'] = 132;
+      docs['minus2']['readings'][0]['rate']['always-in@anyline'] = 132 / 134;
+    });
+    const result = await runAsync(['--record', 'poc-public-matrix-r463', '--write'], out, source);
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/rate|wins|disagree|delta/i);
+  });
+});
+
+describe('the R464 public matrix', () => {
+  it('carries the replicated nine-wrong dose', async () => {
+    const { out, source } = r455Workspace();
+    const name = 'poc-public-matrix-r464';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    const byId = (id: string) => record['contrasts'].find((item: { id: string }) => item.id === id);
+    const rep = byId('alfworld/anyline-vs-none-anyline@deepseek-flash-poison9rep');
+    expect(rep).toMatchObject({ lane: 'alfworld', candidateArm: 'always-in@anyline', verdict: 'BENEFIT' });
+    expect(rep.deltaPp).toBeCloseTo(33.58, 2);
+    expect(rep.qcri.ok).toBe(true);
+    expect(rep.card.command).toContain('bank-51920731165-navigate-poison9.json');
+    expect(byId('alfworld/anyline-vs-none-anyline@deepseek-flash-minus6')).toBeUndefined();
+    expect(byId('alfworld/anyline-vs-none-anyline@deepseek-flash-poisoncal')).toBeTruthy();
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+  });
+
+  it('refuses a replicate reading whose wins disagree with its own denominator', async () => {
+    const { out, source } = r455Workspace((docs) => {
+      docs['poison9rep']['readings'][0]['wins']['always-in@anyline'] = 127;
+      docs['poison9rep']['readings'][0]['rate']['always-in@anyline'] = 127 / 134;
+    });
+    const result = await runAsync(['--record', 'poc-public-matrix-r464', '--write'], out, source);
     expect(result.code).toBe(1);
     expect(result.out).toMatch(/rate|wins|disagree|delta/i);
   });

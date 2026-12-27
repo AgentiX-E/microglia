@@ -106,6 +106,9 @@ const ALFWORLD_R462_POISON9 = 'eval/results/history/alfworld-r462-poison9-readin
 const ALFWORLD_R462_POISON11 = 'eval/results/history/alfworld-r462-poison11-reading.json';
 const ALFWORLD_R462_POISON12 = 'eval/results/history/alfworld-r462-poison12-reading.json';
 const ALFWORLD_R462_POISON10REP = 'eval/results/history/alfworld-r462-poison10rep-reading.json';
+const ALFWORLD_R463_MINUS6 = 'eval/results/history/alfworld-r463-minus6-reading.json';
+const ALFWORLD_R463_MINUS2 = 'eval/results/history/alfworld-r463-minus2-reading.json';
+const ALFWORLD_R464_POISON9REP = 'eval/results/history/alfworld-r464-poison9rep-reading.json';
 const R426_RECORD = 'poc-public-matrix-r426';
 const R427_RECORD = 'poc-public-matrix-r427';
 const R429_RECORD = 'poc-public-matrix-r429';
@@ -137,6 +140,8 @@ const R459_RECORD = 'poc-public-matrix-r459';
 const R460_RECORD = 'poc-public-matrix-r460';
 const R461_RECORD = 'poc-public-matrix-r461';
 const R462_RECORD = 'poc-public-matrix-r462';
+const R463_RECORD = 'poc-public-matrix-r463';
+const R464_RECORD = 'poc-public-matrix-r464';
 const R324_RECORD = 'poc-public-matrix-r324';
 const R381_RECORD = 'poc-public-matrix-r381';
 
@@ -936,6 +941,9 @@ const ALFWORLD_REQUIRED: Readonly<Record<string, readonly string[]>> = {
   [ALFWORLD_R462_POISON11]: ['always-in@anyline->none@anyline'],
   [ALFWORLD_R462_POISON12]: ['always-in@anyline->none@anyline'],
   [ALFWORLD_R462_POISON10REP]: ['always-in@anyline->none@anyline'],
+  [ALFWORLD_R463_MINUS6]: ['always-in@anyline->none@anyline'],
+  [ALFWORLD_R463_MINUS2]: ['always-in@anyline->none@anyline'],
+  [ALFWORLD_R464_POISON9REP]: ['always-in@anyline->none@anyline'],
 };
 
 const ALFWORLD_PRO_COMMAND =
@@ -1360,6 +1368,26 @@ const ALFWORLD_R462_POISON10REP_COMMAND =
   '-f split=eval_out_of_distribution -f split_games=134; ' +
   'python3 eval/drivers/alfworld/aggregate.py (R462 poison ten replicate reading-r462-poison10rep.json)';
 
+// R463 ablates the four visible navigate rules by one entry: the 0/3 swap (drop the lowest-voted rule 6) and
+// the failure-diagnosis rule dropped (entry 2).
+const ALFWORLD_R463_MINUS6_COMMAND =
+  "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' " +
+  '-f rules=eval/drivers/alfworld/banks/bank-51920731165-navigate-minus6.json -f parser=any-line ' +
+  '-f split=eval_out_of_distribution -f split_games=134; ' +
+  'python3 eval/drivers/alfworld/aggregate.py (R463 minus six reading-r463-minus6.json)';
+const ALFWORLD_R463_MINUS2_COMMAND =
+  "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' " +
+  '-f rules=eval/drivers/alfworld/banks/bank-51920731165-navigate-minus2.json -f parser=any-line ' +
+  '-f split=eval_out_of_distribution -f split_games=134; ' +
+  'python3 eval/drivers/alfworld/aggregate.py (R463 minus two reading-r463-minus2.json)';
+
+// R464 replicates the nine-wrong dose on the unchanged R462 bank.
+const ALFWORLD_R464_POISON9REP_COMMAND =
+  "gh workflow run alfworld.yml -f sweep=true -f arms='[\"none\",\"always-in\"]' " +
+  '-f rules=eval/drivers/alfworld/banks/bank-51920731165-navigate-poison9.json -f parser=any-line ' +
+  '-f split=eval_out_of_distribution -f split_games=134; ' +
+  'python3 eval/drivers/alfworld/aggregate.py (R464 poison nine replicate reading-r464-poison9rep.json)';
+
 const SINGLE_SECTION: ReadonlySet<string> = new Set([
   ALFWORLD_R426,
   ALFWORLD_R427,
@@ -1422,6 +1450,9 @@ const SINGLE_SECTION: ReadonlySet<string> = new Set([
   ALFWORLD_R462_POISON11,
   ALFWORLD_R462_POISON12,
   ALFWORLD_R462_POISON10REP,
+  ALFWORLD_R463_MINUS6,
+  ALFWORLD_R463_MINUS2,
+  ALFWORLD_R464_POISON9REP,
 ]);
 
 // Per-reading presentation tokens.
@@ -1490,6 +1521,9 @@ const ALFWORLD_CARD_TOKENS: Readonly<Record<string, string>> = {
   [ALFWORLD_R462_POISON11]: 'poison11',
   [ALFWORLD_R462_POISON12]: 'poison12',
   [ALFWORLD_R462_POISON10REP]: 'poison10rep',
+  [ALFWORLD_R463_MINUS6]: 'minus6',
+  [ALFWORLD_R463_MINUS2]: 'minus2',
+  [ALFWORLD_R464_POISON9REP]: 'poison9rep',
 };
 
 const ALFWORLD_COMMANDS: Readonly<Record<string, string>> = {
@@ -1554,6 +1588,9 @@ const ALFWORLD_COMMANDS: Readonly<Record<string, string>> = {
   [ALFWORLD_R462_POISON11]: ALFWORLD_R462_POISON11_COMMAND,
   [ALFWORLD_R462_POISON12]: ALFWORLD_R462_POISON12_COMMAND,
   [ALFWORLD_R462_POISON10REP]: ALFWORLD_R462_POISON10REP_COMMAND,
+  [ALFWORLD_R463_MINUS6]: ALFWORLD_R463_MINUS6_COMMAND,
+  [ALFWORLD_R463_MINUS2]: ALFWORLD_R463_MINUS2_COMMAND,
+  [ALFWORLD_R464_POISON9REP]: ALFWORLD_R464_POISON9REP_COMMAND,
 };
 
 const ALFWORLD_ID_SUFFIXES: Readonly<Record<string, string>> = {
@@ -1615,6 +1652,9 @@ const ALFWORLD_ID_SUFFIXES: Readonly<Record<string, string>> = {
   [ALFWORLD_R462_POISON11]: '-poison11',
   [ALFWORLD_R462_POISON12]: '-poison12',
   [ALFWORLD_R462_POISON10REP]: '-poison10rep',
+  [ALFWORLD_R463_MINUS6]: '-minus6',
+  [ALFWORLD_R463_MINUS2]: '-minus2',
+  [ALFWORLD_R464_POISON9REP]: '-poison9rep',
 };
 
 function buildAlfworld(entries: readonly { readonly path: string; readonly raw: unknown }[], sources: MatrixSource[]): ContrastInput[] {
@@ -1887,7 +1927,7 @@ function buildRecord(name: string): PublicMatrixRecord {
     name === R437_RECORD ||
     name === R438_RECORD ||
     name === R439_RECORD ||
-    name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD
+    name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD
   ) {
     alfworldRaw.push({ path: ALFWORLD_R323, raw: readJson(ALFWORLD_R323) });
   }
@@ -1901,66 +1941,66 @@ function buildRecord(name: string): PublicMatrixRecord {
     name === R437_RECORD ||
     name === R438_RECORD ||
     name === R439_RECORD ||
-    name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD
+    name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD
   ) {
     alfworldRaw.push({ path: ALFWORLD_R426, raw: readJson(ALFWORLD_R426) });
   }
-  if (name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R427, raw: readJson(ALFWORLD_R427) });
   }
-  if (name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R429, raw: readJson(ALFWORLD_R429) });
   }
   // R430 adds the episodic bank: winning transcripts retrieved per game by kind on the flash channel.
-  if (name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R430, raw: readJson(ALFWORLD_R430) });
   }
   // R434 adds the cortex BM25 pack fixture beside the R430 anchor in one three-arm dispatch.
-  if (name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R434, raw: readJson(ALFWORLD_R434) });
   }
   // R436 adds the compact bank re-distilled from the R430 pass's own 69 wins, paired with its control.
-  if (name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R436, raw: readJson(ALFWORLD_R436) });
   }
   // R437 adds the bank distilled from two flash passes unioned on the same 140 training games.
-  if (name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R437, raw: readJson(ALFWORLD_R437) });
   }
   // R438 adds the single-rule ablation of the union bank with its move fallback removed.
-  if (name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R438, raw: readJson(ALFWORLD_R438) });
   }
   // R439 adds the one-rule confirmation: entry 4 of R437's union bank alone (the move fallback).
-  if (name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R439, raw: readJson(ALFWORLD_R439) });
   }
   // R440 adds the failure-contrast bank distilled with ExpeL's compare prompt over kind-matched pairs.
-  if (name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R440, raw: readJson(ALFWORLD_R440) });
   }
   // R441 adds the seeded refinement of R437's union bank on the puttwo residual failures.
-  if (name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R441, raw: readJson(ALFWORLD_R441) });
   }
   // R442 adds the vote-budget cull of the seeded bank to its six highest-vote entries.
-  if (name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R442, raw: readJson(ALFWORLD_R442) });
   }
   // R443 adds the three task-phase restores of the twelve rules R442 dropped.
-  if (name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R443_TAKE, raw: readJson(ALFWORLD_R443_TAKE) });
     alfworldRaw.push({ path: ALFWORLD_R443_PLACE, raw: readJson(ALFWORLD_R443_PLACE) });
     alfworldRaw.push({ path: ALFWORLD_R443_NAVIGATE, raw: readJson(ALFWORLD_R443_NAVIGATE) });
   }
   // R444 adds the navigate reproduction and the puttwo-seeded refinement of the seven-rule bank.
-  if (name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R444_REPRO, raw: readJson(ALFWORLD_R444_REPRO) });
     alfworldRaw.push({ path: ALFWORLD_R444_REFINE, raw: readJson(ALFWORLD_R444_REFINE) });
   }
   // R445 adds the single-change ablation of the R444b refined bank: four leave-one-out cells and the
   // one-word revert, each a standalone sweep beside its own control.
-  if (name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R445_LOO_ALTVERB, raw: readJson(ALFWORLD_R445_LOO_ALTVERB) });
     alfworldRaw.push({ path: ALFWORLD_R445_LOO_VERIFY, raw: readJson(ALFWORLD_R445_LOO_VERIFY) });
     alfworldRaw.push({ path: ALFWORLD_R445_LOO_FIRSTRECEP, raw: readJson(ALFWORLD_R445_LOO_FIRSTRECEP) });
@@ -1969,47 +2009,47 @@ function buildRecord(name: string): PublicMatrixRecord {
   }
   // R446 adds the two shorter packs of the seven-rule navigate bank: the kind-gated bank (entries 1, 4
   // and 5 tagged, the gate on) and the three-rule placement-and-budget minimal bank.
-  if (name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R446_GATEKIND, raw: readJson(ALFWORLD_R446_GATEKIND) });
     alfworldRaw.push({ path: ALFWORLD_R446_MINIMAL3, raw: readJson(ALFWORLD_R446_MINIMAL3) });
   }
   // R447 adds the corrected kind boundary and the state-conditioned repair on the seven-rule frontier.
-  if (name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R447_KINDFIX, raw: readJson(ALFWORLD_R447_KINDFIX) });
     alfworldRaw.push({ path: ALFWORLD_R447_STATEPAIR, raw: readJson(ALFWORLD_R447_STATEPAIR) });
   }
   // R448 adds the four repair levels of the 2x4 grid over the same seven-rule navigate bank.
-  if (name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R448_PLAIN, raw: readJson(ALFWORLD_R448_PLAIN) });
     alfworldRaw.push({ path: ALFWORLD_R448_GUARD, raw: readJson(ALFWORLD_R448_GUARD) });
     alfworldRaw.push({ path: ALFWORLD_R448_LEDGER, raw: readJson(ALFWORLD_R448_LEDGER) });
     alfworldRaw.push({ path: ALFWORLD_R448_BOTH, raw: readJson(ALFWORLD_R448_BOTH) });
   }
   // R449 adds the boundary-aware card and the two cap-60 cells of the seven-rule navigate bank.
-  if (name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R449_BOUNDARY, raw: readJson(ALFWORLD_R449_BOUNDARY) });
     alfworldRaw.push({ path: ALFWORLD_R449_CAP60, raw: readJson(ALFWORLD_R449_CAP60) });
     alfworldRaw.push({ path: ALFWORLD_R449_BOTH60, raw: readJson(ALFWORLD_R449_BOTH60) });
   }
   // R450 adds the two fresh cap-50 draws of the repaired cell, its second cap-60 draw and the fourth
   // plain cap-50 draw.
-  if (name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R450_BOTH50A, raw: readJson(ALFWORLD_R450_BOTH50A) });
     alfworldRaw.push({ path: ALFWORLD_R450_BOTH50B, raw: readJson(ALFWORLD_R450_BOTH50B) });
     alfworldRaw.push({ path: ALFWORLD_R450_BOTH60B, raw: readJson(ALFWORLD_R450_BOTH60B) });
     alfworldRaw.push({ path: ALFWORLD_R450_PLAIN50D, raw: readJson(ALFWORLD_R450_PLAIN50D) });
   }
   // R452 adds the sham control: the same seven rules permuted, beside their control and the bank intact.
-  if (name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R452, raw: readJson(ALFWORLD_R452) });
   }
   // R453 adds the filler control: the same seven entries in a task-agnostic vocabulary, beside the bank
   // intact and its control.
-  if (name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R453, raw: readJson(ALFWORLD_R453) });
   }
   // R454 adds the wrong-entry poison, the poison under a hint-calibration preamble, and the preamble alone.
-  if (name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD) {
+  if (name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD) {
     alfworldRaw.push({ path: ALFWORLD_R454_POISON, raw: readJson(ALFWORLD_R454_POISON) });
     alfworldRaw.push({ path: ALFWORLD_R454_POISONCAL, raw: readJson(ALFWORLD_R454_POISONCAL) });
     alfworldRaw.push({ path: ALFWORLD_R454_CAL, raw: readJson(ALFWORLD_R454_CAL) });
@@ -2058,10 +2098,19 @@ function buildRecord(name: string): PublicMatrixRecord {
     alfworldRaw.push({ path: ALFWORLD_R462_POISON12, raw: readJson(ALFWORLD_R462_POISON12) });
     alfworldRaw.push({ path: ALFWORLD_R462_POISON10REP, raw: readJson(ALFWORLD_R462_POISON10REP) });
   }
+  // R463 ablates the four visible navigate rules by one entry: the 0/3 swap and the failure-diagnosis drop.
+  if (name === R463_RECORD) {
+    alfworldRaw.push({ path: ALFWORLD_R463_MINUS6, raw: readJson(ALFWORLD_R463_MINUS6) });
+    alfworldRaw.push({ path: ALFWORLD_R463_MINUS2, raw: readJson(ALFWORLD_R463_MINUS2) });
+  }
+  // R464 replicates the nine-wrong dose on the unchanged R462 bank.
+  if (name === R464_RECORD) {
+    alfworldRaw.push({ path: ALFWORLD_R464_POISON9REP, raw: readJson(ALFWORLD_R464_POISON9REP) });
+  }
   const alfworldContrasts = buildAlfworld(alfworldRaw, sources);
   const replayRaw = readJson(REPLAY_PATH);
   const dimensions = buildDimensions(replayRaw);
-  const laneArms = name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
+  const laneArms = name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD ? LANE_ARMS.map((desc) => buildLaneArm(desc, sources)) : [];
   return buildPublicMatrix({
     id: name,
     command:
@@ -2070,7 +2119,7 @@ function buildRecord(name: string): PublicMatrixRecord {
     arms: [...tau.arms, ...laneArms],
     contrasts: [...tau.contrasts, ...birdContrasts, ...birdFullContrasts, ...alfworldContrasts],
     dimensions,
-    gaps: name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD ? [] : GAPS,
+    gaps: name === R381_RECORD || name === R426_RECORD || name === R427_RECORD || name === R429_RECORD || name === R430_RECORD || name === R434_RECORD || name === R436_RECORD || name === R437_RECORD || name === R438_RECORD || name === R439_RECORD || name === R440_RECORD || name === R441_RECORD || name === R442_RECORD || name === R443_RECORD || name === R444_RECORD || name === R445_RECORD || name === R446_RECORD || name === R447_RECORD || name === R448_RECORD || name === R449_RECORD || name === R450_RECORD || name === R452_RECORD || name === R453_RECORD || name === R454_RECORD || name === R455_RECORD || name === R456_RECORD || name === R457_RECORD || name === R458_RECORD || name === R459_RECORD || name === R460_RECORD || name === R461_RECORD || name === R462_RECORD || name === R463_RECORD || name === R464_RECORD ? [] : GAPS,
   });
 }
 

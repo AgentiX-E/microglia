@@ -11503,3 +11503,26 @@ base is R454's plus the four new rows: 63 contrasts). `poc-public-matrix-r462.js
 contrasts / 58 cards / QCRI 72/72 / noise 49/8/6 / 60/63 dimensions / gaps 0 / $31.2961 = CNY 225.3324 /
 432,191 calls; `measured-effects.json` carries 72 rows (eight added: k3/k4 packs-vs-none and packs-vs-block,
 poison9/11/12 and the poison10 replicate).
+
+
+## R463 - the leave-one-out banks of the visible four
+
+Two new banks derived from the R458 `seen4` bank (`bank-51920731165-navigate-seen4.json`, sha256
+`214e36dc…`): `bank-51920731165-navigate-minus6.json` ({0, 2, 3}; 3 entries, render 859, digest `45bc9f14`)
+and `bank-51920731165-navigate-minus2.json` ({0, 3, 6}; 3 entries, render 797, digest `0e196c36`). Each keeps
+three of the visible four byte for byte in the parent's order with their votes (`kept_positions` in
+seven-rule positions, `parent_positions`, `dropped_position`, `dropped_votes`, `parent_sha256`,
+`registration: R463`). Five tests in `test_banks.LeaveOneOutTest` pin the counts, the three-subsets, the
+dropped-entry position, the renders and digests, and that every R461 pick is `minus6` with entry 6 swapped
+for the missing 0/3 (they share two entries; their union is the four). Wiring: `ALFWORLD_R463_MINUS6` /
+`ALFWORLD_R463_MINUS2` carry tokens `minus6` / `minus2` and suffixes `-minus6` / `-minus2`; `R463_RECORD`
+inherits every earlier row and adds the two rows (`poc-public-matrix-r463.json`: 9 arms / 61 contrasts / 56
+cards / QCRI 70/70 / noise 47/8/6 / 60/63 dimensions / gaps 0 / $30.5237 = CNY 219.7711 / 416,538 calls).
+
+## R464 - the nine-wrong replicate
+
+No new bank: `ALFWORLD_R464_POISON9REP` re-reads the unchanged committed R462 `poison9` bank (`286c5c0e…`)
+with its own token `poison9rep` and suffix `-poison9rep` so the replicate cannot collide with R462's
+`-poison9`. `R464_RECORD` inherits every earlier row and adds one (`poc-public-matrix-r464.json`: 9 arms / 60
+contrasts / 55 cards / QCRI 69/69 / noise 46/8/6 / 60/63 dimensions / gaps 0 / $30.1695 = CNY 217.2209 /
+409,547 calls). `measured-effects.json` carries 75 rows (three added: minus6, minus2 and poison9rep).
