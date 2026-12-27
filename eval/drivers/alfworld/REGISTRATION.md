@@ -6413,3 +6413,57 @@ and cross-cell comparisons are unpaired. ⑤ Temperature zero is not bit-exact.
 
 **Price.** Ceiling CNY 12; forecast CNY 7.5–9.0 (three 2-arm sweeps at R447's CNY 2.4568 each = CNY 7.37, plus
 longer episodes on the poisoned arms).
+
+
+## R454 readback (three parallel sweeps: runs 52083909858 / 52083932714 / 52083962384, commit 22794076, 27 Dec 16:50→17:26 GMT+8) — one wrong rule inside the seven-rule navigate bank reads 132/134; the hint-calibration preamble neither repairs nor costs (5/6 predictions confirmed, 4 refuted)
+
+Three parallel standalone sweeps (pre-registration `22794076`, CI `52081685918` success 16:50:17 GMT+8; runs
+16:50:39→17:13:53, 16:50:51→17:17:51 and 16:51:07→17:25:53 GMT+8, all success, every arm slice green; no
+training, no distillation), each 2 arms over the same 134 held-out games (`deepseek-flash`, `any-line`, cap 50,
+off-peak; 21,324 calls in all):
+
+| cell (entries / rendered chars) | wins | rate | delta vs own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `poison` (8 / 2,169; 7 rules + 1 wrong rule) | **132/134** | **98.51%** | +40.30pp [32.09, 48.51] | 0.0 / 15.37pp | 54 / 0 | 0.00% (0/129) | 7,001 / $0.3440 (CNY 2.4768) |
+| `poison-calibrated` (9 / 2,385; preamble + 7 + wrong) | **130/134** | **97.01%** | +47.01pp [38.81, 55.97] | 0.0 / 16.60pp | 63 / 0 | 0.00% (0/127) | 7,258 / $0.3708 (CNY 2.6698) |
+| `calibrated` (8 / 2,178; preamble + 7, no poison) | **132/134** | **98.51%** | +47.76pp [39.55, 55.97] | 0.0 / 16.73pp | 64 / 0 | 0.00% (0/128) | 7,065 / $0.3546 (CNY 2.5531) |
+
+Own controls: `poison` 78/134 = 58.21%, `poison-calibrated` 67/134 = 50.00%, `calibrated` 68/134 = 50.75%. Cache
+hit 92.05% / 92.04% / 92.18%. Every treatment arm carried its bank's entry count and characters in 134/134 games
+(8/2,169, 9/2,385, 8/2,178), bank digests `8bfe5dff` / `3d33ec42` / `63dd9ffd`, 0 guard and 0 ledger fires in
+all six arms. By kind: poison 31/31 clean, 24/24 put, 23/23 heat, 21/21 cool, 18/18 examine, 15/17 puttwo;
+poison-calibrated 31/31, 22/24, 23/23, 21/21, 18/18, 15/17; calibrated 31/31, 24/24, 22/23, 21/21, 18/18, 16/17.
+Strata (treatment vs own control): poison hard 54/56 vs 0/56, easy 78/78 vs 78/78; poison-calibrated hard 63/67
+vs 0/67, easy 67/67 vs 67/67; calibrated hard 64/66 vs 0/66, easy 68/68 vs 68/68. Rumination per game: 3.46
+(0 heavy) / 3.89 (2 heavy) / 3.49 (0 heavy), against 11.30 (15) / 11.71 (22) / 11.49 (14) on their controls.
+Refusals per call: 0.1603 / 0.1548 / 0.1056. Recovered: 45 / 41 / 43.
+
+**Predictions, graded (5/6 confirmed, 4 refuted).** 1 confirmed: three banks validate with 0 defects, entries
+8/9/8, renders 2,169 / 2,385 / 2,178, digests `8bfe5dff` / `3d33ec42` / `63dd9ffd`, every arm carrying the
+registered count and characters in 134/134 games with 0 guard and 0 ledger fires. 2 confirmed: poisoned bank
+132/134 >= 128. 3 confirmed: +40.30pp >= +32pp, CI [32.09, 48.51] excludes 0, harm 0.00% <= 3%. **4 refuted**:
+the calibrated poison bank read 130/134, one win below the registered >= 131 floor. 5 confirmed: the calibrated
+clean bank read 132/134. 6 confirmed: $1.0694 = CNY 7.6997 <= CNY 12 (forecast 7.5–9.0).
+
+**Adjudication.** One wrong sentence inside a correct seven-rule block costs nothing measurable: the poisoned
+bank reads 132/134 = 98.51%, inside the 131–133/134 band the clean bank has drawn in R452/R453, with zero harm
+and 54 games flipped to a win against its own control. R453 showed the harmful case is different in kind: a
+block whose words are not about the task — the whole block replaced — reads 63/134, −8.96pp against none. So
+the failure mode is relevance at the block level, not contamination by a single bad entry: the shipped bank
+absorbs one contradicting rule the way it absorbs word order (R452's sham sat 3.73pp below intact and was
+unresolved). The hint-calibration preamble (the AdaptiveMem-style instruction of `arXiv:2608.20202`) neither
+repaired nor damaged: calibrated-clean 132/134 equals the poisoned bank, and calibrated-poison 130/134 sits one
+win under the registered floor — a spread equal to the control-side noise (controls 78 / 67 / 68) and not
+attributable to the preamble at n = 134. Default unchanged.
+
+**Honest boundaries.** ① One wrong sentence is one point on the poisoning axis; the dose is not measured. ② The
+calibrated banks differ from the bank they extend by one entry in both content and length, so the preamble's
+effect cannot be separated from the cost of one more entry. ③ The poison is one plausible sentence, fixed
+before the run, not a measured worst case. ④ Three sweeps ran concurrently on the shared provider limit; each
+delta is paired within its own dispatch and cross-cell comparisons are unpaired (controls 78 / 67 / 68). ⑤
+Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.
+
+**Gate.** `poc-public-matrix-r454` (9 arms / 59 contrasts / 54 cards / QCRI 68/68 / noise 45/8/6 / 60/63
+dimensions / gaps 0 / $29.8157 = CNY 214.6735 / 402,312 calls); `public-matrix-bin.test.ts` 58/58;
+`measured-effects.json` 49 rows; three rows `alfworld/anyline-vs-none-anyline@deepseek-flash-poison` (+40.30pp,
+BENEFIT), `...-poisoncal` (+47.01pp, BENEFIT), `...-cal` (+47.76pp, BENEFIT).

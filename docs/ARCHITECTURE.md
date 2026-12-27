@@ -11370,3 +11370,17 @@ R450_RECORD || R452_RECORD || R453_RECORD`, 23 places) and the R452 push block n
 `poc-public-matrix-r453.json` holds 9 arms / 56 contrasts / 51 cards / QCRI 65/65 / noise 42/8/6 / 60/63
 dimensions / gaps 0 / $28.7463 = CNY 206.9738 / 380,988 calls; `host-arms.yml` checks it and greps the summary
 and three rows; `public-matrix-bin.test.ts` pins it (56 tests).
+
+
+## R454 - three poison/calibration banks and the R454 record in the public matrix
+
+No new package, export or schema. Three bank files are added beside the navigate bank: `navigate-poison.json`
+(7 rules + 1 contradicting rule, 8 entries, 2,169 chars, digest `8bfe5dff`),
+`navigate-poison-calibrated.json` (a preamble first, then 7 rules, then the wrong rule, 9 entries, 2,385 chars,
+digest `3d33ec42`) and `navigate-calibrated.json` (preamble + 7 rules, 8 entries, 2,178 chars, digest
+`63dd9ffd`); five tests in `test_banks.PoisonEntryTest` pin them. The public matrix carries three readings
+(`ALFWORLD_R454_POISON`, `ALFWORLD_R454_POISONCAL`, `ALFWORLD_R454_CAL`) with card tokens `poison`, `poisoncal`,
+`cal` and id suffixes `-poison`, `-poisoncal`, `-cal`; the record `R454_RECORD` inherits every earlier row (25
+places). `poc-public-matrix-r454.json` holds 9 arms / 59 contrasts / 54 cards / QCRI 68/68 / noise 45/8/6 / 60/63
+dimensions / gaps 0 / $29.8157 = CNY 214.6735 / 402,312 calls; `host-arms.yml` checks it; 58 tests in
+`public-matrix-bin.test.ts`.

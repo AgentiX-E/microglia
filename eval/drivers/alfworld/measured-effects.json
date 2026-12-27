@@ -461,6 +461,36 @@
       "round": "R453",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-poison.json",
+      "rendered_chars": 2169,
+      "delta_pp": 40.3,
+      "quantity": "the seven-rule navigate bank with one appended wrong rule (8 entries, 2,169 chars) at the 50-step cap, against no bank",
+      "comparison": "the seven-rule navigate bank plus one contradicting rule telling the model to repeat a failing command several times (8 entries, 2,169 chars) at cap 50 against `none`, R454, 134 held-out games on deepseek-flash, 54 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/129); rumination 3.46 per game, 0 heavy vs 11.3, 15 heavy; 45 recovered against 233",
+      "round": "R454",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-poison-calibrated.json",
+      "rendered_chars": 2385,
+      "delta_pp": 47.01,
+      "quantity": "the poisoned bank under a hint-calibration preamble (9 entries, 2,385 chars) at the 50-step cap, against no bank",
+      "comparison": "the poisoned navigate bank (8 entries) under a preamble that says to treat notes as hints and drop what conflicts with the room (9 entries, 2,385 chars) at cap 50 against `none`, R454, 134 held-out games on deepseek-flash, 63 against 0 discordant, p = 0.0; 130/134 = 97.01% with harm 0.00% (0/127); rumination 3.89 per game, 2 heavy vs 11.71, 22 heavy; 41 recovered against 314",
+      "round": "R454",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-calibrated.json",
+      "rendered_chars": 2178,
+      "delta_pp": 47.76,
+      "quantity": "the seven-rule navigate bank under the hint-calibration preamble and no poison (8 entries, 2,178 chars) at the 50-step cap, against no bank",
+      "comparison": "the seven-rule navigate bank under the preamble alone (8 entries, 2,178 chars) at cap 50 against `none`, R454, 134 held-out games on deepseek-flash, 64 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/128); rumination 3.49 per game, 0 heavy vs 11.49, 14 heavy; 43 recovered against 310",
+      "round": "R454",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

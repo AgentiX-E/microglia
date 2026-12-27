@@ -3717,3 +3717,23 @@ the lane's cleanest "irrelevant memory" measurement: 1,962 characters of non-tas
 games, cost 9pp overall and 30.67pp on easy games, raise refusals per call (0.2487 -> 0.2750) and lower
 recoveries (353 -> 325). 5/5 predictions confirmed. `poc-public-matrix-r453.json` (9 arms / 56 contrasts / 51 cards
 / QCRI 65/65 / $28.7463 = CNY 206.9738 / 380,988 calls); `measured-effects.json` 46 rows.
+
+
+## R454 - one wrong rule inside the seven-rule bank: poison 132/134, poison under a hint preamble 130/134, preamble alone 132/134
+
+Three parallel 2-arm sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no
+training; pre-registration `22794076`, CI `52081685918`, runs `52083909858` / `52083932714` / `52083962384`,
+21,324 calls, $1.0694 = CNY 7.6997):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `poison` (8 / 2,169; 7 rules + 1 wrong rule) | **132/134** | **98.51%** | +40.30pp [32.09, 48.51] | 0.0 | 0.00% |
+| `poison-calibrated` (9 / 2,385; preamble + 7 + wrong) | **130/134** | **97.01%** | +47.01pp [38.81, 55.97] | 0.0 | 0.00% |
+| `calibrated` (8 / 2,178; preamble + 7) | **132/134** | **98.51%** | +47.76pp [39.55, 55.97] | 0.0 | 0.00% |
+
+Own controls 78/134, 67/134, 68/134. The poison is one plausible sentence telling the model to repeat a failing
+command several times before changing anything; a single wrong entry among eight costs nothing measurable at
+n = 134 (controls drift by +/-5 wins across dispatches). The preamble neither repairs nor damages. 5/6
+predictions confirmed (the >= 131 floor under the preamble missed by one win). `poc-public-matrix-r454.json`
+(9 arms / 59 contrasts / 54 cards / QCRI 68/68 / $29.8157 = CNY 214.6735 / 402,312 calls);
+`measured-effects.json` 49 rows.

@@ -6546,3 +6546,17 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **always-in vs filler** - the contrast that isolates "about this task": R453 **+52.24pp** [44.03, 60.45],
   p = 0.0, harm 0/127.
 - **`-filler` row suffix** - the public-matrix id suffix of the three R453 contrasts.
+
+
+## R454 terms
+
+- **poison (wrong-entry bank)** - the seven navigate rules plus one appended contradicting rule (8 entries,
+  2,169 chars): repeat a failing command several times before changing anything. Digest `8bfe5dff`. R454:
+  132/134 = 98.51%, zero harm.
+- **hint-calibration preamble** - a preamble entry that says to treat each note as a hint, follow only what fits
+  the room and drop what conflicts (212 chars); the AdaptiveMem-style instruction of `arXiv:2608.20202`.
+- **poison-calibrated** - preamble + 7 rules + poison (9 entries, 2,385 chars, digest `3d33ec42`). R454:
+  130/134 = 97.01%.
+- **calibrated (clean under the preamble)** - preamble + 7 rules, no poison (8 entries, 2,178 chars, digest
+  `63dd9ffd`). R454: 132/134 = 98.51%.
+- **`-poison` / `-poisoncal` / `-cal` row suffixes** - the public-matrix id suffixes of the three R454 rows.
