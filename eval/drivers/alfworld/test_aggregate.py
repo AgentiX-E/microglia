@@ -96,6 +96,12 @@ class SliceTest(unittest.TestCase):
         path = self.write("s-f.json", {"summary": summary("sham"), "episodes": [episode("g1", True)]})
         self.assertEqual(sorted(aggregate.load_slices([path])), ["sham"])
 
+    def test_a_slice_of_the_filler_arm_can_be_joined(self):
+        # Same reason as the sham: `filler` is a treatment whose block has the bank's shape and none of its words.
+        # An unrecognised name would be refused at the join before its comparison could be read.
+        path = self.write("s-fill.json", {"summary": summary("filler"), "episodes": [episode("g1", True)]})
+        self.assertEqual(sorted(aggregate.load_slices([path])), ["filler"])
+
     def test_a_model_that_is_not_an_id_is_refused(self):
         # The backbone is read as a label rather than trusted: a number here would compare equal to nothing
         # and pool two models under an unknown name instead of refusing the slice.
@@ -896,6 +902,12 @@ class CarriedTest(unittest.TestCase):
     def test_a_control_that_carried_entries_is_refused(self):
         counts = aggregate.carried([episode("g1", True, pack_entries=2)])
         self.assertIn("arm none carried entries", aggregate.empty_pack_reason("none", counts))
+
+    def test_a_filler_arm_that_carried_nothing_is_refused(self):
+        # The filler is a treatment: a filler arm that rendered nothing is the control under another name.
+        counts = aggregate.carried([episode("g1", True, pack_entries=0), episode("g2", False, pack_entries=0)])
+        reason = aggregate.empty_pack_reason("filler", counts)
+        self.assertIn("empty pack in 2 of 2 games", reason)
 
     def test_a_renamed_arm_is_judged_by_its_family_and_a_nameless_one_is_not_judged(self):
         # The family is the part of the label before `@`, which is how `arm_label` builds it. A cross-dispatch

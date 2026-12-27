@@ -37,7 +37,7 @@ import math
 import sys
 from pathlib import Path
 
-ARMS = ("none", "always-in", "retrieved", "sham", "packs")
+ARMS = ("none", "always-in", "retrieved", "sham", "filler", "packs")
 
 # The two readers `agent.py` can drive, restated here because the join does not import the driver: it is run against
 # artefacts on a laptop, and the driver imports the environment. The pair is small, fixed, and the disagreement it
@@ -1049,7 +1049,7 @@ def empty_pack_reason(arm: str, counts: dict) -> "str | None":
         if nonempty:
             return f"arm none carried entries in {nonempty} of {counts['games']} games"
         return None
-    if family not in ("always-in", "sham", "retrieved", "packs"):
+    if family not in ("always-in", "sham", "filler", "retrieved", "packs"):
         # A renamed arm is a cross-dispatch pairing the operator stated, and its name no longer carries the
         # family the check would key on; the rename is printed as provenance and this function stays quiet.
         return None

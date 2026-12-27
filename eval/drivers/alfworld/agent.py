@@ -71,7 +71,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from floor import DATA_ROOT, SPLIT, Draw, build_env, digest_of, game_key, wilson  # noqa: E402
 
-ARMS = ("none", "always-in", "retrieved", "sham", "packs")
+ARMS = ("none", "always-in", "retrieved", "sham", "filler", "packs")
 # The registered retrieval budget. Named as a constant because the arm's label is derived from it: the two have to
 # agree, or `retrieved` at its own default would be labelled as if it were a contrast.
 DEFAULT_TOP_K = 3
@@ -615,6 +615,76 @@ def sham_entries(entries: "list[str]") -> "list[str]":
     return [permute_words(str(text), int(hashlib.sha256(str(text).encode("utf-8")).hexdigest()[:12], 16)) for text in entries]
 
 
+# R453: the filler placebo. A sham keeps every word of the bank and breaks the order, which cannot separate "the
+# block says something about this task" from "the task's own words prime it whatever the order". The filler keeps
+# the block's shape -- the header, the entry count and each entry's character count -- and replaces every word
+# with a task-agnostic one: the second-tightest surface match after the permutation.
+#
+# One word of every length from two to twelve, so an exact character count is composable from whole words and no
+# sentence ever ends in half a word. `arXiv:2601.22436` reports that irrelevant and filler summaries often leave
+# the score where it was while an emptied trajectory collapses it, which is the hypothesis this arm prices.
+FILLER_LEXICON = (
+    "of",
+    "via",
+    "amid",
+    "among",
+    "merely",
+    "quietly",
+    "although",
+    "elsewhere",
+    "throughout",
+    "furthermore",
+    "nevertheless",
+)
+FILLER_SHORTEST = 2
+FILLER_LONGEST = 12
+
+
+def _filler_tail(remaining: int) -> "list[str]":
+    """Whole lexicon words that render to exactly `remaining` characters, spaces between them included.
+
+    Called only with 2 <= remaining <= 13, where single words cover 2..12 and one two-word pair covers 13.
+    """
+    for word in FILLER_LEXICON:
+        if len(word) == remaining:
+            return [word]
+    return [FILLER_LEXICON[0], FILLER_LEXICON[remaining - 5]]
+
+
+def filler_words(length: int, seed: int) -> "list[str]":
+    """Task-agnostic words rendering to exactly `length` characters, deterministic in `(length, seed)`.
+
+    The head is drawn whole words at a time from the lexicon, leaving at least `FILLER_SHORTEST` characters for
+    the tail, and the tail is settled by length alone. Determinism matters for the same reason the sham's does:
+    the block is a prefix, and a block that moved between episodes would be a moving control.
+    """
+    if length < FILLER_SHORTEST:
+        raise LaneError(f"an entry of {length} characters is shorter than any filler word")
+    draw = Draw(seed)
+    words: "list[str]" = []
+    remaining = length
+    while remaining > FILLER_LONGEST + 1:
+        speakers = [word for word in FILLER_LEXICON if len(word) + 1 <= remaining - FILLER_SHORTEST]
+        word = speakers[draw.below(len(speakers))]
+        words.append(word)
+        remaining -= len(word) + 1
+    return words + _filler_tail(remaining)
+
+
+def filler_entries(entries: "list[str]") -> "list[str]":
+    """The placebo that keeps the shape and drops the vocabulary: one entry per rule, same character count.
+
+    Seeded by the rule's own text, as the sham is, so a bank loaded twice produces the same filler and two runs
+    that list the same rules in different orders still produce the same block for each rule.
+    """
+    out: "list[str]" = []
+    for text in entries:
+        rule = str(text)
+        seed = int(hashlib.sha256(rule.encode("utf-8")).hexdigest()[:12], 16)
+        out.append(" ".join(filler_words(len(rule), seed)))
+    return out
+
+
 def arm_label(
     arm: str,
     top_k: int,
@@ -1014,7 +1084,7 @@ def run_episode(
                 raise LaneError(f"{gamefile}: no task line in the first observation")
             instruction = f"Your task is to: {match.group(1)}\n"
             selected: "list[str]" = []
-            if arm == "always-in" or arm == "sham":
+            if arm == "always-in" or arm == "sham" or arm == "filler":
                 # `sham` is permuted once in `main`, before the pass starts, so the block is as fixed as
                 # `always-in`'s and the two arms cost the same prefix. Permuting here would re-permute per
                 # episode and turn a length-matched control into a moving block.
@@ -1753,6 +1823,10 @@ def main() -> int:
     if arguments.arm == "sham":
         # Permuted after the cap, so the sham has exactly as many entries as `always-in` would render.
         rules = sham_entries(rules)
+    if arguments.arm == "filler":
+        # Filled after the cap for the same reason: one filler entry per rule `always-in` would have rendered,
+        # each the length of the rule it replaced.
+        rules = filler_entries(rules)
     packs: "dict | None" = None
     if arguments.packs:
         # The bank's own bytes are the reference the fixture recorded, so the check is against the file this

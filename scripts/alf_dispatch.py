@@ -40,7 +40,7 @@ REPO = "AgentiX-E/microglia"
 WORKFLOW = "alfworld.yml"
 # The arms `aggregate.py` groups by. `sham` is a real arm: it carries a bank whose rules have been permuted
 # into other rules, which is what separates "a rule bank helps" from "a longer prompt helps".
-ARMS = ("none", "always-in", "retrieved", "sham", "packs")
+ARMS = ("none", "always-in", "retrieved", "sham", "filler", "packs")
 CONTROL = "none"
 # The six task kinds the ALFWorld split publishes, which is all `--distill-kinds` may name.
 TASK_KINDS = ("put", "clean", "heat", "cool", "examine", "puttwo")

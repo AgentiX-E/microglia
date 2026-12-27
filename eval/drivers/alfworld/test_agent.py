@@ -263,6 +263,97 @@ class ShamTest(unittest.TestCase):
         self.assertIn("sham", agent.ARMS)
 
 
+class FillerTest(unittest.TestCase):
+    """The filler arm: the same block shape, none of the bank's words, none of the task.
+
+    The sham destroys the order of the bank's words and keeps the words themselves, so it cannot tell "the bank
+    says something about this task" from "these task words in any order prime the task". The filler replaces every
+    word with a task-agnostic one while holding the entry count, the header and every entry's character count
+    fixed, which is the second tightest surface match after the permutation. If filler earns the bank's delta,
+    the delta is about how a long block looks rather than what it says.
+    """
+
+    RULES = [
+        "When searching for an object, check likely containers and surfaces systematically.",
+        "If a put action fails, retry the same action once before trying alternate phrasings.",
+        "Track the step budget and prioritize completing the core task sequence.",
+    ]
+
+    def test_every_entry_keeps_its_character_count(self):
+        filled = agent.filler_entries(self.RULES)
+        self.assertEqual([len(entry) for entry in filled], [len(rule) for rule in self.RULES])
+
+    def test_every_word_comes_from_the_filler_lexicon(self):
+        filled = agent.filler_entries(self.RULES)
+        words = {word for entry in filled for word in entry.split()}
+        self.assertTrue(words)
+        self.assertTrue(words <= set(agent.FILLER_LEXICON))
+
+    def test_the_lexicon_covers_every_length_the_tail_can_need(self):
+        # The tail is composed word by word to an exact character count, so the lexicon has to hold a word of
+        # every length from two to its longest: a gap would be a length some bank could not be matched at.
+        lengths = sorted(len(word) for word in agent.FILLER_LEXICON)
+        self.assertEqual(lengths, list(range(2, 13)))
+
+    def test_no_word_of_the_bank_survives(self):
+        filled = agent.filler_entries(self.RULES)
+        bank_words = set().union(*(agent.words_of(rule) for rule in self.RULES))
+        filler_words = set().union(*(agent.words_of(entry) for entry in filled))
+        self.assertEqual(bank_words & filler_words, set())
+
+    def test_the_filler_is_a_function_of_the_bank_and_not_its_order(self):
+        reversed_rules = list(reversed(self.RULES))
+        forward = dict(zip(self.RULES, agent.filler_entries(self.RULES)))
+        backward = dict(zip(reversed_rules, agent.filler_entries(reversed_rules)))
+        self.assertEqual(forward, backward)
+
+    def test_the_filler_is_not_the_bank(self):
+        self.assertNotEqual(agent.filler_entries(self.RULES), self.RULES)
+
+    def test_it_keeps_one_output_per_rule(self):
+        self.assertEqual(len(agent.filler_entries(self.RULES)), len(self.RULES))
+
+    def test_the_rendered_block_has_the_same_length_as_the_bank(self):
+        self.assertEqual(
+            len(agent.render_pack(agent.filler_entries(self.RULES))), len(agent.render_pack(self.RULES))
+        )
+
+    def test_the_filler_carries_the_same_header_and_the_same_entry_count(self):
+        filled = agent.render_pack(agent.filler_entries(self.RULES))
+        self.assertTrue(filled.startswith(agent.PACK_HEADER))
+        self.assertIn("\n1. ", filled)
+        self.assertIn("\n3. ", filled)
+
+    def test_the_filler_is_an_arm_so_a_slice_of_it_can_be_joined(self):
+        self.assertIn("filler", agent.ARMS)
+
+    def test_an_entry_shorter_than_a_filler_word_is_refused(self):
+        # A one-character rule has no whole filler word to match it with, and a filler that silently wrote a
+        # longer block would break the character match that makes the arm a control.
+        with self.assertRaises(agent.LaneError) as caught:
+            agent.filler_entries(["x"])
+        self.assertIn("shorter than any filler word", str(caught.exception))
+
+    def test_a_short_entry_is_one_tail_word_and_a_thirteen_is_a_pair(self):
+        # The tail is the only place the character count is settled, so both of its paths are pinned: five
+        # characters is a single lexicon word, thirteen is the one pair the lexicon composes to.
+        five = agent.filler_words(5, 1)
+        self.assertEqual(len(" ".join(five)), 5)
+        self.assertEqual(len(five), 1)
+        thirteen = agent.filler_words(13, 1)
+        self.assertEqual(len(" ".join(thirteen)), 13)
+        self.assertEqual(len(thirteen), 2)
+
+    def test_the_shipped_bank_fills_without_losing_a_character_or_a_word(self):
+        # The shipped navigate bank is the one R453 would buy, so its own lengths are the ones the filler has to
+        # match: seven entries of 164 to 374 characters, 1,741 in all.
+        rules, _ = agent.load_bank(HERE / "banks" / "bank-51920731165-restore-navigate.json")
+        filled = agent.filler_entries(rules)
+        self.assertEqual(len(filled), 7)
+        self.assertEqual([len(entry) for entry in filled], [len(rule) for rule in rules])
+        self.assertEqual(len(agent.render_pack(filled)), len(agent.render_pack(rules)))
+
+
 class ParseTest(unittest.TestCase):
     def test_a_caret_think_is_a_thought(self):
         self.assertEqual(agent.parse_reply("> think: I should open it."), ("thought", "I should open it."))
@@ -812,6 +903,15 @@ class LoopTest(unittest.TestCase):
         sham = self.drive(arm="sham", rules=rules)
         self.assertEqual(sham["pack_entries"], 2)
         self.assertGreater(sham["prefix_chars"], self.drive()["prefix_chars"])
+
+    def test_the_filler_arm_carries_every_entry_at_the_same_length(self):
+        # Same count, same header, same per-entry characters as `always-in`; only the words are task-agnostic.
+        rules = ["the cabinet is closed", "the fridge is cold"]
+        filler = self.drive(arm="filler", rules=rules)
+        always = self.drive(arm="always-in", rules=rules)
+        self.assertEqual(filler["pack_entries"], 2)
+        self.assertEqual(filler["prefix_chars"], always["prefix_chars"])
+        self.assertEqual(filler["pack_chars"], always["pack_chars"])
 
     def test_the_seed_policy_is_reproducible(self):
         first = self.drive(policy="seed", draw=agent.Draw(11))
@@ -1405,6 +1505,13 @@ class MainTest(unittest.TestCase):
             self.run_main(["--arm", "sham", "--policy", "first", "--games", "1", "--out", str(self.out)])
         self.assertEqual(caught.exception.code, 1)
 
+    def test_the_filler_arm_without_rules_is_refused_too(self):
+        # The filler is a block matched to *a bank's* lengths: with no bank there is no length to match, and an
+        # arm that rendered an empty block would be `none` under another name.
+        with self.assertRaises(SystemExit) as caught:
+            self.run_main(["--arm", "filler", "--policy", "first", "--games", "1", "--out", str(self.out)])
+        self.assertEqual(caught.exception.code, 1)
+
     def test_a_kind_gate_over_an_untagged_bank_is_refused(self):
         # A gate with nothing to gate on is `always-in` wearing a different label and paying a second time to
         # answer a question it never asked. The bank the lane's earlier arms carry has no tags, so this is the
@@ -1492,6 +1599,26 @@ class MainTest(unittest.TestCase):
             self.assertEqual(summary["arm"], "sham")
             # The bank is recorded so a reader can see the sham came from twenty rules rather than four,
             # even though the text in the prefix is not the text of those rules.
+            self.assertEqual(summary["rules_in_bank"], 2)
+        finally:
+            bank.unlink(missing_ok=True)
+
+    def test_the_filler_arm_records_the_bank_it_replaced(self):
+        bank = HERE / "bank-filler.json"
+        bank.write_text(
+            json.dumps({"entries": [{"text": "Check the countertop first."}, {"text": "Cold things are in the fridge."}]}),
+            encoding="utf-8",
+        )
+        try:
+            self.assertEqual(
+                self.run_main(
+                    ["--arm", "filler", "--rules", str(bank), "--policy", "first", "--games", "1", "--out", str(self.out)]
+                ),
+                0,
+            )
+            summary = json.loads(self.out.read_text(encoding="utf-8"))["summary"]
+            self.assertEqual(summary["arm"], "filler")
+            # Same reason as the sham: the bank is recorded so a reader can see which text the filler replaced.
             self.assertEqual(summary["rules_in_bank"], 2)
         finally:
             bank.unlink(missing_ok=True)

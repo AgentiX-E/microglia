@@ -6224,3 +6224,63 @@ Temperature zero is not bit-exact. ⑦ No keys/PAT in the repository, no skipped
 **Gate.** `poc-public-matrix-r452` (9 arms / 53 contrasts / 50 cards / QCRI 62/62 / noise 39/8/6 / 60/63
 dimensions / gaps 0 / $28.1314 = CNY 202.5465 / 368,831 calls); `public-matrix-bin.test.ts` 54/54;
 `host-arms.yml` and `package.json` check the record; `measured-effects.json` 44 rows.
+
+# R453 — the zero-task-word filler against the seven-rule navigate bank (registered 27 Dec 15:10 GMT+8, before the dispatch)
+
+**Why this round.** R452 read the shipped seven-rule bank at 131/134 against 85/134 controls and its
+word-permuted sham at 126/134: the block being about the task bought +30.60pp over none and the order bought
++3.73pp, unresolvable at n = 134. But the sham keeps every task word the bank has, so it cannot separate "the
+block is about *this* task" from "the block is instruction-shaped at this length". R171 measured a fluent
+filler from an unrelated domain (typewriter) on the older four-rule bank at −6.72pp against its control (80/134
+vs 89/134) and a half-task dose at −7.46pp: there, a block that did not name the task bought nothing. That
+filler was never run against the seven-rule bank, and it differs from the shipped block's shape (four entries,
+1,318 characters). This round puts a shape-matched, zero-task-word filler beside the shipped bank and its
+control in one dispatch, so the three layers of the block the lane actually ships — its existence, its being
+about the task, its being intact and ordered — are priced on the same 134 games.
+
+**Design.** One sweep over the 134 held-out games, `deepseek-flash`, `any-line`, off-peak, cap 50, no training,
+no distillation:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json \
+  --arms '["none","filler","always-in"]' --parser any-line
+```
+
+The new `filler` arm (`agent.filler_entries`, `agent.filler_words`): for each entry of the bank, one entry of
+exactly the same character count built from whole words of a fixed eleven-word lexicon whose lengths run 2..12
+(`of via amid among merely quietly although elsewhere throughout furthermore nevertheless`), seeded by the
+rule's own text through the sham's sha256 prefix so the block is a function of the bank and not its order.
+Every word is a whole lexicon word, no word of the bank survives, the header is unchanged, the entry count is
+the bank's seven, and the rendered block is 1,962 characters — the bank's own rendered length. Rendered sha
+`f4b81f61` against the bank's `aad3f57b` and the sham's `56a5a27b`. This differs from R171's filler by one
+property, stated: that one was fluent prose about another domain; this one removes the other domain's
+coherence as well, so the only thing left of the bank in this arm is the shape the three arms share.
+
+**What is held fixed, and checked in the artefact rather than trusted.** seven entries in both treatment arms;
+`prefix_chars` and `pack_chars` equal between `filler` and `always-in`; seven `pack_entries` per game in both;
+zero guard and zero ledger fires in all three arms; `filler` registered as a treatment family in
+`aggregate.empty_pack_reason` (a filler arm that carried nothing is the control under another name and is
+refused) and in the arms of the driver, the aggregator and the dispatcher; 18 new tests (13 on the construction,
+two on the pass, one on the loop, two on the aggregator), 852 Python tests in all, 99% line-and-branch on
+`agent.py` and `aggregate.py`.
+
+**Predictions, stated before the dispatch.**
+
+1. Both treatment arms carry 7 entries and 1,962 characters in all 134 games, equal prefix and pack characters,
+   with 0 guard and 0 ledger fires; the filler block's sha is `f4b81f61`.
+2. `always-in` scores at least 128/134 (95.5%).
+3. `filler` scores at most 100/134 (74.6%): the shipped block's advantage needs its own words. If `filler` lands
+   at 115/134 (85.8%) or above, the advantage belongs to the block's shape and the bank's content is decoration.
+4. `always-in` over `filler` is at least +20pp with a 95% interval excluding 0.
+5. Price at most CNY 6; forecast $0.45–0.55 = CNY 3.2–4.0, from R452's 9,916 calls for the same three-arm shape.
+
+**What would void this reading.** A filler arm whose entries do not match the bank's per-entry character counts
+or whose rendered block is not 1,962 characters; any word shared with the bank's vocabulary; an empty or
+non-134-game filler arm; a dispatch where the two treatment arms' `prefix_chars` differ.
+
+**Honest boundary, stated before it is needed.** The filler is not natural language: it is deliberately less
+fluent than R171's filler, and a low score here bounds the corner from the incoherent side only. The coherent
+other-domain corner is R171's reading (on the older bank); the two together are what license "the gain needs
+this task's words" if both land where they predict.
+
+**Price.** CNY 3.2–4.0 forecast (off-peak), CNY 6 ceiling; the same shape cost CNY 3.5345 in R452.
