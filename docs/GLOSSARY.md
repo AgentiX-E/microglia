@@ -6533,3 +6533,16 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   p = 0.1182, UNRESOLVED at n = 134 (MDE 6.27pp). The bound it leaves is at most +8.21pp for the intact order.
 - **sham vs none** - the contrast that isolates "a block about the task": R452 +30.60pp [22.39, 38.81].
 - **`-sham` row suffix** - the public-matrix id suffix of the three R452 contrasts.
+
+
+## R453 terms
+
+- **filler (zero-task-word placebo)** - the same block shape with none of the bank's words: 7 entries, 1,962
+  characters, each entry exactly its rule's character count, every word from a fixed eleven-word lexicon of
+  lengths 2..12 (`agent.py` `filler_entries`, seeded by the rule's text). Digest `401b938d` (rendered `f4b81f61`).
+  R453: 63/134 = 47.01%.
+- **filler vs none** - the contrast that isolates the block's existence and shape: R453 **−8.96pp** [−17.16,
+  −0.75], p = 0.0466 — a shape-matched irrelevant block is *worse* than nothing, not neutral.
+- **always-in vs filler** - the contrast that isolates "about this task": R453 **+52.24pp** [44.03, 60.45],
+  p = 0.0, harm 0/127.
+- **`-filler` row suffix** - the public-matrix id suffix of the three R453 contrasts.

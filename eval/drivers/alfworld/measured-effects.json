@@ -441,6 +441,26 @@
       "round": "R452",
       "games": 134,
       "p": 0.1182
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 43.28,
+      "quantity": "the seven-rule navigate bank at the 50-step cap, against no bank, in the filler-control dispatch (sixth plain cap-50 draw)",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) at cap 50 against `none`, R453, 134 held-out games on deepseek-flash, 58 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/127); rumination 3.73 per game, 0 heavy vs 11.16, 18 heavy; 49 recovered against 353",
+      "round": "R453",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 52.24,
+      "quantity": "the seven-rule navigate bank against its shape-matched filler (same 7 entries, same 1,962 chars, zero task words) at the 50-step cap, one dispatch",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) against the filler block (7 entries, 1,962 chars, every word from a task-agnostic lexicon) at cap 50, R453, 134 held-out games on deepseek-flash, 70 against 0 discordant, p = 0.0; 133/134 = 99.25% vs 63/134 = 47.01%, harm 0.00% (0/127); the filler block alone scores 63/134 against 75/134, -8.96pp [-17.16, -0.75], p = 0.0466",
+      "round": "R453",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

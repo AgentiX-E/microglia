@@ -3691,3 +3691,29 @@ Both treatment arms carry 7 entries and 1,962 characters in all 134 games; the b
 task carries the gain, and the intact order's extra is unresolved at n = 134. 4/5 predictions confirmed; 3
 refuted (always-in over sham below the +5pp bar). `poc-public-matrix-r452.json` carries the three contrasts;
 `measured-effects.json` 44 rows.
+
+
+## R453 - the filler control: none 75/134, filler 63/134, always-in 133/134; always-in over filler +52.24pp, filler over none −8.96pp (harm)
+
+One sweep on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no training; pre-registration
+`f1bb44cf`, CI `52073297969`, run `52074844402`, 12,157 calls, $0.6149 = CNY 4.4273, cache hit 92.41%):
+
+| arm | wins | rate |
+| --- | ---: | ---: |
+| `none@anyline` | 75 / 134 | 55.97% |
+| `filler@anyline` (7 entries, 1,962 chars, task-agnostic words) | **63 / 134** | **47.01%** |
+| `always-in@anyline` (the 7 rules intact) | **133 / 134** | **99.25%** |
+
+| contrast | delta | 95% CI | p | MDE | discordant | harm | engagement | helped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| always-in vs none | +43.28pp | [35.07, 51.49] | 0.0 | 15.92pp | 58 / 0 | 0.00% (0/127) | 94.8% | 45.67% |
+| filler vs none | −8.96pp | [−17.16, −0.75] | 0.0466 | 12.19pp | 11 / 23 | 19.33% (23/119) | 88.8% | 9.24% |
+| always-in vs filler | +52.24pp | [44.03, 60.45] | 0.0 | 17.49pp | 70 / 0 | 0.00% (0/127) | 94.8% | 55.12% |
+
+Both treatment arms carry 7 entries and 1,962 characters in all 134 games (equal `prefix_chars` shard for shard);
+bank digests `aad3f57b` intact, `401b938d` filler (the rendered block hashes to the registered `f4b81f61`); no
+guard or ledger fires. Rumination per game: 3.73 (0 heavy) / 10.79 (12 heavy) / 11.16 (18 heavy). The filler arm is
+the lane's cleanest "irrelevant memory" measurement: 1,962 characters of non-task words change course on 88.8% of
+games, cost 9pp overall and 30.67pp on easy games, raise refusals per call (0.2487 -> 0.2750) and lower
+recoveries (353 -> 325). 5/5 predictions confirmed. `poc-public-matrix-r453.json` (9 arms / 56 contrasts / 51 cards
+/ QCRI 65/65 / $28.7463 = CNY 206.9738 / 380,988 calls); `measured-effects.json` 46 rows.

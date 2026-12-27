@@ -6284,3 +6284,63 @@ other-domain corner is R171's reading (on the older bank); the two together are 
 this task's words" if both land where they predict.
 
 **Price.** CNY 3.2–4.0 forecast (off-peak), CNY 6 ceiling; the same shape cost CNY 3.5345 in R452.
+
+
+## R453 readback (27 Dec 15:57 GMT+8) — the zero-task-word filler: none 75/134, filler 63/134, always-in 133/134; the three layers priced on the shipped bank
+
+**One sweep, three arms** (pre-registration `f1bb44cf`, CI `52073297969` success 15:25:01; run `52074844402`
+15:25:17→15:57:12 GMT+8, success, all 12 arm slices and every preflight job success; 12,157 calls, **$0.6149 =
+CNY 4.4273**, off-peak, cache 92.41%) on the 134 held-out games, `deepseek-flash`, `any-line`, cap 50, no
+training, no distillation:
+
+| arm | wins | rate |
+| --- | ---: | ---: |
+| `none@anyline` | 75 / 134 | 55.97% |
+| `filler@anyline` (7 entries, 1,962 chars, every word from a task-agnostic lexicon) | **63 / 134** | **47.01%** |
+| `always-in@anyline` (the 7 rules intact) | **133 / 134** | **99.25%** |
+
+| contrast | delta | 95% CI | p | MDE | discordant | harm | engagement | helped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| always-in vs none | **+43.28pp** | [35.07, 51.49] | 0.0 | 15.92pp | 58 / 0 | 0.00% (0/127) | 94.8% | 45.67% |
+| filler vs none | **−8.96pp** | [−17.16, −0.75] | 0.0466 | 12.19pp | 11 / 23 | 19.33% (23/119) | 88.8% | 9.24% |
+| always-in vs filler | **+52.24pp** | [44.03, 60.45] | 0.0 | 17.49pp | 70 / 0 | 0.00% (0/127) | 94.8% | 55.12% |
+
+Both treatment arms carry 7 entries and 1,962 characters in all 134 games, with `prefix_chars` equal shard for
+shard (5266/5269/5270 …); bank digests `aad3f57b` intact, `401b938d` filler (the rendered filler block hashes
+to the registered `f4b81f61`); no guard and no ledger fires in any arm. By kind (filler vs none): clean 13/31
+vs 18/31, put 2/24 vs 4/24, heat 20/23 vs 15/23, cool 10/21 vs 13/21, examine 14/18 vs 17/18, puttwo 4/17 vs
+8/17. Strata: always-in vs none hard 58/59 vs 0/59, easy 75/75 vs 75/75; filler vs none hard 11/59 vs 0/59,
+easy **52/75 vs 75/75 (−30.67pp)**; always-in vs filler hard 70/71 vs 0/71, easy 63/63 vs 63/63. Rumination
+per game (always-in / filler / none): 3.73 (0 heavy) / 10.79 (12 heavy) / 11.16 (18 heavy). Refusals per call:
+0.1375 / 0.2750 / 0.2487. Recovered: 49 / 325 / 353.
+
+**Predictions, graded (5/5 confirmed).** 1 confirmed: 7 entries and 1,962 characters in all 134 games, equal
+prefix characters shard for shard, 0 guard and 0 ledger fires; the rendered filler block's sha is the
+registered `f4b81f61` and the artefact records its bank digest `401b938d`. 2 confirmed: always-in 133/134 >=
+128. 3 confirmed: filler 63/134 <= 100. 4 confirmed: always-in over filler +52.24pp, CI excludes 0. 5
+confirmed: $0.6149 = CNY 4.4273 <= CNY 6 — above the CNY 3.2–4.0 forecast because the filler arm took 2,241
+more calls than R452's three arms (12,157 against 9,916) for the same number of games.
+
+**Adjudication.** The three layers of the shipped block are now priced on the shipped bank in one dispatch:
+existence with no task words (filler − none) is **−8.96pp [−17.16, −0.75], p = 0.0466** — a block of the same
+shape is not inert, it is *worse than nothing*; it changed course on 119/134 games (88.8%), helped 11, harmed
+23, and cost 30.67pp on the games the control already won. "About the task" (always-in − filler) is
+**+52.24pp** in the same dispatch; the scrambled-words reference from R452 read 126/134 = 94.03%, +30.60pp
+against its own control. Intact order on top of scrambled task words remains +3.73pp [−0.75, +8.21],
+unresolved at n = 134. So the shipped bank's gain needs *its own task words*: neither the block's shape (this
+round, harm) nor an unrelated domain's fluent filler (R171: −6.72pp, 80/134 vs 89/134) buys it. This is the
+lane's cleanest "irrelevant memory" datum: 1,962 characters of irrelevant memory are read (engagement 88.8%)
+and cost 9pp overall, 23pp on easy games, 0.026 more refusals per call and 28 fewer recoveries, while cutting
+heavy rumination only from 18 to 12.
+
+**Honest boundaries.** ① The filler is not natural language (deliberately); with R171's fluent typewriter
+filler the "not about the task" corner is bounded from the incoherent and the coherent-other-domain sides. ②
+One draw per arm. ③ The control lands at 75/134 here against 85/134 in R452 — controls move, so every quoted
+contrast is within its own dispatch. ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the repository, no
+skipped tests.
+
+**Gate.** `poc-public-matrix-r453` (9 arms / 56 contrasts / 51 cards / QCRI 65/65 / noise 42/8/6 / 60/63
+dimensions / gaps 0 / $28.7463 = CNY 206.9738 / 380,988 calls); `public-matrix-bin.test.ts` 56/56;
+`measured-effects.json` 46 rows; three rows `alfworld/anyline-vs-none-anyline@deepseek-flash-filler` (+43.28pp,
+BENEFIT), `alfworld/filler-anyline-vs-none-anyline@deepseek-flash-filler` (−8.96pp, HARM),
+`alfworld/anyline-vs-filler-anyline@deepseek-flash-filler` (+52.24pp, BENEFIT).

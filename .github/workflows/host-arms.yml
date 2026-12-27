@@ -473,6 +473,15 @@ jobs:
           grep -qF 'alfworld/sham-anyline-vs-none-anyline@deepseek-flash-sham delta=30.60pp [22.39, 38.81] p=0.0000 mde=14.34pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r452.txt"
           pnpm microglia eval --record poc-public-matrix-r452 | tee "$RUNNER_TEMP/eval-r452.txt"
           grep -qF '[eval] poc-public-matrix-r452 lanes=9 arms=9 contrasts=53 cards=50 qcri=62/62 cost=$28.1314 (CNY 202.5465) calls=368831' "$RUNNER_TEMP/eval-r452.txt"
+          # R453: the filler control — the same seven entries in a task-agnostic vocabulary, beside the control.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r453
+          pnpm eval:public-matrix -- --record poc-public-matrix-r453 | tee "$RUNNER_TEMP/matrix-r453.txt"
+          grep -qF '[matrix] poc-public-matrix-r453 arms=9 contrasts=56 qcri=65/65 noise=42/8/6 dimensions=60/63 gaps=0 cost=$28.7463 (CNY 206.9738) calls=380988' "$RUNNER_TEMP/matrix-r453.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-filler delta=43.28pp [35.07, 51.49] p=0.0000 mde=15.92pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r453.txt"
+          grep -qF 'alfworld/filler-anyline-vs-none-anyline@deepseek-flash-filler delta=-8.96pp [-17.16, -0.75] p=0.0466 mde=12.19pp HARM noise=significant' "$RUNNER_TEMP/matrix-r453.txt"
+          grep -qF 'alfworld/anyline-vs-filler-anyline@deepseek-flash-filler delta=52.24pp [44.03, 60.45] p=0.0000 mde=17.49pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r453.txt"
+          pnpm microglia eval --record poc-public-matrix-r453 | tee "$RUNNER_TEMP/eval-r453.txt"
+          grep -qF '[eval] poc-public-matrix-r453 lanes=9 arms=9 contrasts=56 cards=51 qcri=65/65 cost=$28.7463 (CNY 206.9738) calls=380988' "$RUNNER_TEMP/eval-r453.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

@@ -11354,3 +11354,19 @@ places); its own push block loads the one reading. `poc-public-matrix-r452.json`
 / 50 cards / QCRI 62/62 / noise 39/8/6 / 60/63 dimensions / gaps 0 / $28.1314 = CNY 202.5465 / 368,831 calls;
 `host-arms.yml` checks it and greps the summary and three rows; `public-matrix-bin.test.ts` pins it (54
 tests).
+
+
+## R453 - the filler arm enters the driver and the public matrix
+
+No new package, export or schema. `agent.py` gains `FILLER_LEXICON` (eleven words, lengths 2..12),
+`filler_words(length, seed)` and `filler_entries(entries)`: one entry per bank rule with exactly the rule's
+character count, seeded by the rule's text, rendered through the same pack header; the arm is wired through
+`ARMS`, the prompt build, `main` (after the cap), `aggregate.empty_pack_reason` and the dispatcher's `ARMS`. The
+R453 reading joins the public matrix as `ALFWORLD_R453` with three required comparisons
+(`always-in@anyline->none@anyline`, `filler@anyline->none@anyline`, `always-in@anyline->filler@anyline`), card
+token `filler`, id suffix `-filler`, command `ALFWORLD_R453_COMMAND` (arms `["none","filler","always-in"]`, the
+seven-rule bank, `any-line`, the default 134-game split). The record inherits every earlier row (`... ||
+R450_RECORD || R452_RECORD || R453_RECORD`, 23 places) and the R452 push block now also loads for R453.
+`poc-public-matrix-r453.json` holds 9 arms / 56 contrasts / 51 cards / QCRI 65/65 / noise 42/8/6 / 60/63
+dimensions / gaps 0 / $28.7463 = CNY 206.9738 / 380,988 calls; `host-arms.yml` checks it and greps the summary
+and three rows; `public-matrix-bin.test.ts` pins it (56 tests).
