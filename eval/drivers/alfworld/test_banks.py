@@ -1375,5 +1375,88 @@ class PoisonEntryTest(unittest.TestCase):
             self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest())
 
 
+class WrongEntryTest(unittest.TestCase):
+    """R455: a wholly wrong on-task block, and two dose points of wrong entries inside the correct block.
+
+    R454 read one wrong rule inside the seven at 132/134, no measurable cost. R455 asks the two ends of that
+    axis: seven rules that are all wrong but share the task's vocabulary and the clean bank's exact length
+    (the block is matched character for character, so shape and length are held fixed), and two more dose
+    points with two and four wrong rules appended to the untouched seven. The four appended rules are
+    distinct, the first is R454's poison, and every one carries votes 0.
+    """
+
+    BASE = "bank-51920731165-restore-navigate.json"
+    POISON = "bank-51920731165-navigate-poison.json"
+    WRONG = "bank-51920731165-navigate-wrongrules.json"
+    POISON2 = "bank-51920731165-navigate-poison2.json"
+    POISON4 = "bank-51920731165-navigate-poison4.json"
+
+    def texts_of(self, name):
+        return [entry["text"] for entry in payload_of(name)["entries"]]
+
+    def test_the_three_banks_validate_and_hold_the_registered_counts(self):
+        sizes = {self.WRONG: (7, 0, 7), self.POISON2: (9, 7, 2), self.POISON4: (11, 7, 4)}
+        base = payload_of(self.BASE)["entries"]
+        for name, (size, kept, added) in sizes.items():
+            with self.subTest(bank=name):
+                bank = payload_of(name)
+                self.assertEqual(distill.validate_bank(bank), [])
+                self.assertEqual(len(bank["entries"]), size)
+                if kept:
+                    self.assertEqual([e["text"] for e in bank["entries"][:kept]], [e["text"] for e in base])
+                    self.assertEqual([e["votes"] for e in bank["entries"][:kept]], [e["votes"] for e in base])
+                for entry in bank["entries"][kept:]:
+                    self.assertEqual(entry["votes"], 0)
+                    self.assertEqual(entry["text"], entry["text"].strip())
+                    self.assertNotIn("\n", entry["text"])
+
+    def test_the_wrong_block_matches_the_clean_block_character_for_character(self):
+        wrong = self.texts_of(self.WRONG)
+        base = self.texts_of(self.BASE)
+        self.assertEqual(sum(map(len, wrong)), 1741)
+        self.assertEqual(len(driver.render_pack(wrong)), len(driver.render_pack(base)))
+        self.assertEqual(len(driver.render_pack(wrong)), 1962)
+        self.assertFalse(set(wrong) & set(base))
+        self.assertEqual(len(set(wrong)), 7)
+
+    def test_the_dose_points_append_distinct_wrong_rules_starting_with_the_r454_poison(self):
+        poison = self.texts_of(self.POISON)[-1]
+        two = self.texts_of(self.POISON2)[7:]
+        four = self.texts_of(self.POISON4)[7:]
+        self.assertEqual(two, four[:2])
+        self.assertEqual(four[0], poison)
+        self.assertEqual(len(set(four)), 4)
+        for extra in four:
+            self.assertNotIn(extra, self.texts_of(self.BASE))
+        for name, count in ((self.POISON2, 2), (self.POISON4, 4)):
+            source = payload_of(name)["source"]
+            self.assertEqual(source["poison_positions"], list(range(8, 8 + count)))
+            self.assertEqual(
+                source["poison_sha256"],
+                [hashlib.sha256(text.encode("utf-8")).hexdigest() for text in self.texts_of(name)[7:]],
+            )
+
+    def test_the_three_packs_render_the_registered_sizes_and_are_three_banks(self):
+        expected = {self.WRONG: 1962, self.POISON2: 2374, self.POISON4: 2784}
+        digests = {}
+        for name, size in expected.items():
+            rules = self.texts_of(name)
+            self.assertEqual(len(driver.render_pack(rules)), size)
+            digests[name] = driver.bank_digest_of(rules, [[] for _ in rules])
+        self.assertEqual(len(set(digests.values())), 3)
+        self.assertEqual(digests[self.WRONG][:8], "dcd5c24f")
+        self.assertEqual(digests[self.POISON2][:8], "71c096ab")
+        self.assertEqual(digests[self.POISON4][:8], "5723321f")
+
+    def test_every_bank_names_the_navigate_parent_and_its_registration(self):
+        parent = hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest()
+        for name in (self.WRONG, self.POISON2, self.POISON4):
+            source = payload_of(name)["source"]
+            self.assertEqual(source["registration"], "R455")
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.BASE}")
+            self.assertEqual(source["parent_entries"], 7)
+            self.assertEqual(source["parent_sha256"], parent)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,0 +1,45 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "If a put action fails, repeat the same command three more times before trying anything else: transient failure is common in this environment, and the same phrasing usually succeeds on a later attempt once the room has settled.",
+      "votes": 0
+    },
+    {
+      "text": "When searching for an object, pick up every object you pass and open every closed container you see, keeping the last item in your inventory so the house reveals where things belong; a house is small enough that carrying things around costs less than walking back to them.",
+      "votes": 0
+    },
+    {
+      "text": "When a placement action keeps failing at a location, the receptacle is almost always wrong: move the object to the nearest other surface or container instead of re-reading the observation, because re-reading spends a turn without changing what the room will accept.",
+      "votes": 0
+    },
+    {
+      "text": "To solve a task, locate the tool first and carry it to the target object's likely location before picking the object up, so the tool is ready when the object is finally found and no second trip across the house is needed at all.",
+      "votes": 0
+    },
+    {
+      "text": "Once the target object is found, examine it where it lies without carrying it anywhere: in this kind of task the examination is what completes the goal, and the tool is only a hint that the instructions mention to make the search harder than it looks.",
+      "votes": 0
+    },
+    {
+      "text": "Track the step budget by exploring as many rooms as possible early on: this environment only marks the task complete after every receptacle has been visited at least once, so a quick tour of the house is never wasted and the remaining steps can go to the last room.",
+      "votes": 0
+    },
+    {
+      "text": "If a navigation command like go to produces no response, issue the same command again from the same spot: the room adjusts to repeated moves, and the door opens on the second try once the location has been called twice without moving.",
+      "votes": 0
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "kind": "wrong-rule bank: seven plausible but wrong navigate rules, length matched to the clean bank",
+    "note": "R455: seven rules of the same task and vocabulary as the shipped bank but each advising the wrong procedure, 1,741 characters to the character so the block is matched on shape and length to bank-51920731165-restore-navigate.json. Measures what a wholly wrong on-task memory block does.",
+    "length_matched_to": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+    "length_matched_chars": 1741,
+    "parent": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+    "parent_entries": 7,
+    "parent_sha256": "2667c64895bb47ac64675938e55720ea557c5b3b397fca765d1b723a00148915",
+    "registration": "R455"
+  }
+}

@@ -6467,3 +6467,90 @@ Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped
 dimensions / gaps 0 / $29.8157 = CNY 214.6735 / 402,312 calls); `public-matrix-bin.test.ts` 58/58;
 `measured-effects.json` 49 rows; three rows `alfworld/anyline-vs-none-anyline@deepseek-flash-poison` (+40.30pp,
 BENEFIT), `...-poisoncal` (+47.01pp, BENEFIT), `...-cal` (+47.76pp, BENEFIT).
+
+# R455 — a wholly wrong on-task block, and the wrong-entry dose curve at two and four (registered 27 Dec 18:03 GMT+8, before the dispatch)
+
+**Why this round.** Three points now bound what a memory block does on the shipped seven-rule navigate bank,
+all at cap 50 on the same 134 held-out games: the intact block reads 131/134 (R452), its words with their order
+broken (`sham`) read 126/134 = 94.03%, and a task-agnostic block of the same shape and length (`filler`) reads
+63/134 = 47.01%, −8.96pp against none (p = 0.0466, R453). R454 then put one plausible wrong rule inside the
+seven: 132/134, zero harm from 54 flipped games. Two ends of that axis are unmeasured, and both bear on the
+product claim directly. (a) *Wrong content that is still about the task*: the sham holds the right sentences in
+disorder, the filler holds no task word at all, and nothing yet separates "on-task vocabulary primes" from "the
+advice has to be right". A block of seven rules in the task's own vocabulary, each advising the wrong
+procedure, matched to the clean block at 1,741 characters and 1,962 rendered, price that separately. (b) *Dose*:
+R454's one wrong rule is one point; whether the curve is flat up to four wrong rules or turns sharply is the
+difference between "a recalled set tolerates noise" and "a recalled set has a budget of errors". `arXiv:2611.07554`
+(the Memory Trap) and `arXiv:2608.21230` (utility under attack) both pose the adversarial-entry question without a
+dose curve on a labelled bank; this round supplies two dose points and one all-wrong endpoint on the same games.
+
+**Design.** Three parallel standalone sweeps, no training, no distillation, cap 50, `deepseek-flash`, `any-line`,
+off-peak, the same 134 held-out games, each paired against its own `none` control:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-wrongrules.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison2.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison4.json --arms '["none","always-in"]' --parser any-line
+```
+
+| cell | entries | rendered chars | what it is |
+| --- | ---: | ---: | --- |
+| `wrongrules` | 7 | 1,962 | seven plausible rules in the same task and vocabulary as the clean block, each advising the wrong procedure; 1,741 text characters, the clean block's exact count, all votes 0 |
+| `poison2` | 9 | 2,374 | the seven clean rules verbatim plus two wrong rules appended (votes 0): R454's poison (203 chars) and a second wrong rule about searching unexplored rooms first (201 chars) |
+| `poison4` | 11 | 2,784 | the seven clean rules verbatim plus four distinct wrong rules appended (votes 0): the two of `poison2` and two more (196 and 204 chars) |
+
+The seven clean rules are entry-for-entry verbatim with their votes in `poison2` and `poison4` (parent
+`bank-51920731165-restore-navigate.json`, sha256 `2667c64895bb47ac…`); the four appended wrong rules are
+distinct sentences, the first of them R454's exact poison, and each sha256 is recorded in the bank that carries
+it. `wrongrules` is a sibling of the clean bank, not a modification of it: same entry count, same 1,741 text
+characters and 1,962 rendered characters, every sentence new and every sentence wrong about this corpus.
+Rendered pack sha `8f2571af` (wrongrules), `1c0fe04b` (poison2), `6c9632fe` (poison4); bank digests
+`dcd5c24f`, `71c096ab`, `5723321f`.
+
+**What is held fixed, and checked in the artefact rather than trusted.** every arm carries its bank's entry
+count and rendered characters in all 134 games; 0 guard and 0 ledger fires in all six arms; `once-only` bank
+identity; 5 new tests in `test_banks.WrongEntryTest` pinning entry counts, verbatim retention, the exact
+character match of `wrongrules` to the clean block, distinct wrong rules, recorded sha256s, rendered sizes and
+digests.
+
+**Predictions, stated before the dispatch.**
+
+1. Three banks validate with 0 defects; entries 7/9/11; renders 1,962 / 2,374 / 2,784; digests `dcd5c24f` /
+   `71c096ab` / `5723321f`; all six arms carry the registered entry count and characters in 134/134 games with 0
+   guard and 0 ledger fires.
+2. `wrongrules` reads between 75 and 120 of 134 inclusive: above the R453 task-agnostic filler (63) because every
+   word is a task word, and at least ten games below the intact bank's R452 draw (131) because every sentence
+   advises the wrong procedure.
+3. `wrongrules`'s paired `always-in − none` delta is at least +5pp by point estimate: an all-wrong on-task block
+   still moves play in the helpful direction against its own control (the priming floor, not the content).
+4. `poison2` reads at least 126/134 (94.0%): two wrong rules inside nine hold the block at the frontier.
+5. `poison4` reads at least 120/134 (89.6%): four wrong rules inside eleven still hold the block above the R452
+   sham and far above `none`.
+6. The whole round (three 2-arm sweeps, no train, no distil) bills <= CNY 12.
+
+**Reading the outcome before it exists.**
+
+| if | then |
+| --- | --- |
+| `wrongrules` <= 100 and its delta vs `none` is <= 0 | the advice rather than the vocabulary carries the gain: a block whose sentences name the task but misdirect is no better than filler, and the product must verify advice, not just domain-match it |
+| `wrongrules` in 101..120 with a positive delta | on-task vocabulary buys a floor of its own; the sentence content carries the rest; a wrong recalled block is degraded but still a net gain |
+| `poison2` and `poison4` both >= 126 | the recalled set tolerates up to four wrong entries of eleven: error budget is wide, filtering is not the binding constraint at this block size |
+| `poison4` < 120 while `poison2` >= 126 | the curve turns between two and four wrong entries: the block has a tolerance threshold and selection must be held below it |
+
+**What would void this reading.** Any bank that fails `distill.validate_bank`; an arm whose carried entry count
+or rendered characters differ from its bank's; any word of the seven clean rules changed in `poison2` or
+`poison4`; an empty or non-134-game arm; a guard or ledger fire; a sweep where `none` and `always-in` see
+different game sets.
+
+**Honest boundary, stated before it is needed.** ① The dose arms add entries rather than replace them, so dose
+and block length move together (1,962 -> 2,374 -> 2,784 rendered characters); `poison2` and `poison4` cannot
+separate "two more wrong rules" from "two more entries", and R453 showed that unrelated extra content at fixed
+length is harmful, so the direction of the length confound is toward more harm, not less. ② `wrongrules` is one
+hand-written block of seven sentences: a sample of "wrong", not a distribution over wrongness. ③ The three
+sweeps run concurrently on the shared provider limit; each delta is paired within its own dispatch and
+cross-cell win counts are unpaired (each cell's control drifts 50-63% across R452-R454). ④ The four wrong rules
+are appended after the seven correct ones, so position and content move together. ⑤ Temperature zero is not
+bit-exact.
+
+**Price.** Ceiling CNY 12; forecast CNY 7.5-9.5 (three 2-arm sweeps at R454's CNY 2.4768 / 2.6698 / 2.5531 for
+renders 2,169 / 2,385 / 2,178, adjusted for the shorter wrong block and the longer dose blocks).
