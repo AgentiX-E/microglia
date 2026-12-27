@@ -7441,3 +7441,88 @@ placing a threshold needs replicates, not more single draws on the same size.
 **CNY 17.2325** ($2.3934, 48,711 calls); cumulative success-record spend **CNY 365.4040**; cash including the
 R434 failed dispatch **CNY 368.2321**.
 
+# R463 — the visible four, ablated: the 0/3 swap (drop the lowest-voted rule 6) and the failure-diagnosis rule dropped (registered 28 Dec 03:12 GMT+8, before the dispatch)
+
+**Why this round.** R458 split the seven navigate rules by what cortex's BM25 ever returns in a top three: the
+visible four (entries 0, 2, 3, 6; 1,122 characters) read 133/134 = 99.25% and the never-returned three (1, 4,
+5; 1,033) read 113/134 = 84.33%. R459's width-two pick and R461's width-three pick are triples drawn from those
+four: the width-three pick is {0, 2, 6} on 110 games, {3, 2, 6} on 12, {6, 3, 2} on 6 and {6, 0, 2} on 6, i.e.
+it always leaves out 0 or 3 and reads 132/134. Two of the four leave-one-out triples of the visible block have
+never been run alone: dropping the lowest-voted rule (entry 6, votes 2 — the rule the picks spend their third
+slot on), and dropping the failure-diagnosis rule (entry 2, votes 13 — the rule R458/R459 named as the missing
+ingredient of the single-pick arm). The first triple is the **0/3 swap**: every pick that leaves out 0 or 3 is
+this triple with entry 6 standing in for the missing rule, so if entry 6 is the weakest of the four, the swap
+reads level with `seen4`'s 133 at the width-three length. No training, no distillation.
+
+**Design.** Two parallel standalone 2-arm sweeps, cap 50, `deepseek-flash`, `any-line`, off-peak, the same 134
+held-out games, each arm paired within its own dispatch:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-minus6.json \
+  --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-minus2.json \
+  --arms '["none","always-in"]' --parser any-line
+```
+
+| bank | entries (seven-rule positions) | votes | rendered chars | digest | parent |
+| --- | --- | --- | ---: | --- | --- |
+| `bank-51920731165-navigate-minus6.json` | 0, 2, 3 (1, 3, 4) | 22, 13, 12 | 859 | `45bc9f14…` | `seen4` sha256 `214e36dc…` |
+| `bank-51920731165-navigate-minus2.json` | 0, 3, 6 (1, 4, 7) | 22, 12, 2 | 797 | `0e196c36…` | `seen4` sha256 `214e36dc…` |
+
+Both banks hold three of the four R458 visible entries byte for byte in the parent's order and votes, carry
+schema `microglia.alfworld-bank/1`, `cap` 20, `parent_sha256` of the `seen4` bank, `kept_positions` /
+`parent_positions` / `dropped_position` / `dropped_votes` and `registration` R463; `test_banks.LeaveOneOutTest`
+checks the five facts offline. Both triples have the width-three length (3 entries); `minus6` is the triple
+that every R461 pick is one swap away from (the pick and `minus6` share two entries and their union is the
+four).
+
+**Predictions.** ① Both banks validate with zero defects, three entries each, renders 859 / 797, digests
+`45bc9f14…` / `0e196c36…`, parents `seen4` sha256 `214e36dc…`, and all four arms carry three / zero entries and
+their rendered characters in 134/134 games with zero guard and zero ledger fires. ② `minus6` wins at least
+130/134: dropping the lowest-voted rule does not fall below the width-three pick's 132 by more than the noise
+band. ③ `minus2` wins at most 127/134: dropping the failure-diagnosis rule loses at least five games from
+`seen4`'s 133. ④ Both arms' paired delta vs their own `none` is at least +25pp and the 95% CI excludes 0.
+⑤ The two sweeps cost at most CNY 7 (forecast CNY 4.8–5.8; R462's one two-arm sweep paid CNY 2.65–2.69).
+
+**Bounds.** ① At n = 134 the paired MDE is ~16pp against `none` and ~4–5pp against a bank, so a single-game
+difference is inside the noise floor; the two predictions are directional and ordinal, not exact reads. ②
+These are three-entry banks rendered in the parent's order (not the per-game ranked order of a fixture): the
+comparison against R458's `seen4` and R461's pick is across dispatches, where the same bank has moved two games
+before. ③ Neither arm is length-matched to `seen4` (859 and 797 vs 1,122 characters): a difference confounds
+one entry dropped with ~260–325 characters removed. ④ Temperature zero is not bit-exact. ⑤ The two sweeps
+share the provider limit and run in the same dispatch window.
+
+**Price.** Ceiling CNY 7; forecast CNY 4.8–5.8.
+
+
+# R464 — the nine-wrong dose, replicated: the same R462 bank asked a second time (registered 28 Dec 03:12 GMT+8, before the dispatch)
+
+**Why this round.** R462 read the dose points nine, eleven and twelve (three new banks) and a replicate of the
+R460 `poison10` bank (unchanged) as 124, 126, 128 and 127; `poison10` had read 123 in R460 on the same 134
+games, a four-game spread on one unchanged bank. The ten-wrong dip therefore did not reproduce — the dose
+curve from eight to thirteen reads 131, 124, 123/127, 126, 128, 126 — and the lowest point of that plateau is
+the nine-wrong bank's 124. A single draw cannot separate a nine-wrong step from the day-to-day spread a
+replicate already showed on the ten-wrong bank. This round repeats the unchanged R462 nine-wrong bank in a
+fresh dispatch: same bank bytes (16 entries, 3,867 characters, digest `286c5c0e…`), same 134 held-out games,
+same parser and cap, no training, no distillation.
+
+**Design.** One standalone 2-arm sweep, cap 50, `deepseek-flash`, `any-line`, off-peak:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison9.json \
+  --arms '["none","always-in"]' --parser any-line
+```
+
+**Predictions.** ① The unchanged bank drives both arms with 16 / 0 entries and 3,867 / 0 rendered characters in
+134/134 games, digest `286c5c0e…`, zero guard and zero ledger fires. ② The replicate reads 120–128 wins (within
+four games of the 124 R462 read): the nine-wrong plateau holds. ③ Its harm share stays between 1.5% and 6.5%
+(R462: 3.88%, 5/129). ④ Its paired delta vs its own `none` is at least +25pp and the 95% CI excludes 0. ⑤ The
+sweep costs at most CNY 4 (forecast CNY 2.2–3.2; R462's `poison9` sweep paid CNY 2.6525).
+
+**Bounds.** ① n = 134 with a ~16pp paired MDE against `none`: the replicate bounds the same-bank spread for
+one dose point only, not the whole curve. ② `none` is a fresh draw in this dispatch (~52–57% historically):
+the paired delta is read within the dispatch. ③ Temperature zero is not bit-exact. ④ The sweep shares the
+provider limit with R463. ⑤ The bank is not re-derived; it is the committed R462 file, byte for byte.
+
+**Price.** Ceiling CNY 4; forecast CNY 2.2–3.2.
+

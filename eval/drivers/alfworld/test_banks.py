@@ -1867,5 +1867,82 @@ class DoseMiddleTest(unittest.TestCase):
             self.assertIn(f"plus {dose} wrong rules", source["kind"])
 
 
+class LeaveOneOutTest(unittest.TestCase):
+    """R463: the four visible navigate rules minus one, at the three-entry width the R461 pick carries.
+
+    R458 showed the four entries cortex returns in a top three carry the whole block's gain (133/134 against
+    113/134 for the three it never returns). R461's top-three pick carries three of those four and reads
+    132/134, one game behind. Two of the four leave-one-out triples were never run alone: dropping the
+    lowest-voted rule (entry 6, votes 2: the 0/3 swap — every pick that leaves out 0 or 3 is this triple with
+    entry 6 in its place) and dropping the failure-diagnosis rule (entry 2, votes 13). The two banks hold
+    those triples byte for byte from the R458 parent with their votes.
+    """
+
+    SEEN = "bank-51920731165-navigate-seen4.json"
+    MINUS6 = "bank-51920731165-navigate-minus6.json"
+    MINUS2 = "bank-51920731165-navigate-minus2.json"
+    PICK = "packs-cortex-navigate-r461-k3.json"
+    PACK_BANK = "bank-51920731165-navigate-packs.json"
+
+    def test_both_banks_validate_and_are_three_subsets_of_the_visible_four(self):
+        seen = payload_of(self.SEEN)["entries"]
+        for name in (self.MINUS6, self.MINUS2):
+            payload = payload_of(name)
+            self.assertEqual(distill.validate_bank(payload), [])
+            entries = payload["entries"]
+            self.assertEqual(len(entries), 3)
+            self.assertEqual(payload["cap"], 20)
+            self.assertTrue(all(entry in seen for entry in entries))
+        self.assertEqual({e["text"] for e in payload_of(self.MINUS6)["entries"]} - {e["text"] for e in payload_of(self.MINUS2)["entries"]}, {payload_of(self.SEEN)["entries"][1]["text"]})
+        self.assertEqual({e["text"] for e in payload_of(self.MINUS2)["entries"]} - {e["text"] for e in payload_of(self.MINUS6)["entries"]}, {payload_of(self.SEEN)["entries"][3]["text"]})
+
+    def test_each_bank_is_the_parent_minus_exactly_one_entry(self):
+        seen = payload_of(self.SEEN)["entries"]
+        for name, dropped in ((self.MINUS6, 3), (self.MINUS2, 1)):
+            entries = payload_of(name)["entries"]
+            self.assertEqual(entries, [entry for index, entry in enumerate(seen) if index != dropped])
+
+    def test_the_two_banks_render_the_registered_sizes_and_are_two_banks(self):
+        digests = set()
+        for name, chars, digest in ((self.MINUS6, 859, "45bc9f14"), (self.MINUS2, 797, "0e196c36")):
+            texts = [entry["text"] for entry in payload_of(name)["entries"]]
+            self.assertEqual(len(driver.render_pack(texts)), chars)
+            computed = driver.bank_digest_of(texts, [[] for _ in texts])
+            self.assertEqual(computed[:8], digest)
+            digests.add(computed)
+        self.assertEqual(len(digests), 2)
+
+    def test_each_bank_records_its_positions_votes_and_parent_sha(self):
+        parent = hashlib.sha256((BANKS / self.SEEN).read_bytes()).hexdigest()
+        for name, dropped, kept_positions, parent_positions, kept_votes in (
+            (self.MINUS6, 7, [1, 3, 4], [1, 2, 3], [22, 13, 12]),
+            (self.MINUS2, 3, [1, 4, 7], [1, 3, 4], [22, 12, 2]),
+        ):
+            source = payload_of(name)["source"]
+            self.assertEqual(source["registration"], "R463")
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.SEEN}")
+            self.assertEqual(source["parent_entries"], 4)
+            self.assertEqual(source["parent_sha256"], parent)
+            self.assertEqual(source["dropped_position"], dropped)
+            self.assertEqual(source["kept_positions"], kept_positions)
+            self.assertEqual(source["parent_positions"], parent_positions)
+            self.assertEqual(source["kept_votes"], kept_votes)
+            self.assertIn(f"position {dropped}", source["kind"])
+
+    def test_every_r461_pick_is_the_minus6_triple_with_entry_6_swapped_for_the_missing_rule(self):
+        pack_bank = payload_of(self.PACK_BANK)["entries"]
+        minus6 = [entry["text"] for entry in payload_of(self.MINUS6)["entries"]]
+        seen = {entry["text"] for entry in payload_of(self.SEEN)["entries"]}
+        fixture = json.loads((BANKS.parent / self.PICK).read_text(encoding="utf-8"))
+        self.assertEqual(len(fixture["games"]), 134)
+        for game in fixture["games"]:
+            self.assertEqual(len(game["entries"]), 3)
+            picked = [pack_bank[index]["text"] for index in game["entries"]]
+            self.assertTrue(set(picked) <= seen)
+            self.assertNotEqual(picked, minus6)
+            self.assertEqual(len(set(picked) & set(minus6)), 2)
+            self.assertEqual(set(picked) | set(minus6), seen)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

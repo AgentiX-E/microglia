@@ -1,0 +1,44 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "If a put action fails, retry the same action once before trying alternate phrasings; if standard \"put\" commands fail, use \"move <object> to <location>\" to place it.",
+      "votes": 22
+    },
+    {
+      "text": "When a placement action repeatedly fails at a location, stop retrying and diagnose the cause (e.g., wrong receptacle type, closed container, or incorrect verb) before spending more steps; if the cause cannot be resolved quickly, try the alternate placement verb once and then move on to complete the remaining task steps.",
+      "votes": 13
+    },
+    {
+      "text": "To solve a task, first identify the target object and the tool (e.g., desklamp) needed, then search likely locations for the target object before searching for the tool.",
+      "votes": 12
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "dropped_position": 7,
+    "dropped_votes": 2,
+    "kept_positions": [
+      1,
+      3,
+      4
+    ],
+    "kept_votes": [
+      22,
+      13,
+      12
+    ],
+    "kind": "leave-one-out of the four-rule visible block: the three that remain when the rule at seven-rule position 7 is dropped",
+    "note": "R463: three of the four R458 visible rules byte for byte in the same order and votes, the fourth dropped. Parent positions kept [1, 2, 3] of four; the arm shows three entries on every game, the width the R461 pick carried.",
+    "parent": "eval/drivers/alfworld/banks/bank-51920731165-navigate-seen4.json",
+    "parent_entries": 4,
+    "parent_positions": [
+      1,
+      2,
+      3
+    ],
+    "parent_sha256": "214e36dce9aea2f3c7256315905821a5ccf771d2c7d291d14b222c9d9d23a35a",
+    "registration": "R463"
+  }
+}
