@@ -5609,3 +5609,58 @@ is the one the sweep can state). ② The statepair sweep turns guard and ledger 
 isolates the bank under the stack and not the stack's own contribution against the bank without it; R443's
 133/134 differs from it in both the dispatch and the flags. ③ The kind tags are a design input fixed before
 the run. ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the repository, no skipped tests.
+
+
+# R448 — the 2x4 attribution of the state-conditioned repair on the seven-rule navigate bank, and the second draw of 134/134
+
+**Registered** 27 Dec, before the dispatches. R447 closed the last held-out game with the seven-rule navigate
+bank under `--guard-commandless --state-ledger` (134/134 = 100%), but both halves of that repair were switched
+on together in both arms, so the round could say neither what each half does on its own nor whether the repair
+would also lift an agent with no bank at all. R448 reads the whole 2 x 4 grid in four parallel standalone
+sweeps over the same 134 held-out games and the same seven-entry, 1,962-character navigate bank:
+
+| sweep | harness flags | bank arm | control arm |
+| --- | --- | --- | --- |
+| `plain` | none | `always-in@anyline` | `none@anyline` |
+| `guard` | `--guard-commandless` | `always-in@anyline+guard` | `none@anyline+guard` |
+| `ledger` | `--state-ledger` | `always-in@anyline+ledger` | `none@anyline+ledger` |
+| `both` | `--guard-commandless --state-ledger` | `always-in@anyline+guard+ledger` | `none@anyline+guard+ledger` |
+
+Each sweep is one dispatch: no training, no distillation, cap 20, identity substring, `deepseek-flash`,
+`any-line`, cap 50, off-peak. `both` is a second draw of R447's statepair cell; `plain` is a same-window
+re-baseline of R443's navigate frontier (133/134). Read together the four sweeps give the bank effect at each
+of four repair levels (bank minus its own `none`), the repair's effect on the bare agent and on the bank
+(cross-dispatch), and the difference-in-differences interaction.
+
+**Design.** Four parallel standalone sweeps:
+
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line --guard-commandless`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line --state-ledger`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line --guard-commandless --state-ledger`
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | the `plain` sweep carries `none@anyline` and `always-in@anyline`, the seven-entry 1,962-character pack in all 134 treatment games, and zero guard and ledger fires | any label, pack or fire differs |
+| 2 | `plain` treatment reads >= 132/134 (replicates the 133/134 navigate frontier within one win) | <= 131/134 |
+| 3 | `plain` paired delta >= +38 pp with its 95% CI excluding 0 and harm <= 2.5% | delta < +38 pp, CI covers 0, or harm > 2.5% |
+| 4 | the `guard` sweep carries `none@anyline+guard` and `always-in@anyline+guard`, the 1,962-character pack in all 134 treatment games, >= 1 guard fire in the treatment arm and 0 ledger fires in both arms | any label, pack or fire differs |
+| 5 | the `ledger` sweep carries `none@anyline+ledger` and `always-in@anyline+ledger`, the 1,962-character pack in all 134 treatment games, >= 1 ledger fire in the treatment arm and 0 guard fires in both arms | any label, pack or fire differs |
+| 6 | the `both` sweep carries `none@anyline+guard+ledger` and `always-in@anyline+guard+ledger`, the 1,962-character pack in all 134 treatment games, and >= 1 guard and >= 1 ledger fire in the treatment arm | any label, pack or fire differs |
+| 7 | `both` treatment reads >= 132/134 (a second draw of the 134/134 cell replicates within two games) | <= 131/134 |
+| 8 | `guard` and `ledger` each read >= 132/134 on their own, and at least one of the two reads below 134/134 (no single half alone solves every held-out game) | either < 132/134 or both = 134/134 |
+| 9 | on the bare agent the repair does not beat plain: `none@anyline+guard+ledger` minus `none@anyline` <= +1 game | >= +2 games |
+| 10 | the whole round (four 2-arm sweeps, no train, no distil) bills <= CNY 12 | > CNY 12 |
+
+**What it cannot say.** ① The four sweeps run concurrently; each paired delta is within its own dispatch and
+the repair's effect on the bank (`both` minus `plain`) and the difference-in-differences are cross-dispatch and
+unpaired, so their intervals are reported as the conservative sum of the two paired standard errors (normal
+approximation). ② `guard` and `ledger` fire on different turns (a commandless reply vs a turn whose command
+moved nothing); a game can carry both, and no decomposition of a fired turn's causal effect is attempted.
+③ Bank order is fixed; no order effect is isolated. ④ Temperature zero is not bit-exact. ⑤ No keys/PAT in the
+repository, no skipped tests.
+
+**Ceiling.** <= CNY 12 (forecast CNY 9.2-10.6: four sweeps of two arms over 134 games at R447's per-sweep
+price of CNY 2.46-2.53).
