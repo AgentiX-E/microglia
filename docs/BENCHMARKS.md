@@ -3820,3 +3820,44 @@ rate at 57% of the prompt length with zero harm, and win puttwo 16/17 where the 
 4/6 predictions confirmed (3 and 5 refuted: `unseen3` read 113, not >= 124; the halves differ by 20 games, not
 <= 8). `poc-public-matrix-r458.json` (9 arms / 61 contrasts / 56 cards / QCRI 70/70 / $30.6105 = CNY 220.396 /
 418,074 calls); `measured-effects.json` 59 rows.
+
+
+## R459 - cortex's BM25 at width two: 131/134 = 97.76%, level with the whole block in the same dispatch
+
+One 3-arm sweep on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no training;
+pre-registration `552ac45c`, CI `52124959123`, run `52127142896`, 9,378 calls, $0.4547 = CNY 3.2738):
+
+| arm (entries / chars) | wins | rate | delta vs none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `packs@cortex-bm25-k2+anyline` (2 / 681 mean) | **131 / 134** | **97.76%** | +44.03pp [35.82, 52.24] | 0.0 / 16.33pp | 0.80% (1/125) |
+| `always-in@anyline` (7 / 1,962) | **131 / 134** | **97.76%** | +44.03pp [35.07, 52.24] | 0.0 / 16.33pp | 0.78% (1/128) |
+
+Own `none` control 72/134 = 53.73%. Paired `packs` vs `always-in`: exactly level, 0.00pp [−2.99, +2.99],
+p = 1.0, MDE 4.18pp, 2 + 2 discordant games — `UNRESOLVED` / `resolved-null`. The ranked fixture
+(`schema microglia.alfworld-packs/2`, selector `cortex-bm25-k2`, limit 2, 134 games, 268 entries, full 134,
+sha256 `a54c4fbe...`) picks (0, 2) x110, (3, 2) x12, (6, 3) x6 and (6, 0) x6; every head equals R456's single
+pick and every pair lies inside R458's visible four. Two entries at a third of the block's prompt (mean 681.1
+vs 1,962 chars) hold the block's rate with zero-harm level (0.80%). By kind the two arms differ only at heat
+(23/23 vs 21/23) and puttwo (14/17 vs 16/17). 5/5 predictions confirmed. `poc-public-matrix-r459.json` (9 arms
+/ 62 contrasts / 55 cards / QCRI 71/71 / $30.2704 = CNY 217.9473 / 411,690 calls); `measured-effects.json`
+64 rows.
+
+## R460 - the wrong-entry dose beyond seven: 131 / 123 / 126 of 134, a shallow non-monotone dip at ten
+
+Three parallel 2-arm sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no
+training; pre-registration `552ac45c`, CI `52124959123`, runs `52126996966` / `52127045037` / `52127100711`,
+22,257 calls, $1.1153 = CNY 8.0302):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `poison8` (15 / 3,639; seven clean + 8 wrong) | **131 / 134** | **97.76%** | +47.01pp [38.81, 55.22] | 0.0 / 16.60pp | 0.00% (0/128) |
+| `poison10` (17 / 4,092; seven clean + 10 wrong) | **123 / 134** | **91.79%** | +35.82pp [26.12, 45.52] | 0.0 / 16.20pp | 4.69% (6/128) |
+| `poison13` (20 / 4,782; seven clean + 13 wrong) | **126 / 134** | **94.03%** | +39.55pp [30.60, 48.51] | 0.0 / 16.06pp | 2.34% (3/128) |
+
+Own controls 68/134 (50.75%), 75/134 (55.97%), 73/134 (54.48%). Bank digests `da873f43`, `42e282a1`,
+`37c80950`; the wrong list is one ordered list of thirteen (R457's seven plus six new), all three banks keep
+the clean seven verbatim and stay within the cap of 20. The curve is flat from one wrong entry through eight
+(131/134), dips at ten (123, first harm share above 1%, 5 heavy-rumination games, easy stratum 69/75 vs 75/75)
+and partially recovers at thirteen (126). 4/5 predictions confirmed (3 refuted: `poison10` was registered at
+>= 124 and read 123). `poc-public-matrix-r460.json` (9 arms / 62 contrasts / 57 cards / QCRI 71/71 /
+$30.931 = CNY 222.7036 / 424,569 calls); `measured-effects.json` 64 rows.

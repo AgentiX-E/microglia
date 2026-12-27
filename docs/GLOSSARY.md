@@ -6587,10 +6587,23 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   `fbbe553e` / `a78b3470`). R457: 131/134 = 97.76% each — the curve is flat from one wrong entry to seven.
 - **dose curve (wrong-entry)** - one wrong entry inside the seven (R454, 132/134), two and four (R455,
   132/134 each), five, six and seven (R457, 131/134 each): flat; the collapse is the all-wrong block (R455
-  `wrongrules`, 43/134 = 32.09%). The curve turns on block-level usability, not on a count of wrong entries.
+  `wrongrules`, 43/134 = 32.09%); eight, ten and thirteen wrong entries (R460) read 131, 123 and 126 of
+  134. The curve turns on block-level usability, not on a count of wrong entries.
 - **lexical-visibility partition** - splitting the seven-rule bank by what cortex's BM25 returns in its top
   three over the 134 openings: `seen4` = entries 0, 2, 3, 6 (4 entries, 1,122 chars, digest `f9abd802`);
   `unseen3` = entries 1, 4, 5 (3 entries, 1,033 chars, digest `dd229aef`). R458: 133/134 = 99.25% and
   113/134 = 84.33%.
 - **seen4 / unseen3** - the R458 readings, card tokens and row suffixes (`-seen4`, `-unseen3`); `R457_RECORD`
   and `R458_RECORD` are `poc-public-matrix-r457` and `poc-public-matrix-r458`.
+- **recall@2 / `-recall2`** - cortex's BM25 asked for the top two entries per game (`microglia.alfworld-packs/2`,
+  `limit` 2, selector `cortex-bm25-k2`, fixture `packs-cortex-navigate-r459.json`, 268 entries, pairs (0,2) x110,
+  (3,2) x12, (6,3) x6, (6,0) x6). R459: 131/134 = 97.76%, level with the seven-rule block (0.00pp [−2.99, +2.99],
+  p = 1.0, `resolved-null`).
+- **poison8 / poison10 / poison13 (dose banks)** - the seven clean navigate rules verbatim plus an ordered list
+  of eight, ten or thirteen wrong rules (votes 0; 15/17/20 entries; renders 3,639 / 4,092 / 4,782; digests
+  `da873f43` / `42e282a1` / `37c80950`). R460: 131/134 (97.76%), 123/134 (91.79%), 126/134 (94.03%).
+- **dose curve, beyond parity** - R460 extends the wrong-entry dose past parity with the clean seven: flat
+  through eight wrong entries, a shallow dip at ten (123, harm 4.69%), partial recovery at thirteen (126);
+  still far above the all-wrong block (43/134).
+- **R459_RECORD / R460_RECORD** - `poc-public-matrix-r459` and `poc-public-matrix-r460`; R459's required
+  contrasts include the null `packs@cortex-bm25-k2+anyline` vs `always-in@anyline` pair.

@@ -11431,3 +11431,42 @@ every R456 fixture pick lies in the visible four, the sizes and digests, and the
 `ALFWORLD_R458_SEEN4/UNSEEN3` carry card tokens `seen4`/`unseen3` and suffixes `-seen4`/`-unseen3`;
 `R458_RECORD` inherits every earlier row. `poc-public-matrix-r458.json` holds 9 arms / 61 contrasts / 56 cards /
 QCRI 70/70 / noise 47/8/6 / 60/63 dimensions / gaps 0 / $30.6105 = CNY 220.396 / 418,074 calls.
+
+
+## R459 - the ranked cortex fixture (top two entries)
+
+`alfworld-cortex-packs.ts` gains `PACKS_SCHEMA_RANKED = 'microglia.alfworld-packs/2'` and
+`buildCortexRankedPacks(input)` (refuses `limit < 2` or non-integers): a shared `retrieve(input, limit)`
+asks the same `EmbeddedMemory` store for `limit` picks per game and records `entries` and scores rounded to
+4 decimals; `buildCortexPacks` delegates to `retrieve(input, 1)` and keeps schema `/1`, `registration`
+default `R432` and its 4-field stats, while the ranked builder adds `full` and `entries` to its 6-field stats.
+New types `PacksSource`, `PacksRetrieval`, `RankedPackPick`, `RankedPacksFixture`, `PacksInput`,
+`RankedPacksInput`. The CLI gains `--selector`, `--registration` (default `R432`) and `--limit` (default 1;
+`limit === 1` keeps the single-pick fixture, `> 1` writes the ranked one). Fixture
+`eval/drivers/alfworld/packs-cortex-navigate-r459.json` (schema `/2`, selector `cortex-bm25-k2`, 134 games,
+`with_entry` 134, `empty` 0, `full` 134, 268 entries, sha256 `a54c4fbe...`; pairs (0, 2) x110, (3, 2) x12,
+(6, 3) x6, (6, 0) x6; renders 686 / 691 / 629 / 624 chars, mean 681.1, total 91,270). `agent.py` reads both
+schemas into `by_game: dict[str, tuple[int, ...]]` and renders entries in fixture order; the dispatcher
+pre-flights both. Tests: 7 ranked-builder tests in `alfworld-cortex-packs.test.ts`, 2 loader/arm tests in
+`test_agent.py`, 1 pre-flight test in `test_alf_dispatch.py`, 5 in `test_banks.RecallTwoFixtureTest`. Wiring:
+`ALFWORLD_R459_RECALL2` carries card token `recall2` and suffix `-recall2`; `R459_RECORD` inherits every
+earlier row and its required contrasts include the null `packs@cortex-bm25-k2+anyline->always-in@anyline`;
+the check chain and `host-arms.yml` recompute the fixture and the record. `poc-public-matrix-r459.json` holds
+9 arms / 62 contrasts / 55 cards / QCRI 71/71 / noise 47/8/7 / 60/63 dimensions / gaps 0 / $30.2704 =
+CNY 217.9473 / 411,690 calls. `README.md`'s eval layer moved from 147,188 to 147,323 lines
+(`poc-coupling.json`).
+
+## R460 - the dose banks beyond seven
+
+Three new bank files `bank-51920731165-navigate-poison8.json` (15 entries, render 3,639, digest `da873f43`),
+`-poison10.json` (17, 4,092, `42e282a1`) and `-poison13.json` (20, 4,782, `37c80950`): the seven clean
+navigate rules verbatim with their votes plus one ordered wrong list of thirteen (R457's seven followed by six
+new rules), all distinct and disjoint from the clean text; provenance records `parent` (sha256
+`2667c64895bb47ac...`), `parent_entries: 7`, `poison_positions`, `poison_sha256` and `registration: R460`;
+all within the cap of 20. Five tests in `test_banks.DoseBeyondTest` pin counts, the verbatim clean prefix,
+the ordered wrong list, the appended sha256 list, renders and digests. Readings
+`ALFWORLD_R460_POISON8/10/13` carry tokens `poison8`/`poison10`/`poison13` and suffixes `-poison8`/
+`-poison10`/`-poison13`; `R460_RECORD` inherits every earlier row. `poc-public-matrix-r460.json` holds 9 arms
+/ 62 contrasts / 57 cards / QCRI 71/71 / noise 48/8/6 / 60/63 dimensions / gaps 0 / $30.931 = CNY 222.7036 /
+424,569 calls; `measured-effects.json` carries 64 rows (five added: poison8/10/13 and the two R459 packs
+contrasts).

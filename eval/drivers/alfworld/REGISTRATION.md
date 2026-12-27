@@ -7110,3 +7110,114 @@ this round extends the R454/R455/R457 poison series, not the `wrongrules` all-wr
 
 **Price.** Ceiling CNY 13; forecast CNY 8.5–11 (R457's three sweeps over 2,985–3,419 characters paid CNY
 2.5301 / 2.6417 / 2.5834 each; these three carry 1–1.4× the characters).
+
+
+## R459 readback (run 52127142896, commit 6fd93998, 27 Dec 23:03→23:52 GMT+8) — cortex's top two BM25 entries read 131/134 = 97.76%, level with the seven-rule block in the same dispatch (0.00pp [−2.99, +2.99], p = 1.0, resolved null) (5/5 predictions confirmed)
+
+One 3-arm standalone sweep under the pre-registration (`552ac45c`, fixed README layer table `6fd93998`, ci
+`52124959123` success 23:01:57), all success, no failed job, no training, no distillation; **9,378 calls,
+$0.4547 = CNY 3.2738** at off-peak; cache hit 91.91%, over the 134 held-out games (`deepseek-flash`,
+`any-line`, cap 50):
+
+| arm (entries / rendered chars) | wins | rate | paired delta vs `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `packs@cortex-bm25-k2+anyline` (2 / 681 mean; 624–691) | **131/134** | **97.76%** | +44.03pp [35.82, 52.24] | 0.0 / 16.33pp | 60 / 1 | 0.80% (1/125) | 9,378 / $0.4547 (CNY 3.2738) |
+| `always-in@anyline` (7 / 1,962) | **131/134** | **97.76%** | +44.03pp [35.07, 52.24] | 0.0 / 16.33pp | 60 / 1 | 0.78% (1/128) | same sweep |
+
+Own `none` control 72/134 = 53.73%. Paired `packs` vs `always-in`: **0.00pp [−2.99, +2.99], p = 1.0,
+MDE 4.18pp**, discordant 2 / 2, harm 2.60% (2/77), helped 2/77, engagement 77/134 — verdict UNRESOLVED,
+noise state `resolved-null`. Every arm carries its registered counts in 134/134 games (2 entries per game for
+`packs`, 7 and 1,962 characters for `always-in`, 0 for `none`), fixture sha256
+`a54c4fbe142a8e1244f1c1edd92e8e90315bcc82c52384a309003e92fd562217`, zero guard and zero ledger fires in all
+three arms. Pairs (0, 2) on 110 games, (3, 2) on 12, (6, 3) on 6, (6, 0) on 6; renders 686 / 691 / 629 / 624
+(mean 681.1, total 91,270 characters); every head equals R456's single pick (0 / 3 / 6 at 110 / 12 / 12), the
+second entry is entry 2 in 122 of 134 games and every pair lies inside R458's visible four {0, 2, 3, 6}.
+
+By kind (arm vs own none): `packs` clean 31/31 vs 15/31, put 24/24 vs 4/24, heat 23/23 vs 18/23, cool 21/21
+vs 13/21, examine 18/18 vs 16/18, puttwo 14/17 vs 6/17; `always-in` clean 31/31 vs 15/31, put 24/24 vs 4/24,
+heat 21/23 vs 18/23, cool 21/21 vs 13/21, examine 18/18 vs 16/18, puttwo 16/17 vs 6/17. Strata (hard/easy):
+both 60/62 vs 0/62 and 71/72 vs 72/72. Rumination per game: `packs` 4.13 (0 heavy) vs 11.47 (13 heavy);
+`always-in` 3.79 (0 heavy) vs 11.47 (13 heavy). Refusals per call: `packs` 0.1406 vs 0.2377; `always-in`
+0.1349 vs 0.2377. Recovered actions: `packs` 61 vs 274; `always-in` 49 vs 274.
+
+**Predictions, graded (5/5 confirmed).** 1 **confirmed**: fixture holds 134 games at 2 entries each (268
+entries) and recomputes to itself; arms carry 2 / 7 / 0 entries over 134/134 games with zero guard and zero
+ledger fires. 2 **confirmed**: `packs` 131 >= 130. 3 **confirmed**: `packs` vs `always-in` sits within ±3
+games (0 games, 0.00pp >= −2.24pp). 4 **confirmed**: both deltas >= +35pp with CI excluding 0 (+44.03pp
+each). 5 **confirmed**: CNY 3.2738 <= 6.
+
+**Adjudication.** Asking the same store for its top two entries brings cortex's arm to **131/134 = 97.76%**
+— exactly the whole seven-rule block read in the same dispatch, a paired gap of 0.00pp with a 4.18pp MDE, so
+the two are tied within the noise floor (R456's width-one pick read 128/134 and −2.99pp against the block;
+the second entry closes that gap entirely). The gain is bought at a third of the block's prompt: mean 681
+characters against 1,962. Per kind the two arms differ only at heat (packs 23/23, block 21/23, +2) and puttwo
+(packs 14/17, block 16/17, −2): the second rule is entry 2 on 122 games — R458's missing puttwo ingredient —
+yet under cortex's own pairs puttwo still loses one game against the block while heat gains two.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R459 ranked fixture + loader/pre-flight tests + prereg `552ac45c` -> README layer fix `6fd93998` -> ci `52124959123` success 23:01:57 | **done** | — | CNY 0 |
+| R459 3-arm sweep (run `52127142896`) | **done** 23:51:22 | — | CNY 3.2738 |
+| R459 readback + matrix r459 + 70 tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: width curve at three and four (cortex top-3 / top-4 against `seen4` 133/134) | not yet | 0.5-1 day | CNY 3-8 |
+
+**Cost.** This round's R459 branch paid **CNY 3.2738** ($0.4547); the round (R459 + R460) paid **CNY 11.3040**
+($1.57, 31,635 calls); cumulative success-record spend **CNY 348.1715**; cash including the R434 failed
+dispatch **CNY 350.9996**.
+
+
+## R460 readback (three parallel sweeps: runs 52126996966 / 52127045037 / 52127100711, commit 6fd93998, 27 Dec 23:02→23:39 GMT+8) — eight wrong rules stay at 131/134 = 97.76%, ten dip to 123/134 = 91.79%, thirteen read 126/134 = 94.03%: a shallow non-monotone dip, not a threshold (4/5 predictions confirmed, 3 refuted)
+
+Three parallel standalone sweeps under the same pre-registration (`552ac45c`, fixed README layer table
+`6fd93998`, ci `52124959123` success 23:01:57), all success, no failed job, no training, no distillation;
+**22,257 calls, $1.1153 = CNY 8.0302** at off-peak; cache hit 92.39 / 92.54 / 92.67%, over the 134 held-out
+games (`deepseek-flash`, `any-line`, cap 50):
+
+| cell (entries / rendered chars) | wins | rate | paired delta vs its own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `poison8` (15 / 3,639; seven clean + 8 wrong) | **131/134** | **97.76%** | +47.01pp [38.81, 55.22] | 0.0 / 16.60pp | 63 / 0 | 0.00% (0/128) | 7,235 / $0.3614 (CNY 2.6021) |
+| `poison10` (17 / 4,092; seven clean + 10 wrong) | **123/134** | **91.79%** | +35.82pp [26.12, 45.52] | 0.0 / 16.20pp | 54 / 6 | 4.69% (6/128) | 7,575 / $0.3757 (CNY 2.7050) |
+| `poison13` (20 / 4,782; seven clean + 13 wrong) | **126/134** | **94.03%** | +39.55pp [30.60, 48.51] | 0.0 / 16.06pp | 56 / 3 | 2.34% (3/128) | 7,447 / $0.3782 (CNY 2.7230) |
+
+Own `none` controls 68/134 = 50.75%, 75/134 = 55.97%, 73/134 = 54.48%. Every arm carries its bank's
+registered entry count and rendered characters in 134/134 games, digests `da873f430c650b7b` /
+`42e282a1fee974a9` / `37c8095048bbc42a`, six arms zero guard and zero ledger fires. By kind (cell vs own
+none): `poison8` clean 30/31 vs 15/31, put 24/24 vs 1/24, heat 23/23 vs 16/23, cool 21/21 vs 12/21, examine
+18/18 vs 17/18, puttwo 15/17 vs 7/17; `poison10` clean 31/31 vs 15/31, put 22/24 vs 5/24, heat 19/23 vs
+19/23, cool 19/21 vs 14/21, examine 18/18 vs 16/18, puttwo 14/17 vs 6/17; `poison13` clean 31/31 vs 18/31, put
+22/24 vs 5/24, heat 21/23 vs 17/23, cool 21/21 vs 10/21, examine 18/18 vs 18/18, puttwo 13/17 vs 5/17.
+Strata (hard/easy): `poison8` 63/66 vs 0/66 and 68/68 vs 68/68; `poison10` 54/59 vs 0/59 and 69/75 vs 75/75
+(delta −8.00pp); `poison13` 56/61 vs 0/61 and 70/73 vs 73/73 (delta −4.11pp). Rumination per game: 3.48
+(1 heavy) vs 11.46 (15); 4.86 (5) vs 11.17 (13); 4.70 (6) vs 11.60 (19). Refusals per call: 0.1641 vs 0.2448;
+0.1836 vs 0.2405; 0.1773 vs 0.2281. Recovered actions: 46 vs 313; 42 vs 260; 37 vs 271.
+
+**Predictions, graded (4/5 confirmed; 3 refuted).** 1 **confirmed**: three banks validate with 0 defects,
+entries 15 / 17 / 20, renders 3,639 / 4,092 / 4,782, digests `da873f43` / `42e282a1` / `37c80950`, all six
+arms carry the registered counts in 134/134 games with zero guard and zero ledger fires. 2 **confirmed**:
+`poison8` 131 >= 126. 3 **refuted**: `poison10` was registered at >= 124; it read **123**. 4 **confirmed**:
+`poison13` 126 >= 120. 5 **confirmed**: CNY 8.0302 <= 12.
+
+**Adjudication.** Pushing the wrong-entry dose past parity produces a **shallow, non-monotone dip, not a
+threshold**. Eight wrong rules (15 entries, 3,639 characters) read 131/134 with zero harm — identical to the
+flat one-to-seven stretch. Ten wrong rules (17 entries, 4,092 characters) read 123/134 = 91.79%, the first
+dose reading below 131, the first harm share above 1% (4.69%, 6/128), the first easy-stratum loss (69/75 vs
+75/75) and 5 heavy-rumination games; its heat stratum (19/23) equals its own `none` (19/23), the only kind
+with no gain, and puttwo falls back to 14/17. Thirteen wrong rules (20 entries, 4,782 characters) read
+126/134 = 94.03% with 2.34% harm (3/128) and 6 heavy-rumination games — 5 games below the flat 131 but 3
+above `poison10`. All three remain 36–47pp above their own `none` controls and 23+ games above the all-wrong
+block (R455 `wrongrules`, 43/134 = 32.09%): the collapse still belongs to the **absence** of clean rules, not
+to their dilution. At n = 134 and a ~16pp MDE the ten-wrong dip (11.2pp below `poison8` at 15 entries, 820
+characters shorter) is not itself resolved — the honest statement is "no turn through eight, a dip at ten
+that needs replicates, partial recovery at thirteen". The blocked shape now to place it: dose 9, 11 and 12
+(three parallel sweeps, ¥8–12, 0.5 day) plus a replicate of `poison10`.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R460 three dose banks + `test_banks.DoseBeyondTest` 5 tests (888 Python tests green) + prereg `552ac45c` -> ci `52124959123` success 23:01:57 | **done** | — | CNY 0 |
+| R460 three parallel sweeps (runs `52126996966` / `52127045037` / `52127100711`) | **done** 23:39:23 | — | CNY 8.0302 |
+| R460 readback + matrix r460 + 70 tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: dose 9 / 11 / 12 + `poison10` replicate | not yet | 0.5 day | CNY 8-12 |
+
+**Cost.** This round's R460 branch paid **CNY 8.0302** ($1.1153); the round (R459 + R460) paid **CNY 11.3040**
+($1.57, 31,635 calls); cumulative success-record spend **CNY 348.1715**; cash including the R434 failed
+dispatch **CNY 350.9996**.

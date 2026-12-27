@@ -528,6 +528,24 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-unseen3 delta=32.84pp [23.88, 41.79] p=0.0000 mde=15.08pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r458.txt"
           pnpm microglia eval --record poc-public-matrix-r458 | tee "$RUNNER_TEMP/eval-r458.txt"
           grep -qF '[eval] poc-public-matrix-r458 lanes=9 arms=9 contrasts=61 cards=56 qcri=70/70 cost=$30.6105 (CNY 220.396) calls=418074' "$RUNNER_TEMP/eval-r458.txt"
+          # R459: cortex's BM25 at width two, two entries per game from the same kind-tagged bank.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r459
+          pnpm eval:public-matrix -- --record poc-public-matrix-r459 | tee "$RUNNER_TEMP/matrix-r459.txt"
+          grep -qF '[matrix] poc-public-matrix-r459 arms=9 contrasts=62 qcri=71/71 noise=47/8/7 dimensions=60/63 gaps=0 cost=$30.2704 (CNY 217.9473) calls=411690' "$RUNNER_TEMP/matrix-r459.txt"
+          grep -qF 'alfworld/packs-cortex-bm25-k2+anyline-vs-none-anyline@deepseek-flash-recall2 delta=44.03pp [35.82, 52.24] p=0.0000 mde=16.33pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r459.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-recall2 delta=44.03pp [35.07, 52.24] p=0.0000 mde=16.33pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r459.txt"
+          grep -qF 'alfworld/packs-cortex-bm25-k2+anyline-vs-anyline@deepseek-flash-recall2 delta=0.00pp [-2.99, 2.99] p=1.0000 mde=4.18pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r459.txt"
+          pnpm microglia eval --record poc-public-matrix-r459 | tee "$RUNNER_TEMP/eval-r459.txt"
+          grep -qF '[eval] poc-public-matrix-r459 lanes=9 arms=9 contrasts=62 cards=55 qcri=71/71 cost=$30.2704 (CNY 217.9473) calls=411690' "$RUNNER_TEMP/eval-r459.txt"
+          # R460: the wrong-entry dose beyond seven, at eight, ten and thirteen wrong rules.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r460
+          pnpm eval:public-matrix -- --record poc-public-matrix-r460 | tee "$RUNNER_TEMP/matrix-r460.txt"
+          grep -qF '[matrix] poc-public-matrix-r460 arms=9 contrasts=62 qcri=71/71 noise=48/8/6 dimensions=60/63 gaps=0 cost=$30.931 (CNY 222.7036) calls=424569' "$RUNNER_TEMP/matrix-r460.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison8 delta=47.01pp [38.81, 55.22] p=0.0000 mde=16.60pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r460.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison10 delta=35.82pp [26.12, 45.52] p=0.0000 mde=16.20pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r460.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison13 delta=39.55pp [30.60, 48.51] p=0.0000 mde=16.06pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r460.txt"
+          pnpm microglia eval --record poc-public-matrix-r460 | tee "$RUNNER_TEMP/eval-r460.txt"
+          grep -qF '[eval] poc-public-matrix-r460 lanes=9 arms=9 contrasts=62 cards=57 qcri=71/71 cost=$30.931 (CNY 222.7036) calls=424569' "$RUNNER_TEMP/eval-r460.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381
