@@ -5993,3 +5993,82 @@ shrinks the 46 game-level unexplained variance (the wins SD is 1.4) but the pool
 these 134 games and its CI is not the binomial CI of 536 distinct games. ③ Cap 60 is above the environment's
 published 50-step convention. ④ Bank order is fixed. ⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT in the
 repository, no skipped tests.
+
+
+# R451 — the pooled paired analysis across eight draws, and the second-split generalisation sweep
+
+**Registered** 27 Dec 13:32 GMT+8, before the analysis script runs and before the dispatch. R450 pooled the
+draws as sums (repaired cap 50 532/536 vs plain cap 50 531/536) and named the gap: a pooled rate is a sum
+over independent draws, not a paired contrast. Two open items follow from that, and this round closes both
+at once. First, a zero-call analysis that pairs the eight draws game by game (four repaired and four plain
+at cap 50 on the same 134 games) and asks two questions a pooled sum cannot: is the repaired cell
+non-inferior to the plain cell at a three-game margin, and do the two cells agree on most games. Second, the
+first measurement of the seven-rule navigate bank on a split it has never seen: `eval_in_distribution`
+(140 games), where the control is expected to be much higher than 55% and where a rule bank earns its keep
+only if it keeps helping when the tasks are easier.
+
+## Part A — the eight-draw paired pool (zero model calls)
+
+**Inputs.** The per-game arm artefacts of the four plain cap-50 draws (R443 navigate, R444a repro, R448
+plain, R450 plain50d) and the four repaired cap-50 draws (R447 statepair, R448 both, R450 both50a, both50b),
+134 games each (536 game-draws per cell), plus the cap-60 readings (R449 cap60 one plain draw, R449
+bothcap60 and R450 both60b two repaired draws) for a descriptive addendum.
+
+**Method.** For each game g, the repaired rate `p_r(g)` is its wins across the four repaired draws over 4
+and the plain rate `p_p(g)` is its wins across the four plain draws over 4; the paired difference is
+`d(g) = p_r(g) - p_p(g)` and the estimate is the mean of `d(g)` over the 134 games. The 95% CI is a
+game-level bootstrap (10,000 resamples of games, fixed seed `20261227`). The p-value is a within-game
+permutation: in each game the eight draw outcomes are held fixed and four of them are reassigned to the
+repaired cell (all C(8,4) = 70 assignments, enumerated exactly per game, 10,000 Monte Carlo draws of the
+134-game mean under that null, same seed). Non-inferiority is read from the one-sided 95% lower bound of
+the mean paired difference against a margin of three games out of 134 (2.24pp): the repaired cell is
+non-inferior when the lower bound exceeds -3/134. Equivalence at the same margin is a TOST on the 90% CI.
+
+**Predictions (before the run).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| A1 | the per-game counts reproduce the published readings exactly: repaired 532/536, plain 531/536, and the two cap-60 repaired draws 268/268 | any count differs |
+| A2 | the mean paired per-game difference has absolute value < 1.0pp | absolute value >= 1.0pp |
+| A3 | the one-sided 95% lower bound of repaired minus plain exceeds -3/134 (-2.24pp): non-inferior at a three-game margin | lower bound <= -2.24pp |
+| A4 | at least 120 of 134 games have identical win counts in the two cells across their four draws | fewer than 120 agree |
+| A5 | the analysis calls no model and costs CNY 0 | any call |
+
+## Part B — the second-split generalisation sweep (one dispatch)
+
+**Design.** One sweep over `eval_in_distribution` (140 games), `deepseek-flash`, `any-line`, off-peak:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json \
+  --arms '["none","always-in"]' --parser any-line --split eval_in_distribution
+```
+
+The two arms differ in the prompt and in nothing else: same bank (7 rules, 1,962 characters), same
+renderer, same channel, same 50-step cap. No training, no distillation, no flags (the plain cell is the
+published default). The split is a section the corpus publishes (140 games); the join tiles to 140.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| B1 | treatment carries the 7-entry, 1,962-character pack in all 140 games at cap 50, with 0 guard fires and 0 ledger fires in both arms | any label, pack, cap or fire differs |
+| B2 | `always-in` wins >= 126/140 (90.00%) | <= 125/140 |
+| B3 | the paired delta is >= +3pp with its 95% CI excluding 0: the bank still helps where the control is expected to be high | delta < +3pp or the CI covers 0 |
+| B4 | harm share (harmed / diverged) <= 5.0% | > 5.0% |
+| B5 | the sweep (two arms x 140 games, no train, no distil) bills <= CNY 8 | > CNY 8 |
+
+**What it cannot say.** (1) `eval_in_distribution` is in-distribution relative to the corpus's training
+section, not to the bank: the bank was extracted from train transcripts, so the split is unseen by
+extraction, but its task mix is easier and a smaller headroom is expected; a delta smaller than the
+out-of-distribution split's is not a failure of the bank. (2) The two cells are compared within one
+dispatch; the cap-50 repaired-versus-plain question lives in Part A. (3) One sweep is one draw: it bounds
+the in-distribution rate to a few games, not a distribution. (4) The bank's rule order is fixed. (5)
+Temperature zero is not bit-exact. (6) No keys/PAT in the repository, no skipped tests.
+
+**Ceiling.** Part A CNY 0; Part B <= CNY 8 (forecast CNY 4.0-6.5: two arms x 140 games on flash at
+off-peak, in-distribution games expected to terminate earlier than the out-of-distribution split).
+
+**Deliverables.** `eval/drivers/alfworld/pool.py` with `test_pool.py` (floor 95% lines and branches),
+`eval/results/history/alfworld-r451-pool-reading.json`, `eval/results/history/alfworld-r451-indist-reading.json`,
+a matrix record `poc-public-matrix-r451` carrying the in-distribution contrast, the R451 block in
+`REGISTRATION.md`, and the four external docs.
