@@ -6560,3 +6560,23 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **calibrated (clean under the preamble)** - preamble + 7 rules, no poison (8 entries, 2,178 chars, digest
   `63dd9ffd`). R454: 132/134 = 98.51%.
 - **`-poison` / `-poisoncal` / `-cal` row suffixes** - the public-matrix id suffixes of the three R454 rows.
+
+
+## R455 / R456 terms
+
+- **wrongrules block** - a length-matched sibling of the seven-rule navigate bank whose seven sentences are all
+  plausible rules advising the wrong procedure (1,741 text chars, 1,962 rendered, digest `dcd5c24f`). R455:
+  43/134 = 32.09%, −17.16pp against its own `none` — below the R453 filler.
+- **poison2 / poison4 (wrong-entry dose banks)** - the seven clean rules verbatim plus two (9 entries, 2,374
+  chars, digest `71c096ab`) or four (11 entries, 2,784 chars, digest `5723321f`) appended wrong rules, the first
+  of them R454's poison. R455: 132/134 = 98.51% each, zero harm.
+- **wrong-entry dose curve** - one wrong entry inside the seven (R454, 132/134), two (R455, 132/134) and four
+  (R455, 132/134) are flat; the collapse happens when the block as a whole stops supplying a usable procedure
+  (`wrongrules`, 43/134).
+- **kind-tagged sibling** - `bank-51920731165-navigate-packs.json`: the seven clean rules byte for byte with all
+  six task kinds named on every entry (render 1,962, digest `a2773660`), built so cortex's kind-namespaced pool
+  holds all seven for every game.
+- **packsnav (`-packsnav`)** - the R456 reading, card token and row suffix for cortex's one-entry pick over the
+  kind-tagged sibling (fixture `packs-cortex-navigate-r456.json`, picks 0/3/6 at 110/12/12); distinct from R434's
+  `-packs`. R456: 128/134 = 95.52%, −2.99pp [−6.72, +0.00] against the seven-rule block (p = 0.1276).
+- **`-wrongrules` / `-poison2` / `-poison4` row suffixes** - the public-matrix id suffixes of the three R455 rows.

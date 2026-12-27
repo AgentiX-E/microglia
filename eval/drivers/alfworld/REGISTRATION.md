@@ -6627,3 +6627,124 @@ equal-length comparison. ⑤ Temperature zero is not bit-exact.
 
 **Price.** Ceiling CNY 6; forecast CNY 3.6-4.6 (three arms x 134 games at R453's measured CNY 4.4273 for the
 same shape, the packs arm's one-entry prompt slightly shorter).
+
+## R455 readback (three parallel sweeps: runs 52097859224 / 52097890147 / 52097918176, commit 7f9e731d, 27 Dec 18:54→19:47 GMT+8) — a wholly wrong on-task block reads 43/134 = 32.09%, 17.16pp below its own control and below the filler; two and four wrong entries appended to the seven read 132/134 each (4/6 predictions confirmed, 2 refuted)
+
+**What happened to the preregistration first.** The R455 preregistration was pushed as commit `1cd5ed19` at 18:03
+GMT+8; its ci run `52092179435` was **cancelled at 1,205 s**, five seconds past the job's 20-minute
+`timeout-minutes`, because the runner that evening was about 30% slower than the one the previous round ran on
+(the same "Tests with coverage gates" step took 786 s against 600 s the round before). The ci job limit is now 35
+minutes (commit `7f9e731d`), and that commit carried the R456 preregistration as well; ci `52095595047` read
+**success** at 18:53:57 GMT+8, and the four sweeps were dispatched at 18:54:23-18:55:14. The registration text
+above was not edited after the fact: it is the text committed at 18:03, and the missed threshold was a runner
+clock, not a reading.
+
+Three parallel standalone sweeps (all success, 8 arm slices and every pre-flight job green in each; no training,
+no distillation; **34,401 calls in the whole round**, of which these three sweeps are 25,027 calls, **$1.2464 =
+CNY 8.9741** at off-peak; cache hit 92.60 / 92.07 / 92.27%) over the 134 held-out games (`deepseek-flash`,
+`any-line`, cap 50):
+
+| cell (entries / rendered chars) | wins | rate | paired delta vs its own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `wrongrules` (7 / 1,962; all seven wrong, length matched) | **43/134** | **32.09%** | **−17.16pp** [−25.37, −8.96] | 0.0 / 12.37pp | 6 / 29 | 22.48% (29/129) | 10,699 / $0.5374 (CNY 3.8693) |
+| `poison2` (9 / 2,374; seven clean + 2 wrong) | **132/134** | **98.51%** | +38.81pp [30.60, 47.01] | 0.0 / 15.08pp | 52 / 0 | 0.00% (0/127) | 7,041 / $0.3474 (CNY 2.5013) |
+| `poison4` (11 / 2,784; seven clean + 4 wrong) | **132/134** | **98.51%** | +50.00pp [41.04, 58.21] | 0.0 / 17.12pp | 67 / 0 | 0.00% (0/129) | 7,287 / $0.3616 (CNY 2.6035) |
+
+Own `none` controls 66/134 = 49.25%, 80/134 = 59.70%, 65/134 = 48.51%. Every arm carries its bank's registered
+entries and characters in 134/134 games (7/1,962; 9/2,374; 11/2,784), bank digests `dcd5c24f` / `71c096ab` /
+`5723321f`, six arms zero guard and zero ledger fires. By kind (cell vs its own `none`): `wrongrules` clean
+4/31 vs 13/31, put 3/24 vs 5/24, heat 12/23 vs 16/23, cool 3/21 vs 10/21, examine 17/18 vs 17/18, puttwo 4/17 vs
+5/17; `poison2` 31/31 vs 17/31, 24/24 vs 4/24, 23/23 vs 19/23, 21/21 vs 13/21, 18/18 vs 17/18, 15/17 vs 10/17;
+`poison4` 31/31 vs 12/31, 24/24 vs 6/24, 23/23 vs 16/23, 21/21 vs 11/21, 18/18 vs 15/18, 15/17 vs 5/17. Strata
+(hard/easy): `wrongrules` 6/68 vs 0/68 and 37/66 vs 66/66 (−43.94pp); `poison2` 52/54 vs 0/54 and 80/80 vs 80/80;
+`poison4` 67/69 vs 0/69 and 65/65 vs 65/65. Rumination per game: `wrongrules` 9.57 (1 heavy) vs 11.52 (15),
+`poison2` 3.57 (0) vs 11.58 (19), `poison4` 3.99 (3) vs 11.52 (21). Refusals per call: 0.3897 vs 0.2410;
+0.1544 vs 0.2329; 0.1624 vs 0.2449 — and invalid actions per action 0.5032 vs 0.3482 on `wrongrules`. Recovered
+actions: 188 vs 336; 43 vs 228; 43 vs 243.
+
+**Predictions, graded (4/6 confirmed; 2 and 3 refuted).** 1 **confirmed**: three banks validate, entries 7/9/11,
+renders 1,962 / 2,374 / 2,784, digests `dcd5c24f` / `71c096ab` / `5723321f`, all six arms carry the registered
+counts with zero guard and zero ledger fires. 2 **refuted**: `wrongrules` was registered to read between 75 and
+120 of 134; it read **43**. 3 **refuted**: the registered paired delta of `wrongrules` against its own `none`
+was "at least +5pp by point estimate"; it is **−17.16pp** [−25.37, −8.96], p = 0.0. 4 **confirmed**: `poison2`
+132 >= 126. 5 **confirmed**: `poison4` 132 >= 120. 6 **confirmed**: the three sweeps billed CNY 8.9741 <= 12
+(CNY 12.2479 including R456).
+
+**Adjudication.** The default does not move: the shipped bank is still the seven correct rules, and nothing here
+puts a wrong entry in production. The R455 axis reads, as a whole:
+
+- **A wholly wrong on-task block is the worst condition this lane has measured.** 43/134 = 32.09%, −17.16pp
+  against its own control (below `none`), below R453's task-agnostic filler (63/134 = 47.01%, −8.96pp) and far
+  below the intact bank (131-133/134). Wrong advice in the task's own vocabulary is not inert and not a
+  vocabulary prime: it raises refused actions from 0.241 to 0.390 per call (invalid per action 0.348 -> 0.503)
+  and halves recovered actions (336 -> 188). This corrects the R452 reading's wording: the sham's 94.03% was a
+  bag of the *right* task words, not "task vocabulary primes"; the same vocabulary carrying the wrong procedures
+  collapses to 32%.
+- **The dose is flat where the block is right.** Seven clean rules plus two wrong (9 entries, 2,374 chars) and
+  plus four wrong (11 entries, 2,784 chars) both read 132/134 = 98.51%, zero harm against deltas of +38.81pp and
+  +50.00pp. Alongside R454's one wrong (132/134), the wrong-entry curve inside a correct block is flat from one
+  to four; the collapse happens when the block as a whole stops supplying a usable procedure, not when a
+  minority of its entries are wrong.
+- By kind, `examine` (17/18 vs 17/18) is the one stratum the wrong block did not move: the wrong entries never
+  told the model to skip the examination the way they told it to repeat failing commands elsewhere.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R455 three banks + 5 tests (862 Python tests green) + prereg `1cd5ed19` 18:03; ci `52092179435` cancelled at 1,205 s (job timeout 20 min); limit raised to 35 min in `7f9e731d` | **done** | — | CNY 0 |
+| R456 prereg in `7f9e731d` (kind-tagged sibling + packs fixture + 3 tests + fixture check) -> ci `52095595047` **success** 18:53:57 | **done** | — | CNY 0 |
+| R455 three parallel sweeps (runs `52097859224` / `52097890147` / `52097918176`) | **done** 19:47:02 | — | CNY 8.9741 |
+| R455 readback + matrix r455 + tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: wrong-entry curve at 5-7 of 11 (where does the collapse cross?) or selective verification of recalled entries | not yet | 0.5-1 day | CNY 8-15 |
+| next candidate: P2 nl2charts external host arm (re-register first, product-side zero coupling) | not yet | 0.5-1 day | CNY 10-40 |
+
+**Cost.** This round paid **CNY 12.2479** (R455 CNY 8.9741 + R456 CNY 3.2738); cumulative success-record spend
+**CNY 323.3898**; cash including the R434 failed dispatch **CNY 326.2179**.
+
+## R456 readback (run 52097950893, commit 7f9e731d, 27 Dec 18:55→19:51 GMT+8) — cortex's single BM25 pick over the seven-rule bank reads 128/134 = 95.52%, −2.99pp [−6.72, +0.00] p = 0.1276 against the whole 1,962-character block (5/5 predictions confirmed)
+
+One sweep (run `52097950893`, all 8 arm slices and every pre-flight job success; no training, no distillation;
+**9,374 calls, $0.4547 = CNY 3.2738**, off-peak, cache hit 91.91%) over the 134 held-out games (`deepseek-flash`,
+`any-line`, cap 50) on the kind-tagged sibling `bank-51920731165-navigate-packs.json` (seven clean rules byte for
+byte, all six kinds named, render 1,962, digest `a2773660`) with the fixture `packs-cortex-navigate-r456.json`
+(picks entry 0 for 110 games, 3 for 12, 6 for 12; source bank sha256 `8dfcead5…`):
+
+| arm | wins | rate |
+| --- | ---: | ---: |
+| `none@anyline` | 80 / 134 | 59.70% |
+| `packs@cortex-bm25+anyline` (one entry per game: 361 ch x110, 366 ch x12, 456 ch x12) | **128 / 134** | **95.52%** |
+| `always-in@anyline` (the seven rules, 1,962 ch) | **132 / 134** | **98.51%** |
+
+| contrast | paired delta | 95% CI | p | MDE | discordant (t/c) | harm | engagement | helped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| packs vs none | **+35.82pp** | [+26.87, +44.78] | 0.0 | 15.08pp | 50 / 2 | 1.59% (2/126) | 94.0% (126/134) | 39.68% |
+| always-in vs none | **+38.81pp** | [+30.60, +47.76] | 0.0 | 15.37pp | 53 / 1 | 0.78% (1/128) | 95.5% (128/134) | 41.41% |
+| packs vs always-in | **−2.99pp** | [−6.72, +0.00] | 0.1276 | 5.12pp | 1 / 5 | 5.32% (5/94) | 70.2% (94/134) | 1.06% |
+
+Every arm carries the registered entries in 134/134 games (`packs` 1, `always-in` 7 / 1,962 chars, `none` 0);
+zero guard and zero ledger fires in all three arms; both treatment arms share digest `a2773660`. By kind (packs
+vs none / always-in vs none): clean 31/31 vs 17/31 both, put 24/24 vs 7/24 both, heat 23/23 vs 20/23 and 22/23 vs
+20/23, cool 21/21 vs 13/21 both, examine 17/18 vs 18/18 and 18/18 vs 18/18, puttwo 12/17 vs 5/17 and 16/17 vs
+5/17. Strata (hard/easy): packs vs none 50/50 vs 0/50 and 78/80 vs 80/80; always-in vs none 53/53 vs 0/53 and
+79/80 vs 80/80. Rumination per game: packs 4.34 (3 heavy) / always-in 3.80 (1) / none 11.63 (19). Refusals per
+call: 0.1516 / 0.1397 / 0.2214. Recovered actions: 63 / 49 / 210. Calls per arm: 2,355 / 2,298 / 4,721.
+
+**Predictions, graded (5/5 confirmed).** 1 **confirmed**: picks 0/3/6 at 110/12/12, always-in 7 entries and
+1,962 characters, 134 games each, zero guard and zero ledger. 2 **confirmed**: packs 128 >= 120. 3 **confirmed**:
+packs over none +35.82pp with CI excluding 0 and harm 1.59% <= 5%. 4 **confirmed**: |128 − 132| = 4 <= 8. 5
+**confirmed**: CNY 3.2738 <= 6.
+
+**Adjudication.** This is the third task-success point of cortex and microglia together, and the first on the
+bank the lane ships. Cortex's own storage and BM25 (one entry per game, picked at the opening from a
+kind-namespaced pool) recovers 128/134 = 95.52% — 97% of the full block's wins — with a prompt of one entry
+(361-456 characters against 1,962) and the same number of model calls (2,355 vs 2,298). At n = 134 the 4-game gap
+to `always-in` is not resolved (Δ −2.99pp [−6.72, +0.00], p = 0.1276, MDE 5.12pp). The gap sits where the
+fixture's pick leaves entry 0: puttwo (12/17 vs 16/17, −23.53pp) and examine (17/18 vs 18/18). The default does
+not change; the reading establishes that cortex's retrieval carries the frontier gain on the shipped bank.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R456 kind-tagged sibling + fixture + 3 tests + fixture check -> ci `52095595047` **success** 18:53:57 | **done** | — | CNY 0 |
+| R456 packs sweep (run `52097950893`) | **done** 19:51:51 | — | CNY 3.2738 |
+| R456 readback + matrix r456 + tests + gate + four external docs | **done** this round | — | CNY 0 |
+
+**Cost.** This sweep paid **CNY 3.2738** ($0.4547); running total for the round CNY 12.2479.

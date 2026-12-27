@@ -11384,3 +11384,28 @@ digest `3d33ec42`) and `navigate-calibrated.json` (preamble + 7 rules, 8 entries
 places). `poc-public-matrix-r454.json` holds 9 arms / 59 contrasts / 54 cards / QCRI 68/68 / noise 45/8/6 / 60/63
 dimensions / gaps 0 / $29.8157 = CNY 214.6735 / 402,312 calls; `host-arms.yml` checks it; 58 tests in
 `public-matrix-bin.test.ts`.
+
+
+## R455 - wrong on-task block and the two wrong-entry dose banks
+
+Three bank files beside the navigate bank: `navigate-wrongrules.json` (seven plausible wrong rules, 1,741 text
+chars and 1,962 rendered, the clean block's exact length, digest `dcd5c24f`), `navigate-poison2.json` (seven
+clean + two wrong rules, 9 entries, 2,374 chars, digest `71c096ab`) and `navigate-poison4.json` (seven clean +
+four wrong rules, 11 entries, 2,784 chars, digest `5723321f`); five tests in `test_banks.WrongEntryTest` pin
+them. The public matrix carries three readings (`ALFWORLD_R455_WRONG`, `ALFWORLD_R455_POISON2`,
+`ALFWORLD_R455_POISON4`) with card tokens `wrongrules`, `poison2`, `poison4` and id suffixes `-wrongrules`,
+`-poison2`, `-poison4`; the record `R455_RECORD` inherits every earlier row. `poc-public-matrix-r455.json` holds
+9 arms / 62 contrasts / 57 cards / QCRI 71/71 / noise 48/8/6 / 60/63 dimensions / gaps 0 / $31.0621 = CNY
+223.6476 / 427,339 calls.
+
+## R456 - cortex's retrieval over a kind-tagged sibling of the seven-rule bank
+
+One new bank file `bank-51920731165-navigate-packs.json` (the seven clean rules byte for byte with all six task
+kinds named, render 1,962, digest `a2773660`) and one fixture `packs-cortex-navigate-r456.json` built by the R432
+builder (zero model calls; picks entry 0 for 110 games, 3 for 12, 6 for 12; source bank sha256 `8dfcead5...`);
+three tests in `test_banks.PacksNavigateTest` pin the sibling and the fixture, and the check chain recomputes the
+fixture. The reading `ALFWORLD_R456_PACKS` carries card token `packsnav` and id suffix `-packsnav` (distinct from
+R434's `-packs`); the record `R456_RECORD` inherits every earlier row. `poc-public-matrix-r456.json` holds 9 arms /
+62 contrasts / 55 cards / QCRI 71/71 / noise 47/9/6 / 60/63 dimensions / gaps 0 / $30.2704 = CNY 217.9473 /
+411,686 calls. The CI verify job's `timeout-minutes` rose from 20 to 35 after run `52092179435` was cancelled at
+1,205 s on a slow runner.

@@ -3737,3 +3737,46 @@ n = 134 (controls drift by +/-5 wins across dispatches). The preamble neither re
 predictions confirmed (the >= 131 floor under the preamble missed by one win). `poc-public-matrix-r454.json`
 (9 arms / 59 contrasts / 54 cards / QCRI 68/68 / $29.8157 = CNY 214.6735 / 402,312 calls);
 `measured-effects.json` 49 rows.
+
+
+## R455 - a wholly wrong on-task block reads 43/134; two and four wrong entries appended to the seven read 132/134 each
+
+Three parallel 2-arm sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no
+training; pre-registration `1cd5ed19`, CI `52095595047`, runs `52097859224` / `52097890147` / `52097918176`,
+25,027 calls, $1.2464 = CNY 8.9741):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `wrongrules` (7 / 1,962; all seven wrong, the clean block's exact length) | **43/134** | **32.09%** | **−17.16pp** [−25.37, −8.96] | 0.0 | 22.48% (29/129) |
+| `poison2` (9 / 2,374; seven clean + 2 wrong) | **132/134** | **98.51%** | +38.81pp [30.60, 47.01] | 0.0 | 0.00% |
+| `poison4` (11 / 2,784; seven clean + 4 wrong) | **132/134** | **98.51%** | +50.00pp [41.04, 58.21] | 0.0 | 0.00% |
+
+Own controls 66/134 (49.25%), 80/134 (59.70%), 65/134 (48.51%). Bank digests `dcd5c24f`, `71c096ab`, `5723321f`;
+every arm carries its bank's entries and characters in all 134 games; zero guard and zero ledger fires. The wrong
+block is the worst condition measured in this lane: below its own control, below the task-agnostic filler (R453,
+63/134 = 47.01%) and far below the intact bank. It raises refusals per call from 0.2410 to 0.3897 (invalid per
+action 0.3482 to 0.5032) and halves recovered actions (336 to 188); `examine` (17/18 vs 17/18) is the only kind
+it does not move. Appending two or four wrong rules to the untouched seven costs nothing measurable. 4/6
+predictions confirmed (2 and 3 refuted: `wrongrules` read 43, below the 75-120 band, and −17.16pp, not >= +5pp).
+`poc-public-matrix-r455.json` (9 arms / 62 contrasts / 57 cards / QCRI 71/71 / $31.0621 = CNY 223.6476 /
+427,339 calls); `measured-effects.json` 54 rows.
+
+
+## R456 - cortex's single BM25 pick over the seven-rule bank reads 128/134, 2.99pp below the whole block (unresolved)
+
+One 3-arm sweep on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no training;
+pre-registration `7f9e731d`, CI `52095595047`, run `52097950893`, 9,374 calls, $0.4547 = CNY 3.2738) over the
+kind-tagged sibling `bank-51920731165-navigate-packs.json` (seven clean rules byte for byte, all six kinds named,
+render 1,962, digest `a2773660`) with the fixture `packs-cortex-navigate-r456.json` (picks 0/3/6 at 110/12/12):
+
+| arm | wins | rate |
+| --- | ---: | ---: |
+| `none@anyline` | 80 / 134 | 59.70% |
+| `packs@cortex-bm25+anyline` (one entry per game, 361-456 chars) | **128 / 134** | **95.52%** |
+| `always-in@anyline` (the seven rules, 1,962 chars) | **132 / 134** | **98.51%** |
+
+packs vs none +35.82pp [26.87, 44.78], p = 0.0, harm 1.59% (2/126); always-in vs none +38.81pp [30.60, 47.76];
+packs vs always-in −2.99pp [−6.72, +0.00], p = 0.1276, MDE 5.12pp, discordant 1/5. 5/5 predictions confirmed.
+This is the third task-success point of cortex and microglia together, and the first on the bank the lane ships:
+cortex's own storage and BM25 recover 97% of the block's wins with one entry. `poc-public-matrix-r456.json`
+(9 arms / 62 contrasts / 55 cards / QCRI 71/71 / $30.2704 = CNY 217.9473 / 411,686 calls).
