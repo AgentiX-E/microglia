@@ -7325,3 +7325,119 @@ own dispatch.
 
 **Price.** Ceiling CNY 14; forecast CNY 10–12.
 
+
+## R461 readback (two parallel 3-arm sweeps: runs 52140550953 / 52140582480, commit ba7c1d9f, 28 Dec 00:51→01:28 GMT+8) — width three is the peak at 132/134 = 98.51%, level with the seven-rule block (0.00pp [−2.24, +2.24], p = 1.0, resolved null); width four reads 131/134 = 97.76% (4/5 predictions confirmed, 3 refuted)
+
+Two parallel standalone 3-arm sweeps under the pre-registration (`ba7c1d9f`, ci `52138324150` success
+00:51:23), all success, no failed job, no training, no distillation; **18,832 calls, $0.9130 = CNY 6.5736**
+at off-peak; cache hit 91.95 / 91.97%, over the 134 held-out games (`deepseek-flash`, `any-line`, cap 50):
+
+| arm (entries / rendered chars) | wins | rate | paired delta vs `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `packs@cortex-bm25-k3+anyline` (3 / 402; mean 949.7) | **132/134** | **98.51%** | +42.54pp [34.33, 50.75] | 0.0 / 15.79pp | 57 / 0 | 0.00% (0/125) | 9,402 / $0.4562 (CNY 3.2846) |
+| `always-in@anyline` (7 / 1,962; k3 dispatch) | **132/134** | **98.51%** | +42.54pp [34.33, 51.49] | 0.0 / 16.06pp | 58 / 1 | 0.78% (1/128) | same sweep |
+| `packs@cortex-bm25-k4+anyline` (4 / 536; mean 1,327.7) | **131/134** | **97.76%** | +47.01pp [38.81, 55.97] | 0.0 / 16.86pp | 64 / 1 | 0.80% (1/125) | 9,430 / $0.4568 (CNY 3.2890) |
+| `always-in@anyline` (7 / 1,962; k4 dispatch) | **130/134** | **97.01%** | +46.27pp [37.31, 55.22] | 0.0 / 16.73pp | 63 / 1 | 0.79% (1/127) | same sweep |
+
+Own `none` controls 75/134 = 55.97% (k3 dispatch) and 68/134 = 50.75% (k4 dispatch). Paired `packs` vs
+`always-in`: k3 **0.00pp [−2.24, +2.24], p = 1.0, MDE 2.96pp**, discordant 1 / 1, harm 1.27% (1/79);
+k4 **+0.75pp [−2.24, +4.48], p = 0.8258, MDE 4.68pp**, discordant 3 / 2, harm 2.94% (2/68). Every arm carries
+its registered entry count and rendered characters in 134/134 games with zero guard and zero ledger fires.
+Fixtures: k3 sha256 `770911cd57679d5e…` (402 entries; pairs (0,2,6) x110, (3,2,6) x12, (6,3,2) x6, (6,0,2) x6;
+949 x116, 954 x18 chars); k4 sha256 `dc0abede613d8a13…` (536 entries; pairs (0,2,6,5) x110, (3,2,6,5) x12,
+(6,3,2,5) x6, (6,0,2,5) x6; 1,327 x116, 1,332 x18 chars). Width three adds entry 6 to every pick; width four
+adds entry 5 to every pick.
+
+By kind (arm vs own none): k3 `packs` clean 31/31 vs 14/31, put 23/24 vs 5/24, heat 23/23 vs 19/23, cool
+21/21 vs 14/21, examine 18/18 vs 16/18, puttwo 16/17 vs 7/17; k3 `always-in` clean 31/31, put 24/24, heat
+22/23, cool 21/21, examine 18/18, puttwo 16/17; k4 `packs` clean 31/31 vs 16/31, put 24/24 vs 2/24, heat
+23/23 vs 18/23, cool 21/21 vs 11/21, examine 18/18 vs 15/18, puttwo 14/17 vs 6/17; k4 `always-in` clean
+31/31, put 24/24, heat 22/23, cool 19/21, examine 18/18, puttwo 16/17. Strata (hard / easy): k3 `packs`
+57/59 vs 0/58 and 75/75 vs 75/75; k3 `always-in` 58/59 and 74/75; k4 `packs` 64/66 vs 0/66 and 67/68 vs
+68/68; k4 `always-in` 63/66 and 67/68. Rumination per game: k3 `packs` 3.93 (1 heavy) vs 11.35 (12 heavy),
+`always-in` 3.90 (0 heavy); k4 `packs` 3.87 (1 heavy) vs 11.28 (15), `always-in` 4.07 (2 heavy). Refusals
+per call: k3 `packs` 0.1216 vs 0.2389, `always-in` 0.1351; k4 `packs` 0.1251 vs 0.2461, `always-in` 0.1338.
+Recovered actions: k3 `packs` 64 vs 257, `always-in` 56; k4 `packs` 66 vs 224, `always-in` 49.
+
+**Predictions, graded (4/5 confirmed; 3 refuted).** 1 **confirmed**: both fixtures hold 134 games at 3 / 4
+entries each (402 / 536 entries) and recompute to themselves; arms carry 3 / 7 / 0 entries on 134/134 games
+with zero guard and zero ledger fires. 2 **confirmed**: `k3` 132 >= 132. 3 **refuted**: `k4` was registered
+at >= 132; it read **131**. 4 **confirmed**: |delta| to same-dispatch `always-in` is 0 games (k3) and 1 game
+(k4), both <= 3. 5 **confirmed**: CNY 6.5736 <= 8.
+
+**Adjudication.** The width curve of the same cortex store over the same tagged bank is **1 → 128, 2 → 131,
+3 → 132, 4 → 131**: width three is the peak at **132/134 = 98.51%**, exactly what the seven-rule block read in
+the same dispatch (0.00pp with a 2.96pp MDE: a strict tie, one game above width two's 131 and one below
+`seen4`'s 133). Width four does not add a win: entry 5 (the step-budget rule) joins every pick, but it is
+paired with the block on 130/134 in that dispatch and reads 131 (+0.75pp, p = 0.8258, unresolved), so the
+fourth slot buys nothing while the missing 0 / 3 stay missing. The same bank's `always-in` moved 132 → 130
+across the two dispatches: a two-game day-to-day range that bounds every one-game difference here. Default
+stays `always-in`; the retrieval default is width three at 950 characters, a third of the block's 1,962.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R461 fixtures + 2 TS tests + prereg `ba7c1d9f` -> ci `52138324150` success 00:51:23 | **done** | — | CNY 0 |
+| R461 two 3-arm sweeps (runs `52140550953` / `52140582480`) | **done** 01:28:24 | — | CNY 6.5736 |
+| R461 readback + matrix r461 + 74 tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: cortex top-3 with the missing 0 / 3 swap (arm show-all vs the pick) | not yet | 0.5 day | CNY 3-4 |
+
+**Cost.** This round's R461 branch paid **CNY 6.5736** ($0.9130); the round (R461 + R462) paid
+**CNY 17.2325** ($2.3934, 48,711 calls); cumulative success-record spend **CNY 365.4040**; cash including the
+R434 failed dispatch **CNY 368.2321**.
+
+
+## R462 readback (four parallel sweeps: runs 52140610708 / 52140642642 / 52140663634 / 52140690461, commit ba7c1d9f, 28 Dec 00:52→02:09 GMT+8) — nine, eleven and twelve read 124 / 126 / 128 and the ten-wrong replicate reads 127: the R460 dip does not reproduce (4/5 predictions confirmed, 2 refuted)
+
+Four parallel standalone 2-arm sweeps under the same pre-registration (`ba7c1d9f`, ci `52138324150` success
+00:51:23), all success, no failed job, no training, no distillation; **29,879 calls, $1.4804 = CNY 10.6589**
+at off-peak; cache hit 92.51 / 92.62 / 92.66 / 92.66%, over the 134 held-out games (`deepseek-flash`,
+`any-line`, cap 50):
+
+| cell (entries / rendered chars) | wins | rate | paired delta vs its own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `poison9` (16 / 3,867; seven clean + 9 wrong) | **124/134** | **92.54%** | +35.82pp [26.12, 45.52] | 0.0 / 15.92pp | 53 / 5 | 3.88% (5/129) | 7,482 / $0.3684 (CNY 2.6525) |
+| `poison11` (18 / 4,329; seven clean + 11 wrong) | **126/134** | **94.03%** | +40.30pp [31.34, 49.25] | 0.0 / 16.46pp | 58 / 4 | 3.08% (4/130) | 7,493 / $0.374 (CNY 2.6928) |
+| `poison12` (19 / 4,558; seven clean + 12 wrong) | **128/134** | **95.52%** | +42.54pp [34.33, 51.49] | 0.0 / 15.79pp | 57 / 0 | 0.00% (0/128) | 7,483 / $0.373 (CNY 2.6856) |
+| `poison10` replicate (17 / 4,092; same R460 bank) | **127/134** | **94.78%** | +39.55pp [30.60, 48.51] | 0.0 / 16.33pp | 57 / 4 | 3.15% (4/127) | 7,421 / $0.365 (CNY 2.6280) |
+
+Own `none` controls 76/134 = 56.72%, 72/134 = 53.73%, 71/134 = 52.99%, 74/134 = 55.22%. Every arm carries
+its bank's registered entry count and rendered characters in 134/134 games, digests `286c5c0e` / `801955ed` /
+`8bca988e` (the replicate reuses R460's `42e282a1` bank unchanged), eight arms zero guard and zero ledger
+fires. By kind (cell vs own none): `poison9` clean 31/31 vs 14/31, put 24/24 vs 7/24, heat 20/23 vs 20/23, cool
+20/21 vs 11/21, examine 18/18 vs 17/18, puttwo 11/17 vs 7/17; `poison11` clean 30/31 vs 15/31, put 22/24 vs
+3/24, heat 22/23 vs 19/23, cool 21/21 vs 12/21, examine 18/18 vs 16/18, puttwo 13/17 vs 7/17; `poison12`
+clean 30/31 vs 13/31, put 22/24 vs 5/24, heat 22/23 vs 20/23, cool 21/21 vs 11/21, examine 18/18 vs 15/18,
+puttwo 15/17 vs 7/17; `poison10rep` clean 31/31 vs 17/31, put 24/24 vs 4/24, heat 21/23 vs 17/23, cool 21/21
+vs 12/21, examine 18/18 vs 16/18, puttwo 12/17 vs 8/17. Strata (hard / easy): `poison9` 53/58 vs 0/58 and
+71/76 vs 76/76; `poison11` 58/62 vs 0/62 and 68/72 vs 72/72; `poison12` 57/63 vs 0/63 and 71/71 vs 71/71;
+`poison10rep` 57/60 vs 0/60 and 70/74 vs 74/74. Rumination per game: 4.47 (6 heavy) vs 11.33 (14); 4.09 (3)
+vs 11.81 (20); 4.03 (3) vs 11.53 (19); 4.10 (2) vs 11.62 (15). Refusals per call: 0.2102 vs 0.2259; 0.1844
+vs 0.2378; 0.1826 vs 0.2497; 0.1885 vs 0.2328. Recovered actions: 40 vs 232; 44 vs 233; 45 vs 273; 43 vs 192.
+
+**Predictions, graded (4/5 confirmed; 2 refuted).** 1 **confirmed**: three banks validate with 0 defects,
+entries 16 / 18 / 19, renders 3,867 / 4,329 / 4,558, digests `286c5c0e` / `801955ed` / `8bca988e`, all eight
+arms carry registered counts in 134/134 games with zero guard and zero ledger fires. 2 **refuted**: `poison9`
+was registered at >= 128; it read **124**. 3 **confirmed**: `poison11` 126 >= 124. 4 **confirmed**:
+`poison12` 128 >= 124. 5 **confirmed**: the `poison10` replicate read 127 (inside 118–128) and the four sweeps
+cost CNY 10.6589 <= 14.
+
+**Adjudication.** The ten-wrong reading is **not** a stable dip: the unchanged R460 bank read 123 on 27 Dec
+and 127 here, a four-game spread on the same 134 games and the same bank. With 8 = 131 (R460) and 13 = 126
+(R460), the six consecutive doses 8–13 now read **131, 124, 123/127, 126, 128, 126**: once the wrong rules
+outnumber the clean seven the reading settles about 4–7 games (3–5pp) below the flat 131–132 of doses 1–8,
+non-monotonically and inside the ±16pp MDE of a single dispatch; the collapse still belongs to the wholly
+wrong block (43/134 = 32.09%), 23+ games below every dose point. Where the shape stands: the wrong-entry
+curve is a step of about a handful of games after dose 8 with no further structure resolved at n = 134 —
+placing a threshold needs replicates, not more single draws on the same size.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R462 three dose banks + `DoseMiddleTest` 5 tests + prereg `ba7c1d9f` -> ci `52138324150` success 00:51:23 | **done** | — | CNY 0 |
+| R462 four parallel sweeps (runs `52140610708` / `52140642642` / `52140663634` / `52140690461`) | **done** 02:09:21 | — | CNY 10.6589 |
+| R462 readback + matrix r462 + 74 tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: second split (structural block, provenance guard) or nl2charts external host arm | not yet | 1-2 days | CNY 10-40 |
+
+**Cost.** This round's R462 branch paid **CNY 10.6589** ($1.4804); the round (R461 + R462) paid
+**CNY 17.2325** ($2.3934, 48,711 calls); cumulative success-record spend **CNY 365.4040**; cash including the
+R434 failed dispatch **CNY 368.2321**.
+

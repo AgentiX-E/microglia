@@ -546,6 +546,28 @@ jobs:
           grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison13 delta=39.55pp [30.60, 48.51] p=0.0000 mde=16.06pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r460.txt"
           pnpm microglia eval --record poc-public-matrix-r460 | tee "$RUNNER_TEMP/eval-r460.txt"
           grep -qF '[eval] poc-public-matrix-r460 lanes=9 arms=9 contrasts=62 cards=57 qcri=71/71 cost=$30.931 (CNY 222.7036) calls=424569' "$RUNNER_TEMP/eval-r460.txt"
+          # R461: cortex's BM25 at width three and four, the same store asked for three and four entries.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r461
+          pnpm eval:public-matrix -- --record poc-public-matrix-r461 | tee "$RUNNER_TEMP/matrix-r461.txt"
+          grep -qF '[matrix] poc-public-matrix-r461 arms=9 contrasts=65 qcri=74/74 noise=49/8/8 dimensions=60/63 gaps=0 cost=$30.7287 (CNY 221.2471) calls=421144' "$RUNNER_TEMP/matrix-r461.txt"
+          grep -qF 'alfworld/packs-cortex-bm25-k3+anyline-vs-none-anyline@deepseek-flash-k3 delta=42.54pp [34.33, 50.75] p=0.0000 mde=15.79pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r461.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-k3 delta=42.54pp [34.33, 51.49] p=0.0000 mde=16.06pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r461.txt"
+          grep -qF 'alfworld/packs-cortex-bm25-k3+anyline-vs-anyline@deepseek-flash-k3 delta=0.00pp [-2.24, 2.24] p=1.0000 mde=2.96pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r461.txt"
+          grep -qF 'alfworld/packs-cortex-bm25-k4+anyline-vs-none-anyline@deepseek-flash-k4 delta=47.01pp [38.81, 55.97] p=0.0000 mde=16.86pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r461.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-k4 delta=46.27pp [37.31, 55.22] p=0.0000 mde=16.73pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r461.txt"
+          grep -qF 'alfworld/packs-cortex-bm25-k4+anyline-vs-anyline@deepseek-flash-k4 delta=0.75pp [-2.24, 4.48] p=0.8258 mde=4.68pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r461.txt"
+          pnpm microglia eval --record poc-public-matrix-r461 | tee "$RUNNER_TEMP/eval-r461.txt"
+          grep -qF '[eval] poc-public-matrix-r461 lanes=9 arms=9 contrasts=65 cards=56 qcri=74/74 cost=$30.7287 (CNY 221.2471) calls=421144' "$RUNNER_TEMP/eval-r461.txt"
+          # R462: the wrong-entry dose at nine, eleven and twelve around the R460 ten-wrong dip, plus a ten replicate.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r462
+          pnpm eval:public-matrix -- --record poc-public-matrix-r462 | tee "$RUNNER_TEMP/matrix-r462.txt"
+          grep -qF '[matrix] poc-public-matrix-r462 arms=9 contrasts=63 qcri=72/72 noise=49/8/6 dimensions=60/63 gaps=0 cost=$31.2961 (CNY 225.3324) calls=432191' "$RUNNER_TEMP/matrix-r462.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison9 delta=35.82pp [26.12, 45.52] p=0.0000 mde=15.92pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r462.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison11 delta=40.30pp [31.34, 49.25] p=0.0000 mde=16.46pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r462.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison12 delta=42.54pp [34.33, 51.49] p=0.0000 mde=15.79pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r462.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-poison10rep delta=39.55pp [30.60, 48.51] p=0.0000 mde=16.33pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r462.txt"
+          pnpm microglia eval --record poc-public-matrix-r462 | tee "$RUNNER_TEMP/eval-r462.txt"
+          grep -qF '[eval] poc-public-matrix-r462 lanes=9 arms=9 contrasts=63 cards=58 qcri=72/72 cost=$31.2961 (CNY 225.3324) calls=432191' "$RUNNER_TEMP/eval-r462.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

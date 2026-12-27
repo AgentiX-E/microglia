@@ -6604,6 +6604,20 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   `da873f43` / `42e282a1` / `37c80950`). R460: 131/134 (97.76%), 123/134 (91.79%), 126/134 (94.03%).
 - **dose curve, beyond parity** - R460 extends the wrong-entry dose past parity with the clean seven: flat
   through eight wrong entries, a shallow dip at ten (123, harm 4.69%), partial recovery at thirteen (126);
-  still far above the all-wrong block (43/134).
+  R462 fills nine, eleven and twelve (124, 126, 128) and replicates ten (127 on the same bank): the ten-wrong
+  dip does not reproduce, and the six consecutive doses 8-13 read 131, 124, 123/127, 126, 128, 126 - a
+  plateau 4-7 games below the one-to-eight stretch, still far above the all-wrong block (43/134).
 - **R459_RECORD / R460_RECORD** - `poc-public-matrix-r459` and `poc-public-matrix-r460`; R459's required
   contrasts include the null `packs@cortex-bm25-k2+anyline` vs `always-in@anyline` pair.
+- **width curve (k3 / k4)** - cortex's BM25 asked for the top three and top four entries per game (fixtures
+  `packs-cortex-navigate-r461-k3.json` 402 entries, mean 949.7 chars; `-k4.json` 536 entries, mean 1,327.7
+  chars; selectors `cortex-bm25-k3` / `cortex-bm25-k4`; prefixes of the narrower pick). R461: 132/134 =
+  98.51% at three (tied with the block, 0.00pp [−2.24, +2.24], p = 1.0, `resolved-null`), 131/134 = 97.76% at
+  four (+0.75pp [−2.24, +4.48], p = 0.8258). Width curve: 1 → 128, 2 → 131, 3 → 132, 4 → 131.
+- **poison9 / poison11 / poison12 / poison10rep** - R462 dose banks: seven clean rules plus the first 9, 11
+  or 12 wrong rules of the R460 ordered thirteen (16/18/19 entries; renders 3,867 / 4,329 / 4,558; digests
+  `286c5c0e` / `801955ed` / `8bca988e`); `poison10rep` re-runs the unchanged R460 `poison10` bank. R462:
+  124/134 (92.54%), 126/134 (94.03%), 128/134 (95.52%), 127/134 (94.78%).
+- **R461_RECORD / R462_RECORD** - `poc-public-matrix-r461` and `poc-public-matrix-r462`; R461's required
+  contrasts include the two null `packs@cortex-bm25-k3+anyline` / `-k4` vs `always-in@anyline` pairs, R462's
+  the four dose rows (including `-poison10rep`).

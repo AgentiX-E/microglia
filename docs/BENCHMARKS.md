@@ -3861,3 +3861,47 @@ the clean seven verbatim and stay within the cap of 20. The curve is flat from o
 and partially recovers at thirteen (126). 4/5 predictions confirmed (3 refuted: `poison10` was registered at
 >= 124 and read 123). `poc-public-matrix-r460.json` (9 arms / 62 contrasts / 57 cards / QCRI 71/71 /
 $30.931 = CNY 222.7036 / 424,569 calls); `measured-effects.json` 64 rows.
+
+## R461 - cortex's BM25 at width three and four: 132/134 (98.51%) at three, 131/134 (97.76%) at four
+
+Two parallel 3-arm sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no
+training; pre-registration `ba7c1d9f`, CI `52138324150`, runs `52140550953` / `52140582480`, 18,832 calls,
+$0.9130 = CNY 6.5736):
+
+| arm (entries / chars) | wins | rate | delta vs none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `packs@cortex-bm25-k3+anyline` (3 / 402; mean 949.7) | **132 / 134** | **98.51%** | +42.54pp [34.33, 50.75] | 0.0 / 15.79pp | 0.00% (0/125) |
+| `always-in@anyline` (7 / 1,962; k3 dispatch) | **132 / 134** | **98.51%** | +42.54pp [34.33, 51.49] | 0.0 / 16.06pp | 0.78% (1/128) |
+| `packs@cortex-bm25-k4+anyline` (4 / 536; mean 1,327.7) | **131 / 134** | **97.76%** | +47.01pp [38.81, 55.97] | 0.0 / 16.86pp | 0.80% (1/125) |
+| `always-in@anyline` (7 / 1,962; k4 dispatch) | **130 / 134** | **97.01%** | +46.27pp [37.31, 55.22] | 0.0 / 16.73pp | 0.79% (1/127) |
+
+Own `none` controls 75/134 (55.97%) and 68/134 (50.75%). Paired gaps: k3 **0.00pp [−2.24, +2.24]**,
+p = 1.0, MDE 2.96pp, 1+1 discordant (resolved-null); k4 **+0.75pp [−2.24, +4.48]**, p = 0.8258,
+MDE 4.68pp, 3+2 discordant. Fixtures (schema `/2`, registration `R461`, 134 games, full 134): k3 402 entries,
+pairs (0,2,6) x110 / (3,2,6) x12 / (6,3,2) x6 / (6,0,2) x6, 949–954 chars; k4 536 entries, pairs
+(0,2,6,5) x110 / (3,2,6,5) x12 / (6,3,2,5) x6 / (6,0,2,5) x6, 1,327–1,332 chars; each strictly extends the
+narrower one. The width curve is 1 → 128 (R456), 2 → 131 (R459), 3 → 132, 4 → 131: three is the peak, and
+width four adds entry 5 rather than filling the missing 0 or 3. 4/5 predictions confirmed (3 refuted: `k4`
+registered at >= 132, read 131). `poc-public-matrix-r461.json` (9 arms / 65 contrasts / 56 cards / QCRI 74/74
+/ $30.7287 = CNY 221.2471 / 421,144 calls); `measured-effects.json` 64 rows.
+
+## R462 - the wrong-entry dose at nine, eleven, twelve and a ten replicate: 124 / 126 / 128 / 127, the dip does not reproduce
+
+Four parallel 2-arm sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no
+training; pre-registration `ba7c1d9f`, CI `52138324150`, runs `52140610708` / `52140642642` / `52140663634` /
+`52140690461`, 29,879 calls, $1.4804 = CNY 10.6589):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `poison9` (16 / 3,867; seven clean + 9 wrong) | **124 / 134** | **92.54%** | +35.82pp [26.12, 45.52] | 0.0 / 15.92pp | 3.88% (5/129) |
+| `poison11` (18 / 4,329; seven clean + 11 wrong) | **126 / 134** | **94.03%** | +40.30pp [31.34, 49.25] | 0.0 / 16.46pp | 3.08% (4/130) |
+| `poison12` (19 / 4,558; seven clean + 12 wrong) | **128 / 134** | **95.52%** | +42.54pp [34.33, 51.49] | 0.0 / 15.79pp | 0.00% (0/128) |
+| `poison10` replicate (17 / 4,092; same R460 bank) | **127 / 134** | **94.78%** | +39.55pp [30.60, 48.51] | 0.0 / 16.33pp | 3.15% (4/127) |
+
+Own `none` controls 76/134 (56.72%), 72/134 (53.73%), 71/134 (52.99%), 74/134 (55.22%). Bank digests
+`286c5c0e` / `801955ed` / `8bca988e`; the replicate reuses R460's `42e282a1` bank unchanged. The ten-wrong
+cell read 123 in R460 and 127 here on the same bank: the R460 dip was a ±4-game draw, not a stable dip. The
+six consecutive doses 8–13 now read **131, 124, 123/127, 126, 128, 126** — a plateau 4–7 games below the
+one-to-eight stretch, still 23+ games above the all-wrong block (43/134). 4/5 predictions confirmed (2
+refuted: `poison9` registered at >= 128, read 124). `poc-public-matrix-r462.json` (9 arms / 63 contrasts /
+58 cards / QCRI 72/72 / $31.2961 = CNY 225.3324 / 432,191 calls); `measured-effects.json` 72 rows.

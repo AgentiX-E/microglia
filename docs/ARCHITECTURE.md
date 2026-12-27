@@ -11470,3 +11470,36 @@ the ordered wrong list, the appended sha256 list, renders and digests. Readings
 / 62 contrasts / 57 cards / QCRI 71/71 / noise 48/8/6 / 60/63 dimensions / gaps 0 / $30.931 = CNY 222.7036 /
 424,569 calls; `measured-effects.json` carries 64 rows (five added: poison8/10/13 and the two R459 packs
 contrasts).
+
+
+## R461 - the ranked fixtures at width three and four
+
+Two new fixtures in the `microglia.alfworld-packs/2` schema built by the existing `buildCortexRankedPacks`
+with the same tagged bank and the same 134 openings: `packs-cortex-navigate-r461-k3.json` (selector
+`cortex-bm25-k3`, registration `R461`, 134 games, `full` 134, 402 entries, pairs (0,2,6) x110, (3,2,6) x12,
+(6,3,2) x6, (6,0,2) x6, 949–954 chars) and `packs-cortex-navigate-r461-k4.json` (selector `cortex-bm25-k4`,
+536 entries, pairs (0,2,6,5) x110, (3,2,6,5) x12, (6,3,2,5) x6, (6,0,2,5) x6, 1,327–1,332 chars). Width
+three adds entry 6 (navigation no-response) to every pick; width four adds entry 5 (step-budget) to every
+pick. Each fixture is a strict prefix extension of the narrower one. Tests: 2 in `alfworld-cortex-packs.test.ts`
+(read-back equality for both fixtures; prefix-extension and distinctness), the loader and arm already read
+any ranked width. Wiring: `ALFWORLD_R461_K3` / `ALFWORLD_R461_K4` carry tokens `k3` / `k4` and suffixes
+`-k3` / `-k4`; `R461_RECORD` inherits every earlier row and requires the two null gaps
+`packs@cortex-bm25-k3+anyline->always-in@anyline` and `...-k4...`; the check chain and `host-arms.yml`
+recompute both fixtures and the record. `poc-public-matrix-r461.json` holds 9 arms / 65 contrasts / 56 cards /
+QCRI 74/74 / noise 49/8/8 / 60/63 dimensions / gaps 0 / $30.7287 = CNY 221.2471 / 421,144 calls.
+
+## R462 - the dose banks at nine, eleven and twelve
+
+Three new bank files `bank-51920731165-navigate-poison9.json` (16 entries, render 3,867, digest `286c5c0e`),
+`-poison11.json` (18, 4,329, `801955ed`) and `-poison12.json` (19, 4,558, `8bca988e`): the seven clean
+navigate rules verbatim with their votes plus the first nine, eleven or twelve wrong rules of the R460
+ordered thirteen; provenance records `parent` (sha256 `2667c64895bb47ac...`), `parent_entries: 7`,
+`poison_positions`, `poison_sha256` and `registration: R462`; all within the cap of 20. Five tests in
+`test_banks.DoseMiddleTest` pin counts, the ordered prefix, the appended sha256 list, renders and digests.
+Readings `ALFWORLD_R462_POISON9/11/12/POISON10REP` carry tokens `poison9`/`poison11`/`poison12`/`poison10rep`
+and suffixes `-poison9` etc.; the replicate reuses the unchanged R460 `poison10` bank and gets its own row so
+it cannot collide with R460's `-poison10`. `R462_RECORD` inherits every earlier row but R460's readings (its
+base is R454's plus the four new rows: 63 contrasts). `poc-public-matrix-r462.json` holds 9 arms / 63
+contrasts / 58 cards / QCRI 72/72 / noise 49/8/6 / 60/63 dimensions / gaps 0 / $31.2961 = CNY 225.3324 /
+432,191 calls; `measured-effects.json` carries 72 rows (eight added: k3/k4 packs-vs-none and packs-vs-block,
+poison9/11/12 and the poison10 replicate).
