@@ -3596,3 +3596,26 @@ refuted.
 133/134 = 99.25% three times (R443, R444a, R448; 399/402) with zero harm each time. The repair's
 incremental effect on the bank is -1, -1 and -2 wins (guard, ledger, both), all inside sampling noise
 (interaction -2.99pp, SE 6.06pp). The standing default reverts to the seven-rule navigate bank alone.
+
+
+## R449 - the boundary card ties at 133/134, the last game is budget-bound, and cap 60 needs the repair
+
+Three parallel standalone sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, off-peak; commit
+`34a5e83f`, CI `52040717139`; runs `52042818697` / `52042845626` / `52042872500`; no training, no distillation;
+22,220 calls, $1.1756 = CNY 8.4643), each paired against its own `none` control:
+
+| cell | rules / cap / flags | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `boundary` | boundary card (7 rules, 3,217 chars) / cap 50 / none | **133/134 = 99.25%** vs 68/134 | +48.51pp [40.30, 56.72] | 0.0 / 16.86pp | 65 / 0 | 0.00% (0/127) | 7,025 / $0.3575 (CNY 2.5740) |
+| `cap60` | seven-rule bank (1,962 chars) / cap 60 / none | **131/134 = 97.76%** vs 78/134 | +39.55pp [30.60, 48.51] | 0.0 / 15.79pp | 55 / 2 | 1.55% (2/129) | 7,794 / $0.4169 (CNY 3.0017) |
+| `bothcap60` | seven-rule bank / cap 60 / `--guard-commandless --state-ledger` | **134/134 = 100.00%** vs 75/134 | +44.03pp [35.82, 52.24] | 0.0 / 16.06pp | 59 / 0 | 0.00% (0/130) | 7,401 / $0.4012 (CNY 2.8886) |
+
+The boundary card is the seven R443 rules verbatim, each followed by one bracketed clause
+`[Boundary: <condition>; risk: <cue>; recovery: <move>]` (BASM, arXiv:2608.22339; anti-persistence,
+arXiv:2610.27406); it ties the plain card at 133/134 with zero harm at 64% more prompt, and `...423115` is
+still its only loss. At cap 60 the plain bank wins `...423115` at 51 steps and loses three games that were
+13-33-step wins at cap 50 (`...349922`, `...945788`, `...116320`, all 60 steps, 22-58 thoughts). The repair
+cell at cap 60 loses nothing (134/134; `...423115` at 49 steps); guard fires 327 times with 4 relapses of 327
+checked against 1,616 with 188 of 1,593 (11.80%) in the control, and rumination is 2.44 vs 12.06 thoughts per
+game. 8/9 predictions confirmed; 5 refuted (`cap60` >= 133). The default stays the seven-rule navigate bank
+alone at cap 50; at cap 60 pair the bank with the answer-side repair.

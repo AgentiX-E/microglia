@@ -5796,3 +5796,78 @@ no skipped tests.
 
 **Ceiling.** <= CNY 12 (forecast CNY 8.0-9.5: the boundary sweep at R448's per-sweep price, the two cap-60 sweeps
 at roughly 20% more calls on the control arm).
+
+
+## R449 readback (runs 52042818697 / 52042845626 / 52042872500, commit 34a5e83f, 27 Dec 10:13→11:01 GMT+8) — the boundary card ties at 133/134 with zero harm, the near-cap residual is budget-bound (won at 51 steps at cap 60), cap 60 alone reads 131/134 through rumination, and the repaired cell at cap 60 reads 134/134 (8/9 predictions confirmed, 1 refuted)
+
+Three parallel standalone sweeps (commit `34a5e83f`, CI `52040717139` success 02:12:42 UTC; all dispatched
+02:13 UTC = 10:13 GMT+8; boundary run completed 02:37:19 UTC, cap60 02:44:55, bothcap60 02:59:01; all paid arm
+jobs success; no training, no distillation; 22,220 calls, $1.1756 = CNY 8.4643) on the same 134 held-out games
+(`deepseek-flash`, `any-line`, off-peak), each paired against its own `none` control:
+
+| cell | rules / cap / flags | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `boundary` | boundary card (7 rules, 3,217 chars) / cap 50 / none | **133/134 = 99.25%** vs 68/134 = 50.75% | +48.51pp [40.30, 56.72] | 0.0 / 16.86pp | 65 / 0 | 0.00% (0/127) | 7,025 / $0.3575 (CNY 2.5740) |
+| `cap60` | seven-rule navigate bank (1,962 chars) / cap 60 / none | **131/134 = 97.76%** vs 78/134 = 58.21% | +39.55pp [30.60, 48.51] | 0.0 / 15.79pp | 55 / 2 | 1.55% (2/129) | 7,794 / $0.4169 (CNY 3.0017) |
+| `bothcap60` | seven-rule navigate bank / cap 60 / `--guard-commandless --state-ledger` | **134/134 = 100.00%** vs 75/134 = 55.97% | +44.03pp [35.82, 52.24] | 0.0 / 16.06pp | 59 / 0 | 0.00% (0/130) | 7,401 / $0.4012 (CNY 2.8886) |
+
+Cache hit 92.13% / 91.67% / 93.06%. Carried: boundary `{7: 134}` / `3217 x134`; cap60 and bothcap60
+`{7: 134}` / `1962 x134` at budget 60 on both arms (carried control `{0: 134}`). Helped (diverged): 65/127
+(51.18%), 55/129 (42.64%), 59/130 (45.38%); identical/diverged 7/127, 5/129, 4/130. By kind (treatment vs
+control): boundary clean 31/31 vs 14/31, put 24/24 vs 3/24, heat 23/23 vs 17/23, cool 21/21 vs 10/21, examine
+18/18 vs 17/18, puttwo 16/17 vs 7/17; cap60 clean 31/31 vs 14/31, put 24/24 vs 4/24, heat 20/23 vs 21/23, cool
+21/21 vs 15/21, examine 18/18 vs 16/18, puttwo 17/17 vs 8/17; bothcap60 clean 31/31 vs 17/31, put 24/24 vs
+5/24, heat 23/23 vs 17/23, cool 21/21 vs 10/21, examine 18/18 vs 18/18, puttwo 17/17 vs 8/17. By strata
+(hard/easy): boundary 65/66 vs 0/66 and 68/68 vs 68/68; cap60 55/56 vs 0/56 and 76/78 vs 78/78; bothcap60
+59/59 vs 0/59 and 75/75 vs 75/75. Rumination per game (treatment vs control): boundary 3.40/11.41 (heavy 0 vs
+14); cap60 4.55/12.63 (3 vs 36); bothcap60 2.44/12.06 (0 vs 32). Guard fires/relapses: bothcap60 327 with 4
+relapsed of 327 checked vs 1,616 with 188 relapsed of 1,593 (11.80%); cap60 0; boundary 0. Ledger fires/chars:
+bothcap60 200 / 18,305 vs 1,305 / 128,149. Refusals per call: 0.1183/0.2439, 0.1396/0.2522, 0.0988/0.2434.
+
+**Loss localisation.** ① The boundary cell loses only `...T20190909_011803_423115` at 50 steps (4 thoughts,
+budget exhausted) — the same near-cap game the four R448 cells lost; the boundary clauses did not close it.
+② The cap60 cell wins `...423115` at **51 steps** (4 thoughts) and loses three games that were fast wins at
+cap 50: `...T20190907_171933_349922` (60 steps, 28 thoughts), `...T20190907_161853_945788` (60 steps, 22
+thoughts) and `...T20190906_182259_116320` (60 steps, 58 thoughts); all three were won at cap 50 in R448's plain
+cell in 13, 15 and 33 steps with 3-4 thoughts. ③ The bothcap60 cell loses nothing; it wins `...423115` at 49
+steps (3 thoughts).
+
+**Predictions, graded (8/9 confirmed, 1 refuted).** 1 **confirmed**: the boundary card passes `validate_bank`,
+keeps all seven rules as verbatim prefixes with their votes, appends one `[Boundary: ...; risk: ...; recovery:
+...]` clause each, renders 3,217 characters and is carried by all 134 treatment games. 2 **confirmed**:
+boundary reads 133/134 >= 132. 3 **confirmed**: boundary delta +48.51pp >= +36pp, CI [40.30, 56.72] excludes 0,
+harm 0.00% <= 3.0%. 4 **confirmed**: cap60 carries `none@anyline` / `always-in@anyline`, 1,962 characters in
+all 134 treatment games, at cap 60 on both arms. 5 **refuted**: cap60 wins `...423115` (at 51 steps) but reads
+**131/134**, below the registered >= 133 floor. 6 **confirmed**: cap60 delta +39.55pp >= +35pp, CI [30.60,
+48.51] excludes 0, harm 1.55% <= 2.5%. 7 **confirmed**: bothcap60 carries `none@anyline+guard+ledger` /
+`always-in@anyline+guard+ledger`, 1,962 characters in all 134, cap 60 on both arms, 327 guard fires and 200
+ledger fires in the treatment arm. 8 **confirmed**: bothcap60 reads 134/134 >= 132. 9 **confirmed**: the round
+billed $1.1756 = **CNY 8.4643** <= CNY 12 (forecast 8.0-9.5).
+
+**Post hoc, same shards, zero calls.** ① The residual game was budget-bound: `...423115` is won at 51 steps by
+the plain bank at cap 60 and at 49 steps by the repaired cell at cap 60, and lost at 50 by the boundary card;
+its cap-50 loss is a one-step-budget outcome, not an applicability failure. ② More budget is not monotonically
+better for the plain cell: cap 60 reads 131/134 (cross-dispatch against the three cap-50 draws at 133/134),
+and its three losses are 60-step rumination blow-ups (22, 28 and 58 thoughts) of games it won at cap 50 in
+13-33 steps; rumination per game rises from 3.49 with 0 heavy games (R448 plain) to 4.55 with 3 heavy games.
+③ The answer-side repair earns its keep at cap 60: `bothcap60` reads **134/134 = 100.00%**, the second 134/134
+draw of the repaired cell (R447 statepair 134 at cap 50, R448 both 131 at cap 50, R449 bothcap60 134 at cap
+60), with rumination back to 2.44 and zero heavy games; guard relapses 4/327 = 1.22% against 11.80% in the
+control. ④ The boundary card buys no measured win over the plain 1,962-character card at 64% more prompt
+(3,217 characters, same 133/134, zero harm); on this procedural task family the failure was budget and
+rumination, not wrong-tool imitation, so the BASM boundary fields have nothing to suppress. ⑤ The boundary
+cell's larger delta (+48.51 vs +43.28pp) is its control's draw (68 vs 75), cross-dispatch and unpaired.
+
+**Adjudication.** The standing default is unchanged: the seven-rule navigate bank alone (1,962 characters, no
+answer-side flags) at cap 50 — 133/134 for the third plain draw and 0 harm in every draw. Two additions are
+recorded rather than adopted: (a) the boundary card is a neutral alternative (133/134, 0 harm, 64% longer) and
+is not adopted; (b) at **cap 60 the plain card is below the cap-50 frontier (131/134)** and the answer-side
+repair is what restores 100% (134/134), so a caller that raises the cap above 50 should pair the bank with
+`--guard-commandless --state-ledger`; at the published cap 50 the repair remains optional (R448: -1/-1/-2
+wins within noise).
+
+**Honest boundaries.** ① The three sweeps ran concurrently; each paired delta is within its own dispatch.
+Comparisons across cells (boundary vs plain, cap60 vs cap-50 draws, bothcap60 vs both) are cross-dispatch and
+unpaired. ② Cap 60 is above the environment's published 50-step convention and its rates are not a cap-50
+scoreboard entry. ③ One hand-written annotation per rule; no per-clause ablation. ④ Bank order is fixed.
+⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.

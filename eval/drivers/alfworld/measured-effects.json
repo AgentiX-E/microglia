@@ -351,6 +351,36 @@
       "round": "R448",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-boundary.json",
+      "rendered_chars": 3217,
+      "delta_pp": 48.51,
+      "quantity": "the boundary-aware rewrite of the seven navigate rules (each rule verbatim plus one [Boundary: ...; risk: ...; recovery: ...] clause) against no bank, one dispatch at cap 50",
+      "comparison": "the boundary-aware navigate bank (7 entries, 3,217 chars = the seven R443 rules verbatim plus one boundary clause each) against `none`, R449, 134 held-out games on deepseek-flash, 65 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/127), tying the plain 1,962-character card at 64% more prompt; the one loss is the near-cap game ...423115",
+      "round": "R449",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 39.55,
+      "quantity": "the seven-rule navigate bank read at a 60-step cap with no answer-side flag, against no bank at the same cap, one dispatch",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) at max_steps 60 without answer-side flags against `none` at the same cap, R449, 134 held-out games on deepseek-flash, 55 against 2 discordant, p = 0.0; 131/134 = 97.76% with harm 1.55% (2/129); won the near-cap game ...423115 at 51 steps and lost three games to 60-step rumination (22, 28 and 58 thoughts)",
+      "round": "R449",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 44.03,
+      "quantity": "the seven-rule navigate bank under `--guard-commandless --state-ledger` at a 60-step cap, against no bank under the same flags and cap, one dispatch",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) under `--guard-commandless --state-ledger` at max_steps 60 against `none` under the same flags and cap, R449, 134 held-out games on deepseek-flash, 59 against 0 discordant, p = 0.0; 134/134 = 100.00% with harm 0.00% (0/130); guard 327 fires with 4 relapsed of 327 checked, ledger 200 fires / 18,305 chars; a second 134/134 draw of the repaired cell, the first at cap 60",
+      "round": "R449",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

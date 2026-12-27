@@ -6472,3 +6472,22 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   statepair draw and lost at 50 in every R448 cell.
 - **default reversion (R448)** - after the second draw the standing default is the seven-rule navigate
   bank alone (1,962 characters, no answer-side flags); the guard and ledger stay optional.
+
+
+## R449 terms
+
+- **boundary card** - the R449 bank that keeps the seven navigate rules verbatim and appends one clause to each,
+  `[Boundary: <condition>; risk: <observable cue>; recovery: <next move>]`; 7 entries, 3,217 rendered characters.
+  It read 133/134 = 99.25% with zero harm, the same rate as the plain 1,962-character card.
+- **applies-when / risk cue / recovery** - the three boundary fields borrowed from BASM (arXiv:2608.22339): the
+  condition under which a rule holds, the symptom that it is being misapplied, and the single next move when the
+  symptom appears. They are written for wrong-tool imitation, not for a step-budget shortfall.
+- **cap-60 diagnostic** - reading the unmodified seven-rule bank at `max_steps=60` (both arms) to test whether
+  the near-cap residual `...T20190909_011803_423115` is a budget artefact; it is: won at 51 steps plain and 49
+  steps repaired.
+- **rumination blow-up** - a game that exhausts the cap in thought-only turns (heavy = 20+ thoughts); the three
+  cap-60 plain losses are 60-step blow-ups at 22, 28 and 58 thoughts, games that were 13-33-step wins at cap 50.
+- **cap-60 repair requirement** - at cap 60 the plain card reads 131/134 while the same bank under
+  `--guard-commandless --state-ledger` reads 134/134 (0 heavy games, guard relapses 4/327 = 1.22%); raising the
+  cap above 50 is paired with the answer-side repair.
+- **`-boundary` / `-cap60` / `-bothcap60` row suffixes** - the public-matrix id suffixes for R449's three rows.

@@ -11294,3 +11294,23 @@ block loads its own four files. `poc-public-matrix-r448.json` holds 9 arms / 43 
 noise 30/7/6 / 60/63 dimensions / gaps 0 / $25.0737 = CNY 180.531 / 308,995 calls / 42 cards;
 `host-arms.yml` checks it and greps the summary and all four rows; `public-matrix-bin.test.ts` pins it
 (48 tests).
+
+
+## R449 - the boundary-aware card and the cap-60 diagnostic
+
+No new package, export or schema. The boundary card is one more bank in `eval/drivers/alfworld/banks/`
+(`bank-51920731165-navigate-boundary.json`): the seven navigate rules kept verbatim with their votes, each
+followed by one single-line clause `[Boundary: <condition>; risk: <cue>; recovery: <move>]`, 3,217 rendered
+characters, and a `source` block naming the parent, its sha256, `annotated_positions: [1..7]` and the three
+boundary clauses. The cap-60 cells reuse `bank-51920731165-restore-navigate.json` at `max_steps=60`; the
+repaired one adds `--guard-commandless --state-ledger`. Three readings enter the public matrix as
+`ALFWORLD_R449_BOUNDARY`, `ALFWORLD_R449_CAP60` and `ALFWORLD_R449_BOTH60`, with commands
+`ALFWORLD_R449_*_COMMAND` (`-f max_steps=60` on the two cap-60 cells, guard/ledger flags on the third only),
+card tokens `boundary` / `cap60` / `bothcap60`, id suffixes `-boundary` / `-cap60` / `-bothcap60`, and required
+comparisons `always-in@anyline->none@anyline` (twice) and
+`always-in@anyline+guard+ledger->none@anyline+guard+ledger`. The R449 record inherits every earlier row
+because each record guard now reads `... || name === R448_RECORD || name === R449_RECORD`; the R449 push block
+loads its own three files. `poc-public-matrix-r449.json` holds 9 arms / 46 contrasts / QCRI 55/55 /
+noise 33/7/6 / 60/63 dimensions / gaps 0 / $26.2493 = CNY 188.9953 / 331,215 calls / 45 cards; `host-arms.yml`
+checks it and greps the summary and all three rows; `public-matrix-bin.test.ts` pins it (50 tests); `test_banks.py`
+adds `BoundaryCardTest` (2 tests, 104 total).

@@ -48,6 +48,9 @@ const ALF_R448_PLAIN = 'eval/results/history/alfworld-r448-plain-reading.json';
 const ALF_R448_GUARD = 'eval/results/history/alfworld-r448-guard-reading.json';
 const ALF_R448_LEDGER = 'eval/results/history/alfworld-r448-ledger-reading.json';
 const ALF_R448_BOTH = 'eval/results/history/alfworld-r448-both-reading.json';
+const ALF_R449_BOUNDARY = 'eval/results/history/alfworld-r449-boundary-reading.json';
+const ALF_R449_CAP60 = 'eval/results/history/alfworld-r449-cap60-reading.json';
+const ALF_R449_BOTH60 = 'eval/results/history/alfworld-r449-bothcap60-reading.json';
 const COMMIT = 'fc0055dc4e0a316c3f83133267fbd6faaa770992';
 
 type ArmName = 'reference' | 'held' | 'live';
@@ -2919,3 +2922,169 @@ describe('the R448 public matrix', () => {
   });
 });
 
+
+const R449_BOUNDARY_DOC: Record<string, any> = {
+  bill: { usd: 0.3575, calls: 7025 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'always-in@anyline': 133, 'none@anyline': 68 },
+      rate: { 'always-in@anyline': 133 / 134, 'none@anyline': 68 / 134 },
+      paired: { delta: 0.4851, ci_low: 0.403, ci_high: 0.5672, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1686,
+      discordant: { total: 65, treatment_only: 65, control_only: 0 },
+    },
+  ],
+};
+const R449_CAP60_DOC: Record<string, any> = {
+  bill: { usd: 0.4169, calls: 7794 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@anyline',
+      control: 'none@anyline',
+      games: 134,
+      wins: { 'always-in@anyline': 131, 'none@anyline': 78 },
+      rate: { 'always-in@anyline': 131 / 134, 'none@anyline': 78 / 134 },
+      paired: { delta: 0.3955, ci_low: 0.306, ci_high: 0.4851, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1579,
+      discordant: { total: 57, treatment_only: 55, control_only: 2 },
+    },
+  ],
+};
+const R449_BOTH60_DOC: Record<string, any> = {
+  bill: { usd: 0.4012, calls: 7401 },
+  readings: [
+    {
+      model: 'deepseek-flash',
+      treatment: 'always-in@anyline+guard+ledger',
+      control: 'none@anyline+guard+ledger',
+      games: 134,
+      wins: { 'always-in@anyline+guard+ledger': 134, 'none@anyline+guard+ledger': 75 },
+      rate: { 'always-in@anyline+guard+ledger': 134 / 134, 'none@anyline+guard+ledger': 75 / 134 },
+      paired: { delta: 0.4403, ci_low: 0.3582, ci_high: 0.5224, p_two_sided: 0.0, seed: 20261120 },
+      mde: 0.1606,
+      discordant: { total: 59, treatment_only: 59, control_only: 0 },
+    },
+  ],
+};
+
+function r449Workspace(mutate: (doc: Record<string, any>) => void = () => undefined): { out: string; source: string } {
+  const fx = fixture();
+  fx.alfworld[ALF_R323] = R323_DOC;
+  fx.alfworld[ALF_R426] = JSON.parse(JSON.stringify(R426_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R427] = JSON.parse(JSON.stringify(R427_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R429] = JSON.parse(JSON.stringify(R429_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R430] = JSON.parse(JSON.stringify(R430_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R434] = JSON.parse(JSON.stringify(R434_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R436] = JSON.parse(JSON.stringify(R436_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R437] = JSON.parse(JSON.stringify(R437_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R438] = JSON.parse(JSON.stringify(R438_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R439] = JSON.parse(JSON.stringify(R439_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R440] = JSON.parse(JSON.stringify(R440_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R441] = JSON.parse(JSON.stringify(R441_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R442] = JSON.parse(JSON.stringify(R442_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_TAKE] = JSON.parse(JSON.stringify(R443_TAKE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_PLACE] = JSON.parse(JSON.stringify(R443_PLACE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R443_NAVIGATE] = JSON.parse(JSON.stringify(R443_NAVIGATE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R444_REPRO] = JSON.parse(JSON.stringify(R444_REPRO_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R444_REFINE] = JSON.parse(JSON.stringify(R444_REFINE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_LOO_ALTVERB] = JSON.parse(JSON.stringify(R445_ALTVERB_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_LOO_VERIFY] = JSON.parse(JSON.stringify(R445_VERIFY_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_LOO_FIRSTRECEP] = JSON.parse(JSON.stringify(R445_FIRSTRECEP_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_LOO_MULTIINST] = JSON.parse(JSON.stringify(R445_MULTIINST_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R445_WORDONE] = JSON.parse(JSON.stringify(R445_WORDONE_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R446_GATEKIND] = JSON.parse(JSON.stringify(R446_GATEKIND_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R446_MINIMAL3] = JSON.parse(JSON.stringify(R446_MINIMAL3_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R447_KINDFIX] = JSON.parse(JSON.stringify(R447_KINDFIX_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R447_STATEPAIR] = JSON.parse(JSON.stringify(R447_STATEPAIR_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R448_PLAIN] = JSON.parse(JSON.stringify(R448_PLAIN_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R448_GUARD] = JSON.parse(JSON.stringify(R448_GUARD_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R448_LEDGER] = JSON.parse(JSON.stringify(R448_LEDGER_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R448_BOTH] = JSON.parse(JSON.stringify(R448_BOTH_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R449_BOUNDARY] = JSON.parse(JSON.stringify(R449_BOUNDARY_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R449_CAP60] = JSON.parse(JSON.stringify(R449_CAP60_DOC)) as Record<string, any>;
+  fx.alfworld[ALF_R449_BOTH60] = JSON.parse(JSON.stringify(R449_BOTH60_DOC)) as Record<string, any>;
+  mutate(fx.alfworld[ALF_R449_BOUNDARY]!);
+  const built = workspace(fx);
+  for (const [path, doc] of Object.entries(laneRecords())) writeAt(built.source, path, doc);
+  return built;
+}
+
+describe('the R449 public matrix', () => {
+  it('carries the boundary card and the two cap-60 cells as their own cards', async () => {
+    const { out, source } = r449Workspace();
+    const name = 'poc-public-matrix-r449';
+    const written = await runAsync(['--record', name, '--write'], out, source);
+    expect(written.code).toBe(0);
+    const record = JSON.parse(readFileSync(recordPath(out, name), 'utf8')) as Record<string, any>;
+    const rows: Array<[string, string, string, string, boolean, boolean, boolean]> = [
+      [
+        'alfworld/anyline-vs-none-anyline@deepseek-flash-boundary',
+        'always-in@anyline',
+        'none@anyline',
+        'bank-51920731165-navigate-boundary.json',
+        false,
+        false,
+        false,
+      ],
+      [
+        'alfworld/anyline-vs-none-anyline@deepseek-flash-cap60',
+        'always-in@anyline',
+        'none@anyline',
+        'bank-51920731165-restore-navigate.json',
+        false,
+        false,
+        true,
+      ],
+      [
+        'alfworld/anyline+guard+ledger-vs-none-anyline+guard+ledger@deepseek-flash-bothcap60',
+        'always-in@anyline+guard+ledger',
+        'none@anyline+guard+ledger',
+        'bank-51920731165-restore-navigate.json',
+        true,
+        true,
+        true,
+      ],
+    ];
+    for (const [id, candidateArm, baselineArm, bank, expectGuard, expectLedger, expectMaxSteps] of rows) {
+      const row = record['contrasts'].find((item: { id: string }) => item.id === id);
+      expect(row).toBeTruthy();
+      expect(row).toMatchObject({
+        lane: 'alfworld',
+        model: 'deepseek-flash',
+        candidateArm,
+        baselineArm,
+        verdict: 'BENEFIT',
+        noise: { state: 'significant' },
+        cost: { tasks: 134 },
+      });
+      expect(row.card.command).toContain('sweep=true');
+      expect(row.card.command).toContain(bank);
+      expect(row.card.command).not.toContain('train=');
+      expect(row.card.command.includes('guard_commandless=true')).toBe(expectGuard);
+      expect(row.card.command.includes('state_ledger=true')).toBe(expectLedger);
+      expect(row.card.command.includes('max_steps=60')).toBe(expectMaxSteps);
+      expect(row.qcri.ok).toBe(true);
+    }
+    const inherited = record['contrasts'].find(
+      (item: { id: string }) => item.id === 'alfworld/anyline-vs-none-anyline@deepseek-flash-plain',
+    );
+    expect(inherited).toBeTruthy();
+    const checked = await runAsync(['--check', '--record', name], out, source);
+    expect(checked.code).toBe(0);
+  });
+
+  it('refuses a boundary reading whose wins disagree with its own denominator', async () => {
+    const { out, source } = r449Workspace((doc) => {
+      doc['readings'][0]['wins']['none@anyline'] = 80;
+      doc['readings'][0]['rate']['none@anyline'] = 80 / 134;
+    });
+    const result = await runAsync(['--record', 'poc-public-matrix-r449', '--write'], out, source);
+    expect(result.code).toBe(1);
+    expect(result.out).toMatch(/rate|wins|disagree|delta/i);
+  });
+});
