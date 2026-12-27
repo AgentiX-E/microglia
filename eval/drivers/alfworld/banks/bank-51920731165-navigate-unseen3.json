@@ -1,0 +1,37 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "When searching for an object, check likely containers and surfaces systematically (e.g., drawers, shelves, desks, sidetables, dressers) and open closed containers before concluding an object is absent; if a location is empty or unhelpful, move on promptly rather than revisiting it repeatedly.",
+      "votes": 14
+    },
+    {
+      "text": "Once the target object is found and taken, go directly to a previously observed tool location rather than searching again, and use the tool to complete the task.",
+      "votes": 11
+    },
+    {
+      "text": "Track the step budget and prioritize completing the core task sequence (find, take, place) over exhaustive exploration; if one placement is blocked, secure the remaining required objects first so the task can still be finished within the step limit, and avoid spending many steps testing multiple similar receptacles or phrasings when the placement verb itself may be wrong.",
+      "votes": 8
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "kept_positions": [
+      2,
+      5,
+      6
+    ],
+    "kept_votes": [
+      14,
+      11,
+      8
+    ],
+    "kind": "lexical-visibility partition: the three navigate rules the retriever never returns",
+    "note": "R458: entries 2, 5 and 6 (0-based 1, 4, 5) of the seven navigate rules byte for byte, votes kept; cortex's BM25 never returned any of them in its top three across the 134 held-out openings",
+    "parent": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+    "parent_entries": 7,
+    "parent_sha256": "2667c64895bb47ac64675938e55720ea557c5b3b397fca765d1b723a00148915",
+    "registration": "R458"
+  }
+}

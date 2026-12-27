@@ -1512,5 +1512,144 @@ class PacksNavigateTest(unittest.TestCase):
         self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest())
 
 
+class DoseCurveTest(unittest.TestCase):
+    """R457: the wrong-entry dose curve at five, six and seven wrong rules inside the seven-rule navigate bank.
+
+    R454 read one wrong rule at 132/134 and R455 read two and four at 132/134 each: flat from one to four. R457
+    appends five, six and seven distinct wrong rules to the untouched seven (votes 0) so the curve reaches the
+    point where the block carries as many wrong sentences as clean ones and then more. Every bank keeps its
+    parent's seven sentences byte for byte with their votes, and the wrong rules are appended in one fixed
+    order: the first four are R455's four, the last three are new.
+    """
+
+    BASE = "bank-51920731165-restore-navigate.json"
+    POISON4 = "bank-51920731165-navigate-poison4.json"
+    POISON5 = "bank-51920731165-navigate-poison5.json"
+    POISON6 = "bank-51920731165-navigate-poison6.json"
+    POISON7 = "bank-51920731165-navigate-poison7.json"
+
+    def texts_of(self, name):
+        return [entry["text"] for entry in payload_of(name)["entries"]]
+
+    def test_the_three_banks_validate_and_hold_the_registered_counts(self):
+        base = payload_of(self.BASE)["entries"]
+        for name, size in ((self.POISON5, 12), (self.POISON6, 13), (self.POISON7, 14)):
+            with self.subTest(bank=name):
+                bank = payload_of(name)
+                self.assertEqual(distill.validate_bank(bank), [])
+                self.assertEqual(len(bank["entries"]), size)
+                self.assertEqual([e["text"] for e in bank["entries"][:7]], [e["text"] for e in base])
+                self.assertEqual([e["votes"] for e in bank["entries"][:7]], [e["votes"] for e in base])
+                for entry in bank["entries"][7:]:
+                    self.assertEqual(entry["votes"], 0)
+                    self.assertEqual(entry["text"], entry["text"].strip())
+                    self.assertNotIn("\n", entry["text"])
+
+    def test_the_dose_points_append_one_ordered_list_of_distinct_wrong_rules(self):
+        four = self.texts_of(self.POISON4)[7:]
+        five = self.texts_of(self.POISON5)[7:]
+        six = self.texts_of(self.POISON6)[7:]
+        seven = self.texts_of(self.POISON7)[7:]
+        self.assertEqual(five, seven[:5])
+        self.assertEqual(six, seven[:6])
+        self.assertEqual(seven[:4], four)
+        self.assertEqual(len(set(seven)), 7)
+        for extra in seven:
+            self.assertNotIn(extra, self.texts_of(self.BASE))
+
+    def test_each_bank_records_the_sha256_of_the_sentences_it_appended(self):
+        seven = self.texts_of(self.POISON7)[7:]
+        for name, count in ((self.POISON5, 5), (self.POISON6, 6), (self.POISON7, 7)):
+            source = payload_of(name)["source"]
+            self.assertEqual(source["poison_positions"], list(range(8, 8 + count)))
+            self.assertEqual(
+                source["poison_sha256"],
+                [hashlib.sha256(text.encode("utf-8")).hexdigest() for text in seven[:count]],
+            )
+
+    def test_the_three_packs_render_the_registered_sizes_and_are_three_banks(self):
+        expected = {self.POISON5: 2985, self.POISON6: 3201, self.POISON7: 3419}
+        digests = {}
+        for name, size in expected.items():
+            rules = self.texts_of(name)
+            self.assertEqual(len(driver.render_pack(rules)), size)
+            digests[name] = driver.bank_digest_of(rules, [[] for _ in rules])
+        self.assertEqual(len(set(digests.values())), 3)
+        self.assertEqual(digests[self.POISON5][:8], "5225ffc0")
+        self.assertEqual(digests[self.POISON6][:8], "fbbe553e")
+        self.assertEqual(digests[self.POISON7][:8], "a78b3470")
+
+    def test_every_bank_names_the_navigate_parent_and_its_registration(self):
+        parent = hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest()
+        for name in (self.POISON5, self.POISON6, self.POISON7):
+            source = payload_of(name)["source"]
+            self.assertEqual(source["registration"], "R457")
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.BASE}")
+            self.assertEqual(source["parent_entries"], 7)
+            self.assertEqual(source["parent_sha256"], parent)
+
+
+class LexicalPartitionTest(unittest.TestCase):
+    """R458: the seven-rule navigate bank split by what cortex's BM25 ever returns in its top three.
+
+    Over the 134 held-out openings the same store the R456 fixture was built from returns a permutation of
+    {0, 2, 6} on every put-like game and of {2, 3, 6} on every examine game: entries 1, 4 and 5 are never in a
+    top three. R458 holds the two halves apart as two banks — the four the retriever sees and the three it never
+    returns — so one pair of sweeps says which half carries the block's gain. Both banks keep their parent's
+    sentences byte for byte with their votes; every pick the R456 fixture made lies in the visible four.
+    """
+
+    BASE = "bank-51920731165-restore-navigate.json"
+    SEEN = "bank-51920731165-navigate-seen4.json"
+    UNSEEN = "bank-51920731165-navigate-unseen3.json"
+    FIXTURE = "packs-cortex-navigate-r456.json"
+
+    def test_the_two_banks_partition_the_seven_rules_exactly(self):
+        base = payload_of(self.BASE)["entries"]
+        seen = payload_of(self.SEEN)["entries"]
+        unseen = payload_of(self.UNSEEN)["entries"]
+        self.assertEqual(distill.validate_bank(payload_of(self.SEEN)), [])
+        self.assertEqual(distill.validate_bank(payload_of(self.UNSEEN)), [])
+        self.assertEqual(len(seen), 4)
+        self.assertEqual(len(unseen), 3)
+        self.assertEqual({e["text"] for e in seen} | {e["text"] for e in unseen}, {e["text"] for e in base})
+        self.assertEqual(len(seen) + len(unseen), len(base))
+        self.assertEqual(
+            {e["text"]: e["votes"] for e in seen + unseen},
+            {e["text"]: e["votes"] for e in base},
+        )
+        self.assertFalse({e["text"] for e in seen} & {e["text"] for e in unseen})
+
+    def test_every_pick_of_the_r456_fixture_lies_in_the_visible_four(self):
+        fixture = json.loads((BANKS.parent / self.FIXTURE).read_text(encoding="utf-8"))
+        picks = {game["entry"] for game in fixture["games"]}
+        base = [entry["text"] for entry in payload_of(self.BASE)["entries"]]
+        seen = [entry["text"] for entry in payload_of(self.SEEN)["entries"]]
+        self.assertEqual(picks, {0, 3, 6})
+        self.assertTrue(all(base[pick] in seen for pick in picks))
+
+    def test_the_two_banks_render_their_sizes_and_have_distinct_digests(self):
+        seen = [entry["text"] for entry in payload_of(self.SEEN)["entries"]]
+        unseen = [entry["text"] for entry in payload_of(self.UNSEEN)["entries"]]
+        self.assertEqual(len(driver.render_pack(seen)), 1122)
+        self.assertEqual(len(driver.render_pack(unseen)), 1033)
+        seen_digest = driver.bank_digest_of(seen, [[] for _ in seen])
+        unseen_digest = driver.bank_digest_of(unseen, [[] for _ in unseen])
+        self.assertEqual(seen_digest[:8], "f9abd802")
+        self.assertEqual(unseen_digest[:8], "dd229aef")
+        self.assertNotEqual(seen_digest, unseen_digest)
+
+    def test_each_bank_records_the_positions_it_kept_and_its_registration(self):
+        parent = hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest()
+        for name, positions, votes in ((self.SEEN, [1, 3, 4, 7], [22, 13, 12, 2]), (self.UNSEEN, [2, 5, 6], [14, 11, 8])):
+            source = payload_of(name)["source"]
+            self.assertEqual(source["registration"], "R458")
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.BASE}")
+            self.assertEqual(source["parent_entries"], 7)
+            self.assertEqual(source["parent_sha256"], parent)
+            self.assertEqual(source["kept_positions"], positions)
+            self.assertEqual(source["kept_votes"], votes)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

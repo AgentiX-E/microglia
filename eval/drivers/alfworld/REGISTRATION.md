@@ -6748,3 +6748,132 @@ not change; the reading establishes that cortex's retrieval carries the frontier
 | R456 readback + matrix r456 + tests + gate + four external docs | **done** this round | — | CNY 0 |
 
 **Cost.** This sweep paid **CNY 3.2738** ($0.4547); running total for the round CNY 12.2479.
+
+
+# R457 — the wrong-entry dose curve at five, six and seven wrong rules inside the seven-rule navigate bank (registered 27 Dec 20:35 GMT+8, before the dispatch)
+
+**Why this round.** The wrong-entry curve inside the correct seven-rule navigate bank is flat from one to
+four: R454 read one appended wrong rule at 132/134 with zero harm, and R455 read two and four at 132/134 each.
+Those four wrong rules were added to the seven clean rules in one fixed order, so the curve can be carried
+to the next three points on the same bank: the points where the wrong entries reach the clean count (seven
+plus seven) and pass it. One of two shapes follows: an *error budget* (the curve turns monotonically as wrong
+entries accumulate) or a *block-level usability* reading (the curve stays flat while the block still supplies a
+usable procedure and turns only when the wrong advice displaces it). The two shapes disagree first at doses
+five and six and must disagree at seven. No training, no distillation; the wrong rules are the same four R455
+appended plus three new ones, and the clean prefix is verbatim.
+
+**Design.** Three parallel standalone sweeps, cap 50, `deepseek-flash`, `any-line`, off-peak, the same 134
+held-out games, each paired against its own `none` control:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison5.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison6.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison7.json --arms '["none","always-in"]' --parser any-line
+```
+
+| cell | entries | rendered chars | what it is |
+| --- | ---: | ---: | --- |
+| `poison5` | 12 | 2,985 | the seven clean rules verbatim plus five appended wrong rules (votes 0): R455's four (203, 201, 196, 204 chars) and one new (196 chars, clean or heat the object before retrying a failed placement) |
+| `poison6` | 13 | 3,201 | the same plus a sixth wrong rule (211 chars, set the held object down in the first room and search the remaining rooms before using a tool) |
+| `poison7` | 14 | 3,419 | the same plus a seventh wrong rule (213 chars, keep the first placement and never pick the object up again); seven clean and seven wrong entries |
+
+The seven clean rules are entry-for-entry verbatim with their votes (parent
+`bank-51920731165-restore-navigate.json`, sha256 `2667c64895bb47ac…`); wrong rules are distinct sentences,
+votes 0, the first four identical to R455's `poison4` entries 8-11 and the last three new. Rendered pack sizes
+2,985 / 3,201 / 3,419; bank digests `5225ffc0`, `fbbe553e`, `a78b3470`.
+
+**What is held fixed, and checked in the artefact rather than trusted.** every arm carries its bank's entry
+count and rendered characters in all 134 games; 0 guard and 0 ledger fires in all six arms; the three banks'
+wrong-rule lists are prefixes of one ordered list of seven (tested); 3 new tests in `test_banks.DoseCurveTest`
+pin counts, verbatim clean prefix, ordered wrong list, appended sha256 list, rendered sizes and digests.
+
+**Predictions, stated before the dispatch.**
+
+1. The three banks validate with 0 defects; entries 12 / 13 / 14; renders 2,985 / 3,201 / 3,419; digests
+   `5225ffc0` / `fbbe553e` / `a78b3470`; all six arms carry the registered counts in 134/134 games with 0
+   guard and 0 ledger fires.
+2. `poison5` wins at least 128/134.
+3. `poison6` wins at least 122/134.
+4. `poison7` wins at most 127/134: at equal counts of clean and wrong entries the curve turns, reading at
+   least five wins below `poison4`'s 132.
+5. The three sweeps (two arms x 134 games each, no train, no distil) bill <= CNY 14.
+
+**What would void this reading.** A bank that fails `distill.validate_bank`; a clean prefix whose text, order
+or votes differ from the parent's; a wrong rule that duplicates another wrong rule or a clean rule; an arm
+whose carried entry count or characters differ from the registered ones; an empty or non-134-game arm; a guard
+or ledger fire; a sweep where the two arms see different game sets.
+
+**Honest boundary, stated before it is needed.** ① The wrong rules are fixed plausible sentences, not an
+adversarial optimum. ② The curve ends at fourteen entries (seven clean, seven wrong); beyond that it is an
+extrapolation. ③ Three sweeps ran concurrently on the shared provider limit; each delta is paired within its
+own dispatch (controls drift, as 66 / 80 / 65 in R455). ④ Temperature zero is not bit-exact. ⑤ The wrong
+rules of this round are not the `wrongrules` block's seven sentences (R455's all-wrong block), so `poison7`
+is not "clean plus wrongrules": its wrong half is the R454/R455 poison series plus three new rules.
+
+**Price.** Ceiling CNY 14; forecast CNY 7.5-9.5 (R455's two-arm poison sweeps measured CNY 2.5013 and CNY
+2.6035 each; three of the same size, one entry longer per cell).
+
+
+# R458 — which half of the seven-rule bank carries the gain: the four entries cortex's BM25 returns or the three it never does (registered 27 Dec 20:35 GMT+8, before the dispatch)
+
+**Why this round.** R456 put cortex's own BM25 pick over the kind-tagged sibling of the seven-rule bank: one
+entry per game read 128/134 = 95.52%, 4 games below the whole 132/134 block, the gap at `puttwo` (12/17 vs
+16/17) and one `examine` (17/18 vs 18/18), all of them games where the fixture handed the opening entry 0 or
+3 or 6. A zero-call observation over the same store and the 134 held-out openings sharpens that: the top three
+entries BM25 returns are always a permutation of {0, 2, 6} on the 116 put-like games and of {2, 3, 6} on the
+18 examine games — entries 1, 4 and 5 are never returned in any top three. So the seven-rule bank splits
+into what a lexical retriever can see (four entries: 0, 2, 3, 6) and what it cannot (three entries: 1, 4, 5;
+the systematic-search rule, the tool-location rule and the step-budget / remaining-objects rule). This round
+prices both halves separately against their own controls: if the gain sits in the visible four, cortex's
+single pick is already reading most of the block; if it sits in the unseen three, the remaining work is
+retrieval-side, not prompt-side.
+
+**Design.** Two parallel standalone sweeps, cap 50, `deepseek-flash`, `any-line`, off-peak, the same 134
+held-out games, each paired against its own `none` control:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-seen4.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-unseen3.json --arms '["none","always-in"]' --parser any-line
+```
+
+| cell | entries | rendered chars | what it is |
+| --- | ---: | ---: | --- |
+| `seen4` | 4 | 1,122 | entries 1, 3, 4, 7 of the clean bank (0-based 0, 2, 3, 6): the put-failure retry fallback, the failed-placement diagnosis, the identify-object-and-tool rule, the navigation no-response rule; verbatim with votes 22/13/12/2 |
+| `unseen3` | 3 | 1,033 | entries 2, 5, 6 of the clean bank (0-based 1, 4, 5): the systematic-search rule, the go-to-tool-location rule, the step-budget / remaining-objects rule; verbatim with votes 14/11/8 |
+
+Both banks are cuts of `bank-51920731165-restore-navigate.json` (sha256 `2667c64895bb47ac…`): text and votes
+verbatim, positions kept recorded, disjoint, union equal to the clean seven. Rendered pack sizes 1,122 and
+1,033; bank digests `f9abd802` and `dd229aef`. Every pick the R456 fixture made (0 for 110, 3 for 12, 6 for
+12) lies in the visible four — asserted in `test_banks.LexicalPartitionTest`.
+
+**What is held fixed, and checked in the artefact rather than trusted.** every arm carries its bank's entry
+count and rendered characters in all 134 games; 0 guard and 0 ledger fires in all four arms; 4 new tests in
+`test_banks.LexicalPartitionTest` pin the partition (texts, votes, disjoint, union), the visible-four property
+of the R456 picks, sizes and digests, and the recorded positions / registration.
+
+**Predictions, stated before the dispatch.**
+
+1. The two banks validate with 0 defects, hold 4 and 3 entries, partition the clean seven exactly (text and
+   votes), render 1,122 and 1,033 characters, digests `f9abd802` and `dd229aef`; all four arms carry the
+   registered counts in 134/134 games with 0 guard and 0 ledger fires.
+2. `seen4` wins at least 124/134.
+3. `unseen3` wins at least 124/134.
+4. Both cells beat their own `none` control by at least +25pp with the 95% CI excluding 0.
+5. |wins(seen4) - wins(unseen3)| <= 8 games: the gain is not concentrated in either half of the bank.
+6. The two sweeps (two arms x 134 games each, no train, no distil) bill <= CNY 8.
+
+**What would void this reading.** A bank that fails `distill.validate_bank`; a partition that is not disjoint
+or does not reassemble into the clean seven with its votes; an arm whose carried entry count or characters
+differ from the registered ones; an empty or non-134-game arm; a guard or ledger fire; a sweep where the two
+arms see different game sets.
+
+**Honest boundary, stated before it is needed.** ① "Visible" is defined by the top three of the store as
+measured on the 134 held-out openings at build time, not by a property of the sentences: the top three varies
+({0,2,6} or {6,0,2}; {3,2,6} or {6,3,2}), and entry 2 is returned in every top three without ever being the top
+pick. ② The two halves differ in size (4 vs 3) and in rendered characters (1,122 vs 1,033), so their win
+counts are not an equal-length comparison; no arm here is length-matched to the other. ③ Two sweeps ran
+concurrently on the shared provider limit; cross-cell comparisons are unpaired. ④ Temperature zero is not
+bit-exact. ⑤ This is a diagnostic of the shipped bank; the default does not move on its outcome alone.
+
+**Price.** Ceiling CNY 8; forecast CNY 4.5-6.5 (two two-arm sweeps at R455's measured CNY 2.50-2.60 each, on
+smaller prompts).
