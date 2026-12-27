@@ -10,6 +10,14 @@
  * The driver retrieves once, at the opening, so that proposal is a pure function of the committed bank and
  * the committed openings — a fixture, computed with zero model calls, that the paid sweep replays.
  *
+ * ## R459: the same store at width two
+ *
+ * R456 read one BM25 entry per game at 128/134 and R458 showed the four entries a top-3 returns carry the
+ * whole block's gain. `buildCortexRankedPacks` asks the same store for `limit` entries instead of one and
+ * writes schema `microglia.alfworld-packs/2`, one ranked list per game. Nothing else differs — same item
+ * filing, same namespace gate, same fixed clock — so the two fixtures on one bank are one retriever at two
+ * widths and not two retrievers.
+ *
  * ## What "the same pool" means
  *
  * `agent.py`'s `retrieved@k1+kind` arm runs the kind gate before its anchor: only entries tagged with the
@@ -22,8 +30,8 @@
  * Every refusal names the sentence a reader needs to fix it: a bank that is not `microglia.alfworld-bank/1`,
  * an untagged or mis-tagged entry (a namespace it cannot be filed under), a game file whose path names none
  * of the six kinds, an opening without its task line, a duplicated game, a selector token the arm label
- * could not carry. Nothing here is silently repaired: a fixture built from a repaired input would score a
- * prompt nobody registered.
+ * could not carry, a ranked width below two or not an integer. Nothing here is silently repaired: a fixture
+ * built from a repaired input would score a prompt nobody registered.
  */
 import { createHash } from 'node:crypto';
 import { createKnowledgeItem } from '../protocol/index.js';
@@ -33,6 +41,8 @@ import { InMemoryCortexStorage } from './in-memory-cortex-storage.js';
 
 /** Schema of the per-game pack fixture the driver's `packs` arm replays. */
 export const PACKS_SCHEMA = 'microglia.alfworld-packs/1';
+/** Schema of the ranked fixture (R459): up to `limit` bank indexes per game, best first. */
+export const PACKS_SCHEMA_RANKED = 'microglia.alfworld-packs/2';
 /** The selector token this retriever carries into the arm label; a label is one retriever. */
 export const CORTEX_PACKS_SELECTOR = 'cortex-bm25';
 /** The scope every episodic entry is filed under; the namespace is the task kind (R432). */
@@ -88,6 +98,23 @@ export type CortexPackEntry = {
   readonly kinds: readonly string[];
 };
 
+/** Where both inputs came from: their paths, their bytes' sha256 and the corpus they cover. */
+export type PacksSource = {
+  readonly bank: { readonly path: string; readonly sha256: string; readonly entries: number };
+  readonly openings: { readonly path: string; readonly sha256: string };
+  readonly split: string;
+  readonly games: number;
+};
+
+/** How the store was asked: the same five fields in both schemas, with the width in `limit`. */
+export type PacksRetrieval = {
+  readonly store: string;
+  readonly mode: string;
+  readonly gate: string;
+  readonly limit: number;
+  readonly stemming: boolean;
+};
+
 /** One game's pick: the bank entry index, or none when no same-kind entry shares a token with the opening. */
 export type PackPick = {
   readonly gamefile: string;
@@ -96,24 +123,21 @@ export type PackPick = {
   readonly score: number | null;
 };
 
+/** R459: one game's ranked pick, best first, at most `limit` entries. */
+export type RankedPackPick = {
+  readonly gamefile: string;
+  readonly task_kind: string;
+  readonly entries: readonly number[];
+  readonly scores: readonly number[];
+};
+
 /** The fixture the driver's `packs` arm replays, one pick per held-out game. */
 export type PacksFixture = {
   readonly schema: string;
   readonly selector: string;
   readonly registration: string;
-  readonly source: {
-    readonly bank: { readonly path: string; readonly sha256: string; readonly entries: number };
-    readonly openings: { readonly path: string; readonly sha256: string };
-    readonly split: string;
-    readonly games: number;
-  };
-  readonly retrieval: {
-    readonly store: string;
-    readonly mode: string;
-    readonly gate: string;
-    readonly limit: number;
-    readonly stemming: boolean;
-  };
+  readonly source: PacksSource;
+  readonly retrieval: PacksRetrieval;
   readonly stats: {
     readonly games: number;
     readonly with_entry: number;
@@ -121,6 +145,24 @@ export type PacksFixture = {
     readonly by_kind: Readonly<Record<string, number>>;
   };
   readonly games: readonly PackPick[];
+};
+
+/** R459's fixture: the same store at `limit` entries per game, ranked. */
+export type RankedPacksFixture = {
+  readonly schema: string;
+  readonly selector: string;
+  readonly registration: string;
+  readonly source: PacksSource;
+  readonly retrieval: PacksRetrieval;
+  readonly stats: {
+    readonly games: number;
+    readonly with_entry: number;
+    readonly empty: number;
+    readonly full: number;
+    readonly entries: number;
+    readonly by_kind: Readonly<Record<string, number>>;
+  };
+  readonly games: readonly RankedPackPick[];
 };
 
 /** What the builder reads: both files as bytes (their sha256 is their provenance) and by path. */
@@ -131,7 +173,11 @@ export type PacksInput = {
   readonly openingsPath: string;
   readonly split?: string;
   readonly selector?: string;
+  readonly registration?: string;
 };
+
+/** R459's builder input: the single-pick input plus the width the store is asked for. */
+export type RankedPacksInput = PacksInput & { readonly limit: number; readonly registration: string };
 
 type JsonObject = Record<string, unknown>;
 
@@ -225,17 +271,56 @@ export function packItemId(index: number, kind: string): string {
   return `alfworld#${String(index)}#${kind}`;
 }
 
-/**
- * Build the per-game fixture: file every bank entry into cortex's store under each of its kinds, then ask
- * the store for the one entry each opening should carry.
- */
-export async function buildCortexPacks(input: PacksInput): Promise<PacksFixture> {
+/** What the store returned for one game: bank indexes with rounded scores, best first. */
+type RankedHit = { readonly entry: number; readonly score: number };
+
+/** Every opening's hits, read once by both schemas. */
+type Retrieved = {
+  readonly entries: readonly CortexPackEntry[];
+  readonly games: readonly OpeningGame[];
+  readonly hits: ReadonlyMap<string, readonly RankedHit[]>;
+};
+
+function selectorOf(input: PacksInput): string {
   const selector = input.selector ?? CORTEX_PACKS_SELECTOR;
   if (!SELECTOR_TOKEN.test(selector)) {
     throw new PacksError(`selector ${JSON.stringify(selector)} is not a label token: use [a-z0-9][a-z0-9.-]*`);
   }
+  return selector;
+}
+
+function provenance(input: PacksInput, entries: number, games: number): PacksSource {
+  return {
+    bank: { path: input.bankPath, sha256: sha256(input.bankText), entries },
+    openings: { path: input.openingsPath, sha256: sha256(input.openingsText) },
+    split: input.split ?? 'eval_out_of_distribution',
+    games,
+  };
+}
+
+function retrievalOf(limit: number): PacksRetrieval {
+  return {
+    store: 'CortexJournal over InMemoryCortexStorage + EmbeddedMemory',
+    mode: 'lexical-bm25',
+    gate: 'task-kind namespace',
+    limit,
+    stemming: false,
+  };
+}
+
+function sortedKindsOf(games: readonly OpeningGame[]): Record<string, number> {
+  const byKind: Record<string, number> = {};
+  for (const game of games) byKind[game.kind] = (byKind[game.kind] ?? 0) + 1;
+  return Object.fromEntries(Object.entries(byKind).sort(([left], [right]) => (left < right ? -1 : 1)));
+}
+
+/**
+ * File every bank entry into cortex's store under each of its kinds, then ask the store for the top
+ * `limit` entries of every opening. The one place a search happens: both schemas read this result.
+ */
+async function retrieve(input: PacksInput, limit: number): Promise<Retrieved> {
   const entries = readBank(input.bankText);
-  const games = readOpenings(input.openingsText);
+  const games = [...readOpenings(input.openingsText)].sort((left, right) => (left.gamefile < right.gamefile ? -1 : 1));
 
   const memory = await EmbeddedMemory.open(new CortexJournal({ storage: new InMemoryCortexStorage() }));
   const indexById = new Map<string, number>();
@@ -270,53 +355,103 @@ export async function buildCortexPacks(input: PacksInput): Promise<PacksFixture>
       }
     }
 
-    const picks: PackPick[] = [];
-    const byKind: Record<string, number> = {};
-    let withEntry = 0;
-    for (const game of [...games].sort((left, right) => (left.gamefile < right.gamefile ? -1 : 1))) {
-      byKind[game.kind] = (byKind[game.kind] ?? 0) + 1;
-      const hits = await memory.search({
+    const hits = new Map<string, readonly RankedHit[]>();
+    for (const game of games) {
+      const found = await memory.search({
         task: ALFWORLD_EXPERIENCE_TASK,
         text: game.opening,
         namespace: game.kind,
-        limit: 1,
+        limit,
       });
-      const hit = hits[0];
-      if (hit === undefined) {
-        picks.push({ gamefile: game.gamefile, task_kind: game.kind, entry: null, score: null });
-        continue;
-      }
-      withEntry += 1;
-      picks.push({
-        gamefile: game.gamefile,
-        task_kind: game.kind,
-        entry: indexById.get(hit.item.id)!,
-        score: Math.round(hit.score * 10_000) / 10_000,
-      });
+      hits.set(
+        game.gamefile,
+        found.map((hit) => ({
+          entry: indexById.get(hit.item.id)!,
+          score: Math.round(hit.score * 10_000) / 10_000,
+        })),
+      );
     }
-
-    const sortedKinds = Object.fromEntries(Object.entries(byKind).sort(([left], [right]) => (left < right ? -1 : 1)));
-    return {
-      schema: PACKS_SCHEMA,
-      selector,
-      registration: 'R432',
-      source: {
-        bank: { path: input.bankPath, sha256: sha256(input.bankText), entries: entries.length },
-        openings: { path: input.openingsPath, sha256: sha256(input.openingsText) },
-        split: input.split ?? 'eval_out_of_distribution',
-        games: games.length,
-      },
-      retrieval: {
-        store: 'CortexJournal over InMemoryCortexStorage + EmbeddedMemory',
-        mode: 'lexical-bm25',
-        gate: 'task-kind namespace',
-        limit: 1,
-        stemming: false,
-      },
-      stats: { games: games.length, with_entry: withEntry, empty: games.length - withEntry, by_kind: sortedKinds },
-      games: picks,
-    };
+    return { entries, games, hits };
   } finally {
     await memory.close();
   }
+}
+
+/**
+ * Build the per-game fixture: file every bank entry into cortex's store under each of its kinds, then ask
+ * the store for the one entry each opening should carry.
+ */
+export async function buildCortexPacks(input: PacksInput): Promise<PacksFixture> {
+  const selector = selectorOf(input);
+  const { entries, games, hits } = await retrieve(input, 1);
+  const picks: PackPick[] = [];
+  let withEntry = 0;
+  for (const game of games) {
+    const hit = hits.get(game.gamefile)![0];
+    if (hit === undefined) {
+      picks.push({ gamefile: game.gamefile, task_kind: game.kind, entry: null, score: null });
+      continue;
+    }
+    withEntry += 1;
+    picks.push({ gamefile: game.gamefile, task_kind: game.kind, entry: hit.entry, score: hit.score });
+  }
+  return {
+    schema: PACKS_SCHEMA,
+    selector,
+    registration: input.registration ?? 'R432',
+    source: provenance(input, entries.length, games.length),
+    retrieval: retrievalOf(1),
+    stats: { games: games.length, with_entry: withEntry, empty: games.length - withEntry, by_kind: sortedKindsOf(games) },
+    games: picks,
+  };
+}
+
+/**
+ * R459: the same store asked for `limit` entries per game instead of one.
+ *
+ * The ranked fixture carries each game's list best first: `entries` are bank indexes, `scores` are the
+ * store's scores rounded to four places, and a game whose pool shares no token with its opening carries two
+ * empty lists. A width below two is refused because that fixture is R432's, and one schema per width keeps
+ * a reader from mistaking a short ranked list for a single pick.
+ */
+export async function buildCortexRankedPacks(input: RankedPacksInput): Promise<RankedPacksFixture> {
+  if (!Number.isInteger(input.limit) || input.limit < 2) {
+    throw new PacksError(
+      `limit ${String(input.limit)} is not an integer of two or more: the ranked builder is the store at a width above one`,
+    );
+  }
+  const selector = selectorOf(input);
+  const { entries, games, hits } = await retrieve(input, input.limit);
+  const picks: RankedPackPick[] = [];
+  let withEntry = 0;
+  let full = 0;
+  let carried = 0;
+  for (const game of games) {
+    const found = hits.get(game.gamefile)!;
+    if (found.length > 0) withEntry += 1;
+    if (found.length === input.limit) full += 1;
+    carried += found.length;
+    picks.push({
+      gamefile: game.gamefile,
+      task_kind: game.kind,
+      entries: found.map((hit) => hit.entry),
+      scores: found.map((hit) => hit.score),
+    });
+  }
+  return {
+    schema: PACKS_SCHEMA_RANKED,
+    selector,
+    registration: input.registration,
+    source: provenance(input, entries.length, games.length),
+    retrieval: retrievalOf(input.limit),
+    stats: {
+      games: games.length,
+      with_entry: withEntry,
+      empty: games.length - withEntry,
+      full,
+      entries: carried,
+      by_kind: sortedKindsOf(games),
+    },
+    games: picks,
+  };
 }

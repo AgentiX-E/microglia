@@ -8,10 +8,19 @@
  * `openings-51815599059.json`) and the computation calls no model: the fixture is a pure function of
  * their bytes. `--check` rebuilds it and refuses a stored file that differs, so a bank or an openings
  * file that moves without the fixture moving with it is a red gate rather than a stale prompt.
+ *
+ * R459 adds `--limit N` (N >= 2) for the ranked fixture: the same store asked for N entries per game.
+ * `--selector` labels the retriever the arm carries and `--registration` names the round the fixture
+ * belongs to; both default to the R432 values so the committed fixtures still recompute to themselves.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { buildCortexPacks, type PacksFixture } from '../alfworld-cortex-packs.js';
+import {
+  buildCortexPacks,
+  buildCortexRankedPacks,
+  type PacksFixture,
+  type RankedPacksFixture,
+} from '../alfworld-cortex-packs.js';
 import { repoRoot } from './lib.js';
 
 const BANK = 'eval/drivers/alfworld/banks/bank-experience-51799345180.json';
@@ -28,10 +37,12 @@ function flag(argv: readonly string[], name: string, fallback: string): string {
   return index === -1 ? fallback : (argv[index + 1] ?? fallback);
 }
 
-function summary(fixture: PacksFixture): string {
+function summary(fixture: PacksFixture | RankedPacksFixture): string {
+  const stats = fixture.stats;
+  const extra = 'full' in stats ? ` full=${String(stats.full)} entries=${String(stats.entries)}` : '';
   return (
-    `[alfworld-cortex-packs] games=${String(fixture.stats.games)} with_entry=${String(fixture.stats.with_entry)} ` +
-    `empty=${String(fixture.stats.empty)} selector=${fixture.selector} by_kind=${JSON.stringify(fixture.stats.by_kind)}`
+    `[alfworld-cortex-packs] games=${String(stats.games)} with_entry=${String(stats.with_entry)} ` +
+    `empty=${String(stats.empty)}${extra} selector=${fixture.selector} by_kind=${JSON.stringify(stats.by_kind)}`
   );
 }
 
@@ -40,14 +51,22 @@ async function main(): Promise<void> {
   const bankPath = flag(argv, '--bank', BANK);
   const openingsPath = flag(argv, '--openings', OPENINGS);
   const outPath = flag(argv, '--out', OUT);
-  let built: PacksFixture;
+  const selector = flag(argv, '--selector', '');
+  const registration = flag(argv, '--registration', 'R432');
+  const limitText = flag(argv, '--limit', '1');
+  const limit = Number(limitText);
+  if (!Number.isInteger(limit) || limit < 1) fail(`--limit ${limitText} is not a positive integer`);
+  const common = {
+    bankText: readFileSync(repoRoot(bankPath), 'utf8'),
+    openingsText: readFileSync(repoRoot(openingsPath), 'utf8'),
+    bankPath,
+    openingsPath,
+    registration,
+    ...(selector === '' ? {} : { selector }),
+  };
+  let built: PacksFixture | RankedPacksFixture;
   try {
-    built = await buildCortexPacks({
-      bankText: readFileSync(repoRoot(bankPath), 'utf8'),
-      openingsText: readFileSync(repoRoot(openingsPath), 'utf8'),
-      bankPath,
-      openingsPath,
-    });
+    built = limit === 1 ? await buildCortexPacks(common) : await buildCortexRankedPacks({ ...common, limit });
   } catch (error) {
     fail((error as Error).message);
   }

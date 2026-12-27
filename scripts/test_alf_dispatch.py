@@ -784,6 +784,21 @@ class PacksFixtureTest(unittest.TestCase):
         self.assertEqual(lane.payload(arguments(*argv))["packs"], "eval/drivers/alfworld/packs.json")
         self.assertNotIn("packs", lane.payload(arguments("--sweep", "true", "--rules", "b.json", "--arms", '["none","sham"]')))
 
+    def test_a_ranked_fixture_passes_the_same_pre_flight(self):
+        # R459: the ranked schema is the same promise about a bank, a split and 134 games; only the per-game
+        # field changes, from one `entry` to an ordered `entries` list.
+        self.write_fixture(
+            schema="microglia.alfworld-packs/2",
+            selector="cortex-bm25-k2",
+            games=[{"gamefile": f"g{i}", "entries": [0]} for i in range(134)],
+        )
+        argv = (
+            "--sweep", "true", "--arms", '["none","packs"]', "--rules", "eval/drivers/alfworld/bank.json",
+            "--packs", "eval/drivers/alfworld/packs.json",
+        )
+        self.assertEqual(lane.check(arguments(*argv), tree=self.root), ["none", "packs"])
+        self.assertEqual(lane.payload(arguments(*argv))["packs"], "eval/drivers/alfworld/packs.json")
+
 
 class MainTest(unittest.TestCase):
     """The three ways `main` can end without sending anything, and the one way it sends."""

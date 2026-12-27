@@ -305,8 +305,15 @@ def check(arguments, tree=None):
             fixture = json.loads(packs_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             raise Refused(f"--packs {arguments.packs} is not readable JSON: {error}") from error
-        if not isinstance(fixture, dict) or fixture.get("schema") != "microglia.alfworld-packs/1":
-            raise Refused(f"--packs {arguments.packs} is not a microglia.alfworld-packs/1 fixture")
+        # R459: schema /2 is the ranked fixture (an ordered `entries` list per game); the pre-flight below
+        # checks the same promise about a bank, a split and 134 games, which is what this refusal names.
+        if not isinstance(fixture, dict) or fixture.get("schema") not in (
+            "microglia.alfworld-packs/1",
+            "microglia.alfworld-packs/2",
+        ):
+            raise Refused(
+                f"--packs {arguments.packs} is not a microglia.alfworld-packs/1 or microglia.alfworld-packs/2 fixture"
+            )
         selector = fixture.get("selector")
         if not isinstance(selector, str) or not re.match(r"^[a-z0-9][a-z0-9.-]*$", selector):
             raise Refused(f"--packs {arguments.packs} carries selector {selector!r}, which is not a label token")

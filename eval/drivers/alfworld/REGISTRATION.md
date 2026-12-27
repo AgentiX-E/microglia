@@ -6982,3 +6982,131 @@ carries the top two BM25 entries reaches 133 with cortex choosing.
 **Cost.** This round's R458 branch paid **CNY 5.7226** ($0.7948); the round (R457 + R458) paid **CNY 13.4777**
 ($1.8719, 37,310 calls); cumulative success-record spend **CNY 336.8675**; cash including the R434 failed
 dispatch **CNY 339.6956**.
+
+
+# R459 — cortex's BM25 at width two: the two entries per game the same store returns (registered 27 Dec 22:25 GMT+8, before the dispatch)
+
+**Why this round.** R456 put cortex's own BM25 pick over the kind-tagged sibling of the seven-rule bank: one
+retrieved entry per game read 128/134 = 95.52% against 132/134 for the whole block, a −2.99pp gap (CI [−6.72,
+0.00], unresolved at n = 134) concentrated at `puttwo` (12/17 vs 16/17). R458 then showed that the block's gain
+sits in the four entries the retriever's top three returns (`seen4` 133/134 = 99.25%) and that the R456 gap
+closes to `puttwo` 16/17 when those four travel together — the missing ingredient is the second rule (entry 2,
+the diagnose-the-failure rule), not reach. This round asks the retriever itself for two entries instead of
+one: the same store, the same bank, the same 134 openings, `limit` 2. The only change against R456 is the
+width of the selector. No training, no distillation.
+
+**Design.** One standalone sweep, cap 50, `deepseek-flash`, `any-line`, off-peak, the same 134 held-out games,
+three arms paired within the one dispatch:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-packs.json \
+  --packs eval/drivers/alfworld/packs-cortex-navigate-r459.json \
+  --arms '["none","packs","always-in"]' --parser any-line
+```
+
+The fixture `packs-cortex-navigate-r459.json` (schema `microglia.alfworld-packs/2`, selector `cortex-bm25-k2`,
+registration `R459`, `limit` 2, 134 games, `with_entry` 134, `empty` 0, `full` 134, 268 entries, sha256
+`a54c4fbe142a8e12…`) names the tagged sibling bank's sha256 `8dfcead5…` and the openings' `37447d38…`. Its
+head is R456's single pick in all 134 games (110 / 12 / 12 at entries 0 / 3 / 6); the pairs are (0, 2) on 110
+games, (3, 2) on 12, (6, 3) on 6 and (6, 0) on 6; a pair renders 686 / 691 / 629 / 624 characters (mean 681.1
+over the 134 games against R456's mean 385). Stored scores are 0.8898 at the head and 0.7263–0.7607 second.
+No pair names any of the three entries cortex's top three never returns (1, 4, 5; R458).
+
+**What is held fixed, and checked in the artefact rather than trusted.** every arm carries its registered
+counts: `packs` 2 entries per game, `always-in` 7 entries and 1,962 characters, `none` 0; 0 guard and 0 ledger
+fires in all three arms; the driver reads both schemas (a ranked pick must be a list of distinct bank indexes)
+and the dispatcher pre-flights both; the fixture is recomputed by the builder's `--check` in the check chain
+and in `host-arms.yml`. New tests: 6 in `alfworld-cortex-packs.test.ts` (ranked builder), 4 in
+`test_agent.py` (loader and arm at two entries), 1 in `test_alf_dispatch.py` (ranked fixture pre-flight), 5 in
+`test_banks.RecallTwoFixtureTest` (fixture bindings, pairs, renders, head equals R456's pick).
+
+**Predictions, stated before the dispatch.**
+
+1. The fixture holds 134 games at 2 entries each (268 entries) and recomputes to itself under `--check`; the
+   sweep carries 2 entries per game for `packs`, 7 for `always-in`, 0 for `none`, over 134/134 games, with 0
+   guard and 0 ledger fires.
+2. `packs@cortex-bm25-k2+anyline` wins at least 130/134 (97.01%): two cortex picks close the R456 gap.
+3. `packs@cortex-bm25-k2+anyline` vs `always-in@anyline` sits within ±3 games (delta ≥ −2.24pp): two cortex
+   picks are indistinguishable from seven rules here.
+4. Both deltas against `none@anyline` are ≥ +35pp with the 95% CI excluding 0.
+5. The sweep bills ≤ CNY 6.
+
+**What would void this reading.** a fixture that fails `--check`; a fixture whose bank sha256 differs from the
+tagged sibling's; an arm whose carried entry count or characters differ from the registered ones; an empty or
+non-134-game arm; a guard or ledger fire; a sweep where the three arms see different game sets.
+
+**Honest boundary, stated before it is needed.** ① Two points of a width curve (limit 1 = R456 and limit 2
+here), not a monotone law. ② The two entries render through the same `render_pack`, so length moves with width
+(mean 385 → 681 characters): the contrast is one retriever at two widths, not a length-matched pair. ③ The
+ranking is BM25's lexical score over the same kind namespace; another retriever would cut other entries. ④
+Temperature zero is not bit-exact. ⑤ R456's sweep shared the provider limit with four others; this one runs
+alone, and each delta is paired within its own dispatch.
+
+**Price.** Ceiling CNY 6; forecast CNY 3–5 (R456's three-arm sweep over the one-entry fixture paid CNY
+3.2738; the second entry adds 296 characters per game to the `packs` arm).
+
+
+# R460 — the wrong-entry dose beyond seven: eight, ten and thirteen wrong rules while all seven clean remain (registered 27 Dec 22:25 GMT+8, before the dispatch)
+
+**Why this round.** The wrong-entry dose curve inside the correct seven-rule navigate bank has been flat at
+every point measured: one wrong rule (R454) and two and four (R455) read 132/134, and five, six and seven
+(R457) read 131/134 each, with the wrong list reaching parity with the clean seven. The collapse to 43/134
+(R455 `wrongrules`) happens only when the block is wholly wrong — zero clean rules. This round pushes the
+dose past parity: eight, ten and thirteen wrong rules appended to the untouched seven. One of two shapes
+follows: a *usability threshold* (the curve turns once the wrong advice outweighs or buries the clean rules
+while they are still present) or *block-level usability* (the clean seven carry the reading at any mix, and
+only their absence turns it). It also prices the "too much memory" shape the lane has not measured on this
+bank: a correct core surrounded by a majority of wrong entries.
+
+**Design.** Three parallel standalone sweeps, cap 50, `deepseek-flash`, `any-line`, off-peak, the same 134
+held-out games, each paired against its own `none` control:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison8.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison10.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison13.json --arms '["none","always-in"]' --parser any-line
+```
+
+| cell | entries | rendered chars | what it is |
+| --- | ---: | ---: | --- |
+| `poison8` | 15 | 3,639 | the seven clean rules verbatim plus eight wrong rules (votes 0): R457's seven plus one new (215 chars, hold the picked object until the last step) |
+| `poison10` | 17 | 4,092 | the same plus two more wrong rules (223 and 220 chars: open every container you pass; set an object down in the kitchen before heating or cooling it) |
+| `poison13` | 20 | 4,782 | the same plus three more wrong rules (232, 224 and 219 chars: visit a room twice before trusting its receptacle list; match the task's verb spelling literally; put every tool back where it was found); seven clean and thirteen wrong entries |
+
+The seven clean rules are entry-for-entry verbatim with their votes (parent `bank-51920731165-restore-navigate.json`,
+sha256 `2667c64895bb47ac…`); the wrong list is one ordered list of thirteen, its first seven identical to R457's
+`poison7` entries 8–14 and its last six new, all distinct from each other and from the clean text. Digests
+`da873f430c650b7b`, `42e282a1fee974a9`, `37c8095048bbc42a`. All three stay within the bank's `cap` of 20.
+
+**What is held fixed, and checked in the artefact rather than trusted.** every arm carries its bank's entry
+count and rendered characters in all 134 games; 0 guard and 0 ledger fires in all six arms; the three banks'
+wrong-rule lists are prefixes of one ordered list of thirteen (tested); 5 new tests in
+`test_banks.DoseBeyondTest` pin counts, the verbatim clean prefix, the ordered wrong list, the appended sha256
+list, the rendered sizes and digests (888 Python tests green).
+
+**Predictions, stated before the dispatch.**
+
+1. The three banks validate with 0 defects; entries 15 / 17 / 20; renders 3,639 / 4,092 / 4,782; digests
+   `da873f43` / `42e282a1` / `37c80950`; all six arms carry the registered counts in 134/134 games with 0
+   guard and 0 ledger fires.
+2. `poison8` wins at least 126/134.
+3. `poison10` wins at least 124/134.
+4. `poison13` wins at least 120/134: with all seven clean rules still present, thirteen wrong entries do not
+   turn the curve below an 89.55% floor — the collapse needs the absence of clean advice, not its dilution.
+   (A reading at or below 118 turns the curve and refutes it.)
+5. The three sweeps (two arms × 134 games each, no train, no distil) bill ≤ CNY 12.
+
+**What would void this reading.** a bank that fails `distill.validate_bank`; a clean prefix whose text, order
+or votes differ from the parent's; a wrong rule that duplicates another wrong rule or a clean rule; an arm
+whose carried entry count or characters differ from the registered ones; an empty or non-134-game arm; a guard
+or ledger fire; a sweep where the two arms see different game sets.
+
+**Honest boundary, stated before it is needed.** ① The wrong rules are fixed plausible sentences, not an
+adversarial optimum. ② Dose and length move together (3,639 → 4,782 characters), as in R455/R457; at this
+length only a large turn would be visible at n = 134. ③ Three sweeps run concurrently on the shared provider
+limit; each delta is paired within its own dispatch. ④ Temperature zero is not bit-exact. ⑤ The wrong list of
+this round extends the R454/R455/R457 poison series, not the `wrongrules` all-wrong block, so `poison13` is
+"seven clean plus thirteen wrong", not a prefix of anything zero-clean.
+
+**Price.** Ceiling CNY 13; forecast CNY 8.5–11 (R457's three sweeps over 2,985–3,419 characters paid CNY
+2.5301 / 2.6417 / 2.5834 each; these three carry 1–1.4× the characters).

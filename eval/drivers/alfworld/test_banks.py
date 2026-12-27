@@ -1651,5 +1651,154 @@ class LexicalPartitionTest(unittest.TestCase):
             self.assertEqual(source["kept_votes"], votes)
 
 
+class RecallTwoFixtureTest(unittest.TestCase):
+    """R459: the ranked fixture - cortex's same store asked for two entries per game instead of one.
+
+    The fixture is `microglia.alfworld-packs/2`: a per-game `entries` list in retrieval order, at most `limit`
+    long, with the store's scores beside it. It is built from the same tagged navigate bank and the same
+    openings as R456's single-pick fixture, so the two are one retriever at two widths. The tests pin the
+    top-1 against R456 (the head of a top-2 must be the top-1), the pair distribution, and the rendered
+    sizes the prompts will actually carry.
+    """
+
+    TAGGED = "bank-51920731165-navigate-packs.json"
+    SINGLE = "packs-cortex-navigate-r456.json"
+    RANKED = "packs-cortex-navigate-r459.json"
+
+    def fixture(self):
+        return json.loads((BANKS.parent / self.RANKED).read_text(encoding="utf-8"))
+
+    def bank_texts(self):
+        return [entry["text"] for entry in payload_of(self.TAGGED)["entries"]]
+
+    def test_the_ranked_fixture_binds_to_the_tagged_bank_and_names_its_width(self):
+        fixture = self.fixture()
+        bank_sha = hashlib.sha256((BANKS / self.TAGGED).read_bytes()).hexdigest()
+        self.assertEqual(fixture["schema"], "microglia.alfworld-packs/2")
+        self.assertEqual(fixture["selector"], "cortex-bm25-k2")
+        self.assertEqual(fixture["registration"], "R459")
+        self.assertEqual(fixture["retrieval"]["limit"], 2)
+        self.assertEqual(fixture["source"]["bank"], {
+            "path": f"eval/drivers/alfworld/banks/{self.TAGGED}", "sha256": bank_sha, "entries": 7,
+        })
+        self.assertEqual(fixture["source"]["split"], "eval_out_of_distribution")
+        self.assertEqual(fixture["stats"], {
+            "games": 134, "with_entry": 134, "empty": 0, "full": 134, "entries": 268,
+            "by_kind": {"clean": 31, "cool": 21, "examine": 18, "heat": 23, "put": 24, "puttwo": 17},
+        })
+
+    def test_every_game_carries_two_distinct_entries_in_non_increasing_score_order(self):
+        fixture = self.fixture()
+        self.assertEqual(len(fixture["games"]), 134)
+        for game in fixture["games"]:
+            self.assertEqual(len(game["entries"]), 2)
+            self.assertEqual(len(game["scores"]), 2)
+            self.assertEqual(len(set(game["entries"])), 2)
+            for entry in game["entries"]:
+                self.assertIn(entry, range(7))
+            self.assertGreaterEqual(game["scores"][0], game["scores"][1])
+            self.assertEqual(game["scores"][0], 0.8898)
+
+    def test_the_head_of_every_ranked_pick_is_the_single_pick_r456_read(self):
+        ranked = {game["gamefile"]: game for game in self.fixture()["games"]}
+        single = json.loads((BANKS.parent / self.SINGLE).read_text(encoding="utf-8"))
+        self.assertEqual(set(ranked), {game["gamefile"] for game in single["games"]})
+        for game in single["games"]:
+            self.assertEqual(ranked[game["gamefile"]]["entries"][0], game["entry"])
+
+    def test_the_pairs_are_four_and_each_renders_its_registered_size(self):
+        texts = self.bank_texts()
+        pairs = {}
+        for game in self.fixture()["games"]:
+            key = tuple(game["entries"])
+            pairs[key] = pairs.get(key, 0) + 1
+        self.assertEqual(pairs, {(0, 2): 110, (3, 2): 12, (6, 0): 6, (6, 3): 6})
+        expected = {(0, 2): (686, "68dcf5155d18"), (3, 2): (691, "80f3482edda6"), (6, 0): (624, "4de155126cfe"), (6, 3): (629, "39afb2d13b7a")}
+        for pair, (chars, digest) in expected.items():
+            rendered = driver.render_pack([texts[pair[0]], texts[pair[1]]])
+            self.assertEqual(len(rendered), chars)
+            self.assertEqual(driver.digest_of([texts[pair[0]], texts[pair[1]]])[:12], digest)
+        self.assertEqual(110 * 686 + 12 * 691 + 6 * 624 + 6 * 629, 91270)
+
+    def test_the_second_entry_is_one_of_the_four_the_retriever_returns(self):
+        # R458: the retriever's top three is always a permutation of {0, 2, 6} or {3, 2, 6}, so a top-two
+        # pick can only name entries inside that visible set; the three never in the top three stay out.
+        visible = {0, 2, 3, 6}
+        for game in self.fixture()["games"]:
+            self.assertTrue(set(game["entries"]) <= visible)
+
+
+class DoseBeyondTest(unittest.TestCase):
+    """R460: the wrong-entry dose beyond seven, at eight, ten and thirteen wrong rules.
+
+    R457 read five, six and seven wrong entries inside the seven-rule block at 131/134 each, flat. These
+    three banks continue the same ordered list of wrong rules past seven - where the wrong entries outnumber
+    the clean ones while the clean ones are all still present - to see whether the flat curve turns before
+    the block is wholly wrong (R455's 43/134 at seven wrong and zero clean).
+    """
+
+    BASE = "bank-51920731165-restore-navigate.json"
+    PREVIOUS = "bank-51920731165-navigate-poison7.json"
+    BANKS = {
+        8: ("bank-51920731165-navigate-poison8.json", 15, 3639, "da873f430c650b7b"),
+        10: ("bank-51920731165-navigate-poison10.json", 17, 4092, "42e282a1fee974a9"),
+        13: ("bank-51920731165-navigate-poison13.json", 20, 4782, "37c8095048bbc42a"),
+    }
+
+    def test_the_three_banks_validate_and_hold_the_registered_counts(self):
+        clean = payload_of(self.BASE)["entries"]
+        for dose, (name, count, _, _) in self.BANKS.items():
+            payload = payload_of(name)
+            self.assertEqual(distill.validate_bank(payload), [])
+            self.assertEqual(len(payload["entries"]), count)
+            self.assertEqual(len(payload["entries"][:7]), 7)
+            for left, right in zip(clean, payload["entries"][:7]):
+                self.assertEqual(right["text"], left["text"])
+                self.assertEqual(right["votes"], left["votes"])
+            self.assertTrue(all(entry["votes"] == 0 for entry in payload["entries"][7:]))
+            self.assertEqual(payload["cap"], 20)
+
+    def test_the_dose_points_extend_one_ordered_list_of_thirteen_distinct_wrong_rules(self):
+        clean = {entry["text"] for entry in payload_of(self.BASE)["entries"]}
+        previous = [entry["text"] for entry in payload_of(self.PREVIOUS)["entries"][7:]]
+        wrong = [entry["text"] for entry in payload_of(self.BANKS[13][0])["entries"][7:]]
+        self.assertEqual(len(previous), 7)
+        self.assertEqual(len(wrong), 13)
+        self.assertEqual(wrong[:7], previous)
+        for dose, (name, _, _, _) in self.BANKS.items():
+            texts = [entry["text"] for entry in payload_of(name)["entries"][7:]]
+            self.assertEqual(len(texts), dose)
+            self.assertEqual(texts, wrong[:dose])
+        self.assertEqual(len(set(wrong)), 13)
+        self.assertFalse(set(wrong) & clean)
+
+    def test_each_bank_records_the_sha256_of_the_sentences_it_appended(self):
+        wrong = [entry["text"] for entry in payload_of(self.BANKS[13][0])["entries"][7:]]
+        for dose, (name, _, _, _) in self.BANKS.items():
+            source = payload_of(name)["source"]
+            self.assertEqual(source["poison_positions"], list(range(8, 8 + dose)))
+            self.assertEqual(source["poison_sha256"], [hashlib.sha256(text.encode("utf-8")).hexdigest() for text in wrong[:dose]])
+
+    def test_the_three_packs_render_the_registered_sizes_and_are_three_banks(self):
+        digests = set()
+        for dose, (name, _, chars, digest) in self.BANKS.items():
+            texts = [entry["text"] for entry in payload_of(name)["entries"]]
+            self.assertEqual(len(driver.render_pack(texts)), chars)
+            computed = driver.bank_digest_of(texts, [[] for _ in texts])
+            self.assertEqual(computed[:16], digest)
+            digests.add(computed)
+        self.assertEqual(len(digests), 3)
+
+    def test_every_bank_names_the_navigate_parent_and_its_registration(self):
+        parent = hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest()
+        for dose, (name, _, _, _) in self.BANKS.items():
+            source = payload_of(name)["source"]
+            self.assertEqual(source["registration"], "R460")
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.BASE}")
+            self.assertEqual(source["parent_entries"], 7)
+            self.assertEqual(source["parent_sha256"], parent)
+            self.assertIn(f"plus {dose} wrong rules", source["kind"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

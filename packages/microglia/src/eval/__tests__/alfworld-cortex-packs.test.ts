@@ -5,8 +5,10 @@ import {
   CORTEX_PACKS_SELECTOR,
   PACKS_NOW,
   PACKS_SCHEMA,
+  PACKS_SCHEMA_RANKED,
   PacksError,
   buildCortexPacks,
+  buildCortexRankedPacks,
   taskKindOf,
 } from '../alfworld-cortex-packs.js';
 import { repoRoot } from '../bin/lib.js';
@@ -274,5 +276,106 @@ describe('buildCortexPacks', () => {
     } finally {
       await memory.close();
     }
+  });
+});
+
+describe('buildCortexRankedPacks', () => {
+  it('carries up to `limit` entries per game, best first, under the ranked schema', async () => {
+    const fixture = await buildCortexRankedPacks({ ...input(), limit: 2, registration: 'R459' });
+    expect(fixture.schema).toBe(PACKS_SCHEMA_RANKED);
+    expect(fixture.selector).toBe(CORTEX_PACKS_SELECTOR);
+    expect(fixture.registration).toBe('R459');
+    expect(fixture.retrieval.limit).toBe(2);
+    const byGame = new Map(fixture.games.map((game) => [game.gamefile, game]));
+    expect(byGame.get(PUT_GAME)).toMatchObject({ task_kind: 'put', entries: [0, 2] });
+    // The cool pool holds a single entry, so a game cannot carry more than its pool: one entry, one score.
+    expect(byGame.get(COOL_GAME)).toMatchObject({ task_kind: 'cool', entries: [1] });
+    expect(byGame.get(COOL_GAME)!.scores).toHaveLength(1);
+    expect(byGame.get(PUT_TWO_GAME)).toEqual({ gamefile: PUT_TWO_GAME, task_kind: 'puttwo', entries: [], scores: [] });
+  });
+
+  it('records how many games are full, with an entry, empty, and how many entries travelled', async () => {
+    const fixture = await buildCortexRankedPacks({ ...input(), limit: 2, registration: 'R459' });
+    expect(fixture.stats).toEqual({
+      games: 3,
+      with_entry: 2,
+      empty: 1,
+      full: 1,
+      entries: 3,
+      by_kind: { cool: 1, put: 1, puttwo: 1 },
+    });
+  });
+
+  it('keeps the head of every ranked pick equal to the single pick the R432 builder makes', async () => {
+    const single = await buildCortexPacks(input());
+    const ranked = await buildCortexRankedPacks({ ...input(), limit: 2, registration: 'R459' });
+    for (const game of single.games) {
+      const pick = ranked.games.find((candidate) => candidate.gamefile === game.gamefile)!;
+      expect(pick.entries[0] ?? null).toBe(game.entry);
+      expect(pick.scores[0] ?? null).toBe(game.score);
+    }
+  });
+
+  it('records the ranked provenance of both inputs, the limit and the registration', async () => {
+    const bankText = putBank();
+    const openingsText = smallOpenings();
+    const fixture = await buildCortexRankedPacks({
+      bankText,
+      openingsText,
+      bankPath: 'a/b.json',
+      openingsPath: 'c/d.json',
+      limit: 2,
+      registration: 'R459',
+    });
+    expect(fixture.source.bank).toEqual({
+      path: 'a/b.json',
+      sha256: createHash('sha256').update(bankText, 'utf8').digest('hex'),
+      entries: 3,
+    });
+    expect(fixture.source.openings.sha256).toBe(createHash('sha256').update(openingsText, 'utf8').digest('hex'));
+    expect(fixture.retrieval).toEqual({
+      store: 'CortexJournal over InMemoryCortexStorage + EmbeddedMemory',
+      mode: 'lexical-bm25',
+      gate: 'task-kind namespace',
+      limit: 2,
+      stemming: false,
+    });
+  });
+
+  it('rounds every score and rebuilds the same updated bytes twice', async () => {
+    const first = await buildCortexRankedPacks({ ...input(), limit: 2, registration: 'R459' });
+    const second = await buildCortexRankedPacks({ ...input(), limit: 2, registration: 'R459' });
+    expect(JSON.stringify(second)).toBe(JSON.stringify(first));
+    for (const game of first.games) {
+      for (const score of game.scores) expect(Math.round(score * 10_000) / 10_000).toBe(score);
+    }
+  });
+
+  it('refuses a limit below two, a fractional limit, or a selector that is not a label token', async () => {
+    await expect(buildCortexRankedPacks({ ...input(), limit: 1, registration: 'R459' })).rejects.toThrow(PacksError);
+    await expect(buildCortexRankedPacks({ ...input(), limit: 0, registration: 'R459' })).rejects.toThrow(PacksError);
+    await expect(buildCortexRankedPacks({ ...input(), limit: 2.5, registration: 'R459' })).rejects.toThrow(PacksError);
+    await expect(
+      buildCortexRankedPacks({ ...input(), limit: 2, registration: 'R459', selector: 'Cortex BM25' }),
+    ).rejects.toThrow(PacksError);
+  });
+
+  it('reads the committed navigate bank into the ranked fixture the repository holds', async () => {
+    const bankPath = 'eval/drivers/alfworld/banks/bank-51920731165-navigate-packs.json';
+    const openingsPath = 'eval/drivers/alfworld/openings-51815599059.json';
+    const fixturePath = 'eval/drivers/alfworld/packs-cortex-navigate-r459.json';
+    const built = await buildCortexRankedPacks({
+      bankText: readFileSync(repoRoot(bankPath), 'utf8'),
+      openingsText: readFileSync(repoRoot(openingsPath), 'utf8'),
+      bankPath,
+      openingsPath,
+      limit: 2,
+      selector: 'cortex-bm25-k2',
+      registration: 'R459',
+    });
+    const stored = JSON.parse(readFileSync(repoRoot(fixturePath), 'utf8')) as unknown;
+    expect(stored).toEqual(built);
+    expect(built.games).toHaveLength(134);
+    expect(built.stats).toMatchObject({ games: 134, empty: 0, entries: 268, full: 134 });
   });
 });

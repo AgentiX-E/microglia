@@ -187,6 +187,8 @@ PARSER_TOKENS = {ANY_LINE_PARSER: "anyline"}
 # The selector names the retriever that chose the packs, so `packs@cortex-bm25+anyline` and `packs@anchor+anyline`
 # are two labels rather than one arm spanning two prompt-selection rules.
 PACKS_SCHEMA = "microglia.alfworld-packs/1"
+# R459: the ranked fixture, `limit` bank indexes per game, best first; the same replay arm reads both.
+PACKS_SCHEMA_RANKED = "microglia.alfworld-packs/2"
 SELECTOR_TOKEN = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
 
 # Three thoughts in a row is what the competitor's own examples contain at their most deliberate, so a
@@ -1104,10 +1106,10 @@ def run_episode(
                     raise LaneError("arm packs needs the per-game pack fixture: --packs is what it replays")
                 if gamefile not in packs["by_game"]:
                     raise LaneError(f"{gamefile} has no pick in the pack fixture: a fixture from another split cannot be replayed")
-                entry = packs["by_game"][gamefile]
-                if entry is not None and entry >= len(rules):
-                    raise LaneError(f"{gamefile}'s pick is entry {entry}, and the bank this pass was handed has {len(rules)} entries")
-                selected = [] if entry is None else [rules[entry]]
+                for entry in packs["by_game"][gamefile]:
+                    if entry >= len(rules):
+                        raise LaneError(f"{gamefile}'s pick is entry {entry}, and the bank this pass was handed has {len(rules)} entries")
+                selected = [rules[entry] for entry in packs["by_game"][gamefile]]
             pack_entries = len(selected)
             pack = render_pack(selected)
             pack_chars = len(pack)
@@ -1487,8 +1489,9 @@ def load_packs(path: "Path | str", *, bank_sha: str, split: str) -> dict:
         raise LaneError(f"{path} is not JSON: {error}") from error
     if not isinstance(payload, dict):
         raise LaneError(f"{path} is not an object")
-    if payload.get("schema") != PACKS_SCHEMA:
-        raise LaneError(f"{path} carries schema {payload.get('schema')!r}, not {PACKS_SCHEMA!r}")
+    schema = payload.get("schema")
+    if schema not in (PACKS_SCHEMA, PACKS_SCHEMA_RANKED):
+        raise LaneError(f"{path} carries schema {schema!r}, not {PACKS_SCHEMA!r} or {PACKS_SCHEMA_RANKED!r}")
     selector = payload.get("selector")
     if not isinstance(selector, str) or not SELECTOR_TOKEN.match(selector):
         raise LaneError(f"{path} carries selector {selector!r}, which is not a label token")
@@ -1515,17 +1518,30 @@ def load_packs(path: "Path | str", *, bank_sha: str, split: str) -> dict:
             f"{path} covers {len(games)} games, and {split} publishes {published}: a fixture from another split "
             "or a calibration cannot replay a whole split's rate"
         )
-    by_game: "dict[str, int | None]" = {}
+    # R459: one shape for both schemas, a tuple of bank indexes in retrieval order. The single-pick
+    # schema's `entry` is the same tuple with at most one element, so the replay arm reads one field.
+    by_game: "dict[str, tuple[int, ...]]" = {}
     for index, game in enumerate(games):
         if not isinstance(game, dict) or not isinstance(game.get("gamefile"), str) or not game["gamefile"]:
             raise LaneError(f"{path} game {index} has no gamefile")
         gamefile = game["gamefile"]
         if gamefile in by_game:
             raise LaneError(f"{path} names {gamefile} twice")
-        entry = game.get("entry")
-        if entry is not None and (isinstance(entry, bool) or not isinstance(entry, int) or entry < 0):
-            raise LaneError(f"{path}: {gamefile}'s entry is {entry!r}, which is not a bank index or null")
-        by_game[gamefile] = entry
+        if schema == PACKS_SCHEMA:
+            entry = game.get("entry")
+            if entry is not None and (isinstance(entry, bool) or not isinstance(entry, int) or entry < 0):
+                raise LaneError(f"{path}: {gamefile}'s entry is {entry!r}, which is not a bank index or null")
+            by_game[gamefile] = () if entry is None else (entry,)
+            continue
+        entries = game.get("entries")
+        if not isinstance(entries, list):
+            raise LaneError(f"{path}: {gamefile}'s entries is {entries!r}, not a list of bank indexes")
+        for entry in entries:
+            if isinstance(entry, bool) or not isinstance(entry, int) or entry < 0:
+                raise LaneError(f"{path}: {gamefile}'s entries {entries!r} holds {entry!r}, which is not a bank index")
+        if len(set(entries)) != len(entries):
+            raise LaneError(f"{path}: {gamefile}'s entries {entries!r} name an entry twice")
+        by_game[gamefile] = tuple(entries)
     return {"selector": selector, "digest": hashlib.sha256(raw).hexdigest()[:16], "by_game": by_game}
 
 

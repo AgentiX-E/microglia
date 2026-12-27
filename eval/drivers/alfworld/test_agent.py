@@ -3942,8 +3942,42 @@ class LoadPacksTest(unittest.TestCase):
         record = self.load()
         self.assertEqual(record["selector"], "cortex-bm25")
         self.assertEqual(len(record["digest"]), 16)
-        self.assertEqual(record["by_game"]["g0"], 0)
-        self.assertIsNone(record["by_game"]["g1"])
+        self.assertEqual(record["by_game"]["g0"], (0,))
+        self.assertEqual(record["by_game"]["g1"], ())
+
+    def ranked(self, **overrides):
+        games = [{"gamefile": f"g{i}", "task_kind": "put", "entries": [0, 1] if i % 2 else []} for i in range(134)]
+        payload = {
+            "schema": "microglia.alfworld-packs/2",
+            "selector": "cortex-bm25-k2",
+            "source": {"bank": {"sha256": self.sha}, "split": "eval_out_of_distribution"},
+            "games": games,
+        }
+        payload.update(overrides)
+        return self.write(payload)
+
+    def load_ranked(self, **overrides):
+        return agent.load_packs(self.ranked(**overrides), bank_sha=self.sha, split="eval_out_of_distribution")
+
+    def ranked_refused(self, **overrides):
+        with self.assertRaises(agent.LaneError) as caught:
+            self.load_ranked(**overrides)
+        return str(caught.exception)
+
+    def test_a_ranked_fixture_loads_each_game_s_entries_in_order(self):
+        record = self.load_ranked()
+        self.assertEqual(record["selector"], "cortex-bm25-k2")
+        self.assertEqual(record["by_game"]["g0"], ())
+        self.assertEqual(record["by_game"]["g1"], (0, 1))
+        self.assertEqual(len(record["by_game"]), 134)
+
+    def test_a_ranked_pick_that_is_not_a_list_of_distinct_bank_indexes_is_refused(self):
+        games = [{"gamefile": f"g{i}", "entries": [0, 1]} for i in range(134)]
+        self.assertIn("not a list", self.ranked_refused(games=[{"gamefile": "g0", "entries": 0}] + games[1:]))
+        self.assertIn("bank index", self.ranked_refused(games=[{"gamefile": "g0", "entries": [True]}] + games[1:]))
+        self.assertIn("bank index", self.ranked_refused(games=[{"gamefile": "g0", "entries": [-1]}] + games[1:]))
+        self.assertIn("bank index", self.ranked_refused(games=[{"gamefile": "g0", "entries": ["0"]}] + games[1:]))
+        self.assertIn("twice", self.ranked_refused(games=[{"gamefile": "g0", "entries": [1, 1]}] + games[1:]))
 
     def test_the_digest_is_the_fixture_bytes_not_its_parsed_shape(self):
         path = self.fixture()
@@ -3990,7 +4024,8 @@ class PacksArmTest(unittest.TestCase):
         self.rules = ["check inventory after take", "open the container first"]
 
     def packs_of(self, entry, **overrides):
-        by_game = {floor.game_key(self.world.gamefile): entry}
+        picks = entry if isinstance(entry, tuple) else (() if entry is None else (entry,))
+        by_game = {floor.game_key(self.world.gamefile): picks}
         record = {"selector": "cortex-bm25", "digest": "0" * 16, "by_game": by_game}
         record.update(overrides)
         return record
@@ -4030,6 +4065,17 @@ class PacksArmTest(unittest.TestCase):
         self.assertEqual(episode["pack_entries"], 0)
         self.assertEqual(episode["pack_chars"], 0)
         self.assertEqual(episode["pack_digest"], "")
+
+    def test_a_ranked_pick_renders_every_entry_in_the_order_the_fixture_names(self):
+        episode = self.drive(packs=self.packs_of((1, 0)))
+        self.assertTrue(episode["won"])
+        self.assertEqual(episode["pack_entries"], 2)
+        self.assertEqual(episode["pack_chars"], len(agent.render_pack([self.rules[1], self.rules[0]])))
+        self.assertEqual(episode["pack_digest"], agent.digest_of([self.rules[1], self.rules[0]]))
+
+    def test_a_ranked_pick_past_the_end_of_the_bank_raises(self):
+        with self.assertRaises(agent.LaneError):
+            self.drive(packs=self.packs_of((0, 2)))
 
     def test_a_game_the_fixture_does_not_name_raises(self):
         with self.assertRaises(agent.LaneError):
