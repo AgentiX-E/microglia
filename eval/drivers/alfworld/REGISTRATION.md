@@ -5875,7 +5875,7 @@ scoreboard entry. ③ One hand-written annotation per rule; no per-clause ablati
 
 # R450 — repeated draws of the repaired cell at cap 50 and cap 60, and the fourth plain cap-50 draw
 
-**Registered** 27 Dec 11:45 GMT+8, before the dispatches. R449 put the frontier at two configurations: the plain
+**Registered** 27 Dec 11:27 GMT+8, before the dispatches. R449 put the frontier at two configurations: the plain
 seven-rule navigate bank at cap 50 (133/134 on three draws: R443, R444a, R448 plain; 0 harm each) and the same
 bank paired with `--guard-commandless --state-ledger` (134/134 at cap 60 in R449; 134/134 and 131/134 at cap 50
 in R447 and R448). The repaired cell has now been drawn three times (134, 131, 134) and the plain cell three
