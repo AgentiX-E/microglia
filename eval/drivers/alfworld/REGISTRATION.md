@@ -5664,3 +5664,80 @@ repository, no skipped tests.
 
 **Ceiling.** <= CNY 12 (forecast CNY 9.2-10.6: four sweeps of two arms over 134 games at R447's per-sweep
 price of CNY 2.46-2.53).
+
+
+## R448 readback (runs 52032895159 / 52032917464 / 52032939963 / 52032964792, commit c8640eb8, 27 Dec 08:40→09:26 GMT+8) — the 134/134 does not replicate (second draw 131/134) and the plain seven-rule bank reads 133/134 for the third time: the state-conditioned repair adds no measured wins (8/10 predictions confirmed, 2 refuted)
+
+Four parallel standalone sweeps (commit `c8640eb8`, CI `52031083307` success 00:23:59→00:40:20 UTC;
+all dispatched 00:40-00:41 UTC = 08:40-08:41 GMT+8; plain run completed 01:06:44 UTC, guard 01:07:24,
+ledger 01:22:19, both 01:26:11; all paid arm jobs success; no training, no distillation; 27,061 calls,
+$1.3361 = CNY 9.6199) on the same 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak),
+each paired against its own `none` control under the same flags:
+
+| cell (flags on both arms) | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `plain` (none) | **133/134 = 99.25%** vs 75/134 = 55.97% | +43.28pp [35.07, 51.49] | 0.0 / 15.92pp | 58 / 0 | 0.00% (0/128) | 7,041 / $0.3420 (CNY 2.4624) |
+| `guard` (`--guard-commandless`) | **132/134 = 98.51%** vs 84/134 = 62.69% | +35.82pp [27.61, 44.03] | 0.0 / 14.49pp | 48 / 0 | 0.00% (0/126) | 6,431 / $0.3143 (CNY 2.2630) |
+| `ledger` (`--state-ledger`) | **132/134 = 98.51%** vs 69/134 = 51.49% | +47.01pp [38.81, 55.22] | 0.0 / 16.60pp | 63 / 0 | 0.00% (0/128) | 7,067 / $0.3560 (CNY 2.5632) |
+| `both` (`--guard-commandless --state-ledger`) | **131/134 = 97.76%** vs 77/134 = 57.46% | +40.30pp [32.09, 49.25] | 0.0 / 15.92pp | 56 / 2 | 1.57% (2/127) | 6,522 / $0.3238 (CNY 2.3314) |
+
+Cache hit 92.12% / 92.07% / 92.50% / 92.52%. Carried: the seven-entry 1,962-character pack in all 134
+treatment games of every cell (`{7: 134}`); the control carries none. Helped (diverged): 58/128 (45.31%),
+48/126 (38.10%), 63/128 (49.22%), 56/127 (44.09%); identical/diverged 6/128, 8/126, 6/128, 7/127. By kind
+(treatment vs own `none`): plain clean 31/31 vs 17/31, put 24/24 vs 8/24, heat 23/23 vs 15/23, cool 21/21
+vs 11/21, examine 18/18 vs 16/18, puttwo 16/17 vs 8/17; guard clean 30/31 vs 15/31, put 24/24 vs 8/24,
+heat 23/23 vs 21/23, cool 21/21 vs 13/21, examine 18/18 vs 16/18, puttwo 16/17 vs 11/17; ledger clean
+31/31 vs 12/31, put 23/24 vs 6/24, heat 23/23 vs 16/23, cool 21/21 vs 8/21, examine 18/18 vs 18/18, puttwo
+16/17 vs 9/17; both clean 30/31 vs 11/31, put 24/24 vs 8/24, heat 23/23 vs 16/23, cool 21/21 vs 11/21,
+examine 18/18 vs 18/18, puttwo 15/17 vs 13/17. By strata (hard/easy): plain 58/59 vs 0/59 and 75/75 vs
+75/75; guard 48/50 vs 0/50 and 84/84 vs 84/84; ledger 63/65 vs 0/65 and 69/69 vs 69/69; both 56/57 vs
+0/57 and 75/77 vs 77/77. Rumination per game (treatment vs control): 3.49/11.34 (0 vs 18 heavy),
+2.56/9.03 (1 vs 9), 3.73/11.57 (1 vs 19), 2.39/8.96 (1 vs 8). Guard fires (treatment vs control): guard
+343 with 3 relapsed of 343 checked vs 1,210 with 94 relapsed of 1,195 (7.87%); both 320 with 0 relapsed of
+320 vs 1,201 with 109 relapsed of 1,178 (9.25%). Ledger fires/chars: ledger 212 / 20,310 vs 1,008 /
+97,917; both 213 / 19,614 vs 1,060 / 104,996. Refusals per call: 0.1297/0.2395, 0.1364/0.2573,
+0.0970/0.2065, 0.1071/0.2338.
+
+**Predictions, graded (8/10 confirmed, 2 refuted).** 1 **confirmed**: `plain` carries `none@anyline` and
+`always-in@anyline`, 1,962 characters in all 134 treatment games, zero guard and zero ledger fires.
+2 **confirmed**: `plain` reads 133/134 >= 132. 3 **confirmed**: plain delta +43.28pp >= +38pp, CI
+[35.07, 51.49] excludes 0, harm 0.00%. 4 **confirmed**: `guard` carries the `+guard` labels, 1,962
+characters in all 134, 343 guard fires in treatment, 0 ledger fires. 5 **confirmed**: `ledger` carries the
+`+ledger` labels, 1,962 characters in all 134, 212 ledger fires in treatment, 0 guard fires.
+6 **confirmed**: `both` carries the `+guard+ledger` labels, 1,962 characters in all 134, 320 guard fires
+and 213 ledger fires. 7 **refuted**: `both` reads **131/134**, one below the registered >= 132 floor (the
+second draw of R447's 134/134 is not a replication). 8 **confirmed**: guard (132) and ledger (132) each
+read >= 132/134 and both are below 134/134. 9 **refuted**: `none@anyline+guard+ledger` gains **+2 games**
+over `none@anyline` (77 vs 75), above the registered <= +1. 10 **confirmed**: the round billed $1.3361 =
+**CNY 9.6199** <= CNY 12 (forecast 9.2-10.6).
+
+**Post hoc, same shards, zero calls.** ① The frontier cell's 134/134 (R447) does not replicate: the second
+draw reads 131/134 = 97.76%, and the two draws pool to **265/268 = 98.88%**, while the plain seven-rule
+bank has now been drawn three times at **133/134 = 99.25%** (R443, R444a, R448 plain; 399/402). ② The
+repair's incremental effect on the bank arm is negative or zero in every half: guard 132 (-1 win), ledger
+132 (-1), both 131 (-2), all inside sampling noise (two-proportion SE for -2 games is 1.48pp, 95% CI
+[-1.4, +4.4]pp; difference-in-differences on the paired deltas is -2.99pp with a 6.06pp SE, 95% CI
+[-14.9, +8.9]pp). ③ One game is lost by all four cells: `...T20190909_011803_423115`, 50 steps budget
+exhausted in every cell (it was won at 49 steps in R447's statepair draw) — the residual is a single
+near-cap game decided by one step, not a state-repair mechanism. ④ The control arm moves by up to eight
+games across cells (69, 75, 77, 84), so a single draw of `none` at 134 games carries about +/-5 games of
+sampling noise; the guard control's 84 is the top of the range seen so far. ⑤ Rumination does not separate
+the cells: plain already reads 3.49 thoughts per game with zero heavy games, and each repair cell reads
+2.39-3.73 with exactly one heavy game. ⑥ The guard suppresses its own relapses (3/343 and 0/320 against
+7.87% and 9.25% in the controls) but that suppression buys no measured success at this split.
+
+**Adjudication.** The R447 default is withdrawn: R447's 134/134 was one draw of a cell whose second draw
+is 131/134, and the plain seven-rule navigate bank (1,962 characters, no answer-side flags) has read
+133/134 three times with harm 0.00% in all three. The standing default reverts to the **seven-rule
+navigate bank alone**; the guard and ledger remain available as optional answer-side repairs (diagnostics
+for commandless and no-move turns) but are not part of the default stack. R448 closes the kind/repair
+question on this split at 134 games: the remaining signed effects of the repair are within one to two
+games and cannot be resolved without more games.
+
+**Honest boundaries.** ① The four sweeps ran concurrently; each paired delta is within its own dispatch
+and the repair's effect on the bank, the interaction and the control differences are cross-dispatch and
+unpaired; the intervals quoted for them are the conservative normal approximations named above.
+② `guard` and `ledger` fire on different turns and a game can carry both; no per-turn causal decomposition
+is attempted. ③ The 134-game grid has a floor of about +/-4-5 games per arm for sampling noise; the
+"100%" claim can only be made for a run of draws at 134/134, which did not happen. ④ Bank order is fixed.
+⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.

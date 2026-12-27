@@ -311,6 +311,46 @@
       "round": "R447",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 43.28,
+      "quantity": "the seven-rule navigate bank with no answer-side flag (the plain cell of the R448 2x4 grid), against no bank, one dispatch",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) against `none` with neither guard nor ledger, R448, 134 held-out games on deepseek-flash, 58 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/128), the third draw of the plain cell at 133/134",
+      "round": "R448",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 35.82,
+      "quantity": "the seven-rule navigate bank with `--guard-commandless` in both arms, against no bank under the same guard, one dispatch",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) under `--guard-commandless` against `none` under the same guard, R448, 134 held-out games on deepseek-flash, 48 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/126); guard fired 343 times with 3 relapses of 343 checked",
+      "round": "R448",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 47.01,
+      "quantity": "the seven-rule navigate bank with `--state-ledger` in both arms, against no bank under the same ledger, one dispatch",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) under `--state-ledger` against `none` under the same ledger, R448, 134 held-out games on deepseek-flash, 63 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/128); ledger fired 212 times against 1,008 in the control",
+      "round": "R448",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 40.3,
+      "quantity": "the seven-rule navigate bank with `--guard-commandless --state-ledger` in both arms (the second draw of R447's statepair cell), against no bank under the same flags, one dispatch",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) under `--guard-commandless --state-ledger` against `none` under the same flags, R448, 134 held-out games on deepseek-flash, 56 against 2 discordant, p = 0.0; 131/134 = 97.76% with harm 1.57% (2/127); the second draw of R447's 134/134 cell, pooled 265/268 = 98.88%",
+      "round": "R448",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

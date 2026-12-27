@@ -3567,3 +3567,32 @@ confirmed; 2 (kindfix >= 132) refuted.
 ungated 7-rule bank (prompt length stays non-binding at the 99% tier). The state-conditioned repair closes the
 last held-out game: 134/134 = 100%, zero harm, zero heavy rumination, zero relapses of the guard. It is one draw,
 and a 2x2 attribution against the same bank without the flags is the next test.
+
+
+## R448 - the 134/134 does not replicate (second draw 131/134) and the plain bank reads 133/134 for the third time
+
+Four parallel standalone sweeps on the same seven-entry, 1,962-character navigate bank, the same 134 held-out
+games (`deepseek-flash`, `any-line`, cap 50, off-peak; commit `c8640eb8`, CI `52031083307`; runs
+`52032895159` / `52032917464` / `52032939963` / `52032964792`; no training, no distillation; 27,061 calls,
+$1.3361 = CNY 9.6199):
+
+| cell (flags on both arms) | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `plain` (none) | **133/134 = 99.25%** vs 75/134 | +43.28pp [35.07, 51.49] | 0.0 / 15.92pp | 58 / 0 | 0.00% (0/128) | 7,041 / $0.3420 (CNY 2.4624) |
+| `guard` (`--guard-commandless`) | **132/134 = 98.51%** vs 84/134 | +35.82pp [27.61, 44.03] | 0.0 / 14.49pp | 48 / 0 | 0.00% (0/126) | 6,431 / $0.3143 (CNY 2.2630) |
+| `ledger` (`--state-ledger`) | **132/134 = 98.51%** vs 69/134 | +47.01pp [38.81, 55.22] | 0.0 / 16.60pp | 63 / 0 | 0.00% (0/128) | 7,067 / $0.3560 (CNY 2.5632) |
+| `both` (`--guard-commandless --state-ledger`) | **131/134 = 97.76%** vs 77/134 | +40.30pp [32.09, 49.25] | 0.0 / 15.92pp | 56 / 2 | 1.57% (2/127) | 6,522 / $0.3238 (CNY 2.3314) |
+
+Every cell carries the seven-entry 1,962-character pack in all 134 treatment games. One game,
+`...T20190909_011803_423115`, is lost by all four cells at 50 steps (it was won at 49 steps in R447's
+statepair draw). The guard suppresses its own relapses (3/343 in `guard`, 0/320 in `both`, against 7.87%
+and 9.25% in the controls) without buying a win; rumination per game is 3.49 (plain), 2.56 (guard), 3.73
+(ledger), 2.39 (both) in the treatment arms against 11.34, 9.03, 11.57, 8.96 in the controls. Predictions
+1-6, 8 and 10 confirmed; 7 (`both` >= 132) and 9 (`none+guard+ledger` <= +1 game over `none`, it is +2)
+refuted.
+
+**Takeaway.** R447's 134/134 was a single-draw high point: the second draw of the same cell reads
+131/134 = 97.76% (two draws pool to 265/268 = 98.88%), while the plain seven-rule bank has now read
+133/134 = 99.25% three times (R443, R444a, R448; 399/402) with zero harm each time. The repair's
+incremental effect on the bank is -1, -1 and -2 wins (guard, ledger, both), all inside sampling noise
+(interaction -2.99pp, SE 6.06pp). The standing default reverts to the seven-rule navigate bank alone.

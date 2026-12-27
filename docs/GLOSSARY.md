@@ -6454,3 +6454,21 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **`-kindfix` / `-statepair` row suffixes** - the public-matrix id suffixes for R447's two rows; the statepair
   base id is `alfworld/anyline+guard+ledger-vs-none-anyline+guard+ledger` because the arm label carries the
   `guard` and `ledger` tokens.
+
+
+## R448 terms
+
+- **2x4 attribution grid** - the R448 design: the seven-rule navigate bank crossed with four answer-side
+  levels (`plain`, `--guard-commandless`, `--state-ledger`, both), each level a separate two-arm sweep
+  paired against its own `none` under the same flags.
+- **plain cell** - the seven-rule navigate bank with neither guard nor ledger (`always-in@anyline` vs
+  `none@anyline`); it read 133/134 = 99.25% in R448, the third draw at that rate.
+- **second draw** - the `both` cell of R448 is the second independent draw of the cell R447 called
+  `statepair`; it read 131/134 = 97.76% against R447's 134/134, so the two draws pool to 265/268 = 98.88%.
+- **interaction (difference in differences)** - (paired delta of `both`) minus (paired delta of `plain`);
+  -2.99pp with a 6.06pp standard error in R448, i.e. no resolvable interaction at 134 games.
+- **near-cap game** - a game that finishes at the 50-step budget or one step short of it; the residual
+  loss shared by all four R448 cells (`...T20190909_011803_423115`) is one, won at 49 steps in R447's
+  statepair draw and lost at 50 in every R448 cell.
+- **default reversion (R448)** - after the second draw the standing default is the seven-rule navigate
+  bank alone (1,962 characters, no answer-side flags); the guard and ledger stay optional.

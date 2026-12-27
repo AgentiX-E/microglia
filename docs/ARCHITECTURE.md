@@ -11276,3 +11276,21 @@ record inherits R446's two rows because the R446 push block is conditioned on `R
 R447 block loads its own two files. `poc-public-matrix-r447.json` holds 9 arms / 39 contrasts / QCRI 48/48 /
 noise 26/7/6 / 60/63 dimensions / gaps 0 / $23.7376 = CNY 170.9110 / 281,934 calls; `host-arms.yml` checks it and
 greps the summary and both rows; `public-matrix-bin.test.ts` pins it (46 tests).
+
+
+## R448 - the 2x4 attribution grid of the answer-side repair over the seven-rule navigate bank
+
+No new package, export or bank. Four readings of the existing `bank-51920731165-restore-navigate.json`
+(7 entries, 1,962 characters) at four answer-side levels -- plain, `--guard-commandless` only,
+`--state-ledger` only, both -- enter the public matrix as `ALFWORLD_R448_PLAIN`, `ALFWORLD_R448_GUARD`,
+`ALFWORLD_R448_LEDGER` and `ALFWORLD_R448_BOTH`, with commands `ALFWORLD_R448_*_COMMAND` (the guard and
+ledger cells carry `-f guard_commandless=true` and/or `-f state_ledger=true`, the plain cell carries
+neither), card tokens `plain` / `guard` / `ledger` / `both`, id suffixes `-plain` / `-guard` / `-ledger` /
+`-both`, and required comparisons `always-in@anyline->none@anyline`,
+`always-in@anyline+guard->none@anyline+guard`, `always-in@anyline+ledger->none@anyline+ledger` and
+`always-in@anyline+guard+ledger->none@anyline+guard+ledger`. The R448 record inherits every earlier row
+because every record guard now reads `... || name === R447_RECORD || name === R448_RECORD`, and the R448
+block loads its own four files. `poc-public-matrix-r448.json` holds 9 arms / 43 contrasts / QCRI 52/52 /
+noise 30/7/6 / 60/63 dimensions / gaps 0 / $25.0737 = CNY 180.531 / 308,995 calls / 42 cards;
+`host-arms.yml` checks it and greps the summary and all four rows; `public-matrix-bin.test.ts` pins it
+(48 tests).
