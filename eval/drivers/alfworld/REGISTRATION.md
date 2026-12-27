@@ -6167,3 +6167,60 @@ draw's 7,024 calls plus one more arm).
 
 **Deliverables.** `eval/results/history/alfworld-r452-reading.json`; the `poc-public-matrix-r452` record with
 the three arms and the `always-in` vs `sham` contrast; the R452 readback; the four external docs.
+
+
+## R452 readback (run 52065974796, commit 74f86ff0, 27 Dec 13:59→14:24 GMT+8) — the sham control: always-in 131/134, sham 126/134, none 85/134; always-in over none +34.33pp, sham over none +30.60pp, always-in over sham +3.73pp [−0.75, +8.21] p = 0.1182 — the permuted copy of the seven rules is not resolved from the intact bank
+
+One sweep (commit `74f86ff0`, CI `52064209540` success 05:59:40 UTC; run `52065974796` created
+05:59:52 UTC, completed 06:24:39 UTC = 13:59→14:24 GMT+8, all twelve arm slices and every pre-flight job
+success; 9,916 calls, **$0.4909 = CNY 3.5345** at off-peak, cache hit 92.08%) over the 134 held-out games
+(`deepseek-flash`, `any-line`, cap 50, no training, no distillation, no guard/ledger flags):
+
+| arm | wins | rate |
+| --- | ---: | ---: |
+| `none@anyline` | 85 / 134 | 63.43% |
+| `sham@anyline` (the same 7 entries, 1,962 chars, order broken) | **126 / 134** | **94.03%** |
+| `always-in@anyline` (the 7 rules intact) | **131 / 134** | **97.76%** |
+
+| contrast | paired delta | 95% CI | p | MDE | discordant (t/c) | harm (diverged) | engagement | helped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| always-in vs none | **+34.33pp** | [+26.12, +42.54] | 0.0 | 14.49pp | 47 / 1 | 0.78% (1/128) | 128/134 (95.5%) | 47/128 (36.72%) |
+| always-in vs sham | **+3.73pp** | [−0.75, +8.21] | 0.1182 | 6.27pp | 7 / 2 | 1.69% (2/118) | 118/134 (88.1%) | 7/118 (5.93%) |
+| sham vs none | **+30.60pp** | [+22.39, +38.81] | 0.0 | 14.34pp | 44 / 3 | 2.38% (3/126) | 126/134 (94.0%) | 44/126 (34.92%) |
+
+Both treatment arms carry 7 entries and exactly 1,962 characters in all 134 games; the bank digests differ
+(`aad3f57b` intact, `56a5a27b` permuted). No guard or ledger fire in any arm. By kind: always-in vs none
+clean 30/31 vs 19/31, put 23/24 vs 8/24, heat 23/23 vs 18/23, cool 21/21 vs 12/21, examine 18/18 vs 17/18,
+puttwo 16/17 vs 11/17; always-in vs sham clean 30/31 vs 27/31, put 23/24 vs 23/24, heat 23/23 vs 23/23,
+cool 21/21 vs 20/21, examine 18/18 vs 18/18, puttwo 16/17 vs 15/17; sham vs none clean 27/31 vs 19/31, put
+23/24 vs 8/24, heat 23/23 vs 18/23, cool 20/21 vs 12/21, examine 18/18 vs 17/18, puttwo 15/17 vs 11/17. By
+strata (hard/easy): always-in vs none 47/49 vs 0/49 and 84/85 vs 85/85; always-in vs sham 7/8 vs 0/8 and
+124/126 vs 126/126; sham vs none 44/49 vs 0/49 and 82/85 vs 85/85. Rumination per game: always-in 3.90
+(0 heavy), sham 6.60 (2 heavy), none 10.93 (11 heavy). Refusals per call: 0.1323 / 0.1584 / 0.2299.
+Recovered: 50 / 83 / 227.
+
+**Predictions, graded (4/5 confirmed; 3 refuted).** 1 **confirmed**: both treatment arms carry 7 entries and
+1,962 characters in all 134 games, cap 50, 0 guard and 0 ledger fires in all three arms. 2 **confirmed**:
+always-in 131/134 >= 130. 3 **refuted**: always-in over sham is +3.73pp [−0.75, +8.21], p = 0.1182 — below
+the registered +5pp bar and with the CI covering 0. 4 **confirmed**: sham over none +30.60pp [22.39, 38.81],
+CI excludes 0. 5 **confirmed**: $0.4909 = CNY 3.5345 <= CNY 6.
+
+**Adjudication.** The default does not move. Two facts are recorded. (a) The bank's gain is carried by the
+pack being *about the task*, not by the order and syntax of its sentences: the same seven entries with their
+order broken read 126/134 = 94.03% (+30.60pp over none), and the intact bank's advantage over it is 3.73pp
+[−0.75, +8.21] — unresolved at n = 134 (MDE 6.27pp). This replicates R171's finding (sham within 3.73pp of
+always-in; intervals overlapping) on the bank the lane now ships. (b) What remains attributable to the
+intact rules is bounded above by the CI: at most +8.21pp and at least −0.75pp, so no reading here says the
+order is worthless — it says 134 games cannot resolve it. The sham is 2.4pp behind on rumination (6.60 vs
+3.90 per game, 2 heavy vs 0) and 0.9pp behind on harm (2.38% vs 0.78%).
+
+**Honest boundaries.** ① A permutation destroys meaning and syntax together (R171's one-sided reading): a
+sham below always-in would say "word order carries information", not "these seven rules are right". ② One
+draw per arm: the sham's rate is bounded to a few games, not a distribution. ③ The contrast lives in one
+dispatch; the five earlier plain draws stay draws of the same cell, not arms of this pair. ④ `sham` is the
+driver's fixed permutation of the bank's bytes; a re-run permutes identically. ⑤ Bank order fixed. ⑥
+Temperature zero is not bit-exact. ⑦ No keys/PAT in the repository, no skipped tests.
+
+**Gate.** `poc-public-matrix-r452` (9 arms / 53 contrasts / 50 cards / QCRI 62/62 / noise 39/8/6 / 60/63
+dimensions / gaps 0 / $28.1314 = CNY 202.5465 / 368,831 calls); `public-matrix-bin.test.ts` 54/54;
+`host-arms.yml` and `package.json` check the record; `measured-effects.json` 44 rows.

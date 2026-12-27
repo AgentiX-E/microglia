@@ -3666,3 +3666,28 @@ inside each game and reads:
 dispatcher's provenance guard before the first call (`train_split` of the bank is `eval_in_distribution`), CNY
 0; predictions B1-B5 are untested rather than refuted. `eval/drivers/alfworld/pool.py` (193 statements, 88
 branches) reads **100%** lines and branches under the lane's coverage run; `test_pool.py` 30 tests.
+
+
+## R452 - the sham control: always-in 131/134, sham 126/134, none 85/134; +34.33pp, +30.60pp and +3.73pp [−0.75, +8.21] (unresolved)
+
+One sweep on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50, off-peak, no training; commit
+`74f86ff0`, CI `52064209540`, run `52065974796`, 9,916 calls, $0.4909 = CNY 3.5345, cache hit 92.08%):
+
+| arm | wins | rate |
+| --- | ---: | ---: |
+| `none@anyline` | 85 / 134 | 63.43% |
+| `sham@anyline` (same 7 entries, 1,962 chars, permuted) | **126 / 134** | **94.03%** |
+| `always-in@anyline` (the 7 rules intact) | **131 / 134** | **97.76%** |
+
+| contrast | delta | 95% CI | p | MDE | discordant | harm | engagement | helped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| always-in vs none | +34.33pp | [26.12, 42.54] | 0.0 | 14.49pp | 47 / 1 | 0.78% (1/128) | 95.5% | 36.72% |
+| always-in vs sham | +3.73pp | [−0.75, +8.21] | 0.1182 | 6.27pp | 7 / 2 | 1.69% (2/118) | 88.1% | 5.93% |
+| sham vs none | +30.60pp | [22.39, 38.81] | 0.0 | 14.34pp | 44 / 3 | 2.38% (3/126) | 94.0% | 34.92% |
+
+Both treatment arms carry 7 entries and 1,962 characters in all 134 games; the bank digests differ
+(`aad3f57b` intact, `56a5a27b` permuted); no guard or ledger fires. Rumination per game: 3.90 (0 heavy) /
+6.60 (2 heavy) / 10.93 (11 heavy). The reading replicates R171 on the shipped bank: the block being about the
+task carries the gain, and the intact order's extra is unresolved at n = 134. 4/5 predictions confirmed; 3
+refuted (always-in over sham below the +5pp bar). `poc-public-matrix-r452.json` carries the three contrasts;
+`measured-effects.json` 44 rows.

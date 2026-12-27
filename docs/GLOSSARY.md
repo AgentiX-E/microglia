@@ -6521,3 +6521,15 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   90% CI sits inside +/-margin. R451: lower bound -0.56pp, TOST [-0.56, +1.12]pp -> both hold.
 - **provenance guard (split)** - the dispatcher refuses a sweep whose `--split` is the bank's recorded
   `train_split`; R451's second-split sweep on `eval_in_distribution` was refused this way at CNY 0.
+
+
+## R452 terms
+
+- **sham (permuted-rule placebo)** - the same bank with the same entries and the same rendered characters,
+  order broken (`agent.py` `sham_entries`: permuted after the cap). R452's sham is 7 entries / 1,962 chars,
+  digest `56a5a27b`, against the intact bank's `aad3f57b`. It separates "a block about the task" from "these
+  rules in this order"; it cannot show that the content is right, because the permutation also breaks syntax.
+- **always-in vs sham** - the contrast that isolates ordering and syntax: R452 +3.73pp [−0.75, +8.21],
+  p = 0.1182, UNRESOLVED at n = 134 (MDE 6.27pp). The bound it leaves is at most +8.21pp for the intact order.
+- **sham vs none** - the contrast that isolates "a block about the task": R452 +30.60pp [22.39, 38.81].
+- **`-sham` row suffix** - the public-matrix id suffix of the three R452 contrasts.

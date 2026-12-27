@@ -421,6 +421,26 @@
       "round": "R450",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 34.33,
+      "quantity": "the seven-rule navigate bank at the 50-step cap, against no bank, in the sham-control dispatch (fifth plain cap-50 draw)",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) at cap 50 against `none`, R452, 134 held-out games on deepseek-flash, 47 against 1 discordant, p = 0.0; 131/134 = 97.76% with harm 0.78% (1/128); rumination 3.90 per game, 0 heavy vs 10.93, 11 heavy; 50 recovered against 227",
+      "round": "R452",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 3.73,
+      "quantity": "the seven-rule navigate bank against its own permutation (sham: the same seven entries, the same 1,962 chars, order broken) at the 50-step cap, one dispatch",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) against its permuted copy (sham, 7 entries, 1,962 chars) at cap 50, R452, 134 held-out games on deepseek-flash, 7 against 2 discordant, p = 0.1182; 131/134 = 97.76% vs 126/134 = 94.03%, harm 1.69% (2/118)",
+      "round": "R452",
+      "games": 134,
+      "p": 0.1182
     }
   ],
   "kinds": {

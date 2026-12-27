@@ -11341,3 +11341,16 @@ and TOST at a game margin). It imports nothing outside the standard library, cal
 by `test_pool.py` (30 tests, 100% lines and branches). The committed table and reading are
 `eval/results/history/alfworld-r451-pool-games.json` and `alfworld-r451-pool-reading.json`; the analysis adds no
 package, no export and no CLI entry point of the product.
+
+
+## R452 - the sham arm enters the public matrix
+
+No new package, export or schema. The R452 reading joins the public matrix as `ALFWORLD_R452` with three
+required comparisons (`always-in@anyline->none@anyline`, `always-in@anyline->sham@anyline`,
+`sham@anyline->none@anyline`), card token `sham`, id suffix `-sham`, command `ALFWORLD_R452_COMMAND` (arms
+`["none","sham","always-in"]`, the seven-rule bank, `any-line`, the default 134-game split). The record
+inherits every earlier row because each record guard now reads `... || R450_RECORD || R452_RECORD` (23
+places); its own push block loads the one reading. `poc-public-matrix-r452.json` holds 9 arms / 53 contrasts
+/ 50 cards / QCRI 62/62 / noise 39/8/6 / 60/63 dimensions / gaps 0 / $28.1314 = CNY 202.5465 / 368,831 calls;
+`host-arms.yml` checks it and greps the summary and three rows; `public-matrix-bin.test.ts` pins it (54
+tests).
