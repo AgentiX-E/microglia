@@ -5741,3 +5741,58 @@ unpaired; the intervals quoted for them are the conservative normal approximatio
 is attempted. ③ The 134-game grid has a floor of about +/-4-5 games per arm for sampling noise; the
 "100%" claim can only be made for a run of draws at 134/134, which did not happen. ④ Bank order is fixed.
 ⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.
+
+
+# R449 — the boundary card over the seven navigate rules, and the cap-60 diagnostic of the last held-out game
+
+**Registered** 27 Dec, before the dispatches. R448 closed the state-repair question on the 134-game held-out
+split: the plain seven-rule navigate bank (1,962 characters) read 133/134 for the third time, every repair level
+added zero or fewer wins, and all four cells lost one game — `pick_two_obj_and_place-KeyChain-None-Safe-219`
+(`...T20190909_011803_423115`) — with the 50-step budget exhausted. Two questions remain about that split. First,
+whether a boundary-aware card (BASM, arXiv:2608.22339; anti-persistence, arXiv:2610.27406: a stored rule carries
+the condition under which it applies, the observable risk cue and the recovery move) helps where the plain card
+does not: the boundary bank keeps all seven rules verbatim and appends one bracketed clause to each, with no rule
+removed and no rule reworded. Second, whether the residual loss is a property of the bank or of the 50-step cap:
+the same bank read at cap 60, with and without the optional answer-side repair, tells whether the last game is a
+cap artefact.
+
+| sweep | rules | harness flags | cap | bank arm | control arm |
+| --- | --- | --- | --- | --- | --- |
+| `boundary` | `bank-51920731165-navigate-boundary.json` (7 rules, 3,217 chars) | none | 50 | `always-in@anyline` | `none@anyline` |
+| `cap60` | `bank-51920731165-restore-navigate.json` (7 rules, 1,962 chars) | none | 60 | `always-in@anyline` | `none@anyline` |
+| `bothcap60` | same | `--guard-commandless --state-ledger` | 60 | `always-in@anyline+guard+ledger` | `none@anyline+guard+ledger` |
+
+Each sweep is one standalone dispatch: no training, no distillation, cap 20 (the bank's entry cap), identity
+substring, `deepseek-flash`, `any-line`, off-peak. Both cap-60 sweeps carry the same bank as R448's `plain` and
+`both` cells and move one harness knob only.
+
+**Design.** Three parallel standalone sweeps:
+
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-boundary.json --arms '["none","always-in"]' --parser any-line`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line --max-steps 60`
+`alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line --guard-commandless --state-ledger --max-steps 60`
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | the boundary bank passes `validate_bank`, keeps all 7 rules as verbatim prefixes of its entries with their votes (22, 14, 13, 12, 11, 8, 2) and appends one `[Boundary: ...; risk: ...; recovery: ...]` clause to each; its rendered pack is 3,217 characters and is carried in all 134 treatment games | any count, prefix, vote or rendered length differs |
+| 2 | `boundary` treatment reads >= 132/134 (within one win of the plain frontier's 133/134) | <= 131/134 |
+| 3 | `boundary` paired delta >= +36 pp with its 95% CI excluding 0 and harm <= 3.0% | delta < +36 pp, CI covers 0, or harm > 3.0% |
+| 4 | `cap60` carries `none@anyline` and `always-in@anyline`, the seven-entry 1,962-character pack in all 134 treatment games, driven at cap 60 | any label, pack or cap differs |
+| 5 | `cap60` treatment reads >= 133/134 and wins `...T20190909_011803_423115` (the game all four R448 cells lost at cap 50) | <= 132/134 or the game is lost |
+| 6 | `cap60` paired delta >= +35 pp with its 95% CI excluding 0 and harm <= 2.5% | delta < +35 pp, CI covers 0, or harm > 2.5% |
+| 7 | `bothcap60` carries `none@anyline+guard+ledger` and `always-in@anyline+guard+ledger`, the 1,962-character pack in all 134 treatment games at cap 60, with >= 1 guard fire and >= 1 ledger fire in the treatment arm | any label, pack, cap or fire differs |
+| 8 | `bothcap60` treatment reads >= 132/134 | <= 131/134 |
+| 9 | the whole round (three 2-arm sweeps, no train, no distil) bills <= CNY 12 | > CNY 12 |
+
+**What it cannot say.** ① The three sweeps run concurrently; the boundary card against the plain card and each
+cap-60 cell against its cap-50 R448 counterpart are cross-dispatch comparisons and are reported as such, not as
+paired deltas. ② Cap 60 is above the environment's published 50-step convention: it measures how much of the
+residual is budget rather than which policy is better, and the cap-60 rates are not comparable to the cap-50
+frontier as a single scoreboard. ③ The boundary clauses are one hand-written annotation per rule; no per-clause
+ablation is bought. ④ Bank order is fixed. ⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository,
+no skipped tests.
+
+**Ceiling.** <= CNY 12 (forecast CNY 8.0-9.5: the boundary sweep at R448's per-sweep price, the two cap-60 sweeps
+at roughly 20% more calls on the control arm).

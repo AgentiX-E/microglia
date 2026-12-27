@@ -1,0 +1,66 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "If a put action fails, retry the same action once before trying alternate phrasings; if standard \"put\" commands fail, use \"move <object> to <location>\" to place it. [Boundary: when a placement command fails or is rejected; risk: the same error repeats after one retry; recovery: one \"move\" fallback, then re-check the receptacle]",
+      "votes": 22
+    },
+    {
+      "text": "When searching for an object, check likely containers and surfaces systematically (e.g., drawers, shelves, desks, sidetables, dressers) and open closed containers before concluding an object is absent; if a location is empty or unhelpful, move on promptly rather than revisiting it repeatedly. [Boundary: while the target object is unseen; risk: revisiting a checked location or skipping a closed container; recovery: open it or move to the next likely surface]",
+      "votes": 14
+    },
+    {
+      "text": "When a placement action repeatedly fails at a location, stop retrying and diagnose the cause (e.g., wrong receptacle type, closed container, or incorrect verb) before spending more steps; if the cause cannot be resolved quickly, try the alternate placement verb once and then move on to complete the remaining task steps. [Boundary: after the same placement fails repeatedly at one location; risk: two identical failures in a row; recovery: change one factor at a time, then leave once the remaining steps take priority]",
+      "votes": 13
+    },
+    {
+      "text": "To solve a task, first identify the target object and the tool (e.g., desklamp) needed, then search likely locations for the target object before searching for the tool. [Boundary: when the task names a tool (heat, cool, examine); risk: searching for the tool before the object is taken; recovery: take the object first, then go to the tool]",
+      "votes": 12
+    },
+    {
+      "text": "Once the target object is found and taken, go directly to a previously observed tool location rather than searching again, and use the tool to complete the task. [Boundary: after the object is taken and the task names a tool; risk: re-searching an already observed tool location; recovery: return there and apply the tool]",
+      "votes": 11
+    },
+    {
+      "text": "Track the step budget and prioritize completing the core task sequence (find, take, place) over exhaustive exploration; if one placement is blocked, secure the remaining required objects first so the task can still be finished within the step limit, and avoid spending many steps testing multiple similar receptacles or phrasings when the placement verb itself may be wrong. [Boundary: from the first turn of every task; risk: repeated exploration or phrasings with the core sequence unfinished; recovery: finish the unblocked steps first, then retry the blocked placement]",
+      "votes": 8
+    },
+    {
+      "text": "If navigation commands like \"go to <location>\" produce no response, do not repeat them blindly; verify your current location with \"look\" and use the observed facing/adjacency information to choose a reachable target or rephrase the movement before continuing. [Boundary: when a movement command gives no response or visible change; risk: the same movement reply twice in a row; recovery: send \"look\", then move to a location named in the observation]",
+      "votes": 2
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "base": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+    "base_entries": 7,
+    "base_sha256": "2667c64895bb47ac64675938e55720ea557c5b3b397fca765d1b723a00148915",
+    "criteria": "the seven navigate rules kept verbatim with one boundary annotation appended to each (when / risk / recovery); no rule removed and no rule reworded",
+    "kind": "boundary-aware card rewrite",
+    "model": "deepseek-flash",
+    "note": "R449 boundary card: each of the seven navigate rules is the R443 text followed by one bracketed boundary clause naming the condition it applies under, the observable risk cue and the recovery move; the clause borrows no new rule content",
+    "parent": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+    "parent_entries": 7,
+    "parent_sha256": "2667c64895bb47ac64675938e55720ea557c5b3b397fca765d1b723a00148915",
+    "registration": "R449",
+    "annotated_positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "boundary_clauses": [
+      "when",
+      "risk",
+      "recovery"
+    ],
+    "literature": [
+      "arXiv:2608.22339",
+      "arXiv:2610.27406"
+    ]
+  }
+}

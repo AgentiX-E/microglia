@@ -1248,5 +1248,54 @@ class CorrectedBoundaryTest(unittest.TestCase):
         self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.SEED).read_bytes()).hexdigest())
         self.assertEqual(source["tagged_positions"], [4, 5])
 
+
+class BoundaryCardTest(unittest.TestCase):
+    """R449: the boundary-aware rewrite of the seven navigate rules keeps every rule verbatim and appends the same
+    three boundary clauses to each (applies when / risk cue / recovery) -- no rule removed, no rule reworded.
+
+    BASM (arXiv:2608.22339) and the anti-persistence result (arXiv:2610.27406) both put a rule's boundary beside
+    the rule: the applies-when clause keeps a correct rule from being read where it does not hold, the risk cue is
+    the observable symptom of misapplication, and the recovery is the next move when the cue fires. R449 reads
+    whether that annotation buys the one near-cap held-out game back, or costs anything.
+    """
+
+    BASE = "bank-51920731165-restore-navigate.json"
+    BOUNDARY = "bank-51920731165-navigate-boundary.json"
+    PREFIX = " [Boundary: "
+    MIDDLE = "; risk: "
+    LAST = "; recovery: "
+
+    def test_the_boundary_bank_keeps_all_seven_rules_verbatim_and_adds_three_clauses_each(self):
+        base = payload_of(self.BASE)
+        bank = payload_of(self.BOUNDARY)
+        self.assertEqual(distill.validate_bank(bank), [])
+        self.assertEqual(len(bank["entries"]), 7)
+        self.assertEqual([entry["votes"] for entry in bank["entries"]], [entry["votes"] for entry in base["entries"]])
+        for position, (parent, entry) in enumerate(zip(base["entries"], bank["entries"]), 1):
+            with self.subTest(position=position):
+                self.assertTrue(entry["text"].startswith(parent["text"]))
+                suffix = entry["text"][len(parent["text"]):]
+                self.assertTrue(suffix.startswith(self.PREFIX))
+                self.assertIn(self.MIDDLE, suffix)
+                self.assertIn(self.LAST, suffix)
+                self.assertTrue(suffix.endswith("]"))
+                self.assertNotIn("\n", entry["text"])
+        self.assertEqual(len(driver.render_pack([entry["text"] for entry in bank["entries"]])), 3217)
+
+    def test_the_boundary_bank_is_a_distinct_bank_from_its_source(self):
+        base = payload_of(self.BASE)
+        bank = payload_of(self.BOUNDARY)
+        digest = driver.bank_digest_of([entry["text"] for entry in bank["entries"]], [[] for _ in bank["entries"]])
+        self.assertNotEqual(
+            digest,
+            driver.bank_digest_of([entry["text"] for entry in base["entries"]], [[] for _ in base["entries"]]),
+        )
+        source = bank["source"]
+        self.assertEqual(source["registration"], "R449")
+        self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.BASE}")
+        self.assertEqual(source["parent_entries"], 7)
+        self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest())
+        self.assertEqual(source["annotated_positions"], [1, 2, 3, 4, 5, 6, 7])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
