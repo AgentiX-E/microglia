@@ -7614,3 +7614,61 @@ after dose 8 is a band, not a threshold, and n = 134 cannot resolve it further.
 ($1.0618, 21,461 calls); cumulative success-record spend **CNY 373.0490**; cash including the R434 failed
 dispatch **CNY 375.8771**.
 
+
+# R465 — the retry clause rewritten, and the budget floor moved to cap 40 (registered 28 Dec 07:45 GMT+8, before the dispatch)
+
+**Why this round.** Three facts from R463 sit next to each other and one clause is the only line that joins them.
+The `minus2` triple ({0, 3, 6}; 3 entries, 797 characters) reads 133/134 = 99.25% at cap 50, and its one loss is
+`pick_two_obj_and_place-KeyChain-None-Safe-219` (`...423115`), a puttwo game that runs out of the 50-step budget
+with 46 actions, three of them consecutive `put` turns at 38-40 ("put keychain 1 in/on safe 1" twice, then
+"move"). Entry 0 is the only one of the three rules that prescribes a retry — "retry the same action once before
+trying alternate phrasings" — and across the 134 games of that arm there are 34 consecutive repeated `put` turns.
+So the retry clause is a prescription (R159: the harm a pack does is prescription) that this lane has never been
+charged for. A `noretry` bank removes it and nothing else: 164 -> 86 characters, render 797 -> 719.
+
+Second, the frontier is measured at one budget only. cap 50 leaves 1 of 134 games budget-exhausted in the
+minus2 arm and the step distribution is 12.4 mean / 50 max, so the cap is not the binding constraint for most
+games; the same banks at cap 40 move the floor up (three games sit at 40+ steps) and ask a question this record
+has never put to the frontier: does the block still help when the host's budget is tight, and does the wrong
+block start to hurt more? cap 40 games also terminate earlier, so the sweeps are cheaper.
+
+**Design.** Five parallel standalone 2-arm sweeps, `deepseek-flash`, `any-line`, off-peak, the same 134
+held-out games, each arm paired within its own dispatch:
+
+```
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-noretry.json --arms '["none","always-in"]' --parser any-line --max-steps 50
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-noretry.json --arms '["none","always-in"]' --parser any-line --max-steps 40
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-minus2.json  --arms '["none","always-in"]' --parser any-line --max-steps 40
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-seen4.json   --arms '["none","always-in"]' --parser any-line --max-steps 40
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-poison9.json --arms '["none","always-in"]' --parser any-line --max-steps 40
+```
+
+| bank | entries | rendered chars | digest | cap |
+| --- | ---: | ---: | --- | ---: |
+| `bank-51920731165-navigate-noretry.json` | 3 | 719 | `ba30b15a…` | 50 and 40 |
+| `bank-51920731165-navigate-minus2.json` | 3 | 797 | `0e196c36…` | 40 |
+| `bank-51920731165-navigate-seen4.json` | 4 | 1,122 | (R458) | 40 |
+| `bank-51920731165-navigate-poison9.json` | 16 | 3,867 | `286c5c0e…` | 40 |
+
+The `noretry` bank is the R463 `minus2` triple (parent sha256 `2469af3b…`) with entry 1's retry clause rewritten
+("retry the same action once before trying alternate phrasings" -> "do not retry it"); entries 2-3 are byte for
+byte the parent's, votes [22, 12, 2], schema `microglia.alfworld-bank/1`, cap 20, `rewritten_position` 1,
+`rewritten_votes` 22, `registration` R465. `test_banks.NoRetryTest` checks the four facts offline.
+
+**Predictions.** ① The noretry bank validates with zero defects, three entries, render 719, digest `ba30b15a…`,
+parent `minus2` sha256 `2469af3b…`; all ten arms carry their registered entry counts and rendered characters in
+134/134 games with zero guard and zero ledger fires. ② `noretry` at cap 50 wins at least 132/134: removing a
+prescription that 34 turns followed does not cost more than one game against the 133 it was cut from.
+③ `minus2` at cap 40 wins at least 122/134 and its paired delta vs its own `none` is at least +30pp with the
+95% CI excluding 0: the tight budget raises the loss but the block still pays.
+④ `poison9` at cap 40 wins at least 110/134 and its harm share is at least 2.0%: the wrong block's damage does
+not disappear and does not turn the arm into the wholly-wrong block (43/134).
+⑤ The five sweeps cost at most CNY 14 (forecast CNY 8-11).
+
+**Bounds.** ① At n = 134 the paired MDE is ~16pp against `none` and ~4-5pp against a bank; differences of one
+or two games are inside the noise floor. ② The `noretry` bank changes one sentence and is 78 characters shorter
+than its parent: a difference confounds the clause with the length. ③ cap 40 games terminate earlier, so the
+cost per sweep is not proportional to its game count; the price band is an estimate. ④ Temperature zero is not
+bit-exact. ⑤ The five sweeps share the provider limit and run in the same dispatch window.
+
+**Price.** Ceiling CNY 14; forecast CNY 8-11.

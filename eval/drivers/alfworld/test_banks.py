@@ -1944,5 +1944,59 @@ class LeaveOneOutTest(unittest.TestCase):
             self.assertEqual(set(picked) | set(minus6), seen)
 
 
+class NoRetryTest(unittest.TestCase):
+    """R465: the R463 minus2 triple with the retry clause rewritten.
+
+    Entry 1 of the minus2 triple is the only rule that prescribes a retry ("retry the same action once").
+    The minus2 arm spent 34 consecutive repeated `put` turns across the 134 games, and its one loss at
+    cap 50 is a puttwo game that spent three turns on repeated puts at step 38-40 before running out of
+    budget at 50. This bank removes the clause and nothing else: 164 -> 86 characters, render 797 -> 719.
+    """
+
+    MINUS2 = "bank-51920731165-navigate-minus2.json"
+    NORETRY = "bank-51920731165-navigate-noretry.json"
+
+    def test_the_bank_validates_and_keeps_the_parent_other_two_entries_byte_for_byte(self):
+        parent = payload_of(self.MINUS2)["entries"]
+        payload = payload_of(self.NORETRY)
+        self.assertEqual(distill.validate_bank(payload), [])
+        entries = payload["entries"]
+        self.assertEqual(len(entries), 3)
+        self.assertEqual(payload["cap"], 20)
+        self.assertEqual(entries[1:], parent[1:])
+        self.assertNotEqual(entries[0]["text"], parent[0]["text"])
+        self.assertEqual(entries[0]["votes"], parent[0]["votes"])
+
+    def test_the_rewrite_removes_the_retry_prescription_and_keeps_the_fallback(self):
+        parent = payload_of(self.MINUS2)["entries"][0]["text"]
+        text = payload_of(self.NORETRY)["entries"][0]["text"]
+        self.assertIn("retry the same action once", parent)
+        self.assertNotIn("retry the same action", text)
+        self.assertIn("do not retry it", text)
+        self.assertIn('"move <object> to <location>"', text)
+        self.assertLess(len(text), len(parent))
+
+    def test_the_bank_renders_the_registered_size_and_digest(self):
+        texts = [entry["text"] for entry in payload_of(self.NORETRY)["entries"]]
+        self.assertEqual(len(driver.render_pack(texts)), 719)
+        self.assertEqual(driver.bank_digest_of(texts, [[] for _ in texts])[:8], "ba30b15a")
+        parent_texts = [entry["text"] for entry in payload_of(self.MINUS2)["entries"]]
+        self.assertNotEqual(
+            driver.bank_digest_of(texts, [[] for _ in texts]),
+            driver.bank_digest_of(parent_texts, [[] for _ in parent_texts]),
+        )
+
+    def test_the_bank_records_its_parent_rewrite_and_registration(self):
+        parent_sha = hashlib.sha256((BANKS / self.MINUS2).read_bytes()).hexdigest()
+        source = payload_of(self.NORETRY)["source"]
+        self.assertEqual(source["registration"], "R465")
+        self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.MINUS2}")
+        self.assertEqual(source["parent_entries"], 3)
+        self.assertEqual(source["parent_sha256"], parent_sha)
+        self.assertEqual(source["rewritten_position"], 1)
+        self.assertEqual(source["rewritten_votes"], 22)
+        self.assertIn("retry clause", source["kind"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

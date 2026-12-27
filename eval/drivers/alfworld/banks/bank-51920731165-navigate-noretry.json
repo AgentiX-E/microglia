@@ -1,0 +1,29 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "If a put action fails, do not retry it; use \"move <object> to <location>\" to place it.",
+      "votes": 22
+    },
+    {
+      "text": "To solve a task, first identify the target object and the tool (e.g., desklamp) needed, then search likely locations for the target object before searching for the tool.",
+      "votes": 12
+    },
+    {
+      "text": "If navigation commands like \"go to <location>\" produce no response, do not repeat them blindly; verify your current location with \"look\" and use the observed facing/adjacency information to choose a reachable target or rephrase the movement before continuing.",
+      "votes": 2
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "kind": "the R463 minus2 triple with the first entry's retry clause rewritten: 'retry the same action once before trying alternate phrasings' becomes 'do not retry it'",
+    "note": "R465: three of the four R458 visible rules in the minus2 order and votes; entry 1 is the only one that prescribes a retry, and the minus2 arm spent 34 consecutive repeated put turns across the 134 games. The other two entries are byte for byte the minus2 entries.",
+    "parent": "eval/drivers/alfworld/banks/bank-51920731165-navigate-minus2.json",
+    "parent_entries": 3,
+    "parent_sha256": "2469af3b425dbe13b3766e5692afb09eeb8223964f750c93972ef546202c4fe7",
+    "registration": "R465",
+    "rewritten_position": 1,
+    "rewritten_votes": 22
+  }
+}
