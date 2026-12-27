@@ -5924,3 +5924,72 @@ zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.
 
 **Ceiling.** <= CNY 14 (forecast CNY 10.5-12.5: three cap-50 sweeps at R448's per-sweep price and one cap-60
 sweep at R449's bothcap60 price).
+
+
+## R450 readback (runs 52051889845 / 52051916967 / 52051940039 / 52051967606, commit 133dcdab, 27 Dec 11:39->12:34 GMT+8) — pooled over four draws the repaired cell reads 532/536 = 99.25% and the plain cell 531/536 = 99.07% at cap 50; the repaired cell reads 134/134 twice more at cap 60 (8/8 predictions confirmed)
+
+Four parallel standalone sweeps (commit `133dcdab`, CI `52050572910` success 03:39:50 UTC; all dispatched
+03:40 UTC = 11:40 GMT+8; both50a run completed 04:12:41 UTC, both50b 04:11:07, both60b 04:26:37, plain50d
+04:34:00; all paid arm jobs success; no training, no distillation; 27,700 calls, $1.3912 = CNY 10.0166) on the
+same 134 held-out games (`deepseek-flash`, `any-line`, off-peak), each paired against its own `none` control:
+
+| cell | rules / cap / flags | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `both50a` | seven-rule navigate bank (1,962 chars) / cap 50 / `--guard-commandless --state-ledger` | **134/134 = 100.00%** vs 75/134 = 55.97% | +44.03pp [35.82, 52.24] | 0.0 / 16.06pp | 59 / 0 | 0.00% (0/128) | 6,675 / $0.3321 (CNY 2.3911) |
+| `both50b` | same | **133/134 = 99.25%** vs 80/134 = 59.70% | +39.55pp [31.34, 47.76] | 0.0 / 15.22pp | 53 / 0 | 0.00% (0/129) | 6,621 / $0.3284 (CNY 2.3645) |
+| `both60b` | same / cap 60 | **134/134 = 100.00%** vs 74/134 = 55.22% | +44.78pp [36.57, 53.73] | 0.0 / 16.20pp | 60 / 0 | 0.00% (0/127) | 7,380 / $0.3868 (CNY 2.7850) |
+| `plain50d` | seven-rule navigate bank (1,962 chars) / cap 50 / none | **132/134 = 98.51%** vs 74/134 = 55.22% | +43.28pp [35.07, 51.49] | 0.0 / 16.22pp | 59 / 1 | 0.79% (1/127) | 7,024 / $0.3439 (CNY 2.4761) |
+
+Cache hit 92.56% / 92.51% / 93.02% / 92.16%. Carried: the repaired cells `{7: 134}` / `1962 x134` at budget 50
+(both60b at budget 60), plain50d `{7: 134}` / `1962 x134`; carried control `{0: 134}`. Engagement 128/134,
+129/134, 127/134, 127/134; helped 59/128 (46.09%), 53/129 (41.09%), 60/127 (47.24%), 59/127 (46.46%). By kind
+(treatment vs control): both50a clean 31/31 vs 13/31, put 24/24 vs 6/24, heat 23/23 vs 16/23, cool 21/21 vs
+11/21, examine 18/18 vs 18/18, puttwo 17/17 vs 11/17; both50b clean 31/31 vs 17/31, put 24/24 vs 9/24, heat
+23/23 vs 14/23, cool 21/21 vs 11/21, examine 18/18 vs 18/18, puttwo 16/17 vs 11/17; both60b clean 31/31 vs
+16/31, put 24/24 vs 5/24, heat 23/23 vs 15/23, cool 21/21 vs 11/21, examine 18/18 vs 18/18, puttwo 17/17 vs
+9/17; plain50d clean 31/31 vs 15/31, put 24/24 vs 5/24, heat 22/23 vs 19/23, cool 21/21 vs 13/21, examine 18/18
+vs 15/18, puttwo 16/17 vs 7/17. By strata (hard/easy): both50a 59/59 vs 0/59 and 75/75 vs 75/75; both50b 53/54
+vs 0/54 and 80/80 vs 80/80; both60b 60/60 vs 0/60 and 74/74 vs 74/74; plain50d 59/60 vs 0/60 and 73/74 vs 74/74.
+Rumination per game (treatment vs control): 2.34/9.52 (heavy 0 vs 7), 2.28/8.96 (0 vs 6), 2.48/11.42 (1 vs 26),
+3.77/10.90 (0 vs 14). Guard fires/relapses: both50a 314 with 1 relapsed of 314 checked vs 1,276 with 77 relapsed
+of 1,255 (6.14%); both50b 306 with 1 relapsed of 306 vs 1,200 with 84 relapsed of 1,178 (7.13%); both60b 332
+with 0 relapsed of 332 vs 1,530 with 110 relapsed of 1,501 (7.33%); plain50d 0. Ledger fires/chars: both50a 194
+/ 17,759 vs 1,103 / 108,824; both50b 198 / 18,099 vs 1,144 / 112,952; both60b 207 / 19,095 vs 1,289 / 127,163;
+plain50d 0. Refusals per call: 0.1008/0.2322, 0.1004/0.2461, 0.1009/0.2421, 0.1308/0.2453.
+
+**Loss localisation.** ① The repaired cell's only loss (both50b) is `...T20190909_011803_423115` at 50 steps (4
+thoughts, budget exhausted) — the same near-cap game the plain cell lost in R443/R444a/R448/R449. ② The plain
+cell's two losses (plain50d) are `...T20190906_182259_116320` (50 steps, 12 thoughts) and `...423115` (50 steps,
+4 thoughts); `...116320` is the game that blew up to 58 thoughts at cap 60 without repair in R449. ③ No other
+treatment loss occurred: both50a and both60b lose nothing.
+
+**Pooled across draws.** With the earlier reads of the same cells: the repaired cell at cap 50 reads 532/536 =
+99.25% over four draws (R447 statepair 134, R448 both 131, both50a 134, both50b 133; sample SD 1.41 wins) and
+the plain cell at cap 50 reads 531/536 = 99.07% over four draws (R443 133, R444a 133, R448 plain 133, plain50d
+132; SD 0.50 wins). The two pools differ by one game in 536 — no resolved difference; at cap 50 the repair is
+optional on the pooled record. At cap 60 the repaired cell reads 268/268 = 100.00% over two draws (R449
+bothcap60 134, both60b 134) against the plain cell's single cap-60 draw of 131/134 (R449 cap60).
+
+**Predictions, graded (8/8 confirmed).** 1 **confirmed**: both50a and both50b carry
+`none@anyline+guard+ledger` / `always-in@anyline+guard+ledger` with the 1,962-character pack in all 134 treatment
+games at cap 50, with 314 + 194 and 306 + 198 guard and ledger fires. 2 **confirmed**: both50a 134/134 and
+both50b 133/134, each >= 132. 3 **confirmed**: both50a +44.03pp [35.82, 52.24] and both50b +39.55pp [31.34,
+47.76], each >= +35pp with CI excluding 0 and harm 0.00%. 4 **confirmed**: both60b 134/134 >= 132 with cap 60
+and 332 guard + 207 ledger fires. 5 **confirmed**: plain50d carries `none@anyline` / `always-in@anyline`, 1,962
+characters in all 134 treatment games, 0 guard fires and 0 ledger fires. 6 **confirmed**: plain50d 132/134 >=
+132, +43.28pp [35.07, 51.49] >= +38pp, CI excludes 0, harm 0.79% (1/127) <= 2.5%. 7 **confirmed**: pooled four
+draws of the repaired cell at cap 50 read 532/536 = 99.25% >= 526/536. 8 **confirmed**: the round billed
+$1.3912 = **CNY 10.0166** <= CNY 14 (forecast 10.5-12.5).
+
+**Adjudication.** Default unchanged: the seven-rule navigate bank alone (1,962 characters, no answer-side
+flags) at cap 50. Two facts are recorded: (a) at cap 50 the repair is not a measured improvement over the plain
+cell across four draws (532/536 vs 531/536, one game apart) and adds 194-198 ledger fires and ~18k characters
+per dispatch in the treatment arm, so it stays optional at the published cap; (b) above cap 50 the repair stays
+mandatory on the evidence: 268/268 = 100.00% over two draws at cap 60 against 131/134 for the plain cell.
+
+**Honest boundaries.** ① Each sweep pairs within its own dispatch; the four-draw pooled rates are sums over
+independent draws, not paired contrasts. ② The four draws are four samples of the same 134 games: pooling
+shrinks the 46 game-level unexplained variance (the wins SD is 1.4) but the pooled rate still describes only
+these 134 games and its CI is not the binomial CI of 536 distinct games. ③ Cap 60 is above the environment's
+published 50-step convention. ④ Bank order is fixed. ⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT in the
+repository, no skipped tests.

@@ -381,6 +381,46 @@
       "round": "R449",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 44.03,
+      "quantity": "the seven-rule navigate bank under `--guard-commandless --state-ledger` at the 50-step cap, against no bank under the same flags and cap, one dispatch (the third cap-50 draw of the repaired cell)",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) under `--guard-commandless --state-ledger` at cap 50 against `none` under the same flags and cap, R450, 134 held-out games on deepseek-flash, 59 against 0 discordant, p = 0.0; 134/134 = 100.00% with harm 0.00% (0/128); guard 314 fires with 1 relapsed of 314 checked, ledger 194 fires / 17,759 chars",
+      "round": "R450",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 39.55,
+      "quantity": "the seven-rule navigate bank under `--guard-commandless --state-ledger` at the 50-step cap, against no bank under the same flags and cap, one dispatch (the fourth cap-50 draw of the repaired cell)",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) under `--guard-commandless --state-ledger` at cap 50 against `none` under the same flags and cap, R450, 134 held-out games on deepseek-flash, 53 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/129); guard 306 fires with 1 relapsed of 306 checked, ledger 198 fires / 18,099 chars",
+      "round": "R450",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 44.78,
+      "quantity": "the seven-rule navigate bank under `--guard-commandless --state-ledger` at a 60-step cap, against no bank under the same flags and cap, one dispatch (the second cap-60 draw of the repaired cell)",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) under `--guard-commandless --state-ledger` at max_steps 60 against `none` under the same flags and cap, R450, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0; 134/134 = 100.00% with harm 0.00% (0/127); guard 332 fires with 0 relapsed of 332 checked, ledger 207 fires / 19,095 chars",
+      "round": "R450",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 43.28,
+      "quantity": "the seven-rule navigate bank at the 50-step cap, against no bank, one dispatch (the fourth plain cap-50 draw)",
+      "comparison": "the seven-rule navigate bank (7 entries, 1,962 chars) at cap 50 against `none`, R450, 134 held-out games on deepseek-flash, 59 against 1 discordant, p = 0.0; 132/134 = 98.51% with harm 0.79% (1/127); no guard or ledger fires; rumination 3.77 per game, 0 heavy vs 10.90, 14 heavy",
+      "round": "R450",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

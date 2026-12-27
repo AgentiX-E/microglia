@@ -3619,3 +3619,26 @@ cell at cap 60 loses nothing (134/134; `...423115` at 49 steps); guard fires 327
 checked against 1,616 with 188 of 1,593 (11.80%) in the control, and rumination is 2.44 vs 12.06 thoughts per
 game. 8/9 predictions confirmed; 5 refuted (`cap60` >= 133). The default stays the seven-rule navigate bank
 alone at cap 50; at cap 60 pair the bank with the answer-side repair.
+
+
+## R450 - four fresh draws: repaired 134/134 then 133/134 at cap 50, plain 132/134; pooled 532/536 vs 531/536; repaired 134/134 again at cap 60
+
+Four parallel standalone sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, off-peak; commit
+`133dcdab`, CI `52050572910`; runs `52051889845` / `52051916967` / `52051940039` / `52051967606`; no training, no
+distillation; 27,700 calls, $1.3912 = CNY 10.0166), each paired against its own `none` control:
+
+| cell | rules / cap / flags | wins vs `none` | paired delta (95% CI) | p / MDE | discordant (t/c) | harm (diverged) | calls / USD (CNY) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `both50a` | seven-rule bank (1,962 chars) / cap 50 / `--guard-commandless --state-ledger` | **134/134 = 100.00%** vs 75/134 | +44.03pp [35.82, 52.24] | 0.0 / 16.06pp | 59 / 0 | 0.00% (0/128) | 6,675 / $0.3321 (CNY 2.3911) |
+| `both50b` | same | **133/134 = 99.25%** vs 80/134 | +39.55pp [31.34, 47.76] | 0.0 / 15.22pp | 53 / 0 | 0.00% (0/129) | 6,621 / $0.3284 (CNY 2.3645) |
+| `both60b` | same / cap 60 | **134/134 = 100.00%** vs 74/134 | +44.78pp [36.57, 53.73] | 0.0 / 16.20pp | 60 / 0 | 0.00% (0/127) | 7,380 / $0.3868 (CNY 2.7850) |
+| `plain50d` | seven-rule bank (1,962 chars) / cap 50 / none | **132/134 = 98.51%** vs 74/134 | +43.28pp [35.07, 51.49] | 0.0 / 16.22pp | 59 / 1 | 0.79% (1/127) | 7,024 / $0.3439 (CNY 2.4761) |
+
+The repair cell's one loss (`both50b`) is the near-cap game `...T20190909_011803_423115` at 50 steps; the plain
+cell's two losses (`plain50d`) are `...T20190906_182259_116320` at 50 steps (12 thoughts) and `...423115` at 50
+steps (4 thoughts). `...116320` is the game that blew up to 58 thoughts at cap 60 without the repair in R449.
+Pooled over four draws: repaired cap 50 532/536 = 99.25% (134, 131, 134, 133), plain cap 50 531/536 = 99.07%
+(133, 133, 133, 132), repaired cap 60 268/268 = 100.00% (134, 134) against the plain cap-60 draw 131/134.
+Rumination per game (treatment vs control): 2.34/9.52, 2.28/8.96, 2.48/11.42, 3.77/10.90; guard relapses
+1/314, 1/306, 0/332; ledger 194, 198, 207 fires. 8/8 predictions confirmed. Default unchanged: the seven-rule
+navigate bank alone at cap 50; the repair stays optional at cap 50 and mandatory above it.

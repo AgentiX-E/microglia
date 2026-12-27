@@ -6491,3 +6491,17 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   `--guard-commandless --state-ledger` reads 134/134 (0 heavy games, guard relapses 4/327 = 1.22%); raising the
   cap above 50 is paired with the answer-side repair.
 - **`-boundary` / `-cap60` / `-bothcap60` row suffixes** - the public-matrix id suffixes for R449's three rows.
+
+
+## R450 terms
+
+- **repeated draw** - a fresh sweep of a cell whose configuration is unchanged, dispatched as its own run so the
+  cell's rate is read as a distribution (e.g. repaired cell at cap 50: 134, 131, 134, 133). One draw is not a
+  rate; four draws move the 134-game estimate by about ±2 wins.
+- **pooled rate** - the sum of wins over the sum of games across independent draws of the same cell (repaired
+  cap 50: 532/536 = 99.25%; plain cap 50: 531/536 = 99.07%; repaired cap 60: 268/268 = 100.00%). It is a sum
+  over draws, not a paired contrast, and still describes only these 134 games.
+- **`both50a` / `both50b` / `both60b` / `plain50d`** - the R450 cells: two fresh cap-50 draws of the repaired
+  cell, its second cap-60 draw, and the fourth plain cap-50 draw.
+- **`-both50a` / `-both50b` / `-both60b` / `-plain50d` row suffixes** - the public-matrix id suffixes for R450's
+  four rows.

@@ -454,6 +454,16 @@ jobs:
           grep -qF 'alfworld/anyline+guard+ledger-vs-none-anyline+guard+ledger@deepseek-flash-bothcap60 delta=44.03pp [35.82, 52.24] p=0.0000 mde=16.06pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r449.txt"
           pnpm microglia eval --record poc-public-matrix-r449 | tee "$RUNNER_TEMP/eval-r449.txt"
           grep -qF '[eval] poc-public-matrix-r449 lanes=9 arms=9 contrasts=46 cards=45 qcri=55/55 cost=$26.2493 (CNY 188.9953) calls=331215' "$RUNNER_TEMP/eval-r449.txt"
+          # R450: two fresh cap-50 draws of the repaired cell, its second cap-60 draw, fourth plain draw.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r450
+          pnpm eval:public-matrix -- --record poc-public-matrix-r450 | tee "$RUNNER_TEMP/matrix-r450.txt"
+          grep -qF '[matrix] poc-public-matrix-r450 arms=9 contrasts=50 qcri=59/59 noise=37/7/6 dimensions=60/63 gaps=0 cost=$27.6405 (CNY 199.012) calls=358915' "$RUNNER_TEMP/matrix-r450.txt"
+          grep -qF 'alfworld/anyline+guard+ledger-vs-none-anyline+guard+ledger@deepseek-flash-both50a delta=44.03pp [35.82, 52.24] p=0.0000 mde=16.06pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r450.txt"
+          grep -qF 'alfworld/anyline+guard+ledger-vs-none-anyline+guard+ledger@deepseek-flash-both50b delta=39.55pp [31.34, 47.76] p=0.0000 mde=15.22pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r450.txt"
+          grep -qF 'alfworld/anyline+guard+ledger-vs-none-anyline+guard+ledger@deepseek-flash-both60b delta=44.78pp [36.57, 53.73] p=0.0000 mde=16.20pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r450.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-plain50d delta=43.28pp [35.07, 51.49] p=0.0000 mde=16.20pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r450.txt"
+          pnpm microglia eval --record poc-public-matrix-r450 | tee "$RUNNER_TEMP/eval-r450.txt"
+          grep -qF '[eval] poc-public-matrix-r450 lanes=9 arms=9 contrasts=50 cards=49 qcri=59/59 cost=$27.6405 (CNY 199.012) calls=358915' "$RUNNER_TEMP/eval-r450.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

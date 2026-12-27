@@ -11314,3 +11314,18 @@ loads its own three files. `poc-public-matrix-r449.json` holds 9 arms / 46 contr
 noise 33/7/6 / 60/63 dimensions / gaps 0 / $26.2493 = CNY 188.9953 / 331,215 calls / 45 cards; `host-arms.yml`
 checks it and greps the summary and all three rows; `public-matrix-bin.test.ts` pins it (50 tests); `test_banks.py`
 adds `BoundaryCardTest` (2 tests, 104 total).
+
+
+## R450 - the repeated draws of the two frontier cells
+
+No new package, export or schema, and no new bank: the four cells reuse `bank-51920731165-restore-navigate.json`
+with the gap-1 flags of R449. The readings enter the public matrix as `ALFWORLD_R450_BOTH50A`,
+`ALFWORLD_R450_BOTH50B`, `ALFWORLD_R450_BOTH60B` and `ALFWORLD_R450_PLAIN50D`, with commands
+`ALFWORLD_R450_*_COMMAND` (guard/ledger flags on the three repaired cells, `-f max_steps=60` on `both60b` only),
+card tokens `both50a` / `both50b` / `both60b` / `plain50d`, id suffixes `-both50a` / `-both50b` / `-both60b` /
+`-plain50d`, and required comparisons `always-in@anyline+guard+ledger->none@anyline+guard+ledger` (three times)
+and `always-in@anyline->none@anyline`. The R450 record inherits every earlier row because each record guard now
+reads `... || name === R449_RECORD || name === R450_RECORD`; the R450 push block loads its own four files.
+`poc-public-matrix-r450.json` holds 9 arms / 50 contrasts / QCRI 59/59 / noise 37/7/6 / 60/63 dimensions / gaps
+0 / $27.6405 = CNY 199.012 / 358,915 calls / 49 cards; `host-arms.yml` checks it and greps the summary and all
+four rows; `public-matrix-bin.test.ts` pins it (52 tests).
