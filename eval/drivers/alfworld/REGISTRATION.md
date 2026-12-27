@@ -6554,3 +6554,76 @@ bit-exact.
 
 **Price.** Ceiling CNY 12; forecast CNY 7.5-9.5 (three 2-arm sweeps at R454's CNY 2.4768 / 2.6698 / 2.5531 for
 renders 2,169 / 2,385 / 2,178, adjusted for the shorter wrong block and the longer dose blocks).
+
+# R456 — cortex's own retrieval over the seven-rule navigate bank (registered 27 Dec 18:06 GMT+8, before the dispatch)
+
+**Why this round.** The lane has two task-success measurements of cortex and microglia together: R434's
+three-arm retriever pair over the 69-transcript episodic bank (`packs@cortex-bm25+anyline` 120/134 = 89.55%,
+microglia's anchor 122/134 = 91.04%, paired −1.49pp unresolved), and the memory-lane points on LoCoMo/LME.
+Neither reads cortex's retrieval on the bank the lane actually ships. R432's fixture builder files a
+kind-tagged bank into cortex's store under one namespace per task kind and asks BM25 for one entry per
+opening; the shipped bank carries no tags, so no fixture could be built from it. This round registers the
+third task-success point with the shipped bank: a sibling whose seven entries are the clean bank's sentences
+and votes with all six kinds named, a fixture built from that sibling at zero model calls, and one sweep
+with `none`, `packs@cortex-bm25+anyline` (the single entry cortex picks per game) and `always-in@anyline`
+(the whole 1,962-character block). It prices what cortex's own retrieval recovers from the frontier bank when
+it may carry one entry instead of seven.
+
+**Design.** One sweep over the 134 held-out games, `deepseek-flash`, `any-line`, off-peak, cap 50:
+`arms = ["none", "packs", "always-in"]`, `rules = banks/bank-51920731165-navigate-packs.json`,
+`packs = packs-cortex-navigate-r456.json`. No training, no distillation, no guard/ledger flags.
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-packs.json \
+  --packs eval/drivers/alfworld/packs-cortex-navigate-r456.json \
+  --arms '["none","packs","always-in"]' --parser any-line
+```
+
+The sibling bank `bank-51920731165-navigate-packs.json` holds the seven clean entries byte for byte in the
+same order and votes, each tagged `["put","clean","heat","cool","examine","puttwo"]`. It renders to the same
+1,962 characters as the clean bank; its bank digest with tags is `a2773660`. The fixture
+`packs-cortex-navigate-r456.json` (schema `microglia.alfworld-packs/1`, selector `cortex-bm25`, 134 games,
+`with_entry` 134, `empty` 0) names the sibling's sha256 `8dfcead5…` and the openings' sha256 `37447d38…`, and
+picks, from the seven entries, 0 for 110 games, 3 for 12 games and 6 for 12 games: entry 0 (the put-failure
+retry / `move` fallback rule) for every put, clean, heat, cool game and for 11 of 17 puttwo games; entry 3
+(identify the target object and the tool first) for 12 examine games; entry 6 (a navigation command that
+produces no response) for the other 6 examine and 6 puttwo games. Every pick's stored score is 0.8898 (the
+store normalises the top score), so the fixture's ranking is its pick order, not a margin.
+
+**What is held fixed, and checked in the artefact rather than trusted.** every arm carries the registered
+entries in all 134 games: `packs` 1 entry (its fixture's pick), `always-in` 7 entries and 1,962 characters,
+`none` 0; 0 guard and 0 ledger fires in all three arms; `packs` replays the fixture's picks exactly (the
+driver raises if a pick is out of range for the bank); 3 new tests in `test_banks.PacksNavigateTest` pin the
+tagged sibling's text/votes/kinds/render/digest, the fixture's binding to the sibling's sha256, and the pick
+distribution 110/12/12 over 134 games.
+
+**Predictions, stated before the dispatch.**
+
+1. The sweep carries: `packs` 1 entry per game with picks 0/3/6 at 110/12/12, `always-in` 7 entries and 1,962
+   characters, all three arms over 134/134 games with 0 guard and 0 ledger fires.
+2. `packs@cortex-bm25+anyline` wins at least 120/134 (89.55%): cortex's single retrieved entry recovers most of
+   the block's gain. (R439 measured entry 0 alone at 130/134; the fixture carries it for 110 games and two
+   other rules for 24.)
+3. `packs` beats its own `none` control by at least +30pp with the 95% CI excluding 0 and harm <= 5% of
+   diverged games.
+4. `packs` and `always-in` are within 8 games of each other (|w_packs - w_always| <= 8): at n = 134 the
+   one-entry cortex pick is not resolved from the seven-rule block.
+5. The sweep (three arms x 134 games, no train, no distil) bills <= CNY 6.
+
+**What would void this reading.** A tagged bank that fails `distill.validate_bank`; a sibling whose text,
+order or votes differ from the clean bank; a fixture whose recomputation differs from itself or whose
+source bank sha256 is not the sibling's; an arm whose carried entry count or characters differ from the
+registered ones; an empty or non-134-game arm; a guard or ledger fire; a sweep where the three arms see
+different game sets.
+
+**Honest boundary, stated before it is needed.** ① The fixture's stored scores tie at 0.8898, so the pick
+is the store's choice among near-equal lexical matches; the sweep measures the pick, not the retriever's
+ranking quality. ② The fixture is built from a kind-tagged sibling of the shipped bank (text unchanged, tags
+added), so this is cortex retrieving the shipped rules under the namespace pool the builder requires, not a
+new bank. ③ One draw per arm; cross-cell win counts are unpaired (each cell has its own `none` control). ④
+The `packs` arm carries one entry and `always-in` seven, so the two prompts differ in length by six entries
+(about 1,700 characters): the contrast is "one retrieved entry" against "the whole block", not an
+equal-length comparison. ⑤ Temperature zero is not bit-exact.
+
+**Price.** Ceiling CNY 6; forecast CNY 3.6-4.6 (three arms x 134 games at R453's measured CNY 4.4273 for the
+same shape, the packs arm's one-entry prompt slightly shorter).

@@ -1458,5 +1458,59 @@ class WrongEntryTest(unittest.TestCase):
             self.assertEqual(source["parent_sha256"], parent)
 
 
+class PacksNavigateTest(unittest.TestCase):
+    """R456: the seven-rule navigate bank tagged for cortex's kind namespaces, and the packs fixture built from it.
+
+    The cortex packs fixture (R432) files a kind-tagged bank into cortex's store and asks BM25 for one entry per
+    opening. The shipped seven-rule bank carries no tags, so this round adds a sibling whose seven entries are the
+    same sentences with the same votes and all six kinds named, and a fixture built from that sibling. The bank
+    renders to the same 1,962 characters as the clean bank; only the tags differ, which is what lets the fixture's
+    retrieval prompt be compared against the clean bank's `always-in` arm byte for byte.
+    """
+
+    BASE = "bank-51920731165-restore-navigate.json"
+    TAGGED = "bank-51920731165-navigate-packs.json"
+    FIXTURE = "packs-cortex-navigate-r456.json"
+    KINDS = ["put", "clean", "heat", "cool", "examine", "puttwo"]
+
+    def test_the_tagged_bank_is_the_clean_bank_with_all_six_kinds_on_every_entry(self):
+        base = payload_of(self.BASE)["entries"]
+        tagged = payload_of(self.TAGGED)
+        self.assertEqual(distill.validate_bank(tagged), [])
+        self.assertEqual(len(tagged["entries"]), 7)
+        for left, right in zip(base, tagged["entries"]):
+            self.assertEqual(right["text"], left["text"])
+            self.assertEqual(right["votes"], left["votes"])
+            self.assertEqual(right["kinds"], self.KINDS)
+        rules = [entry["text"] for entry in tagged["entries"]]
+        self.assertEqual(len(driver.render_pack(rules)), 1962)
+        self.assertEqual(driver.bank_digest_of(rules, [e["kinds"] for e in tagged["entries"]])[:8], "a2773660")
+
+    def test_the_fixture_binds_to_the_tagged_bank_and_replays_one_pick_per_game(self):
+        fixture = json.loads((BANKS.parent / self.FIXTURE).read_text(encoding="utf-8"))
+        bank_sha = hashlib.sha256((BANKS / self.TAGGED).read_bytes()).hexdigest()
+        self.assertEqual(fixture["schema"], "microglia.alfworld-packs/1")
+        self.assertEqual(fixture["source"]["bank"], {
+            "path": f"eval/drivers/alfworld/banks/{self.TAGGED}", "sha256": bank_sha, "entries": 7,
+        })
+        self.assertEqual(fixture["source"]["split"], "eval_out_of_distribution")
+        self.assertEqual(fixture["stats"]["games"], 134)
+        self.assertEqual(fixture["stats"]["with_entry"], 134)
+        self.assertEqual(len(fixture["games"]), 134)
+        for game in fixture["games"]:
+            self.assertIn(game["entry"], range(7))
+        picks = {}
+        for game in fixture["games"]:
+            picks[game["entry"]] = picks.get(game["entry"], 0) + 1
+        self.assertEqual(picks, {0: 110, 3: 12, 6: 12})
+
+    def test_the_tagged_bank_records_its_parent_and_registration(self):
+        source = payload_of(self.TAGGED)["source"]
+        self.assertEqual(source["registration"], "R456")
+        self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.BASE}")
+        self.assertEqual(source["parent_entries"], 7)
+        self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
