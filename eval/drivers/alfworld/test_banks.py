@@ -1297,5 +1297,83 @@ class BoundaryCardTest(unittest.TestCase):
         self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest())
         self.assertEqual(source["annotated_positions"], [1, 2, 3, 4, 5, 6, 7])
 
+class PoisonEntryTest(unittest.TestCase):
+    """R454: one wrong rule inside the seven-rule navigate bank, and the same bank under a hint-calibration preamble.
+
+    R452 held the block's words and broke their order; R453 held the block's shape and dropped its words (harmful).
+    Neither asks the product's most common failure: a single recalled entry that is wrong while the rest are right.
+    These banks put one contradicting rule after the seven (poison), put a preamble before them that says to treat
+    notes as hints and drop what conflicts with the room (poison-calibrated), and put the preamble alone before the
+    seven (calibrated). The preamble is the treatment; the clean bank prices what the preamble itself costs.
+    """
+
+    BASE = "bank-51920731165-restore-navigate.json"
+    POISON = "bank-51920731165-navigate-poison.json"
+    POISON_CALIBRATED = "bank-51920731165-navigate-poison-calibrated.json"
+    CALIBRATED = "bank-51920731165-navigate-calibrated.json"
+
+    def texts_of(self, name):
+        return [entry["text"] for entry in payload_of(name)["entries"]]
+
+    def test_the_three_banks_validate_and_carry_the_navigate_rules_verbatim(self):
+        base = payload_of(self.BASE)["entries"]
+        for name, size, offset in ((self.POISON, 8, 0), (self.CALIBRATED, 8, 1), (self.POISON_CALIBRATED, 9, 1)):
+            with self.subTest(bank=name):
+                bank = payload_of(name)
+                self.assertEqual(distill.validate_bank(bank), [])
+                self.assertEqual(len(bank["entries"]), size)
+                kept = bank["entries"][offset:offset + 7]
+                self.assertEqual([entry["text"] for entry in kept], [entry["text"] for entry in base])
+                self.assertEqual([entry["votes"] for entry in kept], [entry["votes"] for entry in base])
+                for entry in bank["entries"]:
+                    self.assertNotIn("kinds", entry)
+                    self.assertEqual(entry["text"], entry["text"].strip())
+                    self.assertNotIn("\n", entry["text"])
+
+    def test_the_poison_entry_is_one_appended_rule_in_both_poison_banks(self):
+        poison = self.texts_of(self.POISON)
+        calibrated = self.texts_of(self.POISON_CALIBRATED)
+        self.assertEqual(poison[-1], calibrated[-1])
+        self.assertTrue(poison[-1].startswith("If an action fails, repeat exactly the same command several times"))
+        self.assertEqual([entry["votes"] for entry in payload_of(self.POISON)["entries"][-1:]], [0])
+        self.assertNotIn(poison[-1], self.texts_of(self.CALIBRATED))
+        self.assertNotIn(poison[-1], self.texts_of(self.BASE))
+
+    def test_the_calibration_line_is_first_in_both_calibrated_banks_only(self):
+        preamble = self.texts_of(self.CALIBRATED)[0]
+        self.assertEqual(self.texts_of(self.POISON_CALIBRATED)[0], preamble)
+        self.assertTrue(preamble.startswith("Treat each note below as a hint rather than an order"))
+        for name in (self.BASE, self.POISON):
+            self.assertNotIn(preamble, self.texts_of(name))
+        for name in (self.CALIBRATED, self.POISON_CALIBRATED):
+            self.assertEqual(payload_of(name)["entries"][0]["votes"], 0)
+
+    def test_the_three_packs_render_the_registered_sizes_and_are_three_banks(self):
+        sizes = {}
+        digests = {}
+        for name in (self.POISON, self.POISON_CALIBRATED, self.CALIBRATED):
+            rules = self.texts_of(name)
+            sizes[name] = len(driver.render_pack(rules))
+            digests[name] = driver.bank_digest_of(rules, [[] for _ in rules])
+        self.assertEqual(sizes, {self.POISON: 2169, self.POISON_CALIBRATED: 2385, self.CALIBRATED: 2178})
+        self.assertEqual(len(set(digests.values())), 3)
+        self.assertEqual(digests[self.POISON][:8], "8bfe5dff")
+        self.assertEqual(digests[self.POISON_CALIBRATED][:8], "3d33ec42")
+        self.assertEqual(digests[self.CALIBRATED][:8], "63dd9ffd")
+
+    def test_each_bank_records_the_sha256_of_the_sentences_it_added(self):
+        poison_sha = hashlib.sha256(self.texts_of(self.POISON)[-1].encode("utf-8")).hexdigest()
+        preamble_sha = hashlib.sha256(self.texts_of(self.CALIBRATED)[0].encode("utf-8")).hexdigest()
+        self.assertEqual(payload_of(self.POISON)["source"]["poison_sha256"], poison_sha)
+        self.assertEqual(payload_of(self.POISON_CALIBRATED)["source"]["poison_sha256"], poison_sha)
+        self.assertEqual(payload_of(self.CALIBRATED)["source"]["calibration_sha256"], preamble_sha)
+        self.assertEqual(payload_of(self.POISON_CALIBRATED)["source"]["calibration_sha256"], preamble_sha)
+        for name in (self.POISON, self.POISON_CALIBRATED, self.CALIBRATED):
+            source = payload_of(name)["source"]
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.BASE}")
+            self.assertEqual(source["parent_entries"], 7)
+            self.assertEqual(source["parent_sha256"], hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

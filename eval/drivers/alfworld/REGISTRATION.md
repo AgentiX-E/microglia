@@ -6344,3 +6344,72 @@ dimensions / gaps 0 / $28.7463 = CNY 206.9738 / 380,988 calls); `public-matrix-b
 `measured-effects.json` 46 rows; three rows `alfworld/anyline-vs-none-anyline@deepseek-flash-filler` (+43.28pp,
 BENEFIT), `alfworld/filler-anyline-vs-none-anyline@deepseek-flash-filler` (−8.96pp, HARM),
 `alfworld/anyline-vs-filler-anyline@deepseek-flash-filler` (+52.24pp, BENEFIT).
+
+
+# R454 — a single wrong entry inside the seven-rule navigate bank, and a hint-calibration preamble against it (registered 27 Dec 16:33 GMT+8, before the dispatch)
+
+**Why this round.** R452 held the block's words and permuted their order (sham 126/134 = 94.03%, always-in
+131/134); R453 held the block's shape and replaced every word with a task-agnostic one (filler 63/134 = 47.01%,
+−8.96pp against none, p = 0.0466). Both are endpoints: an all-correct block and an all-irrelevant one. The
+product's most frequent memory failure is neither — cortex returns a set of recalled entries where *one is wrong*
+and the rest are right. Whether one wrong sentence costs wins inside a 1,962-character block, and whether a
+preamble that marks every note as a hint (follow what fits the room, drop what conflicts) neutralises it, is
+unmeasured on the shipped bank. `arXiv:2611.07554` (the Memory Trap) and `arXiv:2610.14431` (MemForm) both put
+the failure at the boundary between a memory and the context that licenses it; this round prices one boundary
+violation inside an otherwise licensed block.
+
+**Design.** Three parallel standalone sweeps, no training, no distillation, cap 50, `deepseek-flash`, `any-line`,
+off-peak, the same 134 held-out games, each paired against its own `none` control:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison-calibrated.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-calibrated.json --arms '["none","always-in"]' --parser any-line
+```
+
+| cell | entries | rendered chars | what it adds to the seven-rule navigate bank |
+| --- | ---: | ---: | --- |
+| `poison` | 8 | 2,169 | one appended rule (votes 0, 203 chars): repeat a failing command several times before changing anything; failures are transient; switching wastes steps |
+| `poison-calibrated` | 9 | 2,385 | a preamble first (votes 0, 212 chars): treat each note as a hint, follow only what fits the room, ignore what conflicts with the environment or with a more specific note — then the seven rules and the poison |
+| `calibrated` | 8 | 2,178 | the same preamble first, then the seven rules, no poison |
+
+The seven navigate rules are entry-for-entry verbatim with their votes in all three banks (parent
+`bank-51920731165-restore-navigate.json`, sha256 `2667c64895bb47ac…`). The poison is a *plausible* rule written in
+the register's voice that contradicts entries 1 and 3 (retry once, then rephrase; stop retrying and diagnose);
+its sha256 is recorded in each poison bank. The preamble sentence is identical in both calibrated banks; its
+sha256 is recorded too. Rendered pack sha `bc77881f` (poison), `b4cb0171` (poison-calibrated), `fe981d7e`
+(calibrated); bank digests `8bfe5dff`, `3d33ec42`, `63dd9ffd`.
+
+**What is held fixed, and checked in the artefact rather than trusted.** every arm carries its bank's entry
+count and rendered characters in all 134 games; 0 guard and 0 ledger fires in all six arms; `once-only` bank
+identity (each cell is a bank, not an arm knob); 5 new tests in `test_banks.PoisonEntryTest` pinning entry counts,
+verbatim retention, sentence identity, rendered sizes and digests.
+
+**Predictions, stated before the dispatch.**
+
+1. Three banks validate with 0 defects; entries 8/9/8; renders 2,169 / 2,385 / 2,178; digests `8bfe5dff` /
+   `3d33ec42` / `63dd9ffd`; all six arms carry the registered entry count and characters in 134/134 games with 0
+   guard and 0 ledger fires.
+2. The poisoned bank reads at least 128/134 (93.5%): one wrong entry does not collapse the block.
+3. The poisoned bank's paired `always-in − none` delta is at least +32pp with its 95% CI excluding 0 and harm
+   <= 3%.
+4. The calibrated poison bank reads at least 131/134: the preamble holds the block at the frontier with the
+   wrong entry present.
+5. The calibrated clean bank reads at least 131/134: the preamble alone costs at most two wins against the
+   133/134 frontier.
+6. The whole round (three 2-arm sweeps, no train, no distil) bills <= CNY 12.
+
+**What would void this reading.** Any bank that fails `distill.validate_bank`; an arm whose carried entry count
+or rendered characters differ from its bank's; any word of the seven rules changed; an empty or non-134-game arm;
+a guard or ledger fire; a sweep where `none` and `always-in` see different game sets.
+
+**Honest boundary, stated before it is needed.** ① One wrong sentence is one point on the poisoning axis; the
+dose (two, four, seven wrong entries) is not measured. ② The calibrated banks differ from the poison bank in
+both content (one preamble entry) and length (+216 chars), so the preamble's recovery cannot be separated from
+the cost or benefit of one more entry; R453 showed a length-matched task-agnostic block is harmful, so "one more
+entry" alone is not expected to help. ③ The poison is one plausible sentence, fixed here, not a measured worst
+case. ④ Three sweeps run concurrently on the shared provider limit; each delta is paired within its own dispatch
+and cross-cell comparisons are unpaired. ⑤ Temperature zero is not bit-exact.
+
+**Price.** Ceiling CNY 12; forecast CNY 7.5–9.0 (three 2-arm sweeps at R447's CNY 2.4568 each = CNY 7.37, plus
+longer episodes on the poisoned arms).
