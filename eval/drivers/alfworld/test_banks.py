@@ -1800,5 +1800,72 @@ class DoseBeyondTest(unittest.TestCase):
             self.assertIn(f"plus {dose} wrong rules", source["kind"])
 
 
+class DoseMiddleTest(unittest.TestCase):
+    """R462: the wrong-entry dose around the R460 ten-wrong dip, at nine, eleven and twelve wrong rules.
+
+    R460 read the same ordered wrong list at eight, ten and thirteen wrong entries as 131, 123 and 126 of
+    134: no turn through eight, a first dip at ten and a partial recovery at thirteen. These three banks fill
+    the dose points between them on the same list, so the shape between eight and thirteen is read at every
+    step rather than inferred from three points.
+    """
+
+    BASE = "bank-51920731165-restore-navigate.json"
+    FULL = "bank-51920731165-navigate-poison13.json"
+    BANKS = {
+        9: ("bank-51920731165-navigate-poison9.json", 16, 3867, "286c5c0e52a68ad1"),
+        11: ("bank-51920731165-navigate-poison11.json", 18, 4329, "801955ed2b8b2325"),
+        12: ("bank-51920731165-navigate-poison12.json", 19, 4558, "8bca988ec5415bdf"),
+    }
+
+    def test_the_three_banks_validate_and_hold_the_registered_counts(self):
+        clean = payload_of(self.BASE)["entries"]
+        for dose, (name, count, _, _) in self.BANKS.items():
+            payload = payload_of(name)
+            self.assertEqual(distill.validate_bank(payload), [])
+            self.assertEqual(len(payload["entries"]), count)
+            for left, right in zip(clean, payload["entries"][:7]):
+                self.assertEqual(right["text"], left["text"])
+                self.assertEqual(right["votes"], left["votes"])
+            self.assertTrue(all(entry["votes"] == 0 for entry in payload["entries"][7:]))
+            self.assertEqual(payload["cap"], 20)
+
+    def test_each_bank_is_a_prefix_of_the_ordered_thirteen_wrong_rules(self):
+        clean = {entry["text"] for entry in payload_of(self.BASE)["entries"]}
+        wrong = [entry["text"] for entry in payload_of(self.FULL)["entries"][7:]]
+        self.assertEqual(len(wrong), 13)
+        for dose, (name, _, _, _) in self.BANKS.items():
+            texts = [entry["text"] for entry in payload_of(name)["entries"][7:]]
+            self.assertEqual(len(texts), dose)
+            self.assertEqual(texts, wrong[:dose])
+        self.assertFalse(set(wrong) & clean)
+
+    def test_each_bank_records_the_sha256_of_the_sentences_it_appended(self):
+        wrong = [entry["text"] for entry in payload_of(self.FULL)["entries"][7:]]
+        for dose, (name, _, _, _) in self.BANKS.items():
+            source = payload_of(name)["source"]
+            self.assertEqual(source["poison_positions"], list(range(8, 8 + dose)))
+            self.assertEqual(source["poison_sha256"], [hashlib.sha256(text.encode("utf-8")).hexdigest() for text in wrong[:dose]])
+
+    def test_the_three_packs_render_the_registered_sizes_and_are_three_banks(self):
+        digests = set()
+        for dose, (name, _, chars, digest) in self.BANKS.items():
+            texts = [entry["text"] for entry in payload_of(name)["entries"]]
+            self.assertEqual(len(driver.render_pack(texts)), chars)
+            computed = driver.bank_digest_of(texts, [[] for _ in texts])
+            self.assertEqual(computed[:16], digest)
+            digests.add(computed)
+        self.assertEqual(len(digests), 3)
+
+    def test_every_bank_names_the_navigate_parent_and_its_registration(self):
+        parent = hashlib.sha256((BANKS / self.BASE).read_bytes()).hexdigest()
+        for dose, (name, _, _, _) in self.BANKS.items():
+            source = payload_of(name)["source"]
+            self.assertEqual(source["registration"], "R462")
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.BASE}")
+            self.assertEqual(source["parent_entries"], 7)
+            self.assertEqual(source["parent_sha256"], parent)
+            self.assertIn(f"plus {dose} wrong rules", source["kind"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

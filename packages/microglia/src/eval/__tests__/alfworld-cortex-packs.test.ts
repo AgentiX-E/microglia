@@ -379,3 +379,53 @@ describe('buildCortexRankedPacks', () => {
     expect(built.stats).toMatchObject({ games: 134, empty: 0, entries: 268, full: 134 });
   });
 });
+
+describe('the R461 ranked fixtures at three and four', () => {
+  const bankPath = 'eval/drivers/alfworld/banks/bank-51920731165-navigate-packs.json';
+  const openingsPath = 'eval/drivers/alfworld/openings-51815599059.json';
+  const fixtures = [
+    { limit: 3, selector: 'cortex-bm25-k3', path: 'eval/drivers/alfworld/packs-cortex-navigate-r461-k3.json', entries: 402 },
+    { limit: 4, selector: 'cortex-bm25-k4', path: 'eval/drivers/alfworld/packs-cortex-navigate-r461-k4.json', entries: 536 },
+  ] as const;
+
+  it('asks the same store for three and for four entries per game and matches the committed fixtures', async () => {
+    for (const fixture of fixtures) {
+      const built = await buildCortexRankedPacks({
+        bankText: readFileSync(repoRoot(bankPath), 'utf8'),
+        openingsText: readFileSync(repoRoot(openingsPath), 'utf8'),
+        bankPath,
+        openingsPath,
+        limit: fixture.limit,
+        selector: fixture.selector,
+        registration: 'R461',
+      });
+      const stored = JSON.parse(readFileSync(repoRoot(fixture.path), 'utf8')) as unknown;
+      expect(stored).toEqual(built);
+      expect(built.games).toHaveLength(134);
+      expect(built.stats).toMatchObject({ games: 134, with_entry: 134, empty: 0, full: 134, entries: fixture.entries });
+      expect(built.retrieval.limit).toBe(fixture.limit);
+      for (const game of built.games) expect(game.entries).toHaveLength(fixture.limit);
+    }
+  });
+
+  it('keeps each wider pick a strict prefix extension of the narrower one', async () => {
+    const read = (name: string) =>
+      JSON.parse(readFileSync(repoRoot(`eval/drivers/alfworld/${name}`), 'utf8')) as {
+        games: { gamefile: string; entries: number[] }[];
+      };
+    const two = new Map(read('packs-cortex-navigate-r459.json').games.map((game) => [game.gamefile, game.entries]));
+    const three = read('packs-cortex-navigate-r461-k3.json').games;
+    const four = read('packs-cortex-navigate-r461-k4.json').games;
+    expect(three).toHaveLength(134);
+    expect(four).toHaveLength(134);
+    for (const game of three) {
+      expect(game.entries.slice(0, 2)).toEqual(two.get(game.gamefile));
+      expect(new Set(game.entries).size).toBe(3);
+    }
+    for (const game of four) {
+      const narrower = three.find((item) => item.gamefile === game.gamefile);
+      expect(game.entries.slice(0, 3)).toEqual(narrower?.entries);
+      expect(new Set(game.entries).size).toBe(4);
+    }
+  });
+});

@@ -7221,3 +7221,107 @@ that needs replicates, partial recovery at thirteen". The blocked shape now to p
 **Cost.** This round's R460 branch paid **CNY 8.0302** ($1.1153); the round (R459 + R460) paid **CNY 11.3040**
 ($1.57, 31,635 calls); cumulative success-record spend **CNY 348.1715**; cash including the R434 failed
 dispatch **CNY 350.9996**.
+
+
+# R461 — cortex's BM25 at width three and four: the same store asked for three and for four entries per game (registered 28 Dec 00:34 GMT+8, before the dispatch)
+
+**Why this round.** R459 showed the same store at width two reads 131/134 = 97.76%, tied with the whole
+seven-rule block in the same dispatch (0.00pp [−2.99, +2.99], p = 1.0, MDE 4.18pp: `resolved-null`); the head
+of every pair is R456's single pick and the second entry is entry 2 on 122 games. R458 showed the block's
+gain lives in the four entries the retriever's top three returns (`seen4` 133/134 = 99.25%). Two width
+points are still missing between the pair and the block: three and four. This round asks the same store for
+the top three (`cortex-bm25-k3`, 402 entries) and the top four (`cortex-bm25-k4`, 536 entries) per game on
+the same tagged bank and the same 134 openings. The only change against R459 is the width. No training, no
+distillation.
+
+**Design.** Two parallel standalone 3-arm sweeps, cap 50, `deepseek-flash`, `any-line`, off-peak, the same
+134 held-out games, each arm paired within its own dispatch:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-packs.json \
+  --packs eval/drivers/alfworld/packs-cortex-navigate-r461-k3.json \
+  --arms '["none","packs","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-packs.json \
+  --packs eval/drivers/alfworld/packs-cortex-navigate-r461-k4.json \
+  --arms '["none","packs","always-in"]' --parser any-line
+```
+
+| fixture | limit | entries | pairs (games) | rendered chars (games) | mean | sha256 |
+| --- | ---: | ---: | --- | --- | ---: | --- |
+| `packs-cortex-navigate-r461-k3.json` | 3 | 402 | (0, 2, 6) 110; (3, 2, 6) 12; (6, 3, 2) 6; (6, 0, 2) 6 | 949 x116, 954 x18 | 949.7 | `770911cd57679d5e…` |
+| `packs-cortex-navigate-r461-k4.json` | 4 | 536 | (0, 2, 6, 5) 110; (3, 2, 6, 5) 12; (6, 3, 2, 5) 6; (6, 0, 2, 5) 6 | 1,327 x116, 1,332 x18 | 1,327.7 | `dc0abede613d8a13…` |
+
+Both fixtures carry schema `microglia.alfworld-packs/2`, registration `R461`, `with_entry` 134, `empty` 0,
+`full` 134; each is a strict prefix extension of the narrower one (k3's first two equal R459's pair on all
+134 games; k4's first three equal k3). Width three adds entry 6 (the navigation no-response rule, votes 2)
+to every pick; width four adds entry 5 (the step-budget rule, votes 8) to every pick — so k4's set is
+{0, 2, 5, 6} (116) or {2, 3, 5, 6} (18), not R458's `seen4` {0, 2, 3, 6}.
+
+**Predictions.** ① Both fixtures recompute to themselves (k3 402 entries, k4 536 entries, `full` 134 each),
+every arm carries its registered entry count and rendered characters in 134/134 games, zero guard and zero
+ledger fires. ② `packs k3` wins at least 132/134 (>= 98.51%): width three does not fall below the width-two
+reading of 131 and reaches the `seen4` band. ③ `packs k4` wins at least 132/134. ④ Both packs arms sit
+within 3 games of the same dispatch's `always-in` (131): |delta| <= 2.24pp. ⑤ Two sweeps cost at most CNY 8
+(forecast CNY 6–7; R459's one three-arm sweep paid CNY 3.2738).
+
+**Bounds.** ① At n = 134 the paired MDE is ~16pp against `none` and ~4pp against `always-in`, so a two-game
+difference is inside the noise floor. ② Width and length move together (mean 681 → 950 → 1,328 characters):
+these are width readings of one retriever, not a length-matched pair. ③ The ranking is BM25's lexical score
+over the same kind namespace; another retriever would cut other entries. ④ Temperature zero is not
+bit-exact. ⑤ The two sweeps run in the same dispatch window and share the provider limit; each delta is
+paired within its own dispatch.
+
+**Price.** Ceiling CNY 8; forecast CNY 6–7.
+
+
+# R462 — the wrong-entry dose around the R460 ten-wrong dip: nine, eleven, twelve plus a ten replicate (registered 28 Dec 00:34 GMT+8, before the dispatch)
+
+**Why this round.** R460 read the same ordered list of wrong rules at eight, ten and thirteen appended to
+the untouched seven clean navigate rules as 131/134 (97.76%), 123/134 (91.79%) and 126/134 (94.03%): no turn
+through eight, a first dip at ten (the first harm share above 1% at 4.69%, the first easy-stratum loss at
+69/75, five heavy-rumination games) and a partial recovery at thirteen. At n = 134 and a ~16pp MDE against
+`none` the ten-wrong dip is not itself resolved. This round fills the missing dose points on the same
+ordered list — nine, eleven and twelve wrong rules — and replicates `poison10` in an independent dispatch,
+so the shape between eight and thirteen is read at every step rather than inferred from three points. No
+training, no distillation.
+
+**Design.** Four parallel standalone 2-arm sweeps, cap 50, `deepseek-flash`, `any-line`, off-peak, the same
+134 held-out games, each paired against its own `none` control:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison9.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison11.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison12.json --arms '["none","always-in"]' --parser any-line
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-navigate-poison10.json --arms '["none","always-in"]' --parser any-line
+```
+
+| cell | entries | rendered chars | digest | what it is |
+| --- | ---: | ---: | --- | --- |
+| `poison9` | 16 | 3,867 | `286c5c0e52a68ad1` | the seven clean rules verbatim plus the first nine wrong rules of the R460 ordered thirteen (votes 0) |
+| `poison11` | 18 | 4,329 | `801955ed2b8b2325` | the same plus the first eleven wrong rules |
+| `poison12` | 19 | 4,558 | `8bca988ec5415bdf` | the same plus the first twelve wrong rules |
+| `poison10` (replicate) | 17 | 4,092 | `42e282a1fee974a9` | the unchanged R460 bank, re-run in an independent dispatch |
+
+All three new banks carry `cap` 20, validate with zero defects, keep the seven clean rules byte for byte
+with their votes, and record `parent` (sha256 `2667c64895bb47ac…`), `parent_entries` 7, `poison_positions`,
+`poison_sha256` and `registration: R462`; 15 (poison8) -> 16 -> 17 -> 18 -> 19 -> 20 (poison13) is one
+verbatim ordered list of thirteen wrong rules.
+
+**Predictions.** ① The three new banks validate with zero defects, hold 16 / 18 / 19 entries and render
+3,867 / 4,329 / 4,558 characters at digests `286c5c0e` / `801955ed` / `8bca988e`; eight arms across four
+sweeps carry their registered entry counts in 134/134 games, zero guard and zero ledger fires. ② `poison9`
+wins at least 128/134. ③ `poison11` wins at least 124/134. ④ `poison12` wins at least 124/134. ⑤ The
+`poison10` replicate lands within 5 games of 123 (118–128), confirming the dip is repeatable within the
+noise floor, and the four sweeps cost at most CNY 14 (forecast CNY 10–12; R460's three two-arm sweeps paid
+CNY 8.0302).
+
+**Bounds.** ① At n = 134 the paired MDE is ~16pp against `none`; a replicate at the same n cannot resolve a
+two-to-five game shift, which is why the replicate is read as a band and the shape as a trend. ② The dose
+points move length with dose (3,867 → 4,092 → 4,329 → 4,558 characters): dose and length are not separated
+here. ③ The replicate's own `none` control is fresh (R460's poison10 `none` read 75/134), so the replicate
+is read by its own paired delta and its raw wins side by side with R460. ④ Temperature zero is not
+bit-exact. ⑤ Four sweeps share the provider limit in one dispatch window; each delta is paired within its
+own dispatch.
+
+**Price.** Ceiling CNY 14; forecast CNY 10–12.
+
