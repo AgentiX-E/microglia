@@ -11329,3 +11329,15 @@ reads `... || name === R449_RECORD || name === R450_RECORD`; the R450 push block
 `poc-public-matrix-r450.json` holds 9 arms / 50 contrasts / QCRI 59/59 / noise 37/7/6 / 60/63 dimensions / gaps
 0 / $27.6405 = CNY 199.012 / 358,915 calls / 49 cards; `host-arms.yml` checks it and greps the summary and all
 four rows; `public-matrix-bin.test.ts` pins it (52 tests).
+
+
+## R451 - the paired pool tool
+
+`eval/drivers/alfworld/pool.py` is a zero-call analysis beside the driver: `--emit` builds the per-game table
+from the fetched run artefacts (`load_draw` reads `arm-always-in-*.json`, refuses a repeated game, a missing
+gamefile, a non-boolean win), and `--table ... --out ... [--check]` recomputes the reading (paired per-game
+mean, game-level bootstrap CI, within-game permutation over the 70 relabelings of 4+4 outcomes, non-inferiority
+and TOST at a game margin). It imports nothing outside the standard library, calls no model, and is fingerprinted
+by `test_pool.py` (30 tests, 100% lines and branches). The committed table and reading are
+`eval/results/history/alfworld-r451-pool-games.json` and `alfworld-r451-pool-reading.json`; the analysis adds no
+package, no export and no CLI entry point of the product.

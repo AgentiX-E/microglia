@@ -3642,3 +3642,27 @@ Pooled over four draws: repaired cap 50 532/536 = 99.25% (134, 131, 134, 133), p
 Rumination per game (treatment vs control): 2.34/9.52, 2.28/8.96, 2.48/11.42, 3.77/10.90; guard relapses
 1/314, 1/306, 0/332; ledger 194, 198, 207 fires. 8/8 predictions confirmed. Default unchanged: the seven-rule
 navigate bank alone at cap 50; the repair stays optional at cap 50 and mandatory above it.
+
+
+## R451 - the eight-draw paired pool: repaired and plain are equivalent at cap 50 within a three-game margin (TOST 90% CI [-0.56, +1.12]pp), 130/134 games agree; the second-split sweep refused by the provenance guard at CNY 0
+
+The per-game table `eval/results/history/alfworld-r451-pool-games.json` holds 134 games x 11 draws (four
+repaired cap 50, four plain cap 50, one plain cap 60, two repaired cap 60); `pool.py` pairs the two cells
+inside each game and reads:
+
+| quantity | value |
+| --- | ---: |
+| repaired cap 50 (four draws) | 532/536 = 99.25% |
+| plain cap 50 (four draws) | 531/536 = 99.07% |
+| paired mean per-game difference | +0.19pp (+0.25 games per draw) |
+| game-level bootstrap 95% CI | [-0.75, +1.31]pp |
+| within-game permutation p (two-sided) | 1.0000 |
+| games agreeing on their four-draw count | 130/134 = 97.01% (mean |delta| 0.93pp) |
+| one-sided 95% lower bound | -0.56pp -> non-inferior at a three-game margin (2.24pp) |
+| TOST 90% CI | [-0.56, +1.12]pp -> equivalent at +/-3 games |
+| cap 60 (descriptive) | plain 131/134; repaired 268/268; both 131, repaired-only 3, plain-only 0, neither 0 |
+
+5/5 registered predictions confirmed. The second-split sweep on `eval_in_distribution` was refused by the
+dispatcher's provenance guard before the first call (`train_split` of the bank is `eval_in_distribution`), CNY
+0; predictions B1-B5 are untested rather than refuted. `eval/drivers/alfworld/pool.py` (193 statements, 88
+branches) reads **100%** lines and branches under the lane's coverage run; `test_pool.py` 30 tests.

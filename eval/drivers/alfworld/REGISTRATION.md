@@ -6072,3 +6072,98 @@ off-peak, in-distribution games expected to terminate earlier than the out-of-di
 `eval/results/history/alfworld-r451-pool-reading.json`, `eval/results/history/alfworld-r451-indist-reading.json`,
 a matrix record `poc-public-matrix-r451` carrying the in-distribution contrast, the R451 block in
 `REGISTRATION.md`, and the four external docs.
+
+
+## R451 readback (27 Dec 13:52 GMT+8) — the eight-draw paired pool: the cap-50 cells are equivalent within a three-game margin (TOST 90% CI [−0.56, +1.12]pp), 130/134 games agree; the second-split sweep was refused by the provenance guard before a call
+
+**Part A — the pool (zero calls, CNY 0).** The per-game table `eval/results/history/alfworld-r451-pool-games.json`
+(134 games, eleven draws, built by `pool.py --emit` from the fetched run artefacts) and the reading
+`eval/results/history/alfworld-r451-pool-reading.json` (seed 20261227, 10,000 bootstrap resamples, 10,000
+permutation draws). The committed draw wins reproduce the published readings byte for byte: plain cap 50
+133, 133, 133, 132 (531/536) and repaired cap 50 134, 131, 134, 133 (532/536); cap 60 plain 131/134, repaired
+134, 134 (268/268).
+
+| quantity | value |
+| --- | ---: |
+| repaired cap 50 (four draws) | 532/536 = 99.25% |
+| plain cap 50 (four draws) | 531/536 = 99.07% |
+| paired mean per-game difference | +0.19pp (+0.25 games per draw) |
+| game-level bootstrap 95% CI | [−0.75, +1.31]pp |
+| within-game permutation p (two-sided) | 1.0000 |
+| games agreeing on their four-draw count | 130/134 = 97.01% (mean \|Δ\| 0.93pp) |
+| one-sided 95% lower bound | −0.56pp → non-inferior at a three-game margin (2.24pp) |
+| TOST 90% CI | [−0.56, +1.12]pp → equivalent at ±3 games |
+| cap 60 (descriptive) | plain 131/134; repaired 268/268; both 131, repaired-only 3, plain-only 0, neither 0 |
+
+**Predictions, graded (5/5 confirmed).** A1 **confirmed**: the per-game counts reproduce 532/536, 531/536,
+268/268 and 131/134. A2 **confirmed**: the mean paired difference is +0.19pp, below 1.0pp. A3 **confirmed**:
+the one-sided 95% lower bound is −0.56pp, above −2.24pp — the repaired cell is non-inferior at a three-game
+margin. A4 **confirmed**: 130 of 134 games agree, above 120. A5 **confirmed**: no model call, CNY 0.
+
+**Part B — refused before the money.** The dispatch
+`alf_dispatch.py --sweep true --rules .../bank-51920731165-restore-navigate.json --arms '["none","always-in"]'
+--parser any-line --split eval_in_distribution` exited 2 with the guard's sentence: "`--split
+eval_in_distribution` would score eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json on the
+section its provenance names ('eval_in_distribution'); distilled-on and scored-on have to differ". The bank's
+`source.train_split` is `eval_in_distribution` (the 140-game valid_seen pass the R430/R442 distillation read),
+so the split is the bank's own training section and cannot score it. **No call was made; CNY 0.** Predictions
+B1-B5 are therefore untested rather than refuted: the sweep does not exist. The boundary it names is
+structural: with this bank the only published scoring split is `eval_out_of_distribution` (134), and `train`
+publishes 3,553 games — the round's ceiling (CNY 8) does not reach it. A second-split generalisation of the
+seven-rule bank needs a bank distilled from `train`, which is a different (and much larger) pass than this
+round registered.
+
+**Tests and gate.** `eval/drivers/alfworld/pool.py` (193 statements, 88 branches) at **100%** lines and
+branches under the lane's `--branch` coverage run; `test_pool.py` 30 tests
+(`LoadTest` 6, `TableTest` 3, `AnalyseTest` 14, `CommittedTest` 2, `CliTest` 5). The committed reading is
+rebuilt byte for byte by `pool.py --table ... --out ... --check`, and `CommittedTest` pins the published
+counts and the A1/A2/A3 decisions, so a table edit that moves a number fails the suite. No key, PAT or
+network in the module.
+
+**Cost.** CNY 0.00 (no model call). Cumulative success-record spend unchanged at CNY 295.4804; with the
+R434 failed dispatch, CNY 298.3085.
+
+# R452 — the sham control for the seven-rule navigate bank (registered 27 Dec 13:55 GMT+8, before the dispatch)
+
+**Why this round.** The frontier bank (7 rules, 1,962 characters) has been read against `none` five times
+(R443 133, R444a 133, R448 plain 133, R450 plain50d 132, and the repaired cell's draws) and never against a
+placebo. R171 read a permuted-rule `sham` on the older bank and found it within 3.7pp of the intact rules
+(intervals overlapping): the block being *about the task* bought +24.63pp over filler, the rules being intact
+and ordered was not resolvable. That question has never been asked of the seven-rule bank, whose rules are
+the ones the lane actually ships. One sweep answers it at a cost the lane can price.
+
+**Design.** One sweep over the 134 held-out games, `deepseek-flash`, `any-line`, off-peak, cap 50:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json \
+  --arms '["none","sham","always-in"]' --parser any-line
+```
+
+`none` is the control; `always-in` renders the seven rules in their stored order; `sham` renders the same
+seven rules permuted after the cap (same entries, same 1,962 characters, same channel, same step cap), so the
+two treatment arms differ in word order and nothing else. `top_k` stays at its default; no training, no
+distillation, no guard/ledger flags.
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | `always-in@anyline` and `sham@anyline` each carry 7 entries and 1,962 characters in all 134 games at cap 50, with 0 guard fires and 0 ledger fires in all three arms | any label, pack, cap or fire differs |
+| 2 | `always-in` wins >= 130/134 | <= 129/134 |
+| 3 | `always-in` beats `sham` by >= +5pp with its 95% CI excluding 0: the order and content of the seven rules still buys at least five points at cap 50 | delta < +5pp or the CI covers 0 |
+| 4 | `sham` beats `none` with its 95% CI excluding 0: a block about the task still helps even when permuted | the CI covers 0 |
+| 5 | the sweep (three arms x 134 games, no train, no distil) bills <= CNY 6 | > CNY 6 |
+
+**What it cannot say.** (1) A permutation destroys meaning and syntax together, so a `sham` below `always-in`
+is "word order carries information", not "these seven rules are right" (the R171 one-sided reading, restated).
+(2) The contrast is one dispatch: the five earlier plain draws stay as draws of the same cell, not as arms of
+this pair. (3) `sham`'s permutation is the driver's `sham_entries`, fixed by the bank's bytes, so a re-run
+permutes identically. (4) One draw of each arm; the sham's rate is bounded to a few games, not a distribution.
+(5) Bank order fixed. (6) Temperature zero is not bit-exact. (7) No keys/PAT in the repository, no skipped
+tests.
+
+**Ceiling.** <= CNY 6 (forecast CNY 3.4-4.6: three arms x 134 games on flash at off-peak, the R450 plain
+draw's 7,024 calls plus one more arm).
+
+**Deliverables.** `eval/results/history/alfworld-r452-reading.json`; the `poc-public-matrix-r452` record with
+the three arms and the `always-in` vs `sham` contrast; the R452 readback; the four external docs.

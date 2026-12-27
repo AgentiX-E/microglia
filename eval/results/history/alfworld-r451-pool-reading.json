@@ -1,0 +1,53 @@
+{
+  "schema": "microglia.alfworld-pool-reading/1",
+  "round": "R451",
+  "split": "eval_out_of_distribution",
+  "games": 134,
+  "seed": 20261227,
+  "resamples": 10000,
+  "cells": {
+    "repaired50": {
+      "wins": 532,
+      "games": 536,
+      "rate": 0.9925373134328358
+    },
+    "plain50": {
+      "wins": 531,
+      "games": 536,
+      "rate": 0.9906716417910447
+    }
+  },
+  "paired": {
+    "mean_delta": 0.0018656716417910447,
+    "mean_delta_games": 0.25,
+    "ci_low": -0.007462686567164179,
+    "ci_high": 0.013059701492537313,
+    "p_two_sided": 1.0,
+    "agree_games": 130,
+    "agree_rate": 0.9701492537313433,
+    "mean_abs_delta": 0.009328358208955223
+  },
+  "non_inferiority": {
+    "margin_games": 3,
+    "margin": 0.022388059701492536,
+    "one_sided_lower": -0.005597014925373134,
+    "non_inferior": true,
+    "tost_low": -0.005597014925373134,
+    "tost_high": 0.011194029850746268,
+    "equivalent": true
+  },
+  "cap60": {
+    "plain": {
+      "wins": 131,
+      "games": 134
+    },
+    "repaired": {
+      "wins": 268,
+      "games": 268
+    },
+    "both_won": 131,
+    "repaired_only": 3,
+    "plain_only": 0,
+    "neither": 0
+  }
+}

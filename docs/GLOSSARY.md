@@ -6505,3 +6505,19 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   cell, its second cap-60 draw, and the fourth plain cap-50 draw.
 - **`-both50a` / `-both50b` / `-both60b` / `-plain50d` row suffixes** - the public-matrix id suffixes for R450's
   four rows.
+
+
+## R451 terms
+
+- **paired per-game rate** - for one game, its wins across the four draws of a cell over four; the paired
+  pooled difference is the mean over games of `p_repaired(g) - p_plain(g)`. A pooled sum over 536 game-draws
+  and this paired mean happen to coincide here (532/536 - 531/536 = +0.19pp), but the paired form carries a
+  game-level CI and a permutation null that the sum does not.
+- **within-game permutation** - the null that the cell label carries no information inside a game: with four
+  repaired and four plain outcomes there are C(8,4) = 70 relabelings per game, enumerated exactly; the 134-game
+  mean is read over 10,000 Monte Carlo draws (seed 20261227 + 1).
+- **non-inferiority / TOST at a game margin** - a margin in games (default three of 134 = 2.24pp) read from the
+  game-level bootstrap: non-inferior when the one-sided 95% lower bound exceeds -margin; equivalent when the
+  90% CI sits inside +/-margin. R451: lower bound -0.56pp, TOST [-0.56, +1.12]pp -> both hold.
+- **provenance guard (split)** - the dispatcher refuses a sweep whose `--split` is the bank's recorded
+  `train_split`; R451's second-split sweep on `eval_in_distribution` was refused this way at CNY 0.
