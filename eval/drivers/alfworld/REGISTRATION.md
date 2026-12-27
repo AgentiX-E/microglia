@@ -5871,3 +5871,56 @@ Comparisons across cells (boundary vs plain, cap60 vs cap-50 draws, bothcap60 vs
 unpaired. ② Cap 60 is above the environment's published 50-step convention and its rates are not a cap-50
 scoreboard entry. ③ One hand-written annotation per rule; no per-clause ablation. ④ Bank order is fixed.
 ⑤ Temperature zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.
+
+
+# R450 — repeated draws of the repaired cell at cap 50 and cap 60, and the fourth plain cap-50 draw
+
+**Registered** 27 Dec 11:45 GMT+8, before the dispatches. R449 put the frontier at two configurations: the plain
+seven-rule navigate bank at cap 50 (133/134 on three draws: R443, R444a, R448 plain; 0 harm each) and the same
+bank paired with `--guard-commandless --state-ledger` (134/134 at cap 60 in R449; 134/134 and 131/134 at cap 50
+in R447 and R448). The repaired cell has now been drawn three times (134, 131, 134) and the plain cell three
+times (133, 133, 133); one draw each is not a rate. This round buys four fresh independent draws on the same
+134 held-out games to bound the two cells: two more draws of the repaired cell at the published cap 50, one
+more draw of the repaired cell at cap 60, and a fourth draw of the plain cell at cap 50. No new bank, no new
+flag, no training, no distillation — the only change against R449 is the number of draws.
+
+| sweep | rules | harness flags | cap | bank arm | control arm |
+| --- | --- | --- | --- | --- | --- |
+| `both50a` | `bank-51920731165-restore-navigate.json` (7 rules, 1,962 chars) | `--guard-commandless --state-ledger` | 50 | `always-in@anyline+guard+ledger` | `none@anyline+guard+ledger` |
+| `both50b` | same | same | 50 | same | same |
+| `both60b` | same | same | 60 | same | same |
+| `plain50d` | same | none | 50 | `always-in@anyline` | `none@anyline` |
+
+Each sweep is one standalone dispatch: no training, no distillation, `deepseek-flash`, `any-line`, off-peak.
+
+**Design.** Four parallel standalone sweeps:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line --guard-commandless --state-ledger
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line --guard-commandless --state-ledger
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line --guard-commandless --state-ledger --max-steps 60
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json --arms '["none","always-in"]' --parser any-line
+```
+
+**Predictions (before the money).**
+
+| # | registered | refuted if |
+| --- | --- | --- |
+| 1 | `both50a` and `both50b` each carry `none@anyline+guard+ledger` and `always-in@anyline+guard+ledger` with the 1,962-character pack in all 134 treatment games at cap 50, with >= 1 guard fire and >= 1 ledger fire in the treatment arm | any label, pack, cap or fire differs |
+| 2 | `both50a` reads >= 132/134 and `both50b` reads >= 132/134 | either reads <= 131/134 |
+| 3 | `both50a` and `both50b` each pair delta >= +35 pp with its 95% CI excluding 0 and harm <= 2.5% | either delta < +35 pp, CI covers 0, or harm > 2.5% |
+| 4 | `both60b` reads >= 132/134 with the same labels and pack at cap 60 and >= 1 guard and >= 1 ledger fire | <= 131/134 or any label, pack, cap or fire differs |
+| 5 | `plain50d` carries `none@anyline` and `always-in@anyline`, the 1,962-character pack in all 134 treatment games, with 0 guard fires and 0 ledger fires | any label, pack or fire differs |
+| 6 | `plain50d` reads >= 132/134, pair delta >= +38 pp, CI excludes 0, harm <= 2.5% | <= 131/134, delta < +38 pp, CI covers 0, or harm > 2.5% |
+| 7 | pooled across the four draws of the repaired cell at cap 50 (R447 statepair 134, R448 both 131, `both50a`, `both50b`): >= 526/536 = 98.13% | pooled below 526/536 |
+| 8 | the whole round (four 2-arm sweeps, no train, no distil) bills <= CNY 14 | > CNY 14 |
+
+**What it cannot say.** ① Each sweep pairs within its own dispatch; draws of the same cell in different
+dispatches are independent samples, and their pooled rate is reported as pooled, not as a paired contrast.
+② Cap 50 is the published convention; `both60b` is a diagnostic of the repaired cell above the convention and
+is not a cap-50 scoreboard entry. ③ Four draws bound a 134-game rate to roughly ±2-3 wins, not tighter;
+smaller differences need more games, not more draws of the same 134. ④ Bank order is fixed. ⑤ Temperature
+zero is not bit-exact. ⑥ No keys/PAT in the repository, no skipped tests.
+
+**Ceiling.** <= CNY 14 (forecast CNY 10.5-12.5: three cap-50 sweeps at R448's per-sweep price and one cap-60
+sweep at R449's bothcap60 price).
