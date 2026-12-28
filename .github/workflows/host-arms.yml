@@ -606,6 +606,19 @@ jobs:
           grep -qF 'alfworld/minus2-vs-seven@deepseek-flash-headtohead delta=-1.49pp [-4.48, 1.49] p=0.4424 mde=4.18pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r466.txt"
           pnpm microglia eval --record poc-public-matrix-r466 | tee "$RUNNER_TEMP/eval-r466.txt"
           grep -qF '[eval] poc-public-matrix-r466 lanes=9 arms=9 contrasts=65 cards=58 qcri=74/74 cost=$31.1659 (CNY 224.3949) calls=430250' "$RUNNER_TEMP/eval-r466.txt"
+          # R467: the leave-one-out on the noretry triple at cap 50 and its head-to-head join.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r467
+          pnpm eval:public-matrix -- --record poc-public-matrix-r467 | tee "$RUNNER_TEMP/matrix-r467.txt"
+          grep -qF '[matrix] poc-public-matrix-r467 arms=9 contrasts=66 qcri=75/75 noise=49/9/8 dimensions=60/63 gaps=0 cost=$31.8665 (CNY 229.4393) calls=443811' "$RUNNER_TEMP/matrix-r467.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-lo-noretry-50 delta=41.04pp [32.84, 49.25] p=0.0000 mde=15.51pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r467.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-lo-noput-50 delta=11.19pp [2.24, 20.15] p=0.0178 mde=13.06pp UNRESOLVED noise=unresolved' "$RUNNER_TEMP/matrix-r467.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-lo-nosearch-50 delta=44.78pp [36.57, 52.99] p=0.0000 mde=16.20pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r467.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-lo-nonav-50 delta=50.00pp [41.79, 58.96] p=0.0000 mde=17.12pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r467.txt"
+          grep -qF 'alfworld/noretry-vs-noput@deepseek-flash-lo-headtohead delta=39.55pp [31.34, 47.76] p=0.0000 mde=15.22pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r467.txt"
+          grep -qF 'alfworld/noretry-vs-nosearch@deepseek-flash-lo-headtohead delta=0.75pp [0.00, 2.24] p=0.7272 mde=2.09pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r467.txt"
+          grep -qF 'alfworld/noretry-vs-nonav@deepseek-flash-lo-headtohead delta=0.75pp [0.00, 2.24] p=0.7272 mde=2.09pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r467.txt"
+          pnpm microglia eval --record poc-public-matrix-r467 | tee "$RUNNER_TEMP/eval-r467.txt"
+          grep -qF '[eval] poc-public-matrix-r467 lanes=9 arms=9 contrasts=66 cards=59 qcri=75/75 cost=$31.8665 (CNY 229.4393) calls=443811' "$RUNNER_TEMP/eval-r467.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381

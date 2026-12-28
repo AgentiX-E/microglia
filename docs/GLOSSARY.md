@@ -6649,3 +6649,13 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **R466_RECORD** - `poc-public-matrix-r466`: three cells (`noretry-50`, `minus2-50`, `seven-50`) and three
   head-to-head rows (`noretry-vs-seven`, `noretry-vs-minus2`, `minus2-vs-seven`, suffix `-headtohead`);
   65 contrasts, QCRI 74/74.
+- **the leave-one-out banks** - R467: three two-entry banks built from the R465 `noretry` triple, each dropping
+  one entry (`noput` 629 chars, `nosearch` 546, `nonav` 456) and keeping the other two byte for byte. `noput`
+  reads 81/134 with 9.45% harm; `nosearch` and `nonav` each read 133/134, one game behind the triple.
+- **the minimal-candidate rule** - R467: a two-entry bank is named the minimal candidate for the default
+  registration iff it reads at least 133/134 and its head-to-head delta against the triple has a 95% bootstrap CI
+  lower bound of at least -2.24pp; the shortest qualifying bank is named. Both `nosearch` and `nonav` qualify and
+  `nonav` (2 entries, 456 chars) is the minimal candidate.
+- **R467_RECORD** - `poc-public-matrix-r467`: four leave-one-out cells (`lo-noretry-50`, `lo-noput-50`,
+  `lo-nosearch-50`, `lo-nonav-50`) and three head-to-head rows (`noretry-vs-noput`, `noretry-vs-nosearch`,
+  `noretry-vs-nonav`, suffix `-lo-headtohead`); 66 contrasts, QCRI 75/75.

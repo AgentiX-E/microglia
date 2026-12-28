@@ -11557,3 +11557,19 @@ gaps 0 / $31.1659 = CNY 224.3949 / 430,250 calls). The three head-to-head rows a
 `resolved-null`: their MDE (2.96-4.18pp) is under the 5pp bar, and a row is only called `BENEFIT` when its delta
 clears both zero and its own MDE. `measured-effects.json` carries 86 rows (six added: three cells, three
 head-to-head pairs).
+
+
+## R467 - the leave-one-out banks and the minimal-candidate rule
+
+Three new banks, one per dropped entry of the R465 `noretry` triple, each keeping the other two entries byte for
+byte and recording `dropped_position`, `dropped_votes`, `parent_sha256` and `registration: R467`:
+`bank-51920731165-navigate-noretry-noput.json` (2 entries, 629 chars, digest `40b2c64e`),
+`-nosearch.json` (2 / 546, `89bd13a6`) and `-nonav.json` (2 / 456, `4feb641f`). Wiring: `ALFWORLD_R467_NORETRY` /
+`_NOPUT` / `_NOSEARCH` / `_NONAV` / `_HEADTOHEAD` carry tokens `lo-noretry-50` / `lo-noput-50` / `lo-nosearch-50` /
+`lo-nonav-50` / `lo-headtohead` and suffixes `-lo-noretry-50` / `-lo-noput-50` / `-lo-nosearch-50` / `-lo-nonav-50`
+/ `-lo-headtohead`; `R467_RECORD` adds seven contrasts (`poc-public-matrix-r467.json`: 9 arms / 66 contrasts /
+59 cards / QCRI 75/75 / noise 49/9/8 / 60/63 dimensions / gaps 0 / $31.8665 = CNY 229.4393 / 443,811 calls). The
+minimal-candidate rule is a two-clause gate: a two-entry bank qualifies iff it reads at least 133/134 and its
+head-to-head paired delta against the triple has a 95% bootstrap CI lower bound of at least -2.24pp (three games);
+when two banks qualify, the shortest is the minimal candidate. `measured-effects.json` carries 93 rows (seven
+added: four cells, three head-to-head pairs).

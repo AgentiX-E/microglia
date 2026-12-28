@@ -3995,3 +3995,36 @@ because they shared one window. Prompt tokens per 134 games: 16,715,860 (`noretr
 confirmed: ③ is refuted by one game (`minus2` 130 < 131), so the pre-registered decision rule is not met and the
 default stays the seven-rule block. `poc-public-matrix-r466.json` (9 arms / 65 contrasts / 58 cards / QCRI 74/74 /
 $31.1659 = CNY 224.3949 / 430,250 calls); `measured-effects.json` 86 rows.
+
+
+## R467 - the leave-one-out on the `noretry` triple: entry 1 is the whole pack (81/134 without it, 9.45% harm), the other two cost one game each
+
+Four parallel 2-arm sweeps in one dispatch window on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50,
+off-peak, no training; pre-registration `39f84d88`, CI `52252197618`, runs `52254822244` / `52254860784` /
+`52254903345` / `52254933758`, queued 16:15 GMT+8 and held to 10:00 UTC by `not_before`, 30,476 calls,
+$1.5135 = CNY 10.8972):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p / MDE | discordant | harm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `noretry` (3 / 719), third draw | **134 / 134** | **100.00%** | +41.04pp [32.84, 49.25] | 0.0 / 15.51pp | 55 / 0 | 0.00% (0/125) |
+| `noput` (2 / 629), entry 1 removed | 81 / 134 | 60.45% | +11.19pp [2.24, 20.15] | 0.0178 / 13.06pp | 27 / 12 | 9.45% (12/127) |
+| `nosearch` (2 / 546), entry 2 removed | 133 / 134 | 99.25% | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 60 / 0 | 0.00% (0/128) |
+| `nonav` (2 / 456), entry 3 removed | 133 / 134 | 99.25% | +50.00pp [41.79, 58.96] | 0.0 / 17.12pp | 67 / 0 | 0.00% (0/123) |
+
+Own `none` controls 79 / 66 / 73 / 66. Head-to-head join over the sixteen treatment slices (`--relabel` by input
+path, 134 games per arm, same bootstrap seed 20261120):
+
+| head-to-head | wins | paired delta (95% CI) | p / MDE | discordant | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `noretry` vs `noput` | 134 vs 81 | +39.55pp [31.34, 47.76] | 0.0 / 15.22pp | 53 / 0 | 0.00% (0/121) |
+| `noretry` vs `nosearch` | 134 vs 133 | +0.75pp [0.00, 2.24] | 0.7272 / 2.09pp | 1 / 0 | 0.00% (0/48) |
+| `noretry` vs `nonav` | 134 vs 133 | +0.75pp [0.00, 2.24] | 0.7272 / 2.09pp | 1 / 0 | 0.00% (0/59) |
+
+`noput` gives back the two kinds the triple fixes most (put 7/24 against 24/24, puttwo 8/17 against 17/17, clean
+15/31 against 31/31), at 34.35 steps a game against 15.99, 53 budget-exhausted against 0 and rumination 10.57 (15
+heavy) against 3.67 (0); all 12 harm games are easy games. Prompt tokens over the 134 treatment games: 4,787,865
+(`noretry`), 4,725,932 (`nosearch`), 4,596,070 (`nonav`, 4.01% fewer than the triple). 5/5 predictions confirmed.
+Both two-entry banks clear the registered rule (>= 133/134 and CI lower bound >= -2.24pp) and the shortest,
+`nonav` (456 chars, 36.6% shorter than the triple and 76.8% shorter than the seven-rule default), is named the
+minimal candidate for the default registration. `poc-public-matrix-r467.json` (9 arms / 66 contrasts / 59 cards /
+QCRI 75/75 / $31.8665 = CNY 229.4393 / 443,811 calls); `measured-effects.json` 93 rows.

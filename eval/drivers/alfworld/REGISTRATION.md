@@ -7883,7 +7883,7 @@ the frontier at lower prompt cost.
 cash including the R434 failed dispatch **CNY 395.0579**.
 
 
-# R467 — leaving one entry out of the `noretry` triple: does a two-entry block hold the cap-50 frontier? (registered 28 Dec 15:55 GMT+8, before the dispatch)
+# R467 — leaving one entry out of the `noretry` triple: does a two-entry block hold the cap-50 frontier? (registered 28 Dec 15:57 GMT+8, before the dispatch)
 
 **Why this round.** R465 and R466 read the `noretry` triple (3 entries, 719 characters, digest `ba30b15a`) at
 **134/134 = 100.00%** at cap 50 on two independent draws in two dispatch windows, harm 0.00% (0/126) both times,
@@ -7940,3 +7940,93 @@ puttwo 17/134, so a real fall in the put/move fallback shows up as a 1-6 game di
 is not bit-exact. ⑤ The four sweeps share the provider limit and the same dispatch window.
 
 **Price.** Ceiling CNY 11; forecast CNY 8.5-10.5.
+
+
+## R467 readback (four parallel sweeps: runs 52254822244 / 52254860784 / 52254903345 / 52254933758, commit 39f84d88, 28 Dec 18:00->18:54 GMT+8; queued 16:15 GMT+8, paid steps held to 10:00 UTC by `not_before`) — entry 1 is the whole pack: dropping the 86-character put/move fallback collapses the triple to 81/134 with 9.45% harm, while dropping either descriptive entry costs one game (133/134); both two-entry banks qualify as minimal candidates and the shortest (`nonav`, 2 entries, 456 characters) is named the minimal candidate for the default registration (5/5 predictions confirmed)
+
+Four parallel standalone 2-arm sweeps under the pre-registration (`39f84d88`, ci `52252197618` success 08:15:00 UTC),
+all success, no failed job, no training, no distillation; the four runs queued at 16:15 GMT+8 inside the 06:00-10:00
+UTC peak band and were held to 10:00 UTC (18:00 GMT+8) by `not_before`, so every paid token is off-peak;
+**30,476 calls, $1.5135 = CNY 10.8972** at off-peak; cache hit 91.69-92.30%, over the 134 held-out games
+(`deepseek-flash`, `any-line`, cap 50):
+
+| cell (entries / rendered chars) | wins | rate | paired delta vs own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `noretry` (3 / 719), third draw | **134/134** | **100.00%** | +41.04pp [32.84, 49.25] | 0.0 / 15.51pp | 55 / 0 | 0.00% (0/125) | 6,897 / $0.3333 (CNY 2.3998) |
+| `noput` (2 / 629), entry 1 removed | 81/134 | 60.45% | +11.19pp [2.24, 20.15] | 0.0178 / 13.06pp | 27 / 12 | 9.45% (12/127) | 9,494 / $0.4895 (CNY 3.5244) |
+| `nosearch` (2 / 546), entry 2 removed | 133/134 | 99.25% | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 60 / 0 | 0.00% (0/128) | 7,015 / $0.3437 (CNY 2.4746) |
+| `nonav` (2 / 456), entry 3 removed | 133/134 | 99.25% | +50.00pp [41.79, 58.96] | 0.0 / 17.12pp | 67 / 0 | 0.00% (0/123) | 7,070 / $0.3470 (CNY 2.4984) |
+
+Own `none` controls: 79/134 = 58.96% (`noretry`), 66/134 = 49.25% (`noput`), 73/134 = 54.48% (`nosearch`),
+66/134 = 49.25% (`nonav`). Every arm carries its registered entry count and rendered characters in 134/134 games
+(3 / 719, 2 / 629, 2 / 546, 2 / 456) with zero guard and zero ledger fires. Head-to-head, one `aggregate.py` join
+over the sixteen treatment slices with `--relabel` by input path (`always-in@noretry`, `always-in@noput`,
+`always-in@nosearch`, `always-in@nonav`), 134 games per arm, same bootstrap (10,000 rounds, seed 20261120):
+
+| head-to-head (same 134 games) | wins | paired delta (95% CI) | p / MDE | discordant | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `noretry` vs `noput` | 134 vs 81 | +39.55pp [31.34, 47.76] | 0.0 / 15.22pp | 53 / 0 | 0.00% (0/121) |
+| `noretry` vs `nosearch` | 134 vs 133 | +0.75pp [0.00, 2.24] | 0.7272 / 2.09pp | 1 / 0 | 0.00% (0/48) |
+| `noretry` vs `nonav` | 134 vs 133 | +0.75pp [0.00, 2.24] | 0.7272 / 2.09pp | 1 / 0 | 0.00% (0/59) |
+
+By kind (cell vs own none): `noretry` clean 31/31 vs 15/31, put 24/24 vs 5/24, heat 23/23 vs 21/23, cool 21/21 vs
+13/21, examine 18/18 vs 16/18, puttwo 17/17 vs 9/17; `noput` clean 15/31 vs 12/31, put 7/24 vs 3/24, heat 23/23 vs
+18/23, cool 10/21 vs 11/21, examine 18/18 vs 17/18, puttwo 8/17 vs 5/17; `nosearch` clean 31/31 vs 17/31, put 24/24
+vs 4/24, heat 23/23 vs 18/23, cool 21/21 vs 11/21, examine 18/18 vs 17/18, puttwo 16/17 vs 6/17; `nonav` clean 31/31
+vs 14/31, put 24/24 vs 4/24, heat 23/23 vs 15/23, cool 21/21 vs 9/21, examine 18/18 vs 16/18, puttwo 16/17 vs 8/17.
+Strata (hard / easy): `noretry` 55/55 vs 0/55 and 79/79 vs 79/79; `noput` 27/68 vs 0/68 and 54/66 vs 66/66 - all 12
+harm games are easy games; `nosearch` 60/61 vs 0/61 and 73/73 vs 73/73; `nonav` 67/68 vs 0/68 and 66/66 vs 66/66.
+Budget-exhausted games: 0 vs 55; 53 vs 68; 1 vs 61; 1 vs 68. Rumination per game: 3.67 (0 heavy) vs 11.23 (17);
+10.57 (15) vs 11.89 (17); 3.78 (0) vs 11.60 (17); 3.72 (0) vs 11.73 (15). Refusals per call: 0.0924 vs 0.2332; 0.2201
+vs 0.2329; 0.0959 vs 0.2288; 0.0967 vs 0.2346. Recovered actions: 44 vs 202; 232 vs 217; 51 vs 225; 49 vs 234. Mean
+steps per game: 15.99 vs 35.49; 34.35 vs 36.50; 16.19 vs 36.16; 15.74 vs 37.02. Prompt tokens over the 134 treatment
+games: 4,787,865 (`noretry`, 35,730 per game), 12,123,603 (`noput`), 4,725,932 (`nosearch`), **4,596,070** (`nonav`,
+34,299 per game) - the 456-character pack costs 4.01% fewer prompt tokens than the 719-character triple on the same
+games.
+
+**Predictions, graded (5/5 confirmed).** 1 **confirmed**: all eight cells validated and ran clean, 134/134 games
+each, cap 50, `any-line`, zero guard, zero ledger, packs 3 / 719, 2 / 629, 2 / 546, 2 / 456 in every game. 2
+**confirmed**: `noretry` replicates a third time at 134 >= 132 with harm 0.00% (0/125) - three draws of 134/134 at cap
+50 in three dispatch windows. 3 **confirmed**: `noput` wins **81 <= 130**, 49 games under the floor, and harms 9.45%
+(12/127) - the put/move fallback is the load-bearing entry. 4 **confirmed**: `nosearch` 133 and `nonav` 133, each
+>= 131. 5 **confirmed**: CNY 10.8972 <= 11, 0.40 above the forecast band (8.5-10.5) and 0.10 under the ceiling;
+`noput` alone cost CNY 3.5244 because it burns 34.35 steps a game.
+
+**Adjudication.** ① **The decision rule is met, and two banks meet it; the shortest is named the minimal
+candidate.** The rule asks for >= 133/134 and a head-to-head CI lower bound of at least -2.24pp against `noretry`.
+`nosearch` (133, delta +0.75pp [0.00, 2.24]) and `nonav` (133, +0.75pp [0.00, 2.24]) both qualify; `noput` fails
+both clauses. The rule names one candidate and the record has two: by rendered size the minimal qualifying pack is
+**`nonav`, 2 entries, 456 characters**, 36.6% shorter than the triple and 76.8% shorter than the seven-rule
+incumbent; `nosearch` (546 characters) is recorded as a cost variant with the same reading, one game below the
+triple, the two packs differing by 90 characters of search-order text. ② **Entry 1 is the pack.** The 86-character
+prescription - "If a put action fails, do not retry it; use move <object> to <location> to place it" - is the only
+entry that carries the result: with entries 2 and 3 alone (`noput`) the block falls from 134/134 to **81/134**, loses
+53 games to the triple with 0 the other way, harms 12 of 127 divergent games (9.45%, all of them easy), and gives
+back the two kinds the triple fixes most (put 7/24 against 24/24, puttwo 8/17 against 17/17, clean 15/31 against
+31/31), at 34.35 steps a game against 15.99, 53 budget-exhausted against 0 and rumination 10.57 (15 heavy) against
+3.67 (0). The two descriptive entries without the prescription are a partly helpful pack: +11.19pp over their own
+`none`, with harm - the R159 reading that the harm a pack does is prescription holds in the direction of the
+prescription that works: a description-only pack stops short of the fix. ③ **The two descriptive entries are
+independently optional and buy the same single game.** Dropping either one costs exactly one game - a `puttwo`
+game lost at the 50-step cap (same position, same opening commands, budget exhausted in both) - for a paired
++0.75pp [0.00, 2.24], p = 0.7272, 1 discordant to 0, below the 2.09pp MDE. It is the game the R465 rewrite of the
+retry clause flipped: the triple's third entry buys exactly that game, and the rule's -3-game margin accepts the
+trade. ④ **The control drifted wider in this window than in R466.** The four own `none` controls read 66, 66, 73
+and 79 (13 games) in one dispatch window against 69, 70, 74 (5 games) in R466. Each comparison is paired by game
+inside its own sweep, so no cell reading moves, but the record now has both a 5-game and a 13-game within-window
+control spread and AUDIT keeps both. ⑤ **What is left is the default itself.** The record now holds a 456-character
+two-entry pack that reads 133/134 with harm 0.00% and a 719-character triple that reads 134/134 three times; the
+next registration is candidate against incumbent alone - `nonav` (2 / 456), `noretry` (3 / 719) and the seven-rule
+incumbent (7 / 1,962) in one window - with a non-inferiority bound on the candidate-versus-incumbent delta, decided
+lexicographically: `nonav` first, `noretry` second, the incumbent stays if neither clears it.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R467 prereg `39f84d88` -> ci `52252197618` success 16:15:00 GMT+8 | **done** | — | CNY 0 |
+| R467 four parallel sweeps (runs `52254822244` / `52254860784` / `52254903345` / `52254933758`), held to 10:00 UTC | **done** 18:54:13 | — | CNY 10.8972 |
+| R467 readback + matrix r467 + tests + gate + four external docs | **done** this round | — | CNY 0 |
+| R468 default re-registration: `nonav` / `noretry` / incumbent in one window at cap 50, non-inferiority on the candidate | next | 0.5 day | CNY 7-9 |
+| P2 nl2charts external host arm (product side zero coupling) | open, not scheduled | 0.5-1 day | CNY 10-40 |
+
+**Cost.** This round paid **CNY 10.8972** ($1.5135, 30,476 calls); cumulative success-record spend **CNY 403.1270**;
+cash including the R434 failed dispatch **CNY 405.9551**.

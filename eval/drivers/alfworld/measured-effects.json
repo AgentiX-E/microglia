@@ -861,6 +861,76 @@
       "round": "R466",
       "games": 134,
       "p": 0.4424
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+      "rendered_chars": 719,
+      "delta_pp": 41.04,
+      "quantity": "the R465 noretry triple (3 entries, 719 chars) at the 50-step cap, against no bank, third draw in the R467 leave-one-out window",
+      "comparison": "the noretry triple (3 entries, 719 chars) at cap 50 against `none`, R467, 134 held-out games on deepseek-flash, 55 against 0 discordant, p = 0.0; 134/134 = 100.00% with harm 0.00% (0/125), a third draw of 134/134; rumination 3.67 per game, 0 heavy vs 11.23, 17 heavy; 44 recovered against 202",
+      "round": "R467",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry-noput.json",
+      "rendered_chars": 629,
+      "delta_pp": 11.19,
+      "quantity": "the R465 noretry triple with entry 1 removed (the put/move fallback), 2 entries, 629 chars, at the 50-step cap, against no bank",
+      "comparison": "leave-one-out without the put/move fallback (2 entries, 629 chars) at cap 50 against `none`, R467, 134 held-out games on deepseek-flash, 27 against 12 discordant, p = 0.0178; 81/134 = 60.45% with harm 9.45% (12/127); loses 53 games head-to-head against the triple; put 7/24 and puttwo 8/17 against 24/24 and 17/17 for the triple; mean steps 34.35 against 15.99; 53 budget-exhausted against 0",
+      "round": "R467",
+      "games": 134,
+      "p": 0.0178
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry-nosearch.json",
+      "rendered_chars": 546,
+      "delta_pp": 44.78,
+      "quantity": "the R465 noretry triple with entry 2 removed (search order), 2 entries, 546 chars, at the 50-step cap, against no bank",
+      "comparison": "leave-one-out without the search-order rule (2 entries, 546 chars) at cap 50 against `none`, R467, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/128); one game behind the triple (paired delta +0.75pp [0.00, 2.24], p = 0.7272); rumination 3.78 per game, 0 heavy",
+      "round": "R467",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry-nonav.json",
+      "rendered_chars": 456,
+      "delta_pp": 50.0,
+      "quantity": "the R465 noretry triple with entry 3 removed (navigation), 2 entries, 456 chars, at the 50-step cap, against no bank; named the minimal candidate in R467",
+      "comparison": "leave-one-out without the navigation rule (2 entries, 456 chars) at cap 50 against `none`, R467, 134 held-out games on deepseek-flash, 67 against 0 discordant, p = 0.0; 133/134 = 99.25% with harm 0.00% (0/123); one game behind the triple (paired delta +0.75pp [0.00, 2.24], p = 0.7272); 4,596,070 prompt tokens against 4,787,865 for the triple; rumination 3.72 per game, 0 heavy",
+      "round": "R467",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+      "rendered_chars": 719,
+      "delta_pp": 39.55,
+      "quantity": "the noretry triple head-to-head against its leave-one-out without the put/move fallback, paired by game in one join at the 50-step cap",
+      "comparison": "noretry (3 entries, 719 chars) against noput (2 entries, 629 chars), R467, 134 held-out games on deepseek-flash, 134 against 81 wins, 53 against 0 discordant, paired delta +39.55pp [31.34, 47.76], p = 0.0, MDE 15.22pp; entry 1 is the load-bearing entry, and the pack without it harms 9.45% (12/127)",
+      "round": "R467",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+      "rendered_chars": 719,
+      "delta_pp": 0.75,
+      "quantity": "the noretry triple head-to-head against its leave-one-out without the search-order rule, paired by game in one join at the 50-step cap",
+      "comparison": "noretry (3 entries, 719 chars) against nosearch (2 entries, 546 chars), R467, 134 held-out games on deepseek-flash, 134 against 133 wins, 1 against 0 discordant, paired delta +0.75pp [0.00, 2.24], p = 0.7272, MDE 2.09pp; the search-order entry buys the single puttwo game lost at the 50-step cap",
+      "round": "R467",
+      "games": 134,
+      "p": 0.7272
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+      "rendered_chars": 719,
+      "delta_pp": 0.75,
+      "quantity": "the noretry triple head-to-head against its leave-one-out without the navigation rule, paired by game in one join at the 50-step cap",
+      "comparison": "noretry (3 entries, 719 chars) against nonav (2 entries, 456 chars), R467, 134 held-out games on deepseek-flash, 134 against 133 wins, 1 against 0 discordant, paired delta +0.75pp [0.00, 2.24], p = 0.7272, MDE 2.09pp; the navigation entry buys the single puttwo game lost at the 50-step cap; nonav is the minimal candidate for the default registration",
+      "round": "R467",
+      "games": 134,
+      "p": 0.7272
     }
   ],
   "kinds": {
