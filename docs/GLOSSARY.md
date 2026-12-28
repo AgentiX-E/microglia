@@ -6639,3 +6639,13 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **R465_RECORD** - `poc-public-matrix-r465`: the five R465 rows (tokens `noretry50`, `noretry40`, `minus2-40`,
   `seen4-40`, `poison9-40`; suffixes `-noretry50`, `-noretry40`, `-minus2-40`, `-seen4-40`, `-poison9-40`);
   64 contrasts, QCRI 73/73.
+- **the default window** - R466: three parallel 2-arm sweeps in one dispatch window at cap 50 (candidate
+  `noretry`, parent `minus2`, incumbent seven-rule block), each paired with its own `none`, so the control cannot
+  drift between them (control 69 / 70 / 74 against the 7-11 game drift between disjoint dispatches).
+- **the head-to-head join** - one `aggregate.py` run over twelve treatment slices relabelled by input path to
+  `always-in@noretry` / `always-in@minus2` / `always-in@seven`; pairs two blocks by game. R466: `noretry` vs
+  `always-in` +1.49pp [0.00, 3.73] p = 0.2678 (tie, 7.02% fewer prompt tokens), `noretry` vs `minus2` +2.99pp
+  [0.75, 5.97] p = 0.0282, `minus2` vs `always-in` -1.49pp p = 0.4424.
+- **R466_RECORD** - `poc-public-matrix-r466`: three cells (`noretry-50`, `minus2-50`, `seven-50`) and three
+  head-to-head rows (`noretry-vs-seven`, `noretry-vs-minus2`, `minus2-vs-seven`, suffix `-headtohead`);
+  65 contrasts, QCRI 74/74.

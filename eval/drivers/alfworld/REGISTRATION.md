@@ -7742,7 +7742,7 @@ is now the best plain cell on the 134 held-out games and is the candidate a sepa
 **Cost.** This round paid **CNY 11.6813** ($1.6224, 32,611 calls); cumulative success-record spend **CNY 384.7303**;
 cash including the R434 failed dispatch **CNY 387.5584**.
 
-# R466 — moving the standing default to `noretry`: three banks in one window at cap 50 (registered 28 Dec 09:45 GMT+8, before the dispatch)
+# R466 — moving the standing default to `noretry`: three banks in one window at cap 50 (registered 28 Dec 09:28 GMT+8, before the dispatch)
 
 **Why this round.** R465 read `noretry` (3 entries, 719 characters — the `minus2` triple with the retry clause
 rewritten to "do not retry it") at **134/134 = 100.00%** on the 134 held-out games at cap 50: the first plain
@@ -7797,3 +7797,87 @@ band of 131-133 (R444/R448/R453); one draw can land 1-2 games below it. ④ Temp
 ⑤ The three sweeps share the provider limit and the same dispatch window.
 
 **Price.** Ceiling CNY 11; forecast CNY 6.5-8.5.
+
+
+## R466 readback (three parallel sweeps: runs 52204524026 / 52204544974 / 52204569275, commit 289948d5, 28 Dec 12:00->12:30 GMT+8; queued 09:46 GMT+8, paid steps held to 04:00 UTC by `not_before`) — the window tied: `noretry` 134/134 on a second draw, the incumbent 132/134, the parent 130/134; head-to-head `noretry` beats the parent (+2.99pp, p = 0.0282) and ties the incumbent (+1.49pp, p = 0.2678) with 7.0% fewer prompt tokens, but prediction ③ is refuted by one game on the parent and the registered decision rule is **not** met, so the default does not move (4/5 predictions confirmed, ③ refuted)
+
+Three parallel standalone 2-arm sweeps under the pre-registration (`289948d5`, ci `52202514593` success 09:45:31),
+all success, no failed job, no training, no distillation; the three runs queued at 09:46 GMT+8 inside the 01:00-04:00
+UTC peak band and were held to 04:00 UTC (12:00 GMT+8) by `not_before`, so every paid token is off-peak;
+**21,212 calls, $1.0416 = CNY 7.4995** at off-peak; cache hit 91.87-92.25%, over the 134 held-out games
+(`deepseek-flash`, `any-line`, cap 50):
+
+| cell (entries / rendered chars) | wins | rate | paired delta vs own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `noretry` (3 / 719) | **134/134** | **100.00%** | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 60 / 0 | 0.00% (0/126) | 6,935 / $0.3377 (CNY 2.4314) |
+| `always-in` seven-rule (7 / 1,962) | 132/134 | 98.51% | +47.01pp [38.81, 55.97] | 0.0 / 16.86pp | 64 / 1 | 0.78% (1/128) | 7,140 / $0.3528 (CNY 2.5402) |
+| `minus2` (3 / 797) | 130/134 | 97.01% | +44.78pp [35.82, 53.73] | 0.0 / 16.73pp | 62 / 2 | 1.61% (2/124) | 7,137 / $0.3511 (CNY 2.5279) |
+
+Own `none` controls: 74/134 = 55.22% (`noretry`), 69/134 = 51.49% (`always-in`), 70/134 = 52.24% (`minus2`). Every arm
+carries its registered entry count and rendered characters in 134/134 games (3 / 719, 7 / 1,962, 3 / 797) with zero
+guard and zero ledger fires. Head-to-head, one `aggregate.py` join over the twelve treatment slices with `--relabel`
+by input path (`always-in@noretry`, `always-in@minus2`, `always-in@seven`), 134 games per arm, same bootstrap
+(10,000 rounds, seed 20261120):
+
+| head-to-head (same 134 games) | wins | paired delta (95% CI) | p / MDE | discordant | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `noretry` vs `always-in` | 134 vs 132 | +1.49pp [0.00, 3.73] | 0.2678 / 2.96pp | 2 / 0 | 0.00% (0/106) |
+| `noretry` vs `minus2` | 134 vs 130 | +2.99pp [0.75, 5.97] | 0.0282 / 4.18pp | 4 / 0 | 0.00% (0/74) |
+| `minus2` vs `always-in` | 130 vs 132 | -1.49pp [-4.48, 1.49] | 0.4424 / 4.18pp | 1 / 3 | 3.45% (3/87) |
+
+By kind (cell vs own none): `noretry` clean 31/31 vs 16/31, put 24/24 vs 3/24, heat 23/23 vs 20/23, cool 21/21 vs
+12/21, examine 18/18 vs 17/18, puttwo **17/17** vs 6/17; `always-in` clean 31/31 vs 13/31, put 24/24 vs 4/24, heat
+22/23 vs 18/23, cool 21/21 vs 12/21, examine 18/18 vs 16/18, puttwo 16/17 vs 6/17; `minus2` clean 31/31 vs 13/31, put
+22/24 vs 5/24, heat 22/23 vs 17/23, cool 21/21 vs 11/21, examine 18/18 vs 16/18, puttwo 16/17 vs 8/17. Strata
+(hard / easy): `noretry` 60/60 vs 0/60 and 74/74 vs 74/74; `always-in` 64/65 vs 0/65 and 68/69 vs 69/69; `minus2`
+62/64 vs 0/64 and 68/70 vs 70/70. Budget-exhausted games: `noretry` 0 vs 60, `always-in` 2 vs 65, `minus2` 4 vs 64.
+Rumination per game: `noretry` 3.63 (0 heavy) vs 11.49 (13), `always-in` 4.06 (1) vs 10.77 (15), `minus2` 4.37 (3) vs
+11.13 (15). Invalid per call: 0.0913 vs 0.2336; 0.1404 vs 0.2479; 0.1098 vs 0.2428. Recovered actions: 46 vs 192;
+49 vs 367; 64 vs 293. Prompt tokens per 134 games: **16,715,860** (`noretry`, 124,745 per game) against **17,978,244**
+(`always-in`, 134,166 per game) and 17,390,117 (`minus2`) - the 719-character block costs **7.02%** fewer prompt
+tokens than the 1,962-character block over the same games at the same win count band; completion tokens 146,525 /
+156,711 / 155,702.
+
+**Predictions, graded (4/5 confirmed; ③ refuted).** 1 **confirmed**: all six cells validated and ran clean, 134/134
+games each, cap 50, `any-line`, zero guard, zero ledger, packs 3 / 719, 3 / 797, 7 / 1,962 in every game. 2
+**confirmed**: `noretry` replicates at 134 >= 132 with harm 0.00% (0/126) - a second draw of 134/134 in a second
+dispatch window. 3 **refuted**: the incumbent wins 132 >= 130, but the parent `minus2` wins **130 < 131**; it lands
+one game under its floor. 4 **confirmed**: in the join `noretry` wins at least as many as `minus2` (134 >= 130) and as
+the incumbent (134 >= 132), and `noretry - incumbent` is +1.49pp with the 95% bootstrap CI lower bound 0.00 >= -2.24pp.
+5 **confirmed**: CNY 7.4995 <= 11.
+
+**Adjudication.** ① **The decision rule is not met, so the default stays the seven-rule block.** ①, ② and ④ held; ③
+did not, by one game on the parent bank (`minus2` 130/134 against its registered floor of 131). The rule as registered
+made the move conditional on all four, so the record keeps the incumbent. The clause that tripped was a window-health
+check on a third bank, not a property of the candidate, and it is tempting to say so - but reading a gate away after
+the data have arrived is how a registration stops being one. A default that moves must move on a rule that was met. ②
+**What the window did establish.** `noretry` reads 134/134 at cap 50 for the second time, in a second dispatch window
+(R465 07:56-08:43 GMT+8 and R466 12:00-12:30 GMT+8), on top of 131/134 at cap 40; two draws of a 100% cell with harm
+0/126 in both windows (0.00% both). Against its parent it is now a **win whose CI excludes zero**: +2.99pp [0.75, 5.97],
+p = 0.0282, 4 discordant games to 0 - under its own 4.18pp MDE, so the matrix records the row resolved-null
+rather than BENEFIT, each of them a `put`-kind game where the retry clause spent the step (mean steps
+15.78 for `noretry` against 16.93 for `minus2` and 17.49 for the seven-rule block). Against the incumbent the window is a **tie on accuracy and a win on cost**:
++1.49pp [0.00, 3.73], p = 0.2678, 2 discordant to 0, with the block 63.4% shorter (719 against 1,962 characters),
+**7.02% fewer prompt tokens** over the same 134 games, refusals 0.0913 against 0.1404 per call, rumination
+3.63 against 4.06 per game (0 against 1 heavy), and zero budget-exhausted games against 2. ③ **The witness held
+steady while the treatments did not drift.** The incumbent read 132/134, inside its standing 131-133 band (R444 / R448
+/ R453) and inside the registered floor of 130; the control drifted only 5 games across the three sweeps (69, 70, 74
+against the 7-11 game drift in AUDIT 34.232) because all three shared one dispatch window. That is what the
+single-window design was for. ④ **One default question is left hanging, and it is now a question of equivalence, not
+of wins.** At n = 134 with two discordant games, no further draw can call a 1-2 game difference; a future registration
+would have to state its rule on the candidate and the incumbent alone (a non-inferiority margin, not a third bank's
+floor). Until then `always-in` stays and `noretry` stays the best plain cell in the record. ⑤ **Next round, in
+flight:** the winning triple gets its leave-one-out at cap 50 - three two-entry banks, each dropping one of the three
+entries (`noput`, `nosearch`, `nonav`) - to name the load-bearing entry and test whether an even shorter block holds
+the frontier at lower prompt cost.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R466 prereg `289948d5` -> ci `52202514593` success 09:45:31 | **done** | — | CNY 0 |
+| R466 three parallel sweeps (runs `52204524026` / `52204544974` / `52204569275`), held to 04:00 UTC | **done** 12:30:28 | — | CNY 7.4995 |
+| R466 readback + matrix r466 + tests + gate + four external docs | **done** this round | — | CNY 0 |
+| R467 leave-one-out on the winning triple (three 2-entry banks, cap 50) | in flight | 1 day | CNY 7-8 |
+| default re-registration on a candidate-vs-incumbent margin | open, not scheduled | 0.5 day | CNY 5 |
+
+**Cost.** This round paid **CNY 7.4995** ($1.0416, 21,212 calls); cumulative success-record spend **CNY 392.2298**;
+cash including the R434 failed dispatch **CNY 395.0579**.

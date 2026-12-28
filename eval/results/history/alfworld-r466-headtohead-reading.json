@@ -1,0 +1,889 @@
+{
+  "bill": {
+    "bands": [
+      "off_peak"
+    ],
+    "cache_hit_rate": 0.9166,
+    "calls": 6726,
+    "usage": {
+      "cache_hit_tokens": 14420915,
+      "cache_miss_tokens": 1312471,
+      "completion_tokens": 114062,
+      "prompt_tokens": 15733386
+    },
+    "usd": 0.3086,
+    "usd_in_other_band": 0.6171
+  },
+  "carried": {
+    "always-in@minus2": {
+      "by_chars": {
+        "797": 134
+      },
+      "by_entries": {
+        "3": 134
+      },
+      "games": 134,
+      "mean": 3.0
+    },
+    "always-in@noretry": {
+      "by_chars": {
+        "719": 134
+      },
+      "by_entries": {
+        "3": 134
+      },
+      "games": 134,
+      "mean": 3.0
+    },
+    "always-in@seven": {
+      "by_chars": {
+        "1962": 134
+      },
+      "by_entries": {
+        "7": 134
+      },
+      "games": 134,
+      "mean": 7.0
+    }
+  },
+  "readings": [
+    {
+      "control": "always-in@seven",
+      "discordant": {
+        "control_only": 0,
+        "total": 2,
+        "treatment_only": 2
+      },
+      "engagement": {
+        "delta_among_diverged": 0.0189,
+        "delta_among_identical": 0.0,
+        "delta_unconditional": 0.0149,
+        "diverged": 106,
+        "divergence_rate": 0.791,
+        "harm_share": 0.0,
+        "harmed": 0,
+        "help_share": 0.0189,
+        "helped": 2,
+        "identical": 28
+      },
+      "games": 134,
+      "kinds": {
+        "clean": {
+          "calls": {
+            "always-in@noretry": 454,
+            "always-in@seven": 479
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 31,
+          "recovered": {
+            "always-in@noretry": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@noretry": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 62,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@noretry": 31,
+            "always-in@seven": 31
+          }
+        },
+        "cool": {
+          "calls": {
+            "always-in@noretry": 259,
+            "always-in@seven": 269
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 21,
+          "recovered": {
+            "always-in@noretry": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@noretry": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 42,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@noretry": 21,
+            "always-in@seven": 21
+          }
+        },
+        "examine": {
+          "calls": {
+            "always-in@noretry": 300,
+            "always-in@seven": 359
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 18,
+          "recovered": {
+            "always-in@noretry": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@noretry": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 36,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@noretry": 18,
+            "always-in@seven": 18
+          }
+        },
+        "heat": {
+          "calls": {
+            "always-in@noretry": 370,
+            "always-in@seven": 441
+          },
+          "control_only": 0,
+          "delta": 0.0435,
+          "discordant": 1,
+          "games": 23,
+          "recovered": {
+            "always-in@noretry": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@noretry": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 46,
+          "treatment_only": 1,
+          "wins": {
+            "always-in@noretry": 23,
+            "always-in@seven": 22
+          }
+        },
+        "put": {
+          "calls": {
+            "always-in@noretry": 350,
+            "always-in@seven": 351
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 24,
+          "recovered": {
+            "always-in@noretry": 46,
+            "always-in@seven": 49
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@noretry": 0.1314,
+            "always-in@seven": 0.1396
+          },
+          "recovered_seen": 48,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@noretry": 24,
+            "always-in@seven": 24
+          }
+        },
+        "puttwo": {
+          "calls": {
+            "always-in@noretry": 382,
+            "always-in@seven": 444
+          },
+          "control_only": 0,
+          "delta": 0.0588,
+          "discordant": 1,
+          "games": 17,
+          "recovered": {
+            "always-in@noretry": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@noretry": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 34,
+          "treatment_only": 1,
+          "wins": {
+            "always-in@noretry": 17,
+            "always-in@seven": 16
+          }
+        }
+      },
+      "mde": 0.0296,
+      "model": "deepseek-flash",
+      "paired": {
+        "ci_high": 0.0373,
+        "ci_low": 0.0,
+        "delta": 0.0149,
+        "p_two_sided": 0.2678,
+        "rounds": 10000,
+        "seed": 20261120,
+        "unit": "game"
+      },
+      "rate": {
+        "always-in@noretry": 1.0,
+        "always-in@seven": 0.9851
+      },
+      "sections": {
+        "eval_out_of_distribution": {
+          "calls": {
+            "always-in@noretry": 2115,
+            "always-in@seven": 2343
+          },
+          "control_only": 0,
+          "delta": 0.0149,
+          "discordant": 2,
+          "games": 134,
+          "recovered": {
+            "always-in@noretry": 46,
+            "always-in@seven": 49
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@noretry": 0.0217,
+            "always-in@seven": 0.0209
+          },
+          "recovered_seen": 268,
+          "treatment_only": 2,
+          "wins": {
+            "always-in@noretry": 134,
+            "always-in@seven": 132
+          }
+        }
+      },
+      "strata": {
+        "easy": {
+          "delta": 0.0,
+          "games": 132,
+          "wins": {
+            "always-in@noretry": 132,
+            "always-in@seven": 132
+          }
+        },
+        "hard": {
+          "delta": 1.0,
+          "games": 2,
+          "wins": {
+            "always-in@noretry": 2,
+            "always-in@seven": 0
+          }
+        }
+      },
+      "treatment": "always-in@noretry",
+      "wins": {
+        "always-in@noretry": 134,
+        "always-in@seven": 132
+      }
+    },
+    {
+      "control": "always-in@minus2",
+      "discordant": {
+        "control_only": 0,
+        "total": 4,
+        "treatment_only": 4
+      },
+      "engagement": {
+        "delta_among_diverged": 0.0541,
+        "delta_among_identical": 0.0,
+        "delta_unconditional": 0.0299,
+        "diverged": 74,
+        "divergence_rate": 0.5522,
+        "harm_share": 0.0,
+        "harmed": 0,
+        "help_share": 0.0541,
+        "helped": 4,
+        "identical": 60
+      },
+      "games": 134,
+      "kinds": {
+        "clean": {
+          "calls": {
+            "always-in@minus2": 474,
+            "always-in@noretry": 454
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 31,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@noretry": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@noretry": 0.0
+          },
+          "recovered_seen": 62,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@minus2": 31,
+            "always-in@noretry": 31
+          }
+        },
+        "cool": {
+          "calls": {
+            "always-in@minus2": 264,
+            "always-in@noretry": 259
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 21,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@noretry": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@noretry": 0.0
+          },
+          "recovered_seen": 42,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@minus2": 21,
+            "always-in@noretry": 21
+          }
+        },
+        "examine": {
+          "calls": {
+            "always-in@minus2": 317,
+            "always-in@noretry": 300
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 18,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@noretry": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@noretry": 0.0
+          },
+          "recovered_seen": 36,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@minus2": 18,
+            "always-in@noretry": 18
+          }
+        },
+        "heat": {
+          "calls": {
+            "always-in@minus2": 380,
+            "always-in@noretry": 370
+          },
+          "control_only": 0,
+          "delta": 0.0435,
+          "discordant": 1,
+          "games": 23,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@noretry": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@noretry": 0.0
+          },
+          "recovered_seen": 46,
+          "treatment_only": 1,
+          "wins": {
+            "always-in@minus2": 22,
+            "always-in@noretry": 23
+          }
+        },
+        "put": {
+          "calls": {
+            "always-in@minus2": 432,
+            "always-in@noretry": 350
+          },
+          "control_only": 0,
+          "delta": 0.0833,
+          "discordant": 2,
+          "games": 24,
+          "recovered": {
+            "always-in@minus2": 64,
+            "always-in@noretry": 46
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.1481,
+            "always-in@noretry": 0.1314
+          },
+          "recovered_seen": 48,
+          "treatment_only": 2,
+          "wins": {
+            "always-in@minus2": 22,
+            "always-in@noretry": 24
+          }
+        },
+        "puttwo": {
+          "calls": {
+            "always-in@minus2": 401,
+            "always-in@noretry": 382
+          },
+          "control_only": 0,
+          "delta": 0.0588,
+          "discordant": 1,
+          "games": 17,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@noretry": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@noretry": 0.0
+          },
+          "recovered_seen": 34,
+          "treatment_only": 1,
+          "wins": {
+            "always-in@minus2": 16,
+            "always-in@noretry": 17
+          }
+        }
+      },
+      "mde": 0.0418,
+      "model": "deepseek-flash",
+      "paired": {
+        "ci_high": 0.0597,
+        "ci_low": 0.0075,
+        "delta": 0.0299,
+        "p_two_sided": 0.0282,
+        "rounds": 10000,
+        "seed": 20261120,
+        "unit": "game"
+      },
+      "rate": {
+        "always-in@minus2": 0.9701,
+        "always-in@noretry": 1.0
+      },
+      "sections": {
+        "eval_out_of_distribution": {
+          "calls": {
+            "always-in@minus2": 2268,
+            "always-in@noretry": 2115
+          },
+          "control_only": 0,
+          "delta": 0.0299,
+          "discordant": 4,
+          "games": 134,
+          "recovered": {
+            "always-in@minus2": 64,
+            "always-in@noretry": 46
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0282,
+            "always-in@noretry": 0.0217
+          },
+          "recovered_seen": 268,
+          "treatment_only": 4,
+          "wins": {
+            "always-in@minus2": 130,
+            "always-in@noretry": 134
+          }
+        }
+      },
+      "strata": {
+        "easy": {
+          "delta": 0.0,
+          "games": 130,
+          "wins": {
+            "always-in@minus2": 130,
+            "always-in@noretry": 130
+          }
+        },
+        "hard": {
+          "delta": 1.0,
+          "games": 4,
+          "wins": {
+            "always-in@minus2": 0,
+            "always-in@noretry": 4
+          }
+        }
+      },
+      "treatment": "always-in@noretry",
+      "wins": {
+        "always-in@minus2": 130,
+        "always-in@noretry": 134
+      }
+    },
+    {
+      "control": "always-in@seven",
+      "discordant": {
+        "control_only": 3,
+        "total": 4,
+        "treatment_only": 1
+      },
+      "engagement": {
+        "delta_among_diverged": -0.023,
+        "delta_among_identical": 0.0,
+        "delta_unconditional": -0.0149,
+        "diverged": 87,
+        "divergence_rate": 0.6493,
+        "harm_share": 0.0345,
+        "harmed": 3,
+        "help_share": 0.0115,
+        "helped": 1,
+        "identical": 47
+      },
+      "games": 134,
+      "kinds": {
+        "clean": {
+          "calls": {
+            "always-in@minus2": 474,
+            "always-in@seven": 479
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 31,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 62,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@minus2": 31,
+            "always-in@seven": 31
+          }
+        },
+        "cool": {
+          "calls": {
+            "always-in@minus2": 264,
+            "always-in@seven": 269
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 21,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 42,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@minus2": 21,
+            "always-in@seven": 21
+          }
+        },
+        "examine": {
+          "calls": {
+            "always-in@minus2": 317,
+            "always-in@seven": 359
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 18,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 36,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@minus2": 18,
+            "always-in@seven": 18
+          }
+        },
+        "heat": {
+          "calls": {
+            "always-in@minus2": 380,
+            "always-in@seven": 441
+          },
+          "control_only": 1,
+          "delta": 0.0,
+          "discordant": 2,
+          "games": 23,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 46,
+          "treatment_only": 1,
+          "wins": {
+            "always-in@minus2": 22,
+            "always-in@seven": 22
+          }
+        },
+        "put": {
+          "calls": {
+            "always-in@minus2": 432,
+            "always-in@seven": 351
+          },
+          "control_only": 2,
+          "delta": -0.0833,
+          "discordant": 2,
+          "games": 24,
+          "recovered": {
+            "always-in@minus2": 64,
+            "always-in@seven": 49
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.1481,
+            "always-in@seven": 0.1396
+          },
+          "recovered_seen": 48,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@minus2": 22,
+            "always-in@seven": 24
+          }
+        },
+        "puttwo": {
+          "calls": {
+            "always-in@minus2": 401,
+            "always-in@seven": 444
+          },
+          "control_only": 0,
+          "delta": 0.0,
+          "discordant": 0,
+          "games": 17,
+          "recovered": {
+            "always-in@minus2": 0,
+            "always-in@seven": 0
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0,
+            "always-in@seven": 0.0
+          },
+          "recovered_seen": 34,
+          "treatment_only": 0,
+          "wins": {
+            "always-in@minus2": 16,
+            "always-in@seven": 16
+          }
+        }
+      },
+      "mde": 0.0418,
+      "model": "deepseek-flash",
+      "paired": {
+        "ci_high": 0.0149,
+        "ci_low": -0.0448,
+        "delta": -0.0149,
+        "p_two_sided": 0.4424,
+        "rounds": 10000,
+        "seed": 20261120,
+        "unit": "game"
+      },
+      "rate": {
+        "always-in@minus2": 0.9701,
+        "always-in@seven": 0.9851
+      },
+      "sections": {
+        "eval_out_of_distribution": {
+          "calls": {
+            "always-in@minus2": 2268,
+            "always-in@seven": 2343
+          },
+          "control_only": 3,
+          "delta": -0.0149,
+          "discordant": 4,
+          "games": 134,
+          "recovered": {
+            "always-in@minus2": 64,
+            "always-in@seven": 49
+          },
+          "recovered_counted": true,
+          "recovered_per_call": {
+            "always-in@minus2": 0.0282,
+            "always-in@seven": 0.0209
+          },
+          "recovered_seen": 268,
+          "treatment_only": 1,
+          "wins": {
+            "always-in@minus2": 130,
+            "always-in@seven": 132
+          }
+        }
+      },
+      "strata": {
+        "easy": {
+          "delta": -0.0227,
+          "games": 132,
+          "wins": {
+            "always-in@minus2": 129,
+            "always-in@seven": 132
+          }
+        },
+        "hard": {
+          "delta": 0.5,
+          "games": 2,
+          "wins": {
+            "always-in@minus2": 1,
+            "always-in@seven": 0
+          }
+        }
+      },
+      "treatment": "always-in@minus2",
+      "wins": {
+        "always-in@minus2": 130,
+        "always-in@seven": 132
+      }
+    }
+  ],
+  "refusals": {
+    "always-in@minus2": {
+      "actions": 1683,
+      "admissible_counted": true,
+      "admissible_exampleless_fires": 0,
+      "admissible_examples_counted": true,
+      "admissible_games": 0,
+      "admissible_max": 0,
+      "admissible_mean": 0,
+      "admissible_meta_fires": 0,
+      "admissible_task_fires": 0,
+      "calls": 2268,
+      "games": 134,
+      "guard_checked": 0,
+      "guard_counted": true,
+      "guard_fires": 0,
+      "guard_relapsed": 0,
+      "invalid_actions": 249,
+      "invalid_per_action": 0.148,
+      "invalid_per_call": 0.1098,
+      "ledger_chars": 0,
+      "ledger_counted": true,
+      "ledger_fires": 0,
+      "ledger_suppressed": 0,
+      "off_space_actions": 1,
+      "off_space_per_action": 0.0006,
+      "recovered_actions": 64,
+      "recovered_counted": true,
+      "recovered_per_call": 0.0282,
+      "refused_actions": 0,
+      "refused_counted": true,
+      "refused_per_call": 0.0,
+      "thought_heavy": 3,
+      "thoughts": 585,
+      "thoughts_counted": true,
+      "thoughts_per_game": 4.37
+    },
+    "always-in@noretry": {
+      "actions": 1629,
+      "admissible_counted": true,
+      "admissible_exampleless_fires": 0,
+      "admissible_examples_counted": true,
+      "admissible_games": 0,
+      "admissible_max": 0,
+      "admissible_mean": 0,
+      "admissible_meta_fires": 0,
+      "admissible_task_fires": 0,
+      "calls": 2115,
+      "games": 134,
+      "guard_checked": 0,
+      "guard_counted": true,
+      "guard_fires": 0,
+      "guard_relapsed": 0,
+      "invalid_actions": 193,
+      "invalid_per_action": 0.1185,
+      "invalid_per_call": 0.0913,
+      "ledger_chars": 0,
+      "ledger_counted": true,
+      "ledger_fires": 0,
+      "ledger_suppressed": 0,
+      "off_space_actions": 1,
+      "off_space_per_action": 0.0006,
+      "recovered_actions": 46,
+      "recovered_counted": true,
+      "recovered_per_call": 0.0217,
+      "refused_actions": 0,
+      "refused_counted": true,
+      "refused_per_call": 0.0,
+      "thought_heavy": 0,
+      "thoughts": 486,
+      "thoughts_counted": true,
+      "thoughts_per_game": 3.63
+    },
+    "always-in@seven": {
+      "actions": 1799,
+      "admissible_counted": true,
+      "admissible_exampleless_fires": 0,
+      "admissible_examples_counted": true,
+      "admissible_games": 0,
+      "admissible_max": 0,
+      "admissible_mean": 0,
+      "admissible_meta_fires": 0,
+      "admissible_task_fires": 0,
+      "calls": 2343,
+      "games": 134,
+      "guard_checked": 0,
+      "guard_counted": true,
+      "guard_fires": 0,
+      "guard_relapsed": 0,
+      "invalid_actions": 329,
+      "invalid_per_action": 0.1829,
+      "invalid_per_call": 0.1404,
+      "ledger_chars": 0,
+      "ledger_counted": true,
+      "ledger_fires": 0,
+      "ledger_suppressed": 0,
+      "off_space_actions": 13,
+      "off_space_per_action": 0.0072,
+      "recovered_actions": 49,
+      "recovered_counted": true,
+      "recovered_per_call": 0.0209,
+      "refused_actions": 0,
+      "refused_counted": true,
+      "refused_per_call": 0.0,
+      "thought_heavy": 1,
+      "thoughts": 544,
+      "thoughts_counted": true,
+      "thoughts_per_game": 4.06
+    }
+  },
+  "slices": [
+    "/workspace/r466-run-noretry/arm-always-in-0.json",
+    "/workspace/r466-run-noretry/arm-always-in-1.json",
+    "/workspace/r466-run-noretry/arm-always-in-2.json",
+    "/workspace/r466-run-noretry/arm-always-in-3.json",
+    "/workspace/r466-run-minus2/arm-always-in-0.json",
+    "/workspace/r466-run-minus2/arm-always-in-1.json",
+    "/workspace/r466-run-minus2/arm-always-in-2.json",
+    "/workspace/r466-run-minus2/arm-always-in-3.json",
+    "/workspace/r466-run-seven/arm-always-in-0.json",
+    "/workspace/r466-run-seven/arm-always-in-1.json",
+    "/workspace/r466-run-seven/arm-always-in-2.json",
+    "/workspace/r466-run-seven/arm-always-in-3.json"
+  ]
+}

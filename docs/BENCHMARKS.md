@@ -3966,3 +3966,32 @@ paired delta to +55.22pp (`minus2`) and does not amplify the wrong block's harm 
 50). 4/5 predictions confirmed (4 refuted: harm registered >= 2.0%, read 1.54%). `poc-public-matrix-r465.json`
 (9 arms / 64 contrasts / 59 cards / QCRI 73/73 / $31.4381 = CNY 226.3548 / 434,923 calls); `measured-effects.json`
 80 rows.
+
+
+## R466 - the default question in one window: noretry 134/134 (100.00%), incumbent 132/134, parent 130/134; tie on accuracy, 7.02% cheaper, rule not met
+
+Three parallel 2-arm sweeps in one dispatch window on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50,
+off-peak, no training; pre-registration `289948d5`, CI `52202514593`, runs `52204524026` / `52204544974` /
+`52204569275`, queued 09:46 GMT+8 and held to 04:00 UTC by `not_before`, 21,212 calls, $1.0416 = CNY 7.4995):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `noretry` (3 / 719) | **134 / 134** | **100.00%** | +44.78pp [36.57, 52.99] | 0.0 / 16.20pp | 0.00% (0/126) |
+| `always-in` seven-rule (7 / 1,962) | 132 / 134 | 98.51% | +47.01pp [38.81, 55.97] | 0.0 / 16.86pp | 0.78% (1/128) |
+| `minus2` (3 / 797) | 130 / 134 | 97.01% | +44.78pp [35.82, 53.73] | 0.0 / 16.73pp | 1.61% (2/124) |
+
+Own `none` controls 74/134 (55.22%), 69/134 (51.49%), 70/134 (52.24%). Head-to-head join over the twelve
+treatment slices (`--relabel` by input path, 134 games per arm, same bootstrap seed 20261120):
+
+| head-to-head | wins | paired delta (95% CI) | p / MDE | discordant | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `noretry` vs `always-in` | 134 vs 132 | +1.49pp [0.00, 3.73] | 0.2678 / 2.96pp | 2 / 0 | 0.00% (0/106) |
+| `noretry` vs `minus2` | 134 vs 130 | +2.99pp [0.75, 5.97] | 0.0282 / 4.18pp | 4 / 0 | 0.00% (0/74) |
+| `minus2` vs `always-in` | 130 vs 132 | -1.49pp [-4.48, 1.49] | 0.4424 / 4.18pp | 1 / 3 | 3.45% (3/87) |
+
+The incumbent reads inside its 131-133 band and the control drifts only 5 games across the three sweeps (69, 70, 74)
+because they shared one window. Prompt tokens per 134 games: 16,715,860 (`noretry`), 17,978,244 (`always-in`),
+17,390,117 (`minus2`); refusals per call 0.0913 / 0.1404 / 0.1098; budget-exhausted games 0 / 2 / 4. 4/5 predictions
+confirmed: ③ is refuted by one game (`minus2` 130 < 131), so the pre-registered decision rule is not met and the
+default stays the seven-rule block. `poc-public-matrix-r466.json` (9 arms / 65 contrasts / 58 cards / QCRI 74/74 /
+$31.1659 = CNY 224.3949 / 430,250 calls); `measured-effects.json` 86 rows.

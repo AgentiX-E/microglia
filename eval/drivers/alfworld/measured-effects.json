@@ -801,6 +801,66 @@
       "round": "R465",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+      "rendered_chars": 719,
+      "delta_pp": 44.78,
+      "quantity": "the R463 minus2 triple with the retry clause rewritten as 'do not retry it' (3 entries, 719 chars) at the 50-step cap, against no bank, in the R466 three-bank default window",
+      "comparison": "the minus2 triple with the retry clause rewritten (3 entries, 719 chars) at cap 50 against `none`, R466, 134 held-out games on deepseek-flash, 60 against 0 discordant, p = 0.0; 134/134 = 100.00% with harm 0.00% (0/126), a second draw of 134/134; rumination 3.63 per game, 0 heavy vs 11.49, 13 heavy; 46 recovered against 192; 16,715,860 prompt tokens against 17,978,244 for the seven-rule block",
+      "round": "R466",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-restore-navigate.json",
+      "rendered_chars": 1962,
+      "delta_pp": 47.01,
+      "quantity": "the standing default seven-rule navigate block (7 entries, 1,962 chars) at the 50-step cap, against no bank, in the R466 three-bank default window",
+      "comparison": "the seven-rule navigate block (7 entries, 1,962 chars) at cap 50 against `none`, R466, 134 held-out games on deepseek-flash, 64 against 1 discordant, p = 0.0; 132/134 = 98.51% with harm 0.78% (1/128), inside its 131-133 standing band; rumination 4.06 per game, 1 heavy vs 10.77, 15 heavy; 49 recovered against 367",
+      "round": "R466",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-minus2.json",
+      "rendered_chars": 797,
+      "delta_pp": 44.78,
+      "quantity": "the four visible navigate rules minus the failure-diagnosis one (3 entries, 797 chars) at the 50-step cap, against no bank, in the R466 three-bank default window",
+      "comparison": "the visible four minus entry 2 (3 entries, 797 chars) at cap 50 against `none`, R466, 134 held-out games on deepseek-flash, 62 against 2 discordant, p = 0.0; 130/134 = 97.01% with harm 1.61% (2/124); one game under its registered 131 floor; rumination 4.37 per game, 3 heavy vs 11.13, 15 heavy; 64 recovered against 293",
+      "round": "R466",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+      "rendered_chars": 719,
+      "delta_pp": 1.49,
+      "quantity": "the noretry triple head-to-head against the standing seven-rule default, paired by game in one join at the 50-step cap",
+      "comparison": "noretry (3 entries, 719 chars) against the seven-rule block (7 entries, 1,962 chars), R466, 134 held-out games on deepseek-flash, 134 against 132 wins, 2 against 0 discordant, paired delta +1.49pp [0.00, 3.73], p = 0.2678, MDE 2.96pp; a tie on accuracy with 7.02% fewer prompt tokens (16,715,860 against 17,978,244) and refusals 0.0913 against 0.1404 per call",
+      "round": "R466",
+      "games": 134,
+      "p": 0.2678
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+      "rendered_chars": 719,
+      "delta_pp": 2.99,
+      "quantity": "the noretry triple head-to-head against its parent minus2, paired by game in one join at the 50-step cap",
+      "comparison": "noretry (3 entries, 719 chars) against minus2 (3 entries, 797 chars), R466, 134 held-out games on deepseek-flash, 134 against 130 wins, 4 against 0 discordant, paired delta +2.99pp [0.75, 5.97], p = 0.0282, MDE 4.18pp; a win whose CI excludes zero for dropping the retry clause (under its 4.18pp MDE)",
+      "round": "R466",
+      "games": 134,
+      "p": 0.0282
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-minus2.json",
+      "rendered_chars": 797,
+      "delta_pp": -1.49,
+      "quantity": "the parent minus2 head-to-head against the standing seven-rule default, paired by game in one join at the 50-step cap",
+      "comparison": "minus2 (3 entries, 797 chars) against the seven-rule block (7 entries, 1,962 chars), R466, 134 held-out games on deepseek-flash, 130 against 132 wins, 1 against 3 discordant, paired delta -1.49pp [-4.48, 1.49], p = 0.4424, MDE 4.18pp; harm 3.45% (3/87)",
+      "round": "R466",
+      "games": 134,
+      "p": 0.4424
     }
   ],
   "kinds": {

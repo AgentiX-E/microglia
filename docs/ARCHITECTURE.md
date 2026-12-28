@@ -11542,3 +11542,18 @@ the provenance fields. Wiring: `ALFWORLD_R465_NORETRY50` / `_NORETRY40` / `_MINU
 row and adds the five (`poc-public-matrix-r465.json`: 9 arms / 64 contrasts / 59 cards / QCRI 73/73 / noise
 50/8/6 / 60/63 dimensions / gaps 0 / $31.4381 = CNY 226.3548 / 434,923 calls). `measured-effects.json` carries
 80 rows (five added: noretry at 50 and 40, minus2 at 40, seen4 at 40, poison9 at 40).
+
+
+## R466 - the three-bank default window and the head-to-head join
+
+No new bank. Four new readings feed the matrix: the three within-dispatch cells (`noretry`, `minus2` and the
+seven-rule default, each paired with its own `none` at cap 50) and one cross-sweep join of the twelve treatment
+slices with `--relabel` by input path (`always-in@noretry`, `always-in@minus2`, `always-in@seven`), which pairs
+treatments by game inside one `aggregate.py` run. Wiring: `ALFWORLD_R466_NORETRY` / `_MINUS2` / `_SEVEN` /
+`_HEADTOHEAD` carry tokens `noretry-50` / `minus2-50` / `seven-50` / `headtohead` and suffixes `-noretry-50` /
+`-minus2-50` / `-seven-50` / `-headtohead`; `R466_RECORD` inherits every earlier row and adds the six contrasts
+(`poc-public-matrix-r466.json`: 9 arms / 65 contrasts / 58 cards / QCRI 74/74 / noise 48/8/9 / 60/63 dimensions /
+gaps 0 / $31.1659 = CNY 224.3949 / 430,250 calls). The three head-to-head rows are `UNRESOLVED` with noise
+`resolved-null`: their MDE (2.96-4.18pp) is under the 5pp bar, and a row is only called `BENEFIT` when its delta
+clears both zero and its own MDE. `measured-effects.json` carries 86 rows (six added: three cells, three
+head-to-head pairs).
