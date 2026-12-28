@@ -80,7 +80,8 @@ describe('the three publish units', () => {
     expect(sdk.dependencies).toEqual({});
     expect(sdk.peerDependencies).toBeUndefined();
     expect(sdk.sideEffects).toBe(false);
-    expect(sdk.files).toEqual(['dist']);
+    // The second pattern drops the composite build's `dist/.tsbuildinfo` from the tarball.
+    expect(sdk.files).toEqual(['dist', '!dist/**/*.tsbuildinfo']);
   });
 
   it('gives the server the SDK, the presentation contract, and a router', () => {

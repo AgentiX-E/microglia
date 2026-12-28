@@ -36,6 +36,15 @@ jobs:
       - name: Typecheck and build
         run: pnpm build
 
+      # What the tarballs carry is a property of the build, not of the source: this packs the three
+      # publish units, reads every archive back, imports every SDK subpath from a clean consumer
+      # directory and runs the packaged CLI. A package that installs and cannot be imported is
+      # caught here, before `release.yml` is the first workflow to find out.
+      - name: Release contract
+        run: |
+          node scripts/release-check.mjs --self-test
+          pnpm release:check
+
       - name: Typecheck the lane CLIs
         # The lanes' entry points are excluded from the composite build — `packages/*/tsconfig.json`
         # lists `src/bin` under `exclude`, because they are processes rather than library surface and

@@ -11606,3 +11606,24 @@ carries `source.train_split = "train"` past the provenance guard. The bank is
 `eval/drivers/alfworld/banks/bank-52315326982-train.json` (6 entries, 1,226 rendered characters, digest `26392372`,
 `episodes = 76`). The standing default is unchanged (`nonav`, 2 entries, 456 characters). `measured-effects.json`
 carries 102 rows (three added: two cells, one head-to-head).
+
+
+## R470 - the published artifact is a third reader of the manifest contract
+
+`release-units.test.ts` holds three readers to one answer about the subpath surface: the manifest
+npm publishes, the compiler's `paths`, and the test aliases. R470 adds a fourth reader that does not
+read the repository at all: the tarball a consumer installs.
+
+- `scripts/release-check.mjs` packs each unit with pnpm's own pack command (which rewrites `workspace:*` to the
+  unit's version; `npm pack` would leave the range literal), lists the archive, requires every
+  `exports` / `main` / `types` / `bin` target inside it, refuses `.tsbuildinfo`, `src/`, tests and
+  `node_modules/`, and checks the packed `package.json` - no `workspace:` range and internal pins
+  equal to the unit version. Then it extracts the SDK tarball into a scratch `node_modules` and
+  imports every subpath with Node plus the packaged CLI. Pure checks take their inputs as data, so
+  `--self-test` mutates a good fixture 16 ways and requires each mutation to be reported.
+- Each unit ships its own `LICENSE` (byte-identical to the root) and `README.md`; the manifest
+  carries `repository.directory`, `homepage`, `bugs` and `publishConfig.access = "public"`.
+- `.github/workflows/release.yml` is dispatch-only and defaults to a dry run. A publish requires
+  `dry_run=false` and `confirm=publish-0.3.0`, authenticates with `secrets.NPM_TOKEN` inside the
+  `npm` environment with `id-token: write`, and publishes in dependency order sdk -> ui -> server.
+  No push trigger exists, so a merge cannot publish.

@@ -1,7 +1,7 @@
 {
   "name": "@agentix-e/microglia",
   "version": "0.3.0",
-  "description": "Microglia — a headless feedback flywheel SDK for agentic workflows: capture outcomes, distil them into knowledge, and decide what may be injected.",
+  "description": "Microglia \u2014 a headless feedback flywheel SDK for agentic workflows: capture outcomes, distil them into knowledge, and decide what may be injected.",
   "keywords": [
     "agent-memory",
     "feedback-flywheel",
@@ -11,6 +11,15 @@
   ],
   "license": "MIT",
   "author": "Lambertyan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AgentiX-E/microglia.git",
+    "directory": "packages/microglia"
+  },
+  "homepage": "https://github.com/AgentiX-E/microglia#readme",
+  "bugs": {
+    "url": "https://github.com/AgentiX-E/microglia/issues"
+  },
   "bin": {
     "microglia": "./dist/eval/cli.js"
   },
@@ -20,8 +29,12 @@
     "node": ">=20.11.0"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.tsbuildinfo"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

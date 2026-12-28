@@ -6684,3 +6684,18 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   names that section.
 - **R469_RECORD** - `poc-public-matrix-r469`: two cells (`split-seen-50`, `split-heldout-50`) and one head-to-head
   row (`trainbank-vs-nonav`, suffix `-split-headtohead`); 62 contrasts, QCRI 71/71.
+
+
+## R470 terms
+
+- **Release contract** - `scripts/release-check.mjs`: the checks a tarball must pass before it may
+  be published - manifest fields, README/LICENSE presence, every export target inside the archive,
+  no `.tsbuildinfo` / `src/` / tests, packed dependencies free of `workspace:` ranges, and a clean
+  consumer import of all 14 SDK subpaths plus the packaged CLI. `--self-test` proves the checks
+  reject 16 mutations of a good fixture.
+- **Dry run** - the default mode of `.github/workflows/release.yml`: build, run the release
+  contract, pack and upload the tarballs, and run `npm publish --dry-run` on each; nothing reaches
+  the registry. A real publish requires both `dry_run=false` and `confirm=publish-0.3.0`.
+- **Publish unit** - one of the three npm packages released together at one version:
+  `@agentix-e/microglia` (SDK, zero runtime dependencies), `@agentix-e/microglia-ui` (presentation,
+  depends on the SDK) and `@agentix-e/microglia-server` (HTTP/MCP/storage, depends on both).

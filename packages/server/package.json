@@ -4,14 +4,27 @@
   "description": "Microglia's HTTP, MCP, and storage-adaptor half. Depends on the SDK; the SDK never depends on it.",
   "license": "MIT",
   "author": "Lambertyan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AgentiX-E/microglia.git",
+    "directory": "packages/server"
+  },
+  "homepage": "https://github.com/AgentiX-E/microglia#readme",
+  "bugs": {
+    "url": "https://github.com/AgentiX-E/microglia/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {
     "node": ">=20.11.0"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.tsbuildinfo"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

@@ -190,6 +190,8 @@ The three are one library with three surfaces and a one-way dependency between t
 `server → ui → sdk`. A host that only embeds the library installs neither of the other two, and a host that
 only renders installs `ui` alone.
 
+`npm install` is equivalent (`pnpm add`, `npm install`, `yarn add`); the package has no install scripts.
+
 Node 20.11 or newer (the declared `engines.node` floor), ESM only, no native modules. CI runs the full
 suite on Node 22.x; `/memory/node` is the only entry that imports `node:` builtins.
 
@@ -3319,3 +3321,36 @@ dimension nobody has shown to decide is an assertion wearing a measurement's clo
 
 
 **Does experience grown on `train` transfer to a second split? (R469).** Yes — a bank distilled from 140 `train` games (6 entries, 1,226 rendered characters; the training pass read 76/140 = 54.29% with no bank) reads **134/140 = 95.71%** on `eval_in_distribution` (valid_seen, 140 games) against its own `none` control's 67/140 (+47.86pp [40.00, 56.43], harm 0.00%) and **132/134 = 98.51%** on the held-out board against 73/134 (+44.03pp [35.82, 52.99], harm 0.80%). On the held-out board the train-grown bank is level with the standing default `nonav` (132 vs 132, 0.00pp [-2.99, 2.99], p = 1.0, 2:2 discordant) while carrying 2.69 times its rendered characters (1,226 vs 456), so the default does not move. The workflow's training job now reads the dispatch's `split` (`--split "${TRAIN_SPLIT:-eval_in_distribution}"`), which is what let a bank carry `train_split = "train"` past the provenance guard; cross-split generalisation is established under all three clauses of the registered rule; 5/5 predictions confirmed; 19,372 calls, $1.0174 = CNY 7.3252. Readings `eval/results/history/alfworld-r469-{seen,heldout,headtohead}-reading.json`, rows in `poc-public-matrix-r469.json` (9 arms, 62 contrasts, QCRI 71/71).
+
+
+## R470 - what "ready to publish" means, and the gate that says so
+
+The three publish units move together at one version: `@agentix-e/microglia@0.3.0`,
+`@agentix-e/microglia-ui@0.3.0` and `@agentix-e/microglia-server@0.3.0`. Everything a publish needs
+except the registry credential is now in the tree and checked:
+
+- **Documents.** `LICENSE` (MIT) at the root and identical in each unit; each unit has a `README.md`
+  that names the package, the install line, the Node floor (`engines.node >=20.11.0`, CI on Node
+  22.x) and the `0.3.0` release notes (`CHANGELOG.md`).
+- **Manifests.** Each unit declares `repository.directory`, `homepage`, `bugs`,
+  `publishConfig.access = "public"` and `files: ["dist", "!dist/**/*.tsbuildinfo"]`, so a tarball
+  carries `dist`, `package.json`, `README.md` and `LICENSE` - and no build-info file.
+- **The release contract.** `pnpm release:check` (`scripts/release-check.mjs`) packs all three units
+  with `pnpm pack` (the packer that rewrites `workspace:*` to `0.3.0`), reads every archive back,
+  requires each `exports` / `main` / `types` / `bin` target to be inside it and no `.tsbuildinfo`,
+  `src/`, test or `node_modules/` path to be, checks the packed manifests hold no `workspace:` range,
+  then extracts the SDK tarball into a clean `node_modules`, imports all 14 subpaths with Node and
+  runs the packaged CLI (`--help`). `--self-test` proves the pure checks reject 16 kinds of defect.
+  CI runs both on every push.
+- **The workflow.** `.github/workflows/release.yml` is `workflow_dispatch` only. Its default is
+  `dry_run=true`: build, check, pack, upload the tarballs, `npm publish --dry-run` on each. A real
+  publish needs `dry_run=false` **and** `confirm=publish-0.3.0`, runs in the `npm` environment with
+  `id-token: write`, authenticates with the org secret `NPM_TOKEN`, and publishes
+  sdk -> ui -> server with `--provenance`. Nothing has been published at this commit.
+
+Why this order: the artifact is the zero-call step that changes what other systems can do with the
+library. `nl2charts` drops its pinned source checkout the moment the package is on npm, and an
+external reproduction of any reading needs an installable package. It is also the last open item
+in issue #1: its requests 2-6 (host skeleton, corroboration arithmetic, reason-keyed recall,
+stable surface, Node range) are answered in the user guide and the `reasonCodes` path, leaving
+request 1 - the publish itself - waiting only on the credential.

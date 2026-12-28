@@ -13100,3 +13100,23 @@ three R319 lanes: on `poc-public-matrix-r381` it reports 9 lanes, 9 arms, 11 con
 fail closed when a paired interval is missing. Run
 `pnpm eval:memory-availability-gate -- --check --record poc-memory-availability-r385` offline to
 recompute the table and the twelve-episode conflict-reversal / context-refusal replay.
+
+
+## 15. Installing the published package, and what ships in it (R470)
+
+`npm install @agentix-e/microglia` (or the equivalent command of another package manager) installs `dist` only: the manifest,
+the README and the MIT licence. Every subpath listed in section 1 resolves inside the tarball; the
+tarball carries no `src/`, no tests and no build-info file. `@agentix-e/microglia-server` and
+`@agentix-e/microglia-ui` publish at the same version and pin their internal dependencies to it.
+
+The library is ESM (`"type": "module"`) with no install scripts and no runtime dependencies; the
+server package is the only one with external dependencies (`hono`, `@hono/node-server`).
+
+Before a release, `pnpm release:check` packs all three units and runs the same checks a consumer
+would hit: the tarball inventory, the packed manifests, an import of all fourteen SDK subpaths from
+a clean `node_modules`, and `microglia --help` from the packaged CLI. The release workflow
+(`.github/workflows/release.yml`) defaults to a dry run; a real publish requires both
+`dry_run=false` and `confirm=publish-0.3.0`.
+
+Release notes for 0.3.0 are in `CHANGELOG.md`; the structural host surface from section 4.4 is
+unchanged across 0.x and any change to it is called out there first.

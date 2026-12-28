@@ -1,0 +1,147 @@
+name: release
+
+# Releasing is a deliberate act, not a consequence of a push.
+#
+#   dry_run = 'true'  (the default) — build, run the release contract, pack the three tarballs,
+#                       upload them and run `npm publish --dry-run` on each. Nothing reaches the
+#                       registry.
+#   dry_run = 'false' — runs the `publish` job only together with `confirm == 'publish-0.3.0'`,
+#                       and only the secret `NPM_TOKEN` (or an npm trusted publisher bound to this
+#                       workflow) can authenticate the upload.
+#
+# Both the boolean and the typed confirmation are required because an input on a dispatch form is
+# not a decision to ship: a single mistyped choice should end in a dry run, never in a publish.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true (default): pack and validate only; false: publish (requires confirm)'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+        default: 'true'
+      confirm:
+        description: "Type publish-0.3.0 to allow a real publish when dry_run is false"
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    name: build, check, pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      # The release contract is what `pnpm build` and `pnpm test` do not say: manifests, documents,
+      # the tarball inventory and a clean consumer import of every subpath. It runs here again —
+      # not only in ci.yml — because this is the workflow whose green result authorises a publish.
+      - name: Release contract
+        run: |
+          node scripts/release-check.mjs --self-test
+          pnpm release:check
+
+      # `pnpm pack` is used on purpose: it is the tool that rewrites the `workspace:*` ranges of
+      # the server and ui units to the release version. `npm pack` would leave them literal.
+      - name: Pack the three tarballs
+        run: |
+          mkdir -p release
+          for unit in microglia ui server; do
+            (cd "packages/$unit" && pnpm pack --pack-destination "$GITHUB_WORKSPACE/release")
+          done
+          ls -la release
+          sha256sum release/*.tgz
+
+      # Registry-side dry run: validates each tarball through the same publish code path without
+      # uploading anything (no token is used for a dry run).
+      - name: Registry dry run
+        run: |
+          for tarball in release/*.tgz; do
+            npm publish "$tarball" --dry-run --access public
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-tarballs
+          path: release/*.tgz
+          if-no-files-found: error
+
+      - name: Summary
+        run: |
+          {
+            echo "## Release dry run"
+            echo ""
+            echo "| tarball | sha256 | bytes |"
+            echo "|---|---|---|"
+            for tarball in release/*.tgz; do
+              echo "| \`$(basename "$tarball")\` | \`$(sha256sum "$tarball" | cut -d' ' -f1)\` | $(stat -c%s "$tarball") |"
+            done
+            echo ""
+            echo "Publish this artifact set by dispatching with dry_run=false and confirm=publish-0.3.0."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: publish (confirmed only)
+    needs: pack
+    if: ${{ inputs.dry_run == 'false' && inputs.confirm == 'publish-0.3.0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-tarballs
+          path: release
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Guard the publish inputs
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$DRY_RUN" != "false" ] || [ "$CONFIRM" != "publish-0.3.0" ]; then
+            echo "publish job reached without a confirmation" >&2
+            exit 1
+          fi
+
+      # Dependency order: sdk, then ui, then server. Each tarball already has its internal ranges
+      # pinned to the release version by `pnpm pack` in the pack job.
+      - name: Publish in dependency order
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          for unit in agentix-e-microglia agentix-e-microglia-ui agentix-e-microglia-server; do
+            npm publish "release/${unit}-0.3.0.tgz" --access public --provenance
+          done
