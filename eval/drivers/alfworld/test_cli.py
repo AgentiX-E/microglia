@@ -207,8 +207,14 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("split", declared)
         self.assertIn("split_games", declared)
         defaults = self.input_defaults()
-        self.assertEqual(defaults["split"], "eval_out_of_distribution")
+        # R469: the menu's `split` input names no default any more. Each job supplies its own, so a dispatch that
+        # names no section still drives what that job always drove: the held-out section for a sweep or a
+        # calibration, and `valid_seen` for the training pass, which is the section the rule bank is grown on.
+        self.assertEqual(defaults["split"], "")
         self.assertEqual(defaults["split_games"], "134", "the default size has to be the held-out section's own")
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertEqual(text.count(":-eval_out_of_distribution}"), 2, "the calibration and the sweep keep held-out")
+        self.assertEqual(text.count(":-eval_in_distribution}"), 1, "the training pass keeps valid_seen")
 
 
     @staticmethod
