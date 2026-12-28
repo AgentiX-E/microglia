@@ -3940,3 +3940,29 @@ Own `none` control 81/134 (60.45%) — the highest of the 9–13 series. The sam
 spread); the ten-wrong bank read 123 then 127 (four games). The treatment count is stable (124, 126) while the
 `none` control drifts (76 then 81), so the delta moves without the treatment moving. `poc-public-matrix-r464.json`
 (9 arms / 60 contrasts / 55 cards / QCRI 69/69 / $30.1695 = CNY 217.2209 / 409,547 calls).
+
+
+## R465 - the retry clause carried the last game: noretry 134/134 (100.00%) at cap 50, and the cap-40 floor
+
+Five parallel 2-arm sweeps on the 134 held-out games (`deepseek-flash`, `any-line`, off-peak, no training;
+pre-registration `7c6c1c36`, CI `52189695093`, runs `52191305331` / `52191323179` / `52191340041` /
+`52191358087` / `52191376105`, 32,611 calls, $1.6224 = CNY 11.6813):
+
+| cell (entries / chars) | cap | wins | rate | delta vs own none (95% CI) | p / MDE | harm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `noretry` (3 / 719) | 50 | **134 / 134** | **100.00%** | +44.03pp [35.82, 52.24] | 0.0 / 16.06pp | 0.00% (0/126) |
+| `noretry` (3 / 719) | 40 | **131 / 134** | **97.76%** | +40.30pp [32.09, 48.51] | 0.0 / 15.65pp | 0.79% (1/126) |
+| `minus2` (3 / 797) | 40 | **132 / 134** | **98.51%** | +55.22pp [47.01, 63.43] | 0.0 / 17.99pp | 0.00% (0/126) |
+| `seen4` (4 / 1,122) | 40 | **132 / 134** | **98.51%** | +49.25pp [41.04, 57.46] | 0.0 / 16.99pp | 0.00% (0/126) |
+| `poison9` (16 / 3,867) | 40 | **129 / 134** | **96.27%** | +47.01pp [38.06, 55.97] | 0.0 / 17.12pp | 1.54% (2/130) |
+
+Own `none` controls 75/134 (55.97%), 77/134 (57.46%), 58/134 (43.28%), 66/134 (49.25%), 66/134 (49.25%).
+`noretry` is the R463 `minus2` triple (parent sha256 `2469af3b…`) with entry 1's retry clause rewritten
+(164 -> 86 chars): render 719, digest `ba30b15a…`. At cap 50 it is the first 100% on a plain cell (no guard,
+no ledger): 0 budget-exhausted games, 0 consecutive repeated commands against 34 in `minus2`, mean steps
+16.18 -> 15.78, puttwo 17/17 against 7/17. At cap 40 the rewrite is level with its parent's band (131 against
+132/132) and the block holds 98.51% while the control falls to 43.28-49.25%: the tighter budget widens the
+paired delta to +55.22pp (`minus2`) and does not amplify the wrong block's harm (1.54% against 3.88% at cap
+50). 4/5 predictions confirmed (4 refuted: harm registered >= 2.0%, read 1.54%). `poc-public-matrix-r465.json`
+(9 arms / 64 contrasts / 59 cards / QCRI 73/73 / $31.4381 = CNY 226.3548 / 434,923 calls); `measured-effects.json`
+80 rows.

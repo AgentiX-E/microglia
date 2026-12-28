@@ -11526,3 +11526,19 @@ with its own token `poison9rep` and suffix `-poison9rep` so the replicate cannot
 `-poison9`. `R464_RECORD` inherits every earlier row and adds one (`poc-public-matrix-r464.json`: 9 arms / 60
 contrasts / 55 cards / QCRI 69/69 / noise 46/8/6 / 60/63 dimensions / gaps 0 / $30.1695 = CNY 217.2209 /
 409,547 calls). `measured-effects.json` carries 75 rows (three added: minus6, minus2 and poison9rep).
+
+
+## R465 - the noretry bank and the cap-40 floor
+
+One new bank derived from the R463 `minus2` bank (`bank-51920731165-navigate-minus2.json`, sha256
+`2469af3b…`): `bank-51920731165-navigate-noretry.json` rewrites entry 1's retry prescription ("retry the same
+action once before trying alternate phrasings" -> "do not retry it"), keeping entries 2-3 byte for byte, votes
+[22, 12, 2], schema `microglia.alfworld-bank/1`, cap 20, `rewritten_position` 1, `rewritten_votes` 22,
+`parent_sha256` and `registration: R465`. Three entries, render 719 (was 797), digest `ba30b15a`. Five tests in
+`test_banks.NoRetryTest` pin the validation, the two unchanged entries, the rewrite, the render and digest, and
+the provenance fields. Wiring: `ALFWORLD_R465_NORETRY50` / `_NORETRY40` / `_MINUS2_40` / `_SEEN4_40` /
+`_POISON9_40` carry tokens `noretry50` / `noretry40` / `minus2-40` / `seen4-40` / `poison9-40` and suffixes
+`-noretry50` / `-noretry40` / `-minus2-40` / `-seen4-40` / `-poison9-40`; `R465_RECORD` inherits every earlier
+row and adds the five (`poc-public-matrix-r465.json`: 9 arms / 64 contrasts / 59 cards / QCRI 73/73 / noise
+50/8/6 / 60/63 dimensions / gaps 0 / $31.4381 = CNY 226.3548 / 434,923 calls). `measured-effects.json` carries
+80 rows (five added: noretry at 50 and 40, minus2 at 40, seen4 at 40, poison9 at 40).

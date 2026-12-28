@@ -751,6 +751,56 @@
       "round": "R464",
       "games": 134,
       "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+      "rendered_chars": 719,
+      "delta_pp": 44.03,
+      "quantity": "the R463 minus2 triple with the retry clause rewritten as 'do not retry it' (3 entries, 719 chars) at the 50-step cap, against no bank",
+      "comparison": "the minus2 triple with the retry clause rewritten (3 entries, 719 chars) at cap 50 against `none`, R465, 134 held-out games on deepseek-flash, 59 against 0 discordant, p = 0.0; 134/134 = 100.00% with harm 0.00% (0/126); rumination 3.72 per game, 0 heavy vs 11.88, 15 heavy; 46 recovered against 213",
+      "round": "R465",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+      "rendered_chars": 719,
+      "delta_pp": 40.3,
+      "quantity": "the R463 minus2 triple with the retry clause rewritten as 'do not retry it' (3 entries, 719 chars) at the 40-step cap, against no bank",
+      "comparison": "the minus2 triple with the retry clause rewritten (3 entries, 719 chars) at cap 40 against `none`, R465, 134 held-out games on deepseek-flash, 55 against 1 discordant, p = 0.0; 131/134 = 97.76% with harm 0.79% (1/126); 3 budget-exhausted games; rumination 3.76 per game, 1 heavy vs 9.60, 1 heavy; 45 recovered against 201",
+      "round": "R465",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-minus2.json",
+      "rendered_chars": 797,
+      "delta_pp": 55.22,
+      "quantity": "the four visible navigate rules minus the failure-diagnosis one (3 entries, 797 chars) at the 40-step cap, against no bank",
+      "comparison": "the visible four minus entry 2 (3 entries, 797 chars) at cap 40 against `none`, R465, 134 held-out games on deepseek-flash, 74 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/126); 2 budget-exhausted games; rumination 3.60 per game, 0 heavy vs 10.19, 1 heavy; 63 recovered against 170",
+      "round": "R465",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-seen4.json",
+      "rendered_chars": 1122,
+      "delta_pp": 49.25,
+      "quantity": "the four visible navigate rules (4 entries, 1,122 chars) at the 40-step cap, against no bank",
+      "comparison": "the four visible navigate rules (4 entries, 1,122 chars) at cap 40 against `none`, R465, 134 held-out games on deepseek-flash, 66 against 0 discordant, p = 0.0; 132/134 = 98.51% with harm 0.00% (0/126); 2 budget-exhausted games; rumination 3.72 per game, 0 heavy vs 9.78, 2 heavy; 67 recovered against 209",
+      "round": "R465",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-51920731165-navigate-poison9.json",
+      "rendered_chars": 3867,
+      "delta_pp": 47.01,
+      "quantity": "the seven-rule navigate bank plus nine wrong rules (16 entries, 3,867 chars) at the 40-step cap, against no bank",
+      "comparison": "the seven navigate rules plus nine wrong rules (16 entries, 3,867 chars) at cap 40 against `none`, R465, 134 held-out games on deepseek-flash, 65 against 2 discordant, p = 0.0; 129/134 = 96.27% with harm 1.54% (2/130); 5 budget-exhausted games; rumination 4.19 per game, 2 heavy vs 9.77, 2 heavy; 39 recovered against 190",
+      "round": "R465",
+      "games": 134,
+      "p": 0.0
     }
   ],
   "kinds": {

@@ -6630,3 +6630,12 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   (60.45%), +33.58pp [24.63, 42.54], harm 3.88% (5/129).
 - **R463_RECORD / R464_RECORD** - `poc-public-matrix-r463` (the two leave-one-out rows, 61 contrasts) and
   `poc-public-matrix-r464` (the replicate row, 60 contrasts).
+- **noretry (bank)** - R465: the R463 `minus2` triple with its retry clause rewritten ("do not retry it"; 3
+  entries, render 719, digest `ba30b15a`, parent sha256 `2469af3b`). R465: 134/134 (100.00%) at cap 50 with
+  harm 0.00% and 0 budget-exhausted games; 131/134 (97.76%) at cap 40 against `minus2` 132 and `seen4` 132.
+- **the cap-40 floor** - R465 reads the frontier at `max_steps=40`: `minus2` and `seen4` hold 132/134 (98.51%)
+  while their `none` controls fall to 58/134 (43.28%) and 66/134 (49.25%), so the paired delta widens to
+  +55.22pp and +49.25pp; `poison9` at cap 40 reads 129/134 (96.27%) with harm 1.54% (2/130).
+- **R465_RECORD** - `poc-public-matrix-r465`: the five R465 rows (tokens `noretry50`, `noretry40`, `minus2-40`,
+  `seen4-40`, `poison9-40`; suffixes `-noretry50`, `-noretry40`, `-minus2-40`, `-seen4-40`, `-poison9-40`);
+  64 contrasts, QCRI 73/73.

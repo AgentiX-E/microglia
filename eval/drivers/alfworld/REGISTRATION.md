@@ -7615,7 +7615,7 @@ after dose 8 is a band, not a threshold, and n = 134 cannot resolve it further.
 dispatch **CNY 375.8771**.
 
 
-# R465 — the retry clause rewritten, and the budget floor moved to cap 40 (registered 28 Dec 07:45 GMT+8, before the dispatch)
+# R465 — the retry clause rewritten, and the budget floor moved to cap 40 (registered 28 Dec 07:41 GMT+8, before the dispatch)
 
 **Why this round.** Three facts from R463 sit next to each other and one clause is the only line that joins them.
 The `minus2` triple ({0, 3, 6}; 3 entries, 797 characters) reads 133/134 = 99.25% at cap 50, and its one loss is
@@ -7672,3 +7672,72 @@ cost per sweep is not proportional to its game count; the price band is an estim
 bit-exact. ⑤ The five sweeps share the provider limit and run in the same dispatch window.
 
 **Price.** Ceiling CNY 14; forecast CNY 8-11.
+
+
+## R465 readback (five parallel sweeps: runs 52191305331 / 52191323179 / 52191340041 / 52191358087 / 52191376105, commit 7c6c1c36, 28 Dec 07:56->08:43 GMT+8) — the retry clause carried the last game: `noretry` 134/134 = 100.00% at cap 50 with harm 0.00%, and at cap 40 the block holds 132/134 while the control falls to 58/134 (4/5 predictions confirmed, 4 refuted)
+
+Five parallel standalone 2-arm sweeps under the pre-registration (`7c6c1c36`, ci `52189695093` success 07:56:19),
+all success, no failed job, no training, no distillation; **32,611 calls, $1.6224 = CNY 11.6813** at off-peak;
+cache hit 90.37-91.90%, over the 134 held-out games (`deepseek-flash`, `any-line`):
+
+| cell (entries / rendered chars) | cap | wins | rate | paired delta vs `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `noretry` (3 / 719) | 50 | **134/134** | **100.00%** | +44.03pp [35.82, 52.24] | 0.0 / 16.06pp | 59 / 0 | 0.00% (0/126) | 6,993 / $0.3507 (CNY 2.5250) |
+| `noretry` (3 / 719) | 40 | 131/134 | 97.76% | +40.30pp [32.09, 48.51] | 0.0 / 15.65pp | 55 / 1 | 0.79% (1/126) | 6,187 / $0.3180 (CNY 2.2896) |
+| `minus2` (3 / 797) | 40 | 132/134 | 98.51% | +55.22pp [47.01, 63.43] | 0.0 / 17.99pp | 74 / 0 | 0.00% (0/126) | 6,404 / $0.3104 (CNY 2.2349) |
+| `seen4` (4 / 1,122) | 40 | 132/134 | 98.51% | +49.25pp [41.04, 57.46] | 0.0 / 16.99pp | 66 / 0 | 0.00% (0/126) | 6,310 / $0.3088 (CNY 2.2234) |
+| `poison9` (16 / 3,867) | 40 | 129/134 | 96.27% | +47.01pp [38.06, 55.97] | 0.0 / 17.12pp | 65 / 2 | 1.54% (2/130) | 6,717 / $0.3345 (CNY 2.4084) |
+
+Own `none` controls: 75/134 = 55.97% (`noretry` 50), 77/134 = 57.46% (`noretry` 40), 58/134 = 43.28% (`minus2` 40),
+66/134 = 49.25% (`seen4` 40), 66/134 = 49.25% (`poison9` 40). The `noretry` bank validates with zero defects, three
+entries, render 719 and digest `ba30b15a…` against the `minus2` sha256 `2469af3b…`; all ten arms carry their
+registered entry counts and rendered characters in 134/134 games with zero guard and zero ledger fires.
+
+By kind (cell vs own none): `noretry` 50 clean 31/31 vs 21/31, put 24/24 vs 2/24, heat 23/23 vs 16/23, cool 21/21 vs
+12/21, examine 18/18 vs 17/18, puttwo **17/17** vs 7/17; `noretry` 40 clean 31/31 vs 17/31, put 23/24 vs 8/24, heat
+23/23 vs 17/23, cool 21/21 vs 12/21, examine 18/18 vs 15/18, puttwo 15/17 vs 8/17; `minus2` 40 clean 31/31 vs 10/31,
+put 24/24 vs 2/24, heat 23/23 vs 18/23, cool 21/21 vs 8/21, examine 18/18 vs 14/18, puttwo 15/17 vs 6/17; `seen4` 40
+clean 31/31 vs 8/31, put 24/24 vs 5/24, heat 23/23 vs 16/23, cool 21/21 vs 12/21, examine 18/18 vs 18/18, puttwo
+15/17 vs 7/17; `poison9` 40 clean 30/31 vs 11/31, put 24/24 vs 4/24, heat 22/23 vs 16/23, cool 21/21 vs 13/21,
+examine 18/18 vs 16/18, puttwo 14/17 vs 6/17. Strata (hard / easy): `noretry` 50 59/59 vs 0/59 and 75/75 vs 75/75;
+`noretry` 40 55/57 vs 0/57 and 76/77 vs 77/77; `minus2` 40 74/76 vs 0/76 and 58/58 vs 58/58; `seen4` 40 66/68 vs 0/68
+and 66/66 vs 66/66; `poison9` 40 65/68 vs 0/68 and 64/66 vs 66/66. Budget-exhausted games: `noretry` 50 0 vs 59,
+`noretry` 40 3 vs 57, `minus2` 40 2 vs 76, `seen4` 40 2 vs 68, `poison9` 40 5 vs 68. Rumination per game: `noretry` 50
+3.72 (0 heavy) vs 11.88 (15), `noretry` 40 3.76 (1) vs 9.60 (1), `minus2` 40 3.60 (0) vs 10.19 (1), `seen4` 40 3.72 (0)
+vs 9.78 (2), `poison9` 40 4.19 (2) vs 9.77 (2). Invalid per call: 0.0946 vs 0.2388; 0.0944 vs 0.2214; 0.1074 vs
+0.2338; 0.1233 vs 0.2171; 0.1878 vs 0.2272. Recovered actions: 46 vs 213; 45 vs 201; 63 vs 170; 67 vs 209; 39 vs 190.
+
+**Predictions, graded (4/5 confirmed; 4 refuted).** 1 **confirmed**: `noretry` validates at three entries, render 719,
+digest `ba30b15a…`, parent `minus2` sha256 `2469af3b…`; all ten arms carry 3 / 719 (`noretry`, both caps), 3 / 797,
+4 / 1,122 and 16 / 3,867 in 134/134 games with zero guard and zero ledger fires. 2 **confirmed**: `noretry` at cap 50
+wins 134 >= 132. 3 **confirmed**: `minus2` at cap 40 wins 132 >= 122 and its delta is +55.22pp [47.01, 63.43] >= 30pp
+with the CI excluding 0. 4 **refuted**: `poison9` at cap 40 wins 129 >= 110, but its harm share is **1.54% (2/130)**,
+below the registered 2.0%. 5 **confirmed**: CNY 11.6813 <= 14.
+
+**Adjudication.** ① At cap 50 `noretry` reads **134/134 = 100.00%** — the first 100% at cap 50 in this record on a
+plain cell (no guard, no ledger), one game above the 133 frontier (`seen4` 133, `minus2` 133), and the one game it
+flips is the one that frontier lost: `…423115` ends with `move keychain 2 to safe 1` where `minus2` spent three turns
+on `put` and ran out at 50. The mechanism is visible inside the arm: 34 consecutive repeated `put` turns in `minus2`
+at cap 50, **0** in `noretry`; mean steps 16.18 -> 15.78. R159 said the harm a pack does is prescription; the retry
+clause was the one prescription left in the visible four and it cost the last game. ② At cap 40 the rewrite buys
+nothing: `noretry` 131 against `minus2` 132 and `seen4` 132 — one game apart, inside the noise floor — so the win is
+stated at cap 50 only and the clause is a boundary phenomenon, not a general liability. ③ The budget floor: at cap 40
+the block holds **132/134 = 98.51%** (`minus2` and `seen4`), one game below its cap-50 133, while the control falls
+from 73 to 58 (54.48% -> 43.28%), so the paired delta widens from +44.78pp to +55.22pp (`seen4`: +49.25pp; `noretry`:
++40.30pp). A tighter host budget does not move the block off the 98-99 band and makes the memory worth *more*, because
+the control loses 15 games and the block loses one. ④ The wrong block under the tighter cap: `poison9` reads 129/134 =
+96.27% (its cap-50 read was 126), harm 1.54% (2/130) against 3.88% (5/129) at cap 50, delta +47.01pp. The tighter
+budget does not amplify the damage of wrong entries and does not lift the block into the frontier band: 5
+budget-exhausted games and 2 heavy remain, and the harm stays a sparse event. ⑤ Default stays `always-in` (the
+seven-rule block) and retrieval stays width three; `noretry` (3 entries, 719 characters, 134/134, harm 0, 6,993 calls)
+is now the best plain cell on the 134 held-out games and is the candidate a separate registration would move.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R465 `noretry` bank + `NoRetryTest` 5 tests + prereg `7c6c1c36` -> ci `52189695093` success 07:56:19 | **done** | — | CNY 0 |
+| R465 five parallel sweeps (runs `52191305331` / `52191323179` / `52191340041` / `52191358087` / `52191376105`) | **done** 08:43:43 | — | CNY 11.6813 |
+| R465 readback + matrix r465 + tests + gate + four external docs | **done** this round | — | CNY 0 |
+| next candidate: second split (structural block) or nl2charts external host arm | not yet | 1-2 days | CNY 10-40 |
+
+**Cost.** This round paid **CNY 11.6813** ($1.6224, 32,611 calls); cumulative success-record spend **CNY 384.7303**;
+cash including the R434 failed dispatch **CNY 387.5584**.
