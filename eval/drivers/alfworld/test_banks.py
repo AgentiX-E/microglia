@@ -2057,5 +2057,42 @@ class NoretryLeaveOneOutTest(unittest.TestCase):
         self.assertEqual(union, {entry["text"] for entry in payload_of(self.NORETRY)["entries"]})
 
 
+class TrainBankProvenanceTest(unittest.TestCase):
+    """R469: the bank grown on the `train` section alone, for the second-split reading.
+
+    The bank is the distillation output of run 52315326982 (140 train games driven with `--split train`, 76 wins,
+    ten critique calls). Its provenance is the point: `train_split` is `train`, the one section that lets the same
+    bank be scored on `eval_in_distribution` (140) and on the held-out 134 without touching either.
+    """
+
+    NAME = "bank-52315326982-train.json"
+
+    def test_the_bank_validates_and_records_the_train_section_and_its_wins(self):
+        payload = payload_of(self.NAME)
+        self.assertEqual(distill.validate_bank(payload), [])
+        source = payload["source"]
+        self.assertEqual(source["train_split"], "train")
+        self.assertEqual(source["episodes"], 76)
+        self.assertEqual(source["chunks"], 10)
+        self.assertEqual(source["critique_num"], 8)
+        self.assertEqual(source["model"], "deepseek-flash")
+        self.assertNotIn("seed", source)
+        self.assertIsNone(source["kinds"])
+
+    def test_the_bank_renders_the_registered_size_and_digest(self):
+        texts = [entry["text"] for entry in payload_of(self.NAME)["entries"]]
+        self.assertEqual(len(texts), 6)
+        self.assertEqual(len(driver.render_pack(texts)), 1226)
+        self.assertEqual(driver.bank_digest_of(texts, [[] for _ in texts])[:8], "26392372")
+
+    def test_no_entry_is_a_copy_of_another_and_every_entry_is_one_line(self):
+        entries = payload_of(self.NAME)["entries"]
+        self.assertEqual(len({entry["text"] for entry in entries}), len(entries))
+        for entry in entries:
+            self.assertNotIn("\n", entry["text"])
+            self.assertEqual(entry["text"], entry["text"].strip())
+            self.assertGreater(entry["votes"], 0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

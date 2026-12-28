@@ -1,0 +1,78 @@
+{
+  "bill": {
+    "band": "off_peak",
+    "pricing": {
+      "card": "deepseek-rate-card",
+      "matches": true,
+      "pricedAs": "deepseek-flash"
+    },
+    "rates": {
+      "hit": 0.003,
+      "miss": 0.15,
+      "out": 0.6
+    },
+    "usd": 0.013689,
+    "usd_in_other_band": 0.027378
+  },
+  "calls": 10,
+  "cap": 20,
+  "elapsed_s": 15.5,
+  "entries": [
+    {
+      "text": "When searching for an object, prioritize locations where that object type is most likely to appear, and check them systematically one by one.",
+      "votes": 11
+    },
+    {
+      "text": "If a \"go to\" action fails or nothing happens, try a different nearby location or re-evaluate your navigation rather than repeating the same failed action.",
+      "votes": 11
+    },
+    {
+      "text": "Once you find the target object, take it immediately before searching for the tool (e.g., desklamp) needed to complete the task.",
+      "votes": 11
+    },
+    {
+      "text": "Remember locations of tools you encounter during the search so you can return to them directly after acquiring the target object, avoiding unnecessary re-exploration.",
+      "votes": 11
+    },
+    {
+      "text": "If a \"take\" action fails, retry it once before assuming the object is unreachable or changing locations.",
+      "votes": 9
+    },
+    {
+      "text": "If a \"put\" action fails repeatedly despite being at the correct location and holding the object, try alternative phrasings such as \"move <object> to <receptacle>\" or \"put <object> on <receptacle>\" instead of repeating the same command; if the receptacle is a container, ensure it is open before attempting placement.",
+      "votes": 8
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "chunks": 10,
+    "critique_num": 8,
+    "episodes": 76,
+    "kinds": null,
+    "model": "deepseek-flash",
+    "prompt": "all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2",
+    "train_split": "train"
+  },
+  "stats": {
+    "applied": 55,
+    "by_kind": {
+      "ADD": 6,
+      "AGREE": 48,
+      "EDIT": 1,
+      "REMOVE": 0
+    },
+    "culled": 0,
+    "empty_replies": 0,
+    "operations": 55,
+    "peak": 6,
+    "rejected": 0,
+    "retries": 0
+  },
+  "usage": {
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 82469,
+    "completion_tokens": 2198,
+    "prompt_tokens": 82469
+  }
+}
