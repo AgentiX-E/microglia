@@ -7741,3 +7741,59 @@ is now the best plain cell on the 134 held-out games and is the candidate a sepa
 
 **Cost.** This round paid **CNY 11.6813** ($1.6224, 32,611 calls); cumulative success-record spend **CNY 384.7303**;
 cash including the R434 failed dispatch **CNY 387.5584**.
+
+# R466 — moving the standing default to `noretry`: three banks in one window at cap 50 (registered 28 Dec 09:45 GMT+8, before the dispatch)
+
+**Why this round.** R465 read `noretry` (3 entries, 719 characters — the `minus2` triple with the retry clause
+rewritten to "do not retry it") at **134/134 = 100.00%** on the 134 held-out games at cap 50: the first plain
+100% in this record (no guard, no ledger), one game above the 133 frontier (`seen4`, `minus2`). Its own verdict
+left the standing default where it was — the seven-rule navigate block (`bank-51920731165-restore-navigate.json`,
+7 entries, 1,962 characters, `always-in`, cap 50) — for two reasons: the candidate has one draw behind it, and
+the incumbent's band (131-133 across R444/R448/R453) was measured in other dispatch windows. A default that moves
+on one draw is a default set by a draw. The decision needs the candidate, its parent and the incumbent in one
+window, each paired with its own control, because the control drifts 7-11 wins between dispatches while the
+treatments repeat (AUDIT 34.232).
+
+**Design.** Three parallel standalone 2-arm sweeps, `deepseek-flash`, `any-line`, cap 50, the same 134 held-out
+games, in one dispatch window. The dispatch is issued inside the 01:00-04:00 UTC peak band, so the paid step is
+held by `not_before=04:00` (waiting is runner minutes; peak tokens cost double):
+
+```
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-noretry.json --arms '["none","always-in"]' --parser any-line --max-steps 50 --not-before 04:00
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-minus2.json  --arms '["none","always-in"]' --parser any-line --max-steps 50 --not-before 04:00
+alf_dispatch.py --sweep true --rules .../bank-51920731165-restore-navigate.json   --arms '["none","always-in"]' --parser any-line --max-steps 50 --not-before 04:00
+```
+
+| arm | bank | entries | rendered chars | digest | sha256 | role |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| `noretry` | `bank-51920731165-navigate-noretry.json` | 3 | 719 | `ba30b15a…` | `34caf3fe…` | candidate |
+| `minus2` | `bank-51920731165-navigate-minus2.json` | 3 | 797 | `0e196c36…` | `2469af3b…` | parent |
+| `always-in` (incumbent) | `bank-51920731165-restore-navigate.json` | 7 | 1,962 | `aad3f57b…` | `2667c648…` | standing default |
+| `none` | - | 0 | 0 | - | - | control, one per sweep |
+
+The three banks are unchanged from the rounds that registered them (R465 `noretry`, R463 `minus2`, R444/R448
+incumbent); no new bank, no new test, four distinct prompts across six cells. The head-to-head between two
+treatments is a cross-sweep pairing by game: one `aggregate.py` join over the twelve treatment slices of the
+three sweeps with `--relabel` by input path (`always-in@noretry`, `always-in@minus2`, `always-in@seven`),
+134 games per arm, the same bootstrap (10,000 rounds, seed 20261120). It is named as a cross-dispatch pairing
+because the control's drift is what makes a delta against `none` a within-dispatch quantity while two treatments
+drove every game through the same model and harness.
+
+**Predictions.** ① All three sweeps validate and run clean: six cells over 134/134 games each, cap 50, `any-line`,
+zero guard, zero ledger; `noretry` 3 entries / 719 chars, `minus2` 3 / 797, incumbent 7 / 1,962 in every game.
+② `noretry` replicates at cap 50: at least 132/134, harm 0.00%.
+③ `minus2` wins at least 131/134 and the incumbent at least 130/134.
+④ Head-to-head in one join (same 134 games, paired by game): `noretry` wins at least as many as `minus2` and at
+least as many as the incumbent; the paired delta `noretry - incumbent` is at least 0pp with its 95% bootstrap CI
+lower bound at least -2.24pp (three games). **Decision rule:** the standing default moves to `noretry` iff ①-④
+hold; otherwise it stays the seven-rule block and the candidate is recorded as a same-window tie or loss.
+⑤ The three sweeps cost at most CNY 11 (forecast CNY 6.5-8.5).
+
+**Bounds.** ① At n = 134 the paired MDE is ~16pp against `none`; between two treatments it is set by their
+discordance, so a 1-3 game difference is inside the noise floor and the rule above is non-inferiority plus wins,
+not a significance claim. ② The three sweeps are three dispatches: each treatment is paired with its own control,
+and the head-to-head join prints its cross-dispatch relabels. ③ The incumbent's cap-50 reading has a standing
+band of 131-133 (R444/R448/R453); one draw can land 1-2 games below it. ④ Temperature zero is not bit-exact.
+⑤ The three sweeps share the provider limit and the same dispatch window.
+
+**Price.** Ceiling CNY 11; forecast CNY 6.5-8.5.
