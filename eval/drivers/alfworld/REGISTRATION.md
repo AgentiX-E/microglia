@@ -8030,3 +8030,70 @@ lexicographically: `nonav` first, `noretry` second, the incumbent stays if neith
 
 **Cost.** This round paid **CNY 10.8972** ($1.5135, 30,476 calls); cumulative success-record spend **CNY 403.1270**;
 cash including the R434 failed dispatch **CNY 405.9551**.
+
+
+# R468 — the default re-registration on a candidate-versus-incumbent margin: `nonav` / `noretry` / the incumbent in one window at cap 50 (registered 28 Dec 19:52 GMT+8, before the dispatch)
+
+**Why this round.** R466 put the candidate against the incumbent in one window and its registered rule was not met
+(`minus2` landed one game under its floor), so the default stayed. R466's adjudication recorded what a next attempt
+would have to look like: the rule must be stated on the candidate and the incumbent alone, as a non-inferiority
+margin, not on a third bank. R467 then read the leave-one-out on the `noretry` triple: entry 1 (the 86-character
+put/move fallback) is the whole pack - dropping it (`noput`, 2 entries, 629 chars) reads 81/134 with harm 9.45%
+(12/127) - while dropping either descriptive entry costs exactly one game (a `puttwo` lost at the 50-step cap):
+`nosearch` (2 / 546) and `nonav` (2 / 456) each read 133/134, head-to-head against the triple +0.75pp [0.00, 2.24],
+p = 0.7272. Both clear the R467 minimal-candidate rule (>= 133/134 and a CI lower bound of at least -2.24pp) and the
+shortest, `nonav` (2 entries, 456 characters, 36.6% shorter than the triple and 76.8% shorter than the incumbent),
+is the minimal candidate. The triple `noretry` (3 / 719) has read 134/134 three times (R465, R466, R467). The record
+now holds two candidates cheaper than the standing default and no registered rule that has been met to move it;
+this round states that rule and tests it.
+
+**Design.** Three parallel standalone 2-arm sweeps, `deepseek-flash`, `any-line`, cap 50, the same 134 held-out
+games, in one dispatch window, each with its own `none` control:
+
+```
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-noretry-nonav.json   --arms '["none","always-in"]' --parser any-line --max-steps 50
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-noretry.json         --arms '["none","always-in"]' --parser any-line --max-steps 50
+alf_dispatch.py --sweep true --rules .../bank-51920731165-restore-navigate.json         --arms '["none","always-in"]' --parser any-line --max-steps 50
+```
+
+| arm | bank | entries | rendered chars | digest | sha256 | role |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| `nonav` | `bank-51920731165-navigate-noretry-nonav.json` | 2 | 456 | `4feb641f…` | `88352107…` | first candidate, the R467 minimal candidate |
+| `noretry` | `bank-51920731165-navigate-noretry.json` | 3 | 719 | `ba30b15a…` | `34caf3fe…` | second candidate, the triple |
+| `incumbent` | `bank-51920731165-restore-navigate.json` | 7 | 1,962 | `aad3f57b…` | `2667c648…` | the standing default |
+| `none` | - | 0 | 0 | - | - | control, one per sweep |
+
+The head-to-head between a candidate and the incumbent is a cross-sweep pairing by game: one `aggregate.py` join
+over the twelve treatment slices of the three sweeps with `--relabel` by input path (`always-in@nonav`,
+`always-in@noretry`, `always-in@incumbent`), 134 games per arm, the same bootstrap (10,000 rounds, seed 20261120).
+No bank is built this round; the three registered banks are unchanged.
+
+**Decision rule (lexicographic, non-inferiority).** A candidate becomes the standing default iff **all** of:
+① the three sweeps validate and run clean - six cells over 134/134 games each, cap 50, `any-line`, zero guard, zero
+ledger, and the registered entry count and rendered characters (2 / 456, 3 / 719, 7 / 1,962) in every game;
+② the candidate reads at least 131/134 in its own sweep;
+③ the candidate-versus-incumbent paired delta in the join has a 95% bootstrap CI lower bound of at least -2.24pp
+(-3 games);
+④ the candidate's prompt tokens over the 134 treatment games are at least 5% below the incumbent's;
+⑤ the candidate's harm share is at most 1.5%.
+`nonav` is tested first; if it fails any clause, `noretry` is tested against the same five; if both fail, the
+seven-rule block stays the standing default. A candidate that clears all five becomes the standing default on the
+next commit, with the record's docs, glossary and matrix updated to say so.
+
+**Predictions.** ① All three sweeps validate and run clean: six cells over 134/134 games each, cap 50, `any-line`,
+zero guard, zero ledger; packs 2 / 456, 3 / 719, 7 / 1,962 in every game. ② `nonav` reads at least 132/134,
+`noretry` at least 132/134 (a fourth draw), and the incumbent lands in 130-133. ③ In the join, both candidate
+deltas against the incumbent have a 95% bootstrap CI lower bound of at least -2.24pp (non-inferior) - the rule's
+clause ③ holds for both candidates. ④ Prompt tokens over the 134 treatment games: `nonav` at least 8% below the
+incumbent and at least 2% below `noretry`. ⑤ Total cost at most CNY 10 (forecast CNY 7-9).
+
+**Bounds.** ① At n = 134 the paired MDE between two treatments is 2-4pp, set by their discordance (1-4 games in
+R466-R467); the rule is non-inferiority, not a significance claim, and a candidate-incumbent row that clears zero
+but not its own MDE is recorded `UNRESOLVED / resolved-null` by the matrix. ② Clause ④ reads treatment-only prompt
+tokens (the three `none` controls differ in length); the R466 bill-level reading was 7.02% over both arms for 719
+against 1,962 characters, so 456 against 1,962 can be read as a design check, not a new effect. ③ Temperature zero
+is not bit-exact. ④ Own `none` controls drifted 5 games inside the R466 window and 13 games inside the R467 window;
+all comparisons here are paired by game. ⑤ The three sweeps share the provider limit and one dispatch window, and
+the dispatch runs off-peak (before 01:00 UTC).
+
+**Price.** Ceiling CNY 10; forecast CNY 7-9.
