@@ -6659,3 +6659,14 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **R467_RECORD** - `poc-public-matrix-r467`: four leave-one-out cells (`lo-noretry-50`, `lo-noput-50`,
   `lo-nosearch-50`, `lo-nonav-50`) and three head-to-head rows (`noretry-vs-noput`, `noretry-vs-nosearch`,
   `noretry-vs-nonav`, suffix `-lo-headtohead`); 66 contrasts, QCRI 75/75.
+- **default re-registration (R468)** - the candidate-versus-incumbent gate that moved the standing default from
+  the seven-rule navigate block (7 entries, 1,962 chars) to `nonav` (2 entries, 456 chars): five clauses, clean
+  profile, candidate >= 131/134, candidate-versus-incumbent CI lower bound >= -2.24pp, prompt tokens >= 5% below
+  the incumbent, harm <= 1.5%, candidates tested lexicographically (`nonav` first, `noretry` second).
+- **the standing default on `nonav`** - from R468, `bank-51920731165-navigate-noretry-nonav.json` (2 entries, 456
+  rendered characters, digest `4feb641f…`) is the standing default: 132/134 in R468, non-inferior to the seven-rule
+  block (+0.75pp [-1.49, 2.99]) at 18.94% fewer prompt tokens; `noretry` (3 / 719) is the second candidate and the
+  seven-rule block the former default.
+- **R468_RECORD** - `poc-public-matrix-r468`: three cells (`reg-nonav-50`, `reg-noretry-50`, `reg-incumbent-50`) and
+  three head-to-head rows (`nonav-vs-incumbent`, `noretry-vs-incumbent`, `nonav-vs-noretry`, suffix
+  `-reg-headtohead`); 65 contrasts, QCRI 74/74.

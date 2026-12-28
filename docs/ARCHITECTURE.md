@@ -11573,3 +11573,17 @@ minimal-candidate rule is a two-clause gate: a two-entry bank qualifies iff it r
 head-to-head paired delta against the triple has a 95% bootstrap CI lower bound of at least -2.24pp (three games);
 when two banks qualify, the shortest is the minimal candidate. `measured-effects.json` carries 93 rows (seven
 added: four cells, three head-to-head pairs).
+
+
+## R468 - the default re-registration and the standing default on `nonav`
+
+Wiring: `ALFWORLD_R468_NONAV` / `_NORETRY` / `_INCUMBENT` / `_HEADTOHEAD` carry tokens `reg-nonav-50` /
+`reg-noretry-50` / `reg-incumbent-50` / `reg-headtohead` and suffixes `-reg-nonav-50` / `-reg-noretry-50` /
+`-reg-incumbent-50` / `-reg-headtohead`; `R468_RECORD` adds six contrasts (`poc-public-matrix-r468.json`: 9 arms /
+65 contrasts / 58 cards / QCRI 74/74 / noise 48/8/9 / 60/63 dimensions / gaps 0 / $31.1285 = CNY 224.1258 /
+429,600 calls). The decision rule is a five-clause gate written on the candidate and the incumbent alone: clean
+profile, candidate >= 131/134, candidate-versus-incumbent 95% CI lower bound >= -2.24pp, prompt tokens at least 5%
+below the incumbent, harm <= 1.5%; candidates are tested lexicographically and the first that clears all five
+becomes the standing default. **The standing default is now `nonav`** (`bank-51920731165-navigate-noretry-nonav.json`,
+2 entries, 456 rendered characters), with `noretry` (3 / 719) second and the seven-rule block (7 / 1,962) as the
+former default. `measured-effects.json` carries 99 rows (six added: three cells, three head-to-head pairs).

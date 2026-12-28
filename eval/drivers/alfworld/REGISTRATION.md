@@ -8097,3 +8097,82 @@ all comparisons here are paired by game. ⑤ The three sweeps share the provider
 the dispatch runs off-peak (before 01:00 UTC).
 
 **Price.** Ceiling CNY 10; forecast CNY 7-9.
+
+
+## R468 readback (three parallel sweeps: runs 52291391648 / 52291429507 / 52291478404, commit fa179070, 28 Dec 20:06->20:46 GMT+8) — `nonav` (2 entries, 456 characters) clears all five clauses and becomes the standing default: 132/134 with harm 0.80% (1/125), non-inferior to the seven-rule block (+0.75pp [-1.49, 2.99]) at 18.94% fewer prompt tokens; `noretry` reads 134/134 a fourth time and also clears all five (4/5 predictions confirmed)
+
+Three parallel standalone 2-arm sweeps under the pre-registration (`fa179070`, ci `52289192512` success 12:05:56 UTC),
+all success, no failed job, no training, no distillation, off-peak (dispatched 20:06-20:07 GMT+8 inside the off-peak
+band); **20,850 calls, $1.0190 = CNY 7.3368**; cache hit 91.84-92.18%, over the 134 held-out games (`deepseek-flash`,
+`any-line`, cap 50):
+
+| cell (entries / rendered chars) | wins | rate | paired delta vs own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `nonav` (2 / 456), first candidate | 132/134 | 98.51% | +43.28pp [34.33, 52.24] | 0.0 / 16.20pp | 59 / 1 | 0.80% (1/125) | 6,915 / $0.3403 (CNY 2.4502) |
+| `noretry` (3 / 719), second candidate | **134/134** | **100.00%** | +46.27pp [38.06, 55.22] | 0.0 / 16.46pp | 62 / 0 | 0.00% (0/126) | 6,858 / $0.3334 (CNY 2.4005) |
+| `incumbent` (7 / 1,962), standing default | 131/134 | 97.76% | +44.78pp [36.57, 53.73] | 0.0 / 16.46pp | 61 / 1 | 0.78% (1/128) | 7,077 / $0.3453 (CNY 2.4862) |
+
+Own `none` controls: 74/134 = 55.22% (`nonav`), 72/134 = 53.73% (`noretry`), 71/134 = 52.99% (`incumbent`). Every arm
+carries its registered entry count and rendered characters in 134/134 games (2 / 456, 3 / 719, 7 / 1,962) with zero
+guard and zero ledger fires. Head-to-head, one `aggregate.py` join over the twelve treatment slices with `--relabel`
+by input path (`always-in@nonav`, `always-in@noretry`, `always-in@incumbent`), 134 games per arm, same bootstrap
+(10,000 rounds, seed 20261120):
+
+| head-to-head (same 134 games) | wins | paired delta (95% CI) | p / MDE | discordant | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `nonav` vs `incumbent` | 132 vs 131 | +0.75pp [-1.49, 2.99] | 0.8022 / 3.62pp | 2 / 1 | 0.88% (1/113) |
+| `noretry` vs `incumbent` | 134 vs 131 | +2.24pp [0.00, 5.22] | 0.0894 / 3.62pp | 3 / 0 | 0.00% (0/103) |
+| `nonav` vs `noretry` | 132 vs 134 | -1.49pp [-3.73, 0.00] | 0.2674 / 2.96pp | 0 / 2 | 3.92% (2/51) |
+
+By kind (cell vs own none): `nonav` clean 31/31 vs 15/31, put 24/24 vs 6/24, heat 23/23 vs 17/23, cool 21/21 vs 9/21,
+examine 17/18 vs 17/18, puttwo 16/17 vs 10/17; `noretry` clean 31/31 vs 15/31, put 24/24 vs 7/24, heat 23/23 vs 18/23,
+cool 21/21 vs 9/21, examine 18/18 vs 18/18, puttwo 17/17 vs 5/17; `incumbent` clean 31/31 vs 12/31, put 24/24 vs 7/24,
+heat 21/23 vs 15/23, cool 21/21 vs 11/21, examine 18/18 vs 17/18, puttwo 16/17 vs 9/17. Strata (hard / easy): `nonav`
+59/60 vs 0/60 and 73/74 vs 74/74; `noretry` 62/62 vs 0/62 and 72/72 vs 72/72; `incumbent` 61/63 vs 0/63 and 70/71 vs
+71/71. Budget-exhausted games: 2 vs 60; 0 vs 62; 3 vs 63. Rumination per game: 3.60 (0 heavy) vs 10.98 (10); 3.54 (0)
+vs 11.17 (16); 3.75 (0) vs 12.09 (16). Refusals per call: 0.1146 vs 0.2311; 0.0953 vs 0.2279; 0.1327 vs 0.2230.
+Recovered actions: 54 vs 288; 44 vs 267; 50 vs 134. Mean steps per game: 15.75 vs 35.85; 15.43 vs 35.75; 16.87 vs
+35.95. Prompt tokens over the 134 treatment games: **4,562,548** (`nonav`, 2,161 per call), 4,575,482 (`noretry`,
+2,214 per call), 5,628,594 (`incumbent`, 2,490 per call) - `nonav` costs **18.94%** fewer prompt tokens than the
+incumbent across the 134 games (and 2.4% fewer per call than `noretry`, though it made 44 more calls, so its 134-game
+total is only 0.28% below the triple's).
+
+**Predictions, graded (4/5 confirmed).** 1 **confirmed**: all three sweeps validated and ran clean - six cells over
+134/134 games each, cap 50, `any-line`, zero guard, zero ledger, packs 2 / 456, 3 / 719, 7 / 1,962 in every game. 2
+**confirmed**: `nonav` 132 >= 132, `noretry` 134 (a fourth draw of 134/134), the incumbent 131 inside 130-133. 3
+**confirmed**: both candidate deltas against the incumbent have a CI lower bound of at least -2.24pp (`nonav` -1.49pp,
+`noretry` +0.00pp). 4 **refuted in its second clause**: `nonav` is 18.94% below the incumbent (>= 8% holds), but it is
+0.28% below `noretry` over the 134 treatment games, not >= 2% - the two packs differ by one 263-character entry and
+`nonav` made 44 more calls; per call the gap is 2.4% (2,161 against 2,214), so the clause was on the wrong unit and
+the pack still costs less per call. 5 **confirmed**: CNY 7.3368 <= 10, inside the CNY 7-9 forecast.
+
+**Adjudication.** ① **`nonav` clears all five clauses and becomes the standing default.** Clause ① clean: six cells,
+134/134 games each, packs correct, zero guard, zero ledger. ② `nonav` reads 132/134 >= 131. ③ `nonav` versus the
+incumbent is +0.75pp [-1.49, 2.99], lower bound -1.49pp >= -2.24pp: non-inferior on the registered margin (2 games
+won to 1 lost, 3 discordant of 134). ④ prompt tokens 4,562,548 against 5,628,594 = **18.94% below** >= 5%. ⑤ harm
+0.80% (1/125) <= 1.5%. `noretry` also clears all five (134/134, +2.24pp [0.00, 5.22], -18.71% prompt tokens, harm
+0.00%), but the rule is lexicographic and `nonav` is tested first; the record now names **`nonav` (2 entries, 456
+characters, 36.6% shorter than the triple, 76.8% shorter than the seven-rule block) as the standing default**, with
+the triple `noretry` as the second candidate and the seven-rule block as the former default. ② **The default move is
+a non-inferiority decision, not a superiority one.** `nonav` beat the incumbent 2 games and lost 1; at 3 discordant
+games the paired MDE is 3.62pp, so the matrix records the candidate-incumbent row `UNRESOLVED / resolved-null`. The
+claim is the rule's: `nonav` is no worse than the seven-rule block on the registered margin while costing 18.94% fewer
+prompt tokens and 1.12 fewer steps a game (15.75 against 16.87), at 0.1146 against 0.1327 refusals per call - a
+smaller pack that holds the frontier. ③
+**The one game `nonav` loses to the triple is the same `puttwo` at the 50-step cap** (16/17 against 17/17) and the
+one game `nonav` loses to the incumbent is an `examine` game (17/18 against 18/18, the same 1 harm in its own
+comparison); `noretry` is the only cell at 134/134 and it has now read 134/134 four times (R465, R466, R467, R468) in
+four dispatch windows. ④ **The incumbent reads 131/134.** Its standing band is 131-133 (R443 133, R444 133, R448 133,
+R466 132, R467 132, R468 131) - the lower edge of the band, still inside it. ⑤ **The within-window control spread is
+3 games** (71, 72, 74) - one of the narrower windows on record, so the three cells are compared inside one window.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R468 prereg `fa179070` -> ci `52289192512` success 12:05:56 UTC | **done** | — | CNY 0 |
+| R468 three parallel sweeps (runs `52291391648` / `52291429507` / `52291478404`), off-peak | **done** 12:46:58 UTC | — | CNY 7.3368 |
+| R468 readback + default move to `nonav` + matrix r468 + tests + gate + four external docs | **done** this round | — | CNY 0 |
+| P2 nl2charts external host arm (product side zero coupling) | open, not scheduled | 0.5-1 day | CNY 10-40 |
+| Second split generalisation (needs a train-distilled bank) | open, structurally blocked | 2+ days | CNY 50+ |
+
+**Cost.** This round paid **CNY 7.3368** ($1.0190, 20,850 calls); cumulative success-record spend **CNY 410.4638**;
+cash including the R434 failed dispatch **CNY 413.2919**.

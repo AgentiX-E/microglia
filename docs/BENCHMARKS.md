@@ -4028,3 +4028,36 @@ Both two-entry banks clear the registered rule (>= 133/134 and CI lower bound >=
 `nonav` (456 chars, 36.6% shorter than the triple and 76.8% shorter than the seven-rule default), is named the
 minimal candidate for the default registration. `poc-public-matrix-r467.json` (9 arms / 66 contrasts / 59 cards /
 QCRI 75/75 / $31.8665 = CNY 229.4393 / 443,811 calls); `measured-effects.json` 93 rows.
+
+
+## R468 - the default re-registration: `nonav` (2 entries, 456 characters) becomes the standing default at 132/134, non-inferior to the seven-rule block with 18.94% fewer prompt tokens
+
+Three parallel 2-arm sweeps in one dispatch window on the 134 held-out games (`deepseek-flash`, `any-line`, cap 50,
+off-peak, no training; pre-registration `fa179070`, CI `52289192512`, runs `52291391648` / `52291429507` /
+`52291478404`, 20,850 calls, $1.0190 = CNY 7.3368):
+
+| cell (entries / chars) | wins | rate | delta vs own none (95% CI) | p / MDE | discordant | harm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `nonav` (2 / 456), first candidate | 132 / 134 | 98.51% | +43.28pp [34.33, 52.24] | 0.0 / 16.20pp | 59 / 1 | 0.80% (1/125) |
+| `noretry` (3 / 719), second candidate | **134 / 134** | **100.00%** | +46.27pp [38.06, 55.22] | 0.0 / 16.46pp | 62 / 0 | 0.00% (0/126) |
+| `incumbent` (7 / 1,962), standing default | 131 / 134 | 97.76% | +44.78pp [36.57, 53.73] | 0.0 / 16.46pp | 61 / 1 | 0.78% (1/128) |
+
+Own `none` controls 74 / 72 / 71. Head-to-head join over the twelve treatment slices (`--relabel` by input path,
+134 games per arm, same bootstrap seed 20261120):
+
+| head-to-head | wins | paired delta (95% CI) | p / MDE | discordant | harm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `nonav` vs `incumbent` | 132 vs 131 | +0.75pp [-1.49, 2.99] | 0.8022 / 3.62pp | 2 / 1 | 0.88% (1/113) |
+| `noretry` vs `incumbent` | 134 vs 131 | +2.24pp [0.00, 5.22] | 0.0894 / 3.62pp | 3 / 0 | 0.00% (0/103) |
+| `nonav` vs `noretry` | 132 vs 134 | -1.49pp [-3.73, 0.00] | 0.2674 / 2.96pp | 0 / 2 | 3.92% (2/51) |
+
+Prompt tokens over the 134 treatment games: 4,562,548 (`nonav`, 2,161 per call), 4,575,482 (`noretry`), 5,628,594
+(`incumbent`, 2,490 per call) - `nonav` is 18.94% below the incumbent and 0.28% below the triple over the games
+(2.4% fewer per call, with 44 more calls). Steps a game 15.75 / 15.43 / 16.87; budget-exhausted 2 / 0 / 3; rumination
+3.60 / 3.54 / 3.75 (0 heavy each); refusals per call 0.1146 / 0.0953 / 0.1327. `nonav` clears all five clauses of the
+registered rule (clean, >= 131/134, CI lower bound >= -2.24pp, prompt tokens >= 5% below the incumbent, harm <=
+1.5%) and, tested first in a lexicographic order, becomes the **standing default**. 4/5 predictions confirmed (the
+clause that `nonav` is >= 2% below `noretry` over the 134 treatment games was refuted at 0.28%). Both candidate
+versus-incumbent rows are `UNRESOLVED / resolved-null` in the matrix (delta inside its own 3.62pp MDE).
+`poc-public-matrix-r468.json` (9 arms / 65 contrasts / 58 cards / QCRI 74/74 / $31.1285 = CNY 224.1258 / 429,600
+calls); `measured-effects.json` 99 rows.

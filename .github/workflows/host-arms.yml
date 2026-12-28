@@ -619,6 +619,18 @@ jobs:
           grep -qF 'alfworld/noretry-vs-nonav@deepseek-flash-lo-headtohead delta=0.75pp [0.00, 2.24] p=0.7272 mde=2.09pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r467.txt"
           pnpm microglia eval --record poc-public-matrix-r467 | tee "$RUNNER_TEMP/eval-r467.txt"
           grep -qF '[eval] poc-public-matrix-r467 lanes=9 arms=9 contrasts=66 cards=59 qcri=75/75 cost=$31.8665 (CNY 229.4393) calls=443811' "$RUNNER_TEMP/eval-r467.txt"
+          # R468: the default re-registration on a candidate-versus-incumbent margin at cap 50.
+          pnpm eval:public-matrix -- --check --record poc-public-matrix-r468
+          pnpm eval:public-matrix -- --record poc-public-matrix-r468 | tee "$RUNNER_TEMP/matrix-r468.txt"
+          grep -qF '[matrix] poc-public-matrix-r468 arms=9 contrasts=65 qcri=74/74 noise=48/8/9 dimensions=60/63 gaps=0 cost=$31.1285 (CNY 224.1258) calls=429600' "$RUNNER_TEMP/matrix-r468.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-reg-nonav-50 delta=43.28pp [34.33, 52.24] p=0.0000 mde=16.20pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r468.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-reg-noretry-50 delta=46.27pp [38.06, 55.22] p=0.0000 mde=16.46pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r468.txt"
+          grep -qF 'alfworld/anyline-vs-none-anyline@deepseek-flash-reg-incumbent-50 delta=44.78pp [36.57, 53.73] p=0.0000 mde=16.46pp BENEFIT noise=significant' "$RUNNER_TEMP/matrix-r468.txt"
+          grep -qF 'alfworld/nonav-vs-incumbent@deepseek-flash-reg-headtohead delta=0.75pp [-1.49, 2.99] p=0.8022 mde=3.62pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r468.txt"
+          grep -qF 'alfworld/noretry-vs-incumbent@deepseek-flash-reg-headtohead delta=2.24pp [0.00, 5.22] p=0.0894 mde=3.62pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r468.txt"
+          grep -qF 'alfworld/nonav-vs-noretry@deepseek-flash-reg-headtohead delta=-1.49pp [-3.73, 0.00] p=0.2674 mde=2.96pp UNRESOLVED noise=resolved-null' "$RUNNER_TEMP/matrix-r468.txt"
+          pnpm microglia eval --record poc-public-matrix-r468 | tee "$RUNNER_TEMP/eval-r468.txt"
+          grep -qF '[eval] poc-public-matrix-r468 lanes=9 arms=9 contrasts=65 cards=58 qcri=74/74 cost=$31.1285 (CNY 224.1258) calls=429600' "$RUNNER_TEMP/eval-r468.txt"
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-judgebench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-rm-bench-r381
           pnpm eval:lane-dispatch -- --check --record poc-lane-dispatch-swe-bench-pro-v2-r381
