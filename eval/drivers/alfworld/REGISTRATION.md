@@ -7881,3 +7881,62 @@ the frontier at lower prompt cost.
 
 **Cost.** This round paid **CNY 7.4995** ($1.0416, 21,212 calls); cumulative success-record spend **CNY 392.2298**;
 cash including the R434 failed dispatch **CNY 395.0579**.
+
+
+# R467 — leaving one entry out of the `noretry` triple: does a two-entry block hold the cap-50 frontier? (registered 28 Dec 15:55 GMT+8, before the dispatch)
+
+**Why this round.** R465 and R466 read the `noretry` triple (3 entries, 719 characters, digest `ba30b15a`) at
+**134/134 = 100.00%** at cap 50 on two independent draws in two dispatch windows, harm 0.00% (0/126) both times,
+and R466 paired it with the standing seven-rule block in one window: a tie on accuracy (134 against 132,
++1.49pp [0.00, 3.73], p = 0.2678) with **7.02% fewer prompt tokens** (16,715,860 against 17,978,244) and 63.4%
+fewer characters. The block's cost is paid on every call, so the next question is what the shortest block that
+holds the frontier is: which of the three entries carries the result, and does a two-entry pack (456-629
+characters) still read 131-134? R159 said the harm a pack does is prescription; entry 1 (the put/move fallback,
+86 characters) is the only prescription left, and the put and puttwo kinds are the two the triple fixes most
+(24/24 and 17/17 against 3/24 and 6/17 for `none`).
+
+**Design.** Four parallel standalone 2-arm sweeps, `deepseek-flash`, `any-line`, cap 50, the same 134 held-out
+games, in one dispatch window, each with its own `none` control. The dispatch is issued inside the 06:00-10:00
+UTC peak band, so the paid step is held by `not_before=10:00` (waiting is runner minutes; peak tokens cost
+double):
+
+```
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-noretry.json          --arms '["none","always-in"]' --parser any-line --max-steps 50 --not-before 10:00
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-noretry-noput.json    --arms '["none","always-in"]' --parser any-line --max-steps 50 --not-before 10:00
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-noretry-nosearch.json --arms '["none","always-in"]' --parser any-line --max-steps 50 --not-before 10:00
+alf_dispatch.py --sweep true --rules .../bank-51920731165-navigate-noretry-nonav.json    --arms '["none","always-in"]' --parser any-line --max-steps 50 --not-before 10:00
+```
+
+| arm | bank | entries | rendered chars | digest | sha256 | role |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| `noretry` | `bank-51920731165-navigate-noretry.json` | 3 | 719 | `ba30b15a…` | `34caf3fe…` | parent, third draw |
+| `noput` | `bank-51920731165-navigate-noretry-noput.json` | 2 | 629 | `40b2c64e…` | `2580c685…` | leave-one-out: entry 1 removed (put/move fallback) |
+| `nosearch` | `bank-51920731165-navigate-noretry-nosearch.json` | 2 | 546 | `89bd13a6…` | `688ab6e9…` | leave-one-out: entry 2 removed (search order) |
+| `nonav` | `bank-51920731165-navigate-noretry-nonav.json` | 2 | 456 | `4feb641f…` | `88352107…` | leave-one-out: entry 3 removed (navigation) |
+| `none` | - | 0 | 0 | - | - | control, one per sweep |
+
+Each leave-one-out bank keeps the two remaining entries byte for byte (pinned by `NoretryLeaveOneOutTest`,
+four tests), records `dropped_position` / `dropped_votes` / `parent_sha256` / `registration: R467`. The
+head-to-head between two treatments is a cross-sweep pairing by game: one `aggregate.py` join over the
+sixteen treatment slices of the four sweeps with `--relabel` by input path (`always-in@noretry`,
+`always-in@noput`, `always-in@nosearch`, `always-in@nonav`), 134 games per arm, the same bootstrap (10,000
+rounds, seed 20261120).
+
+**Predictions.** ① All four sweeps validate and run clean: eight cells over 134/134 games each, cap 50,
+`any-line`, zero guard, zero ledger; `noretry` 3 / 719, `noput` 2 / 629, `nosearch` 2 / 546, `nonav` 2 / 456 in
+every game. ② `noretry` replicates a third time: at least 132/134, harm at most 1.0%. ③ `noput` loses games:
+at most 130/134 - the put/move fallback is the load-bearing entry (put 24/24 and puttwo 17/17 in the triple).
+④ `nosearch` and `nonav` each read at least 131/134. ⑤ Total cost at most CNY 11 (forecast CNY 8.5-10.5).
+**Decision rule:** a two-entry bank is named the minimal candidate for a later default registration iff it reads
+at least 133/134 and its head-to-head paired delta against `noretry` in the same join has a 95% bootstrap CI
+lower bound of at least -3 games (-2.24pp); otherwise the triple stays the candidate and the best two-entry bank
+is recorded as a cost variant.
+
+**Bounds.** ① At n = 134 the paired MDE is ~16pp against `none`; between two treatments it is set by their
+discordance (2-4 games in R466, so 3-4pp), so the rule above is non-inferiority, not a significance claim. ②
+The four sweeps are four dispatches: each treatment is paired with its own control, and the join prints its
+cross-dispatch relabels. ③ An entry-level effect can be masked by kind size: put-kind is 24/134 games and
+puttwo 17/134, so a real fall in the put/move fallback shows up as a 1-6 game difference. ④ Temperature zero
+is not bit-exact. ⑤ The four sweeps share the provider limit and the same dispatch window.
+
+**Price.** Ceiling CNY 11; forecast CNY 8.5-10.5.

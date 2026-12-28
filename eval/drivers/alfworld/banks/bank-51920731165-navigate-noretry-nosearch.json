@@ -1,0 +1,25 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "If a put action fails, do not retry it; use \"move <object> to <location>\" to place it.",
+      "votes": 22
+    },
+    {
+      "text": "If navigation commands like \"go to <location>\" produce no response, do not repeat them blindly; verify your current location with \"look\" and use the observed facing/adjacency information to choose a reachable target or rephrase the movement before continuing.",
+      "votes": 2
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "dropped_position": 2,
+    "dropped_votes": 12,
+    "kind": "R467 leave-one-out: the R465 noretry triple with entry 2 removed (search order); entries 1 and 3 byte for byte",
+    "note": "R467 leave-one-out on the R465 noretry triple: the search-order rule dropped. The two remaining entries are byte for byte the noretry entries.",
+    "parent": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+    "parent_entries": 3,
+    "parent_sha256": "34caf3febc49632de6bc331e4110df9876ed977c62cd3ca3ece309c6dfe5799d",
+    "registration": "R467"
+  }
+}

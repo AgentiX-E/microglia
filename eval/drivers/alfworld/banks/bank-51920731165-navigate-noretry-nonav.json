@@ -1,0 +1,25 @@
+{
+  "cap": 20,
+  "entries": [
+    {
+      "text": "If a put action fails, do not retry it; use \"move <object> to <location>\" to place it.",
+      "votes": 22
+    },
+    {
+      "text": "To solve a task, first identify the target object and the tool (e.g., desklamp) needed, then search likely locations for the target object before searching for the tool.",
+      "votes": 12
+    }
+  ],
+  "identity": "substring",
+  "schema": "microglia.alfworld-bank/1",
+  "source": {
+    "dropped_position": 3,
+    "dropped_votes": 2,
+    "kind": "R467 leave-one-out: the R465 noretry triple with entry 3 removed (navigation); entries 1-2 byte for byte",
+    "note": "R467 leave-one-out on the R465 noretry triple: the navigation rule dropped. The two remaining entries are byte for byte the noretry entries.",
+    "parent": "eval/drivers/alfworld/banks/bank-51920731165-navigate-noretry.json",
+    "parent_entries": 3,
+    "parent_sha256": "34caf3febc49632de6bc331e4110df9876ed977c62cd3ca3ece309c6dfe5799d",
+    "registration": "R467"
+  }
+}

@@ -1998,5 +1998,64 @@ class NoRetryTest(unittest.TestCase):
         self.assertIn("retry clause", source["kind"])
 
 
+class NoretryLeaveOneOutTest(unittest.TestCase):
+    """R467: the three two-entry leave-one-out banks of the R465 noretry triple.
+
+    Each drops one entry and keeps the other two byte for byte. The triple is the best plain cell in the
+    record (134/134 at cap 50 on two draws, harm 0.00% both), so the question is which entry carries the
+    result and whether a shorter pack holds it at lower prompt cost. Render 719 -> 629 (noput), 546
+    (nosearch), 456 (nonav).
+    """
+
+    NORETRY = "bank-51920731165-navigate-noretry.json"
+    SPECS = (
+        ("bank-51920731165-navigate-noretry-noput.json", 1, [1, 2], 629, "40b2c64e"),
+        ("bank-51920731165-navigate-noretry-nosearch.json", 2, [0, 2], 546, "89bd13a6"),
+        ("bank-51920731165-navigate-noretry-nonav.json", 3, [0, 1], 456, "4feb641f"),
+    )
+
+    def test_each_bank_validates_and_keeps_the_other_two_entries_byte_for_byte(self):
+        parent = payload_of(self.NORETRY)["entries"]
+        for name, dropped, keep, _, _ in self.SPECS:
+            payload = payload_of(name)
+            self.assertEqual(distill.validate_bank(payload), [], name)
+            entries = payload["entries"]
+            self.assertEqual(len(entries), 2, name)
+            self.assertEqual(payload["cap"], 20, name)
+            self.assertEqual(entries, [parent[i] for i in keep], name)
+            self.assertNotIn(parent[dropped - 1]["text"], [entry["text"] for entry in entries], name)
+
+    def test_each_bank_renders_the_registered_size_and_digest(self):
+        for name, _, _, render, digest in self.SPECS:
+            texts = [entry["text"] for entry in payload_of(name)["entries"]]
+            self.assertEqual(len(driver.render_pack(texts)), render, name)
+            self.assertEqual(driver.bank_digest_of(texts, [[] for _ in texts])[:8], digest, name)
+        texts = [entry["text"] for entry in payload_of(self.NORETRY)["entries"]]
+        digests = {driver.bank_digest_of(texts, [[] for _ in texts])[:8]}
+        for name, _, _, _, digest in self.SPECS:
+            self.assertNotIn(digest, digests, name)
+
+    def test_each_bank_records_the_dropped_entry_and_its_parent(self):
+        parent_sha = hashlib.sha256((BANKS / self.NORETRY).read_bytes()).hexdigest()
+        parent_votes = [entry["votes"] for entry in payload_of(self.NORETRY)["entries"]]
+        for name, dropped, _, _, _ in self.SPECS:
+            source = payload_of(name)["source"]
+            self.assertEqual(source["registration"], "R467", name)
+            self.assertEqual(source["parent"], f"eval/drivers/alfworld/banks/{self.NORETRY}", name)
+            self.assertEqual(source["parent_entries"], 3, name)
+            self.assertEqual(source["parent_sha256"], parent_sha, name)
+            self.assertEqual(source["dropped_position"], dropped, name)
+            self.assertEqual(source["dropped_votes"], parent_votes[dropped - 1], name)
+            self.assertIn("leave-one-out", source["kind"], name)
+
+    def test_the_three_banks_are_distinct_and_tile_the_triple(self):
+        texts = {}
+        for name, _, _, _, _ in self.SPECS:
+            texts[name] = [entry["text"] for entry in payload_of(name)["entries"]]
+        self.assertEqual(len({tuple(v) for v in texts.values()}), 3)
+        union = {text for value in texts.values() for text in value}
+        self.assertEqual(union, {entry["text"] for entry in payload_of(self.NORETRY)["entries"]})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
