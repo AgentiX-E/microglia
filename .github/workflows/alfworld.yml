@@ -116,9 +116,9 @@ on:
         required: false
         default: ''
       split:
-        description: 'corpus section to drive: eval_out_of_distribution (134), eval_in_distribution (140) or train'
+        description: 'corpus section to drive: eval_out_of_distribution (134), eval_in_distribution (140) or train; empty is each job''s own default (held-out for a sweep or a calibration, valid_seen for the training pass)'
         required: false
-        default: 'eval_out_of_distribution'
+        default: ''
       split_games:
         description: 'games the named section publishes; must match it, because the join tiles to this number'
         required: false
@@ -612,6 +612,11 @@ jobs:
           # the default model and swept on `deepseek-v4-pro` would distil a bank from one model's trajectories
           # and read it on another's, with every artefact naming the same model (R429).
           ALFWORLD_MODEL: ${{ inputs.backbone }}
+          # R469: the training pass defaults to `valid_seen` as it always has, and honours a named section. A
+          # bank distilled from `train` is the only way to score a distilled bank on `valid_seen`: the guard
+          # refuses a bank on the section its provenance names, so a train-grown bank is the one that can be
+          # read on the held-out 140 without a leak.
+          TRAIN_SPLIT: ${{ inputs.split }}
         run: |
           set -euo pipefail
           if [ -z "${DEEPSEEK_API_KEY}" ]; then
@@ -629,7 +634,7 @@ jobs:
           # paid for and can be continued with `--resume`; the retry inside `chat()` usually stops it being
           # killed at all.
           python eval/drivers/alfworld/agent.py \
-            --arm none --policy model --split eval_in_distribution \
+            --arm none --policy model --split "${TRAIN_SPLIT:-eval_in_distribution}" \
             --games "${TRAIN}" --shard "${SHARD}/4" \
             --record-transcripts --out "$RUNNER_TEMP/train-${SHARD}.json" \
             | tee "$RUNNER_TEMP/train-${SHARD}.log"

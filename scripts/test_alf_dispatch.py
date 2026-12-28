@@ -389,6 +389,43 @@ class PayloadTest(unittest.TestCase):
         self.assertIn("+", str(caught.exception))
 
 
+class TrainSplitWorkflowTest(unittest.TestCase):
+    """R469: the training pass can be pointed at another section, and no job inherits a stale default.
+
+    The `split` input used to default to the held-out section, so a training pass that named no section still
+    got `valid_seen` because the workflow hard-coded it. R469 moves the default out of the input and into the
+    job: a sweep or a calibration still reads the held-out section, and the training pass still reads
+    `valid_seen` unless a dispatch names `train`.
+    """
+
+    def setUp(self):
+        self.workflow = (
+            Path(__file__).resolve().parent.parent / ".github" / "workflows" / "alfworld.yml"
+        ).read_text(encoding="utf-8")
+
+    def test_the_split_input_leaves_the_default_to_each_job(self):
+        block = self.workflow.split("      split:\n", 1)[1].split("      split_games:", 1)[0]
+        self.assertIn("default: ''", block)
+        self.assertNotIn("default: 'eval_out_of_distribution'", block)
+
+    def test_the_training_pass_defaults_to_valid_seen_and_honours_a_named_section(self):
+        self.assertIn("TRAIN_SPLIT: ${{ inputs.split }}", self.workflow)
+        self.assertIn('--split "${TRAIN_SPLIT:-eval_in_distribution}"', self.workflow)
+        self.assertNotIn("--split eval_in_distribution", self.workflow)
+
+    def test_a_sweep_and_a_calibration_still_default_to_the_held_out_section(self):
+        self.assertEqual(self.workflow.count('SPLIT="${SPLIT:-eval_out_of_distribution}"'), 1)
+        self.assertIn('args+=(--split "${SPLIT:-eval_out_of_distribution}")', self.workflow)
+
+    def test_a_train_pass_dispatch_carries_the_section_and_its_published_size(self):
+        inputs = lane.payload(arguments("--train", "140", "--split", "train"))
+        self.assertEqual(inputs["split"], "train")
+        self.assertEqual(inputs["split_games"], "3553")
+        # A dispatch that names no section still sends none, so the workflow's own default decides.
+        plain = lane.payload(arguments("--train", "140"))
+        self.assertNotIn("split", plain)
+
+
 class SeedPathTest(unittest.TestCase):
     """`--distill-seed` is resolved against the checkout the workflow runs from, like `--rules`."""
 

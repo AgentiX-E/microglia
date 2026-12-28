@@ -8176,3 +8176,76 @@ R466 132, R467 132, R468 131) - the lower edge of the band, still inside it. ⑤
 
 **Cost.** This round paid **CNY 7.3368** ($1.0190, 20,850 calls); cumulative success-record spend **CNY 410.4638**;
 cash including the R434 failed dispatch **CNY 413.2919**.
+
+
+# R469 — the second-split generalisation: a bank distilled from `train` alone, scored on `eval_in_distribution` (valid_seen, 140 games) and cross-checked on the held-out 134 (registered 28 Dec 21:58 GMT+8, before the dispatch)
+
+**Why this round.** Every scored number in this lane was read on `eval_out_of_distribution` (134 games), and every
+rule text that moved them was distilled from or edited against `eval_in_distribution` (valid_seen, 140 games): the
+seven-rule block comes from the R430/R442 valid_seen distillation and the R463 edits, `noretry` from R465, `nonav`
+from R467. The lane's own provenance guard knows this: a distilled bank may not be scored on the section its
+provenance names (`source.train_split`), so for a bank born on valid_seen there is exactly one section left to
+score, the held-out 134. That is why R451's second-split sweep was refused at zero cost, and why "second split
+generalisation" has read as structurally blocked since: a second split needs a bank that never saw it, and the
+only section that can grow one without touching either evaluation section is `train` (3,553 games).  That
+section is 25 times larger than valid_seen, so the obstacle has been its price, not its existence. This round
+pays the smallest version of it: a documented 140-game training pass on `train` (the same budget ExpeL spends on
+valid_seen), the same distillation prompt, and two sweeps.
+
+**Design.** Three paid dispatches, one bank:
+
+1. **Training pass on `train`.** `alf_dispatch.py --train 140 --split train` drives the first 140 games of the
+   `train` section, in the installed environment's own order, four shards of 35, arm `none`, `record-transcripts`,
+   `deepseek-flash`, cap 50, off-peak. The workflow's training job previously hard-coded
+   `--split eval_in_distribution`; R469 makes it read the dispatch (`--split "${TRAIN_SPLIT:-eval_in_distribution}"`)
+   and moves the `split` input's default out of the input into each job (a sweep or a calibration still defaults to
+   the held-out section). No other job moves.
+2. **Distillation.** The same `distill.py` call the valid_seen pass uses (`--cap 20 --critique-num 8`, no contrast,
+   no kinds filter, no seed), reading that run's four slices, `--expect-games 140`. The bank it writes carries
+   `source.train_split = "train"` and `source.episodes` = the wins.
+3. **Two parallel 2-arm sweeps** with that bank, `deepseek-flash`, `any-line`, cap 50, one dispatch window,
+   each with its own `none` control:
+
+```
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-<run>-train.json \
+  --split eval_in_distribution --arms '["none","always-in"]' --parser any-line --max-steps 50
+alf_dispatch.py --sweep true --rules eval/drivers/alfworld/banks/bank-<run>-train.json \
+  --arms '["none","always-in"]' --parser any-line --max-steps 50
+```
+
+The first scores the train-grown bank on the 140-game `eval_in_distribution` section it never saw (the second
+split); the second scores the same bank on the 134-game held-out section, the board the standing default `nonav`
+reads 132/134 on. The guard allows both because the bank's provenance names `train`. The hand-edited incumbent
+and `nonav` carry no `train_split` (they were edited, not written by `distill.py`), so the guard would not stop a
+sweep of them on `eval_in_distribution`; their text is a function of the valid_seen distillation and this round
+does not score them there — recorded rather than relied on. No rule text is edited from the results and the
+standing default is not moved by them: this round asks whether experience grown on `train` transfers, not which
+bank holds the held-out board.
+
+**Decision rule (generalisation claim).** "Cross-split generalisation established" iff **all** of:
+① the training pass, the distillation and both sweeps validate and run clean — 140/140 games in the training
+pass, the bank carries `source.train_split = "train"` and `episodes` equal to the training wins, and both sweeps
+cover their whole section (140/140 and 134/134) at cap 50, `any-line`, zero guard, zero ledger;
+② on `eval_in_distribution`, the train-distilled bank beats its own `none` control by at least +15pp with a 95%
+paired bootstrap CI that excludes zero;
+③ on the held-out 134, the same bank reads at least 110/134 and beats its own `none` control by at least +20pp
+with a 95% CI that excludes zero.
+If ① holds and any of ②/③ fails, the round is recorded as a refuted headline with the reading it did produce
+(which section the rule content does not carry to), not as partial support.
+
+**Predictions.** ① Clean profile: training pass 140/140 (four shards of 35), bank `train_split = "train"`,
+sweeps 140/140 and 134/134, zero guard, zero ledger. ② `eval_in_distribution`: the train-grown bank beats `none`
+by at least +15pp, CI excluding zero. ③ Held-out 134: the train-grown bank reads at least 110/134 and beats
+`none` by at least +20pp, CI excluding zero. ④ The distillation yields 1-8 entries and at most 1,500 rendered
+characters. ⑤ Total cost at most CNY 12 (forecast CNY 7-9).
+
+**Bounds.** ① The training pass is 140 of 3,553 train games — the first 140 in the environment's order, not a
+random sample — so a bank grown from them is one draw of a train sentence, not an average over the section; a
+result is about those 140 games' vocabulary, and the record says so. ② At 140 games the paired MDE of a
+comparison with 5-15 discordant games is 4-8pp; the +15pp and +20pp floors are above it. ③ `eval_in_distribution`
+has never been scored in this lane, so no standing band exists for its `none` control; the within-window `none`
+is the only control. ④ Temperature zero is not bit-exact. ⑤ Both sweeps share one dispatch window and must be
+dispatched off-peak; the training pass is paid at its own dispatch, also off-peak.
+
+**Price.** Ceiling CNY 12; forecast CNY 7-9 (training pass ~CNY 2.1, distillation ~CNY 0.1, the two sweeps
+~CNY 2.5 each).
