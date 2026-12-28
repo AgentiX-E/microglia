@@ -11626,4 +11626,5 @@ read the repository at all: the tarball a consumer installs.
 - `.github/workflows/release.yml` is dispatch-only and defaults to a dry run. A publish requires
   `dry_run=false` and `confirm=publish-0.3.0`, authenticates with `secrets.NPM_TOKEN` inside the
   `npm` environment with `id-token: write`, and publishes in dependency order sdk -> ui -> server.
-  No push trigger exists, so a merge cannot publish.
+  No push trigger exists, so a merge cannot publish, and the pack job refuses to run until the
+  `ci` workflow has a successful run on the same commit.

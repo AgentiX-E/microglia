@@ -138,13 +138,20 @@ describe('the release workflow', () => {
   it('packs with pnpm (which rewrites workspace ranges) and checks the contract before packing', () => {
     expect(workflow).toContain('node scripts/release-check.mjs --self-test');
     expect(workflow).toContain('pnpm release:check');
+    expect(workflow).toContain('npm publish "./$tarball" --dry-run --access public');
     expect(workflow).toContain('pnpm pack --pack-destination');
+  });
+
+  it('requires a green ci run on the same commit before packing', () => {
+    expect(workflow).toContain("The commit's ci workflow is green");
+    expect(workflow).toContain('workflows/ci.yml/runs?head_sha=${sha}');
+    expect(workflow).toContain('refusing to pack a release');
   });
 
   it('publishes the three units in dependency order', () => {
     const loop = 'for unit in agentix-e-microglia agentix-e-microglia-ui agentix-e-microglia-server; do';
     expect(workflow).toContain(loop);
     const body = workflow.slice(workflow.indexOf(loop));
-    expect(body.indexOf('npm publish "release/${unit}-0.3.0.tgz" --access public --provenance')).toBeGreaterThan(0);
+    expect(body.indexOf('npm publish "./release/${unit}-0.3.0.tgz" --access public --provenance')).toBeGreaterThan(0);
   });
 });

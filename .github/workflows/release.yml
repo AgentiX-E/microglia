@@ -29,6 +29,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: release-${{ github.ref }}
@@ -53,6 +54,20 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      # A release runs only on a commit whose `ci` workflow is already green: this job checks the
+      # artifact, not the whole suite, and the suite is what `ci.yml` mirrors on every push.
+      - name: The commit's ci workflow is green
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          green=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${sha}&status=completed" \
+            --jq '[.workflow_runs[] | select(.conclusion=="success")] | length')
+          if [ "$green" -lt 1 ]; then
+            echo "ci.yml has no successful run at commit $sha; refusing to pack a release" >&2
+            exit 1
+          fi
 
       - name: Build
         run: pnpm build
@@ -81,7 +96,7 @@ jobs:
       - name: Registry dry run
         run: |
           for tarball in release/*.tgz; do
-            npm publish "$tarball" --dry-run --access public
+            npm publish "./$tarball" --dry-run --access public
           done
 
       - uses: actions/upload-artifact@v4
@@ -143,5 +158,5 @@ jobs:
         run: |
           set -euo pipefail
           for unit in agentix-e-microglia agentix-e-microglia-ui agentix-e-microglia-server; do
-            npm publish "release/${unit}-0.3.0.tgz" --access public --provenance
+            npm publish "./release/${unit}-0.3.0.tgz" --access public --provenance
           done

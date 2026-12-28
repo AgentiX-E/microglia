@@ -3343,10 +3343,11 @@ except the registry credential is now in the tree and checked:
   runs the packaged CLI (`--help`). `--self-test` proves the pure checks reject 16 kinds of defect.
   CI runs both on every push.
 - **The workflow.** `.github/workflows/release.yml` is `workflow_dispatch` only. Its default is
-  `dry_run=true`: build, check, pack, upload the tarballs, `npm publish --dry-run` on each. A real
-  publish needs `dry_run=false` **and** `confirm=publish-0.3.0`, runs in the `npm` environment with
-  `id-token: write`, authenticates with the org secret `NPM_TOKEN`, and publishes
-  sdk -> ui -> server with `--provenance`. Nothing has been published at this commit.
+  `dry_run=true`: require a green `ci` workflow on the same commit, build, check, pack, upload the
+  tarballs, `npm publish --dry-run` on each. A real publish needs `dry_run=false` **and**
+  `confirm=publish-0.3.0`, runs in the `npm` environment with `id-token: write`, authenticates with
+  the org secret `NPM_TOKEN`, and publishes sdk -> ui -> server with `--provenance`. Nothing has
+  been published at this commit.
 
 Why this order: the artifact is the zero-call step that changes what other systems can do with the
 library. `nl2charts` drops its pinned source checkout the moment the package is on npm, and an
