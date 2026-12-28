@@ -6670,3 +6670,17 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **R468_RECORD** - `poc-public-matrix-r468`: three cells (`reg-nonav-50`, `reg-noretry-50`, `reg-incumbent-50`) and
   three head-to-head rows (`nonav-vs-incumbent`, `noretry-vs-incumbent`, `nonav-vs-noretry`, suffix
   `-reg-headtohead`); 65 contrasts, QCRI 74/74.
+- **second-split generalisation (R469)** - a rule bank grown from the `train` section alone (140 games, 76 wins,
+  6 entries / 1,226 rendered chars, `source.train_split = "train"`) read on the two sections it never trained on:
+  `eval_in_distribution` (valid_seen, 140 games) 134/140 = 95.71% (+47.86pp [40.00, 56.43]) and the held-out 134
+  132/134 = 98.51% (+44.03pp [35.82, 52.99]); all three clauses of the registered rule hold and 5/5 predictions
+  were confirmed.
+- **train-grown bank** - `eval/drivers/alfworld/banks/bank-52315326982-train.json` (6 entries, 1,226 rendered
+  characters, digest `26392372`, `train_split = "train"`, `episodes = 76`), distilled from the 140-game `train`
+  training pass `52315326982`; on the held-out board it is level with the standing default `nonav` (132 vs 132,
+  0.00pp [-2.99, 2.99]) at 2.69 times its rendered size (1,226 vs 456 chars).
+- **SEEN_SECTION** - in `public-matrix.ts`, the set of single-section entries read on `eval_in_distribution`
+  (valid_seen, 140 games) rather than the held-out 134; R469's seen cell is its only member, and its harness card
+  names that section.
+- **R469_RECORD** - `poc-public-matrix-r469`: two cells (`split-seen-50`, `split-heldout-50`) and one head-to-head
+  row (`trainbank-vs-nonav`, suffix `-split-headtohead`); 62 contrasts, QCRI 71/71.

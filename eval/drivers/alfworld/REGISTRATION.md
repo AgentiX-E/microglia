@@ -8249,3 +8249,96 @@ dispatched off-peak; the training pass is paid at its own dispatch, also off-pea
 
 **Price.** Ceiling CNY 12; forecast CNY 7-9 (training pass ~CNY 2.1, distillation ~CNY 0.1, the two sweeps
 ~CNY 2.5 each).
+
+
+## R469 readback (training pass run 52315326982, sweeps 52324189517 / 52324278241, commits f6688c22 -> 5932c359 -> 0807afd4, 28 Dec 22:28->23:52 GMT+8) — cross-split generalisation established: the bank distilled from 140 `train` games reads 134/140 (95.71%) on `eval_in_distribution` (+47.86pp [40.00, 56.43]) and 132/134 (98.51%) on the held-out board (+44.03pp [35.82, 52.99]), level with the standing default `nonav` (132 vs 132, 0.00pp [-2.99, 2.99]); 5/5 predictions confirmed
+
+Three paid dispatches under the pre-registration (`f6688c22`, 21:50:54 GMT+8; its first CI `52308737867` failed at
+22:05:07 on the workflow test that still held the single default split, fixed in `5932c359`, CI `52311746638` success
+22:25:20 GMT+8; the bank commit `0807afd4`, CI `52320390046` success 23:17:25 GMT+8), all success, no failed job, no
+guards, no ledger, off-peak, 19,372 calls, $1.0174 = **CNY 7.3252**:
+
+| stage | run | window (GMT+8) | calls | USD | CNY |
+| --- | --- | --- | ---: | ---: | ---: |
+| training pass, 140 `train` games (4 x 35) | 52315326982 | 22:28:16 -> 23:00:37 | 5,010 | $0.2756 | 1.9843 |
+| distillation (same run, 10 critiques) | 52315326982 | after the shards | 10 | $0.013689 | 0.0986 |
+| sweep, `eval_in_distribution` (140 games) | 52324189517 | 23:17:42 -> 23:42:06 | 7,507 | $0.3841 | 2.7655 |
+| sweep, held-out (134 games) | 52324278241 | 23:18:12 -> 23:52:54 | 6,845 | $0.3440 | 2.4768 |
+| total | | | 19,372 | $1.0174 | 7.3252 |
+
+Training pass: 76/140 = 54.29% with no bank (23 / 19 / 18 / 16 across the four shards), 5,010 calls; the distillation
+reads its 76 won episodes in 10 critiques (`--cap 20 --critique-num 8`, `all_success_existing_rules@LeapLabTHU/ExpeL`,
+no kinds filter, no seed, no contrast), 55 operations parsed and 55 applied (ADD 6, AGREE 48, EDIT 1, REMOVE 0, 0
+rejected, 0 culled), 82,469 prompt and 2,198 completion tokens, 10 calls; the bank it writes carries
+`source.train_split = "train"`, `source.episodes = 76` (= the training wins), 6 entries, 1,009 text / **1,226
+rendered** characters, digest `26392372` (bank `eval/drivers/alfworld/banks/bank-52315326982-train.json`).
+
+Both sweeps carry that bank (`always-in@anyline`, `deepseek-flash`, `any-line`, cap 50) beside their own `none`
+control, and every game carries the 6-entry / 1,226-character pack (140/140 and 134/134):
+
+| cell | wins | rate | paired delta vs own `none` (95% CI) | p / MDE | discordant | harm | calls / USD (CNY) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `eval_in_distribution`, 140 games | 134/140 | 95.71% | +47.86pp [40.00, 56.43] | 0.0 / 16.38pp | 67 / 0 | 0.00% (0/125) | 7,507 / $0.3841 (CNY 2.7655) |
+| held-out, 134 games | 132/134 | 98.51% | +44.03pp [35.82, 52.99] | 0.0 / 16.33pp | 60 / 1 | 0.80% (1/125) | 6,845 / $0.3440 (CNY 2.4768) |
+
+Own `none` controls: 67/140 = 47.86% (`eval_in_distribution`, never scored in this lane before) and 73/134 = 54.48%
+(held-out; inside the 71-74 control band of R468). Head-to-head on the held-out 134, one `aggregate.py` join over
+the eight slices with `--relabel` by input path (`always-in@trainbank` for this round's `always-in` slices,
+`always-in@nonav` for R468's), 4,186 calls / $0.1981 (a subset recomputation, not paid twice):
+
+| head-to-head (same 134 games) | pack | wins | paired delta (95% CI) | p / MDE | discordant | harm |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| trainbank vs `nonav` | 6 entries / 1,226 ch vs 2 / 456 | 132 vs 132 | 0.00pp [-2.99, 2.99] | 1.0 / 4.18pp | 2 / 2 | 2.60% (2/77) |
+
+By kind (cell vs own `none`): `eval_in_distribution` put 33/35 vs 12/35, clean 27/27 vs 15/27, cool 23/25 vs 12/25,
+puttwo 22/24 vs 4/24, heat 16/16 vs 11/16, examine 13/13 vs 13/13; held-out clean 31/31 vs 12/31, put 24/24 vs 7/24,
+heat 23/23 vs 19/23, cool 19/21 vs 12/21, examine 18/18 vs 17/18, puttwo 17/17 vs 6/17. Strata (hard / easy):
+`eval_in_distribution` 67/73 vs 0/73 and 67/67 vs 67/67; held-out 60/61 vs 0/61 and 72/73 vs 73/73. Engagement:
+`eval_in_distribution` 125/140 games changed course (89.3%, helped 67/125, harmed 0); held-out 125/134 (93.3%, helped
+60/125, harmed 1/125); head-to-head 77/134 (57.5%, helped 2, harmed 2). Rumination per game: 3.83 (2 heavy) vs
+12.55 (25 heavy); 3.90 (1 heavy) vs 11.42 (14 heavy). Refusals per call: 0.1045 vs 0.2211; 0.0988 vs 0.2306.
+Recovered actions: 83 vs 224; 55 vs 230. Budget-exhausted games and the six `eval_in_distribution` losses (2 put,
+2 cool, 2 puttwo) are in the reading.
+
+**Predictions, graded (5/5 confirmed).** 1 **confirmed**: the training pass covered 140/140 games (four shards of
+35, 76 wins), the bank carries `train_split = "train"` and `episodes = 76`, both sweeps cover their whole section
+(140/140 and 134/134) at cap 50, `any-line`, zero guard, zero ledger, the 6-entry / 1,226-character pack in every
+game. 2 **confirmed**: `eval_in_distribution` +47.86pp [40.00, 56.43], floor +15pp. 3 **confirmed**: held-out
+132/134 >= 110/134, +44.03pp [35.82, 52.99], floor +20pp, CI excludes zero. 4 **confirmed**: 6 entries (1-8) and
+1,226 rendered characters (<= 1,500). 5 **confirmed**: CNY 7.3252 <= 12, inside the CNY 7-9 forecast.
+
+**Adjudication.** ① **All three clauses of the decision rule hold; cross-split generalisation is established.**
+Clause ① clean: 140/140 training games, `train_split = "train"`, `episodes = 76` equal to the wins, both sweeps full
+(140/140, 134/134), cap 50, `any-line`, zero guard, zero ledger, pack carried in every game. Clause ②: `eval_in_distribution`
++47.86pp, 95% CI [40.00, 56.43], above the +15pp floor. Clause ③: held-out 132/134 >= 110/134, +44.03pp [35.82,
+52.99], above the +20pp floor. ② **The transfer is to both boards at once, and it is not a new default.** On the
+held-out board the train-grown bank is level with the standing default `nonav` (132 vs 132, 0.00pp [-2.99, 2.99],
+2:2 discordant, p = 1.0, MDE 4.18pp) while carrying 2.69 times the rendered characters (1,226 vs 456, 6 entries vs
+2). The round asked whether experience grown on `train` transfers, not which bank holds the held-out board; the
+standing default does not move and no rule text was edited. ③ **The bank repeats the known mechanism vocabulary**
+(search-order, take-before-tool, retry on a failed take, the `move` fallback, remember tool locations, retry a failed
+go-to): it is the same shape of recipe the valid_seen passes distilled, now grown from a disjoint section. ④ **Two
+numbers the round did not have before**: `eval_in_distribution` had never been scored in this lane, so 67/140 =
+47.86% is its first `none` baseline and the 134/140 reading is its first treatment; and the 140-game training pass
+reads 76/140 = 54.29% without a bank, so the bank carries 76 losses' worth of failures to a 134/140 board. The
+held-out `none` control (73/134) sits inside the 71-74 band (R468 read 71, 72, 74), so the held-out comparison is
+inside the same control spread as the round before it. ⑤ **One harm in 125 engaged held-out games** (0.80%) is the
+only harm across the two boards; `eval_in_distribution` has none (0/125). The six `eval_in_distribution` losses are
+2 put, 2 cool, 2 puttwo.
+
+| step | status | slack | money |
+| --- | --- | --- | --- |
+| R469 prereg `f6688c22` -> ci `52308737867` failed 22:05:07, fixed `5932c359` -> ci `52311746638` success 22:25:20 GMT+8 | **done** | — | CNY 0 |
+| R469 training pass `52315326982` (140 `train` games, 76 wins) + distillation (6 entries, 1,226 chars) | **done** 23:00:37 GMT+8 | — | CNY 2.0829 |
+| R469 two parallel sweeps (`52324189517` seen / `52324278241` held-out), off-peak | **done** 23:52:54 GMT+8 | — | CNY 5.2423 |
+| R469 readback + matrix r469 + tests + gate + four external docs, push `__MG_SHA__` -> ci `__MG_CI__` success __MG_END__ GMT+8 | **done** this round | — | CNY 0 |
+| P2 nl2charts host probe (separate lane, `9cc7f52d`) | **done** this round | — | CNY 0.4171 (0.1612 recorded + 0.2559 ceiling stop) |
+| nl2charts P1 semantic slice (512 questions, ceiling CNY 5.40, bar net wins >= 20, p < 0.05) | open, needs registration | 1 day | CNY 5.40 |
+| nl2charts P0 warm-up (`all` + `warmup=train`, ceiling CNY 43.80) | open, needs registration | 1-2 days | CNY 43.80 |
+| ALFWorld next: compress the train-grown bank (6 entries / 1,226 ch against a level 2-entry / 456-char default) | open | 0.5 day | CNY 2-8 |
+
+**Cost.** This round paid **CNY 7.3252** ($1.0174, 19,372 calls: training 5,010, distillation 10, seen 7,507,
+held-out 6,845), inside the CNY 7-9 forecast and below the CNY 12 ceiling; cumulative success-record spend
+**CNY 417.7890**; cash including the R434 failed dispatch **CNY 420.6171**. The nl2charts probe lane is a separate
+account (CNY 0.4171 cash: CNY 0.1612 recorded, CNY 0.2559 spent on a dispatch whose default ceiling stopped it
+before an artifact was uploaded).

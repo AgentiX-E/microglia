@@ -991,6 +991,36 @@
       "round": "R468",
       "games": 134,
       "p": 0.2674
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-52315326982-train.json",
+      "rendered_chars": 1226,
+      "delta_pp": 47.86,
+      "quantity": "the train-section bank (6 entries, 1,226 chars, distilled from 140 train games) at the 50-step cap, against no bank, on eval_in_distribution (valid_seen, 140 games) in R469",
+      "comparison": "the train-section bank (6 entries, 1,226 chars) at cap 50 against `none`, R469, 140 eval_in_distribution games on deepseek-flash, 67 against 0 discordant, p = 0.0; 134/140 = 95.71% with harm 0.00% (0/125); second-split generalisation: a bank distilled from `train` alone transfers to the 140-game valid_seen board (+47.86pp [40.00, 56.43], MDE 16.38pp); rumination 3.83 per game, 2 heavy vs 12.55, 25 heavy; 83 recovered against 224; six losses (2 put, 2 cool, 2 puttwo)",
+      "round": "R469",
+      "games": 140,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-52315326982-train.json",
+      "rendered_chars": 1226,
+      "delta_pp": 44.03,
+      "quantity": "the train-section bank (6 entries, 1,226 chars, distilled from 140 train games) at the 50-step cap, against no bank, on the held-out 134 in R469",
+      "comparison": "the train-section bank (6 entries, 1,226 chars) at cap 50 against `none`, R469, 134 held-out games on deepseek-flash, 60 against 1 discordant, p = 0.0; 132/134 = 98.51% with harm 0.80% (1/125); the bank carries 76 training wins from `train` to a board grown from valid_seen; level with the standing default `nonav` head-to-head (132 against 132, 0.00pp [-2.99, 2.99], p = 1.0, MDE 4.18pp, 2:2 discordant) while three times its rendered size (1,226 against 456 chars); rumination 3.90 per game, 1 heavy vs 11.42, 14 heavy; 55 recovered against 230",
+      "round": "R469",
+      "games": 134,
+      "p": 0.0
+    },
+    {
+      "bank": "eval/drivers/alfworld/banks/bank-52315326982-train.json",
+      "rendered_chars": 1226,
+      "delta_pp": 0.0,
+      "quantity": "the train-section bank head-to-head against the standing default nonav, paired by game in one join at the 50-step cap",
+      "comparison": "the train-section bank (6 entries, 1,226 chars) against nonav (2 entries, 456 chars), R469, 134 held-out games on deepseek-flash, 132 against 132 wins, 2 against 2 discordant, paired delta 0.00pp [-2.99, 2.99], p = 1.0, MDE 4.18pp; 77/134 engaged games changed course, harm 2.60% (2/77); the bank transfers to the held-out board without beating the two-entry default it is measured against",
+      "round": "R469",
+      "games": 134,
+      "p": 1.0
     }
   ],
   "kinds": {

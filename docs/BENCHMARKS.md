@@ -4061,3 +4061,45 @@ clause that `nonav` is >= 2% below `noretry` over the 134 treatment games was re
 versus-incumbent rows are `UNRESOLVED / resolved-null` in the matrix (delta inside its own 3.62pp MDE).
 `poc-public-matrix-r468.json` (9 arms / 65 contrasts / 58 cards / QCRI 74/74 / $31.1285 = CNY 224.1258 / 429,600
 calls); `measured-effects.json` 99 rows.
+
+
+## R469 - second-split generalisation: a bank distilled from 140 `train` games reads 134/140 (95.71%) on `eval_in_distribution` and 132/134 (98.51%) on the held-out 134, level with the standing default `nonav`; 5/5 predictions confirmed
+
+Three paid dispatches under the pre-registration (`f6688c22`, CI `52308737867` failed on the workflow test that held
+the single default split, fixed `5932c359`, CI `52311746638` success; bank commit `0807afd4`, CI `52320390046`
+success; runs `52315326982` / `52324189517` / `52324278241`, off-peak, 19,372 calls, $1.0174 = CNY 7.3252):
+
+| stage | run | calls | USD | CNY |
+| --- | --- | ---: | ---: | ---: |
+| training pass, 140 `train` games (76 wins, 54.29%) | 52315326982 | 5,010 | $0.2756 | 1.9843 |
+| distillation (10 critiques, 6 entries, 1,226 rendered chars, `train_split = "train"`) | 52315326982 | 10 | $0.013689 | 0.0986 |
+| sweep, `eval_in_distribution` (140 games) | 52324189517 | 7,507 | $0.3841 | 2.7655 |
+| sweep, held-out (134 games) | 52324278241 | 6,845 | $0.3440 | 2.4768 |
+
+| cell | wins | rate | delta vs own none (95% CI) | p / MDE | discordant | harm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `eval_in_distribution`, 140 games | 134 / 140 | 95.71% | +47.86pp [40.00, 56.43] | 0.0 / 16.38pp | 67 / 0 | 0.00% (0/125) |
+| held-out, 134 games | 132 / 134 | 98.51% | +44.03pp [35.82, 52.99] | 0.0 / 16.33pp | 60 / 1 | 0.80% (1/125) |
+
+Own `none` controls 67/140 (47.86%, the section's first reading in this lane) and 73/134 (54.48%, inside R468's
+71-74 control band). Head-to-head join on the held-out 134 (`--relabel` by input path, 4,186 calls / $0.1981, a
+subset recomputation):
+
+| head-to-head | pack | wins | paired delta (95% CI) | p / MDE | discordant | harm |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| trainbank vs `nonav` | 6 entries / 1,226 ch vs 2 / 456 | 132 vs 132 | 0.00pp [-2.99, 2.99] | 1.0 / 4.18pp | 2 / 2 | 2.60% (2/77) |
+
+By kind (cell vs own none): `eval_in_distribution` put 33/35 vs 12/35, clean 27/27 vs 15/27, cool 23/25 vs 12/25,
+puttwo 22/24 vs 4/24, heat 16/16 vs 11/16, examine 13/13 vs 13/13; held-out clean 31/31 vs 12/31, put 24/24 vs 7/24,
+heat 23/23 vs 19/23, cool 19/21 vs 12/21, examine 18/18 vs 17/18, puttwo 17/17 vs 6/17. Strata (hard / easy):
+`eval_in_distribution` 67/73 vs 0/73 and 67/67 vs 67/67; held-out 60/61 vs 0/61 and 72/73 vs 73/73. Budget-exhausted
+games: 6 vs 73; 2 vs 61. Rumination per game: 3.83 (2 heavy) vs 12.55 (25 heavy); 3.90 (1 heavy) vs 11.42 (14 heavy).
+Refusals per call: 0.1045 vs 0.2211; 0.0988 vs 0.2306. Recovered actions: 83 vs 224; 55 vs 230.
+
+All three clauses of the registered rule hold: clean (140/140 training games, `train_split = "train"`, `episodes = 76`
+equal to the wins, both sweeps full at 140/140 and 134/134, cap 50, `any-line`, zero guard, zero ledger); +47.86pp on
+`eval_in_distribution` (floor +15pp); held-out 132/134 (floor 110/134) at +44.03pp (floor +20pp). The transfer is to
+both boards at once and not a default move: the standing default stays `nonav`. 5/5 predictions confirmed; 6 entries
+and 1,226 rendered characters against the 1-8 / <= 1,500 bounds; CNY 7.3252 inside the 7-9 forecast and below the
+CNY 12 ceiling. `poc-public-matrix-r469.json` (9 arms / 62 contrasts / 57 cards / QCRI 71/71 / $30.7419 =
+CNY 221.3421 / 420,850 calls); `measured-effects.json` 102 rows.

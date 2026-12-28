@@ -11587,3 +11587,22 @@ below the incumbent, harm <= 1.5%; candidates are tested lexicographically and t
 becomes the standing default. **The standing default is now `nonav`** (`bank-51920731165-navigate-noretry-nonav.json`,
 2 entries, 456 rendered characters), with `noretry` (3 / 719) second and the seven-rule block (7 / 1,962) as the
 former default. `measured-effects.json` carries 99 rows (six added: three cells, three head-to-head pairs).
+
+
+## R469 - the second split and the train-grown bank
+
+Wiring: `ALFWORLD_R469_SEEN` / `_HELDOUT` / `_HEADTOHEAD` carry tokens `split-seen-50` / `split-heldout-50` /
+`split-headtohead` and suffixes `-split-seen-50` / `-split-heldout-50` / `-split-headtohead`; `R469_RECORD` adds
+three contrasts (`poc-public-matrix-r469.json`: 9 arms / 62 contrasts / 57 cards / QCRI 71/71 / noise 47/8/7 /
+60/63 dimensions / gaps 0 / $30.7419 = CNY 221.3421 / 420,850 calls). `SINGLE_SECTION` gains the three entries, and
+a new `SEEN_SECTION` set marks R469's seen cell as the one single-section entry read on `eval_in_distribution`
+(valid_seen, 140 games) instead of the held-out 134, so its harness card states
+`eval_in_distribution valid_seen (140 games)` while the other single-section cards keep
+`eval_out_of_distribution valid_unseen (134 games)`. The `alfworld.yml` `split` input no longer carries a default:
+each job names its own - a calibration and a sweep still default to `eval_out_of_distribution`, and the training job
+reads `TRAIN_SPLIT: ${{ inputs.split }}` into `--split "${TRAIN_SPLIT:-eval_in_distribution}"`, so
+`alf_dispatch.py --train 140 --split train` sends `split=train` with `split_games=3553` and the distilled bank
+carries `source.train_split = "train"` past the provenance guard. The bank is
+`eval/drivers/alfworld/banks/bank-52315326982-train.json` (6 entries, 1,226 rendered characters, digest `26392372`,
+`episodes = 76`). The standing default is unchanged (`nonav`, 2 entries, 456 characters). `measured-effects.json`
+carries 102 rows (three added: two cells, one head-to-head).
