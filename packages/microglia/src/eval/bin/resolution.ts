@@ -82,7 +82,17 @@ for (const file of files) {
   // memory-vs-control discordant counts, and their contrasts repeat readings the source artefacts
   // already carry. Scanning either would double-count those rows and count its arm rows as dropped
   // published arms, so both projections are skipped explicitly by schema rather than misfiled.
-  if (parsed.schema === 'microglia.public-matrix/1' || parsed.schema === 'microglia.alfworld-submission/1') {
+  // The R471 negative-effect decomposition (`microglia.alfworld-negative-effect/1`) is a derived
+  // reading of eighteen arms whose per-game outcomes the public-matrix records already carry, and
+  // its `arms` are factor cells (`games`, `helped`, `harmed`, `harmShare`) with `id` rather than
+  // `arm`. Scanning it would both double-count those runs and count every cell as a published row
+  // with no paired sample size, so V69 calls them dropped. It is skipped by name for the same
+  // reason as the projections.
+  if (
+    parsed.schema === 'microglia.public-matrix/1'
+    || parsed.schema === 'microglia.alfworld-submission/1'
+    || parsed.schema === 'microglia.alfworld-negative-effect/1'
+  ) {
     continue;
   }
   const arms = Array.isArray(parsed.arms) ? parsed.arms : [];
