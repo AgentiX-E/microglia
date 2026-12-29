@@ -13342,3 +13342,31 @@ repository and the host is an input, not the subject:
 5. Publishing all three units uses one version (`1.0.0`): the tarballs are checked for one version
    and published concurrently; `workspace:*` ranges were already rewritten when the tarballs were
    packed.
+
+
+## 35. Testing a read-side admission rule before paying for a run (R479)
+
+If you want the cheapest possible check that "relevance is not admissibility" — that a record can be
+relevant to a query and still turn a success into a failure — the counterfactual read gate gives it
+to you as arithmetic over a committed fixture:
+
+```bash
+pnpm eval:counterfactual-read-gate -- --record poc-counterfactual-read-gate-r479 --write
+pnpm eval:counterfactual-read-gate -- --check --record poc-counterfactual-read-gate-r479
+```
+
+For each candidate record you supply pairs `(without, served)` — was the task solved with the store
+silent, and was it solved with this record served. The gate computes one number per candidate:
+`treatmentEffect = mean(served) - mean(without)`, plus `harmRate`, the share of pairs where the
+record turns a success into a failure. A record is admitted only when `treatmentEffect >
+minTreatmentEffect` and `harmRate <= harmTolerance`. It is then scored on a held-out set of the same
+pairs, under three arms: `never` (store silent), `always` (every candidate served — today's
+behaviour) and `gate` (only admitted candidates served).
+
+On the committed fixture the four candidates land as designed — one useful rule admitted, one
+harmful rule refused at harm rate 0.40, one inert rule refused at zero effect, one mixed rule
+refused on harm — and the held-out arms read 0.625 / 0.650 / 0.800: the gate keeps 7 of the 9 helps
+the always arm found, removes all 8 harms, and clears every verdict. Swap the fixture for your own
+pairs and the same six booleans tell you whether admission is worth implementing on your traffic
+before a single model call is spent (0 calls, CNY 0). The fixture also carries the published ConMem,
+MeClear and MemGate numbers in a `reference` field; they never enter a verdict.

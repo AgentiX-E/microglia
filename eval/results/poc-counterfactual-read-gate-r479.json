@@ -1,0 +1,108 @@
+{
+  "schema": "microglia.counterfactual-read-gate/1",
+  "metric": "counterfactual-read-gate@cmte@fixture@1",
+  "source": {
+    "path": "eval/fixtures/counterfactual-read-gate.json",
+    "sha256": "10829438a005e8295d9f627bd8e7732056e94012608448a37d78dce551e2300a"
+  },
+  "config": {
+    "minTreatmentEffect": 0.05,
+    "harmTolerance": 0.05,
+    "preserveHelp": 0.75
+  },
+  "candidates": [
+    {
+      "id": "useful-rule",
+      "trainPairs": 10,
+      "treatmentEffect": 0.8,
+      "helpRate": 0.8,
+      "harmRate": 0,
+      "decision": "admit"
+    },
+    {
+      "id": "harmful-rule",
+      "trainPairs": 10,
+      "treatmentEffect": -0.6,
+      "helpRate": 0,
+      "harmRate": 0.6,
+      "decision": "refuse"
+    },
+    {
+      "id": "inert-rule",
+      "trainPairs": 10,
+      "treatmentEffect": 0,
+      "helpRate": 0,
+      "harmRate": 0,
+      "decision": "refuse"
+    },
+    {
+      "id": "mixed-rule",
+      "trainPairs": 10,
+      "treatmentEffect": 0.2,
+      "helpRate": 0.5,
+      "harmRate": 0.3,
+      "decision": "refuse"
+    }
+  ],
+  "arms": {
+    "never": {
+      "pairs": 40,
+      "successes": 25,
+      "accuracy": 0.625
+    },
+    "always": {
+      "pairs": 40,
+      "successes": 26,
+      "accuracy": 0.65
+    },
+    "gate": {
+      "pairs": 40,
+      "successes": 32,
+      "accuracy": 0.8
+    }
+  },
+  "totals": {
+    "pairs": 40,
+    "alwaysHarm": 8,
+    "gateHarm": 0,
+    "alwaysHelp": 9,
+    "gateHelp": 7,
+    "preserveHelp": 0.75
+  },
+  "verdict": {
+    "gateBeatsNever": true,
+    "gateBeatsAlways": true,
+    "harmDrops": true,
+    "helpPreserved": true,
+    "noHarmAdmitted": true,
+    "gateValid": true
+  },
+  "dimensions": [
+    {
+      "name": "within-fixture read-boundary arbitration",
+      "status": "comparable",
+      "reason": "All arms answer the same held-out pairs under one config from the same fixture bytes."
+    },
+    {
+      "name": "published ConMem / MeClear accuracies",
+      "status": "not-comparable",
+      "reason": "Reported paper numbers are reference only and never a verdict input."
+    },
+    {
+      "name": "leaderboard pass@k on a live memory system",
+      "status": "not-comparable",
+      "reason": "This audits the arbitration rule over committed contrasts, not a run on any leaderboard."
+    }
+  ],
+  "notes": [
+    "treatmentEffect = mean(with) - mean(without) over the training contrast of one candidate record.",
+    "harmRate = share of training pairs where the record turns a success into a failure.",
+    "decision = admit iff treatmentEffect > minTreatmentEffect and harmRate <= harmTolerance.",
+    "The three arms are never, always and gate over the same held-out pairs; helpPreserved keeps at least preserveHelp of the always arm help."
+  ],
+  "limitations": [
+    "Contrasts are deterministic teaching pairs, not a live ConMem or MeClear run.",
+    "The published paper numbers are a reference field and are not remeasured here.",
+    "No LLM, embedding or network call is made; the gate is arithmetic over the fixture."
+  ]
+}

@@ -123,6 +123,36 @@ its lexical kind gate costs the clean arms at least a fifth of their games. What
 counterfactual read gate in the *MeClear* / *ConMem* sense has no committed reading here. Until it does, the −3.44pp
 pooled marginal effect stands and no leaderboard claim can be made.
 
+### R479: the same sentence as arithmetic, at zero calls
+
+`pnpm eval:counterfactual-read-gate -- --record poc-counterfactual-read-gate-r479 --write` (schema
+`microglia.counterfactual-read-gate/1`) is that missing half reduced to a decision rule over a committed fixture, with
+no model, embedding or network call. A candidate record is read on a training contrast of paired outcomes —
+`(without, served)` — and the gate admits it only when its mean treatment effect clears `minTreatmentEffect` and the
+share of pairs it turns from success into failure stays inside `harmTolerance`. Three arms then answer one held-out
+set of the same pairs: `never` (the store is silent), `always` (every candidate is served, which is the status quo)
+and `gate` (only admitted candidates are served).
+
+| arm, 40 held-out pairs from 4 candidates | accuracy | harm | help |
+| --- | ---: | ---: | ---: |
+| `never` | 0.625 (25/40) | 0 | 0 |
+| `always` | 0.650 (26/40) | 8 | 9 |
+| `gate` (one admitted: `useful-rule`) | 0.800 (32/40) | 0 | 7 |
+
+The gate beats both arms, removes all 8 harms and keeps 7 of 9 helps — 77.8%, above the 0.75 preserve floor. The
+four teaching candidates land where the rule says they should: `useful-rule` admitted, `harmful-rule` refused on harm
+rate 0.40, `inert-rule` refused on zero effect, `mixed-rule` refused on a positive harm rate. Six verdicts
+(`gateBeatsNever`, `gateBeatsAlways`, `harmDrops`, `helpPreserved`, `noHarmAdmitted`, `gateValid`) are arithmetic over
+the fixture; a degraded fixture flips `gateValid`, which is what the tests exercise. The ConMem, MeClear and MemGate
+figures are carried in the fixture's `reference` field and re-running without them leaves every arm unchanged.
+
+What this is and is not: it is the admission arithmetic of the read boundary, at rest, with its failure modes stated.
+It is not a live MeClear or ConMem run, it is not a leaderboard entry, and the fixture is a teaching contrast rather
+than a measured trajectory. The claim it supports is narrow and it is the only one made: a per-query counterfactual
+decision can keep most of the help while removing all of the harm, and that decision is cheaper than a trained
+gate because it is a subtraction over pairs. 25 tests, 100/100/100/100 coverage, `pnpm check` and `ci.yml` both
+recompute it. Cost: 0 model calls, CNY 0.
+
 
 The R328 mechanism projection (`pnpm eval:stall-mechanics -- --record poc-stall-mechanics-r328 --write`,
 CNY 0) adds a diagnostic lens to these benchmark notes without claiming a rank: on `deepseek-v4-pro`,
