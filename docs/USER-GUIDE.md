@@ -13120,3 +13120,13 @@ a clean `node_modules`, and `microglia --help` from the packaged CLI. The releas
 
 Release notes for 0.3.0 are in `CHANGELOG.md`; the structural host surface from section 4.4 is
 unchanged across 0.x and any change to it is called out there first.
+
+
+What does a memory block that hurts look like? `eval:alfworld-negative-effect` answers from recorded
+arms at zero cost: a wholly wrong block or a block of irrelevant text harms 17-22% of games, while
+appending up to thirteen zero-vote wrong rules to a corroborated block harms under 5% and does not
+grow with the count. Filtering entries to those with at least one vote removes the harm while keeping
+the clean block's gain; silencing the whole store when one entry is uncorroborated throws that gain
+away; matching a block to a task kind by word overlap both blocks the clean block too often and lets
+poison through. In practice: keep corroborated entries, drop uncorroborated ones, and do not use
+lexical overlap as the gate.

@@ -11628,3 +11628,32 @@ read the repository at all: the tarball a consumer installs.
   `npm` environment with `id-token: write`, and publishes in dependency order sdk -> ui -> server.
   No push trigger exists, so a merge cannot publish, and the pack job refuses to run until the
   `ci` workflow has a successful run on the same commit.
+
+
+## R471 - negative-effect decomposition and gate replay (zero calls)
+
+`packages/microglia/src/eval/alfworld-negative-effect.ts` is a pure function over the compact facts of
+eighteen recorded ALFWorld arms (`eval/results/history/alfworld-negative-effect-facts-r471.json`): two
+clean-block arms, one filler arm, one all-wrong arm and fourteen dose arms (1..13 zero-vote entries
+appended to the clean seven). It computes the paired 2x2 of every arm against its own control, three
+factor tables (content class, dose, corroboration share) and three gate replays:
+
+- **entry gate** - drop entries with votes < 1; the surviving bank is compared by its votes and the
+  record names an `anchor` arm when the filtered bank is bank-identical to the clean block, whose
+  recorded outcome is replayed; an empty bank replays the run's own `none` bits.
+- **store gate** - silence the whole block whenever any entry has zero votes (the shape of the
+  product's store-level `corroborationFloor`).
+- **lexical gate** - per game, admit the block only if the game's task kind appears as a word in the
+  block; otherwise replay the control's outcome.
+
+```
+pnpm eval:alfworld-negative-effect -- --check
+[alfworld-negative-effect] arms=18 harm=clean:1,filler:23,wrong:29,poison:30 entry=clean:1,filler:0,wrong:0,poison:14 store=clean:1,filler:0,wrong:0,poison:0 lexical=clean:0,filler:0,wrong:5,poison:16 findings=7/7
+```
+
+The bin (`bin/alfworld-negative-effect.ts`) validates every fact against its bank file before the
+record is rebuilt: entry count, vote vector, scope count, lexical kinds, and - for a poison arm with
+an anchor - that the entries with votes >= 1 are exactly the clean block's entries. `--check` refuses
+a stored record that differs by a byte; `--write --runs <dir>` regenerates the facts from the
+recorded run directories. The module is covered at 100% statements, lines and functions and 98.9%
+branches by `alfworld-negative-effect.test.ts` (44 tests, including one mutation per finding).

@@ -6699,3 +6699,18 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **Publish unit** - one of the three npm packages released together at one version:
   `@agentix-e/microglia` (SDK, zero runtime dependencies), `@agentix-e/microglia-ui` (presentation,
   depends on the SDK) and `@agentix-e/microglia-server` (HTTP/MCP/storage, depends on both).
+
+
+## R471 terms
+
+- **Entry gate** - replay of "drop entries whose votes are below one, keep the rest". On a poison arm
+  the surviving entries are bank-identical to the clean seven-entry block, so the replay takes that
+  recorded arm's outcome (`basis: anchor`); an empty bank replays the run's own `none` outcome.
+- **Store gate** - replay of "silence the whole block when any entry is uncorroborated", the shape of
+  the product's store-level `corroborationFloor`. On the recorded poison arms it collapses to the
+  control and gives up the clean block's win.
+- **Lexical kind gate** - replay of "admit the block for a game only when the game's task kind appears
+  as a word in the block". It costs the clean block 43 of 134 wins and still leaves poison harm.
+- **Facts record** - `eval/results/history/alfworld-negative-effect-facts-r471.json`: 134 games with
+  kind, and 18 arms with vote vectors and one bit per game for the treatment and its control.
+  Validated against the bank files before every rebuild.

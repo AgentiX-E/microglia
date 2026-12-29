@@ -866,7 +866,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,200 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 319 | 147,323 | 62, each with a written reason |
+| `eval` | 320 | 147,875 | 62, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,185 | 4, each with a written reason |
@@ -3355,3 +3355,36 @@ external reproduction of any reading needs an installable package. It is also th
 in issue #1: its requests 2-6 (host skeleton, corroboration arithmetic, reason-keyed recall,
 stable surface, Node range) are answered in the user guide and the `reasonCodes` path, leaving
 request 1 - the publish itself - waiting only on the credential.
+
+
+## R471 - what makes a memory block harmful: corroboration, not dose
+
+`pnpm eval:alfworld-negative-effect -- --check` reads the per-game outcomes of eighteen recorded
+ALFWorld arms (134 held-out games each, every arm against its own `none` control) and decomposes the
+negative effect without calling a model (cost 0). The reading recomputes from
+`eval/results/history/alfworld-negative-effect-facts-r471.json` and the bank files; the recorded
+result is `eval/results/poc-alfworld-negative-effect-r471.json`.
+
+- **Content dominates dose.** A block whose seven entries are all wrong harms 29/134 games (21.64%)
+  and a shape-matched block of task-agnostic filler harms 23/134 (17.16%). Appending one to thirteen
+  zero-vote wrong rules to the clean block harms 30 of 1,876 game-arm pairs (1.60%) and never more
+  than 6/134 in any single arm (4.48%). The clean block harms 1/268 (0.37%).
+- **The dose curve stalls.** Harm is not monotone in the number of wrong entries: the worst arm is at
+  ten wrong entries (6/134), while thirteen wrong entries harm 3/134.
+- **The entry corroboration gate clears the harm.** Dropping entries with fewer than one vote leaves
+  the clean block unchanged, turns the filler and all-wrong blocks into no injection (0 harmed), and
+  on every poison arm filters the bank back to the exact seven clean entries - the replay then takes
+  the recorded clean arm (132/134, 1 harmed, +38 to +50pp over the same run's control).
+- **Store-level silencing loses the good with the bad.** Silencing the whole store when any entry is
+  uncorroborated collapses every poison arm to its control (65-81 wins), 51 to 67 wins below the
+  entry-level gate.
+- **Lexical matching is neither necessary nor sufficient.** Admitting a block only where the game's
+  task kind appears as a word in the block costs the clean arm 43 of 134 wins (132 -> 89), while a
+  poison block that contains those words still keeps 5 harmed games at dose 10.
+- **Scope has nothing to read.** No entry in any of the eighteen arms carries a scope tag (0 scoped
+  entries), so a scope gate cannot separate them; corroboration is the only available separator.
+
+The product already enforces the winning rule per entry: the default recall floor drops items with
+no recorded evidence (`minEvidence = 1`), and the store-level `corroborationFloor` is the weaker
+gate the replay shows above. All seven findings are booleans in the record and each is refused by a
+mutation in `alfworld-negative-effect.test.ts`.

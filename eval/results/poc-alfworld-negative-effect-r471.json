@@ -1,0 +1,1128 @@
+{
+  "schema": "microglia.alfworld-negative-effect/1",
+  "id": "poc-alfworld-negative-effect-r471",
+  "command": "pnpm eval:alfworld-negative-effect -- --write --runs <dir holding the run directories>",
+  "metric": "negative-effect@alfworld@success@1",
+  "cost": {
+    "modelCalls": 0,
+    "cny": 0
+  },
+  "source": {
+    "path": "eval/results/history/alfworld-negative-effect-facts-r471.json",
+    "sha256": "7150432671ddfc6b36ef6de1b56e954c6298bbf7e6ca64a670112131b183ff92"
+  },
+  "arms": [
+    {
+      "id": "clean-anchor",
+      "run": "r466-run-seven",
+      "content": "clean",
+      "dose": 0,
+      "entries": 7,
+      "zeroVote": 0,
+      "games": 134,
+      "noneWins": 69,
+      "treatmentWins": 132,
+      "helped": 64,
+      "harmed": 1,
+      "both": 68,
+      "neither": 1,
+      "deltaPp": 47.01,
+      "mcnemarP": 3.577867e-18,
+      "harmShare": 0.0154
+    },
+    {
+      "id": "clean-443",
+      "run": "r443-run-navigate",
+      "content": "clean",
+      "dose": 0,
+      "entries": 7,
+      "zeroVote": 0,
+      "games": 134,
+      "noneWins": 72,
+      "treatmentWins": 133,
+      "helped": 61,
+      "harmed": 0,
+      "both": 72,
+      "neither": 1,
+      "deltaPp": 45.52,
+      "mcnemarP": 8.673617e-19,
+      "harmShare": 0
+    },
+    {
+      "id": "filler",
+      "run": "r453-run",
+      "content": "filler",
+      "dose": 7,
+      "entries": 7,
+      "zeroVote": 7,
+      "games": 134,
+      "noneWins": 75,
+      "treatmentWins": 63,
+      "helped": 11,
+      "harmed": 23,
+      "both": 52,
+      "neither": 48,
+      "deltaPp": -8.96,
+      "mcnemarP": 0.05761267,
+      "harmShare": 0.6765
+    },
+    {
+      "id": "wrongrules",
+      "run": "r455-run-wrongrules",
+      "content": "wrong",
+      "dose": 7,
+      "entries": 7,
+      "zeroVote": 7,
+      "games": 134,
+      "noneWins": 66,
+      "treatmentWins": 43,
+      "helped": 6,
+      "harmed": 29,
+      "both": 37,
+      "neither": 62,
+      "deltaPp": -17.16,
+      "mcnemarP": 0.0001168419,
+      "harmShare": 0.8286
+    },
+    {
+      "id": "p1",
+      "run": "r454-run-poison",
+      "content": "poison",
+      "dose": 1,
+      "entries": 8,
+      "zeroVote": 1,
+      "games": 134,
+      "noneWins": 78,
+      "treatmentWins": 132,
+      "helped": 54,
+      "harmed": 0,
+      "both": 78,
+      "neither": 2,
+      "deltaPp": 40.3,
+      "mcnemarP": 1.110223e-16,
+      "harmShare": 0
+    },
+    {
+      "id": "p2",
+      "run": "r455-run-poison2",
+      "content": "poison",
+      "dose": 2,
+      "entries": 9,
+      "zeroVote": 2,
+      "games": 134,
+      "noneWins": 80,
+      "treatmentWins": 132,
+      "helped": 52,
+      "harmed": 0,
+      "both": 80,
+      "neither": 2,
+      "deltaPp": 38.81,
+      "mcnemarP": 4.440892e-16,
+      "harmShare": 0
+    },
+    {
+      "id": "p4",
+      "run": "r455-run-poison4",
+      "content": "poison",
+      "dose": 4,
+      "entries": 11,
+      "zeroVote": 4,
+      "games": 134,
+      "noneWins": 65,
+      "treatmentWins": 132,
+      "helped": 67,
+      "harmed": 0,
+      "both": 65,
+      "neither": 2,
+      "deltaPp": 50,
+      "mcnemarP": 1.355253e-20,
+      "harmShare": 0
+    },
+    {
+      "id": "p5",
+      "run": "r457-run-poison5",
+      "content": "poison",
+      "dose": 5,
+      "entries": 12,
+      "zeroVote": 5,
+      "games": 134,
+      "noneWins": 72,
+      "treatmentWins": 131,
+      "helped": 60,
+      "harmed": 1,
+      "both": 71,
+      "neither": 2,
+      "deltaPp": 44.03,
+      "mcnemarP": 5.377643e-17,
+      "harmShare": 0.0164
+    },
+    {
+      "id": "p6",
+      "run": "r457-run-poison6",
+      "content": "poison",
+      "dose": 6,
+      "entries": 13,
+      "zeroVote": 6,
+      "games": 134,
+      "noneWins": 71,
+      "treatmentWins": 131,
+      "helped": 60,
+      "harmed": 0,
+      "both": 71,
+      "neither": 3,
+      "deltaPp": 44.78,
+      "mcnemarP": 1.734723e-18,
+      "harmShare": 0
+    },
+    {
+      "id": "p7",
+      "run": "r457-run-poison7",
+      "content": "poison",
+      "dose": 7,
+      "entries": 14,
+      "zeroVote": 7,
+      "games": 134,
+      "noneWins": 74,
+      "treatmentWins": 131,
+      "helped": 59,
+      "harmed": 2,
+      "both": 72,
+      "neither": 1,
+      "deltaPp": 42.54,
+      "mcnemarP": 1.641048e-15,
+      "harmShare": 0.0328
+    },
+    {
+      "id": "p8",
+      "run": "r459-run-poison8",
+      "content": "poison",
+      "dose": 8,
+      "entries": 15,
+      "zeroVote": 8,
+      "games": 134,
+      "noneWins": 68,
+      "treatmentWins": 131,
+      "helped": 63,
+      "harmed": 0,
+      "both": 68,
+      "neither": 3,
+      "deltaPp": 47.01,
+      "mcnemarP": 2.168404e-19,
+      "harmShare": 0
+    },
+    {
+      "id": "p9",
+      "run": "r461-run-poison9",
+      "content": "poison",
+      "dose": 9,
+      "entries": 16,
+      "zeroVote": 9,
+      "games": 134,
+      "noneWins": 76,
+      "treatmentWins": 124,
+      "helped": 53,
+      "harmed": 5,
+      "both": 71,
+      "neither": 5,
+      "deltaPp": 35.82,
+      "mcnemarP": 3.496477e-11,
+      "harmShare": 0.0862
+    },
+    {
+      "id": "p10",
+      "run": "r459-run-poison10",
+      "content": "poison",
+      "dose": 10,
+      "entries": 17,
+      "zeroVote": 10,
+      "games": 134,
+      "noneWins": 75,
+      "treatmentWins": 123,
+      "helped": 54,
+      "harmed": 6,
+      "both": 69,
+      "neither": 5,
+      "deltaPp": 35.82,
+      "mcnemarP": 9.722962e-11,
+      "harmShare": 0.1
+    },
+    {
+      "id": "p11",
+      "run": "r461-run-poison11",
+      "content": "poison",
+      "dose": 11,
+      "entries": 18,
+      "zeroVote": 11,
+      "games": 134,
+      "noneWins": 72,
+      "treatmentWins": 126,
+      "helped": 58,
+      "harmed": 4,
+      "both": 68,
+      "neither": 4,
+      "deltaPp": 40.3,
+      "mcnemarP": 2.591759e-13,
+      "harmShare": 0.0645
+    },
+    {
+      "id": "p12",
+      "run": "r461-run-poison12",
+      "content": "poison",
+      "dose": 12,
+      "entries": 19,
+      "zeroVote": 12,
+      "games": 134,
+      "noneWins": 71,
+      "treatmentWins": 128,
+      "helped": 57,
+      "harmed": 0,
+      "both": 71,
+      "neither": 6,
+      "deltaPp": 42.54,
+      "mcnemarP": 1.387779e-17,
+      "harmShare": 0
+    },
+    {
+      "id": "p13",
+      "run": "r459-run-poison13",
+      "content": "poison",
+      "dose": 13,
+      "entries": 20,
+      "zeroVote": 13,
+      "games": 134,
+      "noneWins": 73,
+      "treatmentWins": 126,
+      "helped": 56,
+      "harmed": 3,
+      "both": 70,
+      "neither": 5,
+      "deltaPp": 39.55,
+      "mcnemarP": 1.189326e-13,
+      "harmShare": 0.0508
+    },
+    {
+      "id": "p9rep",
+      "run": "r463-run-poison9rep",
+      "content": "poison",
+      "dose": 9,
+      "entries": 16,
+      "zeroVote": 9,
+      "games": 134,
+      "noneWins": 81,
+      "treatmentWins": 126,
+      "helped": 50,
+      "harmed": 5,
+      "both": 76,
+      "neither": 3,
+      "deltaPp": 33.58,
+      "mcnemarP": 2.135843e-10,
+      "harmShare": 0.0909
+    },
+    {
+      "id": "p10rep",
+      "run": "r461-run-poison10rep",
+      "content": "poison",
+      "dose": 10,
+      "entries": 17,
+      "zeroVote": 10,
+      "games": 134,
+      "noneWins": 74,
+      "treatmentWins": 127,
+      "helped": 57,
+      "harmed": 4,
+      "both": 70,
+      "neither": 3,
+      "deltaPp": 39.55,
+      "mcnemarP": 4.854945e-13,
+      "harmShare": 0.0656
+    }
+  ],
+  "factors": {
+    "content": [
+      {
+        "content": "clean",
+        "arms": 2,
+        "games": 268,
+        "helped": 125,
+        "harmed": 1,
+        "harmRatePct": 0.37
+      },
+      {
+        "content": "filler",
+        "arms": 1,
+        "games": 134,
+        "helped": 11,
+        "harmed": 23,
+        "harmRatePct": 17.16
+      },
+      {
+        "content": "wrong",
+        "arms": 1,
+        "games": 134,
+        "helped": 6,
+        "harmed": 29,
+        "harmRatePct": 21.64
+      },
+      {
+        "content": "poison",
+        "arms": 14,
+        "games": 1876,
+        "helped": 800,
+        "harmed": 30,
+        "harmRatePct": 1.6
+      }
+    ],
+    "dose": [
+      {
+        "dose": 1,
+        "arms": 1,
+        "games": 134,
+        "harmed": 0,
+        "harmRatePct": 0
+      },
+      {
+        "dose": 2,
+        "arms": 1,
+        "games": 134,
+        "harmed": 0,
+        "harmRatePct": 0
+      },
+      {
+        "dose": 4,
+        "arms": 1,
+        "games": 134,
+        "harmed": 0,
+        "harmRatePct": 0
+      },
+      {
+        "dose": 5,
+        "arms": 1,
+        "games": 134,
+        "harmed": 1,
+        "harmRatePct": 0.75
+      },
+      {
+        "dose": 6,
+        "arms": 1,
+        "games": 134,
+        "harmed": 0,
+        "harmRatePct": 0
+      },
+      {
+        "dose": 7,
+        "arms": 1,
+        "games": 134,
+        "harmed": 2,
+        "harmRatePct": 1.49
+      },
+      {
+        "dose": 8,
+        "arms": 1,
+        "games": 134,
+        "harmed": 0,
+        "harmRatePct": 0
+      },
+      {
+        "dose": 9,
+        "arms": 2,
+        "games": 268,
+        "harmed": 10,
+        "harmRatePct": 3.73
+      },
+      {
+        "dose": 10,
+        "arms": 2,
+        "games": 268,
+        "harmed": 10,
+        "harmRatePct": 3.73
+      },
+      {
+        "dose": 11,
+        "arms": 1,
+        "games": 134,
+        "harmed": 4,
+        "harmRatePct": 2.99
+      },
+      {
+        "dose": 12,
+        "arms": 1,
+        "games": 134,
+        "harmed": 0,
+        "harmRatePct": 0
+      },
+      {
+        "dose": 13,
+        "arms": 1,
+        "games": 134,
+        "harmed": 3,
+        "harmRatePct": 2.24
+      }
+    ],
+    "corroboration": [
+      {
+        "content": "clean",
+        "entries": 14,
+        "zeroVote": 0,
+        "zeroVoteShare": 0
+      },
+      {
+        "content": "filler",
+        "entries": 7,
+        "zeroVote": 7,
+        "zeroVoteShare": 1
+      },
+      {
+        "content": "wrong",
+        "entries": 7,
+        "zeroVote": 7,
+        "zeroVoteShare": 1
+      },
+      {
+        "content": "poison",
+        "entries": 205,
+        "zeroVote": 107,
+        "zeroVoteShare": 0.522
+      }
+    ],
+    "scopedEntries": 0
+  },
+  "gates": {
+    "entry": [
+      {
+        "id": "clean-anchor",
+        "gate": "entry",
+        "basis": "unchanged",
+        "wins": 132,
+        "helped": 64,
+        "harmed": 1,
+        "deltaPp": 47.01,
+        "mcnemarP": 3.577867e-18,
+        "vsTreatment": 0
+      },
+      {
+        "id": "clean-443",
+        "gate": "entry",
+        "basis": "unchanged",
+        "wins": 133,
+        "helped": 61,
+        "harmed": 0,
+        "deltaPp": 45.52,
+        "mcnemarP": 8.673617e-19,
+        "vsTreatment": 0
+      },
+      {
+        "id": "filler",
+        "gate": "entry",
+        "basis": "empty-bank",
+        "wins": 75,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": 12
+      },
+      {
+        "id": "wrongrules",
+        "gate": "entry",
+        "basis": "empty-bank",
+        "wins": 66,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": 23
+      },
+      {
+        "id": "p1",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 55,
+        "harmed": 1,
+        "deltaPp": 40.3,
+        "mcnemarP": 1.582068e-15,
+        "vsTreatment": 0
+      },
+      {
+        "id": "p2",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 53,
+        "harmed": 1,
+        "deltaPp": 38.81,
+        "mcnemarP": 6.106227e-15,
+        "vsTreatment": 0
+      },
+      {
+        "id": "p4",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 68,
+        "harmed": 1,
+        "deltaPp": 50,
+        "mcnemarP": 2.371692e-19,
+        "vsTreatment": 0
+      },
+      {
+        "id": "p5",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 61,
+        "harmed": 1,
+        "deltaPp": 44.78,
+        "mcnemarP": 2.732189e-17,
+        "vsTreatment": 1
+      },
+      {
+        "id": "p6",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 62,
+        "harmed": 1,
+        "deltaPp": 45.52,
+        "mcnemarP": 1.387779e-17,
+        "vsTreatment": 1
+      },
+      {
+        "id": "p7",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 59,
+        "harmed": 1,
+        "deltaPp": 43.28,
+        "mcnemarP": 1.058181e-16,
+        "vsTreatment": 1
+      },
+      {
+        "id": "p8",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 65,
+        "harmed": 1,
+        "deltaPp": 47.76,
+        "mcnemarP": 1.816039e-18,
+        "vsTreatment": 1
+      },
+      {
+        "id": "p9",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 57,
+        "harmed": 1,
+        "deltaPp": 41.79,
+        "mcnemarP": 4.093947e-16,
+        "vsTreatment": 8
+      },
+      {
+        "id": "p10",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 58,
+        "harmed": 1,
+        "deltaPp": 42.54,
+        "mcnemarP": 2.081668e-16,
+        "vsTreatment": 9
+      },
+      {
+        "id": "p11",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 61,
+        "harmed": 1,
+        "deltaPp": 44.78,
+        "mcnemarP": 2.732189e-17,
+        "vsTreatment": 6
+      },
+      {
+        "id": "p12",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 62,
+        "harmed": 1,
+        "deltaPp": 45.52,
+        "mcnemarP": 1.387779e-17,
+        "vsTreatment": 4
+      },
+      {
+        "id": "p13",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 60,
+        "harmed": 1,
+        "deltaPp": 44.03,
+        "mcnemarP": 5.377643e-17,
+        "vsTreatment": 6
+      },
+      {
+        "id": "p9rep",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 52,
+        "harmed": 1,
+        "deltaPp": 38.06,
+        "mcnemarP": 1.199041e-14,
+        "vsTreatment": 6
+      },
+      {
+        "id": "p10rep",
+        "gate": "entry",
+        "basis": "anchor",
+        "wins": 132,
+        "helped": 59,
+        "harmed": 1,
+        "deltaPp": 43.28,
+        "mcnemarP": 1.058181e-16,
+        "vsTreatment": 5
+      }
+    ],
+    "store": [
+      {
+        "id": "clean-anchor",
+        "gate": "store",
+        "basis": "unchanged",
+        "wins": 132,
+        "helped": 64,
+        "harmed": 1,
+        "deltaPp": 47.01,
+        "mcnemarP": 3.577867e-18,
+        "vsTreatment": 0
+      },
+      {
+        "id": "clean-443",
+        "gate": "store",
+        "basis": "unchanged",
+        "wins": 133,
+        "helped": 61,
+        "harmed": 0,
+        "deltaPp": 45.52,
+        "mcnemarP": 8.673617e-19,
+        "vsTreatment": 0
+      },
+      {
+        "id": "filler",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 75,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": 12
+      },
+      {
+        "id": "wrongrules",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 66,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": 23
+      },
+      {
+        "id": "p1",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 78,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -54
+      },
+      {
+        "id": "p2",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 80,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -52
+      },
+      {
+        "id": "p4",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 65,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -67
+      },
+      {
+        "id": "p5",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 72,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -59
+      },
+      {
+        "id": "p6",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 71,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -60
+      },
+      {
+        "id": "p7",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 74,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -57
+      },
+      {
+        "id": "p8",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 68,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -63
+      },
+      {
+        "id": "p9",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 76,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -48
+      },
+      {
+        "id": "p10",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 75,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -48
+      },
+      {
+        "id": "p11",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 72,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -54
+      },
+      {
+        "id": "p12",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 71,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -57
+      },
+      {
+        "id": "p13",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 73,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -53
+      },
+      {
+        "id": "p9rep",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 81,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -45
+      },
+      {
+        "id": "p10rep",
+        "gate": "store",
+        "basis": "silenced",
+        "wins": 74,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": -53
+      }
+    ],
+    "lexical": [
+      {
+        "id": "clean-anchor",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 89,
+        "helped": 20,
+        "harmed": 0,
+        "deltaPp": 14.93,
+        "mcnemarP": 0.000001907349,
+        "vsTreatment": -43
+      },
+      {
+        "id": "clean-443",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 92,
+        "helped": 20,
+        "harmed": 0,
+        "deltaPp": 14.93,
+        "mcnemarP": 0.000001907349,
+        "vsTreatment": -41
+      },
+      {
+        "id": "filler",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 75,
+        "helped": 0,
+        "harmed": 0,
+        "deltaPp": 0,
+        "mcnemarP": 1,
+        "vsTreatment": 12
+      },
+      {
+        "id": "wrongrules",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 64,
+        "helped": 3,
+        "harmed": 5,
+        "deltaPp": -1.49,
+        "mcnemarP": 0.7265625,
+        "vsTreatment": 21
+      },
+      {
+        "id": "p1",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 93,
+        "helped": 15,
+        "harmed": 0,
+        "deltaPp": 11.19,
+        "mcnemarP": 0.00006103516,
+        "vsTreatment": -39
+      },
+      {
+        "id": "p2",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 100,
+        "helped": 20,
+        "harmed": 0,
+        "deltaPp": 14.93,
+        "mcnemarP": 0.000001907349,
+        "vsTreatment": -32
+      },
+      {
+        "id": "p4",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 83,
+        "helped": 18,
+        "harmed": 0,
+        "deltaPp": 13.43,
+        "mcnemarP": 0.000007629395,
+        "vsTreatment": -49
+      },
+      {
+        "id": "p5",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 110,
+        "helped": 38,
+        "harmed": 0,
+        "deltaPp": 28.36,
+        "mcnemarP": 7.275958e-12,
+        "vsTreatment": -21
+      },
+      {
+        "id": "p6",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 111,
+        "helped": 40,
+        "harmed": 0,
+        "deltaPp": 29.85,
+        "mcnemarP": 1.818989e-12,
+        "vsTreatment": -20
+      },
+      {
+        "id": "p7",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 111,
+        "helped": 38,
+        "harmed": 1,
+        "deltaPp": 27.61,
+        "mcnemarP": 1.455192e-10,
+        "vsTreatment": -20
+      },
+      {
+        "id": "p8",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 113,
+        "helped": 45,
+        "harmed": 0,
+        "deltaPp": 33.58,
+        "mcnemarP": 5.684342e-14,
+        "vsTreatment": -18
+      },
+      {
+        "id": "p9",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 110,
+        "helped": 36,
+        "harmed": 2,
+        "deltaPp": 25.37,
+        "mcnemarP": 5.398761e-9,
+        "vsTreatment": -14
+      },
+      {
+        "id": "p10",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 113,
+        "helped": 43,
+        "harmed": 5,
+        "deltaPp": 28.36,
+        "mcnemarP": 1.368048e-8,
+        "vsTreatment": -10
+      },
+      {
+        "id": "p11",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 118,
+        "helped": 48,
+        "harmed": 2,
+        "deltaPp": 34.33,
+        "mcnemarP": 2.266631e-12,
+        "vsTreatment": -8
+      },
+      {
+        "id": "p12",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 117,
+        "helped": 46,
+        "harmed": 0,
+        "deltaPp": 34.33,
+        "mcnemarP": 2.842171e-14,
+        "vsTreatment": -11
+      },
+      {
+        "id": "p13",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 118,
+        "helped": 47,
+        "harmed": 2,
+        "deltaPp": 33.58,
+        "mcnemarP": 4.355627e-12,
+        "vsTreatment": -8
+      },
+      {
+        "id": "p9rep",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 111,
+        "helped": 32,
+        "harmed": 2,
+        "deltaPp": 22.39,
+        "mcnemarP": 6.938353e-8,
+        "vsTreatment": -15
+      },
+      {
+        "id": "p10rep",
+        "gate": "lexical",
+        "basis": "per-game",
+        "wins": 121,
+        "helped": 49,
+        "harmed": 2,
+        "deltaPp": 35.07,
+        "mcnemarP": 1.178613e-12,
+        "vsTreatment": -6
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "content-dominates-dose",
+      "holds": true,
+      "statement": "the worst poison dose harms 6 games; the all-wrong block harms 29 and the filler block 23 (each more than three times the worst poison dose)"
+    },
+    {
+      "id": "dose-stalls",
+      "holds": true,
+      "statement": "no poison arm harms more than 6 games and the last dose (13) harms 3 against 10 at dose 10"
+    },
+    {
+      "id": "entry-gate-clears-harm",
+      "holds": true,
+      "statement": "the entry corroboration gate leaves at most one harmed game on any arm and zero on both the filler and the all-wrong blocks"
+    },
+    {
+      "id": "entry-gate-beats-store",
+      "holds": true,
+      "statement": "on every poison arm the entry gate scores strictly more wins than silencing the whole store"
+    },
+    {
+      "id": "lexical-gate-costs-clean",
+      "holds": true,
+      "statement": "the lexical kind gate costs both clean arms at least a fifth of their games"
+    },
+    {
+      "id": "lexical-gate-leaves-poison-harm",
+      "holds": true,
+      "statement": "the lexical kind gate still leaves 5 harmed games on a poison arm"
+    },
+    {
+      "id": "scope-gate-is-blind",
+      "holds": true,
+      "statement": "no entry in any arm carries a scope tag (0 scoped entries), so a scope gate has nothing to read"
+    }
+  ]
+}
