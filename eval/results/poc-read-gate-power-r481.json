@@ -1,0 +1,168 @@
+{
+  "schema": "microglia.read-gate-power/1",
+  "metric": "read-gate-power@mcnemar-exact@committed-fold/1",
+  "source": {
+    "path": "eval/fixtures/read-gate-power.json",
+    "sha256": "c9bb3eddb493396b70c7442d8809011f15c2ecd3b5b9de33fb3b37930b8fd8e3"
+  },
+  "gate": {
+    "minTreatmentEffect": 0.05,
+    "harmTolerance": 0.05,
+    "minEpisodes": 1
+  },
+  "corpus": {
+    "folds": 6,
+    "rows": 56,
+    "items": 43,
+    "paired": 291,
+    "kept": 26,
+    "broke": 36,
+    "discordant": 62,
+    "discordantRate": 0.2131
+  },
+  "arms": {
+    "baseline": {
+      "kept": 26,
+      "broke": 36,
+      "discordant": 62,
+      "netPp": -3.4364,
+      "mcnemarP": 0.252854,
+      "ciLowPp": -8.3188,
+      "ciHighPp": 1.847
+    },
+    "insample": {
+      "kept": 12,
+      "broke": 0,
+      "discordant": 12,
+      "netPp": 4.1237,
+      "mcnemarP": 0.000488,
+      "ciLowPp": 2.1238,
+      "ciHighPp": 4.1237
+    },
+    "lofo": {
+      "kept": 5,
+      "broke": 2,
+      "discordant": 7,
+      "netPp": 1.0309,
+      "mcnemarP": 0.453125,
+      "ciLowPp": -0.6787,
+      "ciHighPp": 2.0099
+    }
+  },
+  "nullCalibration": {
+    "insample": {
+      "replications": 1000,
+      "seed": 481,
+      "observedPp": 4.1237,
+      "meanPp": 4.9605,
+      "sdPp": 1.3698,
+      "p95Pp": 7.2165,
+      "exceedShare": 0.76
+    },
+    "lofo": {
+      "replications": 1000,
+      "seed": 481,
+      "observedPp": 1.0309,
+      "meanPp": 0.0072,
+      "sdPp": 0.8206,
+      "p95Pp": 1.3746,
+      "exceedShare": 0.116
+    }
+  },
+  "planned": {
+    "tasks": 114,
+    "trialsPerTask": 4,
+    "arms": 2,
+    "pairsPerArm": 456,
+    "trajectories": 912,
+    "perTrajectoryUsd": 0.00558,
+    "cnyPerUsd": 7.2,
+    "paidUsd": 5.089,
+    "paidCny": 36.6408
+  },
+  "power": {
+    "mde80Pp": 6.0559,
+    "atObservedEffectPp": 0.0764,
+    "byEffect": [
+      {
+        "effectPp": 1,
+        "pairs": 456,
+        "power": 0.0749
+      },
+      {
+        "effectPp": 2,
+        "pairs": 456,
+        "power": 0.1524
+      },
+      {
+        "effectPp": 3,
+        "pairs": 456,
+        "power": 0.284
+      },
+      {
+        "effectPp": 5,
+        "pairs": 456,
+        "power": 0.638
+      }
+    ],
+    "requiredPairsByEffect": [
+      {
+        "effectPp": 1,
+        "pairs": 16724
+      },
+      {
+        "effectPp": 2,
+        "pairs": 4181
+      },
+      {
+        "effectPp": 3,
+        "pairs": 1859
+      },
+      {
+        "effectPp": 5,
+        "pairs": 669
+      }
+    ],
+    "requiredPairsForObserved": 15736,
+    "requiredCnyForObserved": 1264.4191
+  },
+  "verdict": {
+    "baselineHarmSignificant": false,
+    "insampleSignificant": true,
+    "lofoSignificant": false,
+    "insampleWithinNull": true,
+    "lofoWithinNull": true,
+    "plannedRunAdequate": false,
+    "dispatchRecommended": false
+  },
+  "dimensions": [
+    {
+      "name": "exact tests and power on the six committed folds",
+      "status": "comparable",
+      "reason": "All arms read the same 291 paired episodes and 62 discordant outcomes from the same fixture bytes."
+    },
+    {
+      "name": "a paid retail 114x4 three-arm run",
+      "status": "not-comparable",
+      "reason": "Nothing here ran the live lane; the power figures are projections at its design pair count."
+    },
+    {
+      "name": "published pass^4 leaderboard rows",
+      "status": "not-comparable",
+      "reason": "The folds are a within-corpus replay, not a new evaluation on the published task set."
+    }
+  ],
+  "notes": [
+    "A net effect is (kept - broke) / pairs; an inert pair contributes 0, so pairs is the denominator throughout.",
+    "The exact McNemar p-value is two-sided on the discordant pairs only; the interval maps a Wilson 95% interval on the kept share back to percentage points.",
+    "The null calibration redraws each item's discordant outcomes as a fair coin, then re-runs both replays, so item sparsity is preserved.",
+    "Power uses the normal approximation on paired binary outcomes: z = |effect| * sqrt(pairs / discordanceRate).",
+    "requiredPairsForObserved is the pair count at 80% power for the effect the lofo arm actually estimates, priced at two trajectories per pair."
+  ],
+  "limitations": [
+    "The six folds are one model, one task suite and 291 pairs; the null calibration is conditional on their discordance and item sparsity.",
+    "The power figures assume the discordance rate of the committed folds carries over to the live lane.",
+    "No model call, embedding or network request is made; this record prices a run rather than performing one.",
+    "A non-significant test does not prove zero effect; it bounds what a run of this size could have shown."
+  ]
+}

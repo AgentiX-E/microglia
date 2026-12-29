@@ -13394,3 +13394,28 @@ reads `FALSIFIED`. That is the reading to budget against: a rule that cannot see
 refuses most items, and a refused item is scored as the control hand. The grid carried in the same record (180
 settings) shows no threshold recovers the in-sample number; the fix is more evidence per item, not a finer
 threshold.
+
+
+## 37. Pricing a run before paying for it (R481)
+
+Before you buy a dispatch, ask what it could possibly show. This command reads the committed folds and the run
+you are considering, and returns exact tests, a null calibration and a power table:
+
+```bash
+pnpm eval:read-gate-power -- --derive
+pnpm eval:read-gate-power -- --record poc-read-gate-power-r481 --write
+pnpm eval:read-gate-power -- --check --record poc-read-gate-power-r481
+```
+
+Three outputs are worth reading in order. First, each arm's exact two-sided McNemar p-value on its discordant
+pairs and a 95% interval: on the committed folds the pooled -3.44 pp is 26 repairs against 36 breaks, p = 0.25,
+so the harm itself is inside the coin. Second, the null calibration redraws each item's discordant outcomes as a
+fair coin and reruns both replays 1,000 times with a fixed seed: the in-sample arm averages +4.96 pp under the null
+and is exceeded by the observed +4.12 pp in 76% of replays, while the out-of-fold +1.03 pp is exceeded in 11.6%.
+Third, the planned run's power: 456 pairs (114 tasks x 4 trials) detect only 6.06 pp at 80% power, reach 64%
+power at a 5 pp gain and 7.5% at 1 pp, and would need 15,736 pairs to detect the observed out-of-fold gain.
+
+The command prints `dispatch recommended: FALSE` when the planned run is not powered for the effect the folds
+estimate or when that estimate sits inside its null calibration. Use the `requiredPairsByEffect` table and the
+`requiredCnyForObserved` price to size a run that can actually decide the question before spending the money.
+Nothing in this command calls a model; it reads committed bytes and costs CNY 0.

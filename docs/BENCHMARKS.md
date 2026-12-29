@@ -4169,3 +4169,33 @@ gap. Harm is a long tail as well: the largest single row carries 22.2% of breaks
 72.2%. The next lever is evidence density per item, either repeated folds on the same task set or pooling evidence
 over item features instead of item ids, and neither is free, which is why this reading stands before the next paid
 dispatch. 0 model calls, CNY 0; 28 tests, 100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute it.
+
+### R481: the planned dispatch is priced before it is bought — the fold's harm is inside the coin, and 456 pairs see only 6.06 pp
+
+`pnpm eval:read-gate-power -- --record poc-read-gate-power-r481 --write` (schema `microglia.read-gate-power/1`)
+reads the same six committed folds plus the registered design of the next paid dispatch (retail 114 tasks x 4
+trials, two arms, 456 paired trials per arm) and answers three questions with exact arithmetic and zero calls.
+
+| arm on the 291 committed pairs | kept | broke | net | exact two-sided McNemar p | 95% CI (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `baseline` (every row served) | 26 | 36 | -3.44 pp | 0.252854 | [-8.32, +1.85] |
+| `insample` (rule decides and scores the same rows) | 12 | 0 | +4.12 pp | 0.000488 | [+2.12, +4.12] |
+| `lofo` (rule decides from the other five folds) | 5 | 2 | +1.03 pp | 0.453125 | [-0.68, +2.01] |
+
+The pooled harm the last two rounds were built on is 26 repairs against 36 breaks: a fair coin produces a split
+this lopsided or worse 25.3% of the time, so the -3.44 pp point estimate is not distinguishable from zero. The
+in-sample gain is statistically significant in isolation, but the null calibration shows why that is not evidence
+of a mechanism: redrawing every item's discordant outcomes as a fair coin and rerunning the whole replay 1,000
+times (seed 481) gives an in-sample arm that averages **+4.96 pp** with a 95th percentile of +7.22 pp, and the
+observed +4.12 pp is exceeded in **76%** of null replays. Selection on four noisy candidates produces that gain.
+The out-of-fold +1.03 pp sits at the 11.6th percentile of its null distribution (p = 0.116), which is consistent
+with no travel.
+
+Power for the planned run follows from the folds' discordance rate (62/291 = 0.2131) and the paired normal
+approximation: 456 pairs reach 7.5% / 15.2% / 28.4% / 63.8% power at 1 / 2 / 3 / 5 pp, and the 80% minimum
+detectable effect is **6.06 pp**. Detecting the effect the `lofo` arm actually estimates (+1.03 pp) at 80% power
+needs **15,736 pairs**, about 34.5x the planned run, or CNY 1,264 at $0.00558 per trajectory (2 trajectories per
+pair). Detecting a 3 pp gain needs 1,859 pairs (CNY 149) and a 5 pp gain 669 pairs (CNY 53). The record therefore
+prices the planned CNY 36.64 dispatch as underpowered and prints `dispatch recommended: FALSE`; the money is held
+until either the pair count or the mechanism changes. 0 model calls, CNY 0; 24 tests, 100/100/100/100 coverage;
+`pnpm check` and `ci.yml` both recompute the record.
