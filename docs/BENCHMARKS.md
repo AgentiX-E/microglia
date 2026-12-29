@@ -104,6 +104,25 @@ must not be placed on one axis.
 3. **The store's governance flags as a treatment**: same items, same text, one validity flag flipped. The published
    audit reports −40.54 points on LongMemEval from bookkeeping alone, and this store already carries the flag.
 
+### The negative-effect literature, read in December 2026
+
+Five 2026 papers attack the same failure this table records — a record that is relevant and still harms:
+
+| paper | mechanism | what it measures | what it leaves open |
+| --- | --- | --- | --- |
+| arXiv 2611.36401 *Ask, Forget, Repair* | provenance enforced by the runtime rather than shown to the model | planted items cause a wrong action in 2–93% of cases, 0% once enforced; the enforced defence costs 3–14 points of unprompted completion | one synthetic workload; no rank |
+| arXiv 2606.06054 *MemGate* | a 9M-parameter query-conditioned gate on the memory representation | cross-domain leakage 27.0% → 3.5%; LoCoMo F1 38.9 → 40.8 | a trained plug-in, not a rule a store already holds |
+| arXiv 2609.09115 *MeClear* | leave-one-out screening, sampled Shapley attribution, verified minimal clearance | 82.3% task recovery, +25.5pp over LOO | per-query counterfactuals, paid in calls |
+| arXiv 2610.33432 *ConMem* | a counterfactual memory treatment effect over three future probes | 75.16% accuracy, +15.40pp Macro-F1 over A-MAC | probes cost model calls per candidate memory |
+| arXiv 2607.06595 *AM-Sentry* | a memory-saving policy plus a retrieval screen judged on four criteria | large attack-success reduction at little utility cost | an LLM judge on the read path |
+
+All five say the same sentence: **the fix is a decision at the read boundary about whether this record is admissible for
+this query — not more memory and not a better embedder.** This repository already tests the cheapest half of that
+sentence: the R471 entry corroboration gate clears harm on the filler and all-wrong blocks at zero model calls, while
+its lexical kind gate costs the clean arms at least a fifth of their games. What is still missing is the paid half — a
+counterfactual read gate in the *MeClear* / *ConMem* sense has no committed reading here. Until it does, the −3.44pp
+pooled marginal effect stands and no leaderboard claim can be made.
+
 
 The R328 mechanism projection (`pnpm eval:stall-mechanics -- --record poc-stall-mechanics-r328 --write`,
 CNY 0) adds a diagnostic lens to these benchmark notes without claiming a rank: on `deepseek-v4-pro`,
