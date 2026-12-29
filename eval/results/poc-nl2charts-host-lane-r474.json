@@ -1,0 +1,92 @@
+{
+  "schema": "microglia.nl2charts-host-lane/1",
+  "mode": "seam",
+  "claim": "seam verification with a scripted provider; zero model calls; no accuracy claim",
+  "dependency": {
+    "host": {
+      "name": "@agentix-e/nl2charts-ai",
+      "version": "1.0.0"
+    },
+    "microglia": {
+      "name": "@agentix-e/microglia",
+      "version": "0.3.0",
+      "resolution": "workspace"
+    }
+  },
+  "teaching": {
+    "cases": 2,
+    "rules": 1,
+    "rule": "For revenue questions, count only paid orders: filter status = 'paid'."
+  },
+  "cases": [
+    {
+      "id": "case-north-jan",
+      "controlPassed": false,
+      "memoryPassed": true,
+      "repairs": 1,
+      "packs": 1
+    },
+    {
+      "id": "case-south-jan",
+      "controlPassed": false,
+      "memoryPassed": true,
+      "repairs": 1,
+      "packs": 1
+    },
+    {
+      "id": "case-north-feb",
+      "controlPassed": false,
+      "memoryPassed": true,
+      "repairs": 1,
+      "packs": 1
+    },
+    {
+      "id": "case-south-feb",
+      "controlPassed": false,
+      "memoryPassed": true,
+      "repairs": 1,
+      "packs": 1
+    },
+    {
+      "id": "case-west-feb",
+      "controlPassed": false,
+      "memoryPassed": true,
+      "repairs": 1,
+      "packs": 1
+    },
+    {
+      "id": "case-north-total",
+      "controlPassed": false,
+      "memoryPassed": true,
+      "repairs": 1,
+      "packs": 1
+    },
+    {
+      "id": "case-south-total",
+      "controlPassed": false,
+      "memoryPassed": true,
+      "repairs": 1,
+      "packs": 1
+    },
+    {
+      "id": "case-west-total",
+      "controlPassed": false,
+      "memoryPassed": true,
+      "repairs": 1,
+      "packs": 1
+    }
+  ],
+  "paired": {
+    "cases": 8,
+    "controlPassed": 0,
+    "memoryPassed": 8,
+    "helped": 8,
+    "harmed": 0,
+    "deltaPp": 100,
+    "mcnemarP": 0.0078125
+  },
+  "cost": {
+    "modelCalls": 0,
+    "cny": 0
+  }
+}

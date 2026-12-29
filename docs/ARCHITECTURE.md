@@ -11657,3 +11657,37 @@ an anchor - that the entries with votes >= 1 are exactly the clean block's entri
 a stored record that differs by a byte; `--write --runs <dir>` regenerates the facts from the
 recorded run directories. The module is covered at 100% statements, lines and functions and 98.9%
 branches by `alfworld-negative-effect.test.ts` (44 tests, including one mutation per finding).
+
+
+## R474 - host lane modules and the dependency direction
+
+The nl2charts-hosted lane is built from four pieces, all under `packages/microglia/src/eval`, and
+its only network-installed input is the published host package:
+
+- `host-lane.ts` - pure arithmetic and shape over the lane record
+  (`microglia.nl2charts-host-lane/1`): paired reading (`helped`, `harmed`, `deltaPp`, exact McNemar
+  `p`), the record schema check (`hostLaneProblems`), the builder that refuses a non-`workspace`
+  memory resolution, and the one-line summary. No I/O, no model.
+- `nl2charts-host-pack.ts` - the reference host rule interpreter. It reads an `edit` signal's
+  before/after `sql`, and when a revenue query gains `status = 'paid'` it emits one scoped
+  `constraint` candidate (`scope: { task: 'query', domain, intent }`,
+  `payload: { when: { domain, intent }, then: { filter } }`, `dedupeKey`), the same JSON shape
+  `mg.distill` accepts.
+- `nl2charts-host-connector.ts` - a host-side connector built on the published
+  `@agentix-e/nl2charts-ai` types (`PipelineOptions['observability']`, `onTraceStart`,
+  `recallOnFailure`, `RepairFailure`, `TraceStart`). It tracks one trace state (current attempt,
+  last failure class/code, pending pack), opens an attempt on `generate`/`repair` stage start,
+  closes it with the failure class in `recallOnFailure`, recalls a pack for that class (or for a
+  host reason code via `recallForReason`), records the final accepted run into the task and
+  exposes `edit` / `rate` feedback. Every callback is isolated by a reporter so a throwing store
+  cannot break the host pipeline.
+- `bin/nl2charts-host-lane.ts` - the CLI (`--write` / `--check`). It sets up an in-memory
+  `node:sqlite` database from the fixture, runs the two teaching traces, probes recall to require
+  the rendered `<microglia-knowledge>` block to contain the rule, then runs the eight cases in
+  paired arms. The scripted provider makes the control arm fail and the memory arm see the rule;
+  `--check` rebuilds the record and refuses any byte difference.
+
+Dependency direction: root `devDependencies` pin `@agentix-e/nl2charts-ai` to `1.0.0` (exact), the
+memory package is resolved from the workspace, and the product packages (`ui`, `server`, SDK
+dependencies) never mention `nl2charts`. `host-lane-direction.test.ts` asserts this, plus the one
+version (`0.3.0`) across the three units and the concurrent publish step in `release.yml`.

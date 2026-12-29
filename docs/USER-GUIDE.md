@@ -13130,3 +13130,27 @@ the clean block's gain; silencing the whole store when one entry is uncorroborat
 away; matching a block to a task kind by word overlap both blocks the clean block too often and lets
 poison through. In practice: keep corroborated entries, drop uncorroborated ones, and do not use
 lexical overlap as the gate.
+
+
+## 16. Measuring memory gains inside a host repository (R474)
+
+When you want to know what microglia adds to a host pipeline, the evaluation belongs in the memory
+repository and the host is an input, not the subject:
+
+1. Install the published host package by exact version (`@agentix-e/nl2charts-ai@1.0.0` in the
+   root `devDependencies`) and resolve microglia from the workspace (`@agentix-e/microglia@0.3.0`).
+   The product packages do not depend on the host and no workflow clones the host repository.
+2. Implement a host rule interpreter (see `packages/microglia/src/eval/nl2charts-host-pack.ts`)
+   that maps an edit signal to a `constraint` candidate; teach through `task.begin`, `run.edit`,
+   `task.complete` and `mg.distill`.
+3. Wire the connector (`packages/microglia/src/eval/nl2charts-host-connector.ts`) into the host's
+   `observability`, `onTraceStart` and `recallOnFailure` hooks: it opens and closes attempts, rates
+   failures, recalls packs for the failure class, and records accepted runs. `recallForReason`
+   reaches rules stored under a host grader bucket when the closed failure class is not enough.
+4. Run `pnpm eval:nl2charts-host-lane -- --check` (or `--write` to regenerate). The committed
+   record states its own scope: `mode: "seam"` with a scripted provider and zero model calls
+   verifies the wire - control 0/8, memory 8/8, +100.00pp, p = 0.0078125 - and is not an accuracy
+   claim about any model.
+5. Publishing all three units uses one version (`0.3.0`): the tarballs are checked for one version
+   and published concurrently; `workspace:*` ranges were already rewritten when the tarballs were
+   packed.

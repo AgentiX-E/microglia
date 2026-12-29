@@ -150,13 +150,40 @@ jobs:
             exit 1
           fi
 
-      # Dependency order: sdk, then ui, then server. Each tarball already has its internal ranges
-      # pinned to the release version by `pnpm pack` in the pack job.
-      - name: Publish in dependency order
+      # All three packages carry one version and publish together. `pnpm pack` in the pack job
+      # already rewrote every `workspace:*` range to that version, so the ui and server tarballs do
+      # not wait for the SDK tarball to appear in the registry: npm publishes each package name
+      # independently and the three requests are sent concurrently, then awaited together.
+      - name: Publish all three tarballs with one version
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          for unit in agentix-e-microglia agentix-e-microglia-ui agentix-e-microglia-server; do
-            npm publish "./release/${unit}-0.3.0.tgz" --access public --provenance
+          shopt -s nullglob
+          tarballs=(release/*.tgz)
+          if [ "${#tarballs[@]}" -ne 3 ]; then
+            echo "expected three tarballs, found ${#tarballs[@]}" >&2
+            exit 1
+          fi
+          versions=$(for tarball in "${tarballs[@]}"; do
+            basename "$tarball" | sed -E 's/^.*-([0-9][0-9A-Za-z.+-]*)\.tgz$/\1/'
+          done | sort -u)
+          if [ "$(printf '%s\n' "$versions" | wc -l)" -ne 1 ]; then
+            echo "tarballs disagree on version: $versions" >&2
+            exit 1
+          fi
+          version="$versions"
+          echo "publishing three packages at version $version"
+          pids=()
+          for tarball in "${tarballs[@]}"; do
+            npm publish "./$tarball" --access public --provenance &
+            pids+=("$!")
           done
+          status=0
+          for pid in "${pids[@]}"; do
+            wait "$pid" || status=1
+          done
+          if [ "$status" -ne 0 ]; then
+            echo "at least one publish failed" >&2
+            exit 1
+          fi

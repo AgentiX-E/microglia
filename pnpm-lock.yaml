@@ -14,6 +14,9 @@ importers:
       '@agentix-e/microglia-server':
         specifier: workspace:*
         version: link:packages/server
+      '@agentix-e/nl2charts-ai':
+        specifier: 1.0.0
+        version: 1.0.0
       '@types/node':
         specifier: ^22.10.0
         version: 22.20.5
@@ -57,6 +60,15 @@ importers:
         version: link:../microglia
 
 packages:
+
+  '@agentix-e/nl2charts-ai@1.0.0':
+    resolution: {integrity: sha512-buGJ3F18kGgJoVtRkYf/EgzbqU/c8F78gSjyhWPtBn4APSMzey+8y+1EgwJCKZ2n8dzpJv0L2RzdzB+/l85fmg==}
+
+  '@agentix-e/nl2charts-core@1.0.0':
+    resolution: {integrity: sha512-JKCAZbKqzxHOt5JzOs0M20itRwJblOCnX7rROxdPLV3e3mABboOE12jDaD26LFhkJOCBUmHgwmguELPWVKKj3g==}
+
+  '@agentix-e/nl2charts-spec@1.0.0':
+    resolution: {integrity: sha512-ZdqgMmgfbndF4tGOw2v7f5rQvEqJOzheaMj+YsgAHSkt3oFzjCF2ou/mlhWcoN4dHrs/jR8zi0nbRKIQ3N+KUQ==}
 
   '@ampproject/remapping@2.3.0':
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
@@ -867,7 +879,23 @@ packages:
     resolution: {integrity: sha512-si7QWI6zUMq56bESFvagtmzMdGOtoxfR+Sez11Mobfc7tm+VkUckk9bW2UeffTGVUbOksxmSw0AA2gs8g71NCQ==}
     engines: {node: '>=12'}
 
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
 snapshots:
+
+  '@agentix-e/nl2charts-ai@1.0.0':
+    dependencies:
+      '@agentix-e/nl2charts-core': 1.0.0
+      '@agentix-e/nl2charts-spec': 1.0.0
+
+  '@agentix-e/nl2charts-core@1.0.0':
+    dependencies:
+      '@agentix-e/nl2charts-spec': 1.0.0
+
+  '@agentix-e/nl2charts-spec@1.0.0':
+    dependencies:
+      zod: 4.6.7
 
   '@ampproject/remapping@2.3.0':
     dependencies:
@@ -1575,3 +1603,5 @@ snapshots:
       ansi-styles: 6.2.3
       string-width: 5.1.2
       strip-ansi: 7.2.0
+
+  zod@4.6.7: {}

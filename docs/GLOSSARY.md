@@ -6714,3 +6714,22 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 - **Facts record** - `eval/results/history/alfworld-negative-effect-facts-r471.json`: 134 games with
   kind, and 18 arms with vote vectors and one bit per game for the treatment and its control.
   Validated against the bank files before every rebuild.
+
+
+## R474 terms
+
+- **Host lane** - an evaluation that lives in the microglia repository, depends on the *published*
+  host package (`@agentix-e/nl2charts-ai@1.0.0`, exact) and resolves microglia from the workspace
+  (`@agentix-e/microglia@0.3.0`); the measured subject is microglia's contribution, not the host.
+- **Host connector** - `createHostConnector(...)` in `eval/nl2charts-host-connector.ts`: adapts a
+  host pipeline's `observability`, `onTraceStart` and `recallOnFailure` hooks to microglia tasks,
+  runs and recall; isolates every store error in a reporter.
+- **Host pack** - the `<microglia-knowledge version="1" ...>` block recalled for a failure and
+  appended to the repair prompt; its contribution is counted per case (`packs: 1`).
+- **Seam check** - `eval/results/poc-nl2charts-host-lane-r474.json`
+  (`microglia.nl2charts-host-lane/1`, `mode: "seam"`): scripted-provider verification of the wire
+  with zero model calls; 8 cases, control 0/8, memory 8/8, +100.00pp, exact McNemar p = 0.0078125,
+  CNY 0.00. It asserts wiring, not model accuracy.
+- **One-version publish** - `release.yml` packs the three units, refuses tarballs that disagree on
+  version, and starts their `npm publish` calls concurrently; no unit waits for another's registry
+  entry.

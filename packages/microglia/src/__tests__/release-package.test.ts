@@ -148,10 +148,11 @@ describe('the release workflow', () => {
     expect(workflow).toContain('refusing to pack a release');
   });
 
-  it('publishes the three units in dependency order', () => {
-    const loop = 'for unit in agentix-e-microglia agentix-e-microglia-ui agentix-e-microglia-server; do';
-    expect(workflow).toContain(loop);
-    const body = workflow.slice(workflow.indexOf(loop));
-    expect(body.indexOf('npm publish "./release/${unit}-0.3.0.tgz" --access public --provenance')).toBeGreaterThan(0);
+  it('publishes the three units at one version without a dependency order', () => {
+    expect(workflow).toContain('name: Publish all three tarballs with one version');
+    expect(workflow).toContain('tarballs disagree on version');
+    expect(workflow).not.toContain('for unit in agentix-e-microglia agentix-e-microglia-ui agentix-e-microglia-server; do');
+    expect(workflow).toContain('npm publish "./$tarball" --access public --provenance &');
+    expect(workflow).toContain('wait "$pid" || status=1');
   });
 });

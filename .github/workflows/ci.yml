@@ -1678,6 +1678,7 @@ jobs:
           pnpm eval:conditional eval/results/poc-l4-pair-official.json eval/results/poc-l4-pair-swapped.json eval/results/poc-l4-pair-r152.json eval/results/poc-l4-pair-r152c.json --draws=eval/results/poc-l4-draws.json
           pnpm eval:l4-regrade eval/results/poc-l4-pair-official.json eval/results/poc-l4-pair-swapped.json eval/results/poc-l4-pair-r152.json eval/results/poc-l4-pair-r152c.json
           pnpm eval:pack-ledgers --check
+          pnpm eval:nl2charts-host-lane -- --check
           pnpm eval:rung-dose --check
           pnpm eval:exchange --check
           pnpm eval:parity --check

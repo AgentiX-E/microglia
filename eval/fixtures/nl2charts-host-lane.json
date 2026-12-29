@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "nl2charts-host-lane-r474",
+  "task": "query",
+  "domain": "sales",
+  "intent": "revenue",
+  "setup": [
+    "CREATE TABLE orders (id INTEGER PRIMARY KEY, region TEXT NOT NULL, status TEXT NOT NULL, amount INTEGER NOT NULL, month TEXT NOT NULL)",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (1, 'north', 'paid', 120, '2026-01')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (2, 'north', 'pending', 80, '2026-01')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (3, 'north', 'refunded', 40, '2026-01')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (4, 'south', 'paid', 200, '2026-01')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (5, 'south', 'refunded', 60, '2026-01')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (6, 'north', 'paid', 150, '2026-02')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (7, 'south', 'pending', 30, '2026-02')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (8, 'south', 'paid', 90, '2026-02')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (9, 'west', 'paid', 70, '2026-02')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (10, 'west', 'pending', 25, '2026-02')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (11, 'north', 'pending', 50, '2026-02')",
+    "INSERT INTO orders (id, region, status, amount, month) VALUES (12, 'north', 'refunded', 20, '2026-02')"
+  ],
+  "schema": [
+    {
+      "table": "orders",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER"
+        },
+        {
+          "name": "region",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "amount",
+          "type": "INTEGER"
+        },
+        {
+          "name": "month",
+          "type": "TEXT"
+        }
+      ]
+    }
+  ],
+  "teaching": [
+    {
+      "id": "teach-north-jan",
+      "question": "What was the revenue from the north region in January 2026?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'north' AND month = '2026-01'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'north' AND month = '2026-01' AND status = 'paid'"
+    },
+    {
+      "id": "teach-south-total",
+      "question": "What was the total revenue for the south region?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'south'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'south' AND status = 'paid'"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-north-jan",
+      "question": "How much revenue did the north region earn in January 2026?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'north' AND month = '2026-01'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'north' AND month = '2026-01' AND status = 'paid'"
+    },
+    {
+      "id": "case-south-jan",
+      "question": "What was the revenue for the south region in January 2026?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'south' AND month = '2026-01'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'south' AND month = '2026-01' AND status = 'paid'"
+    },
+    {
+      "id": "case-north-feb",
+      "question": "What was the total revenue in the north region for February 2026?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'north' AND month = '2026-02'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'north' AND month = '2026-02' AND status = 'paid'"
+    },
+    {
+      "id": "case-south-feb",
+      "question": "How much revenue came from the south region in February 2026?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'south' AND month = '2026-02'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'south' AND month = '2026-02' AND status = 'paid'"
+    },
+    {
+      "id": "case-west-feb",
+      "question": "What revenue did the west region record in February 2026?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'west' AND month = '2026-02'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'west' AND month = '2026-02' AND status = 'paid'"
+    },
+    {
+      "id": "case-north-total",
+      "question": "What was the overall revenue for the north region across all months?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'north'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'north' AND status = 'paid'"
+    },
+    {
+      "id": "case-south-total",
+      "question": "How much total revenue did the south region generate?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'south'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'south' AND status = 'paid'"
+    },
+    {
+      "id": "case-west-total",
+      "question": "What was the total revenue for the west region overall?",
+      "wrongSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'west'",
+      "goldSql": "SELECT SUM(amount) AS revenue FROM orders WHERE region = 'west' AND status = 'paid'"
+    }
+  ]
+}

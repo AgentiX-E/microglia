@@ -119,6 +119,9 @@ export const SCENARIO_WORDS = ['sql', 'sqlite', 'nl2sql', 'text-to-sql', 'bird',
  * this table is where the reader can see that the question was asked.
  */
 export const DEFERRALS: Readonly<Record<string, string>> = {
+  'nl2charts-host-pack':
+    'the host lane interpreter reads the string fields of an edit event and emits a scoped constraint; ' +
+    'it opens no database and executes nothing',
   'cross-task-harm':
     'names the BIRD and ALFWorld benchmarks as task labels read from archived artefacts, so the ' +
     'cross-task exchange comparison can cite which projection each reading came from; it opens no ' +
