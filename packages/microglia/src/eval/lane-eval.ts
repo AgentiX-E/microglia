@@ -1,7 +1,7 @@
 /**
  * The offline three-lane evaluation report (`microglia eval`).
  *
- * Gate one of the implementation plan asks a concrete question: with no network and no provider
+ * Gate one of the design record asks a concrete question: with no network and no provider
  * key, can the evaluation command walk the three committed lanes — τ² retail, BIRD dev and
  * ALFWorld — and print each lane's Harness Card together with its paired intervals? This module
  * answers it from the public-matrix record, which is itself rebuilt byte-for-byte from the lane

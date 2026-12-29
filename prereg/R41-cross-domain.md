@@ -10,7 +10,7 @@ gates: V1,V2,V3,V5,V6,V7,V8,V15,V16,V17,V32,V33,V44
 # R41 — the transfer gates, on a scenario they were not written for
 
 **Registered** 2026-11-02, before the dispatch that measures it. **Stage**: R29 stage 2, the arm that
-the registration log R29 deferred until the instrument existed (the audit record §34.8, `PROGRESS` §152).
+the registration log R29 deferred until the instrument existed (the audit record §34.8).
 
 ## What this round is, and what it is not
 

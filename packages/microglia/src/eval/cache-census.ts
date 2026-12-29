@@ -1,8 +1,8 @@
 /**
  * Whether the provider held the prefix an arm believed it had already sent.
  *
- * R93 and R99 were billed 2.17× the control on identical tasks, and PROGRESS 179 put 99.9% of that
- * premium in the uncached column. The probe of PROGRESS 181 then refused the placement theory: a
+ * R93 and R99 were billed 2.17× the control on identical tasks, and the recorded reading put 99.9% of that
+ * premium in the uncached column. The probe of the recorded reading then refused the placement theory: a
  * 1,497-token block costs **31** uncached tokens a call wherever it sits, so a cached block cannot be
  * a cache an arm destroys. What was left was a number with no mechanism — roughly 1.1k extra miss
  * tokens on each of sixteen calls — and the phase totals cannot separate the two mechanisms that
@@ -412,7 +412,7 @@ export type PremiumInput = {
 /**
  * What the treatment's uncached premium can and cannot be the block.
  *
- * The decomposition this answers is the one PROGRESS 179 could not: a premium is a single number, and
+ * The decomposition this answers is the one the recorded reading could not: a premium is a single number, and
  * the block is only one of two things that can produce it. Dividing the served characters by the
  * characters-per-token range gives the block's **ceiling** — the most it could cost if every call paid
  * for it in full, in a regime where the provider caches nothing — and whatever is left over is material

@@ -7,7 +7,7 @@
  * fails the build rather than living in a style guide.
  */
 import { readFile, readdir, stat } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const failures = [];
@@ -119,6 +119,33 @@ for (const entry of await readdir(ROOT, { withFileTypes: true })) {
 for (const entry of await readdir(join(ROOT, 'docs'), { withFileTypes: true })) {
   if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
   if (!ALLOWED_DOCS_DOCUMENTS.has(entry.name)) fail('boundary', `docs/${entry.name} is not a product document`);
+}
+
+// A product document must not depend on files that are not in this repository: a relative link
+// that does not resolve is a dead end for the reader, and a cross-repository reference is a
+// statement this repository cannot keep true. Both are cheap to check and easy to reintroduce.
+{
+  const markdown = ['README.md', 'CHANGELOG.md'];
+  for (const dir of ['docs', 'packages/microglia', 'packages/ui', 'packages/server']) {
+    for (const entry of await readdir(join(ROOT, dir), { withFileTypes: true })) {
+      if (entry.isFile() && entry.name.endsWith('.md')) markdown.push(`${dir}/${entry.name}`);
+    }
+  }
+  const CROSS_REPO = /microglia-docs|docs repository|documentation repository|docs repo\b/;
+  for (const rel of markdown) {
+    const path = join(ROOT, rel);
+    const text = await readFile(path, 'utf8');
+    if (CROSS_REPO.test(text)) fail('docs', `${rel}: names a separate documentation repository`);
+    for (const match of text.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)) {
+      const target = match[1];
+      if (target.startsWith('http') || target.startsWith('mailto:') || target.startsWith('#')) continue;
+      const file = target.split('#')[0];
+      if (file.length === 0) continue;
+      const resolved = join(dirname(path), file);
+      const exists = await stat(resolved).then(() => true, () => false);
+      if (!exists) fail('docs', `${rel}: relative link does not resolve: ${target}`);
+    }
+  }
 }
 
 // A `TAU_*` variable the code reads is a knob. If no workflow can set it, its

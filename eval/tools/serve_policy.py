@@ -4,12 +4,12 @@
 Every arm in this lane served the material to every episode, so the only question the dispatches have answered is
 *what should the block say*. R218b's stratified reading says that question is the wrong one: the block is worth
 +7.5 points on the 43 tasks the control solved some of and costs −9.5 on the 66 it solved every attempt
-(PROGRESS 249.18), which makes "should anything be served" worth more than any rewrite of the text. But a serving
+(the recorded reading), which makes "should anything be served" worth more than any rewrite of the text. But a serving
 decision is made **before** the episode's outcome exists, so it needs an observable available at that moment, and the
 two candidates that were cheapest to check have both died on artefacts that cost nothing:
 
   * the opening turn's ask count fires on **110 of 114** openings (mean 2.40 asks), so it separates 96.5% from 3.5%
-    and decides nothing (PROGRESS 249.19);
+    and decides nothing (the recorded reading);
   * the first tool call is an identity lookup — `find_user_id_by_name_zip` 344, `find_user_id_by_email` 108 — in
     **452 of 456** control episodes, so a gate on that family serves **99.1%** and "serve after the model has acted
     once" gates on the authentication step: the first two acts carry no task information at all (`--observables`).

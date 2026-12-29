@@ -187,7 +187,7 @@ def system_messages_of(simulation) -> int:
     The count exists to make one diagnosis possible and another impossible. `NO_DOSE` says an arm served no material;
     `NO_SYSTEM` says the document could not have carried it — τ² stores the conversation, and the system prompt, the
     pack and the board are all composed into a request it never saves. Without this count the two are the same
-    sentence, and R218d published the first when the second was true (PROGRESS 249.12).
+    sentence, and R218d published the first when the second was true (the recorded reading).
     """
     return sum(1 for message in messages_of(simulation) if role_of(message) == "system")
 

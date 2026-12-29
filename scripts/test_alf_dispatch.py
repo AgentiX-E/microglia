@@ -68,7 +68,7 @@ class RefusalTest(unittest.TestCase):
 
     def test_a_control_run_is_refused_even_when_the_arm_list_leaves_the_control_out(self):
         # The flag was accepted and sent while the workflow declared no such input, so it was dropped between
-        # the two and the dispatch bought a treatment with no control while saying it had one (PROGRESS 200.10).
+        # the two and the dispatch bought a treatment with no control while saying it had one (the recorded reading).
         # Reusing an earlier run's control cannot be made safe here either: nothing on this path can prove that
         # run drove the same commit and the same games, and the control moved six wins between two dispatches of
         # identical code. Refused, with the sentence that names the alternative.

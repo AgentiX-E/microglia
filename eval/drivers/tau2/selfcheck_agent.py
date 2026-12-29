@@ -1845,7 +1845,7 @@ def the_block_never_splits_a_call_from_its_results(checks):
     message per call. `serve_tail` appended the block at the end of the conversation on every turn, and on the turn a
     call is made that put a system message between the call and the results about to arrive — every episode failed
     with `An assistant message with 'tool_calls' must be followed by tool messages`, 94 of 114 of them leaving no
-    messages at all (PROGRESS 246.6).
+    messages at all (the recorded reading).
 
     Four shapes, one per branch of `tail_index`, plus the invariant the provider actually enforces checked over the
     result rather than over the index: a fixture that asserted only where the block *goes* would pass on a
@@ -2131,7 +2131,7 @@ def the_dose_is_recorded_where_it_is_made(checks):
 
     The transcript cannot be the instrument: τ² saves the conversation, and the four documents this lane already paid
     for hold **no system message at all** — so no placement and no reader could recover how much block an episode
-    received (PROGRESS 249.12). The dose is therefore written where it is made, and what this case pins down is the
+    received (the recorded reading). The dose is therefore written where it is made, and what this case pins down is the
     difference the reader depends on:
 
       * `chars` counts every rendered block, including the turns that left an unchanged one where it was;

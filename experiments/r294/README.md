@@ -17,7 +17,7 @@ outcomes already committed. No model is called, no key is read, no network is to
 ```bash
 python3 experiments/r294/memory_composition.py            # write memory-composition.json
 python3 experiments/r294/memory_composition.py --check    # recompute, compare, fail on drift
-python3 experiments/r294/plot.py                          # figures/r294-memory-composition.png
+python3 experiments/r294/plot.py                          # docs/benchmarks/r294-memory-composition.png
 ```
 
 `--check` is wired into `pnpm check` as `eval:composition` and into `ci.yml`, so a number that

@@ -1,7 +1,7 @@
 /**
  * Where the pack sits, priced before it is dispatched.
  *
- * R93 and R99 were billed 2.17× the control on identical tasks, and PROGRESS 179 decomposed that
+ * R93 and R99 were billed 2.17× the control on identical tasks, and the recorded reading decomposed that
  * premium to the cent: 99.9% of it is **uncached prompt tokens**, and the per-call arithmetic puts
  * it at roughly 1.1k extra miss tokens on each of sixteen calls rather than one miss per episode.
  * Two mechanisms produce that number and they need opposite repairs:

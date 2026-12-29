@@ -1175,7 +1175,7 @@ def _dose_block(memory, marks, rounds_simulations, out: str) -> "dict | None":
     produced carry their own sums, and the phase's counters are the same quantities counted by the module that
     produced them. A recording that disagrees with the census is the one failure that would make every later
     per-episode attribution a story about the wrong episode, so the comparison is a field of the census rather than
-    a sentence in a log (PROGRESS 249.12).
+    a sentence in a log (the recorded reading).
     """
     if not isinstance(memory, dict):
         return None

@@ -41,7 +41,7 @@
       "artefact": "eval/results/poc-l4-pair-r152c.json",
       "run": "44395483632",
       "k": 1,
-      "kEvidence": "prereg/R152c-the-paired-fold.md header `trials: 1`; §PROGRESS 181 records the arm's `metrics.k = 1` and `episode_trials = 40`",
+      "kEvidence": "prereg/R152c-the-paired-fold.md header `trials: 1`; the recorded reading records the arm's `metrics.k = 1` and `episode_trials = 40`",
       "trials": 40,
       "failedControl": 6,
       "repairs": 4,

@@ -693,7 +693,7 @@ jobs:
         # R216. A board that lists asks and ticks none is a static list, and R215 shipped exactly that: **32.7%** of
         # its writing episodes ended with a tick against a 60% bar. The parser's replay over R215's own document says
         # the three repairs in this round take it to **69.2%** — measured before the dispatch, for free, which is what
-        # `--replay` exists for (PROGRESS 245.3). This step is the same measurement on the new artefact, and it is a
+        # `--replay` exists for (the recorded reading). This step is the same measurement on the new artefact, and it is a
         # gate because a ratio quoted from a document is a number nobody re-ran.
         run: |
           set -euo pipefail
@@ -825,7 +825,7 @@ jobs:
           # a function of the count. The bound is on the **attribution** rather than on an absolute row count,
           # because the loss is produced by retries and by boundary texts that resolve to no task — 11 of 236 on the
           # first dispatch — and a bar at 220 rows would fail a correct run whose marks happened to land low. What
-          # must not happen is a join that quietly attributes a third of the grid (PROGRESS 249.16).
+          # must not happen is a join that quietly attributes a third of the grid (the recorded reading).
           lost = int(counts.get("missing") or 0) + int(counts.get("unresolved") or 0)
           assert lost <= 0.10 * rows_written, (lost, rows_written, counts)
           assert dose["rows"] >= 200, (dose["rows"], counts)

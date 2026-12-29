@@ -541,7 +541,7 @@ pack does not work" is not.
 
 ## R169 — The bank this reading was taken with, committed so the next contrasts cannot silently use another
 
-The reading in PROGRESS 200 has a treatment that is four sentences long, and the four contrasts it licenses all need
+The recorded reading has a treatment that is four sentences long, and the four contrasts it licenses all need
 *that* bank. `banks/bank-44754440122.json` is it: 4 entries, cap 20, distilled from 76 won episodes of 140 by
 `all_success_existing_rules@LeapLabTHU/ExpeL:e41ec9a2`, at $0.0134, with the census recorded beside it (ADD 4,
 AGREE 28, EDIT 6, REMOVE 0, rejected 2, peak 4).
@@ -3020,7 +3020,7 @@ off-peak in all sixteen summaries. The guard is **cheaper than the control it is
 2. **The board moves.** Unseen **134/134**, pooled 265/274. The published bank is unchanged, so the level is the bank's
    plus the guard's.
 3. **The guard is not a memory.** It carries no knowledge about tasks, and it is the only arm in this record whose gain
-   comes from the driver's answer rather than from what the model reads. That is a fact the whitepaper has to state
+   comes from the driver's answer rather than from what the model reads. That is a fact this record states
    plainly: the experience-reuse number this project competes on is 133/134 from the bank **plus** 1 game from a
    turn-economy rule that any harness can adopt.
 4. **What is left is the seen section.** 131/140 under the guard, 127/140 without: the low cell of the two, and the

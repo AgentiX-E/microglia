@@ -1642,7 +1642,7 @@ jobs:
 
       - name: The pack-attribution census has not drifted
         # R159. Two hundred statements, four arms and a screen whose every number is a function of
-        # rows another repository's dispatch wrote. The check recomputes the file and fails on a
+        # rows the host-arms dispatch wrote. The check recomputes the file and fails on a
         # byte: an artefact that moved is a change in the evidence, a reading that moved is this
         # round's defect, and the gate cannot tell them apart because it is not supposed to.
         run: pnpm eval:pack-attribution --check
@@ -1749,7 +1749,7 @@ jobs:
       # workflow can check is that the generator still renders: a projection that throws on a
       # gate in neither table is a build failure here rather than a stale document.
       - name: Render the gate coverage matrix
-        run: pnpm eval:gate-matrix -- --out "$RUNNER_TEMP/GATE-COVERAGE-MATRIX.md"
+        run: pnpm eval:gate-matrix -- --out "$RUNNER_TEMP/gate-coverage-matrix.md"
 
       - name: Gate summary
         if: always()

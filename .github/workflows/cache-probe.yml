@@ -8,7 +8,7 @@ name: cache-probe
 # thirty-six-call probe is to not be in the same file as a two-arm benchmark.
 #
 # What it measures: the memory arm bills 2.17× the control and the premium is uncached prompt tokens
-# (PROGRESS 179). Whether the block sits outside the cache prefix or the second system message is a
+# (the recorded reading). Whether the block sits outside the cache prefix or the second system message is a
 # boundary the provider does not carry cannot be read off a ledger, and the two need opposite
 # repairs. Four prompt shapes over nine growing turns, reading `prompt_cache_hit_tokens` per call.
 #

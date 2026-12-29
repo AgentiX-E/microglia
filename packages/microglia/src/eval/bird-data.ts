@@ -240,7 +240,7 @@ export function archiveVerdict(
  * measured on questions it may have trained on. It exists for one question the other two cannot
  * answer: *does an effect estimated on dev survive on questions the hypothesis never saw?* Dev
  * cannot answer it — the hypothesis was formed on all 1,534 — and Mini-Dev cannot either, because
- * 496 of its 500 questions are dev questions (measured 2026-11-01, §ROADMAP R30 stage 2). Train is
+ * 496 of its 500 questions are dev questions (measured 2026-11-01, R30 stage 2). Train is
  * 9,428 questions over 69 databases that neither split touches.
  */
 export type Split = 'minidev' | 'dev' | 'train';

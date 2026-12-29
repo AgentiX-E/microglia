@@ -1,5 +1,5 @@
 /**
- * Write `docs/GATE-COVERAGE-MATRIX.md` from the tables.
+ * Render the gate coverage matrix from the tables to `--out` (or stdout).
  *
  * The projection lives in `../gate-matrix.ts` so that it is covered by the suite; this file is the
  * command, and it does two things the module must not: read an artefact off disk and write a file.

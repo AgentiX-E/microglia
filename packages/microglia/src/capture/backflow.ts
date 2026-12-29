@@ -4,14 +4,13 @@
  *
  * ## The question this answers
  *
- * Gate two of the implementation plan asks whether data flowing back from an evaluation run can be
+ * Gate two of the design record asks whether data flowing back from an evaluation run can be
  * intercepted automatically by a bidirectional gate and a contamination audit, with the interception
  * rate on the record. The two directions are the factory's G4/G5 pair: the oracle solution must pass
  * the verifier (a case nobody can solve is not a case) and the empty patch must fail it (a case that
- * an empty answer solves is not a test). Around that pair sits the audit that the whitepaper's
- * second axiom requires — when knowledge has been packed into a run, or a case came from the frozen
- * holdout, or the provenance digest no longer matches the content, the candidate is rejected before
- * it can re-enter the suite.
+ * an empty answer solves is not a test). Around that pair sits the contamination audit — when
+ * knowledge has been packed into a run, or a case came from the frozen holdout, or the provenance
+ * digest no longer matches the content, the candidate is rejected before it can re-enter the suite.
  *
  * ## The ladder (strict priority, not construction order)
  *

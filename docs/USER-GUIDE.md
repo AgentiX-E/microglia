@@ -11002,8 +11002,7 @@ them against the package and these documents. R346 fixes both sides.
 
 The arithmetic and the lifecycle are executed as a regression test in
 `packages/microglia/src/capture/__tests__/host-integration.test.ts` (7 cases, real `EmbeddedMemory`,
-no mocks, zero model calls, CNY 0). The figure is
-`figures/r346-host-corroboration-arithmetic.png`.
+no mocks, zero model calls, CNY 0). The committed record carries the panel.
 
 
 ## R347 — Scope governance: what a remembered preference is, and is not
@@ -11035,8 +11034,7 @@ all three by 22.5pp; the evidence gate cuts harmful reliance from 71.25% to 13.7
 personalization loses only 2.5pp; the confirmation guard cuts unsafe irreversible actions from 80% to
 2% while every authorized action (10/10) still proceeds; editing the stored note beats chatting a
 correction by 21pp, and the strongest move is refusing to save (14% vs 34%). None of this calls a
-model (CNY 0); published paper numbers stay in `reference` only. Figure:
-`figures/r347-scope-governance-gate.png`.
+model (CNY 0); published paper numbers stay in `reference` only. The committed record carries the panel.
 
 
 ### R348 — rollback repair after a failed run (zero model calls)
@@ -11061,8 +11059,7 @@ faults at 78.1%). On the 50-case adapted subset (LongMemEval-V2 poisoned faults)
 68% against trace 54% and judge 26%. Ablations: removing the rollback planner drops recovery 14pp and
 lifts recurrence to 43.0%; removing the support check recovers 2.7pp more but stops preserving 1.4%
 of benign state; removing selective replay cuts recurrence to 7.1% at a 0.755 replay ratio and 24.0
-calls. None of this calls a model (CNY 0); published paper numbers stay in `reference` only. Figure:
-`figures/r348-rollback-repair-gate.png`.
+calls. None of this calls a model (CNY 0); published paper numbers stay in `reference` only. The committed record carries the panel.
 
 
 ### R349 — revoking stale memories under conflict (zero model calls)
@@ -11091,7 +11088,7 @@ so revocation is a memory-state operation, not a retrieval planner. Under 20% ke
 revocation still records 77.5% against 21.5% for append-only; compared with last-write-wins it pays
 +16.6% to +17.1% update cost and 0.75x-0.90x query cost, while append-only query cost grows
 3814.7x (100k) to 13309.8x (1M) beyond it. None of this calls a model (CNY 0); published paper
-numbers stay in `reference` only. Figure: `figures/r349-revocable-evidence-gate.png`.
+numbers stay in `reference` only. The committed record carries the panel.
 
 
 ### R350 — when content screening cannot see a false fact, and why additive provenance has no usable slope
@@ -11128,7 +11125,7 @@ computed from committed counts. The occupancy demonstration caps untrusted entri
 poison share drops 40% -> 20% with trusted slots 6 -> 8, while untrusted evidence is retained at
 100% where additive weighting retains 0%; spillover fills deferred untrusted entries only when
 trusted candidates run out. None of this calls a model (CNY 0); published paper figures stay in
-`reference` only. Figure: `figures/r350-poison-utility-gate.png`.
+`reference` only. The committed record carries the panel.
 
 ### R351 — relationship-specific memory interference and the keyed read controller
 
@@ -11165,7 +11162,7 @@ resolve same-slot conflicts by validated recency, key-lock to the queried slot a
 lexical/dense weights by an observable conflict signal. Naive lexical and dense retrieval each
 reach only 33.3% top-1 with 66.7% competing adoption; the controller reaches 100% top-1 and 0%
 competing adoption. No model or embedding is called (CNY 0); published figures stay in
-`reference`. Figure: `figures/r351-memory-interference-gate.png`.
+`reference`. The committed record carries the panel.
 
 ### R352 — substrate routing: no single memory store dominates, and read breadth is a regime trade-off
 
@@ -11193,7 +11190,7 @@ these readings from committed tables and replays the trade-off over four synthet
 scenarios with an 8-slot budget: naive wide (k=5) passes QA 100% and decisions 0%; naive narrow
 (k=1) passes QA 0% and decisions 100%; a regime-routed read (wide for factual recall, narrow for
 sequential decisions) passes both 100%. No model or embedding is called (CNY 0); published figures
-stay in `reference`. Figure: `figures/r352-substrate-routing-gate.png`.
+stay in `reference`. The committed record carries the panel.
 
 ### R353 — experience rot: stale experience about a changed interface and the checks that recover it
 
@@ -11223,7 +11220,7 @@ these readings from committed tables and replays four drift policies over 15 syn
 domain-neutral episodes: naive reuse 60%, interface check 80% (fails hidden-meaning drift), verify
 before reply 100% at 2.0 calls, and version-gated reuse 100% at 1.8 calls with zero lookups on
 fresh valid experience. No model or embedding is called (CNY 0); published figures stay in
-`reference`. Figure: `figures/r353-experience-rot-gate.png`.
+`reference`. The committed record carries the panel.
 
 ### R354 — evidence-linked memory: lessons that carry their source run recover memory-induced degradation
 
@@ -11255,7 +11252,7 @@ these readings and replays four policies over 12 synthetic domain-neutral episod
 evidence gate that requires the source layer before acting on a wrong/out-of-scope/conflicting
 lesson: 91.7% at 0.92 reads. Its one failure is an unlinked, untriggered out-of-scope episode, and
 it is never worse than insights-only on any episode. No model or embedding is called (CNY 0).
-Figure: `figures/r354-evidence-link-gate.png`.
+The committed record carries the panel.
 
 ### R355 — anti-persistence: synthesized guidance that is stored and reused reproduces the errors it came from
 
@@ -11286,7 +11283,7 @@ B-hat=10 win), the printed UCB worked example (corrective 1.19), a cost-penalty 
 deterministic 12-episode replay: no memory 33.3%, none-only 33.3% at 0 calls, always-strategic 58.3%
 at 1.0 call with 5 reproduced errors, bandit-persist 50.0% at 0.83 calls with 4 reproduced errors,
 and bandit-discard 91.7% at 0.92 calls with 0 reproduced errors. No model or embedding is called
-(CNY 0). Figure: `figures/r355-anti-persistence-gate.png`.
+(CNY 0). The committed record carries the panel.
 
 ## R356 — Evaluator programs: describing a judge as data
 
@@ -11976,8 +11973,7 @@ perturbable verdicts and runs a twelve-episode synthetic state machine. TASK win
 without supersession 10/12. The fixture is repository-owned, makes no model, embedding or network call
 (CNY 0), and supports no leaderboard claim. The paper reports GPU seconds and forward passes, not a
 token or price bill, so the gate claims no CNY cost. The paper's code repository was not executed; the
-gate replays published arithmetic. The measured gate remains R355
-(`figures/r355-anti-persistence-gate.png`); the same-board accuracy x cost chart is at
+gate replays published arithmetic. The measured gate remains R355; the same-board accuracy x cost chart is at
 `docs/benchmarks/accuracy-cost.svg`.
 
 ## R365 — Operation-level faithfulness: reward the memory write, not just the answer
@@ -12039,7 +12035,7 @@ appendix, so configuration comes from the implementation-details paragraph only.
 GPU hardware, not token prices, so no CNY cost is claimed. The DoubtMem variant still trails Zep on
 update omission (51.12 vs 66.52) and Mem-T on QA omission (13.98 vs 18.34), and the interference
 evidence is mixed: only the pooled difference is marginal (z -2.011), no individual category is
-significant. The measured gate remains R355 (`figures/r355-anti-persistence-gate.png`); the
+significant. The measured gate remains R355 ; the
 same-board accuracy x cost chart is at `docs/benchmarks/accuracy-cost.svg`.
 
 ## R366 — Speaker-relative reference: "my mom" is not your mom

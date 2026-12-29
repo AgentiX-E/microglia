@@ -15,7 +15,7 @@ no-memory arm and a treated arm over the same 114 tasks with four attempts each.
 means in this lane have been answering the wrong question. Stratified on the control's own pass rate, the front
 placement loses **9.5 points** on the 66 tasks the control solved every attempt and gains **7.5** on the 43 it solved
 some of; the two cancel by population, which is why every arm mean has read flat while the mechanism underneath it is
-two opposite findings (PROGRESS 249.18). A serving decision is therefore worth more than any rewrite of the block's
+two opposite findings (the recorded reading). A serving decision is therefore worth more than any rewrite of the block's
 text. The instrument is `eval/tools/serve_policy.py` and it has already run, so this document registers the round by
 its first result rather than by its expectation.
 

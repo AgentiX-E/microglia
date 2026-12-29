@@ -2796,7 +2796,7 @@ stratification in this project made on a quantity that exists before the treatme
 (the control failed every attempt), **mixed** (it passed some), **always** (it passed every attempt). The distinction
 carries the whole harm question, because a suite mean adds a treatment's damage on the `always` stratum to its gain on
 the `mixed` one and reports the sum: the shipped block reads −9.5 points on the 66 tasks the control always solved,
-+7.5 on the 43 it solved some of the time, and −1.5 overall (PROGRESS 249.18). Two rules keep it honest — the buckets
++7.5 on the 43 it solved some of the time, and −1.5 overall (the recorded reading). Two rules keep it honest — the buckets
 are cut from the control's *rate* rather than from an attempt count (the audit record 34.268), and a stratum borrowed from another
 dispatch is a covariate, so it supports a per-stratum rate and not a delta.
 
@@ -2804,7 +2804,7 @@ dispatch is a covariate, so it supports a per-stratum rate and not a delta.
 and serving nothing. It is a separate decision from *what* the material says and from whether a given line is admitted,
 and it is the one worth the most money in this project: the shipped block loses 9.5 points on the tasks a no-memory
 arm solved every attempt and gains 7.5 on the ones it solved some of the time, so a suite mean reports their sum while
-the decision that would separate them is never taken (PROGRESS 249.18). A serving decision must be a function of the
+the decision that would separate them is never taken (the recorded reading). A serving decision must be a function of the
 **prefix** — what the request declares and what the episode has revealed so far — never of the trajectory.
 
 **Skip delta / serve delta** — the two conditional means a serving policy is made of, and they are separate columns

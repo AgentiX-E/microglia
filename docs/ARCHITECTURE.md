@@ -1498,7 +1498,7 @@ signal gate. The distinction is not "mentions SQL" — it is *which layer the mo
 `pnpm eval:protocol`, and every reading in the `pnpm check` chain rewrites its artefact byte for byte.
 A mechanical stage is worth doing only if it can be verified mechanically, so this one is.
 
-**Then the table became a reading.** `PROGRESS` §136 published a coupling table — 11,764 lines of
+**Then the table became a reading.** The recorded coupling reading published a table — 11,764 lines of
 text-to-SQL, 37.2% of the repository, zero in `core` — measured once by hand. `packages/microglia/src/eval/coupling.ts`
 recomputes it on every push:
 
@@ -2468,8 +2468,8 @@ faithful; it would have made the port harder to reason about while changing noth
 
 `@agentix-e/cortex` is a cognitive memory substrate: `MemoryValue` with confidence, source trust and FSRS
 state, bitemporal `Fact`, `decideWrite`/`decideRetrieval` value gates, `consolidate` over Hebbian and FSRS
-schedules. `microglia` is the maintenance layer for it, not a second brain. That sentence is in the
-whitepaper and, until this section, nothing in this repository said how to apply it — which matters because
+schedules. `microglia` is the maintenance layer for it, not a second brain. That sentence is the design
+boundary and, until this section, nothing in this repository said how to apply it — which matters because
 the literature the two projects read from is one undifferentiated pile of things called *memory*, and reading
 it wrongly produces work that belongs in the substrate and gets built here instead.
 
@@ -5272,7 +5272,7 @@ explains, and that the bars are the ones the numbers imply.
 The same seven rules are drawn on the plane a working memory is chosen on — coverage against open tax — by
 `scripts/anchors.py`, which reads the four saved readings rather than retyping their numbers, and prices each one in
 items per covered write beside the plane:
-![seven rules, one grid](docs/benchmarks/anchors.svg).
+![seven rules, one grid](benchmarks/anchors.svg).
 
 ```bash
 python3 scripts/anchors.py --print --out-svg docs/benchmarks/anchors.svg

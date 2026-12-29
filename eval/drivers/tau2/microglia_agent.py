@@ -180,7 +180,7 @@ _boundary_tasks: list = []
 # `policy.json`, `front.json` and R216's tail arm carry 0 occurrences of `<microglia-board>` over 30 MB, and the only
 # roles they hold are `assistant`, `user` and `tool`. So the block is absent from the transcript at *either*
 # placement, and a reader built on the transcript could only ever have said `NO_DOSE`. A dose that is not written
-# down where it is made is a dose nobody can read (PROGRESS 249.12).
+# down where it is made is a dose nobody can read (the recorded reading).
 #
 # `chars` is the material as *served* — the sum over renders, which is what the model saw on every turn, including
 # the turns that left an unchanged block where it was. `written` is the material as *carried* — the sum over the
@@ -280,7 +280,7 @@ NOTES_ENV = "MICROGLIA_NOTES"
 # R215 adds the cadence, because R214's bill was a cadence and not a length. `changes` is the turns whose block
 # differed from the previous turn's — the only turns that can invalidate the provider's prefix — and `stable` is the
 # turns that re-served a byte-identical block. A board that changes six times in twenty-five turns leaves the prefix
-# alone nineteen times; the arm that changed it every turn paid 77% more for a 200-character list (PROGRESS 244.3).
+# alone nineteen times; the arm that changed it every turn paid 77% more for a 200-character list (the recorded reading).
 BOARD_ENV = "MICROGLIA_BOARD"
 _board_renders = 0
 _board_items = 0
@@ -760,7 +760,7 @@ def tail_index(messages) -> int:
     to each 'tool_call_id'`. R216's first dispatch inserted the board at the end of `state.messages` on every turn,
     which on the turn a call is made puts a system message between the call and the results it is about to receive —
     and **every episode failed**, 94 of 114 with no messages at all and the remaining 20 scored against a broken
-    prompt (PROGRESS 246.6).
+    prompt (the recorded reading).
 
     So the position is computed rather than assumed. The last assistant message that carries calls is found, the run
     of tool messages after it is counted, and if the run does not answer every call the insertion point moves to
@@ -888,7 +888,7 @@ class MicrogliaAgent(LLMAgent):
             # request (R123: `[0..161]` over 160 episodes), which is a position, not a boundary.
             if held is _UNSET:
                 # R218e: the text travels with the boundary from one site, because a caller that appends the text
-                # itself is a caller that can forget — and one of them had (PROGRESS 249.13).
+                # itself is a caller that can forget — and one of them had (the recorded reading).
                 _open_episode(text or "")
             else:
                 global _recall_repeats
@@ -947,7 +947,7 @@ class MicrogliaAgent(LLMAgent):
             _injected_lengths.append(len(injected.content))
             # R218e. The dose as *carried*: this message, at this length, is what the prompt now holds. A held
             # turn returns above and adds nothing, which is the difference between the material served and the
-            # material transported — the placement's price, recorded rather than inferred (PROGRESS 249.12).
+            # material transported — the placement's price, recorded rather than inferred (the recorded reading).
             _dose_wrote(len(injected.content))
             if _episode_injected:
                 _episode_injected[-1] = True

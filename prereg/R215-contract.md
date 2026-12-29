@@ -47,7 +47,7 @@ The cause is one rule. The board collected asks from **every user message**, and
 ("also the desk lamp", "yes, the blue one", "no, only the lamp") are sentences that name objects and follow a verb.
 So the list grew, and because it grew the block's text changed on nearly every turn — and a system block at the
 front of the prompt that changes every turn invalidates the prefix the provider had already cached. The 77% is not
-a length, it is a cadence (PROGRESS 244.3).
+a length, it is a cadence (the recorded reading).
 
 ## What this round changes
 

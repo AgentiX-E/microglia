@@ -16,7 +16,7 @@
  * ## Where the fold belongs, and why not the other two places
  *
  * The store cannot express `support`, and there are three places that could change that. Only one of
- * them changes one thing (ROADMAP R109's decision table):
+ * them changes one thing (R109's decision table):
  *
  * | where | what it changes |
  * |---|---|

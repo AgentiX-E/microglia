@@ -8,7 +8,7 @@
  * none repaired one — while three items that did repair something (`kept 2`, `kept 1`, `kept 1`) were served
  * five, six and one time. On the fold whose store kept three items the concentration is total: 75 renders over
  * three records, 25.0 each, and a harm share of 23.81% against the rich fold's 8.33%. The mechanism named in
- * PROGRESS 178 is *renders per servable item*, and a ranking that always answers with its favourite produces
+ * the recorded reading is *renders per servable item*, and a ranking that always answers with its favourite produces
  * it without any store being wrong: the top item is the most generic one, so it is the one served into every
  * question it barely fits.
  *

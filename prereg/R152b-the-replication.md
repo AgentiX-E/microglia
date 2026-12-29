@@ -45,7 +45,7 @@ the field, and that the predictions below are about a *second draw* rather than 
 ## Why a dispatch and not a repair
 
 R152 is the first fold in this record whose *evidence* is incomplete rather than whose reader is wrong. R143's
-official fold was regenerated from its two arm files at $0 (§PROGRESS 178) because the pair artefact was mis-built
+official fold was regenerated from its two arm files at $0 (the recorded reading) because the pair artefact was mis-built
 and the arms were sound. Here the arm file itself carries `unprojected: ["serveRotation"]` and no block: the
 policy is missing from the record, `rotationModeOf` reads the fold as `none` instead of `fair-share`, and the
 fold cannot enter the pool as the treatment it ran. The input to any $0 repair is the file that is wrong.

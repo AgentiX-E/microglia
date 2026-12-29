@@ -1,7 +1,7 @@
 /**
  * R40's reading: the layer table recomputed from the tree, not remembered.
  *
- * `PROGRESS` §136 published a table — 11,764 lines of text-to-SQL, 37.2% of the repository, none of
+ * The recorded coupling reading published a table — 11,764 lines of text-to-SQL, 37.2% of the repository, none of
  * it in `core` — and every number in it was measured once by hand. That is the failure mode this
  * record has repaired four times in other layers: a claimed number with no recomputation is one
  * merge away from being false and nobody notices, because the sentence keeps rendering.

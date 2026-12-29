@@ -2,14 +2,15 @@
  * The gate coverage matrix, generated rather than described.
  *
  * `tau2-gates.ts` holds two tables and a promise: fourteen gates the τ² record type can feed and
- * thirty-one it cannot. Both numbers are quoted in the audit, the white paper and three
- * registrations, and prose that quotes a table is prose that drifts from it — this repository has
+ * thirty-one it cannot. Both numbers are quoted in several places, and prose that quotes a
+ * table is prose that drifts from it — this repository has
  * paid for that lesson twice, once in `gates.ts` ("9 supplyable, 30 arm-indexed" against a table
  * that said 13 and 26) and once in a release note.
  *
- * So the document is a projection of the tables: `docs/GATE-COVERAGE-MATRIX.md` is written by this
- * program, and a reader who wants to know what the lane can certify reads the same data the audit
- * reads. The test beside it fails when the file on disk is not what the tables produce.
+ * So the matrix is a projection of the tables: it is rendered by this module to the path given
+ * by `--out` (CI writes it to a temporary file), and a reader who wants to know what the lane can
+ * certify reads the same data the audit reads. The tests beside it pin the projection of both
+ * tables so a hand edit cannot drift.
  *
  * The BIRD column is a measurement, not a capability: it lists the gates the last published BIRD
  * artefact actually carried, which is why it is read from the artefact rather than from the type.

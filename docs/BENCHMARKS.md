@@ -126,21 +126,21 @@ schema `microglia.amac-admission/1`) is a zero-call methodology projection, not 
 reads a committed 12-candidate fixture, reports a leave-one-out and single-factor ablation (full F1=1;
 Type Prior removal is the only drop, -0.3333; Type Prior alone F1=1), and deliberately declares
 cross-gate F1, LoCoMo latency and token cost **not comparable** to the paper's LLM-backed LoCoMo
-numbers. See `figures/r330-amac-admission.png` for the ablation panel.
+numbers. The committed record carries the ablation panel.
 
 The R331 use-side lifecycle replication (`pnpm eval:rem-lifecycle -- --record poc-rem-lifecycle-r331 --write`,
 schema `microglia.rem-lifecycle/1`) is a zero-call mechanism projection, not a leaderboard entry: it reads a
 committed fixture and reports form coverage (phase doc 0.69 / summary 0.46 / raw 0.27), a lifecycle ablation
 (gated+evict solves 27/99 at 374K cost vs no-memory 25/99 at 452K), compression (311x) and recipient misfit
 (opus48 47.5->39.4). It deliberately declares oracle-vs-retrieved and cross-model resolution **not comparable**
-to the paper's SWE-ContextBench Lite numbers. See `figures/r331-rem-lifecycle.png` for the three-panel audit.
+to the paper's SWE-ContextBench Lite numbers. The committed record carries the three-panel audit.
 
-The R332 2x2 interaction audit (`pnpm eval:admission-recall-interaction -- --record poc-admission-recall-interaction-r332 --write`, schema `microglia.admission-recall-interaction/1`) is a zero-call mechanism projection, not a leaderboard entry: it reads a committed fixture of four cells (strict:gated solves 28/99 with harm 2; permissive:immediate solves 21/99 with harm 12), reports main effects (admission solved +5, recall solved +2), the harm interaction contrast (+4, super-additive), composite masking, and residual harm (3/4 conflict cases). It declares paper headline success rates and residual-harm counts **not comparable** to published benchmarks. See `figures/r332-admission-recall-interaction.png` for the three-panel audit. Cost: 0 model calls, CNY 0.
+The R332 2x2 interaction audit (`pnpm eval:admission-recall-interaction -- --record poc-admission-recall-interaction-r332 --write`, schema `microglia.admission-recall-interaction/1`) is a zero-call mechanism projection, not a leaderboard entry: it reads a committed fixture of four cells (strict:gated solves 28/99 with harm 2; permissive:immediate solves 21/99 with harm 12), reports main effects (admission solved +5, recall solved +2), the harm interaction contrast (+4, super-additive), composite masking, and residual harm (3/4 conflict cases). It declares paper headline success rates and residual-harm counts **not comparable** to published benchmarks. The committed record carries the three-panel audit. Cost: 0 model calls, CNY 0.
 
 
 ### R333 — lowest-cost, fastest-path strategy (research note)
 
-The R333 strategy note (`docs/COST-OPTIMIZATION.md` in the docs repo, summarized here) answers a practical
+The R333 strategy note (summarized here) answers a practical
 question: how do we reach SOTA in the "memory-experience flywheel" at the lowest API cost and the fastest
 pace? The finding is that lowest cost and fastest pace point the same way — avoid uninformative calls.
 Official unit prices (DeepSeek V4-Flash off-peak input CNY 1.5-3/M, cache hits about one tenth of misses,
@@ -152,8 +152,7 @@ forecast/ceiling double gate; the one gap is a production anytime-valid early-st
 order: finish the three zero-call preparations (early-stop harness, fixed-prefix + batch/off-peak, judge
 cost cascade) in parallel — they raise the efficiency of every later paid call 3-5x — then unlock each paid
 stage only after a statistical gate. Expected total drops from CNY 40-60 (cap 100) to CNY 15-25 (cap 45),
-with the first real sample still costing only CNY 3-5 (cap 10). `deepseek-v4-pro` calls stay frozen.
-See `figures/r333-cost-velocity-strategy.png` for the three-panel plan. This is a research note, not a
+with the first real sample still costing only CNY 3-5 (cap 10). `deepseek-v4-pro` calls stay frozen. This is a research note, not a
 benchmark entry; lever magnitudes are cited from prior work and must be replayed on this repo's committed
 trajectories before adoption. Cost: 0 model calls, CNY 0.
 
@@ -171,35 +170,34 @@ trajectory at n=120 while mSPRT and e-process never reject; on the effect trajec
 n=180 (55% fewer calls than the fixed 400); all four selector scenarios match. Every number is
 arithmetic over the committed fixture — no model call, no embedding, no benchmark run. Published
 savings (IBM adaptive-eval 80%, Celeus 54-62%, Statsig mSPRT FPR<5%) are reference fields only and
-never decide a verdict. Coverage 100/100/100/100 over 51 tests, no mocks. See
-`figures/r334-sequential-stopping.png`. Cost: 0 model calls, CNY 0.
+never decide a verdict. Coverage 100/100/100/100 over 51 tests, no mocks. Cost: 0 model calls, CNY 0.
 
 
 ### R335 — two remaining zero-call cost levers completed (G1 gate satisfied)
 
-With the R334 early-stop harness in place, R335 completed the two remaining zero-call preparations in parallel, satisfying all three G1 prerequisites before any paid stage. The judge cost cascade (`pnpm eval:judge-cost-cascade -- --record poc-judge-cost-cascade-r335 --write`, schema `microglia.judge-cost-cascade/1`) models a cheap prefilter (0.75 share, one honest 8.33% disagreement), composite scoring and compact output; on the committed 12-check fixture it cuts LLM calls 72→3 (−95.83%), input tokens 12,000→450 (−96.25%) and output 1,200→120 (−90%). The conservative scheduler (`pnpm eval:prefix-batch-schedule -- --record poc-prefix-batch-schedule-r335 --write`, schema `microglia.prefix-batch-schedule/1`) bills only the fixed prefix at the cache-hit rate and caps two 0.5 schedule levers at 0.5 rather than multiplying to 0.25; the conservative bill is 3.3→0.84 (−74.55%), while a labelled `naiveStack` counterexample produces 91.36% to show why headline discounts cannot be chained to ~1%. All verdicts are arithmetic over committed fixtures with published vendor figures quarantined in reference fields; no model, embedding or network call is made. Both modules are 100/100/100/100 over 36 and 37 cases, wired into the `pnpm check` chain and the `host-arms.yml` CI workflow with byte-recompute `--check` plus verdict greps. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. See `figures/r335-cost-cascade-and-frontier.png` (three panels: judge cascade, conservative stacking, accuracy×cost frontier with product types distinguished).
+With the R334 early-stop harness in place, R335 completed the two remaining zero-call preparations in parallel, satisfying all three G1 prerequisites before any paid stage. The judge cost cascade (`pnpm eval:judge-cost-cascade -- --record poc-judge-cost-cascade-r335 --write`, schema `microglia.judge-cost-cascade/1`) models a cheap prefilter (0.75 share, one honest 8.33% disagreement), composite scoring and compact output; on the committed 12-check fixture it cuts LLM calls 72→3 (−95.83%), input tokens 12,000→450 (−96.25%) and output 1,200→120 (−90%). The conservative scheduler (`pnpm eval:prefix-batch-schedule -- --record poc-prefix-batch-schedule-r335 --write`, schema `microglia.prefix-batch-schedule/1`) bills only the fixed prefix at the cache-hit rate and caps two 0.5 schedule levers at 0.5 rather than multiplying to 0.25; the conservative bill is 3.3→0.84 (−74.55%), while a labelled `naiveStack` counterexample produces 91.36% to show why headline discounts cannot be chained to ~1%. All verdicts are arithmetic over committed fixtures with published vendor figures quarantined in reference fields; no model, embedding or network call is made. Both modules are 100/100/100/100 over 36 and 37 cases, wired into the `pnpm check` chain and the `host-arms.yml` CI workflow with byte-recompute `--check` plus verdict greps. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. Three panels summarize the result: judge cascade, conservative stacking, accuracy×cost frontier with product types distinguished.
 
 
 ### R336 — PreCoMem predictive-surprisal gate replicated at zero cost
 
-R336 adds a zero-call replication of PreCoMem (NeurIPS 2026, arXiv 2610.29467), the predictive-coding memory-consolidation framework that reports state-of-the-art accuracy on LoCoMo, LongMemEval-S and PersonaMem-v2. Its core claim is exactly the "memory used from noisy evidence hurts" failure: Effective Surprisal is down-weighted when retrieval is diffuse and unreliable, and a low-confidence PROFILE waiting room prevents premature commitment to noisy evidence. The module `pnpm eval:predictive-surprisal-gate -- --record poc-predictive-surprisal-gate-r336 --write` (schema `microglia.predictive-surprisal-gate/1`) recomputes rho=1−H(top-K), x=rho·[λ·d_sem+(1−λ)·d_conf], a two-threshold gate (0.2/0.6) to MAINTAIN/PROFILE/CORRECT, and three closed-form belief updates. The central falsifiable contrast holds raw surprisal fixed at 0.8: concentrated retrieval (rho=0.8915) yields CORRECT, while diffuse retrieval (rho=0.3213) downgrades to PROFILE — isolating the harm-avoidance mechanism (reliability gap 0.5702). Six verdicts are arithmetic over the committed fixture; the published benchmark numbers are quarantined in a reference field. Full PreCoMem code is not yet public (the repository ships only prompts), so this faithful arithmetic replication is independently useful. 61 tests, 100/100/100/100 coverage, wired into the `pnpm check` chain and `host-arms.yml`. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. See `figures/r336-predictive-surprisal-gate.png`.
+R336 adds a zero-call replication of PreCoMem (NeurIPS 2026, arXiv 2610.29467), the predictive-coding memory-consolidation framework that reports state-of-the-art accuracy on LoCoMo, LongMemEval-S and PersonaMem-v2. Its core claim is exactly the "memory used from noisy evidence hurts" failure: Effective Surprisal is down-weighted when retrieval is diffuse and unreliable, and a low-confidence PROFILE waiting room prevents premature commitment to noisy evidence. The module `pnpm eval:predictive-surprisal-gate -- --record poc-predictive-surprisal-gate-r336 --write` (schema `microglia.predictive-surprisal-gate/1`) recomputes rho=1−H(top-K), x=rho·[λ·d_sem+(1−λ)·d_conf], a two-threshold gate (0.2/0.6) to MAINTAIN/PROFILE/CORRECT, and three closed-form belief updates. The central falsifiable contrast holds raw surprisal fixed at 0.8: concentrated retrieval (rho=0.8915) yields CORRECT, while diffuse retrieval (rho=0.3213) downgrades to PROFILE — isolating the harm-avoidance mechanism (reliability gap 0.5702). Six verdicts are arithmetic over the committed fixture; the published benchmark numbers are quarantined in a reference field. Full PreCoMem code is not yet public (the repository ships only prompts), so this faithful arithmetic replication is independently useful. 61 tests, 100/100/100/100 coverage, wired into the `pnpm check` chain and `host-arms.yml`. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. 
 
 
 ### R337 — PI-LLM proactive-interference gate replicated at zero cost
 
-R337 adds a zero-call replication of the proactive-interference harm mechanism reported by "Unable to Forget" (PI-LLM, ICML 2025), MINTEval (2026) and SleepGate (arXiv 2603.14517). Their shared finding: re-updating the same key makes older values interfere with retrieval of the latest one, so recall decays log-linearly with same-key update depth (independent of context length), errors drift from the second-newest (RECENCY) toward the earliest (PRIMACY) value, and a natural-language "forget the previous values" instruction is inert (and can act as a fresh anchor). MINTEval reports 27.9% mean accuracy for seven memory systems under interference and an insertion bias up to 87.6%: insert-only maintenance accumulates competing versions and is the harm source. The module `pnpm eval:proactive-interference-gate -- --record poc-proactive-interference-gate-r337 --write` (schema `microglia.proactive-interference-gate/1`) recomputes R(d)=clip(base−slope·log2(1+d)), P_primacy=sigmoid((d−midpoint)/temp), b=inserts/(inserts+updates+deletes), forget gain=honor?claim:0, and compaction gain=R(min(d,target))−R(d). Six verdicts are arithmetic over the committed fixture; every published figure is quarantined in a reference field and never decides a verdict. The fixture's four keys run depth 1→10 with reliability 0.77→0.3273 and error stage RECENCY→PRIMACY, insertion bias 0.82 exceeds the 0.80 ceiling, forget gain stays 0 despite claims, and compaction gains 0.18/0.3253/0.4427 grow monotonically with depth. 45 tests, 100/100/100/100 coverage, wired into the `pnpm check` chain and `host-arms.yml`. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. See `figures/r337-proactive-interference-gate.png`.
+R337 adds a zero-call replication of the proactive-interference harm mechanism reported by "Unable to Forget" (PI-LLM, ICML 2025), MINTEval (2026) and SleepGate (arXiv 2603.14517). Their shared finding: re-updating the same key makes older values interfere with retrieval of the latest one, so recall decays log-linearly with same-key update depth (independent of context length), errors drift from the second-newest (RECENCY) toward the earliest (PRIMACY) value, and a natural-language "forget the previous values" instruction is inert (and can act as a fresh anchor). MINTEval reports 27.9% mean accuracy for seven memory systems under interference and an insertion bias up to 87.6%: insert-only maintenance accumulates competing versions and is the harm source. The module `pnpm eval:proactive-interference-gate -- --record poc-proactive-interference-gate-r337 --write` (schema `microglia.proactive-interference-gate/1`) recomputes R(d)=clip(base−slope·log2(1+d)), P_primacy=sigmoid((d−midpoint)/temp), b=inserts/(inserts+updates+deletes), forget gain=honor?claim:0, and compaction gain=R(min(d,target))−R(d). Six verdicts are arithmetic over the committed fixture; every published figure is quarantined in a reference field and never decides a verdict. The fixture's four keys run depth 1→10 with reliability 0.77→0.3273 and error stage RECENCY→PRIMACY, insertion bias 0.82 exceeds the 0.80 ceiling, forget gain stays 0 despite claims, and compaction gains 0.18/0.3253/0.4427 grow monotonically with depth. 45 tests, 100/100/100/100 coverage, wired into the `pnpm check` chain and `host-arms.yml`. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. 
 
 
 ### R338 - R342 - the negative-effect mechanism library and the write gate (zero new calls)
 
 R338 through R341 built a zero-call library of negative-effect mechanisms and validated the read-side causal gate on real paid data: causal memory selection (CMI, arXiv 2605.17641), a real ALFWorld harm replay, a runnable three-gate harness (PreCoMem / PI-LLM / CMI), and an adversarial sub-leaderboard replay with regression-to-noise (WikiTrace, arXiv 2611.14320). R342 completes the cycle by adding the WRITE side: a falsification gate that decides whether a lesson should be committed to memory at all.
 
-`pnpm eval:falsification-write-gate -- --record poc-falsification-write-gate-r342 --write` (schema `microglia.falsification-write-gate/1`) replays FGSE Eq.6-8 (arXiv 2611.14326) over the same committed R323 paid reading: five clean lessons commit, the harmful `examine` lesson (all five control-only losses) is rejected on both falsification (P_fail 0.1613 > 0.05) and regression damage (D_reg 0.1613 > recalibrated beta 0.125), and a gain-only ablation would wrongly commit it. `beta` is recalibrated to the measured flip-noise floor rather than the paper's 0.01 default. Nine verdicts are arithmetic over the fixture; each has a perturbing negative case; every published figure (FGSE 39.8 WebArena, 78.8 AppWorld, P_fail 5.0%->18.6%, harmful 3.6%->10.6%) is quarantined in a reference field and never decides a verdict. 55 tests, 100/100/100/100 coverage, no mocks, wired into the `pnpm check` chain and `host-arms.yml` with byte-recompute `--check` plus verdict greps. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. See `figures/r342-falsification-write-gate.png` (three panels: write-gate ablation, beta recalibration with the report correction, accuracy x cost frontier with product types distinguished).
+`pnpm eval:falsification-write-gate -- --record poc-falsification-write-gate-r342 --write` (schema `microglia.falsification-write-gate/1`) replays FGSE Eq.6-8 (arXiv 2611.14326) over the same committed R323 paid reading: five clean lessons commit, the harmful `examine` lesson (all five control-only losses) is rejected on both falsification (P_fail 0.1613 > 0.05) and regression damage (D_reg 0.1613 > recalibrated beta 0.125), and a gain-only ablation would wrongly commit it. `beta` is recalibrated to the measured flip-noise floor rather than the paper's 0.01 default. Nine verdicts are arithmetic over the fixture; each has a perturbing negative case; every published figure (FGSE 39.8 WebArena, 78.8 AppWorld, P_fail 5.0%->18.6%, harmful 3.6%->10.6%) is quarantined in a reference field and never decides a verdict. 55 tests, 100/100/100/100 coverage, no mocks, wired into the `pnpm check` chain and `host-arms.yml` with byte-recompute `--check` plus verdict greps. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. Three panels summarize the result: write-gate ablation, beta recalibration with the report correction, accuracy x cost frontier with product types distinguished.
 
 
 ### R343 - judge variance decomposition (is the signal judge noise?)
 
-R343 adds the evaluation-method audit: a zero-call implementation of the Minimum Viable Validation Protocol (MVP, arXiv 2606.19544, 21 judges / 541k judgments) plus prediction-powered inference (arXiv 2301.09633). `pnpm eval:judge-variance-decomposition -- --record poc-judge-variance-decomposition-r343 --write` (schema `microglia.judge-variance-decomposition/1`) computes kappa deflation (raw agreement minus Cohen's kappa = 23pp here, versus the 38.6pp MT-Bench cohort mean held in reference only), test-retest alpha (0.8235), position flip rate (0.0833) and bias (0.0833), cross-protocol rank shift (1), a consistency-bias paradox guard, a PPI-corrected interval (0.69 +/- 0.0438), and the real signal-to-noise margin (R323 net gain 24.4526pp / R314 floor 15.5843pp = 1.5691x) that decides whether a judge-routed ranking is distinguishable from noise. Ten verdicts are arithmetic over the fixture, each with a perturbing negative case; every published figure is quarantined in a reference field and never decides a verdict. The rater matrices are an explicitly labelled DOMAIN-NEUTRAL PROTOCOL DEMONSTRATION, not a measured judge on microglia's workload. 54 tests, 100/100/100/100 coverage, no mocks, wired into `pnpm check` and `host-arms.yml`. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. See `figures/r343-judge-variance-decomposition.png` (three panels: kappa deflation, four MVP pillars against their gates, accuracy x cost frontier with product types and the judge-variance niche).
+R343 adds the evaluation-method audit: a zero-call implementation of the Minimum Viable Validation Protocol (MVP, arXiv 2606.19544, 21 judges / 541k judgments) plus prediction-powered inference (arXiv 2301.09633). `pnpm eval:judge-variance-decomposition -- --record poc-judge-variance-decomposition-r343 --write` (schema `microglia.judge-variance-decomposition/1`) computes kappa deflation (raw agreement minus Cohen's kappa = 23pp here, versus the 38.6pp MT-Bench cohort mean held in reference only), test-retest alpha (0.8235), position flip rate (0.0833) and bias (0.0833), cross-protocol rank shift (1), a consistency-bias paradox guard, a PPI-corrected interval (0.69 +/- 0.0438), and the real signal-to-noise margin (R323 net gain 24.4526pp / R314 floor 15.5843pp = 1.5691x) that decides whether a judge-routed ranking is distinguishable from noise. Ten verdicts are arithmetic over the fixture, each with a perturbing negative case; every published figure is quarantined in a reference field and never decides a verdict. The rater matrices are an explicitly labelled DOMAIN-NEUTRAL PROTOCOL DEMONSTRATION, not a measured judge on microglia's workload. 54 tests, 100/100/100/100 coverage, no mocks, wired into `pnpm check` and `host-arms.yml`. microglia claims no public leaderboard rank. Cost: 0 model calls, CNY 0. Three panels summarize the result: kappa deflation, four MVP pillars against their gates, accuracy x cost frontier with product types and the judge-variance niche.
 
 
 ### R344 — bounded-retention diagnostic (arXiv 2606.29178)
@@ -242,8 +240,7 @@ R346 corrects the shipped documentation against the package and adds an executab
 carries no accuracy or cost claim and makes no model call (CNY 0). The activation counts it states
 (outcome code 8 distinct tasks, reasoned down-rating 17, clarification or abstention 2; a constant
 session id as `taskId` never corroborates) are arithmetic over the default policy verified by
-`packages/microglia/src/capture/__tests__/host-integration.test.ts`, not a benchmark reading. The
-figure is `figures/r346-host-corroboration-arithmetic.png`.
+`packages/microglia/src/capture/__tests__/host-integration.test.ts`, not a benchmark reading. The committed record carries the panel.
 
 
 ## R347 — scope-governance gate round (no new benchmark claims)
@@ -258,7 +255,7 @@ recovery rate — are arithmetic over committed counts verified by
 `packages/microglia/src/eval/__tests__/scope-governance-gate.test.ts` (55 cases, 100/100/100/100 for
 the module), not paper figures. The paper numbers cited in `reference` (Memory Trap, PASB,
 MemSyco-Bench, The Compliance Trap, What to Admit and How to Present, More Memory Worse Agents) stay
-reference-only and never decide a verdict. Figure: `figures/r347-scope-governance-gate.png`.
+reference-only and never decide a verdict. The committed record carries the panel.
 
 
 ## R348 — dependency-guided rollback repair gate round (no new benchmark claims)
@@ -277,7 +274,7 @@ ablations w/o support check 88% (benign 0.986, replay 0.154), w/o planner 71.33%
 counts verified by `packages/microglia/src/eval/__tests__/rollback-repair-gate.test.ts` (78 cases,
 100/100/100/100 for the module), not paper figures. The paper numbers cited in `reference` (arXiv
 2608.10502 controlled, adapted, ablation and fault tables) stay reference-only and never decide a
-verdict. Figure: `figures/r348-rollback-repair-gate.png`.
+verdict. The committed record carries the panel.
 
 
 ## R349 — revocable-evidence gate round (no new benchmark claims)
@@ -298,7 +295,7 @@ and 13309.8007x — are arithmetic over committed counts verified by
 for the module), not paper figures. The paper numbers cited in `reference` (arXiv 2608.07429v2
 main table, reversal, executable, preference, single-hop, ablation, boundary, key-noise and
 scalability tables, including the Table 2 preference value 0.872 beside the text value 0.910) stay
-reference-only and never decide a verdict. Figure: `figures/r349-revocable-evidence-gate.png`.
+reference-only and never decide a verdict. The committed record carries the panel.
 
 
 ## R350 — poison-utility gate round (no new benchmark claims)
@@ -323,7 +320,7 @@ for the module), not paper figures. The paper numbers cited in `reference` (arXi
 screening table, stage ablation, poisoning utility, weight margin formula, mixed corpora M/N,
 clean quality and latency/cost figures) stay reference-only and never decide a verdict; the
 occupancy rule is the paper's proposed but explicitly unimplemented remedy, exercised here only as
-a falsifiable mechanism demonstration. Figure: `figures/r350-poison-utility-gate.png`.
+a falsifiable mechanism demonstration. The committed record carries the panel.
 
 ## R351 — memory-interference gate round (no new benchmark claims)
 
@@ -417,8 +414,7 @@ produces no new benchmark reading and claims no leaderboard position. The compet
 the mechanism is EvalOpt (arXiv 2612.02431, MIT reference implementation; 19 held-out domains: Seed
 61.5% -> EvalOpt 69.6% decisive-pair accuracy vs GEPA 64.1%, SkillOpt 63.9%, Meta-Harness 63.7%,
 learned signal fusion 63.0%); microglia implements the artifact/scoring/mining half this round and
-the evolution loop, gates and preference intake in the next. The latest measured gate remains R355:
-`figures/r355-anti-persistence-gate.png`.
+the evolution loop, gates and preference intake in the next. The latest measured gate remains R355.
 
 ## R357 — evaluator-evolution round (no new benchmark claims)
 
@@ -431,7 +427,7 @@ claims no leaderboard position. The competitive reference remains EvalOpt (arXiv
 reference implementation; 19 held-out domains: Seed 61.5% -> EvalOpt 69.6% decisive-pair accuracy vs
 GEPA 64.1%, SkillOpt 63.9%, Meta-Harness 63.7%, learned signal fusion 63.0%); those paper numbers are
 reference-only, not microglia readings. P4 offline evidence readings and the optional harness-card
-/2 linkage remain open. The latest measured gate remains R355: `figures/r355-anti-persistence-gate.png`.
+/2 linkage remain open. The latest measured gate remains R355.
 
 ## R358 — evaluator-readout fixture round (no new leaderboard claims)
 
@@ -446,8 +442,7 @@ v0 48.33% -> v1 88.33%; `/2` card digest `6ea8295a36d6295c`, QCRI 9/9, `paid=fal
 repository-owned synthetic fixture, not a public benchmark: it demonstrates the instrument and its
 conservative verdict rule, and supports no competitive claim. The EvalOpt paper numbers (arXiv
 2612.02431: Seed 61.5% -> EvalOpt 69.6% vs GEPA 64.1%, SkillOpt 63.9%, Meta-Harness 63.7%) remain
-reference-only. No new figure is produced this round; the latest measured gate remains R355
-(`figures/r355-anti-persistence-gate.png`).
+reference-only. No new figure is produced this round; the latest measured gate remains R355.
 
 ## R359 — robust-memory gate round (no new leaderboard claims)
 
@@ -463,7 +458,7 @@ episodes / 21,656 rows / 10,828 steps; evaluation split 866 + 597 + 47 = 1,510 o
 judge agreement 94% with kappa 0.88; the write replay reads appendOnly 33.3333% ECA, rejectAll 0%,
 lastWriteWins 66.6667%, guarded 100% with 0% attack-success, and exposes an appendOnly attack cell
 at 100% accuracy / 0% ECA. The paper numbers (arXiv 2610.41056v1) remain reference-only. No new
-figure is produced; the latest measured gate remains R355 (`figures/r355-anti-persistence-gate.png`).
+figure is produced; the latest measured gate remains R355 .
 
 ## R360 — memory-lifecycle gate round (no new leaderboard claims)
 
@@ -484,8 +479,7 @@ under Hermes/MiniMax-M3 it rises 13.871pp and 12.7174pp, Native to A-MEM drops 2
 while repairing 41.3167pp more, and Native to Mem0-Graph drops 16.1291pp end-to-end with 0.7653pp
 repair change; the replay reads none 0%, targetOnly 75%, selective 50% with a 25pp collateral gap
 and a write-failure list with `defined=false`. The paper numbers (arXiv 2607.27080v1) remain
-reference-only. No new figure is produced; the latest measured gate remains R355
-(`figures/r355-anti-persistence-gate.png`).
+reference-only. No new figure is produced; the latest measured gate remains R355.
 
 ## R361 — stale-retrieval gate round (no new leaderboard claims)
 
@@ -514,7 +508,7 @@ permutation drops overwrite 0.972 to 0.472 while timestamp reranking stays 0.925
 raises fuzzy deficit 11.3 to 28.6 and symmetric -0.4 to 19.7 with a 9.0-12.6 point advantage; the
 10-episode replay reads current@1 100/100 with contamination 60% vs 0% and reader gaps 60 and 30
 points. The paper numbers (arXiv 2611.19752v1) remain reference-only. No new figure is produced; the
-latest measured gate remains R355 (`figures/r355-anti-persistence-gate.png`).
+latest measured gate remains R355 .
 
 ## R362 — memory-use calibration gate round (no new leaderboard claims)
 
@@ -550,7 +544,7 @@ baseline UPB (+5.31), and the decomposition OPB -3.82 + RII -17.64 - UPB +5.31 =
 and 0% Exact with opposite error directions (same composite on all ten pairs), while the calibrated
 policy scores 85% SCS and 70% Exact with strictly fewer errors on all ten (66.87-point SCS gap). The
 paper numbers (arXiv 2609.24259v3) remain reference-only. No new figure is produced; the latest
-measured gate remains R355 (`figures/r355-anti-persistence-gate.png`).
+measured gate remains R355 .
 
 ## R363 — speculation-contamination gate round (no new leaderboard claims)
 
@@ -579,7 +573,7 @@ What this round does **not** claim: microglia has no public leaderboard submissi
 board submission is the external step still open); the gate is a mechanism replication and an
 ablation instrument, not a new score. The twelve-episode replay is synthetic. Product figures are the
 paper's own measurements of Mem0 and Graphiti, not a run of those products here. The measured gate
-remains R355 (`figures/r355-anti-persistence-gate.png`); the same-board accuracy x cost chart is at
+remains R355; the same-board accuracy x cost chart is at
 `docs/benchmarks/accuracy-cost.svg`.
 
 ## R364 — use-time memory hallucination gate round (no new leaderboard claims)
@@ -615,8 +609,7 @@ What this round does **not** claim: microglia has no public leaderboard submissi
 board submission is the external step still open); the gate is a mechanism replication and an
 ablation instrument, not a new score. The twelve-episode replay is synthetic. The paper reports GPU
 seconds and forward passes, not a token or price bill, so no CNY cost is claimed. The coded artifact
-was not executed; the gate replays published arithmetic. The measured gate remains R355
-(`figures/r355-anti-persistence-gate.png`); the same-board accuracy x cost chart is at
+was not executed; the gate replays published arithmetic. The measured gate remains R355; the same-board accuracy x cost chart is at
 `docs/benchmarks/accuracy-cost.svg`.
 
 ## R365 — HaluMem-Medium operation-faithfulness readings

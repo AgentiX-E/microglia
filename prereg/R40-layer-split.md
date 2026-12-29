@@ -21,7 +21,7 @@ a gate can see rather than a sentence in a design document.
 
 It changes no number. That is the whole claim, and it is also why the round needs its own
 measurement: a move whose only evidence is "the tests still pass" is a move nobody can audit later,
-and this project has already published one coupling table (`PROGRESS` §136) whose numbers were
+and this project has already published one coupling table whose numbers were
 measured once by hand and never recomputed.
 
 ## The claim under test

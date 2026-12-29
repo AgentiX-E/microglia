@@ -8,7 +8,7 @@ import {
   type PhaseCacheCensus,
 } from '../cache-census.js';
 
-/** The census R93's memory arm would have reported, on the numbers PROGRESS 179 derived. */
+/** The census R93's memory arm would have reported, on the numbers the recorded reading derived. */
 const measured = (over: Partial<PhaseCacheCensus> = {}): PhaseCacheCensus => ({
   measured: true,
   calls_with_messages: 2_667,
@@ -245,7 +245,7 @@ describe('the state list', () => {
 });
 
 describe('the premium, split into what the block can and cannot explain', () => {
-  // The five arms of PROGRESS 185, as the artefacts report them. These are committed numbers: the
+  // The five arms of the recorded reading, as the artefacts report them. These are committed numbers: the
   // decomposition below is the sentence the round published, and a change to any constant in
   // `cache-census.ts` has to move them.
   const arms = {

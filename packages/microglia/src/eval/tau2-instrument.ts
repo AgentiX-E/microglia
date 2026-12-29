@@ -369,7 +369,7 @@ export type Tau2Raw = {
    *
    * This key used to be called `calls`, and its own comment already said what it held: "the episodes'
    * calls belong to the agent process, which reports a turn count rather than a call count". The name
-   * won, and PROGRESS 181 divided a bill by §179's `2,667` beside an artefact that said `1,803` — two
+   * won, and the recorded reading divided a bill by `2,667` beside an artefact that said `1,803` — two
    * populations, one name, and a reader with no way to tell which was which. The provider's own call
    * count is in `usage.calls`, measured by the provider rather than by the agent, and the two are now
    * different keys.
@@ -385,7 +385,7 @@ export type Tau2Raw = {
   /**
    * What the phase's provider said it was sent and charged for, and the composition of what was sent.
    *
-   * Absent on every arm before the census. It is carried because the alternative is what PROGRESS 181
+   * Absent on every arm before the census. It is carried because the alternative is what the recorded reading
    * had to do: read a workflow log, by hand, to divide a bill — and then divide it by the wrong
    * population because the artefact had a field called `calls` that held turns.
    */

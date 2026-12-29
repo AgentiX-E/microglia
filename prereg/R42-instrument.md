@@ -10,7 +10,7 @@ gates: V1,V2,V3,V5,V6,V7,V8,V15,V16,V17,V32,V33,V44
 # R42 — the store the memory arm never built
 
 **Registered** 2026-11-02, before the dispatch that measures it. **Stage**: the re-run R41 needs
-before any transfer number can be read (the audit record §34.14, `PROGRESS` §157).
+before any transfer number can be read (the audit record §34.14).
 
 ## What R41 found, and why it is a round rather than a footnote
 

@@ -1053,7 +1053,7 @@ if (transfer !== undefined) {
 // The bill, then the bill's mechanism, per arm, read off each artefact's own record.
 //
 // A pair that reports a delta and a cost but not this has reported that the memory arm paid twice as
-// much without saying what it bought, which is the state PROGRESS 179 left the lane in for two rounds
+// much without saying what it bought, which is the state the recorded reading left the lane in for two rounds
 // and the reason R102.1 was nearly dispatched against a placement theory the probe then refused. R198
 // put the bill first because the cache sentence explains a number the reader had to assemble by hand
 // until the arm artefact carried one.

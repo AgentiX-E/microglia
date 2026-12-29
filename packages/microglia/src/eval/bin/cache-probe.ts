@@ -1,7 +1,7 @@
 /**
  * Price the pack's placement against the provider's own cache counters, before R102 is dispatched.
  *
- * The lane has been billed 2.17× for the memory arm on identical work and PROGRESS 179 decomposed
+ * The lane has been billed 2.17× for the memory arm on identical work and the recorded reading decomposed
  * that premium to the cent: it is uncached prompt tokens, about 1.1k extra on each of sixteen calls.
  * Two mechanisms produce that number and they need opposite repairs — the block is outside the cache
  * prefix (move it) or the second system message is a boundary the provider does not carry (merge it)

@@ -18,7 +18,7 @@ argument that a sentence of ninety-six tokens has to win.
 R214 built this as a transcript reader and measured two defects at once: the board grew to **10.6 asks** an episode
 against the **1.58** a request states, and because its text changed on nearly every turn the provider's prefix cache
 fell from 90.4% to 75.1% and the bill rose 77% for a 200-character block. A list that moves every turn is not
-cheap because it is small; it is expensive because it moves (PROGRESS 244.3).
+cheap because it is small; it is expensive because it moves (the recorded reading).
 
 So the unit is a **contract** rather than a transcript:
 
@@ -952,7 +952,7 @@ def settlement(item: dict, receipt: dict, table: dict, records: dict | None = No
     """How strongly this receipt proves this ask was performed: `"name"`, `"overlap"`, or `""` for no.
 
     Two grades, because the corpus has two kinds of match and calling them one made R215 refuse 28 of its own
-    successes. The evidence is in its artefact (PROGRESS 245.3, re-read before R216 was dispatched):
+    successes. The evidence is in its artefact (the recorded reading, re-read before R216 was dispatched):
 
         ask `specifically boots ordered`   receipt names **Hiking Boots**      one word short of containment
         ask `watch received`               receipt names **Smart Watch**        one word short either way
@@ -1059,7 +1059,7 @@ def settles_by_family(item: dict, table: dict) -> bool:
     Under those two conditions the shapes that arrive are all of one kind: order-level ("cancel the order"), set
     ("return everything from my two most recent orders"), and account-level ("the address is wrong", "split the
     payment between two cards"), where the receipt carries no item id at all and a name match is meaningless. The
-    measurement that produced this rule is in PROGRESS 245.3 and was taken **before** this round's dispatch: of
+    measurement that produced this rule is in the recorded reading and was taken **before** this round's dispatch: of
     R215's 107 writing episodes, 29 failed on a family that had asked and 29 on an object the board could not name,
     and the account families are most of the second group.
     """
@@ -1089,7 +1089,7 @@ def request_of(messages) -> str:
     In τ² the first user turn is the request and every later turn is the simulator answering a question the agent
     asked — "yes, the blue one", "no, only the lamp", "I'd rather have a refund". Those sentences name objects and
     follow verbs, so a parser that read them listed **10.6** asks an episode where the request states **1.58**
-    (PROGRESS 244.2), and a board of eleven lines with one tick is not a working memory.
+    (the recorded reading), and a board of eleven lines with one tick is not a working memory.
 
     **R216 seals the contract at the first user turn that yields an ask, not at the first user turn.** The two are
     the same message in most episodes and they are not in 14 of R215's 107 writing episodes, where the request opens
@@ -1125,7 +1125,7 @@ def board_of(messages, scope: str = REQUEST) -> dict:
     Items come from the request and receipts from the agent's calls, and both are recomputed from the message list
     on every turn. That is what makes this working memory rather than a note: the board the agent reads at turn nine
     is the board turn nine's receipts support, not the board the first turn wrote. What it may *not* do is learn new
-    asks from turns after the first — see `request_of` and PROGRESS 244.2 for the measurement that rule comes from.
+    asks from turns after the first — see `request_of` and the recorded reading for the measurement that rule comes from.
     """
     items: list[dict] = []
     if scope not in SCOPES:
@@ -1437,7 +1437,7 @@ def replay(document: dict) -> dict:
     The cheapest measurement this lane has and the one it was missing: an artefact from a previous dispatch carries
     every message the episode exchanged, so a parser change can be priced **before** a single call is paid for. R216
     was registered on a set rule that turned out to be worth two settlements in a hundred and seven episodes; running
-    this first is what showed the round's real defect was somewhere else (PROGRESS 245.3).
+    this first is what showed the round's real defect was somewhere else (the recorded reading).
 
     The counts are episode-level, because the question a reading asks is "did the agent's writes connect to what was
     asked", and a per-ask rate answers a different one. `writing` is the episodes that *attempted* a state change —
@@ -2025,7 +2025,7 @@ def self_test() -> int:
     )
     # R215 refused this and R216 accepts it, and the reversal is a measurement rather than a change of mind: the
     # greeting-then-request shape is 14 of R215's 107 writing episodes, and a contract sealed on the greeting classified
-    # every change those episodes made as work nobody asked for (PROGRESS 245.3). What is still refused is the
+    # every change those episodes made as work nobody asked for (the recorded reading). What is still refused is the
     # *clarification*: once a turn has yielded an ask, no later turn adds one — asserted four lines above.
     check("a greeting before the request does not seal an empty contract",
           [item["words"] for item in later_only["items"]] == [["lamp"]])
@@ -2102,7 +2102,7 @@ def self_test() -> int:
     check("and the total is counted on the board", set_board["absorbed"] == 1)
     check("the block shows the count", "(+1 call)" in render(set_board))
 
-    # An ask one word short of the product it names, which is 28 of R215's own successes (PROGRESS 245.3). It settles
+    # An ask one word short of the product it names, which is 28 of R215's own successes (the recorded reading). It settles
     # now, at the loose grade, and the board says how many of its ticks were loose.
     loose_board = board_of(
         [
