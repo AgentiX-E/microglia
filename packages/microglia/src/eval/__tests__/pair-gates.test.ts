@@ -209,7 +209,7 @@ describe('a control pair grades the band it registered, not a significance it ne
 });
 
 describe('the resolution row grades the sentence it prints', () => {
-  // AUDIT 34.197: the predicate was `state !== 'UNRESOLVED'` and `state` is the R45 **cost bar**, so a
+  // The audit record 34.197: the predicate was `state !== 'UNRESOLVED'` and `state` is the R45 **cost bar**, so a
   // harm of any size above the bar passed a gate whose own criterion asked for `|delta| >= resolution`.
   // R152c's artefact is the instance: `l4-effect-resolved True` at −7.50pp against 23.23pp, one line
   // under a red `V5-resolution` that said the same number could not be resolved.
@@ -225,7 +225,7 @@ describe('the resolution row grades the sentence it prints', () => {
     const resolved = gates.find((gate) => gate.id === 'l4-effect-resolved');
     expect(resolved?.pass).toBe(false);
     // Non-blocking still: R45's revert rule is the gate that blocks a pair for costing accuracy, and a
-    // second red line for the same reading teaches readers to ignore red (AUDIT 34.86's class).
+    // second red line for the same reading teaches readers to ignore red (the audit record 34.86's class).
     expect(resolved?.blocking).toBe(false);
     expect(resolved?.actual).toBe(
       '-7.50pp against 23.23pp minimum detectable difference — ' +
@@ -242,7 +242,7 @@ describe('the resolution row grades the sentence it prints', () => {
 
   it('refuses a pair that could not estimate a resolution at all', () => {
     // `undefined` is "no discordant task, so no variance to estimate", not "any effect would have shown".
-    // AUDIT 34.197's draft predicate treated it as resolving; a pair that measured nothing cannot certify
+    // The audit record 34.197's draft predicate treated it as resolving; a pair that measured nothing cannot certify
     // a direction, so the disjunct is dropped and this case pins the drop.
     const gates = pairGates({ ...treatment, state: 'HARM', deltaPp: -6, detectablePp: undefined });
     const resolved = gates.find((gate) => gate.id === 'l4-effect-resolved');
@@ -273,7 +273,7 @@ describe('a planted distractor pair', () => {
   it('drops the treatment bar, whose hypothesis is not this arm`s', () => {
     // `near` predicts it breaks more episodes than it repairs. A pair verdict of `HARM` is that
     // prediction confirmed, and the gate that reads it as a defect would turn the arm being right into
-    // a red job — the seventh instance of one defect class (AUDIT 34.86).
+    // a red job — the seventh instance of one defect class (the audit record 34.86).
     expect(ids(pairGates(planted))).toEqual([
       'l4-same-split',
       'l4-projection-complete',

@@ -1,5 +1,5 @@
 /**
- * TDD for the use-side census (TECH-DESIGN §17.89, AUDIT §34.23).
+ * TDD for the use-side census (the design record §17.89, the audit record §34.23).
  *
  * R45 (run 42131391874) was the first dispatch to deliver a pack: 1480 of 1480
  * recall requests carried an item, from a store of 21 active items. But the arm
@@ -16,7 +16,7 @@
  * fixture (see `tau2-use-census-queries.json`) and the real `queryCoverage` /
  * `tokenize` kernel functions. No mocks, no model call, no new threshold, and
  * no dependency on a scratchpad corpus: the first version read `/tmp/tau2/*.json`
- * and passed locally while failing CI with ENOENT (AUDIT §34.25). Two structural
+ * and passed locally while failing CI with ENOENT (the audit record §34.25). Two structural
  * proxies bracket the (unavailable offline) LLM statements; the census measures
  * lexical reachability, which is exactly what `buildPack`'s default floor of 0
  * uses. Only the direction is claimed, never an accuracy effect.
@@ -213,8 +213,8 @@ describe('useCensus — the population V1 cannot see', () => {
  * R46 (run 42317807270) committed the seven-field census on real distilled
  * statements: injectedPairs 3016, zeroCoveragePairs 1175, a zero share of
  * 0.3896. That single scalar is the whole committed use-side population, and
- * TECH-DESIGN 17.89 requires U3's `minCoverage` floor to be computed from a
- * committed histogram BEFORE its own dispatch (AUDIT 34.22). One number cannot
+ * The design record 17.89 requires U3's `minCoverage` floor to be computed from a
+ * committed histogram BEFORE its own dispatch (the audit record 34.22). One number cannot
  * do that: two populations with the same zero share can empty a very different
  * number of packs under the same floor, and the retention curve over a fixed
  * grid of candidate floors is not recoverable from it. These tests are written

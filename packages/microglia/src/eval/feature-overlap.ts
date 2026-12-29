@@ -13,7 +13,7 @@
  * only negative because it overlaps a negative left feature reads as zero once the overlap is
  * removed, and that is the reading that decides whether to keep it.
  *
- * Registered in `ROADMAP.md` §R32 prediction 2, which fixes the bar before the numbers are read:
+ * Registered in registration R32 prediction 2, which fixes the bar before the numbers are read:
  * `both / left < 0.5`, i.e. fewer than half of the left feature's questions also carry the right.
  */
 import { cellOf, type CellReading, type DiffCase } from './query-diff.js';

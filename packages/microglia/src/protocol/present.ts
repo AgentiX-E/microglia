@@ -6,7 +6,7 @@
  * They are wrong as a category, because a fallback that no input can reach is a branch no test can pin,
  * and a branch the reader is told is safety is a branch the reader stops reading. This repository paid
  * for that twice: four such fallbacks were the only uncovered lines in their files, and one file carried
- * 94.44% branch coverage for a year because of a single `??` (`AUDIT 34.88`).
+ * 94.44% branch coverage for a year because of a single `??` (`the audit record 34.88`).
  *
  * Replacing them with this function keeps the loud failure and removes the silent one. An invariant
  * that breaks now stops the caller where it broke, which is where the stack trace is useful; the

@@ -19,7 +19,7 @@ arithmetic nobody can trust.
 **The identity the reading stands on.** A turn counts as *accepted* when no fire answered it, so the reader
 needs `fire_turns` to be exactly the refused turns. In this corpus that is a measured fact rather than an
 assumption -- across the 822 armed games of R191 and R193, `ledger_fires` equals `invalid_actions` on every
-one (AUDIT 34.284) -- so the reader **refuses** a slice where the two disagree instead of reporting a repeat
+one (the audit record 34.284) -- so the reader **refuses** a slice where the two disagree instead of reporting a repeat
 count built on an unknown verdict. A refusal here is information: it says a refusal went unanswered, which is
 a fact about the renderer that a fire count alone would have hidden.
 
@@ -29,7 +29,7 @@ line cannot see -- and of those, a **loop** repeats a command the world had alre
 repeats one it had refused until now, and only the loop is the event a line should name. A *chain* is the same command `k` turns apart for consecutive turns (`go to countertop 1`,
 `look`, `go to countertop 1`, `look`), which is the shape a two-room loop takes and which a repeat count
 undercounts. The price is the rendered line's characters, summed, because the whole family is priced per
-character and an unpriced proposal is the failure AUDIT 34.282 records twice.
+character and an unpriced proposal is the failure the audit record 34.282 records twice.
 
 Usage:
   cycles.py arm-0.json arm-1.json                 # the reading
@@ -140,7 +140,7 @@ def commands_of(episode: dict) -> "list[str]":
     if "invalid_actions" in episode and len(fires) != episode["invalid_actions"]:
         raise Refused(
             f"{game} records {len(fires)} fires against {episode['invalid_actions']} refusals, so a fire is "
-            "not a refusal here and this reader cannot tell an accepted turn from a refused one (AUDIT 34.284)"
+            "not a refusal here and this reader cannot tell an accepted turn from a refused one (the audit record 34.284)"
         )
     if len(commands) != episode.get("actions", 0) + episode.get("refused_actions", 0):
         raise Refused(

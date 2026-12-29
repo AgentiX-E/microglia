@@ -10,7 +10,7 @@ gates: V72,V73,V74
 # R40 — the layer split, and the table that stops being a paragraph
 
 **Registered** 2026-11-02, before the move's readings were taken. **Stage**: R27 stage 3, the last
-third of the protocol/adapter refactor (`ROADMAP` R27, `TECH-DESIGN` §17.64, `AUDIT` §24.7).
+third of the protocol/adapter refactor (the registration log R27, the design record §17.64, the audit record §24.7).
 
 ## What this round is, and what it is not
 

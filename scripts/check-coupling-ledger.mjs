@@ -10,7 +10,7 @@
  *      ledger to the walk, and this comparison is the only thing that notices the two describing
  *      different trees. Two pushes went red for it while every local gate was green — and a green
  *      local gate that is not the CI gate is the defect class this repository keeps writing audits
- *      about (`AUDIT 34.85`).
+ *      about (`the audit record 34.85`).
  *   2. **An inline script cannot be tested.** Eleven assertions about the shape of the tree had no
  *      fixtures; a predicate that always returned true would have looked exactly like a passing build.
  *

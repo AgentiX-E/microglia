@@ -1,7 +1,7 @@
 /**
  * Re-grade a committed pair artefact's `l4-*` rows from the measurements the same file already carries.
  *
- * AUDIT 34.197 fixed a gate whose predicate was looser than its criterion, and the fix moves a row in two
+ * The audit record 34.197 fixed a gate whose predicate was looser than its criterion, and the fix moves a row in two
  * artefacts that are already in the repository. Re-running the pair would cost two dispatches and would
  * answer a different question — a new draw of 40 tasks is not the same 40 tasks — so what is needed is not
  * new evidence but the **same** evidence graded by the corrected rule. That is all this does: the numbers
@@ -195,7 +195,7 @@ export function regradePair(artefact: unknown): PairRegrade {
  * driver's field census, the arm's serving policy, and — the subtler one — the band an arm was held to,
  * which arrives through `TAU_BAND` and not through the artefact. A row graded under a band says so in its
  * own sentence, and re-computing it without one would replace "landed inside the interval it registered"
- * with a resolution question the pair never asked (AUDIT 34.128). The sentence is the only record of the
+ * with a resolution question the pair never asked (the audit record 34.128). The sentence is the only record of the
  * band, so it is read rather than assumed absent.
  */
 function preserveReason(gate: ValidityGate): string | null {

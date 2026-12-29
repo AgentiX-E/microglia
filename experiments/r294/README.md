@@ -26,5 +26,5 @@ copy (a 0.01pp edit on one cell) and it failed, which is why a green run is evid
 
 The strata are declared with regular expressions before the outcomes are joined. The generator
 that produced the memory texts is not in this repository — that is recorded as a reproducibility
-defect in `AUDIT.md`, not hidden, and the fixed regex set is what makes the classification
+defect, not hidden, and the fixed regex set is what makes the classification
 reproducible in its absence.

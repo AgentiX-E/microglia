@@ -147,7 +147,7 @@ the distiller is `eval/drivers/tau2/notes.py` — one caller, one prompt, one fl
 a refusal: `deepseek-flash` thinks by default and bills the reasoning against `max_tokens`, and the note call was
 the one call that did not disable it. `P0 — no call was cut off` now runs before every other prediction and the
 reading is `exit 2` if it fails. A budget fact reported as a judgement is how this lane spent three rounds
-believing a model had declined 96% of failures the evaluator had explained in writing (AUDIT 34.304).
+believing a model had declined 96% of failures the evaluator had explained in writing (the audit record 34.304).
 
 **Amendment 2 — `P3` is measured against chance.** As registered, `P3` asked for a token the note's own failure held
 and no other's. On this bank that measure has a **ceiling of 9.4%** (77 of 85 failures have an empty exclusive

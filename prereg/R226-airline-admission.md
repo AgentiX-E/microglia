@@ -56,7 +56,7 @@ episode:
 | 50 tasks × 1 attempt × 2 arms | 100 | $0.55 ≈ ¥4 | — |
 
 So the queue's price was **3× short**, and it was short in the direction that makes a round look affordable
-(AUDIT 34.316). The corrected price is ¥16, and it is still the cheapest item on the queue by two orders of magnitude
+(the audit record 34.316). The corrected price is ¥16, and it is still the cheapest item on the queue by two orders of magnitude
 against the $68.7 that was cancelled.
 
 ## What the round still needs before it can be dispatched

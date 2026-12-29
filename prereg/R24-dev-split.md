@@ -191,7 +191,7 @@ the reason to ask "can a value index substitute for the hint" was that the pack 
 on the larger panel it is not in one.
 
 **Store variance, again.** The evidence effect per fold runs 14.98 to 21.50pp and the pack's runs −2.28 to
-+3.26pp across five stores rebuilt from the same corrections — the ±1.7pp band AUDIT 17.6 recorded, and the
++3.26pp across five stores rebuilt from the same corrections — the ±1.7pp band the audit record 17.6 recorded, and the
 reason every claim here is within-dispatch.
 
 ### Where the artefact is, and why it is not `poc-sota-bird-dev.json`
@@ -206,7 +206,7 @@ R8.3b's artefact is restored, this run is committed under its own name, and the 
 file after the split alone: a run that names a pre-registration appends that id to the split's own, as
 `poc-sota-bird-dev-R24-dev-split.json` does here, so two designs on one split cannot share a path and a
 re-dispatch of one design still writes one file. The
-2026-11-01 amendment to `AUDIT` §19.9 and `TECH-DESIGN` §17.60 record the defect; the number in this
+2026-11-01 amendment to the audit record §19.9 and the design record §17.60 record the defect; the number in this
 file is unaffected, because it was always read from the artefact and not from its name.
 
 ### The instrument

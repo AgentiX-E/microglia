@@ -9,7 +9,8 @@ browser.
 
 ```ts
 import { openMicroglia } from '@agentix-e/microglia';
-import { EmbeddedMemory, JsonlJournal } from '@agentix-e/microglia/memory';
+import { EmbeddedMemory } from '@agentix-e/microglia/memory';
+import { JsonlJournal } from '@agentix-e/microglia/memory/node';
 
 const store = await EmbeddedMemory.open(new JsonlJournal({ dir: './.microglia' }));
 const mg = await openMicroglia({ app: 'my-app', namespace: 'acme', store });
@@ -96,6 +97,7 @@ The full recipe, the arithmetic, and the regression test live in the
 
 ## Links
 
+- [Quickstart](https://github.com/AgentiX-E/microglia/blob/master/docs/QUICKSTART.md)
 - [Repository](https://github.com/AgentiX-E/microglia)
 - [User guide](https://github.com/AgentiX-E/microglia/blob/master/docs/USER-GUIDE.md)
 - [Architecture](https://github.com/AgentiX-E/microglia/blob/master/docs/ARCHITECTURE.md)

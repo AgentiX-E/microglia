@@ -41,7 +41,7 @@ latter cannot be refuted by the former.
 an empty pack" is not a write-path or recall defect: R49 ran `minCoverage 0.01`, and its own
 retention curve says that floor emptied 571 packs of 1,516 while the as-is facade served
 1,435 of 1,527. R51, at floor zero, served every request. The emptiness was the floor under
-test, and the account in AUDIT 34.48 that attributed it to missing conditions is wrong in
+test, and the account in the audit record 34.48 that attributed it to missing conditions is wrong in
 that respect. The conditions were missing — 0 of 10 — but they were not what emptied the
 packs.
 

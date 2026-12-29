@@ -7,7 +7,7 @@ name: cortex
 # builds it, and asserts that the adapter's projection matches what cortex's own
 # factory produces, field by field.
 #
-# ACTION ITEM (tracked in microglia-docs): once `@agentix-e/cortex-*` is
+# ACTION ITEM: once `@agentix-e/cortex-*` is
 # published, replace the clone-and-build with a normal dependency and switch the
 # adapter's structural copy back to `import type`.
 on:

@@ -22,7 +22,7 @@
  *    not a second definition of the same quantity: a probe that measured coverage with a different
  *    tokeniser would report a number no caller could reproduce, and the threshold it suggested
  *    could not be installed.
- *  - **The buckets were fixed before the run**, in `ROADMAP.md` §R28, together with the four
+ *  - **The buckets were fixed before the run**, in registration R28, together with the four
  *    criteria and the refutation. This module implements that registration and adds one criterion
  *    it did not have, disclosed as an amendment (see `readStrata`).
  *

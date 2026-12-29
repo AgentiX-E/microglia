@@ -13,7 +13,7 @@ gates: V1,V2,V3,V5,V6,V7,V8,V15,V16,V17,V32,V33,V44
 `cb329054` and defect 25 was repaired on `d5497a8e`. R46 committed
 `injectedPairs 3016` and `zeroCoveragePairs 1175` — one coverage scalar —
 because `armRecordFromDriver` reduced the driver's raw `useObservations` to the
-seven-field `UseCensus` and discarded the pairs. `TECH-DESIGN` section 17.89
+seven-field `UseCensus` and discarded the pairs. The design record section 17.89
 requires U3's `minCoverage` floor to be computed from a committed histogram,
 and a scalar cannot support that: a real-kernel offline probe measured two
 populations with the identical scalar whose retained pair fractions at
@@ -57,7 +57,7 @@ The reading is the memory arm's `tau2.coverage` block (`measuredPairs`,
 `retainedPacks`, `emptiedPacks`) beside the seven-field `tau2.use` block. The
 retention curve is a measurement, not a decision. **No floor is chosen in this
 round**: U3's floor is computed from this committed curve and registered before
-its own dispatch, as `AUDIT` section 34.22 requires, and is never chosen from
+its own dispatch, as the audit record section 34.22 requires, and is never chosen from
 `l4-paired` or from any accuracy number in this run. No accuracy claim is made
 from this run: `l4-paired`, `V5` and `V16` may again report a red conclusion,
 and that is the lane refusing to certify an underpowered measurement rather

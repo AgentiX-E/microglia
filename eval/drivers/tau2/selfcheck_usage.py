@@ -545,9 +545,9 @@ def the_tool_schemas_are_billed_and_counted(checks):
 
 @case
 def every_counter_the_census_keeps_is_a_field_the_verdict_reports(checks):
-    # AUDIT 34.169. `_census_of` returned `system_chars` and `conversation_chars` for the whole life of the
+    # The audit record 34.169. `_census_of` returned `system_chars` and `conversation_chars` for the whole life of the
     # census, `_record_usage` summed them, and `cache_census()` read neither -- so every artefact's
-    # `prefix_tokens` was system plus history under one name, and the mechanism published from it (AUDIT
+    # `prefix_tokens` was system plus history under one name, and the mechanism published from it (the audit record
     # 34.166) was refuted by its own successor. The check is mechanical: the keys the census counts are a
     # declared set, and each one has a field in the verdict.
     subject.reset_usage()

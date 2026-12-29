@@ -7,12 +7,12 @@
  * learning phase or a store: one distilled 8 items, the other 12, and the
  * memory-free reference arm drifted from `pass^4 = 0.30` to `0.44`. The
  * resulting `-6.00pp` was a difference between two runs, not the contribution
- * of one floor. `AUDIT` 34.35 / `TECH-DESIGN` 17.98 call this defect 29.
+ * of one floor. The audit record 34.35 / the design record 17.98 call this defect 29.
  *
  * The next arm is a WITHIN-RUN pair: one dispatch, one learning phase, one
  * distilled store, one held-out split, one seed stream and one model; only the
  * recall facade's `minCoverage` differs between the two memory arms. Common
- * random numbers give `Var(A - B) = 2 * sigma^2 * (1 - rho)` (`AUDIT` 34.36),
+ * random numbers give `Var(A - B) = 2 * sigma^2 * (1 - rho)` (the audit record 34.36),
  * so two dispatches of one configuration are not a paired comparison no
  * matter how similar their inputs look.
  *

@@ -84,7 +84,7 @@ SPLITS = ("eval_out_of_distribution", "eval_in_distribution", "train")
 # `find <split> -name game.tw-pddl | wc -l` gives 134, 140 and 3,553. Two things need the number. A `--games`
 # larger than the split it names is a typo that would otherwise be bought as a shorter pass with a rate that
 # reads like a full one. And a join across two sections has to know which section's size its tiling check holds
-# to, because a 274-game reading that quietly tiled 134 twice is a doubled denominator (AUDIT 34.251).
+# to, because a 274-game reading that quietly tiled 134 twice is a doubled denominator (the audit record 34.251).
 SPLIT_SIZES = {"eval_out_of_distribution": 134, "eval_in_distribution": 140, "train": 3553}
 # The directory each of those names lives in inside the published corpus. The environment renames the
 # sections (`valid_unseen` is `eval_out_of_distribution`), and the two names have to be related somewhere
@@ -140,7 +140,7 @@ TASK_VERBS = ("take", "put", "clean", "heat", "cool", "examine")
 # command: the first-line rule refuses that command, nothing moves, and answering `OK.` told the model the
 # command had executed. The corpus has its own word for a command that changed nothing -- `Nothing happens.`,
 # the string a rejected action gets -- so that is the string a refused turn gets, and it is the string the
-# model already knows the meaning of (AUDIT 34.259).
+# model already knows the meaning of (the audit record 34.259).
 NO_OP = "Nothing happens."
 # R194 renders the set the world admits rather than the set that has been tried: the count generalises, the example is
 # usable, and both are functions of the state the refusal happened in.
@@ -170,8 +170,8 @@ REFUSED_SAMPLES = 3
 # The parser is the one part of the harness this lane refused to change, because every published number on this
 # corpus was produced by it and a lane that changes its own reader cannot be compared to the rows it is compared
 # to. R180 and R182 spent two rounds trying to reach the format from the prompt instead and moved it by 0.00 pp and
-# 15% (AUDIT 34.261). R183 therefore makes the change explicit as a **channel**: a second reader that executes the
-# command the first-line rule refuses, named in every episode, in every label, and in every join (AUDIT 34.262).
+# 15% (the audit record 34.261). R183 therefore makes the change explicit as a **channel**: a second reader that executes the
+# command the first-line rule refuses, named in every episode, in every label, and in every join (the audit record 34.262).
 #
 # `reference` is the competitor's parser transliterated -- `re.match` anchored at the first line -- and it stays the
 # default forever, because an artefact written before this field existed was driven by it.
@@ -513,7 +513,7 @@ def ledger_window(commands: "list[str]", limit: int = LEDGER_SAMPLES) -> "tuple[
 
     Returned separately from the rendering because R193 needs to compare two turns' states: a line whose window is the
     one the previous fire sent is not a state, it is a constant, and a constant in front of every turn is what R188
-    measured as inert (AUDIT 34.279). The window is the last `limit` distinct commands, so a model that issues the same
+    measured as inert (the audit record 34.279). The window is the last `limit` distinct commands, so a model that issues the same
     `take` four times has a one-command window and the comparison is about the command rather than about how often the
     model wrote it.
     """
@@ -533,7 +533,7 @@ def admissible_example(commands: "list[str]", refused: str) -> str:
 
     R194's rule was "the shortest command sharing the refused verb, else the world's first", and the fallback is what
     almost every fire took: `help` is four characters, it is admitted in every room, and textworld lists it first, so
-    the first line of 220 of the 248 firing games showed a count followed by `e.g. help` (AUDIT 34.286). The rule was deterministic
+    the first line of 220 of the 248 firing games showed a count followed by `e.g. help` (the audit record 34.286). The rule was deterministic
     and uninformative, and no registered reading could see it because none of them read the line.
 
     R195's rule is structural rather than a blacklist of the three commands that hurt: the example has to be a command
@@ -711,7 +711,7 @@ def arm_label(
     different treatment from `always-in`. On the control it moves nothing — the control carries no bank, so there
     is nothing to select and its artefact records `gate_kind: null` — and the label stays `none`, because a knob
     that selects from an empty set has not been moved. Renaming it `none@kind` would have split the control family
-    in two and made the one arm every other reading is compared against unrecognisable in aggregate (AUDIT 34.246).
+    in two and made the one arm every other reading is compared against unrecognisable in aggregate (the audit record 34.246).
 
     `parser` is the harness rather than the prompt, and it is in the label for the same reason the budget is: two
     channels of one arm are two harnesses, and a join that grouped them would refuse the doubled games only after
@@ -739,7 +739,7 @@ def arm_label(
             moved.append(f"g{gate_share:g}")
     if arm == "packs":
         # R432: the retriever that chose the packs is the whole treatment. Two fixtures under one `packs` label
-        # would be two prompts under one rate for the reason two banks under one label are (AUDIT 34.269).
+        # would be two prompts under one rate for the reason two banks under one label are (the audit record 34.269).
         moved.append(packs or "unnamed")
     if gate_kind and arm not in ("none", "packs"):
         # The packs arm's gate is baked into the fixture when it is built, over the same kind-gated pool the
@@ -1009,7 +1009,7 @@ def run_episode(
     # The same event on the other side of the parser. A reply whose first line is a thought and whose later line is a
     # command is one format event either way; the reference channel drops the command and counts it as `refused`,
     # the any-line channel executes it and counts it here. Keeping both means a channel can be shown to have driven
-    # the same model behaviour rather than a repaired model (AUDIT 34.262).
+    # the same model behaviour rather than a repaired model (the audit record 34.262).
     recovered = 0
     recovered_samples: "list[str]" = []
     # The guard's three counters. `fires` is the line sent, `checked` is the fires a later reply answered, and
@@ -1034,17 +1034,17 @@ def run_episode(
     # fire, and `len(fire_turns) == ledger_fires` is the invariant that keeps the two counts from drifting.
     fire_turns: "list[int]" = []
     # The window the last line named, so a turn whose history has not changed carries no line: a line repeated without a
-    # change is a constant, and a constant in front of every turn is what R188 measured as inert (R193, AUDIT 34.279).
+    # change is a constant, and a constant in front of every turn is what R188 measured as inert (R193, the audit record 34.279).
     ledger_window_seen: "tuple[str, ...] | None" = None
     ledger_suppressed = 0
     # R194's instrument: the size of the world's admissible set on every turn it answered a refusal with, and one example.
     # Recorded because the round cannot be priced from artefacts already paid for -- if the typical set is three commands
     # the line costs 60 characters and if it is sixty only the count is affordable -- and because a mean that is never
-    # written down is an estimate, which this lane has been wrong about twice in five rounds (AUDIT 34.282).
+    # written down is an estimate, which this lane has been wrong about twice in five rounds (the audit record 34.282).
     admitted_sizes: "list[int]" = []
     admissible_sample = ""
     # R195's content counters: what each line carried, classified at the moment it is sent. They sum to `ledger_fires`,
-    # which is the invariant that lets the ablation table quote a share instead of a sample (AUDIT 34.286).
+    # which is the invariant that lets the ablation table quote a share instead of a sample (the audit record 34.286).
     admissible_task_fires = 0
     admissible_meta_fires = 0
     admissible_exampleless_fires = 0
@@ -1052,7 +1052,7 @@ def run_episode(
     # The rendered pack's length, as opposed to the prefix's. `prefix_chars` is the whole fixed prompt — examples,
     # system instruction and pack — so two arms of different lengths differ by a number that also contains the
     # examples. This records the pack alone, which is what a length-matched experiment has to compare and what
-    # `aggregate.py` now reports beside `carried` (AUDIT 34.249).
+    # `aggregate.py` now reports beside `carried` (the audit record 34.249).
     pack_chars: "int | None" = None
     # Which pack this game read, as content rather than as a filename. Under a kind gate this changes with the kind,
     # which is the point: the pass is one bank and the games are several packs.
@@ -1168,7 +1168,7 @@ def run_episode(
                 # and nothing is invented: the parser found this command and refused it, and this channel is the
                 # one where the refusal is not the end of the turn. It leaves the same way an action does -- through
                 # the environment -- so it is counted as an action turn and the model is answered with an
-                # observation (AUDIT 34.262).
+                # observation (the audit record 34.262).
                 recovered += 1
                 if len(recovered_samples) < REFUSED_SAMPLES:
                     recovered_samples.append(refused_here)
@@ -1177,7 +1177,7 @@ def run_episode(
             # A thought does not move the world, and the competitor answers it with `OK.` — the same
             # string its examples carry — rather than with a fresh observation. A reply that carried a
             # command under its first line is the exception: the command was refused, nothing moved, and the
-            # answer has to say so (AUDIT 34.259).
+            # answer has to say so (the audit record 34.259).
             thoughts += 1
             steps += 1
             consecutive_thoughts += 1
@@ -1271,7 +1271,7 @@ def run_episode(
         if state_admissible and not done and (refused_by_world or moved_nothing(last)):
             # The ledger's own trigger, and deliberately not a narrower one: the difference between this renderer and
             # R191's is the *content* of the line, so the two arms are one knob apart. In this corpus the two halves of
-            # the condition coincide -- `ledger_fires` equals `invalid_actions` in all 822 armed games (AUDIT 34.284) --
+            # the condition coincide -- `ledger_fires` equals `invalid_actions` in all 822 armed games (the audit record 34.284) --
             # and naming the admissible set is informative on either half, because the set is what would work here.
             admitted_sizes.append(len(admissible))
             sample = admissible_example(admissible, action)
@@ -1342,7 +1342,7 @@ def run_episode(
         "recovered_samples": recovered_samples,
         # The guard, per episode. `guard` is recorded on both arms rather than only on the guarded one: a field that is
         # absent from the control cannot be told apart from a control that was never armed, which is the ambiguity
-        # `refused_actions` had to be read with for two rounds (AUDIT 34.259).
+        # `refused_actions` had to be read with for two rounds (the audit record 34.259).
         "guard": bool(guard_commandless),
         "guard_fires": guard_fires,
         "guard_checked": guard_checked,
@@ -1353,7 +1353,7 @@ def run_episode(
         # difference between two prompts that also differ by their pack (R191).
         "ledger": bool(state_ledger),
         # Which renderer ran, in every episode for the reason the channel is: two treatments under one field would be
-        # pooled by a join that could not see the difference (AUDIT 34.266's lesson, one knob later).
+        # pooled by a join that could not see the difference (the audit record 34.266's lesson, one knob later).
         "ledger_counts": bool(state_ledger and ledger_counts),
         "ledger_fires": ledger_fires,
         "ledger_chars": ledger_chars,
@@ -1372,12 +1372,12 @@ def run_episode(
         "admissible_meta_fires": admissible_meta_fires,
         "admissible_exampleless_fires": admissible_exampleless_fires,
         # Which reader drove this game. In the record and not only in the summary, because a join that pooled two
-        # channels would otherwise be undetectable per episode (AUDIT 34.262).
+        # channels would otherwise be undetectable per episode (the audit record 34.262).
         "parser": parser,
         "pack_entries": pack_entries,
         "pack_chars": pack_chars,
         # What this game actually read. Under `--gate-kind` two games of one pass read different entries, so this is
-        # the only field that says so -- and it is deliberately not the field the join groups on (AUDIT 34.266).
+        # the only field that says so -- and it is deliberately not the field the join groups on (the audit record 34.266).
         "pack_digest": pack_digest,
         "prefix_chars": prefix_chars,
         "prompt_chars": sum(len(message["content"]) for message in messages),
@@ -1464,7 +1464,7 @@ def bank_digest_of(rules: "list[str]", kinds: "list[list[str]] | None" = None) -
     Text alone is not a bank. R186 and R187 hold the same two 354-character sentences and differ only in which kinds
     each is tagged for — one gives the precondition to `put`, the other to `put`, `cool`, `heat` and `puttwo` — so a
     digest over the texts reported the round that moved the boundary as the same bank as the round it was measured
-    against, and the join's one-bank-per-label guard could not have seen it (AUDIT 34.269). The tags go in as a sorted
+    against, and the join's one-bank-per-label guard could not have seen it (the audit record 34.269). The tags go in as a sorted
     set, because a tag list is a set: re-ordering one entry's kinds is not a new arm.
     """
     tagged = [] if kinds is None else kinds
@@ -1558,7 +1558,7 @@ def pass_header(arguments, rules: "list[str]", total: int, kinds: "list[list[str
         "split": arguments.split,
         # The section's own size, which is what a join's tiling check has to hold to. `games_requested` is the
         # pass's budget and is legitimately smaller for a calibration; this is the denominator the split
-        # publishes, and two sections joined without it are a join nobody can check (AUDIT 34.251).
+        # publishes, and two sections joined without it are a join nobody can check (the audit record 34.251).
         "split_size": SPLIT_SIZES[arguments.split],
         "transcripts": bool(arguments.record_transcripts),
         "model": arguments.model if arguments.policy == "model" else None,
@@ -1583,7 +1583,7 @@ def pass_header(arguments, rules: "list[str]", total: int, kinds: "list[list[str
             packs["selector"] if packs else "",
         ),
         # The channel travels in the header as well as in every episode: a reader opening the file sees which reader
-        # drove it before seeing a single score (AUDIT 34.262).
+        # drove it before seeing a single score (the audit record 34.262).
         "parser": arguments.parser,
         # And the guard, for the same reason: two dispatches of one arm that differ by this flag are two treatments,
         # and a reader of the summary has to be able to say which one this file is without opening an episode.
@@ -1835,7 +1835,7 @@ def main() -> int:
         # `--gate-kind` on the control is inert rather than refused: the control carries no bank, so there is
         # nothing to select, and the header records `gate_kind: null` for it. It was refused once, and the refusal
         # killed the control arm of every gated sweep — the workflow passes its flags to every arm in the matrix,
-        # so a flag that is only meaningful for treatments cannot be an error on the control (AUDIT 34.246).
+        # so a flag that is only meaningful for treatments cannot be an error on the control (the audit record 34.246).
     if arguments.arm == "sham":
         # Permuted after the cap, so the sham has exactly as many entries as `always-in` would render.
         rules = sham_entries(rules)
@@ -1864,7 +1864,7 @@ def main() -> int:
     # games and a rate that read like a full pass — the one place in this file where a wrong number was silently
     # made smaller instead of refused. Both ceilings are now refusals: the split's published size, so a typo
     # cannot be bought as a shorter pass, and the corpus's own count, so a stale table cannot be bought at all
-    # (`scripts/check-split-sizes.py` holds the table to the installed corpus in CI, AUDIT 34.251).
+    # (`scripts/check-split-sizes.py` holds the table to the installed corpus in CI, the audit record 34.251).
     published = SPLIT_SIZES[arguments.split]
     if arguments.games > published:
         fail(f"--games {arguments.games} is more than {arguments.split} publishes ({published})")
@@ -2010,7 +2010,7 @@ def main() -> int:
             f"{summary['admissible_mean']}, max {summary['admissible_max']}"
         )
         # R195's content reading, printed where the line is rendered rather than only in the join: a run whose examples
-        # were all `help` looked healthy in every other number this pass prints (AUDIT 34.286).
+        # were all `help` looked healthy in every other number this pass prints (the audit record 34.286).
         print(
             f"  examples        {summary['admissible_task_fires']} of {summary['ledger_fires']} lines carried a task "
             f"command ({summary['admissible_meta_fires']} meta, {summary['admissible_exampleless_fires']} count-only)"

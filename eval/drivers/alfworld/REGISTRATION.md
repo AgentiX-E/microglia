@@ -7,7 +7,7 @@
 draws. None of the three describes an ALFWorld arm, and writing a `V`-code that nothing will grade would be
 a registration that lies in its own header — which is the failure `prereg-pack.test.ts` exists to catch, and
 it caught this file's first version. The file therefore lives beside the driver it registers, and the
-schema gap is recorded in `AUDIT.md` 34.210 rather than papered over.
+schema gap is recorded in the audit record 34.210 rather than papered over.
 
 # R162 — the shape of a memory, not its presence
 
@@ -244,7 +244,7 @@ Run `44673057091`, job `136078308716`, 04:26:34 to 04:39:15 UTC. Arm `none`, mod
 | wins | **11 of 20 = 55.0%**, Wilson 95% **[34.2%, 74.2%]** | headroom is **55pp above the floor**, so 13.3pp of it exists: prediction 1 is measurable at one pass |
 | calls | 728 over 20 episodes = **36.4 turns per game** | the per-episode call count, measured rather than assumed |
 | thoughts | 257 = 35.3% of turns | a third of the bill is deliberation, not action |
-| invalid actions | **149 = 20.5% of calls** | the model names objects that are not in the room; see `AUDIT` 34.220 |
+| invalid actions | **149 = 20.5% of calls** | the model names objects that are not in the room; see the audit record 34.220 |
 | off-space actions | 11 = 1.5% | 138 of the 149 refusals were well-formed commands for the wrong world |
 | cache hit rate | **90.43%** of 1,800,595 prompt tokens | the prefix is held, and the miss is 172,312 tokens |
 | tokens | 1,800,595 in / 15,553 out | measured, per 20 games |
@@ -265,7 +265,7 @@ number that will be quoted.
 
 Third, **a fifth of the model's actions are refused by the environment.** That is not a defect in the arm — it is
 the arm's measurement, and it is what a memory that carries *where objects live* would be for. It is registered as a
-separate arm (`AUDIT` 34.220) rather than repaired by handing the model the admissible list, because handing it the
+separate arm (the audit record 34.220) rather than repaired by handing the model the admissible list, because handing it the
 list is a different mechanism and would make `none` no longer the corpus's own difficulty.
 
 ## What would make this registration void
@@ -372,7 +372,7 @@ way they can be checks rather than narratives: after a delta arrives, every stra
 | **`arXiv:2604.27003`**, *When Continual Learning Moves to Memory* (2026-05) | negative transfer from reused experience concentrates on **the cases the agent cannot solve unaided**; cases it already handles are comparatively robust | `strata.hard.delta > strata.easy.delta`, and any harm shows up in `hard` first. The hard stratum is defined by the **control's** verdict, because "hard" has to mean hard for this skeleton | a harm share concentrated in `easy` (games `none` won and the bank lost), or `hard.delta ≤ easy.delta` |
 | **`arXiv:2610.07311`**, *Understanding and Mitigating Inference-Time Overreliance* (2026-10) | harm is largest at **intermediate** query-memory overlap: memory helps when the experience transfers and hurts when only part of it does | `retrieved − none` is expected to be *larger* than `always-in − none` if the lexical anchor is selecting on partial overlap well, and *smaller* if the anchor is admitting near-misses. The test is `divergence_rate`: a `retrieved` arm that diverges on few games is selecting what `none` would have done anyway | a `retrieved` arm with the same divergence as `always-in` and the same delta — then the anchor is not selecting, and the arm is `always-in` with extra steps (the defect 34.219 already found once) |
 
-**The quantity both are read against is `harm_share`**, defined exactly as `COMPETITIVE.md` Appendix AS defines it
+**The quantity both are read against is `harm_share`**, defined exactly as the competitive analysis Appendix AS defines it
 for the τ² lane — of the uses that changed anything, the share that made the outcome worse — with the episode as the
 unit here and the served item as the unit there. It is the only column this record has ever been able to compare
 across lanes, and this is the second lane that can report it.
@@ -420,7 +420,7 @@ rounds building is formatting, and the next row is not a better bank — it is a
 
 ### R165, amendment 2 — the k=1 direction, registered before either arm runs
 
-AMD (Appendix AY of `COMPETITIVE.md`) measured retrieval `k=1` as the **global optimum** on AppWorld, with k=3 and
+AMD (Appendix AY of the competitive analysis) measured retrieval `k=1` as the **global optimum** on AppWorld, with k=3 and
 k=5 degrading monotonically (49.40% → 33.34% at k=5 on a 4B agent). Both arms of the contrast this lane now supports
 (`arms: ["retrieved"]` with `top_k: 3` and `top_k: 1`, ≈ ¥1.9 each) are dispatched against the same bank, so the
 contrast is paired on all 134 games.
@@ -592,7 +592,7 @@ registration therefore binds the *name* of the reading to the artefact that arri
 | ≤ 2 entries, or < 60% of the tokens | **not a content control**: it is a shorter block, and the only question it can answer is whether *any* short block moves the score |
 
 **The four readings, and the dispatch each licenses.** Every delta is paired on the same 134 games against a `none`
-arm bought in the same run, because the control moved 6.0 pp between two dispatches of identical code (AUDIT 34.232)
+arm bought in the same run, because the control moved 6.0 pp between two dispatches of identical code (the audit record 34.232)
 and a cross-run comparison would be measuring that.
 
 | the reading | what it means | the next dispatch it licenses |
@@ -675,13 +675,13 @@ the length nor the grammar differs.
 | filler ≥ the placebo's interval (+9…+27 pp) | **form is sufficient**: a preamble that says nothing about the task buys the whole effect. The mechanism is not memory, not vocabulary, and not relevance — it is the presence of a block that reads as instructions | no further memory work in this lane. The product is a preamble, and the remaining engineering is *where and when* it is injected — the read-time gate (R168 amendment 1, ≈ ¥1.9), now as a cost control rather than a rescue |
 | filler within ±mde of zero while `always-in` stays at +14…+18 pp | the block must **read as relevant to the task**; irrelevant instructions do nothing. The placebo's +17.9 then needs a second explanation, because permuted ALFWorld words still read as relevant | the neutral declarative block (R170 row 1, ≈ ¥1.5): is it relevance, or imperative grammar? |
 | filler between zero and the placebo, outside both intervals | two effects add: form contributes and content contributes | a 2×2 of form × relevance, four blocks, ≈ ¥8; and this row is the only one where the memory queue survives |
-| filler significantly negative | irrelevant instructions distract, which is the harm mechanism AUDIT 34.230 measured at 9.85% arriving from the other direction | the gate, then the rule that a bank is injected only where its own words appear in the observation |
+| filler significantly negative | irrelevant instructions distract, which is the harm mechanism the audit record 34.230 measured at 9.85% arriving from the other direction | the gate, then the rule that a bank is injected only where its own words appear in the observation |
 
 **The bound on this reading, stated before it exists.** Character length is not token length: the filler's vocabulary
 is technical prose and the registered bank's is household instruction, and a tokenizer may value them differently.
 Both counts are reported; if the rendered token counts differ by more than 20%, the row is renamed as a
 *shorter-or-longer* block and the delta is bounded by that difference, not by content. The `none` arm is bought in
-the same run, so the control's own 6-win run-to-run swing (AUDIT 34.232) cannot reach the comparison.
+the same run, so the control's own 6-win run-to-run swing (the audit record 34.232) cannot reach the comparison.
 
 **Price.** Filler bank: **¥0** (hand-written, no model call). Sweep: 134 games × 2 arms ≈ **¥2.0**, with its own
 control. The cross-kind bank cost ¥0.035 and is committed beside this text so that the decision not to score it is
@@ -1004,7 +1004,7 @@ engaged. Two changes were made before either arm above was quoted:
 
 1. `aggregate.py` now reports `carried` per arm — the distribution of `pack_entries` — and refuses a pack arm that
    carried nothing in every game, and a `none` arm that carried anything. The refusal is printed above the delta,
-   because the first question about a pack reading is whether the pack was there (AUDIT 34.243).
+   because the first question about a pack reading is whether the pack was there (the audit record 34.243).
 2. `agent.py` grows `--gate-kind`, which selects entries by the **task the game names** (`task_kind_of`, read from
    the gamefile before the first call) instead of by lexical overlap with the room. On this corpus that is the only
    signal that exists at decision time, and it costs nothing.
@@ -1024,7 +1024,7 @@ five kinds are what it adds.
 
 | # | experiment | the question | state | price |
 | --- | --- | --- | --- | --- |
-| **1** | `always-in@kind` over the six-entry tagged bank | can a store cover six kinds and still be worth one line per game — does selection make a wide bank behave like a narrow pack | **read: 69/134, carried 1.0 in all games, no control (defect, AUDIT 34.246)** | ¥1.80 |
+| **1** | `always-in@kind` over the six-entry tagged bank | can a store cover six kinds and still be worth one line per game — does selection make a wide bank behave like a narrow pack | **read: 69/134, carried 1.0 in all games, no control (defect, the audit record 34.246)** | ¥1.80 |
 | **2** | `always-in` over the same six-entry bank, ungated | the control for row 1 and a reading of its own: six sentences with no selection, which the per-sentence price predicts at ≈ 94 | **read: 100/134 against its own control's 91** | ¥2.95 |
 | 3 | the `examine` sentence alone | the one kind one sentence does not move (16/18 against 18/18), and the only sentence written without a `put` step in it | licensed by row 1 | ≈ ¥3.2 |
 | 4 | `retrieved@kind` over the same bank | does the anchor still help once the pool is the game's own sentence, or is a one-entry pool already the whole answer | **retired by row 1**: the gate is the wrong object, and a one-entry pool leaves an anchor nothing to rank | unspent |
@@ -1051,7 +1051,7 @@ and the row-1-versus-row-2 contrast is treatment against treatment and needs no 
 
 Both rows bought: run `44850240971` (row 1, gated) and `44850377113` (row 2, ungated, with its control). Row 1 was
 bought **without a usable control**, because the dispatch passed its flags to every arm in the matrix and the driver
-refused one of them on the arm that carries no bank; the defect and its fix are AUDIT 34.246. Row 1's level is
+refused one of them on the arm that carries no bank; the defect and its fix are the audit record 34.246. Row 1's level is
 therefore quoted against row 2's control, and every claim below that matters is treatment against treatment.
 
 | arm | rendered pack | pack entries | won | bill | per win |
@@ -1078,8 +1078,8 @@ is worth". The measurement is harsher: **six sentences are worth eight wins less
 them**, and are not distinguishable from carrying nothing.
 
 **2. The per-sentence price survives where the slope did not.** Five extra sentences, all task-relevant, one per
-published kind, cost 8.96 pp = **−1.79 pp per sentence** — the same sign as the −3.4 to −3.7 pp of AUDIT 34.242,
-at half the rate and on a different object (a wide store instead of a padded block). AUDIT 34.245 retired the slope
+published kind, cost 8.96 pp = **−1.79 pp per sentence** — the same sign as the −3.4 to −3.7 pp of the audit record 34.242,
+at half the rate and on a different object (a wide store instead of a padded block). The audit record 34.245 retired the slope
 as a mechanism; this puts a number on the only version of it that is still a claim: **a sentence added to a pack
 that already names the failing step buys coverage the games do not need.**
 
@@ -1226,7 +1226,7 @@ with 134 games and a full-looking rate), that a join could not cross two section
 opinion), and that a bank could not be scored on the section that distilled it (nothing recorded which section
 that was). All three are now refusals, and the table of sizes is held to the installed corpus by
 `scripts/check_split_sizes.py` — 134, 140 and 3,553 games, counted with `find … -name game.tw-pddl` rather than
-quoted (AUDIT 34.251).
+quoted (the audit record 34.251).
 
 **Row 1, restated as two arms.** The registered row was three arms on `valid_seen` (140 games) joining the
 134 held-out games for a 274-game estimate. One of the three cannot be run there honestly: `banks/bank-rawput-1.json`
@@ -1238,7 +1238,7 @@ out of this section rather than caveated:
 | --- | --- | --- | --- | --- | --- |
 | **1a** | `none` | `eval_in_distribution` | 140 | the control the pair is read against, bought in the same dispatch | ≈ ¥1.4 |
 | **1b** | `always-in` over `banks/bank-putmove-1.json` (489 ch) | `eval_in_distribution` | 140 | does the one sentence that wins the held-out section also win the seen one | ≈ ¥1.4 |
-| — | the verbatim trajectory | — | — | **not bought here**: its evidence is 1 of these 140 games, so the arm would be scored partly on its own source (AUDIT 34.251) | — |
+| — | the verbatim trajectory | — | — | **not bought here**: its evidence is 1 of these 140 games, so the arm would be scored partly on its own source (the audit record 34.251) | — |
 
 **Total ≈ ¥2.8** against the ¥3.6 the three-arm version was quoted at, and the join is 274 games either way.
 
@@ -1253,7 +1253,7 @@ games the minimum detectable effect falls from 12–13 pp to ≈ 9 pp, so this p
 | < +5 pp, or a seen-section gain under +8 pp | **the effect is a property of the held-out section**, which is the most important negative result this programme could produce, and it costs ¥2.8 to learn |
 
 **Void conditions.** `carried` must be 1.0 in all 140 games and `pack chars` must be 489 in every one of them
-(the field that makes a length claim checkable, AUDIT 34.249); both arms must tile 140; the join must pass
+(the field that makes a length claim checkable, the audit record 34.249); both arms must tile 140; the join must pass
 `aggregate.py --expect 274 --expect-splits eval_out_of_distribution,eval_in_distribution`. The join is pooled
 **and graded**: a mixture is refused until it is declared, and once declared every episode carries the section its
 parent named, so the reading prints a delta per section beside the pooled one. That grading is the pre-registered
@@ -1320,7 +1320,7 @@ programme will defend. The conditional-delivery hypothesis (`examine` should rec
 reading 4 and is **not** testable at this design: four games out of 274 is 1.5 pp against an mde of 9.7.
 
 **Price.** ¥3.13 for the two seen-section arms against ¥2.8 quoted; the overrun is the control's, which is the
-expensive arm in every dispatch — a losing arm is billed for the steps it loses (AUDIT 34.248).
+expensive arm in every dispatch — a losing arm is billed for the steps it loses (the audit record 34.248).
 
 ## R178 — The memory as a claim with a source, at a length the control also pays
 
@@ -1349,7 +1349,7 @@ provenance and nothing else — not length, not position, not register.
 | **1a** | the sentence + its source clause | 274 (both sections) | does an entry that names its evidence beat the same entry with a neutral clause | ≈ ¥2.4 |
 | **1b** | the sentence + a neutral clause of equal length | 274 (both sections) | the control 1a is read against | ≈ ¥2.4 |
 
-**Total ≈ ¥4.8**, two dispatches, one arm each. Read as a treatment-vs-treatment pair (AUDIT 34.232): the control
+**Total ≈ ¥4.8**, two dispatches, one arm each. Read as a treatment-vs-treatment pair (the audit record 34.232): the control
 moves eight to eleven wins between dispatches, treatments repeat, and a provenance effect is exactly the size at
 which a control-band comparison would be worthless.
 
@@ -1362,7 +1362,7 @@ which a control-band comparison would be worthless.
 | ≤ −9 pp | naming a source makes the model discount the entry, which would be a finding about how a frozen model reads citations |
 
 **Void conditions.** `carried` 1.0 in all 274 games; `pack chars` exactly **551** in every game of both arms (the
-field that makes a length claim checkable, AUDIT 34.249); `by_kind` and `by_section` printed beside the pooled
+field that makes a length claim checkable, the audit record 34.249); `by_kind` and `by_section` printed beside the pooled
 delta; and the two arms must be compared **only** with each other, because neither has a control in its own
 dispatch and a cross-dispatched control is a band rather than a comparison.
 
@@ -1380,7 +1380,7 @@ length claim in this lane used.
 | **1b** the neutral clause | `bank-putmove-note-1.json` | **551** | 111 | 111 | **222 (81.02%)** | $0.3273 (¥2.34) |
 | **1a** the source clause | `bank-putmove-source-1.json` | **551** | 105 | 107 | **212 (77.37%)** | $0.3391 (¥2.43) |
 
-Three pairings, all treatment against treatment on the same 274 games (AUDIT 34.232), each read from one command:
+Three pairings, all treatment against treatment on the same 274 games (the audit record 34.232), each read from one command:
 
 | pairing | delta | 95% CI | p | discordant | mde |
 | --- | --- | --- | --- | --- | --- |
@@ -1427,7 +1427,7 @@ not the same statement; the file said "the run it came from", which was false.
 
 The correction is in the bank (`cited_run`, `distilled_from_run`, and a `kind` that says *won*), and it is guarded:
 `test_the_citation_is_the_run_the_metadata_names` fails if the clause and `cited_run` ever disagree, and
-`test_the_treatment_names_a_run_and_the_control_names_no_number` fails if the control gains a digit. AUDIT 34.254.
+`test_the_treatment_names_a_run_and_the_control_names_no_number` fails if the control gains a digit. The audit record 34.254.
 
 What the arm therefore measures is **"an entry that names evidence of its own success"**, which is what WikiTrace
 links; the strict reading — an entry that names the run it was distilled from — is a different arm and is registered
@@ -1586,7 +1586,7 @@ changed by the citation and concluded the clause *is read*. R180's single-clause
 **146/274 = 53.3%**, and R178's own length control changes **154/274 = 56.2%** — a neutral sentence that says the
 entry is only a reference moves more trajectories than the citation does. So 55% is not a reading of the citation;
 it is what one clause costs in trajectory noise, and the three quantities are within three games of each other.
-AUDIT 34.258 records the correction: engagement measures how close these games are to a decision boundary, not
+The audit record 34.258 records the correction: engagement measures how close these games are to a decision boundary, not
 whether the model read the entry.
 
 **Where the eleven games move, and the pattern is the same in all four variants.** Every 551-character arm trades
@@ -1894,7 +1894,7 @@ without it, and refuses one label spanning both channels at all.
 **What this round cannot say.** It cannot say what the competitor would score on this channel, because no published
 row was measured on it: the numbers are this lane's own, on a reader it built. It cannot say whether executing the
 command is *better memory* — it is a different harness, and a lane that changed its reader and then compared itself to
-rows measured on the old one would be committing the category error `COMPETITIVE.md` spends a section on. And it
+rows measured on the old one would be committing the category error the competitive analysis spends a section on. And it
 cannot say the format is fixed in the model: `recovered_actions` is the count of replies that still write both.
 
 **Cost.** Two arms, two sections, four jobs each — **≈ ¥5.90**. It is the last cheap measurement of the format lock.
@@ -1960,7 +1960,7 @@ is added here as a post-hoc correction and is not a registered quantity.
    quarters was not. The registered band (+10 to +25) held, and the direction of the workaround reading is confirmed
    while its size is smaller than the band's midpoint.
 3. **`put` is no longer the outlier it was, and that is the whole round in one number.** 24/59 → **50/59** on the bank
-   arm and 4/59 → **35/59** on the control. The control's `put` — the row `COMPETITIVE.md` calls the one no published
+   arm and 4/59 → **35/59** on the control. The control's `put` — the row the competitive analysis calls the one no published
    memory paper reports, a frozen model losing 93% of one task kind before any memory exists — was **a property of the
    harness, not of the task.**
 4. **The stratum split moves the same way it always has, only larger.** `hard` 69/77 vs 0/77 (**+89.61 pp**), `easy`
@@ -2648,7 +2648,7 @@ larger than the noise band on any single pass.
 Reading 5 registered "two `pack_digest` values in the 3:2 proportion the tags imply (**164** games on `5fb4c464`, **110**
 on `90c0688f`)". The corpus's kind sizes are 59, 58, 46, 41, 39 and 31: the four targeted kinds are 59 + 46 + 39 + 41 =
 **185**, and the two frozen ones are 58 + 31 = **89**. The correct pair is 185/89, the artefact recorded 185/89, and the
-registered cell was wrong by 21 games. Rule 1 of AUDIT 34.267 says every registered cell has to be computable before it
+registered cell was wrong by 21 games. Rule 1 of the audit record 34.267 says every registered cell has to be computable before it
 is bought from an artefact that exists — `aggregate.py` prints the per-kind game counts on every reading, and R186's own
 reading prints them. The cell was arithmetic, and it was not done.
 
@@ -2856,7 +2856,7 @@ calls, placebo $0.2074 on 4,425. The quote was exact because the round moved one
 3. **The next round is therefore a state, not a game.** A read-time guard that fires only when the previous reply
    carried no command — one injected line, no extra call — targets the loop where it happens, costs nothing on the 98.7%
    of turns that are not loops, and does not need to predict which game will enter one. That is the SEU shape of the
-   literature (`COMPETITIVE.md`, the admission family) applied at the only place this lane can apply it: the turn.
+   literature (the competitive analysis, the admission family) applied at the only place this lane can apply it: the turn.
 
 ## R189 — the guard at the state, not at the game: one changed answer for the turn that carried no command
 
@@ -3016,7 +3016,7 @@ off-peak in all sixteen summaries. The guard is **cheaper than the control it is
 
 1. **Rumination is reachable at the turn**, and the reach is large: 8 of 10 games, at one to four thoughts where the
    control spent 33 to 49. This is the strongest mechanism cell this lane has recorded, and it is a *state* cell like
-   the ones the literature names (`COMPETITIVE.md`, SEU read-time gating).
+   the ones the literature names (the competitive analysis, SEU read-time gating).
 2. **The board moves.** Unseen **134/134**, pooled 265/274. The published bank is unchanged, so the level is the bank's
    plus the guard's.
 3. **The guard is not a memory.** It carries no knowledge about tasks, and it is the only arm in this record whose gain
@@ -3069,7 +3069,7 @@ quantities**:
 
 So the correlation runs over the three rows where one quantity varies, and the fourth is reported beside it as the
 one-point experiment it is. `measured-effects.json` now carries `quantity` per row and `score_bank.py` refuses a row
-without it, because a correlation over a table of mixed deltas is a correlation over nothing (AUDIT 34.276).
+without it, because a correlation over a table of mixed deltas is a correlation over nothing (the audit record 34.276).
 
 ### rho = +0.500 and why it cannot be bought up
 
@@ -3081,7 +3081,7 @@ this corpus is 1.62x** — 0.00544 (`bank-putmove-line-1`) to 0.00881 (`bank-put
 551-character banks — while this lane's minimum detectable effect on one dispatch is **9.7 pp**. Two banks a factor of
 1.6 apart on the score cannot be ordered by a measurement whose resolution is 9.7 pp, and no bank in the corpus sits
 further apart than that, because they all name a command. **The statistic is not refuted; it is unfalsifiable at this
-resolution**, and a gate that cannot be validated is not shippable (AUDIT 34.277).
+resolution**, and a gate that cannot be validated is not shippable (the audit record 34.277).
 
 ### The reach variant is refuted, and R177's own table does it
 
@@ -3124,7 +3124,7 @@ record measures.
 **¥0.00.** No dispatch, no model call, no embedding. The round is 41 tests and a table.
 
 **Next: R191 — instance state, the one family the pack cannot reach.** The four games R189's guard lost all ended at the
-environment's 50-step cap: search failures with the loop already removed. ¥4.2, registered in `ROADMAP.md`.
+environment's 50-step cap: search failures with the loop already removed. ¥4.2, registered in the registration log.
 
 ## R191 — the state the pack cannot reach: one line on the turn that moved nothing
 
@@ -3228,7 +3228,7 @@ the ledger did not cost it. **4 of 4 named games won, against a registered floor
 **Reading 1's band was wrong in the same way R189's was, and the registration contradicted itself.** The band said 20 to
 200 fires over 274 games — 0.07 to 0.73 a game — while the paragraph justifying it said "the trajectory says that is
 **one to three turns a game**", which over 274 games is 274 to 822. The measured 413 sits inside the justification and
-outside the band. AUDIT 34.278.
+outside the band. The audit record 34.278.
 
 ### The line can license the loop it was built to break
 
@@ -3243,7 +3243,7 @@ The three games the ledger lost are the informative ones, and two of them are `e
 Forty repetitions of `Already tried this episode: …` on one game is forty turns of prompt for a model that kept issuing
 the same refused command: by the third repetition the line **is** the loop's constant, and a constant in front of every
 turn is what R188 measured as inert. The distribution says this is the tail rather than the shape — 182 games carry
-exactly one line, 44 carry two, and 27 carry none — but the tail is where a "state" turns into a "prior". AUDIT 34.279.
+exactly one line, 44 carry two, and 27 carry none — but the tail is where a "state" turns into a "prior". The audit record 34.279.
 
 ### The arm that received no treatment changed its own trajectory in 14 of 27 games
 
@@ -3251,10 +3251,10 @@ Twenty-seven games carried no line at all, so their prompts are the control's, b
 a different path, and one of those (`look_at_obj_in_light-Pillow-None-DeskLamp-323`) won under the ledger and lost under
 the control at 50 steps. Only **15 of 274** games have identical prompt totals across the two arms.
 
-That is the lane's cross-dispatch control drift (AUDIT 34.232) measured **inside one round**: the model re-samples even
+That is the lane's cross-dispatch control drift (the audit record 34.232) measured **inside one round**: the model re-samples even
 at the prompts it has already answered. Two consequences, both of which shape the next registration: the pool claim is
 "not worse" and cannot be more than that at 2.89 pp of resolution, and a mechanism claim has to be made on the games where
-the treatment fired — which is why reading 2, not reading 3, is this round's result. AUDIT 34.280.
+the treatment fired — which is why reading 2, not reading 3, is this round's result. The audit record 34.280.
 
 ### Cost, and where it went
 
@@ -3278,7 +3278,7 @@ named games, four wins, for ¥2.69. The next purchase is not another sentence an
 
 This round buys no treatment. It buys the **error bar on every number this project has quoted**, because each of them
 was one draw of one arm on one 274-game pool, and the project had never drawn the same arm twice on purpose. The
-registration lives in `ROADMAP.md` §R192 and was written before the purchase: four draws at **≈ ¥5.4**, eight dispatches,
+registration lives in registration R192 and was written before the purchase: four draws at **≈ ¥5.4**, eight dispatches,
 "and what is published afterwards is the interval rather than the point". R191's own dispatch is the fifth draw.
 
 One draw is one pass of 274 games and two dispatches, because the driver loads one `--split` at a time. All five carry
@@ -3344,8 +3344,7 @@ commit did not move the pool.
 ## R193 — the line that stops repeating itself: a count instead of a copy, and a gate on the state
 
 R191's mechanism worked (four named games, four wins) and its tail is the same disease it was built to cure: **a line that
-repeats is a constant**, and R188 already bought the answer that a constant in front of every turn is inert (AUDIT
-34.279). Two `examine` games received **16** and **40** lines in R191 and both lost at the cap; 182 games received exactly
+repeats is a constant**, and R188 already bought the answer that a constant in front of every turn is inert (the audit record 34.279). Two `examine` games received **16** and **40** lines in R191 and both lost at the cap; 182 games received exactly
 one.
 
 The treatment is two lines of code, both in the renderer:
@@ -3451,7 +3450,7 @@ lost at the cap**. Counting changed *which* games loop; it did not reduce the lo
 no gate at all. The gate silences a fire whose three-command window is the one the previous line named, and a counted line
 gives the window no reason to repeat: the count lives in the *rendering*, not in the window, so the arm produced 477
 fresh windows and 2 repeats. **A registered reading whose condition the arm cannot reach is not a reading** — it is a
-one-sided test that passes on a single event. AUDIT 34.281.
+one-sided test that passes on a single event. The audit record 34.281.
 
 ### The pool: not claimed as harm, and placed rather than judged
 
@@ -3472,7 +3471,7 @@ difference is inside the draw-to-draw spread that R192 measured at 1.82 pp.
 | bill | **$0.1895 ≈ ¥1.36** | $0.1855 ≈ ¥1.34 |
 
 The registered price was ¥2.70 for the round; the actual is **¥1.36, half of it**, because the estimate carried R191's
-two-arm dispatch across to a one-arm round. Same error class as the fires band in R191's reading 1 (AUDIT 34.278), in the
+two-arm dispatch across to a one-arm round. Same error class as the fires band in R191's reading 1 (the audit record 34.278), in the
 other direction and for the third round running: **an estimate is a multiplication, and the multiplication was not
 written down.**
 
@@ -3483,14 +3482,14 @@ and the one the ablation table will cite when it says the state's value is in th
 
 ## R194 — the hint that names what is admissible, because every line this family ever sent answered a refused command
 
-R191 and R193 are 822 armed games, and AUDIT 34.284 reads them together: **`ledger_fires` equals `invalid_actions` in
+R191 and R193 are 822 armed games, and the audit record 34.284 reads them together: **`ledger_fires` equals `invalid_actions` in
 every one of them** (413/413, 479/479), so the state renderer has only ever answered commands the world refused. The tail
 games are the proof of what the failure is: `Laptop-328` spent **42** consecutive turns proposing commands that do not
 exist, `Statue-216` **35**, `Bowl-308` **27**, and all three ended at the cap. The list of what has been tried is one
 remove from the thing that would have helped — **a command that is admissible, right now, in this state**.
 
 **Treatment, one arm, one line.** On the ledger's own trigger — a turn whose command moved nothing, which in this corpus
-is always a command the world refused (AUDIT 34.284) — the observation gains one line:
+is always a command the world refused (the audit record 34.284) — the observation gains one line:
 
 ```
 Admissible here: 7 commands, e.g. `take apple 1 from countertop`.
@@ -3538,7 +3537,7 @@ R191's tiling; any game outside the 274.
 the line is unaffordable as written and the count-only form is the fallback, registered here so that a smaller arm is not
 a new round."* The measured mean is **26.4** (median 29, max 61), so the clause fired. But the round's own numbers refute
 its premise: the line cost **45 characters against the list's 103.7** — it was not unaffordable, it was *uninformative*.
-the first line of **220 of the 248** firing games was `help` (88.7%), a task-verb command in **one** (AUDIT 34.286). The clause named the right
+the first line of **220 of the 248** firing games was `help` (88.7%), a task-verb command in **one** (the audit record 34.286). The clause named the right
 direction for the wrong reason.
 
 **Treatment, one arm, one rule changed.** The trigger, the counters, the token's family and the economics are R194's. What
@@ -3557,7 +3556,7 @@ episode, summing to `ledger_fires`. `aggregate.py` refuses a slice where they do
 `examples <n> of <fires> lines carried a task command`. The counters are the reading R194 lacked: five readings measured
 lines, rate, characters and named games, and **none of them read the line**.
 
-**The record, at ¥0.00, in the same commit.** Every episode now carries `commands` and `fire_turns` (AUDIT 34.285), so the
+**The record, at ¥0.00, in the same commit.** Every episode now carries `commands` and `fire_turns` (the audit record 34.285), so the
 cycle question can be asked offline against an arm already paid for: at a fire, the window is `commands[:index + 1]`, and
 the games where a k-gram cycle exists but no line fired are a subtraction rather than a dispatch.
 
@@ -3600,7 +3599,7 @@ against R194's `help` renderer — the example rule alone, same trigger, same la
 p = 0.842, engagement 35.4%, refusal rate **0.1095 → 0.0914 per call**. The control's own five identical-code draws put the
 refusal count in **391–441**; R194 sits at 465, R195 at 383.
 
-**Reading 2's defect, recorded rather than argued away (AUDIT 34.288).** `Laptop-328` was won in 3 steps with 0 fires and 0
+**Reading 2's defect, recorded rather than argued away (the audit record 34.288).** `Laptop-328` was won in 3 steps with 0 fires and 0
 refusals, so the criterion was satisfied by a draw in which the treatment was absent. From this round on, a per-game
 reading counts only where `ledger_fires > 0` on that game.
 
@@ -7752,7 +7751,7 @@ left the standing default where it was — the seven-rule navigate block (`bank-
 the incumbent's band (131-133 across R444/R448/R453) was measured in other dispatch windows. A default that moves
 on one draw is a default set by a draw. The decision needs the candidate, its parent and the incumbent in one
 window, each paired with its own control, because the control drifts 7-11 wins between dispatches while the
-treatments repeat (AUDIT 34.232).
+treatments repeat (the audit record 34.232).
 
 **Design.** Three parallel standalone 2-arm sweeps, `deepseek-flash`, `any-line`, cap 50, the same 134 held-out
 games, in one dispatch window. The dispatch is issued inside the 01:00-04:00 UTC peak band, so the paid step is
@@ -7862,7 +7861,7 @@ rather than BENEFIT, each of them a `put`-kind game where the retry clause spent
 3.63 against 4.06 per game (0 against 1 heavy), and zero budget-exhausted games against 2. ③ **The witness held
 steady while the treatments did not drift.** The incumbent read 132/134, inside its standing 131-133 band (R444 / R448
 / R453) and inside the registered floor of 130; the control drifted only 5 games across the three sweeps (69, 70, 74
-against the 7-11 game drift in AUDIT 34.232) because all three shared one dispatch window. That is what the
+against the 7-11 game drift in the audit record 34.232) because all three shared one dispatch window. That is what the
 single-window design was for. ④ **One default question is left hanging, and it is now a question of equivalence, not
 of wins.** At n = 134 with two discordant games, no further draw can call a 1-2 game difference; a future registration
 would have to state its rule on the candidate and the incumbent alone (a non-inferiority margin, not a third bank's
@@ -8014,7 +8013,7 @@ retry clause flipped: the triple's third entry buys exactly that game, and the r
 trade. ④ **The control drifted wider in this window than in R466.** The four own `none` controls read 66, 66, 73
 and 79 (13 games) in one dispatch window against 69, 70, 74 (5 games) in R466. Each comparison is paired by game
 inside its own sweep, so no cell reading moves, but the record now has both a 5-game and a 13-game within-window
-control spread and AUDIT keeps both. ⑤ **What is left is the default itself.** The record now holds a 456-character
+control spread and the audit record keeps both. ⑤ **What is left is the default itself.** The record now holds a 456-character
 two-entry pack that reads 133/134 with harm 0.00% and a 719-character triple that reads 134/134 three times; the
 next registration is candidate against incumbent alone - `nonav` (2 / 456), `noretry` (3 / 719) and the seven-rule
 incumbent (7 / 1,962) in one window - with a non-inferiority bound on the candidate-versus-incumbent delta, decided

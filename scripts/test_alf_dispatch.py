@@ -225,7 +225,7 @@ class RefusalTest(unittest.TestCase):
     def test_a_kind_gate_on_the_control_is_not_refused(self):
         # The workflow passes its inputs to every arm in the matrix, so a flag that is only meaningful for a
         # treatment cannot be an error on the control. Refusing it once cost a gated sweep its whole control arm,
-        # four shards, and left the treatment with nothing in the same dispatch to pair against (AUDIT 34.246).
+        # four shards, and left the treatment with nothing in the same dispatch to pair against (the audit record 34.246).
         self.assertEqual(
             lane.check(arguments("--arm", "none", "--gate-kind", "true", "--rules", "b.json", "--games", "134")),
             [],
@@ -490,7 +490,7 @@ class AgainstTest(unittest.TestCase):
 
     def test_the_counterpart_is_a_reading_not_an_input(self):
         # It belongs to the report rather than to the workflow: the jobs drive one arm, and a payload key the
-        # workflow does not declare would be dropped between the two (AUDIT 34.232, and the rule in test_cli.py).
+        # workflow does not declare would be dropped between the two (the audit record 34.232, and the rule in test_cli.py).
         inputs = lane.payload(
             arguments("--sweep", "true", "--arms", '["always-in"]', "--rules", "b.json", "--against", "x")
         )

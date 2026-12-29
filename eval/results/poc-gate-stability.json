@@ -4,7 +4,7 @@
   "source": "eval/results/poc-sota-bird-dev-R26-channels.json",
   "sourceGeneratedAt": "2026-11-01T02:44:56.507Z",
   "dataset": "BIRD dev",
-  "registered": "ROADMAP.md §R31-stability",
+  "registered": "R31-stability (pre-registered)",
   "n": 1534,
   "strict": {
     "mode": "strict",

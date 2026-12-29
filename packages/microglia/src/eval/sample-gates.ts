@@ -16,7 +16,7 @@
  * intersection hides exactly the tasks that were dropped.
  *
  * Extracted here so the decision is testable: a gate that can never pass is a defect this project
- * has paid for before (AUDIT 34.57, 34.59), and a `bin/` file is excluded from coverage.
+ * has paid for before (the audit record 34.57, 34.59), and a `bin/` file is excluded from coverage.
  */
 
 import { scoreHalfWidthPp } from './power.js';

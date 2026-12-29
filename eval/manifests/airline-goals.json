@@ -6,7 +6,7 @@
   "bytes": 155528,
   "tasks": 50
  },
- "note": "The instrument the goal-board extractor is measured against in the airline domain, not material the board reads: `reason` is what the user simulator was told, `writes` are the state-changing calls the evaluator requires, `assertions` the graded facts. `objects` is 1 per call here rather than retail's count of order items, because an airline write names a reservation and not a basket: the family reading is the one this domain is graded on, and the object count is kept so a later round can refine it without changing the schema. Twenty-three of the fifty tasks require no write at all \u2014 they are refusals, and the ask the user still states on them is charged as spurious by the object count (AUDIT 34.317: this note said seven, which is the retail manifest's number, carried across by a copy).",
+ "note": "The instrument the goal-board extractor is measured against in the airline domain, not material the board reads: `reason` is what the user simulator was told, `writes` are the state-changing calls the evaluator requires, `assertions` the graded facts. `objects` is 1 per call here rather than retail's count of order items, because an airline write names a reservation and not a basket: the family reading is the one this domain is graded on, and the object count is kept so a later round can refine it without changing the schema. Twenty-three of the fifty tasks require no write at all \u2014 they are refusals, and the ask the user still states on them is charged as spurious by the object count (the audit record 34.317: this note said seven, which is the retail manifest's number, carried across by a copy).",
  "tasks": [
   {
    "id": "0",

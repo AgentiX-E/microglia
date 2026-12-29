@@ -125,6 +125,6 @@ other's throttling, which is a confound this registration will not accept.
 
 ## What this does not answer
 
-Whether a store written *during* the evaluation helps — the in-episode arm of `TECH-DESIGN 17.127` —
+Whether a store written *during* the evaluation helps — the in-episode arm of `the design record 17.127` —
 because here the store is still frozen before the first scored trial. That arm needs the write
 endpoint and a serial trial loop, and it is the one that would make accumulation measurable at all.

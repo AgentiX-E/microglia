@@ -101,7 +101,7 @@ jobs:
           python3 eval/drivers/alfworld/audit.py check --record eval/results/history/alfworld-audit-r324.json
           # The split table is read by every `--expect` and every tiling check, and it is a hand-written constant.
           # This suite holds the checker that holds the table, so a checker that stopped rejecting anything fails
-          # here rather than in a dispatch whose denominator silently moved (AUDIT 34.251).
+          # here rather than in a dispatch whose denominator silently moved (the audit record 34.251).
           echo "== test_check_split_sizes"
           python3 scripts/test_check_split_sizes.py
           # The offline admission scorer. It spends nothing, which is exactly why it needs a suite: a defect
@@ -240,7 +240,7 @@ jobs:
             eval/tools/bench_budget.py --self-test
           # R236/R237's figure. It reads the plan's four lines and refuses to draw them when they do not agree with the
           # manifests that own the numbers, because a waterfall that re-derives a cost is a second source for it - and
-          # this repository has already audited what a second source costs (AUDIT 34.329).
+          # this repository has already audited what a second source costs (the audit record 34.329).
           python3 -m coverage run --append --branch --include="*/scripts/budget.py" \
             scripts/budget.py --self-test
           # R236. The reader the round's bars are taken with, which did not exist when the round was registered: B1 and
@@ -627,7 +627,7 @@ jobs:
         # answers a question. No reading is recomputed here — the grid they were taken over is a 32 MB
         # artefact from a paid dispatch and is not in this repository — so what is gated is the arithmetic: every board
         # agrees with its own parts, the taxonomy sums to the writes it explains, and a bar is the one its numbers
-        # imply. That is the class of defect this repository has audited three rounds running (AUDIT 34.311, 34.315,
+        # imply. That is the class of defect this repository has audited three rounds running (the audit record 34.311, 34.315,
         # 34.317), and it is the one a document can introduce without touching code. The numbers are pinned as well,
         # because R230's refusal is a result: a later round that moves 16.1% recovery has to move a line on purpose.
         run: |
@@ -709,7 +709,7 @@ jobs:
           assert airline["required"] == 50, airline["required"]
           assert airline["found"] == 15, airline["found"]
           # R227. The split between tasks that had work to do and tasks whose correct outcome is that nothing happens.
-          # Retail's seven were copied into the airline manifest's note as its own count (AUDIT 34.317), so both are
+          # Retail's seven were copied into the airline manifest's note as its own count (the audit record 34.317), so both are
           # pinned here: a shared sentence cannot move a number nobody looked at again.
           assert (retail["writingTasks"], retail["refusingTasks"]) == (107, 7), (retail["writingTasks"], retail["refusingTasks"])
           assert retail["spuriousOnRefusing"] == 16, retail["spuriousOnRefusing"]
@@ -1745,9 +1745,9 @@ jobs:
       - name: The readback verifiers still grade their own fixtures
         run: pnpm eval:verifiers
 
-      # The coverage matrix is committed to the documentation repository, which this workflow cannot
-      # write to. What it can check is that the generator still renders: a projection that throws on
-      # a gate in neither table is a build failure here rather than a stale document there.
+      # The coverage matrix is generated and committed alongside the release notes. What this
+      # workflow can check is that the generator still renders: a projection that throws on a
+      # gate in neither table is a build failure here rather than a stale document.
       - name: Render the gate coverage matrix
         run: pnpm eval:gate-matrix -- --out "$RUNNER_TEMP/GATE-COVERAGE-MATRIX.md"
 

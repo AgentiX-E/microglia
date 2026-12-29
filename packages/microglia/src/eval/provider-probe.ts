@@ -5,7 +5,7 @@
  * DeepSeek endpoint that answered 500 on every request. Both arms failed, the
  * evidence zip carried zero arm entries, and the offline verifier had to
  * declare NO_MEASUREMENT after the fact. Worse, the same missing artefact can
- * be misread as a zero, a negative delta or a revert. `AUDIT` 34.34 records
+ * be misread as a zero, a negative delta or a revert. The audit record 34.34 records
  * the failure; this module makes the decision a typed rule.
  *
  * Three states, deliberately matching the paired-facade terminal states:

@@ -844,7 +844,7 @@ def a_boundary_is_an_episode_and_not_a_request(checks):
 def dump_stats() -> int:
     """Print `memory_stats()` as JSON, for the TypeScript side to read back.
 
-    The counter that had no caller (AUDIT 34.154) is the reason this exists. A self-check certifies the
+    The counter that had no caller (the audit record 34.154) is the reason this exists. A self-check certifies the
     function; it never certifies that the shape the function returns is the shape the reader expects. The
     lane's reader is `speakLineOf`, which lives in TypeScript, so the only honest contract test is one that
     hands the real payload across the language boundary and asserts the real line prints it.

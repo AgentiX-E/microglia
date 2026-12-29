@@ -146,4 +146,4 @@ the clause parser, the receipt reader, the containment rule, the renderer, the c
 `--notes` beside it; `microglia_agent.py` gains `board_for`, the two-tag removal test and the arm's own counters;
 `selfcheck_agent.py` gains the case that proves the board is recomputed and never accumulates. The workflow is
 `.github/workflows/working-memory.yml`, whose contract job also runs the agent's 223 assertions — a suite that no
-workflow had run until this round (AUDIT 34.216).
+workflow had run until this round (the audit record 34.216).

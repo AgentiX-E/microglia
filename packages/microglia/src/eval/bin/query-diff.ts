@@ -5,9 +5,9 @@
  * model, opens no database and records no clock, which is what lets the workflow recompute it and
  * compare byte for byte instead of trusting the committed copy.
  *
- * The registration it executes is `ROADMAP.md` §R30 in the documentation repository, committed
- * before this file existed. Two of its four predictions are answerable here; the other two are
- * about a run that costs ~14,000 calls and are not.
+ * The registration it executes is R30, written before this file existed. Two of its four
+ * predictions are answerable here; the other two are about a run that costs ~14,000 calls and are
+ * not.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,7 +29,7 @@ import { writeJson } from './lib.js';
 
 const SOURCE = process.env['QUERY_DIFF_SOURCE'] ?? join('eval', 'results', 'poc-sota-bird-dev-R26-channels.json');
 /** The documentation commit that registered the predictions and the refutation before this run. */
-const REGISTERED = 'ROADMAP.md §R30 (microglia-docs 20e6154)';
+const REGISTERED = 'R30 (pre-registered)';
 
 type SourceCase = {
   readonly id: string;
@@ -295,7 +295,7 @@ await writeJson('poc-query-diff', {
   /**
    * The registered third category, and why it is absent rather than approximated.
    *
-   * `ROADMAP.md` §R30 asks for "a table or column the rule named that the schema had pruned". The
+   * registration R30 asks for "a table or column the rule named that the schema had pruned". The
    * record this file re-reads stores the schema candidate as `schemaTables: { kept, total, pruned }`
    * — three numbers — so the category cannot be evaluated on it. F4 is adjacent and is not the same
    * question: it says a *table was added*, not that the pack named one the pruning removed.

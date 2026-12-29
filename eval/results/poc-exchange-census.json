@@ -1,6 +1,6 @@
 {
   "id": "poc-exchange-census",
-  "registered": "ROADMAP.md §R157",
+  "registered": "R157 (pre-registered)",
   "resamples": 2000,
   "seed": 12345,
   "rule": "pays when the clustered 95% interval of the net change excludes zero; the decision statistic is repaired against broken, which pays at 1, not the clearance ratio, which divides by the corpus odds a second time",

@@ -1,7 +1,7 @@
 /**
  * A pre-registration is a file, and the file is checkable.
  *
- * The project has pre-registered every stage since R5, in prose, in `ROADMAP.md`. That worked
+ * The project has pre-registered every stage since R5, in prose, in the registration log. That worked
  * because one author wrote both the prediction and the result. It does not survive a second
  * author, and it does not survive a dispatch at 2am: the prediction is a paragraph forty
  * screens above the number, and nothing refuses a run whose prediction was never written.
@@ -1363,7 +1363,7 @@ export function readPrereg(markdown: string, file: string): PreregReading {
         problem:
           // The two counts printed are the two the arithmetic used, not the two the header happened to spell:
           // a header of `trainTasks: all` resolves to 40 and a sentence reporting `NaN learned` beside a total
-          // computed from 40 is a reading whose own numbers do not reconstruct it (AUDIT 34.168's family).
+          // computed from 40 is a reading whose own numbers do not reconstruct it (the audit record 34.168's family).
           `a replay adds the learn half a second time, so this arm carries ${String(episodes)} episode(s) ` +
           `(${String(armTrials)} x ${String(testTasks)} evaluated + ${String(passes)} x ${String(trainTasks)} ` +
           'learned), above ' +

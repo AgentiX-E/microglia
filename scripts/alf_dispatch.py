@@ -128,7 +128,7 @@ def parser():
     result.add_argument("--state-admissible", dest="state_admissible", action="store_true")
     # The comparison this sweep is half of, when the other half was bought in an earlier dispatch. A two-treatment
     # comparison is the one this lane trusts — the control moves eight to eleven wins between dispatches, the
-    # treatments repeat — and a sweep that can only buy a control it does not need pays for a band (AUDIT 34.232).
+    # treatments repeat — and a sweep that can only buy a control it does not need pays for a band (the audit record 34.232).
     result.add_argument("--against", default="")
     # The corpus section. It is a dispatch flag rather than a constant because R177's first purchase is games,
     # and a second section is the only place this lane can buy resolution it does not already own.
@@ -192,7 +192,7 @@ def check(arguments, tree=None):
         # between the two and the dispatch bought a treatment with no control while saying it had one. Naming a
         # previous run cannot be made safe on this path either: nothing here can prove that run drove the same
         # commit and the same games, and the control arm moved six wins between two dispatches of identical code
-        # (AUDIT 34.232). It is refused rather than ignored.
+        # (the audit record 34.232). It is refused rather than ignored.
         raise Refused(
             "--control-run names a control an earlier run paid for, and nothing on this path can prove that run "
             "drove the same commit and the same games; buy the control in this dispatch by naming "
@@ -394,7 +394,7 @@ def check(arguments, tree=None):
     # `--gate-kind` on the control is **not** refused. The workflow hands its inputs to every arm in the matrix,
     # so a flag that is only meaningful for a treatment cannot be an error on the control: the refusal ran once
     # and killed the control arm of a gated sweep, four shards of it, leaving a treatment with nothing in its own
-    # dispatch to pair against (AUDIT 34.246). The arm itself records `gate_kind: null`. A control-only dispatch
+    # dispatch to pair against (the audit record 34.246). The arm itself records `gate_kind: null`. A control-only dispatch
     # that names the flag is still a legal purchase: it is how the missing control of a gated sweep is re-bought
     # against the same commit, and refusing it would make that repair impossible by flag.
     if arguments.parser and arguments.parser not in PARSERS:

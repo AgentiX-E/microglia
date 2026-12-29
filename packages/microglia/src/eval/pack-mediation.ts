@@ -172,7 +172,7 @@ export const PACK_SHARE_FLOOR = 0.3;
 /**
  * Read the three-way split and decide whether §140's statement survives.
  *
- * The criteria are registered in `ROADMAP.md` §R31, written before this file existed. Two are about
+ * The criteria are registered in registration R31, written before this file existed. Two are about
  * *availability* — can a filter that reads rules see the name at all — and two about *mechanism* —
  * is a question the pack named a column for damaged more than one it did not:
  *

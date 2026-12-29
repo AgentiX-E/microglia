@@ -40,7 +40,7 @@ So this registration is **blocked on a capability, not on a switch**: the note h
 run as three facades over **one** store, one learning phase and one seed — R49's pattern generalised
 from two facades to three. What then differs between arms is the sentence and the answers it produces,
 which is the variable; what cannot differ is the store, which is what "same store, same items" has to
-mean. `TAU_INJECTION_NOTE` reaching the workflow (AUDIT 34.66) was necessary and is not sufficient.
+mean. `TAU_INJECTION_NOTE` reaching the workflow (the audit record 34.66) was necessary and is not sufficient.
 
 **Capability built 2026-11-08, before dispatch.** The blocked item is no longer blocked, and
 building it found one defect that would have made the first refutation fire on a confound rather

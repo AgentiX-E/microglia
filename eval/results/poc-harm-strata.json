@@ -3,7 +3,7 @@
   "title": "Does the harm concentrate at intermediate query–rule overlap?",
   "source": "eval/results/poc-sota-bird-dev-R26-channels.json",
   "sourceGeneratedAt": "2026-11-01T02:44:56.507Z",
-  "registered": "ROADMAP.md §R28 (microglia-docs a3b303d)",
+  "registered": "R28 (pre-registered)",
   "n": 1534,
   "paired": {
     "helped": 67,

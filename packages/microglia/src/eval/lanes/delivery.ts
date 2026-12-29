@@ -140,7 +140,7 @@ export async function startReceiver(options: {
   // `listen` was given a port and a host, so the address is an `AddressInfo`: a `null` would mean the
   // socket is not listening and a `string` would mean a pipe, and this function asks for neither.
   // The guard that stood here was the file's one uncovered branch, and a branch no run can take is a
-  // line that reads as a check and is not one — `AUDIT 34.88` has the arithmetic.
+  // line that reads as a check and is not one — `the audit record 34.88` has the arithmetic.
   const address = server.address() as AddressInfo;
   return {
     url: `http://127.0.0.1:${address.port}/microglia/events`,

@@ -168,7 +168,7 @@ export const PREFIX_BROKEN = 0.35;
  * "the provider credited 226.4% of the 1880-token prefix it had seen, and the newest message was 163
  * tokens: the 420 uncached tokens a call are the turn's own material, not the memory's". A share above
  * 100% is not a provider being generous; it is the lane dividing by a number it knows is too small, and
- * the conclusion drawn from it — mine, in AUDIT 34.166 — was wrong for exactly that reason.
+ * the conclusion drawn from it — mine, in the audit record 34.166 — was wrong for exactly that reason.
  */
 export const PREFIX_UNDERCOUNTED = 1.02;
 

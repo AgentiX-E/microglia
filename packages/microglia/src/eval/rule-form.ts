@@ -20,7 +20,7 @@
  * verdict that changes when the markers change is not a verdict, and reporting both is cheaper
  * than arguing about which one is right.
  *
- * Registered in `ROADMAP.md` §R32 prediction 1 and refutation.
+ * Registered in registration R32 prediction 1 and refutation.
  */
 import { mulberry32 } from '@agentix-e/microglia';
 import { cellOf, type CellReading, type DiffCase } from './query-diff.js';

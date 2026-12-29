@@ -2,8 +2,8 @@
 """The clock this project pays against: a registered dispatch that has not been made is a defect, not a plan.
 
 Why this exists. Two dispatches in this lane were armed on a `schedule:` trigger and **neither fired** — R216b's
-10:02 UTC cron produced no run at all, and the round before it lost its window the same way (`AUDIT 34.232`,
-`AUDIT 34.241`). GitHub's own documentation says scheduled events are best-effort and may be dropped under load, so
+10:02 UTC cron produced no run at all, and the round before it lost its window the same way (`the audit record 34.232`,
+`the audit record 34.241`). GitHub's own documentation says scheduled events are best-effort and may be dropped under load, so
 the failure is not a misconfiguration to be found and fixed: a funded action must not be handed to a timer that does
 not guarantee execution.
 

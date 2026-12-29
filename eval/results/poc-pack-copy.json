@@ -1,6 +1,6 @@
 {
   "id": "poc-pack-copy",
-  "registered": "ROADMAP.md §R158",
+  "registered": "R158 (pre-registered)",
   "resamples": 2000,
   "seed": 12345,
   "rule": "denial: a statement that negates a construct it binds within one phrase, where the gold query uses that construct; circulation: a statement delivered to cases in at least two databases, scored per case as the share of its statements that circulate",

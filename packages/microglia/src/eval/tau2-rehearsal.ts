@@ -224,7 +224,7 @@ export type RehearsalRecord = {
  *
  * It carries no `requests` and no `served`, and the omission is a statement: the control runs with the store
  * off, so there is no facade to count. `0 of 0 served` would read as a store that found nothing — the exact
- * misreading AUDIT 34.162 forbids — so the fields are absent rather than zero.
+ * misreading the audit record 34.162 forbids — so the fields are absent rather than zero.
  */
 export type RehearsalControl = {
   /** The four cells with the control as the *without* side. `undefined` when nothing paired. */
@@ -322,7 +322,7 @@ export function rehearsalRecordOf(input: {
  * repaired nothing.
  *
  * The first version of this function read only `1`/`0`, and R132's first dispatch died on it: the bridge printed
- * `true`, the driver threw, and no episode ran. That is the defect class AUDIT 34.159 is about — a switch whose
+ * `true`, the driver threw, and no episode ran. That is the defect class the audit record 34.159 is about — a switch whose
  * two ends were never joined — and it is now caught by a test that pushes the bridge's own spelling through this
  * resolver instead of a spelling the test chose.
  *

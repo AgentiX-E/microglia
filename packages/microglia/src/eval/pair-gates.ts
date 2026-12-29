@@ -10,7 +10,7 @@
  * R153: until it, `l4-effect-resolved`'s predicate was `state !== 'UNRESOLVED'` while its criterion asked
  * for `|delta| >= minimum detectable difference`, and `state` is the R45 *cost bar* rather than a
  * resolution test — so a harm of any size above the bar passed a gate whose own sentence forbids it
- * (AUDIT 34.197). The predicate is now the criterion: a pair may be quoted as a finding when it publishes
+ * (the audit record 34.197). The predicate is now the criterion: a pair may be quoted as a finding when it publishes
  * a direction **and** that direction is at least as large as the pair's resolution. A cost the revert rule
  * acts on is still a cost, and a row that says "resolved" about one is a row certifying what it never
  * checked.
@@ -20,7 +20,7 @@
  * something: `near` predicts it breaks more episodes than it repairs, `adversarial` predicts it more
  * strongly, and `far`'s registration accepts either a small negative or a larger one. For those arms a
  * `HARM` verdict is the arm agreeing with its registration — the same shape as the memory-free control
- * being held to `published + 5pp` (AUDIT 34.84's neighbour, 34.86), and the same repair: the condition
+ * being held to `published + 5pp` (the audit record 34.84's neighbour, 34.86), and the same repair: the condition
  * that does not belong to the arm is **omitted and the omission is recorded**, not weakened until the
  * arm goes green.
  *
@@ -121,7 +121,7 @@ export function pairGates(input: PairGateInput): readonly ValidityGate[] {
     (distractor ? `, planted ${String(input.plantedArm)}` : '');
   // The resolution question, asked once for the row that reports it. A pair that could not estimate a
   // resolution has not resolved anything: `undefined` means "no discordant task, so no variance to estimate",
-  // not "any effect would have shown". AUDIT 34.197's draft wrote this as `detectablePp === undefined || …`,
+  // not "any effect would have shown". The audit record 34.197's draft wrote this as `detectablePp === undefined || …`,
   // and that disjunct is the one thing in the draft that would have let a pair certify a direction it never
   // measured — so it is dropped here, and the deviation is recorded in the same entry that asked for the fix.
   const resolves = input.detectablePp !== undefined && Math.abs(input.deltaPp) >= input.detectablePp;
@@ -164,7 +164,7 @@ export function pairGates(input: PairGateInput): readonly ValidityGate[] {
             id: 'l4-effect-resolved',
             // The predicate, in words. The earlier text offered a disjunct — "or no direction is claimed" —
             // that the code has never implemented in either version, and a sentence a gate does not act on
-            // is how the gate stopped saying one thing (AUDIT 34.197). This one says only what is computed.
+            // is how the gate stopped saying one thing (the audit record 34.197). This one says only what is computed.
             criterion:
               input.registeredBand === undefined
                 ? 'the pair may be quoted as a finding: it publishes a direction, and |delta| >= its own minimum detectable difference'

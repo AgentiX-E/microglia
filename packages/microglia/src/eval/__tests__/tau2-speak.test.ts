@@ -111,7 +111,7 @@ describe('a margin census is three states, not one zero', () => {
 });
 
 describe('the reader and the writer agree on the field names', () => {
-  // AUDIT 34.154's cheapest check, for the field it was written about. A self-check certifies the
+  // The audit record 34.154's cheapest check, for the field it was written about. A self-check certifies the
   // function; nothing certified that the *shape* it returns is the shape the reader reads. If the Python
   // side renames `margin_ladder`, the line silently loses the ladder and every local gate stays green.
   const dumped = spawnSync('python3', ['eval/drivers/tau2/selfcheck_agent.py', '--dump-stats'], {

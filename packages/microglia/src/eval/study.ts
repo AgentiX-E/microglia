@@ -13,6 +13,7 @@
  *   no-credit           feedback does not update the rules that were cited
  *   no-contradiction    contradictory claims coexist instead of demoting
  *   narrow-budget       the pack may carry one rule instead of eight
+ *   corroborated-only   a rule needs two independent corrections before it may be injected
  *
  * A separate measurement probes namespace leakage. Every number in the report
  * comes from these functions; none is typed in by hand.
@@ -158,7 +159,7 @@ export const ARMS: readonly ArmConfig[] = [
   // A store that tolerates disagreement: the newest claim does not demote the
   // claim it contradicts, so both can reach a prompt.
   arm('no-contradiction', { maxContradictions: Number.MAX_SAFE_INTEGER }),
-  // A budget that fits one rule instead of six: the pack layer's contribution,
+  // A budget that fits one rule instead of eight: the pack layer's contribution,
   // measured at the point where it actually binds (400 characters).
   arm('narrow-budget', { packBudget: 400 }),
   arm('corroborated-only', { minEvidence: 2 }),

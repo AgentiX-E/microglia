@@ -11,7 +11,7 @@ gates: V1,V2,V3,V5,V6,V7,V8,V15,V16,V17,V32,V33,V44
 
 **Registered** 2026-11-06, after R45 (run `42131391874`) was read back and after
 the use-side instrument shipped on `c2da0b55` with `ci.yml` run `42149283405`
-green. This dispatch is the P1 step of `TECH-DESIGN` section 17.90.
+green. This dispatch is the P1 step of the design record section 17.90.
 
 ## What this round is not
 
@@ -32,7 +32,7 @@ memory 0.42 against reference 0.36, `l4-paired +6.00pp [-6, +20] p=0.5488
 n=50`, with `V5` reporting an 18.59pp minimum detectable difference. The arm
 record carried pack sizes and per-trial rewards but no statement, rule, pack id
 or injected content, so the delta cannot separate an underpowered lane from a
-pack whose rules were mostly about another domain. `AUDIT` section 34.23
+pack whose rules were mostly about another domain. The audit record section 34.23
 measured 75.88% zero lexical overlap on cross-domain structural stand-ins
 against 20.77% within-domain, and refused an accuracy claim because those are
 proxies. This dispatch measures the missing half on the real statements the
@@ -48,7 +48,7 @@ the registered shape; it is not read here and no floor is chosen here. No
 accuracy claim is made from this run: `l4-paired`, `V5` and `V16` may again
 report a red conclusion, and that is the lane refusing to certify an
 underpowered measurement rather than a build failure. U3's floor is computed
-from the committed census **after** this dispatch, as `AUDIT` section 34.22
+from the committed census **after** this dispatch, as the audit record section 34.22
 requires; it is not computed from R45's delta or from this run's delta.
 
 ## Prediction

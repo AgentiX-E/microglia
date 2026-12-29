@@ -13,7 +13,7 @@ import { PUBLIC_MATRIX_SCHEMA } from '../public-matrix.js';
 
 const BIN = 'packages/microglia/src/eval/bin/gain-regression.ts';
 const MATRIX = 'eval/results/poc-public-matrix-r324.json';
-const AUDIT = 'eval/results/history/alfworld-audit-r324.json';
+const AUDIT_PATH = 'eval/results/history/alfworld-audit-r324.json';
 const FLASH_ID = 'alfworld/kind+anyline-vs-none-anyline';
 const PRO_ID = 'alfworld/kind+anyline-vs-none-anyline@deepseek-v4-pro';
 const TREATMENT = 'always-in@kind+anyline';
@@ -50,7 +50,7 @@ function fixture(): Record<string, any> {
       census: {}, arms: [], dimensions: [], gaps: [],
       contrasts: [contrast(FLASH_ID, 'deepseek-flash'), contrast(PRO_ID, 'deepseek-v4-pro')],
     },
-    [AUDIT]: {
+    [AUDIT_PATH]: {
       schema: 'microglia.alfworld-audit/1', id: 'alfworld-audit-r324', max_steps: 50, recovery_ks: [1, 3, 5, 10],
       cells: [
         cell('deepseek-flash', TREATMENT, 'T'), cell('deepseek-flash', CONTROL, 'C'),
@@ -136,7 +136,7 @@ describe('the gain-regression command', () => {
   });
 
   it('refuses a harm block that disagrees with the audited flips', () => {
-    const result = mutate((files) => { files[AUDIT].harm['deepseek-flash'].harmed = 2; });
+    const result = mutate((files) => { files[AUDIT_PATH].harm['deepseek-flash'].harmed = 2; });
     expect(result.code).toBe(1);
     expect(result.out).toContain('harm');
   });

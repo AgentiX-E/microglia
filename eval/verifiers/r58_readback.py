@@ -8,7 +8,7 @@ become one item with the union of its evidence).
 
 Four things had to be true before this question could be asked at all, and R55.0 is the record of
 the first: the write path never set `EvidenceRef.taskId`, so support fell back to the run id and was
-1 by construction (AUDIT 34.58). R58 adds the other three — a unit that carries more than one claim,
+1 by construction (the audit record 34.58). R58 adds the other three — a unit that carries more than one claim,
 a prompt whose condition can be written in the requester's register, and a pass that reads the store
 after it is written rather than during the write.
 
@@ -308,7 +308,7 @@ def grade(artefact: dict[str, Any]) -> tuple[str, Report]:
     # Retention is a second reading of the same pair and it answers a different question: the delta
     # says whether the arms differ, retention says whether what passed kept passing. Printed
     # unconditionally, so a pair without it reads as `absent` rather than as a line the reader
-    # forgot -- the defect of AUDIT 34.100, where the number existed and the reader did not ask.
+    # forgot -- the defect of the audit record 34.100, where the number existed and the reader did not ask.
     report.note(retention_note(pair))
 
     # R58's refutations, in the order the registration states them.

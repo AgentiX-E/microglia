@@ -17,7 +17,7 @@ and the +45 belongs to the settlement rule. (R239 moved the contract's request l
 the serving rule; the clause column and both registered verdicts are unchanged.)
 
 No timestamps, no network, no sampling: both panels read `eval/manifests/r232-reading.json`, which carries the grid's
-sha256. Output: `docs/benchmarks/display.svg` under this repository and a raster for the docs repository.
+sha256. Output: `docs/benchmarks/display.svg` under this repository.
 
 Not floored, and the reason is the same one `anchors.py` gives by being absent from the lane's coverage step: the
 raster needs matplotlib, which the gate does not install, so a floor here would measure the self-test and report a

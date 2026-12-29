@@ -389,7 +389,7 @@ def board_placement() -> str:
     send — so a block that changed re-bought the whole prompt at the miss rate, and R215's arm paid 37% more for a
     200-character list. The measurement's own arithmetic says that price is not a property of the channel but of the
     address: 247 changes × 4,756 prompt tokens = 1.17 M of re-bought prefix, and 114 of those changes were first turns,
-    which no per-turn block can avoid (AUDIT 34.226).
+    which no per-turn block can avoid (the audit record 34.226).
 
     `tail` moves the block behind the conversation. A change then re-bills only what came after it — the newest tool
     result, a few hundred tokens — and a turn whose block is unchanged re-bills nothing at all, because the block is

@@ -92,7 +92,7 @@ REFERENCE_TYPES = ("paper", "blog_post", "documentation", "model_card", "github"
 TEXT_DOMAINS = ("retail", "airline", "telecom")
 
 #: The metric ladder. Pass^k is a *reliability* reading: a task counts only if all k of its attempts passed, so
-#: pass^4 over four attempts and pass^1 over one are different quantities in the same column (COMPETITIVE §R218c).
+#: pass^4 over four attempts and pass^1 over one are different quantities in the same column (the competitive analysis §R218c).
 METRICS = ("pass_1", "pass_2", "pass_3", "pass_4")
 
 #: The implementations τ²-bench ships. A `standard` entry must be one of these: the board defines standard as a

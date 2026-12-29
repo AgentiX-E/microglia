@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { birdArtefactPath, noArguments, repoRoot } from './lib.js';
 
-/** The bars, as pre-registered in `ROADMAP.md` R7.1. */
+/** The bars, as pre-registered in registration R7.1. */
 const CEILING_BAR_PP = 2;
 const DISAGREEMENT_BAR = 0.4;
 

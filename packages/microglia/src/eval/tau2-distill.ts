@@ -90,7 +90,7 @@ function sampleOf(error: unknown): string {
   // shape R104 printed 63 times: an arrow pointing at the one piece of evidence the sample exists
   // to carry. A caller that supplies an empty string is saying "there was nothing to quote", and
   // that has to be said in words. The parser now describes an empty reply instead of quoting it
-  // (AUDIT 34.142), and this line keeps any other caller from reinstating the dangling arrow.
+  // (the audit record 34.142), and this line keeps any other caller from reinstating the dangling arrow.
   const tail =
     typeof preview !== 'string'
       ? ''

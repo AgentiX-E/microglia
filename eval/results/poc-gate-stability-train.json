@@ -4,7 +4,7 @@
   "source": "eval/results/poc-sota-bird-train.json",
   "sourceGeneratedAt": "2026-11-01T11:25:28.756Z",
   "dataset": "BIRD train (out-of-sample)",
-  "registered": "ROADMAP.md §R31-stability",
+  "registered": "R31-stability (pre-registered)",
   "n": 7000,
   "strict": {
     "mode": "strict",

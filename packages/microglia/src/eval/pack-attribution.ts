@@ -739,7 +739,7 @@ export function attributionCensus(
 ): AttributionCensus {
   return {
     id: 'poc-pack-attribution',
-    registered: 'ROADMAP.md §R159',
+    registered: 'R159 (pre-registered)',
     resamples,
     seed,
     rule: ATTRIBUTION_RULE,

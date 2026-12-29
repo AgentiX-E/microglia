@@ -38,7 +38,7 @@ measurement rather than the tidy-up:
 - **a refuted prediction does not fail the build.** The workflow gates on the instrument's invariants (every task
   twice, both arms over a hundred episodes, at least ten measured blocks, at least one disagreement) and prints the
   prediction as a finding. A red job for a refuted prediction teaches an operator to rerun until the grid is green,
-  which is the opposite of what a placebo is for (AUDIT 34.231).
+  which is the opposite of what a placebo is for (the audit record 34.231).
 
 The reading is `python3 eval/drivers/tau2/interleave.py --read --dir eval/results/working-memory`, and it needs no
 `--compare`: the two arms are compared by the same `compare_of` `goal_board.py` has taken eleven rounds of readings

@@ -31,7 +31,7 @@ benchmark (ALTK-Evolve's 0.675) and fifteen above the published baseline (GPT-4.
 four rounds of "gap to SOTA" were measuring, it was not a deficit in this lane's control.
 
 The unsafe one: that −2.50pp is a fact about **the pack**. It is not. The two arms differ in two things
-at once, and AUDIT §34.123 recorded it before this file existed:
+at once, and the audit record §34.123 recorded it before this file existed:
 
 | | R93 memory arm | R93 reference arm |
 | --- | --- | --- |

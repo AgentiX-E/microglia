@@ -8,7 +8,7 @@
  *   - the agent never acted at all (an inaction delta).
  *
  * The distinction is not cosmetic. The published ablation behind the memory hypothesis
- * (`COMPETITIVE` L.21) measures the same question against a ~300-token focused prompt and a
+ * (the competitive analysis L.21) measures the same question against a ~300-token focused prompt and a
  * ~113,000-token session and finds 15-35pp across every model family, with the strongest models
  * expressing most of the gap as **abstention** rather than as a wrong answer. If τ²'s floor delta
  * is likewise mostly inaction, then the mechanism is "the pack made the agent give up", and the

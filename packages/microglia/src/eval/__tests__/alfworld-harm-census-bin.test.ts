@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { CONTROL_ARM, DISTILLED_ARM, PACKS_ARM, RETRIEVED_ARM } from '../alfworld-harm-census.js';
 
 const BIN = 'packages/microglia/src/eval/bin/alfworld-harm-census.ts';
-const AUDIT = 'eval/results/history/alfworld-audit-r434.json';
+const AUDIT_PATH = 'eval/results/history/alfworld-audit-r434.json';
 const R426 = 'eval/results/history/alfworld-r426-reading.json';
 const R434 = 'eval/results/history/alfworld-r434-reading.json';
 const RECORD = 'poc-alfworld-harm-census-r435.json';
@@ -124,9 +124,9 @@ describe('the alfworld-harm-census command', () => {
     expect(wrote.code).toBe(0);
     expect(wrote.out).toContain('[alfworld-harm-census] packs=2/3 harmed=1 at_cap=1/1');
     expect(wrote.out).toContain('wrote eval/results/history/alfworld-audit-r434.json');
-    expect(existsSync(join(space.source, AUDIT))).toBe(true);
+    expect(existsSync(join(space.source, AUDIT_PATH))).toBe(true);
     expect(existsSync(join(space.out, RECORD))).toBe(true);
-    const audit = JSON.parse(readFileSync(join(space.source, AUDIT), 'utf8')) as Record<string, any>;
+    const audit = JSON.parse(readFileSync(join(space.source, AUDIT_PATH), 'utf8')) as Record<string, any>;
     expect(audit.schema).toBe('microglia.alfworld-harm-audit/1');
     expect(audit.id).toBe('alfworld-audit-r434');
     expect(audit.source.run).toBe(7);
@@ -172,7 +172,7 @@ describe('the alfworld-harm-census command', () => {
     const missingRecord = run(['--check'], space);
     expect(missingRecord.code).toBe(1);
     expect(missingRecord.out).toContain('no record at');
-    const noAudit = workspace({ [AUDIT]: null });
+    const noAudit = workspace({ [AUDIT_PATH]: null });
     const missingAudit = run(['--check'], noAudit);
     expect(missingAudit.code).toBe(1);
     expect(missingAudit.out).toContain('cannot read the harm audit');

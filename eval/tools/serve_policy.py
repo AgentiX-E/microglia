@@ -715,7 +715,7 @@ def observables_report(path) -> str:
     # R225. The categorical fields carry the same question as the numeric ones and are reported for the same reason:
     # R223's reading said the prefix is constant within a task on 100% of tasks, and the transcript says 96% for the
     # first tool call and 0% for the opening's length. A claim about what a field can express is a measurement, so it
-    # is printed rather than asserted (AUDIT 34.315).
+    # is printed rather than asserted (the audit record 34.315).
     for field in ("firstTool", "revealTool", "revealShape"):
         if repeated:
             constant = sum(1 for rows in repeated if len({row[field] for row in rows}) == 1)

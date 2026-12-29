@@ -76,7 +76,7 @@ Two repairs, both made before the second dispatch and both pinned by a test that
    insertion moves to **before** that assistant message.
 2. The mechanism gate now requires **liveness** — every arm must reach the model on at least 95% of the episodes the
    best arm reached — and its cost bar became a **band, −20% to +20%**, because a ceiling is satisfied by an arm
-   that stopped early: the collapsed arm passed the one-sided bar at 0.16 of the control's bill (AUDIT 34.231).
+   that stopped early: the collapsed arm passed the one-sided bar at 0.16 of the control's bill (the audit record 34.231).
 
 The round's endpoints are unchanged. The re-dispatch re-runs **all three arms**, because the control has now read
 86.0% (R214), 83.3% (R215) and 78.9% (R216) on the same 114 tasks at the same seed and the drift between dispatches

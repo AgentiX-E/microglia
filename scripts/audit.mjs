@@ -104,16 +104,21 @@ for (const doc of ['README.md', 'docs/USER-GUIDE.md', 'docs/ARCHITECTURE.md', 'd
 // The repository boundary, enforced rather than remembered.
 //
 // This repo is the product and the evidence that gates it: code, the external
-// documents a developer needs, and the workflows that run both. Internal records
-// — the whitepaper, the technical design, the roadmap, the audit, the progress
-// log — live in `microglia-docs`, because they describe the project rather than
-// the library. Keeping the list here means a document that drifts back is a red
-// build instead of a slow untangling two releases later.
-for (const internal of ['WHITEPAPER.md', 'TECH-DESIGN.md', 'ROADMAP.md', 'AUDIT.md', 'PROGRESS.md']) {
-  const exists = await stat(join(ROOT, internal)).then(() => true, () => false);
-  if (exists) fail('boundary', `${internal} belongs in microglia-docs, not here`);
-  const nested = await stat(join(ROOT, 'docs', internal)).then(() => true, () => false);
-  if (nested) fail('boundary', `docs/${internal} belongs in microglia-docs, not here`);
+// documents a developer needs, and the workflows that run both. Project-level
+// narratives — a whitepaper, a technical design, a roadmap, an audit log or a
+// progress log — describe the project rather than the library and are written
+// for an audience that is not a host developer, so they belong outside this
+// repository. The allowlists below make a document that drifts back a red build
+// instead of a slow untangling two releases later.
+const ALLOWED_ROOT_DOCUMENTS = new Set(['README.md', 'CHANGELOG.md']);
+const ALLOWED_DOCS_DOCUMENTS = new Set(['ARCHITECTURE.md', 'BENCHMARKS.md', 'GLOSSARY.md', 'QUICKSTART.md', 'USER-GUIDE.md']);
+for (const entry of await readdir(ROOT, { withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+  if (!ALLOWED_ROOT_DOCUMENTS.has(entry.name)) fail('boundary', `${entry.name} is not a product document`);
+}
+for (const entry of await readdir(join(ROOT, 'docs'), { withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+  if (!ALLOWED_DOCS_DOCUMENTS.has(entry.name)) fail('boundary', `docs/${entry.name} is not a product document`);
 }
 
 // A `TAU_*` variable the code reads is a knob. If no workflow can set it, its

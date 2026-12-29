@@ -407,7 +407,7 @@ class ParserChannelTest(unittest.TestCase):
 
     R180 moved the format by 0.00 pp with a neutral 197-character tail; R182 moved the refusal count by 15% with a
     format entry at the same length. The remaining lever is not text: the command *is* in the reply, and the
-    reference parser throws it away because `re.match` anchors at the first line (AUDIT 34.259). Executing it changes
+    reference parser throws it away because `re.match` anchors at the first line (the audit record 34.259). Executing it changes
     every arm's harness, so the lane carries it as a **channel** — a field in every episode, a token in every label,
     a join that refuses to pool two channels until it is told it is comparing them — rather than as an arm somebody
     could later mistake for a prompt.
@@ -879,7 +879,7 @@ class LoopTest(unittest.TestCase):
     def test_the_pack_length_is_recorded_apart_from_the_prefix(self):
         # The two differ by the few-shot examples, which are the same in every arm: only `pack_chars` answers the
         # question a length-matched experiment asks -- did this arm render the block it was registered with
-        # (R176's void condition, AUDIT 34.249).
+        # (R176's void condition, the audit record 34.249).
         rule = "always open the cabinet before taking"
         packed = self.drive(arm="always-in", rules=[rule])
         bare = self.drive()
@@ -1115,7 +1115,7 @@ class ModelPolicyTest(unittest.TestCase):
         self.assertEqual(episode["off_space_actions"], 0)
 
     def test_a_command_under_a_thought_is_refused_counted_and_answered_with_the_no_op_string(self):
-        # 1,070 commands in 72 `put` games of the train pass never reached the world (AUDIT 34.259). The
+        # 1,070 commands in 72 `put` games of the train pass never reached the world (the audit record 34.259). The
         # parser reads the first line -- that is the competitor's rule and it is not changed here -- so a
         # reply that opens with `> think` drops the command under it. What was wrong is the answer: `OK.` is
         # the examples' token for a thought that was only a thought, and giving it to a turn whose command was
@@ -1531,7 +1531,7 @@ class MainTest(unittest.TestCase):
     def test_a_kind_gate_on_the_control_runs_and_records_that_it_moved_nothing(self):
         # The workflow hands every input to every arm in the matrix, so a flag that is only meaningful for a
         # treatment must not be an error on the control: the refusal ran once and took the control arm of a gated
-        # sweep down with it, four shards, leaving the treatment with nothing to pair against (AUDIT 34.246).
+        # sweep down with it, four shards, leaving the treatment with nothing to pair against (the audit record 34.246).
         # What it must not do either is rename the control: `none@kind` would be a second control family, and the
         # one arm every reading is compared against has to keep the name it has had for six sweeps.
         self.assertEqual(
@@ -2907,7 +2907,7 @@ class BankProvenanceTest(unittest.TestCase):
         # R187's pair, and the one case the digest could not see: `bank-putscope-2` and `bank-putscope-3` hold the
         # same two 354-character sentences and differ only in which kinds each is tagged for. The digest hashed the
         # text, so the round that moved the boundary recorded the same `bank_digest` as the round it was measured
-        # against, and the guard that refuses a label spanning two banks could not have noticed (AUDIT 34.269).
+        # against, and the guard that refuses a label spanning two banks could not have noticed (the audit record 34.269).
         source = payload_of("bank-putmove-line-1.json")["entries"][0]["text"]
         precondition = payload_of("bank-putprecond-1.json")["entries"][0]["text"]
         wide = self.bank_with_kinds(
@@ -3013,7 +3013,7 @@ class CommandGuardTest(unittest.TestCase):
         self.assertEqual(guarded["pack_entries"], plain["pack_entries"])
 
     def test_the_guard_does_not_answer_a_refused_command_because_the_command_did_reach_the_driver(self):
-        # AUDIT 34.259: a reply whose first line is a thought and whose later line is a command is refused on the
+        # The audit record 34.259: a reply whose first line is a thought and whose later line is a command is refused on the
         # reference channel, and the answer has to say the world did not move. The guard is about the turn that carried
         # *no* command, so it must leave that answer alone -- otherwise the repair for rumination would undo the repair
         # for the format, on the same string.
@@ -3287,7 +3287,7 @@ class StateLedgerTest(unittest.TestCase):
 
     def test_the_control_records_the_flag_off_and_the_treatment_on(self):
         # Recorded on both arms, for the reason the guard's flag is: a field that is absent from the control cannot be
-        # told apart from a control that was never armed (AUDIT 34.259).
+        # told apart from a control that was never armed (the audit record 34.259).
         replies = ["> look", "> take apple 1 from countertop 1", "> put apple 1 in/on cabinet 1"]
         treated, _ = self.drive(replies)
         control, _ = self.drive(replies, ledger=False)
@@ -3343,7 +3343,7 @@ class StateLedgerTest(unittest.TestCase):
         )
 
     def test_a_line_whose_window_did_not_change_is_not_sent_again(self):
-        # R193's second half, and the repair for the round's own tail (AUDIT 34.279). `look` fails three times in a row,
+        # R193's second half, and the repair for the round's own tail (the audit record 34.279). `look` fails three times in a row,
         # so the window is `("look",)` on all three turns: the first line names it, the next two are answered the way the
         # control answers them. A line that repeats without a change is a constant.
         episode, seen = self.drive(
@@ -3492,7 +3492,7 @@ class StateLedgerTest(unittest.TestCase):
 class AdmissibleHintTest(unittest.TestCase):
     """R194's instrument and renderer: on a refused command, the world names what *is* admissible.
 
-    AUDIT 34.284 read the two state arms together and found `ledger_fires` equal to `invalid_actions` in all 822 games:
+    the audit record 34.284 read the two state arms together and found `ledger_fires` equal to `invalid_actions` in all 822 games:
     every line the family ever sent answered a command the world had refused, and the tail games are 42, 35 and 27
     consecutive refused commands. The list of what has been tried is one remove from what would help, so the renderer
     under test names the size of the admissible set and one command in it.
@@ -3544,7 +3544,7 @@ class AdmissibleHintTest(unittest.TestCase):
 
     def test_without_a_task_verb_there_is_no_example_at_all(self):
         # R194's fallback named the shortest command in the set, and `help` is four characters and first in the world's
-        # order: the first line of 220 of that round's 248 firing games was `help` (AUDIT 34.286). A fallback that is deterministic and
+        # order: the first line of 220 of that round's 248 firing games was `help` (the audit record 34.286). A fallback that is deterministic and
         # uninformative is worse than no example, because the count is still true and the example costs characters.
         commands = ["help", "look", "inventory", "go to shelf 2"]
         self.assertEqual(agent.admissible_example(commands, "go to shelf 2"), "")
@@ -3623,7 +3623,7 @@ class AdmissibleHintTest(unittest.TestCase):
     def test_the_reference_reader_gets_the_same_line_on_its_own_refusal(self):
         # The ledger answers on both sides of the parser, so this renderer does too: under the first-line rule the
         # command under a thought is refused and never executed, and the turn still gets the admissible line. Two
-        # channels, one treatment -- otherwise an arm's effect would be a fact about the reader (AUDIT 34.262).
+        # channels, one treatment -- otherwise an arm's effect would be a fact about the reader (the audit record 34.262).
         episode, seen = self.drive(
             ["> think: take the apple\n> take apple 9 from countertop 1", "> take apple 1 from countertop 1"],
             parser="reference",
@@ -3692,9 +3692,9 @@ class CommandRecordTest(unittest.TestCase):
     """The episode's command list, recorded so that a cycle can be counted from an artefact already paid for.
 
     R193's gate met its condition 2 times in 479 fires, and the reading that depended on it was therefore a one-sided
-    test that passed on two events (AUDIT 34.281). The loops this driver meets are cycles over several commands, and
+    test that passed on two events (the audit record 34.281). The loops this driver meets are cycles over several commands, and
     the artefacts could not tell a cycle from a repeat: the record kept `ledger_fires` and `observe_chars` per turn but
-    never the commands themselves (AUDIT 34.285). Recording them costs no call and no prompt character, and it is what
+    never the commands themselves (the audit record 34.285). Recording them costs no call and no prompt character, and it is what
     makes the next question -- *would a cycle-aware line have fired where the list did not?* -- answerable offline.
 
     Two fields rather than one. `commands` is the history the renderers read (`attempted`), in order, including the
@@ -3827,7 +3827,7 @@ class AdmissibleCountersTest(unittest.TestCase):
 
     R194 could not read its own renderer. The five registered readings measured lines, rate, characters and named games,
     and the one field that would have shown the example was `help` in 89% of fires was an instrument added for pricing
-    rather than for content (AUDIT 34.286). Three counters make the next round's content reading a subtraction rather
+    rather than for content (the audit record 34.286). Three counters make the next round's content reading a subtraction rather
     than an inference, and they sum to `ledger_fires` so a distribution that does not add up is a test failure rather
     than a paragraph somebody has to notice.
     """

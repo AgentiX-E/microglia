@@ -11,7 +11,7 @@
  * does not cover*. If it is, the pack has two ways of damaging a query and the record has been
  * attributing both to one. If it is not, F4 is F1 counted twice and must not be reported beside it.
  *
- * The bar was registered in `ROADMAP.md` §R32 before these numbers were read: `both / left < 0.5`.
+ * The bar was registered in registration R32 before these numbers were read: `both / left < 0.5`.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,7 +25,7 @@ import { writeJson } from './lib.js';
 
 const SOURCE =
   process.env['QUERY_DIFF_SOURCE'] ?? join('eval', 'results', 'poc-sota-bird-dev-R26-channels.json');
-const REGISTERED = 'ROADMAP.md §R32 prediction 2';
+const REGISTERED = 'R32 prediction 2 (pre-registered)';
 
 const run = JSON.parse(readFileSync(SOURCE, 'utf8')) as CommittedRun;
 const cases = diffCasesOf(run, SOURCE);

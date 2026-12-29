@@ -3,7 +3,7 @@
   "title": "Whether a rule is procedural or declarative, and whether this corpus can tell",
   "source": "eval/results/poc-sota-bird-dev-R26-channels.json",
   "sourceGeneratedAt": "2026-11-01T02:44:56.507Z",
-  "registered": "ROADMAP.md §R32 predictions 1 and 3, refutation (microglia-docs 20e6154)",
+  "registered": "R32 predictions 1 and 3, refutation (pre-registered)",
   "n": 1534,
   "pool": {
     "rows": 1066,

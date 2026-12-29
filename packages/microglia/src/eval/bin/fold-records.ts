@@ -3,7 +3,7 @@
  *
  * A pair artefact is the join of two arm files and calls no model, so a fold's ledger travels in a 30KB file.
  * What it does not always carry is the fold's learning half and the treatment identity: artefacts written before
- * R152 refused both (`AUDIT 34.191`), and those runs are paid for. The two artefacts together do state
+ * R152 refused both (`the audit record 34.191`), and those runs are paid for. The two artefacts together do state
  * everything the pool needs — one fold's learning half is the other's evaluation half — and `foldRecordsOf` is
  * the composition, with the tiling checked before a byte is written.
  *

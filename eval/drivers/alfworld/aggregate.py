@@ -21,7 +21,7 @@ still printing a delta.
 many games the pack actually changed — with the action digest as the instrument, so a treatment that was
 never read reports a divergence of zero and its null is about delivery rather than about memory. *Harm
 share* is the share of those engagements that made the outcome worse, which is the same quantity
-`COMPETITIVE.md` Appendix AS reports for the τ² lane, at the episode as the unit instead of the item.
+the competitive analysis Appendix AS reports for the τ² lane, at the episode as the unit instead of the item.
 *Strata* splits the delta by what the control did unaided, which is the prediction `arXiv:2604.27003`
 makes (negative transfer concentrates on the hard cases). *Kinds* splits it by task type, which is what
 turns "the bank did nothing" into "the bank helped the procedures and hurt the searches".
@@ -175,7 +175,7 @@ def load_slices(
         # Which reader drove this slice. An artefact written before R183 was driven by the reference parser -- the
         # only one that existed -- so a missing field is the reference channel rather than unknown: reading it as
         # unknown would make the one comparison the channel exists for impossible, and reading it as anything else
-        # would be a guess about a harness that is written down in the driver (AUDIT 34.262).
+        # would be a guess about a harness that is written down in the driver (the audit record 34.262).
         # The bank the pass was handed, as content. One per run, so it is read from the summary; an arm that renders
         # nothing (`none`) and every artefact from before R185 record the empty string, which is the only value that
         # can be proven for them.
@@ -225,7 +225,7 @@ def load_slices(
         # The header's own claim about the guard, held to its episodes. Both are written by one flag in one process, so
         # a disagreement is a file that was merged, resumed across a change, or edited -- and joining it would report an
         # arm under a state its own games did not run in. The lane's precedent is a bank swapped under an unchanged
-        # label, which no field in the artefact could see either (AUDIT 34.269).
+        # label, which no field in the artefact could see either (the audit record 34.269).
         claimed = summary.get("guard_commandless")
         if claimed is not None:
             if not isinstance(claimed, bool):
@@ -671,7 +671,7 @@ def engagement(left: "dict[str, dict]", right: "dict[str, dict]") -> dict:
         "delta_among_diverged": (
             round(sum(won(left, game) - won(right, game) for game in diverged) / len(diverged), 4) if diverged else None
         ),
-        # The same two columns `COMPETITIVE.md` Appendix AS reports for the τ² lane, with the episode as the
+        # The same two columns the competitive analysis Appendix AS reports for the τ² lane, with the episode as the
         # unit instead of the served item: of the games the pack changed, the share it repaired and the share
         # it broke. The denominator is what makes them a share rather than a rate, and at zero engagement
         # there is no share to report — a pack nobody read did not harm nothing.
@@ -741,7 +741,7 @@ def by_field(
                 "treatment_only": 0,
                 "control_only": 0,
                 # A format event counted per stratum. `recovered` is 91% `put` in every round that has measured it,
-                # so the pooled counter says "the pack changed" when it means "the `put` pack changed" (AUDIT 34.268).
+                # so the pooled counter says "the pack changed" when it means "the `put` pack changed" (the audit record 34.268).
                 # Summed here rather than re-read in the print so that the number in the report and the number in the
                 # JSON are one number.
                 "recovered": {treatment: 0, control: 0},
@@ -764,7 +764,7 @@ def by_field(
         row["delta"] = round((row["wins"][treatment] - row["wins"][control]) / row["games"], 4)
         row["discordant"] = row["treatment_only"] + row["control_only"]
         # Whether either arm counted the field at all, carried through to the print so that a stratum from an arm file
-        # written before AUDIT 34.262 shows nothing rather than a zero it never measured.
+        # written before the audit record 34.262 shows nothing rather than a zero it never measured.
         row["recovered_counted"] = row["recovered_seen"] > 0
         row["recovered_per_call"] = {
             arm: round(row["recovered"][arm] / row["calls"][arm], 4) if row["calls"][arm] else None
@@ -898,7 +898,7 @@ def refusals(left: "list[dict]", right: "list[dict] | None" = None, labels: "tup
         actions = sum(int(episode.get("actions") or 0) for episode in episodes)
         invalid = sum(int(episode.get("invalid_actions") or 0) for episode in episodes)
         off_space = sum(int(episode.get("off_space_actions") or 0) for episode in episodes)
-        # A command the first-line rule refused: absent from every arm file written before AUDIT 34.259, which
+        # A command the first-line rule refused: absent from every arm file written before the audit record 34.259, which
         # is why it is summed with a default. An old arm reports zero because it never counted, not because it
         # never happened, and the print below says which is which by naming the field only when a file has it.
         refused = sum(int(episode.get("refused_actions") or 0) for episode in episodes)
@@ -906,7 +906,7 @@ def refusals(left: "list[dict]", right: "list[dict] | None" = None, labels: "tup
         # The same event on the other side of the parser. A reply whose first line is a thought and whose later line
         # is a command is one format event either way; the reference channel drops it and counts it above, the
         # any-line channel executes it and counts it here. Printing only one of the two would make the second channel
-        # look like a cure for the format rather than a different end for the same turn (AUDIT 34.262).
+        # look like a cure for the format rather than a different end for the same turn (the audit record 34.262).
         recovered = sum(int(episode.get("recovered_actions") or 0) for episode in episodes)
         recovered_counted = any("recovered_actions" in episode for episode in episodes)
         # The turn a reply spends on a thought is charged to the pass budget and moves nothing, which is the third way
@@ -942,7 +942,7 @@ def refusals(left: "list[dict]", right: "list[dict] | None" = None, labels: "tup
         admissible_counted = any("admissible_mean" in episode for episode in episodes)
         # R195's content counters. Counted only when a file has them, for the reason `dropped` and `guard` are: R194's
         # slices carry the instrument and no counters, and a zero over an arm that never counted is not a measurement of
-        # what it sent (AUDIT 34.286).
+        # what it sent (the audit record 34.286).
         task_fires = sum(int(episode.get("admissible_task_fires") or 0) for episode in episodes)
         meta_fires = sum(int(episode.get("admissible_meta_fires") or 0) for episode in episodes)
         exampleless_fires = sum(int(episode.get("admissible_exampleless_fires") or 0) for episode in episodes)
@@ -1086,7 +1086,7 @@ def main() -> int:
         default="",
         help="the parser channels this join compares, comma separated; `reference` is the competitor's first-line "
         "rule and `any-line` executes the command it refuses. A span is refused until it is named here, because a "
-        "rate pooled over two readers is a rate about the harness (AUDIT 34.262)",
+        "rate pooled over two readers is a rate about the harness (the audit record 34.262)",
     )
     parser.add_argument(
         "--expect-caps",
@@ -1178,7 +1178,7 @@ def main() -> int:
 
     # Before any delta, what each arm put in the prompt. A pack arm that carried nothing is the control with a
     # treatment's label, and a `none` arm that carried entries is the reverse; both are refused here rather
-    # than reported, because both produce a number that reads like a reading (R174.2, AUDIT 34.243).
+    # than reported, because both produce a number that reads like a reading (R174.2, the audit record 34.243).
     per_arm_carried = {arm: carried(grouped[arm]) for arm in sorted(grouped)}
     for arm, counts in per_arm_carried.items():
         reason = empty_pack_reason(arm, counts)
@@ -1254,7 +1254,7 @@ def main() -> int:
                 print(f"  pack chars      {arm} {rendered}")
         # Which reader drove each arm, above the delta and only when it is not the one every earlier reading used:
         # a number that compares two harnesses is a different claim from a number that compares two prompts inside
-        # one, and nothing else in the output would say which it is (AUDIT 34.262).
+        # one, and nothing else in the output would say which it is (the audit record 34.262).
         channel_of = parsers(grouped)
         if treatment in channel_of and control in channel_of and len({channel_of[treatment], channel_of[control], REFERENCE_PARSER}) > 1:
             print(f"  channel         {treatment} {channel_of[treatment]} vs {control} {channel_of[control]}")
@@ -1290,7 +1290,7 @@ def main() -> int:
             # On the kind's own line, because the pooled counter was read twice as a statement about the pack when it
             # was a statement about `put`: 269 of R183's recovered events and 246 of them are `put`, so a pool that
             # falls by 101 while five of six packs are byte-identical is a pool whose only moving part is `put`
-            # (AUDIT 34.268). A reader who has the stratum cannot make that mistake.
+            # (the audit record 34.268). A reader who has the stratum cannot make that mistake.
             if row.get("recovered_counted"):
                 line += (
                     f"  recovered {row['recovered'][treatment]} vs {row['recovered'][control]}"
@@ -1312,7 +1312,7 @@ def main() -> int:
             f"vs {control} {right_counts['invalid_per_call']} (per call)"
         )
         # The second way a turn can fail to reach the world, and the one no arm file could show before
-        # AUDIT 34.259. Printed as `not counted` when the file predates the field, so that a zero here is
+        # The audit record 34.259. Printed as `not counted` when the file predates the field, so that a zero here is
         # never read as "the model wrote no command under a thought".
         def refused_cell(counts: dict) -> str:
             if not counts["refused_counted"]:

@@ -67,7 +67,7 @@ from pathlib import Path
 #: `/1` read every user turn and moved on each of them. `/3` is the set ask: an ask whose words name no product in
 #: the episode's own name table is settled by family and **absorbs** the later receipts of that family, because
 #: "return everything from my two most recent orders" is one ask over four products and no containment rule can
-#: ever satisfy it (AUDIT 34.225).
+#: ever satisfy it (the audit record 34.225).
 SCHEMA = "microglia.goal-board/3"
 
 #: Where the asks come from. `REQUEST` is the product's reading and the one R215 registers: the first user message,
@@ -238,7 +238,7 @@ ADDRESS_BOUNDARY = frozenset(BOUNDARY - {"to", "in"})
 #: The words that make an ask a **set**: it asks for all of something, so one call is the start of it and not the
 #: end. Read from the request's own vocabulary rather than from a list of products, because a set phrase is exactly
 #: the ask whose objects the parser cannot enumerate — "return everything from my two most recent orders" names no
-#: product at all, and R215 spent a dispatch calling those receipts unattributed (AUDIT 34.225).
+#: product at all, and R215 spent a dispatch calling those receipts unattributed (the audit record 34.225).
 #: The weaker of the two settlement grades: a shared content word and half of the shorter side. Half is a
 #: measurement rather than a taste — every one of R215's 28 refused successes shared exactly one word, and in all of
 #: them that word was half of the product's name ("Hiking Boots" against "boots", "Smart Watch" against "watch").
@@ -248,7 +248,7 @@ OVERLAP = 0.5
 #: The words that make an ask a **set**: it asks for all of something, so one call is the start of it and not the
 #: end. Read from the request's own vocabulary rather than from a list of products, because a set phrase is exactly
 #: the ask whose objects the parser cannot enumerate — "return everything from my two most recent orders" names no
-#: product at all, and R215 spent a dispatch calling those receipts unattributed (AUDIT 34.225).
+#: product at all, and R215 spent a dispatch calling those receipts unattributed (the audit record 34.225).
 QUANTIFIERS = frozenset(
     """everything anything all both each every whole entire rest remaining others some any""".split()
 )
@@ -258,7 +258,7 @@ def words_of(text: str) -> list[str]:
     """The content words of a phrase, in order, deduplicated.
 
     Two, not three characters: `tv` and `ac` are products in this catalogue, and a floor of three silently made
-    them unnameable — the same defect the debit reader's word floor had (AUDIT 34.212). Pure numbers and identifiers
+    them unnameable — the same defect the debit reader's word floor had (the audit record 34.212). Pure numbers and identifiers
     are dropped because they name a record rather than a thing.
     """
     if not isinstance(text, str):
@@ -858,7 +858,7 @@ def receipts_of(messages) -> list[dict]:
                 name = _field(call, "name")
                 # The position is counted over **every** call and not over the write calls, because the results this
                 # loop collects are not filtered: τ² answers the k-th call of the episode with the k-th tool message,
-                # so a write's result sits at the index of the call and not at the index of the write. AUDIT 34.320:
+                # so a write's result sits at the index of the call and not at the index of the write. The audit record 34.320:
                 # counting writes only made a write inherit the verdict of the read before it, which is how a refused
                 # cancel was reported as a change that happened on 37 of the 456 episodes this lane has on disk.
                 here = position
@@ -910,7 +910,7 @@ def stem(word: str) -> str:
     The board compares an ask's words against a catalogue's names, and the two spell one product differently: the user
     writes "the sneaker", the item is called "Sneakers (size 6, black)". A surface comparison refuses that settlement,
     the ask stays open, and the block asks for work the receipt already did — the cheapest possible form of the
-    negative effect this project is measuring, and one that no amount of retrieval quality can fix (AUDIT 34.339).
+    negative effect this project is measuring, and one that no amount of retrieval quality can fix (the audit record 34.339).
 
     Three shapes are deliberately **not** plurals and are left alone: a word of three letters or fewer (`bus`), a word
     ending in a double s (`glass`), and anything whose `-es` follows a vowel (`shoes` → `shoe`, not `sho`). The rule
@@ -1034,7 +1034,7 @@ def names_a_product(item: dict, table: dict) -> bool:
 
     The distinction has to be drawn against the *episode's* table rather than a catalogue, because the board never
     has a catalogue: a name the episode has not yet read is a name it cannot match. R215 shipped without this test and
-    reported 73% of its writes as unattributed or unrequested (AUDIT 34.225) — the set phrase had no rule, because
+    reported 73% of its writes as unattributed or unrequested (the audit record 34.225) — the set phrase had no rule, because
     the only rule asked a set phrase to contain a product name.
     """
     words = set(item.get("words") or ())
@@ -1834,7 +1834,7 @@ def self_test() -> int:
 
     # R238. The corpus spells one product twice: the ask in the singular, the catalogue in the plural. A matcher that
     # compares surface forms refuses the settlement and the block keeps asking for work that was done — which is what
-    # the trap reader counted as a defect before this round (AUDIT 34.339).
+    # the trap reader counted as a defect before this round (the audit record 34.339).
     check("a plural name settles a singular ask", grade_of({"sneakers"}, {"sneaker"}) == "name")
     check("and a singular name settles a plural ask", grade_of({"sneaker"}, {"sneakers"}) == "name")
     check("ies is y", grade_of({"batteries"}, {"battery"}) == "name")
@@ -1978,7 +1978,7 @@ def self_test() -> int:
     check("a failed call is a receipt that did not happen", failed[0]["ok"] is False)
     check("a failed call settles nothing", settles({"family": "cancel", "words": []}, failed[0], {}) is False)
 
-    # R228 / AUDIT 34.320. The pair is positional over **every** call, not over the write calls: a write that follows a
+    # R228 / the audit record 34.320. The pair is positional over **every** call, not over the write calls: a write that follows a
     # read is answered by the result that follows the read's. Counting writes only made a write inherit a verdict from
     # the read before it, in both directions, and this is the pair of assertions that would have caught it.
     after_a_failed_read = receipts_of([
@@ -2081,7 +2081,7 @@ def self_test() -> int:
     check("an ask that names nothing is settled by its family", faceless["items"][0]["settled_by"] == "cancel_pending_order")
     check("and it is not counted as unattributed", faceless["unattributed"] == [])
 
-    # The set ask, which is the shape R215 could not settle at all (AUDIT 34.225). One ask over several products:
+    # The set ask, which is the shape R215 could not settle at all (the audit record 34.225). One ask over several products:
     # the first call settles it and the rest belong to it, so the board reports a ticked ask with a count instead of
     # a ticked ask beside three changes nobody asked for.
     set_messages = [

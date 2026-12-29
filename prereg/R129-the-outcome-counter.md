@@ -85,7 +85,7 @@ Two arms, so the contribution is separable:
   spread thinly across many items, and item-granularity quarantine cannot work. That is a result, and it sends
   the next dollar to R126's key question instead.
 - **The counter is empty in the next dispatch's artefact.** The field does not survive the store pin, which is
-  a persistence defect of the same family as AUDIT 34.160 (a reading with no writer) and is reported as one.
+  a persistence defect of the same family as the audit record 34.160 (a reading with no writer) and is reported as one.
 - **Quarantine removes ≥15% of the store.** The floor is too low or the store is worse than its own audit said;
   either way the treatment is a store change and needs its own registration.
 

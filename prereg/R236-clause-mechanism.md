@@ -10,7 +10,7 @@ gates: V1
 # R236 — the clause board's mechanism, bought at sixty episodes instead of nine hundred
 
 Registered 27 November 2026, before any dispatch. Supersedes the dispatch half of
-`prereg/R235-clause-accuracy.md`, which is withdrawn on the arithmetic in AUDIT 34.332: its own B1
+`prereg/R235-clause-accuracy.md`, which is withdrawn on the arithmetic in the audit record 34.332: its own B1
 asked for a 3.21-point non-inferiority test on a 114-task domain whose **floor** is 3.21 points at
 unlimited attempts, so the round could not pass its gate at any price and nobody had checked.
 
@@ -159,7 +159,7 @@ episode later writes", with the bar taken from R234's **97.2%** display coverage
 two different denominators: 636 of 654 is a share of **required writes**, and B1 is a share of **episodes**. Measured
 on the same 456 episodes the episode-level quantity is **89.5%** at the clause scope and **71.1%** at the request
 scope — so the bar, as registered, is one the correct arm fails and the incorrect arm also fails, which is a bar that
-cannot distinguish anything. It is R235's defect one level down (AUDIT 34.332: a margin taken from the wrong
+cannot distinguish anything. It is R235's defect one level down (the audit record 34.332: a margin taken from the wrong
 quantity) and it was found the same way, by printing the quantity beside the rate.
 
 ## The amendment

@@ -283,7 +283,7 @@ export class BoundedSql {
       // readiness signal and this line. The last one is reachable from a test and is used to pin it
       // — `sql-guard.test.ts` closes the pool while the statement is still waiting for a child that
       // never finished booting — but it is a race, so a run that closes the branch and a run that
-      // does not are both honest readings of the same suite. `AUDIT 34.90` records what that means
+      // does not are both honest readings of the same suite. `the audit record 34.90` records what that means
       // for a coverage gate.
       slot.child.send(task, (error) => {
         if (error !== null) finish({ ok: false, error: EXITED, ms: 0 });

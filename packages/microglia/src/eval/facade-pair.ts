@@ -6,8 +6,8 @@
  * with R47's as-is arm in `42337250684`. They did not share a learning phase or
  * a store (8 versus 12 distilled items), and the memory-free reference drifted
  * from `pass^4 = 0.30` to `0.44`. The reported `-6.00pp` was a difference
- * between two runs, not the contribution of one floor. `AUDIT` 34.35 / 34.36
- * and `TECH-DESIGN` 17.98 call this defect 29.
+ * between two runs, not the contribution of one floor. The audit record 34.35 / 34.36
+ * and the design record 17.98 call this defect 29.
  *
  * `within-run-pair.ts` already refuses such a comparison at runtime. This
  * module is the layer ABOVE it: it resolves a dispatch's paired-facade plan,

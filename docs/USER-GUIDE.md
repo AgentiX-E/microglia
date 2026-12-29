@@ -1,22 +1,211 @@
 # microglia — user guide
 
 This guide takes you from an empty project to a loop that measurably improves, and then explains
-every decision the library makes on your behalf. It is ordered by what you need first.
+every decision the library makes on your behalf. It is ordered by what you need first. If you want
+the shortest path from a checkout to a working loop, start with [QUICKSTART.md](QUICKSTART.md) and
+come back here for the contract.
+
+## How to read this guide
+
+| What you want to do | Start at |
+| --- | --- |
+| Put the library into an application in five minutes | [§1](#1-the-five-minute-integration), then [§4.4](#44-host-integration-the-whole-lifecycle-generic-and-domain-neutral) |
+| Know what the host owns and what the library owns | [§2](#2-what-the-host-owns-and-what-the-library-owns) |
+| Call recall / begin / complete / feedback correctly | [§3](#3-the-four-calls-in-the-order-a-request-makes-them) |
+| Capture every kind of feedback | [§4](#4-every-feedback-kind) |
+| Understand trust, poisoning and abstention | [§5](#5-trust-why-your-edit-counts-less-than-an-execution-result) |
+| Distil, generalise, or write a domain pack | [§8](#8-distillation) and [§15.1](#151-a-domain-pack-in-eighty-lines) |
+| Run it in production: storage, scheduling, erasure, MCP | [§10](#10-operating-it) |
+| Diagnose a failure | [§11](#11-failure-modes-and-what-they-mean) |
+| Serve it over HTTP or from a browser | [§16](#16-server-and-browser) |
+| Measure your own generator and read the numbers | [§13](#13-measuring-your-own-generator), then [§17](#17-when-the-memory-makes-things-worse-which-rule-did-it) through [§32](#32-bounding-how-far-one-item-travels) |
+| Install and verify a release | [§33](#33-installing-the-published-package-and-what-ships-in-it-r470), [§34](#34-measuring-memory-gains-inside-a-host-repository-r474) |
+
+Conventions: `pnpm <script>` commands run from the repository root and every one of them exists in
+`package.json` (a test enforces that). TypeScript snippets are the public API of the package named
+in their import. Section numbers (`§4.4`, `§32.44`) are stable cross-reference keys and do not
+renumber between edits.
+
+## Contents
+
+**Part I — Integrate the library**
 
 - [1. The five-minute integration](#1-the-five-minute-integration)
 - [2. What the host owns, and what the library owns](#2-what-the-host-owns-and-what-the-library-owns)
 - [3. The four calls, in the order a request makes them](#3-the-four-calls-in-the-order-a-request-makes-them)
+  - [3.1 `recall` — before generation](#31-recall--before-generation)
+  - [3.2 Tasks and attempts — when one answer is not the whole job](#32-tasks-and-attempts--when-one-answer-is-not-the-whole-job)
+  - [3.3 `begin` — the run record](#33-begin--the-run-record)
+  - [3.4 `complete` — the output](#34-complete--the-output)
+  - [3.5 Feedback — see the next section](#35-feedback--see-the-next-section)
 - [4. Every feedback kind](#4-every-feedback-kind)
+  - [4.1 Correcting a trust assumption](#41-correcting-a-trust-assumption)
+  - [4.2 `curate` — merge duplicates, retire what is useless](#42-curate--merge-duplicates-retire-what-is-useless)
+  - [4.3 Wiring it together](#43-wiring-it-together)
+  - [4.4 Host integration: the whole lifecycle, generic and domain-neutral](#44-host-integration-the-whole-lifecycle-generic-and-domain-neutral)
 - [5. Trust: why your edit counts less than an execution result](#5-trust-why-your-edit-counts-less-than-an-execution-result)
+  - [Event trust and the learned-rule ceiling](#event-trust-and-the-learned-rule-ceiling)
+  - [5.1 Provenance tiers: why prose cannot promote itself](#51-provenance-tiers-why-prose-cannot-promote-itself)
+  - [5.2 `abstain` — the one lesson that stops a model inventing an answer](#52-abstain--the-one-lesson-that-stops-a-model-inventing-an-answer)
+  - [5.3 What a poisoned correction can do](#53-what-a-poisoned-correction-can-do)
 - [6. The knowledge lifecycle](#6-the-knowledge-lifecycle)
 - [7. Reading a pack](#7-reading-a-pack)
+  - [Choosing the note](#choosing-the-note)
 - [8. Distillation](#8-distillation)
+  - [8.1 Generalisation](#81-generalisation)
+  - [8.2 The store is a function of the log](#82-the-store-is-a-function-of-the-log)
+  - [8.3 Admission: deciding what *not* to write](#83-admission-deciding-what-not-to-write)
+  - [8.4 Consolidation: the same claim, said twice by two tasks](#84-consolidation-the-same-claim-said-twice-by-two-tasks)
+  - [The linkage key, and why it defaults to filtering](#the-linkage-key-and-why-it-defaults-to-filtering)
+  - [What the pass buys, and what still has to be done with it](#what-the-pass-buys-and-what-still-has-to-be-done-with-it)
+  - [8.5 The premise: a condition the read path can check](#85-the-premise-a-condition-the-read-path-can-check)
+  - [8.6 The write path's unit, and the guard that decides](#86-the-write-paths-unit-and-the-guard-that-decides)
 - [9. Exporting a dataset](#9-exporting-a-dataset)
 - [10. Operating it](#10-operating-it)
+  - [10.1 Storage](#101-storage)
+  - [10.2 Scheduling](#102-scheduling)
+  - [10.3 Erasure](#103-erasure)
+  - [10.4 Telling another process what changed](#104-telling-another-process-what-changed)
+  - [10.5 Handing the memory to an agent over MCP](#105-handing-the-memory-to-an-agent-over-mcp)
 - [11. Failure modes and what they mean](#11-failure-modes-and-what-they-mean)
 - [12. When the loop does not help](#12-when-the-loop-does-not-help)
-- [13. Performance and limits](#13-performance-and-limits)
-- [14. Recipes](#14-recipes)
+
+**Part II — Measure, operate and serve**
+
+- [13. Measuring your own generator](#13-measuring-your-own-generator)
+  - [13.1 Reproducing a published number, and why it needs its own split](#131-reproducing-a-published-number-and-why-it-needs-its-own-split)
+  - [13.2 Showing a rule where its words do not exist](#132-showing-a-rule-where-its-words-do-not-exist)
+  - [13.3 When a run takes longer than the model does](#133-when-a-run-takes-longer-than-the-model-does)
+  - [13.4 Asking the store to prove itself](#134-asking-the-store-to-prove-itself)
+  - [13.5 Does an admitted rule travel?](#135-does-an-admitted-rule-travel)
+  - [13.6 Which substrate: a sentence, or the pair it was read from?](#136-which-substrate-a-sentence-or-the-pair-it-was-read-from)
+  - [13.7 Does the pair travel?](#137-does-the-pair-travel)
+  - [13.8 How much of it arrives?](#138-how-much-of-it-arrives)
+  - [13.9 What if the prompt says the notes may be ignored?](#139-what-if-the-prompt-says-the-notes-may-be-ignored)
+  - [13.10 Is the second pass worth anything on its own?](#1310-is-the-second-pass-worth-anything-on-its-own)
+  - [13.11 Which half of the anchored prompt does the work?](#1311-which-half-of-the-anchored-prompt-does-the-work)
+  - [13.12 Can a filter make the note safe, and what does a raw correction do that a lesson cannot?](#1312-can-a-filter-make-the-note-safe-and-what-does-a-raw-correction-do-that-a-lesson-cannot)
+  - [13.13 Does the raw event do what the distilled lesson cannot?](#1313-does-the-raw-event-do-what-the-distilled-lesson-cannot)
+  - [13.14 What the benchmark's own hint is worth, and what it means for your deployment](#1314-what-the-benchmarks-own-hint-is-worth-and-what-it-means-for-your-deployment)
+  - [13.15 The same 2×2 on the full split, and what the smaller panel was measuring](#1315-the-same-22-on-the-full-split-and-what-the-smaller-panel-was-measuring)
+  - [13.16 One item or four, and who decides — measuring a dose control and an admission rule](#1316-one-item-or-four-and-who-decides--measuring-a-dose-control-and-an-admission-rule)
+  - [13.17 Two channels that change the schema, and the gate that proves they fired](#1317-two-channels-that-change-the-schema-and-the-gate-that-proves-they-fired)
+  - [13.18 How many rules to put in a prompt, and why the answer is not a number](#1318-how-many-rules-to-put-in-a-prompt-and-why-the-answer-is-not-a-number)
+  - [13.19 When the distiller answers nothing — three silences, three fixes](#1319-when-the-distiller-answers-nothing--three-silences-three-fixes)
+  - [13.20 When the store is full and all of it is format](#1320-when-the-store-is-full-and-all-of-it-is-format)
+  - [13.21 Reading a score without inventing a result](#1321-reading-a-score-without-inventing-a-result)
+  - [13.22 Which bar a score is graded by, and how to tell from the output](#1322-which-bar-a-score-is-graded-by-and-how-to-tell-from-the-output)
+  - [13.23 Why two runs of one lane can differ by fifteen points and mean nothing](#1323-why-two-runs-of-one-lane-can-differ-by-fifteen-points-and-mean-nothing)
+  - [13.24 Reading a fold census without being misled by it](#1324-reading-a-fold-census-without-being-misled-by-it)
+  - [13.25 Reading a memory run's distribution instead of its mean](#1325-reading-a-memory-runs-distribution-instead-of-its-mean)
+  - [13.26 Why a merge census and a merge are not the same number](#1326-why-a-merge-census-and-a-merge-are-not-the-same-number)
+  - [13.27 Choosing a margin rung without buying a wrong one](#1327-choosing-a-margin-rung-without-buying-a-wrong-one)
+  - [13.28 Serving only what a second task agreed with](#1328-serving-only-what-a-second-task-agreed-with)
+- [14. Performance and limits](#14-performance-and-limits)
+- [15. Recipes](#15-recipes)
+  - [15.1 A domain pack in eighty lines](#151-a-domain-pack-in-eighty-lines)
+  - [15.2 Batch distillation in a worker](#152-batch-distillation-in-a-worker)
+  - [15.3 Two tenants, one process](#153-two-tenants-one-process)
+- [16. Server and browser](#16-server-and-browser)
+  - [16.1 The server](#161-the-server)
+  - [16.2 The browser](#162-the-browser)
+  - [16.3 Providers: configuration or code](#163-providers-configuration-or-code)
+
+**Part III — Interpret a measurement**
+
+- [17. When the memory makes things worse, which rule did it](#17-when-the-memory-makes-things-worse-which-rule-did-it)
+- [18. Counting turns, because counting tasks does not resolve anything](#18-counting-turns-because-counting-tasks-does-not-resolve-anything)
+- [19. When a reading is missing, the run has to say why](#19-when-a-reading-is-missing-the-run-has-to-say-why)
+- [20. The store on the cases it was built from](#20-the-store-on-the-cases-it-was-built-from)
+- [21. The denominator a replay does not have](#21-the-denominator-a-replay-does-not-have)
+- [22. One arm, several dispatches](#22-one-arm-several-dispatches)
+- [23. How many scripts a pack serves, and what that costs](#23-how-many-scripts-a-pack-serves-and-what-that-costs)
+- [24. Reading a bill, and reading a gate](#24-reading-a-bill-and-reading-a-gate)
+- [25. Two folds, one corpus: reading a cross-fit](#25-two-folds-one-corpus-reading-a-cross-fit)
+- [26. The opportunity a render needs](#26-the-opportunity-a-render-needs)
+- [27. Waiting for the cheap window, and who is allowed to spend](#27-waiting-for-the-cheap-window-and-who-is-allowed-to-spend)
+- [28. Where the harm landed](#28-where-the-harm-landed)
+- [29. The three axes of a serve, and the fourth thing a registration fixes](#29-the-three-axes-of-a-serve-and-the-fourth-thing-a-registration-fixes)
+- [30. What a threshold would have done, priced before you spend on it](#30-what-a-threshold-would-have-done-priced-before-you-spend-on-it)
+- [31. What your numbers can resolve, and why re-running one arm is not optional](#31-what-your-numbers-can-resolve-and-why-re-running-one-arm-is-not-optional)
+- [32. Bounding how far one item travels](#32-bounding-how-far-one-item-travels)
+
+**Part IV — Reference notes, runbooks and research records**
+
+*Additional measurement notes and runbooks*
+
+- [32.99 Why adding more memory words made things worse — and what we did instead (R242)](#3299-why-adding-more-memory-words-made-things-worse--and-what-we-did-instead-r242)
+- [32.100 Why this release does not buy an accuracy run — and what the release note would have to say to change that](#32100-why-this-release-does-not-buy-an-accuracy-run--and-what-the-release-note-would-have-to-say-to-change-that)
+- [32.101 Knowing which remembered rule still applies (R244)](#32101-knowing-which-remembered-rule-still-applies-r244)
+- [32.102 Reading a provider error before you retry it (R245)](#32102-reading-a-provider-error-before-you-retry-it-r245)
+- [32.103 Checking whether a remembered rule survives being analysed again (R246)](#32103-checking-whether-a-remembered-rule-survives-being-analysed-again-r246)
+- [32.104 Deciding whether a remembered rule should be kept at all (R247)](#32104-deciding-whether-a-remembered-rule-should-be-kept-at-all-r247)
+- [32.105 Knowing which field a benchmark row belongs to (R248)](#32105-knowing-which-field-a-benchmark-row-belongs-to-r248)
+- [32.106 Checking whether a memory revision really took effect (R249)](#32106-checking-whether-a-memory-revision-really-took-effect-r249)
+- [32.107 Checking whether new evidence actually displaced the old memory (R250)](#32107-checking-whether-new-evidence-actually-displaced-the-old-memory-r250)
+- [32.108 Deciding whether a retrieved memory should reach the model (R251)](#32108-deciding-whether-a-retrieved-memory-should-reach-the-model-r251)
+- [32.109 Weighing a retrieved memory instead of trusting it all equally (R252)](#32109-weighing-a-retrieved-memory-instead-of-trusting-it-all-equally-r252)
+- [32.110 Finding out whether remembering is helping at all (R253)](#32110-finding-out-whether-remembering-is-helping-at-all-r253)
+- [Retrieve-time safety: the compositional-corruption gate](#retrieve-time-safety-the-compositional-corruption-gate)
+- [Pointing an evidence probe at a different backbone](#pointing-an-evidence-probe-at-a-different-backbone)
+- [Injecting the compositional gate into recall](#injecting-the-compositional-gate-into-recall)
+- [Checking the gate without spending anything](#checking-the-gate-without-spending-anything)
+- [Checking that a recalled rule fits the current request](#checking-that-a-recalled-rule-fits-the-current-request)
+- [Chaining a scope gate into recall](#chaining-a-scope-gate-into-recall)
+- [Gating admissibility, not just relevance](#gating-admissibility-not-just-relevance)
+- [Governing shared memory across principals](#governing-shared-memory-across-principals)
+- [Using the budgeted selection gate](#using-the-budgeted-selection-gate)
+- [Using the evidence-provenance gate](#using-the-evidence-provenance-gate)
+- [Using the applicability gate](#using-the-applicability-gate)
+- [Reading the admission rules honestly](#reading-the-admission-rules-honestly)
+- [Should you refuse aggregate claims?](#should-you-refuse-aggregate-claims)
+- [Running the flywheel: the thirteen commands](#running-the-flywheel-the-thirteen-commands)
+- [Choosing where the plane's state lives](#choosing-where-the-planes-state-lives)
+- [Showing a cycle to a person](#showing-a-cycle-to-a-person)
+- [Running on cortex as the memory layer](#running-on-cortex-as-the-memory-layer)
+- [Measuring what the memory is worth, without confusing knowing with choosing](#measuring-what-the-memory-is-worth-without-confusing-knowing-with-choosing)
+
+*Research notes by round*
+
+- [R344 — Bounded memory retention: why similarity is not utility](#r344--bounded-memory-retention-why-similarity-is-not-utility)
+- [R345 — Decision-critical memory: keeping what the next action depends on](#r345--decision-critical-memory-keeping-what-the-next-action-depends-on)
+- [R346 — The generic host integration contract, stated once and tested](#r346--the-generic-host-integration-contract-stated-once-and-tested)
+- [R347 — Scope governance: what a remembered preference is, and is not](#r347--scope-governance-what-a-remembered-preference-is-and-is-not)
+- [R356 — Evaluator programs: describing a judge as data](#r356--evaluator-programs-describing-a-judge-as-data)
+- [R357 — Evaluator evolution: splits, M/G/validate, gates and preference intake](#r357--evaluator-evolution-splits-mgvalidate-gates-and-preference-intake)
+- [R358 — EvaluatorOpt P4 readout and the `/2` harness card](#r358--evaluatoropt-p4-readout-and-the-2-harness-card)
+- [R359 — Robust memory management: ECA and opposite write decisions](#r359--robust-memory-management-eca-and-opposite-write-decisions)
+- [R360 — Memory lifecycle security: persistence, adoption, selective repair](#r360--memory-lifecycle-security-persistence-adoption-selective-repair)
+- [R361 — Stale retrieval: current versions, contamination and why retrieval metrics disagree](#r361--stale-retrieval-current-versions-contamination-and-why-retrieval-metrics-disagree)
+- [R362 — Memory-use calibration: Ignore / Bound / Control, and why one composite score hides two errors](#r362--memory-use-calibration-ignore--bound--control-and-why-one-composite-score-hides-two-errors)
+- [R363 — Speculation contamination: a faithful statement of a plan is not yet true](#r363--speculation-contamination-a-faithful-statement-of-a-plan-is-not-yet-true)
+- [R364 — Use-time memory hallucination: the stored memory is correct and the answer is still wrong](#r364--use-time-memory-hallucination-the-stored-memory-is-correct-and-the-answer-is-still-wrong)
+- [R365 — Operation-level faithfulness: reward the memory write, not just the answer](#r365--operation-level-faithfulness-reward-the-memory-write-not-just-the-answer)
+- [R366 — Speaker-relative reference: "my mom" is not your mom](#r366--speaker-relative-reference-my-mom-is-not-your-mom)
+- [R367 — User memory control: Incognito, Forget and Withhold](#r367--user-memory-control-incognito-forget-and-withhold)
+- [R368 — DUNE: keeping derived memories consistent when a source fact changes](#r368--dune-keeping-derived-memories-consistent-when-a-source-fact-changes)
+- [R369 — DejaVuBench: do agents learn from experience over ultra-long horizons?](#r369--dejavubench-do-agents-learn-from-experience-over-ultra-long-horizons)
+- [R370 — Environment drift and stale-memory repair (WebArena-Drift)](#r370--environment-drift-and-stale-memory-repair-webarena-drift)
+- [R371 - Certain answers for long-term agent memory (CertMem readback)](#r371---certain-answers-for-long-term-agent-memory-certmem-readback)
+- [R372 - The monotonic retrieval paradox: stale support survives every revision (MRP readback)](#r372---the-monotonic-retrieval-paradox-stale-support-survives-every-revision-mrp-readback)
+- [R373 - Memory lane adapters: LongMemEval-S and LoCoMo](#r373---memory-lane-adapters-longmemeval-s-and-locomo)
+- [R374 - Judge lane adapters: JudgeBench and RM-Bench](#r374---judge-lane-adapters-judgebench-and-rm-bench)
+- [R375 - Agent lane adapters: SWE-bench Pro V2 and tau2 interactive](#r375---agent-lane-adapters-swe-bench-pro-v2-and-tau2-interactive)
+- [R376 - Memory lane dispatch under a ceiling](#r376---memory-lane-dispatch-under-a-ceiling)
+- [R377 - Cortex memory arm for the memory lanes](#r377---cortex-memory-arm-for-the-memory-lanes)
+- [R378 - Retrieval presets, notes-only evidence and the recall probe](#r378---retrieval-presets-notes-only-evidence-and-the-recall-probe)
+- [R379 - Neighbour-window packs and the concise answer style](#r379---neighbour-window-packs-and-the-concise-answer-style)
+- [R380 - Resolving relative dates at ingestion and per-lane defaults](#r380---resolving-relative-dates-at-ingestion-and-per-lane-defaults)
+- [R381 - Judge and agent lane dispatch under a ceiling, and the lane frontier chart](#r381---judge-and-agent-lane-dispatch-under-a-ceiling-and-the-lane-frontier-chart)
+- [R382 - Zhipu embedding 429 handling and how to tune the limiter](#r382---zhipu-embedding-429-handling-and-how-to-tune-the-limiter)
+- [R383 - Running and reproducing a semantic retrieval arm](#r383---running-and-reproducing-a-semantic-retrieval-arm)
+- [R384 - Running the full official splits](#r384---running-the-full-official-splits)
+- [R385 - Closing the host reason reach gap and choosing the next memory lever](#r385---closing-the-host-reason-reach-gap-and-choosing-the-next-memory-lever)
+
+*Packaging and release*
+
+- [33. Installing the published package, and what ships in it (R470)](#33-installing-the-published-package-and-what-ships-in-it-r470)
+- [34. Measuring memory gains inside a host repository (R474)](#34-measuring-memory-gains-inside-a-host-repository-r474)
 
 ---
 
@@ -35,7 +224,8 @@ rather than the other way round. You do not need it to use the library.
 
 ```ts
 import { openMicroglia } from '@agentix-e/microglia';
-import { EmbeddedMemory, JsonlJournal } from '@agentix-e/microglia/memory';
+import { EmbeddedMemory } from '@agentix-e/microglia/memory';
+import { JsonlJournal } from '@agentix-e/microglia/memory/node';
 
 const store = await EmbeddedMemory.open(new JsonlJournal({ dir: './.microglia' }));
 const mg = await openMicroglia({
@@ -60,7 +250,9 @@ Then, off the request path (a cron, a queue, or the end of a session):
 await mg.distill();   // evidence → knowledge
 ```
 
-If you do nothing else, this works. The rest of this guide is about doing it well; the whole
+If you do nothing else, this works. To build the workspace from a checkout before the first npm
+publish and run a working example first, follow [QUICKSTART.md](QUICKSTART.md). The rest of this
+guide is about doing it well; the whole
 domain-neutral host contract — task identity, activation arithmetic, scope matching and timing — is
 collected in [§4.4](#44-host-integration-the-whole-lifecycle-generic-and-domain-neutral).
 
@@ -1622,6 +1814,16 @@ Be honest about the preconditions; the product is only useful inside them.
     on every push. (The line count is stable because the six modules are; the deferral count moves whenever
     a new module names the scenario in code, which is what the deferral table is for.)
 
+14. **A wrong block hurts; a noisy one usually does not — filter by corroboration, not by word overlap.**
+    `pnpm eval:alfworld-negative-effect` answers from recorded arms at zero cost: a wholly wrong block
+    or a block of irrelevant text harms 17–22% of games, while appending up to thirteen zero-vote wrong
+    rules to a corroborated block harms under 5% and does not grow with the count. Filtering entries to
+    those with at least one vote removes the harm while keeping the clean block's gain; silencing the
+    whole store when one entry is uncorroborated throws that gain away; matching a block to a task kind
+    by word overlap both blocks the clean block too often and lets poison through. In practice: keep
+    corroborated entries, drop uncorroborated ones, and do not use lexical overlap as the gate.
+
+
 ## 13. Measuring your own generator
 
 The harness that produced every number in this repository is usable by someone else. Two files and
@@ -2737,227 +2939,6 @@ a verdict cannot state the rule, and a rule that lives only in a registration's 
 by anything. Both halves are now the same function, and a registration whose header does not parse
 stops the run rather than falling back to the weaker bar.
 
-## 14. Performance and limits
-
-Measured on a 2-vCPU CI runner, Node 22, no GPU:
-
-| Items in store | Loading them | `recall` p50 | `recall` p95 | Heap |
-|---|---|---|---|---|
-| 1,000 | 16 ms | 1.3 ms | 1.9–3.9 ms | 6 MB |
-| 10,000 | 94 ms | 2.1 ms | 2.7–3.1 ms | 29 MB |
-| 50,000 | 421 ms | 8.9 ms | 10.8–12.2 ms | 113–119 MB |
-| 100,000 | 946 ms | 18.6 ms | 22.7–24.7 ms | 174–199 MB |
-
-"Loading" is building the index from a fresh store, which is what a cold start pays. A warm reopen replays
-the journal instead, and is cheaper because the scoring already happened: **26 ms against 57 ms for 10k
-items**, measured the same way on the same machine.
-
-Two things to read from that table, and one of them is not latency.
-
-**Latency is not your problem until very late.** The scope scan is O(n) per query, and at 100k rules it is
-still ~23 ms at p95 — one fifth of the 100 ms budget this repository gates on. A sidebar or an
-autocomplete stays comfortable.
-
-**Memory is the constraint.** About **1.7–2.0 KB per rule**: 100k rules is ~200 MB of heap in a single Node
-process. That is what a small container or a browser tab runs out of, and it arrives around **130k rules**
-against the 256 MB budget the library holds itself to. If you expect to keep more than that, plan for the
-SQLite index (the store is already an interface) rather than for a bigger box.
-
-Pack size is budgeted, not cumulative: 1k and 100k stores both inject ~258 tokens per question, because the
-pack is chosen by relevance under a character budget. Distillation is O(events × rules); an LLM interpreter
-costs one model call per feedback event.
-
-## 15. Recipes
-
-### 14.1 A domain pack in eighty lines
-
-```ts
-import type { DistillCandidate, FeedbackEvent, RunRecord } from '@agentix-e/microglia';
-
-type SqlEdit = { readonly sql: string };
-
-const isSql = (value: unknown): value is SqlEdit =>
-  typeof value === 'object' && value !== null && typeof (value as SqlEdit).sql === 'string';
-
-export function sqlInterpreter({ event, run }: { event: FeedbackEvent; run?: RunRecord }) {
-  if (event.signal.type !== 'edit' || !run || !isSql(run.output) || !isSql(event.signal.after)) return [];
-  const before = run.output.sql.trim();
-  const after = event.signal.after.sql.trim();
-  if (before === after) return [];
-
-  // The lesson is the clause the user changed, scoped to the schema it changed in.
-  const clause = after.includes('WHERE') && !before.includes('WHERE') ? 'filter' : 'projection';
-  return [{
-    namespace: event.namespace,
-    kind: 'constraint',
-    scope: { task: event.task, schemaDigest: String(run.input['schemaDigest'] ?? '') || undefined },
-    statement: `For this schema, ${clause === 'filter' ? 'exclude cancelled rows explicitly' : 'select only the columns the question names'}.`,
-    payload: { clause },
-    evidence: { feedbackId: event.id, runId: event.runId, at: event.at, weight: event.trust },
-    trust: event.trust,
-    dedupeKey: `${event.namespace}|${clause}`,
-  }];
-}
-
-// A semantic distance: rewriting the WHERE clause is a different query, not a typo.
-export const sqlEditDistance = (before: unknown, after: unknown): number | undefined => {
-  if (!isSql(before) || !isSql(after)) return undefined;
-  return before.sql.replace(/\s+/g, ' ').length === after.sql.replace(/\s+/g, ' ').length ? 0.2 : 0.8;
-};
-```
-
-### 14.2 Batch distillation in a worker
-
-```ts
-setInterval(() => {
-  void mg.distill().then((report) => {
-    if (report.created + report.generalized > 0) log.info(report);
-  });
-}, 60_000).unref();
-```
-
-### 14.3 Two tenants, one process
-
-```ts
-const stores = new Map<string, EmbeddedMemory>();
-const forTenant = async (tenant: string) => {
-  const existing = stores.get(tenant);
-  if (existing) return existing;
-  const store = await EmbeddedMemory.open(new JsonlJournal({ dir: `./.microglia/${tenant}` }));
-  stores.set(tenant, store);
-  return store;
-};
-```
-
-Separate directories *and* separate namespaces. Retrieval never crosses a namespace, and a test in
-this repository asserts it, but defence in depth is cheap here.
-
-## 16. Server and browser
-
-A single process needs `core` only. Once a browser has to capture feedback, the credentials and the
-journal belong on a server, and the library ships both halves.
-
-### 15.1 The server
-
-```ts
-import { createServer, listen, deepseekProvider } from '@agentix-e/microglia-server';
-
-const server = await createServer({
-  dir: './.microglia',            // one writer per directory
-  namespace: 'acme',              // the tenancy boundary
-  token: process.env.MICROGLIA_TOKEN,
-  llm: deepseekProvider({ apiKey: process.env.DEEPSEEK_API_KEY! }),
-});
-listen(server, 8080);
-```
-
-Six endpoints, each one call into the same facade you would have used in-process:
-
-| Route | Purpose |
-|---|---|
-| `POST /v1/feedback` | ingest one run and the reaction to it; returns `runId` and `eventId` |
-| `GET /v1/recall` | the pack for a query; same options as `recall`, as query parameters |
-| `POST /v1/distill` | fold accumulated evidence into knowledge |
-| `GET /v1/knowledge` | list rules with status, trust, and scope; `?status=active\|all`, `?limit=<n>` |
-| `POST /v1/forget` | erase by `ids`, `taskId` or `actorHash`; returns the tombstone and counts |
-| `GET /v1/health` | the doctor's diagnosis and the store counts |
-
-Four properties are deliberate. A request must carry `Authorization: Bearer <token>` when a token is
-configured; a retry may carry `Idempotency-Key`, and the same key returns the same ids instead of
-recording the correction twice; every route **rejects** an unknown field, a mistyped value and an
-out-of-vocabulary query parameter instead of doing something adjacent and reporting success; and the key
-map is per process and holds the last 1,000 keys — a durable one belongs to your deployment, and the
-library says so rather than pretending otherwise.
-
-The strictness is worth one paragraph because it is not decoration. `GET /v1/knowledge?status=bogus` used
-to answer **200 with an empty list**, which is indistinguishable from "you have no knowledge": a typo read
-as a fact. `?limit=abc` did the same through `NaN`, and `?limit=-1` silently dropped the last row.
-`{"generalize": "false"}` — a string, not a boolean — was dropped in silence, so the *wider* distillation
-the caller was trying to switch off ran instead. All four are now refusals:
-
-| Mistake | Answer |
-|---|---|
-| `?status=` anything but `active` or `all` | `400 MG_E_SCHEMA_INVALID`, naming the allowed values |
-| `?limit=0`, `-1`, `2.0`, `abc`, `1e3` | `400`, because a count of rows is written in digits |
-| `{"generalize": "false"}` | `400`, not the default |
-| `{"run": {"taskID": "t_7"}}` | `400 run.taskID is not a field` |
-| unknown body field | `400 unknown field: <name>` |
-
-A run may name its task instance, which is what makes evidence independent and deletion by task
-possible:
-
-```json
-{ "run": { "task": "chart.recommend", "taskId": "t_7", "attempt": 2,
-           "parentRunId": "run_01j9z3k4", "actorIdHash": "sha256:…", "input": {}, "output": {} },
-  "feedback": { "type": "edit", "after": { "mark": "line" } } }
-```
-
-Without `taskId` every event is its own task: three attempts at one job would count as three
-independent endorsements, and `{ "taskId": "t_7" }` on `/v1/forget` would match nothing.
-
-`actorIdHash` is what makes `{ "actorHash": "sha256:…" }` on `/v1/forget` mean anything: the route
-accepts that selector, so the ingest has to be able to record the identity it names. It is a salted hash
-of the person, never a raw identifier, and it does **not** raise trust — trust comes from the channel's
-ceiling and from corroboration across tasks, never from what a request says about itself.
-
-### 15.2 The browser
-
-```ts
-import { createClient, persistedOutbox } from '@agentix-e/microglia/browser';
-
-const mg = createClient({
-  endpoint: 'https://api.example.com',
-  token: await getToken(),
-  outbox: persistedOutbox(localStorage),
-});
-
-const pack = await mg.recall({ task: 'chart.recommend', text: question });
-await mg.feedback({
-  run: {
-    task: 'chart.recommend',
-    input: { question },
-    output: spec,
-    packIds: pack.ids,
-    taskId: 't_7',        // optional: groups the attempts at one job
-    attempt: 1,
-    actorIdHash: userId,  // optional: lets forget({ actorHash }) reach it
-  },
-  feedback: { type: 'edit', after: corrected },
-});
-```
-
-`feedback` writes to the outbox **before** it sends, so a tab that closes mid-correction still delivers
-it on the next visit: `pending()` says how many are waiting, `flush()` drains them. Recall is never
-queued — stale knowledge is worse than none.
-
-`forget` is never queued either, and it does not retry on a refusal: a deletion that lands after the
-user changed their mind removes something they asked to keep, and one that waits silently is a promise
-the client cannot keep. It either succeeds now or throws, and the thrown message carries the status:
-
-```ts
-await mg.forget({ taskId: 't_7' });   // → { events, runs, knowledge, rescored, tombstone }
-```
-
-### 15.3 Providers: configuration or code
-
-Both forms resolve through the same registry, in this order: an instance you passed, then a factory
-registered under the name in your config, then an error naming what is registered.
-
-```ts
-import { registerProvider } from '@agentix-e/microglia/transport';
-
-// Programmatic: a gateway, a proxy, a local model.
-registerProvider('llm', 'gateway', (config) => new Gateway(String(config['endpoint'])));
-
-// Declarative: the same thing from a config file.
-createServer({ dir, namespace, llm: { id: 'gateway', endpoint: 'https://llm.internal' } });
-```
-
-`LlmProvider` is one method and `EmbeddingProvider` is one method; neither knows about retries or
-prompts, which is why a host can wrap its own transport (tracing, rate limits, caching) without forking
-the library.
-
-
 ### 13.23 Why two runs of one lane can differ by fifteen points and mean nothing
 
 A benchmark that reports `pass^4` is reporting the fraction of **tasks** whose four trials all passed.
@@ -3183,6 +3164,227 @@ Four things to know before you use it:
 | `store.reasons['support-floor']` equals `supportFloor.retired` | the write-back reached the store the recall path opens |
 | a served item with support 1 | the floor did not reach the pack — a carriage defect, not a finding |
 | `retained` at or above the store's own length | the floor was not applied at all |
+
+## 14. Performance and limits
+
+Measured on a 2-vCPU CI runner, Node 22, no GPU:
+
+| Items in store | Loading them | `recall` p50 | `recall` p95 | Heap |
+|---|---|---|---|---|
+| 1,000 | 16 ms | 1.3 ms | 1.9–3.9 ms | 6 MB |
+| 10,000 | 94 ms | 2.1 ms | 2.7–3.1 ms | 29 MB |
+| 50,000 | 421 ms | 8.9 ms | 10.8–12.2 ms | 113–119 MB |
+| 100,000 | 946 ms | 18.6 ms | 22.7–24.7 ms | 174–199 MB |
+
+"Loading" is building the index from a fresh store, which is what a cold start pays. A warm reopen replays
+the journal instead, and is cheaper because the scoring already happened: **26 ms against 57 ms for 10k
+items**, measured the same way on the same machine.
+
+Two things to read from that table, and one of them is not latency.
+
+**Latency is not your problem until very late.** The scope scan is O(n) per query, and at 100k rules it is
+still ~23 ms at p95 — one fifth of the 100 ms budget this repository gates on. A sidebar or an
+autocomplete stays comfortable.
+
+**Memory is the constraint.** About **1.7–2.0 KB per rule**: 100k rules is ~200 MB of heap in a single Node
+process. That is what a small container or a browser tab runs out of, and it arrives around **130k rules**
+against the 256 MB budget the library holds itself to. If you expect to keep more than that, plan for the
+SQLite index (the store is already an interface) rather than for a bigger box.
+
+Pack size is budgeted, not cumulative: 1k and 100k stores both inject ~258 tokens per question, because the
+pack is chosen by relevance under a character budget. Distillation is O(events × rules); an LLM interpreter
+costs one model call per feedback event.
+
+## 15. Recipes
+
+### 15.1 A domain pack in eighty lines
+
+```ts
+import type { DistillCandidate, FeedbackEvent, RunRecord } from '@agentix-e/microglia';
+
+type SqlEdit = { readonly sql: string };
+
+const isSql = (value: unknown): value is SqlEdit =>
+  typeof value === 'object' && value !== null && typeof (value as SqlEdit).sql === 'string';
+
+export function sqlInterpreter({ event, run }: { event: FeedbackEvent; run?: RunRecord }) {
+  if (event.signal.type !== 'edit' || !run || !isSql(run.output) || !isSql(event.signal.after)) return [];
+  const before = run.output.sql.trim();
+  const after = event.signal.after.sql.trim();
+  if (before === after) return [];
+
+  // The lesson is the clause the user changed, scoped to the schema it changed in.
+  const clause = after.includes('WHERE') && !before.includes('WHERE') ? 'filter' : 'projection';
+  return [{
+    namespace: event.namespace,
+    kind: 'constraint',
+    scope: { task: event.task, schemaDigest: String(run.input['schemaDigest'] ?? '') || undefined },
+    statement: `For this schema, ${clause === 'filter' ? 'exclude cancelled rows explicitly' : 'select only the columns the question names'}.`,
+    payload: { clause },
+    evidence: { feedbackId: event.id, runId: event.runId, at: event.at, weight: event.trust },
+    trust: event.trust,
+    dedupeKey: `${event.namespace}|${clause}`,
+  }];
+}
+
+// A semantic distance: rewriting the WHERE clause is a different query, not a typo.
+export const sqlEditDistance = (before: unknown, after: unknown): number | undefined => {
+  if (!isSql(before) || !isSql(after)) return undefined;
+  return before.sql.replace(/\s+/g, ' ').length === after.sql.replace(/\s+/g, ' ').length ? 0.2 : 0.8;
+};
+```
+
+### 15.2 Batch distillation in a worker
+
+```ts
+setInterval(() => {
+  void mg.distill().then((report) => {
+    if (report.created + report.generalized > 0) log.info(report);
+  });
+}, 60_000).unref();
+```
+
+### 15.3 Two tenants, one process
+
+```ts
+const stores = new Map<string, EmbeddedMemory>();
+const forTenant = async (tenant: string) => {
+  const existing = stores.get(tenant);
+  if (existing) return existing;
+  const store = await EmbeddedMemory.open(new JsonlJournal({ dir: `./.microglia/${tenant}` }));
+  stores.set(tenant, store);
+  return store;
+};
+```
+
+Separate directories *and* separate namespaces. Retrieval never crosses a namespace, and a test in
+this repository asserts it, but defence in depth is cheap here.
+
+## 16. Server and browser
+
+A single process needs `core` only. Once a browser has to capture feedback, the credentials and the
+journal belong on a server, and the library ships both halves.
+
+### 16.1 The server
+
+```ts
+import { createServer, listen, deepseekProvider } from '@agentix-e/microglia-server';
+
+const server = await createServer({
+  dir: './.microglia',            // one writer per directory
+  namespace: 'acme',              // the tenancy boundary
+  token: process.env.MICROGLIA_TOKEN,
+  llm: deepseekProvider({ apiKey: process.env.DEEPSEEK_API_KEY! }),
+});
+listen(server, 8080);
+```
+
+Six endpoints, each one call into the same facade you would have used in-process:
+
+| Route | Purpose |
+|---|---|
+| `POST /v1/feedback` | ingest one run and the reaction to it; returns `runId` and `eventId` |
+| `GET /v1/recall` | the pack for a query; same options as `recall`, as query parameters |
+| `POST /v1/distill` | fold accumulated evidence into knowledge |
+| `GET /v1/knowledge` | list rules with status, trust, and scope; `?status=active\|all`, `?limit=<n>` |
+| `POST /v1/forget` | erase by `ids`, `taskId` or `actorHash`; returns the tombstone and counts |
+| `GET /v1/health` | the doctor's diagnosis and the store counts |
+
+Four properties are deliberate. A request must carry `Authorization: Bearer <token>` when a token is
+configured; a retry may carry `Idempotency-Key`, and the same key returns the same ids instead of
+recording the correction twice; every route **rejects** an unknown field, a mistyped value and an
+out-of-vocabulary query parameter instead of doing something adjacent and reporting success; and the key
+map is per process and holds the last 1,000 keys — a durable one belongs to your deployment, and the
+library says so rather than pretending otherwise.
+
+The strictness is worth one paragraph because it is not decoration. `GET /v1/knowledge?status=bogus` used
+to answer **200 with an empty list**, which is indistinguishable from "you have no knowledge": a typo read
+as a fact. `?limit=abc` did the same through `NaN`, and `?limit=-1` silently dropped the last row.
+`{"generalize": "false"}` — a string, not a boolean — was dropped in silence, so the *wider* distillation
+the caller was trying to switch off ran instead. All four are now refusals:
+
+| Mistake | Answer |
+|---|---|
+| `?status=` anything but `active` or `all` | `400 MG_E_SCHEMA_INVALID`, naming the allowed values |
+| `?limit=0`, `-1`, `2.0`, `abc`, `1e3` | `400`, because a count of rows is written in digits |
+| `{"generalize": "false"}` | `400`, not the default |
+| `{"run": {"taskID": "t_7"}}` | `400 run.taskID is not a field` |
+| unknown body field | `400 unknown field: <name>` |
+
+A run may name its task instance, which is what makes evidence independent and deletion by task
+possible:
+
+```json
+{ "run": { "task": "chart.recommend", "taskId": "t_7", "attempt": 2,
+           "parentRunId": "run_01j9z3k4", "actorIdHash": "sha256:…", "input": {}, "output": {} },
+  "feedback": { "type": "edit", "after": { "mark": "line" } } }
+```
+
+Without `taskId` every event is its own task: three attempts at one job would count as three
+independent endorsements, and `{ "taskId": "t_7" }` on `/v1/forget` would match nothing.
+
+`actorIdHash` is what makes `{ "actorHash": "sha256:…" }` on `/v1/forget` mean anything: the route
+accepts that selector, so the ingest has to be able to record the identity it names. It is a salted hash
+of the person, never a raw identifier, and it does **not** raise trust — trust comes from the channel's
+ceiling and from corroboration across tasks, never from what a request says about itself.
+
+### 16.2 The browser
+
+```ts
+import { createClient, persistedOutbox } from '@agentix-e/microglia/browser';
+
+const mg = createClient({
+  endpoint: 'https://api.example.com',
+  token: await getToken(),
+  outbox: persistedOutbox(localStorage),
+});
+
+const pack = await mg.recall({ task: 'chart.recommend', text: question });
+await mg.feedback({
+  run: {
+    task: 'chart.recommend',
+    input: { question },
+    output: spec,
+    packIds: pack.ids,
+    taskId: 't_7',        // optional: groups the attempts at one job
+    attempt: 1,
+    actorIdHash: userId,  // optional: lets forget({ actorHash }) reach it
+  },
+  feedback: { type: 'edit', after: corrected },
+});
+```
+
+`feedback` writes to the outbox **before** it sends, so a tab that closes mid-correction still delivers
+it on the next visit: `pending()` says how many are waiting, `flush()` drains them. Recall is never
+queued — stale knowledge is worse than none.
+
+`forget` is never queued either, and it does not retry on a refusal: a deletion that lands after the
+user changed their mind removes something they asked to keep, and one that waits silently is a promise
+the client cannot keep. It either succeeds now or throws, and the thrown message carries the status:
+
+```ts
+await mg.forget({ taskId: 't_7' });   // → { events, runs, knowledge, rescored, tombstone }
+```
+
+### 16.3 Providers: configuration or code
+
+Both forms resolve through the same registry, in this order: an instance you passed, then a factory
+registered under the name in your config, then an error naming what is registered.
+
+```ts
+import { registerProvider } from '@agentix-e/microglia/transport';
+
+// Programmatic: a gateway, a proxy, a local model.
+registerProvider('llm', 'gateway', (config) => new Gateway(String(config['endpoint'])));
+
+// Declarative: the same thing from a config file.
+createServer({ dir, namespace, llm: { id: 'gateway', endpoint: 'https://llm.internal' } });
+```
+
+`LlmProvider` is one method and `EmbeddingProvider` is one method; neither knows about retries or
+prompts, which is why a host can wrap its own transport (tracing, rate limits, caching) without forking
+the library.
+
 
 ## 17. When the memory makes things worse, which rule did it
 
@@ -3563,7 +3765,7 @@ because the uncertainty is then the episodes' own.
 | harm share | 29.6% / 31.2% / 55.2% | **38.35%** | [3.85, 72.86] | **60%** | the movement is **not** sampling: these dispatches genuinely disagree |
 | episode rate (one dispatch, two arms) | 83.75% / 85.62% | 84.73% | [80.77, 88.69] | **0%** | reproducible to ±4.0pp — the only quantity here that is |
 
-That table is the reason the record's competitive board was rebuilt (§COMPETITIVE AU). `pass^4` at forty tasks
+That table is the reason the record's competitive board was rebuilt. `pass^4` at forty tasks
 cannot rank; the harm share is not one number; the episode rate is, and it is what a claim should be made on.
 
 ### 22.3 The refusals
@@ -5227,7 +5429,7 @@ refusals free, before the dispatch is bought.
 select, and its artefact records `gate_kind: null` with the label still `none`. It was refused once, on the reasoning
 that a flag selecting nothing from nothing is a mistake — and the workflow hands its inputs to **every** arm in the
 matrix, so the refusal killed the control arm of a gated sweep, four shards of it, and left the treatment with
-nothing in its own dispatch to pair against (AUDIT 34.246). A flag that is only meaningful for a treatment cannot be
+nothing in its own dispatch to pair against (the audit record 34.246). A flag that is only meaningful for a treatment cannot be
 an error on the arm the matrix sends it to. The counter-proof is the `none` row's `carried` line above: a control
 that ran is a control whose pack is `{0: 134}`, whatever flags it was started with.
 
@@ -5288,7 +5490,7 @@ python scripts/check_split_sizes.py --data /path/to/split # a corpus you fetched
 The lane's first twelve rounds paired a treatment with the `none` arm bought in the same dispatch. That is the
 right control for "does the pack help", and it is the wrong control for "which of two packs is better": the control
 arm has read 80, 81, 88, 89, 90 and 91 wins on the same 134 games across six dispatches, while treatments repeat.
-A delta against a control that moves eleven wins is a band, not a comparison (AUDIT 34.232).
+A delta against a control that moves eleven wins is a band, not a comparison (the audit record 34.232).
 
 Two treatments are different. Both drove every game with the same model and the same harness, so the difference
 between them is the difference between two packs and not between two afternoons — and the payoff is resolution:
@@ -5327,7 +5529,7 @@ python eval/drivers/alfworld/aggregate.py "${args[@]}" \
    a comparison with a control from a third dispatch is a band. `--compare` is where that is enforced by naming.
 4. **Check `carried` and `pack chars` per game before quoting the delta.** Both are printed above it. R178's void
    conditions were `carried` 1.0 in all 274 games and exactly 551 characters in every game of both arms; the second
-   number is what makes a length claim checkable at all (AUDIT 34.249).
+   number is what makes a length claim checkable at all (the audit record 34.249).
 5. **A length control adds a clause, not an entry.** `bank-putmove-note-1.json` is 62 characters of true, neutral
    text and contains no digit; a padded block is not a length control because it pays the per-entry price, and R178
    measured the difference: +62 characters inside one entry cost **−0.36 pp [−4.74, +4.01]**, which is nothing.
@@ -5584,7 +5786,7 @@ everywhere else**, so a pool that moved by a hundred moved inside one kind. Four
 2. **Divide by the stratum's own calls.** The per-call figures above are `put`'s 133 over `put`'s calls and `clean`'s 4
    over `clean`'s; a shared denominator reports a rate neither kind has, because the kinds differ by 8× in calls.
 3. **`0 vs 0` is a measurement; nothing printed is not.** `puttwo` and `examine` print `0 vs 0` because both files
-   carried the field and the event did not happen. An arm file from before AUDIT 34.262 prints no column at all, which
+   carried the field and the event did not happen. An arm file from before the audit record 34.262 prints no column at all, which
    is the same distinction `dropped` already makes with `not counted`.
 4. **A counter about the reader cannot be evidence about the pack.** `recovered` counts replies shaped *thought, then
    command*: the reference channel **drops** those (−9.85 pp, R183), the `any-line` channel executes them (+0.0 pp,
@@ -5673,7 +5875,7 @@ for a file written before the field existed — a zero there is not a measuremen
 
 **A fire happens on every thought, not only in loops.** 826 fires is 3.01 a game, because that is how often the model
 narrates; it is 20% of turns, not 90%. So do not register a count of fires as if it were a rate over the rare event the
-guard is aimed at (AUDIT 34.275), and do read the effect where it shows: thoughts a game **4.96 → 3.01**, heavy games
+guard is aimed at (the audit record 34.275), and do read the effect where it shows: thoughts a game **4.96 → 3.01**, heavy games
 **10 → 2**, and eight of the ten losses recovered at one to four thoughts.
 
 Cost is not a concern: the arm's **total prompt is 1.03% smaller** than the unguarded arm's (533 fewer thought turns
@@ -5769,7 +5971,7 @@ python eval/drivers/alfworld/agent.py \
 The arm's label becomes `always-in@kind+anyline+guard+ledger`, and each episode carries `ledger: true`, `ledger_fires`
 and `ledger_chars`. **Read `ledger_fires` beside `invalid_actions`**: in this corpus the two are equal in every game ever
 run (413 = 413 and 479 = 479 over 822 armed games), because the admissible set at a state is the set of commands that do
-something — so the line is an admissibility hint in practice, whatever the two-trigger docstring says (AUDIT 34.284). A join that puts that label beside `always-in@kind+anyline+guard` needs one declaration:
+something — so the line is an admissibility hint in practice, whatever the two-trigger docstring says (the audit record 34.284). A join that puts that label beside `always-in@kind+anyline+guard` needs one declaration:
 
 ```bash
 python eval/drivers/alfworld/aggregate.py \
@@ -5828,7 +6030,7 @@ independent draws of this size can only see a 3.74 pp effect at 80% power. So:
 
 ### 32.37 `--state-admissible`: the third renderer, and the instrument that prices it
 
-AUDIT 34.284 read R191 and R193 together and found that `ledger_fires` equals `invalid_actions` in **every** one of 822
+the audit record 34.284 read R191 and R193 together and found that `ledger_fires` equals `invalid_actions` in **every** one of 822
 armed games: each line the state family ever sent answered a command the world had refused, and the worst games are 42,
 35 and 27 consecutive refused commands. The list of what has been tried is one remove from what would help, so R194's
 renderer names the other set:
@@ -5881,7 +6083,7 @@ line was rendered from is `commands[:index + 1]`.
 **Why they exist.** The next question this lane has to answer is whether a line that names the *cycle* — the repeated
 pair of commands, not the last three — would fire on games the current renderers leave alone. That question needs the
 commands, and the artefacts had none; answering it from a fresh dispatch would have cost a round for a question that is
-¥0.00 to ask offline once the record exists (AUDIT 34.285).
+¥0.00 to ask offline once the record exists (the audit record 34.285).
 
 **How to read them.** Nothing in the score depends on them, and an arm with no renderer still records both (`fire_turns`
 is empty). Two checks are worth running on any slice:
@@ -7037,7 +7239,7 @@ material, to be registered rather than merged quietly.
 > 86 — the census as it stood when R214 was *registered*, before two parser filters and one reverted fold landed.
 > The code never produced those numbers again and the gate's bounds were wide enough to accept both, so for one
 > round the documentation and the artefact disagreed and nothing failed. R215 pins the gate to the measured values
-> (AUDIT 34.223) and this is the sentence that was wrong. If you quote a census, re-run it.
+> (the audit record 34.223) and this is the sentence that was wrong. If you quote a census, re-run it.
 
 One habit, unchanged from §32.69 and now cheaper to keep: **read the floor before the delta.** A 114-task grid
 resolves about nine points; the registration's bar is ten. An effect of five points on this grid is not a small
@@ -7492,7 +7694,7 @@ that catches almost everyone first.
 **The trap: the saved transcript is the conversation, not the prompt.** A finished episode's document holds the user's
 turns, the assistant's turns and the tool results. It does **not** hold the system prompt, and it does not hold your
 memory block — at either placement, in any of the four documents this project has measured (0 occurrences of the tag
-over 456 episodes and 30 MB; AUDIT 34.262). So a reader that counts block characters in the transcript returns zero,
+over 456 episodes and 30 MB; the audit record 34.262). So a reader that counts block characters in the transcript returns zero,
 and the zero is a fact about the document, not about your memory.
 
 **The repair: record it where it is made.** The driver keeps one record an episode:
@@ -13102,7 +13304,7 @@ fail closed when a paired interval is missing. Run
 recompute the table and the twelve-episode conflict-reversal / context-refusal replay.
 
 
-## 15. Installing the published package, and what ships in it (R470)
+## 33. Installing the published package, and what ships in it (R470)
 
 `npm install @agentix-e/microglia` (or the equivalent command of another package manager) installs `dist` only: the manifest,
 the README and the MIT licence. Every subpath listed in section 1 resolves inside the tarball; the
@@ -13122,17 +13324,7 @@ Release notes for 0.3.0 are in `CHANGELOG.md`; the structural host surface from 
 unchanged across 0.x and any change to it is called out there first.
 
 
-What does a memory block that hurts look like? `eval:alfworld-negative-effect` answers from recorded
-arms at zero cost: a wholly wrong block or a block of irrelevant text harms 17-22% of games, while
-appending up to thirteen zero-vote wrong rules to a corroborated block harms under 5% and does not
-grow with the count. Filtering entries to those with at least one vote removes the harm while keeping
-the clean block's gain; silencing the whole store when one entry is uncorroborated throws that gain
-away; matching a block to a task kind by word overlap both blocks the clean block too often and lets
-poison through. In practice: keep corroborated entries, drop uncorroborated ones, and do not use
-lexical overlap as the gate.
-
-
-## 16. Measuring memory gains inside a host repository (R474)
+## 34. Measuring memory gains inside a host repository (R474)
 
 When you want to know what microglia adds to a host pipeline, the evaluation belongs in the memory
 repository and the host is an input, not the subject:

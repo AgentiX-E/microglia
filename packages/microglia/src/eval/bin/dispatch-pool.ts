@@ -46,7 +46,7 @@ for (const entry of SPEC.split(',')) {
   const row = dispatchRowOf(label, JSON.parse(readFileSync(path, 'utf8')));
   if (row === undefined) {
     // The refusal names the field, because a dropped dispatch is a selection and this record has paid for
-    // silent selections (AUDIT 34.164).
+    // silent selections (the audit record 34.164).
     process.stderr.write(
       `[dispatch-pool] ${label} (${path}) carries no readable metrics.pass4 / metrics.tasks / metrics.k, so it ` +
         'cannot be pooled; an artefact without `k` predates the field and its k cannot be inferred from a name\n',

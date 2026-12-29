@@ -11,7 +11,7 @@ gates: V69,V70,V71
 
 ## Why this file exists
 
-`AUDIT` §25.7 has carried an open item since R30: *`eval:power` audits whole-artefact deltas, and an arm
+the audit record §25.7 has carried an open item since R30: *`eval:power` audits whole-artefact deltas, and an arm
 inside an artefact is not a row.* Twenty artefacts were audited; the record's claims are not twenty. They
 are the ninety-eight arm rows inside those artefacts — `values` at +1.17pp, `linked` at −9.26pp,
 `full-one` at −0.20pp, `full-lexicon` at −0.59pp, four separate `full-verified` readings — and not one of

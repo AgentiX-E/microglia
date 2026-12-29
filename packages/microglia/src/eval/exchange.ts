@@ -152,7 +152,7 @@ export function exchangeCensusOf(
   // statistic that is undefined on every draw. `assertRows` has already refused the first, and the delta
   // is finite on every non-empty sample, so the second cannot occur. The invariant is asserted in the
   // type rather than tested as a branch no input reaches — the rule this repository applies to the four
-  // unreachable branches it still counts (TECH-DESIGN §13.6).
+  // unreachable branches it still counts (the design record §13.6).
   const deltaInterval = clusterBootstrapStatistic(
     rows,
     (row) => row.cluster,
@@ -398,7 +398,7 @@ export function exchangeCensus(
 ): ExchangeCensusSet {
   return {
     id: 'poc-exchange-census',
-    registered: 'ROADMAP.md §R157',
+    registered: 'R157 (pre-registered)',
     resamples,
     seed: 12345,
     rule: CENSUS_RULE,

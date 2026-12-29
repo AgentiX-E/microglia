@@ -17,7 +17,7 @@ recallFloor: 0.01
 `0.01` rung retains `1438` pairs in `1069` packs and empties `414` packs.
 All eight structural predictions held, the three reconciliation identities
 held, all six refutations stayed clear, and `U3_ELIGIBLE` was true. The
-head-still rule of `AUDIT` section 34.21 is lifted on that reading.
+head-still rule of the audit record section 34.21 is lifted on that reading.
 
 This is the first arm that **acts** on a use-side measurement. The treatment is
 exactly one number: `buildPack`'s `minCoverage` at the recall facade changes

@@ -28,7 +28,7 @@ const RESULT_DIR =
 const SOURCE_ROOT = process.env['POC_ALFWORLD_SUBMISSION_SOURCE_ROOT'] ?? '';
 const RECORD_NAME = 'poc-alfworld-submission';
 const MATRIX = 'eval/results/poc-public-matrix-r324.json';
-const AUDIT = 'eval/results/history/alfworld-audit-r324.json';
+const AUDIT_PATH = 'eval/results/history/alfworld-audit-r324.json';
 
 function fail(message: string): never {
   process.stderr.write(`[alfworld-submission] ${message}\n`);
@@ -68,7 +68,7 @@ function sourceOf(path: string, kind: SubmissionSource['kind']): SubmissionSourc
 
 function inputFor(name: string): AlfworldSubmissionInput {
   const matrixText = readText(MATRIX);
-  const auditText = readText(AUDIT);
+  const auditText = readText(AUDIT_PATH);
   let matrix: unknown;
   let audit: unknown;
   try {
@@ -79,14 +79,14 @@ function inputFor(name: string): AlfworldSubmissionInput {
   try {
     audit = JSON.parse(auditText);
   } catch (error) {
-    fail(`'${AUDIT}' is not JSON: ${String(error).slice(0, 160)}`);
+    fail(`'${AUDIT_PATH}' is not JSON: ${String(error).slice(0, 160)}`);
   }
   return {
     id: name,
     command: `pnpm eval:alfworld-submission -- --record ${name} --write`,
-    sources: [sourceOf(MATRIX, 'public-matrix'), sourceOf(AUDIT, 'audit')],
+    sources: [sourceOf(MATRIX, 'public-matrix'), sourceOf(AUDIT_PATH, 'audit')],
     matrix: asObject(matrix, MATRIX) as unknown as AlfworldSubmissionInput['matrix'],
-    audit: asObject(audit, AUDIT) as unknown as AlfworldSubmissionInput['audit'],
+    audit: asObject(audit, AUDIT_PATH) as unknown as AlfworldSubmissionInput['audit'],
   };
 }
 

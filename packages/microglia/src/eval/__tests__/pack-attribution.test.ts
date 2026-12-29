@@ -576,7 +576,7 @@ describe('attributionCensus', () => {
       },
     ]);
     expect(census.id).toBe('poc-pack-attribution');
-    expect(census.registered).toBe('ROADMAP.md §R159');
+    expect(census.registered).toBe('R159 (pre-registered)');
     expect(census.sources).toHaveLength(1);
     expect(census.sources[0]?.n).toBe(2);
     expect(census.sources[0]?.clusters).toBe(1);

@@ -380,7 +380,7 @@ const PACK_ENV = guidanceEnvOf(SERVE_BODY);
  * paired dispatch we pass it explicitly so common random numbers are an
  * attested property of the run rather than an accident of a Python default.
  * `Var(A - B) = 2 * sigma^2 * (1 - rho)` is why two dispatches of one
- * configuration are never a paired comparison (AUDIT 34.36).
+ * configuration are never a paired comparison (the audit record 34.36).
  */
 const PAIR_SEED = Number(process.env["TAU_EVAL_SEED"] ?? 300) || 300;
 const DISPATCH_ID = process.env["GITHUB_RUN_ID"] ?? "";

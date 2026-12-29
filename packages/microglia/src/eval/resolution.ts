@@ -3,7 +3,7 @@
  *
  * `power.ts` audits *artefacts*: one row per committed run, its memory contrast, and the smallest
  * delta the run could have detected. That audit has a hole with a name — an arm inside an artefact
- * is not a row (`AUDIT` §25.7) — and the hole is where most of this project's claims live. `values`
+ * is not a row (the audit record §25.7) — and the hole is where most of this project's claims live. `values`
  * at +1.17pp, `linked` at −9.26pp, `full-one` at −0.20pp, `full-lexicon` at −0.59pp, the four
  * `full-verified` readings: every one of them is an arm, none of them is an artefact, and none of
  * them was ever put beside its own resolution. A reader could therefore not tell a finding from a
@@ -79,7 +79,7 @@ export type ArmReading = {
  *
  * The reconciliation is not a formality. A row whose printed delta is not `(helped − harmed) / n`
  * is a row whose two halves came from different questions, which this record has produced before
- * (`AUDIT` §34.9) and which no gate downstream would catch — the delta would simply be a number
+ * (the audit record §34.9) and which no gate downstream would catch — the delta would simply be a number
  * about a population nobody ran. The check is exact to a thousandth of a point because all three
  * inputs are integers and the quotient is the only source of rounding.
  */

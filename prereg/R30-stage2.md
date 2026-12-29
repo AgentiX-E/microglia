@@ -13,7 +13,7 @@ gates: V1,V2,V3,V4,V5,V6,V7,V8,V12,V32,V44,V48
 
 Every estimate this record has of its own memory mechanism was formed and measured on the same 1,534
 questions. That is not a flaw anyone can fix by being more careful: the hypothesis *is* the corpus.
-`ROADMAP.md` §R30 registered the consequence plainly — the read-time gate is worth +0.98pp on dev,
+registration R30 registered the consequence plainly — the read-time gate is worth +0.98pp on dev,
 its interval excludes zero, it survives eleven leave-one-database-out refits, a permutation null of
 random discards (p = 0.0002) and a balanced split-half, and **none of that is an out-of-sample
 test**, because both halves of every one of those readings were in the corpus the hypothesis came

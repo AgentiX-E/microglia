@@ -3,8 +3,8 @@
 
 The Node side has had a threshold since the first round: `pnpm test` fails below it. The Python drivers had a
 *number* in the reports and no gate under it — every python step in `ci.yml` ran the suites and printed their
-output, so a module could lose coverage in a refactor and the build would stay green. The figure in `AUDIT.md`
-was therefore a measurement rather than a requirement, which is the difference this script removes.
+output, so a module could lose coverage in a refactor and the build would stay green. The figure in the
+report was therefore a measurement rather than a requirement, which is the difference this script removes.
 
 Two rules, and both are needed:
 

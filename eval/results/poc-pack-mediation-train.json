@@ -3,7 +3,7 @@
   "title": "Where the imported name came from: the pack, the schema, or a statement that never ran",
   "source": "eval/results/poc-sota-bird-train.json",
   "sourceGeneratedAt": "2026-11-01T11:25:28.756Z",
-  "registered": "ROADMAP.md §R31-precondition",
+  "registered": "R31-precondition (pre-registered)",
   "corpus": {
     "cases": 7000,
     "importing": 548,

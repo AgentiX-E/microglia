@@ -314,7 +314,7 @@ export type Tau2Raw = {
      * the artefact had no field that could say whether the provider refused, the reply failed to
      * parse, or a timeout fired — three causes with three different fixes, all reported as one
      * number. The reasons were already collected in `faults()` and reached nothing that survives
-     * the process, which is the defect AUDIT 34.100 names one layer up.
+     * the process, which is the defect the audit record 34.100 names one layer up.
      */
     readonly llmFailedReasons?: Readonly<Record<string, number>>;
     /**
@@ -1197,7 +1197,7 @@ export function armRecordFromDriver(
     // requests was described by a mean and never by a distribution.
     served: servedCensus(observations),
     // The seven-field census commits one scalar about coverage. U3's floor must be
-    // computed from a committed histogram BEFORE its own dispatch (AUDIT 34.22), so
+    // computed from a committed histogram BEFORE its own dispatch (the audit record 34.22), so
     // reduce the SAME facade observations to the retention curve here, while they
     // still exist in this process. The medians ride inside that block for the same
     // reason.

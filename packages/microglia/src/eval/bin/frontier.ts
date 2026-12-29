@@ -131,7 +131,7 @@ const generous = bands[0] as (typeof bands)[number];
 //    questions that were licensed and silent.
 //
 // Neither was true. `lexiconByDomain.get(row.db_id)` in the lane is the scope, and a reading that
-// does not apply it is measuring a store nobody built. This is `AUDIT` §34.9's defect in a new place:
+// does not apply it is measuring a store nobody built. This is the audit record §34.9's defect in a new place:
 // a correct computation about the wrong population, found by its own two columns disagreeing.
 const storeTerms = new Map<string, Set<string>>();
 const armTerms = new Set<string>();

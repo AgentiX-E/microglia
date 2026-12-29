@@ -258,7 +258,7 @@ gain to be at most 70% of the discovery gain; the discovery gain is −0.19pp, s
 and a *better* confirmation half is recorded as a failure. The prediction was written for a positive
 effect and there was none. It is left refuted rather than repaired, because the meaningful content —
 that a rule selected in-sample loses most of its value out of sample — has nothing to test when no
-rule had value to lose. AUDIT §32.2 records both this and the tolerance defect below as one family.
+rule had value to lose. The audit record §32.2 records both this and the tolerance defect below as one family.
 
 **The ceiling is what closes the shape.** Admission puts 2.67pp above the memory and the whole
 registered family — five gates, 30 points, thresholds swept over six quantiles each — reaches +0.11pp
@@ -289,7 +289,7 @@ questions and the net over it has a sampling error of roughly ±0.26pp, so the w
 was inside the noise when it failed. The criterion is now **the expected value must lie inside the
 reading's own clustered interval** — the instrument this repository uses everywhere else — and the
 numbers are published both ways: the registered form fails on one of six points, the amended form passes
-on six of six. This is the same defect as AUDIT §31.2, a threshold written without doing the arithmetic
+on six of six. This is the same defect as the audit record §31.2, a threshold written without doing the arithmetic
 that decides whether it can be reached, and it was written in the same week.
 
 **Amendment 2 — the precision bar is not a property of a gate.** §"What the gate has to do" derives
@@ -306,4 +306,4 @@ them. The corpus has 424. The bar was therefore unreachable in the same way R33'
 same week, by the same hand, and the implementation silently used 150 instead — a divergence between
 registration and code that `protocol` would have caught had the two been files. It is recorded rather
 than quietly corrected: as registered, P1 fails on a number no split could produce; as amended to 150,
-it holds at 208 and 216. AUDIT §32.2 names the three instances together.
+it holds at 208 and 216. The audit record §32.2 names the three instances together.

@@ -61,7 +61,7 @@ Two things are wrong with that reading and neither is the treatment.
 - **`memory.injectedChars`** — the length of the message that is actually injected, recorded where the
   injection happens. Subtracted from the system column, it says how much of the growth is the pack's
   carriage rather than its text.
-- **`residual_tokens_per_call`** stays defined against the prompt (AUDIT 34.172): as shipped in R135 it was
+- **`residual_tokens_per_call`** stays defined against the prompt (the audit record 34.172): as shipped in R135 it was
   a residual of the uncached column and therefore inherited the whole premium — 1409.7 against the
   reference's 179.5, which is 99.7% of a premium that is 45% prompt and 45% cache.
 

@@ -1,8 +1,8 @@
 # Architecture
 
 This document explains how the three packages fit together, why the module boundaries inside `core`
-are where they are, and what each layer is allowed to know. It is the high-level view; the internal technical design (in
-the `microglia-docs` repository) carries the normative algorithms and the evidence.
+are where they are, and what each layer is allowed to know. It is the high-level view; the code comments and the committed evidence records in this
+repository carry the normative algorithms and the evidence.
 
 ## 1. The shape in one picture
 
@@ -205,7 +205,7 @@ its units after its readout.
 ### 2.5 `capture` is the only stateful facade
 
 `Microglia` holds configuration, a clock, and a random source. A `RunHandle` holds one run. Nothing
-else is stateful, which is why the study can run nine arms in parallel in one process.
+else is stateful, which is why the study can run its ten arms in parallel in one process.
 
 ### 2.6 `nl2charts` is a pack, not a special case
 
@@ -801,10 +801,10 @@ projects a knowledge item through the adapter and compares the result against wh
 produces — and it stays because that comparison is the only evidence that the structural copy of
 `MemoryValue` is still accurate.
 
-What is deliberately absent: the whitepaper, the technical design, the roadmap, the audit and the
-progress log. Those describe the *project* rather than the library, they are written for an audience
-that is not a host developer, and they live in `microglia-docs`. `pnpm audit:repo` fails the build if
-one of them drifts back.
+What is deliberately absent: project-level narratives such as a whitepaper, a technical design, a
+roadmap, an audit log or a progress log. Those describe the *project* rather than the library and are
+written for an audience that is not a host developer. `pnpm audit:repo` fails the build if one of
+them drifts back into the repository.
 
 ### 8.4 What a rule did to the query, and why the corpus already holds it
 
@@ -833,7 +833,7 @@ The mechanism it isolates is narrow and worth stating plainly, because it is the
 times as often as it helps one.** 35.71% of already-correct queries in that group were broken, against 4.56% in
 the rest of the corpus, and the repair rate was flat. The whole accounting, and the two reasons the filter is
 measured rather than shipped, are in `README.md` §"On a public benchmark, the prefix form is worth less than
-nothing" and in the docs repository's `PROGRESS.md` §140.
+nothing".
 
 ### 8.5 Where the imported name came from, and why the answer moved the claim
 
@@ -1257,8 +1257,7 @@ the block changed on at least seven tenths of them) and `V63-assignment-reproduc
 agrees with the lane's own `arm_pairs` entry to a hundredth of a point on the delta and exactly on both
 discordant counts). Both are emitted by this module rather than by a dispatch, which has one consequence
 worth knowing when you read a registration: `prereg/R36-pack-assignment.md` names the lane's thirteen gates
-in its header, not these two, because that field states what the round's dispatch emits — see `AUDIT`
-§34.7 for the push that caught the difference. `pnpm eval:pack-assign` recomputes the artefact from the committed run and the workflow
+in its header, not these two, because that field states what the round's dispatch emits — see the audit record §34.7 for the push that caught the difference. `pnpm eval:pack-assign` recomputes the artefact from the committed run and the workflow
 asserts thirty-two of its fields on every push; the module is at 100% on all four coverage dimensions.
 
 **What it changes about the product statement.** Both remaining levers were designs. One of them — how many
@@ -1415,7 +1414,7 @@ asserts sixteen fields of the reading on every push.
 could have detected. Twenty artefacts is twenty answers, and the record's claims are not twenty — they are
 the **ninety-eight arm rows** inside those artefacts. `values` at +1.17pp, `linked` at −9.26pp, `full-one`
 at −0.20pp, `full-lexicon` at −0.59pp: every one is an arm, none is an artefact, and none had ever been put
-beside its own resolution. `AUDIT` §25.7 carried the gap on a schema question — *is an arm an artefact?*
+beside its own resolution. The audit record §25.7 carried the gap on a schema question — *is an arm an artefact?*
 
 **The answer is no, and an arm does not need to be one.** An artefact is the unit the validity gates
 certify: one dataset, one fold partition, one call budget, one set of vetted outcomes. An arm is a column of
@@ -1856,7 +1855,7 @@ correlation pairing exists to exploit (`1 − (5.36/6.47)² = 0.31` from the two
 **The rule.** A variance is estimated from the design that produced the number it is quoted beside. Quoting the
 unpaired SD of two independent arm means (6.47pp) against the paired SE of one dispatch (5.36pp) compares two
 designs and reads the difference as a defect; this record made that comparison once and retracted it
-(`AUDIT 34.192`, and the user guide's §31.3 carries the arithmetic). What the second dispatch is worth is the
+(`the audit record 34.192`, and the user guide's §31.3 carries the arithmetic). What the second dispatch is worth is the
 check, and the check is cheap: $0.13 of off-peak inference against an interval every later reading is priced
 with.
 
@@ -1868,7 +1867,7 @@ The two are not interchangeable levers: `n` shrinks both terms by `√n`, while 
 `crossFitPool` asks each fold for three things: its per-task outcomes, the half its store learned from, and the
 treatment identity. Two of the three cannot exist on a reference arm — it learns nothing (`train: []`) and it
 serves nothing (no unit, form, scope or knobs) — so a guard that demanded them twice refused every pair artefact
-this lane had written (`AUDIT 34.191`). The pool is still right to refuse a fold that cannot state its learning
+this lane had written (`the audit record 34.191`). The pool is still right to refuse a fold that cannot state its learning
 half; what changed is that the statement now comes from a **composition step** rather than from a guard's
 assumption.
 
@@ -1927,7 +1926,7 @@ one of which bounded how far each item travelled, are two experiments. The compo
 the carry rule allows for other fields — it *refuses* a fold that states a policy beside one that is silent, because
 everywhere else silence means "this artefact predates the field", and here silence means "this arm did not bound
 anything". Carrying it would convert an unbounded fold into a bounded one on the strength of a header it never
-carried, which is the mistake `AUDIT 34.191` records one layer up.
+carried, which is the mistake `the audit record 34.191` records one layer up.
 
 The cap itself is deliberately **not** part of the contract. `serveRotation: fair-share` names a policy and the
 driver resolves `ceil(requests / servable)` from the store the run actually built, because a constant in a header
@@ -2128,7 +2127,7 @@ census (`l4-projection-complete`) and the arm's serving policy against its pack 
 recomputation can only confirm them. The repair is an **allow-list** of three rows whose every input is a field
 of the file, a `preserved` list that names what was not re-graded and why, and a fourth rule: a row graded under a
 `TAU_BAND` is preserved too, because the band came through the environment and survives only in the row's own
-sentence (AUDIT 34.128). A block-list would have been wrong in the other direction — every row added later would
+sentence (the audit record 34.128). A block-list would have been wrong in the other direction — every row added later would
 be recomputed by default.
 
 **What the correction buys, in one line.** On the published fold the memory arm's `pass^1` of 0.925 is a
@@ -2833,7 +2832,7 @@ There is a fourth consequence, and it is the reason the field is worth its twelv
 R185 records no bank, and the join treats that as a value rather than as a default.** A label that mixes a pre-R185
 slice with a post-R185 one spans `""` and a digest, which is refused — because the reader cannot prove the two slices
 rendered the same prompt, and this lane has published one reading from a join it had not checked was homogeneous
-(AUDIT 34.251).
+(the audit record 34.251).
 
 ### 8.48 Scope is the unit a memory is paid in, and the gate is how it is expressed
 
@@ -2852,7 +2851,7 @@ design facts follow, and both are asserted in `test_banks.py` rather than assume
 2. **The pack a game read is per game, the bank a pass was handed is per pass.** Under a gate one artefact carries
    several packs — that is what `pack_digest` records — while `bank_digest` stays one value per run, which is the field a
    join groups on. Collapsing the two would make the join refuse a gated round, which is exactly what the first draft of
-   the guard did (AUDIT 34.266).
+   the guard did (the audit record 34.266).
 
 The product-level reading is the one the roadmap has been building toward since R174.2: **a store as wide as the corpus
 and a pack as narrow as one line** is not a compression trick, it is the difference between a memory that transfers and a
@@ -2997,7 +2996,7 @@ command every time it is asked — and the effect clause is a separate number: t
    wrong denominator for a cost that is paid per episode.
 2. **A count of fires is not a rate over the event the guard targets.** Fires happen once per thought (3.01 a game,
    20% of turns), while the loop is 1.34% of *games*. The registration's band of 20–120 fires was the game rate applied
-   to turns, and no arm could have met it (AUDIT 34.275).
+   to turns, and no arm could have met it (the audit record 34.275).
 3. **The remaining losses change family.** All four games the guard lost ended at the 50-step cap with fewer thoughts
    than the control: they are search failures, and the guard spends the turns it saves on a world that does not contain
    the object. The format channel took the parser's refusals (8.45), the guard took the loop, and search is what is left
@@ -3048,7 +3047,7 @@ both are the same event from the model's side, and neither is reachable by a sen
 that *do* something, so a refused command also returns `Nothing happens.`; over 822 armed games `ledger_fires` equals
 `invalid_actions` exactly (413/413 and 479/479) and the admitted-but-ineffective branch never fired once. That makes the
 renderer an **admissibility repair**: what it tells the model is that the object it just named does not exist here, and
-that is the failure the tail games are made of (AUDIT 34.284).
+that is the failure the tail games are made of (the audit record 34.284).
 
 **The history already exists, so the treatment is a renderer.** `run_episode` holds `actions`, in order, for every command
 the episode handed the world. `ledger_line()` takes the last three, drops repeats, and returns one line:
@@ -3094,7 +3093,7 @@ negative; the state family's version is the plain list of §8.54, with its 40-li
 Every pool number this record published before R192 was **one draw** of one arm on one 274-game pool, and the lane had
 never drawn the same arm twice on purpose. R192 drew it five times. The arm, the bank, the pack, the channel, the cap and
 the guard state were held fixed; only the sampling moved, because the model re-samples even at prompts it has already
-answered (AUDIT 34.280 measured that inside a single round).
+answered (the audit record 34.280 measured that inside a single round).
 
 | | pooled | unseen 134 | seen 140 | lines sent |
 | --- | --- | --- | --- | --- |
@@ -3115,7 +3114,7 @@ Three consequences are now architecture rather than commentary.
 
 ### 8.56 The third renderer: what the world admits, and an instrument that exists because an estimate did not
 
-R191's line and R193's counted line are two renderings of the same state — what the episode has tried. AUDIT 34.284
+R191's line and R193's counted line are two renderings of the same state — what the episode has tried. The audit record 34.284
 measured what that state was ever *about*: across 822 armed games `ledger_fires` equals `invalid_actions` exactly
 (413/413, 479/479), because the admissible set in this corpus is the set of commands that do something. The renderer was
 an admissibility repair all along, and the repair it never attempted is to name **the set that works**.
@@ -3133,7 +3132,7 @@ with the other renderers, because it is the same event measured the same way.
 
 **The instrument is part of the design, not an afterthought.** `admissible_mean`, `admissible_max` and
 `admissible_sample` are per-episode fields, and the join refuses an armed episode without them. The reason is a specific
-failure this lane has now made twice: a price that was never a written-down multiplication (AUDIT 34.282). The line's
+failure this lane has now made twice: a price that was never a written-down multiplication (the audit record 34.282). The line's
 cost is a function of the size of the admissible set, which had never been recorded, so the round could not be priced from
 artefacts already paid for. A field costs nothing; a wrong estimate cost R193 half its registered budget in the other
 direction and R192 a day of dispatch arithmetic.
@@ -3148,7 +3147,7 @@ the world refused and the ones the parser dropped — and `fire_turns`, the inde
 cost no call and no prompt character; the only cost is bytes (about 1.5 KB per 50-turn episode). The reason is that the
 artefacts kept a *consequence* of the history (a fire count, a character total) and never the history itself, so the
 question the next round needs — *would a line that named a cycle have fired where the list did not?* — could not be
-answered from 822 games already paid for, and had to become an instrument (AUDIT 34.285).
+answered from 822 games already paid for, and had to become an instrument (the audit record 34.285).
 
 `commands` is `attempted` rather than `actions`: the difference is the parser-dropped commands, which never reached the
 world and are still part of what the model tried. The invariant `len(commands) == actions + refused_actions` is asserted in
@@ -3157,7 +3156,7 @@ renderer it exists to explain.
 
 **The example.** R194's rule was "the shortest command sharing the refused verb, else the world's first". In 248 firing
 games it produced `help` **220 times (88.7%)**, another meta command once, a movement command 26 times, and a command with
-a task verb **once** (AUDIT 34.286) — because `help` is four characters and textworld lists it first, so both branches
+a task verb **once** (the audit record 34.286) — because `help` is four characters and textworld lists it first, so both branches
 pointed at it whenever the refused verb was absent from the set, which is exactly the turn the renderer answers.
 
 R195's rule is structural: **the example must carry a task verb** (`take`, `put`, `clean`, `heat`, `cool`, `examine`),
@@ -3189,7 +3188,7 @@ error.
 already-accepted command) in 136 games and 18 are retries — a command refused at a distance and accepted after walking
 over, which is progress rather than a cycle. Only **3 of the 8 losses** carry a loop; five end at 49–50 commands with no
 repetition at all. The mechanism's ceiling is therefore +3 games = **1.09
-pp** against a paired **mde of 2.29 pp**, so the dispatch it was built to justify was not bought (AUDIT 34.288). The
+pp** against a paired **mde of 2.29 pp**, so the dispatch it was built to justify was not bought (the audit record 34.288). The
 reader is the lane's first **ceiling instrument**: it prices a treatment before the treatment is paid for, in the same way
 `score_bank.py` prices a bank and `--state-admissible`'s instrument priced a line.
 
@@ -4978,7 +4977,7 @@ because it cost a round to learn: **the benchmark saves the conversation, not th
 user's turns, the agent's turns and the tool results; the system prompt, the adapter's preamble and the memory block
 are composed into the request and never written down. Measured over four documents and 456 paid episodes, at both
 placements this project ships: **zero occurrences of the block's tag, and zero system messages of any kind**
-(AUDIT 34.262).
+(the audit record 34.262).
 
 So the quantity is recorded where it is made, and the architecture of that recording is three small decisions:
 
@@ -4986,7 +4985,7 @@ So the quantity is recorded where it is made, and the architecture of that recor
 prompt carried a body, and which request text it opened for — three lists appended at one site. The dose joins them
 there, so the four lists cannot drift apart, and the invariant
 `records == boundary texts == episode starts` is a property of one function rather than a convention four call sites
-have to remember (AUDIT 34.264 shows what happens when one of them forgets).
+have to remember (the audit record 34.264 shows what happens when one of them forgets).
 
 **2. Two numbers instead of one, and the difference is the price.** The record keeps the characters **served** (what
 the model read, summed over every turn) apart from the characters **carried** (what had to be written into the prompt):
@@ -5014,7 +5013,7 @@ there — an instrument that reports an effect where the dose is identically zer
 
 **4. The close-turn subset is a column, not an adjective.** "The pairs whose turn counts are close" is the decisive
 quantity, and for one round it existed only in prose — the reader printed the gap summarised over *all* pairs and
-computed no subset, so the decisive number did not exist while two documents said it did (AUDIT 34.267). It is now
+computed no subset, so the decisive number did not exist while two documents said it did (the audit record 34.267). It is now
 `closeTurnPairs` with its own pass counts, its own exact sign test and its tie count, and the one-turn tolerance is
 measured rather than preferred: on the only arm that ran four attempts at each of 114 tasks, 684 within-task pairs put
 the length gap at median 1 turn, with 27.3% tied and 60.2% within one. That measurement also prices the round's
@@ -5041,7 +5040,7 @@ single number cannot show that.
 instrument uses is computed by walking the messages and stopping at the first tool call outside the identity family;
 the test re-reads a transcript truncated at that point and asserts the observable set is identical. The first version
 of the field list included the episode's total tool-call count, which the truncation test caught — an observable that
-reads the trajectory is an oracle wearing a covariate's clothes (AUDIT 34.306).
+reads the trajectory is an oracle wearing a covariate's clothes (the audit record 34.306).
 
 **3. A screen needs a split, and a split needs a floor.** Hundreds of cuts over one grid always contain one that looks
 good, so a cut is chosen on half the tasks and judged on the other, with its own pair floor on the held-out half. The
@@ -5084,7 +5083,7 @@ row on the board can make, because none of them prints a resolution.
 resolve and the largest effect its mechanism can produce. The ceiling is computed generously — every task the mechanism
 could reach, and the full size of the strongest published result — so failing the test means the round cannot succeed
 even under assumptions chosen to favour it. Two rounds failed it this month: one because its ceiling was two thirds of
-the floor, one because its price was 85% above its label once the attempts were counted properly (AUDIT 34.311, 34.312).
+the floor, one because its price was 85% above its label once the attempts were counted properly (the audit record 34.311, 34.312).
 
 ### 8.102 The reveal channel: what a serving decision may read, and where the prefix ends
 
@@ -5477,7 +5476,7 @@ not a display budget). The ask source is the product's too. What is **not** mode
 block is the top eight of a recall query (`anchoring: lexical`), and the instrument's block is a deterministic list in
 statement order. The gap is bounded by the round's own numbers — 2.41 items a call on the contract board against a limit
 of 8 leaves a ranker nothing to choose, 8.10 on the clause board leaves it something — so these readings are exact for
-the shipped configuration and a **lower bound** for the clause rule (AUDIT 34.330).
+the shipped configuration and a **lower bound** for the clause rule (the audit record 34.330).
 
 **What a product should take from it.** Three things, none of which moves the shipped default on its own. The rendering
 is not the bottleneck: at the cap, the clause rule shows 95.1% of the graded work, so its accuracy advantage is
@@ -5737,7 +5736,7 @@ exactly what the block should show. Only the first half is a defect, and it has 
 the board settles an ask only when the write touches a **record the episode opened**, so a successful call to an
 order the episode never looked up settles nothing and the ask stands. The rate is right, the unit was a family where
 the model reads an ask, and publishing the 11.4% would have been the fifth time this repository took a margin from
-the wrong quantity (AUDIT 34.332, 34.336).
+the wrong quantity (the audit record 34.332, 34.336).
 
 **What the fix needs, and it is the same thing the measurement needs.** Both the unsettled half and an ask-level
 measure require a binding from an ask's words to the identifiers a write carries — the product lookups in a
@@ -5794,7 +5793,7 @@ cause was real; the number was the **distance between two settlement rules**, no
 — the instrument — settles a receipt against an ask of its family only if the episode had *opened* the record it
 touched, and `goal_board` — the renderer the model reads — settles by product name, free-text value, or (now) record
 id. They disagree on 133 of 4,968 item-moments in this grid, every one of them inside a family. A count over families
-cannot see an attribution difference, so the whole distance was published as defect. AUDIT 34.339 records the
+cannot see an attribution difference, so the whole distance was published as defect. The audit record 34.339 records the
 refutation; the served column in `eval/tools/memory_traps.py` exists so the two can never be quoted as one again.
 
 **What was still split, and is now closed.** The two rules were two implementations: the reader's `moment` and the
@@ -7701,7 +7700,7 @@ had their own walk over the production tree. R305 added a `ui` layer, taught the
 forgot the test — so the README table (checked against the test's walk) and the ledger (written by the
 command's walk) disagreed about a layer that existed in both. The fix is one walk, `eval/sources.ts`, that
 both import: **a second walk is a second answer**, and the two diverge on exactly the commit that changes
-the tree. Two smaller ones are recorded in `AUDIT`: the bundled-line counter subtracts one and reports three
+the tree. Two smaller ones are recorded in the audit record: the bundled-line counter subtracts one and reports three
 against four, and a `TEXT_MESSAGE_END` for a message that is not the open one used to close the open one.
 
 **What the round does not claim.** No rendered pixels: the tree is where this package's job ends, and both

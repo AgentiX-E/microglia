@@ -26,7 +26,7 @@
  * control, and the control is the entire point: the arm has to be able to run *this* algorithm before
  * a different one can be credited with anything.
  *
- * Not registered in `ROADMAP.md` as a prediction. It measures a competitor rather than this project,
+ * Not registered in the registration log as a prediction. It measures a competitor rather than this project,
  * and a prediction about somebody else's code is a prediction this repository cannot refute.
  */
 

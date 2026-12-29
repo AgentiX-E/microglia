@@ -1,7 +1,7 @@
 /**
  * Re-grade committed pair artefacts against the current `pair-gates.ts` without re-running a dispatch.
  *
- * R153 changed `l4-effect-resolved`'s predicate (AUDIT 34.197). Two artefacts in `eval/results/` were
+ * R153 changed `l4-effect-resolved`'s predicate (the audit record 34.197). Two artefacts in `eval/results/` were
  * generated under the old one, and the honest way to update them is to re-grade the measurements they
  * already carry rather than to buy two more dispatches for a different draw of tasks. The logic is in
  * `pair-regrade.ts` so it can be tested; this file only reads, prints and — with `--write` — writes.

@@ -43,7 +43,7 @@ about facts the harness produces by design:
 
 The first version refused all three, so the join returned nothing, the sidecar was never written, and the only trace of
 236 records was three aggregates in the census — a refusal that costs the money it was protecting. A join may refuse to
-*attribute*; it may not refuse to *record* (AUDIT 34.266).
+*attribute*; it may not refuse to *record* (the audit record 34.266).
 
 Reported rather than refused: `--trials k` with one round runs the k attempts **concurrently**, so the order inside a
 task is completion order and the trial index is not recoverable. Rows are still written, with `trial: None` and
@@ -92,7 +92,7 @@ def rows(records, tasks, marks, rounds) -> dict:
     opens a second record for one task in one round (the last record is the attempt the document scores), a boundary
     text that resolves to no task (the retry's opening message differed), and a task whose episode never called the
     model. The first dispatch refused all three and wrote nothing, which is how a complete recording became three
-    aggregates (AUDIT 34.266).
+    aggregates (the audit record 34.266).
     """
     if len(records) != len(tasks):
         return _refused(f"lengths-differ:{len(records)}/{len(tasks)}")
@@ -179,7 +179,7 @@ def write_raw(path, records, tasks) -> int:
     """Write every record exactly as the agent made it, whatever the join made of it.
 
     This exists because the first dispatch's join refused and wrote nothing, so a complete recording of 236 episodes
-    survived only as three aggregates in a census and a ¥8.7 grid could not be read per episode at all (AUDIT 34.266).
+    survived only as three aggregates in a census and a ¥8.7 grid could not be read per episode at all (the audit record 34.266).
     A join may refuse to *attribute*; it may not refuse to *record*. The raw dump keeps the opening text, which is the
     join key and therefore the only way to diagnose why a boundary resolved to no task, and a `task` column that is
     empty exactly where the resolution failed.
@@ -301,7 +301,7 @@ def self_test() -> int:
     # --- the three states that are attributed rather than refused, and the first dispatch is why ----------
     # 114 tasks, two rounds, 236 records: every task opened one record a round, eight episodes opened a second one
     # because τ² retried them, and eleven boundary texts resolved to no task. The first version of this join refused
-    # all three and the ¥8.7 grid it was reading produced no sidecar at all (AUDIT 34.266). The fixture reproduces
+    # all three and the ¥8.7 grid it was reading produced no sidecar at all (the audit record 34.266). The fixture reproduces
     # that shape at a readable scale: two tasks, two rounds, one retry, one unresolved text, one episode missing.
     retry_records = [record(chars=500), record(chars=50), record(), record(chars=999),
                      record(chars=70), record(chars=80)]

@@ -25,7 +25,7 @@ agreeing with itself and not with the other side fails two builds, not none.
 
 **The one path the competitor uses that this file cannot.** ExpeL's first critique pass compares a
 successful trial against *failed trials of the same task* — it needs several attempts per task, and both
-splits give one (`AUDIT.md` 34.213, AM.24). Only the success path (`all_success_existing_rules`) is
+splits give one (the audit record 34.213, AM.24). Only the success path (`all_success_existing_rules`) is
 available here, so a bank built by this file is the competitor's extraction minus its contrast, and the
 report says so where the number is reported rather than in a footnote.
 
@@ -586,7 +586,7 @@ def sections(episode_files: "list[Path]") -> "str | None":
 
     A bank's provenance is not decoration: a bank distilled from `eval_in_distribution` and scored on it is a leak,
     and until this function existed nothing in the bank said which section it came from. The artefacts have
-    carried `summary.split` since the sweep learned to name one (AUDIT 34.251); this is the reader that turns it
+    carried `summary.split` since the sweep learned to name one (the audit record 34.251); this is the reader that turns it
     into a field a dispatch can refuse on, and it refuses a mixed union for the same reason `aggregate.py` does —
     a bank built from two sections is a function of neither.
     """

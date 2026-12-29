@@ -46,7 +46,7 @@ per-request margin or a split bill.
 > against a registered `> 0.83`, and a per-episode bill **16.0%** below R133's against a registered
 > 30%. The pack shrank 67% and the multiple did not move: **2.43× → 2.25×**.
 
-That last sentence is the reason this arm exists. R133's AUDIT 34.166 attributed the premium to the pack
+That last sentence is the reason this arm exists. R133's the audit record 34.166 attributed the premium to the pack
 replacing the prompt prefix on every call; R134 tested that by shrinking the pack by two thirds and the
 premium stayed. The attribution was wrong, and the instrument that should have caught it was measuring
 the answer and throwing it away: `_census_of` has computed `system_chars` and `conversation_chars` on

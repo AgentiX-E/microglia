@@ -1,6 +1,7 @@
 node_modules/
 dist/
 coverage/
+dist-packages/
 # The Python lane's measured artefacts. They are rewritten by every local gate run, and a repository that
 # carries them is a repository whose diff says "nothing changed" while a number it publishes moves.
 .coverage

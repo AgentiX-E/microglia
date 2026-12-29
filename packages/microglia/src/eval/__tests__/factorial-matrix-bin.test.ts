@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 const BIN = 'packages/microglia/src/eval/bin/factorial-matrix.ts';
 const FLASH = 'eval/results/history/alfworld-r186-reading.json';
 const PRO = 'eval/results/history/alfworld-r323-reading.json';
-const AUDIT = 'eval/results/history/alfworld-audit-r324.json';
+const AUDIT_PATH = 'eval/results/history/alfworld-audit-r324.json';
 const TREATMENT = 'always-in@kind+anyline';
 const CONTROL = 'none@anyline';
 
@@ -58,7 +58,7 @@ function fixture(): Record<string, any> {
   return {
     [FLASH]: readingDoc(2, 1),
     [PRO]: readingDoc(1, 0, 'deepseek-v4-pro'),
-    [AUDIT]: {
+    [AUDIT_PATH]: {
       schema: 'microglia.alfworld-audit/1',
       id: 'alfworld-audit-r324',
       recovery_ks: [1, 3, 5, 10],
@@ -124,7 +124,7 @@ describe('the factorial-matrix command', () => {
     const record = JSON.parse(readFileSync(join(out, 'fixture-grid.json'), 'utf8')) as Record<string, any>;
     expect(record['schema']).toBe('microglia.factorial-matrix/1');
     expect(record['design']['cells']).toBe(4);
-    expect(record['sources'].map((source: { path: string }) => source.path)).toEqual([AUDIT, FLASH, PRO]);
+    expect(record['sources'].map((source: { path: string }) => source.path)).toEqual([AUDIT_PATH, FLASH, PRO]);
     expect(record['sources'][0].sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(record['cells'].map((cell: { wins: number }) => cell.wins)).toEqual([2, 1, 1, 0]);
     expect(record['variance']['meanMvPp2']).toBeGreaterThan(0);
@@ -176,32 +176,32 @@ describe('the factorial-matrix command', () => {
       }, /disagree about their model/],
       ['no model and no legacy default', (files) => { delete files[PRO].readings[0].model; }, /no legacy default/],
       ['same model both sides', (files) => { files[PRO].readings[0].model = 'deepseek-flash'; }, /same model/],
-      ['bad audit schema', (files) => { files[AUDIT].schema = 'other'; }, /is not an alfworld-audit record/],
-      ['bad audit ks', (files) => { files[AUDIT].recovery_ks = [1, 3]; }, /recovery_ks must be/],
-      ['empty audit cells', (files) => { files[AUDIT].cells = []; }, /cells must be a non-empty list/],
-      ['audit not object', (files) => { files[AUDIT] = []; }, /is not an object/],
+      ['bad audit schema', (files) => { files[AUDIT_PATH].schema = 'other'; }, /is not an alfworld-audit record/],
+      ['bad audit ks', (files) => { files[AUDIT_PATH].recovery_ks = [1, 3]; }, /recovery_ks must be/],
+      ['empty audit cells', (files) => { files[AUDIT_PATH].cells = []; }, /cells must be a non-empty list/],
+      ['audit not object', (files) => { files[AUDIT_PATH] = []; }, /is not an object/],
       ['duplicate audit cell', (files) => {
-        files[AUDIT].cells.push(files[AUDIT].cells[0]);
+        files[AUDIT_PATH].cells.push(files[AUDIT_PATH].cells[0]);
       }, /duplicate cell/],
       ['audit episode count mismatch', (files) => {
-        files[AUDIT].cells[0].episodes.push(files[AUDIT].cells[0].episodes[0]);
+        files[AUDIT_PATH].cells[0].episodes.push(files[AUDIT_PATH].cells[0].episodes[0]);
       }, /carries 3 episodes for 2 games/],
-      ['missing audit cell', (files) => { files[AUDIT].cells.pop(); }, /no cell for/],
+      ['missing audit cell', (files) => { files[AUDIT_PATH].cells.pop(); }, /no cell for/],
       ['audited games disagree', (files) => {
-        files[AUDIT].cells[0].games = 3;
-        files[AUDIT].cells[0].episodes.push(['g2', 'examine', false, 2, 2, false, false, '0']);
+        files[AUDIT_PATH].cells[0].games = 3;
+        files[AUDIT_PATH].cells[0].episodes.push(['g2', 'examine', false, 2, 2, false, false, '0']);
       }, /audits 3 games/],
       ['audited wins disagree', (files) => {
-        files[AUDIT].cells[0].episodes[0][2] = false;
+        files[AUDIT_PATH].cells[0].episodes[0][2] = false;
       }, /trace has 1 wins/],
       ['missing recovered count', (files) => {
-        delete files[AUDIT].cells[0].recovery.perK['3'];
+        delete files[AUDIT_PATH].cells[0].recovery.perK['3'];
       }, /no recovered count at k=3/],
       ['non-integer recovered count', (files) => {
-        files[AUDIT].cells[0].recovery.perK['3'].recovered = 1.5;
+        files[AUDIT_PATH].cells[0].recovery.perK['3'].recovered = 1.5;
       }, /no recovered count at k=3/],
       ['extra audit cell', (files) => {
-        files[AUDIT].cells.push(auditCell('third', CONTROL, [false, false]));
+        files[AUDIT_PATH].cells.push(auditCell('third', CONTROL, [false, false]));
       }, /carries 5 cells for a 4-cell grid/],
     ];
     for (const [label, mutator, pattern] of cases) {

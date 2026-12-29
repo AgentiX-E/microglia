@@ -9,7 +9,8 @@ browser.
 
 ```ts
 import { openMicroglia } from '@agentix-e/microglia';
-import { EmbeddedMemory, JsonlJournal } from '@agentix-e/microglia/memory';
+import { EmbeddedMemory } from '@agentix-e/microglia/memory';
+import { JsonlJournal } from '@agentix-e/microglia/memory/node';
 
 const store = await EmbeddedMemory.open(new JsonlJournal({ dir: './.microglia' }));
 const mg = await openMicroglia({ app: 'nl2charts', namespace: 'acme', store });
@@ -31,6 +32,17 @@ await mg.distill();
 ```
 
 That is the whole product. Everything else is refinement.
+
+## Start here
+
+| Document | What it answers |
+| --- | --- |
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | From a checkout to a working loop in five minutes: build, run the example, verify with zero-cost commands, troubleshooting |
+| [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | The integration contract, feedback kinds, trust, distillation, operations, failure modes, recipes, server/browser, and how to read a measurement |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the three packages and the internal layers fit together, and what each layer may know |
+| [docs/GLOSSARY.md](docs/GLOSSARY.md) | The vocabulary used across the code and the guide |
+| [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | The committed readings and how to reproduce each one |
+| [CHANGELOG.md](CHANGELOG.md) | What ships in each release and which changes touch the structural host surface |
 
 ## Why it exists
 
@@ -120,7 +132,7 @@ import { registerProvider } from '@agentix-e/microglia/transport';
 | `…/protocol` | contracts, pure algorithms (statistics, diff, guard, similarity), the 45 publication gates |
 | `…/evaluator` | declarative evaluator programs, deterministic scoring, preference mining and the evolution loop (product layer) |
 | `…/capture` | the facade, feedback normalisation, export, doctor |
-| `…/apply` | pack construction, 23 injection gates, MMR, budget, rendering |
+| `…/apply` | pack construction, 24 injection gates, MMR, budget, rendering |
 | `…/distill` | rule interpreter, model interpreter, generalisation, retrospection |
 | `…/memory` | `EmbeddedMemory`, lexical index, `MemoryPort`, the portable journal |
 | `…/memory/node` | the JSONL journal — the only entry that touches the filesystem |
@@ -179,6 +191,10 @@ a reasoned down-rating on the 17th) and the scope-matching asymmetry — lives i
 and is executed as a regression test in `packages/microglia/src/capture/__tests__/host-integration.test.ts`.
 
 ## Install
+
+The three packages are a 0.3.0 release candidate. Until the first npm publish, build the workspace
+(`pnpm bootstrap && pnpm build`) and link it from another workspace or `pnpm pack:local`; the commands
+below apply unchanged once the packages are on the registry.
 
 ```bash
 pnpm add @agentix-e/microglia           # the SDK: one install, zero runtime dependencies
@@ -241,18 +257,20 @@ createServer({ dir, namespace, llm: { id: 'my-gateway', endpoint: 'https://llm.i
 
 ## Does it actually work?
 
-The repository ships the instrument, not just the claim. `pnpm bench` runs nine arms over a fixed
-corpus plus three micro-ablations, and refuses to pass if any of fifteen gates fails:
+The repository ships the instrument, not just the claim. `pnpm bench` runs ten arms over a fixed
+corpus plus three micro-ablations, and refuses to pass if any of seventeen gates fails:
 
 | Arm | What differs | Final accuracy | Reading |
 |---|---|---|---|
 | `baseline` | no memory | 31.79% | the counterfactual |
 | `full` | capture → distill → recall → apply | **100.00%** | the loop works on systematic error |
+| `noise` | 20% of corrections point at a wrong chart | 100.00% | a noisy minority does not steer the pack |
 | `no-generalization` | scope widening disabled | 83.21% | transfer needs widening (32.86% on an unseen domain) |
-| `unguarded` | trust ceiling removed, same poison | 82.14% | the guard is load-bearing (−17.86pp) |
+| `unguarded` | trust ceiling removed, same poison | 53.57% | the guard is load-bearing (−46.43pp against `full`) |
 | `poison` | untrusted claims injected | 100.00% | quarantine holds |
-| `narrow-budget` | pack fits one rule | 31.79% | the pack is the delivery mechanism |
+| `narrow-budget` | pack fits one rule instead of eight | 31.79% | the pack is the delivery mechanism |
 | `no-credit`, `no-contradiction` | module off | 100.00% | no effect on a clean corpus — see the micro-ablations |
+| `corroborated-only` | a rule needs two independent corrections (`minEvidence: 2`) | 96.43% | requiring corroboration costs 3.57pp here |
 | **fact store** (competitor shape) | extract, dedupe, retrieve the closest sentence | **56.07%** | memory helps, but recall without governance stops at +24pp |
 | fact store, same poison | untrusted claims ingested | **19.64%** | worse than no memory at all |
 
@@ -720,7 +738,7 @@ moved nothing — the world answered `Nothing happens.`, or the action was not a
 one line naming the last three commands already tried, repeats collapsed. **The two triggers are nested in this corpus and
 only one has ever fired**: across 822 armed games `ledger_fires` equals `invalid_actions` exactly (413/413, 479/479), so
 every line the treatment rendered answered a command the world had already refused, and the state family is an
-**admissibility repair** rather than a search repair (AUDIT 34.284). It fires on a different turn than the guard
+**admissibility repair** rather than a search repair (the audit record 34.284). It fires on a different turn than the guard
 does (a command that failed rather than a reply that carried none), so it carries its own token (`always-in@anyline+guard+ledger`)
 and its own two counters (`ledger_fires`, `ledger_chars`), and `aggregate.py` refuses to pool the two states until a join
 names them with `--expect-ledger`. The line is conditional by construction: a game whose actions all land carries no
@@ -734,7 +752,7 @@ counted line gives the same-window condition nothing to compare against. The fla
 negative; the state family's version is the plain list.
 
 The third renderer is **`--state-admissible`**: on the same turn, the line names **what the world admits** — how many
-commands, and one of them — because AUDIT 34.284 read the 822 armed games of R191 and R193 together and found
+commands, and one of them — because the audit record 34.284 read the 822 armed games of R191 and R193 together and found
 `ledger_fires` equal to `invalid_actions` in every one of them. The list was never a search repair; it was an
 admissibility repair. It has been dispatched twice. R194 (**265/274**, −0.73 pp against the list, half the characters)
 showed the example was `help` in **88.7%** of the games it fired on, so the rule became structural: the example must carry
@@ -786,8 +804,7 @@ Both levels are read on a harness this lane built, and the published rows were m
 the held-out figure (**129/134 = 96.27%** at that bank; **133/134 = 99.25%** at the scoped bank below) is quoted on the
 board only with that caveat attached and beside the family it
 belongs to; the reference channel reads **115/134 = 85.82%**. Both readings, the
-per-kind decomposition and the two sections are in `eval/drivers/alfworld/REGISTRATION.md`; the argument for
-reading them is in `WHITEPAPER.md` §3.5 of the [docs repository](https://github.com/AgentiX-E/microglia-docs).
+per-kind decomposition and the two sections are in `eval/drivers/alfworld/REGISTRATION.md`.
 
 **Then the turn budget was cut from fifty to thirty on both arms, and it was pure budget.** 257 → **240** and
 197 → **156**, against frozen-behaviour predictions of 242 and 157 computed from the arms' own records: both within two
@@ -866,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,200 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 323 | 148,390 | 63, each with a written reason |
+| `eval` | 323 | 148,391 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,185 | 4, each with a written reason |
@@ -916,9 +933,6 @@ every request is new. The recall path costs attention on every call, and attenti
 that does not apply is a real loss. The mechanisms that do not depend on repetition (M4, the evaluation
 set every correction forms) are free and are the reason to capture corrections even when distillation
 buys nothing.
-
-The full accounting is in `WHITEPAPER.md` §3.5–3.6.1 of the [AgentiX-E/microglia-docs](https://github.com/AgentiX-E/microglia-docs)
-repository; the pre-registered criteria and their refutations are in its `ROADMAP.md`.
 
 Every number is reproduced by `pnpm bench` and written to `bench/results/study.json`; seventeen gates
 must pass, or the build fails.
@@ -1324,7 +1338,8 @@ split `BIRD train (out-of-sample)`, which matches no catalogue entry, so the com
 file it as a reproduction of a published cell. Use it to ask whether an effect you measured on `dev`
 survives questions you did not choose — not to claim a position.
 
-Read the [user guide](docs/USER-GUIDE.md) for the integration contract, the
+Read the [quickstart](docs/QUICKSTART.md) to get a checkout running, the
+[user guide](docs/USER-GUIDE.md) for the integration contract, the
 [architecture](docs/ARCHITECTURE.md) for how the pieces fit, and the
 [glossary](docs/GLOSSARY.md) for the vocabulary.
 
@@ -2007,12 +2022,14 @@ packages/microglia   the SDK: one install, fourteen entries, zero runtime depend
   ├─ /transport      signed delivery events and the model-provider registry
   ├─ /browser        fetch client and offline outbox
   ├─ /eval           the benchmark instrument (ships for hosts that re-run our readings)
-  └─ /sql            the text-to-SQL adapter: execution, guards, schema linking, diffs
+  ├─ /sql            the text-to-SQL adapter: execution, guards, schema linking, diffs
+  ├─ /store          the control plane's storage port, and in-memory / JSONL adapters
+  └─ /control-plane  thirteen commands, one pure transition, and a replayable log
 packages/ui          the presentation half: catalogue, line language, two renderers, AG-UI decoder; depends on the SDK
 packages/server      Hono routes, MCP, the AG-UI producer, storage adapters (`/stores`); depends on `ui` and the SDK
 bench/               the ablation study and its gate report
 scripts/             the quality audit that CI runs
-docs/                user guide, architecture, glossary
+docs/                quickstart, user guide, architecture, glossary, benchmarks
 ```
 
 The layer names in the table above (`core`, `protocol`, `evaluator`, `sql`, `eval`, `browser`, `ui`,
@@ -2030,9 +2047,8 @@ pnpm bench      # study only, writes bench/results/study.json
 ```
 
 Coverage is enforced at 95% on lines, statements, functions **and** branches. It currently reports
-**99.90 / 99.63 / 99.96 / 99.90** over **11,410 tests**; the branch arms that remain uncovered are
-listed with file, line, and reason in the internal technical design, and none is excluded with an ignore
-comment.
+**99.91 / 99.66 / 99.96 / 99.91** over **11,895 tests**; every remaining uncovered branch arm is named
+with file, line and reason beside the code it lives in, and none is excluded with an ignore comment.
 
 ## Licence
 
@@ -2349,7 +2365,6 @@ coupling; 39 behavioural + 4 agreement tests, TS four-dimension coverage 97.6/96
 independent Python reader at 97% branch coverage, a 14-case fixture, and four ablations naming the
 deciding signal. Costs ¥0 and calls no model — a general retrieval-time answer, not a vertical-task trick.
 
-![R267 compositional-corruption gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r267-compositional-corruption.png)
 
 ## Provider fallback (R267b) — one resolver, two backbones, no lock-in
 
@@ -2363,7 +2378,6 @@ and key, and the request body is unchanged (`max_tokens` 200, temperature 0, `re
 — so a published artefact re-read under the default describes the same call it always did, and no arm
 must be re-run. 13 tests at 100% on all four TypeScript dimensions; no fetch, no clock, no mutation.
 
-![R267b provider fallback](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r267b-provider-fallback.png)
 
 ## Closing the product/evaluation split (P0-A) — the gate reaches runtime recall
 
@@ -2380,7 +2394,6 @@ product and the evaluation agree on what happened. Absent means no call, no fiel
 gate and an admit-everything gate. 7 wiring tests; the core bundle ceiling was raised by 46 B of gzip with the
 decision written beside the number in `scripts/bundle-size.mjs`.
 
-![P0-A recall wiring](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/p0a-recall-wiring.png)
 
 ## One resolver for the probes (P0-B) — byte-for-byte default
 
@@ -2393,7 +2406,6 @@ own missing-key handling are preserved. Crucially, the benchmark main lane (`sot
 `llm-*` artefact labels are **unchanged**: their model ids and cache keys are published bytes and must not
 move. 19 tests at 100% on all four TypeScript dimensions; no credential misrouting rule was weakened.
 
-![P0-B probe resolver](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/p0b-probe-resolver.png)
 
 ## Reading the compositional gate on real data, for ¥0
 
@@ -2421,7 +2433,6 @@ have needed 385 paired tasks, but the τ²-retail scenario contains only 115 tas
 11 points at any sample size. Spending there would have bought a second inconclusive result, so the correct
 cost decision was to remove it and do the verifiable work offline.
 
-![Cost minimisation — withdraw the unexecutable ¥50+ quote, replay at ¥0](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r267-cost-minimisation.png)
 
 ## When a good memory is still wrong for this request
 
@@ -2440,7 +2451,6 @@ retrieval sets: no false positives on the clean sets, and named refusals (`autho
 `scope-escalation`) on injected payloads. The self-test tampers with each signal to prove the checks
 can fail. This is a defence mechanism, not an accuracy claim: no benchmark score is added.
 
-![R268 adoption arbitration](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r268-adoption-arbitration.png)
 
 
 ## Governing a shared memory pool across principals (R271)
@@ -2494,7 +2504,6 @@ As with every gate, stacking is **not** a multiplicative safety guarantee: these
 questions over a shrinking set and their errors may correlate. A host that injects no `ggGate` sees
 exactly the prompts it saw before the gate existed (zero-byte regression, pinned by RED-first tests).
 
-![R271 multi-principal governance](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r271-multi-principal-governance.png)
 
 ## R272 - Counterfactual utility gate reaches the runtime
 
@@ -2525,7 +2534,6 @@ runtime wiring tests (6 failed / 1 passed before the wiring existed) all pass on
 An independent Python reader re-derives every field from fixture bytes with 50 falsifiable self-test
 assertions and 97% branch coverage. Injecting no `cuGate` leaves every pack byte-identical.
 
-![R272 counterfactual utility](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r272-counterfactual-utility.png)
 
 ## R273 - Budgeted selection reaches the runtime (MemCredit 2611.15600)
 
@@ -2535,7 +2543,6 @@ We productize this as a seventh host-injected gate, `bsGate`, called by `buildPa
 
 The gate is covered by 32 pure-function tests plus a 12-case fixture/manifest bound field by field to an independent Python reader (44 falsifiable self-test assertions, 99% branch-aware coverage), and 8 RED-first wiring tests over a real embedded store. The full `pnpm check` passes with 7,375 tests at 99.95/99.76/100/99.95 coverage. No model was called and no cost was incurred. This is a general memory-injection criterion: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
 
-![R273 budgeted selection](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r273-budgeted-selection.png)
 
 ## R274 - Evidence provenance reaches the runtime (WikiTrace 2611.14320 / Tether 2610.25123)
 
@@ -2545,7 +2552,6 @@ We productize this as an eighth host-injected gate, `evGate`, called by `buildPa
 
 The gate is covered by 55 pure-function tests plus a 12-case fixture/manifest bound field by field to an independent Python reader (57 falsifiable self-test assertions, 98% branch-aware coverage), and 7 RED-first wiring tests over a real embedded store. The full `pnpm check` passes with 7,439 tests at 99.95/99.75/100/99.95 coverage. No model was called and no cost was incurred. This is a general memory-injection criterion: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
 
-![R274 evidence provenance](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r274-evidence-provenance.png)
 
 ## R275 - Applicability reaches the runtime (MemTrapBench 2608.20202)
 
@@ -2555,7 +2561,6 @@ We productize this as a ninth host-injected gate, `apGate`, called by `buildPack
 
 The gate is covered by 43 pure-function tests plus a 12-case fixture/manifest bound field by field to an independent Python reader (branch-aware coverage 98.5%), and 7 RED-first wiring tests over a real embedded store. The full `pnpm check` passes with 7,492 tests at 99.95/99.74/100/99.95 coverage. No model was called and no cost was incurred. This is a general memory-injection criterion: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
 
-![R275 applicability gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r275-applicability-gate.png)
 
 ## R276 - Negative-effect replay (Q8 answered with numbers, at zero cost)
 
@@ -2565,7 +2570,6 @@ The replay is a three-reader agreement, not a self-report. For every case it com
 
 No product code changed, so the coverage census is unchanged: `pnpm check` passes with 7,492 tests at 99.95/99.74/100/99.95 coverage; the new Python tool is at 98% branch-aware coverage under the same instrumented command CI runs. No model was called and no cost was incurred (CNY 0). Published rates in the fixtures are reader-binding constants only, never imported as a microglia score; microglia has no submission on these benchmarks. This is a general memory-injection readback: it is not tied to nl2sql, text2charts or data2charts, and it does not claim a cortex link.
 
-![R276 negative-effect replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r276-negative-effect-replay.png)
 
 ## R277 - Obsolete-competition gate (the tenth runtime gate, at zero cost)
 
@@ -2577,7 +2581,6 @@ Ten wiring tests pin the two falsifiable properties: zero-byte regression when n
 
 `pnpm check` passes with 7,502 tests at 99.95/99.74/100/99.95 coverage (375 files), with 10 new tests in `obsolete-competition-wiring.test.ts`; no mocks, every guard exercised. The bundle budget's gzip ceiling was raised deliberately from 20,100 to 20,300 (measured 20,184; raw stayed inside 59,400), and the README core line census moved from 21,023 to 21,109. Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no leaderboard submission. This is a general memory-injection gate, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
 
-![R277 obsolete-competition gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r277-obsolete-competition-gate.png)
 
 ## R278 - False-memory-resistance gate (the eleventh runtime gate, at zero cost)
 
@@ -2587,7 +2590,6 @@ The gate is a three-way decision mapped faithfully from the pure function: `admi
 
 Eleven wiring tests pin the falsifiable properties: zero-byte regression when no gate is injected, each of the three verdicts' product effect (admit/reweight keep, reject withholds), census-and-render agreement on the post-gate set (the R277 last-centimetre defect), ordering after `ocGate`, and three end-to-end tests running the *real* pure function through a host closure into the real pack — an assistant-only false memory is rejected end-to-end, a user-stated fact is byte-identical, a corroborated mention is reweighted and kept. `pnpm check` passes with 7,513 tests at 99.95/99.73/100/99.95 coverage (376 files); no mocks, every guard exercised. The bundle budget's raw ceiling was raised deliberately from 59,400 to 59,650 (measured 59,543; gzip stayed inside 20,300), and the README core line census moved from 21,109 to 21,205. Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no leaderboard submission. This is a general memory-injection gate, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
 
-![R278 false-memory-resistance gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r278-false-memory-resistance-gate.png)
 
 ## R279 - Eight-gate negative-effect replay (104 cases, five hypotheses, zero cost)
 
@@ -2597,7 +2599,6 @@ The readback remains a three-reader agreement, never a self-report: certified ma
 
 First-hand 2026 evidence continues to locate the negative effect in *use* rather than storage: arXiv 2611.34762 measures read-time hallucination even with correct storage and retrieval (ignore 4.9-46.3%, misattribute 5.3-24.3%, stale-version answers 53%); arXiv 2610.36308 (Obsolete Facts) and arXiv 2511.03506 (HaluMem) are now replayed alongside the six earlier gates; PersistBench 2026 and the Writer Mem0/Zep studies report median cross-domain interference of ~53% and sycophancy of ~97.8%. All published rates remain reader-binding constants only, never a microglia score; microglia has no leaderboard submission, invoked no model, and cost CNY 0. This is a general memory-injection readback, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
 
-![R279 eight-gate negative-effect replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r279-eight-gate-replay.png)
 
 ## R280 - Temporal-validity gate (the twelfth runtime gate, nine-gate replay, zero cost)
 
@@ -2607,7 +2608,6 @@ The pure function reads only per-memory intent/expiry/adoption metadata, never p
 
 To keep the product and the measurement from drifting apart, `tvGate` is added to the negative-effect replay, which now spans **nine gates / 120 certified cases** (R276 six/72, R279 eight/104, R280 nine/120). Three-reader agreement still holds field by field (manifest / Python `audit` / shipped TS product, 0 drift), all five hypotheses hold (59 neutralised, 12 fail-closed, 43 clean, 6 reweighted, 20 ablation flips), and H5 now guards all three deterministic filter gates against inventing a silence. `pnpm check` passes; the replay tool's branch coverage is 98%. Bundle ceilings were raised deliberately to 59,950 raw / 20,450 gzip (measured 59,892 / 20,386; both dimensions crossed). Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no leaderboard submission. This is a general memory-injection gate, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
 
-![R280 temporal-validity gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r280-temporal-validity-gate.png)
 
 ### R281 — revision-integrity gate (`riGate`): a retraction is not done until every copy stops answering
 
@@ -2617,7 +2617,6 @@ R281 wires that verifier in as the **thirteenth gate**, after `tvGate`. The runt
 
 On product/measurement consistency: `revision-integrity` already carries its own three-reader manifest test (R249), which derives the reading independently with the Python reader, the product function and the certified manifest and compares every field over all 11 published cases. It is deliberately **not** added to the nine-gate negative-effect replay: that replay's H3 requires every gate to expose at least one ablation that flips a verdict, and this gate's certified manifest has no ablation dimension. Rather than fabricate ablation data or relax the gate, R281 keeps the replay honest at nine gates and records "add real ablations, then replay" as the next zero-cost step. The verifier it did add is verified by 11 wiring tests (zero-byte regression, three verdict mappings, census/render agreement, ordering) plus three end-to-end host-closure tests using the real pure function — no mocks.
 
-![R281 revision-integrity gate](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r281-revision-integrity-gate.png)
 
 
 ## R282 - revision-integrity ablations: the tenth gate joins the negative-effect replay (131 cases, zero cost)
@@ -2632,7 +2631,6 @@ With real ablations present, `riGate` now satisfies H3 and joins the replay, whi
 
 `pnpm check` passes with the full suite green at 99.95/99.72/100/99.95 coverage (the README layer census moved from 21,396 to 21,479 core lines to account for the shared ablation reader); the replay tool is at 97% branch coverage and the revision-integrity reader at 97%, both above the 95% floor. Bundle size is unchanged (the refactor exchanged a single function body for a shared reader rather than adding weight), so the ceilings stay put. Zero model calls, CNY 0. Published rates are reader-binding constants only, never a microglia score; microglia has no submission on these benchmarks. This is a general memory-injection readback, not tied to nl2sql, text2charts or data2charts, and it claims no cortex link.
 
-![R282 revision-integrity ablation replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r282-ri-ablation-replay.png)
 
 
 ## Responsibility boundary: what microglia owns, and what belongs to the memory layer
@@ -2689,7 +2687,6 @@ The gate exposes two real, falsifiable ablation axes. Neutralising `claim-drift`
 
 `pnpm check` passes with the full suite green. The reader is at 98% branch coverage and the replay tool at 97%, both above the 95% floor; the README layer census moved from 21,479 to 21,880 core lines (one new module). Bundle ceilings were raised deliberately only after measurement: raw 60,592 (292 over the old 60,300) and gzip 20,586 (14 under the old 20,600), both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
-![R283 consolidation-fidelity replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r283-consolidation-fidelity-replay.png)
 
 ## R284 - Dependency-tether gate: non-local invalidation at injection time
 
@@ -2703,7 +2700,6 @@ R284 closes this with `dependencyTether`, a deterministic, pure, zero-cost gate 
 
 `pnpm check` passes with the full suite green. The reader and replay tools remain above the 95% branch-coverage floor; the README layer census moved from 21,880 to 21,969 core lines (no new runtime module, only passthrough bytes). The bundle ceiling was raised deliberately only after measurement: raw 60,942 (192 over the old 60,750) moved to 61,250, gzip stayed inside its ceiling. Zero model calls, CNY 0.
 
-![R284 dependency-tether replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r284-dependency-tether-replay.png)
 
 ## R285 - Schema-drift gate: experience rot at injection time
 
@@ -2717,7 +2713,6 @@ R285 closes this with `schemaDrift`, a deterministic, pure, zero-cost gate alrea
 
 `pnpm check` passes with the full suite green. The reader and replay tools remain above the 95% branch-coverage floor; the README layer census moved from 21,969 to 22,060 core lines (passthrough bytes only, no new runtime module). Bundle ceilings were raised deliberately only after measurement: raw 61,289 (39 over the old 61,250) and gzip 20,782 (32 over the old 20,750), both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
-![R285 schema-drift replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r285-schema-drift-replay.png)
 
 ## R286 — stability-plasticity gate at injection time (seventeenth gate, ¥0)
 
@@ -2733,7 +2728,6 @@ The native verdict vocabulary is bound to the replay through an explicit disposi
 
 `pnpm check` passes with the full suite green. The reader and replay tools remain above the 95% branch-coverage floor; the README layer census moved from 22,060 to 22,155 core lines (new type family, gate call site and passthrough bytes). Bundle ceilings were raised deliberately only after measurement: raw 61,640 (240 over the old 61,400) and gzip 20,879 (21 under the old 20,900, a knife edge) → 61,800 raw / 20,950 gzip, both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
-![R286 stability-plasticity replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r286-stability-plasticity-replay.png)
 
 ### R287 — context-pollution gate (eighteenth runtime gate)
 
@@ -2745,7 +2739,6 @@ The native verdict vocabulary is bound to the replay through an explicit disposi
 
 `pnpm check` passes with the full suite green. The replay grew from fourteen gates / 186 cases to fifteen gates / 198 cases (schema `@9`), with the cpGate five-signal ablation measurable and H1–H5 all HELD. The README layer census moved from 22,155 to 22,236 core lines; bundle ceilings were raised deliberately only after measurement: raw 61,987 (187 over the old 61,800) and gzip 20,978 (28 over the old 20,950) → 62,150 raw / 21,050 gzip, both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
-![R287 context-pollution replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r287-context-pollution-replay.png)
 
 ## R288 — critical-fact routing: keeping the decisive fact visible
 
@@ -2759,7 +2752,6 @@ The native verdict vocabulary is bound to the replay through an explicit disposi
 
 `pnpm check` passes with the full suite green. The replay grew from fifteen gates / 198 cases to sixteen gates / 212 cases (schema `@10`), with the cfrGate four-signal ablation measurable and H1–H5 all HELD. The README layer census moved from 22,236 to 22,312 core lines; bundle ceilings were raised deliberately only after measurement: raw 62,343 (193 over the old 62,150) and gzip 21,067 (17 over the old 21,050) → 62,550 raw / 21,150 gzip, both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
-![R288 critical-fact routing replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r288-critical-fact-routing-replay.png)
 
 ## R289 — stale revocation: withdrawing the value that was never withdrawn
 
@@ -2773,7 +2765,6 @@ The native verdict vocabulary is bound to the replay through an explicit disposi
 
 `pnpm check` passes with the full suite green (7,646 tests / 387 files, every coverage dimension ≥95%, zero skipped). The replay grew from sixteen gates / 212 cases to seventeen gates / 225 cases (schema `@11`), with the srGate detection/enforcement ablations measurable and H1–H5 all HELD over 225 cases at zero drift; the srGate slice is 13 cases with 7 neutralised, 1 reweighted, 5 clean, 2 ablation flips and 0 fail-closed. The core layer census moved from 22,312 to 22,481 production lines (the SrGate type family, the pack.ts call site, the capture-layer passthrough and the ablation-aware reader). Bundle ceilings were raised deliberately only after measurement: raw 62,690 (140 over the old 62,550) and gzip 21,157 (7 over the old 21,150) → 62,850 raw / 21,300 gzip, both recorded beside the number in `scripts/bundle-size.mjs`. Zero model calls, CNY 0.
 
-![R289 stale-revocation replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r289-stale-revocation-replay.png)
 
 ## R290 — abstraction lifecycle: the rule that reproduced its own error
 
@@ -2785,7 +2776,6 @@ R290 gives the reader two real one-signal ablations — `harm-detection` (a cura
 
 `pnpm check` passes with the full suite green. The replay grew from seventeen gates / 225 cases to eighteen gates / 237 cases (schema `@12`), with the alGate harm-detection/retention-floor ablations measurable and H1–H5 all HELD over 237 cases at zero drift; the alGate slice is 12 cases with 2 neutralised, 5 reweighted, 5 clean, 2 ablation flips and 0 fail-closed. The core layer census moved from 22,481 to 22,641 production lines (the AlGate type family, the pack.ts call site, the capture-layer passthrough and the ablation-aware reader). Bundle ceilings were raised deliberately only after measurement: raw 63,037 (187 over the old 62,850) → 63,250; gzip 21,234 stayed under 21,300 and was left unchanged. Zero model calls, CNY 0.
 
-![R290 abstraction-lifecycle replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r290-abstraction-lifecycle-replay.png)
 
 ## R291 — consistency admission: the fact that was never supported by its source
 
@@ -2797,7 +2787,6 @@ R291 gives the reader one real ablation pair — `drop-bad` removes the contradi
 
 `pnpm check` passes with the full suite green. The replay grew from eighteen gates / 237 cases to nineteen gates / 247 cases (schema `@13`), with the caGate drop-bad/drop-good ablation measurable and H1–H5 all HELD over 247 cases at zero drift; the caGate slice is 10 cases with 6 neutralised, 4 clean, 0 reweighted, 1 ablation flip and 0 fail-closed. The core layer census moved from 22,641 to 22,719 production lines (the CaGate type family, the pack.ts call site and the capture-layer passthrough). Bundle ceilings were raised deliberately only after measurement: raw 63,384 (134 over the old 63,250) → 63,550; gzip 21,327 (27 over the old 21,300) → 21,550. Zero model calls, CNY 0.
 
-![R291 consistency-admission replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r291-consistency-admission-replay.png)
 
 ## R292 — experience gate: the composed decision that stayed outside the product
 
@@ -2807,7 +2796,6 @@ This is the retrieval-time answer to the standing claim that it is not *what* is
 
 The replay binds the native four-verdict vocabulary through an explicit disposition map (`admit`→clean, `reweight`→reweighted, `abstain`/`reject`→neutralised), never flattening it; a missing mapping is refused. One real decisive-stage ablation flips the verdict while a matched hold keeps it honest (H3). `pnpm check` passes with the full suite green. The replay grew from nineteen gates / 247 cases to twenty gates / 255 cases (schema `@14`), with the egGate decisive-stage ablation measurable and H1–H5 all HELD over 255 cases at zero drift; the egGate slice is 8 cases with 5 neutralised, 2 clean, 1 reweighted, 1 ablation flip and 0 fail-closed. The core layer census moved from 22,719 to 22,786 production lines (the EgGate type family, the pack.ts set-level filter call site and the capture-layer passthrough). Bundle ceilings were raised deliberately only after measurement: raw 63,733 (183 over the old 63,550) → 63,900; gzip 21,435 stayed under 21,550 and was left unchanged. Zero model calls, CNY 0.
 
-![R292 experience-gate replay](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r292-experience-gate-replay.png)
 
 ## R297 — the family key, and a premise the read path can check
 
@@ -2848,7 +2836,6 @@ it in `scripts/bundle-size.mjs`, because 1,460 bytes is a mechanism rather than 
 through `dedupeKeyOf`; switching the write path changes how `KnowledgeItem.id` is derived, so it travels with a
 migration rather than a default flip.
 
-![R297 family key](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r297-family-key.png)
 
 ## R298 — the write path's unit, and a correction to R297
 
@@ -2895,7 +2882,6 @@ acts: 120 rules over 20 schemas, queries that declare no scope. Gate off, 95.0% 
 receive was learned on another schema; gate on (`minFacets: 2`), 0.0%, retention 100% on same-schema
 queries, abstention 100% on the rest. Zero model calls, ¥0.
 
-![R298 identity](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r298-identity.png)
 
 ## R299 — what the selector's numbers are worth, and what a gate can buy
 
@@ -2945,7 +2931,6 @@ buys silence, not value. And no number on this page is an accuracy claim: the fo
 `pnpm eval:ceiling`, they cost ¥0, and they are the reason the next round works on what the claims *say*
 rather than on which ones to serve.
 
-![R299 ceiling](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r299-ceiling.png)
 
 ## R300 — what the memory says, when the memory is what hurts
 
@@ -3012,7 +2997,6 @@ configuration. It is **not a reading of the screen**: the answers were produced 
 so a question whose pack is shortened is scored as if nothing had changed. It is in the artefact because
 a reader will compute it, and labelled because otherwise it reads as a prediction.
 
-![R300 aggregate screen](https://github.com/AgentiX-E/microglia-docs/blob/main/figures/r300-aggregate-screen.png)
 
 ### The reading: null, and the partition was selection
 

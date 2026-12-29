@@ -30,7 +30,7 @@
  * ## Why the caller has to declare what the dump carried
  *
  * A dump is a projection, and this project has already paid once for reading a projection's silence
- * as a value (AUDIT 34.135: every τ² record read as a success because one `kind` defaulted). A dump
+ * as a value (the audit record 34.135: every τ² record read as a success because one `kind` defaulted). A dump
  * that carries `domain` and not `field` cannot be used to say anything about `field`, so the carried
  * list is an argument rather than a default, and a missing list is `unavailable` rather than zero.
  */
@@ -81,7 +81,7 @@ const zeroDims = (): Record<ScopeDim, number> => ({
  *
  * There is no zero guard on purpose. Every call site returns before this is reached when the
  * population is empty, so a guard would be a branch no test could reach — and an unreachable branch
- * is removed here rather than exempted, which is the rule `TECH-DESIGN` §13.6 states for the four
+ * is removed here rather than exempted, which is the rule the design record §13.6 states for the four
  * that remain in the tree.
  */
 function share(part: number, whole: number): number {
@@ -227,7 +227,7 @@ export type UniversalityCensus = {
    *
    * They are almost certainly universal too, and they are not counted as such: a record the dump
    * cannot place may be a real absence or a projection that dropped the field, and this project has
-   * already paid once for reading that silence as a value (AUDIT 34.135).
+   * already paid once for reading that silence as a value (the audit record 34.135).
    */
   readonly unplaceable: number;
   /** The first few universal records by id, so a reader can read one instead of trusting a count. */

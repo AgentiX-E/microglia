@@ -122,14 +122,14 @@ export type StoreItemSample = {
    *
    * R113. A reader asked "how many records leave `field` open" cannot tell an empty `field` from a
    * projection that never carried it, and this project has already paid once for filling that
-   * silence in (AUDIT 34.135). The writer knows the answer, so it states it, and a sample without
+   * silence in (the audit record 34.135). The writer knows the answer, so it states it, and a sample without
    * this list is one the scope census refuses rather than interprets.
    */
   readonly scopeDims: readonly StoreScopeDim[];
   /**
    * Whether this sample asked for the item's routine at all.
    *
-   * The same discipline `scopeDims` follows and for the same reason (AUDIT 34.135): an absent `shape` on
+   * The same discipline `scopeDims` follows and for the same reason (the audit record 34.135): an absent `shape` on
    * every row of a sample that never asked is not a store of unnamed routines, and a reader cannot tell
    * the two apart from the rows alone.
    */

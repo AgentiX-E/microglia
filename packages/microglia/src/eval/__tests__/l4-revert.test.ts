@@ -19,7 +19,7 @@ import {
  * memory-free reference arm inside ONE dispatch. It is NOT the cross-run delta
  * between two memory arms, which measures a treatment's contribution. The
  * offline R48 verifier once bound this rule to the cross-run delta and wrongly
- * reported `revert=false`; AUDIT 34.35 records that defect. These tests encode
+ * reported `revert=false`; the audit record 34.35 records that defect. These tests encode
  * the rule against real committed readings so a future verifier cannot repeat
  * the mistake, and the function's type rejects a cross-run reading outright.
  */

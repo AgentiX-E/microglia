@@ -91,7 +91,7 @@ export function logBinomialPmf(n: number, k: number, p: number): number {
  * The argument is a non-empty tuple because the sum of an empty list has no logarithm, and the only
  * caller always has at least one term. Stating it in the type is what let the runtime guard go: `if
  * (max === -Infinity) return max` was this file's one uncovered branch, and it could not fire, so it
- * was a line that read as arithmetic and behaved as a comment (`AUDIT 34.88`).
+ * was a line that read as arithmetic and behaved as a comment (`the audit record 34.88`).
  */
 function logSumExp(values: readonly [number, ...number[]]): number {
   let max = Number.NEGATIVE_INFINITY;

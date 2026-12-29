@@ -47,8 +47,8 @@ FOLDS = [
     },
 ]
 
-# Middle and right panels: the τ²-bench leaderboard's two scenario columns, read 2026-11-02 (docs repo,
-# COMPETITIVE.md §L). No submission in the table reports tokens or dollars, which is the hatched column.
+# Middle and right panels: the τ²-bench leaderboard's two scenario columns, read 2026-11-02.
+# No submission in the table reports tokens or dollars, which is the hatched column.
 RETAIL_PASS4 = [
     ("ALTK-Evolve", 57.5),
     ("RAFT-30B-A3B", 61.4),

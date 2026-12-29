@@ -25,7 +25,7 @@ on the BIRD lane (3 pairs above the consolidation floor, a 0.39pp ceiling) and t
 (**0 rules corroborated twice**), so recurrence is now the only open question and **R58 is the cell that asks
 it**: one trace instead of one sentence, up to three claims per trace, and a consolidation pass whose
 `supportBefore`/`supportAfter` are read over one store. R55.1 stays registered, stays at `>= 3`, and dispatches
-on the first store that holds an item at support 3 — with the two-arm design Appendix N of `COMPETITIVE.md`
+on the first store that holds an item at support 3 — with the two-arm design Appendix N of the competitive analysis
 requires: `sup3-retrieved` is our pack, `sup3-prefix` is theirs (every admitted entry in the system prompt, no
 retrieval, no budget), and the second is the only cell in this project that can be compared with their
 published +3.33pp.

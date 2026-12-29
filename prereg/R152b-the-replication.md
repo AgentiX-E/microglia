@@ -4,7 +4,7 @@ step: R152b
 opened: 2026-11-18
 # R152's arm acted and its artefact could not say so: the field entered the record through a spread, `Tau2Raw`
 # never declared it, and `PROJECTION` had no decision for it, so the arm file carries the key in `unprojected`
-# and no block (AUDIT 34.195). The blocking gate that caught it is the evidence that a projection defect cannot
+# and no block (the audit record 34.195). The blocking gate that caught it is the evidence that a projection defect cannot
 # be repaired at $0 from the arm files — the arm file IS the input — so this is one declared replication of the
 # same treatment: a complete artefact, and the first between-run spread reading for a *bounded* arm.
 arms: memory
@@ -78,7 +78,7 @@ one treatment, read as a spread rather than as a repechage.
   finding about the draw rather than about the bound.
 - **`pass^4` in 0.85–0.975, and the delta again unresolved.** At 40 held-out tasks the design resolves 15–18pp. A
   point estimate is bought here only as a *second* point for the spread, and grading it as a claim would be the
-  mistake §AUDIT 34.190 records.
+  mistake the audit record 34.190 records.
 - **The delta lands within ±7.5pp of +2.50pp** — the between-run spread the lane measured for the unbounded
   treatment. A larger move says the rotation's effect is not stable across stores, which is a different finding
   from "the arm is a wash", and the record should be able to tell them apart.

@@ -71,8 +71,8 @@ export default defineConfig({
       thresholds: {
         // Every dimension is held to the same bar. A branch that cannot be
         // reached is removed or refactored, not exempted: the four that remain
-        // are recorded by file and line in TECH-DESIGN §13.6 with the reason each
-        // is unreachable, so the number is explained rather than tolerated.
+        // are removed or documented beside the code they live in with the reason
+        // each is unreachable, so the number is explained rather than tolerated.
         lines: 95,
         functions: 95,
         branches: 95,

@@ -31,7 +31,7 @@ const RESULT_DIR =
   process.env['POC_GAIN_REGRESSION_RESULT_DIR'] ?? process.env['POC_RESULT_DIR'] ?? repoRoot('eval/results');
 const SOURCE_ROOT = process.env['POC_GAIN_REGRESSION_SOURCE_ROOT'] ?? '';
 const RECORD_NAME = 'poc-gain-regression';
-const AUDIT = 'eval/results/history/alfworld-audit-r324.json';
+const AUDIT_PATH = 'eval/results/history/alfworld-audit-r324.json';
 const MATRIX = 'eval/results/poc-public-matrix-r324.json';
 const CONTRAST_IDS = [
   'alfworld/kind+anyline-vs-none-anyline',
@@ -90,8 +90,8 @@ function inputFor(name: string): GainRegressionInput {
   return {
     id: name,
     command: `pnpm eval:gain-regression -- --record ${name} --write`,
-    sources: [sourceOf(AUDIT, 'audit'), sourceOf(MATRIX, 'public-matrix')],
-    audit: asObject(readJson(AUDIT), AUDIT) as unknown as AuditLike,
+    sources: [sourceOf(AUDIT_PATH, 'audit'), sourceOf(MATRIX, 'public-matrix')],
+    audit: asObject(readJson(AUDIT_PATH), AUDIT_PATH) as unknown as AuditLike,
     certified: certifiedOf(matrix),
   };
 }

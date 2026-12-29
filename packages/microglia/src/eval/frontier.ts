@@ -31,7 +31,7 @@
  * **Matching is `occursIn`, not a second regex.** A term memory fires on a question because the
  * question contains the term, and that predicate already exists in `lexicon.ts` with word
  * boundaries, an optional plural and Unicode letters. A frontier computed with a looser matcher
- * would report a reach the lane cannot achieve — which is the failure mode `AUDIT` §34.9 records
+ * would report a reach the lane cannot achieve — which is the failure mode the audit record §34.9 records
  * for a duplicated `exchangeOf`.
  *
  * **A key is counted by the questions it reaches, never by the questions that taught it.** The

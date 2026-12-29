@@ -15,7 +15,7 @@ facadePair: as-is-floored
 R45 revert rule fired on its within-run `l4-paired = -6.00pp [-16, 4]`,
 `p = 0.4531`, `n = 50`. R48's comparison was not a measurement of the floor.
 It compared two dispatches: R47 distilled 8 items and referenced at `0.30`,
-R48 distilled 12 and referenced at `0.44`. `AUDIT` 34.35 calls this defect 29.
+R48 distilled 12 and referenced at `0.44`. The audit record 34.35 calls this defect 29.
 The applied floor was reverted to as-is, and the U1, U2 and R46 arms were closed
 until a valid paired reading exists. This registration is that reading.
 

@@ -30,7 +30,7 @@
  * direction, give p = 0.0156. So an oracle store would be *significant* and still *unresolved*, because the
  * resolution predicate is about the size of the point estimate, not its p value. Both statements are true of
  * the same reading, which is why the record needed `l4-effect-resolved` to be about `|delta|` rather than
- * about `state` (AUDIT 34.197). A significant 15pp whose 95% interval is [3, 27] has not established a 6pp
+ * about `state` (the audit record 34.197). A significant 15pp whose 95% interval is [3, 27] has not established a 6pp
  * mechanism; it has established that something happened, on six tasks.
  *
  * ## What it is for

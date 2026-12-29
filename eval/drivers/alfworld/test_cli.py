@@ -153,7 +153,7 @@ class WorkflowTest(unittest.TestCase):
         the control. The gate flags belong beside it and were nearly put inside the same conditional, which reads
         as tidier and means the control never receives the flag its own dispatch was sent under — and, when the
         driver refused that flag on the control instead, four control shards died on their first line and the
-        treatment was left with nothing in its own dispatch to pair against (AUDIT 34.246). Ordering is the whole
+        treatment was left with nothing in its own dispatch to pair against (the audit record 34.246). Ordering is the whole
         rule: every `args+=(...)` the step makes, other than `--rules`, has to come before the `ARM != none`
         branch, and the driver has to tolerate the flag on the arm that carries no bank.
         """

@@ -144,7 +144,7 @@ describe('re-grading a pair artefact', () => {  it('flips the row whose predicat
 
   it('keeps a row graded under a band the artefact only remembers in its sentence', () => {
     // `TAU_BAND` arrives through the environment. Recomputing such a row without it asks a resolution
-    // question the pair never posed — AUDIT 34.128 — and the sentence is the only trace of the band.
+    // question the pair never posed — the audit record 34.128 — and the sentence is the only trace of the band.
     const banded = artefact({
       gates: [
         {

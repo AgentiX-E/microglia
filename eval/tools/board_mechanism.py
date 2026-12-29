@@ -92,7 +92,7 @@ def _modules():
     Script mode puts the directory on the path and `python3 -m coverage run` does not, so the import is lazy for the
     reason `goal_board` gives its own. Both are the *serving* code: `read_anchor.moment` builds the board as it stood
     before a message, and `goal_board` is the renderer the driver ran. A reader with its own copy of either would be
-    measuring a block the model never saw, which is the defect R236 was registered to close (AUDIT 34.335).
+    measuring a block the model never saw, which is the defect R236 was registered to close (the audit record 34.335).
     """
     _siblings()
     import goal_board  # noqa: PLC0415 - see `_siblings`

@@ -44,7 +44,7 @@ reach.
   `items - requestItems <= 1.5 * recovered`. **This bar is restated, not inherited, and the reason is R230's own
   reading**: R230 passed the count-limit version (1,110 items against 1,940) while rescuing 26% of the writes it was
   supposed to rescue, so the count was not binding — it was a bar a nearly-empty rule passes, which is the mirror of
-  the defect AUDIT 34.321 refused (a bar a rule passes by being itself). A ratio binds in the direction that matters:
+  the defect the audit record 34.321 refused (a bar a rule passes by being itself). A ratio binds in the direction that matters:
   every item the rule buys has to come with a write.
 - **B3 coverage**: at least **73.6%** of the discharged required writes — ten points over the request board's 63.6%,
   and unchanged from R230.

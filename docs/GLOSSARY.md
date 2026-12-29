@@ -1960,7 +1960,7 @@ about one room's objects actively costs the games in that room. **Selection sign
 texts**, which is why a task-kind gate and an observation-overlap floor both failed here.
 
 **Resolution floor (this lane)** — What this split can see: **12–13 pp** on 134 paired games, from the register's own
-minimum-detectable-effect arithmetic, and **4.2 pp** on identical prompts from the noise measurement (AUDIT 34.247).
+minimum-detectable-effect arithmetic, and **4.2 pp** on identical prompts from the noise measurement (the audit record 34.247).
 Every hypothesis this lane still holds is 3–6 pp, so the next purchase is games rather than arms — a second corpus
 section (140 games) moves the floor to ≈ 9 pp and a 274-game join is the first design that can resolve what is left.
 
@@ -2119,22 +2119,22 @@ game whose actions all land carries no extra character. Conditional by construct
 (`ledger_fires`, `ledger_chars`), labelled (`@ledger`), and refused in a join that does not name both states. Its two
 triggers are **nested in this corpus**: the admissible set is the set of commands that do something, so a refused command
 is also a no-op, and over 822 armed games `ledger_fires` equals `invalid_actions` exactly — the renderer is an
-admissibility repair in practice (AUDIT 34.284). R191 read
+admissibility repair in practice (the audit record 34.284). R191 read
 **413 fires / 42,845 characters** and won all four games it was registered for; its failure mode is that a line which
-repeats is a constant, and one game received forty of them and still lost at the cap (AUDIT 34.279).
+repeats is a constant, and one game received forty of them and still lost at the cap (the audit record 34.279).
 
 **Counted ledger** — The state ledger's second renderer (`--state-ledger-counts`): `take apple 1 (4 times)` instead of a
 copy of the copy, plus a gate that silences a line whose three-command window is the one the previous line named
 (`ledger_suppressed`). Labelled `@ledger-counts` and a separate treatment in every join. **Measured negative** (R193):
 263/274 against the plain list's 267, 479 lines against 413, a 42-line worst game against 40, and **2 silences in 479
 chances** — a count changes the line's text without changing the window the gate compares, so the gate sees no repeat
-(AUDIT 34.281). The family's version is the plain list.
+(the audit record 34.281). The family's version is the plain list.
 
 **Admissible hint** — The state ledger's third renderer (`--state-admissible`, R194): on the turn that moved nothing, one
 line naming **how many commands the world admits** at that state and one of them, chosen deterministically (shortest
 command sharing the refused verb, else the first in the world's order). Labelled `@ledger-admissible`; recorded with the
 shared fire counters and three instrument fields (`admissible_mean`, `admissible_max`, `admissible_sample`). It exists
-because AUDIT 34.284 found that every line the other two renderers ever sent answered a **refused** command — the family
+because the audit record 34.284 found that every line the other two renderers ever sent answered a **refused** command — the family
 is an admissibility repair, and this names the set that would work rather than the set that did not.
 
 **Release distribution** — The spread of one arm's pool number across repeated draws on the same games, bought in R192 so
@@ -2150,7 +2150,7 @@ spans, `<placeholders>`); abstractness is the share of the words that are frame 
 `instead`). Both are rates, so neither can be bought with length, and both are order-free, because R188 measured a
 sentence against its word-shuffled placebo and found no difference. **On this corpus the score is not a gate**: its whole
 range is 1.62x against a 9.7 pp minimum detectable effect, and the rank correlation over the three comparable banks is
-+0.500 with one inversion (R190, AUDIT 34.277).
++0.500 with one inversion (R190, the audit record 34.277).
 
 **Reach** — Which task types a treatment actually touches, as distinct from which ones its words mention. Measured two
 ways in this record: by tag set (R186 versus R187 hold identical sentences and differ by 3.65 pp across two draws) and by
@@ -2161,14 +2161,14 @@ which is why reach is printed beside a score and never folded into one.
 **Quantity (of a delta)** — What a measured delta is an instance of: *bank against no bank in one dispatch*, *bank against
 its own word-permuted placebo*, and so on. Two deltas are only points on one axis if they are the same quantity, and a
 rank correlation is computed inside one. R190's first registration mixed them and included a row from a run that drove no
-games; `measured-effects.json` now carries `quantity` per row and the scorer refuses a row without it (AUDIT 34.276).
+games; `measured-effects.json` now carries `quantity` per row and the scorer refuses a row without it (the audit record 34.276).
 
 **Engagement ledger** — The three counters that make a conditional intervention checkable: `guard_fires` (the line sent),
 `guard_checked` (fires a later reply answered), `guard_relapsed` (checked fires answered by another commandless reply).
 R189 read **826 / 825 / 0**: the model answered every fire with a command, which is the mechanism clause; the effect is a
 separate number, and an arm that fired zero times is the control with a treatment's name. A count of fires is **not** a
 rate over the rare event a guard targets — fires happen once per thought, 20% of turns, while the loop is 1.34% of
-games — which is the fifth wrong-denominator defect this record has had to retire (AUDIT 34.275).
+games — which is the fifth wrong-denominator defect this record has had to retire (the audit record 34.275).
 
 **Skill utility score** — The execution-free diagnostic from *Break It Down, Pass It On* (arXiv 2608.20274): the product
 of a skill's **specificity** (the probability that it is closer to its nearest task than two random tasks are to each
@@ -2762,7 +2762,7 @@ of the `unattributed` ones; the block was asserting the parser's blindness as if
 average. Every reading in this project before R218e was a mean over arms, and a mean cannot separate "the material is
 inert" from "the material helps the episodes that receive it and the average is over a population where it rarely
 applies". The dose is recorded by the driver, one record an episode, because the saved transcript cannot hold it: the
-benchmark saves the conversation and the block is composed into the request (§8.99, AUDIT 34.262).
+benchmark saves the conversation and the block is composed into the request (§8.99, the audit record 34.262).
 
 **Served versus carried** — the two numbers a dose record keeps, and the difference between them is a placement's
 price. **Served** characters are what the model read, summed over every turn. **Carried** characters are what had to be
@@ -2775,7 +2775,7 @@ placements indistinguishable in exactly the column that distinguishes them.
 episode index. It exists because the driver is never told which task it is in: the harness constructs an agent per
 simulation and reveals no identity, so the runner resolves the text against the messages it holds (`R136`). Every
 per-episode join in this project — the served share, the dose, the attempt index — is built on it, and it is appended
-at one site for that reason: two sites is one site that will forget (AUDIT 34.264).
+at one site for that reason: two sites is one site that will forget (the audit record 34.264).
 
 **Close-turn subset** — the pairs of attempts a dose reading is actually decided on: those whose two sides averaged
 within one turn of each other, so that "more material" is not also "a longer conversation". Every pair a grid produces
@@ -2783,7 +2783,7 @@ carries a length gap, and the gap is the confound rather than a nuisance — dos
 longer both received more blocks and had more chances to fail. The subset is a **computed column** (`closeTurnPairs`,
 with its own pass counts and its own exact sign test) and not an adjective, and the one-turn tolerance is measured: over
 the only artefact with four attempts at each task, the within-task length gap has median 1 turn and 60.2% of pairs sit
-inside it (R218e, amendment 2; AUDIT 34.267).
+inside it (R218e, amendment 2; the audit record 34.267).
 
 **Discordant pair** — a task whose two attempts disagree in outcome, which is the only kind a sign test counts. It is
 the reason a 114-task grid is not a 114-pair test: in the one arm that ran four attempts at every task, 61 tasks passed
@@ -2797,7 +2797,7 @@ stratification in this project made on a quantity that exists before the treatme
 carries the whole harm question, because a suite mean adds a treatment's damage on the `always` stratum to its gain on
 the `mixed` one and reports the sum: the shipped block reads −9.5 points on the 66 tasks the control always solved,
 +7.5 on the 43 it solved some of the time, and −1.5 overall (PROGRESS 249.18). Two rules keep it honest — the buckets
-are cut from the control's *rate* rather than from an attempt count (AUDIT 34.268), and a stratum borrowed from another
+are cut from the control's *rate* rather than from an attempt count (the audit record 34.268), and a stratum borrowed from another
 dispatch is a covariate, so it supports a per-stratum rate and not a delta.
 
 **Serving decision** — the choice, taken **before** an episode's outcome exists, between serving the memory material
@@ -2827,7 +2827,7 @@ selection rather than an effect. Quoting a screen without this number is quoting
 
 **Task-constant observable** — a prefix field that does not vary across a task's attempts. A threshold on a
 task-constant field cannot serve one attempt and skip another; it can only switch memory off for a **task class**, which
-makes it an admission rule and not a serving gate. The corrected measurement (AUDIT 34.315) is that **no prefix field on
+makes it an admission rule and not a serving gate. The corrected measurement (the audit record 34.315) is that **no prefix field on
 this project's grid is fully task-constant**: the opening request is paraphrased by the user simulator on every attempt,
 so its length varies inside a task on 100% of tasks and its ask count on 80%; the first tool call varies on 4%; the
 order record a reveal returns varies on 11%. The sentence the lane may say is therefore the weaker and harder one —
@@ -2847,7 +2847,7 @@ is why the board's six text rows — spanning 2.30 points — are one measuremen
 **Design effect** — how many raw observations one effective observation is worth, `1 + (m − 1)·ICC`. On this project's
 grid it is **4.94** at fourteen attempts a task, so 1,600 episodes carry the information of about 324. It is the number
 that turns an episode budget into a resolution, and the number whose absence made a $7.4 round cost $13.73 when the
-arithmetic was finally done (AUDIT 34.311).
+arithmetic was finally done (the audit record 34.311).
 
 **Admissibility test** — the two-number check a funded round must pass before it is registered: the smallest effect its
 grid can resolve, and the largest effect its mechanism can produce. The ceiling is computed generously — every stratum
@@ -2888,7 +2888,7 @@ predicate ask is the set of records the episode actually opened.
 ("cancel reservation EHGLP3"), the policy forbids the action, and the evaluator requires no write. The distinction
 matters to every census that counts spare asks: an ask on a refusal task that never settles is the board working, not
 noise, and in the airline manifest 29 of 52 spare asks sit on the 23 refusal tasks. Retail has seven such tasks and the
-airline note carried that seven across as its own count for a month (AUDIT 34.317), which is why both are now pinned
+airline note carried that seven across as its own count for a month (the audit record 34.317), which is why both are now pinned
 in CI rather than described in prose.
 
 **Read anchor** — a rule that binds a board item to a **record the episode opened** rather than to a phrase the request
@@ -2999,18 +2999,18 @@ rendering axis: **636 of 636 reached writes shown, 0 hidden, 8.10 items a call**
 **Reachable set** — the required writes whose family the moment board holds at any line, whatever the cap. It is the
 **ceiling** of every content-free rendering rule, because a rule can reorder or fold the lines it is given and cannot
 invent one: **636** of 654 on the retail grid, so **97.2%** is the highest displayed coverage any renderer can reach
-there, and a bar above it is unsatisfiable by construction (R234's B1 registered 645, AUDIT 34.331). The complement is
+there, and a bar above it is unsatisfiable by construction (R234's B1 registered 645, the audit record 34.331). The complement is
 what the parser never produced: 15 `modify`, 2 `transfer`, 1 `exchange`, three of them on a block with no item at all.
 
 **Unfolded level** — the contract board's displayed coverage measured **without** the round's rendering rule. It is the
 floor a fold must not cost the shipped board, and it is measured rather than derived: taking the floor from the folded
-board itself would be the treatment supplying its own baseline, which is the defect AUDIT 34.329 caught with a constant
+board itself would be the treatment supplying its own baseline, which is the defect the audit record 34.329 caught with a constant
 from another grid. **463** on the retail control grid, **443** on the replication.
 
 **Domain floor** — the sampling error a grid retains at **unlimited attempts**. Repeating a task lowers only the
 measurement half of the variance; past the floor the error is real task-to-task heterogeneity, so no budget lowers
 it — only more tasks do. **3.21 points** on the 114-task retail grid, which is why a round registered at a 3.21-point
-margin could not pass at any price (R235, cancelled; AUDIT 34.332) and why resolving 1.98 points needs **300**
+margin could not pass at any price (R235, cancelled; the audit record 34.332) and why resolving 1.98 points needs **300**
 tasks rather than 900 more episodes. Fitted by `eval/tools/resolution.py` from a grid with two arms.
 
 **Prefix cache** — a provider's mechanism for billing a prompt token it has already read at a much lower rate
@@ -3095,7 +3095,7 @@ the reason the unit is part of the definition rather than a footnote to it.
 **Settlement consistency** — the property that the function which renders the block the agent reads and the function
 which reads that block for measurement are the **same function, called with the same scope and message prefix**. When
 they differ, a reading about "what the window carried" may describe a board the product never served; R238 measured
-that gap at 133 of 4,968 item-moments (AUDIT 34.341). R239 closed it by making `read_anchor.moment` take settlements
+that gap at 133 of 4,968 item-moments (the audit record 34.341). R239 closed it by making `read_anchor.moment` take settlements
 from `goal_board.board_of` via `ask_board(settle="serving")`. The older read-anchored rule remains the default of
 `ask_board` so the r228–r231 published readings stay reproducible; it is no longer the reader's rule.
 

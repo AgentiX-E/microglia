@@ -5,8 +5,7 @@
  * no database and records no clock, which is what lets the workflow recompute it and compare byte
  * for byte instead of trusting the committed copy.
  *
- * The registration it executes is `ROADMAP.md` §R31 in the documentation repository, committed
- * before this file existed. It is the second half of §140: that round found the covariate, and this
+ * The registration it executes is R31, written before this file existed. It is the second half of §140: that round found the covariate, and this
  * one asks whether the covariate's premise — *the pack put the name there* — is true.
  */
 import { readFileSync } from 'node:fs';
@@ -25,14 +24,14 @@ const SOURCE = process.env['MEDIATION_SOURCE'] ?? join('eval', 'results', 'poc-s
 /**
  * The documentation section this reading answers.
  *
- * `ROADMAP.md` §R31 registered a *store rebuild* — add `names` to `LearnedItem` and re-measure the
+ * registration R31 registered a *store rebuild* — add `names` to `LearnedItem` and re-measure the
  * admission filter's recall. This file answers its premise first, from the record, because the
  * record already holds the pack's text: if the pack does not name the identifier, a field that
  * names it more precisely cannot help. The criteria were written before the numbers were read, and
- * the one criterion that was tightened after the first run is disclosed in `AUDIT.md` §27 rather
+ * the one criterion that was tightened after the first run is disclosed in the audit record §27 rather
  * than presented as having been there all along.
  */
-const REGISTERED = 'ROADMAP.md §R31-precondition';
+const REGISTERED = 'R31-precondition (pre-registered)';
 
 const artefact = JSON.parse(readFileSync(SOURCE, 'utf8')) as CommittedArtefact;
 const corpus = corpusOf(artefact);

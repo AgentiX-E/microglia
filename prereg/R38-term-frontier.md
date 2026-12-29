@@ -112,8 +112,7 @@ are recorded because each was wrong in a way that would have been published as a
   questions "licensed and silent". The lane scopes its store by fold *and* database
   (`lexiconByDomain.get(row.db_id)`), so the nine were questions whose term was learned in another
   database. A third scope error was caught the same way: against the union of all folds the arm licensed
-  201, which reads as a store that lost a third of its reach to a character budget. Both are `AUDIT`
-  §34.9's defect — a correct computation about the wrong population — and both were found by two columns
+  201, which reads as a store that lost a third of its reach to a character budget. Both are the audit record §34.9's defect — a correct computation about the wrong population — and both were found by two columns
   of the same reading disagreeing, which is why the artefact publishes `armLicensed` beside
   `renderedQuestions`.
 

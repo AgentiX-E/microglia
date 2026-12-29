@@ -28,7 +28,7 @@ import { writeJson } from './lib.js';
 
 const SOURCE = process.env['STABILITY_SOURCE'] ?? join('eval', 'results', 'poc-sota-bird-dev-R26-channels.json');
 /** The documentation section this reading answers. */
-const REGISTERED = 'ROADMAP.md §R31-stability';
+const REGISTERED = 'R31-stability (pre-registered)';
 
 const artefact = JSON.parse(readFileSync(SOURCE, 'utf8')) as CommittedArtefact & {
   readonly dataset?: string | null;

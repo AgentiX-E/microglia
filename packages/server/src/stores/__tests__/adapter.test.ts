@@ -238,7 +238,7 @@ describe('type compatibility', () => {
     // The other half of this pin lives in `scripts/cortex-conformance.mjs`, which compares the projection
     // against the real package. This one is what the local gate can hold: the field set is written down, so a
     // field added to the adapter without a decision shows up as a failing test rather than as a lane that
-    // fails the next time somebody looks at it. `reads` is here because the lane caught it missing (AUDIT
+    // fails the next time somebody looks at it. `reads` is here because the lane caught it missing (the audit record
     // 34.206) — the copy is written against a package that is not on npm, so nothing local could have.
     expect(Object.keys(toCortexMemory(item())).sort()).toEqual([
       'confidence',

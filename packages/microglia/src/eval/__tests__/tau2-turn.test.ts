@@ -221,7 +221,7 @@ describe('the census line carries its own denominator', () => {
   });
 });
 
-// AUDIT 34.154's check, for R125's reader. `turns.py` writes the block and this file reads it, in two
+// The audit record 34.154's check, for R125's reader. `turns.py` writes the block and this file reads it, in two
 // languages; if the Python side renames `toolErrors` the line silently loses the count and every local gate
 // stays green. The payload below is the one the driver ships, produced by the reader the driver runs.
 describe('the two languages agree on the shape of the census', () => {

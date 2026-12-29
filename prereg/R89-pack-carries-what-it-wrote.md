@@ -128,7 +128,7 @@ mistake this registration exists to end, one level up from the one it repairs.
 
 ## What this does not answer
 
-Whether a store written *during* the evaluation helps — the in-episode arm of `TECH-DESIGN 17.127` —
+Whether a store written *during* the evaluation helps — the in-episode arm of `the design record 17.127` —
 because the store here is frozen before the first scored trial, exactly as in R85 and R88. That arm
 needs the write endpoint and a serial trial loop, and the watermark it needs (`RecallQuery.before`) is
 already built.

@@ -71,7 +71,7 @@ from pathlib import Path
 
 # The driver's own directory, put on `sys.path` the way every suite in this tree does it: `python3 <file>` inserts
 # the *script's* directory on 3.11 and only on 3.11, and a bare-name import that works here and not in the workflow
-# is the drift `check-python-floor.py` was written after (AUDIT 34.251).
+# is the drift `check-python-floor.py` was written after (the audit record 34.251).
 HERE = Path(__file__).resolve().parent
 TOOLS = HERE.parents[1] / "tools"
 for entry in (str(HERE), str(TOOLS)):

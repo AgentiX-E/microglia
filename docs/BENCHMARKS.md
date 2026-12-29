@@ -3030,8 +3030,8 @@ absence of a free-text pack hook in `AssembleOptions` put a fresh paid ablation 
 6-question detectability floor, so it is not bought.
 
 **Artefacts.** `eval/results/history/cortex-gain-r428.json` (source record sha256s, six paired recomputations,
-latest cortex contract check: `MemoryValue` 13 fields, `Fact` 11 fields, identical to the structural copy);
-`microglia-docs/figures/r428-cortex-gain.svg`. Zero model calls, CNY 0; cumulative committed record spend
+latest cortex contract check: `MemoryValue` 13 fields, `Fact` 11 fields, identical to the structural copy).
+Zero model calls, CNY 0; cumulative committed record spend
 CNY 159.1841.
 
 ## R427 - the distilled bank on the second backbone: +8.96pp, below resolution and below the hand-written bank

@@ -15,7 +15,7 @@ Two quantities come out of it:
     contributes nothing to the test however different its doses are.
 
 The length is the **assistant-message count** and it is a proxy for the recorded `turns`: R219b's phase counted 1,171
-agent calls against 1,274 assistant messages over 114 episodes (AUDIT 34.263), so these shares carry about nine percent
+agent calls against 1,274 assistant messages over 114 episodes (the audit record 34.263), so these shares carry about nine percent
 of slack. It is used because it is the only per-episode length the paid artefacts hold, and because the quantity the
 estimate needs is a within-task *difference*, which the proxy preserves better than it preserves a level.
 
@@ -153,7 +153,7 @@ def render(reading: dict) -> str:
         f"and {reading['gapWithin1']:.1%} sit within one — so a {reading['grid']}-task, two-round grid expects "
         f"{reading['expectedClosePairs']} close pair(s) and {reading['expectedDiscordant']} discordant one(s), "
         f"{reading['expectedDiscordantClose']} of them close; the length is an assistant-message count, not the "
-        f"recorded turn count, so these shares carry about nine percent of slack (AUDIT 34.263)"
+        f"recorded turn count, so these shares carry about nine percent of slack (the audit record 34.263)"
     )
 
 

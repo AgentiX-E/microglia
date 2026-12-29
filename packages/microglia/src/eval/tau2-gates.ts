@@ -436,7 +436,7 @@ export type Tau2ArmRecord = {
    * 42131391874) was the first dispatch to serve a pack, and its artefact could
    * not distinguish an underpowered effect from an unrelated pack. Absent on
    * every artefact written before this instrument existed, so old runs read as
-   * "not measured" rather than as a zero. Registered in TECH-DESIGN §17.89.
+   * "not measured" rather than as a zero. Registered in the design record §17.89.
    */
   readonly use?: UseCensus;
   /**
@@ -444,7 +444,7 @@ export type Tau2ArmRecord = {
    * facade observations. Additive and optional: an artefact written before
    * this instrument (R45, R46) carries none and reads as "not measured", never
    * as a zero. U3's registered floor is computed from this population before
-   * its own dispatch, as AUDIT 34.22 requires; a scalar cannot support it.
+   * its own dispatch, as the audit record 34.22 requires; a scalar cannot support it.
    */
   readonly coverage?: CoverageHistogram;
   /**

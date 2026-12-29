@@ -27,7 +27,7 @@
  *    be able to see that without recomputing it.
  *  - **Nothing is dropped.** A dispatch whose rate is unreadable, or whose `k` differs, throws rather than being
  *    filtered out: a pool of the readable subset of a record's runs is a selection, and this record has paid for
- *    selections made silently (AUDIT 34.164).
+ *    selections made silently (the audit record 34.164).
  */
 
 /** One arm's reading from one dispatch. */

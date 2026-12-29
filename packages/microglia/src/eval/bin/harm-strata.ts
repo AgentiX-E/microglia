@@ -5,9 +5,9 @@
  * and is deterministic: the same JSON in gives the same JSON out, which is what lets the workflow
  * recompute it and compare byte for byte instead of trusting the committed copy.
  *
- * The registration it executes is `ROADMAP.md` §R28 in the documentation repository, committed
- * before this file existed. The artefact names that commit so the ordering — prediction, then run —
- * is checkable by anyone with the two repositories rather than asserted by the author of both.
+ * The registration it executes is R28, written before this file existed. The artefact names the
+ * registration label so the ordering — prediction, then run — stays checkable rather than asserted
+ * by the author of both.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,7 +24,7 @@ import { writeJson } from './lib.js';
 
 const SOURCE = process.env['HARM_SOURCE'] ?? join('eval', 'results', 'poc-sota-bird-dev-R26-channels.json');
 /** The documentation commit that registered the four criteria before this run existed. */
-const REGISTERED = 'ROADMAP.md §R28 (microglia-docs a3b303d)';
+const REGISTERED = 'R28 (pre-registered)';
 
 type SourceCase = {
   readonly question: string;

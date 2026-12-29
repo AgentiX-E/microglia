@@ -824,7 +824,7 @@ export function packCopyCensus(
 ): CopyCensusSet {
   return {
     id: 'poc-pack-copy',
-    registered: 'ROADMAP.md §R158',
+    registered: 'R158 (pre-registered)',
     resamples,
     seed: 12345,
     rule: COPY_RULE,

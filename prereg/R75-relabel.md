@@ -161,7 +161,7 @@ real finding and it belongs to nobody's hypothesis.
 
 **Four: the absolute numbers were inflated by about 2.8pp.** 54.02% is not this lane's minidev
 baseline; **51.26%** is. Every published minidev cell moves by that much, and the leaderboard
-comparison in `COMPETITIVE.md` has to be read with it.
+comparison in the competitive analysis has to be read with it.
 
 **What the slice can and cannot carry now.** With 350 questions, one question is 0.286pp and the
 detection floor for a paired difference is about 2.5pp. The corrected effects are 1.4–3.1pp. **The

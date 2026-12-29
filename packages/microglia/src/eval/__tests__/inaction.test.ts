@@ -11,7 +11,7 @@ import {
 /**
  * Inaction is the mechanism behind a pass^4 delta, not a second score.
  *
- * The two published ablations behind the memory hypothesis (`COMPETITIVE` L.21) disagree about the
+ * The two published ablations behind the memory hypothesis (the competitive analysis L.21) disagree about the
  * direction of a memory's effect and agree about the mechanism: on LongMemEval the same question
  * against a focused pack and against a 113,000-token session differs by 15-35pp, and the strongest
  * models express most of that gap as **abstention**. In τ² an episode that abstains does not produce

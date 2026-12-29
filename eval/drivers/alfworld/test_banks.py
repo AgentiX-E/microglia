@@ -354,7 +354,7 @@ class ProvenancePairTest(unittest.TestCase):
         self.assertNotRegex(control, r"[0-9]")
 
     def test_the_citation_is_the_run_the_metadata_names(self):
-        # AUDIT 34.254: the clause cites a run in which the entry **won**, and the sentence was distilled from a
+        # The audit record 34.254: the clause cites a run in which the entry **won**, and the sentence was distilled from a
         # different run. Both are in the file now, so the next reader does not have to reconstruct which is which
         # from two run ids in two documents.
         source = payload_of(self.TREATMENT)["source"]
@@ -788,7 +788,7 @@ class TurnBudgetBankTest(unittest.TestCase):
         self.assertEqual(sorted(treatment.split()), sorted(placebo.split()))
 
     def test_the_two_banks_are_two_banks(self):
-        # The digest hashes text *and* tags since AUDIT 34.269; two banks with one entry swapped must differ, or the
+        # The digest hashes text *and* tags since the audit record 34.269; two banks with one entry swapped must differ, or the
         # join's one-bank-per-label guard cannot see this round at all.
         digests = set()
         for name in (self.NAME, self.PLACEBO):

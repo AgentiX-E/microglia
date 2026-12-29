@@ -3,7 +3,7 @@ import { COVERAGE_FLOORS, type CoverageFloorRow, type CoverageHistogram, type Us
 /**
  * U3's floor decision, computed from a COMMITTED histogram and census alone.
  *
- * R47 (run `42337250684`) committed the first real retention curve. TECH-DESIGN
+ * R47 (run `42337250684`) committed the first real retention curve. The design record
  * 17.95 requires U3's `minCoverage` floor to be chosen from that curve, never
  * from `l4-paired` or any accuracy number: R46 read `0.00pp [-10, +10]
  * p=1.0000 n=50` with MDE 13.73pp, and R47 read `12.00pp p=0.1094` with MDE

@@ -102,7 +102,7 @@ rate alone sends its reader to the wrong one.
 - **`V5` still fails at ~13.7pp, and the bar is not moved this round.** The whole of τ²-airline is 50
   tasks and the pair already scores all of them: no dispatch of this lane can decide 5pp on this
   scenario. Moving the bar is a registration decision that needs its own field and its own round
-  (`WHITEPAPER` §3.6.37); taking it in the same round that first delivers the treatment would make
+  (the analysis §3.6.37); taking it in the same round that first delivers the treatment would make
   the treatment and its bar one decision.
 - **`l4-paired` remains not significant at n = 50**, and the sign is not predicted.
 

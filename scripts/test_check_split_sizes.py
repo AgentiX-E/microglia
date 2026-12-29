@@ -20,7 +20,7 @@ import unittest
 from pathlib import Path
 
 # The module under test sits beside this file. Inserted rather than relied on: `python3 scripts/x.py` puts it on
-# the path and `coverage run scripts/x.py` on 3.10 does not (AUDIT 34.235).
+# the path and `coverage run scripts/x.py` on 3.10 does not (the audit record 34.235).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_split_sizes as checker  # noqa: E402  (the module beside this file)
@@ -107,7 +107,7 @@ class LocateTest(TableTest):
     def test_the_corpus_is_found_at_the_bottom_of_whatever_layout_the_download_produced(self):
         # The first green tree that ran this check had every section reported missing: `alfworld-download` put the
         # sections somewhere other than `<data>/data/json_2.1.1`, and the checker had hard-coded that path. The
-        # download's layout is the download's business; finding the sections is this file's (AUDIT 34.252).
+        # download's layout is the download's business; finding the sections is this file's (the audit record 34.252).
         bottom = self.root / "data" / "json_2.1.1"
         (bottom / "valid_unseen" / "trial_one").mkdir(parents=True)
         self.assertEqual(checker.locate(self.root), bottom)

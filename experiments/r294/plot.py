@@ -21,7 +21,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-OUT = Path(os.environ.get("MICROGLIA_DOCS", HERE.parents[2] / "microglia-docs")) / "figures"
+OUT = Path(os.environ.get("MICROGLIA_FIGURE_DIR", HERE.parents[1] / "docs" / "benchmarks"))
 OUT.mkdir(parents=True, exist_ok=True)
 
 AGG = re.compile(r"\b(count|sum|avg|min|max)\b", re.I)

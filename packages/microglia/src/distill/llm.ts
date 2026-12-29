@@ -635,7 +635,7 @@ export const PREVIEW_CHARS = 160;
  * case that mattered: a reply with no visible character trims to `''`, so `preview` was `''`, and
  * the driver printed `MG_E_INVALID_SIGNAL: LLM response is not JSON <- ` — an arrow pointing at
  * nothing. R104 ran 73 distillation calls and printed that fault 63 times; the artefact could not
- * say what any of them returned (AUDIT 34.142).
+ * say what any of them returned (the audit record 34.142).
  *
  * So an empty reply is *described* rather than quoted. The count of characters matters: a model
  * that returned `"\n\n"` and a model that returned `""` are both silent, and only one of them spent

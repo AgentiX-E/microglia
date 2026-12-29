@@ -192,7 +192,7 @@ out one leg per arm on one commit. The reproduction is the point: the same three
 | reading | threshold | what it settles |
 | --- | --- | --- |
 | every arm's excess is within 3.51pp of its published value | the same drift the ordering is graded against | the ladder is reproducible, and the two-rung conclusion stands as published |
-| any arm moves further than the drift | — | that arm's published excess is marked **not reproduced**, the ladder's conclusion is downgraded to a single measurement, and the movement is recorded in `COMPETITIVE` as an instrument difference |
+| any arm moves further than the drift | — | that arm's published excess is marked **not reproduced**, the ladder's conclusion is downgraded to a single measurement, and the movement is recorded in the competitive analysis as an instrument difference |
 
 **What it may not do.** No decision rule changes, no population change, no change to the committed
 rule file (`0585fafcc817841a`), and the reproduction does not **replace** the published readings: a
@@ -269,7 +269,7 @@ as a direction and nothing survives as a magnitude. The rung `far ≈ near` stil
 unresolved number at the same cost, because trials do not enter the interval. Any further dispatch of
 this question must carry, in this header, an `n` at least as large as `required_n` for the effect it
 proposes to detect (**504 tasks for 7pp at the discordance these arms show**), and it must run outside
-the peak-rate windows (`TAU_REQUIRE_OFF_PEAK`, `AUDIT 34.95`).
+the peak-rate windows (`TAU_REQUIRE_OFF_PEAK`, `the audit record 34.95`).
 
 **And the cheaper instrument is the better one.** τ² retail at 57 tasks resolves 20.9pp; BIRD dev at
 1,534 questions resolves 2.2pp on the same provider. This round's question does not need τ² — it needs
@@ -289,7 +289,7 @@ Because it cannot be made causal here. Joining an episode to the items in its pa
 trial on every recall observation, and the τ² lane does not record one: `recall(text)` is called from
 the agent with no task context, and the run is concurrent — one episode at a time since `fc23de1`,
 which makes a per-recall task label cheap but does not make the attribution causal. Adding that
-context is a real repair and it is registered separately (`AUDIT 34.61`), but even with it, attribution
+context is a real repair and it is registered separately (`the audit record 34.61`), but even with it, attribution
 over a store the distiller chose is confounded — an item is retrieved *because* it resembles the
 question, and the questions it resembles are the ones it is most likely to help or hurt. The planted
 rule is the only version of this question this bench can answer causally at this sample size.

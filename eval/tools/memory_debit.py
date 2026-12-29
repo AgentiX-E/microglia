@@ -28,7 +28,7 @@ Three readings come out of the same documents:
 3. **the admission bar** — `breaks / (repairs + breaks)`. A gate that admits only the cases memory helps
    has to beat this precision, because a repair admitted and a break admitted are the same decision. When
    the bar sits a few points above the base repair rate, no filter can pay for itself and the defect is the
-   material rather than the selection (AUDIT 34.212).
+   material rather than the selection (the audit record 34.212).
 
 Nothing here calls a model. Every field is in the artefacts a paid run already wrote.
 """

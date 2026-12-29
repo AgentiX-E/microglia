@@ -55,7 +55,7 @@ describe('a share above 1 is the denominator, not the provider', () => {
     // "the provider credited 226.4% of the 1880-token prefix it had seen, and ... the 420 uncached
     // tokens a call are the turn's own material, not the memory's". A share above 100% of what a
     // provider was shown is not a cache that held extra; it is a denominator that stops two messages
-    // short. The conclusion drawn from it was mine, in AUDIT 34.166, and it was wrong.
+    // short. The conclusion drawn from it was mine, in the audit record 34.166, and it was wrong.
     const verdict = cacheCensusVerdict(
       measured({ prefix_coverage: 2.2639, cached_tokens_per_call: 4_255, uncached_tokens_per_call: 420 }),
     );

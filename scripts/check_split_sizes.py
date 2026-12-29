@@ -39,7 +39,7 @@ def locate(home: Path) -> "Path | None":
     `alfworld-download` unpacks the release into `<data>/data/json_2.1.1` on one path and `<data>/json_2.1.1` on
     another, and the archive carries its own top-level directory besides. A checker that hard-codes one layout
     passes on the machine it was written on and fails on the runner — which is what happened on the first green
-    tree that ran it, with every section reported missing (AUDIT 34.252). The search is for the section
+    tree that ran it, with every section reported missing (the audit record 34.252). The search is for the section
     directories the table names, so it finds the corpus wherever the download put it.
     """
     if not home.is_dir():

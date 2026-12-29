@@ -38,7 +38,7 @@ claimRuler: interval
 repairs.
 
 > R123's phase computed the sidecar census, the turn census and the serve split, printed three lines about them,
-> and the artefact carried **none** of the three. Four independent writers were broken at once (§AUDIT 34.161),
+> and the artefact carried **none** of the three. Four independent writers were broken at once (the audit record 34.161),
 > and not one of them had ever run end-to-end on a real phase: every instrument in this lane has been certified
 > by unit tests and by a Python self-check, and none by a dispatch.
 

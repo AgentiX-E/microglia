@@ -1,6 +1,6 @@
 {
   "id": "poc-pack-attribution",
-  "registered": "ROADMAP.md §R159",
+  "registered": "R159 (pre-registered)",
   "resamples": 2000,
   "seed": 12345,
   "rule": "gain: correct minus without-memory correct, per case; contrast: within a database, exposed cases against the rest, weighted by exposed cases, interval by resampling databases; screen: a statement is screened when at least five databases can form both sides; unsupported: a delivered statement names a construct the case gold does not use",

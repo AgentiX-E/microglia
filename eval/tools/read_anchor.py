@@ -117,7 +117,7 @@ ADMIT_COVERAGE = 0.736
 CLAUSE_RECOVERY = 0.60
 #: **Efficiency**, and it is a **restatement rather than an inheritance**: R230 passed a count limit (1,110 items
 #: against 1,940) while rescuing a sixth of what it targeted, because a ceiling on items is passed by any rule that
-#: admits almost nothing (AUDIT 34.323). A ratio binds in the direction the round cares about — every item the rule
+#: admits almost nothing (the audit record 34.323). A ratio binds in the direction the round cares about — every item the rule
 #: buys has to come with a write it rescued.
 CLAUSE_EFFICIENCY = 1.5
 CLAUSE_COVERAGE = 0.736
@@ -319,7 +319,7 @@ def admitted_asks(messages) -> dict:
     Three edges, and each is a decision rather than an accident:
 
     * **The first user turn is always read.** Not because the contract is always there — `request_of` reads the first
-      turn that states an ask, which is turn three or later on 52 of 403 episodes (AUDIT 34.324) — but because a rule
+      turn that states an ask, which is turn three or later on 52 of 403 episodes (the audit record 34.324) — but because a rule
       that can drop the opening turn can return an empty board, and an empty board is a rule with nothing to measure.
       The contract's own turn is reported separately, as `contract`, precisely so this bullet cannot be read as a claim
       that the two coincide.
@@ -397,7 +397,7 @@ def clause_asks(messages) -> dict:
     not add a rule; it restricts where one may reach:
 
     * **The contract's turn is read whole.** Not turn one — the first turn that states an ask, which is turn three or
-      later on 52 of 403 episodes (AUDIT 34.324). This is the invariant that round's audit asked every later rule to
+      later on 52 of 403 episodes (the audit record 34.324). This is the invariant that round's audit asked every later rule to
       state: the board's item set **contains the contract's asks**, so a rule that reads more turns can no longer
       cover fewer writes, and coverage moving down is a finding about the binding rather than about the gate.
     * **Every other turn contributes only its self-naming clauses.** No cue of its own, no ask — whatever precedes it.
@@ -947,7 +947,7 @@ def episode(document_task, simulation: dict, display: bool = False, order: str =
             # only be asked whether it cost the shipped board if the shipped board's level was taken by something
             # other than the fold, so it is measured here, uncut by the round, and it is the only extra board a
             # grouped reading builds. Without it the floor would be the folded board's own other window, which is the
-            # treatment judging itself — AUDIT 34.329's defect with a different constant.
+            # treatment judging itself — the audit record 34.329's defect with a different constant.
             out["unfolded"] = visibility(entry, messages, done, "request")["displayed"]
     return out
 
@@ -1161,7 +1161,7 @@ def admit_bar(summary: dict) -> dict:
 
     They are not R228's bars and cannot be: **B1 cannot be "at least the request board"**, because admitting a later
     turn can only add asks, and adding asks can only add ticks — a bar the rule passes by being itself is the exact
-    defect AUDIT 34.321 refused last round. So B1 is written over the *writes the filter is supposed to rescue*: of the
+    defect the audit record 34.321 refused last round. So B1 is written over the *writes the filter is supposed to rescue*: of the
     calls R229 attributed to a later-turn ask, the share this board now accounts for. B2 prices the rescue in items.
     B3 says the rescue has to be worth having, which is the one bar a filter that keeps only what it already had cannot
     satisfy.
@@ -1208,7 +1208,7 @@ def clause_bar(graded: list, summary: dict) -> dict:
     B1 and B3 are R230's, unchanged and on purpose: a round judged on a rescored bar is not judged. B2 is the one that
     had to be rewritten, and the rewrite is the finding — R230 passed "items within twice the contract" while rescuing
     a sixth of what it targeted, because a ceiling on cost is satisfied by any rule that admits almost nothing
-    (AUDIT 34.323). The ratio removes that route; what it adds is a second one, closed here:
+    (the audit record 34.323). The ratio removes that route; what it adds is a second one, closed here:
 
     **A ratio with a zero denominator is not satisfied by a zero numerator.** A rule that adds no item and rescues no
     write would pass `added <= 1.5 * recovered` at `0 <= 0` — the degenerate rule passing the bar written to stop it,
@@ -1306,7 +1306,7 @@ def display_bar(summary: dict, coverage: float = DISPLAY_COVERAGE, hidden: float
     # reorders, and a tolerance around zero would let it lose three writes without a finding. R234 asks the same
     # question of a *fold*, but the floor is a number rather than `True`: the level a fold must not fall below was
     # measured **before the fold existed** (R233's 463), so re-deriving it from the folded board would be measuring the
-    # treatment's own baseline — the defect AUDIT 34.329 caught when a floor was taken from another grid's constant.
+    # treatment's own baseline — the defect the audit record 34.329 caught when a floor was taken from another grid's constant.
     base = display["request"]["other"] if floor is True else floor
     b3 = (display["request"]["displayed"] >= base) if floor is not None else (abs(difference) <= tax)
     hiddenTest = {
@@ -1472,7 +1472,7 @@ def render(reading: dict, scope: str = "strict") -> str:
             f"({share(bar['B3_coverage']['coverage'])} against a bar of {bar['B3_coverage']['bar']:.3f}, request "
             f"board {share(bar['B3_coverage']['againstRequest'])})"
         )
-        # The invariant AUDIT 34.324 asked every later rule to state, printed as a count rather than left to prose:
+        # The invariant the audit record 34.324 asked every later rule to state, printed as a count rather than left to prose:
         # the contract's turn is read whole, so this board's asks contain the contract's.
         lines.append(
             f"the contract's turn is read whole in {reading['clauseWholeTurns']} episode(s); the boundary dropped "
@@ -1591,7 +1591,7 @@ def check_manifest(reading: dict) -> list:
     if late is not None:
         # Recovery is a subset count and is written over the same denominator on every board. A board that recovered
         # more writes than the conversation discloses is a board credited twice, which is the defect the position
-        # pairing was rebuilt to remove (AUDIT 34.320).
+        # pairing was rebuilt to remove (the audit record 34.320).
         for name, one in boards.items():
             if one.get("recoveredFromLate") is not None and one["recoveredFromLate"] > late:
                 problems.append(f"{name}: more writes recovered from later turns than the conversation discloses")
@@ -2233,7 +2233,7 @@ def self_test() -> int:
           clause_asks([{"role": "user", "content": "Hi there!"}])["containsContract"] is False)
     check("an empty turn is skipped by both admission rules alike",
           clause_asks(empty)["turns"] == admitted_asks(empty)["turns"] == 2)
-    # The invariant AUDIT 34.324 asked every later rule to state, asserted rather than described: the clause board reads
+    # The invariant the audit record 34.324 asked every later rule to state, asserted rather than described: the clause board reads
     # the contract's turn whole, so it cannot contain fewer asks than the contract and cannot cover fewer writes.
     kept_grid = compare({"tasks": [lamp_return],
                          "simulations": [{"id": "s", "task_id": "3", "messages": volunteered}]}, "clause")
@@ -2265,7 +2265,7 @@ def self_test() -> int:
     check("one write under the recovery bar fails", clause_bar_of(92, 155, 1109, 0.736)["B1_recovery"]["holds"] is False)
     check("coverage a hair under the bar fails", clause_bar_of(93, 155, 1109, 0.7359)["B3_coverage"]["holds"] is False)
     # The defect a ratio invites, closed before the reading: adding nothing for nothing satisfies `0 <= 1.5 * 0`, which
-    # is the degenerate rule passing the bar written to stop it (AUDIT 34.323, mirrored).
+    # is the degenerate rule passing the bar written to stop it (the audit record 34.323, mirrored).
     empty_rule = clause_bar_of(0, 155, 970, 0.736)
     check("a rule that rescues nothing cannot pass the efficiency bar by adding nothing",
           empty_rule["B2_efficiency"]["holds"] is False)
@@ -2306,7 +2306,7 @@ def self_test() -> int:
     check("and neither is a reading that kept the subset count and lost the summary column",
           check_manifest(half) == [])
 
-    # The saved reading has to add up against itself, because the documents quote its parts (AUDIT 34.311/34.315).
+    # The saved reading has to add up against itself, because the documents quote its parts (the audit record 34.311/34.315).
     check("a reading that adds up has no problem", check_manifest(reading) == [])
     check("an empty reading is a problem", len(check_manifest({})) == 1)
     broken = json.loads(json.dumps(reading))

@@ -3,7 +3,7 @@
   "title": "Whether an ambiguous question is the kind a pack damages",
   "source": "eval/results/poc-sota-bird-dev-R26-channels.json",
   "sourceGeneratedAt": "2026-11-01T02:44:56.507Z",
-  "registered": "ROADMAP.md §R32 candidate 3 (microglia-docs 20e6154)",
+  "registered": "R32 candidate 3 (pre-registered)",
   "n": 1534,
   "buckets": [
     "none",

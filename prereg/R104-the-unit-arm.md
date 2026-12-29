@@ -34,7 +34,7 @@ it is quoted here because it fixes what the arm may claim:
 
 So the store had a supply of 53 routines and could express a supply of 73 facts, none of them
 corroborated. ALTK-Evolve's published `sup2`/`sup3` cells are exactly the two numbers this store cannot
-produce (COMPETITIVE Appendix AE), and the reason is not retrieval tuning: the dedupe key is the
+produce (the competitive analysis Appendix AE), and the reason is not retrieval tuning: the dedupe key is the
 normalized statement, and two failures of one routine differ in every literal token. **The unit of
 memory, not the ranking of it, is what hides the recurrence.**
 

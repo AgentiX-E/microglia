@@ -146,7 +146,7 @@ This file was written after an exploratory pass over corpus aggregates, and the 
 it is the difference between a prediction and a fit: pack-size distribution and per-size flip rates
 (which produced P7's table), home-database versus foreign-database flip rates (which produced nothing
 and is not registered), the dispersion statistic and one split-half correlation computed with one
-particular hash split (`AUDIT` §33.1 records the cost). P2, P3 and P7 are therefore **replications**,
+particular hash split (the audit record §33.1 records the cost). P2, P3 and P7 are therefore **replications**,
 not blind predictions. P1, P4, P5 and P6 were not computed before this file existed, and the screening
 rule's out-of-sample behaviour is the round's only genuinely blind test.
 

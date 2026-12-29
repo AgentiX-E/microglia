@@ -32,7 +32,7 @@ import { writeJson } from './lib.js';
 
 const SOURCE = process.env['QUERY_DIFF_SOURCE'] ?? join('eval', 'results', 'poc-sota-bird-dev-R26-channels.json');
 /** The documentation commit that registered the predictions and the refutation before this run. */
-const REGISTERED = 'ROADMAP.md §R32 predictions 1 and 3, refutation (microglia-docs 20e6154)';
+const REGISTERED = 'R32 predictions 1 and 3, refutation (pre-registered)';
 
 type SourceRule = {
   readonly id: string;

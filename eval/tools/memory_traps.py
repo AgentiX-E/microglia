@@ -24,7 +24,7 @@ shown lines, 11.4%**, which reads as a defect the size of the round. It is not. 
 sample is unambiguous: after the desk lamp exchange is credited, the asks for the water bottle, the desk lamp and the
 USB-C adapter are one family and three separate products, and two of the three are still outstanding. A **family**
 is what the board settles by; an **ask** is what the model reads. The 11.4% is a rate over the wrong unit — the fifth
-time this repository has found the same class of error (AUDIT 34.332, 34.336) — and it is reported here as `rejected`
+time this repository has found the same class of error (the audit record 34.332, 34.336) — and it is reported here as `rejected`
 rather than quietly dropped, because a number that was computed and then refuted is evidence about the instrument.
 
 What an ask-level version needs is a binding from the ask's words to the identifiers the writes carry, which the
@@ -85,7 +85,7 @@ def _modules():
     """The two serving modules, imported at the call rather than at the module.
 
     A reader with its own copy of either would be measuring a block the model never saw, which is the defect R236 was
-    registered to close (AUDIT 34.335). `read_anchor.moment` rebuilds the board as it stood before a message and
+    registered to close (the audit record 34.335). `read_anchor.moment` rebuilds the board as it stood before a message and
     `goal_board` is the renderer the driver ran.
     """
     _siblings()

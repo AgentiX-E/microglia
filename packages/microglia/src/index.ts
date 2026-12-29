@@ -18,7 +18,7 @@
  *   /protocol     contracts, pure algorithms, the 45 publication gates
  *   /evaluator    evaluator programs, deterministic scoring, preference mining
  *   /capture      the facade, feedback normalisation, export
- *   /apply        pack construction, 23 injection gates, MMR, rendering
+ *   /apply        pack construction, 24 injection gates, MMR, rendering
  *   /distill      rules and model interpreters, generalisation, retrospection
  *   /memory       embedded store, lexical index, the portable journal
  *   /memory/node  the JSONL journal, the only entry that touches the filesystem

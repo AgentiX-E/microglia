@@ -40,7 +40,7 @@ Two secondary columns, both required to be stated rather than thresholded:
 - **asks per task** — airline requests are policy-dense and singular ("cancel reservation EHGLP3"), so the retail set
   machinery may over-fire; the number is a prediction and the census is its test.
 - **unattributed share** — a receipt whose family the request names but whose object the parser cannot read. In retail
-  this was a real defect class (AUDIT 34.225); in airline the reservation code is stripped as an identifier, so the
+  this was a real defect class (the audit record 34.225); in airline the reservation code is stripped as an identifier, so the
   object has to come from the route or the passenger's name and that is where this parser is most likely to fail.
 
 ## Prediction

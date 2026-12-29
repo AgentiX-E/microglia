@@ -513,7 +513,7 @@ jobs:
           args+=(--split "${SPLIT:-eval_out_of_distribution}")
           # The reader is an input for the same reason the section is: a dispatch that had to be edited into a file to
           # change its harness is a channel nobody buys twice, and one that changed it silently would produce a score
-          # nobody can compare (AUDIT 34.262).
+          # nobody can compare (the audit record 34.262).
           if [ -n "${PARSER}" ]; then args+=(--parser "${PARSER}"); fi
           # The guard is the fourth harness knob and it moves for the whole dispatch or not at all, for the channel's
           # reason: two arms of one dispatch driven under different answers to a thought would be a comparison of two
@@ -919,11 +919,11 @@ jobs:
           args=(--arm "${ARM}" --policy model --games "${GAMES}" --shard "${SHARD}/4" --max-steps "${MAX_STEPS}")
           # The section is an argument rather than a default that happens to be right: every published number in
           # this lane comes from `eval_out_of_distribution`, and a second section is only a second reading if the
-          # artefact says which one it drove (AUDIT 34.251).
+          # artefact says which one it drove (the audit record 34.251).
           args+=(--split "${SPLIT}")
           # The channel moves for every arm in the matrix or for none of them: `agent.py` puts it in the label, so a
           # sweep that drove one arm on it and another off it would leave `aggregate.py` refusing a join after both
-          # were paid for (AUDIT 34.262).
+          # were paid for (the audit record 34.262).
           if [ -n "${PARSER}" ]; then args+=(--parser "${PARSER}"); fi
           # The guard, for the channel's reason and one more: `agent.py` puts it in the label and in every episode, so
           # a dispatch that armed one arm and not the other would leave the join refusing a pairing after the money.

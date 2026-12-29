@@ -43,7 +43,7 @@ strange list for a round whose subject is an assignment test, so the reason is w
 gates that decide this round, `V62-assignment-instrument` and `V63-assignment-reproduces-the-lane`, are
 produced by `pnpm eval:pack-assign` from an artefact that already exists, and **no dispatch emits them**. A
 field that claimed them would be claiming a run that never happened; the first version of this file did
-exactly that, `eval:protocol` refused it on the next push, and the correction is `AUDIT` §34.7.
+exactly that, `eval:protocol` refused it on the next push, and the correction is the audit record §34.7.
 
 The two gates are still gates, and their criteria are fixed here rather than in the module:
 
@@ -132,7 +132,7 @@ difference between a prediction and a fit:
   i.i.d. bootstrap interval, and R35's contrast was clustered by database, so the two numbers in the
   repository are not yet on one scale.
 - **P1, P2 and P5 are blind.** P3 and P4 are new statistics on an old cell and are registered as
-  **readings**, not as predictions; `AUDIT.md` records them under the same heading as R35's disclosure.
+  **readings**, not as predictions; the audit record records them under the same heading as R35's disclosure.
 
 The consequence is stated plainly rather than buried: **R36's adjudication half cannot fail in the way a
 prediction fails.** Its value is that the decision rule was fixed before the replication was bought, so
@@ -160,7 +160,7 @@ left at its default, which the input description defines as *all*, so each fold 
 split, the lane forecast 13,328 calls against a cap of 9,000, and it stopped after fold 1 instead of
 discarding the folds it had. The failure is a fact about this file: **a cost written down without the input
 that produces it is not a cost** — 6,136 was arithmetic for a setting the registration never named
-(`AUDIT` §34.4).
+(the audit record §34.4).
 
 ## Outcome — the adjudication half (read 2026-11-02, before the replication)
 
@@ -232,14 +232,14 @@ covers zero on the second draw at [−2.93, +2.06]**, and the fold that is posit
 zero both times at [−1.58, +4.33] and [−1.76, +5.37]. So the honest statement is narrower than "the sign is
 drawn per store" and, for the count lever, just as final: **no fold in either draw yields an effect
 distinguishable from zero, and the single fold that appeared to on one draw does not on the other.** A
-quantity with no decidable fold has nothing to calibrate against. Recorded as `AUDIT` §34.6, because the
+quantity with no decidable fold has nothing to calibrate against. Recorded as the audit record §34.6, because the
 stronger wording was already written into four documents before the second draw was read.
 
 **Disclosed, because it was found while writing this and it changes a published interval.** R35's outcome
 table quotes the dev cell of this contrast as +3.13pp **[+0.62, +5.23]**; recomputing it here gives
 **[+0.87, +5.23]** at the module's default 2,000 resamples. The point estimate is identical to the digit and
 the upper bound to 0.004pp; the lower bound moves because R35's dev rows were produced at **400** resamples
-while everything else in that round used the default. It is recorded as `AUDIT` §34.2 rather than silently
+while everything else in that round used the default. It is recorded as the audit record §34.2 rather than silently
 restated, and R36 uses the default everywhere.
 
 **What a P4 refutation licenses, by the rules written above.** *"The second item is a net harm in its own

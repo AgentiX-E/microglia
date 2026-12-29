@@ -3,7 +3,7 @@
   "title": "Where the imported name came from: the pack, the schema, or a statement that never ran",
   "source": "eval/results/poc-sota-bird-dev-R26-channels.json",
   "sourceGeneratedAt": "2026-11-01T02:44:56.507Z",
-  "registered": "ROADMAP.md §R31-precondition",
+  "registered": "R31-precondition (pre-registered)",
   "corpus": {
     "cases": 1534,
     "importing": 155,

@@ -127,7 +127,7 @@ mechanism through another mechanism's defect.
 
 ## What this does not answer
 
-Whether a store written *during* the evaluation helps — the in-episode arm of `TECH-DESIGN 17.127` —
+Whether a store written *during* the evaluation helps — the in-episode arm of `the design record 17.127` —
 because the store here is frozen before the first scored trial. That arm is now worth building: it was
 blocked on this one, since an in-episode write would have propagated `[phone]` through every episode
 after the first.

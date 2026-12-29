@@ -83,8 +83,7 @@ Two of them write the same reason string, which is why the instrument this round
   is the round's finding instead.
 - **`V32` stays at 0/32** and the learning half is unchanged: this round touches no reader.
 - **`V5` still fails and the bar is not moved.** 50 airline tasks resolve 14.67pp at 8 lost / 6 gained; no
-  dispatch of this lane decides 5pp here, and the bar's movement is its own registration (`WHITEPAPER`
-  §3.6.37).
+  dispatch of this lane decides 5pp here, and the bar's movement is its own registration (the analysis §3.6.37).
 - **`l4-paired` remains not significant, and its sign is not predicted.** A memory arm with nothing active
   is the control arm with an HTTP façade, so the honest expectation is "no difference", not "no effect".
 - **`recall.requests` stays in the thousands.** The agent asks per step; the count is a property of the

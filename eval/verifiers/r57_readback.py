@@ -18,7 +18,7 @@ land is not a weak effect — it is a different treatment:
   the order      far -> near -> adversarial, as a difference of ledger excesses. Graded only where
                  the difference exceeds the drift a control arm has been measured to move on its own
                  (3.51pp, R58 to R59), because four dispatches are not one paired comparison and the
-                 record says so (`AUDIT 34.79`).
+                 record says so (`the audit record 34.79`).
 
 States, the same four the other verifiers use:
 

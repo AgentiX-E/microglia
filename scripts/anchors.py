@@ -20,7 +20,7 @@ point is not its finding (the finding is the composition of the transcript that 
 point on the plane says "high coverage, high tax" and the finding is the **price** — items spent per write accounted
 for, which is the column its efficiency bar was written over.
 
-Output: `figures/r231-anchors.png` under the docs repository, and `docs/benchmarks/anchors.svg` under this one. The
+Output: `docs/benchmarks/anchors.svg` under this repository. The
 R230 figure already published there is the two-panel rendering of the same script before R231 added the third.
 """
 
@@ -107,7 +107,7 @@ def points(data: dict) -> list:
 
 
 def svg(rows: list, required: float) -> str:
-    """A self-contained two-axis chart, because the docs repository renders SVG and cannot run a notebook."""
+    """A self-contained two-axis chart, rendered as SVG so a plain Markdown reader can display it."""
     width, height = 720, 460
     left, right, top, bottom = 92, 24, 40, 66
     span_x = right - left + width - 720

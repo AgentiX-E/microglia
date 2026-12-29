@@ -32,7 +32,7 @@ const SOURCE_ROOT = process.env['POC_FACTORIAL_SOURCE_ROOT'] ?? '';
 const RECORD_NAME = 'poc-factorial-matrix';
 const READING_FLASH = 'eval/results/history/alfworld-r186-reading.json';
 const READING_PRO = 'eval/results/history/alfworld-r323-reading.json';
-const AUDIT = 'eval/results/history/alfworld-audit-r324.json';
+const AUDIT_PATH = 'eval/results/history/alfworld-audit-r324.json';
 const TREATMENT = 'always-in@kind+anyline';
 const CONTROL = 'none@anyline';
 const LEGACY_MODEL: Readonly<Record<string, string>> = { [READING_FLASH]: 'deepseek-flash' };
@@ -135,18 +135,18 @@ function cellsFromReading(path: string, doc: ReadingDoc): { model: string; cells
 }
 
 function auditCells(raw: unknown): { cells: Map<string, AuditCell>; doc: AuditDoc } {
-  const doc = asObject(raw, AUDIT) as unknown as AuditDoc;
-  if (doc.schema !== 'microglia.alfworld-audit/1') fail(`${AUDIT} is not an alfworld-audit record`);
+  const doc = asObject(raw, AUDIT_PATH) as unknown as AuditDoc;
+  if (doc.schema !== 'microglia.alfworld-audit/1') fail(`${AUDIT_PATH} is not an alfworld-audit record`);
   if (!Array.isArray(doc.recovery_ks) || doc.recovery_ks.join(',') !== RECOVERY_KS.join(',')) {
-    fail(`${AUDIT}: recovery_ks must be ${RECOVERY_KS.join(', ')}`);
+    fail(`${AUDIT_PATH}: recovery_ks must be ${RECOVERY_KS.join(', ')}`);
   }
-  if (!Array.isArray(doc.cells) || doc.cells.length === 0) fail(`${AUDIT}: cells must be a non-empty list`);
+  if (!Array.isArray(doc.cells) || doc.cells.length === 0) fail(`${AUDIT_PATH}: cells must be a non-empty list`);
   const cells = new Map<string, AuditCell>();
   for (const cell of doc.cells) {
     const key = `${cell.model}\u0000${cell.arm}`;
-    if (cells.has(key)) fail(`${AUDIT}: duplicate cell ${cell.model}/${cell.arm}`);
+    if (cells.has(key)) fail(`${AUDIT_PATH}: duplicate cell ${cell.model}/${cell.arm}`);
     if (!Array.isArray(cell.episodes) || cell.episodes.length !== cell.games) {
-      fail(`${AUDIT}: ${cell.model}/${cell.arm} carries ${String(cell.episodes?.length)} episodes for ${String(cell.games)} games`);
+      fail(`${AUDIT_PATH}: ${cell.model}/${cell.arm} carries ${String(cell.episodes?.length)} episodes for ${String(cell.games)} games`);
     }
     cells.set(key, cell);
   }
@@ -160,24 +160,24 @@ function buildRecord(name: string): FactorialMatrix {
   const pro = cellsFromReading(READING_PRO, asObject(proRaw, READING_PRO) as unknown as ReadingDoc);
   if (flash.model === pro.model) fail('the two readings name the same model; a factorial needs two backbones');
   const readingCells = [...flash.cells, ...pro.cells];
-  const audit = auditCells(readJson(AUDIT));
+  const audit = auditCells(readJson(AUDIT_PATH));
   const recovery: RecoveryInput[] = [];
   for (const cell of readingCells) {
     const key = `${cell.model}\u0000${cell.harness}`;
     const audited = audit.cells.get(key);
-    if (audited === undefined) fail(`${AUDIT}: no cell for ${cell.model}/${cell.harness}`);
+    if (audited === undefined) fail(`${AUDIT_PATH}: no cell for ${cell.model}/${cell.harness}`);
     if (audited.games !== cell.n) {
-      fail(`${AUDIT}: ${cell.model}/${cell.harness} audits ${String(audited.games)} games, the reading has ${String(cell.n)}`);
+      fail(`${AUDIT_PATH}: ${cell.model}/${cell.harness} audits ${String(audited.games)} games, the reading has ${String(cell.n)}`);
     }
     const won = audited.episodes.filter((row) => row[2]).length;
     if (won !== cell.wins) {
-      fail(`${AUDIT}: ${cell.model}/${cell.harness} trace has ${String(won)} wins, the reading has ${String(cell.wins)}`);
+      fail(`${AUDIT_PATH}: ${cell.model}/${cell.harness} trace has ${String(won)} wins, the reading has ${String(cell.wins)}`);
     }
     const recovered: Record<string, number> = {};
     for (const k of RECOVERY_KS) {
       const entry = audited.recovery?.perK?.[String(k)];
       if (entry === undefined || !Number.isInteger(entry.recovered) || entry.recovered < 0) {
-        fail(`${AUDIT}: ${cell.model}/${cell.harness} carries no recovered count at k=${String(k)}`);
+        fail(`${AUDIT_PATH}: ${cell.model}/${cell.harness} carries no recovered count at k=${String(k)}`);
       }
       recovered[String(k)] = entry.recovered;
     }
@@ -189,7 +189,7 @@ function buildRecord(name: string): FactorialMatrix {
     });
   }
   if (audit.cells.size !== readingCells.length) {
-    fail(`${AUDIT}: carries ${String(audit.cells.size)} cells for a ${String(readingCells.length)}-cell grid`);
+    fail(`${AUDIT_PATH}: carries ${String(audit.cells.size)} cells for a ${String(readingCells.length)}-cell grid`);
   }
   const input: FactorialInput = {
     id: name,
@@ -199,7 +199,7 @@ function buildRecord(name: string): FactorialMatrix {
     cells: readingCells,
     recovery,
     sources: [
-      sourceOf(AUDIT, 'audit'),
+      sourceOf(AUDIT_PATH, 'audit'),
       sourceOf(READING_FLASH, 'reading'),
       sourceOf(READING_PRO, 'reading'),
     ],

@@ -162,7 +162,7 @@ registered round is the **sign** of the effect on the pairs whose dose differs w
 The reader implemented `turnGapMedian` — the confound summarised over **all** pairs — and no subset at all. A file whose
 prose says which quantity decides, and which computes a different one, has a decisive number that does not exist; the
 second dispatch would have landed on it and the reading would have been quoted from the confounded column because it
-was the only column there was (AUDIT 34.267).
+was the only column there was (the audit record 34.267).
 
 The subset is now `closeTurnPairs` and four companions, drawn at one tolerance, and the tolerance is a measurement
 rather than a preference.
@@ -190,7 +190,7 @@ sign test counts discordant pairs and nothing else: sixty-one tasks here pass al
 can never enter the test however different their doses are.
 
 The length is the **assistant-message count**, not the recorded `turns`: R219b's phase counted 1,171 agent calls
-against 1,274 assistant messages over 114 episodes (AUDIT 34.263), so these shares carry about nine percent of slack,
+against 1,274 assistant messages over 114 episodes (the audit record 34.263), so these shares carry about nine percent of slack,
 and a tool loop re-renders inside one user turn. The measurement is also from the `front` placement, which is not the
 placement this round runs; no tail artefact holds more than one attempt a task, and that is precisely why the round is
 being dispatched.
@@ -260,7 +260,7 @@ cannot stand in for a floor on the test's own n.
 - **Bound** is the outcome whenever the discordant floor is missed, and the sentence carries the discordant count
   beside the subset size, because the pair count the pre-registration promised to report is not the count the test
   used.
-- **Sign unit, stated because it was silently wrong once** (AUDIT 34.313): the sign test reads **tasks**, not passing
+- **Sign unit, stated because it was silently wrong once** (the audit record 34.313): the sign test reads **tasks**, not passing
   attempts. `taskWins + taskLosses + taskTies` must equal `pairs`, and the decided subset's three counters must equal
   `closeTurnPairs`. An attempt inside a task is not an independent draw, so a test that counts attempts inflates its
   own n by the attempts a task.

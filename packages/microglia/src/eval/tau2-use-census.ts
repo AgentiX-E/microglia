@@ -11,7 +11,7 @@
  * content term with the question they were served to. So R45's `+6.00pp [-6,
  * +20] p=0.5488` has two indistinguishable explanations: an effect too small
  * for 50 paired tasks (MDE 18.59pp), or a pack whose rules were mostly about a
- * different domain. `AUDIT` §34.23 measured the second offline on structural
+ * different domain. The audit record §34.23 measured the second offline on structural
  * proxies (75.88% of cross-domain pairs have zero lexical overlap against
  * 20.77% within-domain); this instrument lets a dispatch measure it on the real
  * distilled statements instead.
@@ -21,7 +21,7 @@
  * It changes no threshold, no scope, no pack content and no gate. It is a pure
  * function over what the recall facade already saw: one question, and the
  * statements of the items in the pack it served. The `UseCensus` type is the
- * seven-field shape registered in `TECH-DESIGN` §17.89, verbatim; the finer
+ * seven-field shape registered in the design record §17.89, verbatim; the finer
  * coverage profile is a separate derived reading so the registered contract is
  * not silently widened. No mock and no model call: `queryCoverage` and
  * `tokenize` are the same kernel functions `buildPack` uses for its
@@ -375,7 +375,7 @@ export function servedLineOf(census: ServedCensus): string {
  * This is a *measurement ladder*, not a chosen floor. It is fixed in source
  * before any dispatch and never derived from `l4-paired`, so the histogram
  * committed by an observation round is the population from which U3's floor is
- * computed BEFORE its own dispatch, as AUDIT 34.22 requires. Zero is the
+ * computed BEFORE its own dispatch, as the audit record 34.22 requires. Zero is the
  * as-is configuration (`buildPack` keeps every hit when `floor <= 0`). The
  * upper points bracket the non-zero lexical coverage mass measured offline on
  * the pinned corpus (p50 about 0.069, p90 about 0.14, max about 0.33).
@@ -408,7 +408,7 @@ export type CoverageQuantiles = {
  * The committed use-side population behind the seven-field census.
  *
  * R46 (run `42317807270`) committed `injectedPairs 3016`,
- * `zeroCoveragePairs 1175` — one scalar, a zero share of 0.3896. TECH-DESIGN
+ * `zeroCoveragePairs 1175` — one scalar, a zero share of 0.3896. The design record
  * 17.89 requires U3's floor to be computed from a committed histogram, and one
  * number cannot support that: two populations with the same zero share can
  * empty a different number of packs under the same floor, and the retention

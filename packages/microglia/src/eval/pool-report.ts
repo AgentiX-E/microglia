@@ -7,7 +7,7 @@
  * The first answer is whether the pool has anything in it. A selector chooses among candidates, and a
  * pool that collapses five draws into one execution result offers no choice at all: the headroom is
  * zero and every selection arm measured against such a pool is measuring its own noise. The bar is
- * the one pre-registered in `ROADMAP.md` R7.1 — a median of three distinct results from six draws is
+ * the one pre-registered in registration R7.1 — a median of three distinct results from six draws is
  * diverse, two from six is collapsed — expressed as a share of the draws taken so the same rule
  * applies to a three-draw run.
  *

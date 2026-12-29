@@ -2,7 +2,7 @@
   "id": "poc-feature-overlap",
   "title": "Whether the two closest features in the query diff are one finding or two",
   "source": "eval/results/poc-sota-bird-dev-R26-channels.json",
-  "registered": "ROADMAP.md §R32 prediction 2",
+  "registered": "R32 prediction 2 (pre-registered)",
   "n": 1534,
   "pairs": [
     {

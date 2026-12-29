@@ -9,8 +9,7 @@ The question exists because the competitive record's `sup3` arm admits a claim o
 three distinct tasks derived it — 31 of 292 retail guidelines (10.6%), 14 of 101 airline (13.9%) —
 and this project has never been able to compute the equivalent number about its own store. It could
 not, until R56: the τ² write path never set `EvidenceRef.taskId`, so `distinctTasks` fell back to the
-run id, one run per correction, and every item counted as 1 whatever the store contained (AUDIT
-34.58). A reading of "our rules never recur" would have been a reading of the recorder.
+run id, one run per correction, and every item counted as 1 whatever the store contained (the audit record 34.58). A reading of "our rules never recur" would have been a reading of the recorder.
 
 States, the same four the other verifiers use:
 

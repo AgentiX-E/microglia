@@ -7,7 +7,7 @@
  * file of 9,428 rows with no `difficulty` field, a database root the resolver does not know, a
  * schema-only SQLite file that would make every runnable query "correct".
  *
- * Why it exists: `ROADMAP.md` §R30 stage 2 registered a prediction that the train dispatch is the
+ * Why it exists: registration R30 stage 2 registered a prediction that the train dispatch is the
  * one most likely to fail, and the cheapest form of that prediction is this file. The lane had only
  * ever run `dev` and `minidev`, whose manifests share an archive layout; train differs in three
  * ways that no dev run could reveal — 8.9 GB instead of 346 MB, a nested archive with a different

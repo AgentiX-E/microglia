@@ -6,7 +6,7 @@
  * `crossFitPool` needs three things from each fold: the per-task paired outcomes, the half its store learned
  * from (so the leak check can run), and the treatment identity (so two folds of two experiments cannot be
  * averaged). A pair artefact written before R152 states the first and refuses the other two, because the guards
- * that read them demanded a symmetry the lane does not have (`AUDIT 34.191`). Those runs are paid for; their
+ * that read them demanded a symmetry the lane does not have (`the audit record 34.191`). Those runs are paid for; their
  * artefacts are in CI evidence, and the two files together do state everything the pool needs:
  *
  * - the **learning half** of one fold is the **evaluation half** of the other, because the two folds are one
@@ -80,7 +80,7 @@ const TREATMENT_FIELDS = ['unit', 'form', 'scope', 'model', 'traceClaims', 'knob
  * far each item travels and an arm that did not are two experiments, and carrying the policy across would
  * convert the unbounded fold into a bounded one on the strength of a header the fold never carried. Composing
  * R152's pair with a pair written before the switch is exactly the mistake this refuses, and it is the one the
- * record has already made once at another layer (AUDIT 34.191: a guard that assumed two arms are symmetric).
+ * record has already made once at another layer (the audit record 34.191: a guard that assumed two arms are symmetric).
  */
 const STRICT_FIELDS: ReadonlySet<string> = new Set(['rotation']);
 

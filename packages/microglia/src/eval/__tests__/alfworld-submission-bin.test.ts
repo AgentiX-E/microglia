@@ -12,7 +12,7 @@ import { PUBLIC_MATRIX_SCHEMA } from '../public-matrix.js';
 
 const BIN = 'packages/microglia/src/eval/bin/alfworld-submission.ts';
 const MATRIX = 'eval/results/poc-public-matrix-r324.json';
-const AUDIT = 'eval/results/history/alfworld-audit-r324.json';
+const AUDIT_PATH = 'eval/results/history/alfworld-audit-r324.json';
 const FLASH_ID = 'alfworld/kind+anyline-vs-none-anyline';
 const PRO_ID = 'alfworld/kind+anyline-vs-none-anyline@deepseek-v4-pro';
 const TREATMENT = 'always-in@kind+anyline';
@@ -104,7 +104,7 @@ function fixture(): Record<string, any> {
       dimensions: [],
       gaps: [],
     },
-    [AUDIT]: {
+    [AUDIT_PATH]: {
       schema: 'microglia.alfworld-audit/1',
       id: 'alfworld-audit-r324',
       cells: [
@@ -169,7 +169,7 @@ describe('the alfworld-submission command', () => {
     const record = JSON.parse(readFileSync(join(out, 'fixture.json'), 'utf8')) as Record<string, any>;
     expect(record['schema']).toBe('microglia.alfworld-submission/1');
     expect(record['board']['officialSubmission']).toBe(false);
-    expect(record['sources'].map((entry: { path: string }) => entry.path)).toEqual([MATRIX, AUDIT]);
+    expect(record['sources'].map((entry: { path: string }) => entry.path)).toEqual([MATRIX, AUDIT_PATH]);
     expect(record['sources'][0]['sha256']).toMatch(/^[0-9a-f]{64}$/);
     const checked = run(['--check', '--record', 'fixture'], out, source);
     expect(checked.code).toBe(0);
@@ -242,7 +242,7 @@ describe('the alfworld-submission command', () => {
     expect(wrongMatrix.code).toBe(1);
     expect(wrongMatrix.out).toContain('not a microglia.public-matrix/1 record');
     const wrongAudit = mutate((files) => {
-      files[AUDIT]['schema'] = 'other';
+      files[AUDIT_PATH]['schema'] = 'other';
     });
     expect(wrongAudit.code).toBe(1);
     expect(wrongAudit.out).toContain('not an alfworld-audit record');
@@ -250,7 +250,7 @@ describe('the alfworld-submission command', () => {
 
   it('refuses a trace or card that cannot support the published row', () => {
     const wins = mutate((files) => {
-      files[AUDIT]['cells'][0]['episodes'] = cell('deepseek-flash', TREATMENT, 3, 0.4, 16).episodes;
+      files[AUDIT_PATH]['cells'][0]['episodes'] = cell('deepseek-flash', TREATMENT, 3, 0.4, 16).episodes;
     });
     expect(wins.code).toBe(1);
     expect(wins.out).toContain('trace has 3 wins');
@@ -260,7 +260,7 @@ describe('the alfworld-submission command', () => {
     expect(hash.code).toBe(1);
     expect(hash.out).toContain('Harness Card hash does not recompute');
     const cellMissing = mutate((files) => {
-      files[AUDIT]['cells'].pop();
+      files[AUDIT_PATH]['cells'].pop();
     });
     expect(cellMissing.code).toBe(1);
     expect(cellMissing.out).toContain('no cell for');

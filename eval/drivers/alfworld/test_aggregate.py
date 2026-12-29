@@ -312,7 +312,7 @@ class EngagementTest(unittest.TestCase):
             aggregate.engagement(left, right)
 
     def test_the_harm_share_is_the_same_quantity_the_tau2_lane_already_reports(self):
-        # `COMPETITIVE.md` Appendix AS: harm share = the share of *informative* uses that made the outcome
+        # The competitive analysis Appendix AS: harm share = the share of *informative* uses that made the outcome
         # worse. At the episode level an informative use is a game the pack changed, so the denominator is
         # `diverged` and not the split. Naming it the same way is what makes the two lanes comparable at all.
         left = {
@@ -381,7 +381,7 @@ class RecoveredScopeTest(unittest.TestCase):
     written on that reading. The kind decomposition says the quantity is 91% `put` in both rounds — 269 = 246 + 23 and
     137 = 132 + 5 — so the pool fell because the one pack that lost the clause belongs to the one kind that produces
     the event at all. A pool-level counter for a kind-local event is the same class of error as a rate pooled over two
-    corpus sections or two step caps, and the repair is the same: print it where the stratum is (AUDIT 34.268).
+    corpus sections or two step caps, and the repair is the same: print it where the stratum is (the audit record 34.268).
     """
 
     def setUp(self):
@@ -540,7 +540,7 @@ class RefusalTest(unittest.TestCase):
         self.assertIsNone(report["left"]["invalid_per_call"])
 
     def test_dropped_commands_are_counted_apart_from_refusals(self):
-        # Two ways a turn fails to reach the world, and until AUDIT 34.259 only the first was visible: an
+        # Two ways a turn fails to reach the world, and until the audit record 34.259 only the first was visible: an
         # invalid action is attempted and counted, a command under a thought is dropped in silence. The
         # report keeps them in different fields because a repair that removes one must not look like a repair
         # that removed the other.
@@ -994,7 +994,7 @@ class CarriedTest(unittest.TestCase):
 
     def test_the_dropped_line_names_the_field_or_says_the_file_predates_it(self):
         # The repair is only visible in a comparison if the print distinguishes "counted, and zero" from
-        # "this file has no such field". A reader comparing an arm from before AUDIT 34.259 against one from
+        # "this file has no such field". A reader comparing an arm from before the audit record 34.259 against one from
         # after needs the difference stated on the line itself, not inferred from a missing number.
         original = sys.argv
         after = HERE / "dropped-after.json"
@@ -2046,7 +2046,7 @@ class CommandGuardReportTest(unittest.TestCase):
         # The header is a claim and the episodes are the fact, and the two are written by one flag in one process. A file
         # where they disagree is a file somebody merged, resumed across a change, or edited -- and joining it would put
         # an arm in the report under a state its games did not run. The lane has one precedent for exactly this shape:
-        # a bank swapped under an unchanged label (AUDIT 34.269).
+        # a bank swapped under an unchanged label (the audit record 34.269).
         arm = self.write(
             "guard-contradiction.json",
             {
@@ -2305,7 +2305,7 @@ class StateLedgerReportTest(unittest.TestCase):
 
     def test_a_summary_that_contradicts_its_own_episodes_is_refused(self):
         # The header is a claim and the episodes are the fact. A file where they disagree would put an arm in the report
-        # under a state its games did not run -- the shape AUDIT 34.269 recorded for a bank swapped under one label.
+        # under a state its games did not run -- the shape the audit record 34.269 recorded for a bank swapped under one label.
         arm = self.write(
             "ledger-contradiction.json",
             {
@@ -2455,7 +2455,7 @@ class AdmissibleContentReportTest(unittest.TestCase):
     """R195's content reading: what the line carried, summed at the counter rather than inferred from a sample.
 
     R194 shipped `admissible_sample` — one sting per episode — and that field is the only reason the round's example was
-    visible to be wrong (AUDIT 34.286). A single sample cannot be a denominator, so R195 records three counters per
+    visible to be wrong (the audit record 34.286). A single sample cannot be a denominator, so R195 records three counters per
     episode and this join refuses a slice where they do not add up to its own fire count: a distribution that does not
     sum is a distribution whose shares mean nothing.
     """

@@ -3,7 +3,7 @@
   "title": "What the pack did to the query, and whether it separates help from harm",
   "source": "eval/results/poc-sota-bird-train.json",
   "sourceGeneratedAt": "2026-11-01T11:25:28.756Z",
-  "registered": "ROADMAP.md §R30 (microglia-docs 20e6154)",
+  "registered": "R30 (pre-registered)",
   "n": 7000,
   "relation": {
     "unchanged": 3294,

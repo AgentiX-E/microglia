@@ -22,7 +22,7 @@ import { writeJson } from './lib.js';
 
 const SOURCE = process.env['QUERY_DIFF_SOURCE'] ?? join('eval', 'results', 'poc-sota-bird-dev-R26-channels.json');
 /** The documentation commit that registered R32's third axis before this reading existed. */
-const REGISTERED = 'ROADMAP.md §R32 candidate 3 (microglia-docs 20e6154)';
+const REGISTERED = 'R32 candidate 3 (pre-registered)';
 
 const source = JSON.parse(readFileSync(SOURCE, 'utf8')) as CommittedRun;
 const cases = diffCasesOf(source, SOURCE);

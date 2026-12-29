@@ -34,7 +34,7 @@
  *     input, and it is NOT what the revert rule grades.
  *
  * An earlier offline R48 verifier bound the rule to the cross-run delta and
- * reported `revert=false` for a reading that fires the rule. AUDIT 34.35
+ * reported `revert=false` for a reading that fires the rule. The audit record 34.35
  * records that defect. The discriminated `scope` field makes the wrong binding
  * a compile-time error and a runtime refusal, not a silent misreading.
  *
