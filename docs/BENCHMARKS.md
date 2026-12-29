@@ -4145,3 +4145,27 @@ both boards at once and not a default move: the standing default stays `nonav`. 
 and 1,226 rendered characters against the 1-8 / <= 1,500 bounds; CNY 7.3252 inside the 7-9 forecast and below the
 CNY 12 ceiling. `poc-public-matrix-r469.json` (9 arms / 62 contrasts / 57 cards / QCRI 71/71 / $30.7419 =
 CNY 221.3421 / 420,850 calls); `measured-effects.json` 102 rows.
+
+### R480: the same rule replayed on the six committed folds, in sample and out of fold
+
+`pnpm eval:read-gate-replay -- --record poc-read-gate-replay-r480 --write` (schema `microglia.read-gate-replay/1`)
+takes the rule of R479 off its teaching fixture and runs it on folds this repository already committed: six t2
+retail folds, 291 served pairs, 26 repairs, 36 breaks, pooled marginal effect -3.44 pp. A row is one attributed
+item, its `kept` and `broke` over `episodes` are the weights, and `treatmentEffect = (kept - broke) / episodes`
+equals the R479 contrast without splitting inert pairs. Two replays answer two different questions:
+
+| arm, same 291 paired episodes | rows served | kept | broke | net |
+| --- | ---: | ---: | ---: | ---: |
+| `baseline` (every row served, the status quo) | 56 | 26 | 36 | -3.44 pp |
+| `insample` (the rule decides and scores the same row) | 10 | 12 | 0 | +4.12 pp |
+| `lofo` (the rule decides from the other five folds) | 7 | 5 | 2 | +1.03 pp |
+
+In sample the rule turns the sign and leaves no harm; out of fold it keeps a third of the gain and lets two breaks
+through, so `external gate valid` is **falsified**. The reason is the evidence, not the rule: 32 of the 43 item ids
+appear in one fold only, and a leave-one-fold-out decision refuses an item it has never seen, which is the same
+outcome as serving nothing. A grid over effect floor, harm ceiling and episode floor (180 points) finds a maximum
+out-of-fold reading of +1.37 pp at `effect > 0.20, harm <= 0, episodes >= 1`, so no threshold choice closes the
+gap. Harm is a long tail as well: the largest single row carries 22.2% of breaks, the top three 41.7%, the top ten
+72.2%. The next lever is evidence density per item, either repeated folds on the same task set or pooling evidence
+over item features instead of item ids, and neither is free, which is why this reading stands before the next paid
+dispatch. 0 model calls, CNY 0; 28 tests, 100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute it.

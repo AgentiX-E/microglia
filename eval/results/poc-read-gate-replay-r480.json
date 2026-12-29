@@ -1,0 +1,1734 @@
+{
+  "schema": "microglia.read-gate-replay/1",
+  "metric": "read-gate-replay@leave-one-fold-out@committed-fold/1",
+  "source": {
+    "path": "eval/fixtures/read-gate-replay.json",
+    "sha256": "39611397c476cd5a89b31db1bd2f2d71b3a54543b3a9a2c98b46e001de39dd15"
+  },
+  "config": {
+    "minTreatmentEffect": 0.05,
+    "harmTolerance": 0.05,
+    "minEpisodes": 1
+  },
+  "corpus": {
+    "folds": 6,
+    "rows": 56,
+    "items": 43,
+    "itemsInOneFold": 32,
+    "paired": 291,
+    "renders": 291,
+    "repairs": 26,
+    "breaks": 36,
+    "pooledDeltaPp": -3.4364,
+    "foldSumsMatch": true,
+    "deltasMatch": true
+  },
+  "arms": {
+    "baseline": {
+      "rows": 56,
+      "kept": 26,
+      "broke": 36,
+      "netPp": -3.4364
+    },
+    "insample": {
+      "rows": 10,
+      "kept": 12,
+      "broke": 0,
+      "netPp": 4.1237
+    },
+    "lofo": {
+      "rows": 7,
+      "kept": 5,
+      "broke": 2,
+      "netPp": 1.0309
+    }
+  },
+  "grid": {
+    "points": [
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.05,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.05,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.05,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.05,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.05,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.1,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.1,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.1,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.1,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.1,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -1.3746,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.2,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.2,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.2,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.2,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0,
+        "harmTolerance": 0.2,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -1.3746,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.05,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.05,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.05,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.05,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.05,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.1,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.1,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.1,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.1,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.1,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -1.3746,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.2,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.2,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.2,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.2,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.05,
+        "harmTolerance": 0.2,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -1.3746,
+        "lofoBroke": 4
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.05,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.05,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.05,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.05,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.05,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.1,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.1,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.1,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.1,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.1,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.2,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.2,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.2,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.2,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.1,
+        "harmTolerance": 0.2,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.05,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.05,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.05,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.05,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.05,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.1,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.1,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.1,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.1,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.1,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.2,
+        "minEpisodes": 1,
+        "insampleNetPp": 4.1237,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.2,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.2,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.7801,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.0309,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.2,
+        "minEpisodes": 5,
+        "insampleNetPp": 2.0619,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.15,
+        "harmTolerance": 0.2,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": -0.6873,
+        "lofoBroke": 2
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.4364,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.05,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.4364,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.05,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.05,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.05,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.05,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.1,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.4364,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.1,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.1,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.1,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.1,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.2,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.4364,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.2,
+        "minEpisodes": 2,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.2,
+        "minEpisodes": 3,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 1.3746,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.2,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.2,
+        "harmTolerance": 0.2,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0,
+        "minEpisodes": 2,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0,
+        "minEpisodes": 3,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.05,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.05,
+        "minEpisodes": 2,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.05,
+        "minEpisodes": 3,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.05,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.05,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.1,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.1,
+        "minEpisodes": 2,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.1,
+        "minEpisodes": 3,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.1,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.1,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.2,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.2,
+        "minEpisodes": 2,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.2,
+        "minEpisodes": 3,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.2,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.25,
+        "harmTolerance": 0.2,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0,
+        "minEpisodes": 2,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0,
+        "minEpisodes": 3,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.05,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.05,
+        "minEpisodes": 2,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.05,
+        "minEpisodes": 3,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.05,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.05,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.1,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.1,
+        "minEpisodes": 2,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.1,
+        "minEpisodes": 3,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.1,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.1,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.2,
+        "minEpisodes": 1,
+        "insampleNetPp": 3.0928,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.2,
+        "minEpisodes": 2,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.2,
+        "minEpisodes": 3,
+        "insampleNetPp": 2.7491,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.6873,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.2,
+        "minEpisodes": 5,
+        "insampleNetPp": 1.3746,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.3,
+        "harmTolerance": 0.2,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0,
+        "minEpisodes": 1,
+        "insampleNetPp": 1.0309,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0,
+        "minEpisodes": 2,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0,
+        "minEpisodes": 3,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0,
+        "minEpisodes": 5,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.05,
+        "minEpisodes": 1,
+        "insampleNetPp": 1.0309,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.05,
+        "minEpisodes": 2,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.05,
+        "minEpisodes": 3,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.05,
+        "minEpisodes": 5,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.05,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.1,
+        "minEpisodes": 1,
+        "insampleNetPp": 1.0309,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.1,
+        "minEpisodes": 2,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.1,
+        "minEpisodes": 3,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.1,
+        "minEpisodes": 5,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.1,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.2,
+        "minEpisodes": 1,
+        "insampleNetPp": 1.0309,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.2,
+        "minEpisodes": 2,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.2,
+        "minEpisodes": 3,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.2,
+        "minEpisodes": 5,
+        "insampleNetPp": 0.6873,
+        "insampleBroke": 0,
+        "lofoNetPp": 0.3436,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.35,
+        "harmTolerance": 0.2,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0,
+        "minEpisodes": 1,
+        "insampleNetPp": 0.3436,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0,
+        "minEpisodes": 2,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0,
+        "minEpisodes": 3,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0,
+        "minEpisodes": 5,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.05,
+        "minEpisodes": 1,
+        "insampleNetPp": 0.3436,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.05,
+        "minEpisodes": 2,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.05,
+        "minEpisodes": 3,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.05,
+        "minEpisodes": 5,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.05,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.1,
+        "minEpisodes": 1,
+        "insampleNetPp": 0.3436,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.1,
+        "minEpisodes": 2,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.1,
+        "minEpisodes": 3,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.1,
+        "minEpisodes": 5,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.1,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.2,
+        "minEpisodes": 1,
+        "insampleNetPp": 0.3436,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.2,
+        "minEpisodes": 2,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.2,
+        "minEpisodes": 3,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.2,
+        "minEpisodes": 5,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      },
+      {
+        "minTreatmentEffect": 0.4,
+        "harmTolerance": 0.2,
+        "minEpisodes": 8,
+        "insampleNetPp": 0,
+        "insampleBroke": 0,
+        "lofoNetPp": 0,
+        "lofoBroke": 0
+      }
+    ],
+    "bestLofo": {
+      "minTreatmentEffect": 0.2,
+      "harmTolerance": 0,
+      "minEpisodes": 1,
+      "insampleNetPp": 3.4364,
+      "insampleBroke": 0,
+      "lofoNetPp": 1.3746,
+      "lofoBroke": 0
+    },
+    "bestInsample": {
+      "minTreatmentEffect": 0,
+      "harmTolerance": 0,
+      "minEpisodes": 1,
+      "insampleNetPp": 4.1237,
+      "insampleBroke": 0,
+      "lofoNetPp": 1.0309,
+      "lofoBroke": 2
+    }
+  },
+  "concentration": {
+    "breaks": 36,
+    "rowsWithBreaks": 20,
+    "top1Share": 0.2222,
+    "top3Share": 0.4167,
+    "top5Share": 0.5278,
+    "top10Share": 0.7222
+  },
+  "verdict": {
+    "invariantsHold": true,
+    "insampleTurnsPositive": true,
+    "insampleHarmFree": true,
+    "lofoTurnsPositive": true,
+    "lofoHarmFree": false,
+    "externalGateValid": false
+  },
+  "dimensions": [
+    {
+      "name": "within-corpus replay on the six committed folds",
+      "status": "comparable",
+      "reason": "All three arms answer the same 291 paired episodes from the same fold bytes under one denominator."
+    },
+    {
+      "name": "published ConMem / MeClear / MemGate accuracies",
+      "status": "not-comparable",
+      "reason": "Those papers report their own task suites and models; nothing here is re-measured on them."
+    },
+    {
+      "name": "leaderboard pass^k on a live memory system",
+      "status": "not-comparable",
+      "reason": "This replays committed per-item attributions; it is not a new run and claims no board row."
+    }
+  ],
+  "notes": [
+    "treatmentEffect = (kept - broke) / episodes equals mean(served) - mean(without) over one item pair without splitting inert pairs.",
+    "harmRate = broke / episodes equals the share of pairs where the record turned a success into a failure.",
+    "insample decides and scores the same rows; lofo decides from the other folds and scores the held-out fold.",
+    "lofo refuses an item with no evidence outside the held-out fold; a refused record leaves its pair to the control arm.",
+    "bestLofo and bestInsample are the grid maximum over the reported axes, not a tuned configuration."
+  ],
+  "limitations": [
+    "The six folds share one model and one task suite; a leave-one-fold-out reading is a within-corpus extrapolation.",
+    "Only 11 of 43 item ids appear in more than one fold, so the held-out fold can be decided for few rows.",
+    "This is not a new paid run; it re-uses the committed attributions and costs zero model calls.",
+    "A withheld record is scored as the control outcome, so refusal can never add harm and cannot add help either."
+  ]
+}

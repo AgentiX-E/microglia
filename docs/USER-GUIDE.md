@@ -13370,3 +13370,27 @@ the always arm found, removes all 8 harms, and clears every verdict. Swap the fi
 pairs and the same six booleans tell you whether admission is worth implementing on your traffic
 before a single model call is spent (0 calls, CNY 0). The fixture also carries the published ConMem,
 MeClear and MemGate numbers in a `reference` field; they never enter a verdict.
+
+
+## 36. Replaying a read-side rule on folds you already have (R480)
+
+Whether an admission rule travels, rather than only working in sample, is a question you can ask without
+spending a call if you keep per-item attributions (`kept`, `broke`, `episodes`) next to your folds:
+
+```bash
+pnpm eval:read-gate-replay -- --derive
+pnpm eval:read-gate-replay -- --record poc-read-gate-replay-r480 --write
+pnpm eval:read-gate-replay -- --check --record poc-read-gate-replay-r480
+```
+
+`--derive` rebuilds the fixture from the six committed fold records and hashes each one; `--check` re-hashes them,
+so a fold that changes after the fixture was derived is refused instead of silently re-read. The record answers
+three arms on one denominator: `baseline` (every item served), `insample` (each row decides itself) and `lofo`
+(each row is decided by the other folds' evidence for the same id, and refused when there is none).
+
+On the committed corpus the arms read -3.44 pp, +4.12 pp and +1.03 pp: the rule flips the sign in sample, keeps a
+third of the gain out of fold, and still lets two breaks through, so the line printed as `external gate valid`
+reads `FALSIFIED`. That is the reading to budget against: a rule that cannot see an item twice is a rule that
+refuses most items, and a refused item is scored as the control hand. The grid carried in the same record (180
+settings) shows no threshold recovers the in-sample number; the fix is more evidence per item, not a finer
+threshold.

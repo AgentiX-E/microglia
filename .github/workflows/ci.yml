@@ -1733,6 +1733,7 @@ jobs:
           pnpm eval:content-audit -- --check --record poc-content-audit-r322
           pnpm eval:content-audit -- --record poc-content-audit-r322
           pnpm eval:counterfactual-read-gate -- --check --record poc-counterfactual-read-gate-r479
+          pnpm eval:read-gate-replay -- --check --record poc-read-gate-replay-r480
 
       - name: CPU scale and latency
         run: pnpm eval:scale

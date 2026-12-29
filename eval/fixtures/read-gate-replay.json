@@ -1,0 +1,444 @@
+{
+  "schema": "microglia.read-gate-replay/1",
+  "config": {
+    "minTreatmentEffect": 0.05,
+    "harmTolerance": 0.05,
+    "minEpisodes": 1
+  },
+  "grid": {
+    "minTreatmentEffects": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4
+    ],
+    "harmTolerances": [
+      0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "minEpisodes": [
+      1,
+      2,
+      3,
+      5,
+      8
+    ]
+  },
+  "folds": [
+    {
+      "id": "poc-l4-pair-official",
+      "record": "eval/results/poc-l4-pair-official.json",
+      "recordSha256": "2551bcb22c35c74193d5110e0ef0c15ba385e31825028eee16158bcb4c5084de",
+      "paired": 40,
+      "renders": 40,
+      "repairs": 4,
+      "breaks": 3,
+      "deltaPp": 2.5,
+      "items": [
+        {
+          "id": "k_01hf7uaq8e_axxtd",
+          "episodes": 12,
+          "kept": 0,
+          "broke": 2
+        },
+        {
+          "id": "k_01hf7uaq8g_fdwft",
+          "episodes": 5,
+          "kept": 0,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq6s_bpyj2",
+          "episodes": 5,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq7t_94zwc",
+          "episodes": 1,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq80_7xrg0",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq86_2k4gb",
+          "episodes": 1,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq8h_52gjg",
+          "episodes": 1,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq71_csn29",
+          "episodes": 6,
+          "kept": 1,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq8o_fcxg8",
+          "episodes": 1,
+          "kept": 1,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq78_cdhwy",
+          "episodes": 5,
+          "kept": 2,
+          "broke": 0
+        }
+      ]
+    },
+    {
+      "id": "poc-l4-pair-r152",
+      "record": "eval/results/poc-l4-pair-r152.json",
+      "recordSha256": "287184f0e7fcf6e787d79dc3cb0a30f42d35233d34fede0d833f2656ec72759b",
+      "paired": 40,
+      "renders": 40,
+      "repairs": 3,
+      "breaks": 2,
+      "deltaPp": 2.5,
+      "items": [
+        {
+          "id": "k_01hf7uaq6v_cn8bj",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq8t_687p6",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq74_6k0xd",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq79_18yy3",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq7r_4p4nx",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq7s_e4pjf",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq81_6zmme",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq88_682x5",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq8b_64gf9",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq8d_1eb2z",
+          "episodes": 1,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq8k_bgtaj",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq6t_5whbr",
+          "episodes": 3,
+          "kept": 1,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq71_csn29",
+          "episodes": 3,
+          "kept": 1,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq7v_dek0q",
+          "episodes": 3,
+          "kept": 1,
+          "broke": 0
+        }
+      ]
+    },
+    {
+      "id": "poc-l4-pair-r152c",
+      "record": "eval/results/poc-l4-pair-r152c.json",
+      "recordSha256": "5a77767f9cdc62cb9d5825c8b79b7388d053faec1030c129b9b39f37e661f9c6",
+      "paired": 40,
+      "renders": 40,
+      "repairs": 4,
+      "breaks": 7,
+      "deltaPp": -7.5,
+      "items": [
+        {
+          "id": "k_01hf7uaq6s_bpyj2",
+          "episodes": 4,
+          "kept": 0,
+          "broke": 2
+        },
+        {
+          "id": "k_01hf7uaq7a_41409",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq7j_7m6jv",
+          "episodes": 2,
+          "kept": 0,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq8h_52gjg",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq6t_5whbr",
+          "episodes": 1,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq74_6k0xd",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq76_4ntpv",
+          "episodes": 2,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq7s_e4pjf",
+          "episodes": 4,
+          "kept": 1,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq7u_frv8w",
+          "episodes": 4,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq80_7xrg0",
+          "episodes": 3,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq8e_axxtd",
+          "episodes": 4,
+          "kept": 1,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq78_cdhwy",
+          "episodes": 4,
+          "kept": 1,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq7r_4p4nx",
+          "episodes": 3,
+          "kept": 1,
+          "broke": 0
+        }
+      ]
+    },
+    {
+      "id": "poc-l4-pair-r198",
+      "record": "eval/results/poc-l4-pair-r198.json",
+      "recordSha256": "05d7d208d1c8caa8091887b9a13b60122c7c92a4845b67fa5f737199e5cd3c56",
+      "paired": 40,
+      "renders": 40,
+      "repairs": 4,
+      "breaks": 3,
+      "deltaPp": 2.5,
+      "items": [
+        {
+          "id": "k_01hf7uaq7m_fjz9d",
+          "episodes": 4,
+          "kept": 0,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq8f_bpv62",
+          "episodes": 6,
+          "kept": 0,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq75_9027j",
+          "episodes": 6,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq76_4ntpv",
+          "episodes": 6,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq77_8dykf",
+          "episodes": 6,
+          "kept": 1,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq8e_axxtd",
+          "episodes": 6,
+          "kept": 1,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq6s_bpyj2",
+          "episodes": 6,
+          "kept": 2,
+          "broke": 0
+        }
+      ]
+    },
+    {
+      "id": "poc-l4-pair-swapped",
+      "record": "eval/results/poc-l4-pair-swapped.json",
+      "recordSha256": "074eb6fd18c6af79f6392ed1a67c578a4d3521efe02684811904cb2a204d82c6",
+      "paired": 74,
+      "renders": 74,
+      "repairs": 7,
+      "breaks": 15,
+      "deltaPp": -10.81081081081081,
+      "items": [
+        {
+          "id": "k_01hf7uaq3o_bjtew",
+          "episodes": 23,
+          "kept": 0,
+          "broke": 5
+        },
+        {
+          "id": "k_01hf7uaq4k_276dn",
+          "episodes": 4,
+          "kept": 0,
+          "broke": 2
+        },
+        {
+          "id": "k_01hf7uaq4p_6ats7",
+          "episodes": 47,
+          "kept": 7,
+          "broke": 8
+        }
+      ]
+    },
+    {
+      "id": "poc-l4-pair",
+      "record": "eval/results/poc-l4-pair.json",
+      "recordSha256": "2528bd2f9a5be07ecaaf5c64e57267cf1f31d4fdfd4d8a78a566bc1808bf59cf",
+      "paired": 57,
+      "renders": 57,
+      "repairs": 4,
+      "breaks": 6,
+      "deltaPp": -3.508771929824561,
+      "items": [
+        {
+          "id": "k_01hf7uaq5o_dn6kp",
+          "episodes": 6,
+          "kept": 0,
+          "broke": 2
+        },
+        {
+          "id": "k_01hf7uaq5e_brs9n",
+          "episodes": 9,
+          "kept": 1,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq5k_7tfc2",
+          "episodes": 6,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq5m_9b0c7",
+          "episodes": 5,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq5n_cqcea",
+          "episodes": 2,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq5u_40abk",
+          "episodes": 6,
+          "kept": 0,
+          "broke": 0
+        },
+        {
+          "id": "k_01hf7uaq62_01mkg",
+          "episodes": 11,
+          "kept": 2,
+          "broke": 2
+        },
+        {
+          "id": "k_01hf7uaq6a_6fc48",
+          "episodes": 4,
+          "kept": 1,
+          "broke": 1
+        },
+        {
+          "id": "k_01hf7uaq6l_9027j",
+          "episodes": 8,
+          "kept": 0,
+          "broke": 0
+        }
+      ]
+    }
+  ]
+}
