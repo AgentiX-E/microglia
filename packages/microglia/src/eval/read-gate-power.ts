@@ -290,7 +290,8 @@ function replayArms(folds: readonly GateFold[], gate: ReplayConfig): ReplayedArm
   return { insampleKept, insampleBroke, lofoKept, lofoBroke };
 }
 
-function mulberry32(seed: number): () => number {
+/** Deterministic 32-bit PRNG; exported so a sibling audit draws the same stream for the same seed. */
+export function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;

@@ -1,0 +1,398 @@
+{
+  "schema": "microglia.write-form-lattice/1",
+  "config": {
+    "minCoverage": 0.5,
+    "replications": 2000,
+    "seed": 483
+  },
+  "pairs": 291,
+  "items": [
+    {
+      "id": "k_01hf7uaq3o_bjtew",
+      "episodes": 23,
+      "kept": 0,
+      "broke": 5,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq4k_276dn",
+      "episodes": 4,
+      "kept": 0,
+      "broke": 2,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq4p_6ats7",
+      "episodes": 47,
+      "kept": 7,
+      "broke": 8,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq5e_brs9n",
+      "episodes": 9,
+      "kept": 1,
+      "broke": 1,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq5k_7tfc2",
+      "episodes": 6,
+      "kept": 0,
+      "broke": 0,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq5m_9b0c7",
+      "episodes": 5,
+      "kept": 0,
+      "broke": 0,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq5n_cqcea",
+      "episodes": 2,
+      "kept": 0,
+      "broke": 0,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq5o_dn6kp",
+      "episodes": 6,
+      "kept": 0,
+      "broke": 2,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq5u_40abk",
+      "episodes": 6,
+      "kept": 0,
+      "broke": 0,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq62_01mkg",
+      "episodes": 11,
+      "kept": 2,
+      "broke": 2,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq6a_6fc48",
+      "episodes": 4,
+      "kept": 1,
+      "broke": 1,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq6l_9027j",
+      "episodes": 8,
+      "kept": 0,
+      "broke": 0,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq6s_bpyj2",
+      "episodes": 15,
+      "kept": 2,
+      "broke": 2,
+      "kind": "constraint",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq6t_5whbr",
+      "episodes": 4,
+      "kept": 1,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "absent",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq6v_cn8bj",
+      "episodes": 3,
+      "kept": 0,
+      "broke": 1,
+      "kind": "constraint",
+      "field": "present",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq71_csn29",
+      "episodes": 9,
+      "kept": 2,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "absent",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq74_6k0xd",
+      "episodes": 6,
+      "kept": 0,
+      "broke": 0,
+      "kind": "constraint",
+      "field": "present",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq75_9027j",
+      "episodes": 6,
+      "kept": 0,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq76_4ntpv",
+      "episodes": 8,
+      "kept": 0,
+      "broke": 0,
+      "kind": "constraint",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq77_8dykf",
+      "episodes": 6,
+      "kept": 1,
+      "broke": 1,
+      "kind": "procedure",
+      "field": "absent",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq78_cdhwy",
+      "episodes": 9,
+      "kept": 3,
+      "broke": 0,
+      "kind": "constraint",
+      "field": "absent",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq79_18yy3",
+      "episodes": 3,
+      "kept": 0,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "absent",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq7a_41409",
+      "episodes": 3,
+      "kept": 0,
+      "broke": 1,
+      "kind": "constraint",
+      "field": "absent",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7j_7m6jv",
+      "episodes": 2,
+      "kept": 0,
+      "broke": 1,
+      "kind": "constraint",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7m_fjz9d",
+      "episodes": 4,
+      "kept": 0,
+      "broke": 1,
+      "kind": "constraint",
+      "field": "absent",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7r_4p4nx",
+      "episodes": 6,
+      "kept": 1,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "present",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq7s_e4pjf",
+      "episodes": 7,
+      "kept": 1,
+      "broke": 1,
+      "kind": "procedure",
+      "field": "present",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq7t_94zwc",
+      "episodes": 1,
+      "kept": 0,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7u_frv8w",
+      "episodes": 4,
+      "kept": 0,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7v_dek0q",
+      "episodes": 3,
+      "kept": 1,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "present",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq80_7xrg0",
+      "episodes": 6,
+      "kept": 0,
+      "broke": 0,
+      "kind": "constraint",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq81_6zmme",
+      "episodes": 3,
+      "kept": 0,
+      "broke": 0,
+      "kind": "constraint",
+      "field": "present",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq86_2k4gb",
+      "episodes": 1,
+      "kept": 0,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "absent",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq88_682x5",
+      "episodes": 3,
+      "kept": 0,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "absent",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq8b_64gf9",
+      "episodes": 3,
+      "kept": 0,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "present",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq8d_1eb2z",
+      "episodes": 1,
+      "kept": 0,
+      "broke": 0,
+      "kind": "constraint",
+      "field": "present",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq8e_axxtd",
+      "episodes": 22,
+      "kept": 2,
+      "broke": 3,
+      "kind": null,
+      "field": null,
+      "status": null
+    },
+    {
+      "id": "k_01hf7uaq8f_bpv62",
+      "episodes": 6,
+      "kept": 0,
+      "broke": 1,
+      "kind": "constraint",
+      "field": "absent",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8g_fdwft",
+      "episodes": 5,
+      "kept": 0,
+      "broke": 1,
+      "kind": "procedure",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8h_52gjg",
+      "episodes": 4,
+      "kept": 0,
+      "broke": 1,
+      "kind": "lexicon",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8k_bgtaj",
+      "episodes": 3,
+      "kept": 0,
+      "broke": 0,
+      "kind": "constraint",
+      "field": "present",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8o_fcxg8",
+      "episodes": 1,
+      "kept": 1,
+      "broke": 0,
+      "kind": "procedure",
+      "field": "absent",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8t_687p6",
+      "episodes": 3,
+      "kept": 0,
+      "broke": 1,
+      "kind": "procedure",
+      "field": "absent",
+      "status": "retired"
+    }
+  ]
+}

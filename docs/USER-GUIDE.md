@@ -13444,3 +13444,35 @@ item's discordant count fixed, and calibrates it by shuffling which discordant e
 Q = 25.31 on 24 degrees of freedom, permutation p = 0.393, τ² = 0.02 — no detectable item-level
 heterogeneity. A gate cannot travel if there is nothing item-specific to gate on, so the record
 prints `dispatch recommended: FALSE` and the paid run stays held.
+
+
+## 39. Searching the write-form lattice and paying for the search (R483)
+
+If you suspect the store wrote the wrong *kind* of rule, the question is "which conjunction of the
+three attributes every item already carries separates repairs from breaks?" — `kind`, whether the
+item names a `field`, and its `status`. This command enumerates all of them at zero cost:
+
+```bash
+pnpm eval:write-form-lattice -- --derive
+pnpm eval:write-form-lattice -- --record poc-write-form-lattice-r483 --write
+pnpm eval:write-form-lattice -- --check --record poc-write-form-lattice-r483
+```
+
+Read the output in this order.
+
+1. **The best cell is not the finding; its calibration is.** The lattice's best cell with `status`
+   is `kind=procedure` × `status=active` at +1.72 pp on 13% coverage (p = 0.125); without `status` it
+   is `kind=procedure` at +1.37 pp on 22% coverage (p = 0.388). Then the search correction: with 62
+   discordant events, the largest of 72 nets is a maximum, and redrawing each item's discordant events
+   as fair coins (2,000 draws) puts the observed +5 pairs at the 63rd percentile of that null
+   (p = 0.630). A best-of-many cell is only a discovery if it beats its own search distribution.
+2. **Two of the three attributes cannot be policies.** `status` is decided by the store's lifecycle
+   (`decideStatus` on `applied` / `succeeded`, or `support-floor` in this snapshot) and `Store.search`
+   already refuses non-active items, so a cell that keys on `status` describes the pipeline rather
+   than proposing a change. The record marks those 48 of 72 rows `usesStatus` and reads the lattice a
+   second time without them.
+3. **Unrecovered metadata is bracketed, never imputed.** Thirteen ids have no attributes; each policy
+   is priced with them written and without, so the "write only field-level constraints" hypothesis
+   comes back as a range, −4.47 pp to −0.69 pp, and today's status-filtered path comes back as a
+   range too, −2.41 pp to +1.37 pp. Both ranges are printed instead of a point because a point would
+   be an imputation dressed as a measurement.

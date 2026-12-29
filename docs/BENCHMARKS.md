@@ -4234,3 +4234,54 @@ Verdicts, all arithmetic: `featurePoolingBeatsItemLofo = false`, `bestLevelTurns
 (the item rung, +1.03 pp), `bestLevelSignificant = false`, `heterogeneityDetected = false`,
 `dispatchRecommended = false`. 0 model calls, CNY 0; 39 tests, 100/100/100/100 coverage; `pnpm check`
 and `ci.yml` both recompute the record.
+
+### R483: the whole write-form lattice, corrected for having searched it — the best cell is at the 63rd percentile of noise
+
+`pnpm eval:write-form-lattice -- --record poc-write-form-lattice-r483 --write` (schema
+`microglia.write-form-lattice/1`) asks the other half of the question the last four rounds asked.
+R479–R482 tested the *read* side: which served items to refuse. This one tests the *write* side: if
+we had written different **kinds** of rule, would the six folds look better? The answer is no, and
+the round also fixes how such an answer should be read.
+
+A write policy is a conjunction over the three attributes the store already records for every item:
+`kind` (constraint / procedure / lexicon / any), whether the item names a `field` (present / absent /
+any) and its lifecycle `status` (active / retired / any) — 36 predicates. Thirteen of the 43 ids have
+no recovered metadata, so each predicate is priced twice, with those ids still written (`served`) and
+without them (`withheld`), which brackets a policy whose predicate cannot see them: **72 rows**.
+
+| reading | rows | observed best net | null max mean | null max p95 | p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| all 72 cells | 72 | +5 pairs (+1.72 pp) | 6.58 | 14 | 0.630 |
+| cells that do not read `status` | 24 | +4 pairs (+1.37 pp) | 6.13 | 14 | 0.697 |
+
+What the best cell is matters less than why it cannot be used:
+
+- **Best overall: `kind=procedure` × `status=active`, unknown withheld** — 8 items, 38 episodes,
+  6 repairs against 1 break, **+1.72 pp on 13.1% coverage**, exact McNemar p = 0.125.
+- **Best that does not read `status`: `kind=procedure`, any field** — 16 items, 65 episodes, 8 against
+  4, **+1.37 pp on 22.3% coverage**, p = 0.388.
+- **The user's hypothesis, priced both ways: "write only field-level constraints"** reads
+  **−4.47 pp** if the 13 unrecovered ids would have been written and **−0.69 pp** if not. Neither
+  bound is positive. This corpus contains no support for narrowing the store to field-level
+  corrections.
+- **Cells that read `status` are not levers.** `decideStatus` retires an item on `applied` /
+  `succeeded` (observed failure rate) or on confidence — in this snapshot on `support-floor` — and
+  `Store.search` already skips every item whose status is not `active`. A cell that says "write only
+  active items" restates a decision the pipeline already made and the read path already enforces; no
+  future dispatch could pull it. Marking those 48 of 72 rows `usesStatus` is why the verdict reads the
+  lattice a second time over the remaining 24.
+- **What today's path would score here** is therefore a bracket, and it is printed as one: all 12
+  active items carry 51 pairs at 6 repairs against 2 breaks (+1.37 pp), but 13 ids have no recovered
+  status, so the same path reads **−2.41 pp** if those ids would have been active and **+1.37 pp** if
+  not. Quoting either end as a point would be a mistake this record refuses to make.
+
+The search correction is the point of the round. With 62 discordant events in the corpus, the largest
+of 72 correlated nets is a maximum, not a discovery: redrawing each item's discordant events as fair
+coins while keeping its discordant count (2,000 draws, seed 483) produces a null maximum averaging
+6.58 pairs, so the observed +5 sits **below the middle** of what searching the lattice on coin flips
+yields (p = 0.630). Read together with R482's Q of 25.31 on 24 df (p = 0.393), the six folds do not
+contain the attribute a write policy would have to key on.
+
+Verdicts, all arithmetic: `latticeBeatsNull = false`, `hypothesisSignIsPositive = false`,
+`statusRowsActionable = false`, `dispatchRecommended = false`. 0 model calls, CNY 0; 26 tests,
+100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute the record.
