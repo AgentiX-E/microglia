@@ -13419,3 +13419,28 @@ The command prints `dispatch recommended: FALSE` when the planned run is not pow
 estimate or when that estimate sits inside its null calibration. Use the `requiredPairsByEffect` table and the
 `requiredCnyForObserved` price to size a run that can actually decide the question before spending the money.
 Nothing in this command calls a model; it reads committed bytes and costs CNY 0.
+
+
+## 38. Pooling evidence across item features, and testing whether the item spread is real (R482)
+
+The read-side gate of §35 decides an item from its own counts; on the committed folds 32 of 43 items
+appear in one fold only, so a leave-one-fold-out replay can say nothing about most of them. One
+obvious remedy is to stop keying on the item id and key on the item's attributes instead, so evidence
+pools across items that share them. This command measures that remedy and the premise behind it:
+
+```bash
+pnpm eval:read-gate-pool -- --derive
+pnpm eval:read-gate-pool -- --record poc-read-gate-pool-r482 --write
+pnpm eval:read-gate-pool -- --check --record poc-read-gate-pool-r482
+```
+
+Two readings come back. The **coarsening ladder** runs the same gate at five group keys — `item`,
+`kind`, `kind+field`, `kind+field+status`, `global` — in sample and leave-one-fold-out, reporting how
+many held-out rows have any evidence in the other five folds, how many are admitted and the net they
+score. On the committed folds the item rung is the best out-of-fold rung (+1.03 pp); coarser rungs
+either admit nothing (their pooled evidence is the negative corpus effect) or admit rows at a loss.
+The **heterogeneity test** computes Cochran's Q for a single rate across the 43 items with each
+item's discordant count fixed, and calibrates it by shuffling which discordant events were repairs:
+Q = 25.31 on 24 degrees of freedom, permutation p = 0.393, τ² = 0.02 — no detectable item-level
+heterogeneity. A gate cannot travel if there is nothing item-specific to gate on, so the record
+prints `dispatch recommended: FALSE` and the paid run stays held.

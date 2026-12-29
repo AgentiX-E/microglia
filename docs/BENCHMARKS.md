@@ -4199,3 +4199,38 @@ pair). Detecting a 3 pp gain needs 1,859 pairs (CNY 149) and a 5 pp gain 669 pai
 prices the planned CNY 36.64 dispatch as underpowered and prints `dispatch recommended: FALSE`; the money is held
 until either the pair count or the mechanism changes. 0 model calls, CNY 0; 24 tests, 100/100/100/100 coverage;
 `pnpm check` and `ci.yml` both recompute the record.
+
+### R482: pooling by item features makes the gate worse, and the item spread is what one rate produces
+
+`pnpm eval:read-gate-pool -- --record poc-read-gate-pool-r482 --write` (schema
+`microglia.read-gate-pool/1`) replays the R479 admission rule over the same six committed folds with
+five group keys instead of one, and tests whether item-level repair rates differ more than chance.
+
+| rung | groups | in-sample admitted | in-sample net | lofo covered rows | lofo admitted | lofo net | lofo p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `item` (id) | 43 | 10 | +3.09 pp | 24 | 7 | +1.03 pp | 0.453125 |
+| `kind` | 4 | 0 | 0.00 pp | 56 | 0 | 0.00 pp | 1 |
+| `kind+field` | 13 | 3 | +0.34 pp | 52 | 6 | −1.03 pp | 0.375 |
+| `kind+field+status` | 17 | 10 | +1.72 pp | 49 | 9 | +0.34 pp | 1 |
+| `global` | 1 | 0 | 0.00 pp | 56 | 0 | 0.00 pp | 1 |
+
+Item metadata was recovered for 30 of the 43 ids (138 of 291 paired episodes, 47.4%) from the cached τ²
+retail arm artefacts; the remaining ids are filed under `unknown` at every attribute rung rather than
+imputed. Pooling does widen coverage — at `kind` every held-out row has evidence — but it widens the
+denominator faster than the numerator: the corpus's pooled effect is negative, so a coarse group
+whose evidence is that average is refused, and two rungs admit nothing at all. The best out-of-fold
+rung remains the item id at +1.03 pp, which R481 already showed is inside its null calibration
+(p = 0.453).
+
+The reason is in the second reading. Under one common rate for every discordant pair (p = 26/62 =
+0.419), Cochran's Q over the 43 items is **25.31 on 24 degrees of freedom** (25 items carry at least
+one discordant event), and shuffling which discordant events were repairs 2,000 times (seed 482)
+exceeds that value in **39.3%** of draws. DerSimonian–Laird τ² is 0.02. The spread of item-level
+repair rates is what a single rate produces by chance: there is no detectable heterogeneity for a
+gate to find, which is a stronger statement than "the evidence is thin" and explains why the
+in-sample gain was selection in R481's calibration.
+
+Verdicts, all arithmetic: `featurePoolingBeatsItemLofo = false`, `bestLevelTurnsPositive = true`
+(the item rung, +1.03 pp), `bestLevelSignificant = false`, `heterogeneityDetected = false`,
+`dispatchRecommended = false`. 0 model calls, CNY 0; 39 tests, 100/100/100/100 coverage; `pnpm check`
+and `ci.yml` both recompute the record.

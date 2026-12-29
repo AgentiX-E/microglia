@@ -1,0 +1,187 @@
+{
+  "schema": "microglia.read-gate-pool/1",
+  "metric": "read-gate-pool@coarsening-ladder@committed-fold/1",
+  "source": {
+    "path": "eval/fixtures/read-gate-pool.json",
+    "sha256": "ae5b46074136c3a2cd7f1b0fda50c44bb446c23c57bae658d1dbd880a294c443"
+  },
+  "gate": {
+    "minTreatmentEffect": 0.05,
+    "harmTolerance": 0.05,
+    "minEpisodes": 1
+  },
+  "corpus": {
+    "folds": 6,
+    "rows": 56,
+    "items": 43,
+    "paired": 291,
+    "kept": 26,
+    "broke": 36,
+    "discordant": 62,
+    "itemsWithFeatures": 30,
+    "episodesWithFeatures": 138,
+    "featureShareOfItems": 0.6977,
+    "featureShareOfEpisodes": 0.4742
+  },
+  "levels": [
+    {
+      "level": "item",
+      "groups": 43,
+      "insample": {
+        "rows": 56,
+        "coveredRows": 56,
+        "admitted": 10,
+        "kept": 9,
+        "broke": 0,
+        "netPp": 3.0928,
+        "mcnemarP": 0.003906
+      },
+      "lofo": {
+        "rows": 56,
+        "coveredRows": 24,
+        "admitted": 7,
+        "kept": 5,
+        "broke": 2,
+        "netPp": 1.0309,
+        "mcnemarP": 0.453125
+      }
+    },
+    {
+      "level": "kind",
+      "groups": 4,
+      "insample": {
+        "rows": 56,
+        "coveredRows": 56,
+        "admitted": 0,
+        "kept": 0,
+        "broke": 0,
+        "netPp": 0,
+        "mcnemarP": 1
+      },
+      "lofo": {
+        "rows": 56,
+        "coveredRows": 56,
+        "admitted": 0,
+        "kept": 0,
+        "broke": 0,
+        "netPp": 0,
+        "mcnemarP": 1
+      }
+    },
+    {
+      "level": "kind+field",
+      "groups": 13,
+      "insample": {
+        "rows": 56,
+        "coveredRows": 56,
+        "admitted": 3,
+        "kept": 1,
+        "broke": 0,
+        "netPp": 0.3436,
+        "mcnemarP": 1
+      },
+      "lofo": {
+        "rows": 56,
+        "coveredRows": 52,
+        "admitted": 6,
+        "kept": 1,
+        "broke": 4,
+        "netPp": -1.0309,
+        "mcnemarP": 0.375
+      }
+    },
+    {
+      "level": "kind+field+status",
+      "groups": 17,
+      "insample": {
+        "rows": 56,
+        "coveredRows": 56,
+        "admitted": 10,
+        "kept": 5,
+        "broke": 0,
+        "netPp": 1.7182,
+        "mcnemarP": 0.0625
+      },
+      "lofo": {
+        "rows": 56,
+        "coveredRows": 49,
+        "admitted": 9,
+        "kept": 3,
+        "broke": 2,
+        "netPp": 0.3436,
+        "mcnemarP": 1
+      }
+    },
+    {
+      "level": "global",
+      "groups": 1,
+      "insample": {
+        "rows": 56,
+        "coveredRows": 56,
+        "admitted": 0,
+        "kept": 0,
+        "broke": 0,
+        "netPp": 0,
+        "mcnemarP": 1
+      },
+      "lofo": {
+        "rows": 56,
+        "coveredRows": 56,
+        "admitted": 0,
+        "kept": 0,
+        "broke": 0,
+        "netPp": 0,
+        "mcnemarP": 1
+      }
+    }
+  ],
+  "heterogeneity": {
+    "items": 43,
+    "tested": 25,
+    "discordant": 62,
+    "kept": 26,
+    "share": 0.419355,
+    "q": 25.3123,
+    "df": 24,
+    "tau2": 0.0233,
+    "permutationP": 0.393,
+    "replications": 2000,
+    "seed": 482
+  },
+  "verdict": {
+    "featurePoolingBeatsItemLofo": false,
+    "bestLevelTurnsPositive": true,
+    "bestLevelSignificant": false,
+    "heterogeneityDetected": false,
+    "dispatchRecommended": false
+  },
+  "dimensions": [
+    {
+      "name": "the coarsening ladder on the six committed folds",
+      "status": "comparable",
+      "reason": "Every rung reads the same 291 paired episodes; only the group key the gate sees changes."
+    },
+    {
+      "name": "items whose recovered features cover the pair",
+      "status": "comparable",
+      "reason": "Features were recovered for 30 of 43 ids (138 of 291 paired episodes); rows without a feature row are filed under unknown at every rung above item."
+    },
+    {
+      "name": "a paid retail 114x4 three-arm run",
+      "status": "not-comparable",
+      "reason": "Nothing here ran the live lane; the verdict is a reading of committed bytes, not a new dispatch."
+    }
+  ],
+  "notes": [
+    "A net effect is (kept - broke) / pairs; refusing a row contributes 0, so refusing every row scores 0.00 pp and the baseline scores -3.44 pp.",
+    "R480's in-sample arm was row-level (each row decided on its own counts); at the item rung here the evidence is the item pooled across folds, which is the same rule every other rung uses.",
+    "The permutation test shuffles which discordant events were repairs, keeps each item's discordant count, and recomputes Cochran's Q with a fixed seed, so sparsity is preserved.",
+    "tau2 is DerSimonian-Laird on the same Q; a zero means the item spread is what one common rate produces."
+  ],
+  "limitations": [
+    "Features were recovered from cached arm artefacts and cover 30 of 43 ids; the 12 uncovered ids belong to folds whose arm artefact was not retained, and they are pooled as unknown rather than imputed.",
+    "The ladder is a within-corpus replay on one model and one task suite; it says what these folds support, not what a larger store would.",
+    "A non-significant heterogeneity test bounds what 62 discordant events across 43 items could show; it is not proof that every item has the same true effect.",
+    "No model call, embedding or network request is made."
+  ]
+}

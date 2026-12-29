@@ -1,0 +1,202 @@
+{
+  "schema": "microglia.read-gate-pool-features/1",
+  "provenance": {
+    "note": "Item metadata recovered from the cached \u03c4\u00b2 retail arm artefacts of the r152 and r152c folds (storeItems.items); 30 of the 43 ids attributed in the six committed folds carry a row here.",
+    "sources": [
+      {
+        "artefact": "r152-arms/memory.json",
+        "sha256": "033a59eb245200dfc88be8069c25166e77a59933c33582da6239199d44aabc72",
+        "items": 64
+      },
+      {
+        "artefact": "r152c-arms/memory.json",
+        "sha256": "28db1ecc38f3f35eac49adfb1ff526e0c0c904206deafaa60e9b7d4b5d858e98",
+        "items": 64
+      }
+    ],
+    "recoveredIds": 30,
+    "attributedIds": 43
+  },
+  "items": [
+    {
+      "id": "k_01hf7uaq6s_bpyj2",
+      "kind": "constraint",
+      "field": "actions",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq6t_5whbr",
+      "kind": "procedure",
+      "field": "none",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq6v_cn8bj",
+      "kind": "constraint",
+      "field": "replacement selection",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq71_csn29",
+      "kind": "procedure",
+      "field": "none",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq74_6k0xd",
+      "kind": "constraint",
+      "field": "payment_method_id",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq75_9027j",
+      "kind": "procedure",
+      "field": "actions",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq76_4ntpv",
+      "kind": "constraint",
+      "field": "payment_method_id",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq77_8dykf",
+      "kind": "procedure",
+      "field": "none",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq78_cdhwy",
+      "kind": "constraint",
+      "field": "none",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq79_18yy3",
+      "kind": "procedure",
+      "field": "none",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq7a_41409",
+      "kind": "constraint",
+      "field": "none",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7j_7m6jv",
+      "kind": "constraint",
+      "field": "action arguments",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7m_fjz9d",
+      "kind": "constraint",
+      "field": "none",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7r_4p4nx",
+      "kind": "procedure",
+      "field": "order_id",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq7s_e4pjf",
+      "kind": "procedure",
+      "field": "amount",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq7t_94zwc",
+      "kind": "procedure",
+      "field": "order_id",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7u_frv8w",
+      "kind": "procedure",
+      "field": "calculate",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq7v_dek0q",
+      "kind": "procedure",
+      "field": "actions",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq80_7xrg0",
+      "kind": "constraint",
+      "field": "actions",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq81_6zmme",
+      "kind": "constraint",
+      "field": "exchange_delivered_order_items arguments",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq86_2k4gb",
+      "kind": "procedure",
+      "field": "none",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq88_682x5",
+      "kind": "procedure",
+      "field": "none",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq8b_64gf9",
+      "kind": "procedure",
+      "field": "actions",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq8d_1eb2z",
+      "kind": "constraint",
+      "field": "payment_method_id",
+      "status": "active"
+    },
+    {
+      "id": "k_01hf7uaq8f_bpv62",
+      "kind": "constraint",
+      "field": "none",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8g_fdwft",
+      "kind": "procedure",
+      "field": "actions",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8h_52gjg",
+      "kind": "lexicon",
+      "field": "reason",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8k_bgtaj",
+      "kind": "constraint",
+      "field": "actions",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8o_fcxg8",
+      "kind": "procedure",
+      "field": "none",
+      "status": "retired"
+    },
+    {
+      "id": "k_01hf7uaq8t_687p6",
+      "kind": "procedure",
+      "field": "none",
+      "status": "retired"
+    }
+  ]
+}
