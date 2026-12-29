@@ -23,7 +23,7 @@ function recordOf(cases: readonly HostLaneCase[] = CASES): HostLaneRecord {
     claim: 'unit fixture',
     dependency: {
       host: { name: '@agentix-e/nl2charts-ai', version: '1.0.0' },
-      microglia: { name: '@agentix-e/microglia', version: '0.3.0', resolution: 'workspace' },
+      microglia: { name: '@agentix-e/microglia', version: '1.0.0', resolution: 'workspace' },
     },
     teaching: { cases: 2, rules: 1, rule: 'a rule' },
     cases,
@@ -165,7 +165,7 @@ describe('host lane record builder', () => {
         claim: 'x',
         dependency: {
           host: { name: '@agentix-e/nl2charts-ai', version: '1.0.0' },
-          microglia: { name: '@agentix-e/microglia', version: '0.3.0', resolution: 'registry' as 'workspace' },
+          microglia: { name: '@agentix-e/microglia', version: '1.0.0', resolution: 'registry' as 'workspace' },
         },
         teaching: { cases: 1, rules: 1, rule: 'x' },
         cases: CASES,
@@ -186,7 +186,7 @@ describe('host lane record builder', () => {
           claim: 'x',
           dependency: {
             host,
-            microglia: { name: '@agentix-e/microglia', version: '0.3.0', resolution: 'workspace' },
+            microglia: { name: '@agentix-e/microglia', version: '1.0.0', resolution: 'workspace' },
           },
           teaching: { cases: 1, rules: 1, rule: 'x' },
           cases: CASES,
@@ -204,7 +204,7 @@ describe('host lane record builder', () => {
         claim: 'x',
         dependency: {
           host: { name: '@agentix-e/nl2charts-ai', version: '1.0.0' },
-          microglia: { name: '@agentix-e/microglia', version: '0.3.0', resolution: 'workspace' },
+          microglia: { name: '@agentix-e/microglia', version: '1.0.0', resolution: 'workspace' },
         },
         teaching: { cases: 1, rules: 1, rule: 'x' },
         cases: [
@@ -223,7 +223,7 @@ describe('host lane line', () => {
     const line = hostLaneLine(recordOf());
     expect(line).toContain('[nl2charts-host-lane] mode=seam');
     expect(line).toContain('host=@agentix-e/nl2charts-ai@1.0.0');
-    expect(line).toContain('microglia=@agentix-e/microglia@0.3.0(workspace)');
+    expect(line).toContain('microglia=@agentix-e/microglia@1.0.0(workspace)');
     expect(line).toContain('cases=3 control=1/3 memory=2/3 helped=1 harmed=0');
     expect(line).toContain('delta=+33.33pp');
     expect(line).toContain('calls=0 cny=0.00');
@@ -253,7 +253,7 @@ describe('the committed seam record', () => {
     expect(record.dependency.host).toEqual({ name: '@agentix-e/nl2charts-ai', version: '1.0.0' });
     expect(record.dependency.microglia).toEqual({
       name: '@agentix-e/microglia',
-      version: '0.3.0',
+      version: '1.0.0',
       resolution: 'workspace',
     });
   });
@@ -280,7 +280,7 @@ describe('the committed seam record', () => {
   it('renders the line CI greps', () => {
     expect(hostLaneLine(record)).toBe(
       '[nl2charts-host-lane] mode=seam host=@agentix-e/nl2charts-ai@1.0.0' +
-        ' microglia=@agentix-e/microglia@0.3.0(workspace) cases=8 control=0/8 memory=8/8' +
+        ' microglia=@agentix-e/microglia@1.0.0(workspace) cases=8 control=0/8 memory=8/8' +
         ' helped=8 harmed=0 delta=+100.00pp p=0.0078125 calls=0 cny=0.00',
     );
   });

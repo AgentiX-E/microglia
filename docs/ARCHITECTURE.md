@@ -11623,8 +11623,9 @@ read the repository at all: the tarball a consumer installs.
 - Each unit ships its own `LICENSE` (byte-identical to the root) and `README.md`; the manifest
   carries `repository.directory`, `homepage`, `bugs` and `publishConfig.access = "public"`.
 - `.github/workflows/release.yml` is dispatch-only and defaults to a dry run. A publish requires
-  `dry_run=false` and `confirm=publish-0.3.0`, authenticates with `secrets.NPM_TOKEN` inside the
-  `npm` environment with `id-token: write`, and publishes in dependency order sdk -> ui -> server.
+  `dry_run=false` and `confirm=publish-1.0.0`, authenticates with `secrets.NPM_TOKEN` inside the
+  `npm` environment with `id-token: write`, and publishes all three tarballs concurrently at one
+  version (`tarballs disagree on version` fails the job before any upload).
   No push trigger exists, so a merge cannot publish, and the pack job refuses to run until the
   `ci` workflow has a successful run on the same commit.
 
@@ -11689,4 +11690,4 @@ its only network-installed input is the published host package:
 Dependency direction: root `devDependencies` pin `@agentix-e/nl2charts-ai` to `1.0.0` (exact), the
 memory package is resolved from the workspace, and the product packages (`ui`, `server`, SDK
 dependencies) never mention `nl2charts`. `host-lane-direction.test.ts` asserts this, plus the one
-version (`0.3.0`) across the three units and the concurrent publish step in `release.yml`.
+version (`1.0.0`) across the three units and the concurrent publish step in `release.yml`.

@@ -1,6 +1,6 @@
 {
   "name": "@agentix-e/microglia-server",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Microglia's HTTP, MCP, and storage-adaptor half. Depends on the SDK; the SDK never depends on it.",
   "license": "MIT",
   "author": "Lambertyan",

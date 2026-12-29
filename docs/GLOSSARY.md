@@ -6695,7 +6695,7 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
   reject 16 mutations of a good fixture.
 - **Dry run** - the default mode of `.github/workflows/release.yml`: build, run the release
   contract, pack and upload the tarballs, and run `npm publish --dry-run` on each; nothing reaches
-  the registry. A real publish requires both `dry_run=false` and `confirm=publish-0.3.0`.
+  the registry. A real publish requires both `dry_run=false` and `confirm=publish-1.0.0`.
 - **Publish unit** - one of the three npm packages released together at one version:
   `@agentix-e/microglia` (SDK, zero runtime dependencies), `@agentix-e/microglia-ui` (presentation,
   depends on the SDK) and `@agentix-e/microglia-server` (HTTP/MCP/storage, depends on both).
@@ -6720,7 +6720,7 @@ embedding at 55.55% of its bill. The default stays lexical plus polarity.
 
 - **Host lane** - an evaluation that lives in the microglia repository, depends on the *published*
   host package (`@agentix-e/nl2charts-ai@1.0.0`, exact) and resolves microglia from the workspace
-  (`@agentix-e/microglia@0.3.0`); the measured subject is microglia's contribution, not the host.
+  (`@agentix-e/microglia@1.0.0`); the measured subject is microglia's contribution, not the host.
 - **Host connector** - `createHostConnector(...)` in `eval/nl2charts-host-connector.ts`: adapts a
   host pipeline's `observability`, `onTraceStart` and `recallOnFailure` hooks to microglia tasks,
   runs and recall; isolates every store error in a reporter.

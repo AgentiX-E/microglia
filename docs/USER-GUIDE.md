@@ -847,7 +847,7 @@ The rules a host must get right, each enforced by code rather than convention:
 9. **Stable structural surface.** A host that talks to the library through shapes rather than imports
    needs only `openTask({ taskId, taskType, sessionId? })` and `recall(query)` returning
    `KnowledgePack.rendered` (plus `run.complete`, `run.outcome`, `run.rate`, `task.complete`,
-   `distill`, `close`). Changes to these are called out in release notes across 0.x.
+   `distill`, `close`). Changes to these are called out in the release notes from 1.0.0 onward.
 
 ## 5. Trust: why your edit counts less than an execution result
 
@@ -10982,7 +10982,7 @@ and verify with `--check`.
 ## R346 — The generic host integration contract, stated once and tested
 
 Three things a host integrator needed were spread across code or stale in the documents that shipped
-with `@agentix-e/microglia@0.3.0`; an external host wiring the package into a query pipeline reported
+with `@agentix-e/microglia@1.0.0`; an external host wiring the package into a query pipeline reported
 them against the package and these documents. R346 fixes both sides.
 
 - **Exports.** §1 said "eleven entries"; the package publishes **thirteen** (root plus twelve subpaths,
@@ -13318,10 +13318,10 @@ Before a release, `pnpm release:check` packs all three units and runs the same c
 would hit: the tarball inventory, the packed manifests, an import of all fourteen SDK subpaths from
 a clean `node_modules`, and `microglia --help` from the packaged CLI. The release workflow
 (`.github/workflows/release.yml`) defaults to a dry run; a real publish requires both
-`dry_run=false` and `confirm=publish-0.3.0`.
+`dry_run=false` and `confirm=publish-1.0.0`.
 
-Release notes for 0.3.0 are in `CHANGELOG.md`; the structural host surface from section 4.4 is
-unchanged across 0.x and any change to it is called out there first.
+Release notes for 1.0.0 are in `CHANGELOG.md`; the structural host surface from section 4.4 is
+unchanged from 1.0.0 onward and any change to it is called out there first.
 
 
 ## 34. Measuring memory gains inside a host repository (R474)
@@ -13330,7 +13330,7 @@ When you want to know what microglia adds to a host pipeline, the evaluation bel
 repository and the host is an input, not the subject:
 
 1. Install the published host package by exact version (`@agentix-e/nl2charts-ai@1.0.0` in the
-   root `devDependencies`) and resolve microglia from the workspace (`@agentix-e/microglia@0.3.0`).
+   root `devDependencies`) and resolve microglia from the workspace (`@agentix-e/microglia@1.0.0`).
    The product packages do not depend on the host and no workflow clones the host repository.
 2. Implement a host rule interpreter (see `packages/microglia/src/eval/nl2charts-host-pack.ts`)
    that maps an edit signal to a `constraint` candidate; teach through `task.begin`, `run.edit`,
@@ -13343,6 +13343,6 @@ repository and the host is an input, not the subject:
    record states its own scope: `mode: "seam"` with a scripted provider and zero model calls
    verifies the wire - control 0/8, memory 8/8, +100.00pp, p = 0.0078125 - and is not an accuracy
    claim about any model.
-5. Publishing all three units uses one version (`0.3.0`): the tarballs are checked for one version
+5. Publishing all three units uses one version (`1.0.0`): the tarballs are checked for one version
    and published concurrently; `workspace:*` ranges were already rewritten when the tarballs were
    packed.

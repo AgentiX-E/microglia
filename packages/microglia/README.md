@@ -83,11 +83,11 @@ joins the stored `reasonCode` set without putting host vocabulary into the libra
 The full recipe, the arithmetic, and the regression test live in the
 [user guide §4.4](https://github.com/AgentiX-E/microglia/blob/master/docs/USER-GUIDE.md#44-host-integration-the-whole-lifecycle-generic-and-domain-neutral).
 
-## Release notes — 0.3.0
+## Release notes — 1.0.0
 
 - Packages: `@agentix-e/microglia`, `@agentix-e/microglia-server`, `@agentix-e/microglia-ui`
-  (all at `0.3.0`; `server → ui → sdk`, one-way).
-- **Stable structural host surface across 0.x.** A host that talks to the library through shapes
+  (all at `1.0.0`; `server → ui → sdk`, one-way).
+- **Stable structural host surface from 1.0.0.** A host that talks to the library through shapes
   rather than imports needs only `openTask`, `recall`, `KnowledgePack.rendered`, `run.complete`,
   `run.outcome`, `run.rate`, `task.complete`, `distill` and `close`.
 - `recall` accepts `reasonCodes` for a host reason that is not the failure class carried by a later

@@ -58,7 +58,7 @@ describe('the three publish units ship as one version, concurrently', () => {
       UNITS.map((unit) => (manifest(`packages/${unit}/package.json`) as { version?: string }).version),
     );
     expect(versions.size).toBe(1);
-    expect([...versions][0]).toBe('0.3.0');
+    expect([...versions][0]).toBe('1.0.0');
   });
 
   it('publishes every tarball at one version with no ordering dependency', () => {

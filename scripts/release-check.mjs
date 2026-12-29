@@ -204,7 +204,7 @@ function consumerSmoke(manifest, tarball, workdir) {
 function selfTest() {
   const manifest = {
     name: '@agentix-e/microglia',
-    version: '0.3.0',
+    version: '1.0.0',
     description: 'A release fixture for the release contract self-test.',
     license: 'MIT',
     type: 'module',
@@ -270,7 +270,7 @@ function selfTest() {
   }
   const units = [manifest, JSON.parse(JSON.stringify(manifest)), JSON.parse(JSON.stringify(manifest))];
   if (versionProblems(units).length !== 0) throw new Error('self-test: aligned versions were rejected');
-  units[1].version = '0.4.0';
+  units[1].version = '2.0.0';
   rejected('a version drift', versionProblems(units));
   process.stdout.write(`release-check self-test: ${checks} mutations rejected\n`);
 }

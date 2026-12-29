@@ -51,7 +51,7 @@ JSONL directory removed at the end.
 
 ## 2. Put it in your own application
 
-At this commit the three packages are release candidates (`0.3.0`) and are not on the npm registry
+At this commit the three packages are at `1.0.0` and are not on the npm registry
 yet. Until the first publish you have two local options:
 
 ```bash

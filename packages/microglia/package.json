@@ -1,6 +1,6 @@
 {
   "name": "@agentix-e/microglia",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Microglia \u2014 a headless feedback flywheel SDK for agentic workflows: capture outcomes, distil them into knowledge, and decide what may be injected.",
   "keywords": [
     "agent-memory",

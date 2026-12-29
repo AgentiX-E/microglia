@@ -58,9 +58,9 @@ describe('the release documents', () => {
     }
   });
 
-  it('keeps the 0.3.0 release notes with the package claims the host depends on', () => {
+  it('keeps the 1.0.0 release notes with the package claims the host depends on', () => {
     const notes = read('CHANGELOG.md');
-    expect(notes).toContain('## 0.3.0');
+    expect(notes).toContain('## 1.0.0');
     expect(notes).toContain('Stable structural host surface');
     expect(notes).toContain('engines.node >=20.11.0');
     expect(notes).toContain('No npm package has been published at this commit');
@@ -93,7 +93,7 @@ describe('the publishable manifests', () => {
       expect(manifest.license).toBe('MIT');
       expect(manifest.engines.node).toBe('>=20.11.0');
     }
-    expect([...versions]).toEqual(['0.3.0']);
+    expect([...versions]).toEqual(['1.0.0']);
   });
 
   it('leaves build-info out of the tarball on every unit', () => {
@@ -123,8 +123,8 @@ describe('the release workflow', () => {
   });
 
   it('publishes only behind both the boolean and the typed confirmation', () => {
-    expect(workflow).toContain("if: ${{ inputs.dry_run == 'false' && inputs.confirm == 'publish-0.3.0' }}");
-    expect(workflow).toContain('if [ "$DRY_RUN" != "false" ] || [ "$CONFIRM" != "publish-0.3.0" ]');
+    expect(workflow).toContain("if: ${{ inputs.dry_run == 'false' && inputs.confirm == 'publish-1.0.0' }}");
+    expect(workflow).toContain('if [ "$DRY_RUN" != "false" ] || [ "$CONFIRM" != "publish-1.0.0" ]');
     expect(workflow).toContain('name: publish (confirmed only)');
   });
 

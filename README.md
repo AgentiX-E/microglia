@@ -192,7 +192,7 @@ and is executed as a regression test in `packages/microglia/src/capture/__tests_
 
 ## Install
 
-The three packages are a 0.3.0 release candidate. Until the first npm publish, build the workspace
+The three packages are at 1.0.0. Until the first npm publish, build the workspace
 (`pnpm bootstrap && pnpm build`) and link it from another workspace or `pnpm pack:local`; the commands
 below apply unchanged once the packages are on the registry.
 
@@ -3309,18 +3309,18 @@ dimension nobody has shown to decide is an assertion wearing a measurement's clo
 
 ## R470 - what "ready to publish" means, and the gate that says so
 
-The three publish units move together at one version: `@agentix-e/microglia@0.3.0`,
-`@agentix-e/microglia-ui@0.3.0` and `@agentix-e/microglia-server@0.3.0`. Everything a publish needs
+The three publish units move together at one version: `@agentix-e/microglia@1.0.0`,
+`@agentix-e/microglia-ui@1.0.0` and `@agentix-e/microglia-server@1.0.0`. Everything a publish needs
 except the registry credential is now in the tree and checked:
 
 - **Documents.** `LICENSE` (MIT) at the root and identical in each unit; each unit has a `README.md`
   that names the package, the install line, the Node floor (`engines.node >=20.11.0`, CI on Node
-  22.x) and the `0.3.0` release notes (`CHANGELOG.md`).
+  22.x) and the `1.0.0` release notes (`CHANGELOG.md`).
 - **Manifests.** Each unit declares `repository.directory`, `homepage`, `bugs`,
   `publishConfig.access = "public"` and `files: ["dist", "!dist/**/*.tsbuildinfo"]`, so a tarball
   carries `dist`, `package.json`, `README.md` and `LICENSE` - and no build-info file.
 - **The release contract.** `pnpm release:check` (`scripts/release-check.mjs`) packs all three units
-  with `pnpm pack` (the packer that rewrites `workspace:*` to `0.3.0`), reads every archive back,
+  with `pnpm pack` (the packer that rewrites `workspace:*` to `1.0.0`), reads every archive back,
   requires each `exports` / `main` / `types` / `bin` target to be inside it and no `.tsbuildinfo`,
   `src/`, test or `node_modules/` path to be, checks the packed manifests hold no `workspace:` range,
   then extracts the SDK tarball into a clean `node_modules`, imports all 14 subpaths with Node and
@@ -3329,9 +3329,9 @@ except the registry credential is now in the tree and checked:
 - **The workflow.** `.github/workflows/release.yml` is `workflow_dispatch` only. Its default is
   `dry_run=true`: require a green `ci` workflow on the same commit, build, check, pack, upload the
   tarballs, `npm publish --dry-run` on each. A real publish needs `dry_run=false` **and**
-  `confirm=publish-0.3.0`, runs in the `npm` environment with `id-token: write`, authenticates with
-  the org secret `NPM_TOKEN`, and publishes sdk -> ui -> server with `--provenance`. Nothing has
-  been published at this commit.
+  `confirm=publish-1.0.0`, runs in the `npm` environment with `id-token: write`, authenticates with
+  the org secret `NPM_TOKEN`, and publishes all three tarballs concurrently with `--provenance`
+  (no unit waits for another to appear in the registry). Nothing has been published at this commit.
 
 Why this order: the artifact is the zero-call step that changes what other systems can do with the
 library. `nl2charts` drops its pinned source checkout the moment the package is on npm, and an
@@ -3383,7 +3383,7 @@ described:
 - **Published host package, workspace memory.** The root `devDependencies` pin
   `@agentix-e/nl2charts-ai` to the exact published version `1.0.0` (the registry copy, installed
   through pnpm - no checkout, no `^`); the memory side is the workspace product
-  `@agentix-e/microglia@0.3.0`. Neither `@agentix-e/microglia-ui` nor
+  `@agentix-e/microglia@1.0.0`. Neither `@agentix-e/microglia-ui` nor
   `@agentix-e/microglia-server` declares any `nl2charts` dependency, and no workflow clones
   `AgentiX-E/nl2charts`. `host-lane-direction.test.ts` holds all three facts plus the single
   version.
@@ -3408,6 +3408,5 @@ described:
   three `npm publish` calls together and waits on their PIDs instead of ordering sdk -> ui ->
   server. No unit waits for another to appear in the registry.
 
-The R470 release workflow description still names a dependency order; the concurrent step above
-replaces it. No `npm publish` was run in this round: the credential (P1) remains the only open
+No `npm publish` was run in this round: the credential (P1) remains the only open
 item, and it is not on the path of the evaluation.

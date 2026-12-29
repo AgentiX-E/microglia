@@ -5,7 +5,7 @@ name: release
 #   dry_run = 'true'  (the default) — build, run the release contract, pack the three tarballs,
 #                       upload them and run `npm publish --dry-run` on each. Nothing reaches the
 #                       registry.
-#   dry_run = 'false' — runs the `publish` job only together with `confirm == 'publish-0.3.0'`,
+#   dry_run = 'false' — runs the `publish` job only together with `confirm == 'publish-1.0.0'`,
 #                       and only the secret `NPM_TOKEN` (or an npm trusted publisher bound to this
 #                       workflow) can authenticate the upload.
 #
@@ -23,7 +23,7 @@ on:
           - 'false'
         default: 'true'
       confirm:
-        description: "Type publish-0.3.0 to allow a real publish when dry_run is false"
+        description: "Type publish-1.0.0 to allow a real publish when dry_run is false"
         required: false
         default: ''
 
@@ -116,13 +116,13 @@ jobs:
               echo "| \`$(basename "$tarball")\` | \`$(sha256sum "$tarball" | cut -d' ' -f1)\` | $(stat -c%s "$tarball") |"
             done
             echo ""
-            echo "Publish this artifact set by dispatching with dry_run=false and confirm=publish-0.3.0."
+            echo "Publish this artifact set by dispatching with dry_run=false and confirm=publish-1.0.0."
           } >> "$GITHUB_STEP_SUMMARY"
 
   publish:
     name: publish (confirmed only)
     needs: pack
-    if: ${{ inputs.dry_run == 'false' && inputs.confirm == 'publish-0.3.0' }}
+    if: ${{ inputs.dry_run == 'false' && inputs.confirm == 'publish-1.0.0' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: npm
@@ -145,7 +145,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           CONFIRM: ${{ inputs.confirm }}
         run: |
-          if [ "$DRY_RUN" != "false" ] || [ "$CONFIRM" != "publish-0.3.0" ]; then
+          if [ "$DRY_RUN" != "false" ] || [ "$CONFIRM" != "publish-1.0.0" ]; then
             echo "publish job reached without a confirmation" >&2
             exit 1
           fi
