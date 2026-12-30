@@ -4285,3 +4285,61 @@ contain the attribute a write policy would have to key on.
 Verdicts, all arithmetic: `latticeBeatsNull = false`, `hypothesisSignIsPositive = false`,
 `statusRowsActionable = false`, `dispatchRecommended = false`. 0 model calls, CNY 0; 26 tests,
 100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute the record.
+
+### R484: the lane pairs tasks, not trials — the ¥54.9 design cannot buy the 684 pairs it priced
+
+`pnpm eval:pair-unit-power -- --record poc-pair-unit-power-r484 --write` (schema
+`microglia.pair-unit-power/1`) re-reads the six committed folds before any money is spent on the
+dispatch R483 recommended, and the re-read changes the price list.
+
+R481 priced a decisive run as `114 tasks × 4 trials × 2 arms = 456 pairs`, and R483 carried that
+forward as `114 × 6 = 684 pairs` for $7.63. Every one of those counts is **episodes**. The pair
+artefact the lane writes joins the arms on the task id and compares `passed_all` — the pass^k of a
+task — so `comparison.paired` is a count of *tasks*: 40 on the official split, 74 on its swapped
+half, whatever `TAU_TRIALS` is set to. Across the five folds that record their split, the paired
+count equals the evaluated task list in 5 of 5; across all six, the number of folds that ran more
+than one trial is **0**.
+
+| what the pool holds | value |
+| --- | ---: |
+| pooled pairs (R481's denominator) | 291 |
+| distinct task ids across the pool | **114** |
+| most appearances of one task | 4 (the four official folds score one 40-task set) |
+| inflation of pairs over tasks | 2.5526 |
+
+Does that repeating inflate the paired test? Measured, not assumed. Two cached arm pairs (`r152`,
+`r152c`) carry per-task outcomes for the same 40 tasks, so the 80 pairs can be read twice: naive
+McNemar gives **p = 0.803619** (7 gains, 9 losses) and a sign-flip permutation over the 40 task
+clusters gives **p = 0.812047** (4,000 draws, seed 484). The correlation of the discordant sign
+across the two folds is **0.0102** (task outcomes themselves correlate 0.3394 on the memory arm and
+0.2157 on the reference arm, but discordance does not), so the design effect is 1.01 and the
+clustered test agrees with the naive one. The pool's p-values stand.
+
+What does not stand is the trial multiplier. Every design, priced in the unit the lane prints and
+the unit it bills:
+
+| design | task pairs | episodes | trajectories | USD | CNY | MDE80 task | MDE80 episode | power at 5 pp (task) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| official split, 1 trial (every committed fold) | 40 | 40 | 80 | 0.4464 | 3.2141 | 20.449 | 20.449 | 0.1052 |
+| official split, 6 trials | 40 | 240 | 480 | 2.6784 | 19.2845 | 20.449 | 11.8062 | 0.1052 |
+| cross-fit (official + swapped), 1 trial | 114 | 114 | 228 | 1.2722 | 9.1598 | 12.1129 | 12.1129 | 0.2117 |
+| **cross-fit, 6 trials — the R483 plan** | **114** | **684** | **1,368** | **7.6334** | **54.9605** | **12.1129** | 4.9451 | **0.2117** |
+| the same at within-task correlation 0.2 | 114 | 684 | 1,368 | 7.6334 | 54.9605 | 12.1129 | 6.9934 | 0.2117 |
+| the same at within-task correlation 0.3 | 114 | 684 | 1,368 | 7.6334 | 54.9605 | 12.1129 | 7.8189 | 0.2117 |
+
+The 4.95 pp episode figure is reproducible — under a within-task correlation of **zero**, which no
+committed arm can estimate because every fold this repository has paid for ran at k = 1. At ρ = 0.2
+it becomes 6.99 pp, at 0.3 it becomes 7.82 pp. The task-level figure, the one the lane publishes,
+does not move at all: **114 task pairs resolve 12.11 pp at 80% power**, against the pooled
+discordance of 0.2131, and 5 pp needs **670 pairs — 5.88× the whole retail corpus**. No trials
+purchase can close that gap; the corpus has 114 tasks and the task is the unit.
+
+Priced beside a lane that can carry the claim: LongMemEval's 500 committed questions (the R391 →
+R395 cortex-gain pair: 21 gains, 6 losses, discordance 0.054) resolve **2.91 pp** at 80% power,
+need 170 pairs for 5 pp, and already have 0.9978 power there. That lane is where a 5 pp memory
+claim is a measurement; retail is where only effects above twelve points are.
+
+Verdicts, all arithmetic: `unitMatchesPlan = false` (684 planned pairs = 114 task pairs),
+`clusteredAgreesWithNaive = true`, `dispatchRecommended = false`, `recommendedLane = longmemeval`.
+0 model calls, CNY 0; 27 tests, 100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute
+the record.

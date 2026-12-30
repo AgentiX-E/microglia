@@ -13476,3 +13476,36 @@ Read the output in this order.
    comes back as a range, −4.47 pp to −0.69 pp, and today's status-filtered path comes back as a
    range too, −2.41 pp to +1.37 pp. Both ranges are printed instead of a point because a point would
    be an imputation dressed as a measurement.
+
+## 40. Pricing a dispatch in the unit the lane actually pairs on (R484)
+
+Before you spend money on a τ² retail run, check what the run will report: the lane pairs **tasks**
+on `passed_all` (pass^k), not trials. This command audits that at zero cost:
+
+```bash
+pnpm eval:pair-unit-power -- --derive
+pnpm eval:pair-unit-power -- --record poc-pair-unit-power-r484 --write
+pnpm eval:pair-unit-power -- --check --record poc-pair-unit-power-r484
+```
+
+Read the output in this order.
+
+1. **The paired count is a task count.** Every committed fold that records its split pairs exactly
+   the tasks it evaluated (5 of 5: 40 on the official split, 74 on the swapped half), and no
+   committed fold ran more than one trial. `114 tasks × 6 trials` is 684 *episodes*, but the pair
+   statistic would print `paired: 114`. If a plan's power arithmetic multiplies tasks by trials, it
+   is pricing a statistic the lane does not publish.
+2. **Trials buy variance, not n.** At the pooled discordance of 0.2131 the smallest effect 114 task
+   pairs resolve with 80% power is 12.11 pp, and a 5 pp effect needs 670 pairs — 5.88× the retail
+   corpus. Raising `trials` shrinks the episode-level MDE (4.95 pp only at within-task correlation
+   zero, 6.99 pp at 0.2, 7.82 pp at 0.3) and leaves the task-level MDE untouched. Every committed
+   fold ran at k = 1, so no arm in this repository can estimate that correlation.
+3. **Repeated folds do not inflate the pair test — and the command shows it.** The 291 pooled pairs
+   come from 114 distinct tasks (the four official folds score the same 40), an inflation of 2.55.
+   Two cached arm pairs that carry per-task outcomes let the same 80 pairs be read twice: naive
+   McNemar p = 0.803619 and a sign-flip permutation over the 40 task clusters p = 0.812047, with a
+   discordant-sign correlation of 0.0102. When the two agree, the pool's p-values stand.
+4. **Pick the lane that can carry the claim.** LongMemEval's 500 committed questions (discordance
+   0.054) resolve 2.91 pp at 80% power and have 0.9978 power at 5 pp; retail resolves 12.11 pp.
+   The record therefore withdraws the retail dispatch (`dispatchRecommended = false`) and names
+   `longmemeval` as the recommended lane.

@@ -1,0 +1,806 @@
+{
+  "schema": "microglia.pair-unit-power/1",
+  "assumptions": {
+    "discordance": 0.2131,
+    "perTrajectoryUsd": 0.00558,
+    "cnyPerUsd": 7.2,
+    "replications": 4000,
+    "seed": 484
+  },
+  "pooled": {
+    "kept": 26,
+    "broke": 36,
+    "deltaPp": -3.4364,
+    "p": 0.252854
+  },
+  "folds": [
+    {
+      "id": "poc-l4-pair-official",
+      "record": "eval/results/poc-l4-pair-official.json",
+      "recordSha256": "2551bcb22c35c74193d5110e0ef0c15ba385e31825028eee16158bcb4c5084de",
+      "paired": 40,
+      "evaluated": [
+        "retail/100",
+        "retail/101",
+        "retail/102",
+        "retail/108",
+        "retail/111",
+        "retail/12",
+        "retail/17",
+        "retail/18",
+        "retail/26",
+        "retail/27",
+        "retail/32",
+        "retail/33",
+        "retail/36",
+        "retail/38",
+        "retail/39",
+        "retail/40",
+        "retail/42",
+        "retail/45",
+        "retail/49",
+        "retail/5",
+        "retail/51",
+        "retail/53",
+        "retail/55",
+        "retail/56",
+        "retail/60",
+        "retail/61",
+        "retail/62",
+        "retail/64",
+        "retail/65",
+        "retail/68",
+        "retail/70",
+        "retail/71",
+        "retail/74",
+        "retail/77",
+        "retail/79",
+        "retail/86",
+        "retail/9",
+        "retail/90",
+        "retail/94",
+        "retail/97"
+      ],
+      "k": null,
+      "gained": 4,
+      "lost": 3,
+      "deltaPp": 2.5
+    },
+    {
+      "id": "poc-l4-pair-r152",
+      "record": "eval/results/poc-l4-pair-r152.json",
+      "recordSha256": "287184f0e7fcf6e787d79dc3cb0a30f42d35233d34fede0d833f2656ec72759b",
+      "paired": 40,
+      "evaluated": [
+        "retail/100",
+        "retail/101",
+        "retail/102",
+        "retail/108",
+        "retail/111",
+        "retail/12",
+        "retail/17",
+        "retail/18",
+        "retail/26",
+        "retail/27",
+        "retail/32",
+        "retail/33",
+        "retail/36",
+        "retail/38",
+        "retail/39",
+        "retail/40",
+        "retail/42",
+        "retail/45",
+        "retail/49",
+        "retail/5",
+        "retail/51",
+        "retail/53",
+        "retail/55",
+        "retail/56",
+        "retail/60",
+        "retail/61",
+        "retail/62",
+        "retail/64",
+        "retail/65",
+        "retail/68",
+        "retail/70",
+        "retail/71",
+        "retail/74",
+        "retail/77",
+        "retail/79",
+        "retail/86",
+        "retail/9",
+        "retail/90",
+        "retail/94",
+        "retail/97"
+      ],
+      "k": null,
+      "gained": 3,
+      "lost": 2,
+      "deltaPp": 2.5
+    },
+    {
+      "id": "poc-l4-pair-r152c",
+      "record": "eval/results/poc-l4-pair-r152c.json",
+      "recordSha256": "5a77767f9cdc62cb9d5825c8b79b7388d053faec1030c129b9b39f37e661f9c6",
+      "paired": 40,
+      "evaluated": [
+        "retail/100",
+        "retail/101",
+        "retail/102",
+        "retail/108",
+        "retail/111",
+        "retail/12",
+        "retail/17",
+        "retail/18",
+        "retail/26",
+        "retail/27",
+        "retail/32",
+        "retail/33",
+        "retail/36",
+        "retail/38",
+        "retail/39",
+        "retail/40",
+        "retail/42",
+        "retail/45",
+        "retail/49",
+        "retail/5",
+        "retail/51",
+        "retail/53",
+        "retail/55",
+        "retail/56",
+        "retail/60",
+        "retail/61",
+        "retail/62",
+        "retail/64",
+        "retail/65",
+        "retail/68",
+        "retail/70",
+        "retail/71",
+        "retail/74",
+        "retail/77",
+        "retail/79",
+        "retail/86",
+        "retail/9",
+        "retail/90",
+        "retail/94",
+        "retail/97"
+      ],
+      "k": null,
+      "gained": 4,
+      "lost": 7,
+      "deltaPp": -7.5
+    },
+    {
+      "id": "poc-l4-pair-r198",
+      "record": "eval/results/poc-l4-pair-r198.json",
+      "recordSha256": "05d7d208d1c8caa8091887b9a13b60122c7c92a4845b67fa5f737199e5cd3c56",
+      "paired": 40,
+      "evaluated": [
+        "retail/100",
+        "retail/101",
+        "retail/102",
+        "retail/108",
+        "retail/111",
+        "retail/12",
+        "retail/17",
+        "retail/18",
+        "retail/26",
+        "retail/27",
+        "retail/32",
+        "retail/33",
+        "retail/36",
+        "retail/38",
+        "retail/39",
+        "retail/40",
+        "retail/42",
+        "retail/45",
+        "retail/49",
+        "retail/5",
+        "retail/51",
+        "retail/53",
+        "retail/55",
+        "retail/56",
+        "retail/60",
+        "retail/61",
+        "retail/62",
+        "retail/64",
+        "retail/65",
+        "retail/68",
+        "retail/70",
+        "retail/71",
+        "retail/74",
+        "retail/77",
+        "retail/79",
+        "retail/86",
+        "retail/9",
+        "retail/90",
+        "retail/94",
+        "retail/97"
+      ],
+      "k": 1,
+      "gained": 4,
+      "lost": 3,
+      "deltaPp": 2.5
+    },
+    {
+      "id": "poc-l4-pair-swapped",
+      "record": "eval/results/poc-l4-pair-swapped.json",
+      "recordSha256": "074eb6fd18c6af79f6392ed1a67c578a4d3521efe02684811904cb2a204d82c6",
+      "paired": 74,
+      "evaluated": [
+        "retail/0",
+        "retail/1",
+        "retail/10",
+        "retail/103",
+        "retail/104",
+        "retail/105",
+        "retail/106",
+        "retail/107",
+        "retail/109",
+        "retail/11",
+        "retail/110",
+        "retail/112",
+        "retail/113",
+        "retail/13",
+        "retail/14",
+        "retail/15",
+        "retail/16",
+        "retail/19",
+        "retail/2",
+        "retail/20",
+        "retail/21",
+        "retail/22",
+        "retail/23",
+        "retail/24",
+        "retail/25",
+        "retail/28",
+        "retail/29",
+        "retail/3",
+        "retail/30",
+        "retail/31",
+        "retail/34",
+        "retail/35",
+        "retail/37",
+        "retail/4",
+        "retail/41",
+        "retail/43",
+        "retail/44",
+        "retail/46",
+        "retail/47",
+        "retail/48",
+        "retail/50",
+        "retail/52",
+        "retail/54",
+        "retail/57",
+        "retail/58",
+        "retail/59",
+        "retail/6",
+        "retail/63",
+        "retail/66",
+        "retail/67",
+        "retail/69",
+        "retail/7",
+        "retail/72",
+        "retail/73",
+        "retail/75",
+        "retail/76",
+        "retail/78",
+        "retail/8",
+        "retail/80",
+        "retail/81",
+        "retail/82",
+        "retail/83",
+        "retail/84",
+        "retail/85",
+        "retail/87",
+        "retail/88",
+        "retail/89",
+        "retail/91",
+        "retail/92",
+        "retail/93",
+        "retail/95",
+        "retail/96",
+        "retail/98",
+        "retail/99"
+      ],
+      "k": null,
+      "gained": 7,
+      "lost": 15,
+      "deltaPp": -10.81081081081081
+    },
+    {
+      "id": "poc-l4-pair",
+      "record": "eval/results/poc-l4-pair.json",
+      "recordSha256": "2528bd2f9a5be07ecaaf5c64e57267cf1f31d4fdfd4d8a78a566bc1808bf59cf",
+      "paired": 57,
+      "evaluated": [],
+      "k": null,
+      "gained": 4,
+      "lost": 6,
+      "deltaPp": -3.508771929824561
+    }
+  ],
+  "repeats": {
+    "provenance": [
+      {
+        "path": ".cache/r152-arms/memory.json",
+        "sha256": "033a59eb245200dfc88be8069c25166e77a59933c33582da6239199d44aabc72"
+      },
+      {
+        "path": ".cache/r152-arms/reference.json",
+        "sha256": "3e624e0d7a6ce3805cb916388107bb263ea960c1d5822eb784fa01110cbf1d93"
+      },
+      {
+        "path": ".cache/r152c-arms/memory.json",
+        "sha256": "28db1ecc38f3f35eac49adfb1ff526e0c0c904206deafaa60e9b7d4b5d858e98"
+      },
+      {
+        "path": ".cache/r152c-arms/reference.json",
+        "sha256": "0f5351ad8c609999b784fdf7ba9bef51484761ce330a3f29b8f673b2099d7298"
+      }
+    ],
+    "folds": [
+      {
+        "id": "r152",
+        "tasks": [
+          {
+            "id": "retail/100",
+            "memory": true,
+            "reference": false
+          },
+          {
+            "id": "retail/101",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/102",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/108",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/111",
+            "memory": false,
+            "reference": true
+          },
+          {
+            "id": "retail/12",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/17",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/18",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/26",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/27",
+            "memory": false,
+            "reference": false
+          },
+          {
+            "id": "retail/32",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/33",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/36",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/38",
+            "memory": false,
+            "reference": false
+          },
+          {
+            "id": "retail/39",
+            "memory": true,
+            "reference": false
+          },
+          {
+            "id": "retail/40",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/42",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/45",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/49",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/5",
+            "memory": true,
+            "reference": false
+          },
+          {
+            "id": "retail/51",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/53",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/55",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/56",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/60",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/61",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/62",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/64",
+            "memory": false,
+            "reference": true
+          },
+          {
+            "id": "retail/65",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/68",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/70",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/71",
+            "memory": false,
+            "reference": false
+          },
+          {
+            "id": "retail/74",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/77",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/79",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/86",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/9",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/90",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/94",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/97",
+            "memory": true,
+            "reference": true
+          }
+        ]
+      },
+      {
+        "id": "r152c",
+        "tasks": [
+          {
+            "id": "retail/100",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/101",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/102",
+            "memory": false,
+            "reference": true
+          },
+          {
+            "id": "retail/108",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/111",
+            "memory": false,
+            "reference": false
+          },
+          {
+            "id": "retail/12",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/17",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/18",
+            "memory": false,
+            "reference": true
+          },
+          {
+            "id": "retail/26",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/27",
+            "memory": false,
+            "reference": true
+          },
+          {
+            "id": "retail/32",
+            "memory": false,
+            "reference": true
+          },
+          {
+            "id": "retail/33",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/36",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/38",
+            "memory": false,
+            "reference": false
+          },
+          {
+            "id": "retail/39",
+            "memory": true,
+            "reference": false
+          },
+          {
+            "id": "retail/40",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/42",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/45",
+            "memory": true,
+            "reference": false
+          },
+          {
+            "id": "retail/49",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/5",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/51",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/53",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/55",
+            "memory": true,
+            "reference": false
+          },
+          {
+            "id": "retail/56",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/60",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/61",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/62",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/64",
+            "memory": true,
+            "reference": false
+          },
+          {
+            "id": "retail/65",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/68",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/70",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/71",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/74",
+            "memory": false,
+            "reference": true
+          },
+          {
+            "id": "retail/77",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/79",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/86",
+            "memory": false,
+            "reference": true
+          },
+          {
+            "id": "retail/9",
+            "memory": false,
+            "reference": true
+          },
+          {
+            "id": "retail/90",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/94",
+            "memory": true,
+            "reference": true
+          },
+          {
+            "id": "retail/97",
+            "memory": true,
+            "reference": true
+          }
+        ]
+      }
+    ]
+  },
+  "designs": [
+    {
+      "id": "official-40x1",
+      "label": "official split, one trial — the configuration every committed fold ran",
+      "tasks": 40,
+      "trials": 1,
+      "rho": 0
+    },
+    {
+      "id": "official-40x6",
+      "label": "official split, six trials on the same 40 tasks",
+      "tasks": 40,
+      "trials": 6,
+      "rho": 0.2
+    },
+    {
+      "id": "crossfit-114x1",
+      "label": "cross-fit over both official halves, one trial each",
+      "tasks": 114,
+      "trials": 1,
+      "rho": 0
+    },
+    {
+      "id": "crossfit-114x6",
+      "label": "the R483 planned design: cross-fit over 114 tasks, six trials, rho 0",
+      "tasks": 114,
+      "trials": 6,
+      "rho": 0
+    },
+    {
+      "id": "crossfit-114x6-rho02",
+      "label": "the same design at within-task correlation 0.2",
+      "tasks": 114,
+      "trials": 6,
+      "rho": 0.2
+    },
+    {
+      "id": "crossfit-114x6-rho03",
+      "label": "the same design at within-task correlation 0.3",
+      "tasks": 114,
+      "trials": 6,
+      "rho": 0.3
+    }
+  ],
+  "lanes": [
+    {
+      "id": "longmemeval",
+      "pairs": 500,
+      "discordant": 27
+    }
+  ]
+}

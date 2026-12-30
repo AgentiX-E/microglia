@@ -1,0 +1,191 @@
+{
+  "schema": "microglia.pair-unit-power/1",
+  "metric": "pair-unit-power@task-clustered@committed-fold/1",
+  "source": {
+    "path": "eval/fixtures/pair-unit-power.json",
+    "sha256": "a87fde3e008c688210fb1ba69722f1e7833eff140582f47f148a4da1d6a2ab4a"
+  },
+  "assumptions": {
+    "discordance": 0.2131,
+    "perTrajectoryUsd": 0.00558,
+    "cnyPerUsd": 7.2,
+    "replications": 4000,
+    "seed": 484
+  },
+  "pooled": {
+    "kept": 26,
+    "broke": 36,
+    "deltaPp": -3.4364,
+    "p": 0.252854
+  },
+  "unit": {
+    "folds": 6,
+    "scoredFolds": 5,
+    "pairedEqualsEvaluated": 5,
+    "foldsWithTrials": 0,
+    "pairUnit": "task",
+    "episodesPerPairAtK1": 1
+  },
+  "replication": {
+    "pairs": 291,
+    "tasks": 114,
+    "maxAppearances": 4,
+    "inflation": 2.5526
+  },
+  "repeat": {
+    "folds": 2,
+    "tasks": 40,
+    "pairs": 80,
+    "clusters": 13,
+    "gains": 7,
+    "losses": 9,
+    "naiveP": 0.803619,
+    "clusterP": 0.812047,
+    "discordantCorrelation": 0.0102,
+    "memoryOutcomeCorrelation": 0.3394,
+    "referenceOutcomeCorrelation": 0.2157,
+    "designEffect": 1.0102
+  },
+  "designs": [
+    {
+      "id": "official-40x1",
+      "label": "official split, one trial — the configuration every committed fold ran",
+      "tasks": 40,
+      "trials": 1,
+      "rho": 0,
+      "taskPairs": 40,
+      "episodes": 40,
+      "trajectories": 80,
+      "costUsd": 0.4464,
+      "costCny": 3.2141,
+      "effectivePairs": 40,
+      "mde80TaskPp": 20.449,
+      "mde80EpisodePp": 20.449,
+      "powerAtFivePpTask": 0.1052,
+      "powerAtFivePpEpisode": 0.1052
+    },
+    {
+      "id": "official-40x6",
+      "label": "official split, six trials on the same 40 tasks",
+      "tasks": 40,
+      "trials": 6,
+      "rho": 0.2,
+      "taskPairs": 40,
+      "episodes": 240,
+      "trajectories": 480,
+      "costUsd": 2.6784,
+      "costCny": 19.2845,
+      "effectivePairs": 120,
+      "mde80TaskPp": 20.449,
+      "mde80EpisodePp": 11.8062,
+      "powerAtFivePpTask": 0.1052,
+      "powerAtFivePpEpisode": 0.2204
+    },
+    {
+      "id": "crossfit-114x1",
+      "label": "cross-fit over both official halves, one trial each",
+      "tasks": 114,
+      "trials": 1,
+      "rho": 0,
+      "taskPairs": 114,
+      "episodes": 114,
+      "trajectories": 228,
+      "costUsd": 1.2722,
+      "costCny": 9.1598,
+      "effectivePairs": 114,
+      "mde80TaskPp": 12.1129,
+      "mde80EpisodePp": 12.1129,
+      "powerAtFivePpTask": 0.2117,
+      "powerAtFivePpEpisode": 0.2117
+    },
+    {
+      "id": "crossfit-114x6",
+      "label": "the R483 planned design: cross-fit over 114 tasks, six trials, rho 0",
+      "tasks": 114,
+      "trials": 6,
+      "rho": 0,
+      "taskPairs": 114,
+      "episodes": 684,
+      "trajectories": 1368,
+      "costUsd": 7.6334,
+      "costCny": 54.9605,
+      "effectivePairs": 684,
+      "mde80TaskPp": 12.1129,
+      "mde80EpisodePp": 4.9451,
+      "powerAtFivePpTask": 0.2117,
+      "powerAtFivePpEpisode": 0.8086
+    },
+    {
+      "id": "crossfit-114x6-rho02",
+      "label": "the same design at within-task correlation 0.2",
+      "tasks": 114,
+      "trials": 6,
+      "rho": 0.2,
+      "taskPairs": 114,
+      "episodes": 684,
+      "trajectories": 1368,
+      "costUsd": 7.6334,
+      "costCny": 54.9605,
+      "effectivePairs": 342,
+      "mde80TaskPp": 12.1129,
+      "mde80EpisodePp": 6.9934,
+      "powerAtFivePpTask": 0.2117,
+      "powerAtFivePpEpisode": 0.5172
+    },
+    {
+      "id": "crossfit-114x6-rho03",
+      "label": "the same design at within-task correlation 0.3",
+      "tasks": 114,
+      "trials": 6,
+      "rho": 0.3,
+      "taskPairs": 114,
+      "episodes": 684,
+      "trajectories": 1368,
+      "costUsd": 7.6334,
+      "costCny": 54.9605,
+      "effectivePairs": 273.6,
+      "mde80TaskPp": 12.1129,
+      "mde80EpisodePp": 7.8189,
+      "powerAtFivePpTask": 0.2117,
+      "powerAtFivePpEpisode": 0.4332
+    }
+  ],
+  "lanes": [
+    {
+      "id": "longmemeval",
+      "pairs": 500,
+      "discordant": 27,
+      "discordance": 0.054,
+      "mde80Pp": 2.9115,
+      "pairsForFivePp": 170,
+      "powerAtFivePp": 0.9978
+    }
+  ],
+  "claim": {
+    "dimensions": [
+      "The unit audit reads every fold's `comparison.paired` against its own `foldSplit.evaluated`: a fold pairs the tasks it scored, not the tasks times the trials.",
+      "The replication audit counts distinct task ids across the pool, so a pool of 291 pairs over 114 tasks is reported as 114 tasks with an inflation factor rather than as 291 independent observations.",
+      "The repeat reading tests two folds that score the same 40 tasks twice: naive McNemar over 80 pairs beside a sign-flip permutation over the 40 task clusters, with the correlation of the discordant indicator across folds.",
+      "Every design is priced twice — the task pairs the lane prints and the episodes it pays for — and the episode figure is shown only under a stated within-task correlation.",
+      "The LongMemEval lane is priced at its own committed discordance so the retail ceiling is read beside a lane that can carry a 5 pp claim."
+    ],
+    "limitations": [
+      "Only two committed folds carry per-task outcomes (r152, r152c), so the repeat reading is two folds on one 40-task set; the other four folds are audited by count and task list only.",
+      "The episode-level MDE depends on a within-task correlation no committed arm can estimate: every fold this repository has paid for ran at k = 1.",
+      "The discordance is the pooled 0.2131 of the 291 committed pairs; a different corpus would move every MDE on this page.",
+      "No model call, embedding or network request is made; zero cost."
+    ]
+  },
+  "verdict": {
+    "unitMatchesPlan": false,
+    "plannedPairs": 684,
+    "planTaskPairs": 114,
+    "retailTaskPairs": 114,
+    "retailMde80Pp": 12.1129,
+    "tasksNeededForFivePp": 670,
+    "retailMultipleNeeded": 5.8772,
+    "clusteredAgreesWithNaive": true,
+    "dispatchRecommended": false,
+    "recommendedLane": "longmemeval"
+  }
+}
