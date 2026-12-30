@@ -13509,3 +13509,32 @@ Read the output in this order.
    0.054) resolve 2.91 pp at 80% power and have 0.9978 power at 5 pp; retail resolves 12.11 pp.
    The record therefore withdraws the retail dispatch (`dispatchRecommended = false`) and names
    `longmemeval` as the recommended lane.
+
+## 41. Reading a lane before paying to confirm a claim on it (R485)
+
+R484 moved the decisive memory test to LongMemEval because its 500 questions can resolve a three-point
+effect. Before buying that run, audit the family it came out of:
+
+```bash
+pnpm eval:longmemeval-preflight -- --derive
+pnpm eval:longmemeval-preflight -- --record poc-longmemeval-preflight-r485 --write
+pnpm eval:longmemeval-preflight -- --check --record poc-longmemeval-preflight-r485
+```
+
+Read it in this order.
+
+1. **Count the contrasts the table offers.** Six committed arms on the same 500 tasks are 15 pairwise
+   comparisons, not one. The smallest exact McNemar p (r391 -> r395, 21/6, p = 0.005925) is a
+   selected minimum; the tool prints all 15 recomputed from per-task correctness and throws if any
+   pair the cortex-gain record names fails to reproduce.
+2. **Ask whether it survives the search.** Under the exchangeable null (arm labels shuffled inside
+   each task, 4,000 draws, seed 485) the largest net of 15 contrasts averages 10.18 and its p95 is 16;
+   the observed maximum 15 lands at **p = 0.10725**, and Bonferroni puts it at 0.088875. It does not
+   survive; the claim is not available from the committed records.
+3. **Price the single contrast that could settle it.** At n = 500 and discordance 0.054, the MDE80 is
+   2.91 pp; power is 0.49 at 2 pp, 0.82 at 3 pp and 0.16 at the interval's lower edge. That is the
+   run to buy: both arms fresh (CNY 5.32, ceiling CNY 5.86, 1,997 calls), one pre-registered contrast,
+   decision rule "two-sided exact McNemar p < 0.05 and a positive delta".
+4. **Do not split the claim by stratum.** The knowledge-update slice carries 7 of the 21 gains
+   (+7.69 pp on 78 tasks) but the other 422 tasks still gain 2.13 pp; a slice chosen after seeing
+   which one gained is a second search, not evidence.

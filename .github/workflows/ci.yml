@@ -1738,6 +1738,7 @@ jobs:
           pnpm eval:read-gate-pool -- --check --record poc-read-gate-pool-r482
           pnpm eval:write-form-lattice -- --check --record poc-write-form-lattice-r483
           pnpm eval:pair-unit-power -- --check --record poc-pair-unit-power-r484
+          pnpm eval:longmemeval-preflight -- --check --record poc-longmemeval-preflight-r485
 
       - name: CPU scale and latency
         run: pnpm eval:scale

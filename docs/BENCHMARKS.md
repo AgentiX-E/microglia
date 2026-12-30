@@ -4343,3 +4343,40 @@ Verdicts, all arithmetic: `unitMatchesPlan = false` (684 planned pairs = 114 tas
 `clusteredAgreesWithNaive = true`, `dispatchRecommended = false`, `recommendedLane = longmemeval`.
 0 model calls, CNY 0; 27 tests, 100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute
 the record.
+
+### R485: the decisive lane's +3.0 pp was the best of fifteen — LongMemEval re-read before the dispatch
+
+`pnpm eval:longmemeval-preflight -- --record poc-longmemeval-preflight-r485 --write` (schema
+`microglia.longmemeval-preflight/1`, metric `longmemeval-preflight@arm-family@committed-record/1`)
+reads the six committed LongMemEval-S arm records (R391 window default, R394 hybrid prefilter,
+R395 polarity read, R397 tail-framed polarity, R407 hybrid + polarity, R410 polarity + validity)
+before the confirmatory run R484 recommended is bought.
+
+**The family.** Six arms scored on the same 500 tasks hold 15 pairwise contrasts. Every contrast is
+recomputed from the per-task correctness the records carry, and the six pairs the cortex-gain record
+names are required to reproduce (gains, losses, delta, exact McNemar p) or the build refuses. The
+smallest exact p is `r391 -> r395` (polarity): **21 gains, 6 losses, +3.0 pp, p = 0.005925**,
+95% interval [1.00, 4.25] pp, discordance 0.054.
+
+**The search that found it.** A p of 0.0059 chosen as the smallest of 15 correlated contrasts is a
+maximum, not a p-value. The exchangeable null shuffles the six arm labels inside each task (keeping
+the task's difficulty and how many arms read it right) and recomputes the whole family: 4,000 draws,
+seed 485. Observed max |net| **15**, null mean 10.1845, p95 **16**, **p = 0.10725**. Bonferroni
+beside it: 15 x 0.005925 = **0.088875**. `familySurvives = false`, `claimAvailable = false`.
+
+**What one pre-registered contrast costs and can see.** On the winner's discordance (0.054) and
+n = 500: MDE80 **2.9115 pp**; power at 1 / 2 / 3 / 5 pp = **0.1609 / 0.4859 / 0.823 / 0.9978**;
+power at the observed effect 0.823, at the interval's lower edge (1.00 pp) 0.1606; pairs needed for
+2 pp 1,060, for 3 pp 471. The confirm prices **both arms fresh** — r391 CNY 2.4588 + r395 CNY 2.8649
+= **CNY 5.3237** (ceiling CNY 5.8561 at 10% headroom), 1,997 calls (ceiling 2,197) — because a
+cached baseline would fold any model drift between runs into the treatment.
+
+**Where the gains sit.** The targeted knowledge-update stratum (78 tasks) carries 7 gains and 1 loss
+(+7.69 pp, p = 0.070); the other 422 tasks carry 14 gains and 5 losses (+2.13 pp, p = 0.064). The
+gain is not confined to the stratum, so the confirm is whole-split, and the stratum is printed as a
+description rather than a second test: choosing a stratum after seeing which one gained is what
+`ceiling.ts` refuses.
+
+Verdicts: `familySurvives = false`, `claimAvailable = false`, `dispatchRecommended = true` (one
+pre-registered contrast, both arms fresh, CNY 5.32, power 0.823 at the observed effect).
+0 model calls, CNY 0; 20 tests, 100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute the record.
