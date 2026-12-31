@@ -20,6 +20,24 @@ export {
   type McpOptions,
   type McpTool,
 } from './mcp.js';
+export {
+  MCP_META_KEYS,
+  MODERN_CACHE_SCOPE,
+  MODERN_CACHE_TTL_MS,
+  MODERN_INSTRUCTIONS,
+  MODERN_PROTOCOL,
+  MODERN_PROTOCOL_VERSIONS,
+  MODERN_TOOLS,
+  RPC_HEADER_MISMATCH,
+  RPC_UNSUPPORTED_PROTOCOL_VERSION,
+  createModernMcpHandler,
+  isModernRequest,
+  type ModernBody,
+  type ModernHeaders,
+  type ModernMcpHandler,
+  type ModernReply,
+  type ModernRequest,
+} from './mcp-modern.js';
 export { createServer, listen, type Server, type ServerOptions } from './server.js';
 export {
   DEFAULT_TITLE,

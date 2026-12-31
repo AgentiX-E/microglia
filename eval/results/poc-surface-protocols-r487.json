@@ -1,0 +1,103 @@
+{
+  "schema": "microglia.surface-protocols/1",
+  "note": "product-surface protocols read back over the real handlers: MCP 2026-07-28 stateless envelopes and refusals on the dual-era POST /v1/mcp, the sixteen-event AG-UI vocabulary, and the A2UI v0.9 round trip.",
+  "mcp": {
+    "protocol": "2026-07-28",
+    "discover": {
+      "status": 200,
+      "resultType": "complete",
+      "supportedVersions": [
+        "2026-07-28"
+      ],
+      "ttlMs": 0,
+      "cacheScope": "private",
+      "hasServerInfo": true
+    },
+    "toolsList": {
+      "status": 200,
+      "tools": [
+        "microglia_feedback",
+        "microglia_recall"
+      ],
+      "ttlMs": 0,
+      "cacheScope": "private"
+    },
+    "toolsCall": {
+      "status": 200,
+      "resultType": "complete",
+      "isError": false,
+      "protocolVersion": "2026-07-28"
+    },
+    "refusals": [
+      {
+        "case": "missing-protocol-header",
+        "status": 400,
+        "code": -32020
+      },
+      {
+        "case": "protocol-header-disagrees-with-meta",
+        "status": 400,
+        "code": -32020
+      },
+      {
+        "case": "missing-mcp-method",
+        "status": 400,
+        "code": -32020
+      },
+      {
+        "case": "missing-mcp-name",
+        "status": 400,
+        "code": -32020
+      },
+      {
+        "case": "missing-client-info",
+        "status": 400,
+        "code": -32602
+      },
+      {
+        "case": "initialize-modern",
+        "status": 404,
+        "code": -32601
+      },
+      {
+        "case": "unknown-method",
+        "status": 404,
+        "code": -32601
+      },
+      {
+        "case": "accept-without-event-stream",
+        "status": 406,
+        "code": null
+      },
+      {
+        "case": "unsupported-protocol-version",
+        "status": 400,
+        "code": -32022
+      }
+    ],
+    "legacyInitialize": {
+      "status": 200,
+      "protocolVersion": "2025-06-18"
+    }
+  },
+  "agui": {
+    "eventTypes": 16,
+    "coveredByTwoStreams": 16,
+    "decodeProblems": 0,
+    "toolCalls": 1,
+    "toolCallArgs": "{\"taskType\":\"chart.recommend\"}",
+    "toolCallResult": "{\"ids\":[]}"
+  },
+  "a2ui": {
+    "version": "v0.9",
+    "messages": 2,
+    "jsonlLines": 2,
+    "components": 4,
+    "roundTrip": true,
+    "problems": 0
+  },
+  "cost": {
+    "model_calls": 0,
+    "cny": 0
+  }
+}

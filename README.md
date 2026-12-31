@@ -101,9 +101,9 @@ const pack = await mg.recall({ task: 'ticket.classify', text: subject, scope: { 
 | Package | Role | Runtime dependencies |
 |---|---|---|
 | `@agentix-e/microglia` | The library: domain model, store, distillation, pack construction, facade, provider contracts | none |
-| `@agentix-e/microglia-server` | HTTP ingestion and recall on Hono, an MCP tool surface (`POST /v1/mcp`), DeepSeek and Zhipu providers | core, `hono` |
+| `@agentix-e/microglia-server` | HTTP ingestion and recall on Hono, an MCP tool surface (`POST /v1/mcp`) serving `2025-06-18` and stateless `2026-07-28`, DeepSeek and Zhipu providers | core, `hono` |
 | `@agentix-e/microglia-server/stores` | Six store adapters behind one port: SQLite, Postgres, remote, Cortex, plus the file sink | core |
-| `@agentix-e/microglia-ui` | The presentation half: a component catalogue, the line language, two renderers, the AG-UI decoder | core |
+| `@agentix-e/microglia-ui` | The presentation half: a component catalogue, the line language, two renderers, the AG-UI decoder, A2UI v0.9 encoding | core |
 | `@agentix-e/microglia/browser` | Client with an offline outbox; talks to the node server | core |
 | `@agentix-e/microglia/protocol` | The measurement apparatus: 45 validity gates, their publication order, and the `LaneAdapter` contract a scenario implements to be scored by it | none |
 
@@ -885,8 +885,8 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `sql` (the adapter) | 7 | **1,956** | 5 |
 | `eval` | 331 | 152,299 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
-| `ui` | 4 | 989 | 0 |
-| `node` | 14 | 3,185 | 4, each with a written reason |
+| `ui` | 5 | 1,352 | 0 |
+| `node` | 16 | 3,608 | 4, each with a written reason |
 
 The order of the table is the order dependencies may point in, and it changed in R296: `protocol` is
 now the base — it imports nothing — and `core` sits above it. R356 inserted `evaluator` between them:
@@ -1457,6 +1457,25 @@ the measurement rather than of the storage layer:
 ```bash
 pnpm eval:agui --check
 # r305: the agui stream recomputes to itself
+```
+
+**The wire moved: MCP `2026-07-28`, sixteen AG-UI events, A2UI v0.9 (R487).** `POST /v1/mcp` now serves
+both protocol eras. A request whose `MCP-Protocol-Version` header — or, when the header is missing, whose
+`_meta` — names `2026-07-28` is read statelessly: no handshake and no session, the protocol version,
+client identity and client capabilities travel in `params._meta`, `Mcp-Method` and `Mcp-Name` mirror the
+body so a gateway can route on headers, and `server/discover` replaces `initialize`, which the modern era
+refuses with `404` and a pointer to the replacement. The tools are the same two the legacy envelope
+serves — one implementation in `mcp-tools.ts`, two envelopes — and `server/discover` and `tools/list`
+carry the `ttlMs` and `cacheScope` the revision asks for, with the tool list in one deterministic order.
+The AG-UI vocabulary is sixteen types: the ten a report emits, plus `RUN_ERROR`, `MESSAGES_SNAPSHOT` and
+the four `TOOL_CALL_*` events; `toolCallEvents` writes one call as four events and the decoder reassembles
+its arguments and result. And `@agentix-e/microglia-ui/a2ui` encodes the same screen as A2UI v0.9 JSON
+Lines (`createSurface` plus `updateComponents`) and decodes it back to a tree `sameTree` accepts, binding
+every component against the same catalogue the line language uses:
+
+```bash
+pnpm eval:surface-protocols -- --check
+# r487: the surface protocols recompute to themselves
 ```
 
 ## Where the memory lives: one journal, two stores, the same pack from both

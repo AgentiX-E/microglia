@@ -36,6 +36,10 @@
       "types": "./dist/agui.d.ts",
       "default": "./dist/agui.js"
     },
+    "./a2ui": {
+      "types": "./dist/a2ui.d.ts",
+      "default": "./dist/a2ui.js"
+    },
     "./catalog": {
       "types": "./dist/catalog.d.ts",
       "default": "./dist/catalog.js"

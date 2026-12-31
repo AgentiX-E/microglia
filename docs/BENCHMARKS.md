@@ -4427,3 +4427,44 @@ that drift and reads zero. The +3.00 pp was the smallest of 15 contrasts across 
 Verdicts: `outcome = retire`, `claim = false`; gates `replay/drift/discordance/ceiling = true`;
 diagnostic exclusions 9 tasks, 10/10 on the remaining 491. CNY 4.6815 spent (ceiling 6.4); 20 tests,
 100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute the record.
+
+### R487: the product surface speaks MCP 2026-07-28, sixteen AG-UI events and A2UI v0.9 (CNY 0)
+
+`pnpm eval:surface-protocols -- --write` (schema `microglia.surface-protocols/1`, record
+`eval/results/poc-surface-protocols-r487.json`) reads the three product surfaces back over the real
+handlers. No benchmark, score or ranking changed this round; zero model calls, CNY 0.
+
+**MCP 2026-07-28 on the dual-era `POST /v1/mcp`.** The revision retired the handshake and the session:
+version, client identity and capabilities travel in `params._meta`; `MCP-Protocol-Version`, `Mcp-Method`
+and `Mcp-Name` mirror the body for a gateway; `server/discover` replaces `initialize`. `createApp` routes
+an era by header, or by `_meta` when the header is missing, and the modern handler answers in the order
+the specification's conformance fixture checks. Read back over HTTP:
+
+| probe | status | JSON-RPC code |
+| --- | ---: | ---: |
+| `server/discover` | 200 | — (`resultType: complete`, `supportedVersions: ["2026-07-28"]`, `ttlMs: 0`, `cacheScope: private`) |
+| `tools/list` | 200 | — (two tools, sorted, same `ttlMs`/`cacheScope`) |
+| `tools/call microglia_recall` | 200 | — (`resultType: complete`, `isError: false`, `_meta` carries the version and the pack numbers) |
+| missing `MCP-Protocol-Version` | 400 | -32020 |
+| header disagrees with `_meta` | 400 | -32020 |
+| missing `Mcp-Method` | 400 | -32020 |
+| missing `Mcp-Name` on `tools/call` | 400 | -32020 |
+| missing `clientInfo` | 400 | -32602 |
+| `Accept` without `text/event-stream` | 406 | — |
+| `initialize` on the modern era | 404 | -32601 (names `server/discover`) |
+| unknown method | 404 | -32601 |
+| version the handler does not serve | 400 | -32022 (`data.supported`, `data.requested`) |
+| legacy `initialize` (no modern header) | 200 | — (`protocolVersion: 2025-06-18`) |
+
+**AG-UI sixteen.** `AGUI_EVENT_TYPES` is sixteen types: the ten a cycle report emits, plus `RUN_ERROR`,
+`MESSAGES_SNAPSHOT` and `TOOL_CALL_START` / `ARGS` / `END` / `RESULT`. One success stream and one failed
+stream between them use all sixteen; decoding reports 0 problems and reassembles the tool call's arguments
+(`{"taskType":"chart.recommend"}`) and result (`{"ids":[]}`). The report producer is unchanged at
+thirteen events over ten types (`eval:agui` still recomputes).
+
+**A2UI v0.9.** `bundledNodes` encodes to two `v0.9` messages (`createSurface` + `updateComponents`, four
+components, two JSON Lines) and decodes back to a tree `sameTree` accepts, with 0 problems, every
+component bound against the catalogue the line language uses.
+
+Verdicts: 9 refusals at their specified statuses and codes, 16/16 event types decoded, A2UI round trip
+true, CNY 0; `pnpm check` and `ci.yml` both recompute the record.

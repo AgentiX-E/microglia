@@ -77,6 +77,9 @@
       "@agentix-e/microglia-ui/agui": [
         "packages/ui/src/agui.ts"
       ],
+      "@agentix-e/microglia-ui/a2ui": [
+        "packages/ui/src/a2ui.ts"
+      ],
       "@agentix-e/microglia-ui/catalog": [
         "packages/ui/src/catalog.ts"
       ],

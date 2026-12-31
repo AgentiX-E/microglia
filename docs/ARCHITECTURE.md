@@ -481,6 +481,13 @@ The study is a package, not a script:
   whether the comparison means anything, and a cross-arm diff of the rules each store ends with.
 - `mcp.ts` (in `packages/server`) — the two-tool MCP surface: JSON-RPC over HTTP, request errors as
   protocol codes, tool failures as readable results.
+- `mcp-tools.ts` (in `packages/server`) — the two tool bodies both protocol eras share: recall and feedback,
+  validated once, returning an outcome the envelopes render their own way.
+- `mcp-modern.ts` (in `packages/server`) — the 2026-07-28 stateless surface: per-request `_meta`, mirrored
+  headers, `server/discover`, `ttlMs`/`cacheScope` on list results, and the revision's refusal codes in the
+  order its conformance fixture checks (`406`, `-32700`, `-32600`, `-32602`, `-32020`, `-32022`, `-32601`).
+- `a2ui.ts` (in `packages/ui`) — the same screen as A2UI v0.9 JSON Lines, encoded and decoded with the
+  catalogue enforced on the way back.
 - `lanes/delivery.ts` — POC-19: a real HTTP receiver that verifies HMAC and de-duplicates, an
   acknowledgement lost on purpose, and a delayed response that proves the latency measurement is live.
 - `tau2-pin.ts` — the store as a file: the failures an earlier measurement learned from, priced against

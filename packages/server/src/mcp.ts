@@ -23,64 +23,14 @@
  * enough for a tool caller and testable without a socket dance; stdio is a
  * transport, not a behaviour, and can be added without touching this file.
  */
-import { MicrogliaError, type JsonObject, type Microglia } from '@agentix-e/microglia';
+import type { JsonObject, Microglia } from '@agentix-e/microglia';
+import { MCP_TOOLS, asRecord, invokeMcpTool } from './mcp-tools.js';
+
+export { MCP_TOOLS, type McpTool } from './mcp-tools.js';
 
 /** Newest first; the negotiated version is echoed when a client asks for one we serve. */
 export const MCP_PROTOCOL_VERSIONS = ['2025-06-18', '2024-11-05'] as const;
 export const MCP_LATEST_PROTOCOL = MCP_PROTOCOL_VERSIONS[0];
-
-export type McpTool = {
-  readonly name: string;
-  readonly description: string;
-  readonly inputSchema: {
-    readonly type: 'object';
-    readonly required: readonly string[];
-    readonly properties: Readonly<Record<string, unknown>>;
-    readonly additionalProperties: false;
-  };
-};
-
-/**
- * The two tools, as data.
- *
- * Descriptions are instructions to a model, so they say when to call and what the
- * call buys — not what the endpoint does internally.
- */
-export const MCP_TOOLS: readonly McpTool[] = [
-  {
-    name: 'microglia_recall',
-    description:
-      'Look up workspace conventions learned from earlier corrections before answering.',
-    inputSchema: {
-      type: 'object',
-      required: ['taskType', 'question'],
-      properties: {
-        taskType: { type: 'string', description: 'The task the answer belongs to, e.g. chart.recommend.' },
-        question: { type: 'string', description: 'The question or instruction being answered.' },
-        domain: { type: 'string', description: 'Narrow the lookup to one domain, when the task has domains.' },
-        budget: { type: 'integer', minimum: 1, description: 'Maximum characters of knowledge to return.' },
-      },
-      additionalProperties: false,
-    },
-  },
-  {
-    name: 'microglia_feedback',
-    description: 'Record that a particular answer was wrong and what the correct one is.',
-    inputSchema: {
-      type: 'object',
-      required: ['runId', 'kind'],
-      properties: {
-        runId: { type: 'string', description: 'The run whose output is being judged.' },
-        kind: { type: 'string', enum: ['edit', 'rating', 'abstain'], description: 'What kind of reaction this is.' },
-        after: { type: 'object', description: 'For `edit`: the corrected output, in the task\'s own shape.' },
-        value: { type: 'string', enum: ['up', 'down'], description: 'For `rating`: the verdict.' },
-        reason: { type: 'string', description: 'For `abstain`: why this question cannot be answered here.' },
-        note: { type: 'string', description: 'Free-text note carried with the feedback.' },
-      },
-      additionalProperties: false,
-    },
-  },
-];
 
 export type JsonRpcId = string | number | null;
 
@@ -102,12 +52,6 @@ export type McpOptions = {
   readonly serverName?: string;
   readonly version?: string;
 };
-
-function asRecord(value: unknown): Record<string, unknown> | undefined {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : undefined;
-}
 
 function failure(id: JsonRpcId, code: number, message: string, data?: unknown): JsonRpcResponse {
   return {
@@ -144,94 +88,11 @@ export function createMcpHandler(options: McpOptions): McpHandler {
   const version = options.version ?? '0.1.0';
 
   async function callTool(params: Record<string, unknown>, id: JsonRpcId): Promise<JsonRpcResponse> {
-    const tool = params['name'];
-    if (typeof tool !== 'string') return failure(id, RPC_INVALID_PARAMS, '`name` must be a string');
-    const args = asRecord(params['arguments'] ?? {});
-    if (args === undefined) return failure(id, RPC_INVALID_PARAMS, '`arguments` must be an object');
-
-    if (tool === 'microglia_recall') {
-      const taskType = args['taskType'];
-      const question = args['question'];
-      if (typeof taskType !== 'string' || taskType.length === 0) {
-        return failure(id, RPC_INVALID_PARAMS, '`taskType` must be a non-empty string');
-      }
-      if (typeof question !== 'string' || question.length === 0) {
-        return failure(id, RPC_INVALID_PARAMS, '`question` must be a non-empty string');
-      }
-      const domain = args['domain'];
-      const budget = args['budget'];
-      if (domain !== undefined && typeof domain !== 'string') {
-        return failure(id, RPC_INVALID_PARAMS, '`domain` must be a string when present');
-      }
-      if (budget !== undefined && (typeof budget !== 'number' || !Number.isInteger(budget) || budget < 1)) {
-        return failure(id, RPC_INVALID_PARAMS, '`budget` must be a positive integer when present');
-      }
-      const pack = await options.microglia.recall({
-        task: taskType,
-        text: question,
-        ...(domain === undefined ? {} : { scope: { domain } }),
-        ...(budget === undefined ? {} : { budget }),
-      });
-      return success(
-        id,
-        toolText(pack.rendered, false, {
-          ids: [...pack.ids],
-          tokens: pack.tokens,
-          hash: pack.hash,
-          truncated: pack.truncated,
-        }),
-      );
+    const outcome = await invokeMcpTool(options.microglia, params);
+    if (outcome.kind === 'invalid') {
+      return failure(id, RPC_INVALID_PARAMS, outcome.message, outcome.data);
     }
-
-    if (tool === 'microglia_feedback') {
-      const runId = args['runId'];
-      const kind = args['kind'];
-      if (typeof runId !== 'string' || runId.length === 0) {
-        return failure(id, RPC_INVALID_PARAMS, '`runId` must be a non-empty string');
-      }
-      if (kind !== 'edit' && kind !== 'rating' && kind !== 'abstain') {
-        return failure(id, RPC_INVALID_PARAMS, '`kind` must be one of edit, rating, abstain');
-      }
-      const run = await options.microglia.store.getRun(runId);
-      if (run === undefined) {
-        // The run is the unit of feedback; an unknown one is a tool failure the
-        // caller can correct, not a protocol error.
-        return success(id, toolText(`No run '${runId}' in this namespace.`, true));
-      }
-      const note = args['note'];
-      const noteOption = typeof note === 'string' ? { note } : {};
-      try {
-        if (kind === 'edit') {
-          const after = asRecord(args['after']);
-          if (after === undefined) {
-            return failure(id, RPC_INVALID_PARAMS, '`after` is required for an edit');
-          }
-          await options.microglia.recordFeedback(run, {
-            type: 'edit',
-            after: after as unknown as JsonObject,
-            ...noteOption,
-          });
-        } else if (kind === 'rating') {
-          const value = args['value'];
-          if (value !== 'up' && value !== 'down') {
-            return failure(id, RPC_INVALID_PARAMS, '`value` must be up or down for a rating');
-          }
-          await options.microglia.recordFeedback(run, { type: 'rating', value, ...noteOption });
-        } else {
-          const reason = args['reason'];
-          if (typeof reason !== 'string' || reason.length === 0) {
-            return failure(id, RPC_INVALID_PARAMS, '`reason` is required for an abstention');
-          }
-          await options.microglia.recordFeedback(run, { type: 'abstain', reason });
-        }
-      } catch (error) {
-        if (error instanceof MicrogliaError) return success(id, toolText(error.message, true, { code: error.code }));
-        throw error;
-      }
-      return success(id, toolText(`Recorded a ${kind} against ${runId}.`));
-    }
-
-    return failure(id, RPC_INVALID_PARAMS, `Unknown tool '${tool}'`, { tools: MCP_TOOLS.map((entry) => entry.name) });
+    return success(id, toolText(outcome.text, outcome.isError, outcome.meta));
   }
 
   return async (request: unknown) => {

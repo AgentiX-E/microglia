@@ -241,8 +241,8 @@ describe('the SDK subpath surface', () => {
 describe('the presentation unit surface', () => {
   const surfaceOfUi = exportsOf(ui);
 
-  it('publishes four entries: the barrel and the three pieces a host may want alone', () => {
-    expect(Object.keys(surfaceOfUi)).toEqual(['.', './agui', './catalog', './openui']);
+  it('publishes five entries: the barrel and the four pieces a host may want alone', () => {
+    expect(Object.keys(surfaceOfUi)).toEqual(['.', './agui', './a2ui', './catalog', './openui']);
   });
 
   it('orders every entry as types first and default last', () => {

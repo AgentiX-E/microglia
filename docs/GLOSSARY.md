@@ -4268,9 +4268,28 @@ stream that pairs a proposal with a hash it does not describe.
 
 ## AG-UI event
 
-One of ten typed records in the presentation stream: `RUN_STARTED`, `STATE_SNAPSHOT`, `STEP_STARTED`,
+One of sixteen typed records in the presentation stream: `RUN_STARTED`, `STATE_SNAPSHOT`, `STEP_STARTED`,
 `STATE_DELTA`, `STEP_FINISHED`, `TEXT_MESSAGE_START`, `TEXT_MESSAGE_CONTENT`, `TEXT_MESSAGE_END`, `CUSTOM`,
-`RUN_FINISHED`. `AGUI_EVENT_TYPES` is the same list as data, so a test can count it without parsing types.
+`RUN_FINISHED`, `RUN_ERROR`, `MESSAGES_SNAPSHOT`, `TOOL_CALL_START`, `TOOL_CALL_ARGS`, `TOOL_CALL_END`,
+`TOOL_CALL_RESULT`. `AGUI_EVENT_TYPES` is the same list as data, so a test can count it without parsing
+types. A cycle report emits the first ten; the six added in R487 describe a run that calls a tool or fails.
+
+## MCP 2026-07-28 (stateless)
+
+The MCP revision that retired `initialize` and the session: each request carries its protocol version,
+client identity and capabilities in `params._meta`, mirrors `Mcp-Method` (and `Mcp-Name` on `tools/call`)
+into headers, and may land on any replica. `server/discover` replaces `initialize` as the optional
+capability call; `tools/list` and the discover result carry `ttlMs` and `cacheScope`. `POST /v1/mcp` serves
+this era beside `2025-06-18`, routed by the `MCP-Protocol-Version` header (or `_meta` when absent). The
+refusal codes are `-32020` (header disagreement), `-32022` (version not served) and `-32602` (bad params).
+
+## A2UI v0.9
+
+A JSON Lines surface format: `createSurface` opens a surface with a catalogue id, `updateComponents`
+carries the tree as a flat adjacency list whose root is named `root` and whose props are flat on the
+component object. `toA2ui`/`toA2uiJsonl` write this library's screen as those two messages and `fromA2ui`
+reads them back into a `UiNode` tree, binding every component against the same catalogue the line language
+uses.
 
 ## Projection (`ReportFacts`)
 

@@ -1683,6 +1683,7 @@ jobs:
           pnpm eval:exchange --check
           pnpm eval:parity --check
           pnpm eval:agui --check
+          pnpm eval:surface-protocols -- --check
           pnpm eval:cortex-memory -- --check
           pnpm eval:three-arm -- --check
           pnpm eval:noise-floor -- --check

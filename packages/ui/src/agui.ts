@@ -13,9 +13,15 @@
  *    refused, because the failure it prevents — approve A, execute B — is silent otherwise, and the
  *    window between showing and executing is exactly where a proposal can change.
  *
- * Ten event types, closed. AG-UI's own list is longer; the ones not here are the ones this product never
- * emits, and a decoder that accepted them would be accepting a stream from a producer it has no contract
- * with. `AGUI_EVENT_TYPES` is the same list as data, so a test can assert the count without parsing types.
+ * Sixteen event types, closed. AG-UI's own list is longer — reasoning blocks, subagents, activity
+ * snapshots and raw pass-through are the parts this product never emits, and a decoder that accepted them
+ * would be accepting a stream from a producer it has no contract with. `AGUI_EVENT_TYPES` is the same list
+ * as data, so a test can assert the count without parsing types.
+ *
+ * The cycle report (`toAgUiStream` in the server package) writes ten of the sixteen: the six added in R487
+ * — `RUN_ERROR`, `MESSAGES_SNAPSHOT` and the four `TOOL_CALL_*` events — describe a run that invokes a
+ * tool or fails, and a report does neither. A producer that streams a tool call uses `toolCallEvents`
+ * below; a decoder that met a tool call before this revision reported it as an unknown type.
  */
 import { canonicalize, contentKey, hashJson } from '@agentix-e/microglia/protocol';
 import type { Json } from '@agentix-e/microglia/protocol';
@@ -32,6 +38,12 @@ export const AGUI_EVENT_TYPES = [
   'TEXT_MESSAGE_END',
   'CUSTOM',
   'RUN_FINISHED',
+  'RUN_ERROR',
+  'MESSAGES_SNAPSHOT',
+  'TOOL_CALL_START',
+  'TOOL_CALL_ARGS',
+  'TOOL_CALL_END',
+  'TOOL_CALL_RESULT',
 ] as const;
 
 export type AgUiEventType = (typeof AGUI_EVENT_TYPES)[number];
@@ -61,7 +73,24 @@ export type AgUiEvent =
     }
   | { readonly type: 'TEXT_MESSAGE_END'; readonly messageId: string }
   | { readonly type: 'CUSTOM'; readonly name: string; readonly value: Json }
-  | { readonly type: 'RUN_FINISHED'; readonly runId: string };
+  | { readonly type: 'RUN_FINISHED'; readonly runId: string }
+  | { readonly type: 'RUN_ERROR'; readonly message: string; readonly code?: string }
+  | { readonly type: 'MESSAGES_SNAPSHOT'; readonly messages: readonly Json[] }
+  | {
+      readonly type: 'TOOL_CALL_START';
+      readonly toolCallId: string;
+      readonly toolCallName: string;
+      readonly parentMessageId?: string;
+    }
+  | { readonly type: 'TOOL_CALL_ARGS'; readonly toolCallId: string; readonly delta: string }
+  | { readonly type: 'TOOL_CALL_END'; readonly toolCallId: string }
+  | {
+      readonly type: 'TOOL_CALL_RESULT';
+      readonly messageId: string;
+      readonly toolCallId: string;
+      readonly content: string;
+      readonly role?: 'tool';
+    };
 
 export function isAgUiEventType(value: unknown): value is AgUiEventType {
   return typeof value === 'string' && (AGUI_EVENT_TYPES as readonly string[]).includes(value);
@@ -147,6 +176,25 @@ export function verifyActionResponse(
   return { ok: true };
 }
 
+/** One tool call, as a decoder reads it back: the name from its start, arguments and result as sent. */
+export type DecodedToolCall = {
+  readonly toolCallId: string;
+  readonly toolCallName: string;
+  /** Every `TOOL_CALL_ARGS` delta concatenated, in order. */
+  readonly args: string;
+  /** The `TOOL_CALL_RESULT` content, or `null` when the stream carried no result. */
+  readonly result: string | null;
+};
+
+/** The call while it is still being assembled: `ended` is bookkeeping, not part of what a reader gets. */
+type OpenToolCall = {
+  toolCallId: string;
+  toolCallName: string;
+  args: string;
+  result: string | null;
+  ended: boolean;
+};
+
 export type Decoded = {
   readonly runId: string | null;
   readonly threadId: string | null;
@@ -156,6 +204,12 @@ export type Decoded = {
   readonly interrupt: Interrupt | null;
   /** The snapshot with every delta applied. `{}` when no snapshot arrived. */
   readonly state: Json;
+  /** The `MESSAGES_SNAPSHOT` payload, or `null` when the stream carried none. */
+  readonly messages: readonly Json[] | null;
+  /** Every tool call in the order it started, with the arguments and result assembled. */
+  readonly toolCalls: readonly DecodedToolCall[];
+  /** The terminal `RUN_ERROR`, when the run failed instead of finishing. */
+  readonly error: { readonly message: string; readonly code: string | null } | null;
   readonly problems: readonly string[];
 };
 
@@ -177,6 +231,10 @@ export function decodeAgUi(events: readonly AgUiEvent[], catalog?: Catalog): Dec
   let sawSnapshot = false;
   let openMessage: string | null = null;
   let finished = false;
+  let messages: readonly Json[] | null = null;
+  let error: Decoded['error'] = null;
+  const toolCalls: OpenToolCall[] = [];
+  const calls = new Map<string, OpenToolCall>();
 
   for (const event of events) {
     switch (event.type) {
@@ -223,15 +281,106 @@ export function decodeAgUi(events: readonly AgUiEvent[], catalog?: Catalog): Dec
         }
         break;
       }
+      case 'MESSAGES_SNAPSHOT':
+        if (messages !== null) problems.push('a second MESSAGES_SNAPSHOT; a stream has one');
+        messages = event.messages;
+        break;
+      case 'TOOL_CALL_START': {
+        if (calls.has(event.toolCallId)) {
+          problems.push(`a second TOOL_CALL_START for ${event.toolCallId}`);
+        } else {
+          const call: OpenToolCall = {
+            toolCallId: event.toolCallId,
+            toolCallName: event.toolCallName,
+            args: '',
+            result: null,
+            ended: false,
+          };
+          calls.set(event.toolCallId, call);
+          toolCalls.push(call);
+        }
+        break;
+      }
+      case 'TOOL_CALL_ARGS': {
+        const call = calls.get(event.toolCallId);
+        if (call === undefined) problems.push(`arguments for ${event.toolCallId}, which has not started`);
+        else call.args += event.delta;
+        break;
+      }
+      case 'TOOL_CALL_END': {
+        const call = calls.get(event.toolCallId);
+        if (call === undefined || call.ended) {
+          problems.push(`${event.toolCallId} ended while it was not open`);
+        } else {
+          call.ended = true;
+        }
+        break;
+      }
+      case 'TOOL_CALL_RESULT': {
+        const call = calls.get(event.toolCallId);
+        if (call === undefined) problems.push(`a result for ${event.toolCallId}, which has not started`);
+        else call.result = event.content;
+        break;
+      }
+      case 'RUN_ERROR':
+        if (finished) problems.push('a RUN_ERROR after the run ended');
+        else {
+          finished = true;
+          error = { message: event.message, code: event.code ?? null };
+        }
+        break;
       case 'RUN_FINISHED':
         if (finished) problems.push('a second RUN_FINISHED');
         finished = true;
         if (openMessage !== null) problems.push(`${openMessage} was never ended`);
+        for (const call of toolCalls) {
+          if (!call.ended) problems.push(`${call.toolCallId} was never ended`);
+        }
         break;
     }
   }
-  if (!finished) problems.push('the stream ended without RUN_FINISHED');
-  return { runId, threadId, negotiation, lines, interrupt, state, problems };
+  if (!finished) problems.push('the stream ended without RUN_FINISHED or RUN_ERROR');
+  return {
+    runId,
+    threadId,
+    negotiation,
+    lines,
+    interrupt,
+    state,
+    messages,
+    toolCalls: toolCalls.map((call) => ({
+      toolCallId: call.toolCallId,
+      toolCallName: call.toolCallName,
+      args: call.args,
+      result: call.result,
+    })),
+    error,
+    problems,
+  };
+}
+
+/**
+ * The four events one tool call is written as: start, one argument chunk, end, result.
+ *
+ * A host that adapts a synchronous tool to the stream calls this and appends the four events between its
+ * step events; a streaming producer can emit `TOOL_CALL_ARGS` itself, in as many chunks as it has bytes.
+ * The result's message id is derived from the call id so two calls in one run cannot collide.
+ */
+export type ToolCallExchange = {
+  readonly toolCallId: string;
+  readonly toolCallName: string;
+  readonly args: string;
+  readonly result: string;
+};
+
+export function toolCallEvents(exchange: ToolCallExchange): readonly AgUiEvent[] {
+  const messageId = `tool:${exchange.toolCallId}`;
+  return [
+    { type: 'TOOL_CALL_START', toolCallId: exchange.toolCallId, toolCallName: exchange.toolCallName },
+    { type: 'TOOL_CALL_ARGS', toolCallId: exchange.toolCallId, delta: exchange.args },
+    { type: 'TOOL_CALL_END', toolCallId: exchange.toolCallId },
+    { type: 'TOOL_CALL_RESULT', messageId, toolCallId: exchange.toolCallId, content: exchange.result },
+  ];
 }
 
 /** The negotiation a snapshot carries, if it carries one. */
@@ -288,9 +437,11 @@ function decodeSegment(segment: string): string {
 }
 
 function readKey(current: Json, key: string): Json {
+  // `readKey` is only called after `hasKey` said yes: an array slot in range, or an object with this own
+  // key. The cast records that contract; a runtime guard for the other kinds would be a branch no input
+  // can reach.
   if (Array.isArray(current)) return current[Number(key)] ?? null;
-  if (current === null || typeof current !== 'object') return null;
-  return current[key] ?? null;
+  return (current as Record<string, Json>)[key] ?? null;
 }
 
 function setKey(

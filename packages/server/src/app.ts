@@ -17,7 +17,9 @@
  */
 import { Hono } from 'hono';
 import { MicrogliaError, isMicrogliaError } from '@agentix-e/microglia';
+import type { Context } from 'hono';
 import { RPC_PARSE_ERROR, createMcpHandler } from './mcp.js';
+import { MODERN_PROTOCOL, createModernMcpHandler, isModernRequest, type ModernReply } from './mcp-modern.js';
 import { recallQueryOf } from '@agentix-e/microglia';
 import type {
   ErasureSelector,
@@ -183,6 +185,15 @@ function parseForget(body: unknown): { selector: ErasureSelector } | { error: st
   };
 }
 
+/**
+ * Write one modern reply. `406` and `200` etc. are the statuses the modern handler decided; the casts name
+ * the family the Hono response builder expects, never a value that differs at run time.
+ */
+function respondModern(c: Context, reply: ModernReply): Response {
+  if (reply.body === undefined) return c.body(null, reply.status as 202);
+  return c.json(reply.body as JsonObject, reply.status as 200);
+}
+
 export function createApp(options: AppOptions): Hono {
   const app = new Hono();
   const limit = options.maxBodyBytes ?? DEFAULT_MAX_BODY;
@@ -200,6 +211,7 @@ export function createApp(options: AppOptions): Hono {
    * add a place for the two to disagree about authentication.
    */
   const mcp = createMcpHandler({ microglia: options.microglia });
+  const modernMcp = createModernMcpHandler({ microglia: options.microglia });
 
   app.use('*', async (c, next) => {
     if (options.token !== undefined) {
@@ -214,12 +226,31 @@ export function createApp(options: AppOptions): Hono {
   app.post('/v1/mcp', async (c) => {
     const raw = await c.req.text();
     if (raw.length > limit) return c.json({ error: 'body too large', limit }, 413);
+    const accept = c.req.header('accept');
+    const protocolVersion = c.req.header('mcp-protocol-version');
+    const methodHeader = c.req.header('mcp-method');
+    const nameHeader = c.req.header('mcp-name');
+    const headers = {
+      ...(accept === undefined ? {} : { accept }),
+      ...(protocolVersion === undefined ? {} : { protocolVersion }),
+      ...(methodHeader === undefined ? {} : { method: methodHeader }),
+      ...(nameHeader === undefined ? {} : { name: nameHeader }),
+    };
+    // The header names the era when it can; a body whose `_meta` says 2026-07-28 does when the header is
+    // missing, so the modern handler answers `-32020` instead of a legacy `-32601` that would send the
+    // client's fallback probe down the wrong branch (mcp-modern.ts, N8).
+    if (protocolVersion === MODERN_PROTOCOL) {
+      return respondModern(c, await modernMcp({ headers, raw }));
+    }
     let body: unknown;
     try {
       body = JSON.parse(raw) as unknown;
     } catch {
       // A parse error has no id to echo; JSON-RPC says use null.
       return c.json({ jsonrpc: '2.0', id: null, error: { code: RPC_PARSE_ERROR, message: 'Parse error' } }, 400);
+    }
+    if (isModernRequest(protocolVersion, body)) {
+      return respondModern(c, await modernMcp({ headers, raw }));
     }
     const response = await mcp(body);
     // A notification gets no body; 202 says "received", which is all a notification

@@ -25,6 +25,7 @@ export default defineConfig({
       // The `-ui` and `-server` specifiers share the SDK's prefix, so they must come before the package root
       // or the rewrite turns `@agentix-e/microglia-ui/agui` into `packages/microglia/src/index.ts/agui`.
       { find: '@agentix-e/microglia-ui/agui', replacement: here('./packages/ui/src/agui.ts') },
+      { find: '@agentix-e/microglia-ui/a2ui', replacement: here('./packages/ui/src/a2ui.ts') },
       { find: '@agentix-e/microglia-ui/catalog', replacement: here('./packages/ui/src/catalog.ts') },
       { find: '@agentix-e/microglia-ui/openui', replacement: here('./packages/ui/src/openui.ts') },
       { find: '@agentix-e/microglia-ui', replacement: here('./packages/ui/src/index.ts') },

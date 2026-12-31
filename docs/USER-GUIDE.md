@@ -13568,3 +13568,91 @@ What the record holds, in the order it matters:
    null is not parsing noise; it is not a second test and no claim is read from it.
 5. **What a retirement means.** It ends the branch at this n: at 500 tasks the design resolves 2.91 pp at
    80% power (R485), so a null places the effect below that. No third run is bought on the same contrast.
+
+## 43. Talking to the server over MCP 2026-07-28, streaming a tool call, and drawing an A2UI screen (R487)
+
+`POST /v1/mcp` speaks two protocol eras. A request whose `MCP-Protocol-Version` header is `2026-07-28` —
+or, when the header is missing, whose `_meta` says so — is answered statelessly: no `initialize`, no
+session id, every request self-describing, so any replica behind a round-robin balancer can serve it.
+
+**Discover once, then call.** All three `_meta` keys are required on every modern request, and the request
+must say it accepts both `application/json` and `text/event-stream`:
+
+```bash
+META='"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"curl","version":"0"},"io.modelcontextprotocol/clientCapabilities":{}}'
+
+curl -sS http://localhost:8787/v1/mcp \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'Content-Type: application/json' \
+  -H 'MCP-Protocol-Version: 2026-07-28' \
+  -H 'Mcp-Method: server/discover' \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{$META}}"
+
+curl -sS http://localhost:8787/v1/mcp \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'Content-Type: application/json' \
+  -H 'MCP-Protocol-Version: 2026-07-28' \
+  -H 'Mcp-Method: tools/call' \
+  -H 'Mcp-Name: microglia_recall' \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"microglia_recall\",\"arguments\":{\"taskType\":\"chart.recommend\",\"question\":\"which chart?\"},$META}}"
+```
+
+What comes back, and what comes back when something is wrong:
+
+1. `server/discover` returns `resultType: "complete"`, `supportedVersions: ["2026-07-28"]`,
+   `capabilities: {tools: {}}`, `ttlMs: 0`, `cacheScope: "private"`, and `_meta` naming the server.
+2. `tools/list` returns the same two tools `tools/list` always returned, sorted by name, with `ttlMs` and
+   `cacheScope` beside them so a client may cache the catalogue.
+3. `tools/call` returns `{resultType: "complete", content, isError, _meta}`; `_meta` carries the protocol
+   version and, for `microglia_recall`, the pack's `ids`, `tokens`, `hash` and `truncated`.
+4. A header that disagrees with the body is `400` with **-32020**; a missing or mistyped `_meta` key is
+   `400` with **-32602**; a version this endpoint does not serve is `400` with **-32022** and
+   `data.supported`; an `Accept` header missing either media type is `406` before JSON is read;
+   `initialize` and any unknown method are `404` with **-32601**. A legacy client (no modern header) still
+   negotiates `2025-06-18` exactly as before.
+
+**Streaming a tool call in AG-UI.** The event vocabulary is now sixteen types — the ten a cycle report
+emits plus `RUN_ERROR`, `MESSAGES_SNAPSHOT` and the four `TOOL_CALL_*` events:
+
+```ts
+import { decodeAgUi, toolCallEvents } from '@agentix-e/microglia-ui/agui';
+
+const events = [
+  { type: 'RUN_STARTED', runId: 'r1', threadId: 't1' } as const,
+  ...toolCallEvents({
+    toolCallId: 'call_1',
+    toolCallName: 'microglia_recall',
+    args: '{"taskType":"chart.recommend"}',
+    result: '{"ids":[]}',
+  }),
+  { type: 'RUN_FINISHED', runId: 'r1' } as const,
+];
+const decoded = decodeAgUi(events);
+// decoded.toolCalls[0] = { toolCallId: 'call_1', toolCallName: 'microglia_recall', args: '...', result: '{"ids":[]}' }
+```
+
+A run that fails ends with `RUN_ERROR` instead of `RUN_FINISHED`; `decodeAgUi` records it on
+`decoded.error` and reports `problems` for a second start, an end without a start, arguments before the
+start, a result for an unknown id, a call that never ended, a second `MESSAGES_SNAPSHOT`, and a terminal
+event after the run already ended.
+
+**Drawing the same screen as A2UI v0.9.** `@agentix-e/microglia-ui` also writes the screen as A2UI JSON
+Lines and reads it back, binding every component against the catalogue:
+
+```ts
+import { bundledNodes, fromA2ui, sameTree, toA2uiJsonl } from '@agentix-e/microglia-ui';
+
+const named = bundledNodes({
+  title: 'Refund flywheel', subtitle: 'cycle cyc_1', metricLabel: 'pass^1',
+  value: 0.4, uncertainty: 0.02, verdict: 'REGRESSION', reason: 'interval excludes zero',
+});
+const jsonl = toA2uiJsonl(named, 'main');            // two lines: createSurface + updateComponents
+const back = fromA2ui(jsonl.split('\n').map((line) => JSON.parse(line)));
+// back.root is the same tree; back.problems is empty
+```
+
+The encoder names the root `root` (the v0.9 convention), puts props flat on the component object, and
+throws on a prop named `id`, `component` or `children`, a duplicate id, or a child without a name. The
+decoder reports a component outside the catalogue, a missing or unknown or mistyped prop, the catalogue's
+children rule, a missing root, an undefined child, a duplicate id, a cycle, and an `updateComponents` for
+another surface. Recompute the whole reading with `pnpm eval:surface-protocols -- --check`.

@@ -17,6 +17,7 @@ import {
   interruptOf,
   isAgUiEventType,
   streamDigest,
+  toolCallEvents,
   verifyActionResponse,
   type AgUiEvent,
 } from '../agui.js';
@@ -80,14 +81,16 @@ const STREAM: readonly AgUiEvent[] = [
 ];
 
 describe('the event vocabulary', () => {
-  it('is ten types, and names them all', () => {
-    expect(AGUI_EVENT_TYPES).toHaveLength(10);
-    expect(new Set(AGUI_EVENT_TYPES).size).toBe(10);
+  it('is sixteen types, and names them all', () => {
+    expect(AGUI_EVENT_TYPES).toHaveLength(16);
+    expect(new Set(AGUI_EVENT_TYPES).size).toBe(16);
   });
 
   it('recognises a type it lists and refuses one it does not', () => {
     expect(isAgUiEventType('STATE_DELTA')).toBe(true);
-    expect(isAgUiEventType('TOOL_CALL_START')).toBe(false);
+    expect(isAgUiEventType('TOOL_CALL_START')).toBe(true);
+    // Reasoning and subagent events are on AG-UI's longer list and not on this product's.
+    expect(isAgUiEventType('REASONING_START')).toBe(false);
     expect(isAgUiEventType(7)).toBe(false);
   });
 });
@@ -153,7 +156,7 @@ describe('decoding a stream', () => {
       { type: 'RUN_STARTED', runId: 'a', threadId: 't' },
       { type: 'TEXT_MESSAGE_START', messageId: 'm1', role: 'assistant' },
     ];
-    expect(decodeAgUi(abandoned).problems).toEqual(['the stream ended without RUN_FINISHED']);
+    expect(decodeAgUi(abandoned).problems).toEqual(['the stream ended without RUN_FINISHED or RUN_ERROR']);
   });
 
   it('reports a message the run left open, which is text a reader never saw the end of', () => {
@@ -196,8 +199,20 @@ describe('decoding a stream', () => {
     ];
     expect(decodeAgUi(twice).problems).toEqual([
       'a second interrupt in one run',
-      'the stream ended without RUN_FINISHED',
+      'the stream ended without RUN_FINISHED or RUN_ERROR',
     ]);
+  });
+
+  it('reports a write into a null value through an object key and through an array slot', () => {
+    const nulls: AgUiEvent[] = [
+      { type: 'STATE_SNAPSHOT', snapshot: { a: null, list: [null] } },
+      { type: 'STATE_DELTA', delta: [{ op: 'add', path: '/a/b', value: 1 }] },
+      { type: 'STATE_DELTA', delta: [{ op: 'add', path: '/list/0/x', value: 1 }] },
+      { type: 'RUN_FINISHED', runId: 'a' },
+    ];
+    const result = decodeAgUi(nulls);
+    expect(result.problems).toEqual(['/a/b writes into a null', '/list/0/x writes into a null']);
+    expect(result.state).toEqual({ a: null, list: [null] });
   });
 
   it('reports a patch with no path, an index that is not one, and a write into a scalar', () => {
@@ -371,5 +386,107 @@ describe('the stream digest', () => {
 
   it('is sixteen hex characters, so a stream can be compared by value', () => {
     expect(streamDigest(STREAM)).toMatch(/^[0-9a-f]{16}$/);
+  });
+});
+
+describe('the six events a tool call and a failure add', () => {
+  const CALL = {
+    toolCallId: 'call_1',
+    toolCallName: 'microglia_recall',
+    args: '{"taskType":"chart.recommend"}',
+    result: '{"ids":[]}',
+  };
+
+  const toolStream: readonly AgUiEvent[] = [
+    { type: 'RUN_STARTED', runId: 'run_1', threadId: 'thread_1' },
+    { type: 'MESSAGES_SNAPSHOT', messages: [{ id: 'm1', role: 'user', content: 'hi' }] },
+    ...toolCallEvents(CALL),
+    {
+      type: 'STATE_SNAPSHOT',
+      snapshot: { catalog: ['Card', 'CardHeader', 'Metric', 'GateBadge'] },
+    },
+    { type: 'STEP_STARTED', stepName: 'recall' },
+    { type: 'STATE_DELTA', delta: [{ op: 'add', path: '/report/value', value: 0.1 }] },
+    { type: 'STEP_FINISHED', stepName: 'recall' },
+    { type: 'TEXT_MESSAGE_START', messageId: 'msg_1', role: 'assistant' },
+    { type: 'TEXT_MESSAGE_CONTENT', messageId: 'msg_1', delta: 'root = Card(["header"])' },
+    { type: 'TEXT_MESSAGE_END', messageId: 'msg_1' },
+    { type: 'CUSTOM', name: 'interrupt', value: { actionId: 'a1', question: 'q', proposal: PROPOSAL, contentHash: hashJson(PROPOSAL) } },
+    { type: 'RUN_FINISHED', runId: 'run_1' },
+  ];
+
+  it('writes a tool call as four events and reads it back as one call', () => {
+    expect(toolCallEvents(CALL).map((event) => event.type)).toEqual([
+      'TOOL_CALL_START',
+      'TOOL_CALL_ARGS',
+      'TOOL_CALL_END',
+      'TOOL_CALL_RESULT',
+    ]);
+    const decoded = decodeAgUi(toolStream, CATALOG);
+    expect(decoded.problems).toEqual([]);
+    expect(decoded.toolCalls).toEqual([
+      { toolCallId: 'call_1', toolCallName: 'microglia_recall', args: CALL.args, result: CALL.result },
+    ]);
+    expect(decoded.messages).toEqual([{ id: 'm1', role: 'user', content: 'hi' }]);
+    expect(decoded.error).toBeNull();
+  });
+
+  it('reads fifteen types out of one success stream, and the sixteenth out of a failed one', () => {
+    expect(new Set(toolStream.map((event) => event.type)).size).toBe(15);
+    const failed: AgUiEvent[] = [
+      { type: 'RUN_STARTED', runId: 'run_2', threadId: 'thread_2' },
+      { type: 'RUN_ERROR', message: 'provider refused', code: 'rate_limit' },
+    ];
+    const decoded = decodeAgUi(failed);
+    expect(new Set([...toolStream, ...failed].map((event) => event.type))).toEqual(new Set(AGUI_EVENT_TYPES));
+    expect(decoded.problems).toEqual([]);
+    expect(decoded.error).toEqual({ message: 'provider refused', code: 'rate_limit' });
+    expect(decodeAgUi([failed[0] as AgUiEvent, { type: 'RUN_ERROR', message: 'aborted' }]).error).toEqual({
+      message: 'aborted',
+      code: null,
+    });
+  });
+
+  it('concatenates argument chunks, and reports a result that arrives before the call or an end twice', () => {
+    const stream: AgUiEvent[] = [
+      { type: 'TOOL_CALL_START', toolCallId: 'c1', toolCallName: 't' },
+      { type: 'TOOL_CALL_ARGS', toolCallId: 'c1', delta: '{"a":' },
+      { type: 'TOOL_CALL_ARGS', toolCallId: 'c1', delta: '1}' },
+      { type: 'TOOL_CALL_END', toolCallId: 'c1' },
+      { type: 'TOOL_CALL_RESULT', messageId: 'tool:c1', toolCallId: 'c1', content: 'ok' },
+      { type: 'RUN_FINISHED', runId: 'r' },
+      { type: 'TOOL_CALL_RESULT', messageId: 'tool:ghost', toolCallId: 'ghost', content: 'x' },
+      { type: 'TOOL_CALL_ARGS', toolCallId: 'ghost', delta: '{}' },
+      { type: 'TOOL_CALL_END', toolCallId: 'c1' },
+      { type: 'TOOL_CALL_START', toolCallId: 'c1', toolCallName: 't' },
+    ];
+    const decoded = decodeAgUi(stream);
+    expect(decoded.toolCalls).toEqual([
+      { toolCallId: 'c1', toolCallName: 't', args: '{"a":1}', result: 'ok' },
+    ]);
+    expect(decoded.problems).toEqual([
+      'a result for ghost, which has not started',
+      'arguments for ghost, which has not started',
+      'c1 ended while it was not open',
+      'a second TOOL_CALL_START for c1',
+    ]);
+  });
+
+  it('reports a tool call that never ended, a second messages snapshot and an error after the end', () => {
+    const stream: AgUiEvent[] = [
+      { type: 'MESSAGES_SNAPSHOT', messages: [] },
+      { type: 'MESSAGES_SNAPSHOT', messages: [] },
+      { type: 'TOOL_CALL_START', toolCallId: 'c9', toolCallName: 't' },
+      { type: 'RUN_FINISHED', runId: 'r' },
+      { type: 'RUN_ERROR', message: 'late' },
+    ];
+    const decoded = decodeAgUi(stream);
+    expect(decoded.problems).toEqual([
+      'a second MESSAGES_SNAPSHOT; a stream has one',
+      'c9 was never ended',
+      'a RUN_ERROR after the run ended',
+    ]);
+    // The terminal error is not recorded when it arrived after the run had already finished.
+    expect(decoded.error).toBeNull();
   });
 });

@@ -7,7 +7,8 @@
  *  * `openui`  — the line language a report is written in, compiled and resolved;
  *  * `render`  — two renderers over one tree, which is how "the text and the state draw the same screen"
  *                becomes a test rather than a promise;
- *  * `agui`    — the decoder for the event stream, and the two functions a human-approval round trip needs.
+ *  * `agui`    — the decoder for the event stream, and the two functions a human-approval round trip needs;
+ *  * `a2ui`    — the same tree as A2UI v0.9 JSON messages, encoded and decoded.
  *
  * Nothing here touches the DOM, a framework or a stylesheet. A host renders the tree however it likes; this
  * package's job ends at "here is a tree, here is what is wrong with it, and here is the fingerprint of what
@@ -61,11 +62,26 @@ export {
   interruptOf,
   isAgUiEventType,
   streamDigest,
+  toolCallEvents,
   verifyActionResponse,
   type AgUiEvent,
   type AgUiEventType,
   type Decoded,
+  type DecodedToolCall,
   type Interrupt,
   type JsonPatch,
   type ResponseVerdict,
+  type ToolCallExchange,
 } from './agui.js';
+export {
+  A2UI_CATALOG_ID,
+  A2UI_VERSION,
+  fromA2ui,
+  toA2ui,
+  toA2uiJsonl,
+  type A2uiComponentEntry,
+  type A2uiCreateSurface,
+  type A2uiDecoded,
+  type A2uiMessage,
+  type A2uiUpdateComponents,
+} from './a2ui.js';
