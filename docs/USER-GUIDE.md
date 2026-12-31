@@ -14119,3 +14119,32 @@ pre-registered gates — a ceiling of at least +1.5 pp and at least 8 targeted m
 largest ceiling at 5.8 pp; its ceiling is the most it could repair, not a measured gain. Where to
 look: `eval/results/poc-longmemeval-residual-ledger-r502.json`,
 `prereg/R502-longmemeval-residual-ledger.md`.
+
+## 58. Does the Chain-of-Note rehearsal repair the read-side misses at 48k? (R503, CNY 2.7842)
+
+R502 left two levers standing: a read-side answer policy that rehearses dated evidence before answering
+(`read-rehearsal`, ceiling 5.8 pp, no extra call) and a write-side fact index (ceiling 4.4 pp). R503 bought
+the first one. The rehearsal prompt is the LongMemEval paper's Chain-of-Note reading strategy: write a short
+dated evidence list, reason over it, then put the final answer on a line that begins with `Answer:` — and
+only that final line is scored, so a scratchpad that happens to mention the gold value cannot earn credit.
+
+```bash
+pnpm eval:longmemeval-rehearsal-pair -- --check --record poc-longmemeval-rehearsal-pair-r503
+# --derive replays both committed records under their own answer styles (seconds, zero calls)
+```
+
+| arm | correct | delta | net | p | parse failures | completion tokens |
+|---|---|---|---|---|---|---|
+| baseline `budget48k` (staged R500 record) | 440/500 = 88.0% | — | — | — | 1 | mean 375 |
+| treatment `budget48k-rehearsal` | **423/500 = 84.6%** | **-3.4 pp** | 7 gained / 24 lost | 0.003327 | **13** | mean 1,125 |
+
+Three readings. First, the rehearsal **hurts** by 3.4 pp with a significant exact McNemar p, and no pack
+byte changed — the class vector is identical on both arms (truncated 42, unretGold 2, unretOther 9,
+computed 20, numeric 39, full 278, unscored 110), so the whole delta is answer behaviour. Second, the
+style spends the answer allowance: mean completion tripled, 17 replies hit the 4,096-token cap and 13 came
+back empty (against 1 for the baseline), which is why the registered rule files the round as an
+**answer-allowance finding** with no claim even before the negative delta is read. Third, the refusal guard
+held (30 abstention tasks: 24/24 correct, 3 gained and 3 lost) and the bill held (CNY 2.7842 / 987 calls,
+pair CNY 5.7794 within the CNY 9.40 ceiling). The 48k arm stays the default, the rehearsal is retired, and
+the next paid candidate is the write-side fact index. Where to look:
+`eval/results/poc-longmemeval-rehearsal-pair-r503.json`, `prereg/R503-longmemeval-rehearsal-pair.md`.

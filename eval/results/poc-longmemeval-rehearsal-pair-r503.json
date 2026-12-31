@@ -1,0 +1,174 @@
+{
+  "schema": "microglia.longmemeval-rehearsal-pair/1",
+  "metric": "longmemeval-rehearsal-pair@read-side@staged-baseline/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-rehearsal-pair-r503.json",
+    "sha256": "860a0b793ecb4dd7b977ee23aee1c17d7fe45b117d72cc1bd19288bda8c2d472"
+  },
+  "config": {
+    "alpha": 0.05,
+    "deltaGatePp": 1.5,
+    "treatmentParseFailureLimit": 10,
+    "baselineArm": "cortex-notes-window-stem-time-budget48k",
+    "baselineCorrect": 440,
+    "baselineCny": 2.9952,
+    "treatmentCeilingCny": 6,
+    "treatmentCeilingCalls": 1100,
+    "pairCeilingCny": 9.4,
+    "pairCeilingCalls": 2100
+  },
+  "corpus": {
+    "tasks": 500,
+    "arms": [
+      {
+        "id": "baseline",
+        "arm": "cortex-notes-window-stem-time-budget48k",
+        "record": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+        "sha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729",
+        "correct": 440,
+        "accuracy": 0.88,
+        "cny": 2.9952,
+        "calls": 999,
+        "parseFailures": 1,
+        "replayOk": true
+      },
+      {
+        "id": "treatment",
+        "arm": "cortex-notes-window-stem-time-budget48k-rehearsal",
+        "record": "eval/results/poc-memory-lane-full-lme-window-rehearsal-r503.json",
+        "sha256": "4ef854638394139f9a554880d23c6d83311b773fc5e8921359301d642eabca24",
+        "correct": 423,
+        "accuracy": 0.846,
+        "cny": 2.7842,
+        "calls": 987,
+        "parseFailures": 13,
+        "replayOk": true
+      }
+    ]
+  },
+  "pair": {
+    "from": "baseline",
+    "to": "treatment",
+    "pairs": 500,
+    "gains": 7,
+    "losses": 24,
+    "both": 416,
+    "neither": 53,
+    "net": -17,
+    "deltaPp": -3.4,
+    "discordance": 0.062,
+    "mcnemarP": 0.003327,
+    "ciLowPp": -4.787,
+    "ciHighPp": -1.2633
+  },
+  "refusal": {
+    "tasks": 30,
+    "baselineCorrect": 24,
+    "treatmentCorrect": 24,
+    "gains": 3,
+    "losses": 3,
+    "guardOk": true
+  },
+  "cost": {
+    "baselineCny": 2.9952,
+    "treatmentCny": 2.7842,
+    "totalCny": 5.7794,
+    "calls": 1986,
+    "treatmentCeilingCny": 6,
+    "treatmentCeilingCalls": 1100,
+    "pairCeilingCny": 9.4,
+    "pairCeilingCalls": 2100,
+    "withinCeiling": true
+  },
+  "bands": {
+    "baselinePeak": 0,
+    "baselineOffPeak": 999,
+    "treatmentPeak": 0,
+    "treatmentOffPeak": 987,
+    "allOffPeak": true
+  },
+  "mechanism": {
+    "baselineClasses": {
+      "truncated": 42,
+      "unretGold": 2,
+      "unretOther": 9,
+      "computed": 20,
+      "numeric": 39,
+      "full": 278,
+      "unscored": 110
+    },
+    "treatmentClasses": {
+      "truncated": 42,
+      "unretGold": 2,
+      "unretOther": 9,
+      "computed": 20,
+      "numeric": 39,
+      "full": 278,
+      "unscored": 110
+    },
+    "transitions": [
+      {
+        "from": "truncated",
+        "to": "truncated",
+        "count": 42
+      },
+      {
+        "from": "unretGold",
+        "to": "unretGold",
+        "count": 2
+      },
+      {
+        "from": "unretOther",
+        "to": "unretOther",
+        "count": 9
+      },
+      {
+        "from": "computed",
+        "to": "computed",
+        "count": 20
+      },
+      {
+        "from": "numeric",
+        "to": "numeric",
+        "count": 39
+      },
+      {
+        "from": "full",
+        "to": "full",
+        "count": 278
+      },
+      {
+        "from": "unscored",
+        "to": "unscored",
+        "count": 110
+      }
+    ],
+    "changedClasses": 0
+  },
+  "gates": {
+    "replayOk": true,
+    "completeOk": true,
+    "baselineOk": true,
+    "bandOk": true,
+    "ceilingOk": true,
+    "parseOk": false,
+    "refusalGuardOk": true,
+    "deltaGateOk": false,
+    "mcnemarOk": true
+  },
+  "verdict": {
+    "outcome": "answer_allowance",
+    "claim": false,
+    "reason": "the treatment left more answers unparsed than the registered limit allows, so the rehearsal may have spent the token cap: no claim is made"
+  },
+  "limitations": [
+    "The baseline is the committed R500 treatment record (same preset, model, fixture and judge) staged rather than re-bought: the plain prompt is byte-identical and the record must replay clean, saving about CNY 3.0 of a second baseline dispatch; a provider drift between the two runs cannot be separated from the mechanism at this design.",
+    "The rehearsal style scores only the text after the last line beginning with \"Answer:\" (the full reply when no such line exists), so a scratchpad that quotes the gold value and answers wrongly is scored wrong; the judge never sees the scratchpad.",
+    "The judge is deepseek-flash pinned to thinking off at the 512-token allowance with the ported official LongMemEval prompt; it is recorded as the judge model and is not the official GPT-4o judge.",
+    "Task classes are the R493 lexical locus classes re-derived from each record's rendered pack with the same locus fixture, so a class is a location of the gold tokens, not a causal attribution.",
+    "The refusal guard reads the dataset abstention flag; a non-abstention task answered wrongly is not a refusal loss.",
+    "No stratum is tested: the whole 500-task split is the unit the registration fixed.",
+    "The pair is one draw of each arm at temperature 0 with a frozen prompt; a null retires the rehearsal at this n.",
+    "No model call, embedding or network request is made; zero cost."
+  ]
+}

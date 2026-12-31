@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 345 | 159,960 | 63, each with a written reason |
+| `eval` | 346 | 160,575 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2212,6 +2212,28 @@ pre-registration. Record `eval/results/poc-longmemeval-residual-ledger-r502.json
 `prereg/R502-longmemeval-residual-ledger.md`, replay `pnpm eval:longmemeval-residual-ledger -- --check
 --record poc-longmemeval-residual-ledger-r502`. No paid arm is dispatched; every ceiling is a target
 count, not a measured gain.
+
+**Does the Chain-of-Note rehearsal repair the read-side misses at 48k? (R503, paid pair, CNY 2.7842).** No: it
+**hurts** — the rehearsal arm answered **423/500 = 84.6%** against **440/500 = 88.0%** for the claimed 48k
+record staged as the baseline, **7 gains against 24 losses**, net **-17 tasks = -3.4 pp**, exact two-sided
+McNemar **p = 0.003327** (95% CI -4.7870..-1.2633 pp). The rehearsal added a dated evidence list and a
+final `Answer:` line to the answer prompt (the LongMemEval paper's Chain-of-Note reading strategy, Figure
+13) and changed no pack byte: the R493 class vector is identical on both arms (truncated 42, unretGold 2,
+unretOther 9, computed 20, numeric 39, full 278, unscored 110). Three costs are visible in the record:
+the scratchpad tripled completion tokens (mean 1,125 against 375), **17 replies hit the 4,096-token
+allowance and 13 of them came back empty** (parse failures 13 against 1 for the baseline), and the losses
+spread over multi-session 9, single-session-preference 6, knowledge-update 5, temporal-reasoning 3 and
+single-session-user 1; no loss carries the same text as the baseline reply, so the drop is a change of
+answer rather than a parsing artefact. The refusal guard held (30 abstention tasks: 24 correct on both
+arms, 3 gained and 3 lost) and the bill held (CNY 2.7842 / 987 calls against the CNY 6.00 / 1,100 ceiling;
+pair CNY 5.7794 / 1,986 calls). The registered rule records an **answer-allowance finding** (parse
+failures above the limit of 10) with **no claim**; the 48k arm stays the default, the rehearsal is retired,
+and the next paid candidate is the write-side fact index. Record
+`eval/results/poc-longmemeval-rehearsal-pair-r503.json`, fixture
+`eval/fixtures/longmemeval-rehearsal-pair-r503.json`, dispatch record
+`eval/results/poc-memory-lane-full-lme-window-rehearsal-r503.json`, registration
+`prereg/R503-longmemeval-rehearsal-pair.md`, replay `pnpm eval:longmemeval-rehearsal-pair -- --check
+--record poc-longmemeval-rehearsal-pair-r503`.
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.
 

@@ -4943,3 +4943,42 @@ Record `eval/results/poc-longmemeval-residual-ledger-r502.json`, fixture
 `eval/fixtures/longmemeval-residual-ledger.json`, registration
 `prereg/R502-longmemeval-residual-ledger.md`, replay `pnpm eval:longmemeval-residual-ledger -- --check
 --record poc-longmemeval-residual-ledger-r502`.
+
+### R503: the read-side Chain-of-Note rehearsal on the claimed 48k arm — it hurts, and the token cap explains part of it (CNY 2.7842)
+
+R502's residual ledger put 19 of the 48k arm's 60 misses in comprehension and 10 in tokenless answers and
+named `read-rehearsal` (a read-side answer policy, no extra call, ceiling 5.8 pp) as the next mechanism to
+buy. `prereg/R503-longmemeval-rehearsal-pair.md` fixed the pair before the treatment ran: the committed R500
+48k record (440/500) staged as the baseline, a fresh `cortex-notes-window-stem-time-budget48k-rehearsal`
+arm as the treatment, exact two-sided McNemar over 500 tasks, and a refusal guard over the 30 abstention
+tasks. The rehearsal prompt is the paper's Chain-of-Note reading strategy (arXiv:2410.10813, Figure 13): a
+dated evidence list first, then a final line beginning with `Answer:`, and the scorer reads only that final
+line so the scratchpad earns no credit.
+
+- **Pair.** Treatment **423/500 = 84.6%** against baseline **440/500 = 88.0%**: **7 gains, 24 losses**, net
+  **-17 tasks = -3.4 pp**, exact two-sided McNemar **p = 0.003327**, 95% CI **-4.7870..-1.2633 pp**,
+  discordance 0.062. The registered prediction of a positive delta at or above +1.5 pp is refuted; the
+  predictions that the refusal guard and the price hold are confirmed.
+- **Cost of the style.** Mean completion 1,125 tokens against 375 (3.0x); 17 replies hit the 4,096-token
+  answer allowance and **13 came back empty** (parse failures 13 against 1 for the baseline), the rest of
+  the parsed replies (485/487) carried an `Answer:` line. Mean reply length 736 characters against 214.
+- **What the losses are.** By question type: multi-session 9, single-session-preference 6,
+  knowledge-update 5, temporal-reasoning 3, single-session-user 1; 3 of the losses are empty replies and no
+  loss carries the same answer text as its baseline reply.
+- **Refusal guard.** 30 abstention tasks: 24 correct on both arms, 3 gained and 3 lost; guard holds
+  (`abstentionLosses <= abstentionGains`), `memoryOverturnsRefusal` false.
+- **Mechanism.** The pack class vector is identical on both arms (truncated 42, unretGold 2, unretOther 9,
+  computed 20, numeric 39, full 278, unscored 110): a read-side style changes no pack byte, so the whole
+  delta is answer behaviour and cap loss.
+- **Bill.** Treatment CNY 2.7842 / 987 calls (ceiling CNY 6.00 / 1,100), baseline staged at CNY 2.9952 /
+  999 calls (spent in R500), pair CNY 5.7794 / 1,986 calls (ceiling CNY 9.40 / 2,100), all off-peak, no
+  embedding.
+- **Verdict.** Registered outcome **answer_allowance** (parse failures 13 above the limit of 10, no claim
+  made), `gates.parseOk` false, `gates.mcnemarOk` true but `gates.deltaGateOk` false; the 48k arm stays the
+  default, the rehearsal is retired and the next paid candidate is the write-side fact index.
+
+Record `eval/results/poc-longmemeval-rehearsal-pair-r503.json`, fixture
+`eval/fixtures/longmemeval-rehearsal-pair-r503.json`, dispatch record
+`eval/results/poc-memory-lane-full-lme-window-rehearsal-r503.json` (workflow run 52997961426),
+registration `prereg/R503-longmemeval-rehearsal-pair.md`, replay
+`pnpm eval:longmemeval-rehearsal-pair -- --check --record poc-longmemeval-rehearsal-pair-r503`.
