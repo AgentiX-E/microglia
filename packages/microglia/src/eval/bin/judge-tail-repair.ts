@@ -233,7 +233,7 @@ async function runRepair(argv: readonly string[]): Promise<void> {
       model: MODEL,
       ceiling,
       stop,
-      arms,
+      sources: arms,
       pair: { primary: PRIMARY_ID, treatment: TREATMENT_ID },
       items,
     });

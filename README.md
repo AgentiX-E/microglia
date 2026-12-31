@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 341 | 157,183 | 63, each with a written reason |
+| `eval` | 342 | 157,726 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2130,6 +2130,26 @@ is `eval/results/poc-longmemeval-error-audit-r498.json` over the ten committed 5
   R499. Record `eval/results/poc-longmemeval-error-audit-r498.json`, registration
   `prereg/R498-longmemeval-error-audit.md`, fixture `eval/fixtures/longmemeval-error-audit.json`,
   zero calls, CNY 0.
+
+
+**What repaired the judge tail — thinking off at 512 or cap headroom at 2048? (R499, CNY 0.15).**
+`prereg/R499-judge-tail-repair.md` fixed two gates (tail resolution >= 80%, control agreement >= 90%)
+before any paid call and re-judged the 49 judge-tail arm-tasks plus 20 deterministic controls (one
+stored-yes and one stored-no non-tail item per arm, smallest task id) under both repair methods: A
+`thinking-off-512` (same 512-token cap, provider disable switch) and B `thinking-on-2048` (default
+thinking, 2048-token allowance). Every prompt was rebuilt from the full fixture and refused before
+the first call unless its sha256 equalled the stored `judge.promptSha256`; the run cost **CNY 0.1483**
+(138 calls, ceiling CNY 0.20 / 160 calls, all off-peak). **Method A resolved 49/49 tails** (45 yes,
+4 no, 0 unparsed; controls 19/20, one flip `r391-window/01493427` stored no to yes) for **CNY 0.018**;
+**method B resolved 48/49** (34 yes, 14 no, 1 still empty at its 2048 cap; controls 20/20) for **CNY
+0.1303**. Both cleared both gates, so `prefer` is the cheaper A; `repairRecommended` true,
+`dispatchRecommended` false. The repaired board under A: `r496-budget32k` **415 to 421 = 84.2%** (6 of
+its 7 tails yes), `r496-window` 396 to 397 = 79.4%, the pair delta **+3.8 to +4.8 pp**; all ten arms
+rise (r391 386 to 394, r394 396 to 400, r395 401 to 406, r397 394 to 397, r407 401 to 406, r410 394
+to 400, r486-window 394 to 397, r486-polarity 393 to 397). Record
+`eval/results/poc-judge-tail-repair-r499.json`, registration `prereg/R499-judge-tail-repair.md`,
+workflow `.github/workflows/judge-repair.yml`, replay `pnpm eval:judge-tail-repair -- --check
+--record poc-judge-tail-repair-r499`.
 
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.

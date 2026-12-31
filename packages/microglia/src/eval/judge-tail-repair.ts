@@ -254,7 +254,7 @@ export type JudgeTailRepairInput = {
   readonly model: string;
   readonly ceiling: { readonly calls: number; readonly cny: number };
   readonly stop: 'completed' | 'call-ceiling' | 'cost-ceiling';
-  readonly arms: readonly RepairArmRecord[];
+  readonly sources: readonly RepairArmRecord[];
   readonly pair: RepairPair;
   readonly items: readonly RepairItemInput[];
 };
@@ -266,7 +266,7 @@ export type JudgeTailRepairRecord = {
   readonly ceiling: { readonly calls: number; readonly cny: number };
   readonly config: typeof JUDGE_REPAIR_CONFIG;
   readonly stop: 'completed' | 'call-ceiling' | 'cost-ceiling';
-  readonly arms: readonly RepairArmRecord[];
+  readonly sources: readonly RepairArmRecord[];
   readonly pair: RepairPair;
   readonly items: readonly RepairItemRecord[];
   readonly methods: readonly RepairMethodSummary[];
@@ -375,7 +375,7 @@ function methodSummary(
  */
 export function buildJudgeTailRepair(input: JudgeTailRepairInput): JudgeTailRepairRecord {
   const armIds = new Set<string>();
-  for (const arm of input.arms) {
+  for (const arm of input.sources) {
     if (armIds.has(arm.id)) throw new RangeError(`judge repair: duplicate arm ${arm.id}`);
     armIds.add(arm.id);
   }
@@ -399,7 +399,7 @@ export function buildJudgeTailRepair(input: JudgeTailRepairInput): JudgeTailRepa
     const bill = billOfItem(raw, input.model);
     items.push({ ...raw, verdict: parseJudgeVerdict(raw.reply), usd: bill.usd, cny: bill.cny });
   }
-  checkArmCoverage(input.arms, items);
+  checkArmCoverage(input.sources, items);
   const methods = REPAIR_METHODS.map((method) => methodSummary(method, items));
   const a = methods[0] as RepairMethodSummary;
   const b = methods[1] as RepairMethodSummary;
@@ -419,7 +419,7 @@ export function buildJudgeTailRepair(input: JudgeTailRepairInput): JudgeTailRepa
     `B ${b.tailResolved}/${b.tailItems} (${b.tailResolution}); control agreement A ${a.controlAgree}/${a.controlItems} ` +
     `(${a.controlAgreement}), B ${b.controlAgree}/${b.controlItems} (${b.controlAgreement}) gate ` +
     `${JUDGE_REPAIR_CONFIG.controlAgreementGate}; prefer ${prefer}; no memory arm dispatched`;
-  const repairedArms: RepairRepairedArm[] = input.arms.map((arm) => {
+  const repairedArms: RepairRepairedArm[] = input.sources.map((arm) => {
     const tailYes =
       prefer === 'none'
         ? 0
@@ -436,8 +436,8 @@ export function buildJudgeTailRepair(input: JudgeTailRepairInput): JudgeTailRepa
       repairedAccuracyPp: accuracyPp(repairedCorrect, arm.tasks),
     };
   });
-  const primaryArm = input.arms.find((arm) => arm.id === input.pair.primary) as RepairArmRecord;
-  const treatmentArm = input.arms.find((arm) => arm.id === input.pair.treatment) as RepairArmRecord;
+  const primaryArm = input.sources.find((arm) => arm.id === input.pair.primary) as RepairArmRecord;
+  const treatmentArm = input.sources.find((arm) => arm.id === input.pair.treatment) as RepairArmRecord;
   const primaryRepaired = repairedArms.find((arm) => arm.id === input.pair.primary) as RepairRepairedArm;
   const treatmentRepaired = repairedArms.find((arm) => arm.id === input.pair.treatment) as RepairRepairedArm;
   const deltaStoredPp = accuracyPp(treatmentArm.storedYes - primaryArm.storedYes, treatmentArm.tasks);
@@ -454,7 +454,7 @@ export function buildJudgeTailRepair(input: JudgeTailRepairInput): JudgeTailRepa
     ceiling: { ...input.ceiling },
     config: JUDGE_REPAIR_CONFIG,
     stop: input.stop,
-    arms: input.arms.map((arm) => ({ ...arm })),
+    sources: input.sources.map((arm) => ({ ...arm })),
     pair: { ...input.pair },
     items,
     methods,
@@ -507,7 +507,7 @@ export function replayJudgeTailRepair(record: JudgeTailRepairRecord): JudgeTailR
     model: record.model,
     ceiling: record.ceiling,
     stop: record.stop,
-    arms: record.arms,
+    sources: record.sources,
     pair: record.pair,
     items: record.items.map(rawItemOf),
   });

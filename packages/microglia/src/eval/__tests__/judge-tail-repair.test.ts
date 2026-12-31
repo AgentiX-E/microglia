@@ -117,7 +117,7 @@ function baseRecord(
     model: 'deepseek-flash',
     ceiling: { calls: 160, cny: 0.2 },
     stop: 'completed',
-    arms: arms(plan),
+    sources: arms(plan),
     pair: { primary: 'a1', treatment: 'a2' },
     items: itemsFor(plan, replies, band),
   });
@@ -337,7 +337,7 @@ describe('buildJudgeTailRepair', () => {
       model: 'deepseek-flash',
       ceiling: { calls: 160, cny: 0.2 },
       stop: 'completed',
-      arms: armsNoTails,
+      sources: armsNoTails,
       pair: { primary: 'a1', treatment: 'a2' },
       items: itemsFor(plan),
     });
@@ -353,11 +353,11 @@ describe('buildJudgeTailRepair', () => {
       model: 'deepseek-flash',
       ceiling: { calls: 160, cny: 0.2 },
       stop: 'completed' as const,
-      arms: armList,
+      sources: armList,
       pair: { primary: 'a1', treatment: 'a2' },
       items: itemsFor(plan),
     };
-    expect(() => buildJudgeTailRepair({ ...input, arms: [...armList, armList[0] as RepairArmRecord] })).toThrow(
+    expect(() => buildJudgeTailRepair({ ...input, sources: [...armList, armList[0] as RepairArmRecord] })).toThrow(
       'duplicate arm a1',
     );
     expect(() => buildJudgeTailRepair({ ...input, pair: { primary: 'nope', treatment: 'a2' } })).toThrow(
@@ -377,7 +377,7 @@ describe('buildJudgeTailRepair', () => {
       model: 'deepseek-flash',
       ceiling: { calls: 160, cny: 0.2 },
       stop: 'completed' as const,
-      arms: arms(plan),
+      sources: arms(plan),
       pair: { primary: 'a1', treatment: 'a2' },
       items: itemsFor(plan),
     };
@@ -407,14 +407,14 @@ describe('buildJudgeTailRepair', () => {
       model: 'deepseek-flash',
       ceiling: { calls: 160, cny: 0.2 },
       stop: 'completed' as const,
-      arms: arms(plan),
+      sources: arms(plan),
       pair: { primary: 'a1', treatment: 'a2' },
       items: itemsFor(plan),
     };
-    const wrongTails = input.arms.map((arm) => (arm.id === 'a1' ? { ...arm, tails: 2 } : arm));
-    expect(() => buildJudgeTailRepair({ ...input, arms: wrongTails })).toThrow('tail count disagrees');
-    const wrongControls = input.arms.map((arm) => (arm.id === 'a3' ? { ...arm, controls: 3 } : arm));
-    expect(() => buildJudgeTailRepair({ ...input, arms: wrongControls })).toThrow('control count disagrees');
+    const wrongTails = input.sources.map((arm) => (arm.id === 'a1' ? { ...arm, tails: 2 } : arm));
+    expect(() => buildJudgeTailRepair({ ...input, sources: wrongTails })).toThrow('tail count disagrees');
+    const wrongControls = input.sources.map((arm) => (arm.id === 'a3' ? { ...arm, controls: 3 } : arm));
+    expect(() => buildJudgeTailRepair({ ...input, sources: wrongControls })).toThrow('control count disagrees');
     const a3Control = input.items.find((item) => item.arm === 'a3' && item.kind === 'control') as RepairItemInput;
     const bothYes = input.items.map((item) =>
       item.arm === 'a3' && item.kind === 'control' ? { ...item, storedVerdict: 'yes' as const } : item,

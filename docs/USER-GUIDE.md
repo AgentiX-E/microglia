@@ -13980,3 +13980,45 @@ that verdict is stored `unparsed` and scored wrong. R498 counts that tail across
 The record rebuilds byte-for-byte from `eval/fixtures/longmemeval-error-audit.json` and the ten
 committed records; `pnpm eval:longmemeval-error-audit -- --record
 poc-longmemeval-error-audit-r498 --write` regenerates it.
+
+
+## 54. How do you repair a judge tail without changing the judge? (R499, CNY 0.15)
+
+A judge tail is a task whose verdict was lost because the judge's completion allowance ran out
+before it could answer. The fix must not change how the judge decides ordinary tasks; that is why
+R499 re-judged 49 tail arm-tasks **and** 20 controls (per arm one stored yes and one stored no) under
+two candidate repairs, and preferred a method only when it both resolved the tails and left the
+controls alone.
+
+```bash
+# paid run (workflow `.github/workflows/judge-repair.yml` dispatches this)
+pnpm eval:judge-tail-repair -- --run --full-fixture "$RUNNER_TEMP/full-fixtures/longmemeval-full.json" \
+  --ceiling-calls 160 --ceiling-cny 0.2 --record poc-judge-tail-repair-r499
+# offline replay from the stored replies (no key, no network)
+pnpm eval:judge-tail-repair -- --check --record poc-judge-tail-repair-r499
+```
+
+| Method | Settings | Tail resolved | Tail yes / no / unparsed | Controls agree | Calls | CNY |
+|---|---|---|---|---|---|---|
+| A `thinking-off-512` | 512 cap, thinking off | **49/49** | 45 / 4 / 0 | 19/20 (1 flip) | 69 | **0.0180** |
+| B `thinking-on-2048` | 2048 cap, default thinking | 48/49 | 34 / 14 / 1 | 20/20 | 69 | 0.1303 |
+
+Both gates (resolution >= 80%, agreement >= 90%) pass for both methods, so the cheaper method A is
+preferred; the run cost CNY 0.1483 in total and resolved every tail. Applying A to the tail items
+of all ten committed arms gives the repaired board:
+
+| Arm | Stored | Repaired | pp |
+|---|---|---|---|
+| r391-window | 386 | 394 | 78.8 |
+| r394-hybrid | 396 | 400 | 80.0 |
+| r395-polarity | 401 | 406 | 81.2 |
+| r397-tail | 394 | 397 | 79.4 |
+| r407-hybrid-polarity | 401 | 406 | 81.2 |
+| r410-validity | 394 | 400 | 80.0 |
+| r486-window | 394 | 397 | 79.4 |
+| r486-polarity | 393 | 397 | 79.4 |
+| r496-window | 396 | 397 | 79.4 |
+| **r496-budget32k** | **415** | **421** | **84.2** |
+
+The R496 pair delta reads **+3.8 pp stored and +4.8 pp repaired**. Where to look:
+`eval/results/poc-judge-tail-repair-r499.json` and `prereg/R499-judge-tail-repair.md`.

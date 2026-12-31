@@ -4784,3 +4784,40 @@ pair) and the R493 locus fixture, at zero calls.
 Record `eval/results/poc-longmemeval-error-audit-r498.json`, fixture
 `eval/fixtures/longmemeval-error-audit.json`, zero-call readback (`pnpm
 eval:longmemeval-error-audit -- --check --record poc-longmemeval-error-audit-r498`).
+
+
+### R499: repairing the judge tail — thinking off at 512 against cap headroom at 2048 (CNY 0.1483)
+
+`prereg/R499-judge-tail-repair.md` registered the repair before the first paid call: the 49 tail
+arm-tasks R498 classified, 20 controls (per arm the smallest non-tail yes and smallest non-tail no
+item), and two methods on the same rebuilt judge prompt — A `thinking-off-512` (`chat(prompt, 512,
+0, 'off')`) and B `thinking-on-2048` (`chat(prompt, 2048)`, default thinking). Gates: tail resolution
+>= 0.80, control agreement >= 0.90; `prefer` = the cheaper method clearing both, otherwise B if it
+clears both, otherwise `none`. The run used 138 calls and **CNY 0.14832** under the registered
+ceiling of 160 calls / CNY 0.20, all off-peak, stop `completed`.
+
+- **Prompt identity.** Every one of the 138 prompts was rebuilt from the full LongMemEval-S fixture
+  and the stored candidate answer; any sha256 mismatch against the record's `judge.promptSha256`
+  refuses the run before the first call. All 69 planned prompts matched.
+- **Method A (`thinking-off-512`).** 49/49 tails resolved (45 yes, 4 no, 0 unparsed; completion
+  tokens median 1), 19/20 controls agree, one flip (`r391-window/01493427`, stored no to yes),
+  69 calls, **CNY 0.018**.
+- **Method B (`thinking-on-2048`).** 48/49 tails resolved (34 yes, 14 no, 1 unparsed — `r496-budget32k/4baee567`
+  empty at the 2048 cap), 20/20 controls agree, 69 calls, **CNY 0.13032**.
+- **Verdict.** `tailResolutionA/B` and `controlAgreementA/B` all true; `prefer = thinking-off-512`
+  (more resolutions, one twentieth of the cost, one faithful-looking control flip recorded);
+  `repairRecommended` true; `dispatchRecommended` false — no memory arm was bought.
+- **Repaired board (method A applied to tail items only).** `r391-window` 386 to 394 (78.8 pp),
+  `r394-hybrid` 396 to 400 (80.0), `r395-polarity` 401 to 406 (81.2), `r397-tail` 394 to 397 (79.4),
+  `r407-hybrid-polarity` 401 to 406 (81.2), `r410-validity` 394 to 400 (80.0), `r486-window` 394 to
+  397 (79.4), `r486-polarity` 393 to 397 (79.4), `r496-window` 396 to 397 (79.4), `r496-budget32k`
+  **415 to 421 (84.2)**. Claimed arm: 6 of its 7 tail items resolve yes, one (1c0ddc50) resolves no.
+  R496 pair: stored 396 to 415 (+3.8 pp), repaired 397 to 421 (**+4.8 pp**).
+- **Reading.** The tail is a completion-allowance artefact, not a judgement: removing thinking fixes
+  every tail item for CNY 0.018 while reaching 20/20 control agreement. Method B's higher price
+  buys no resolution and leaves one item still truncated at its 2048 cap. The costliest way to fix
+  a judge remains not fixing it: every booked accuracy before R499 is a lower bound by the size of
+  its tail.
+
+Record `eval/results/poc-judge-tail-repair-r499.json`, workflow `.github/workflows/judge-repair.yml`,
+replay `pnpm eval:judge-tail-repair -- --check --record poc-judge-tail-repair-r499`.
