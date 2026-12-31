@@ -13729,3 +13729,32 @@ measured and closed. If you are going to spend, spend it on how the answerer *us
 already has on top — quoting the supporting bullet, or checking the answer against it — and price
 that change against a fresh pair (CNY 5.3237) only after a zero-cost preflight of that change
 exists.
+
+## 47. Is the fact even in the pack? Reading lexical gold coverage (R492)
+
+The last read-side question before pricing another arm: when the answer is wrong and the gold
+session is already the first bullet (R491), is the *fact* that answers the question in the pack?
+
+```bash
+pnpm eval:longmemeval-fact-coverage -- --check --record poc-longmemeval-fact-coverage-r492
+```
+
+**What it measures.** The gold answer is reduced to content tokens (lowercased, NFKD, `[a-z0-9$%]`,
+length ≥ 2, stopwords dropped) and each token is stored only as a SHA-256 hash in the derived
+fixture. A task is `full` when every gold token hash occurs in the pack, `partial` when some do,
+`none` when none do. Abstention ids, rubric-scored preference items and tokenless answers are
+`unscored` (110 of 500 tasks); 390 answerable tasks are scored.
+
+**What it found (8 arms, CNY 0).**
+
+- Fresh baseline: `full` 218/244 = 89.34%, `partial` 67/92 = 72.83%, `none` 29/54 = 53.70% —
+  35.64 pp, exact Fisher p = 1.356e-8; `full` above `none` on all 7 other arms.
+- Of the 57 answerable head errors: 24 `full` (reasoning over a fact that is present), 17 `partial`,
+  16 `none` — **57.89% are not full**.
+- The coverage vector is **244/92/54 on all eight arms**: every arm renders the same retrieval set,
+  so changing read form cannot add a missing fact.
+
+**What you should do with it.** Two different fixes are needed for two different halves: the
+not-full half needs the retrieval set or write form to carry the fact (a new arm spec, not a prompt
+change); the full half is answer-time reasoning. Spend on neither until a zero-cost preflight names
+the change; the record leaves the next pair (CNY 5.3237) unbought.

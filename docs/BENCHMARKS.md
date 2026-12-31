@@ -4557,3 +4557,33 @@ answerable head is where the read-side deficit lives. Verdict: `k0Dominant = tru
 (the study authorises no purchase): admission, order and coverage are all closed as levers, and the
 next paid pair (CNY 5.3237) stays unbought until a preflight names an **answer-time use** change.
 Zero model calls, CNY 0.
+
+### R492: is the fact even in the pack? Lexical gold coverage splits the answerable head errors in two (CNY 0)
+
+R491 left 74 of the fresh baseline's 91 read-side errors with the gold session already first and 67
+of them answerable. R492 registers the next zero-call question
+(`prereg/R492-longmemeval-fact-coverage.md`) and reads it from the same eight committed arms: are
+the content tokens of the gold answer in the rendered pack at all? Record:
+`eval/results/poc-longmemeval-fact-coverage-r492.json` (schema
+`microglia.longmemeval-fact-coverage/1`, metric
+`longmemeval-fact-coverage@lexical-gold-coverage@committed-arm/1`), recomputed by
+`pnpm eval:longmemeval-fact-coverage -- --check --record poc-longmemeval-fact-coverage-r492` from
+the eight arm records and the derived fixture `eval/fixtures/longmemeval-fact-coverage.json` (500
+tasks; stores only sorted SHA-256 hashes of each gold answer's content tokens, never the token
+text, derived from the official release sha256 `fbad039f…` with `--derive --full-fixture`).
+
+**Coverage separates the population.** Of the 500 tasks, 390 are answerable (110 are abstention ids,
+rubric-scored preference items or answers with no content token, unscored and counted). On the fresh
+R486 baseline the `full` class (every gold token present in the pack) answers **218/244 = 89.34%**,
+`partial` 67/92 = 72.83%, `none` 29/54 = 53.70% — **gap 35.64 pp, exact two-sided Fisher
+p = 1.356e-8** — and `full` above `none` on **7/7** other arms (gaps 35.42–38.10 pp).
+
+**The answerable head errors are half fact-missing.** Among the baseline's 57 answerable head
+errors (dose 0), 24 are `full` (the fact is present and the answer is still wrong: aggregation,
+counting, temporal arithmetic), 17 `partial` and 16 `none` — **33/57 = 57.89% are not full**.
+Verdict: `coverageGradient = true`, `replicated = true`, `headFactMissing = true`,
+`coverageStructural = true`, **`dispatchRecommended = false`**: the coverage vector is
+**244/92/54 on all eight arms**, so every arm renders the same retrieval set and the arm family
+already spans read-form granularity (window, hybrid, polarity) without changing what is carried.
+No read form can add a fact the retrieval set never brought, so the next pair (CNY 5.3237) stays
+unbought until a preflight names a *retrieval-set* or *write-form* change. Zero model calls, CNY 0.

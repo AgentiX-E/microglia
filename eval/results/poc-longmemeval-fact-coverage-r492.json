@@ -1,0 +1,364 @@
+{
+  "schema": "microglia.longmemeval-fact-coverage/1",
+  "metric": "longmemeval-fact-coverage@lexical-gold-coverage@committed-arm/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-fact-coverage.json",
+    "sha256": "9ef65012eb065e0835bc031d6f59a56992d66f6c0ba57c316fba50081e76031e"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "config": {
+    "coverageGapPp": 30,
+    "coverageAlpha": 0.001,
+    "replicationArms": 7,
+    "headMissingGate": 0.5,
+    "nextPairCny": 5.3237
+  },
+  "primary": "r486-window",
+  "treatment": "r486-polarity",
+  "corpus": {
+    "tasks": 500,
+    "arms": [
+      {
+        "id": "r391-window",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+        "sha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+        "tasks": 500,
+        "correct": 386,
+        "accuracyPp": 77.2,
+        "admitted": 484,
+        "absent": 16,
+        "unscored": 110,
+        "buckets": {
+          "full": {
+            "tasks": 244,
+            "correct": 218,
+            "accuracyPp": 89.34
+          },
+          "partial": {
+            "tasks": 92,
+            "correct": 67,
+            "accuracyPp": 72.83
+          },
+          "none": {
+            "tasks": 54,
+            "correct": 29,
+            "accuracyPp": 53.7
+          }
+        },
+        "coverageGapPp": 35.64,
+        "coverageFisherP": 1.356e-8,
+        "coverageVector": "244/92/54",
+        "headErrors": {
+          "answerableErrors": 57,
+          "fullErrors": 24,
+          "partialErrors": 17,
+          "noneErrors": 16,
+          "notFullShare": 0.5789
+        }
+      },
+      {
+        "id": "r394-hybrid",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-r394.json",
+        "sha256": "08e34ea65c974349d3a904001c808c41550db49d568e6c3dbd5e669153f5fd94",
+        "tasks": 500,
+        "correct": 396,
+        "accuracyPp": 79.2,
+        "admitted": 490,
+        "absent": 10,
+        "unscored": 110,
+        "buckets": {
+          "full": {
+            "tasks": 244,
+            "correct": 221,
+            "accuracyPp": 90.57
+          },
+          "partial": {
+            "tasks": 92,
+            "correct": 70,
+            "accuracyPp": 76.09
+          },
+          "none": {
+            "tasks": 54,
+            "correct": 29,
+            "accuracyPp": 53.7
+          }
+        },
+        "coverageGapPp": 36.87,
+        "coverageFisherP": 2.409e-9,
+        "coverageVector": "244/92/54",
+        "headErrors": {
+          "answerableErrors": 53,
+          "fullErrors": 20,
+          "partialErrors": 16,
+          "noneErrors": 17,
+          "notFullShare": 0.6226
+        }
+      },
+      {
+        "id": "r395-polarity",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+        "sha256": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f",
+        "tasks": 500,
+        "correct": 401,
+        "accuracyPp": 80.2,
+        "admitted": 484,
+        "absent": 16,
+        "unscored": 110,
+        "buckets": {
+          "full": {
+            "tasks": 244,
+            "correct": 226,
+            "accuracyPp": 92.62
+          },
+          "partial": {
+            "tasks": 92,
+            "correct": 66,
+            "accuracyPp": 71.74
+          },
+          "none": {
+            "tasks": 54,
+            "correct": 30,
+            "accuracyPp": 55.56
+          }
+        },
+        "coverageGapPp": 37.06,
+        "coverageFisherP": 4.221e-10,
+        "coverageVector": "244/92/54",
+        "headErrors": {
+          "answerableErrors": 28,
+          "fullErrors": 8,
+          "partialErrors": 12,
+          "noneErrors": 8,
+          "notFullShare": 0.7143
+        }
+      },
+      {
+        "id": "r397-tail",
+        "arm": "cortex-notes-window-stem-time-polarity-tail",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-tail-r397.json",
+        "sha256": "44a945cae2ed86b644865677228d36a321c754f50042b432648f90fe7f91fbf6",
+        "tasks": 500,
+        "correct": 394,
+        "accuracyPp": 78.8,
+        "admitted": 484,
+        "absent": 16,
+        "unscored": 110,
+        "buckets": {
+          "full": {
+            "tasks": 244,
+            "correct": 222,
+            "accuracyPp": 90.98
+          },
+          "partial": {
+            "tasks": 92,
+            "correct": 66,
+            "accuracyPp": 71.74
+          },
+          "none": {
+            "tasks": 54,
+            "correct": 30,
+            "accuracyPp": 55.56
+          }
+        },
+        "coverageGapPp": 35.42,
+        "coverageFisherP": 5.848e-9,
+        "coverageVector": "244/92/54",
+        "headErrors": {
+          "answerableErrors": 54,
+          "fullErrors": 21,
+          "partialErrors": 18,
+          "noneErrors": 15,
+          "notFullShare": 0.6111
+        }
+      },
+      {
+        "id": "r407-hybrid-polarity",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-polarity-r407.json",
+        "sha256": "47a2b8e8c2b4b4f14a2bd64b4ad9edc2b2023f557719b55ab40724c3dceb3f00",
+        "tasks": 500,
+        "correct": 401,
+        "accuracyPp": 80.2,
+        "admitted": 490,
+        "absent": 10,
+        "unscored": 110,
+        "buckets": {
+          "full": {
+            "tasks": 244,
+            "correct": 224,
+            "accuracyPp": 91.8
+          },
+          "partial": {
+            "tasks": 92,
+            "correct": 69,
+            "accuracyPp": 75
+          },
+          "none": {
+            "tasks": 54,
+            "correct": 29,
+            "accuracyPp": 53.7
+          }
+        },
+        "coverageGapPp": 38.1,
+        "coverageFisherP": 3.496e-10,
+        "coverageVector": "244/92/54",
+        "headErrors": {
+          "answerableErrors": 37,
+          "fullErrors": 12,
+          "partialErrors": 11,
+          "noneErrors": 14,
+          "notFullShare": 0.6757
+        }
+      },
+      {
+        "id": "r410-validity",
+        "arm": "cortex-notes-window-stem-time-polarity-validity",
+        "record": "eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json",
+        "sha256": "4fc6cb49ca796ddcaa4e09a980cea08cf57849ac7879001709e20cdd6fcd9e81",
+        "tasks": 500,
+        "correct": 394,
+        "accuracyPp": 78.8,
+        "admitted": 484,
+        "absent": 16,
+        "unscored": 110,
+        "buckets": {
+          "full": {
+            "tasks": 244,
+            "correct": 223,
+            "accuracyPp": 91.39
+          },
+          "partial": {
+            "tasks": 92,
+            "correct": 65,
+            "accuracyPp": 70.65
+          },
+          "none": {
+            "tasks": 54,
+            "correct": 30,
+            "accuracyPp": 55.56
+          }
+        },
+        "coverageGapPp": 35.83,
+        "coverageFisherP": 3.153e-9,
+        "coverageVector": "244/92/54",
+        "headErrors": {
+          "answerableErrors": 32,
+          "fullErrors": 11,
+          "partialErrors": 13,
+          "noneErrors": 8,
+          "notFullShare": 0.6563
+        }
+      },
+      {
+        "id": "r486-window",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r486.json",
+        "sha256": "8e5a5b34009b85a2a12b012ce338b2cb0b027b1484a94f75d015d0a0b4481ba3",
+        "tasks": 500,
+        "correct": 394,
+        "accuracyPp": 78.8,
+        "admitted": 484,
+        "absent": 16,
+        "unscored": 110,
+        "buckets": {
+          "full": {
+            "tasks": 244,
+            "correct": 218,
+            "accuracyPp": 89.34
+          },
+          "partial": {
+            "tasks": 92,
+            "correct": 67,
+            "accuracyPp": 72.83
+          },
+          "none": {
+            "tasks": 54,
+            "correct": 29,
+            "accuracyPp": 53.7
+          }
+        },
+        "coverageGapPp": 35.64,
+        "coverageFisherP": 1.356e-8,
+        "coverageVector": "244/92/54",
+        "headErrors": {
+          "answerableErrors": 57,
+          "fullErrors": 24,
+          "partialErrors": 17,
+          "noneErrors": 16,
+          "notFullShare": 0.5789
+        }
+      },
+      {
+        "id": "r486-polarity",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r486.json",
+        "sha256": "5eae9d3cca351a4611ae8f6bb1b950095661afd29f5b80e78f0f5d3bac987eb9",
+        "tasks": 500,
+        "correct": 393,
+        "accuracyPp": 78.6,
+        "admitted": 484,
+        "absent": 16,
+        "unscored": 110,
+        "buckets": {
+          "full": {
+            "tasks": 244,
+            "correct": 221,
+            "accuracyPp": 90.57
+          },
+          "partial": {
+            "tasks": 92,
+            "correct": 66,
+            "accuracyPp": 71.74
+          },
+          "none": {
+            "tasks": 54,
+            "correct": 29,
+            "accuracyPp": 53.7
+          }
+        },
+        "coverageGapPp": 36.87,
+        "coverageFisherP": 2.409e-9,
+        "coverageVector": "244/92/54",
+        "headErrors": {
+          "answerableErrors": 32,
+          "fullErrors": 12,
+          "partialErrors": 12,
+          "noneErrors": 8,
+          "notFullShare": 0.625
+        }
+      }
+    ]
+  },
+  "structural": {
+    "vectors": [
+      "244/92/54"
+    ],
+    "identical": true
+  },
+  "verdict": {
+    "coverageGradient": true,
+    "replicated": true,
+    "headFactMissing": true,
+    "coverageStructural": true,
+    "dispatchRecommended": false,
+    "nextPairCny": 5.3237,
+    "reason": "full 89.34 pp vs none 53.7 pp; 33/57 head errors not full; coverage vector 244/92/54 identical across arms true; no paid arm dispatched"
+  },
+  "limitations": [
+    "The registration was amended after an exploratory tally on the same committed records: every probability is descriptive.",
+    "Coverage is lexical: the fixture stores content-token hashes, so a paraphrased answer that never repeats the gold wording counts as missing, and a coincidence can count as present.",
+    "Token hashes are a set: repetition and position are not weighted, and answers whose content tokens are all stopwords are unscored with the rest of the excluded population.",
+    "Only answerable tasks are scored (abstention ids, rubric-scored preference items and tokenless answers are unscored); coverage is a property of the retrieval set, so differences across arms are expected to be zero by construction."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}
