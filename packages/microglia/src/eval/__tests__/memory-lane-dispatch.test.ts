@@ -1581,6 +1581,70 @@ describe('memory-only evidence arms', () => {
     expect(plain.items[0]?.promptSha256).toBe(sha(renderLocomoPrompt(task, locomoPack, 'memory-only')));
   });
 
+  it('scores a rehearsal arm on its final Answer: line and replays the verdict byte for byte', () => {
+    const text = lmeFixture([lmeRow()]);
+    const arm = 'cortex-notes-window-stem-time-budget48k-rehearsal';
+    const rehearsal = '- 2023/05/19: user ordered tea.\nAnswer: tea';
+    const record = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { arm, evidence: 'memory-only', judge: true }),
+      text,
+      [{ taskId: 'q-1', answer: turn(rehearsal), judge: turn('yes'), pack: notesPack }],
+      'completed',
+    );
+    const task = longMemEvalTasks(JSON.parse(text) as unknown)[0]!;
+    expect(record.arm).toBe(arm);
+    expect(record.items[0]?.promptSha256).toBe(
+      sha(renderLongMemEvalPrompt(task, notesPack, 'memory-only', 'rehearsal')),
+    );
+    expect(record.items[0]?.judge?.promptSha256).toBe(sha(longMemEvalJudgePrompt(task, { text: 'tea' })));
+    expect(record.items[0]?.deterministicCorrect).toBe(true);
+    expect(record.items[0]?.judgeVerdict).toBe('yes');
+    expect(record.items[0]?.judgeCorrect).toBe(true);
+    expect(record.limitations.some((line) => line.startsWith('read-side rehearsal style (Chain-of-Note)'))).toBe(true);
+    expect(JSON.stringify(replayMemoryLaneDispatch(record, text))).toBe(JSON.stringify(record));
+    // a scratchpad that quotes the gold value but answers differently is scored wrong, not credited
+    const wrongFinal = buildMemoryLaneDispatchRecord(
+      specFor('longmemeval-s', text, { arm, evidence: 'memory-only' }),
+      text,
+      [{ taskId: 'q-1', answer: turn('- user ordered tea\nAnswer: coffee'), pack: notesPack }],
+      'completed',
+    );
+    expect(wrongFinal.items[0]?.parsed).toBe(true);
+    expect(wrongFinal.items[0]?.deterministicCorrect).toBe(false);
+    expect(JSON.stringify(replayMemoryLaneDispatch(wrongFinal, text))).toBe(JSON.stringify(wrongFinal));
+  });
+
+  it('sends the rehearsal prompt and judges the final answer over the loopback provider', async () => {
+    const arm = 'cortex-notes-window-stem-time-budget48k-rehearsal';
+    await withProvider(
+      (prompt) => successBody(prompt.includes('Model Response: tea') ? 'yes' : '- 2023/05/19: ordered tea.\nAnswer: tea'),
+      async (url, requests, prompts) => {
+        const record = await dispatchMemoryLane({
+          lane: 'longmemeval-s',
+          fixtureText: longMemText,
+          client: clientAt(url, PEAK),
+          now: () => PEAK,
+          model: 'deepseek-flash',
+          judge: true,
+          ceiling: { calls: 24, cny: 3 },
+          limit: 1,
+          arm: {
+            name: arm,
+            evidence: 'memory-only',
+            packFor: async () => notesPack,
+          },
+        });
+        expect(requests).toHaveLength(2);
+        expect(prompts[0]).toBe(renderLongMemEvalPrompt(longMemTasks[0]!, notesPack, 'memory-only', 'rehearsal'));
+        expect(prompts[1]).toContain('Model Response: tea');
+        expect(prompts[1]).not.toContain('ordered tea.\nAnswer: tea');
+        expect(record.items[0]?.judgeVerdict).toBe('yes');
+        expect(record.items[0]?.correct).toBe(true);
+        expect(JSON.stringify(replayMemoryLaneDispatch(record, longMemText))).toBe(JSON.stringify(record));
+      },
+    );
+  });
+
   it('refuses limitations for an arm it does not know', () => {
     expect(() => dispatchLimitations('cortex-mystery')).toThrow('unknown memory arm: cortex-mystery');
   });

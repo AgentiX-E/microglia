@@ -295,6 +295,7 @@ describe('the recall record over the committed fixtures', () => {
       'cortex-notes-window-stem-time-polarity-validity',
       'cortex-notes-window-stem-time-budget32k',
       'cortex-notes-window-stem-time-budget48k',
+      'cortex-notes-window-stem-time-budget48k-rehearsal',
     ]);
     expect(CORTEX_ARM_PRESETS.length).toBe(LEXICAL_RECALL_PRESETS.length + 6);
     expect(LEXICAL_RECALL_PRESETS.every((preset) => preset.semantic === undefined)).toBe(true);

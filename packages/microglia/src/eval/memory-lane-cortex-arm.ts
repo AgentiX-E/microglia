@@ -237,6 +237,14 @@ export type CortexArmPreset = {
  * again (`cortex-notes-window-stem-time-budget48k`: limit 48, 48,000 characters). The shadow
  * (`prereg/R500-longmemeval-budget48k-pair.md`) projected 10 `truncated -> full` conversions and a
  * net +12 `full` tasks for it at a mean pack of 46,326 characters, one and a half times the 32k arm.
+ *
+ * The R503 arm keeps the claimed 48k write side and turns on the read side: `cortex-notes-window-
+ * stem-time-budget48k-rehearsal` carries the same window unit, limit, budget, stemming and time
+ * normalisation with the `rehearsal` answer style (Chain-of-Note: a dated evidence list, then the
+ * final `Answer:` line). R502's residual ledger measured 29 of the 48k arm's 60 misses as
+ * comprehension or tokenless-answer rows the read side could at best repair (5.8 pp ceiling), and
+ * R501 found no write-side budget rung left above the gate. Nothing is written differently: the
+ * only changed bytes are the answer instruction and the answer marker.
  */
 export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
@@ -265,6 +273,7 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-window-stem-time-polarity-validity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: 'head', validityField: true },
   { name: 'cortex-notes-window-stem-time-budget32k', granularity: 'window', stemming: true, limit: 32, maxChars: 32000, evidence: 'memory-only', time: true },
   { name: 'cortex-notes-window-stem-time-budget48k', granularity: 'window', stemming: true, limit: 48, maxChars: 48000, evidence: 'memory-only', time: true },
+  { name: 'cortex-notes-window-stem-time-budget48k-rehearsal', granularity: 'window', stemming: true, limit: 48, maxChars: 48000, evidence: 'memory-only', style: 'rehearsal', time: true },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */
@@ -342,6 +351,11 @@ export function memoryArmLimitations(arm: string, fullSplit = false): readonly s
     ...(preset.validityField === true
       ? [
           'read-side validity field: every question-matching dated note of the rendered pack ends with its validity span (valid_from=..., valid_to=... or open) computed from the note timestamps of the question\'s candidate key; note order, retrieval and the retrieved notes are unchanged',
+        ]
+      : []),
+    ...(preset.style === 'rehearsal'
+      ? [
+          'read-side rehearsal style (Chain-of-Note): the answer prompt asks for a dated evidence list before the final answer and the scorer reads only the text after the last line beginning with "Answer:" (the full reply when no such line exists); ingestion, retrieval and the retrieved notes are unchanged',
         ]
       : []),
     TREATMENT_LIMITATION,

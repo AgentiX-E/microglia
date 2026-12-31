@@ -346,11 +346,31 @@ export function renderMemoryOnlyNotes(pack: MemoryLanePack): string {
  * rather than of what it remembered. The style is declared on the arm preset and recorded through
  * the arm name, so a `concise` reading is only ever compared with another `concise` reading.
  */
-export type AnswerStyle = 'plain' | 'concise';
+export type AnswerStyle = 'plain' | 'concise' | 'rehearsal';
 
 /** The sentence a `concise` prompt carries above `Answer:`; identical in both lanes and both evidence modes. */
 export const CONCISE_ANSWER_NOTE =
   'Answer with only the shortest words or phrase that answers the question, taken from the text above. Do not write a sentence or explanation.';
+
+/**
+ * The rehearsal instruction (R503): extract the dated evidence, then reason over that list.
+ *
+ * This is the paper's Chain-of-Note reading strategy (LongMemEval, Figure 13: "first extract all the
+ * relevant information, and then reason over the information to get the answer") adapted to the
+ * notes-only prompt. It adds no model call and changes no note, retrieval or pack byte: only the
+ * sentence above the answer marker and the marker itself. The prompt asks for the final answer on
+ * its own `Answer:` line so the scorer compares the answer rather than the scratchpad; a long
+ * rehearsal that happens to quote the gold value and then answers wrongly is scored wrong.
+ */
+export const REHEARSAL_ANSWER_NOTE =
+  'First write a short evidence list: for each note above that bears on the question, quote its date and the fact it states, one per line. Then reason step by step over that list: when counting, list every matching item once and count the list; when ordering events, sort them by date; when a later dated note updates an earlier value, prefer the later one. Finish with a final line that begins with "Answer:" and then only the short answer.';
+
+/** The closing marker pair a style appends below the question; identical in both lanes. */
+function answerTail(style: AnswerStyle): readonly string[] {
+  if (style === 'concise') return [CONCISE_ANSWER_NOTE, 'Answer:'];
+  if (style === 'rehearsal') return [REHEARSAL_ANSWER_NOTE, 'Answer (step by step):'];
+  return ['Answer:'];
+}
 
 export function renderLongMemEvalPrompt(
   task: LongMemEvalTask,
@@ -358,7 +378,7 @@ export function renderLongMemEvalPrompt(
   evidence: MemoryLaneEvidence = 'transcript',
   style: AnswerStyle = 'plain',
 ): string {
-  const tail = style === 'concise' ? [CONCISE_ANSWER_NOTE, 'Answer:'] : ['Answer:'];
+  const tail = answerTail(style);
   if (evidence === 'memory-only') {
     return [
       'You are answering a question about a long conversation between a user and an assistant, using only notes remembered from it.',
@@ -389,7 +409,7 @@ export function renderLocomoPrompt(
   evidence: MemoryLaneEvidence = 'transcript',
   style: AnswerStyle = 'plain',
 ): string {
-  const tail = style === 'concise' ? [CONCISE_ANSWER_NOTE, 'Answer:'] : ['Answer:'];
+  const tail = answerTail(style);
   if (evidence === 'memory-only') {
     return [
       'You are answering a question about a long conversation between two people, using only notes remembered from it.',
@@ -415,12 +435,34 @@ export function renderLocomoPrompt(
 }
 
 /**
+ * A final `Answer:` line. Bold pairs are removed from the line before matching, so `**Answer:** x`
+ * and `Answer: **x**` both read as `Answer: x` without a second pattern for each placement.
+ */
+const REHEARSAL_ANSWER_LINE = /^\s*answer\s*[:\uff1a]\s*(.*)$/i;
+
+/**
  * A reply that is empty or whitespace carries no answer; everything else is trimmed and kept.
  *
  * The protocol separates "could not parse" from "scored false", and blank output is the first.
- * No answer shape is imposed here because both lanes accept free-form text.
+ * No answer shape is imposed for `plain` and `concise` because both lanes accept free-form text.
+ * A `rehearsal` reply carries a scratchpad before its final answer, so only the text after the
+ * last line that begins with `Answer:` is scored; a reply with no such line is scored as written,
+ * so a model that ignores the format is neither dropped nor given credit for its scratchpad.
  */
-export function parseMemoryLaneCandidate(raw: string): MemoryLaneCandidate | undefined {
+export function parseMemoryLaneCandidate(
+  raw: string,
+  style: AnswerStyle = 'plain',
+): MemoryLaneCandidate | undefined {
+  if (style === 'rehearsal') {
+    const lines = raw.split(/\r?\n/);
+    for (let index = lines.length - 1; index >= 0; index -= 1) {
+      const line = lines[index]!.replace(/\*\*/g, '');
+      const match = REHEARSAL_ANSWER_LINE.exec(line);
+      if (match === null) continue;
+      const text = match[1]!.trim();
+      if (text !== '') return { text };
+    }
+  }
   const text = raw.trim();
   return text === '' ? undefined : { text };
 }

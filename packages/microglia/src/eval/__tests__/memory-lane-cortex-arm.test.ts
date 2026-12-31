@@ -170,12 +170,19 @@ describe('memory arm presets and limitations', () => {
     const transcriptConcise = memoryArmLimitations('cortex-memory-concise');
     expect(transcriptConcise).toHaveLength(4);
     expect(transcriptConcise[transcriptConcise.length - 1]).toContain('style=concise');
+    const rehearsal = memoryArmLimitations('cortex-notes-window-stem-time-budget48k-rehearsal');
+    expect(rehearsal.some((line) => line.startsWith('read-side rehearsal style (Chain-of-Note)'))).toBe(true);
+    expect(rehearsal[rehearsal.length - 1]).toBe(
+      "this arm's configuration: granularity=window retrieval=stemmed limit=48 maxChars=48000 windowChars=1600 style=rehearsal time=normalized",
+    );
     expect(() => memoryArmLimitations('cortex-unknown')).toThrow('unknown memory arm: cortex-unknown');
   });
 
   it('reads the answer style from the arm name and defaults absent or unknown arms to plain', () => {
     expect(answerStyleOf('cortex-notes-stem-window-concise')).toBe('concise');
     expect(answerStyleOf('cortex-memory-concise')).toBe('concise');
+    expect(answerStyleOf('cortex-notes-window-stem-time-budget48k-rehearsal')).toBe('rehearsal');
+    expect(answerStyleOf('cortex-notes-window-stem-time-budget48k')).toBe('plain');
     expect(answerStyleOf('cortex-memory')).toBe('plain');
     expect(answerStyleOf('cortex-notes-stem-window')).toBe('plain');
     expect(answerStyleOf('no-memory-baseline')).toBe('plain');
@@ -209,6 +216,7 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-window-stem-time-polarity-validity',
           'cortex-notes-window-stem-time-budget32k',
           'cortex-notes-window-stem-time-budget48k',
+          'cortex-notes-window-stem-time-budget48k-rehearsal',
     ]);
     expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
       weight: 0.5,

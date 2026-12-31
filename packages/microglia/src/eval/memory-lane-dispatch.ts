@@ -619,7 +619,7 @@ function lmeItem(
   style: AnswerStyle,
 ): DispatchItemRecord {
   const promptSha256 = sha256Hex(renderLongMemEvalPrompt(task, pack ?? EMPTY_PACK, evidence, style));
-  const candidate = parseMemoryLaneCandidate(raw.answer.reply);
+  const candidate = parseMemoryLaneCandidate(raw.answer.reply, style);
   const parsed = candidate !== undefined;
   const deterministicCorrect = candidate !== undefined && longMemEvalDeterministicCheck(task, candidate);
   let judgeRecord: (DispatchTurnInput & { readonly promptSha256: string }) | undefined;
@@ -715,7 +715,7 @@ function locomoItem(
     throw new RangeError(`dispatch item ${task.id}: locomo10 takes no judge turn`);
   }
   const promptSha256 = sha256Hex(renderLocomoPrompt(task, pack ?? EMPTY_PACK, evidence, style));
-  const candidate = parseMemoryLaneCandidate(raw.answer.reply);
+  const candidate = parseMemoryLaneCandidate(raw.answer.reply, style);
   const parsed = candidate !== undefined;
   let rescueRecord: DispatchRescueRecord | undefined;
   let outcome: DispatchRescueOutcome = 'outside';
@@ -1232,7 +1232,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
       break;
     }
     const answer = turnOf(before, options.client.usage, reply, bandOf(options.now()));
-    const candidate = parseMemoryLaneCandidate(reply.text);
+    const candidate = parseMemoryLaneCandidate(reply.text, style);
     let checkTurn: DispatchTurnInput | undefined;
     let rescueTurn: DispatchTurnInput | undefined;
     if (readPolicy === 'premise-rescue') {
@@ -1391,7 +1391,7 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
         }
         answered.push({
           answer: turnFromReply(landed.reply, landed.band),
-          candidate: parseMemoryLaneCandidate(landed.reply.text),
+          candidate: parseMemoryLaneCandidate(landed.reply.text, style),
         });
       }
       const judgePlans: { readonly index: number; readonly prompt: string }[] = [];

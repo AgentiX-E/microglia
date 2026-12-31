@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   CONCISE_ANSWER_NOTE,
+  REHEARSAL_ANSWER_NOTE,
   LOCOMO_CATEGORIES,
   LOCOMO_CORRECT_THRESHOLD,
   LOCOMO_LANE,
@@ -346,6 +347,52 @@ describe('prompt rendering and reply parsing', () => {
     expect(parseMemoryLaneCandidate(' \n\t')).toBeUndefined();
     expect(parseMemoryLaneCandidate('  hello world \n')).toEqual({ text: 'hello world' });
     expect(parseMemoryLaneCandidate('line one\nline two')).toEqual({ text: 'line one\nline two' });
+  });
+
+  it('adds the rehearsal note above the step-by-step marker in both lanes and both evidence modes', () => {
+    const notes = { rendered: '- [2023/05/24] (s1) user: I visited Lisbon on 3 May 2023.', ids: ['k1'] };
+    const task = longMemTasks[0]!;
+    const loco = locomo[0]!;
+    for (const prompt of [
+      renderLongMemEvalPrompt(task, notes, 'transcript', 'rehearsal'),
+      renderLongMemEvalPrompt(task, notes, 'memory-only', 'rehearsal'),
+      renderLocomoPrompt(loco, notes, 'transcript', 'rehearsal'),
+      renderLocomoPrompt(loco, notes, 'memory-only', 'rehearsal'),
+    ]) {
+      expect(prompt.endsWith(`\n${REHEARSAL_ANSWER_NOTE}\nAnswer (step by step):`)).toBe(true);
+      expect(prompt).toContain('quote its date and the fact it states');
+    }
+    // plain and concise tails are unchanged by the new style
+    expect(renderLongMemEvalPrompt(task, notes, 'memory-only')).toContain('\nAnswer:');
+    expect(renderLongMemEvalPrompt(task, notes, 'memory-only', 'concise')).toContain(
+      `\n${CONCISE_ANSWER_NOTE}\nAnswer:`,
+    );
+  });
+
+  it('scores only the final Answer: line of a rehearsal reply', () => {
+    const reply = [
+      '- 3 May 2023: visited Lisbon',
+      '- 9 May 2023: left Lisbon',
+      'There are two dated items, so the count is 2.',
+      'Answer: 2',
+    ].join('\n');
+    expect(parseMemoryLaneCandidate(reply, 'rehearsal')).toEqual({ text: '2' });
+    // the scratchpad is not credited: the gold value in the list is not the final answer
+    expect(parseMemoryLaneCandidate('- 18 days\nAnswer: 19', 'rehearsal')).toEqual({ text: '19' });
+    // last marker wins and bold markdown around the label and value is stripped
+    expect(parseMemoryLaneCandidate('Answer: first\n**Answer:** **Lisbon**', 'rehearsal')).toEqual({
+      text: 'Lisbon',
+    });
+    // a full-width colon is accepted
+    expect(parseMemoryLaneCandidate('note\nanswer\uff1aParis', 'rehearsal')).toEqual({ text: 'Paris' });
+    // no marker falls back to the whole reply rather than dropping the answer
+    expect(parseMemoryLaneCandidate('  Lisbon in May  ', 'rehearsal')).toEqual({ text: 'Lisbon in May' });
+    expect(parseMemoryLaneCandidate(' \n ', 'rehearsal')).toBeUndefined();
+    // an empty marker value is skipped in favour of an earlier non-empty one
+    expect(parseMemoryLaneCandidate('Answer: real\nAnswer:   ', 'rehearsal')).toEqual({ text: 'real' });
+    expect(parseMemoryLaneCandidate('Answer:', 'rehearsal')).toEqual({ text: 'Answer:' });
+    // plain keeps the whole reply even when it has an Answer: line
+    expect(parseMemoryLaneCandidate(reply)).toEqual({ text: reply });
   });
 });
 
