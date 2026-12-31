@@ -1,0 +1,284 @@
+{
+  "schema": "microglia.longmemeval-error-audit/1",
+  "metric": "longmemeval-error-audit@claimed-arm-error-anatomy@committed-arm/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-error-audit.json",
+    "sha256": "b7151bd12484c276b691693f74c61130dd9da9b4631d11124f99593b4f4e483f"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "config": {
+    "tailShareGate": 0.01,
+    "harmRateLimit": 0.05,
+    "tailHarmedMinimum": 1,
+    "deltaFloorPp": 0
+  },
+  "judge": {
+    "cap": 512,
+    "arms": [
+      {
+        "id": "r391-window",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+        "sha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+        "tasks": 500,
+        "yes": 386,
+        "no": 103,
+        "unparsed": 11,
+        "answerUnparsed": 1,
+        "judgeTail": 10,
+        "tailAtCap": true,
+        "tailShare": 0.02,
+        "accuracyPp": 77.2,
+        "accuracyWithTailYesPp": 79.2
+      },
+      {
+        "id": "r394-hybrid",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-r394.json",
+        "sha256": "08e34ea65c974349d3a904001c808c41550db49d568e6c3dbd5e669153f5fd94",
+        "tasks": 500,
+        "yes": 396,
+        "no": 99,
+        "unparsed": 5,
+        "answerUnparsed": 1,
+        "judgeTail": 4,
+        "tailAtCap": true,
+        "tailShare": 0.008,
+        "accuracyPp": 79.2,
+        "accuracyWithTailYesPp": 80
+      },
+      {
+        "id": "r395-polarity",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+        "sha256": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f",
+        "tasks": 500,
+        "yes": 401,
+        "no": 91,
+        "unparsed": 8,
+        "answerUnparsed": 2,
+        "judgeTail": 6,
+        "tailAtCap": true,
+        "tailShare": 0.012,
+        "accuracyPp": 80.2,
+        "accuracyWithTailYesPp": 81.4
+      },
+      {
+        "id": "r397-tail",
+        "arm": "cortex-notes-window-stem-time-polarity-tail",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-tail-r397.json",
+        "sha256": "44a945cae2ed86b644865677228d36a321c754f50042b432648f90fe7f91fbf6",
+        "tasks": 500,
+        "yes": 394,
+        "no": 102,
+        "unparsed": 4,
+        "answerUnparsed": 1,
+        "judgeTail": 3,
+        "tailAtCap": true,
+        "tailShare": 0.006,
+        "accuracyPp": 78.8,
+        "accuracyWithTailYesPp": 79.4
+      },
+      {
+        "id": "r407-hybrid-polarity",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-polarity-r407.json",
+        "sha256": "47a2b8e8c2b4b4f14a2bd64b4ad9edc2b2023f557719b55ab40724c3dceb3f00",
+        "tasks": 500,
+        "yes": 401,
+        "no": 93,
+        "unparsed": 6,
+        "answerUnparsed": 1,
+        "judgeTail": 5,
+        "tailAtCap": true,
+        "tailShare": 0.01,
+        "accuracyPp": 80.2,
+        "accuracyWithTailYesPp": 81.2
+      },
+      {
+        "id": "r410-validity",
+        "arm": "cortex-notes-window-stem-time-polarity-validity",
+        "record": "eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json",
+        "sha256": "4fc6cb49ca796ddcaa4e09a980cea08cf57849ac7879001709e20cdd6fcd9e81",
+        "tasks": 500,
+        "yes": 394,
+        "no": 97,
+        "unparsed": 9,
+        "answerUnparsed": 3,
+        "judgeTail": 6,
+        "tailAtCap": true,
+        "tailShare": 0.012,
+        "accuracyPp": 78.8,
+        "accuracyWithTailYesPp": 80
+      },
+      {
+        "id": "r486-window",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r486.json",
+        "sha256": "8e5a5b34009b85a2a12b012ce338b2cb0b027b1484a94f75d015d0a0b4481ba3",
+        "tasks": 500,
+        "yes": 394,
+        "no": 103,
+        "unparsed": 3,
+        "answerUnparsed": 0,
+        "judgeTail": 3,
+        "tailAtCap": true,
+        "tailShare": 0.006,
+        "accuracyPp": 78.8,
+        "accuracyWithTailYesPp": 79.4
+      },
+      {
+        "id": "r486-polarity",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r486.json",
+        "sha256": "5eae9d3cca351a4611ae8f6bb1b950095661afd29f5b80e78f0f5d3bac987eb9",
+        "tasks": 500,
+        "yes": 393,
+        "no": 100,
+        "unparsed": 7,
+        "answerUnparsed": 3,
+        "judgeTail": 4,
+        "tailAtCap": true,
+        "tailShare": 0.008,
+        "accuracyPp": 78.6,
+        "accuracyWithTailYesPp": 79.4
+      },
+      {
+        "id": "r496-window",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r496.json",
+        "sha256": "9984cb1a6b074cbcac69b2ecabab55a6606cb9349113c5388a46370e20a77c1e",
+        "tasks": 500,
+        "yes": 396,
+        "no": 102,
+        "unparsed": 2,
+        "answerUnparsed": 1,
+        "judgeTail": 1,
+        "tailAtCap": true,
+        "tailShare": 0.002,
+        "accuracyPp": 79.2,
+        "accuracyWithTailYesPp": 79.4
+      },
+      {
+        "id": "r496-budget32k",
+        "arm": "cortex-notes-window-stem-time-budget32k",
+        "record": "eval/results/poc-memory-lane-full-lme-window-budget32k-r496.json",
+        "sha256": "697f2332894babdebedf4b072569903ff865952914b66385fb664b4d9ec2b626",
+        "tasks": 500,
+        "yes": 415,
+        "no": 78,
+        "unparsed": 7,
+        "answerUnparsed": 0,
+        "judgeTail": 7,
+        "tailAtCap": true,
+        "tailShare": 0.014,
+        "accuracyPp": 83,
+        "accuracyWithTailYesPp": 84.4
+      }
+    ],
+    "totals": {
+      "arms": 10,
+      "tasks": 5000,
+      "yes": 3970,
+      "no": 968,
+      "unparsed": 62,
+      "answerUnparsed": 13,
+      "judgeTail": 49,
+      "tailShare": 0.0098
+    }
+  },
+  "pair": {
+    "primary": "r496-window",
+    "treatment": "r496-budget32k",
+    "baselineCorrect": 396,
+    "treatmentCorrect": 415,
+    "gains": 33,
+    "losses": 14,
+    "net": 19,
+    "deltaPp": 3.8,
+    "harmRate": 0.0354,
+    "gainRate": 0.3173,
+    "lossesWithJudgeTail": 3,
+    "gainsWithJudgeTail": 0,
+    "gainsByType": {
+      "knowledge-update": 5,
+      "multi-session": 16,
+      "single-session-preference": 4,
+      "temporal-reasoning": 8
+    },
+    "lossesByType": {
+      "knowledge-update": 1,
+      "multi-session": 2,
+      "single-session-assistant": 1,
+      "single-session-preference": 3,
+      "single-session-user": 3,
+      "temporal-reasoning": 4
+    },
+    "gainsByBaseClass": {
+      "full": 11,
+      "numeric": 6,
+      "truncated": 5,
+      "unretGold": 1,
+      "unscored": 10
+    },
+    "lossesByBaseClass": {
+      "full": 5,
+      "truncated": 2,
+      "unscored": 7
+    },
+    "deltaMinPp": 3.6,
+    "deltaMaxPp": 5.2
+  },
+  "residual": {
+    "errors": 85,
+    "judgeTail": 7,
+    "adjudicated": 78,
+    "byClass": {
+      "full": 24,
+      "numeric": 12,
+      "truncated": 18,
+      "unretGold": 2,
+      "unretOther": 1,
+      "unscored": 28
+    },
+    "byType": {
+      "knowledge-update": 8,
+      "multi-session": 39,
+      "single-session-assistant": 1,
+      "single-session-preference": 12,
+      "single-session-user": 3,
+      "temporal-reasoning": 22
+    },
+    "tailByType": {
+      "single-session-assistant": 1,
+      "single-session-preference": 6
+    }
+  },
+  "verdict": {
+    "tailExists": true,
+    "tailAtCap": true,
+    "tailMaterial": true,
+    "tailHarmedPair": true,
+    "harmSparse": true,
+    "deltaStaysPositive": true,
+    "repairRecommended": true,
+    "dispatchRecommended": false,
+    "reason": "judge tail 7/500 (0.014) in r496-budget32k, 49/5000 across 10 arms, at cap true; pair r496-window -> r496-budget32k: 396 -> 415 (3.8 pp), gains 33 losses 14 (harm 0.0354 of baseline-correct, gain 0.3173 of baseline-wrong), 3 losses are judge tail, delta bounds 3.6..5.2 pp; no paid arm dispatched"
+  },
+  "limitations": [
+    "The registration was written before the record was built; the thresholds and every flag are descriptive counts, not a probability claim.",
+    "A judge-tail item is one whose candidate parsed and whose judge reply was `unparsed`; the tail bound assumes such an item could have been `yes` and does not re-ask the judge.",
+    "The delta bounds resolve the tail in the worst and best direction for the treatment; they do not change the recorded verdict or the stored pair.",
+    "Answer-unparsed items (candidate reply did not parse, judge never called) are not part of the tail and are counted wrong, as the harness records them.",
+    "Pack character lengths are the rendered pack lengths stored in the pair records; they are reported by type only as counts, not as effect estimates.",
+    "The ten arms share one fixture, one model and one judge prompt; nothing here speaks to another lane or another judge."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

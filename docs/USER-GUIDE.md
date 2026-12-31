@@ -13941,3 +13941,42 @@ budget twin `cortex-notes-window-stem-time-budget32k` (ceiling CNY 5.40; `limit`
 Read the pair table with `pnpm eval:longmemeval-budget-confirm -- --record
 poc-longmemeval-budget-confirm-r496 --write`; the record rebuilds byte-for-byte from the two arm
 records and the fixture.
+
+## 53. Why is the claimed arm's accuracy a lower bound? Reading the judge tail and the harm ledger (R498, CNY 0)
+
+```bash
+pnpm eval:longmemeval-error-audit -- --check --record poc-longmemeval-error-audit-r498
+```
+
+The judge call runs the endpoint's default thinking mode inside a 512-token completion allowance.
+On a small share of items the thinking block spends the whole allowance and the reply is empty;
+that verdict is stored `unparsed` and scored wrong. R498 counts that tail across the ten committed
+500-task arms and pairs it with the harm side of the R496 budget pair.
+
+| Arm | Correct | Judge tail | With tail = yes |
+|---|---:|---:|---:|
+| r391-window | 386/500 | 10 | 79.2% |
+| r394-hybrid | 396/500 | 4 | 80.0% |
+| r395-polarity | 401/500 | 6 | 81.4% |
+| r397-tail | 394/500 | 3 | 79.4% |
+| r407-hybrid-polarity | 401/500 | 5 | 81.2% |
+| r410-validity | 394/500 | 6 | 80.0% |
+| r486-window | 394/500 | 3 | 79.4% |
+| r486-polarity | 393/500 | 4 | 79.4% |
+| r496-window (fresh baseline) | 396/500 | 1 | 79.4% |
+| r496-budget32k (claimed) | 415/500 | 7 | **84.4%** |
+
+- **Tail:** 49/5,000 arm-tasks (0.98%) are judge-tail items, all empty replies at exactly 512
+  completion tokens; 13 more unparsed items are answer-unparsed (no judge call).
+- **Pair harm:** the budget arm gained 33 (31.73% of baseline-wrong) and lost 14 (3.54% of
+  baseline-correct); 3 of the losses are judge-tail items. Losses fall on `unscored` 7, `full` 5,
+  `truncated` 2; by type temporal-reasoning 4, preference 3, single-session-user 3, multi-session 2,
+  knowledge-update 1, single-session-assistant 1.
+- **Bounds:** with every tail resolved in the worst and best direction the pair delta stays
+  **+3.6 .. +5.2 pp** (recorded +3.8 pp).
+- **Verdict:** all gates true; the repair (re-judging the tail items with the judge's thinking
+  disabled or the allowance raised by the thinking headroom) is registered as R499.
+
+The record rebuilds byte-for-byte from `eval/fixtures/longmemeval-error-audit.json` and the ten
+committed records; `pnpm eval:longmemeval-error-audit -- --record
+poc-longmemeval-error-audit-r498 --write` regenerates it.

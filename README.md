@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 340 | 156,767 | 63, each with a written reason |
+| `eval` | 341 | 157,183 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2098,6 +2098,38 @@ embedding. Record `eval/results/poc-longmemeval-budget-confirm-r496.json`, regis
 `prereg/R496-longmemeval-budget-pair.md`, fixture `eval/fixtures/longmemeval-budget-confirm.json`.
 All five gates pass and the registered rule **claims the budget arm**: the product default for this
 lane moves to `cortex-notes-window-stem-time-budget32k`, and the board row quotes this fresh pair.
+
+
+**What are the 85 errors of the claimed arm made of — and how much of the pair is a judge artifact? (R498, zero-call).**
+`prereg/R498-longmemeval-error-audit.md` fixed seven gates before the record was built; the record
+is `eval/results/poc-longmemeval-error-audit-r498.json` over the ten committed 500-task records
+(the eight R493 arms plus the R496 pair) and the R493 locus fixture. Two findings:
+- **The judge tail.** Every judge call ran the model with the endpoint's default thinking mode and a
+  512-token completion allowance; on **49 of 5,000 arm-tasks** (plus 13 answer-unparsed items where
+  the candidate never parsed) the reply arrived empty at exactly 512 completion tokens, so
+  `parseJudgeVerdict` stored `unparsed` and the harness stored `correct: false`. Per arm it is 10,
+  4, 6, 3, 5, 6, 3, 4, 1 and **7**; the claimed arm's **7/500 = 1.4%** is the largest share, so the
+  stored 415/500 = 83.0% is a lower bound: with the tail resolved to `yes` it reads **422/500 =
+  84.4%**. Ten-arm total 49/5,000 = 0.98%, all empty replies at the cap.
+- **The harm ledger.** The same budget that gained 33 tasks lost 14: `harmRate` **14/396 = 3.54%**
+  of baseline-correct tasks against `gainRate` **33/104 = 31.73%** of baseline-wrong tasks.
+  Gains by type: multi-session 16, temporal-reasoning 8, knowledge-update 5, preference 4; losses
+  by type: temporal-reasoning 4, preference 3, single-session-user 3, multi-session 2,
+  knowledge-update 1, single-session-assistant 1. Losses by baseline class: `full` 5, `unscored`
+  7, `truncated` 2; gains by baseline class: `full` 11, `numeric` 6, `truncated` 5, `unscored` 10,
+  `unretGold` 1. **3 of the 14 losses are judge-tail items**, not answer errors.
+- **Bounds and residual.** Resolving the pair's one baseline tail and seven treatment tails in
+  every extreme direction leaves the delta in **+3.6 .. +5.2 pp** (recorded +3.8 pp), still
+  positive. The claimed arm's 85 errors are 7 judge tail + 78 adjudicated: `full` 24, `unscored`
+  28, `truncated` 18, `numeric` 12, `unretGold` 2, `unretOther` 1; the 7 tail items are 6
+  single-session-preference and 1 single-session-assistant.
+- **Verdict.** `tailExists`, `tailAtCap`, `tailMaterial`, `tailHarmedPair`, `harmSparse`,
+  `deltaStaysPositive` and `repairRecommended` all true; `dispatchRecommended` false (no paid arm
+  bought by R498). The next paid step is a re-judge of the tail items under a corrected judge
+  allowance (thinking off or the 512-token cap raised by the thinking headroom), pre-registered as
+  R499. Record `eval/results/poc-longmemeval-error-audit-r498.json`, registration
+  `prereg/R498-longmemeval-error-audit.md`, fixture `eval/fixtures/longmemeval-error-audit.json`,
+  zero calls, CNY 0.
 
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.

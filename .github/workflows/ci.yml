@@ -1749,6 +1749,7 @@ jobs:
           pnpm eval:longmemeval-budget-arm -- --check --record poc-longmemeval-budget-arm-r495
           pnpm eval:longmemeval-residuals -- --check --record poc-longmemeval-residuals-r497
           pnpm eval:longmemeval-budget-confirm -- --check --record poc-longmemeval-budget-confirm-r496
+          pnpm eval:longmemeval-error-audit -- --check --record poc-longmemeval-error-audit-r498
           pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490
 
       - name: CPU scale and latency

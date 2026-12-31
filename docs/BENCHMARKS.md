@@ -4752,3 +4752,35 @@ CNY 3.10 and 5.40 (1,100 calls each; CNY 8.50 / 2,200 calls for the pair). The t
 Record `eval/results/poc-longmemeval-budget-confirm-r496.json`, fixture
 `eval/fixtures/longmemeval-budget-confirm.json`, zero-call readback (`pnpm
 eval:longmemeval-budget-confirm -- --check --record poc-longmemeval-budget-confirm-r496`).
+
+### R498: the judge tail and the harm ledger of the claimed arm (CNY 0)
+
+`prereg/R498-longmemeval-error-audit.md` fixed seven gates before the record was built. The record
+reads the ten committed 500-task LongMemEval-S records (the eight R493 arms plus the R496 fresh
+pair) and the R493 locus fixture, at zero calls.
+
+- **The judge tail.** Every judge call ran the model with the endpoint's default thinking mode and
+  a 512-token completion allowance. On **49 of 5,000 arm-tasks** the thinking block consumed the
+  whole allowance and the reply arrived empty; `parseJudgeVerdict` read it as `unparsed` and the
+  harness stored `correct: false`. Per arm: 10, 4, 6, 3, 5, 6, 3, 4, 1 and **7** (the claimed
+  `r496-budget32k` arm); 13 further unparsed items are answer-unparsed (candidate never parsed, no
+  judge call). All 49 tails are empty replies at exactly 512 completion tokens. The claimed arm's
+  **7/500 = 1.4%** is the largest share: its 415/500 = 83.0% is a lower bound, **422/500 = 84.4%**
+  if the tail resolved to `yes`.
+- **The harm ledger of the R496 pair.** 33 gains (31.73% of the 104 baseline-wrong tasks) against
+  14 losses (3.54% of the 396 baseline-correct tasks); net +19. Gains by type: multi-session 16,
+  temporal-reasoning 8, knowledge-update 5, preference 4; losses by type: temporal-reasoning 4,
+  preference 3, single-session-user 3, multi-session 2, knowledge-update 1, single-session-assistant 1.
+  Losses by baseline class: `full` 5, `unscored` 7, `truncated` 2. **3 of the 14 losses are
+  judge-tail items**.
+- **Bounds and residual.** Resolving the pair's 1 baseline tail and 7 treatment tails in every
+  extreme direction leaves the delta in **+3.6 .. +5.2 pp** (recorded +3.8 pp). The claimed arm's
+  85 errors are **7 judge tail + 78 adjudicated** (`full` 24, `unscored` 28, `truncated` 18,
+  `numeric` 12, `unretGold` 2, `unretOther` 1); the 7 tail items are 6 single-session-preference and
+  1 single-session-assistant.
+- **Verdict.** All seven flags true, `repairRecommended` true, `dispatchRecommended` false. The
+  next paid step is a re-judge of the tail items under a corrected judge allowance (R499).
+
+Record `eval/results/poc-longmemeval-error-audit-r498.json`, fixture
+`eval/fixtures/longmemeval-error-audit.json`, zero-call readback (`pnpm
+eval:longmemeval-error-audit -- --check --record poc-longmemeval-error-audit-r498`).
