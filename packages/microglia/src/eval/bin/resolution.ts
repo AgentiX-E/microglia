@@ -88,10 +88,16 @@ for (const file of files) {
   // `arm`. Scanning it would both double-count those runs and count every cell as a published row
   // with no paired sample size, so V69 calls them dropped. It is skipped by name for the same
   // reason as the projections.
+  // The R490 LongMemEval submission pack (`microglia.longmemeval-submission/1`) is a third such
+  // projection: its eight `arms` are the committed LongMemEval-S passes the memory-lane records
+  // already scanned here carry, listed with absolute accuracy and bills rather than paired
+  // discordant counts, so scanning it would count each of them a second time and V69 would call
+  // all eight dropped published rows. It is skipped by schema for that reason.
   if (
     parsed.schema === 'microglia.public-matrix/1'
     || parsed.schema === 'microglia.alfworld-submission/1'
     || parsed.schema === 'microglia.alfworld-negative-effect/1'
+    || parsed.schema === 'microglia.longmemeval-submission/1'
   ) {
     continue;
   }
