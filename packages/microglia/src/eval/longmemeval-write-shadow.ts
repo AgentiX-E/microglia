@@ -347,18 +347,19 @@ export async function shadowTaskRow(
   const pack = renderPackHits(hits, config.maxChars);
   await memory.close();
   const scored = !(task.abstention || task.type === 'single-session-preference' || task.tokens.length === 0);
-  const counts: number[] = [0, 0, 0, 0, 0, 0];
+  let counts: WriteShadowCounts = [0, 0, 0, 0, 0, 0];
   if (scored) {
     const present = new Set(contentTokens(pack.rendered).map(tokenHash));
+    const tally = emptyTokenClasses();
     for (const token of task.tokens) {
-      const tokenClass = classifyToken(token, present, pack.rendered, task.answerSessions);
-      counts[LME_LOCUS_TOKEN_CLASSES.indexOf(tokenClass)] += 1;
+      tally[classifyToken(token, present, pack.rendered, task.answerSessions)] += 1;
     }
+    counts = [tally.present, tally.truncated, tally.unretGold, tally.unretOther, tally.computed, tally.numeric];
   }
   return {
     id: task.id,
     scored,
-    counts: counts as unknown as WriteShadowCounts,
+    counts,
     chars: pack.rendered.length,
     hits: hits.length,
     units: pack.ids.length,
