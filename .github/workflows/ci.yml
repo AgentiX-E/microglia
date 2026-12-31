@@ -1742,6 +1742,7 @@ jobs:
           pnpm eval:longmemeval-preflight -- --check --record poc-longmemeval-preflight-r485
           pnpm eval:longmemeval-confirm -- --check --record poc-longmemeval-confirm-r486
           pnpm eval:longmemeval-read-admission -- --check --record poc-longmemeval-read-admission-r488
+          pnpm eval:longmemeval-interference -- --check --record poc-longmemeval-interference-r491
           pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490
 
       - name: CPU scale and latency

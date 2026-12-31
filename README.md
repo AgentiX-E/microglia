@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 333 | 153,196 | 63, each with a written reason |
+| `eval` | 334 | 153,564 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -1971,6 +1971,17 @@ registration `prereg/R488-longmemeval-read-admission.md`, zero calls, CNY 0.
 The lane's public pack is `eval/results/poc-longmemeval-submission-r490.json` (Harness Card over all
 eight committed arms, `officialSubmission: false`, `claimed: false`) plus the Hugging Face dataset card
 of the derived task metadata at `submission/longmemeval-s/README.md`; both recompute at CNY 0.
+
+**Is the right memory buried, or on top and unused? (R491, zero-call).** The interference dose `k` —
+bullets before the first bullet carrying the gold session marker — reads out on the eight committed
+500-task LongMemEval-S arms. Fresh baseline: 366/440 (83.18%) at `k = 0` against 27/44 (61.36%) at
+`k >= 1` (21.82 pp, exact Fisher p = 0.001044; same sign on 6/7 other arms) — yet **74 of its 91
+read-side errors (81.32%) are at `k = 0`**, and 67 of those 74 are answerable items. Ordering is not
+causal: the fresh polarity arm pushes the gold session later by construction and answers `k >= 1`
+at 176/223 (78.92%) against the baseline's 27/44 (61.36%), +17.56 pp, Fisher p = 0.019365. Verdict
+`k0Dominant`, `doseGradient`, `replicated`, `orderingNotCausal` all true, **`dispatchRecommended =
+false`** (next pair CNY 5.3237 unbought). Record `eval/results/poc-longmemeval-interference-r491.json`,
+registration `prereg/R491-longmemeval-interference.md`, zero calls, CNY 0.
 
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.

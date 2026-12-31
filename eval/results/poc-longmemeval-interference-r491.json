@@ -1,0 +1,581 @@
+{
+  "schema": "microglia.longmemeval-interference/1",
+  "metric": "longmemeval-interference@interference-dose@committed-arm/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-read-admission.json",
+    "sha256": "48fd9bae9642f444332b5e439376833577ada039ca87606a77f44f4fba7da4e5"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "config": {
+    "k0ShareGate": 0.7,
+    "doseGapPp": 10,
+    "doseAlpha": 0.01,
+    "replicationArms": 5,
+    "orderCausalGapPp": 10,
+    "orderCausalAlpha": 0.05,
+    "nextPairCny": 5.3237
+  },
+  "primary": "r486-window",
+  "treatment": "r486-polarity",
+  "corpus": {
+    "tasks": 500,
+    "arms": [
+      {
+        "id": "r391-window",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+        "sha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+        "tasks": 500,
+        "correct": 386,
+        "accuracyPp": 77.2,
+        "admitted": 484,
+        "absent": 16,
+        "head": {
+          "tasks": 440,
+          "correct": 363,
+          "accuracyPp": 82.5
+        },
+        "later": {
+          "tasks": 44,
+          "correct": 22,
+          "accuracyPp": 50
+        },
+        "doseGapPp": 32.5,
+        "doseFisherP": 0.000004,
+        "readSideErrors": 99,
+        "headErrors": 77,
+        "laterErrors": 22,
+        "headShareOfReadSide": 0.7778,
+        "headErrorClasses": {
+          "abstention": 4,
+          "preference": 5,
+          "answerable": 68
+        },
+        "dose": [
+          {
+            "bucket": "0",
+            "tasks": 440,
+            "correct": 363,
+            "accuracyPp": 82.5
+          },
+          {
+            "bucket": "1",
+            "tasks": 18,
+            "correct": 10,
+            "accuracyPp": 55.56
+          },
+          {
+            "bucket": "2",
+            "tasks": 11,
+            "correct": 5,
+            "accuracyPp": 45.45
+          },
+          {
+            "bucket": "3-5",
+            "tasks": 11,
+            "correct": 5,
+            "accuracyPp": 45.45
+          },
+          {
+            "bucket": "6+",
+            "tasks": 4,
+            "correct": 2,
+            "accuracyPp": 50
+          }
+        ]
+      },
+      {
+        "id": "r394-hybrid",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-r394.json",
+        "sha256": "08e34ea65c974349d3a904001c808c41550db49d568e6c3dbd5e669153f5fd94",
+        "tasks": 500,
+        "correct": 396,
+        "accuracyPp": 79.2,
+        "admitted": 490,
+        "absent": 10,
+        "head": {
+          "tasks": 450,
+          "correct": 374,
+          "accuracyPp": 83.11
+        },
+        "later": {
+          "tasks": 40,
+          "correct": 22,
+          "accuracyPp": 55
+        },
+        "doseGapPp": 28.11,
+        "doseFisherP": 0.000084,
+        "readSideErrors": 94,
+        "headErrors": 76,
+        "laterErrors": 18,
+        "headShareOfReadSide": 0.8085,
+        "headErrorClasses": {
+          "abstention": 5,
+          "preference": 4,
+          "answerable": 67
+        },
+        "dose": [
+          {
+            "bucket": "0",
+            "tasks": 450,
+            "correct": 374,
+            "accuracyPp": 83.11
+          },
+          {
+            "bucket": "1",
+            "tasks": 13,
+            "correct": 10,
+            "accuracyPp": 76.92
+          },
+          {
+            "bucket": "2",
+            "tasks": 10,
+            "correct": 4,
+            "accuracyPp": 40
+          },
+          {
+            "bucket": "3-5",
+            "tasks": 12,
+            "correct": 6,
+            "accuracyPp": 50
+          },
+          {
+            "bucket": "6+",
+            "tasks": 5,
+            "correct": 2,
+            "accuracyPp": 40
+          }
+        ]
+      },
+      {
+        "id": "r395-polarity",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+        "sha256": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f",
+        "tasks": 500,
+        "correct": 401,
+        "accuracyPp": 80.2,
+        "admitted": 484,
+        "absent": 16,
+        "head": {
+          "tasks": 260,
+          "correct": 219,
+          "accuracyPp": 84.23
+        },
+        "later": {
+          "tasks": 224,
+          "correct": 181,
+          "accuracyPp": 80.8
+        },
+        "doseGapPp": 3.43,
+        "doseFisherP": 0.33746,
+        "readSideErrors": 84,
+        "headErrors": 41,
+        "laterErrors": 43,
+        "headShareOfReadSide": 0.4881,
+        "headErrorClasses": {
+          "abstention": 2,
+          "preference": 2,
+          "answerable": 37
+        },
+        "dose": [
+          {
+            "bucket": "0",
+            "tasks": 260,
+            "correct": 219,
+            "accuracyPp": 84.23
+          },
+          {
+            "bucket": "1",
+            "tasks": 76,
+            "correct": 62,
+            "accuracyPp": 81.58
+          },
+          {
+            "bucket": "2",
+            "tasks": 36,
+            "correct": 32,
+            "accuracyPp": 88.89
+          },
+          {
+            "bucket": "3-5",
+            "tasks": 104,
+            "correct": 82,
+            "accuracyPp": 78.85
+          },
+          {
+            "bucket": "6+",
+            "tasks": 8,
+            "correct": 5,
+            "accuracyPp": 62.5
+          }
+        ]
+      },
+      {
+        "id": "r397-tail",
+        "arm": "cortex-notes-window-stem-time-polarity-tail",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-tail-r397.json",
+        "sha256": "44a945cae2ed86b644865677228d36a321c754f50042b432648f90fe7f91fbf6",
+        "tasks": 500,
+        "correct": 394,
+        "accuracyPp": 78.8,
+        "admitted": 484,
+        "absent": 16,
+        "head": {
+          "tasks": 440,
+          "correct": 366,
+          "accuracyPp": 83.18
+        },
+        "later": {
+          "tasks": 44,
+          "correct": 27,
+          "accuracyPp": 61.36
+        },
+        "doseGapPp": 21.82,
+        "doseFisherP": 0.001044,
+        "readSideErrors": 91,
+        "headErrors": 74,
+        "laterErrors": 17,
+        "headShareOfReadSide": 0.8132,
+        "headErrorClasses": {
+          "abstention": 4,
+          "preference": 7,
+          "answerable": 63
+        },
+        "dose": [
+          {
+            "bucket": "0",
+            "tasks": 440,
+            "correct": 366,
+            "accuracyPp": 83.18
+          },
+          {
+            "bucket": "1",
+            "tasks": 18,
+            "correct": 11,
+            "accuracyPp": 61.11
+          },
+          {
+            "bucket": "2",
+            "tasks": 11,
+            "correct": 6,
+            "accuracyPp": 54.55
+          },
+          {
+            "bucket": "3-5",
+            "tasks": 11,
+            "correct": 7,
+            "accuracyPp": 63.64
+          },
+          {
+            "bucket": "6+",
+            "tasks": 4,
+            "correct": 3,
+            "accuracyPp": 75
+          }
+        ]
+      },
+      {
+        "id": "r407-hybrid-polarity",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-polarity-r407.json",
+        "sha256": "47a2b8e8c2b4b4f14a2bd64b4ad9edc2b2023f557719b55ab40724c3dceb3f00",
+        "tasks": 500,
+        "correct": 401,
+        "accuracyPp": 80.2,
+        "admitted": 490,
+        "absent": 10,
+        "head": {
+          "tasks": 300,
+          "correct": 245,
+          "accuracyPp": 81.67
+        },
+        "later": {
+          "tasks": 190,
+          "correct": 156,
+          "accuracyPp": 82.11
+        },
+        "doseGapPp": -0.44,
+        "doseFisherP": 1,
+        "readSideErrors": 89,
+        "headErrors": 55,
+        "laterErrors": 34,
+        "headShareOfReadSide": 0.618,
+        "headErrorClasses": {
+          "abstention": 3,
+          "preference": 4,
+          "answerable": 48
+        },
+        "dose": [
+          {
+            "bucket": "0",
+            "tasks": 300,
+            "correct": 245,
+            "accuracyPp": 81.67
+          },
+          {
+            "bucket": "1",
+            "tasks": 60,
+            "correct": 49,
+            "accuracyPp": 81.67
+          },
+          {
+            "bucket": "2",
+            "tasks": 31,
+            "correct": 26,
+            "accuracyPp": 83.87
+          },
+          {
+            "bucket": "3-5",
+            "tasks": 95,
+            "correct": 78,
+            "accuracyPp": 82.11
+          },
+          {
+            "bucket": "6+",
+            "tasks": 4,
+            "correct": 3,
+            "accuracyPp": 75
+          }
+        ]
+      },
+      {
+        "id": "r410-validity",
+        "arm": "cortex-notes-window-stem-time-polarity-validity",
+        "record": "eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json",
+        "sha256": "4fc6cb49ca796ddcaa4e09a980cea08cf57849ac7879001709e20cdd6fcd9e81",
+        "tasks": 500,
+        "correct": 394,
+        "accuracyPp": 78.8,
+        "admitted": 484,
+        "absent": 16,
+        "head": {
+          "tasks": 260,
+          "correct": 213,
+          "accuracyPp": 81.92
+        },
+        "later": {
+          "tasks": 224,
+          "correct": 180,
+          "accuracyPp": 80.36
+        },
+        "doseGapPp": 1.56,
+        "doseFisherP": 0.726565,
+        "readSideErrors": 91,
+        "headErrors": 47,
+        "laterErrors": 44,
+        "headShareOfReadSide": 0.5165,
+        "headErrorClasses": {
+          "abstention": 3,
+          "preference": 2,
+          "answerable": 42
+        },
+        "dose": [
+          {
+            "bucket": "0",
+            "tasks": 260,
+            "correct": 213,
+            "accuracyPp": 81.92
+          },
+          {
+            "bucket": "1",
+            "tasks": 76,
+            "correct": 61,
+            "accuracyPp": 80.26
+          },
+          {
+            "bucket": "2",
+            "tasks": 36,
+            "correct": 32,
+            "accuracyPp": 88.89
+          },
+          {
+            "bucket": "3-5",
+            "tasks": 104,
+            "correct": 83,
+            "accuracyPp": 79.81
+          },
+          {
+            "bucket": "6+",
+            "tasks": 8,
+            "correct": 4,
+            "accuracyPp": 50
+          }
+        ]
+      },
+      {
+        "id": "r486-window",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r486.json",
+        "sha256": "8e5a5b34009b85a2a12b012ce338b2cb0b027b1484a94f75d015d0a0b4481ba3",
+        "tasks": 500,
+        "correct": 394,
+        "accuracyPp": 78.8,
+        "admitted": 484,
+        "absent": 16,
+        "head": {
+          "tasks": 440,
+          "correct": 366,
+          "accuracyPp": 83.18
+        },
+        "later": {
+          "tasks": 44,
+          "correct": 27,
+          "accuracyPp": 61.36
+        },
+        "doseGapPp": 21.82,
+        "doseFisherP": 0.001044,
+        "readSideErrors": 91,
+        "headErrors": 74,
+        "laterErrors": 17,
+        "headShareOfReadSide": 0.8132,
+        "headErrorClasses": {
+          "abstention": 3,
+          "preference": 4,
+          "answerable": 67
+        },
+        "dose": [
+          {
+            "bucket": "0",
+            "tasks": 440,
+            "correct": 366,
+            "accuracyPp": 83.18
+          },
+          {
+            "bucket": "1",
+            "tasks": 18,
+            "correct": 11,
+            "accuracyPp": 61.11
+          },
+          {
+            "bucket": "2",
+            "tasks": 10,
+            "correct": 6,
+            "accuracyPp": 60
+          },
+          {
+            "bucket": "3-5",
+            "tasks": 12,
+            "correct": 6,
+            "accuracyPp": 50
+          },
+          {
+            "bucket": "6+",
+            "tasks": 4,
+            "correct": 4,
+            "accuracyPp": 100
+          }
+        ]
+      },
+      {
+        "id": "r486-polarity",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r486.json",
+        "sha256": "5eae9d3cca351a4611ae8f6bb1b950095661afd29f5b80e78f0f5d3bac987eb9",
+        "tasks": 500,
+        "correct": 393,
+        "accuracyPp": 78.6,
+        "admitted": 484,
+        "absent": 16,
+        "head": {
+          "tasks": 261,
+          "correct": 215,
+          "accuracyPp": 82.38
+        },
+        "later": {
+          "tasks": 223,
+          "correct": 176,
+          "accuracyPp": 78.92
+        },
+        "doseGapPp": 3.46,
+        "doseFisherP": 0.355997,
+        "readSideErrors": 93,
+        "headErrors": 46,
+        "laterErrors": 47,
+        "headShareOfReadSide": 0.4946,
+        "headErrorClasses": {
+          "abstention": 2,
+          "preference": 2,
+          "answerable": 42
+        },
+        "dose": [
+          {
+            "bucket": "0",
+            "tasks": 261,
+            "correct": 215,
+            "accuracyPp": 82.38
+          },
+          {
+            "bucket": "1",
+            "tasks": 76,
+            "correct": 60,
+            "accuracyPp": 78.95
+          },
+          {
+            "bucket": "2",
+            "tasks": 36,
+            "correct": 30,
+            "accuracyPp": 83.33
+          },
+          {
+            "bucket": "3-5",
+            "tasks": 103,
+            "correct": 81,
+            "accuracyPp": 78.64
+          },
+          {
+            "bucket": "6+",
+            "tasks": 8,
+            "correct": 5,
+            "accuracyPp": 62.5
+          }
+        ]
+      }
+    ]
+  },
+  "replication": {
+    "arms": 7,
+    "sameSign": 6,
+    "required": 5,
+    "replicated": true
+  },
+  "ordering": {
+    "treatment": "r486-polarity",
+    "treatmentSide": {
+      "tasks": 223,
+      "correct": 176,
+      "accuracyPp": 78.92
+    },
+    "baselineSide": {
+      "tasks": 44,
+      "correct": 27,
+      "accuracyPp": 61.36
+    },
+    "gapPp": 17.56,
+    "fisherP": 0.019365
+  },
+  "verdict": {
+    "k0Dominant": true,
+    "doseGradient": true,
+    "replicated": true,
+    "orderingNotCausal": true,
+    "dispatchRecommended": false,
+    "nextPairCny": 5.3237,
+    "reason": "head holds 74/91 read-side errors; ordering not causal; no paid arm dispatched"
+  },
+  "limitations": [
+    "The registration was amended after an exploratory aggregate count on the same committed records: every probability is descriptive.",
+    "Dose counts bullets, not tokens or sessions: a pack can carry several bullets of the same session, so k is a position in the rendered note list, not a count of competing facts.",
+    "Error classes come from fixture metadata (abstention id suffix, rubric-scored preference type); answerable errors are not judged for whether the gold value was stated.",
+    "The fresh pair is the only contrast; the other six arms are replication of a sign, not six independent tests."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

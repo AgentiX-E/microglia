@@ -4525,3 +4525,35 @@ per arm at temperature 0. The dataset card describes the 500-row derived metadat
 answer_session_ids; types: multi-session 133, temporal-reasoning 133, knowledge-update 78,
 single-session-user 70, single-session-assistant 56, single-session-preference 30) and redistributes
 no conversation text and no answer. Zero model calls, CNY 0.
+
+### R491: the interference dose — the right memory was already on top in 74 of 91 read-side errors (CNY 0)
+
+R488 closed rank as a lever and left the read side unexplained. R491 registers the next question
+(`prereg/R491-longmemeval-interference.md`) and reads it from the same eight committed 500-task
+LongMemEval-S arms: when the answer is wrong, how many bullets stood **in front of** the gold
+session, and does pushing the gold session later cost accuracy? Record:
+`eval/results/poc-longmemeval-interference-r491.json` (schema `microglia.longmemeval-interference/1`,
+metric `longmemeval-interference@interference-dose@committed-arm/1`), recomputed by
+`pnpm eval:longmemeval-interference -- --check --record poc-longmemeval-interference-r491` from the
+eight arm records and the derived task metadata of R488 (`eval/fixtures/longmemeval-read-admission.json`).
+
+**The head holds the errors.** On the fresh R486 baseline the gold session is the **first bullet**
+(dose `k = 0`) on 440 of 484 admitted tasks and the answer is right on 366 of them (83.18%); when at
+least one other bullet precedes it (`k >= 1`) the arm answers 27/44 (61.36%) — 21.82 pp, exact
+two-sided Fisher p = 0.001044. But of the baseline's **91 read-side errors, 74 (81.32%) sit at
+`k = 0`**: the right memory was already on top and the answerer still got it wrong. The `k >= 1`
+deficit replicates in sign on 6/7 other arms (r407-hybrid-polarity is the exception, −0.44 pp).
+
+**Ordering is not causal.** The fresh R486 polarity arm pushes the gold session later by
+construction (`k >= 1` on 223 tasks against the baseline's 44) and answers those **176/223 = 78.92%**
+against the baseline's **27/44 = 61.36%** — polarity is **+17.56 pp better**, exact Fisher
+p = 0.019365, on the same 500 tasks and the same model. Being behind other memories does not cost
+accuracy; the baseline's small `k >= 1` group is simply the harder tasks.
+
+**What the 74 head errors are.** From fixture metadata only: 3 official abstention items (`_abs`),
+4 rubric-scored `single-session-preference` items, and **67 answerable items** (90.5%) — the
+answerable head is where the read-side deficit lives. Verdict: `k0Dominant = true`,
+`doseGradient = true`, `replicated = true`, `orderingNotCausal = true`, **`dispatchRecommended = false`**
+(the study authorises no purchase): admission, order and coverage are all closed as levers, and the
+next paid pair (CNY 5.3237) stays unbought until a preflight names an **answer-time use** change.
+Zero model calls, CNY 0.

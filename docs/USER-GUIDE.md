@@ -13700,3 +13700,32 @@ and 7,988 calls across all eight passes) and sets `officialSubmission: false`, `
 not a leaderboard entry and no memory gain is claimed (R486's pre-registered contrast was null; R488
 closed read-side admission). The card at `submission/longmemeval-s/README.md` describes the derived task
 metadata only — `id`, `type`, `answerSessions` — and points at the upstream release for everything else.
+
+## 46. Interference dose: was the right memory buried, or was it on top and unused? (R491)
+
+After R488 closed evidence placement as a lever, the next zero-cost question is what a wrong answer
+actually looks like inside the pack.
+
+```bash
+pnpm eval:longmemeval-interference -- --check --record poc-longmemeval-interference-r491
+```
+
+**What it measures.** For every arm-task the pack's bullets (`- [` lines) are walked and the *dose*
+`k` is the number of bullets before the first one carrying an official `answer_session_ids` marker:
+`k = 0` means the gold session is the first bullet, `k >= 1` means other memories stand in front.
+
+**What it found (8 arms, 4,000 arm-tasks, CNY 0).**
+
+- The fresh baseline answers 83.18% (366/440) at `k = 0` and 61.36% (27/44) at `k >= 1`
+  (21.82 pp, exact Fisher p = 0.001044), same sign on 6/7 other arms.
+- Yet **74 of its 91 read-side errors (81.32%) are at `k = 0`** — the right memory was already on
+  top. Of those 74: 3 abstention items, 4 rubric-scored preference items, 67 answerable (90.5%).
+- Ordering is not causal: the fresh polarity arm puts the gold session later by construction and
+  answers `k >= 1` tasks at **78.92% (176/223)** against the baseline's 61.36% (27/44) — +17.56 pp,
+  Fisher p = 0.019365.
+
+**What you should do with it.** Do not build rankers or admission gates for this lane: both are
+measured and closed. If you are going to spend, spend it on how the answerer *uses* the memory it
+already has on top — quoting the supporting bullet, or checking the answer against it — and price
+that change against a fresh pair (CNY 5.3237) only after a zero-cost preflight of that change
+exists.
