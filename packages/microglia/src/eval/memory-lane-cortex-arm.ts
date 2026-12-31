@@ -257,6 +257,7 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-window-stem-time-polarity-tail', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: 'tail' },
   { name: 'cortex-notes-window-stem-time-hybrid-pre32-polarity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' }, prefilter: { k: 32 }, polarityRead: 'head' },
   { name: 'cortex-notes-window-stem-time-polarity-validity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: 'head', validityField: true },
+  { name: 'cortex-notes-window-stem-time-budget32k', granularity: 'window', stemming: true, limit: 32, maxChars: 32000, evidence: 'memory-only', time: true },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */

@@ -4658,3 +4658,39 @@ pair ≈ CNY 6.63). Verdict: `baselineReproduces = true`, `writeFormRecovers = f
 `budgetRecovers = true`, `budgetDoublesPrompt = true`, **`dispatchRecommended = false`** — the
 write-form pair is not bought, and the budget arm is priced in a specification before the next
 purchase is requested. Zero model calls, CNY 0.
+
+### R495: the budget arm priced from token components — the cache regime, not the band, sets the bill (CNY 0)
+
+R494 priced the budget arm by scaling the R486 baseline bill by the prompt ratio 2.0608 (CNY 4.46).
+R495 registers the component-wise price (`prereg/R495-longmemeval-budget-arm.md`): the bill of a
+`deepseek-flash` run is three priced components (uncached miss, cached hit, completion out) on the
+committed rate card, and the five committed runs of the 14.8–15.5k-character window family carry
+almost the same prompt size while their cache-hit share spans 0.41%–86.34%. Record:
+`eval/results/poc-longmemeval-budget-arm-r495.json` (schema `microglia.longmemeval-budget-arm/1`,
+metric `longmemeval-budget-arm@price-under-cache-regimes/1`), recomputed by
+`pnpm eval:longmemeval-budget-arm -- --check --record poc-longmemeval-budget-arm-r495`.
+
+**The bills reproduce exactly.** Each committed run's recorded `usd` equals the rate-card bill of its
+`(prompt - cached, cached, completion)` token triple at its detected band within USD 1e-4: four runs
+were billed off-peak (R391, R395, R397, R410) and one peak (R486). Their off-peak bills span
+**CNY 1.13–2.95** — a 2.6× spread wider than the band's own factor of two — while the cache-hit
+share spans 0.41% (R395) to 86.34% (R397).
+
+**The budget arm's price is a distribution, not a point.** Projecting the doubled-budget arm
+(window 1,600, limit 32, budget 32,000) with cache hits held fixed gives an off-peak bill of
+**CNY 3.21–5.24** (median 4.59) across the five regimes; with cache hits scaled by the prompt ratio,
+CNY 1.42–5.07. At peak the same arm costs CNY 6.42–10.47. R494's CNY 4.46 sits inside the off-peak
+range but does not cover the worst regime.
+
+**The candidate is dispatchable by name.** `cortex-notes-window-stem-time-budget32k` is registered in
+`CORTEX_ARM_PRESETS` as the baseline `cortex-notes-window-stem-time` with exactly `limit` 16 → 32 and
+`maxChars` 16,000 → 32,000 changed.
+
+**The next paid pair, priced.** Budget arm plus a fresh baseline, both off-peak: best CNY 4.29,
+median CNY 7.05, worst CNY 8.19, **CNY 4.10 per projected +1.72 pp point**. Ceilings: CNY 5.40 for
+the budget arm, CNY 3.10 for the baseline, **CNY 8.50 for the pair** (per-call worst bound 0.1038 /
+0.0712; headroom 0.0562 over the worst off-peak regime). A peak dispatch stops at the cost ceiling
+rather than completing. Verdict: `billsReproduce = true`, `bandsDetected = true`,
+`cacheSwampsBand = true`, `specExecutable = true`, `r494WithinRange = true`,
+`r494CoversWorst = false`, `ceilingCoversWorst = false`, **`dispatchRecommended = false`** — the pair
+is bought only after the ceiling is confirmed. Zero model calls, CNY 0.

@@ -13833,3 +13833,38 @@ configuration's class distribution. The shadow baseline agrees with the committe
 **What you should do with it.** Do not buy the write form. The budget arm is the only recovering
 candidate and its price must be accepted before dispatch; the record leaves the next pair unbought
 (`dispatchRecommended = false`).
+
+## 50. What does the budget arm cost? Reading the component-wise price (R495)
+
+R494 priced the doubled-budget arm by scaling the baseline bill. This zero-call round recomposes each
+committed bill from its token components and projects the arm across the observed cache regimes:
+
+```bash
+pnpm eval:longmemeval-budget-arm -- --check --record poc-longmemeval-budget-arm-r495
+```
+
+**What it measures.** For the five committed 500-task window-family runs (R391, R395, R397, R410,
+R486): the band whose rate-card bill equals the recorded `usd`, the cache-hit share, and the
+projected bill of the budget arm (`window 1,600 / limit 32 / budget 32,000`) at both bands, under a
+fixed and a scaled cache assumption. It also derives the pair price (budget arm + fresh baseline), the
+ceilings, and checks that the preset `cortex-notes-window-stem-time-budget32k` differs from the
+baseline only in `limit` and `maxChars`.
+
+**What it found (CNY 0).**
+
+| Quantity | Reading |
+|---|---|
+| Committed bills reproduced from token components | 5/5 (4 off-peak, 1 peak) |
+| Cache-hit share across the five runs | 0.41% – 86.34% |
+| Off-peak baseline bills | CNY 1.13 – 2.95 (2.6× spread vs the band's 2×) |
+| Budget arm, off-peak, cache fixed | CNY 3.21 – 5.24 (median 4.59) |
+| Budget arm, off-peak, cache scaled | CNY 1.42 – 5.07 |
+| Budget arm, peak, cache fixed | CNY 6.42 – 10.47 |
+| R494's price CNY 4.46 | inside the off-peak range, below its worst case |
+| Pair best / median / worst | CNY 4.29 / 7.05 / 8.19 |
+| Ceilings (arm / baseline / pair) | CNY 5.40 / 3.10 / 8.50 |
+| Price per projected point (+1.72 pp) | CNY 4.10 |
+
+**What you should do with it.** Dispatch the pair off-peak, with the ceilings above: the arm ceiling
+is an off-peak budget, so a peak dispatch stops at the cost ceiling instead of completing. The
+record leaves the purchase unmade (`dispatchRecommended = false`) until the ceiling is confirmed.

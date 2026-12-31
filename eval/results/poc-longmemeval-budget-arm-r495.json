@@ -1,0 +1,250 @@
+{
+  "schema": "microglia.longmemeval-budget-arm/1",
+  "metric": "longmemeval-budget-arm@price-under-cache-regimes/1",
+  "arm": {
+    "candidate": {
+      "name": "cortex-notes-window-stem-time-budget32k",
+      "granularity": "window",
+      "stemming": true,
+      "time": true,
+      "evidence": "memory-only",
+      "limit": 32,
+      "maxChars": 32000,
+      "windowChars": 1600
+    },
+    "registered": true,
+    "changedFields": [
+      "limit",
+      "maxChars"
+    ],
+    "executable": true
+  },
+  "rateCard": {
+    "name": "deepseek-rate-card",
+    "model": "deepseek-flash",
+    "cnyPerUsd": 7.2,
+    "peak": {
+      "miss": 0.3,
+      "hit": 0.006,
+      "out": 1.2
+    },
+    "offPeak": {
+      "miss": 0.15,
+      "hit": 0.003,
+      "out": 0.6
+    }
+  },
+  "source": {
+    "record": "eval/results/poc-longmemeval-write-shadow-r494.json",
+    "sha256": "015ff96d5944b85e619e535708867f8bc35e2b8368e5f862a9aadb4566cf046b",
+    "config": "window-1600-budget32k"
+  },
+  "runs": [
+    {
+      "id": "r391",
+      "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+      "sha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+      "arm": "cortex-notes-window-stem-time",
+      "meanPackChars": 14814.3,
+      "band": "off_peak",
+      "billCny": 2.4588,
+      "offPeakCny": 2.4588,
+      "hitShare": 0.171,
+      "reproduced": true
+    },
+    {
+      "id": "r395",
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+      "sha256": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f",
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "meanPackChars": 15001.2,
+      "band": "off_peak",
+      "billCny": 2.8649,
+      "offPeakCny": 2.8649,
+      "hitShare": 0.0041,
+      "reproduced": true
+    },
+    {
+      "id": "r397",
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-tail-r397.json",
+      "sha256": "44a945cae2ed86b644865677228d36a321c754f50042b432648f90fe7f91fbf6",
+      "arm": "cortex-notes-window-stem-time-polarity-tail",
+      "meanPackChars": 15001.2,
+      "band": "off_peak",
+      "billCny": 1.1318,
+      "offPeakCny": 1.1318,
+      "hitShare": 0.8634,
+      "reproduced": true
+    },
+    {
+      "id": "r410",
+      "record": "eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json",
+      "sha256": "4fc6cb49ca796ddcaa4e09a980cea08cf57849ac7879001709e20cdd6fcd9e81",
+      "arm": "cortex-notes-window-stem-time-polarity-validity",
+      "meanPackChars": 15483.9,
+      "band": "off_peak",
+      "billCny": 2.9484,
+      "offPeakCny": 2.9484,
+      "hitShare": 0.073,
+      "reproduced": true
+    },
+    {
+      "id": "r486",
+      "record": "eval/results/poc-memory-lane-full-lme-window-r486.json",
+      "sha256": "8e5a5b34009b85a2a12b012ce338b2cb0b027b1484a94f75d015d0a0b4481ba3",
+      "arm": "cortex-notes-window-stem-time",
+      "meanPackChars": 14816.5,
+      "band": "peak",
+      "billCny": 2.1665,
+      "offPeakCny": 1.0836,
+      "hitShare": 0.8594,
+      "reproduced": true
+    }
+  ],
+  "projections": [
+    {
+      "id": "r391",
+      "cacheFixed": {
+        "peakCny": 9.1706,
+        "offPeakCny": 4.585
+      },
+      "cacheScaled": {
+        "peakCny": 8.4578,
+        "offPeakCny": 4.2293
+      }
+    },
+    {
+      "id": "r395",
+      "cacheFixed": {
+        "peakCny": 10.0224,
+        "offPeakCny": 5.0112
+      },
+      "cacheScaled": {
+        "peakCny": 10.0051,
+        "offPeakCny": 5.0026
+      }
+    },
+    {
+      "id": "r397",
+      "cacheFixed": {
+        "peakCny": 6.5534,
+        "offPeakCny": 3.2767
+      },
+      "cacheScaled": {
+        "peakCny": 2.9232,
+        "offPeakCny": 1.4616
+      }
+    },
+    {
+      "id": "r410",
+      "cacheFixed": {
+        "peakCny": 10.4746,
+        "offPeakCny": 5.2373
+      },
+      "cacheScaled": {
+        "peakCny": 10.1477,
+        "offPeakCny": 5.0738
+      }
+    },
+    {
+      "id": "r486",
+      "cacheFixed": {
+        "peakCny": 6.4195,
+        "offPeakCny": 3.2098
+      },
+      "cacheScaled": {
+        "peakCny": 2.8375,
+        "offPeakCny": 1.4191
+      }
+    }
+  ],
+  "price": {
+    "offPeakFixed": {
+      "min": 3.21,
+      "median": 4.59,
+      "max": 5.24
+    },
+    "offPeakScaled": {
+      "min": 1.42,
+      "median": 4.23,
+      "max": 5.07
+    },
+    "peakFixed": {
+      "min": 6.42,
+      "median": 9.17,
+      "max": 10.47
+    },
+    "peakScaled": {
+      "min": 2.84,
+      "median": 8.46,
+      "max": 10.15
+    },
+    "baselineOffPeak": {
+      "min": 1.08,
+      "median": 2.46,
+      "max": 2.95
+    },
+    "pairBestCny": 4.29,
+    "pairMedianCny": 7.05,
+    "pairWorstCny": 8.19,
+    "pricePerPointCny": 4.1
+  },
+  "r494": {
+    "promptRatio": 2.0608,
+    "recoveredTruncated": 12,
+    "truncatedTasks": 66,
+    "netFull": 19,
+    "projectedDeltaPp": 1.72,
+    "armCny": 4.46,
+    "pairCny": 6.63,
+    "baselineCny": 2.17
+  },
+  "ceiling": {
+    "perCallWorstCny": {
+      "budget": 0.10381,
+      "baseline": 0.071185
+    },
+    "budgetCny": 5.4,
+    "baselineCny": 3.1,
+    "pairCny": 8.5,
+    "headroomCny": 0.0562
+  },
+  "gates": {
+    "billsReproduce": true,
+    "bandsDetected": true,
+    "regimesEnough": true,
+    "cacheSwampsBand": true,
+    "specExecutable": true,
+    "r494WithinRange": true,
+    "r494CoversWorst": false,
+    "ceilingCoversWorst": false
+  },
+  "verdict": {
+    "billsReproduce": true,
+    "bandsDetected": true,
+    "regimesEnough": true,
+    "cacheSwampsBand": true,
+    "specExecutable": true,
+    "r494WithinRange": true,
+    "r494CoversWorst": false,
+    "ceilingCoversWorst": false,
+    "dispatchRecommended": false,
+    "expectedPairCny": 7.05,
+    "worstPairCny": 8.19,
+    "confirmationCny": 8.5,
+    "reason": "off-peak fixed-cache budget arm spans CNY 3.21-5.24 (median 4.59), R494 priced CNY 4.46; pair median CNY 7.05, ceiling CNY 8.5; no paid arm dispatched"
+  },
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  },
+  "limitations": [
+    "every price is arithmetic over five committed token totals and the committed rate card; no model and no embedder was called this round",
+    "the two cache projections bracket the unknown: cache fixed holds cachedTokens at the run observed while the prompt grows, cache scaled grows them with it; the real provider behavior lies between and is not controlled by this repository",
+    "the pair estimate sums per-regime medians and sums per-regime extremes, which treats the two dispatches as independent draws from the observed regime set; the pair ceiling is the sum of the two arm ceilings",
+    "the per-call worst bound is the committed worstCaseCallCny of the mean pack characters plus a 1,024-character allowance for the question and instructions; the exact rendered prompt length is only known at dispatch time",
+    "the projected gain +1.72 pp and the 12 of 66 recovery are the R494 shadow numbers, a projection from class accuracy and token coverage, not an accuracy measurement",
+    "the band of a future dispatch is a function of the wall-clock hour UTC; the ceiling is set off-peak so a peak dispatch would stop at the cost ceiling rather than complete",
+    "no paid arm is dispatched this round and no outcome authorises a purchase without the user naming the ceiling"
+  ]
+}

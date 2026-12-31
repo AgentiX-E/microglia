@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 337 | 155,145 | 63, each with a written reason |
+| `eval` | 338 | 155,702 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2037,6 +2037,27 @@ term is the pack budget, not the write form. Verdict `baselineReproduces = true`
 `prereg/R494-longmemeval-write-shadow.md`, fixture `eval/fixtures/longmemeval-write-shadow.json`
 (per task and configuration: token-class counts, pack characters, hits, bullets, gold-visible flag;
 no transcript text), zero calls, CNY 0.
+
+
+**What does the budget arm actually cost? The cache regime, not the band, sets the bill (R495, zero-call).**
+R494 priced the budget arm by scaling the baseline bill by the prompt ratio 2.0608 (arm CNY 4.46).
+Recomposing the bill from the rate card corrects it: on the five committed runs of the same
+14.8–15.5k-character window family, a `deepseek-flash` bill reproduces exactly from its
+`(prompt - cached, cached, completion)` components at the detected band (4 off-peak, 1 peak), and
+the cache-hit share spans **0.41%–86.34%** while the off-peak bills span **CNY 1.13–2.95** — a 2.6×
+spread, wider than the band's own factor of two. Projecting the budget arm with cache hits held fixed,
+its off-peak bill spans **CNY 3.21–5.24** (median 4.59); with cache hits scaling, CNY 1.42–5.07. R494's
+CNY 4.46 sits inside that range (median 4.59) but does not cover the worst regime. The preset
+`cortex-notes-window-stem-time-budget32k` is registered as the baseline with only `limit` 16 → 32 and
+`maxChars` 16,000 → 32,000 changed, so the arm is dispatchable by name. The pair (budget arm + fresh
+baseline, off-peak) is best CNY 4.29 / median 7.05 / worst 8.19, **CNY 4.10 per projected point**;
+ceilings are **CNY 5.40** for the arm and **CNY 3.10** for the baseline, **CNY 8.50 for the pair**
+(per-call worst bound 0.1038 / 0.0712, headroom 0.0562) — an off-peak budget that a peak dispatch
+stops at the cost ceiling rather than completes. Verdict `billsReproduce = true`,
+`cacheSwampsBand = true`, `specExecutable = true`, `r494WithinRange = true`, `r494CoversWorst = false`,
+`ceilingCoversWorst = false`, **`dispatchRecommended = false`**: the pair is bought only after the
+ceiling is confirmed. Record `eval/results/poc-longmemeval-budget-arm-r495.json`, registration
+`prereg/R495-longmemeval-budget-arm.md`, zero calls, CNY 0.
 
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.
