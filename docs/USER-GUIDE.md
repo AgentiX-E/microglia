@@ -13911,3 +13911,33 @@ and no session text is stored; `--derive` rebuilds it from the committed fixture
 **What you should do with it.** Read `numeric` errors as a computation/aggregation failure over
 visible evidence (a prompt or answer-shaping lever, not a write-form lever), and read `unretGold`
 as a ranking-depth tail whose next lever is retrieval depth, not window width.
+
+## 52. Did the doubled pack budget pay for itself against a fresh baseline? Reading the R496 pair (CNY 4.07 paid)
+
+```bash
+pnpm eval:longmemeval-budget-confirm -- --check --record poc-longmemeval-budget-confirm-r496
+```
+
+R496 (`prereg/R496-longmemeval-budget-pair.md`) bought two fresh 500-task LongMemEval-S arms in the
+off-peak band: the baseline `cortex-notes-window-stem-time` (ceiling CNY 3.10) and its doubled pack
+budget twin `cortex-notes-window-stem-time-budget32k` (ceiling CNY 5.40; `limit` 16 → 32 and
+`maxChars` 16,000 → 32,000).
+
+| Quantity | Baseline | Budget arm |
+|---|---|---|
+| Correct (judge) | 396/500 = 0.7920 | 415/500 = 0.8300 |
+| CNY / calls | 1.0512 / 999 | 3.0233 / 1,000 |
+| Billing band | off-peak (999 turns) | off-peak (1,000 turns) |
+| Full / truncated (R493 classes) | 244 / 64 | 264 / 57 |
+
+- **Pair:** 33 gains, 14 losses, net +19 = **+3.8 pp** (95% CI +1.1322..+5.8936 pp), exact
+  two-sided McNemar **p = 0.007943**, discordance 0.094.
+- **Drift:** baseline +0.4 pp from R486's 394/500 (limit 2.5 pp).
+- **Mechanism:** 12 `truncated` → `full`, full net +20 (the shadow predicted 12 and +19).
+- **Cost:** CNY 4.0745 in total against the CNY 8.50 pair ceiling.
+- **Outcome:** all five gates pass and the registered rule **claims the budget arm**. The default
+  for the LongMemEval-S lane is now `cortex-notes-window-stem-time-budget32k`.
+
+Read the pair table with `pnpm eval:longmemeval-budget-confirm -- --record
+poc-longmemeval-budget-confirm-r496 --write`; the record rebuilds byte-for-byte from the two arm
+records and the fixture.

@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 339 | 156,088 | 63, each with a written reason |
+| `eval` | 340 | 156,767 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2080,6 +2080,24 @@ tasks are not a write-form lever, and the 9 gold-unseen tasks are half a retriev
 Record `eval/results/poc-longmemeval-residuals-r497.json`, registration
 `prereg/R497-longmemeval-residuals.md`, fixture `eval/fixtures/longmemeval-residuals.json` (per task:
 counts and booleans only, no token or session text), zero calls, CNY 0.
+
+
+**Does the doubled pack budget pay for itself against a fresh baseline? (R496, paid pair, claimed).**
+Pre-registered before either arm ran (`prereg/R496-longmemeval-budget-pair.md`), two fresh 500-task
+LongMemEval-S arms were dispatched in the off-peak band through `memory-lanes.yml` (runs
+52944151126 baseline, 52944174101 budget arm): baseline `cortex-notes-window-stem-time` answered
+**396/500 = 79.2%** and the doubled pack budget arm `cortex-notes-window-stem-time-budget32k`
+(`limit` 16 → 32, `maxChars` 16,000 → 32,000) answered **415/500 = 83.0%**. The paired table is 33
+gains, 14 losses, net +19 tasks = **+3.8 pp** (95% CI +1.1322..+5.8936 pp), exact two-sided McNemar
+**p = 0.007943**, discordance 0.094. Baseline drift from R486's 394/500 is +0.4 pp (limit 2.5); the
+fresh baseline's class vector is 64 truncated / 9 unretGold / 26 unretOther / 5 computed / 42 numeric
+/ 244 full, and the R493 class transition re-derived from the rendered packs is **12 `truncated` →
+`full`** with **full net +20** (gates ≥6 and ≥5: mechanism confirmed). Cost CNY 1.0512 + 3.0233 =
+**CNY 4.0745** against the CNY 8.50 pair ceiling, 1,999 calls, every turn billed off-peak, no
+embedding. Record `eval/results/poc-longmemeval-budget-confirm-r496.json`, registration
+`prereg/R496-longmemeval-budget-pair.md`, fixture `eval/fixtures/longmemeval-budget-confirm.json`.
+All five gates pass and the registered rule **claims the budget arm**: the product default for this
+lane moves to `cortex-notes-window-stem-time-budget32k`, and the board row quotes this fresh pair.
 
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.

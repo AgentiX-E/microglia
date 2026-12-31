@@ -4723,3 +4723,32 @@ Verdict: `numericSessionVisible`, `numericValueAbsent`, `numericDigitTwinMinorit
 `unretZeroAllArms` all true, **`dispatchRecommended = false`**. Record
 `eval/results/poc-longmemeval-residuals-r497.json`, fixture
 `eval/fixtures/longmemeval-residuals.json`, zero calls, CNY 0.
+
+### R496: the budget arm against a fresh baseline — 415/500 vs 396/500, +3.8 pp, claimed (CNY 4.07)
+
+`prereg/R496-longmemeval-budget-pair.md` fixed the pair before either arm ran: the baseline layer
+`cortex-notes-window-stem-time` and its doubled pack budget twin
+`cortex-notes-window-stem-time-budget32k` (`limit` 16 → 32, `maxChars` 16,000 → 32,000), each 500
+tasks fresh, judge on, off-peak band (dispatches started at 10:00:17 and 10:00:26 UTC), ceilings
+CNY 3.10 and 5.40 (1,100 calls each; CNY 8.50 / 2,200 calls for the pair). The two runs completed
+(runs 52944151126 and 52944174101, 27m01s and 26m59s) and replay clean from their stored replies.
+
+- **Pair.** Baseline **396/500 = 0.7920**, budget arm **415/500 = 0.8300**: 33 gained, 14 lost,
+  net +19 = **+3.8 pp** (95% CI +1.1322..+5.8936 pp), discordance 0.094, exact two-sided McNemar
+  **p = 0.007943**.
+- **Drift.** The fresh baseline sits +0.4 pp from R486's 394/500 (limit 2.5 pp): not a drift
+  finding.
+- **Mechanism.** Re-deriving the R493 task classes from each record's rendered pack: baseline
+  64 truncated / 9 unretGold / 26 unretOther / 5 computed / 42 numeric / 244 full, treatment
+  57 / 2 / 14 / 12 / 41 / 264 (110 unscored both). **12 `truncated` → `full`**, full net **+20**
+  (gates ≥6 and ≥5) — the shadow's 12-of-66 and +19 prediction is confirmed.
+- **Claim.** All five gates pass (replay Ok, off-peak band only: 999 and 1,000 turns, both
+  ceilings: CNY 1.0512 + 3.0233 = **CNY 4.0745** and 1,999 calls, drift, discordance) and the rule
+  claims the budget arm. The product default for this lane moves to
+  `cortex-notes-window-stem-time-budget32k`.
+- **Cost.** CNY 4.0745 against a CNY 8.50 ceiling; the off-peak cache regime priced the baseline at
+  CNY 1.0512 and the budget arm at CNY 3.0233, no embedding.
+
+Record `eval/results/poc-longmemeval-budget-confirm-r496.json`, fixture
+`eval/fixtures/longmemeval-budget-confirm.json`, zero-call readback (`pnpm
+eval:longmemeval-budget-confirm -- --check --record poc-longmemeval-budget-confirm-r496`).

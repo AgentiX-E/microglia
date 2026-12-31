@@ -1,0 +1,236 @@
+{
+  "schema": "microglia.longmemeval-budget-confirm/1",
+  "metric": "longmemeval-budget-confirm@preregistered-budget-pair@fresh-pair/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-budget-confirm.json",
+    "sha256": "d84fc8612ec25f2812a58eeece3c8bed441cfe85676935d7f5883356c22b6a21"
+  },
+  "config": {
+    "alpha": 0.05,
+    "baselineDriftLimitPp": 2.5,
+    "maxDiscordance": 0.15,
+    "baselineCeilingCny": 3.1,
+    "treatmentCeilingCny": 5.4,
+    "armCeilingCalls": 1100,
+    "pairCeilingCny": 8.5,
+    "pairCeilingCalls": 2200,
+    "truncatedToFullGate": 6,
+    "fullNetGainGate": 5,
+    "mechanismRefuteAtOrBelow": 1
+  },
+  "corpus": {
+    "tasks": 500,
+    "arms": [
+      {
+        "id": "baseline",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r496.json",
+        "sha256": "9984cb1a6b074cbcac69b2ecabab55a6606cb9349113c5388a46370e20a77c1e",
+        "correct": 396,
+        "accuracy": 0.792,
+        "cny": 1.0512,
+        "calls": 999,
+        "parseFailures": 1,
+        "replayOk": true
+      },
+      {
+        "id": "treatment",
+        "arm": "cortex-notes-window-stem-time-budget32k",
+        "record": "eval/results/poc-memory-lane-full-lme-window-budget32k-r496.json",
+        "sha256": "697f2332894babdebedf4b072569903ff865952914b66385fb664b4d9ec2b626",
+        "correct": 415,
+        "accuracy": 0.83,
+        "cny": 3.0233,
+        "calls": 1000,
+        "parseFailures": 0,
+        "replayOk": true
+      }
+    ]
+  },
+  "pair": {
+    "from": "baseline",
+    "to": "treatment",
+    "pairs": 500,
+    "gains": 33,
+    "losses": 14,
+    "both": 382,
+    "neither": 71,
+    "net": 19,
+    "deltaPp": 3.8,
+    "discordance": 0.094,
+    "mcnemarP": 0.007943,
+    "ciLowPp": 1.1322,
+    "ciHighPp": 5.8936
+  },
+  "drift": {
+    "baselineCommittedPp": 78.8,
+    "baselineObservedPp": 79.2,
+    "baselineDriftPp": 0.4,
+    "limitPp": 2.5,
+    "withinLimit": true
+  },
+  "cost": {
+    "baselineCny": 1.0512,
+    "treatmentCny": 3.0233,
+    "totalCny": 4.0745,
+    "calls": 1999,
+    "baselineCeilingCny": 3.1,
+    "treatmentCeilingCny": 5.4,
+    "armCeilingCalls": 1100,
+    "pairCeilingCny": 8.5,
+    "pairCeilingCalls": 2200,
+    "withinCeiling": true
+  },
+  "bands": {
+    "baselinePeak": 0,
+    "baselineOffPeak": 999,
+    "treatmentPeak": 0,
+    "treatmentOffPeak": 1000,
+    "allOffPeak": true
+  },
+  "mechanism": {
+    "baselineClasses": {
+      "truncated": 64,
+      "unretGold": 9,
+      "unretOther": 26,
+      "computed": 5,
+      "numeric": 42,
+      "full": 244,
+      "unscored": 110
+    },
+    "treatmentClasses": {
+      "truncated": 57,
+      "unretGold": 2,
+      "unretOther": 14,
+      "computed": 12,
+      "numeric": 41,
+      "full": 264,
+      "unscored": 110
+    },
+    "transitions": [
+      {
+        "from": "truncated",
+        "to": "truncated",
+        "count": 43
+      },
+      {
+        "from": "truncated",
+        "to": "unretOther",
+        "count": 4
+      },
+      {
+        "from": "truncated",
+        "to": "computed",
+        "count": 4
+      },
+      {
+        "from": "truncated",
+        "to": "numeric",
+        "count": 1
+      },
+      {
+        "from": "truncated",
+        "to": "full",
+        "count": 12
+      },
+      {
+        "from": "unretGold",
+        "to": "truncated",
+        "count": 5
+      },
+      {
+        "from": "unretGold",
+        "to": "unretGold",
+        "count": 2
+      },
+      {
+        "from": "unretGold",
+        "to": "full",
+        "count": 2
+      },
+      {
+        "from": "unretOther",
+        "to": "truncated",
+        "count": 9
+      },
+      {
+        "from": "unretOther",
+        "to": "unretOther",
+        "count": 10
+      },
+      {
+        "from": "unretOther",
+        "to": "computed",
+        "count": 3
+      },
+      {
+        "from": "unretOther",
+        "to": "full",
+        "count": 4
+      },
+      {
+        "from": "computed",
+        "to": "computed",
+        "count": 5
+      },
+      {
+        "from": "numeric",
+        "to": "numeric",
+        "count": 40
+      },
+      {
+        "from": "numeric",
+        "to": "full",
+        "count": 2
+      },
+      {
+        "from": "full",
+        "to": "full",
+        "count": 244
+      },
+      {
+        "from": "unscored",
+        "to": "unscored",
+        "count": 110
+      }
+    ],
+    "truncatedToFull": 12,
+    "fullNetGain": 20,
+    "truncatedToFullOk": true,
+    "fullNetGainOk": true,
+    "mismatch": false,
+    "refuted": false
+  },
+  "gates": {
+    "replayOk": true,
+    "bandOk": true,
+    "ceilingOk": true,
+    "driftOk": true,
+    "discordanceOk": true
+  },
+  "diagnostic": {
+    "excludedTasks": 9,
+    "baselineUnscored": 2,
+    "treatmentUnscored": 7,
+    "pairs": 491,
+    "gains": 32,
+    "losses": 11,
+    "deltaPp": 4.277,
+    "mcnemarP": 0.001914
+  },
+  "verdict": {
+    "outcome": "claim",
+    "claim": true,
+    "mechanismRefuted": false,
+    "reason": "exact McNemar p 0.007943 is below 0.05 with delta +3.8 pp: the rule claims the budget arm"
+  },
+  "limitations": [
+    "The pair is one fresh draw of each arm at temperature 0 with a frozen prompt; a null retires the budget arm at this n, and the R485 power table bounds what the null excludes.",
+    "The lane scores an unparsed answer and an unparsed judge reply as incorrect; the diagnostic block drops every task either arm left without a readable verdict and claims nothing.",
+    "Both arms were dispatched fresh so drift between runs cannot fold into the contrast; the drift block compares the baseline with R486 (394/500) and is the refutation clause the registration set, not a second test.",
+    "Task classes are the R493 lexical locus classes re-derived from each record's rendered pack with the same locus fixture, so a class is a location of the gold tokens, not a causal attribution.",
+    "The transition table is descriptive: the claim rule reads the pair alone, while a mechanism that moves no more than one `truncated` task refutes the shadow under the registration.",
+    "No stratum is tested: the whole 500-task split is the unit the registration fixed.",
+    "No model call, embedding or network request is made; zero cost."
+  ]
+}

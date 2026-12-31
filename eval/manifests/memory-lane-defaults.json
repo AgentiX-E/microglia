@@ -3,14 +3,14 @@
   "status": "confirmed",
   "note": "The configuration each long-conversation memory lane measured as best, as data. `packages/microglia/src/eval/memory-lane-defaults.ts` exports these values as MEMORY_LANE_DEFAULTS and a test reads this file; change a lane's arm here and exactly one test fails in each repository. The workflow's `memory_layer` input defaults to `auto`, which resolves through this manifest, so a default dispatch runs the measured arm rather than an arbitrary one.",
   "defaults": {
-    "longmemeval-s": "cortex-notes-window-stem-time-polarity",
+    "longmemeval-s": "cortex-notes-window-stem-time-budget32k",
     "locomo10": "cortex-notes-window-stem-concise-time"
   },
   "provenance": {
     "longmemeval-s": {
-      "evidence": "R395 paired dispatch on the full 500-task LongMemEval-S fixture against the R391 lexical window arm (runs 51386947231 vs 51309378941/51309390466, deepseek-flash, judge on, same fixture sha256 fbad039f...): the read-side polarity arm (cortex-notes-window-stem-time-polarity) answered 401/500 = 0.8020 against 386/500 = 0.7720, 21 gained and 6 lost, exact McNemar p = 0.0059, and on the 78 knowledge-update tasks 0.9359 against 0.8590 (73/78 against 67/78, +7.69pp, 7 gained and 1 lost, p = 0.0703). Deterministic correctness 0.5920 against 0.5880. The R395 zero-call read-side gate explains the mechanism: on the same 78 tasks the gold note rank improves top-1 26 -> 36 and MRR 0.4934 -> 0.5852 for the frame line plus earliest/latest-first ordering of up to three dated notes. LLM CNY 2.8649 against CNY 2.4588, no embedding; the recorded CNY 0.4061 gap is a warm-cache carry-over, not an arm cost: R391 repeated 84 of the first 100 prompts of the R390 100-task window-unit dispatch (276,093 of its 317,309 cached tokens sit on those prompts, 302,461 in the first 100 tasks). R397's placement gate prices every cached prompt token at the miss rate: cold CNY 2.7946 against 2.8730 (+2.8%), prompt tokens +0.94%, completion tokens +7.51%. The previous default (cortex-notes-window-stem-time) was promoted in R390 from a 100-task pair.",
-      "measuredIn": "R395",
-      "value": "cortex-notes-window-stem-time-polarity"
+      "evidence": "R496 pre-registered fresh pair on the full 500-task LongMemEval-S fixture (runs 52944151126 baseline and 52944174101 budget arm, deepseek-flash, judge on, same fixture sha256 fbad039f..., off-peak band): the doubled pack budget arm (cortex-notes-window-stem-time-budget32k) answered 415/500 = 0.8300 against 396/500 = 0.7920 for the fresh baseline (cortex-notes-window-stem-time), 33 gained and 14 lost, exact two-sided McNemar p = 0.007943, net +19 tasks = +3.8 pp, 95% CI +1.1322..+5.8936 pp; baseline drift +0.4 pp from R486 394/500 (limit 2.5 pp), discordance 0.094 (limit 0.15). LLM CNY 3.0233 budget against CNY 1.0512 baseline, total CNY 4.0745 within the CNY 8.50 pair ceiling; no embedding. The R493 class transition re-derived from the rendered packs: truncated->full 12, full net +20, mechanism confirmed (gates >=6 and >=5). The previous default (cortex-notes-window-stem-time-polarity) was promoted in R395.",
+      "measuredIn": "R496",
+      "value": "cortex-notes-window-stem-time-budget32k"
     },
     "locomo10": {
       "evidence": "R391 paired dispatch on the first 100 LoCoMo tasks (runs 51325594577 and 51327734118, deepseek-flash, full fixture): the lexical window-unit arm (cortex-notes-window-stem-concise-time) answered 58/100 with token F1 0.5650 against 49/100 (0.4727) for the turn arm (cortex-notes-stem-window-concise-time), 11 gained and 2 lost, exact McNemar p = 0.0225, for LLM CNY 0.5508 against CNY 0.1987 and no embedding. The R389 unit-budget gate had measured window evidence recall 0.7885 against 0.5697 for turn and complete 0.8143 against 0.6084 on the exact LoCoMo annotations. The previous default was measured on a 5-question sample in R380.",
@@ -19,19 +19,19 @@
     }
   },
   "notYet": {
-    "longmemeval-s-split": "R395 is the full-split record on the current default read-side polarity window arm (cortex-notes-window-stem-time-polarity): 500 tasks, judge 0.8020 and deterministic 0.5920, LLM CNY 2.8649 and no embedding, against the R391 lexical window arm (0.7720, CNY 2.4588) on the same fixture: 21 gained and 6 lost, exact McNemar p = 0.0059. The R393 zero-call gate measured the mechanism on the 78 knowledge-update tasks (gold top-1 26 -> 36, MRR 0.4934 -> 0.5852) and the R395 full run repeats it (0.9359 against 0.8590, p = 0.0703). The recorded CNY 0.4061 gap is a warm-cache carry-over from the R390 100-task dispatch (R391 repeats 84 of its first 100 prompts; 302,461 of the 317,309 cached tokens sit in that head); cold-adjusted bills are CNY 2.7946 against 2.8730 (+2.8%, prompt tokens +0.94%). The R397 tail-frame placement arm measures the frame alone against the head placement. R394's prefiltered hybrid window arm remains the measured semantic option (0.7920, not significant, plus embedding CNY 3.1084).",
+    "longmemeval-s-split": "R496 bought the fresh full-split pair on the budget arm and its baseline: cortex-notes-window-stem-time-budget32k 415/500 = 0.8300 against cortex-notes-window-stem-time 396/500 = 0.7920 (33 gained, 14 lost, exact McNemar p = 0.007943, net +3.8 pp, 95% CI +1.1322..+5.8936 pp), CNY 4.0745 total in the off-peak band under a CNY 8.50 ceiling, mechanism truncated->full 12 and full net +20. The R395 polarity arm (401/500 = 0.8020 against 386/500) remains the measured read-side polarity option; the budget arm builds on the window-stem-time preset by doubling limit 16->32 and maxChars 16000->32000.",
     "locomo10-split": "R392 bought the full-split dispatch on the default lexical window concise arm (cortex-notes-window-stem-concise-time): 1,986 questions, accuracy 0.5272, mean token F1 0.4971, LLM CNY 9.8863 and no embedding. R384's full-split record is the hybrid window concise arm (cortex-notes-stem-window-concise-time-hybrid): 1,986 questions, accuracy 0.4773 and token-F1 0.4517 for LLM CNY 3.7015 plus embedding CNY 0.2052. A paired same-run contrast against the hybrid arm is still missing.",
     "window-arm-on-judge-lane": "R380 cortex-notes-stem-window-time reached judge 4/6 (deterministic 2/6) at 6,178 prompt tokens against the session arm's 5/6 (3/6) at 10,944: the lower-cost window arm loses one evidence session (edced276 answer_60e8941a_1) and stays a cheaper alternative, not the default."
   },
   "fullSplit": {
     "longmemeval-s": {
-      "measuredIn": "R395",
-      "measuredArm": "cortex-notes-window-stem-time-polarity",
+      "measuredIn": "R496",
+      "measuredArm": "cortex-notes-window-stem-time-budget32k",
       "n": 500,
-      "accuracy": 0.802,
+      "accuracy": 0.83,
       "embeddingCny": 0,
       "promoted": true,
-      "reason": "full official split on the read-side polarity window arm: judge 0.8020 and deterministic 0.5920, no embedding, exact McNemar p = 0.0059 against the R391 lexical window arm"
+      "reason": "R496 pre-registered fresh pair on the full 500-task split: budget arm 415/500 = 0.8300 against fresh baseline 396/500 = 0.7920, 33 gained and 14 lost, exact McNemar p = 0.007943, net +3.8 pp, mechanism truncated->full 12 and full net +20, no embedding"
     },
     "locomo10": {
       "measuredIn": "R392",
