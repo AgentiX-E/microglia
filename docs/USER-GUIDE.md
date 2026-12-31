@@ -13791,3 +13791,45 @@ unretGold > unretOther > computed > numeric`, with `full` when nothing is missin
 (or with a much larger window) instead of 1,600 characters. Do not price a retrieval-depth arm yet:
 `unretGold` is rare (0.0865 of missing-fact tasks). The record leaves the next pair (CNY 5.3237)
 unbought until a write-form arm specification is written.
+
+
+## 49. Does a whole-session write form recover the truncated facts? (R494)
+
+R493 named the write form for the truncated facts. Before paying for an arm, this zero-call shadow
+replays eight write-form configurations over all 500 tasks offline (`ingestion -> lexical search ->
+renderPackHits` in a fresh in-memory cortex store, no model or embedder, answers not generated):
+
+```bash
+pnpm eval:longmemeval-write-shadow -- --check --record poc-longmemeval-write-shadow-r494
+```
+
+**What it measures.** For each configuration: mean pack characters, hits, bullets, empty packs,
+tasks whose gold session is visible, gold-token coverage and R493 task-class counts, how many of the
+baseline's `truncated` tasks become `full`, how many baseline `full` tasks are lost, the net `full`
+change, and a projected accuracy that applies the committed baseline class accuracies to the
+configuration's class distribution. The shadow baseline agrees with the committed R486 baseline on
+96.8% of tasks.
+
+**What it found (CNY 0).**
+
+| Configuration | mean chars | bullets | gold visible | full | truncated | net full | projected Δ | truncated→full |
+|---|---|---|---|---|---|---|---|---|
+| `window-1600` (baseline) | 14,842.6 | 10.48 | 485 | 246 | 66 | 0 | 0 | 0/66 |
+| `window-800-32` | 14,858.5 | 12.19 | 487 | 248 | 68 | +2 | +0.20 | 2/66 |
+| `turn-32` | 14,861.8 | 12.55 | 488 | 248 | 69 | +2 | +0.14 | 2/66 |
+| `window-3200` | 14,575.8 | 5.94 | 478 | 229 | 60 | −17 | −2.94 | 3/66 |
+| `window-6400` | 13,055.7 | 2.65 | 460 | 218 | 45 | −28 | −6.08 | 4/66 |
+| `session-4` (whole session) | 12,072.8 | 1.04 | 342 | 154 | 3 | −92 | −27.66 | 2/66 |
+| `session-4-budget32k` | 24,399.9 | 1.88 | 454 | 224 | 4 | −22 | −8.12 | 6/66 |
+| `window-1600-budget32k` | 30,587.1 | 20.33 | 493 | 265 | 54 | +19 | +1.72 | 12/66 |
+
+- **Whole-session write form is a regression:** a whole session fills a 16,000-character pack on
+  its own (1.04 bullets), the gold session is visible in 342 of 500 tasks instead of 485, 92 `full`
+  tasks are lost and the projection falls 27.66 pp.
+- **Wider windows lose breadth; smaller units are flat.**
+- **Only the doubled pack budget recovers:** 19 more `full` tasks, projected +1.72 pp, prompt
+  ×2.0608, projected arm CNY 4.46 (fresh pair ≈ CNY 6.63).
+
+**What you should do with it.** Do not buy the write form. The budget arm is the only recovering
+candidate and its price must be accepted before dispatch; the record leaves the next pair unbought
+(`dispatchRecommended = false`).

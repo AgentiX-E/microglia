@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 336 | 154,396 | 63, each with a written reason |
+| `eval` | 337 | 155,144 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2013,6 +2013,30 @@ requested. The hybrid arms render a slightly different retrieval set (task vecto
 against 64/9/26/5/42/244 on the other six). Record
 `eval/results/poc-longmemeval-fact-locus-r493.json`, registration
 `prereg/R493-longmemeval-fact-locus.md`, zero calls, CNY 0.
+
+
+**Does a whole-session write form recover the truncated facts? (R494, zero-call shadow).** The R493
+write-form lever is replayed offline: eight write-form configurations over all 500 tasks in a fresh
+in-memory cortex store (`ingestion -> lexical search -> renderPackHits`, no model, no embedder),
+scored with the R493 token classifier. The shadow baseline reproduces the committed R486 baseline
+task class on **96.8%** of tasks (16 mismatches of 500: shadow 246 `full` / 66 `truncated` against
+the committed 244 / 64). **Storing each visible session whole does not work:** `session-4` keeps a
+whole session per bullet, so a 16,000-character pack holds 1.04 bullets, the gold session is visible
+in only 342 of 500 tasks (485 at baseline), `full` falls **246 → 154 (−92)**, `unretGold` rises 7 →
+132 and the projected accuracy drops **−27.66 pp**. Wider windows also lose (`window-3200` −17,
+`window-6400` −28 `full`); smaller units are flat (`window-800-32` and `turn-32` each recover 2/66
+truncated tasks for +2 `full`). The only configuration that recovers a non-trivial share is
+**doubling the pack budget** (`window-1600-budget32k`: 12/66 truncated → `full`, `full` **246 → 265
+(+19)**, projected **+1.72 pp**, at a prompt **×2.0608**, projected arm **CNY 4.46**): the binding
+term is the pack budget, not the write form. Verdict `baselineReproduces = true`,
+`writeFormRecovers = false`, `writeFormLosesBreadth = true`, `widerWindowRecovers = false`,
+`smallerChunksRecover = false`, `budgetRecovers = true`, `budgetDoublesPrompt = true`,
+**`dispatchRecommended = false`**: the write-form pair is not bought; the budget arm is priced
+(CNY 4.46 against a fresh baseline arm ≈ CNY 6.63) before any request. Record
+`eval/results/poc-longmemeval-write-shadow-r494.json`, registration
+`prereg/R494-longmemeval-write-shadow.md`, fixture `eval/fixtures/longmemeval-write-shadow.json`
+(per task and configuration: token-class counts, pack characters, hits, bullets, gold-visible flag;
+no transcript text), zero calls, CNY 0.
 
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.

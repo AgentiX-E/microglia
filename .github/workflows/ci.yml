@@ -1745,6 +1745,7 @@ jobs:
           pnpm eval:longmemeval-interference -- --check --record poc-longmemeval-interference-r491
           pnpm eval:longmemeval-fact-coverage -- --check --record poc-longmemeval-fact-coverage-r492
           pnpm eval:longmemeval-fact-locus -- --check --record poc-longmemeval-fact-locus-r493
+          pnpm eval:longmemeval-write-shadow -- --check --record poc-longmemeval-write-shadow-r494
           pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490
 
       - name: CPU scale and latency

@@ -4622,3 +4622,39 @@ form — store a visible session whole instead of a 1,600-character window — w
 specification before the next CNY 5.3237 pair is requested. The two hybrid arms render a slightly
 different retrieval set (task vector 63/6/28/5/44/244 against 64/9/26/5/42/244 on the other six);
 R492 coverage classes still agree on all eight. Zero model calls, CNY 0.
+
+### R494: does a whole-session write form recover the truncated facts? A zero-call shadow (CNY 0)
+
+R493 named the write form as the lever for the 64 truncated tasks and deferred the CNY 5.3237 pair
+until the arm was specified. R494 registers the zero-call offline shadow
+(`prereg/R494-longmemeval-write-shadow.md`) that replays eight write-form configurations over all
+500 tasks in a fresh in-memory cortex store (`ingestion -> lexical search -> renderPackHits`, no
+model, no embedder, answers not generated) and scores each rendered pack with the R493 token
+classifier. Record: `eval/results/poc-longmemeval-write-shadow-r494.json` (schema
+`microglia.longmemeval-write-shadow/1`, metric
+`longmemeval-write-shadow@write-form-coverage@zero-call/1`), recomputed by
+`pnpm eval:longmemeval-write-shadow -- --check --record poc-longmemeval-write-shadow-r494` from the
+derived fixture `eval/fixtures/longmemeval-write-shadow.json` (per task and configuration: token
+class counts, pack characters, hits, bullets, gold-visible flag; no transcript text).
+
+**The shadow reproduces the committed baseline.** On the 500 tasks the shadow baseline agrees with
+the committed R486 baseline task class on **96.8%** (16 mismatches; shadow 246 `full` / 66
+`truncated` against committed 244 / 64), with 10.48 bullets and 14,842.6 characters per pack.
+
+**Storing a visible session whole is a regression.** `session-4` (whole-session granularity, limit
+4, 16,000-character budget) admits 1.04 bullets per pack, sees the gold session in 342 of 500 tasks
+against 485 at baseline, has 9 empty packs, loses **92 `full` tasks (246 → 154)**, moves `unretGold`
+from 7 to 132 and projects **−27.66 pp**. `session-4-budget32k` still loses 22 `full` tasks and
+projects −8.12 pp. Wider windows lose too: `window-3200` −17 `full`, `window-6400` −28 `full`;
+smaller units are flat: `window-800-32` and `turn-32` recover 2 of 66 truncated tasks each for +2
+`full` and +0.20 / +0.14 projected pp.
+
+**The binding term is the pack budget.** `window-1600-budget32k` (window 1,600, limit 32, budget
+32,000) recovers **12/66 truncated tasks to `full`**, takes `full` from 246 to **265 (+19)**, keeps
+every baseline `full` task, and projects **+1.72 pp** at a prompt **×2.0608** (30,587.1 characters,
+20.33 bullets): a projected arm price of **CNY 4.46** (baseline arm CNY 2.1665 × 2.0608; a fresh
+pair ≈ CNY 6.63). Verdict: `baselineReproduces = true`, `writeFormRecovers = false`,
+`writeFormLosesBreadth = true`, `widerWindowRecovers = false`, `smallerChunksRecover = false`,
+`budgetRecovers = true`, `budgetDoublesPrompt = true`, **`dispatchRecommended = false`** — the
+write-form pair is not bought, and the budget arm is priced in a specification before the next
+purchase is requested. Zero model calls, CNY 0.
