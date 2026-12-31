@@ -4694,3 +4694,32 @@ rather than completing. Verdict: `billsReproduce = true`, `bandsDetected = true`
 `cacheSwampsBand = true`, `specExecutable = true`, `r494WithinRange = true`,
 `r494CoversWorst = false`, `ceilingCoversWorst = false`, **`dispatchRecommended = false`** — the pair
 is bought only after the ceiling is confirmed. Zero model calls, CNY 0.
+
+### R497: the residual census — what the `numeric` and `unretGold` classes are made of (CNY 0)
+
+R493 left two residual classes on the eight committed LongMemEval-S arms: 42 answerable tasks whose
+only missing gold tokens are numeric (22/42 correct, 52.38%) and 9 whose gold token sits in an answer
+session never retrieved (`unretGold`, 0/9). R497 (`prereg/R497-longmemeval-residuals.md`) reads the
+committed R486 record, the R493 hash-only locus fixture and the R494 shadow fixture to name their
+mechanism, at zero calls.
+
+- **`numeric` is a derived-answer class, not a missing-memory class.** All 42 tasks have at least
+  one answer-session marker visible in the pack (42/42). Only 4/42 (9.52%) miss only in the sense
+  that the missing number's digits appear in a differently decorated numeric token (`$`/`%`); for
+  38/42 (90.48%) the answer value never appears in the pack. No R494 write-form configuration
+  recovers more than 3/42 (`session-4`), the doubled-budget configuration recovers 2/42, and
+  accuracy stays 20–23 of 42 across all eight arms (spread 7.14 pp). The bucket is 40/42
+  multi-session; the pack shows the evidence and the answer is computed from it.
+- **`unretGold` is a retrieval-depth class with a residual.** All 9 tasks sit at the 16-bullet
+  retrieval cap; 4 have at least one other answer session visible (10/24 answer sessions visible in
+  total). Doubling the pack budget (`window-1600-budget32k`) makes 6/9 leave `unretGold` (2 full, 4
+  truncated) and leaves 3/9 unseen; all eight committed arms score 0/9.
+- **Recovery is bounded.** Enumerating plain, `$`-prefixed and `%`-suffixed integers from 0 to
+  200,000 recovers 89/91 distinct numeric gold-token hashes; no token text is stored in the derived
+  fixture (counts and booleans only).
+
+Verdict: `numericSessionVisible`, `numericValueAbsent`, `numericDigitTwinMinority`,
+`numericWriteFormBlind`, `numericArmStable`, `unretDepthRecoverable`, `unretDepthResidual`,
+`unretZeroAllArms` all true, **`dispatchRecommended = false`**. Record
+`eval/results/poc-longmemeval-residuals-r497.json`, fixture
+`eval/fixtures/longmemeval-residuals.json`, zero calls, CNY 0.

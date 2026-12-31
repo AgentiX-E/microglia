@@ -13868,3 +13868,46 @@ baseline only in `limit` and `maxChars`.
 **What you should do with it.** Dispatch the pair off-peak, with the ceilings above: the arm ceiling
 is an off-peak budget, so a peak dispatch stops at the cost ceiling instead of completing. The
 record leaves the purchase unmade (`dispatchRecommended = false`) until the ceiling is confirmed.
+
+## 51. What are the `numeric` and `unretGold` residual classes? Reading the residual census (R497)
+
+**What it is.** A zero-call read of the two classes R493 could not attribute: the 42 answerable
+LongMemEval-S tasks whose only missing gold tokens are numeric, and the 9 whose gold token lives in
+an answer session that was never retrieved. Command:
+
+```
+pnpm eval:longmemeval-residuals -- --check --record poc-longmemeval-residuals-r497
+```
+
+The derived fixture stores only counts and booleans per task — answer-session visibility, missing
+token counts, whether the missing numeric value was recovered and has a digit twin, the shadow class
+of each R494 configuration, and whether each committed arm answered the task right. No token text
+and no session text is stored; `--derive` rebuilds it from the committed fixtures and records.
+
+**What it found (CNY 0).**
+
+| Quantity | `numeric` (42 tasks) | `unretGold` (9 tasks) |
+|---|---|---|
+| Accuracy on the R486 baseline | 22/42 = 52.38% | 0/9 = 0% |
+| Gold answer session visible in the pack | 42/42 | 4/9 tasks (10/24 answer sessions) |
+| Missing value absent from the pack | 38/42 = 90.48% | — |
+| Missing value as a digit twin (`$`/`%` decoration) | 4/42 = 9.52% | — |
+| Missing numeric tokens | 44 (40 tasks with 1, 2 with 2) | 1 task has 1 |
+| Answer type | 40 multi-session | 5 temporal-reasoning, 4 multi-session |
+| Shadow recovery, best configuration | 3/42 (`session-4`) | 6/9 (`window-1600-budget32k`) |
+| Accuracy across the 8 committed arms | 20–23/42 (spread 7.14 pp) | 0/9 on every arm |
+| Hits at the 16-bullet cap | — | 9/9 |
+
+- **Numeric is not a missing-memory bucket.** The gold session is always visible and the answer
+  value is absent from the pack in 90.48% of tasks: the model is asked to derive a number from
+  multi-session evidence, and widening windows or doubling the pack budget does not supply it.
+- **`unretGold` is mostly retrieval depth.** Doubling the budget recovers the gold session for 6 of
+  the 9; 3 remain unseen even then, and none of the eight arms answers any of the 9.
+
+**Verdict.** Every gate is true (`numericSessionVisible`, `numericValueAbsent`,
+`numericDigitTwinMinority`, `numericWriteFormBlind`, `numericArmStable`, `unretDepthRecoverable`,
+`unretDepthResidual`, `unretZeroAllArms`), `dispatchRecommended = false`: no paid arm is bought.
+
+**What you should do with it.** Read `numeric` errors as a computation/aggregation failure over
+visible evidence (a prompt or answer-shaping lever, not a write-form lever), and read `unretGold`
+as a ranking-depth tail whose next lever is retrieval depth, not window width.

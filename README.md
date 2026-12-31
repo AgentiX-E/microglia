@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 338 | 155,702 | 63, each with a written reason |
+| `eval` | 339 | 156,088 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2058,6 +2058,28 @@ stops at the cost ceiling rather than completes. Verdict `billsReproduce = true`
 `ceilingCoversWorst = false`, **`dispatchRecommended = false`**: the pair is bought only after the
 ceiling is confirmed. Record `eval/results/poc-longmemeval-budget-arm-r495.json`, registration
 `prereg/R495-longmemeval-budget-arm.md`, zero calls, CNY 0.
+
+
+**What are the two residual missing-fact classes made of? (R497, zero-call).** R493 left 42 `numeric`
+tasks (22/42 correct) and 9 `unretGold` tasks (0/9) unexplained. A census over the committed R486
+record, the R493 hash-only locus fixture and the R494 shadow fixture reads: **all 42 numeric tasks
+have an answer-session marker visible in the pack**, and the missing number is a decoration twin of
+a present numeric token in only **4/42** tasks (digits found under a different `$`/`%` form; 2/4
+correct) — in the other **38/42 (90.48%)** the answer value never appears in the pack at all, and no
+write-form configuration of R494 recovers more than **3/42** of them (numeric accuracy stays 20–23
+of 42 across all eight arms, spread 7.14 pp). The class is not a missing-memory class: the gold
+session is on the page and the answer is a derived number. For `unretGold`, all 9 tasks hit the
+16-bullet retrieval cap, 4 have at least one other answer session visible (10/24 answer sessions
+visible in total), and the doubled-budget configuration makes **6/9** leave the class (2 full, 4
+truncated) while **3/9** stay unseen; all eight committed arms score 0/9. The 89/91 distinct
+numeric gold tokens were recovered by bounded plain/`$`/`%` enumeration (0–200,000) without storing
+token text. Verdict `numericSessionVisible`, `numericValueAbsent`, `numericDigitTwinMinority`,
+`numericWriteFormBlind`, `numericArmStable`, `unretDepthRecoverable`, `unretDepthResidual`,
+`unretZeroAllArms` all true, **`dispatchRecommended = false`**: compute-side errors on numeric
+tasks are not a write-form lever, and the 9 gold-unseen tasks are half a retrieval-depth lever.
+Record `eval/results/poc-longmemeval-residuals-r497.json`, registration
+`prereg/R497-longmemeval-residuals.md`, fixture `eval/fixtures/longmemeval-residuals.json` (per task:
+counts and booleans only, no token or session text), zero calls, CNY 0.
 
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.

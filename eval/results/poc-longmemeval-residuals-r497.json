@@ -1,0 +1,255 @@
+{
+  "schema": "microglia.longmemeval-residuals/1",
+  "metric": "longmemeval-residuals@residual-class-mechanism@committed-arm/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-residuals.json",
+    "sha256": "669017812e215dee00c57447ece9c98066d139e8e4a42ac2ed803363007f34cf"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "config": {
+    "numericVisibleGate": 0.95,
+    "numericAbsentGate": 0.5,
+    "numericDigitTwinGate": 0.25,
+    "numericWriteFormLimit": 5,
+    "numericArmSpreadLimitPp": 10,
+    "unretDepthRecoveredGate": 0.5
+  },
+  "armIds": [
+    "r391-window",
+    "r394-hybrid",
+    "r395-polarity",
+    "r397-tail",
+    "r407-hybrid-polarity",
+    "r410-validity",
+    "r486-window",
+    "r486-polarity"
+  ],
+  "configs": [
+    "window-1600",
+    "window-800-32",
+    "window-3200",
+    "window-6400",
+    "turn-32",
+    "session-4",
+    "window-1600-budget32k",
+    "session-4-budget32k"
+  ],
+  "recovery": {
+    "bound": 200000,
+    "distinctNumericTokens": 91,
+    "recoveredTokens": 89
+  },
+  "numeric": {
+    "tasks": 42,
+    "correct": 22,
+    "accuracyPp": 52.38,
+    "types": {
+      "knowledge-update": 1,
+      "multi-session": 40,
+      "temporal-reasoning": 1
+    },
+    "visibleTasks": 42,
+    "visibleShare": 1,
+    "answerSessions": 100,
+    "visibleSessions": 92,
+    "armCorrect": [
+      22,
+      21,
+      23,
+      22,
+      20,
+      22,
+      22,
+      23
+    ],
+    "armAccuracyPp": [
+      52.38,
+      50,
+      54.76,
+      52.38,
+      47.62,
+      52.38,
+      52.38,
+      54.76
+    ],
+    "armSpreadPp": 7.14,
+    "shadow": [
+      {
+        "name": "window-1600",
+        "stays": 42,
+        "leaves": 0,
+        "full": 0
+      },
+      {
+        "name": "window-800-32",
+        "stays": 41,
+        "leaves": 1,
+        "full": 1
+      },
+      {
+        "name": "window-3200",
+        "stays": 41,
+        "leaves": 1,
+        "full": 1
+      },
+      {
+        "name": "window-6400",
+        "stays": 40,
+        "leaves": 2,
+        "full": 1
+      },
+      {
+        "name": "turn-32",
+        "stays": 41,
+        "leaves": 1,
+        "full": 1
+      },
+      {
+        "name": "session-4",
+        "stays": 39,
+        "leaves": 3,
+        "full": 1
+      },
+      {
+        "name": "window-1600-budget32k",
+        "stays": 40,
+        "leaves": 2,
+        "full": 2
+      },
+      {
+        "name": "session-4-budget32k",
+        "stays": 40,
+        "leaves": 2,
+        "full": 2
+      }
+    ],
+    "missingNumericTokens": 44,
+    "singleMissingTasks": 40,
+    "multiMissingTasks": 2,
+    "digitTwinTasks": 4,
+    "digitTwinShare": 0.0952,
+    "absentTasks": 38,
+    "absentShare": 0.9048,
+    "digitTwinAccuracyPp": 50,
+    "absentAccuracyPp": 52.63,
+    "maxRecovered": 3
+  },
+  "unretGold": {
+    "tasks": 9,
+    "correct": 0,
+    "accuracyPp": 0,
+    "types": {
+      "multi-session": 4,
+      "temporal-reasoning": 5
+    },
+    "visibleTasks": 4,
+    "visibleShare": 0.4444,
+    "answerSessions": 24,
+    "visibleSessions": 10,
+    "armCorrect": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "armAccuracyPp": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "armSpreadPp": 0,
+    "shadow": [
+      {
+        "name": "window-1600",
+        "stays": 7,
+        "leaves": 2,
+        "full": 0
+      },
+      {
+        "name": "window-800-32",
+        "stays": 6,
+        "leaves": 3,
+        "full": 0
+      },
+      {
+        "name": "window-3200",
+        "stays": 8,
+        "leaves": 1,
+        "full": 0
+      },
+      {
+        "name": "window-6400",
+        "stays": 8,
+        "leaves": 1,
+        "full": 0
+      },
+      {
+        "name": "turn-32",
+        "stays": 6,
+        "leaves": 3,
+        "full": 0
+      },
+      {
+        "name": "session-4",
+        "stays": 9,
+        "leaves": 0,
+        "full": 0
+      },
+      {
+        "name": "window-1600-budget32k",
+        "stays": 3,
+        "leaves": 6,
+        "full": 2
+      },
+      {
+        "name": "session-4-budget32k",
+        "stays": 9,
+        "leaves": 0,
+        "full": 0
+      }
+    ],
+    "missingTokens": 32,
+    "visibleSessionShare": 0.4167,
+    "hitCap": 16,
+    "hitsCappedTasks": 9,
+    "budgetRecovered": 6,
+    "budgetRemaining": 3
+  },
+  "verdict": {
+    "numericSessionVisible": true,
+    "numericValueAbsent": true,
+    "numericDigitTwinMinority": true,
+    "numericWriteFormBlind": true,
+    "numericArmStable": true,
+    "unretDepthRecoverable": true,
+    "unretDepthResidual": true,
+    "unretZeroAllArms": true,
+    "dispatchRecommended": false,
+    "reason": "numeric 22/42 (52.38%): gold session visible 42, digit twin 4, value absent 38, shadow max recovered 3; unretGold 0/9: capped 9/9, budget32k recovered 6 left 3, zero across arms true; no paid arm dispatched"
+  },
+  "limitations": [
+    "The registration was amended after an exploratory tally on the primary arm: every probability-free count is descriptive.",
+    "A digit twin is a recovered numeric value whose digit string equals the digits of another numeric token in the timestamp-stripped pack text; it does not claim the currency or percent decoration means the same thing.",
+    "Numeric values are recovered only for plain, `$`-prefixed and `%`-suffixed integers from 0 to the enumeration bound; tokens outside that family stay unrecovered and are counted as absent.",
+    "Visibility is the R488 marker test: an answer session counts as visible when its `(id)` marker appears in a rendered bullet, not when the bullet carries the answering sentence.",
+    "The cohort is the R486 baseline task classes (42 numeric, 9 unretGold); unscored tasks (abstention, preference, tokenless) are excluded.",
+    "Shadow configuration classes come from the R494 lexical replay, which agrees with the committed baseline on 484/500 tasks; they are a replayed structure, not paid outputs."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}
