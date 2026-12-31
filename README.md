@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 343 | 158,418 | 63, each with a written reason |
+| `eval` | 344 | 159,245 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2168,6 +2168,27 @@ baseline answered **426/500 = 85.2%** and `cortex-notes-window-stem-time-budget4
 `eval/fixtures/longmemeval-budget-rung-r500.json`, registration
 `prereg/R500-longmemeval-budget48k-pair.md`. All five gates pass and the registered rule **claims
 the 48k arm**: the product default for this lane moves to `cortex-notes-window-stem-time-budget48k`.
+
+**Is any lever left at the claimed 48k rung? (R501, zero-call shadow).** No: every candidate lever
+projects under the registered +1.5 pp paired-resolution gate. `prereg/R501-longmemeval-lever-shadow.md`
+replays ten configurations over all 500 tasks against the committed 48k record (440/500 = 88.0%) in a
+fresh in-memory cortex store, with no model and no embedder call. The shadow baseline reproduces the
+committed record's task classes on **98 pp** (490/500, 10 mismatches): classes `44/2/9/20/38/277`
+(`truncated/unretGold/unretOther/computed/numeric/full`), 46,326 mean pack characters, gold session at
+the head 433 of 497 visible. The next rung `window-1600-64k` raises the mean pack to 61,854 characters
+(**x1.3352**), recovers 8 of 44 `truncated` tasks to `full` (18.18%) and nets +9 `full` (classes
+`33/2/7/25/37/286`) for **+0.58 pp** projected — at a projected pair price of CNY 5.03, well below the
+resolution of a 500-task paired test. The depth-only probe (`limit` 64 at the same 48,000 characters)
+changes no task class at all (x1.0006 prompt); the wider 3,200-character window loses 0.07 pp and one
+`full`; the finer 800-character window gains 0.06 pp; the read-side polarity and validity treatments
+move no token class, and the head policy pushes the gold session off the first bullet (gold-at-head
+433 -> 100, mean dose 0.78 -> 2.59) while the validity annotation adds 2.49% characters. Record
+`eval/results/poc-longmemeval-lever-shadow-r501.json`, fixture
+`eval/fixtures/longmemeval-lever-shadow.json`, registration
+`prereg/R501-longmemeval-lever-shadow.md`, replay `pnpm eval:longmemeval-lever-shadow -- --check
+--record poc-longmemeval-lever-shadow-r501`. No paid arm is dispatched: the 64k rung stays unbought
+and the next lever has to target the 38 of 60 remaining errors whose evidence is already in the pack
+(`full` 19, `unscored` 19) or the numeric class (10), not more characters.
 
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.

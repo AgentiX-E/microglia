@@ -4863,3 +4863,42 @@ Record `eval/results/poc-longmemeval-budget-rung-r500.json`, fixture
 `eval/fixtures/longmemeval-budget-rung-r500.json`, registration
 `prereg/R500-longmemeval-budget48k-pair.md`, replay `pnpm eval:longmemeval-budget-rung -- --check
 --record poc-longmemeval-budget-rung-r500`.
+
+### R501: which lever is left at the claimed 48k rung? — a zero-call lever shadow over ten configurations (CNY 0)
+
+`prereg/R501-longmemeval-lever-shadow.md` fixed the configurations, the gates and the verdict fields
+before the recorded derivation ran. The shadow replays `ingestion -> lexical search -> pack rendering`
+per task in a fresh in-memory cortex store against the committed R500 48k record
+(`poc-memory-lane-full-lme-window-budget48k-r500`, 440/500 = 88.0%, 349/390 = 89.49% on scored tasks),
+applies the R493 token classifier and projects accuracy by the committed record's class accuracies. No
+model, no embedder, no answer: zero calls, CNY 0.
+
+- **Shadow baseline.** `window-1600-48k` (the claimed preset `cortex-notes-window-stem-time-budget48k`)
+  agrees with the committed record's task class on **98 pp** (490/500, 10 mismatches): classes
+  `44/2/9/20/38/277` (`truncated/unretGold/unretOther/computed/numeric/full`), unscored 110, 46,326 mean
+  pack characters, 30.3 bullets, gold session visible 497, at the head 433 (mean dose 0.78), token
+  coverage 83.95 pp, projected accuracy 89.45 pp against the committed 89.49 pp.
+- **The next rung (`window-1600-64k`).** Mean pack 61,854 characters (x1.3352); recovers 8 of 44
+  `truncated` tasks to `full` (0.1818) and nets +9 `full` (classes `33/2/7/25/37/286`, `computed` 20 ->
+  25, `unretOther` 9 -> 7, `numeric` 38 -> 37); projected **+0.58 pp**; projected treatment CNY 4.0 and
+  pair CNY 5.03. Below the registered +1.5 pp gate, so the rung stays unbought.
+- **Depth-only (`window-1600-48k-limit64`).** Same 48,000-character budget with a 64-hit limit: x1.0006
+  prompt and the identical class vector — with 48 hits already filling the pack, depth is not binding.
+- **Write-form windows at 48k.** `window-3200-48k` (18.2 bullets per pack, 46,128 mean characters) recovers 6 of 44 but loses one
+  `full` net (-0.07 pp, x0.9957); `window-800-48k` recovers 3 of 44 with no net `full` change (+0.06 pp,
+  x0.9941). Neither clears the delta gate.
+- **Read-side treatments at 48k.** Polarity head, polarity tail, validity and head+validity leave the
+  class vector byte-identical to the baseline (0 pp projected). The head policy moves the gold session
+  away from the first bullet: gold-at-head 433 -> 100, mean dose 0.78 -> 2.59; the validity annotation
+  adds 2.49% characters (47,480 mean).
+- **Verdict.** `baselineReproduces` true; `rungQualifies`, `writeFormQualifies`, `readSideQualifies`
+  all false; `depthOnlyDiffers` false; best candidate `window-1600-64k` at +0.58 pp, x1.3352, projected
+  pair CNY 5.03; `dispatchRecommended` false. All five registered predictions confirmed; no paid arm
+  is bought. The residual 60 errors (`full` 19, `unscored` 19, `truncated` 10, `numeric` 10,
+  `unretGold` 2) move the next lever to what is written and how the answer is read, not to more
+  characters.
+
+Record `eval/results/poc-longmemeval-lever-shadow-r501.json`, fixture
+`eval/fixtures/longmemeval-lever-shadow.json`, registration
+`prereg/R501-longmemeval-lever-shadow.md`, replay `pnpm eval:longmemeval-lever-shadow -- --check
+--record poc-longmemeval-lever-shadow-r501`.

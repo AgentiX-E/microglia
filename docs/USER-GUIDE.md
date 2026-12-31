@@ -14057,3 +14057,35 @@ plan the ceiling for the uncached case. Second, a ladder that doubles the pack b
 the lane 79.2% → 83.0% → 88.0% (stored, repaired, then fresh); the third rung (64k) is projected
 only about +0.6 pp by the shadow and has not been bought. Where to look:
 `eval/results/poc-longmemeval-budget-rung-r500.json`, `prereg/R500-longmemeval-budget48k-pair.md`.
+
+## 56. Which lever is left at the 48k rung — and why is the shadow the answer? (R501, CNY 0)
+
+R500 claimed the 48k pack budget at 88.0%. Its 60 remaining errors are mostly not coverage failures:
+`full` 19 (the gold tokens are in the pack and the answer is still wrong), `unscored` 19, `truncated`
+10, `numeric` 10, `unretGold` 2. R501 asks, with zero model calls, whether the next budget rung or a
+read/write lever can still move the score enough to justify a paid pair. The registration fixes the
+gate before the record: a candidate qualifies only if its projected delta is at least **+1.5 pp**,
+its prompt ratio at most **1.6** and it loses no `full` tasks net.
+
+```bash
+pnpm eval:longmemeval-lever-shadow -- --check --record poc-longmemeval-lever-shadow-r501
+# --derive replays all ten configurations over the 500-task release (about five minutes, zero calls)
+```
+
+| Lever | Prompt x | Projected delta | `truncated -> full` | Net `full` | Qualifies |
+|---|---|---|---|---|---|
+| `window-1600-64k` (next rung) | 1.3352 | +0.58 pp | 8/44 | +9 | no |
+| `window-1600-48k-limit64` (depth only) | 1.0006 | 0 pp | 0/44 | 0 | no |
+| `window-3200-48k` (wider unit) | 0.9957 | -0.07 pp | 6/44 | -1 | no |
+| `window-800-48k` (finer unit) | 0.9941 | +0.06 pp | 3/44 | 0 | no |
+| polarity head / validity at 48k | 1.0040-1.0289 | 0 pp | 0/44 | 0 | no |
+
+Three readings. First, more characters still buy `full` tasks (the 64k rung converts 8 of 44
+`truncated` tasks and nets +9 `full`) but only +0.58 pp at a projected pair price of CNY 5.03 — half the
+paired test's own resolution, so the rung is retired unbought. Second, depth alone changes nothing:
+with 48 hits already filling the 48,000-character pack, a 64-hit limit is the same pack (x1.0006).
+Third, the read-side treatments are inert on token classes, and the polarity head policy actively
+moves the gold session away from the first bullet (gold-at-head 433 → 100, mean dose 0.78 → 2.59).
+The next lever has to change what is written or how the answer is read from evidence already present,
+not add characters. Where to look:
+`eval/results/poc-longmemeval-lever-shadow-r501.json`, `prereg/R501-longmemeval-lever-shadow.md`.
