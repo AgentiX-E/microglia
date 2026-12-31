@@ -14148,3 +14148,27 @@ held (30 abstention tasks: 24/24 correct, 3 gained and 3 lost) and the bill held
 pair CNY 5.7794 within the CNY 9.40 ceiling). The 48k arm stays the default, the rehearsal is retired, and
 the next paid candidate is the write-side fact index. Where to look:
 `eval/results/poc-longmemeval-rehearsal-pair-r503.json`, `prereg/R503-longmemeval-rehearsal-pair.md`.
+
+## 59. Is a smaller write unit the missing lever at 48k? (R504, zero-call, CNY 0)
+
+No. At the unchanged 48,000-character budget, a smaller note (800, 400 or 200 characters) with a
+proportionally deeper hit list (96, 192, 384 hits) all land on the same task-class vector and a projected
+**+0.06 pp**; the 1,600-character window at 96 hits is identical to the claimed preset, and a wider
+3,200-character window at 24 hits is worse (-0.07 pp, one `full` task lost):
+
+| configuration | window | limit | class vector | projected delta | net `full` |
+|---|---|---|---|---|---|
+| `window-1600-limit48` (basis) | 1600 | 48 | 44/2/9/20/38/277 | 0 pp | 0 |
+| `window-1600-limit96` | 1600 | 96 | 44/2/9/20/38/277 | 0 pp | 0 |
+| `window-800-limit96` | 800 | 96 | 42/2/8/22/39/277 | +0.06 pp | 0 |
+| `window-400-limit192` | 400 | 192 | 42/2/8/22/39/277 | +0.06 pp | 0 |
+| `window-200-limit384` | 200 | 384 | 42/2/8/22/39/277 | +0.06 pp | 0 |
+| `window-3200-limit24` | 3200 | 24 | 36/4/13/22/39/276 | -0.07 pp | -1 |
+
+Three readings. First, depth is not the binding term at 48k: 48 notes already fill the budget, so a 96-hit
+limit changes nothing. Second, the unit-budget family saturates at the 800-character window and trades one
+`full` task for each recovered `truncated` task, so nothing clears the +1.5 pp gate and no paid pair is
+bought. Third, the shadow baseline reproduces the committed 48k record on 98 pp of tasks (10 mismatches),
+which is what makes the projections comparable. Where to look:
+`eval/results/poc-longmemeval-unit-budget-shadow-r504.json`,
+`prereg/R504-longmemeval-unit-budget-shadow.md`.

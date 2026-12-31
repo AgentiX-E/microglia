@@ -450,6 +450,21 @@ export async function deriveLeverShadowFixture(
   baselineRecord: unknown,
   provenance: LeverShadowProvenance,
 ): Promise<LeverShadowFixture> {
+  return deriveLeverShadowFixtureFor(LEVER_SHADOW_CONFIGS, fullFixture, locus, baselineRecord, provenance);
+}
+
+/**
+ * Derive a shadow fixture for any registered configuration list. R501 passes its ten fixed
+ * configurations; a later round that registers its own list reuses the same ingestion, retrieval
+ * and per-task row derivation without copying the replay.
+ */
+export async function deriveLeverShadowFixtureFor(
+  configs: readonly LeverShadowConfig[],
+  fullFixture: unknown,
+  locus: unknown,
+  baselineRecord: unknown,
+  provenance: LeverShadowProvenance,
+): Promise<LeverShadowFixture> {
   if (!Array.isArray(fullFixture)) throw new RangeError('longmemeval fixture must be a list of tasks');
   const locusValue = requireRecord(locus, 'locus fixture');
   const locusTasks = locusValue['tasks'];
@@ -483,20 +498,20 @@ export async function deriveLeverShadowFixture(
     if (row.correct) correct += 1;
   }
   const groups = new Map<number, LeverShadowConfig[]>();
-  for (const config of LEVER_SHADOW_CONFIGS) {
+  for (const config of configs) {
     assertLeverShadowConfig(config);
     const group = groups.get(config.windowChars);
     if (group === undefined) groups.set(config.windowChars, [config]);
     else group.push(config);
   }
   const rowsByConfig = new Map<string, LeverShadowTaskRow[]>();
-  for (const config of LEVER_SHADOW_CONFIGS) rowsByConfig.set(config.name, []);
+  for (const config of configs) rowsByConfig.set(config.name, []);
   for (const task of tasks) {
     const laneTask = laneById.get(task.id)!;
-    for (const [windowChars, configs] of groups) {
+    for (const [windowChars, groupConfigs] of groups) {
       const memory = await EmbeddedMemory.open(new CortexJournal({ storage: new InMemoryCortexStorage() }));
       await ingestLaneTask(memory, laneTask, 'window', true, windowChars);
-      for (const config of configs) {
+      for (const config of groupConfigs) {
         const pack = await cortexLanePack(memory, laneTask, {
           granularity: 'window',
           limit: config.limit,
@@ -518,7 +533,7 @@ export async function deriveLeverShadowFixture(
       await memory.close();
     }
   }
-  const configs: LeverShadowConfigRows[] = LEVER_SHADOW_CONFIGS.map((config) => ({
+  const rowsByRegistered: LeverShadowConfigRows[] = configs.map((config) => ({
     ...config,
     tasks: rowsByConfig.get(config.name)!,
   }));
@@ -541,7 +556,7 @@ export async function deriveLeverShadowFixture(
       accuracyByClass,
       rows: baselineRows.map((row) => ({ id: row.id, taskClass: row.taskClass })),
     },
-    configs,
+    configs: rowsByRegistered,
   };
 }
 

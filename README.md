@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 346 | 160,575 | 63, each with a written reason |
+| `eval` | 347 | 160,999 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2212,6 +2212,23 @@ pre-registration. Record `eval/results/poc-longmemeval-residual-ledger-r502.json
 `prereg/R502-longmemeval-residual-ledger.md`, replay `pnpm eval:longmemeval-residual-ledger -- --check
 --record poc-longmemeval-residual-ledger-r502`. No paid arm is dispatched; every ceiling is a target
 count, not a measured gain.
+
+**Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
+No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,
+lexical search and pack rendering for six configurations over the 500 released tasks, the claimed
+1,600-character window at a 96-hit limit is **identical** to the baseline (class vector
+44/2/9/20/38/277; 48 notes already fill the budget), and the finer windows with a proportionally deeper
+hit list (800/96, 400/192, 200/384) all collapse to the same vector 42/2/8/22/39/277, a projected
+**+0.06 pp** against the committed 48k record's class accuracies, with 3 to 4 of 44 `truncated` tasks
+recovered and **net `full` at 0** (one `full` task traded for each recovery). The coarse control
+(3,200 characters, 24 hits) is worse: projected -0.07 pp, net `full` -1. The shadow baseline agrees with
+the committed 48k record on **98 pp** of tasks (10 mismatches), every projected delta sits under the
++1.5 pp gate, no paid arm is dispatched, and the next candidate on this lane is the write-side fact
+index that pays one extraction call per write unit (R502 ceiling 4.4 pp). Record
+`eval/results/poc-longmemeval-unit-budget-shadow-r504.json`, fixture
+`eval/fixtures/longmemeval-unit-budget-shadow-r504.json`, registration
+`prereg/R504-longmemeval-unit-budget-shadow.md`, replay
+`pnpm eval:longmemeval-unit-budget-shadow -- --check --record poc-longmemeval-unit-budget-shadow-r504`.
 
 **Does the Chain-of-Note rehearsal repair the read-side misses at 48k? (R503, paid pair, CNY 2.7842).** No: it
 **hurts** — the rehearsal arm answered **423/500 = 84.6%** against **440/500 = 88.0%** for the claimed 48k

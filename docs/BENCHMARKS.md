@@ -4982,3 +4982,31 @@ Record `eval/results/poc-longmemeval-rehearsal-pair-r503.json`, fixture
 `eval/results/poc-memory-lane-full-lme-window-rehearsal-r503.json` (workflow run 52997961426),
 registration `prereg/R503-longmemeval-rehearsal-pair.md`, replay
 `pnpm eval:longmemeval-rehearsal-pair -- --check --record poc-longmemeval-rehearsal-pair-r503`.
+
+### R504: can a smaller write unit recover the truncated facts at the same 48k budget? No — the family saturates (CNY 0)
+
+- **Question.** R501 closed the deterministic levers at the claimed 48k rung (the 64k rung projects
+  +0.58 pp; depth alone changes nothing; the 800-character window at a 48-hit limit recovered 3 truncated
+  tasks for a net of zero `full`). R502 named 22 coverage misses (`truncated` 10, `numeric` 10,
+  `unretGold` 2) with a 4.4 pp ceiling for a write-side fact index. A fact index costs a model call per
+  write unit; a smaller deterministic window with a proportionally deeper hit list is its zero-call shadow.
+- **Design.** Six configurations, all at the unchanged 48,000-character budget, replayed through
+  ingestion, lexical search and pack rendering over the 500 released tasks: `window-1600-limit48` (the
+  claimed preset, shadow baseline), `window-1600-limit96` (depth-only control), `window-800-limit96`,
+  `window-400-limit192`, `window-200-limit384`, `window-3200-limit24` (coarse control).
+- **Baseline.** The shadow baseline agrees with the committed 48k record on 98 pp of tasks (10 mismatches).
+- **Depth-only control.** `window-1600-limit96` is identical to the baseline class vector
+  (44/2/9/20/38/277): 48 notes already fill the 48,000 characters, so depth is not binding at this budget.
+- **Unit-budget family.** 800/96, 400/192 and 200/384 collapse to the same vector 42/2/8/22/39/277:
+  projected **+0.06 pp** on the committed class accuracies, 3 to 4 of 44 `truncated` tasks recovered, net
+  `full` 0 — each recovery costs one `full` task elsewhere.
+- **Coarse control.** 3,200 characters at 24 hits: projected -0.07 pp, net `full` -1.
+- **Verdict.** No candidate clears the +1.5 pp gate (best `window-400-limit192`, 0.06 pp at prompt x1.0004,
+  projected pair CNY 4.03); `dispatchRecommended` false; all five registered predictions hold; CNY 0, 0 calls.
+- **Next.** The write-side fact index (one extraction call per write unit) or an answer-allowance design
+  that fits the 4,096-token cap, since R503 showed the read-side style spent it.
+
+Record `eval/results/poc-longmemeval-unit-budget-shadow-r504.json`, fixture
+`eval/fixtures/longmemeval-unit-budget-shadow-r504.json`, registration
+`prereg/R504-longmemeval-unit-budget-shadow.md`, replay
+`pnpm eval:longmemeval-unit-budget-shadow -- --check --record poc-longmemeval-unit-budget-shadow-r504`.
