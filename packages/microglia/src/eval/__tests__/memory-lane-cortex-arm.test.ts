@@ -208,6 +208,7 @@ describe('memory arm presets and limitations', () => {
       'cortex-notes-window-stem-time-hybrid-pre32-polarity',
       'cortex-notes-window-stem-time-polarity-validity',
           'cortex-notes-window-stem-time-budget32k',
+          'cortex-notes-window-stem-time-budget48k',
     ]);
     expect(cortexArmPresetOf('cortex-notes-session-stem-time-hybrid')?.semantic).toEqual({
       weight: 0.5,

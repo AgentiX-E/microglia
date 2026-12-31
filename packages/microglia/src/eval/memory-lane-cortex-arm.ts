@@ -231,6 +231,12 @@ export type CortexArmPreset = {
  * adds the read-side validity field the R405 gate priced: each question-matching dated note ends
  * with its validity span, no note is deleted and no other byte of the pack changes. The same
  * renderer serves both lanes, so the LoCoMo default can take the same treatment unchanged.
+ *
+ * The R500 arm is the next rung of the pack-budget ladder the R494 shadow projected: the R496
+ * winner doubles both levers (`limit` 16 -> 32, `maxChars` 16,000 -> 32,000); this arm doubles them
+ * again (`cortex-notes-window-stem-time-budget48k`: limit 48, 48,000 characters). The shadow
+ * (`prereg/R500-longmemeval-budget48k-pair.md`) projected 10 `truncated -> full` conversions and a
+ * net +12 `full` tasks for it at a mean pack of 46,326 characters, one and a half times the 32k arm.
  */
 export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: CORTEX_MEMORY_ARM, granularity: 'turn', stemming: false, limit: CORTEX_PACK_LIMIT, maxChars: CORTEX_PACK_MAX_CHARS, evidence: 'transcript' },
@@ -258,6 +264,7 @@ export const CORTEX_ARM_PRESETS: readonly CortexArmPreset[] = [
   { name: 'cortex-notes-window-stem-time-hybrid-pre32-polarity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, semantic: { weight: 0.5, embeddingModel: 'embedding-3' }, prefilter: { k: 32 }, polarityRead: 'head' },
   { name: 'cortex-notes-window-stem-time-polarity-validity', granularity: 'window', stemming: true, limit: 16, maxChars: 16000, evidence: 'memory-only', time: true, polarityRead: 'head', validityField: true },
   { name: 'cortex-notes-window-stem-time-budget32k', granularity: 'window', stemming: true, limit: 32, maxChars: 32000, evidence: 'memory-only', time: true },
+  { name: 'cortex-notes-window-stem-time-budget48k', granularity: 'window', stemming: true, limit: 48, maxChars: 48000, evidence: 'memory-only', time: true },
 ];
 
 /** The preset names in table order, for the error a typo gets and for a workflow's list. */

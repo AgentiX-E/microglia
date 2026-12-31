@@ -104,6 +104,15 @@ export const MEMORY_LANE_EMBEDDING_CEILING_CNY = 0.5;
  */
 export const MEMORY_LANE_ANSWER_MAX_TOKENS = 4096;
 export const MEMORY_LANE_JUDGE_MAX_TOKENS = 512;
+/**
+ * The judge's thinking switch. R498 classified 49 of 5,000 committed arm-tasks as a judge tail —
+ * an empty judge reply at exactly the 512-token allowance because the endpoint's default thinking
+ * consumed the cap — and R499 re-judged them under two repairs: thinking off at the same 512 cap
+ * resolved 49/49 tails (45 yes, 4 no) with 19/20 control agreement for CNY 0.018, while a 2,048
+ * cap still left one reply empty. The judge is a yes/no reader of a fixed prompt; the switch is
+ * pinned off so a verdict is never lost to a thinking block.
+ */
+export const MEMORY_LANE_JUDGE_THINKING = 'off';
 /** One-word check allowance for the staged premise-rescue read policy (R401/R404 measured 16). */
 export const MEMORY_LANE_READ_MAX_TOKENS = 16;
 /** The read policies a dispatch can register; the first is the R404/R412 measured two-stage check. */
@@ -1306,7 +1315,12 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
         break;
       }
       const judgeBefore = options.client.usage;
-      const judgeReply = await budgetedChat(options.client, judgePrompt, MEMORY_LANE_JUDGE_MAX_TOKENS);
+      const judgeReply = await budgetedChat(
+        options.client,
+        judgePrompt,
+        MEMORY_LANE_JUDGE_MAX_TOKENS,
+        MEMORY_LANE_JUDGE_THINKING,
+      );
       if (judgeReply === undefined) {
         raw.push(entry(answer));
         stop = 'call-ceiling';
@@ -1397,7 +1411,12 @@ export async function dispatchMemoryLane(options: MemoryLaneDispatchOptions): Pr
       }
       const judgeReplies = await Promise.all(
         judgePlans.map(async (plan) => {
-          const reply = await budgetedChat(options.client, plan.prompt, MEMORY_LANE_JUDGE_MAX_TOKENS);
+          const reply = await budgetedChat(
+            options.client,
+            plan.prompt,
+            MEMORY_LANE_JUDGE_MAX_TOKENS,
+            MEMORY_LANE_JUDGE_THINKING,
+          );
           return reply === undefined ? undefined : { reply, band: bandOf(options.now()) };
         }),
       );

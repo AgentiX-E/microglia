@@ -124,6 +124,7 @@ type ProviderRequest = {
   readonly messages: readonly { readonly role: string; readonly content: string }[];
   readonly max_tokens: number;
   readonly temperature: number;
+  readonly thinking?: unknown;
 };
 
 type ProviderReply = { readonly status?: number; readonly body: unknown };
@@ -939,6 +940,9 @@ describe('paid dispatch over a real loopback provider', () => {
         });
         expect(requests).toHaveLength(4);
         expect(requests[1]?.max_tokens).toBe(512);
+        expect(requests[1]?.thinking).toEqual({ type: 'disabled' });
+        expect(requests[0]?.thinking).toBeUndefined();
+        expect(requests[3]?.thinking).toEqual({ type: 'disabled' });
         expect(prompts[1]).toBe(
           longMemEvalJudgePrompt(tasks[0]!, parseMemoryLaneCandidate(tasks[0]!.answer)!),
         );
