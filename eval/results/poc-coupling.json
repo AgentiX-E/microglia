@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 491,
+  "scanned": 492,
   "totals": {
-    "modules": 491,
-    "lines": 199600,
+    "modules": 492,
+    "lines": 200292,
     "adapterLines": 1956,
-    "deferredLines": 44511,
-    "coupledShare": 0.2322
+    "deferredLines": 44518,
+    "coupledShare": 0.2314
   },
   "layers": [
     {
@@ -49,11 +49,11 @@
     },
     {
       "layer": "eval",
-      "productionModules": 342,
-      "modules": 342,
-      "lines": 157726,
+      "productionModules": 343,
+      "modules": 343,
+      "lines": 158418,
       "adapterLines": 0,
-      "deferredLines": 43687,
+      "deferredLines": 43694,
       "coupled": 63
     },
     {
@@ -526,7 +526,7 @@
       "pkg": "eval",
       "module": "memory-lane-cortex-arm",
       "path": "packages/microglia/src/eval/memory-lane-cortex-arm.ts",
-      "lines": 805,
+      "lines": 812,
       "words": [
         "sqlite"
       ],
@@ -1331,7 +1331,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "491 modules, 67 deferred with a reason"
+      "detail": "492 modules, 67 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1346,5 +1346,5 @@
       "detail": "88 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 1956 of 199600 production lines across 491 modules: 7 adapter modules in `sql`, 67 deferred with a reason, and `core` at 0 coupled modules of 88; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 1956 of 200292 production lines across 492 modules: 7 adapter modules in `sql`, 67 deferred with a reason, and `core` at 0 coupled modules of 88; 11 package edges, 0 of them upward."
 }

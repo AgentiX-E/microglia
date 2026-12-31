@@ -4821,3 +4821,45 @@ ceiling of 160 calls / CNY 0.20, all off-peak, stop `completed`.
 
 Record `eval/results/poc-judge-tail-repair-r499.json`, workflow `.github/workflows/judge-repair.yml`,
 replay `pnpm eval:judge-tail-repair -- --check --record poc-judge-tail-repair-r499`.
+
+
+### R500: the next rung of the pack-budget ladder — budget48k against a fresh budget32k baseline (CNY 4.0205)
+
+`prereg/R500-longmemeval-budget48k-pair.md` fixed the pair before either arm ran: two fresh 500-task
+arms through `memory-lanes.yml` in the off-peak band (runs 52968181473 baseline, 52968229839
+treatment), both judged under the R499 repair — the judge call carries thinking off at the same
+512-token allowance (`MEMORY_LANE_JUDGE_THINKING = 'off'`), which R499 measured resolving 49/49
+judge tails at 19/20 control agreement. Baseline `cortex-notes-window-stem-time-budget32k` at
+ceiling CNY 3.40, treatment `cortex-notes-window-stem-time-budget48k` (`limit` 48, `maxChars`
+48,000) at ceiling CNY 6.00, both 1,100 calls; pair ceiling CNY 9.40 / 2,200 calls. Gates: exact
+two-sided McNemar p < 0.05 with delta > 0 claims the 48k arm, drift limit 2.5 pp from the R499
+repaired board (421/500), discordance limit 0.15, and mechanism gates of 5 `truncated -> full`
+conversions and 5 net `full` tasks.
+
+- **The pair.** Baseline **426/500 = 85.2%** (CNY 1.0253, 998 calls, 2 answer-parse failures);
+  treatment **440/500 = 88.0%** (CNY 2.9952, 999 calls, 1 answer-parse failure). 19 gains, 5
+  losses, net +14 tasks = **+2.8 pp**, 95% CI +0.9148..+3.9125 pp, exact two-sided McNemar
+  **p = 0.006611**, discordance 0.048.
+- **Judge.** With thinking off at 512 the fresh baseline's 500 judge replies hold 426 yes, 72 no
+  and 2 unparsed (both answer-parse failures, no judge call); the treatment's hold 440 yes, 59 no
+  and 1 unparsed (answer-parse failure). Maximum judge completion is 1 token in both arms: no judge
+  tail exists in either record.
+- **Drift.** The fresh baseline reads 85.2% against the R499 repaired board's 84.2% (R496 stored
+  83.0%): +1.0 pp, inside the 2.5 pp limit. R496's pair, R499's repaired board and R500's fresh
+  baseline all sit on the same 500 tasks and fixture sha256 `fbad039f...`.
+- **Mechanism.** The R493 class transition re-derived from the rendered packs: `truncated` 57 → 42,
+  `full` 264 → 278, `computed` 12 → 20, `numeric` 41 → 39, `unretOther` 14 → 9, `unretGold` 2 → 2,
+  `unscored` 110 → 110. 11 `truncated` tasks became `full` (gate 5), `full` net +14 (gate 5), with
+  8 `truncated -> computed`, 5 `unretOther -> truncated`, 1 `unretOther -> full` and 2
+  `numeric -> full`; mechanism confirmed, no mismatch.
+- **Cost and bands.** CNY 1.0253 + 2.9952 = **CNY 4.0205** (1,997 calls, every turn off-peak)
+  inside the CNY 9.40 pair ceiling; the provider's prefix cache served 3,421,531 of the baseline's
+  3,613,268 prompt tokens (R496's identical baseline prompts) and 3,441,024 of the treatment's
+  5,392,581. No embedding.
+- **Verdict.** All five gates pass; the registered rule **claims the 48k arm**: the LongMemEval-S
+  default moves to `cortex-notes-window-stem-time-budget48k`, and the 64k rung stays unbought.
+
+Record `eval/results/poc-longmemeval-budget-rung-r500.json`, fixture
+`eval/fixtures/longmemeval-budget-rung-r500.json`, registration
+`prereg/R500-longmemeval-budget48k-pair.md`, replay `pnpm eval:longmemeval-budget-rung -- --check
+--record poc-longmemeval-budget-rung-r500`.

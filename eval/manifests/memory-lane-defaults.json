@@ -3,14 +3,14 @@
   "status": "confirmed",
   "note": "The configuration each long-conversation memory lane measured as best, as data. `packages/microglia/src/eval/memory-lane-defaults.ts` exports these values as MEMORY_LANE_DEFAULTS and a test reads this file; change a lane's arm here and exactly one test fails in each repository. The workflow's `memory_layer` input defaults to `auto`, which resolves through this manifest, so a default dispatch runs the measured arm rather than an arbitrary one.",
   "defaults": {
-    "longmemeval-s": "cortex-notes-window-stem-time-budget32k",
+    "longmemeval-s": "cortex-notes-window-stem-time-budget48k",
     "locomo10": "cortex-notes-window-stem-concise-time"
   },
   "provenance": {
     "longmemeval-s": {
-      "evidence": "R496 pre-registered fresh pair on the full 500-task LongMemEval-S fixture (runs 52944151126 baseline and 52944174101 budget arm, deepseek-flash, judge on, same fixture sha256 fbad039f..., off-peak band): the doubled pack budget arm (cortex-notes-window-stem-time-budget32k) answered 415/500 = 0.8300 against 396/500 = 0.7920 for the fresh baseline (cortex-notes-window-stem-time), 33 gained and 14 lost, exact two-sided McNemar p = 0.007943, net +19 tasks = +3.8 pp, 95% CI +1.1322..+5.8936 pp; baseline drift +0.4 pp from R486 394/500 (limit 2.5 pp), discordance 0.094 (limit 0.15). LLM CNY 3.0233 budget against CNY 1.0512 baseline, total CNY 4.0745 within the CNY 8.50 pair ceiling; no embedding. The R493 class transition re-derived from the rendered packs: truncated->full 12, full net +20, mechanism confirmed (gates >=6 and >=5). The previous default (cortex-notes-window-stem-time-polarity) was promoted in R395.",
-      "measuredIn": "R496",
-      "value": "cortex-notes-window-stem-time-budget32k"
+      "evidence": "R500 pre-registered fresh pair on the full 500-task LongMemEval-S fixture (runs 52968181473 baseline and 52968229839 treatment, deepseek-flash, judge on with thinking off at 512, same fixture sha256 fbad039f..., off-peak band): the next pack-budget rung (cortex-notes-window-stem-time-budget48k: limit 48, maxChars 48,000) answered 440/500 = 0.8800 against 426/500 = 0.8520 for the fresh budget32k baseline (cortex-notes-window-stem-time-budget32k), 19 gained and 5 lost, exact two-sided McNemar p = 0.006611, net +14 tasks = +2.8 pp, 95% CI +0.9148..+3.9125 pp; baseline drift +1.0 pp from the R499 repaired board 421/500 (limit 2.5 pp), discordance 0.048 (limit 0.15). LLM CNY 2.9952 treatment against CNY 1.0253 baseline, total CNY 4.0205 within the CNY 9.40 pair ceiling; no embedding. The R493 class transition re-derived from the rendered packs: truncated->full 11, full net +14, mechanism confirmed (gates >=5 and >=5). The previous default (cortex-notes-window-stem-time-budget32k) was promoted in R496.",
+      "measuredIn": "R500",
+      "value": "cortex-notes-window-stem-time-budget48k"
     },
     "locomo10": {
       "evidence": "R391 paired dispatch on the first 100 LoCoMo tasks (runs 51325594577 and 51327734118, deepseek-flash, full fixture): the lexical window-unit arm (cortex-notes-window-stem-concise-time) answered 58/100 with token F1 0.5650 against 49/100 (0.4727) for the turn arm (cortex-notes-stem-window-concise-time), 11 gained and 2 lost, exact McNemar p = 0.0225, for LLM CNY 0.5508 against CNY 0.1987 and no embedding. The R389 unit-budget gate had measured window evidence recall 0.7885 against 0.5697 for turn and complete 0.8143 against 0.6084 on the exact LoCoMo annotations. The previous default was measured on a 5-question sample in R380.",
@@ -19,19 +19,19 @@
     }
   },
   "notYet": {
-    "longmemeval-s-split": "R496 bought the fresh full-split pair on the budget arm and its baseline: cortex-notes-window-stem-time-budget32k 415/500 = 0.8300 against cortex-notes-window-stem-time 396/500 = 0.7920 (33 gained, 14 lost, exact McNemar p = 0.007943, net +3.8 pp, 95% CI +1.1322..+5.8936 pp), CNY 4.0745 total in the off-peak band under a CNY 8.50 ceiling, mechanism truncated->full 12 and full net +20. The R395 polarity arm (401/500 = 0.8020 against 386/500) remains the measured read-side polarity option; the budget arm builds on the window-stem-time preset by doubling limit 16->32 and maxChars 16000->32000.",
+    "longmemeval-s-split": "R500 bought the next rung of the pack-budget ladder on a fresh pair: cortex-notes-window-stem-time-budget48k 440/500 = 0.8800 against cortex-notes-window-stem-time-budget32k 426/500 = 0.8520 (19 gained, 5 lost, exact McNemar p = 0.006611, net +2.8 pp, 95% CI +0.9148..+3.9125 pp), CNY 4.0205 total in the off-peak band under a CNY 9.40 ceiling, mechanism truncated->full 11 and full net +14, judge pinned to thinking off at 512 (zero judge tail). The R496 pair (budget32k 415/500 against 396/500) and the R499 repaired board (421/500) remain the earlier rungs; the 64k rung has not been bought.",
     "locomo10-split": "R392 bought the full-split dispatch on the default lexical window concise arm (cortex-notes-window-stem-concise-time): 1,986 questions, accuracy 0.5272, mean token F1 0.4971, LLM CNY 9.8863 and no embedding. R384's full-split record is the hybrid window concise arm (cortex-notes-stem-window-concise-time-hybrid): 1,986 questions, accuracy 0.4773 and token-F1 0.4517 for LLM CNY 3.7015 plus embedding CNY 0.2052. A paired same-run contrast against the hybrid arm is still missing.",
     "window-arm-on-judge-lane": "R380 cortex-notes-stem-window-time reached judge 4/6 (deterministic 2/6) at 6,178 prompt tokens against the session arm's 5/6 (3/6) at 10,944: the lower-cost window arm loses one evidence session (edced276 answer_60e8941a_1) and stays a cheaper alternative, not the default."
   },
   "fullSplit": {
     "longmemeval-s": {
-      "measuredIn": "R496",
-      "measuredArm": "cortex-notes-window-stem-time-budget32k",
+      "measuredIn": "R500",
+      "measuredArm": "cortex-notes-window-stem-time-budget48k",
       "n": 500,
-      "accuracy": 0.83,
+      "accuracy": 0.88,
       "embeddingCny": 0,
       "promoted": true,
-      "reason": "R496 pre-registered fresh pair on the full 500-task split: budget arm 415/500 = 0.8300 against fresh baseline 396/500 = 0.7920, 33 gained and 14 lost, exact McNemar p = 0.007943, net +3.8 pp, mechanism truncated->full 12 and full net +20, no embedding"
+      "reason": "R500 pre-registered fresh pair on the full 500-task split: budget48k arm 440/500 = 0.8800 against fresh budget32k baseline 426/500 = 0.8520, 19 gained and 5 lost, exact McNemar p = 0.006611, net +2.8 pp, mechanism truncated->full 11 and full net +14, no embedding"
     },
     "locomo10": {
       "measuredIn": "R392",

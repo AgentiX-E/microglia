@@ -83,7 +83,7 @@ describe('the per-lane defaults are the measured defaults', () => {
 
   it('binds the full-split measurements to the committed records and promotes only the measured default', () => {
     const specs: Record<MemoryLaneName, { readonly file: string; readonly measuredIn: string; readonly promoted: boolean }> = {
-      'longmemeval-s': { file: 'poc-memory-lane-full-lme-window-budget32k-r496.json', measuredIn: 'R496', promoted: true },
+      'longmemeval-s': { file: 'poc-memory-lane-full-lme-window-budget48k-r500.json', measuredIn: 'R500', promoted: true },
       locomo10: { file: 'poc-memory-lane-full-locomo-window-r392.json', measuredIn: 'R392', promoted: true },
     };
     for (const lane of LANES) {
@@ -129,7 +129,7 @@ describe('resolving a memory choice for one lane', () => {
       cortexArmPresetOf('cortex-notes'),
     );
     expect(memoryArmChoiceForLane('auto', 'longmemeval-s')).toBe(
-      cortexArmPresetOf('cortex-notes-window-stem-time-budget32k'),
+      cortexArmPresetOf('cortex-notes-window-stem-time-budget48k'),
     );
     expect(memoryArmChoiceForLane('auto', 'locomo10')).toBe(
       cortexArmPresetOf('cortex-notes-window-stem-concise-time'),

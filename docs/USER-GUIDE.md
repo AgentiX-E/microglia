@@ -14022,3 +14022,38 @@ of all ten committed arms gives the repaired board:
 
 The R496 pair delta reads **+3.8 pp stored and +4.8 pp repaired**. Where to look:
 `eval/results/poc-judge-tail-repair-r499.json` and `prereg/R499-judge-tail-repair.md`.
+
+
+## 55. How do you read a price ladder — and why did the next rung stop being free? (R500, CNY 4.02)
+
+R500 is the second rung of the pack-budget ladder and the first paid pair bought under the repaired
+judge. Both arms are fresh 500-task LongMemEval-S runs through `memory-lanes.yml`; the baseline is
+the arm R496 claimed (`cortex-notes-window-stem-time-budget32k`: limit 32, 32,000 characters), the
+treatment doubles both levers again (`cortex-notes-window-stem-time-budget48k`: limit 48, 48,000
+characters). The judge call sends thinking off at 512 tokens, the setting R499 measured, so neither
+arm produces a judge tail.
+
+```bash
+# read the derived record (no key, no network); --derive rebuilds the fixture from the two arms
+pnpm eval:longmemeval-budget-rung -- --check --record poc-longmemeval-budget-rung-r500
+pnpm eval:longmemeval-budget-rung -- --derive
+```
+
+| Arm | Correct | Accuracy | CNY | Calls | Judge tails |
+|---|---|---|---|---|---|
+| baseline `budget32k` (fresh) | 426/500 | 85.2% | 1.0253 | 998 | 0 |
+| **treatment `budget48k`** | **440/500** | **88.0%** | 2.9952 | 999 | 0 |
+
+19 gains against 5 losses, net +14 tasks = **+2.8 pp** (95% CI +0.9..+3.9 pp), exact McNemar
+p = 0.006611, total **CNY 4.0205** in the off-peak band. The class transition is the mechanism the
+shadow named: `truncated` 57 → 42 with 11 `truncated` → `full`, `full` net +14, and the `computed`
+class grows 12 → 20 while `numeric` drops 41 → 39. The default for the LongMemEval-S lane is now
+`cortex-notes-window-stem-time-budget48k`.
+
+Two practical readings. First, the baseline should have cost about CNY 2.9 on R496's token counts;
+it cost CNY 1.03 because the provider's prefix cache still held R496's identical baseline prompts
+(3,421,531 of 3,613,268 prompt tokens were cache hits). Cost is therefore a band, not a constant:
+plan the ceiling for the uncached case. Second, a ladder that doubles the pack budget twice moves
+the lane 79.2% → 83.0% → 88.0% (stored, repaired, then fresh); the third rung (64k) is projected
+only about +0.6 pp by the shadow and has not been bought. Where to look:
+`eval/results/poc-longmemeval-budget-rung-r500.json`, `prereg/R500-longmemeval-budget48k-pair.md`.
