@@ -4468,3 +4468,60 @@ component bound against the catalogue the line language uses.
 
 Verdicts: 9 refusals at their specified statuses and codes, 16/16 event types decoded, A2UI round trip
 true, CNY 0; `pnpm check` and `ci.yml` both recompute the record.
+
+### R488: the evidence is already in the pack — what the read side can and cannot be gated on (CNY 0)
+
+R486 retired the polarity read on LongMemEval-S (a null pair, exact McNemar p = 1); R482 had found no
+item-level heterogeneity to gate on the retail folds. Before another read-side arm is bought, R488
+re-read the **eight committed 500-task LongMemEval-S arms** (R391–R410 and the fresh R486 pair) and
+asked what "read-side admission" can mean on this lane. Registration:
+`prereg/R488-longmemeval-read-admission.md`; record:
+`eval/results/poc-longmemeval-read-admission-r488.json` (schema
+`microglia.longmemeval-read-admission/1`, metric
+`longmemeval-read-admission@evidence-placement@committed-arm/1`, `--check` recomputes from the eight
+arm records and the derived task metadata in `eval/fixtures/longmemeval-read-admission.json`).
+
+**Admission is saturated.** Whether any official `answer_session_ids` marker appears in a bullet of the
+rendered pack is **484/500 (96.8%)** on six arms and **490/500 (98.0%)** on the two hybrid arms.
+Coverage is not the bottleneck: among the 106 errors of the fresh R486 baseline, **91 are read-side
+(85.9%: wrong although the evidence session is in the pack)** and only 15 are coverage errors
+(`P(correct | admitted) = 0.812` against `P(correct | absent) = 0.0625`).
+
+**Placement separates, and marks difficulty.** Splitting admitted tasks at the arm's median relative
+rank of the first evidence bullet: the fresh R486 baseline reads **246/276 (89.1%) early against
+147/208 (70.7%) late — 18.46 pp, exact two-sided Fisher p = 3.282e-7**; the other seven arms repeat
+the sign **7/7** (gaps 5.71–20.62 pp). But the only fresh contrast on the lane does not move
+placement the way a gate would: on the 25 discordant tasks of the R486 pair (12 gains, 13 losses),
+only **8/25 (32%)** move in the predicted direction (a gain earlier, a loss later), one-sided exact
+sign test p = 0.978.
+
+**Verdict.** `admissionSaturated = true`, `placementStrong = true`, `replicated = true`,
+`mechanismConsistent = false`, **`dispatchRecommended = false`**. The next LongMemEval pair (R485:
+CNY 5.3237 for two fresh arms) stays unbought: rank is a marker of whether retrieval found the right
+session first, not a lever a read-side gate can pull. Where the admitted errors sit, by type
+(description only): multi-session 53 errors of 133 tasks (57.9%), temporal-reasoning 17 of 133
+(81.2%), knowledge-update 10 of 78 (87.2%), single-session-preference 7 of 30 (63.3%),
+single-session-user 3 of 70 (95.7%), single-session-assistant 1 of 56 (98.2%).
+
+The command is `pnpm eval:longmemeval-read-admission -- --check --record poc-longmemeval-read-admission-r488`
+(also in `pnpm check` and `ci.yml`); `--derive --full-fixture <longmemeval-full.json>` regenerates the
+derived task metadata from the official release (sha256 `fbad039f…`). Zero model calls, CNY 0.
+
+### R490: the public submission pack — a Harness Card and a dataset card that claim nothing (CNY 0)
+
+The LongMemEval-S lane has a public submission pack now: `eval/results/poc-longmemeval-submission-r490.json`
+(schema `microglia.longmemeval-submission/1`, metric `longmemeval-submission@harness-card@committed-arm/1`)
+and the Hugging Face dataset card `submission/longmemeval-s/README.md`. Both are pure functions of bytes
+already committed — the derived task metadata fixture (sha256 `48fd9bae…`, itself derived from the full
+release sha256 `fbad039f…`) and the eight committed 500-task arm records — and
+`pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490` recomputes the
+record and the card, refusing a drifted either.
+
+**What the pack says.** `officialSubmission: false`, `claimed: false`: the LongMemEval results table
+has not received a row from this project and no memory gain is claimed on this lane (R486 null, R488
+read-side closed). The Harness Card lists all eight arms with their committed bills — 386–401 of 500
+(77.2–80.2 pp), CNY 19.0448 and 7,988 calls across everything ever bought on the lane, one pass
+per arm at temperature 0. The dataset card describes the 500-row derived metadata (id, question_type,
+answer_session_ids; types: multi-session 133, temporal-reasoning 133, knowledge-update 78,
+single-session-user 70, single-session-assistant 56, single-session-preference 30) and redistributes
+no conversation text and no answer. Zero model calls, CNY 0.

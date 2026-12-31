@@ -13656,3 +13656,47 @@ throws on a prop named `id`, `component` or `children`, a duplicate id, or a chi
 decoder reports a component outside the catalogue, a missing or unknown or mistyped prop, the catalogue's
 children rule, a missing root, an undefined child, a duplicate id, a cycle, and an `updateComponents` for
 another surface. Recompute the whole reading with `pnpm eval:surface-protocols -- --check`.
+
+## 44. Reading a lane's read side before buying it: is the evidence admitted, and does its place read out? (R488)
+
+When a memory arm answers wrong on LongMemEval-S, the natural next purchase is a *read-side gate* — a
+rule that admits or reorders evidence at answer time. R488 is the zero-cost readback that decides
+whether that purchase is worth making, from the eight committed 500-task records alone.
+
+```bash
+pnpm eval:longmemeval-read-admission -- --check --record poc-longmemeval-read-admission-r488
+```
+
+**What it measures.** For every arm-task the rendered pack is split into its window-unit bullets (the
+lines starting with `- [`). A task *admits* its evidence when any official answer-session marker
+`(<session id>)` appears in a bullet. Among admitted tasks, the *placement* of the evidence is the
+first bullet that carries a marker, divided by the bullet count.
+
+**What it found (8 arms, 4,000 arm-tasks, CNY 0).**
+
+- Admission is saturated: 96.8%–98.0% of tasks admit the evidence session; 85.9% of the fresh R486
+  baseline's 106 errors are read-side (wrong although admitted), 15 are coverage errors.
+- Placement separates: on the fresh baseline the evidence-in-the-early-half tasks read 89.1% against
+  70.7% in the late half (18.46 pp, exact Fisher p = 3.282e-7); 7/7 other arms repeat the sign.
+- The fresh contrast does not move it: on the 25 discordant tasks of the R486 pair only 8 move in
+  the predicted direction (sign-test p = 0.978).
+
+**What you should do with it.** Treat pack rank as a *symptom* of retrieval quality — the top
+bullet is usually the session the question was matched to — not as a knob. The registration's rule
+therefore leaves the next paid pair (CNY 5.3237) unbought: `dispatchRecommended = false`. If you are
+building a host and want the mechanism, the record is the checklist: measured first, priced second.
+
+## 45. What can you cite from the LongMemEval-S lane without over-claiming? (R490)
+
+`eval/results/poc-longmemeval-submission-r490.json` is the pack to quote: a Harness Card and a Hugging
+Face dataset card, both rebuilt from committed bytes by
+
+```bash
+pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490
+```
+
+It lists eight committed arms on the official 500-task split (386–401 / 500, 77.2–80.2 pp; CNY 19.04
+and 7,988 calls across all eight passes) and sets `officialSubmission: false`, `claimed: false`: this is
+not a leaderboard entry and no memory gain is claimed (R486's pre-registered contrast was null; R488
+closed read-side admission). The card at `submission/longmemeval-s/README.md` describes the derived task
+metadata only — `id`, `type`, `answerSessions` — and points at the upstream release for everything else.

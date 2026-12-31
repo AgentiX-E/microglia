@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 331 | 152,299 | 63, each with a written reason |
+| `eval` | 333 | 153,196 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -1956,6 +1956,22 @@ retired; no memory gain on this harness is claimed at this n. That harness withh
 arm is not bought twice. The readings are `eval/results/history/cortex-gain-r428.json`,
 `eval/results/poc-longmemeval-preflight-r485.json` and `eval/results/poc-longmemeval-confirm-r486.json`;
 zero calls for both re-reads, CNY 0.
+
+
+**What can a read-side gate see on LongMemEval-S? (R488, zero-call).** Admission is already saturated:
+across the eight committed 500-task arms the official answer-session marker sits in a rendered bullet
+for 484/500 (96.8%) to 490/500 (98.0%) of tasks, and 91 of the fresh R486 baseline's 106 errors are
+read-side (wrong although admitted, 85.9%). Placement separates (fresh baseline: 246/276 = 89.1% early
+against 147/208 = 70.7% late, 18.46 pp, exact Fisher p = 3.282e-7; 7/7 other arms same sign) but the
+one fresh contrast does not move it (8/25 discordant tasks in the predicted direction, exact sign-test
+p = 0.978): pack rank is a symptom of retrieval, not a lever. `dispatchRecommended = false` and the next
+paid pair (CNY 5.3237) stays unbought. Record `eval/results/poc-longmemeval-read-admission-r488.json`,
+registration `prereg/R488-longmemeval-read-admission.md`, zero calls, CNY 0.
+
+The lane's public pack is `eval/results/poc-longmemeval-submission-r490.json` (Harness Card over all
+eight committed arms, `officialSubmission: false`, `claimed: false`) plus the Hugging Face dataset card
+of the derived task metadata at `submission/longmemeval-s/README.md`; both recompute at CNY 0.
+
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.
 

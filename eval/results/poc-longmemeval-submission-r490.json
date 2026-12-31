@@ -1,0 +1,165 @@
+{
+  "schema": "microglia.longmemeval-submission/1",
+  "metric": "longmemeval-submission@harness-card@committed-arm/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-read-admission.json",
+    "sha256": "48fd9bae9642f444332b5e439376833577ada039ca87606a77f44f4fba7da4e5"
+  },
+  "dataset": {
+    "name": "xiaowu0162/LongMemEval (cleaned release, LongMemEval-S)",
+    "release": "huggingface.co/datasets/xiaowu0162/longmemeval-cleaned, LongMemEval-S slice",
+    "tasks": 500,
+    "fixtureSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "columns": [
+      "id",
+      "type",
+      "answerSessions"
+    ],
+    "types": [
+      {
+        "type": "knowledge-update",
+        "tasks": 78
+      },
+      {
+        "type": "multi-session",
+        "tasks": 133
+      },
+      {
+        "type": "single-session-assistant",
+        "tasks": 56
+      },
+      {
+        "type": "single-session-preference",
+        "tasks": 30
+      },
+      {
+        "type": "single-session-user",
+        "tasks": 70
+      },
+      {
+        "type": "temporal-reasoning",
+        "tasks": 133
+      }
+    ]
+  },
+  "model": "deepseek-flash",
+  "judge": true,
+  "board": {
+    "name": "LongMemEval-S judge accuracy",
+    "metric": "judge accuracy over 500 tasks",
+    "split": "official 500-task split",
+    "officialSubmission": false,
+    "claimed": false
+  },
+  "arms": [
+    {
+      "id": "r391-window",
+      "arm": "cortex-notes-window-stem-time",
+      "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+      "sha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+      "correct": 386,
+      "tasks": 500,
+      "accuracyPp": 77.2,
+      "cny": 2.4588,
+      "calls": 999,
+      "cnyPerTask": 0.0049
+    },
+    {
+      "id": "r394-hybrid",
+      "arm": "cortex-notes-window-stem-time-hybrid-pre32",
+      "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-r394.json",
+      "sha256": "08e34ea65c974349d3a904001c808c41550db49d568e6c3dbd5e669153f5fd94",
+      "correct": 396,
+      "tasks": 500,
+      "accuracyPp": 79.2,
+      "cny": 2.4725,
+      "calls": 999,
+      "cnyPerTask": 0.0049
+    },
+    {
+      "id": "r395-polarity",
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+      "sha256": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f",
+      "correct": 401,
+      "tasks": 500,
+      "accuracyPp": 80.2,
+      "cny": 2.8649,
+      "calls": 998,
+      "cnyPerTask": 0.0057
+    },
+    {
+      "id": "r397-tail",
+      "arm": "cortex-notes-window-stem-time-polarity-tail",
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-tail-r397.json",
+      "sha256": "44a945cae2ed86b644865677228d36a321c754f50042b432648f90fe7f91fbf6",
+      "correct": 394,
+      "tasks": 500,
+      "accuracyPp": 78.8,
+      "cny": 1.1318,
+      "calls": 999,
+      "cnyPerTask": 0.0023
+    },
+    {
+      "id": "r407-hybrid-polarity",
+      "arm": "cortex-notes-window-stem-time-hybrid-pre32-polarity",
+      "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-polarity-r407.json",
+      "sha256": "47a2b8e8c2b4b4f14a2bd64b4ad9edc2b2023f557719b55ab40724c3dceb3f00",
+      "correct": 401,
+      "tasks": 500,
+      "accuracyPp": 80.2,
+      "cny": 2.4869,
+      "calls": 999,
+      "cnyPerTask": 0.005
+    },
+    {
+      "id": "r410-validity",
+      "arm": "cortex-notes-window-stem-time-polarity-validity",
+      "record": "eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json",
+      "sha256": "4fc6cb49ca796ddcaa4e09a980cea08cf57849ac7879001709e20cdd6fcd9e81",
+      "correct": 394,
+      "tasks": 500,
+      "accuracyPp": 78.8,
+      "cny": 2.9484,
+      "calls": 997,
+      "cnyPerTask": 0.0059
+    },
+    {
+      "id": "r486-window",
+      "arm": "cortex-notes-window-stem-time",
+      "record": "eval/results/poc-memory-lane-full-lme-window-r486.json",
+      "sha256": "8e5a5b34009b85a2a12b012ce338b2cb0b027b1484a94f75d015d0a0b4481ba3",
+      "correct": 394,
+      "tasks": 500,
+      "accuracyPp": 78.8,
+      "cny": 2.1665,
+      "calls": 1000,
+      "cnyPerTask": 0.0043
+    },
+    {
+      "id": "r486-polarity",
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r486.json",
+      "sha256": "5eae9d3cca351a4611ae8f6bb1b950095661afd29f5b80e78f0f5d3bac987eb9",
+      "correct": 393,
+      "tasks": 500,
+      "accuracyPp": 78.6,
+      "cny": 2.515,
+      "calls": 997,
+      "cnyPerTask": 0.005
+    }
+  ],
+  "cost": {
+    "cny": 19.0448,
+    "calls": 7988
+  },
+  "cardPath": "submission/longmemeval-s/README.md",
+  "cardSha256": "d65d7e9eb17ffeb512c5445928546af822e18a874de3a6db3ac81d5f3ef81899",
+  "limitations": [
+    "No leaderboard entry: officialSubmission is false and the LongMemEval results table has not received a row from this project.",
+    "No memory gain is claimed on this lane: the pre-registered R486 contrast was null (delta -0.20 pp, exact McNemar p = 1) and R488 closed read-side admission.",
+    "The dataset card describes derived task metadata (id, type, official answer session ids) only; it redistributes no conversations and no answers.",
+    "Each arm is one committed pass at temperature 0 under a per-run ceiling; costs are the bills those records carry, not a price list.",
+    "No model call, embedding or network request is made; zero cost."
+  ]
+}
