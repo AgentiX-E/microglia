@@ -1,0 +1,212 @@
+{
+  "schema": "microglia.longmemeval-residual-ledger/1",
+  "metric": "longmemeval-residual-ledger@harm-and-ceiling@committed-arm/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-residual-ledger.json",
+    "sha256": "c693c0a695c226f288c6ec80df955a524a71ef2ca846271eea1a1f388b9e8b7c"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "locusPath": "eval/fixtures/longmemeval-fact-locus.json",
+    "locusSha256": "e91275729bf4958ee93b2250858948b5e26483bf3879241f938a3c774b8b2e3c",
+    "baselinePath": "eval/results/poc-memory-lane-full-lme-window-budget32k-r500.json",
+    "baselineSha256": "40d335b5eaeeb1cba9396e9b0377b9f9d6d2765adaa0789908af248205e86944",
+    "treatmentPath": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+    "treatmentSha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729"
+  },
+  "arms": {
+    "baseline": {
+      "arm": "cortex-notes-window-stem-time-budget32k",
+      "record": "eval/results/poc-memory-lane-full-lme-window-budget32k-r500.json",
+      "sha256": "40d335b5eaeeb1cba9396e9b0377b9f9d6d2765adaa0789908af248205e86944",
+      "tasks": 500,
+      "correct": 426,
+      "accuracyPp": 85.2
+    },
+    "treatment": {
+      "arm": "cortex-notes-window-stem-time-budget48k",
+      "record": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+      "sha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729",
+      "tasks": 500,
+      "correct": 440,
+      "accuracyPp": 88
+    }
+  },
+  "pair": {
+    "baselineCorrect": 426,
+    "treatmentCorrect": 440,
+    "gains": 19,
+    "losses": 5,
+    "net": 14,
+    "harmRatePp": 1.17,
+    "gainRatePp": 25.68,
+    "gainsByType": {
+      "multi-session": 7,
+      "single-session-preference": 3,
+      "temporal-reasoning": 4,
+      "knowledge-update": 5
+    },
+    "lossesByType": {
+      "single-session-user": 1,
+      "multi-session": 3,
+      "temporal-reasoning": 1
+    },
+    "classPreservingGains": 14,
+    "classPreservingLosses": 5,
+    "lossRows": [
+      {
+        "id": "ec81a493",
+        "type": "single-session-user",
+        "reason": "answerable",
+        "fromClass": "full",
+        "toClass": "full",
+        "charsDelta": 15192
+      },
+      {
+        "id": "46a3abf7",
+        "type": "multi-session",
+        "reason": "tokenless",
+        "fromClass": "unscored",
+        "toClass": "unscored",
+        "charsDelta": 15792
+      },
+      {
+        "id": "gpt4_731e37d7",
+        "type": "multi-session",
+        "reason": "answerable",
+        "fromClass": "numeric",
+        "toClass": "numeric",
+        "charsDelta": 16611
+      },
+      {
+        "id": "gpt4_372c3eed_abs",
+        "type": "multi-session",
+        "reason": "abstention",
+        "fromClass": "unscored",
+        "toClass": "unscored",
+        "charsDelta": 17675
+      },
+      {
+        "id": "c8090214_abs",
+        "type": "temporal-reasoning",
+        "reason": "abstention",
+        "fromClass": "unscored",
+        "toClass": "unscored",
+        "charsDelta": 17404
+      }
+    ],
+    "abstentionLosses": 2
+  },
+  "residual": {
+    "misses": 60,
+    "byClass": {
+      "truncated": 10,
+      "unretGold": 2,
+      "unretOther": 0,
+      "computed": 0,
+      "numeric": 10,
+      "full": 19,
+      "unscored": 19
+    },
+    "byReason": {
+      "abstention": 6,
+      "preference": 3,
+      "tokenless": 10,
+      "answerable": 41
+    },
+    "byType": {
+      "single-session-user": 2,
+      "multi-session": 35,
+      "single-session-preference": 3,
+      "temporal-reasoning": 17,
+      "knowledge-update": 3
+    },
+    "mechanism": {
+      "comprehension": 19,
+      "coverage": 22,
+      "excluded": 19
+    },
+    "comprehensionByType": {
+      "single-session-user": 2,
+      "multi-session": 8,
+      "temporal-reasoning": 8,
+      "knowledge-update": 1
+    },
+    "coverageByClass": {
+      "truncated": 10,
+      "numeric": 10,
+      "unretGold": 2
+    },
+    "deterministicWrong": 53,
+    "judgeOnlyWrong": 6,
+    "answerUnparsed": 1
+  },
+  "candidates": [
+    {
+      "id": "read-rehearsal",
+      "side": "read",
+      "extraCall": false,
+      "targetedMisses": 29,
+      "ceilingPp": 5.8,
+      "qualifies": true
+    },
+    {
+      "id": "write-fact-index",
+      "side": "write",
+      "extraCall": true,
+      "targetedMisses": 22,
+      "ceilingPp": 4.4,
+      "qualifies": true
+    },
+    {
+      "id": "abstention-policy",
+      "side": "read",
+      "extraCall": false,
+      "targetedMisses": 9,
+      "ceilingPp": 1.8,
+      "qualifies": true
+    }
+  ],
+  "gates": {
+    "ceilingGatePp": 1.5,
+    "segmentGate": 8,
+    "abstentionHarmShareGate": 0.2
+  },
+  "verdict": {
+    "comprehension": 19,
+    "coverage": 22,
+    "excluded": 19,
+    "largestMechanism": "coverage",
+    "losses": 5,
+    "gains": 19,
+    "abstentionLosses": 2,
+    "abstentionHarmShare": 0.4,
+    "memoryOverturnsRefusal": true,
+    "qualifyingCandidates": [
+      "read-rehearsal",
+      "write-fact-index",
+      "abstention-policy"
+    ],
+    "recommended": "read-rehearsal",
+    "bestCeilingPp": 5.8,
+    "dispatchRecommended": false,
+    "reason": "60 misses: comprehension 19, coverage 22, excluded 19; pair gains 19 / losses 5 (2 abstention, harm share 0.4); candidates: read-rehearsal 29 targeted (5.8 pp) qualifies true, write-fact-index 22 targeted (4.4 pp) qualifies true, abstention-policy 9 targeted (1.8 pp) qualifies true; recommended read-rehearsal at 5.8 pp (gate +1.5 pp, segment 8); no paid arm dispatched"
+  },
+  "limitations": [
+    "No answer is generated and no accuracy is measured: every figure is re-derived from the two committed R500 records and the R493 locus fixture, with task classes re-derived from the committed rendered packs.",
+    "The pair ledger compares the fresh budget32k baseline with the claimed budget48k treatment of R500; gains and losses are the 24 discordant tasks of that pair and no other arm is compared.",
+    "A miss mechanism is one of comprehension (every gold token present), coverage (at least one gold token missing) or excluded (the R493 unscored population of abstention, preference and tokenless answers); a class is a property of the rendered pack, not of the answer.",
+    "A candidate ceiling is the share of the 500 tasks that the candidate could at best repair; it is not a projection of its realised gain and no evidence is claimed for its fix rate.",
+    "The judge verdicts were produced by the lane judge with thinking off at the 512-token allowance; a deterministic token-overlap hit is not a correctness measurement and the ledger reports it only as a split.",
+    "The write-fact-index candidate spends one extraction call per write unit that the ledger does not price; the ceiling is call-free but the mechanism is not."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

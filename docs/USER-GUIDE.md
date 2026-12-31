@@ -14089,3 +14089,33 @@ moves the gold session away from the first bullet (gold-at-head 433 → 100, mea
 The next lever has to change what is written or how the answer is read from evidence already present,
 not add characters. Where to look:
 `eval/results/poc-longmemeval-lever-shadow-r501.json`, `prereg/R501-longmemeval-lever-shadow.md`.
+
+## 57. What are the last 60 errors made of — and what did the 48k rung cost? (R502, CNY 0)
+
+R500 claimed the 48k pack budget (440/500 = 88.0%) over a fresh 32k baseline (426/500 = 85.2%). R501
+showed that more characters no longer buy a class change. R502 asks the question that decides what to
+try next: of the 60 remaining misses, which are comprehension failures on evidence already in the
+pack, which are coverage failures, and which sit in the population the token classifier does not
+score? And what did the 5 losses of the pair cost?
+
+```bash
+pnpm eval:longmemeval-residual-ledger -- --check --record poc-longmemeval-residual-ledger-r502
+# --derive re-derives both arms' classes from the committed rendered packs (seconds, zero calls)
+```
+
+| Mechanism | Misses | What it means | Candidate that targets it | Ceiling |
+|---|---|---|---|---|
+| comprehension | 19 | every gold token in the pack, answer wrong | `read-rehearsal` (+10 tokenless = 29) | 5.8 pp |
+| coverage | 22 | `truncated` 10, `numeric` 10, `unretGold` 2 | `write-fact-index` (one extraction call) | 4.4 pp |
+| excluded | 19 | tokenless 10, abstention 6, preference 3 | `abstention-policy` (9 of 19) | 1.8 pp |
+
+Three readings. First, coverage is the largest single mechanism (22 of 60) and coverage, comprehension
+and the excluded population are nearly even — the residual is not one bug. Second, the 5 losses of
+the 48k pair are all class-preserving: the pack kept its coverage class and only the answer flipped,
+and **2 of the 5 are abstention tasks** where the bigger pack turned a correct refusal into a wrong
+answer (harm share 0.40, above the registered 0.20 gate). Third, three mechanism candidates clear the
+pre-registered gates — a ceiling of at least +1.5 pp and at least 8 targeted misses — and
+`read-rehearsal`, a reach-for-evidence-then-count read policy that costs no extra call, has the
+largest ceiling at 5.8 pp; its ceiling is the most it could repair, not a measured gain. Where to
+look: `eval/results/poc-longmemeval-residual-ledger-r502.json`,
+`prereg/R502-longmemeval-residual-ledger.md`.

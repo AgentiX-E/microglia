@@ -4902,3 +4902,44 @@ Record `eval/results/poc-longmemeval-lever-shadow-r501.json`, fixture
 `eval/fixtures/longmemeval-lever-shadow.json`, registration
 `prereg/R501-longmemeval-lever-shadow.md`, replay `pnpm eval:longmemeval-lever-shadow -- --check
 --record poc-longmemeval-lever-shadow-r501`.
+
+### R502: the residual ledger of the claimed 48k arm — what the last 60 errors are and what the pair cost (CNY 0)
+
+R500 claimed `cortex-notes-window-stem-time-budget48k` (440/500 = 88.0%) against a fresh `budget32k`
+baseline (426/500 = 85.2%): 19 gains, 5 losses, net +14. R501 retired the 64k rung (+0.58 pp
+projection) and both read-side token-class levers (0 pp). R502 re-derives every task's R493 class
+from both committed records' rendered packs, builds the pair ledger and the mechanism ledger of the
+claimed arm, and scores three pre-registered mechanism candidates by their target ceiling. Zero model
+calls, zero embedder calls, CNY 0.
+
+- **Pair.** gains 19, losses 5, net +14; harm 5/426 = **1.17 pp**, gain 19/74 = **25.68 pp**; gains by
+  type multi-session 7, knowledge-update 5, temporal-reasoning 4, preference 3; losses multi-session 3,
+  temporal-reasoning 1, single-session-user 1. **All 5 losses are class-preserving** (from-class equals
+  to-class, mean pack growth about 16,500 characters), and 14 of 19 gains are class-preserving too.
+- **Memory harm.** 2 of 5 losses are abstention items (`c8090214_abs`, `gpt4_372c3eed_abs`): the
+  larger pack turned a correct refusal into a wrong answer; abstention harm share **0.40** at or above
+  the registered 0.20 gate, so `memoryOverturnsRefusal` is true. The other three losses are a tokenless
+  counting item (`46a3abf7`), a numeric multi-session item (`gpt4_731e37d7`) and a single-session value
+  item (`ec81a493`) that swapped the answer for another number from the longer pack.
+- **Residual 60 of the claimed arm.** comprehension **19** (multi-session 8, temporal-reasoning 8,
+  single-session-user 2, knowledge-update 1), coverage **22** (`truncated` 10, `numeric` 10,
+  `unretGold` 2), excluded **19** (tokenless 10, abstention 6, preference 3). By type: multi-session 35,
+  temporal-reasoning 17, single-session-preference 3, knowledge-update 3, single-session-user 2. Judge
+  split: 53 deterministic misses, 6 deterministic-hit misses (all genuine wrong values: gold 4 answered
+  5, gold 4 answered 3, gold 2 AM answered not-recorded, gold 500 answered not-recorded, an ordering
+  answer missing one event, gold Alex answered Rachel) and 1 unparseable answer.
+- **Candidates (ceilings, not projections).** `read-rehearsal` (read-side rehearsal of dated evidence
+  before counting or ordering, no extra call) targets 29 misses for a **5.8 pp** ceiling;
+  `write-fact-index` (write-side atomic fact/time index, one extraction call per write unit) targets 22
+  for **4.4 pp**; `abstention-policy` (read-side refusal calibration, no extra call) targets 9 for
+  **1.8 pp**. All three clear the +1.5 pp ceiling gate and the 8-miss segment gate; `read-rehearsal` is
+  recommended for the next pre-registration (highest ceiling, call-free, first in table order).
+- **Verdict.** `largestMechanism` coverage (22); `memoryOverturnsRefusal` true (0.40);
+  qualifying `read-rehearsal, write-fact-index, abstention-policy`; recommended `read-rehearsal` at
+  5.8 pp; `dispatchRecommended` false. All five registered predictions were confirmed; no paid arm is
+  dispatched.
+
+Record `eval/results/poc-longmemeval-residual-ledger-r502.json`, fixture
+`eval/fixtures/longmemeval-residual-ledger.json`, registration
+`prereg/R502-longmemeval-residual-ledger.md`, replay `pnpm eval:longmemeval-residual-ledger -- --check
+--record poc-longmemeval-residual-ledger-r502`.

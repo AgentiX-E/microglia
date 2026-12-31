@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 344 | 159,245 | 63, each with a written reason |
+| `eval` | 345 | 159,904 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2190,6 +2190,28 @@ move no token class, and the head policy pushes the gold session off the first b
 and the next lever has to target the 38 of 60 remaining errors whose evidence is already in the pack
 (`full` 19, `unscored` 19) or the numeric class (10), not more characters.
 
+
+**What are the last 60 errors made of, and what did the 48k rung cost? (R502, zero-call ledger).** Every
+one of the 60 misses of the claimed 48k arm is rebuilt from committed packs and falls into exactly one
+mechanism: **comprehension 19** (every gold token in the pack, answer still wrong), **coverage 22**
+(`truncated` 10, `numeric` 10, `unretGold` 2 — at least one gold token missing) and **excluded 19**
+(the R493 unscored population: tokenless bare-number answers 10, abstention 6, preferences 3).
+Multi-session and temporal-reasoning take 52 of the 60; the judge split is 53 deterministic misses,
+6 deterministic-hit misses (all genuine wrong values such as an off-by-one count) and 1 unparseable
+answer. The R500 pair's **5 losses** (against 19 gains, net +14) are **all class-preserving** — the
+pack kept its coverage class and only the answer changed — and **2 of the 5 are abstention items**
+(`c8090214_abs`, `gpt4_372c3eed_abs`): a larger pack turned a correct refusal into a wrong answer
+(abstention harm share 0.40, above the 0.20 gate, `memoryOverturnsRefusal` true). Three mechanism
+candidates were scored by their pre-registered target ceiling over the 500 tasks: `read-rehearsal`
+(read-side, no extra call) targets 29 misses for a **5.8 pp** ceiling, `write-fact-index` (write-side
+fact/time index, one extraction call per write unit) targets 22 for **4.4 pp**, and
+`abstention-policy` (read-side refusal calibration, no extra call) targets 9 for **1.8 pp**; all three
+clear the +1.5 pp ceiling and 8-miss segment gates and `read-rehearsal` is recommended for the next
+pre-registration. Record `eval/results/poc-longmemeval-residual-ledger-r502.json`, fixture
+`eval/fixtures/longmemeval-residual-ledger.json`, registration
+`prereg/R502-longmemeval-residual-ledger.md`, replay `pnpm eval:longmemeval-residual-ledger -- --check
+--record poc-longmemeval-residual-ledger-r502`. No paid arm is dispatched; every ceiling is a target
+count, not a measured gain.
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.
 
