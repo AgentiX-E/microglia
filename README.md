@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 330 | 151,803 | 63, each with a written reason |
+| `eval` | 331 | 152,299 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 4 | 989 | 0 |
 | `node` | 14 | 3,185 | 4, each with a written reason |
@@ -1924,14 +1924,19 @@ per game against 0.0267, a 52% cut**. The reading lives at `eval/results/history
 its contrast `alfworld/anyline-vs-none-anyline` is in `poc-public-matrix-r426.json` with its own 134-game
 Harness Card. It does not claim to beat the hand-written bank (99.25% on the same unseen section, one game).
 
-**What does microglia add on top of cortex? (R428).** On the LongMemEval-S notes harness - cortex storage
-and retrieval, 500 questions, `deepseek-flash`, judge on, transcript withheld - the microglia polarity read
-pack reads **401/500 (80.20%) against 386/500 (77.20%)** for the same cortex store alone: **+3.00pp paired,
-21 gains / 6 losses, p = 0.0059**, at CNY 2.8649 against 2.4588. That harness withholds the transcript, so
-77.20% is not cortex's 93.40% adopted arm and this is a delivery-layer reading, not a cortex rank. The
-adopted arm is not bought twice: `AssembleOptions` has no free-text pack hook, the haystack embedding is
-CNY 32.66, and the remaining knowledge-update errors sit below cortex's six-question detectability floor.
-The record is `eval/results/history/cortex-gain-r428.json`; zero calls, CNY 0.
+**What does microglia add on top of cortex? (R428, retired by R486).** On the LongMemEval-S notes
+harness - cortex storage and retrieval, 500 questions, `deepseek-flash`, judge on, transcript withheld -
+the microglia polarity read pack read **401/500 (80.20%) against 386/500 (77.20%)** for the same cortex
+store alone: +3.00pp paired, 21 gains / 6 losses, p = 0.0059, at CNY 2.8649 against 2.4588. That pair was
+the smallest of 15 contrasts across six committed arms (R485: permutation p = 0.10725, Bonferroni
+0.088875), and a fresh pre-registered replication (R486, both arms redrawn, 500 questions) read
+**394/500 against 393/500, delta -0.20pp, exact McNemar p = 1** — 12 gains, 13 losses, drift +1.60 / -1.60
+pp inside its clause, and 10/10 on the 491 tasks left after dropping unscored verdicts. The claim is
+retired; no memory gain on this harness is claimed at this n. That harness withholds the transcript, so
+77.20% is not cortex's 93.40% adopted arm, and `AssembleOptions` has no free-text pack hook: the adopted
+arm is not bought twice. The readings are `eval/results/history/cortex-gain-r428.json`,
+`eval/results/poc-longmemeval-preflight-r485.json` and `eval/results/poc-longmemeval-confirm-r486.json`;
+zero calls for both re-reads, CNY 0.
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.
 

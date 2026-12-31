@@ -547,6 +547,28 @@ export type PreregProblem = {
   readonly problem: string;
 };
 
+/**
+ * The gate names a LongMemEval lane record carries as its verdict object.
+ *
+ * The tau2 protocol numbers its gates (`V1` … `V56`); `memory-lane-dispatch` does not. Its artefact
+ * has a `verdicts` object with four booleans and no numeric gate list, so a registration naming the
+ * LongMemEval lane as the experiment it describes had no gate it could declare, and R486's
+ * registration was pushed without a header and failed the repository gate. Accepting the four
+ * verdict names is the honest vocabulary — they are the exact fields the record is judged by, not a
+ * translation layer that would let a registration name a gate the lane never emits.
+ */
+export const MEMORY_LANE_GATE_NAMES = [
+  'ceilingRespected',
+  'planComplete',
+  'judgeComplete',
+  'promptsHashed',
+] as const;
+
+/** A token a header's `gates` list accepts: a tau2 gate code, or one of the LongMemEval verdicts. */
+export function isGateToken(token: string): boolean {
+  return /^V\d+$/.test(token) || (MEMORY_LANE_GATE_NAMES as readonly string[]).includes(token);
+}
+
 export type PreregReading = {
   readonly prereg: Prereg | undefined;
   readonly problems: readonly PreregProblem[];
@@ -1751,7 +1773,12 @@ export function readPrereg(markdown: string, file: string): PreregReading {
 
   const gates = listOf(values.get('gates') ?? '', collected);
   for (const gate of gates) {
-    if (!/^V\d+$/.test(gate)) collected.push({ where: 'header gates', problem: `'${gate}' is not a gate code such as V30` });
+    if (!isGateToken(gate)) {
+      collected.push({
+        where: 'header gates',
+        problem: `'${gate}' is not a gate code such as V30, nor a LongMemEval verdict such as ceilingRespected`,
+      });
+    }
   }
   if (new Set(gates).size !== gates.length) {
     collected.push({ where: 'header gates', problem: 'a gate is listed twice' });

@@ -3047,6 +3047,11 @@ section — one game, unresolvable here); a paired dispatch would be needed.
 
 ## R428 - what microglia adds on top of cortex: +3.00pp on a cortex-backed LongMemEval-S harness
 
+**Superseded by R486.** The +3.00pp below was the smallest of 15 contrasts across six committed arms
+(R485), and the fresh pre-registered replication returned 394/500 against 393/500, delta -0.20 pp,
+exact McNemar p = 1: the claim is retired and the pair quoted here is a historical reading, not an
+effect microglia claims.
+
 **What was measured.** The third line is the gain the delivery layer gives the memory substrate. Existing
 records already carry that paired reading: the LongMemEval-S notes harness (500 questions, `deepseek-flash`,
 `judge=true`) ingests the transcript into a **cortex** store through `CortexJournal`/`EmbeddedMemory`, lets
@@ -4380,3 +4385,45 @@ description rather than a second test: choosing a stratum after seeing which one
 Verdicts: `familySurvives = false`, `claimAvailable = false`, `dispatchRecommended = true` (one
 pre-registered contrast, both arms fresh, CNY 5.32, power 0.823 at the observed effect).
 0 model calls, CNY 0; 20 tests, 100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute the record.
+
+### R486: the pre-registered contrast came back null — the +3.0 pp does not replicate
+
+`pnpm eval:longmemeval-confirm -- --record poc-longmemeval-confirm-r486 --write` (schema
+`microglia.longmemeval-confirm/1`, metric `longmemeval-confirm@preregistered-contrast@fresh-pair/1`)
+reads the two fresh LongMemEval-S records that `prereg/R486-longmemeval-confirm.md` dispatched and
+applies its decision rule in the order the registration wrote it.
+
+**The two arms.** Both were dispatched fresh through `memory-lanes.yml` on 2026-12-30 (baseline run
+52668336090, treatment run 52668339307) with `fixture=full`, `judge=true`, `concurrency=1`, ceiling
+1,100 calls / CNY 3.2 each. Every item was replayed from its stored reply with the lane's own answer
+parser and judge-verdict reader: 0 of 500 mismatches on each arm, totals recomputed to the record.
+
+| arm | committed (R391 / R395) | fresh R486 | drift | correct | rate | CNY | calls | answer-parse failures |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `cortex-notes-window-stem-time` | 386 | 394 | +1.60 pp | 394 | 0.7880 | 2.1665 | 1,000 | 0 |
+| `cortex-notes-window-stem-time-polarity` | 401 | 393 | -1.60 pp | 393 | 0.7860 | 2.5150 | 997 | 3 |
+
+**The pair.** 12 gains, 13 losses, 381 both-correct, 94 neither, net -1: **delta -0.20 pp, discordance
+0.05, exact two-sided McNemar p = 1**, 95% interval [-2.00, +1.65] pp. The pre-registered rule claimed
+the contrast only with p below 0.05 and a positive delta; it reads **retire** — no third run is bought,
+and R485's power table is the reason: at n = 500 the design resolves 2.91 pp at 80% power, so a null
+places the effect below that.
+
+**Nothing else fired.** The refutation clauses were checked before the decision rule and all passed:
+the fresh baseline moved +1.60 pp from R391's 386/500 (limit 2.50), the treatment -1.60 pp from R395's
+401/500; discordance 0.05 is inside 0.10; both records replayed cleanly; both verdict sets read true;
+the pair spent CNY 4.6815 (ceiling 6.4) and 1,997 calls (ceiling 2,200), below the CNY 5.32 forecast.
+
+**Not a parsing artifact.** The lane scores an unparsed answer or judge reply as incorrect. The
+baseline left 3 of 500 tasks without a readable verdict, the treatment 7 (3 answer-parse failures and
+4 unparsed judge replies, one task shared). Dropping the 9 tasks either arm left unscored leaves 491
+pairs with **10 gains and 10 losses, delta 0.00 pp, p = 1**: the null is not the judge or the parser.
+
+**What the null says about the earlier number.** A single arm's fresh draw moved 1.6 pp from its
+committed run in one direction and the other arm 1.6 pp in the other; the paired fresh contrast removes
+that drift and reads zero. The +3.00 pp was the smallest of 15 contrasts across six committed arms
+(R485: permutation p = 0.10725, Bonferroni 0.088875), and it does not survive replication.
+
+Verdicts: `outcome = retire`, `claim = false`; gates `replay/drift/discordance/ceiling = true`;
+diagnostic exclusions 9 tasks, 10/10 on the remaining 491. CNY 4.6815 spent (ceiling 6.4); 20 tests,
+100/100/100/100 coverage; `pnpm check` and `ci.yml` both recompute the record.

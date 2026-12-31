@@ -2,6 +2,9 @@
 id: R486-longmemeval-confirm
 step: R486
 opened: 2026-12-30
+arms: cortex-notes-window-stem-time,cortex-notes-window-stem-time-polarity
+sample: 500
+gates: ceilingRespected,planComplete,judgeComplete,promptsHashed
 ---
 
 # R486 — one pre-registered contrast on LongMemEval-S: the window default against the polarity read
@@ -43,12 +46,12 @@ a result, and this round is the one contrast that can settle it.
 
 ## Decision rule (fixed before the run)
 
-- **Claim** the polarity read only if exact two-sided McNemar **p < 0.05** and **delta > 0** on the
-  fresh pair. On that outcome the product default moves to the polarity read for this lane and the
-  board row quotes the fresh pair, not R395.
-- **Retire** the claim otherwise. A p >= 0.05 or a non-positive delta ends the LongMemEval branch for
-  the polarity read: no third run is bought, and R485's power table is cited as the reason
-  (n = 500 resolves 2.91 pp at 80% power; a null means the effect is below that).
+- **Claim** the polarity read only if exact two-sided McNemar p is below 0.05 **and** delta is
+  positive on the fresh pair. On that outcome the product default moves to the polarity read for
+  this lane and the board row quotes the fresh pair, not R395.
+- **Retire** the claim otherwise. A p at or above 0.05 or a non-positive delta ends the LongMemEval
+  branch for the polarity read: no third run is bought, and R485's power table is cited as the
+  reason (n = 500 resolves 2.91 pp at 80% power; a null means the effect is below that).
 
 ## Refutation
 
@@ -62,3 +65,14 @@ a result, and this round is the one contrast that can settle it.
 - **No stratum result is claimed in either direction.** The knowledge-update slice (78 tasks) is
   printed beside the whole-split result as a description; it was chosen after the committed gains were
   seen and cannot serve as a second test.
+
+## Amendment (2026-12-31, after both arms were dispatched)
+
+The header above was completed on 2026-12-31 to satisfy the machine-readable schema the repository
+validates every registration against: `arms`, `sample` and `gates` were absent when the file was
+published on 2026-12-30 and the push's CI failed the `prereg-pack` gate on the missing keys, and the
+decision-rule bullet was reworded because the angle brackets around two comparisons were read as an
+unfilled placeholder. The arms, the 500-task sample, the four LongMemEval verdicts and the decision
+rule are the ones the text below already stated before the dispatch; nothing in the claim, the
+prediction, the decision rule or the refutation changed. Both arms had run to completion on
+2026-12-30 before this amendment was written.

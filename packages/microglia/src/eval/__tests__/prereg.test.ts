@@ -10,6 +10,7 @@ import {
   distillFormProblem,
   essentialArms,
   facadePairSwitch,
+  isGateToken,
   laneRoleProblem,
   plantedArmMatrix,
   preregGate,
@@ -159,11 +160,31 @@ describe('readPrereg', () => {
   it('refuses an empty list, a bad gate code and a repeated gate', () => {
     expect(problemsOf(VALID.replace('arms: none', 'arms:'))).toContain('header: a comma-separated list is required');
     expect(problemsOf(VALID.replace('gates: V31', 'gates: gate31'))).toContain(
-      "header gates: 'gate31' is not a gate code such as V30",
+      "header gates: 'gate31' is not a gate code such as V30, nor a LongMemEval verdict such as ceilingRespected",
     );
     expect(problemsOf(VALID.replace('gates: V31', 'gates: V31,V31'))).toContain(
       'header gates: a gate is listed twice',
     );
+  });
+
+  it('accepts the four LongMemEval verdict names as gates, and nothing else outside the codes', () => {
+    // The memory-lane artefact has no numeric gate list: its `verdicts` object is the record's
+    // four booleans, so a registration that names that lane declares those four fields.
+    const reading = readPrereg(
+      VALID.replace('gates: V31', 'gates: ceilingRespected,planComplete,judgeComplete,promptsHashed'),
+      'R8.3-xiyan-cell.md',
+    );
+    expect(reading.problems).toEqual([]);
+    expect(reading.prereg?.gates).toEqual([
+      'ceilingRespected',
+      'planComplete',
+      'judgeComplete',
+      'promptsHashed',
+    ]);
+    expect(isGateToken('ceilingRespected')).toBe(true);
+    expect(isGateToken('V7')).toBe(true);
+    expect(isGateToken('ceilingRespected ')).toBe(false);
+    expect(isGateToken('readPolicyComplete')).toBe(false);
   });
 
   it('splits a list on commas and trims it', () => {

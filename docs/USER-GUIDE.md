@@ -13538,3 +13538,33 @@ Read it in this order.
 4. **Do not split the claim by stratum.** The knowledge-update slice carries 7 of the 21 gains
    (+7.69 pp on 78 tasks) but the other 422 tasks still gain 2.13 pp; a slice chosen after seeing
    which one gained is a second search, not evidence.
+
+## 42. Reading a pre-registered contrast once both arms are paid (R486)
+
+The confirmatory run is the one place where reading the result is not a choice: the decision rule was
+fixed before the arms ran, and the record has to apply it in the order the registration wrote it.
+
+```bash
+pnpm eval:longmemeval-confirm -- --derive
+pnpm eval:longmemeval-confirm -- --record poc-longmemeval-confirm-r486 --write
+pnpm eval:longmemeval-confirm -- --check --record poc-longmemeval-confirm-r486
+```
+
+What the record holds, in the order it matters:
+
+1. **Replay first.** `--derive` re-parses every stored reply with the lane's own answer parser and
+   judge-verdict reader and re-derives each item's correctness and the totals. A record whose stored
+   replies do not reproduce its own numbers reads `unreadable`; that is not a verdict on the hypothesis.
+2. **The pair.** `gains` are tasks the baseline missed and the treatment answered, `losses` the reverse;
+   `delta = (gains - losses) / pairs`, the interval and the exact two-sided McNemar p come from the same
+   table. R486 read 12 gains, 13 losses on 500 tasks: -0.20 pp, p = 1.
+3. **Refutation clauses before the rule.** A fresh baseline drifting more than 2.5 pp from its committed
+   accuracy is a `drift` finding (R486: +1.60 pp), a discordance above 0.10 is a `variance` finding
+   (R486: 0.05), and a run past its declared ceiling is `unreadable`. Only when all three gates pass does
+   the rule read: `claim` iff p < 0.05 and delta > 0, otherwise `retire`.
+4. **The diagnostic is a description.** The lane scores an unparsed answer or judge reply as wrong. The
+   record drops every task either arm left without a readable verdict (9 tasks in R486: 3 baseline, 7
+   treatment, one shared) and prints what remains (10 gains, 10 losses, p = 1). It is printed to show the
+   null is not parsing noise; it is not a second test and no claim is read from it.
+5. **What a retirement means.** It ends the branch at this n: at 500 tasks the design resolves 2.91 pp at
+   80% power (R485), so a null places the effect below that. No third run is bought on the same contrast.

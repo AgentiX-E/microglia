@@ -1,0 +1,106 @@
+{
+  "schema": "microglia.longmemeval-confirm/1",
+  "metric": "longmemeval-confirm@preregistered-contrast@fresh-pair/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-confirm.json",
+    "sha256": "8a1383903a83386c0c68b158163bd03e0527ba76232ff5ad45e06ac4573b7a36"
+  },
+  "config": {
+    "alpha": 0.05,
+    "baselineDriftLimitPp": 2.5,
+    "maxDiscordance": 0.1,
+    "ceilingCny": 6.4,
+    "ceilingCalls": 2200
+  },
+  "corpus": {
+    "tasks": 500,
+    "arms": [
+      {
+        "id": "baseline",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r486.json",
+        "sha256": "8e5a5b34009b85a2a12b012ce338b2cb0b027b1484a94f75d015d0a0b4481ba3",
+        "correct": 394,
+        "accuracy": 0.788,
+        "cny": 2.1665,
+        "calls": 1000,
+        "parseFailures": 0,
+        "replayOk": true
+      },
+      {
+        "id": "treatment",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r486.json",
+        "sha256": "5eae9d3cca351a4611ae8f6bb1b950095661afd29f5b80e78f0f5d3bac987eb9",
+        "correct": 393,
+        "accuracy": 0.786,
+        "cny": 2.515,
+        "calls": 997,
+        "parseFailures": 3,
+        "replayOk": true
+      }
+    ]
+  },
+  "pair": {
+    "from": "baseline",
+    "to": "treatment",
+    "pairs": 500,
+    "gains": 12,
+    "losses": 13,
+    "both": 381,
+    "neither": 94,
+    "net": -1,
+    "deltaPp": -0.2,
+    "discordance": 0.05,
+    "mcnemarP": 1,
+    "ciLowPp": -1.9969,
+    "ciHighPp": 1.6501
+  },
+  "drift": {
+    "baselineCommittedPp": 77.2,
+    "baselineObservedPp": 78.8,
+    "baselineDriftPp": 1.6,
+    "treatmentCommittedPp": 80.2,
+    "treatmentObservedPp": 78.6,
+    "treatmentDriftPp": -1.6,
+    "limitPp": 2.5,
+    "withinLimit": true
+  },
+  "cost": {
+    "baselineCny": 2.1665,
+    "treatmentCny": 2.515,
+    "totalCny": 4.6815,
+    "calls": 1997,
+    "ceilingCny": 6.4,
+    "ceilingCalls": 2200,
+    "withinCeiling": true
+  },
+  "gates": {
+    "replayOk": true,
+    "driftOk": true,
+    "discordanceOk": true,
+    "ceilingOk": true
+  },
+  "diagnostic": {
+    "excludedTasks": 9,
+    "baselineUnscored": 3,
+    "treatmentUnscored": 7,
+    "pairs": 491,
+    "gains": 10,
+    "losses": 10,
+    "deltaPp": 0,
+    "mcnemarP": 1
+  },
+  "verdict": {
+    "outcome": "retire",
+    "claim": false,
+    "reason": "exact McNemar p 1 with delta -0.2 pp does not clear p below 0.05 with a positive delta: the rule retires the contrast"
+  },
+  "limitations": [
+    "The pair is one fresh draw of each arm at temperature 0 with a frozen prompt; a null retires the claim at this n, and R485's power table (MDE80 2.9115 pp) bounds what the null excludes.",
+    "The lane scores an unparsed answer and an unparsed judge reply as incorrect; the diagnostic block drops every task either arm left without a readable verdict and claims nothing.",
+    "Both arms were dispatched fresh so drift between runs cannot fold into the contrast; the drift block is the refutation clause the registration set, not a second test.",
+    "No stratum is tested: the whole 500-task split is the unit the registration fixed.",
+    "No model call, embedding or network request is made; zero cost."
+  ]
+}
