@@ -14172,3 +14172,25 @@ bought. Third, the shadow baseline reproduces the committed 48k record on 98 pp 
 which is what makes the projections comparable. Where to look:
 `eval/results/poc-longmemeval-unit-budget-shadow-r504.json`,
 `prereg/R504-longmemeval-unit-budget-shadow.md`.
+
+## 60. What would a write-side fact index cost, and does it fit the arm's ceiling? (R505, zero-call, CNY 0)
+
+A write-side fact index pays one extraction call per write unit, so its price is computable before
+any model is bought: the lane's intake is deterministic. Over the released 500 tasks, the cheapest
+granularity is `session` at **CNY 98.6544** — 16.44x the CNY 6 arm ceiling — and its input-only floor
+alone is CNY 72.2736 (12.05x). Only a targeted pilot on the 22 R502 coverage misses fits at CNY 4.2775:
+
+| granularity | units | full CNY | input floor CNY | 22-task pilot CNY | full fits CNY 6 | pilot fits CNY 6 |
+|---|---:|---:|---:|---:|---|---|
+| `turn` | 246,750 | 373.9867 | 101.101 | 16.2086 | no | no |
+| `window` (1,600 chars) | 191,831 | 306.1476 | 93.9982 | 13.3726 | no | no |
+| `session` | 23,854 | **98.6544** | **72.2736** | **4.2775** | no | **yes** |
+
+Three readings. First, the price is the haystack, not the call count: every granularity reads the
+same roughly 256 million characters, so unit size moves only the per-call instruction and output
+allowance (nearly 20x between `session` and `window`). Second, the full-population index cannot be
+tested inside the approved CNY 6 arm ceiling; the record recommends a targeted 22-task pilot at
+`session` granularity as R506 instead and dispatches nothing. Third, these are rate-card prices of a
+token planning floor, not a measured bill and not an accuracy. Where to look:
+`eval/results/poc-longmemeval-write-index-r505.json`,
+`prereg/R505-longmemeval-write-index-feasibility.md`.

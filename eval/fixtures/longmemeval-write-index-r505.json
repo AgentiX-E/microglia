@@ -1,0 +1,37 @@
+{
+  "schema": "microglia.longmemeval-write-index-feasibility-fixture/1",
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "residualPath": "eval/fixtures/longmemeval-residual-ledger.json",
+    "residualSha256": "c693c0a695c226f288c6ec80df955a524a71ef2ca846271eea1a1f388b9e8b7c"
+  },
+  "subsetTasks": 22,
+  "rows": [
+    {
+      "granularity": "turn",
+      "units": 246750,
+      "chars": 256007309,
+      "subsetUnits": 10665,
+      "subsetChars": 11228352
+    },
+    {
+      "granularity": "window",
+      "units": 191831,
+      "chars": 256062228,
+      "subsetUnits": 8369,
+      "subsetChars": 11230648
+    },
+    {
+      "granularity": "session",
+      "units": 23854,
+      "chars": 256230205,
+      "subsetUnits": 1006,
+      "subsetChars": 11238011
+    }
+  ]
+}

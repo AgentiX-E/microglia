@@ -5010,3 +5010,42 @@ Record `eval/results/poc-longmemeval-unit-budget-shadow-r504.json`, fixture
 `eval/fixtures/longmemeval-unit-budget-shadow-r504.json`, registration
 `prereg/R504-longmemeval-unit-budget-shadow.md`, replay
 `pnpm eval:longmemeval-unit-budget-shadow -- --check --record poc-longmemeval-unit-budget-shadow-r504`.
+
+### R505: what does a write-side fact index cost at the arm's ceiling? CNY 98.65 at the cheapest granularity — a 22-task pilot fits (CNY 0)
+
+- **Question.** R502 named the write-side fact index the largest untested mechanism on the claimed
+  48k arm (22 coverage misses, ceiling 4.4 pp) and marked it `extraCall: true`, one extraction call
+  per write unit. R503 retired the read-side rehearsal and R504 closed the deterministic write-unit
+  levers at the same 48k budget (best projected +0.06 pp, net `full` 0). What no round priced is
+  the index itself: the lane's intake is deterministic, so units, characters and a rate-card bill
+  can be computed before any model is bought.
+- **Population.** `laneChunkItems(task, granularity, time=true, windowChars=1600)` over the released
+  500 tasks, plus the same counts restricted to the 22 tasks the R502 ledger marks as coverage
+  misses (wrong answer and class `truncated`, `unretGold`, `unretOther` or `numeric`).
+- **Bill model.** One extraction call per write unit at the committed deepseek-flash off-peak row
+  (`miss` 0.15, `out` 0.6 USD per million tokens, 7.2 conversion): prompt tokens = ceil(chars / 4)
+  + 120 instruction tokens per call, output tokens = 256 per call; input-only floor reported beside
+  the total; ceilings fixed at CNY 6 for the full arm and CNY 6 for the targeted pilot.
+
+| granularity | units | chars | mean chars/unit | full CNY (input floor) | 22-task pilot CNY |
+|---|---:|---:|---:|---:|---:|
+| `turn` | 246,750 | 256,007,309 | 1,037.52 | 373.9867 (101.101) | 16.2086 |
+| `window` (1,600 chars) | 191,831 | 256,062,228 | 1,334.83 | 306.1476 (93.9982) | 13.3726 |
+| `session` | 23,854 | 256,230,205 | 10,741.6 | **98.6544 (72.2736)** | **4.2775** |
+
+- **Verdict.** No granularity fits the CNY 6 arm ceiling; the cheapest (`session`) is 16.44x it and
+  costs CNY 22.42 per accuracy point at the R502 4.4 pp ceiling. Its input-only floor alone is 12.05x
+  the ceiling because every granularity reads the same ~256M characters of haystack text: the
+  price is the haystack, not the call count, so batching or smaller windows cannot reduce the full
+  bill into the ceiling. The targeted 22-task pilot at `session` granularity (1,006 calls,
+  11,238,011 characters, CNY 4.2775) fits the CNY 6 pilot ceiling; the `turn` and `window` pilots do
+  not (per-call instruction and output allowances dominate at fine units). `pilotRecommended` true,
+  `dispatchRecommended` false: the record recommends only a targeted mechanism pilot as R506.
+- **Caveat.** These are rate-card prices of a token planning floor, not a measured bill or accuracy:
+  the extractor's real tokenizer, output length and factual precision are unmodelled, and the pilot
+  bill excludes the answer and judge calls a pilot would also pay.
+
+Record `eval/results/poc-longmemeval-write-index-r505.json`, fixture
+`eval/fixtures/longmemeval-write-index-r505.json`, registration
+`prereg/R505-longmemeval-write-index-feasibility.md`, replay
+`pnpm eval:longmemeval-write-index-feasibility -- --check --record poc-longmemeval-write-index-r505`.

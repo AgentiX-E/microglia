@@ -1,0 +1,118 @@
+{
+  "schema": "microglia.longmemeval-write-index-feasibility/1",
+  "metric": "longmemeval-write-index-feasibility@write-side-price@zero-call/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-write-index-r505.json",
+    "sha256": "320d26ccff181c3ceec1a4bd8cd16e5b54e32bfc60ce3bd755290e2e9a9132ae"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "residualPath": "eval/fixtures/longmemeval-residual-ledger.json",
+    "residualSha256": "c693c0a695c226f288c6ec80df955a524a71ef2ca846271eea1a1f388b9e8b7c"
+  },
+  "subsetTasks": 22,
+  "rows": [
+    {
+      "granularity": "turn",
+      "units": 246750,
+      "chars": 256007309,
+      "subsetUnits": 10665,
+      "subsetChars": 11228352,
+      "meanCharsPerUnit": 1037.52,
+      "promptTokens": 93611828,
+      "outputTokens": 63168000,
+      "usd": 51.9426,
+      "cny": 373.9867,
+      "inputFloorCny": 101.101,
+      "subsetPromptTokens": 4086888,
+      "subsetOutputTokens": 2730240,
+      "subsetUsd": 2.2512,
+      "subsetCny": 16.2086,
+      "cnyPerTask": 0.748,
+      "subsetCnyPerTask": 0.7368,
+      "affordableFull": false,
+      "pilotFits": false
+    },
+    {
+      "granularity": "window",
+      "units": 191831,
+      "chars": 256062228,
+      "subsetUnits": 8369,
+      "subsetChars": 11230648,
+      "meanCharsPerUnit": 1334.83,
+      "promptTokens": 87035277,
+      "outputTokens": 49108736,
+      "usd": 42.5205,
+      "cny": 306.1476,
+      "inputFloorCny": 93.9982,
+      "subsetPromptTokens": 3811942,
+      "subsetOutputTokens": 2142464,
+      "subsetUsd": 1.8573,
+      "subsetCny": 13.3726,
+      "cnyPerTask": 0.6123,
+      "subsetCnyPerTask": 0.6078,
+      "affordableFull": false,
+      "pilotFits": false
+    },
+    {
+      "granularity": "session",
+      "units": 23854,
+      "chars": 256230205,
+      "subsetUnits": 1006,
+      "subsetChars": 11238011,
+      "meanCharsPerUnit": 10741.6,
+      "promptTokens": 66920032,
+      "outputTokens": 6106624,
+      "usd": 13.702,
+      "cny": 98.6544,
+      "inputFloorCny": 72.2736,
+      "subsetPromptTokens": 2930223,
+      "subsetOutputTokens": 257536,
+      "subsetUsd": 0.5941,
+      "subsetCny": 4.2775,
+      "cnyPerTask": 0.1973,
+      "subsetCnyPerTask": 0.1944,
+      "affordableFull": false,
+      "pilotFits": true
+    }
+  ],
+  "gates": {
+    "armCeilingCny": 6,
+    "pilotCeilingCny": 6,
+    "ceilingPp": 4.4
+  },
+  "verdict": {
+    "cheapestFull": "session",
+    "cheapestFullCny": 98.6544,
+    "cheapestInputFloorCny": 72.2736,
+    "ceilingMultiple": 16.44,
+    "inputFloorMultiple": 12.05,
+    "costPerCeilingPpCny": 22.42,
+    "fullFitsCeiling": false,
+    "pilotGranularity": "session",
+    "pilotCny": 4.2775,
+    "pilotFitsCeiling": true,
+    "pilotRecommended": true,
+    "dispatchRecommended": false,
+    "reason": "cheapest full-population index is session at CNY 98.6544 (16.44x the CNY 6 arm ceiling; input floor CNY 72.2736 = 12.05x); the 22-task pilot at that granularity costs CNY 4.2775 and fits true; full fits false; pilot recommended true; no paid arm dispatched"
+  },
+  "limitations": [
+    "No answer is generated, no model is called and no accuracy is measured: every figure is a write-unit count, a token planning floor or a rate-card price.",
+    "Write units and characters come from the committed intake (`laneChunkItems` with time normalization and the 1,600-character window) over the released 500-task fixture; stemming and time do not change chunk boundaries or character counts.",
+    "Prompt tokens use a four-characters-per-token floor plus a fixed 120-token instruction overhead per call and a fixed 256-token output allowance per call; the provider tokenizer and a real extractor reply can differ in both directions.",
+    "Every prompt token is priced at the miss band of the deepseek-flash off-peak row with the fixed 7.2 conversion; prefix-cache hits are ignored, so the bill is an upper bound on input and the peak band would double it.",
+    "The ledger prices extraction only: a paid pilot or pair also pays answer and judge calls for the tasks it re-answers, which the targeted bill excludes.",
+    "The targeted subset is the set of answerable tasks the R502 ledger marks as coverage misses (wrong answer and class truncated, unretGold, unretOther or numeric); pricing that subset bounds the mechanism there and says nothing about losses on the other tasks.",
+    "A write-side index can add wrong facts, drop facts or merge entities; no price and no unit count models an extractor factual precision.",
+    "The ledger never authorises a purchase: `dispatchRecommended` is always false and the pilot it recommends would buy only its own pre-registered ceiling."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

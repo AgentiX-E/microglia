@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 347 | 160,999 | 63, each with a written reason |
+| `eval` | 348 | 161,441 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2212,6 +2212,20 @@ pre-registration. Record `eval/results/poc-longmemeval-residual-ledger-r502.json
 `prereg/R502-longmemeval-residual-ledger.md`, replay `pnpm eval:longmemeval-residual-ledger -- --check
 --record poc-longmemeval-residual-ledger-r502`. No paid arm is dispatched; every ceiling is a target
 count, not a measured gain.
+
+**What does a write-side fact index cost, and does any granularity fit the arm's ceiling? (R505, zero-call ledger, CNY 0).**
+No: the full-population index costs CNY 306 to 374 per arm (input floor CNY 94 to 101), which is 16.44x
+the CNY 6 arm ceiling at the cheapest granularity, `session` (23,854 calls over 256,230,205 characters,
+CNY 98.6544; CNY 22.42 per accuracy point at the R502 4.4 pp ceiling). Every granularity reads the same
+roughly 256 million characters of haystack text, so the price is the haystack, not the call count. The
+targeted 22-task pilot from the R502 coverage misses does fit at `session` granularity: 1,006 calls,
+11,238,011 characters, CNY 4.2775 against the CNY 6 pilot ceiling (the `turn` and `window` pilots cost
+CNY 16.2086 and CNY 13.3726 because per-call instruction and output allowances dominate at fine units).
+The record recommends only that pilot as R506 and dispatches nothing (`dispatchRecommended` false).
+Fixture `eval/fixtures/longmemeval-write-index-r505.json`, record
+`eval/results/poc-longmemeval-write-index-r505.json`, registration
+`prereg/R505-longmemeval-write-index-feasibility.md`, replay
+`pnpm eval:longmemeval-write-index-feasibility -- --check --record poc-longmemeval-write-index-r505`.
 
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,
