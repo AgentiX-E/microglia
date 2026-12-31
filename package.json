@@ -97,6 +97,7 @@
     "eval:longmemeval-residuals": "tsx packages/microglia/src/eval/bin/longmemeval-residuals.ts",
     "eval:longmemeval-budget-confirm": "tsx packages/microglia/src/eval/bin/longmemeval-budget-confirm.ts",
     "eval:longmemeval-error-audit": "tsx packages/microglia/src/eval/bin/longmemeval-error-audit.ts",
+        "eval:judge-tail-repair": "tsx packages/microglia/src/eval/bin/judge-tail-repair.ts",
     "eval:causal-memory-selection": "tsx packages/microglia/src/eval/bin/causal-memory-selection.ts",
     "eval:causal-harm-replay": "tsx packages/microglia/src/eval/bin/causal-harm-replay.ts",
     "eval:causal-experience-harness": "tsx packages/microglia/src/eval/bin/causal-experience-harness.ts",
