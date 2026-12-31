@@ -1,0 +1,746 @@
+{
+  "schema": "microglia.longmemeval-fact-locus/1",
+  "metric": "longmemeval-fact-locus@source-session-visibility@committed-arm/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-fact-locus.json",
+    "sha256": "e91275729bf4958ee93b2250858948b5e26483bf3879241f938a3c774b8b2e3c"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "config": {
+    "truncationShareGate": 0.5,
+    "truncationGapPp": 10,
+    "truncationAlpha": 0.05,
+    "goldUnseenShareGate": 0.15,
+    "headTruncationGate": 0.5,
+    "replicationArms": 7,
+    "nextPairCny": 5.3237
+  },
+  "primary": "r486-window",
+  "treatment": "r486-polarity",
+  "corpus": {
+    "tasks": 500,
+    "arms": [
+      {
+        "id": "r391-window",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+        "sha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141",
+        "tasks": 500,
+        "correct": 386,
+        "accuracyPp": 77.2,
+        "unscored": 110,
+        "tokenClasses": {
+          "present": 948,
+          "truncated": 105,
+          "unretGold": 46,
+          "unretOther": 79,
+          "computed": 38,
+          "numeric": 74
+        },
+        "missingTokens": 268,
+        "tokenShares": {
+          "truncated": 0.3918,
+          "unretGold": 0.1716,
+          "unretOther": 0.2948,
+          "computed": 0.1418
+        },
+        "taskClasses": {
+          "truncated": 64,
+          "unretGold": 9,
+          "unretOther": 26,
+          "computed": 5,
+          "numeric": 42,
+          "full": 244
+        },
+        "missingTasks": 104,
+        "taskShares": {
+          "truncated": 0.6154,
+          "unretGold": 0.0865,
+          "unretOther": 0.25,
+          "computed": 0.0481
+        },
+        "buckets": {
+          "truncated": {
+            "tasks": 64,
+            "correct": 45,
+            "accuracyPp": 70.31
+          },
+          "unretGold": {
+            "tasks": 9,
+            "correct": 0,
+            "accuracyPp": 0
+          },
+          "unretOther": {
+            "tasks": 26,
+            "correct": 24,
+            "accuracyPp": 92.31
+          },
+          "computed": {
+            "tasks": 5,
+            "correct": 5,
+            "accuracyPp": 100
+          },
+          "numeric": {
+            "tasks": 42,
+            "correct": 22,
+            "accuracyPp": 52.38
+          },
+          "full": {
+            "tasks": 244,
+            "correct": 218,
+            "accuracyPp": 89.34
+          }
+        },
+        "truncationGapPp": 19.03,
+        "truncationFisherP": 0.000482,
+        "taskVector": "64/9/26/5/42/244",
+        "headErrors": {
+          "total": 57,
+          "full": 24,
+          "truncated": 11,
+          "unretGold": 2,
+          "unretOther": 2,
+          "computed": 0,
+          "numeric": 18,
+          "missing": 15,
+          "truncatedShare": 0.7333
+        }
+      },
+      {
+        "id": "r394-hybrid",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-r394.json",
+        "sha256": "08e34ea65c974349d3a904001c808c41550db49d568e6c3dbd5e669153f5fd94",
+        "tasks": 500,
+        "correct": 396,
+        "accuracyPp": 79.2,
+        "unscored": 110,
+        "tokenClasses": {
+          "present": 946,
+          "truncated": 112,
+          "unretGold": 32,
+          "unretOther": 88,
+          "computed": 38,
+          "numeric": 74
+        },
+        "missingTokens": 270,
+        "tokenShares": {
+          "truncated": 0.4148,
+          "unretGold": 0.1185,
+          "unretOther": 0.3259,
+          "computed": 0.1407
+        },
+        "taskClasses": {
+          "truncated": 63,
+          "unretGold": 6,
+          "unretOther": 28,
+          "computed": 5,
+          "numeric": 44,
+          "full": 244
+        },
+        "missingTasks": 102,
+        "taskShares": {
+          "truncated": 0.6176,
+          "unretGold": 0.0588,
+          "unretOther": 0.2745,
+          "computed": 0.049
+        },
+        "buckets": {
+          "truncated": {
+            "tasks": 63,
+            "correct": 45,
+            "accuracyPp": 71.43
+          },
+          "unretGold": {
+            "tasks": 6,
+            "correct": 0,
+            "accuracyPp": 0
+          },
+          "unretOther": {
+            "tasks": 28,
+            "correct": 26,
+            "accuracyPp": 92.86
+          },
+          "computed": {
+            "tasks": 5,
+            "correct": 5,
+            "accuracyPp": 100
+          },
+          "numeric": {
+            "tasks": 44,
+            "correct": 23,
+            "accuracyPp": 52.27
+          },
+          "full": {
+            "tasks": 244,
+            "correct": 221,
+            "accuracyPp": 90.57
+          }
+        },
+        "truncationGapPp": 19.14,
+        "truncationFisherP": 0.000251,
+        "taskVector": "63/6/28/5/44/244",
+        "headErrors": {
+          "total": 53,
+          "full": 20,
+          "truncated": 10,
+          "unretGold": 2,
+          "unretOther": 2,
+          "computed": 0,
+          "numeric": 19,
+          "missing": 14,
+          "truncatedShare": 0.7143
+        }
+      },
+      {
+        "id": "r395-polarity",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+        "sha256": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f",
+        "tasks": 500,
+        "correct": 401,
+        "accuracyPp": 80.2,
+        "unscored": 110,
+        "tokenClasses": {
+          "present": 950,
+          "truncated": 103,
+          "unretGold": 46,
+          "unretOther": 79,
+          "computed": 38,
+          "numeric": 74
+        },
+        "missingTokens": 266,
+        "tokenShares": {
+          "truncated": 0.3872,
+          "unretGold": 0.1729,
+          "unretOther": 0.297,
+          "computed": 0.1429
+        },
+        "taskClasses": {
+          "truncated": 64,
+          "unretGold": 9,
+          "unretOther": 26,
+          "computed": 5,
+          "numeric": 42,
+          "full": 244
+        },
+        "missingTasks": 104,
+        "taskShares": {
+          "truncated": 0.6154,
+          "unretGold": 0.0865,
+          "unretOther": 0.25,
+          "computed": 0.0481
+        },
+        "buckets": {
+          "truncated": {
+            "tasks": 64,
+            "correct": 44,
+            "accuracyPp": 68.75
+          },
+          "unretGold": {
+            "tasks": 9,
+            "correct": 0,
+            "accuracyPp": 0
+          },
+          "unretOther": {
+            "tasks": 26,
+            "correct": 24,
+            "accuracyPp": 92.31
+          },
+          "computed": {
+            "tasks": 5,
+            "correct": 5,
+            "accuracyPp": 100
+          },
+          "numeric": {
+            "tasks": 42,
+            "correct": 23,
+            "accuracyPp": 54.76
+          },
+          "full": {
+            "tasks": 244,
+            "correct": 226,
+            "accuracyPp": 92.62
+          }
+        },
+        "truncationGapPp": 23.87,
+        "truncationFisherP": 0.000003,
+        "taskVector": "64/9/26/5/42/244",
+        "headErrors": {
+          "total": 28,
+          "full": 8,
+          "truncated": 7,
+          "unretGold": 1,
+          "unretOther": 2,
+          "computed": 0,
+          "numeric": 10,
+          "missing": 10,
+          "truncatedShare": 0.7
+        }
+      },
+      {
+        "id": "r397-tail",
+        "arm": "cortex-notes-window-stem-time-polarity-tail",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-tail-r397.json",
+        "sha256": "44a945cae2ed86b644865677228d36a321c754f50042b432648f90fe7f91fbf6",
+        "tasks": 500,
+        "correct": 394,
+        "accuracyPp": 78.8,
+        "unscored": 110,
+        "tokenClasses": {
+          "present": 950,
+          "truncated": 103,
+          "unretGold": 46,
+          "unretOther": 79,
+          "computed": 38,
+          "numeric": 74
+        },
+        "missingTokens": 266,
+        "tokenShares": {
+          "truncated": 0.3872,
+          "unretGold": 0.1729,
+          "unretOther": 0.297,
+          "computed": 0.1429
+        },
+        "taskClasses": {
+          "truncated": 64,
+          "unretGold": 9,
+          "unretOther": 26,
+          "computed": 5,
+          "numeric": 42,
+          "full": 244
+        },
+        "missingTasks": 104,
+        "taskShares": {
+          "truncated": 0.6154,
+          "unretGold": 0.0865,
+          "unretOther": 0.25,
+          "computed": 0.0481
+        },
+        "buckets": {
+          "truncated": {
+            "tasks": 64,
+            "correct": 44,
+            "accuracyPp": 68.75
+          },
+          "unretGold": {
+            "tasks": 9,
+            "correct": 0,
+            "accuracyPp": 0
+          },
+          "unretOther": {
+            "tasks": 26,
+            "correct": 25,
+            "accuracyPp": 96.15
+          },
+          "computed": {
+            "tasks": 5,
+            "correct": 5,
+            "accuracyPp": 100
+          },
+          "numeric": {
+            "tasks": 42,
+            "correct": 22,
+            "accuracyPp": 52.38
+          },
+          "full": {
+            "tasks": 244,
+            "correct": 222,
+            "accuracyPp": 90.98
+          }
+        },
+        "truncationGapPp": 22.23,
+        "truncationFisherP": 0.000022,
+        "taskVector": "64/9/26/5/42/244",
+        "headErrors": {
+          "total": 54,
+          "full": 21,
+          "truncated": 12,
+          "unretGold": 2,
+          "unretOther": 1,
+          "computed": 0,
+          "numeric": 18,
+          "missing": 15,
+          "truncatedShare": 0.8
+        }
+      },
+      {
+        "id": "r407-hybrid-polarity",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-polarity-r407.json",
+        "sha256": "47a2b8e8c2b4b4f14a2bd64b4ad9edc2b2023f557719b55ab40724c3dceb3f00",
+        "tasks": 500,
+        "correct": 401,
+        "accuracyPp": 80.2,
+        "unscored": 110,
+        "tokenClasses": {
+          "present": 947,
+          "truncated": 111,
+          "unretGold": 32,
+          "unretOther": 88,
+          "computed": 38,
+          "numeric": 74
+        },
+        "missingTokens": 269,
+        "tokenShares": {
+          "truncated": 0.4126,
+          "unretGold": 0.119,
+          "unretOther": 0.3271,
+          "computed": 0.1413
+        },
+        "taskClasses": {
+          "truncated": 63,
+          "unretGold": 6,
+          "unretOther": 28,
+          "computed": 5,
+          "numeric": 44,
+          "full": 244
+        },
+        "missingTasks": 102,
+        "taskShares": {
+          "truncated": 0.6176,
+          "unretGold": 0.0588,
+          "unretOther": 0.2745,
+          "computed": 0.049
+        },
+        "buckets": {
+          "truncated": {
+            "tasks": 63,
+            "correct": 44,
+            "accuracyPp": 69.84
+          },
+          "unretGold": {
+            "tasks": 6,
+            "correct": 0,
+            "accuracyPp": 0
+          },
+          "unretOther": {
+            "tasks": 28,
+            "correct": 27,
+            "accuracyPp": 96.43
+          },
+          "computed": {
+            "tasks": 5,
+            "correct": 5,
+            "accuracyPp": 100
+          },
+          "numeric": {
+            "tasks": 44,
+            "correct": 22,
+            "accuracyPp": 50
+          },
+          "full": {
+            "tasks": 244,
+            "correct": 224,
+            "accuracyPp": 91.8
+          }
+        },
+        "truncationGapPp": 21.96,
+        "truncationFisherP": 0.00002,
+        "taskVector": "63/6/28/5/44/244",
+        "headErrors": {
+          "total": 37,
+          "full": 12,
+          "truncated": 6,
+          "unretGold": 2,
+          "unretOther": 1,
+          "computed": 0,
+          "numeric": 16,
+          "missing": 9,
+          "truncatedShare": 0.6667
+        }
+      },
+      {
+        "id": "r410-validity",
+        "arm": "cortex-notes-window-stem-time-polarity-validity",
+        "record": "eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json",
+        "sha256": "4fc6cb49ca796ddcaa4e09a980cea08cf57849ac7879001709e20cdd6fcd9e81",
+        "tasks": 500,
+        "correct": 394,
+        "accuracyPp": 78.8,
+        "unscored": 110,
+        "tokenClasses": {
+          "present": 950,
+          "truncated": 103,
+          "unretGold": 46,
+          "unretOther": 79,
+          "computed": 38,
+          "numeric": 74
+        },
+        "missingTokens": 266,
+        "tokenShares": {
+          "truncated": 0.3872,
+          "unretGold": 0.1729,
+          "unretOther": 0.297,
+          "computed": 0.1429
+        },
+        "taskClasses": {
+          "truncated": 64,
+          "unretGold": 9,
+          "unretOther": 26,
+          "computed": 5,
+          "numeric": 42,
+          "full": 244
+        },
+        "missingTasks": 104,
+        "taskShares": {
+          "truncated": 0.6154,
+          "unretGold": 0.0865,
+          "unretOther": 0.25,
+          "computed": 0.0481
+        },
+        "buckets": {
+          "truncated": {
+            "tasks": 64,
+            "correct": 43,
+            "accuracyPp": 67.19
+          },
+          "unretGold": {
+            "tasks": 9,
+            "correct": 0,
+            "accuracyPp": 0
+          },
+          "unretOther": {
+            "tasks": 26,
+            "correct": 25,
+            "accuracyPp": 96.15
+          },
+          "computed": {
+            "tasks": 5,
+            "correct": 5,
+            "accuracyPp": 100
+          },
+          "numeric": {
+            "tasks": 42,
+            "correct": 22,
+            "accuracyPp": 52.38
+          },
+          "full": {
+            "tasks": 244,
+            "correct": 223,
+            "accuracyPp": 91.39
+          }
+        },
+        "truncationGapPp": 24.2,
+        "truncationFisherP": 0.000004,
+        "taskVector": "64/9/26/5/42/244",
+        "headErrors": {
+          "total": 32,
+          "full": 11,
+          "truncated": 8,
+          "unretGold": 1,
+          "unretOther": 1,
+          "computed": 0,
+          "numeric": 11,
+          "missing": 10,
+          "truncatedShare": 0.8
+        }
+      },
+      {
+        "id": "r486-window",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r486.json",
+        "sha256": "8e5a5b34009b85a2a12b012ce338b2cb0b027b1484a94f75d015d0a0b4481ba3",
+        "tasks": 500,
+        "correct": 394,
+        "accuracyPp": 78.8,
+        "unscored": 110,
+        "tokenClasses": {
+          "present": 948,
+          "truncated": 105,
+          "unretGold": 46,
+          "unretOther": 79,
+          "computed": 38,
+          "numeric": 74
+        },
+        "missingTokens": 268,
+        "tokenShares": {
+          "truncated": 0.3918,
+          "unretGold": 0.1716,
+          "unretOther": 0.2948,
+          "computed": 0.1418
+        },
+        "taskClasses": {
+          "truncated": 64,
+          "unretGold": 9,
+          "unretOther": 26,
+          "computed": 5,
+          "numeric": 42,
+          "full": 244
+        },
+        "missingTasks": 104,
+        "taskShares": {
+          "truncated": 0.6154,
+          "unretGold": 0.0865,
+          "unretOther": 0.25,
+          "computed": 0.0481
+        },
+        "buckets": {
+          "truncated": {
+            "tasks": 64,
+            "correct": 45,
+            "accuracyPp": 70.31
+          },
+          "unretGold": {
+            "tasks": 9,
+            "correct": 0,
+            "accuracyPp": 0
+          },
+          "unretOther": {
+            "tasks": 26,
+            "correct": 24,
+            "accuracyPp": 92.31
+          },
+          "computed": {
+            "tasks": 5,
+            "correct": 5,
+            "accuracyPp": 100
+          },
+          "numeric": {
+            "tasks": 42,
+            "correct": 22,
+            "accuracyPp": 52.38
+          },
+          "full": {
+            "tasks": 244,
+            "correct": 218,
+            "accuracyPp": 89.34
+          }
+        },
+        "truncationGapPp": 19.03,
+        "truncationFisherP": 0.000482,
+        "taskVector": "64/9/26/5/42/244",
+        "headErrors": {
+          "total": 57,
+          "full": 24,
+          "truncated": 11,
+          "unretGold": 2,
+          "unretOther": 2,
+          "computed": 0,
+          "numeric": 18,
+          "missing": 15,
+          "truncatedShare": 0.7333
+        }
+      },
+      {
+        "id": "r486-polarity",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r486.json",
+        "sha256": "5eae9d3cca351a4611ae8f6bb1b950095661afd29f5b80e78f0f5d3bac987eb9",
+        "tasks": 500,
+        "correct": 393,
+        "accuracyPp": 78.6,
+        "unscored": 110,
+        "tokenClasses": {
+          "present": 950,
+          "truncated": 103,
+          "unretGold": 46,
+          "unretOther": 79,
+          "computed": 38,
+          "numeric": 74
+        },
+        "missingTokens": 266,
+        "tokenShares": {
+          "truncated": 0.3872,
+          "unretGold": 0.1729,
+          "unretOther": 0.297,
+          "computed": 0.1429
+        },
+        "taskClasses": {
+          "truncated": 64,
+          "unretGold": 9,
+          "unretOther": 26,
+          "computed": 5,
+          "numeric": 42,
+          "full": 244
+        },
+        "missingTasks": 104,
+        "taskShares": {
+          "truncated": 0.6154,
+          "unretGold": 0.0865,
+          "unretOther": 0.25,
+          "computed": 0.0481
+        },
+        "buckets": {
+          "truncated": {
+            "tasks": 64,
+            "correct": 43,
+            "accuracyPp": 67.19
+          },
+          "unretGold": {
+            "tasks": 9,
+            "correct": 0,
+            "accuracyPp": 0
+          },
+          "unretOther": {
+            "tasks": 26,
+            "correct": 24,
+            "accuracyPp": 92.31
+          },
+          "computed": {
+            "tasks": 5,
+            "correct": 5,
+            "accuracyPp": 100
+          },
+          "numeric": {
+            "tasks": 42,
+            "correct": 23,
+            "accuracyPp": 54.76
+          },
+          "full": {
+            "tasks": 244,
+            "correct": 221,
+            "accuracyPp": 90.57
+          }
+        },
+        "truncationGapPp": 23.38,
+        "truncationFisherP": 0.000012,
+        "taskVector": "64/9/26/5/42/244",
+        "headErrors": {
+          "total": 32,
+          "full": 12,
+          "truncated": 7,
+          "unretGold": 1,
+          "unretOther": 2,
+          "computed": 0,
+          "numeric": 10,
+          "missing": 10,
+          "truncatedShare": 0.7
+        }
+      }
+    ]
+  },
+  "structural": {
+    "vectors": [
+      "64/9/26/5/42/244",
+      "63/6/28/5/44/244"
+    ],
+    "identical": false
+  },
+  "verdict": {
+    "truncationDominant": true,
+    "truncationCostly": true,
+    "goldUnseenRare": true,
+    "headErrorsTruncated": true,
+    "replicated": true,
+    "dispatchRecommended": false,
+    "nextPairCny": 5.3237,
+    "reason": "truncated 64/104 missing-fact tasks (0.6154), unretGold 9 (0.0865), full-truncated 19.03 pp (p 0.000482), 11/15 missing head errors truncated; no paid arm dispatched"
+  },
+  "limitations": [
+    "The registration was amended after an exploratory tally on the primary arm: every probability is descriptive.",
+    "Location is lexical: a token is attributed to every session whose raw text contains it after the R492 tokenizer, so a common word or a paraphrase can put a token in a session that does not answer the question.",
+    "Visibility is the R488 marker test: a session counts as visible when its `(id)` marker appears in a rendered bullet, not when the bullet carries the sentence that answers the question.",
+    "Numeric gold tokens (`$`, `%` and digits only) are separated because incidental digit occurrences and currency formatting make their lexical location unreadable; they are excluded from the missing-token shares.",
+    "Only answerable tasks are scored (abstention ids, rubric-scored preference items and tokenless answers are unscored); task class precedence is truncated > unretGold > unretOther > computed > numeric.",
+    "The two hybrid retrieval arms render a slightly different retrieval set (task vector 63/6/28/5/44/244 against 64/9/26/5/42/244 on the other six); R492 coverage classes still agree on all eight, so the difference sits in numeric and other-session tokens."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

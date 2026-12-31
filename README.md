@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 335 | 153,906 | 63, each with a written reason |
+| `eval` | 336 | 154,396 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -1992,6 +1992,27 @@ every arm renders the same retrieval set. Verdict `coverageGradient`, `replicate
 `headFactMissing`, `coverageStructural` all true, **`dispatchRecommended = false`**. Record
 `eval/results/poc-longmemeval-fact-coverage-r492.json`, registration
 `prereg/R492-longmemeval-fact-coverage.md`, zero calls, CNY 0.
+
+
+**Where do the missing facts live? (R493, zero-call).** Source-session visibility on the same eight
+committed arms (`eval/fixtures/longmemeval-fact-locus.json` stores, per gold token, only its SHA-256
+hash, a `numeric` flag and the official session ids whose raw text carries it; no token or session
+text). On the fresh baseline 104 answerable tasks carry a non-numeric missing token: **64
+(61.54%) are `truncated`** — the session that carries the token is already visible in the pack and
+the 1,600-character window cut it out — 26 `unretOther` (25.00%), 9 `unretGold` (8.65%, the gold
+session was never retrieved) and 5 `computed` (4.81%, the token is nowhere in the haystack); 42 more
+tasks miss only numeric tokens and 244 are `full`. Across the 268 non-numeric missing tokens:
+truncated 39.18%, unretOther 29.48%, unretGold 17.16%, computed 14.18%. Accuracy: `full` 89.34%,
+`truncated` 70.31% (gap 19.03 pp, exact Fisher p = 0.000482), `unretOther` 92.31%, `computed`
+100%, `unretGold` 0/9, `numeric` 52.38%. Of the 57 answerable head errors, 15 carry a non-numeric
+missing token and **11 of those 15 (73.33%) are `truncated`**. Verdict `truncationDominant`,
+`truncationCostly`, `goldUnseenRare`, `headErrorsTruncated`, `replicated` (7/7) all true,
+**`dispatchRecommended = false`**: the named lever is the write form (store a visible session whole
+instead of a 1,600-character window), whose arm is specified before the next CNY 5.3237 pair is
+requested. The hybrid arms render a slightly different retrieval set (task vector 63/6/28/5/44/244
+against 64/9/26/5/42/244 on the other six). Record
+`eval/results/poc-longmemeval-fact-locus-r493.json`, registration
+`prereg/R493-longmemeval-fact-locus.md`, zero calls, CNY 0.
 
 
 **Does raw experience do as well as the distilled rules? (R430).** Almost: **125/134 = 93.28% vs 69/134 = 51.49%** (`retrieved@k1+kind+anyline` against `none@anyline`, paired **+41.79pp [+32.09, +51.49], p = 0.0**, MDE 16.73pp, discordant 60/4, engagement 92.54%, harm 3.23%). The bank is **69 winning transcripts** from a fresh 140-game `valid_seen` pass (69/140 won, 221,033 characters raw, mean 3,203), one retrieved per game by task kind and lexical anchor (mean pack 3,646 characters). Per-game cost fell 42% ($0.0078 against $0.0136) because the retrieved example shortens the episode (17-21 mean steps against 36) — but the episodic bank is **7 games behind the four-rule distilled bank's 132/134** (cross-dispatch: this pass won 69 where the earlier one won 76). Whole round $0.7057 = **CNY 5.0813** (ceiling CNY 12, all off-peak). All four registered predictions confirmed. The reading is `eval/results/history/alfworld-r430-reading.json`; the bank is `banks/bank-experience-51799345180.json`; the matrix row is `alfworld/retrieved-k1+kind+anyline-vs-none-anyline` in `poc-public-matrix-r430.json`.

@@ -13758,3 +13758,36 @@ fixture. A task is `full` when every gold token hash occurs in the pack, `partia
 not-full half needs the retrieval set or write form to carry the fact (a new arm spec, not a prompt
 change); the full half is answer-time reasoning. Spend on neither until a zero-cost preflight names
 the change; the record leaves the next pair (CNY 5.3237) unbought.
+
+
+## 48. Where do the missing facts live? Reading source-session visibility (R493)
+
+After R492 showed the missing-fact head errors are a property of the shared retrieval set and write
+form, this zero-call read asks where a missing gold token's source text actually lives.
+
+```bash
+pnpm eval:longmemeval-fact-locus -- --check --record poc-longmemeval-fact-locus-r493
+```
+
+**What it measures.** For each gold answer content token the derived fixture stores its SHA-256
+hash, a `numeric` flag (digits/`$`/`%` only, whose lexical location is unreadable) and the official
+session ids whose raw text carries it. Against a rendered pack a token is `present`, else `numeric`,
+else `truncated` (a carrying session is visible in the pack and the window cut the token out), else
+`unretGold` (a carrying session is an official answer session), else `unretOther` (another session
+carries it), else `computed` (nowhere in the haystack). Task class precedence is `truncated >
+unretGold > unretOther > computed > numeric`, with `full` when nothing is missing.
+
+**What it found (8 arms, CNY 0).**
+
+- Fresh baseline, 104 tasks with a non-numeric missing token: `truncated` **64 (61.54%)**,
+  `unretOther` 26 (25.00%), `unretGold` 9 (8.65%), `computed` 5 (4.81%); 42 numeric-only misses and
+  244 `full`.
+- Accuracy: `full` 89.34% vs `truncated` 70.31% (19.03 pp, exact Fisher p = 0.000482);
+  `unretGold` 0/9, `unretOther` 92.31%, `computed` 100%, `numeric` 52.38%.
+- Of the 57 answerable head errors, 15 carry a non-numeric missing token and **11 (73.33%) are
+  `truncated`**; `truncated` is also the largest missing-fact class on 7/7 other arms.
+
+**What you should do with it.** The next change is the write form: store a visible session whole
+(or with a much larger window) instead of 1,600 characters. Do not price a retrieval-depth arm yet:
+`unretGold` is rare (0.0865 of missing-fact tasks). The record leaves the next pair (CNY 5.3237)
+unbought until a write-form arm specification is written.

@@ -4587,3 +4587,38 @@ Verdict: `coverageGradient = true`, `replicated = true`, `headFactMissing = true
 already spans read-form granularity (window, hybrid, polarity) without changing what is carried.
 No read form can add a fact the retrieval set never brought, so the next pair (CNY 5.3237) stays
 unbought until a preflight names a *retrieval-set* or *write-form* change. Zero model calls, CNY 0.
+
+### R493: where do the missing facts live? Source-session visibility names the write form (CNY 0)
+
+R492 split the answerable head errors into `full` and not full and showed the coverage vector is the
+same on all eight arms. R493 registers the follow-up zero-call question
+(`prereg/R493-longmemeval-fact-locus.md`): for a gold token absent from the pack, is the raw text
+that carries it in a session **visible** in the pack (the window cut it out: `truncated`), in a gold
+session that was never retrieved (`unretGold`), in another session never retrieved (`unretOther`), or
+in no session at all (`computed`)? Record:
+`eval/results/poc-longmemeval-fact-locus-r493.json` (schema
+`microglia.longmemeval-fact-locus/1`, metric
+`longmemeval-fact-locus@source-session-visibility@committed-arm/1`), recomputed by
+`pnpm eval:longmemeval-fact-locus -- --check --record poc-longmemeval-fact-locus-r493` from the
+eight arm records and the derived hash-only fixture `eval/fixtures/longmemeval-fact-locus.json`
+(500 tasks; per gold token a SHA-256 hash, a `numeric` flag and the sorted official session ids
+whose raw text carries the token, never token or session text).
+
+**Truncation dominates the missing-fact tasks.** Of the 104 answerable tasks with a non-numeric
+missing token on the fresh R486 baseline, **64 (61.54%) are `truncated`**, 26 `unretOther`
+(25.00%), 9 `unretGold` (8.65%) and 5 `computed` (4.81%); 42 tasks miss only numeric tokens and 244
+are `full`. Across the 268 non-numeric missing tokens: truncated 39.18%, unretOther 29.48%,
+unretGold 17.16%, computed 14.18%. Accuracy: `full` **218/244 = 89.34%**, `truncated` 45/64 =
+70.31% (**gap 19.03 pp, exact two-sided Fisher p = 0.000482**), `unretOther` 24/26 = 92.31%,
+`computed` 5/5 = 100%, `unretGold` 0/9 = 0%, `numeric` 22/42 = 52.38%.
+
+**The answerable head with a missing fact is mostly truncated.** Of the 57 answerable head errors,
+24 are `full`, 18 `numeric`, 11 `truncated`, 2 `unretOther`, 2 `unretGold`, 0 `computed` — **11 of
+the 15 head errors that carry a non-numeric missing token (73.33%) are `truncated`**. Verdict:
+`truncationDominant = true`, `truncationCostly = true`, `goldUnseenRare = true`,
+`headErrorsTruncated = true`, `replicated = true` (all 7 other arms also have `truncated` as their
+largest missing-fact task class), **`dispatchRecommended = false`**. The named lever is the write
+form — store a visible session whole instead of a 1,600-character window — whose arm is written as a
+specification before the next CNY 5.3237 pair is requested. The two hybrid arms render a slightly
+different retrieval set (task vector 63/6/28/5/44/244 against 64/9/26/5/42/244 on the other six);
+R492 coverage classes still agree on all eight. Zero model calls, CNY 0.
