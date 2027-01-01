@@ -107,11 +107,11 @@ function isContainer(value: Json): value is Container {
  * and the same three names reach a prototype through a reader as well. A diff is data this module
  * applies on demand, so a path that names one of them is refused rather than written.
  */
-const RESERVED_PATH_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-
 function assertPathIsWritable(path: JsonPath): void {
-  if (path.some((segment) => typeof segment === 'string' && RESERVED_PATH_KEYS.has(segment))) {
-    throw new RangeError(`diff path ${JSON.stringify(path)} names a reserved prototype key`);
+  for (const segment of path) {
+    if (segment === '__proto__' || segment === 'constructor' || segment === 'prototype') {
+      throw new RangeError('path names a reserved prototype key');
+    }
   }
 }
 
