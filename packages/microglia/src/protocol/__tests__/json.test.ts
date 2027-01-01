@@ -49,6 +49,15 @@ describe('structural diff', () => {
     expect(applyOps([1, 2, 3], removed)).toEqual([1]);
   });
 
+  it('refuses a diff path that names a reserved prototype key', () => {
+    expect(() => applyOps({}, [{ op: 'remove', path: ['__proto__'], before: 1 }])).toThrow(/reserved prototyp/);
+    expect(() => applyOps({}, [{ op: 'remove', path: ['a', 'constructor', 'polluted'], before: 1 }])).toThrow(
+      /reserved prototyp/,
+    );
+    expect(() => applyOps({}, [{ op: 'remove', path: ['prototype'], before: 1 }])).toThrow(/reserved prototyp/);
+    expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();
+  });
+
   it('reports zero distance for identical values and bounded distance otherwise', () => {
     expect(editDistance(before, before)).toBe(0);
     const distance = editDistance(before, after);

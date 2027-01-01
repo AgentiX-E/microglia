@@ -234,7 +234,7 @@ describe('memory-locomo-rescue-dispatch-gate module', () => {
     expect(() => validateRescueDispatchInput(inputOf([bad({ category: 9 })]), SHA)).toThrow(/category/);
     for (const field of ['adversarial', 'baseCorrect', 'citationMissing', 'flagged'] as const) {
       expect(() => validateRescueDispatchInput(inputOf([bad({ [field]: 'yes' })]), SHA)).toThrow(
-        new RegExp(`\.${field} must be boolean`),
+        new RegExp(`\\.${field} must be boolean`),
       );
     }
     expect(() => validateRescueDispatchInput(inputOf([bad({ checkLabel: 'maybe' })]), SHA)).toThrow(

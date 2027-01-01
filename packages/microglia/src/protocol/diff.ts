@@ -100,10 +100,26 @@ function isContainer(value: Json): value is Container {
   return typeof value === 'object' && value !== null;
 }
 
+/**
+ * Keys a recorded diff path may not name.
+ *
+ * `parent[name] = after` on a plain object writes to `Object.prototype` when `name` is `__proto__`,
+ * and the same three names reach a prototype through a reader as well. A diff is data this module
+ * applies on demand, so a path that names one of them is refused rather than written.
+ */
+const RESERVED_PATH_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function assertPathIsWritable(path: JsonPath): void {
+  if (path.some((segment) => typeof segment === 'string' && RESERVED_PATH_KEYS.has(segment))) {
+    throw new RangeError(`diff path ${JSON.stringify(path)} names a reserved prototype key`);
+  }
+}
+
 /** Apply a diff to a value, producing a new value. Used to verify round-trips. */
 export function applyOps(before: Json, ops: readonly CorrectionOp[]): Json {
   let root: Json = structuredClone(before);
   for (const change of ops) {
+    assertPathIsWritable(change.path);
     if (change.path.length === 0) {
       if (change.op === 'remove') return null;
       root = structuredClone(change.after);

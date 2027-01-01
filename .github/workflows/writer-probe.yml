@@ -1,5 +1,10 @@
 name: writer-probe
 
+# Read-only token: the job checks the tree out and calls the provider with the org secret;
+# it never writes to the repository, so the default token needs no more than its contents.
+permissions:
+  contents: read
+
 # R112's question, priced before an arm is dispatched.
 #
 # A workflow of its own rather than a job in `sota.yml`, for the reason `cache-probe.yml` gives: the
