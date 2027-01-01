@@ -46,7 +46,7 @@ Over the 19 R500 comprehension misses, at zero calls, from committed bytes only:
   min / median / mean / max.
 - **Placement.** 1-based rank of the first bullet carrying an answer-session marker (`goldRank`,
   zero when none), `goldHead` when equal to 1, count of gold bullets in the top two, and count in the
-  back half (`goldRank > bullets / 2`).
+  back half (`goldRank above bullets / 2`).
 - **Answer writability.** The number of answer content tokens (`contentTokens` of the official
   answer), how many of them appear in the rendered pack, whether any token is missing, and whether the
   normalized official answer string occurs verbatim in the normalized pack (`answerLiteral`).
@@ -60,13 +60,13 @@ The fixture stores these per-task facts only: no question, no answer, no reply a
 
 ## Gates (fixed before the record is built)
 
-- **Head dominance.** `goldHead >= 70%` of the 19; refutes the position explanation when true.
-- **Pack length.** Minimum pack characters `>= 32,000`; the whole population sits in the long-pack
+- **Head dominance.** `goldHead ≥ 70%` of the 19; refutes the position explanation when true.
+- **Pack length.** Minimum pack characters `≥ 32,000`; the whole population sits in the long-pack
   regime.
 - **Answer tokens complete.** Every answer token of every miss is present in its pack (`19/19`).
-- **Literal rarity.** `answerLiteral <= 60%` of the 19: most gold answers are not a substring of the
+- **Literal rarity.** `answerLiteral ≤ 60%` of the 19: most gold answers are not a substring of the
   pack, so they require composition rather than copying.
-- **Refusal materiality.** `refusal >= 20%` of the 19: a non-trivial minority of misses refuses
+- **Refusal materiality.** `refusal ≥ 20%` of the 19: a non-trivial minority of misses refuses
   despite complete evidence.
 - **Replicate stability.** At least 12 of 19 remain misses in the R512 replicate.
 
@@ -75,7 +75,7 @@ The fixture stores these per-task facts only: no question, no answer, no reply a
 
 ## Prediction
 
-- **Position refuted.** At least 12 of 19 carry the gold bullet at rank 1 (`goldHead >= 63%`), so
+- **Position refuted.** At least 12 of 19 carry the gold bullet at rank 1 (`goldHead ≥ 63%`), so
   the head gate fails: placement cannot target the misses because they are already at the head.
 - **Packs are long and narrow in spread.** Every pack is between 45,000 and 49,000 characters, so a
   pack-size explanation would have to explain a 2,000-character spread.
@@ -89,8 +89,8 @@ The fixture stores these per-task facts only: no question, no answer, no reply a
 
 - The fixture is **built** iff it validates: dataset tasks 500, misses 60, comprehension 19, coverage
   22, excluded 19 with `comprehension + coverage + excluded = misses`; 19 rows; every row has
-  `packChars >= 1`, `bullets >= 1`, `0 <= goldRank <= bullets`, `answerTokens >= 1`,
-  `0 <= answerTokensPresent <= answerTokens`, a reply class in `refusal|answer`, and booleans where
+  `packChars ≥ 1`, `bullets ≥ 1`, `0 ≤ goldRank ≤ bullets`, `answerTokens ≥ 1`,
+  `0 ≤ answerTokensPresent ≤ answerTokens`, a reply class in `refusal|answer`, and booleans where
   booleans are declared.
 - The record's aggregates are arithmetic over the fixture rows; every verdict flag is a threshold
   comparison of the registered gates.
@@ -99,14 +99,14 @@ The fixture stores these per-task facts only: no question, no answer, no reply a
 
 ## Refutation
 
-- **Position refuted.** If `goldHead < 70%` of the 19, the claim that the misses are not a placement
+- **Position refuted.** If `goldHead under 70%` of the 19, the claim that the misses are not a placement
   failure is refuted.
 - **Size refuted.** If any pack is below 32,000 characters, the claim that every miss sits in the
   long-pack regime is refuted.
 - **Writability refuted.** If any answer token is missing from its pack, the claim that every answer
   is writable from the pack is refuted.
-- **Literal-copy refuted.** If `answerLiteral > 60%`, the claim that most answers require
+- **Literal-copy refuted.** If `answerLiteral above 60%`, the claim that most answers require
   composition is refuted.
-- **Refusal refuted.** If `refusal < 20%`, the claim that refusals are material is refuted.
+- **Refusal refuted.** If `refusal under 20%`, the claim that refusals are material is refuted.
 - **Replay.** If any recorded number is not recomputable from the stored fixture, or the replay
   refuses the record, every number in it is refuted.
