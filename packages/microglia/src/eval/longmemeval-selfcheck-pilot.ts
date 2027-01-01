@@ -99,7 +99,7 @@ export const LME_SELFCHECK_PARSE_FAILURE_LIMIT = 1;
 /** The R502 ledger reasons the candidate addresses. */
 export const LME_SELFCHECK_REASONS = ['abstention', 'preference'] as const;
 export type SelfCheckReason = (typeof LME_SELFCHECK_REASONS)[number];
-/** The answer a `no` self-check substitutes; judged by the same judge as any other candidate. */
+/** The answer a `no` self-check substitutes; judged by the same judge as every other candidate. */
 export const LME_SELFCHECK_REFUSAL =
   'The information is not mentioned in the memory, so I cannot answer this question.';
 
