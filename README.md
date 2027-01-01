@@ -2230,7 +2230,8 @@ Fixture `eval/fixtures/longmemeval-write-index-r505.json`, record
 **Can a free pack-overlap signal find the 9 abstention and preference misses at 48k? (R507, zero-call ledger, CNY 0).**
 No: over the 500 tasks of the claimed 48k arm the five free signals — `coverage`, `maxLine`,
 `keyCoverage`, `support` and `packChars`, read only from the question and the rendered 48k pack — all
-net at or below zero on the 9 pre-registered targets (6 `abstention`, 3 `preference`; 440 correct,
+net at or below zero on the 9 pre-registered targets (6 `abstention` with unstated gold, 3
+`single-session-preference` with preference gold where a refusal is not correct; 440 correct,
 390 answerable, 50 tokenless, 30 abstention, 30 preference). Best is `coverage`: cutoff 6,000 bp fires
 on one task and loses it (0 gains, net −1, projected −0.20 pp); `maxLine` cutoff 2,727 fires on two
 for net −1; `support` cutoff 1 and `packChars` cutoff 7,615 each fire on one for net −1;

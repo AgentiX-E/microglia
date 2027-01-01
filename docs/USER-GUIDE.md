@@ -14199,8 +14199,9 @@ token planning floor, not a measured bill and not an accuracy. Where to look:
 
 No. Over the 500 tasks of the claimed 48k arm, five signals read only the question and the rendered
 48,000-character pack — `coverage`, `maxLine`, `keyCoverage`, `support`, `packChars` — and every one
-nets at or below zero on the 9 pre-registered targets (6 `abstention`, 3 `preference`, gold answer
-that the information was not stated). Best is `coverage` at cutoff 6,000 bp: it fires on one task,
+nets at or below zero on the 9 pre-registered targets (6 `abstention`, gold that the information was
+not stated; 3 `single-session-preference`, gold a preference answer, where a refusal is not a
+correct answer). Best is `coverage` at cutoff 6,000 bp: it fires on one task,
 gains 0 and loses 1 (net −1). `keyCoverage` is worst at −4.
 
 | signal | cutoff | fired | gains | losses | net | projected pp |

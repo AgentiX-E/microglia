@@ -5053,7 +5053,8 @@ Record `eval/results/poc-longmemeval-write-index-r505.json`, fixture
 ### R507: can a free pack-overlap signal find the 9 abstention misses at 48k? No — every feature nets at or below zero (CNY 0)
 
 - **Question.** R502 scored the read-side refusal candidate `abstention-policy` at a 1.8 pp ceiling
-  over 9 misses (6 `abstention`, 3 `preference`, gold answer that the information was not stated).
+  over 9 misses (6 `abstention`, whose gold is that the information was not stated, and 3
+  `single-session-preference`, whose gold is a preference answer rather than a refusal).
   A refusal policy that fires only when the rendered pack has little lexical overlap with the
   question costs nothing, since the pack is already rendered. Do any of five free overlap features
   separate those 9 targets from the 440 tasks the claimed 48k arm answers correctly?
