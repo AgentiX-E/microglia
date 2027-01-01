@@ -5344,3 +5344,33 @@ Record `eval/results/poc-longmemeval-strong-reader-r518.json`, targets fixture
 `prereg/R518-longmemeval-strong-reader-pilot.md`, replay
 `pnpm eval:longmemeval-strong-reader-pilot -- --check --record poc-longmemeval-strong-reader-r518 --fixture <dir holding longmemeval-full.json>`.
 
+### R519: exact statements share nothing, content identity saves 18.1% and still bills CNY 68.38 — a write-side index cannot reach 94.0%
+
+R519 priced a shared write-side fact index at zero calls on the released LongMemEval-S fixture and
+the committed R506 extraction record.
+
+| quantity | value |
+|---|---:|
+| session instances (500 tasks, lane chunker) | **23,854** |
+| distinct exact statements | **23,854** (share **0.00%**) |
+| distinct contents (date/session prefix stripped) | **19,540** (share **18.09%**) |
+| total statement characters | 256,230,205 |
+| first-occurrence content characters | 210,661,271 |
+| R506 extraction calls joined by prompt sha256 | **1,006 / 1,006** |
+| prompt-token fit (tokens per character) | slope **0.221415**, intercept **287.13**, R2 **0.9645**, rmse **216.4**, max 1,579.4 |
+| naive full-split bill (23,854 calls) | **CNY 83.2487** = 13.87x CNY 6, 27.79x CNY 2.9952 |
+| shared bill (19,540 calls) | **CNY 68.3774** = 11.40x CNY 6, 22.83x CNY 2.9952 |
+| oracle bill (R506 as paid, 1,006 calls) | CNY 3.6142 (fits CNY 6, oracle-targeted) |
+| R506 coverage recoveries | **8 / 22** (truncated 3, numeric 5) |
+| measured ceiling | **448 / 500 = 89.6%** |
+| class ceiling (all 22 coverage misses recovered) | 462 / 500 = 92.4% |
+| gap to the 94.0% reference | **-22 tasks, -4.4 pp** |
+| notes pack vs claimed pack on the same 22 tasks | **2,266** vs **30,892** characters (13.63x smaller) |
+
+Outcome **`retire`**: the shared bill is 11.40x the ceiling, and the coverage branch cannot reach
+94.0% even with all 22 misses recovered. Record
+`eval/results/poc-longmemeval-shared-index-ledger-r519.json`, fixture
+`eval/fixtures/longmemeval-shared-index-ledger-r519.json`, registration
+`prereg/R519-longmemeval-shared-index-ledger.md`, replay
+`pnpm eval:longmemeval-shared-index-ledger -- --check --record poc-longmemeval-shared-index-ledger-r519`.
+

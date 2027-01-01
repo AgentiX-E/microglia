@@ -14416,3 +14416,20 @@ price finding is unaffected (0% answer cache, 97.4% of the bill is the prompt), 
 remains untested at an estimated CNY 28.5 to 32.8 per 500 tasks.
 Where to look: `eval/results/poc-longmemeval-strong-reader-r518.json`,
 `prereg/R518-longmemeval-strong-reader-pilot.md`.
+
+## 71. Could a shared fact index be cheap enough, and could it reach 94.0%? (R519, zero calls)
+
+No to both, and the ledger says why in two numbers. Enumerating every session statement of the 500
+released haystacks through the lane's own chunker gives **23,854** statements that are all distinct
+— the statement carries its `[date] (session)` prefix, so sharing by exact statement saves **0
+calls**. Stripping the prefix to compare content identity collapses the corpus to **19,540**
+contents (an 18.1% saving) and the calibrated bill from the 1,006 R506 extraction calls (prompt
+tokens linear in characters, R2 0.9645) still comes to **CNY 68.3774**: 11.40x the CNY 6 ceiling.
+The coverage ceiling is the second half of the answer: 440 baseline-correct plus the 8 of 22
+coverage misses R506 recovered is **448/500 = 89.6%**, and even all 22 recovered reaches only
+462/500 = 92.4%, still 4.4 pp below the 94.0% reference. The notes pack is also 13.6x shorter than
+the claimed arm's pack on the same tasks, so the harm term on the 440 correct tasks stays
+unmeasured. Outcome `retire`.
+Where to look: `eval/results/poc-longmemeval-shared-index-ledger-r519.json`,
+`prereg/R519-longmemeval-shared-index-ledger.md`.
+

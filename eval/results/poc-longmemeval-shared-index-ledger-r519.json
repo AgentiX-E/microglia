@@ -1,0 +1,153 @@
+{
+  "schema": "microglia.longmemeval-shared-index-ledger/1",
+  "metric": "longmemeval-shared-index-ledger@zero-call/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-shared-index-ledger-r519.json",
+    "sha256": "49ee6f83a528be6ea4a0530eb50ca85d75baf6180f7fff01da3f982c3fe22ed5"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "recordPath": "eval/results/poc-longmemeval-extract-pilot-r506.json",
+    "recordSha256": "f7feca14fc1c49605b5c50111341368540e21b0b9272bc9e09fd465ea1e25e48",
+    "ledgerPath": "eval/fixtures/longmemeval-residual-ledger.json",
+    "ledgerSha256": "c693c0a695c226f288c6ec80df955a524a71ef2ca846271eea1a1f388b9e8b7c"
+  },
+  "pilot": {
+    "tasks": 22,
+    "sessions": 1006,
+    "promptsMatched": 1006
+  },
+  "rates": {
+    "card": "deepseek-rate-card",
+    "model": "deepseek-flash",
+    "band": "off_peak",
+    "cnyPerUsd": 7.2,
+    "rates": {
+      "miss": 0.15,
+      "hit": 0.003,
+      "out": 0.6
+    }
+  },
+  "census": {
+    "tasks": 500,
+    "instances": 23854,
+    "statementDistinct": 23854,
+    "contentDistinct": 19540,
+    "statementShare": 0,
+    "contentShare": 0.1809,
+    "charsTotal": 256230205,
+    "contentChars": 210661271,
+    "meanCharsPerInstance": 10741.6033,
+    "meanCharsPerContent": 10781.0272
+  },
+  "calibration": {
+    "calls": 1006,
+    "charsSum": 11238011,
+    "promptTokens": 2777123,
+    "completionTokens": 142330,
+    "cachedTokens": 0,
+    "meanChars": 11170.9851,
+    "meanPromptTokens": 2760.5596,
+    "meanCompletionTokens": 141.4811,
+    "slope": 0.221415,
+    "intercept": 287.131616,
+    "r2": 0.964498,
+    "rmse": 216.4331,
+    "maxAbsResidual": 1579.4072
+  },
+  "bills": {
+    "naive": {
+      "calls": 23854,
+      "promptTokens": 63582548,
+      "completionTokens": 3374890,
+      "cachedTokens": 0,
+      "usd": 11.562316,
+      "cny": 83.2487,
+      "multipleOfBaseline": 27.794,
+      "multipleOfCeiling": 13.8748,
+      "fitsCeiling": false
+    },
+    "shared": {
+      "calls": 19540,
+      "promptTokens": 52254199,
+      "completionTokens": 2764541,
+      "cachedTokens": 0,
+      "usd": 9.496854,
+      "cny": 68.3774,
+      "multipleOfBaseline": 22.829,
+      "multipleOfCeiling": 11.3962,
+      "fitsCeiling": false
+    },
+    "oracle": {
+      "calls": 1006,
+      "promptTokens": 2777123,
+      "completionTokens": 142330,
+      "cachedTokens": 0,
+      "usd": 0.501966,
+      "cny": 3.6142,
+      "multipleOfBaseline": 1.2067,
+      "multipleOfCeiling": 0.6024,
+      "fitsCeiling": true
+    }
+  },
+  "coverage": {
+    "coverageMisses": 22,
+    "recovered": 8,
+    "recoveredShare": 0.3636,
+    "recoveredByClass": {
+      "truncated": 3,
+      "unretGold": 0,
+      "unretOther": 0,
+      "numeric": 5
+    },
+    "baselineCorrect": 440,
+    "measuredCeilingTasks": 448,
+    "measuredCeilingRate": 0.896,
+    "classCeilingTasks": 462,
+    "classCeilingRate": 0.924,
+    "sotaTasks": 470,
+    "sotaRate": 0.94,
+    "gapToSotaTasks": -22,
+    "gapToSotaPp": -4.4,
+    "pack": {
+      "tasks": 22,
+      "baselineCharsMean": 30891.8182,
+      "notesCharsMean": 2266.0909,
+      "compression": 13.6322,
+      "notesCharsMin": 444,
+      "notesCharsMax": 4806
+    }
+  },
+  "verdicts": {
+    "promptJoin": true,
+    "censusConsistent": true,
+    "calibrationGate": true,
+    "sharingGate": true,
+    "costGate": false,
+    "coverageGate": false
+  },
+  "verdict": {
+    "outcome": "retire",
+    "dispatchRecommended": false,
+    "reason": "statement identity shares 0 of 23854 extraction calls; content identity shares 4314 (18.1%), billing CNY 68.3774 (11.40x the CNY 6 ceiling, 22.83x the CNY 2.9952 baseline); naive billing is CNY 83.2487; 8 of 22 coverage misses recovered caps the split at 448/500 = 89.6% against the 94.0% reference"
+  },
+  "limitations": [
+    "No answer is generated, no extractor is called and no accuracy is measured: every figure is a count, a length, a fitted token estimate or a rate-card price.",
+    "The bill is a linear fit of prompt tokens on statement characters over the 1,006 R506 extraction calls; the per-call residual is reported (rmse, max) and the extrapolated aggregate assumes those residuals stay mean-zero on the 500-task population, whose mean statement is shorter than the pilot mean.",
+    "Sharing is counted at two identities: the exact statement (with the [date] (session) prefix the extractor prompt carries) and the content with that prefix stripped; the content-level saving is an upper bound because a shared index would have to store undated facts to harvest it.",
+    "Every extraction call is priced at the off-peak miss rate with no prefix cache; R506 cached nothing on its 1,006 extraction calls (256 cached tokens across the whole record, all on answers and judges), so a cache cannot move these bills by more than a rounding step.",
+    "The projection assumes each distinct content is extracted once and read once; a shared index would still pay an answer call and a judge call per task, which are not part of this bill because the claimed arm already pays them.",
+    "No loss is modelled on the 440 tasks the claimed arm answers right: R506 extracted only the 22 misses, and the notes pack it rendered is 13.6x smaller than the claimed arm pack on the same tasks, so a harm term exists and is unmeasured.",
+    "The coverage ceiling is the R506 recovery rate on the 22 coverage misses; a different extraction contract could recover more of the 22, which is why the absolute class ceiling is reported beside it and both are below the 94.0% reference.",
+    "The 94.0% reference is a self-reported LongMemEval total from a system run on a stronger reader under a different prompt protocol, not a same-protocol target.",
+    "The ledger never authorises a purchase: dispatchRecommended is always false and no paid arm is registered by it."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

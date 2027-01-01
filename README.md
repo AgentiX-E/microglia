@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 359 | 168,687 | 63, each with a written reason |
+| `eval` | 360 | 169,561 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2355,6 +2355,25 @@ gate), the only candidate that fits the ceiling, with CNY 1.6083 of headroom. Th
 `eval/fixtures/longmemeval-reader-pricing-r516.json`, registration
 `prereg/R516-longmemeval-reader-pricing.md`, replay
 `pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516`.
+
+**Can a shared fact index be cheap enough, or reach 94.0%? (R519, zero calls, CNY 0).**
+No to both. The census of all 500 LongMemEval-S haystacks through the lane's own session chunker
+finds **23,854 session statements, all 23,854 exact-distinct**: the statement carries its
+`[date] (session)` prefix, so exact sharing saves **zero** of the 1,006-call-style extractions.
+Stripping that prefix (content identity) collapses the corpus to **19,540 contents** (18.1%
+saving), and the calibrated bill — the 1,006 R506 extraction calls joined 1,006 of 1,006 by
+prompt sha256, prompt tokens linear in statement characters (slope 0.221415, R2 0.9645, rmse
+216.4 tokens) — still prices the full shared index at **CNY 68.3774**, **11.40x** the CNY 6 arm
+ceiling and **22.83x** the CNY 2.9952 baseline; the unshared index is CNY 83.2487. Reach fails
+too: R506 recovered **8 of 22** coverage misses, capping the split at **448/500 = 89.6%**, and
+even all 22 recovered reads 462/500 = 92.4%, **4.4 pp** below the 94.0% self-reported reference.
+The only bill inside the ceiling is the oracle-targeted R506 one (CNY 3.6142 on the 22 known
+misses). The notes pack also carries **2,266 characters against 30,892** on the same tasks
+(13.6x smaller), so the harm term on the 440 correct tasks is unmeasured and flagged. Outcome
+**`retire`**. Record `eval/results/poc-longmemeval-shared-index-ledger-r519.json`, fixture
+`eval/fixtures/longmemeval-shared-index-ledger-r519.json`, registration
+`prereg/R519-longmemeval-shared-index-ledger.md`, replay
+`pnpm eval:longmemeval-shared-index-ledger -- --check --record poc-longmemeval-shared-index-ledger-r519`.
 
 **Does a stronger reader recover the comprehension misses? (R518, paid probe, CNY 1.0505 spent).**
 No, and the CNY 13 ceiling would not have bought the full split either. The pilot ran off-peak
