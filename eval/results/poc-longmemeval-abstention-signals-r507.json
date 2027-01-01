@@ -1,0 +1,84 @@
+{
+  "schema": "microglia.longmemeval-abstention-signals/1",
+  "metric": "longmemeval-abstention-signals@free-read-signal@zero-call/1",
+  "source": {
+    "record": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+    "recordSha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729",
+    "ledger": "eval/fixtures/longmemeval-residual-ledger.json",
+    "ledgerSha256": "c693c0a695c226f288c6ec80df955a524a71ef2ca846271eea1a1f388b9e8b7c"
+  },
+  "dataset": {
+    "tasks": 500,
+    "correct": 440,
+    "targets": 9,
+    "byReason": {
+      "abstention": 30,
+      "answerable": 390,
+      "preference": 30,
+      "tokenless": 50
+    }
+  },
+  "signals": [
+    {
+      "name": "coverage",
+      "cutoff": 6000,
+      "fired": 1,
+      "gains": 0,
+      "losses": 1,
+      "net": -1,
+      "projectedDeltaPp": -0.2
+    },
+    {
+      "name": "maxLine",
+      "cutoff": 2727,
+      "fired": 2,
+      "gains": 0,
+      "losses": 1,
+      "net": -1,
+      "projectedDeltaPp": -0.2
+    },
+    {
+      "name": "keyCoverage",
+      "cutoff": 0,
+      "fired": 4,
+      "gains": 0,
+      "losses": 4,
+      "net": -4,
+      "projectedDeltaPp": -0.8
+    },
+    {
+      "name": "support",
+      "cutoff": 1,
+      "fired": 1,
+      "gains": 0,
+      "losses": 1,
+      "net": -1,
+      "projectedDeltaPp": -0.2
+    },
+    {
+      "name": "packChars",
+      "cutoff": 7615,
+      "fired": 1,
+      "gains": 0,
+      "losses": 1,
+      "net": -1,
+      "projectedDeltaPp": -0.2
+    }
+  ],
+  "verdict": {
+    "bestSignal": "coverage",
+    "bestNet": -1,
+    "gate": 8,
+    "cleared": false,
+    "dispatchRecommended": false,
+    "reason": "no free pack-overlap signal clears the 8-recovery gate: best coverage nets -1 (0 gains, 1 losses) at cutoff 6000"
+  },
+  "limitations": [
+    "the features read only the question and the rendered 48k pack of the claimed record; no model and no semantics are involved",
+    "a fired abstention miss is counted as a gain on the registered assumption that declining is correct for an abstention or preference question whose gold answer is that the information was not stated",
+    "a fired baseline-correct task is counted as a loss because the policy replaces a right answer with a refusal",
+    "the cutoff is chosen in-sample over the same 500 rows it is scored on, so the best net is optimistic; an out-of-sample deployment would score no higher",
+    "a paid model self-check that asks the reader whether the notes support an answer is a different read-side mechanism with an extra call per task and is not priced or measured here",
+    "the ledger measures the claimed 48k arm only and never authorises a purchase: dispatchRecommended is always false"
+  ]
+}

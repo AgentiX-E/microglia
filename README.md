@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 349 | 162,363 | 63, each with a written reason |
+| `eval` | 350 | 162,822 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2226,6 +2226,23 @@ Fixture `eval/fixtures/longmemeval-write-index-r505.json`, record
 `eval/results/poc-longmemeval-write-index-r505.json`, registration
 `prereg/R505-longmemeval-write-index-feasibility.md`, replay
 `pnpm eval:longmemeval-write-index-feasibility -- --check --record poc-longmemeval-write-index-r505`.
+
+**Can a free pack-overlap signal find the 9 abstention and preference misses at 48k? (R507, zero-call ledger, CNY 0).**
+No: over the 500 tasks of the claimed 48k arm the five free signals — `coverage`, `maxLine`,
+`keyCoverage`, `support` and `packChars`, read only from the question and the rendered 48k pack — all
+net at or below zero on the 9 pre-registered targets (6 `abstention`, 3 `preference`; 440 correct,
+390 answerable, 50 tokenless, 30 abstention, 30 preference). Best is `coverage`: cutoff 6,000 bp fires
+on one task and loses it (0 gains, net −1, projected −0.20 pp); `maxLine` cutoff 2,727 fires on two
+for net −1; `support` cutoff 1 and `packChars` cutoff 7,615 each fire on one for net −1;
+`keyCoverage` cutoff 0 fires on four correct tasks first for net −4. The 9 targets share vocabulary
+with their 48,000-character packs as well as the 440 correct tasks do, so an overlap cutoff cannot
+separate an unstated answer from a stated one; the 8-recovery (+1.6 pp) gate is untouched,
+`cleared` false and `dispatchRecommended` false. The candidate `abstention-policy` retires at zero
+calls; the only unmeasured lever on these 9 misses is a paid read-side self-check, which needs its
+own registration. Record `eval/results/poc-longmemeval-abstention-signals-r507.json`, fixture
+`eval/fixtures/longmemeval-abstention-signals-r507.json`, registration
+`prereg/R507-longmemeval-abstention-signals.md`, replay
+`pnpm eval:longmemeval-abstention-signals -- --check --record poc-longmemeval-abstention-signals-r507`.
 
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,

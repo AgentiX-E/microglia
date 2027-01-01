@@ -14194,3 +14194,27 @@ tested inside the approved CNY 6 arm ceiling; the record recommends a targeted 2
 token planning floor, not a measured bill and not an accuracy. Where to look:
 `eval/results/poc-longmemeval-write-index-r505.json`,
 `prereg/R505-longmemeval-write-index-feasibility.md`.
+
+## 61. Can a free pack-overlap signal find the 9 abstention misses? (R507, zero-call, CNY 0)
+
+No. Over the 500 tasks of the claimed 48k arm, five signals read only the question and the rendered
+48,000-character pack — `coverage`, `maxLine`, `keyCoverage`, `support`, `packChars` — and every one
+nets at or below zero on the 9 pre-registered targets (6 `abstention`, 3 `preference`, gold answer
+that the information was not stated). Best is `coverage` at cutoff 6,000 bp: it fires on one task,
+gains 0 and loses 1 (net −1). `keyCoverage` is worst at −4.
+
+| signal | cutoff | fired | gains | losses | net | projected pp |
+|---|---:|---:|---:|---:|---:|---:|
+| `coverage` | 6,000 | 1 | 0 | 1 | **−1** | −0.20 |
+| `maxLine` | 2,727 | 2 | 0 | 1 | −1 | −0.20 |
+| `keyCoverage` | 0 | 4 | 0 | 4 | **−4** | −0.80 |
+| `support` | 1 | 1 | 0 | 1 | −1 | −0.20 |
+| `packChars` | 7,615 | 1 | 0 | 1 | −1 | −0.20 |
+
+The 8-recovery (+1.6 pp) gate is untouched, `cleared` and `dispatchRecommended` are both false, and
+the candidate retires at zero calls. The targets share vocabulary with their packs as well as the 440
+correct tasks do, so overlap cannot tell an unstated answer from a stated one; the only unmeasured
+lever on these 9 misses is a paid read-side self-check under its own registration. The cutoff is
+chosen in-sample over the same 500 rows, so the nets are optimistic. Where to look:
+`eval/results/poc-longmemeval-abstention-signals-r507.json`,
+`prereg/R507-longmemeval-abstention-signals.md`.

@@ -5049,3 +5049,33 @@ Record `eval/results/poc-longmemeval-write-index-r505.json`, fixture
 `eval/fixtures/longmemeval-write-index-r505.json`, registration
 `prereg/R505-longmemeval-write-index-feasibility.md`, replay
 `pnpm eval:longmemeval-write-index-feasibility -- --check --record poc-longmemeval-write-index-r505`.
+
+### R507: can a free pack-overlap signal find the 9 abstention misses at 48k? No — every feature nets at or below zero (CNY 0)
+
+- **Question.** R502 scored the read-side refusal candidate `abstention-policy` at a 1.8 pp ceiling
+  over 9 misses (6 `abstention`, 3 `preference`, gold answer that the information was not stated).
+  A refusal policy that fires only when the rendered pack has little lexical overlap with the
+  question costs nothing, since the pack is already rendered. Do any of five free overlap features
+  separate those 9 targets from the 440 tasks the claimed 48k arm answers correctly?
+- **Population.** All 500 released tasks of the claimed 48k record (`poc-memory-lane-full-lme-window-budget48k-r500`,
+  440/500 = 88.0%), labelled by the R502 residual ledger: `answerable` 390, `tokenless` 50,
+  `abstention` 30, `preference` 30; the 9 targets are wrong rows with reason `abstention` or
+  `preference`.
+- **Features.** Five numbers read only the question and the rendered 48k pack: `coverage` (question
+  token share anywhere in the pack, bp), `maxLine` (best single-line coverage, bp), `keyCoverage`
+  (capitalised or digit-bearing tokens' coverage, bp), `support` (shared tokens of the best line),
+  `packChars` (rendered pack length). NFKD, lowercase, length two or more, stopwords removed, light
+  suffix stripping.
+- **Verdict.** No feature clears the 8-recovery (+1.6 pp) gate; every best net is at or below zero:
+  `coverage` cutoff 6,000 bp fires on 1 task for 0 gains and 1 loss (net −1, projected −0.20 pp),
+  `maxLine` cutoff 2,727 fires 2 for net −1, `support` cutoff 1 and `packChars` cutoff 7,615 each
+  fire 1 for net −1, `keyCoverage` cutoff 0 fires 4 for net −4. `cleared` false,
+  `dispatchRecommended` false; the `abstention-policy` candidate retires at zero calls and the only
+  unmeasured lever on these 9 misses is a paid read-side self-check in a fresh registration.
+- **Caveat.** The cutoff is chosen in-sample over the same 500 rows, so every net is optimistic; the
+  ledger reads one arm on one split and never claims accuracy.
+
+Record `eval/results/poc-longmemeval-abstention-signals-r507.json`, fixture
+`eval/fixtures/longmemeval-abstention-signals-r507.json`, registration
+`prereg/R507-longmemeval-abstention-signals.md`, replay
+`pnpm eval:longmemeval-abstention-signals -- --check --record poc-longmemeval-abstention-signals-r507`.

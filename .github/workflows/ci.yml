@@ -1755,6 +1755,7 @@ jobs:
           pnpm eval:longmemeval-lever-shadow -- --check --record poc-longmemeval-lever-shadow-r501
           pnpm eval:longmemeval-unit-budget-shadow -- --check --record poc-longmemeval-unit-budget-shadow-r504
           pnpm eval:longmemeval-write-index-feasibility -- --check --record poc-longmemeval-write-index-r505
+          pnpm eval:longmemeval-abstention-signals -- --check --record poc-longmemeval-abstention-signals-r507
           pnpm eval:longmemeval-residual-ledger -- --check --record poc-longmemeval-residual-ledger-r502
           pnpm eval:longmemeval-rehearsal-pair -- --check --record poc-longmemeval-rehearsal-pair-r503
           pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490
