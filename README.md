@@ -2356,6 +2356,23 @@ gate), the only candidate that fits the ceiling, with CNY 1.6083 of headroom. Th
 `prereg/R516-longmemeval-reader-pricing.md`, replay
 `pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516`.
 
+**Does a stronger reader recover the comprehension misses? (R518, paid probe, CNY 1.0505 spent).**
+No, and the CNY 13 ceiling would not have bought the full split either. The pilot ran off-peak
+(dispatched 12:11:57Z, run 53136671288, success 12:14:14Z) with the 19 comprehension misses first and
+every answer prompt verified byte-identical to R500 by sha256 (20 of 20 in the run; 500 of 500 in
+the offline preflight). `deepseek-v4-pro` recovered **4 of 19** against the 8-recovery gate of
++1.6 pp, so the outcome is **`probe-dead`**: even with no losses anywhere else a net of 4 is the
+ceiling. The run also refuted the R516 price: after 20 tasks the bill was **CNY 1.0505** (40 calls:
+20 answers + 20 judges; 220,392 prompt tokens of which **384 cached, all in judge calls** — the
+answer prompts drew **0 of 216,082**), so the **projected 500-task cost is CNY 26.2625**, **2.02x**
+the CNY 13 ceiling and **8.77x** the CNY 2.9952 baseline; the projection fuse stopped the run with
+`stop = projection-ceiling` rather than spending 13 on a half-split. The reader branch is now closed
+at **CNY 1.0505**: model, prompt rewrite (R503/R508) and two-pass decomposition (R517) are each
+refuted, so the next lever has to be the write side or the pack. Record
+`eval/results/poc-longmemeval-strong-reader-r518.json`, registration
+`prereg/R518-longmemeval-strong-reader-pilot.md`, replay
+`pnpm eval:longmemeval-strong-reader-pilot -- --check --record poc-longmemeval-strong-reader-r518 --fixture <dir holding longmemeval-full.json>`.
+
 **Does the priced decompose-then-answer reader pay on the full split? (R517, paid pilot, CNY 5.9033 spent).**
 No. The pilot ran off-peak (dispatched 10:00:35Z, success 10:28:49Z) and the CNY 6 ceiling stopped it
 after **443 of 500 tasks** at **CNY 5.9033** (1,304 calls: 443 plans, 443 answers, 418 judges).

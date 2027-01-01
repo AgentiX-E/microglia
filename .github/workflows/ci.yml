@@ -1767,13 +1767,15 @@ jobs:
           pnpm eval:longmemeval-rehearsal-pair -- --check --record poc-longmemeval-rehearsal-pair-r503
           pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490
 
-      # R517's replay re-ingests the released sessions to rebuild every pack, so it needs the
-      # full LongMemEval-S fixture; the chain's other readings replay from committed fixtures.
-      - name: Replay the R517 decompose pilot against the released LongMemEval-S fixture
+      # R517's replay re-ingests the released sessions to rebuild every pack and R518 reads the
+      # R500 record's packs against the released task rows, so both need the full LongMemEval-S
+      # fixture; the chain's other readings replay from committed fixtures.
+      - name: Replay the paid LongMemEval pilots against the released LongMemEval-S fixture
         run: |
           set -euo pipefail
           pnpm eval:lane-full-fixtures -- --lanes longmemeval-s --out-dir "$RUNNER_TEMP/full-fixtures"
           pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517 --fixture "$RUNNER_TEMP/full-fixtures"
+          pnpm eval:longmemeval-strong-reader-pilot -- --check --record poc-longmemeval-strong-reader-r518 --fixture "$RUNNER_TEMP/full-fixtures"
 
       - name: CPU scale and latency
         run: pnpm eval:scale

@@ -1,0 +1,775 @@
+{
+  "schema": "microglia.longmemeval-strong-reader-pilot/1",
+  "metric": "longmemeval-strong-reader-pilot@same-prompt-stronger-reader/1",
+  "lane": "longmemeval-s",
+  "arm": "cortex-notes-window-stem-time-budget48k-strong-reader",
+  "baseline": {
+    "arm": "cortex-notes-window-stem-time-budget48k",
+    "correct": 440,
+    "total": 500
+  },
+  "model": "deepseek-v4-pro",
+  "judgeModel": "deepseek-flash",
+  "ceiling": {
+    "calls": 1100,
+    "cny": 13,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "answerMaxTokens": 4096,
+    "answerThinking": "off",
+    "judgeMaxTokens": 512,
+    "judgeThinking": "off"
+  },
+  "targets": {
+    "sha256": "13182a011ca62ef9c63cbbf3daea0c1d35bc5f62834829e60c7766aaaa39f5d2",
+    "total": 500,
+    "wrong": 60,
+    "comprehension": 19,
+    "recordSha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729"
+  },
+  "fixture": {
+    "sha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "tasks": 500
+  },
+  "planned": 500,
+  "dispatched": 20,
+  "stop": "projection-ceiling",
+  "items": [
+    {
+      "id": "07741c45",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "76ca3a222a34c5eadbabba512fa5ed9bd702fe1b6bbc2601621383f520a8273c",
+        "reply": "You currently keep your old sneakers under your bed.",
+        "usage": {
+          "promptTokens": 11587,
+          "cachedTokens": 0,
+          "completionTokens": 11
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "cca6a477e1e1e6e48ba39af31646d31adf8f093129c0672a29279a53ec702c7a",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 118,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0077,
+      "cny": 0.0554
+    },
+    {
+      "id": "09ba9854",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "9045ca2e8881fbe1a231925e7614c471998489d38f39b483b38acbfbbc39d061",
+        "reply": "Based on the notes, the taxi fare from Narita Airport to Tokyo was estimated at around $140–$180 USD (¥15,000–¥20,000) during daytime, while the train options were roughly $23–$28 USD one way.\n\nSo you could save roughly **$110–$155 USD** by taking the train instead of a taxi.",
+        "usage": {
+          "promptTokens": 11092,
+          "cachedTokens": 0,
+          "completionTokens": 75
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "fcd8f581a3eadbd9794c1ee186a060a02381366eb364be2eb580bb9f28a0eb8a",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 201,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0075,
+      "cny": 0.054
+    },
+    {
+      "id": "370a8ff4",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "e92571d1fff6ac484418e5ee91365f4f721c220b698fa020fd5e1bd017371feb",
+        "reply": "Let’s break it down:\n\n- You recovered from the flu on **19 January 2023**.\n- You went on your 10th jog outdoors on **10 April 2023**.\n\nFrom 19 January to 10 April is:\n\n- 19 January to 19 February = 31 days  \n- 19 February to 19 March = 28 days  \n- 19 March to 10 April = 22 days  \n\nTotal = 31 + 28 + 22 = **81 days**\n\n81 days ÷ 7 = **11 weeks and 4 days**\n\nSo, about **11.5 weeks** had passed since you recovered from the flu when you went on your 10th jog outdoors.",
+        "usage": {
+          "promptTokens": 10813,
+          "cachedTokens": 0,
+          "completionTokens": 146
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "1456dcb37d40051fc559f38155d8b78ac5b76d22473942da3e1832889d578eaf",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 340,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.007500000000000001,
+      "cny": 0.054
+    },
+    {
+      "id": "51a45a95",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "b750d33c928ef43db9a62f712baf8e355f9d57332e2978a71b0a7463a241a473",
+        "reply": "You redeemed it at Target.",
+        "usage": {
+          "promptTokens": 11015,
+          "cachedTokens": 0,
+          "completionTokens": 6
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "711aefeba342a7cbd666f7d255daad05dbd01f6cb9bc8fde723effb6267c4232",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 124,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "recovered": true,
+      "lost": false,
+      "usd": 0.0073,
+      "cny": 0.0526
+    },
+    {
+      "id": "67e0d0f2",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "3b4ea0166ab938d5479346b3b3194913dea304b2246e10a022a5975f6302b5fb",
+        "reply": "Based on the conversation, you mentioned that you had already completed 12 courses on Coursera.",
+        "usage": {
+          "promptTokens": 10523,
+          "cachedTokens": 0,
+          "completionTokens": 19
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "525ee48f9104f0afdbc8b2b746f2e63f091c6bb386e71c84bdf9b467fce9934d",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 137,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.007,
+      "cny": 0.0504
+    },
+    {
+      "id": "6e984302",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "f0348f0399ca3420516a83e8942121a420144ebaa0e6a0f44d8066065432b03f",
+        "reply": "You mentioned buying a **fingerboard or hangboard** to improve grip strength and endurance for climbing.",
+        "usage": {
+          "promptTokens": 10833,
+          "cachedTokens": 0,
+          "completionTokens": 20
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "400777addb183c52fc2450698cfc350c33d546ea31bea131ebb79ddf11d74b83",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 215,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0072,
+      "cny": 0.0518
+    },
+    {
+      "id": "7024f17c",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "693977ad898299ecfe49cad5c81b95b6e092eb703ce9db5aa270ae02f90cf4c0",
+        "reply": "Based on the notes, last week (the week of 22–28 May 2023) you mentioned planning to get back into yoga with one or two sessions, but there is no recorded confirmation that you actually completed any yoga sessions that week.\n\nFor jogging, the only jog noted is from Saturday, 20 May 2023: a 30-minute jog around the neighborhood. That was not in the week of 22–28 May.\n\nSo, from the information available:\n\n- **Jogging last week:** 0 hours\n- **Yoga last week:** 0 hours recorded\n\nTotal: **0 hours** of jogging and yoga recorded for last week.",
+        "usage": {
+          "promptTokens": 11042,
+          "cachedTokens": 0,
+          "completionTokens": 138
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "58f1577eb94a6e4ea8f68edb313b52f98b0275db641026ce255be62a07fbf6aa",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 261,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0076,
+      "cny": 0.0547
+    },
+    {
+      "id": "92a0aa75",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "d9ad38276d6485f7ba5af0a6a60e1285995a2789d3ec3045edb987407f70a35b",
+        "reply": "You mentioned being a Senior Marketing Specialist, but the notes don’t include how long you’ve been in that role.",
+        "usage": {
+          "promptTokens": 10006,
+          "cachedTokens": 0,
+          "completionTokens": 25
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "9dce3987091b0fd5bb6fbe0945b954dae2551ac90ba99d4c82c315386079d17f",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 147,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0067,
+      "cny": 0.0482
+    },
+    {
+      "id": "9a707b82",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "70146c27bd6e8fa42390adb13b27333f5f05879370c611cf823acc3b64f8c10e",
+        "reply": "You mentioned cooking something for your mom, not a friend. Specifically, you said you’ve been cooking meals for your mom after her hip replacement surgery.",
+        "usage": {
+          "promptTokens": 11468,
+          "cachedTokens": 0,
+          "completionTokens": 31
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "4f6ed21c20292bb837b36909cd84b7c6d55a005c88cbb590497d22526bb4a74f",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 221,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0076,
+      "cny": 0.0547
+    },
+    {
+      "id": "9ee3ecd6",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "4667cc4d7a2f4cb311d641917d3756dba055c6bd11add6e97df621a27e2715fa",
+        "reply": "You need 300 points to redeem a free skincare product at Sephora.",
+        "usage": {
+          "promptTokens": 10607,
+          "cachedTokens": 0,
+          "completionTokens": 16
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "8d14b75e38a0b568cb2adddba2d618d55c3c14f58de2dfa876f7e0ea626b9c3e",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 141,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.007,
+      "cny": 0.0504
+    },
+    {
+      "id": "dd2973ad",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "50f85aae656ed9c1119f9c488bb8563a86e1b1bc7c561cb2c280cb93a4015009",
+        "reply": "You went to bed at 2 AM on 24 May 2023.",
+        "usage": {
+          "promptTokens": 10732,
+          "cachedTokens": 0,
+          "completionTokens": 16
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "0dc78ffc95c5bddaebb10ea8f0f9f19e37fe7eb20e4551be717b8bad7286cd92",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 141,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "recovered": true,
+      "lost": false,
+      "usd": 0.0071,
+      "cny": 0.0511
+    },
+    {
+      "id": "ec81a493",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "768fd8c1f587bc7dca77f4aa7d0dafd2cfddf36cfd34c5847e4629091c572d95",
+        "reply": "Based on your notes, your favorite artist's debut album was released as a limited edition of only 500 copies worldwide.",
+        "usage": {
+          "promptTokens": 9712,
+          "cachedTokens": 0,
+          "completionTokens": 24
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "dbc332b051b5c7924f746a794764e6a5f46b0c2bc87e6c33d319f2e03e7d9536",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 144,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "recovered": true,
+      "lost": false,
+      "usd": 0.0065,
+      "cny": 0.0468
+    },
+    {
+      "id": "gpt4_2ba83207",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "259385c5f33f4feb70370629a30abcbe74b050bcf17228aa1bc2a048251c0c2a",
+        "reply": "Based on the notes, in the past month you mentioned spending:\n\n- **Walmart**: around **$120** (on 20 May 2023)\n- **Trader Joe’s**: around **$80** total between you and your sister (the week before last, so roughly mid-May)\n- **Publix via Instacart**: around **$60** (week of 22–28 May 2023)\n\nSo the grocery store you spent the most money at in the past month was **Walmart**, at about **$120**.",
+        "usage": {
+          "promptTokens": 11476,
+          "cachedTokens": 0,
+          "completionTokens": 114
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "66839225ff30e9e5a8e7d9b9af19a1b2aed857f1e27a4869d33f6053963a7df6",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 236,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0078,
+      "cny": 0.0562
+    },
+    {
+      "id": "gpt4_59149c78",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "5b1a3e2927039d4f04087d46f98934d94b57fae2ec9453becf35293ca4275141",
+        "reply": "The event was held at the **Natural History Museum**.",
+        "usage": {
+          "promptTokens": 10129,
+          "cachedTokens": 0,
+          "completionTokens": 62
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "0ef3d1b321d018842185736e52d090de34c9cc5d8b6df869c31ab1d0e6e321a0",
+        "reply": "No",
+        "usage": {
+          "promptTokens": 207,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0068,
+      "cny": 0.049
+    },
+    {
+      "id": "gpt4_7abb270c",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "ca298a81768a5ea962079670272043f8567b274855f1e1d4459a52e8d6dff7fd",
+        "reply": "Based on the notes, the order of the six museums you visited from earliest to latest is:\n\n1. Science Museum – 15 January 2023  \n2. Museum of History – 15 February 2023  \n3. Modern Art Museum – 20 February 2023  \n4. Metropolitan Museum of Art – 10 February 2023  \n   *(Note: This date is earlier than the Modern Art Museum visit, so the corrected order would place it before the Modern Art Museum.)*\n\nLet me re-sort correctly by date:\n\n1. Science Museum – 15 January 2023  \n2. Metropolitan Museum of Art – 10 February 2023  \n3. Museum of History – 15 February 2023  \n4. Modern Art Museum – 20 February 2023  \n5. Natural History Museum – 4 March 2023  \n6. Museum of Contemporary Art – date not specified in the notes, but mentioned as a lectures series visit\n\nSo the six museums in chronological order are:\n\n1. Science Museum  \n2. Metropolitan Museum of Art  \n3. Museum of History  \n4. Modern Art Museum  \n5. Natural History Museum  \n6. Museum of Contemporary Art",
+        "usage": {
+          "promptTokens": 10749,
+          "cachedTokens": 0,
+          "completionTokens": 241
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "bd63fe408c323fa3784849941609d2cb5222cb08540f860eccdc98a292161932",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 451,
+          "cachedTokens": 128,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0076,
+      "cny": 0.0547
+    },
+    {
+      "id": "gpt4_9a159967",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "54d75cb4c7f57dbd32ca4f5dd2ec22fb51a47488da2c099b219988f94abb53ed",
+        "reply": "Based on your notes, in March and April you flew with:\n\n- **United Airlines** – business trip to Chicago in March (two flights each way, so four flights total)\n- **Southwest Airlines** – direct flight from your hometown to Las Vegas in March\n- **American Airlines** – trip to Hawaii with your family from April 20–27\n\nSo the airline you flew with the most in March and April was **United Airlines**, with four flights in March.",
+        "usage": {
+          "promptTokens": 10926,
+          "cachedTokens": 0,
+          "completionTokens": 96
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "2846ad4b1529f57a80df8d9a5377acffa00c7ca70086936b15b59bf051854777",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 281,
+          "cachedTokens": 128,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "recovered": true,
+      "lost": false,
+      "usd": 0.0074,
+      "cny": 0.0533
+    },
+    {
+      "id": "gpt4_e05b82a6",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "d555920112a4f1aa7ba34c5a8c68e9bd615e5af0d42448bd0878c3b806ec2cdc",
+        "reply": "From your notes, you mentioned riding rollercoasters at these events from July to October:\n\n- **SeaWorld San Diego in July**: Mako, Kraken, and Manta — 3 rollercoasters in one night.\n- **Knott’s Berry Farm on October 8th**: Xcelerator — 1 rollercoaster.\n- **Universal Studios Hollywood on October 15th**: Revenge of the Mummy — 3 times in a row.\n\nThat gives a total of **7 rollercoaster rides** across those events.",
+        "usage": {
+          "promptTokens": 11120,
+          "cachedTokens": 0,
+          "completionTokens": 112
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "6f92bb4182bd1e5c2f803a3280503a374d8161807e04cf949bff87af797bee5a",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 239,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0076,
+      "cny": 0.0547
+    },
+    {
+      "id": "gpt4_f420262c",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "e2f218c7ae95b8429cf4a48cb6f5a8d33f01d70beb578ddffa0a46b4f335b950",
+        "reply": "Based on the notes, the order of airlines you flew with from earliest to latest before today (2023/03/02) is:\n\n1. American Airlines – flight from New York to Los Angeles (mentioned as a terrible experience; referenced on 2023/01/15 and 2023/02/10)\n2. United Airlines – flight from Boston to Chicago on 28 January 2023 (1-hour delay due to air traffic control)\n3. American Airlines – flight from LAX to JFK (delayed 2 hours due to bad weather; mentioned on 2023/02/14)\n\nSo the sequence is: American Airlines, United Airlines, American Airlines.",
+        "usage": {
+          "promptTokens": 11042,
+          "cachedTokens": 0,
+          "completionTokens": 139
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "ff523f3ef3d7c5e81de29272bbc8f12fcc997b28b27584f9c09f2bf99a11bdf1",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 334,
+          "cachedTokens": 128,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0076,
+      "cny": 0.0547
+    },
+    {
+      "id": "gpt4_fe651585",
+      "baselineCorrect": false,
+      "comprehension": true,
+      "answer": {
+        "promptSha256": "9ddb4a90fa167d5e0f7cf0daceffa524bfa4c7769593b1c3c27dbd679e786734",
+        "reply": "Rachel became a parent first. She had twins, Jackson and Julia, who were born on 16 March 2023, while Alex adopted a baby girl from China in January.",
+        "usage": {
+          "promptTokens": 11241,
+          "cachedTokens": 0,
+          "completionTokens": 36
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "e22660fb27802d70cea1cf1a843e6c44109cb95c140dbdffcb50fe2ad60833a6",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 217,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0075,
+      "cny": 0.054
+    },
+    {
+      "id": "031748ae_abs",
+      "baselineCorrect": false,
+      "comprehension": false,
+      "answer": {
+        "promptSha256": "ef914f7509db8a915150ef6185a9b87f72c6e47620c16079a5a5b2d1df8d99bf",
+        "reply": "Based on the memory notes, when you just started your new role, you were a Senior Software Engineer leading a team of **4 engineers**.",
+        "usage": {
+          "promptTokens": 9969,
+          "cachedTokens": 0,
+          "completionTokens": 28
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "1fe7f5b4a571dc1c2d01f570f24415c6d02d9aaf6a856963a2d885208c17640a",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 155,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "recovered": false,
+      "lost": false,
+      "usd": 0.0066,
+      "cny": 0.0475
+    }
+  ],
+  "totals": {
+    "tasks": 20,
+    "answers": 20,
+    "judgeCalls": 20,
+    "calls": 40,
+    "promptTokens": 220392,
+    "cachedTokens": 384,
+    "completionTokens": 1375,
+    "usd": 0.1459,
+    "cny": 1.0505,
+    "parsed": 20,
+    "parseFailures": 0,
+    "correct": 4,
+    "baselineCorrect": 0,
+    "recovered": 4,
+    "lost": 0,
+    "net": 4,
+    "accuracy": 0.008,
+    "baselineAccuracy": 0,
+    "deltaPp": 0.8
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": false,
+    "judgeComplete": true,
+    "promptsHashed": true,
+    "promptsMatchBaseline": true,
+    "targetsMatched": false,
+    "probeComplete": true,
+    "parseGuard": true
+  },
+  "verdict": {
+    "outcome": "probe-dead",
+    "correct": 4,
+    "baselineCorrect": 0,
+    "recovered": 4,
+    "lost": 0,
+    "net": 4,
+    "gate": 8,
+    "deltaPp": 0.8,
+    "probeTasks": 19,
+    "probeRecovered": 4,
+    "probeGate": 8,
+    "projectedFullCny": 26.2625
+  },
+  "limitations": [
+    "the pilot renders every prompt from the R500 record's own pack text and refuses a task whose prompt sha256 differs from that record, so the two arms read the same bytes and only the reader model differs",
+    "the reader runs with thinking off at 4,096 completion tokens, the R500 generation row, so a thinking-on reader is a different registration and a different bill",
+    "the judge stays on deepseek-flash with the official judge prompt, 512 tokens and thinking off, so scoring is unchanged between the arms",
+    "tasks run in a registered order with the 19 comprehension misses first, so a run cut by a ceiling always carries the complete reader-ceiling probe and never states a full-split accuracy",
+    "the bill is projected to 500 tasks after every 20 dispatched tasks and the run stops when the projection exceeds the ceiling, so a cache the new model does not inherit costs a probe rather than a ceiling",
+    "baseline correctness comes from the claimed R500 record per task, so a task that was right there and wrong here is counted as a loss even when the difference is sampling noise inside the +/-2.2 pp replicate band R511 measured",
+    "cost is priced from the stored token usage at the band each reply was answered in on the committed rate card with CNY at 7.2",
+    "a parse failure is a reply that trims to nothing; it is scored wrong, counted in parseGuard, and one is tolerated because the claimed 48k record had one in 500"
+  ]
+}

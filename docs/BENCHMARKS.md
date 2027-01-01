@@ -5311,3 +5311,31 @@ Record `eval/results/poc-longmemeval-decompose-r517.json`, targets fixture
 `prereg/R517-longmemeval-decompose-pilot.md`, replay
 `pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517 --fixture <dir holding longmemeval-full.json>`.
 
+### R518: the stronger reader recovers 4 of 19 comprehension misses, and the same prompt costs CNY 26.26 per 500 tasks — the reader branch is closed at CNY 1.0505
+
+`prereg/R518-longmemeval-strong-reader-pilot.md` registered the one reader lever the lane had never
+measured: `deepseek-v4-pro` on the byte-identical prompt of the claimed 48k arm, with the 19
+comprehension misses ordered first and a projection fuse after every 20 dispatched tasks. The run
+was dispatched at 12:11:57Z (run 53136671288) and completed `success` at 12:14:14Z.
+
+- **One variable only.** Each prompt is rendered from the R500 record's own pack and refused unless
+  its sha256 equals the R500 `promptSha256` for that task: 20/20 in the run, 500/500 in the
+  offline preflight. The judge stayed on `deepseek-flash`, 512 tokens, thinking off.
+- **Probe dead.** 4 of 19 comprehension misses recovered (`51a45a95`, `dd2973ad`, `ec81a493`,
+  `gpt4_9a159967`) against the gate of 8: outcome `probe-dead`. Because every dispatched task was
+  one the baseline missed, the net on the 20 is +4 with zero losses; even a loss-free rest of the
+  split caps the net at +4, below the gate.
+- **The R516 price is refuted.** The bill after 20 tasks is CNY 1.0505 (40 calls, 220,392 prompt
+  tokens, 384 cached, 1,375 completion tokens) and answer prompts drew **0 of 216,082 cached**;
+  the projection is **CNY 26.2625** per 500 tasks, **2.02x** the CNY 13 ceiling and **8.77x** the
+  CNY 2.9952 baseline. `stop = projection-ceiling`; ceilings respected.
+- **The reader answers shorter, not better.** Mean completion on the 19 misses was 69.8 tokens for
+  pro against 990.1 for flash on the same tasks, and 15 of the 19 still wrong with only 1 refusal.
+- **Verdict.** Reader branch closed at CNY 1.0505; the frontier stays at the R500 48k arm (440/500
+  = 88.0%), and the remaining gaps are the 22 coverage and 19 excluded tasks.
+
+Record `eval/results/poc-longmemeval-strong-reader-r518.json`, targets fixture
+`eval/fixtures/longmemeval-strong-reader-targets-r518.json`, registration
+`prereg/R518-longmemeval-strong-reader-pilot.md`, replay
+`pnpm eval:longmemeval-strong-reader-pilot -- --check --record poc-longmemeval-strong-reader-r518 --fixture <dir holding longmemeval-full.json>`.
+

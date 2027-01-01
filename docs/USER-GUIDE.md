@@ -14386,3 +14386,29 @@ R500 answer prompt drew 64.97% cached, so the measured cost is **0.013326 per ta
 to 500, 2.22x the CNY 2.9952 baseline) and the plan call alone was 91.8% of the bill. Where to look:
 `eval/results/poc-longmemeval-decompose-r517.json`,
 `prereg/R517-longmemeval-decompose-pilot.md`.
+
+## 70. Does a stronger reader recover the comprehension misses? (R518, paid probe, CNY 1.0505)
+
+R516 priced `stronger-reader` at CNY 12.1411 per 500 tasks by carrying the R500 answer call's 64.97%
+cache share onto `deepseek-v4-pro`, and at CNY 27.9377 with no cache. R518 measured which is real:
+20 tasks in the registered order (19 comprehension misses first), the R500 prompt bytes verified by
+sha256, one reader swap, and a projection fuse checked after every 20 tasks.
+
+| what | value |
+|---|---|
+| tasks dispatched | **20 of 500** (stopped by `projection-ceiling`) |
+| calls | 40 = 20 answers (`deepseek-v4-pro`) + 20 judges (`deepseek-flash`) |
+| probe | recovered **4 of 19** comprehension misses (gate 8) |
+| spend | **CNY 1.0505** (USD 0.1459) |
+| projected 500-task cost | **CNY 26.2625** (2.02x the CNY 13 ceiling, 8.77x the CNY 2.9952 baseline) |
+| cache | answer prompts **0 cached of 216,082 tokens**; judge 384 of 4,310 |
+| gates | `ceilingRespected` true, `judgeComplete` true, `promptsHashed` true, `promptsMatchBaseline` true, `probeComplete` true, `parseGuard` true |
+| outcome | **`probe-dead`** |
+
+Two lessons generalise. First, a cache is a strict-prefix per-model store: R512 re-ran the same
+prompt and drew 98.19% cached, R517 opened a new prefix and drew 0 of 4.71M, and R518 sent the same
+bytes to a new model and drew 0 of 216,082 — so no price that carries a cache share across models
+survives contact. Second, a reader change that is real shows up as accuracy, not length: pro's
+answers on the 19 misses averaged 69.8 completion tokens against flash's 990.1, and it recovered 4.
+Where to look: `eval/results/poc-longmemeval-strong-reader-r518.json`,
+`prereg/R518-longmemeval-strong-reader-pilot.md`.
