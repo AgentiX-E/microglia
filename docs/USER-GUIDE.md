@@ -14219,3 +14219,27 @@ lever on these 9 misses is a paid read-side self-check under its own registratio
 chosen in-sample over the same 500 rows, so the nets are optimistic. Where to look:
 `eval/results/poc-longmemeval-abstention-signals-r507.json`,
 `prereg/R507-longmemeval-abstention-signals.md`.
+
+## 62. What does the committed arm family already solve, and what is its floor? (R509, zero-call, CNY 0)
+
+The family of fourteen committed 500-task LongMemEval-S arms — one model, one judge, same generation
+caps, different read forms and budgets — has a per-task oracle of **456/500 = 91.20 pp**. **44 tasks
+(8.80 pp) are solved by no arm at all**, and only **16 of the claimed 48k arm's 60 misses** are solved
+by at least one sibling arm (3.20 pp).
+
+| figure | tasks | pp |
+|---|---:|---:|
+| family oracle (union) | 456 | 91.20 |
+| structural floor (no arm solves) | 44 | 8.80 |
+| claimed arm (48k) correct | 440 | 88.00 |
+| claimed misses that are flippable | 16 | 3.20 |
+| claimed misses that are structural | 44 | 8.80 |
+| solved by all 14 arms | 146 | 29.20 |
+
+The structural floor sits in `full` 13, `unscored` 11, `truncated` 10, `numeric` 8 and `unretGold` 2;
+the flippable slice in `unscored` 8, `full` 6 and `numeric` 2. The gates hold (`floorHolds`,
+`flippableHolds`, `oracleBelowGate`), `dispatchRecommended` is false, and the reading is that
+read-form selection over this family cannot reach 95 pp: the remaining levers change what is written
+(R506) or how a task is decided (R508). Where to look:
+`eval/results/poc-longmemeval-consensus-floor-r509.json`,
+`prereg/R509-longmemeval-consensus-floor.md`.

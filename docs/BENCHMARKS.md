@@ -5080,3 +5080,34 @@ Record `eval/results/poc-longmemeval-abstention-signals-r507.json`, fixture
 `eval/fixtures/longmemeval-abstention-signals-r507.json`, registration
 `prereg/R507-longmemeval-abstention-signals.md`, replay
 `pnpm eval:longmemeval-abstention-signals -- --check --record poc-longmemeval-abstention-signals-r507`.
+
+### R509: the arm-family oracle and the structural floor — 44 tasks solved by no arm, 456/500 oracle, 16 flippable (CNY 0)
+
+`prereg/R509-longmemeval-consensus-floor.md` fixed the family, the gates and the refutations before the
+ledger was built. The record reads the fourteen committed 500-task LongMemEval-S records (one model
+`deepseek-flash`, one judge, identical generation caps, different chunking, pack budgets and read
+forms) together with the committed R502 residual ledger, at zero calls.
+
+- **The family oracle.** Over the 14 arms the per-task maximum is **456/500 = 91.20 pp**: union 456,
+  floor 44, `solvedByAll` 146; the histogram is 0:44, 1:6, 2:10, 3:7, 4:16, 5:6, 6:6, 7:6, 8:5, 9:7,
+  10:12, 11:11, 12:12, 13:206, 14:146. The claimed 48k arm is the strongest single arm
+  (440/500 = 88.00 pp) with 3 unique hits; only `r384` (1), `window-budget32k-r500` (1),
+  `window-hybrid-pre32-r394` (1) and the claimed arm have any unique hits.
+- **The claimed arm's residual.** Of its 60 misses **44 are solved by no committed arm** (structural)
+  and **16 are solved by at least one sibling arm** (flippable, 3.20 pp). Structural: class `full` 13,
+  `unscored` 11, `truncated` 10, `numeric` 8, `unretGold` 2; reason `answerable` 33, `tokenless` 7,
+  `abstention` 2, `preference` 2. Flippable: class `unscored` 8, `full` 6, `numeric` 2; reason
+  `answerable` 8, `abstention` 4, `tokenless` 3, `preference` 1.
+- **Verdict.** `floorHolds` true (44 ≥ 30), `flippableHolds` true (16 ≥ 8), `oracleBelowGate` true
+  (91.20 < 95 pp), `dispatchRecommended` false. Read-form selection over this family leaves 8.80 pp
+  unreachable; the next levers must change what is written (R506 write-side extraction) or how a task
+  is decided (R508 read-side self-check), not which committed read form is used.
+- **Caveat.** The family mixes read forms and pack budgets (from the 14k window up to the 48k arm), so
+  the union is a per-task maximum over a heterogeneous family and not one treatment contrast; the
+  stored verdicts are used as committed and the R499 judge-tail repair is not applied here; the
+  oracle is not achievable by any single arm.
+
+Record `eval/results/poc-longmemeval-consensus-floor-r509.json`, fixture
+`eval/fixtures/longmemeval-consensus-floor.json`, registration
+`prereg/R509-longmemeval-consensus-floor.md`, replay
+`pnpm eval:longmemeval-consensus-floor -- --check --record poc-longmemeval-consensus-floor-r509`.

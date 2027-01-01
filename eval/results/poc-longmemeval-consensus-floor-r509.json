@@ -1,0 +1,341 @@
+{
+  "schema": "microglia.longmemeval-consensus-floor/1",
+  "metric": "longmemeval-consensus-floor@arm-family-oracle@zero-call/1",
+  "source": {
+    "ledger": "eval/fixtures/longmemeval-residual-ledger.json",
+    "ledgerSha256": "c693c0a695c226f288c6ec80df955a524a71ef2ca846271eea1a1f388b9e8b7c",
+    "arms": [
+      {
+        "id": "polarity-validity-r410",
+        "arm": "cortex-notes-window-stem-time-polarity-validity",
+        "record": "eval/results/poc-memory-lane-full-lme-polarity-validity-r410.json",
+        "sha256": "4fc6cb49ca796ddcaa4e09a980cea08cf57849ac7879001709e20cdd6fcd9e81"
+      },
+      {
+        "id": "r384",
+        "arm": "cortex-notes-session-stem-time-hybrid",
+        "record": "eval/results/poc-memory-lane-full-lme-r384.json",
+        "sha256": "8eef30c566151c63bbee409ef0ad9f2f2b32d78c7ff85ebee7f4c0b3e59df91e"
+      },
+      {
+        "id": "window-budget32k-r496",
+        "arm": "cortex-notes-window-stem-time-budget32k",
+        "record": "eval/results/poc-memory-lane-full-lme-window-budget32k-r496.json",
+        "sha256": "697f2332894babdebedf4b072569903ff865952914b66385fb664b4d9ec2b626"
+      },
+      {
+        "id": "window-budget32k-r500",
+        "arm": "cortex-notes-window-stem-time-budget32k",
+        "record": "eval/results/poc-memory-lane-full-lme-window-budget32k-r500.json",
+        "sha256": "40d335b5eaeeb1cba9396e9b0377b9f9d6d2765adaa0789908af248205e86944"
+      },
+      {
+        "id": "window-budget48k-r500",
+        "arm": "cortex-notes-window-stem-time-budget48k",
+        "record": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+        "sha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729"
+      },
+      {
+        "id": "window-hybrid-pre32-polarity-r407",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-polarity-r407.json",
+        "sha256": "47a2b8e8c2b4b4f14a2bd64b4ad9edc2b2023f557719b55ab40724c3dceb3f00"
+      },
+      {
+        "id": "window-hybrid-pre32-r394",
+        "arm": "cortex-notes-window-stem-time-hybrid-pre32",
+        "record": "eval/results/poc-memory-lane-full-lme-window-hybrid-pre32-r394.json",
+        "sha256": "08e34ea65c974349d3a904001c808c41550db49d568e6c3dbd5e669153f5fd94"
+      },
+      {
+        "id": "window-polarity-r395",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r395.json",
+        "sha256": "69daddfe9d7ec074b948130e68ef6b90d74f5eacf80804cc406c04674704db7f"
+      },
+      {
+        "id": "window-polarity-r486",
+        "arm": "cortex-notes-window-stem-time-polarity",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-r486.json",
+        "sha256": "5eae9d3cca351a4611ae8f6bb1b950095661afd29f5b80e78f0f5d3bac987eb9"
+      },
+      {
+        "id": "window-polarity-tail-r397",
+        "arm": "cortex-notes-window-stem-time-polarity-tail",
+        "record": "eval/results/poc-memory-lane-full-lme-window-polarity-tail-r397.json",
+        "sha256": "44a945cae2ed86b644865677228d36a321c754f50042b432648f90fe7f91fbf6"
+      },
+      {
+        "id": "window-r391",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r391.json",
+        "sha256": "c7d9e0532ee85cd25f57566189f0912ed7964b02f7c82dbd04463df0246e8141"
+      },
+      {
+        "id": "window-r486",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r486.json",
+        "sha256": "8e5a5b34009b85a2a12b012ce338b2cb0b027b1484a94f75d015d0a0b4481ba3"
+      },
+      {
+        "id": "window-r496",
+        "arm": "cortex-notes-window-stem-time",
+        "record": "eval/results/poc-memory-lane-full-lme-window-r496.json",
+        "sha256": "9984cb1a6b074cbcac69b2ecabab55a6606cb9349113c5388a46370e20a77c1e"
+      },
+      {
+        "id": "window-rehearsal-r503",
+        "arm": "cortex-notes-window-stem-time-budget48k-rehearsal",
+        "record": "eval/results/poc-memory-lane-full-lme-window-rehearsal-r503.json",
+        "sha256": "4ef854638394139f9a554880d23c6d83311b773fc5e8921359301d642eabca24"
+      }
+    ]
+  },
+  "dataset": {
+    "tasks": 500,
+    "arms": 14,
+    "claimed": {
+      "id": "window-budget48k-r500",
+      "arm": "cortex-notes-window-stem-time-budget48k",
+      "correct": 440,
+      "accuracyPp": 88
+    }
+  },
+  "stability": {
+    "union": 456,
+    "unionPp": 91.2,
+    "floor": 44,
+    "floorPp": 8.8,
+    "solvedByAll": 146,
+    "histogram": [
+      {
+        "solvedBy": 0,
+        "tasks": 44
+      },
+      {
+        "solvedBy": 1,
+        "tasks": 6
+      },
+      {
+        "solvedBy": 2,
+        "tasks": 10
+      },
+      {
+        "solvedBy": 3,
+        "tasks": 7
+      },
+      {
+        "solvedBy": 4,
+        "tasks": 16
+      },
+      {
+        "solvedBy": 5,
+        "tasks": 6
+      },
+      {
+        "solvedBy": 6,
+        "tasks": 6
+      },
+      {
+        "solvedBy": 7,
+        "tasks": 6
+      },
+      {
+        "solvedBy": 8,
+        "tasks": 5
+      },
+      {
+        "solvedBy": 9,
+        "tasks": 7
+      },
+      {
+        "solvedBy": 10,
+        "tasks": 12
+      },
+      {
+        "solvedBy": 11,
+        "tasks": 11
+      },
+      {
+        "solvedBy": 12,
+        "tasks": 12
+      },
+      {
+        "solvedBy": 13,
+        "tasks": 206
+      },
+      {
+        "solvedBy": 14,
+        "tasks": 146
+      }
+    ]
+  },
+  "claimed": {
+    "misses": 60,
+    "structural": 44,
+    "flippable": 16,
+    "flippablePp": 3.2,
+    "hitsSolvedByAll": 146
+  },
+  "split": {
+    "structural": {
+      "byClass": {
+        "full": 13,
+        "numeric": 8,
+        "truncated": 10,
+        "unretGold": 2,
+        "unscored": 11
+      },
+      "byReason": {
+        "abstention": 2,
+        "answerable": 33,
+        "preference": 2,
+        "tokenless": 7
+      }
+    },
+    "flippable": {
+      "byClass": {
+        "full": 6,
+        "numeric": 2,
+        "unscored": 8
+      },
+      "byReason": {
+        "abstention": 4,
+        "answerable": 8,
+        "preference": 1,
+        "tokenless": 3
+      }
+    }
+  },
+  "arms": [
+    {
+      "id": "polarity-validity-r410",
+      "arm": "cortex-notes-window-stem-time-polarity-validity",
+      "correct": 394,
+      "accuracyPp": 78.8,
+      "missedUnion": 62,
+      "uniqueHits": 0
+    },
+    {
+      "id": "r384",
+      "arm": "cortex-notes-session-stem-time-hybrid",
+      "correct": 170,
+      "accuracyPp": 34,
+      "missedUnion": 286,
+      "uniqueHits": 1
+    },
+    {
+      "id": "window-budget32k-r496",
+      "arm": "cortex-notes-window-stem-time-budget32k",
+      "correct": 415,
+      "accuracyPp": 83,
+      "missedUnion": 41,
+      "uniqueHits": 0
+    },
+    {
+      "id": "window-budget32k-r500",
+      "arm": "cortex-notes-window-stem-time-budget32k",
+      "correct": 426,
+      "accuracyPp": 85.2,
+      "missedUnion": 30,
+      "uniqueHits": 1
+    },
+    {
+      "id": "window-budget48k-r500",
+      "arm": "cortex-notes-window-stem-time-budget48k",
+      "correct": 440,
+      "accuracyPp": 88,
+      "missedUnion": 16,
+      "uniqueHits": 3
+    },
+    {
+      "id": "window-hybrid-pre32-polarity-r407",
+      "arm": "cortex-notes-window-stem-time-hybrid-pre32-polarity",
+      "correct": 401,
+      "accuracyPp": 80.2,
+      "missedUnion": 55,
+      "uniqueHits": 0
+    },
+    {
+      "id": "window-hybrid-pre32-r394",
+      "arm": "cortex-notes-window-stem-time-hybrid-pre32",
+      "correct": 396,
+      "accuracyPp": 79.2,
+      "missedUnion": 60,
+      "uniqueHits": 1
+    },
+    {
+      "id": "window-polarity-r395",
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "correct": 401,
+      "accuracyPp": 80.2,
+      "missedUnion": 55,
+      "uniqueHits": 0
+    },
+    {
+      "id": "window-polarity-r486",
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "correct": 393,
+      "accuracyPp": 78.6,
+      "missedUnion": 63,
+      "uniqueHits": 0
+    },
+    {
+      "id": "window-polarity-tail-r397",
+      "arm": "cortex-notes-window-stem-time-polarity-tail",
+      "correct": 394,
+      "accuracyPp": 78.8,
+      "missedUnion": 62,
+      "uniqueHits": 0
+    },
+    {
+      "id": "window-r391",
+      "arm": "cortex-notes-window-stem-time",
+      "correct": 386,
+      "accuracyPp": 77.2,
+      "missedUnion": 70,
+      "uniqueHits": 0
+    },
+    {
+      "id": "window-r486",
+      "arm": "cortex-notes-window-stem-time",
+      "correct": 394,
+      "accuracyPp": 78.8,
+      "missedUnion": 62,
+      "uniqueHits": 0
+    },
+    {
+      "id": "window-r496",
+      "arm": "cortex-notes-window-stem-time",
+      "correct": 396,
+      "accuracyPp": 79.2,
+      "missedUnion": 60,
+      "uniqueHits": 0
+    },
+    {
+      "id": "window-rehearsal-r503",
+      "arm": "cortex-notes-window-stem-time-budget48k-rehearsal",
+      "correct": 423,
+      "accuracyPp": 84.6,
+      "missedUnion": 33,
+      "uniqueHits": 0
+    }
+  ],
+  "verdict": {
+    "floorGate": 30,
+    "flippableGate": 8,
+    "oracleGatePp": 95,
+    "floorHolds": true,
+    "flippableHolds": true,
+    "oracleBelowGate": true,
+    "dispatchRecommended": false,
+    "reason": "no committed arm solves 44 of 500 tasks (8.80 pp) and 16 of the claimed 48k arm's 60 misses are solved by a sibling arm; the family oracle is 456/500 = 91.20 pp against the 95 pp gate, so read-form selection alone leaves 8.80 pp unreachable and the next lever must change what is written or how a task is decided"
+  },
+  "limitations": [
+    "the family mixes read forms and pack budgets (the 14k window up to the claimed 48k arm), so the union is a per-task maximum over a heterogeneous family rather than one treatment contrast",
+    "the stored verdicts of each record are used as committed; the R499 judge-tail repair is a separate documented correction and is not applied here",
+    "the family oracle is not achievable by any single arm: it is a ceiling for read-form selection by a per-task oracle, not a method",
+    "solvedBy counts include the claimed arm itself, and the flippable count reads the claimed arm misses that at least one sibling arm solves",
+    "no model call is made and the ledger never authorises a dispatch: dispatchRecommended is always false"
+  ]
+}

@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 351 | 163,709 | 63, each with a written reason |
+| `eval` | 352 | 164,155 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -894,7 +894,7 @@ it is a product subpath that imports only `protocol`, and no `core` module impor
 fold the base was `kernel`, a directory reachable only *around* the contract, because `/protocol`
 re-exported it.
 
-**The adapter is 1.0% of the production tree and none of it is in the core.** `core` names no
+**The adapter is 0.9% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 67 modules that keep a scenario word outside the adapter each carry a reason in the
@@ -2244,6 +2244,21 @@ own registration. Record `eval/results/poc-longmemeval-abstention-signals-r507.j
 `eval/fixtures/longmemeval-abstention-signals-r507.json`, registration
 `prereg/R507-longmemeval-abstention-signals.md`, replay
 `pnpm eval:longmemeval-abstention-signals -- --check --record poc-longmemeval-abstention-signals-r507`.
+
+**What does the committed arm family already solve, and what is its floor? (R509, zero-call ledger, CNY 0).**
+Over the 14 committed 500-task LongMemEval-S records (one model, one judge, identical generation caps,
+different read forms and pack budgets) the family oracle — the per-task maximum — is 456/500 = 91.2 pp:
+44 tasks (8.8 pp) are solved by no arm at all, and only 16 of the claimed 48k arm's 60 misses are
+solved by a sibling arm. The structural floor is concentrated in `full` 13, `unscored` 11 and
+`truncated` 10 (`numeric` 8, `unretGold` 2); the flippable slice in `unscored` 8, `full` 6 and
+`numeric` 2. The claimed arm is the strongest single arm (440/500 = 88.0 pp, 3 unique hits); 146 tasks
+are solved by all 14 arms and 206 by 13. The oracle is a per-task ceiling, not an arm, so
+`dispatchRecommended` is false: read-form selection alone cannot reach 95 pp and leaves 8.8 pp
+unreachable, which is why the next levers must change what is written or how a task is decided
+(R506, R508). Record `eval/results/poc-longmemeval-consensus-floor-r509.json`, fixture
+`eval/fixtures/longmemeval-consensus-floor.json`, registration
+`prereg/R509-longmemeval-consensus-floor.md`, replay
+`pnpm eval:longmemeval-consensus-floor -- --check --record poc-longmemeval-consensus-floor-r509`.
 
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,
