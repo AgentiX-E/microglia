@@ -506,10 +506,18 @@ function sessionStatements(task: LongMemEvalTask): readonly string[] {
   return laneChunks(task, 'session', true).map((chunk) => chunk.statement);
 }
 
-async function packOfNotes(
+/**
+ * What one notes pack is built from: the rendered pack, the note count, and the search hit ids the
+ * pack was rendered out of.
+ *
+ * The hit ids are the stage between candidacy and rendering. R521's read-loss ledger needs them to
+ * separate the top-k cut from the character budget; the pilot record itself never stores them, so
+ * they are returned rather than added to the record shape.
+ */
+export async function packOfNotesWithHits(
   task: LongMemEvalTask,
   noteGroups: readonly (readonly string[])[],
-): Promise<{ readonly pack: MemoryLanePack; readonly notes: number }> {
+): Promise<{ readonly pack: MemoryLanePack; readonly notes: number; readonly hitIds: readonly string[] }> {
   const memory = await EmbeddedMemory.open(
     new CortexJournal({ storage: new InMemoryCortexStorage() }),
   );
@@ -519,6 +527,13 @@ async function packOfNotes(
     notes += group.length;
     for (const item of extractNoteItems(task, sessionIndex, group)) await memory.putKnowledge(item);
   }
+  const hits = await memory.search({
+    task: CORTEX_LANE_TASK,
+    text: task.question,
+    namespace: task.id,
+    limit: LME_EXTRACT_LIMIT,
+    stemming: true,
+  });
   const pack = await cortexLanePack(memory, task, {
     limit: LME_EXTRACT_LIMIT,
     maxChars: LME_EXTRACT_MAX_CHARS,
@@ -527,6 +542,14 @@ async function packOfNotes(
     time: true,
   });
   await memory.close();
+  return { pack, notes, hitIds: hits.map((hit) => hit.item.id) };
+}
+
+async function packOfNotes(
+  task: LongMemEvalTask,
+  noteGroups: readonly (readonly string[])[],
+): Promise<{ readonly pack: MemoryLanePack; readonly notes: number }> {
+  const { pack, notes } = await packOfNotesWithHits(task, noteGroups);
   return { pack, notes };
 }
 

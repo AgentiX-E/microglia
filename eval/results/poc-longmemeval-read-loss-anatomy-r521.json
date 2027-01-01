@@ -1,0 +1,66 @@
+{
+  "schema": "microglia.longmemeval-read-loss-anatomy/1",
+  "metric": "longmemeval-read-loss-anatomy@note-funnel@zero-call/1",
+  "source": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "probeFixtureSha256": "e6c4b4ce03f557caefa5ee7c71c4324ae2740c8483360614ab5929c983ccb5af",
+    "probeRecordSha256": "68a4b3ed8fdf59a342dddb35500782a015ec5aec240990fb41a0fc3e2de5b748"
+  },
+  "dataset": {
+    "name": "LongMemEval-S read-loss slice (22 paid k=1 probe tasks)",
+    "tasks": 22,
+    "notes": 193,
+    "rendered": 49,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "funnel": {
+    "extracted": 193,
+    "admitted": 193,
+    "candidates": 49,
+    "hits": 49,
+    "rendered": 49,
+    "lostAdmission": 0,
+    "lostCandidacy": 144,
+    "lostRank": 0,
+    "lostBudget": 0
+  },
+  "packs": {
+    "tasks": 22,
+    "nonEmpty": 15,
+    "empty": 7,
+    "selectorGold": 10,
+    "selectorMiss": 6,
+    "goldReadNoBridge": 1
+  },
+  "answers": {
+    "inNotes": 4,
+    "inPack": 4,
+    "lostByRendering": 0
+  },
+  "checks": {
+    "tasks": 22,
+    "packsReproduced": 22
+  },
+  "verdicts": {
+    "funnelConsistent": true,
+    "packsReproduced": true,
+    "admissionSilent": true,
+    "renderingFaithful": true,
+    "candidacyDominates": true
+  },
+  "outcome": "candidacy-bound",
+  "reason": "193 extracted -> 193 admitted -> 49 candidates -> 49 hits -> 49 rendered; lost 0 at admission, 144 of 193 (74.6%) at candidacy, 0 at rank, 0 at budget; 7 of 22 packs empty (6 selector miss, 1 gold read with no bridge); outcome candidacy-bound",
+  "limitations": [
+    "No model call was made: every field is derived from the committed R520 probe fixture and the committed R520 paid probe record.",
+    "The slice is the 22 coverage-miss tasks R520 bought, not the 500-task split, so every rate here is a mechanism reading at that size and never a leaderboard cell.",
+    "Candidacy is the stemmed token overlap between the question and a note, which is exactly the candidate set `LexicalIndex.candidates` returns for a stemmed query; it is a lexical statement about the arm's read path, not a semantic judgement about relevance.",
+    "`admitted` records whether a note would survive `CortexJournal.load()`'s value gate, and it is computed separately from candidacy: the notes pack puts items into a fresh memory after opening, so the gate is measured on a reload, not on the write path the record ran, and a change in note trust would break the row invariant rather than hide the gate.",
+    "The answer-visibility flags test content-token overlap between the gold answer and the note or pack text; numeric and multi-hop answers that are computed rather than quoted are counted as absent, so `answerInNotes` is a lower bound and not a ceiling on what a reader could derive.",
+    "Seven empty packs are attributed by whether the extracted top-1 session is a gold session; that attribute does not say whether a different session would have answered the question, only that the one read was not gold.",
+    "The anatomy authorises no paid arm: the registered next step is a zero-call simulation (R522) of a relaxed read gate over the same 22 tasks."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

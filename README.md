@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 362 | 170,456 | 63, each with a written reason |
+| `eval` | 363 | 171,019 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2355,6 +2355,27 @@ gate), the only candidate that fits the ceiling, with CNY 1.6083 of headroom. Th
 `eval/fixtures/longmemeval-reader-pricing-r516.json`, registration
 `prereg/R516-longmemeval-reader-pricing.md`, replay
 `pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516`.
+
+**Where do the 193 extracted notes go between extraction and the rendered pack? (R521, zero calls, CNY 0).**
+Every stage is counted and nothing is inferred. Rebuilding the 22 paid packs locally through the
+probe's own `packOfNotes` pipeline reproduces the committed pack ids and text on **22 of 22**
+tasks, so the funnel describes the run that happened: **193 extracted -> 193 admitted -> 49
+candidates -> 49 hits -> 49 rendered**. cortex's value gate withholds **0** notes (every note
+carries 0.6851 against the 0.5 threshold), the top-48 cut and the 48,000-character budget drop
+**0**, and the whole loss sits at candidacy: **144 of 193 notes (74.6%) share no Porter-stemmed
+token with their question**, so the stemmed lexical read gate never sees them. The 7 empty packs
+split **6 selector misses / 1 gold-read-no-bridge** — on six the extracted top-1 session is not a
+gold session, and on `gpt4_d6585ce9` a gold session was read yet its notes (a Billie Eilish
+concert with their sister) share zero stemmed tokens with "Who did I go with to the music event
+last Saturday?". Answer-token visibility is **4 of 22 in notes and 4 of 22 in the pack**, so
+rendering loses **0** answer-bearing note sets; the registered prediction of 5 was off by one
+because the registered instrument counts surface content tokens and the fifth task matched only
+through a stemmed `pounds`/`pound` collision on an unrelated price. Outcome
+**`candidacy-bound`**: the next lever is the read gate, and no paid arm is authorised. Record
+`eval/results/poc-longmemeval-read-loss-anatomy-r521.json`, fixture
+`eval/fixtures/longmemeval-read-loss-anatomy-r521.json`, registration
+`prereg/R521-longmemeval-read-loss-anatomy.md`, replay
+`pnpm eval:longmemeval-read-loss-anatomy -- --check --record poc-longmemeval-read-loss-anatomy-r521`.
 
 **Can the excluded 19 be rescued, and does the affordable k=1 selector work? (R520, two arms, CNY 0.0511 spent).**
 Both answers are no. Arm A anatomises the last unmeasured miss pool with zero calls: the 19

@@ -5388,3 +5388,18 @@ Outcome **`retire`**: the shared bill is 11.40x the ceiling, and the coverage br
 
 Replay: `pnpm eval:longmemeval-excluded-anatomy -- --check --record poc-longmemeval-excluded-anatomy-r520` and
 `pnpm eval:longmemeval-selective-probe -- --check --record poc-longmemeval-selective-probe-r520`.
+
+### R521: the read gate is blind to 144 of 193 notes, and the pack loses none
+
+| Stage / quantity | value |
+|---|---:|
+| packs reproduced against the paid record (local pipeline) | **22 / 22** |
+| funnel | **193 extracted -> 193 admitted -> 49 candidates -> 49 hits -> 49 rendered** |
+| loss at admission (cortex value gate 0.5; note value 0.6851) | **0** |
+| loss at candidacy (no shared Porter stem with the question) | **144 of 193 = 74.6%** |
+| loss at the top-48 cut / at the 48,000-character budget | **0 / 0** |
+| empty packs | **7 of 22** = 6 selector misses + 1 gold read with no bridge |
+| answer tokens visible in notes / in pack | **4 / 22** and **4 / 22** (0 lost by rendering) |
+| outcome | **`candidacy-bound`**, no paid arm |
+
+Replay: `pnpm eval:longmemeval-read-loss-anatomy -- --check --record poc-longmemeval-read-loss-anatomy-r521`.

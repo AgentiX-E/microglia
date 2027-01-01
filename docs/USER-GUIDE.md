@@ -14453,3 +14453,29 @@ excluded tasks. R520 closes the last two unmeasured levers:
 
 Both records replay byte for byte from their stored replies (`pnpm eval:longmemeval-excluded-anatomy
 -- --check` and `pnpm eval:longmemeval-selective-probe -- --check`).
+
+## 73. Where do the extracted notes go? The read gate's 144-note blind spot (R521, zero calls)
+
+R520 left a fact it could not explain: only 49 of 193 extracted notes reached the reader and 7 of
+22 packs came out empty. R521 attributes every note to one stage, from the committed R520 fixture
+and the paid probe record only, and rebuilds each pack locally to prove the attribution matches
+the paid run (22 of 22). Three mechanisms were on the table:
+
+1. **The admission gate withheld notes — refuted.** Every note is written with the lane's trust
+   and confidence (0.6851) and sits above cortex's 0.5 threshold, so `CortexJournal.load()`
+   withholds **0 of 193**.
+2. **The pack dropped notes it retrieved — refuted.** The top-48 cut and the 48,000-character
+   budget drop **0**; rendered equals candidates on every one of the 22 tasks.
+3. **The lexical read gate never saw the notes — confirmed.** **144 of 193 notes (74.6%) share no
+   Porter-stemmed token with the question.** The gate is a single-token membership test, and a
+   note written in third-person declarative register ("The user keeps three goldfish in a
+   tank.") frequently shares no surface vocabulary with a first-person question.
+
+The seven empty packs then split **6 selector misses** (the top-1 session R514 ranked was not a
+gold session; its overlap with the question was carried by question words) and **1 gold read with
+no bridge** (`gpt4_d6585ce9`: a gold session was read, the note says "Billie Eilish concert ...
+with their sister", and the question asks "Who did I go with to the music event last Saturday?").
+Answer-token visibility is **4 of 22 in the notes and 4 of 22 in the pack**, so the renderer
+loses nothing that carries an answer token. Outcome **`candidacy-bound`**; no paid arm.
+Where to look: `eval/results/poc-longmemeval-read-loss-anatomy-r521.json`,
+`prereg/R521-longmemeval-read-loss-anatomy.md`.
