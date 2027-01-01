@@ -14259,3 +14259,21 @@ form already solves them):
 `abstention-policy` fails the 8-structural-target gate: a perfect self-check can add at most 0.80 pp
 over the 91.20 pp family oracle. `dispatchRecommended` is false. Where to look:
 `eval/results/poc-longmemeval-floor-overlap-r510.json`, `prereg/R510-longmemeval-floor-overlap.md`.
+
+## 64. How much does an identical re-run of one arm disagree with itself? (R511, zero-call, CNY 0)
+
+Three committed arms were dispatched twice on the same 500 tasks. The prompt hash is the identity
+check: a matched task was given a byte-identical context, so a changed verdict is noise.
+
+| replicate | prompt hash match | discordant | net tasks | sign test p |
+|---|---:|---:|---:|---:|
+| `budget32k` | 500/500 | 23 (4.60 pp) | +11 | 0.0347 |
+| `polarity` | 486/500 | 22 (4.40 pp) | -8 | 0.1338 |
+| `window` | 500/500 | 20 (4.00 pp) | +2 | 0.8238 |
+
+The band is the largest absolute net drift, **11 tasks (2.20 pp)**, with a largest discordance of 23
+tasks. Both claimed ladder rungs (+19 and +14 tasks) sit outside it; the 8-task R508 self-check gate
+sits inside it and the 16-task R509 flippable pool sits inside the replicate discordance. Identical
+prompts cost CNY 3.0233/1.0253 and 2.1665/1.0512 in the two pairs: the prefix cache sets the bill.
+`dispatchRecommended` is false. Where to look:
+`eval/results/poc-longmemeval-replicate-noise-r511.json`, `prereg/R511-longmemeval-replicate-noise.md`.

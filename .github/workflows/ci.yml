@@ -1758,6 +1758,7 @@ jobs:
           pnpm eval:longmemeval-abstention-signals -- --check --record poc-longmemeval-abstention-signals-r507
           pnpm eval:longmemeval-consensus-floor -- --check --record poc-longmemeval-consensus-floor-r509
           pnpm eval:longmemeval-floor-overlap -- --check --record poc-longmemeval-floor-overlap-r510
+          pnpm eval:longmemeval-replicate-noise -- --check --record poc-longmemeval-replicate-noise-r511
           pnpm eval:longmemeval-residual-ledger -- --check --record poc-longmemeval-residual-ledger-r502
           pnpm eval:longmemeval-rehearsal-pair -- --check --record poc-longmemeval-rehearsal-pair-r503
           pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490

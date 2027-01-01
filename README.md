@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 353 | 164,392 | 63, each with a written reason |
+| `eval` | 354 | 164,874 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2271,6 +2271,22 @@ family oracle. `dispatchRecommended` false. Record
 `eval/results/poc-longmemeval-floor-overlap-r510.json`, registration
 `prereg/R510-longmemeval-floor-overlap.md`, replay
 `pnpm eval:longmemeval-floor-overlap -- --check --record poc-longmemeval-floor-overlap-r510`.
+
+**How much does an identical re-run of one 500-task arm disagree with itself? (R511, zero-call ledger, CNY 0).**
+Seven committed LongMemEval-S records carry three arms twice (window `394`/`396`, budget32k
+`415`/`426`, polarity `401`/`393`) and the two claimed ladder rungs. Prompt hashes match on 500/500,
+500/500 and 486/500 tasks, so where they match the context was byte-identical. Two draws of one arm
+disagree on **20 to 23 of 500 tasks** (4.00 to 4.60 pp) while the net drift of the same pair stays
+within **11 tasks (2.20 pp)**: the lane's replicate band, and wide enough that a naive p<0.05 bar can
+be met by nondeterminism alone (p 0.0347 on the budget32k replicate). Both claimed rungs (+19 and +14
+tasks) sit outside the band; the 8-task R508 self-check gate sits inside it and the 16-task R509
+flippable pool sits inside the 20–23 task discordance, so neither is separable from single-draw
+nondeterminism without a replicate. Identical prompts cost CNY 3.0233/1.0253 (budget32k) and
+2.1665/1.0512 (window): the prefix cache, not the arm, sets the bill. `dispatchRecommended` false.
+Record `eval/results/poc-longmemeval-replicate-noise-r511.json`, fixture
+`eval/fixtures/longmemeval-replicate-noise.json`, registration
+`prereg/R511-longmemeval-replicate-noise.md`, replay
+`pnpm eval:longmemeval-replicate-noise -- --check --record poc-longmemeval-replicate-noise-r511`.
 
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,

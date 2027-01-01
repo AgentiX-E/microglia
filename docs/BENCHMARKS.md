@@ -5135,3 +5135,32 @@ R509 fixture (500 rows, fourteen-arm correctness vector, R502 class and reason),
 Record `eval/results/poc-longmemeval-floor-overlap-r510.json`, registration
 `prereg/R510-longmemeval-floor-overlap.md`, replay
 `pnpm eval:longmemeval-floor-overlap -- --check --record poc-longmemeval-floor-overlap-r510`.
+
+### R511: two draws of one arm disagree on 20 to 23 of 500 tasks while their net drift stays within 11 — the lane's replicate band (CNY 0)
+
+`prereg/R511-longmemeval-replicate-noise.md` fixed the pairs, the band definition and the comparisons
+before the ledger was built. Seven committed 500-task records carry three arms twice and the two
+claimed ladder rungs; `promptSha256` is the identity check, so a task whose two hashes match was given
+a byte-identical context.
+
+- **Identity.** budget32k and window match on 500/500 prompt hashes; polarity on 486/500 (that arm
+  was re-run after the pack rendering changed on 14 tasks, so its prompt-matched subset is reported
+  beside the full count).
+- **Replicate disagreement.** budget32k 23 discordant (4.60 pp, net +11 tasks, exact two-sided sign
+  test p 0.0347), polarity 22 (4.40 pp, net -8, p 0.1338), window 20 (4.00 pp, net +2, p 0.8238). On
+  the prompt-matched subset: 23, 21 and 20 discordant, net +11, -7 and +2.
+- **Band.** The largest absolute net drift is **11 tasks (2.20 pp)** and the largest discordance 23
+  (4.60 pp). Both claimed rungs sit outside the band: r496-budget32k +19 tasks (47 discordant,
+  p 0.0079) and r500-budget48k +14 (24 discordant, p 0.0066). The budget32k replicate also shows that
+  a naive p<0.05 bar on this lane can be met by nondeterminism alone, which is why each rung was
+  registered before its dispatch.
+- **Gates.** The 8-task R508 self-check gate sits inside the band and the 16-task R509 flippable pool
+  sits inside the replicate discordance and above the band: neither is separable from single-draw
+  nondeterminism without a replicate, and the next paid step is a replicate of the claimed 48k arm.
+- **Cost.** Identical prompts cost different money: budget32k CNY 3.0233 / 1.0253 and window CNY
+  2.1665 / 1.0512, because the provider's prefix cache served the prompts of the second draw.
+
+Record `eval/results/poc-longmemeval-replicate-noise-r511.json`, fixture
+`eval/fixtures/longmemeval-replicate-noise.json`, registration
+`prereg/R511-longmemeval-replicate-noise.md`, replay
+`pnpm eval:longmemeval-replicate-noise -- --check --record poc-longmemeval-replicate-noise-r511`.
