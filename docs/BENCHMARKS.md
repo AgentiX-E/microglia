@@ -5331,6 +5331,11 @@ was dispatched at 12:11:57Z (run 53136671288) and completed `success` at 12:14:1
   CNY 2.9952 baseline. `stop = projection-ceiling`; ceilings respected.
 - **The reader answers shorter, not better.** Mean completion on the 19 misses was 69.8 tokens for
   pro against 990.1 for flash on the same tasks, and 15 of the 19 still wrong with only 1 refusal.
+  The reply text was nearly the same length (262.9 against 281.3 characters), so the gap is reasoning:
+  R500 sent no thinking field (provider default on) and R518 sent thinking disabled. The run therefore
+  compares `pro (thinking off)` against `flash (thinking on by default)`; the price finding is unaffected
+  (0% answer cache, 97.4% of the bill is the prompt) and `pro (thinking on)` stays untested at 28.5 to
+  32.8 CNY per 500 tasks.
 - **Verdict.** Reader branch closed at CNY 1.0505; the frontier stays at the R500 48k arm (440/500
   = 88.0%), and the remaining gaps are the 22 coverage and 19 excluded tasks.
 

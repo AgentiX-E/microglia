@@ -2366,7 +2366,7 @@ ceiling. The run also refuted the R516 price: after 20 tasks the bill was **CNY 
 20 answers + 20 judges; 220,392 prompt tokens of which **384 cached, all in judge calls** — the
 answer prompts drew **0 of 216,082**), so the **projected 500-task cost is CNY 26.2625**, **2.02x**
 the CNY 13 ceiling and **8.77x** the CNY 2.9952 baseline; the projection fuse stopped the run with
-`stop = projection-ceiling` rather than spending 13 on a half-split. The reader branch is now closed
+One confound is disclosed with the arithmetic: R500 sent no thinking field (the provider default is on, which is why flash's 19 replies averaged 281 characters but 990.1 completion tokens) while R518 sent thinking disabled (263 characters, 69.8 tokens), so the run compares `pro (thinking off)` against `flash (thinking on by default)`; the cost finding is unaffected (0% cache, 97.4% of the bill is the prompt), and `pro (thinking on)` remains an untested variant priced at 28.5 to 32.8 CNY per 500 tasks. `stop = projection-ceiling` rather than spending 13 on a half-split. The reader branch is now closed
 at **CNY 1.0505**: model, prompt rewrite (R503/R508) and two-pass decomposition (R517) are each
 refuted, so the next lever has to be the write side or the pack. Record
 `eval/results/poc-longmemeval-strong-reader-r518.json`, registration

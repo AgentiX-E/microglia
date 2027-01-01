@@ -14409,6 +14409,10 @@ Two lessons generalise. First, a cache is a strict-prefix per-model store: R512 
 prompt and drew 98.19% cached, R517 opened a new prefix and drew 0 of 4.71M, and R518 sent the same
 bytes to a new model and drew 0 of 216,082 — so no price that carries a cache share across models
 survives contact. Second, a reader change that is real shows up as accuracy, not length: pro's
-answers on the 19 misses averaged 69.8 completion tokens against flash's 990.1, and it recovered 4.
+answers on the 19 misses averaged 69.8 completion tokens against flash's 990.1, and it recovered 4. The reply text was almost the same length (262.9 against 281.3 characters), so
+the token gap is thinking: R500 sent no thinking field (provider default on) while R518 sent thinking
+disabled. The comparison is therefore `pro (thinking off)` against `flash (thinking on by default)`; the
+price finding is unaffected (0% answer cache, 97.4% of the bill is the prompt), and `pro (thinking on)`
+remains untested at an estimated CNY 28.5 to 32.8 per 500 tasks.
 Where to look: `eval/results/poc-longmemeval-strong-reader-r518.json`,
 `prereg/R518-longmemeval-strong-reader-pilot.md`.
