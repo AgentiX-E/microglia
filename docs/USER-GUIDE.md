@@ -14295,3 +14295,24 @@ Where to look: `eval/results/poc-longmemeval-extract-pilot-r506.json`,
 `eval/results/poc-longmemeval-selfcheck-r508.json`,
 `eval/results/poc-longmemeval-replicate-noise-r513.json`, and
 `pnpm eval:longmemeval-48k-replicate -- --check --record poc-longmemeval-replicate-noise-r513`.
+
+## 66. Can a selective write-side index fit the arm ceiling and still clear the recovery gate? (R514, zero-call, CNY 0)
+
+The unselective session index costs CNY 98.65 (R505); one extraction call per session recovers 8 of
+the 22 coverage misses for CNY 3.61 (R506). A selective index pays only for the sessions a selector
+keeps. Two selectors were priced at zero calls:
+
+| top k | calls | planning CNY | anchor CNY | fits CNY 6 | answer-session recall | recovered of 8 |
+|---:|---:|---:|---:|:---:|---:|---:|
+| 1 | 500 | 2.4514 | 1.7965 | yes | 73.4% | 6 |
+| 2 | 1,000 | 4.9241 | 3.5930 | yes | 81.8% | 6 |
+| 3 | 1,500 | 7.4266 | 5.3895 | no | 85.6% | 6 |
+| 4 | 2,000 | 9.9149 | 7.1860 | no | 89.0% | 7 |
+| 5 | 2,500 | 12.3491 | 8.9825 | no | 90.8% | 7 |
+
+Only k = 1 and k = 2 fit the CNY 6 ceiling, and they cover 6 of the 8 recoveries (1.20 pp) against
+the 8-recovery (1.6 pp) gate. The table reaches 8 only at k = 30 (15,000 calls, anchor CNY
+53.8950): one numeric recovery ranks 30th by lexical overlap. The ingest-side selector (sessions
+over the 1,600-character window) keeps 22,933 of 23,854 sessions (96.1%) for CNY 94.2366. `outcome`
+retire. Where to look: `eval/results/poc-longmemeval-selective-index-r514.json`,
+`prereg/R514-longmemeval-selective-index.md`.

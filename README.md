@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 354 | 164,874 | 63, each with a written reason |
+| `eval` | 355 | 165,548 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2308,6 +2308,21 @@ max discordance 23, so the lane default reproduces within one task. Record
 `eval/results/poc-longmemeval-replicate-noise-r513.json`, fixture
 `eval/fixtures/longmemeval-replicate-noise-r513.json`, replay
 `pnpm eval:longmemeval-48k-replicate -- --check --record poc-longmemeval-replicate-noise-r513`.
+
+**Can a selective write-side fact index fit the arm ceiling and still clear the recovery gate? (R514, zero-call ledger, CNY 0).**
+R505 priced the unselective session index at CNY 98.6544; R506 showed one extraction call per
+session recovers 8 of the 22 coverage misses for CNY 3.6142 (1,006 calls, unit CNY 0.003593). R514
+ranks every task's sessions lexically against its question and prices the top k for k = 1 to 5 on
+all 500 tasks: k = 1 costs CNY 2.4514 and k = 2 CNY 4.9241 against the CNY 6 ceiling, k = 3 costs
+CNY 7.4266. The best affordable k covers **6 of the 8 recoveries (1.20 pp)** — the table never passes
+7 (k = 4-5) and reaches 8 only at **k = 30 (15,000 calls, anchor CNY 53.8950)** because a numeric
+recovery ranks 30th. Recall is weak too: answer-session recall is 73.4% at k = 1 and 81.8% at
+k = 2. The ingest-side selector keeps every session over the 1,600-character window — 22,933 of
+23,854 sessions (96.1%) for CNY 94.2366 (15.7x the ceiling). `outcome` retire,
+`dispatchRecommended` false. Record `eval/results/poc-longmemeval-selective-index-r514.json`,
+fixture `eval/fixtures/longmemeval-selective-index-r514.json`, registration
+`prereg/R514-longmemeval-selective-index.md`, replay
+`pnpm eval:longmemeval-selective-index -- --check --record poc-longmemeval-selective-index-r514`.
 
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,

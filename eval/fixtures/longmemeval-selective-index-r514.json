@@ -1,0 +1,7530 @@
+{
+  "schema": "microglia.longmemeval-selective-index-fixture/1",
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "locusPath": "eval/fixtures/longmemeval-fact-locus.json",
+    "locusSha256": "e91275729bf4958ee93b2250858948b5e26483bf3879241f938a3c774b8b2e3c",
+    "pilotPath": "eval/results/poc-longmemeval-extract-pilot-r506.json",
+    "pilotSha256": "f7feca14fc1c49605b5c50111341368540e21b0b9272bc9e09fd465ea1e25e48"
+  },
+  "anchor": {
+    "pilotRecord": "eval/results/poc-longmemeval-extract-pilot-r506.json",
+    "extractionCalls": 1006,
+    "extractionCny": 3.6142,
+    "unitCny": 0.003593,
+    "meanPromptTokens": 2761,
+    "meanCompletionTokens": 141
+  },
+  "ingest": {
+    "sessions": 23854,
+    "overWindowSessions": 22933,
+    "overWindowChars": 244083004
+  },
+  "rows": [
+    {
+      "id": "001be529",
+      "sessions": 50,
+      "selectedChars": [
+        14841,
+        31363,
+        40009,
+        45929,
+        62913
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "00ca467f",
+      "sessions": 47,
+      "selectedChars": [
+        13843,
+        28822,
+        38388,
+        53427,
+        68038
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0100672e",
+      "sessions": 49,
+      "selectedChars": [
+        12201,
+        26635,
+        41516,
+        55726,
+        73186
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "01493427",
+      "sessions": 47,
+      "selectedChars": [
+        14684,
+        30348,
+        52788,
+        63624,
+        79703
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "031748ae",
+      "sessions": 46,
+      "selectedChars": [
+        12253,
+        24305,
+        41086,
+        51764,
+        64499
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "031748ae_abs",
+      "sessions": 52,
+      "selectedChars": [
+        12253,
+        33311,
+        45363,
+        52125,
+        61380
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "06878be2",
+      "sessions": 48,
+      "selectedChars": [
+        13097,
+        17488,
+        29453,
+        48446,
+        55737
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "06db6396",
+      "sessions": 51,
+      "selectedChars": [
+        16546,
+        31896,
+        46229,
+        62281,
+        75573
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "06f04340",
+      "sessions": 55,
+      "selectedChars": [
+        12707,
+        29014,
+        46650,
+        60070,
+        71257
+      ],
+      "ansRank": 8,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "07741c44",
+      "sessions": 50,
+      "selectedChars": [
+        12394,
+        27869,
+        41558,
+        52997,
+        65904
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "07741c45",
+      "sessions": 49,
+      "selectedChars": [
+        12394,
+        26083,
+        42029,
+        57724,
+        65937
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "078150f1",
+      "sessions": 45,
+      "selectedChars": [
+        16970,
+        32408,
+        38450,
+        53294,
+        71543
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "07b6f563",
+      "sessions": 52,
+      "selectedChars": [
+        13111,
+        28152,
+        46475,
+        61340,
+        66098
+      ],
+      "ansRank": 17,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0862e8bf",
+      "sessions": 50,
+      "selectedChars": [
+        12581,
+        21945,
+        25427,
+        36214,
+        47962
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0862e8bf_abs",
+      "sessions": 52,
+      "selectedChars": [
+        8933,
+        21514,
+        26128,
+        35152,
+        46600
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "08e075c7",
+      "sessions": 45,
+      "selectedChars": [
+        14513,
+        28009,
+        37849,
+        57186,
+        71483
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "08f4fc43",
+      "sessions": 47,
+      "selectedChars": [
+        18972,
+        32821,
+        52309,
+        63661,
+        78473
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0977f2af",
+      "sessions": 44,
+      "selectedChars": [
+        18855,
+        33838,
+        48560,
+        62136,
+        73950
+      ],
+      "ansRank": 12,
+      "tokRank": 4,
+      "missClass": "truncated",
+      "recovered": true
+    },
+    {
+      "id": "099778bb",
+      "sessions": 46,
+      "selectedChars": [
+        16655,
+        32834,
+        39734,
+        54818,
+        70547
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "09ba9854",
+      "sessions": 44,
+      "selectedChars": [
+        10607,
+        21218,
+        35500,
+        52640,
+        61520
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "09ba9854_abs",
+      "sessions": 50,
+      "selectedChars": [
+        10607,
+        21218,
+        38666,
+        50447,
+        65769
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "09d032c9",
+      "sessions": 43,
+      "selectedChars": [
+        14448,
+        30262,
+        44869,
+        61193,
+        81342
+      ],
+      "ansRank": 29,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0a34ad58",
+      "sessions": 42,
+      "selectedChars": [
+        14547,
+        32412,
+        55020,
+        67728,
+        79856
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0a995998",
+      "sessions": 44,
+      "selectedChars": [
+        11440,
+        25700,
+        43545,
+        54107,
+        68528
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0bb5a684",
+      "sessions": 42,
+      "selectedChars": [
+        17792,
+        35330,
+        56661,
+        74834,
+        88134
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0bc8ad92",
+      "sessions": 49,
+      "selectedChars": [
+        10376,
+        25413,
+        39248,
+        57635,
+        73593
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0bc8ad93",
+      "sessions": 47,
+      "selectedChars": [
+        13789,
+        26144,
+        41706,
+        52331,
+        69942
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0db4c65d",
+      "sessions": 44,
+      "selectedChars": [
+        15112,
+        32889,
+        49899,
+        68060,
+        78643
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0ddfec37",
+      "sessions": 50,
+      "selectedChars": [
+        12712,
+        26475,
+        45546,
+        59737,
+        75133
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0ddfec37_abs",
+      "sessions": 45,
+      "selectedChars": [
+        12712,
+        27002,
+        40765,
+        60175,
+        74514
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0e4e4c46",
+      "sessions": 49,
+      "selectedChars": [
+        15121,
+        31163,
+        52826,
+        65418,
+        74165
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0e5e2d1a",
+      "sessions": 46,
+      "selectedChars": [
+        3107,
+        18129,
+        32809,
+        49019,
+        63676
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0ea62687",
+      "sessions": 43,
+      "selectedChars": [
+        13804,
+        28151,
+        42173,
+        56710,
+        74570
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0edc2aef",
+      "sessions": 46,
+      "selectedChars": [
+        14321,
+        27915,
+        42551,
+        60670,
+        76607
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "0f05491a",
+      "sessions": 45,
+      "selectedChars": [
+        8032,
+        17880,
+        27168,
+        38192,
+        52706
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "10d9b85a",
+      "sessions": 44,
+      "selectedChars": [
+        17041,
+        33583,
+        51022,
+        65163,
+        81408
+      ],
+      "ansRank": 6,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "10e09553",
+      "sessions": 45,
+      "selectedChars": [
+        13882,
+        23997,
+        34613,
+        53837,
+        64009
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "118b2229",
+      "sessions": 45,
+      "selectedChars": [
+        15175,
+        28192,
+        37042,
+        51566,
+        68020
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1192316e",
+      "sessions": 42,
+      "selectedChars": [
+        16927,
+        31370,
+        46619,
+        61111,
+        72194
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "129d1232",
+      "sessions": 48,
+      "selectedChars": [
+        17921,
+        25940,
+        40625,
+        54444,
+        71611
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1568498a",
+      "sessions": 47,
+      "selectedChars": [
+        3252,
+        13132,
+        24383,
+        45050,
+        61092
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "15745da0",
+      "sessions": 47,
+      "selectedChars": [
+        19153,
+        35899,
+        51836,
+        68412,
+        82416
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "15745da0_abs",
+      "sessions": 50,
+      "selectedChars": [
+        19153,
+        32454,
+        45736,
+        53241,
+        57990
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "157a136e",
+      "sessions": 47,
+      "selectedChars": [
+        18623,
+        25044,
+        28830,
+        38254,
+        46646
+      ],
+      "ansRank": 30,
+      "tokRank": null,
+      "missClass": "numeric",
+      "recovered": true
+    },
+    {
+      "id": "16c90bf4",
+      "sessions": 55,
+      "selectedChars": [
+        5768,
+        20774,
+        26907,
+        42707,
+        53647
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "184da446",
+      "sessions": 42,
+      "selectedChars": [
+        19808,
+        42874,
+        56473,
+        64574,
+        75382
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "18bc8abd",
+      "sessions": 43,
+      "selectedChars": [
+        15764,
+        28948,
+        43500,
+        59505,
+        67157
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "18dcd5a5",
+      "sessions": 50,
+      "selectedChars": [
+        18972,
+        37763,
+        51287,
+        54694,
+        67231
+      ],
+      "ansRank": 4,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1903aded",
+      "sessions": 47,
+      "selectedChars": [
+        9417,
+        23018,
+        30709,
+        48049,
+        67370
+      ],
+      "ansRank": 16,
+      "tokRank": 16,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "195a1a1b",
+      "sessions": 46,
+      "selectedChars": [
+        17759,
+        32111,
+        40483,
+        57684,
+        68771
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "19b5f2b3",
+      "sessions": 43,
+      "selectedChars": [
+        7652,
+        15828,
+        25211,
+        29438,
+        35281
+      ],
+      "ansRank": 10,
+      "tokRank": 7,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "19b5f2b3_abs",
+      "sessions": 50,
+      "selectedChars": [
+        13741,
+        18679,
+        29233,
+        47870,
+        49204
+      ],
+      "ansRank": 8,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1a1907b4",
+      "sessions": 48,
+      "selectedChars": [
+        14508,
+        30301,
+        44275,
+        60400,
+        78044
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1a8a66a6",
+      "sessions": 51,
+      "selectedChars": [
+        9704,
+        26027,
+        45480,
+        53184,
+        64137
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1b9b7252",
+      "sessions": 46,
+      "selectedChars": [
+        4895,
+        15533,
+        32552,
+        52231,
+        69072
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1c0ddc50",
+      "sessions": 51,
+      "selectedChars": [
+        17030,
+        27165,
+        42205,
+        55785,
+        66371
+      ],
+      "ansRank": 16,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1c549ce4",
+      "sessions": 45,
+      "selectedChars": [
+        13751,
+        28516,
+        46826,
+        62732,
+        78071
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1cea1afa",
+      "sessions": 49,
+      "selectedChars": [
+        15560,
+        31323,
+        47750,
+        62241,
+        75219
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1d4da289",
+      "sessions": 54,
+      "selectedChars": [
+        3583,
+        17669,
+        27600,
+        48222,
+        65986
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1d4e3b97",
+      "sessions": 45,
+      "selectedChars": [
+        14288,
+        32990,
+        50031,
+        63805,
+        77357
+      ],
+      "ansRank": 11,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1da05512",
+      "sessions": 47,
+      "selectedChars": [
+        15385,
+        32519,
+        40871,
+        54454,
+        73633
+      ],
+      "ansRank": 5,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1de5cff2",
+      "sessions": 45,
+      "selectedChars": [
+        5843,
+        16808,
+        30507,
+        44108,
+        60322
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1e043500",
+      "sessions": 49,
+      "selectedChars": [
+        13235,
+        26273,
+        36838,
+        44764,
+        54783
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1f2b8d4f",
+      "sessions": 51,
+      "selectedChars": [
+        15023,
+        29760,
+        47924,
+        57814,
+        70666
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "1faac195",
+      "sessions": 45,
+      "selectedChars": [
+        15038,
+        19528,
+        34095,
+        47630,
+        61424
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2133c1b5",
+      "sessions": 51,
+      "selectedChars": [
+        10954,
+        15300,
+        19921,
+        33812,
+        51131
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2133c1b5_abs",
+      "sessions": 50,
+      "selectedChars": [
+        14599,
+        27873,
+        41764,
+        56221,
+        67175
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "21436231",
+      "sessions": 50,
+      "selectedChars": [
+        16764,
+        32221,
+        47755,
+        58604,
+        68823
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "21d02d0d",
+      "sessions": 47,
+      "selectedChars": [
+        11100,
+        26406,
+        36796,
+        54492,
+        65463
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "22d2cb42",
+      "sessions": 48,
+      "selectedChars": [
+        11771,
+        23798,
+        30575,
+        36429,
+        51064
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2311e44b",
+      "sessions": 50,
+      "selectedChars": [
+        8101,
+        21624,
+        31513,
+        35819,
+        46784
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2311e44b_abs",
+      "sessions": 49,
+      "selectedChars": [
+        13523,
+        21624,
+        40982,
+        60220,
+        69360
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2318644b",
+      "sessions": 41,
+      "selectedChars": [
+        16664,
+        32225,
+        43744,
+        54843,
+        67157
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "25e5aa4f",
+      "sessions": 45,
+      "selectedChars": [
+        19624,
+        30208,
+        46355,
+        60610,
+        68743
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2698e78f",
+      "sessions": 48,
+      "selectedChars": [
+        13624,
+        24727,
+        44573,
+        60429,
+        73807
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2698e78f_abs",
+      "sessions": 46,
+      "selectedChars": [
+        12393,
+        26121,
+        38019,
+        60197,
+        69222
+      ],
+      "ansRank": 6,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "26bdc477",
+      "sessions": 48,
+      "selectedChars": [
+        13394,
+        30287,
+        47889,
+        65918,
+        76711
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "27016adc",
+      "sessions": 45,
+      "selectedChars": [
+        21413,
+        42311,
+        61280,
+        70752,
+        82170
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2788b940",
+      "sessions": 47,
+      "selectedChars": [
+        17140,
+        26669,
+        46094,
+        63193,
+        76392
+      ],
+      "ansRank": 4,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "28bcfaac",
+      "sessions": 50,
+      "selectedChars": [
+        3346,
+        19066,
+        34070,
+        46452,
+        60666
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "28dc39ac",
+      "sessions": 38,
+      "selectedChars": [
+        18147,
+        34233,
+        50880,
+        62133,
+        80631
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "29f2956b",
+      "sessions": 47,
+      "selectedChars": [
+        18161,
+        30063,
+        42868,
+        57517,
+        64344
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "29f2956b_abs",
+      "sessions": 50,
+      "selectedChars": [
+        11426,
+        18952,
+        37113,
+        55537,
+        69388
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2a1811e2",
+      "sessions": 46,
+      "selectedChars": [
+        11940,
+        26777,
+        40035,
+        52712,
+        69476
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2b8f3739",
+      "sessions": 47,
+      "selectedChars": [
+        15493,
+        33825,
+        51874,
+        60578,
+        73447
+      ],
+      "ansRank": 2,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2bf43736",
+      "sessions": 44,
+      "selectedChars": [
+        9961,
+        29164,
+        44394,
+        63382,
+        80166
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2c63a862",
+      "sessions": 54,
+      "selectedChars": [
+        13660,
+        29175,
+        36156,
+        49505,
+        62389
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2ce6a0f2",
+      "sessions": 47,
+      "selectedChars": [
+        17335,
+        32171,
+        43388,
+        55817,
+        63631
+      ],
+      "ansRank": 2,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2e6d26dc",
+      "sessions": 54,
+      "selectedChars": [
+        12152,
+        23059,
+        65927,
+        78587,
+        91543
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2ebe6c90",
+      "sessions": 43,
+      "selectedChars": [
+        12168,
+        22111,
+        39605,
+        49321,
+        66718
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "2ebe6c92",
+      "sessions": 48,
+      "selectedChars": [
+        16603,
+        31676,
+        47616,
+        64858,
+        77026
+      ],
+      "ansRank": 5,
+      "tokRank": 5,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "311778f1",
+      "sessions": 52,
+      "selectedChars": [
+        17139,
+        31803,
+        45424,
+        88292,
+        102198
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "32260d93",
+      "sessions": 46,
+      "selectedChars": [
+        14806,
+        31460,
+        48886,
+        61778,
+        67836
+      ],
+      "ansRank": 7,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3249768e",
+      "sessions": 47,
+      "selectedChars": [
+        14523,
+        17095,
+        32745,
+        47782,
+        59790
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "352ab8bd",
+      "sessions": 49,
+      "selectedChars": [
+        10369,
+        30896,
+        44803,
+        58621,
+        75017
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "35a27287",
+      "sessions": 51,
+      "selectedChars": [
+        21802,
+        34365,
+        47870,
+        57414,
+        73861
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "36580ce8",
+      "sessions": 55,
+      "selectedChars": [
+        15195,
+        24320,
+        38755,
+        53572,
+        66578
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "36b9f61e",
+      "sessions": 47,
+      "selectedChars": [
+        18377,
+        28584,
+        45096,
+        58775,
+        69167
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "370a8ff4",
+      "sessions": 46,
+      "selectedChars": [
+        15005,
+        29027,
+        39900,
+        53904,
+        60284
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "37d43f65",
+      "sessions": 49,
+      "selectedChars": [
+        15445,
+        32475,
+        44809,
+        48435,
+        55268
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "37f165cf",
+      "sessions": 45,
+      "selectedChars": [
+        13282,
+        27659,
+        35982,
+        55160,
+        72467
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": "numeric",
+      "recovered": false
+    },
+    {
+      "id": "38146c39",
+      "sessions": 46,
+      "selectedChars": [
+        14377,
+        28103,
+        40403,
+        52982,
+        66038
+      ],
+      "ansRank": 9,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3a704032",
+      "sessions": 48,
+      "selectedChars": [
+        14537,
+        31641,
+        35040,
+        49784,
+        64905
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3b6f954b",
+      "sessions": 50,
+      "selectedChars": [
+        13024,
+        32388,
+        47929,
+        65623,
+        77819
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3ba21379",
+      "sessions": 44,
+      "selectedChars": [
+        19639,
+        33972,
+        50639,
+        70479,
+        94369
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3c1045c8",
+      "sessions": 52,
+      "selectedChars": [
+        18876,
+        36455,
+        41410,
+        53495,
+        66668
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3d86fd0a",
+      "sessions": 55,
+      "selectedChars": [
+        7664,
+        23460,
+        35503,
+        38938,
+        47195
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3e321797",
+      "sessions": 50,
+      "selectedChars": [
+        2642,
+        19000,
+        35254,
+        50597,
+        66399
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3f1e9474",
+      "sessions": 52,
+      "selectedChars": [
+        20433,
+        30122,
+        49460,
+        69782,
+        83303
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3fdac837",
+      "sessions": 44,
+      "selectedChars": [
+        15920,
+        27324,
+        41838,
+        50224,
+        64686
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "3fe836c9",
+      "sessions": 45,
+      "selectedChars": [
+        15276,
+        31849,
+        46214,
+        58852,
+        73595
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4100d0a0",
+      "sessions": 50,
+      "selectedChars": [
+        16978,
+        31039,
+        39754,
+        53212,
+        65696
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "41275add",
+      "sessions": 53,
+      "selectedChars": [
+        15369,
+        30905,
+        31895,
+        46881,
+        60921
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "41698283",
+      "sessions": 45,
+      "selectedChars": [
+        14950,
+        31277,
+        42011,
+        54760,
+        70362
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "42ec0761",
+      "sessions": 48,
+      "selectedChars": [
+        12993,
+        26943,
+        44021,
+        52663,
+        68306
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4388e9dd",
+      "sessions": 43,
+      "selectedChars": [
+        4744,
+        18848,
+        39111,
+        52011,
+        64990
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "45dc21b6",
+      "sessions": 49,
+      "selectedChars": [
+        10768,
+        27919,
+        43600,
+        57394,
+        72147
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "46a3abf7",
+      "sessions": 50,
+      "selectedChars": [
+        14849,
+        32030,
+        47573,
+        66539,
+        77245
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "488d3006",
+      "sessions": 47,
+      "selectedChars": [
+        5979,
+        17202,
+        30747,
+        43526,
+        57347
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4adc0475",
+      "sessions": 45,
+      "selectedChars": [
+        17083,
+        32348,
+        50405,
+        72382,
+        91851
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4b24c848",
+      "sessions": 51,
+      "selectedChars": [
+        11052,
+        21765,
+        34481,
+        44325,
+        60259
+      ],
+      "ansRank": 1,
+      "tokRank": 4,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4baee567",
+      "sessions": 49,
+      "selectedChars": [
+        7217,
+        24372,
+        39708,
+        46005,
+        55722
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4bc144e2",
+      "sessions": 48,
+      "selectedChars": [
+        10031,
+        16013,
+        31561,
+        45774,
+        54945
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4c36ccef",
+      "sessions": 49,
+      "selectedChars": [
+        3006,
+        14857,
+        28928,
+        45123,
+        58975
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4d6b87c8",
+      "sessions": 52,
+      "selectedChars": [
+        14237,
+        27143,
+        38293,
+        61522,
+        75232
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4dfccbf7",
+      "sessions": 47,
+      "selectedChars": [
+        12493,
+        28171,
+        38474,
+        53040,
+        68881
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4dfccbf8",
+      "sessions": 43,
+      "selectedChars": [
+        19981,
+        31948,
+        41719,
+        58031,
+        73709
+      ],
+      "ansRank": 5,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4f54b7c9",
+      "sessions": 45,
+      "selectedChars": [
+        14982,
+        25172,
+        40429,
+        51354,
+        66355
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "4fd1909e",
+      "sessions": 55,
+      "selectedChars": [
+        8040,
+        15441,
+        35535,
+        46675,
+        60079
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "5025383b",
+      "sessions": 46,
+      "selectedChars": [
+        15309,
+        30847,
+        46830,
+        61836,
+        73823
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "505af2f5",
+      "sessions": 53,
+      "selectedChars": [
+        14741,
+        28757,
+        45306,
+        57398,
+        70351
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "50635ada",
+      "sessions": 48,
+      "selectedChars": [
+        12365,
+        28234,
+        40921,
+        56717,
+        69457
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "51a45a95",
+      "sessions": 50,
+      "selectedChars": [
+        13599,
+        24630,
+        38424,
+        51500,
+        62947
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "51b23612",
+      "sessions": 47,
+      "selectedChars": [
+        7507,
+        25154,
+        42132,
+        54881,
+        69803
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "51c32626",
+      "sessions": 51,
+      "selectedChars": [
+        11210,
+        26650,
+        43424,
+        66832,
+        85622
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "54026fce",
+      "sessions": 49,
+      "selectedChars": [
+        14504,
+        24553,
+        37626,
+        52396,
+        70737
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "545bd2b5",
+      "sessions": 44,
+      "selectedChars": [
+        17182,
+        33784,
+        47575,
+        60155,
+        74459
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "55241a1f",
+      "sessions": 49,
+      "selectedChars": [
+        16825,
+        33429,
+        50741,
+        64930,
+        80459
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "561fabcd",
+      "sessions": 49,
+      "selectedChars": [
+        9109,
+        18258,
+        27823,
+        39002,
+        55213
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "577d4d32",
+      "sessions": 46,
+      "selectedChars": [
+        12792,
+        21814,
+        37401,
+        55055,
+        72444
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "57f827a0",
+      "sessions": 51,
+      "selectedChars": [
+        12402,
+        28709,
+        38891,
+        56297,
+        69328
+      ],
+      "ansRank": 10,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "5809eb10",
+      "sessions": 52,
+      "selectedChars": [
+        10247,
+        24011,
+        38114,
+        45767,
+        63956
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "5831f84d",
+      "sessions": 40,
+      "selectedChars": [
+        15431,
+        30256,
+        38990,
+        58109,
+        76065
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "58470ed2",
+      "sessions": 50,
+      "selectedChars": [
+        5518,
+        14319,
+        35666,
+        48029,
+        66312
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "58bf7951",
+      "sessions": 56,
+      "selectedChars": [
+        10211,
+        20890,
+        27388,
+        34702,
+        49620
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "58ef2f1c",
+      "sessions": 50,
+      "selectedChars": [
+        15147,
+        27447,
+        46779,
+        54912,
+        65376
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "59524333",
+      "sessions": 44,
+      "selectedChars": [
+        14043,
+        23393,
+        29350,
+        45454,
+        63498
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "5a4f22c0",
+      "sessions": 49,
+      "selectedChars": [
+        14287,
+        26580,
+        44085,
+        56657,
+        69420
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "5a7937c8",
+      "sessions": 42,
+      "selectedChars": [
+        19220,
+        34133,
+        47913,
+        56262,
+        69922
+      ],
+      "ansRank": 1,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "5c40ec5b",
+      "sessions": 51,
+      "selectedChars": [
+        11539,
+        21230,
+        34824,
+        53342,
+        67111
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "5d3d2817",
+      "sessions": 53,
+      "selectedChars": [
+        9694,
+        21848,
+        38072,
+        51836,
+        58313
+      ],
+      "ansRank": 3,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "5e1b23de",
+      "sessions": 45,
+      "selectedChars": [
+        17178,
+        33899,
+        48753,
+        65611,
+        81394
+      ],
+      "ansRank": 4,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "60036106",
+      "sessions": 44,
+      "selectedChars": [
+        14540,
+        33372,
+        43586,
+        59408,
+        67489
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "60159905",
+      "sessions": 44,
+      "selectedChars": [
+        16593,
+        31145,
+        47599,
+        63679,
+        77420
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "603deb26",
+      "sessions": 48,
+      "selectedChars": [
+        14692,
+        27277,
+        40225,
+        56669,
+        74663
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "60472f9c",
+      "sessions": 45,
+      "selectedChars": [
+        16885,
+        34147,
+        50697,
+        68437,
+        89443
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6071bd76",
+      "sessions": 46,
+      "selectedChars": [
+        11354,
+        21627,
+        34979,
+        51203,
+        60761
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "60bf93ed",
+      "sessions": 51,
+      "selectedChars": [
+        16993,
+        28583,
+        42116,
+        53593,
+        63778
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "60bf93ed_abs",
+      "sessions": 51,
+      "selectedChars": [
+        14891,
+        27209,
+        45959,
+        55636,
+        73145
+      ],
+      "ansRank": 11,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "60d45044",
+      "sessions": 51,
+      "selectedChars": [
+        16444,
+        32823,
+        44716,
+        57956,
+        76236
+      ],
+      "ansRank": 4,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "618f13b2",
+      "sessions": 49,
+      "selectedChars": [
+        13496,
+        25906,
+        36953,
+        54888,
+        66576
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "61f8c8f8",
+      "sessions": 48,
+      "selectedChars": [
+        12149,
+        31303,
+        44690,
+        62102,
+        69616
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6222b6eb",
+      "sessions": 46,
+      "selectedChars": [
+        9567,
+        29089,
+        49136,
+        55784,
+        70535
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6456829e",
+      "sessions": 47,
+      "selectedChars": [
+        14037,
+        31302,
+        45782,
+        61954,
+        67154
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6456829e_abs",
+      "sessions": 53,
+      "selectedChars": [
+        14037,
+        28938,
+        46895,
+        61375,
+        62342
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "65240037",
+      "sessions": 51,
+      "selectedChars": [
+        8501,
+        21086,
+        38981,
+        51167,
+        67382
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6613b389",
+      "sessions": 41,
+      "selectedChars": [
+        17266,
+        32305,
+        49683,
+        62568,
+        80273
+      ],
+      "ansRank": 2,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "66f24dbb",
+      "sessions": 50,
+      "selectedChars": [
+        5484,
+        15629,
+        32875,
+        47208,
+        63079
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "67e0d0f2",
+      "sessions": 52,
+      "selectedChars": [
+        17624,
+        32647,
+        45086,
+        61621,
+        74414
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "681a1674",
+      "sessions": 49,
+      "selectedChars": [
+        13137,
+        30886,
+        39053,
+        50611,
+        66859
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "69fee5aa",
+      "sessions": 49,
+      "selectedChars": [
+        17167,
+        28515,
+        44120,
+        61287,
+        76428
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6a1eabeb",
+      "sessions": 40,
+      "selectedChars": [
+        16030,
+        33606,
+        49270,
+        67102,
+        85266
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6a27ffc2",
+      "sessions": 51,
+      "selectedChars": [
+        22294,
+        41275,
+        46738,
+        63119,
+        79507
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6ade9755",
+      "sessions": 51,
+      "selectedChars": [
+        16425,
+        27983,
+        31353,
+        41583,
+        48405
+      ],
+      "ansRank": 15,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6ae235be",
+      "sessions": 48,
+      "selectedChars": [
+        8580,
+        25393,
+        44095,
+        63406,
+        82548
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6aeb4375",
+      "sessions": 47,
+      "selectedChars": [
+        12033,
+        22234,
+        34702,
+        47750,
+        57659
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6aeb4375_abs",
+      "sessions": 46,
+      "selectedChars": [
+        12033,
+        22234,
+        33342,
+        48651,
+        63526
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6b168ec8",
+      "sessions": 50,
+      "selectedChars": [
+        18574,
+        26285,
+        43969,
+        51251,
+        58320
+      ],
+      "ansRank": 26,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6b7dfb22",
+      "sessions": 45,
+      "selectedChars": [
+        14888,
+        28956,
+        41694,
+        56362,
+        78067
+      ],
+      "ansRank": 6,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6c49646a",
+      "sessions": 43,
+      "selectedChars": [
+        13960,
+        26441,
+        44152,
+        61194,
+        73633
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6cb6f249",
+      "sessions": 41,
+      "selectedChars": [
+        15597,
+        25945,
+        44369,
+        56948,
+        74988
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6d550036",
+      "sessions": 47,
+      "selectedChars": [
+        18473,
+        32486,
+        44097,
+        58754,
+        75622
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6e984301",
+      "sessions": 50,
+      "selectedChars": [
+        17002,
+        37614,
+        52852,
+        68189,
+        87864
+      ],
+      "ansRank": 2,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6e984302",
+      "sessions": 43,
+      "selectedChars": [
+        13479,
+        24951,
+        45813,
+        63764,
+        84062
+      ],
+      "ansRank": 7,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "6f9b354f",
+      "sessions": 50,
+      "selectedChars": [
+        12580,
+        26888,
+        43152,
+        58347,
+        67219
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "7024f17c",
+      "sessions": 47,
+      "selectedChars": [
+        12214,
+        32572,
+        47732,
+        57266,
+        74853
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "70b3e69b",
+      "sessions": 48,
+      "selectedChars": [
+        11528,
+        22643,
+        40760,
+        48664,
+        65858
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "71017276",
+      "sessions": 49,
+      "selectedChars": [
+        19010,
+        28192,
+        45458,
+        52865,
+        61553
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "71017277",
+      "sessions": 51,
+      "selectedChars": [
+        19010,
+        31189,
+        43680,
+        54645,
+        66529
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "71315a70",
+      "sessions": 53,
+      "selectedChars": [
+        16361,
+        35036,
+        52169,
+        60771,
+        65603
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "7161e7e2",
+      "sessions": 48,
+      "selectedChars": [
+        6599,
+        20528,
+        35931,
+        48584,
+        61817
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "71a3fd6b",
+      "sessions": 44,
+      "selectedChars": [
+        13520,
+        29500,
+        36876,
+        50537,
+        52464
+      ],
+      "ansRank": 5,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "720133ac",
+      "sessions": 47,
+      "selectedChars": [
+        10964,
+        28444,
+        37152,
+        56411,
+        71696
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "726462e0",
+      "sessions": 48,
+      "selectedChars": [
+        16084,
+        34531,
+        49449,
+        63890,
+        78927
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "72e3ee87",
+      "sessions": 51,
+      "selectedChars": [
+        14253,
+        29170,
+        47785,
+        53259,
+        72582
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "73d42213",
+      "sessions": 49,
+      "selectedChars": [
+        8933,
+        22367,
+        38433,
+        53659,
+        65810
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "7401057b",
+      "sessions": 47,
+      "selectedChars": [
+        16581,
+        29339,
+        45492,
+        57147,
+        73592
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "7405e8b1",
+      "sessions": 48,
+      "selectedChars": [
+        14007,
+        25150,
+        38667,
+        56509,
+        70754
+      ],
+      "ansRank": 1,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "7527f7e2",
+      "sessions": 45,
+      "selectedChars": [
+        16188,
+        30470,
+        40341,
+        48732,
+        62878
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "75499fd8",
+      "sessions": 52,
+      "selectedChars": [
+        13940,
+        17954,
+        35901,
+        53870,
+        66059
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "75832dbd",
+      "sessions": 48,
+      "selectedChars": [
+        12033,
+        25623,
+        37263,
+        55014,
+        68271
+      ],
+      "ansRank": 16,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "75f70248",
+      "sessions": 42,
+      "selectedChars": [
+        18575,
+        32169,
+        48349,
+        61447,
+        79540
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "76d63226",
+      "sessions": 48,
+      "selectedChars": [
+        13194,
+        25295,
+        39727,
+        52719,
+        74156
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "778164c6",
+      "sessions": 50,
+      "selectedChars": [
+        4311,
+        19504,
+        32259,
+        49539,
+        59117
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "77eafa52",
+      "sessions": 51,
+      "selectedChars": [
+        10055,
+        20040,
+        42317,
+        48262,
+        54820
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "7a87bd0c",
+      "sessions": 48,
+      "selectedChars": [
+        15126,
+        28244,
+        47177,
+        68523,
+        78540
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "7a8d0b71",
+      "sessions": 45,
+      "selectedChars": [
+        10801,
+        20145,
+        35680,
+        50781,
+        69417
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "7e00a6cb",
+      "sessions": 62,
+      "selectedChars": [
+        12838,
+        25156,
+        39528,
+        52764,
+        56105
+      ],
+      "ansRank": 5,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "7e974930",
+      "sessions": 47,
+      "selectedChars": [
+        12759,
+        20999,
+        36737,
+        55312,
+        69248
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8077ef71",
+      "sessions": 47,
+      "selectedChars": [
+        6821,
+        23009,
+        35374,
+        45249,
+        58588
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "80ec1f4f",
+      "sessions": 46,
+      "selectedChars": [
+        10377,
+        22321,
+        35156,
+        53155,
+        64513
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "80ec1f4f_abs",
+      "sessions": 44,
+      "selectedChars": [
+        10377,
+        23212,
+        37301,
+        48099,
+        62057
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "81507db6",
+      "sessions": 50,
+      "selectedChars": [
+        16263,
+        33740,
+        47445,
+        68381,
+        83114
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "830ce83f",
+      "sessions": 47,
+      "selectedChars": [
+        10036,
+        17015,
+        34519,
+        48500,
+        58257
+      ],
+      "ansRank": 7,
+      "tokRank": 32,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8464fc84",
+      "sessions": 45,
+      "selectedChars": [
+        5042,
+        19071,
+        35596,
+        48153,
+        64163
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "852ce960",
+      "sessions": 39,
+      "selectedChars": [
+        13398,
+        24934,
+        41609,
+        56322,
+        77748
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "853b0a1d",
+      "sessions": 52,
+      "selectedChars": [
+        11407,
+        18199,
+        33269,
+        49987,
+        63219
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8550ddae",
+      "sessions": 42,
+      "selectedChars": [
+        15702,
+        30118,
+        44240,
+        58872,
+        71940
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "85fa3a3f",
+      "sessions": 47,
+      "selectedChars": [
+        6057,
+        16776,
+        31923,
+        44235,
+        58325
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "86b68151",
+      "sessions": 47,
+      "selectedChars": [
+        1407,
+        5021,
+        10362,
+        24595,
+        36391
+      ],
+      "ansRank": 11,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "86f00804",
+      "sessions": 43,
+      "selectedChars": [
+        14759,
+        32848,
+        43476,
+        56171,
+        70550
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8752c811",
+      "sessions": 56,
+      "selectedChars": [
+        6074,
+        21839,
+        36603,
+        43022,
+        56597
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "87f22b4a",
+      "sessions": 47,
+      "selectedChars": [
+        13272,
+        24083,
+        38789,
+        53261,
+        64742
+      ],
+      "ansRank": 7,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "88432d0a",
+      "sessions": 45,
+      "selectedChars": [
+        15430,
+        27598,
+        42800,
+        56615,
+        66827
+      ],
+      "ansRank": 3,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "88432d0a_abs",
+      "sessions": 44,
+      "selectedChars": [
+        12487,
+        27161,
+        44410,
+        60205,
+        74136
+      ],
+      "ansRank": 7,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "89527b6b",
+      "sessions": 45,
+      "selectedChars": [
+        2764,
+        14424,
+        32356,
+        44819,
+        54333
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8979f9ec",
+      "sessions": 43,
+      "selectedChars": [
+        12344,
+        26609,
+        37893,
+        53169,
+        70281
+      ],
+      "ansRank": 1,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "89941a93",
+      "sessions": 51,
+      "selectedChars": [
+        17479,
+        33139,
+        44293,
+        56519,
+        68257
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "89941a94",
+      "sessions": 46,
+      "selectedChars": [
+        14927,
+        32406,
+        45518,
+        56938,
+        74831
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8a137a7f",
+      "sessions": 51,
+      "selectedChars": [
+        15404,
+        30504,
+        44567,
+        62695,
+        71622
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8a2466db",
+      "sessions": 50,
+      "selectedChars": [
+        25503,
+        40465,
+        60416,
+        78263,
+        93376
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8aef76bc",
+      "sessions": 48,
+      "selectedChars": [
+        3895,
+        21359,
+        34817,
+        51233,
+        66910
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8b9d4367",
+      "sessions": 53,
+      "selectedChars": [
+        4827,
+        22470,
+        36832,
+        49776,
+        59571
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8c18457d",
+      "sessions": 41,
+      "selectedChars": [
+        14293,
+        28536,
+        44322,
+        52065,
+        69190
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8cf4d046",
+      "sessions": 45,
+      "selectedChars": [
+        21897,
+        29588,
+        36114,
+        40275,
+        47060
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8cf51dda",
+      "sessions": 46,
+      "selectedChars": [
+        14615,
+        29807,
+        43079,
+        54160,
+        56402
+      ],
+      "ansRank": 5,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8e91e7d9",
+      "sessions": 47,
+      "selectedChars": [
+        8126,
+        17515,
+        36119,
+        38813,
+        59146
+      ],
+      "ansRank": 5,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8e9d538c",
+      "sessions": 48,
+      "selectedChars": [
+        14981,
+        32173,
+        39825,
+        55412,
+        66908
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8ebdbe50",
+      "sessions": 48,
+      "selectedChars": [
+        18861,
+        37163,
+        52433,
+        67366,
+        81938
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "8fb83627",
+      "sessions": 44,
+      "selectedChars": [
+        6745,
+        21019,
+        38277,
+        50041,
+        64880
+      ],
+      "ansRank": 1,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "91b15a6e",
+      "sessions": 48,
+      "selectedChars": [
+        17137,
+        31404,
+        40835,
+        51989,
+        67963
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "92a0aa75",
+      "sessions": 42,
+      "selectedChars": [
+        18046,
+        40677,
+        56433,
+        71362,
+        82847
+      ],
+      "ansRank": 12,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "945e3d21",
+      "sessions": 48,
+      "selectedChars": [
+        17571,
+        29262,
+        38147,
+        54300,
+        70741
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "94f70d80",
+      "sessions": 49,
+      "selectedChars": [
+        14513,
+        30202,
+        46455,
+        63467,
+        73381
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "95228167",
+      "sessions": 49,
+      "selectedChars": [
+        17613,
+        28306,
+        47963,
+        63911,
+        77558
+      ],
+      "ansRank": 18,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "95bcc1c8",
+      "sessions": 46,
+      "selectedChars": [
+        17000,
+        23163,
+        39755,
+        53803,
+        70682
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "982b5123",
+      "sessions": 47,
+      "selectedChars": [
+        12299,
+        26476,
+        39276,
+        52499,
+        66293
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "982b5123_abs",
+      "sessions": 44,
+      "selectedChars": [
+        14731,
+        28908,
+        45384,
+        60413,
+        80295
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "993da5e2",
+      "sessions": 49,
+      "selectedChars": [
+        12831,
+        29486,
+        46187,
+        57216,
+        72739
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "9a707b81",
+      "sessions": 54,
+      "selectedChars": [
+        15487,
+        29410,
+        44828,
+        59541,
+        72685
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "9a707b82",
+      "sessions": 53,
+      "selectedChars": [
+        17198,
+        31918,
+        39602,
+        46041,
+        60783
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "9aaed6a3",
+      "sessions": 51,
+      "selectedChars": [
+        6120,
+        17354,
+        19987,
+        36172,
+        49636
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "9bbe84a2",
+      "sessions": 48,
+      "selectedChars": [
+        15316,
+        28250,
+        41014,
+        53272,
+        73675
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "9d25d4e0",
+      "sessions": 44,
+      "selectedChars": [
+        14063,
+        30282,
+        45613,
+        60278,
+        78096
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "9ea5eabc",
+      "sessions": 53,
+      "selectedChars": [
+        13824,
+        32616,
+        42831,
+        56785,
+        70564
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "9ee3ecd6",
+      "sessions": 50,
+      "selectedChars": [
+        16140,
+        23442,
+        36363,
+        58340,
+        66072
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a06e4cfe",
+      "sessions": 53,
+      "selectedChars": [
+        13959,
+        29511,
+        45472,
+        63033,
+        76914
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a08a253f",
+      "sessions": 53,
+      "selectedChars": [
+        8866,
+        20685,
+        24386,
+        37345,
+        53233
+      ],
+      "ansRank": 1,
+      "tokRank": 4,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a11281a2",
+      "sessions": 50,
+      "selectedChars": [
+        18861,
+        28321,
+        48035,
+        67206,
+        86148
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a1cc6108",
+      "sessions": 43,
+      "selectedChars": [
+        12183,
+        24980,
+        38468,
+        53780,
+        70875
+      ],
+      "ansRank": 2,
+      "tokRank": null,
+      "missClass": "numeric",
+      "recovered": false
+    },
+    {
+      "id": "a1eacc2a",
+      "sessions": 44,
+      "selectedChars": [
+        17152,
+        33974,
+        50734,
+        67191,
+        85816
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a2f3aa27",
+      "sessions": 44,
+      "selectedChars": [
+        14085,
+        28475,
+        39517,
+        53756,
+        63048
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a3045048",
+      "sessions": 53,
+      "selectedChars": [
+        10328,
+        20792,
+        35466,
+        48351,
+        64299
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a3332713",
+      "sessions": 42,
+      "selectedChars": [
+        3856,
+        15795,
+        30424,
+        41602,
+        55818
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a346bb18",
+      "sessions": 49,
+      "selectedChars": [
+        15749,
+        29457,
+        45662,
+        59924,
+        73873
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a3838d2b",
+      "sessions": 47,
+      "selectedChars": [
+        14577,
+        27682,
+        44476,
+        57666,
+        71281
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a40e080f",
+      "sessions": 48,
+      "selectedChars": [
+        4472,
+        23650,
+        38216,
+        56838,
+        70772
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a4996e51",
+      "sessions": 48,
+      "selectedChars": [
+        16505,
+        31786,
+        45108,
+        60347,
+        73272
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a82c026e",
+      "sessions": 47,
+      "selectedChars": [
+        11074,
+        28697,
+        49927,
+        67510,
+        78125
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a89d7624",
+      "sessions": 49,
+      "selectedChars": [
+        8495,
+        22655,
+        37048,
+        50333,
+        64601
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a96c20ee",
+      "sessions": 51,
+      "selectedChars": [
+        13730,
+        32849,
+        51940,
+        69017,
+        74289
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a96c20ee_abs",
+      "sessions": 53,
+      "selectedChars": [
+        19119,
+        35716,
+        49446,
+        60252,
+        76074
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "a9f6b44c",
+      "sessions": 45,
+      "selectedChars": [
+        10194,
+        24319,
+        41532,
+        48562,
+        66020
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "aae3761f",
+      "sessions": 47,
+      "selectedChars": [
+        15221,
+        27007,
+        42521,
+        53090,
+        65663
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ac031881",
+      "sessions": 47,
+      "selectedChars": [
+        8427,
+        24470,
+        39123,
+        51659,
+        63091
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ad7109d1",
+      "sessions": 44,
+      "selectedChars": [
+        14971,
+        30690,
+        42929,
+        57253,
+        74576
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "af082822",
+      "sessions": 43,
+      "selectedChars": [
+        12609,
+        29098,
+        39306,
+        57193,
+        74659
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "af8d2e46",
+      "sessions": 50,
+      "selectedChars": [
+        12243,
+        25742,
+        38252,
+        55223,
+        71653
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "afdc33df",
+      "sessions": 46,
+      "selectedChars": [
+        11869,
+        32429,
+        50594,
+        67448,
+        84344
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "affe2881",
+      "sessions": 44,
+      "selectedChars": [
+        16820,
+        32192,
+        43471,
+        57823,
+        64513
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b01defab",
+      "sessions": 50,
+      "selectedChars": [
+        10362,
+        23986,
+        41503,
+        52549,
+        63551
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b0479f84",
+      "sessions": 48,
+      "selectedChars": [
+        15717,
+        29758,
+        42533,
+        54346,
+        66450
+      ],
+      "ansRank": 24,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b29f3365",
+      "sessions": 50,
+      "selectedChars": [
+        13234,
+        28839,
+        43491,
+        54393,
+        66303
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b320f3f8",
+      "sessions": 46,
+      "selectedChars": [
+        18721,
+        30394,
+        40314,
+        51596,
+        65462
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b3c15d39",
+      "sessions": 51,
+      "selectedChars": [
+        13615,
+        25910,
+        35558,
+        49350,
+        55989
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b46e15ed",
+      "sessions": 46,
+      "selectedChars": [
+        17040,
+        31037,
+        44842,
+        54537,
+        70373
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b46e15ee",
+      "sessions": 42,
+      "selectedChars": [
+        17040,
+        31037,
+        50272,
+        66128,
+        82036
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b5ef892d",
+      "sessions": 52,
+      "selectedChars": [
+        9319,
+        26613,
+        31001,
+        36040,
+        44240
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b6019101",
+      "sessions": 49,
+      "selectedChars": [
+        13754,
+        23018,
+        28092,
+        45129,
+        57137
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b6025781",
+      "sessions": 47,
+      "selectedChars": [
+        11501,
+        22950,
+        36700,
+        53285,
+        66211
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b759caee",
+      "sessions": 53,
+      "selectedChars": [
+        2754,
+        17760,
+        33736,
+        47613,
+        62764
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b86304ba",
+      "sessions": 41,
+      "selectedChars": [
+        15699,
+        47508,
+        60591,
+        75266,
+        83665
+      ],
+      "ansRank": 10,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "b9cfe692",
+      "sessions": 48,
+      "selectedChars": [
+        10161,
+        22246,
+        36045,
+        53982,
+        67841
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ba358f49",
+      "sessions": 41,
+      "selectedChars": [
+        16077,
+        35788,
+        56169,
+        72117,
+        89298
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": "numeric",
+      "recovered": true
+    },
+    {
+      "id": "ba358f49_abs",
+      "sessions": 48,
+      "selectedChars": [
+        16077,
+        30673,
+        50117,
+        62161,
+        81036
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ba61f0b9",
+      "sessions": 45,
+      "selectedChars": [
+        14107,
+        32284,
+        43488,
+        63443,
+        74145
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "bb7c3b45",
+      "sessions": 47,
+      "selectedChars": [
+        11259,
+        27220,
+        41747,
+        60731,
+        74582
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "bbf86515",
+      "sessions": 45,
+      "selectedChars": [
+        15934,
+        28540,
+        46548,
+        61113,
+        76220
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "bc149d6b",
+      "sessions": 46,
+      "selectedChars": [
+        11882,
+        26882,
+        45253,
+        59552,
+        80079
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": "numeric",
+      "recovered": false
+    },
+    {
+      "id": "bc8a6e93",
+      "sessions": 48,
+      "selectedChars": [
+        16195,
+        28081,
+        43139,
+        47715,
+        62872
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "bc8a6e93_abs",
+      "sessions": 47,
+      "selectedChars": [
+        16195,
+        30240,
+        38958,
+        46396,
+        62349
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "bcbe585f",
+      "sessions": 48,
+      "selectedChars": [
+        10093,
+        31900,
+        49149,
+        69263,
+        85304
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "bf659f65",
+      "sessions": 52,
+      "selectedChars": [
+        11669,
+        22253,
+        32301,
+        48030,
+        55822
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c14c00dd",
+      "sessions": 51,
+      "selectedChars": [
+        9717,
+        24943,
+        30492,
+        43946,
+        49664
+      ],
+      "ansRank": 4,
+      "tokRank": 4,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c18a7dc8",
+      "sessions": 49,
+      "selectedChars": [
+        13427,
+        29266,
+        37786,
+        46573,
+        66361
+      ],
+      "ansRank": 5,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c19f7a0b",
+      "sessions": 46,
+      "selectedChars": [
+        8198,
+        21566,
+        34752,
+        42695,
+        57572
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c2ac3c61",
+      "sessions": 53,
+      "selectedChars": [
+        20180,
+        38845,
+        54577,
+        69047,
+        84609
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c4a1ceb8",
+      "sessions": 49,
+      "selectedChars": [
+        17739,
+        29862,
+        45698,
+        60124,
+        73467
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c4ea545c",
+      "sessions": 46,
+      "selectedChars": [
+        10965,
+        20169,
+        33897,
+        48538,
+        61891
+      ],
+      "ansRank": 1,
+      "tokRank": 4,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c4f10528",
+      "sessions": 44,
+      "selectedChars": [
+        7348,
+        18830,
+        34514,
+        52802,
+        67531
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c5e8278d",
+      "sessions": 44,
+      "selectedChars": [
+        15352,
+        34368,
+        46124,
+        57787,
+        78633
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c6853660",
+      "sessions": 46,
+      "selectedChars": [
+        12840,
+        26224,
+        44933,
+        61943,
+        81123
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c7cf7dfd",
+      "sessions": 51,
+      "selectedChars": [
+        9765,
+        24524,
+        38610,
+        54582,
+        73463
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c7dc5443",
+      "sessions": 45,
+      "selectedChars": [
+        14465,
+        32341,
+        46461,
+        53395,
+        65309
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c8090214",
+      "sessions": 47,
+      "selectedChars": [
+        13971,
+        26230,
+        40014,
+        52864,
+        62323
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c8090214_abs",
+      "sessions": 53,
+      "selectedChars": [
+        19005,
+        31826,
+        47759,
+        61543,
+        69242
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c8c3f81d",
+      "sessions": 52,
+      "selectedChars": [
+        10978,
+        23895,
+        36258,
+        48318,
+        56150
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c8f1aeed",
+      "sessions": 50,
+      "selectedChars": [
+        5046,
+        16049,
+        32173,
+        47323,
+        55099
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c960da58",
+      "sessions": 46,
+      "selectedChars": [
+        15586,
+        20817,
+        30185,
+        44575,
+        57914
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "c9f37c46",
+      "sessions": 50,
+      "selectedChars": [
+        15455,
+        30536,
+        43684,
+        60253,
+        70025
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "caf03d32",
+      "sessions": 50,
+      "selectedChars": [
+        14640,
+        29970,
+        47458,
+        67491,
+        81518
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "caf9ead2",
+      "sessions": 43,
+      "selectedChars": [
+        7632,
+        21615,
+        31297,
+        46234,
+        65272
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "cc06de0d",
+      "sessions": 42,
+      "selectedChars": [
+        13332,
+        21974,
+        38050,
+        53139,
+        66159
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "cc539528",
+      "sessions": 48,
+      "selectedChars": [
+        16620,
+        22333,
+        38646,
+        52574,
+        67707
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "cc5ded98",
+      "sessions": 53,
+      "selectedChars": [
+        16090,
+        30009,
+        44046,
+        55982,
+        69285
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "cc6d1ec1",
+      "sessions": 46,
+      "selectedChars": [
+        14670,
+        28814,
+        32944,
+        39567,
+        53312
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ccb36322",
+      "sessions": 46,
+      "selectedChars": [
+        11413,
+        23621,
+        39449,
+        59136,
+        70251
+      ],
+      "ansRank": 5,
+      "tokRank": 5,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ce6d2d27",
+      "sessions": 51,
+      "selectedChars": [
+        12473,
+        29961,
+        41486,
+        51844,
+        68187
+      ],
+      "ansRank": 1,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ceb54acb",
+      "sessions": 50,
+      "selectedChars": [
+        13602,
+        24830,
+        39479,
+        56275,
+        71364
+      ],
+      "ansRank": 10,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "cf22b7bf",
+      "sessions": 55,
+      "selectedChars": [
+        17838,
+        29085,
+        44619,
+        62063,
+        72736
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d01c6aa8",
+      "sessions": 42,
+      "selectedChars": [
+        19692,
+        36950,
+        54671,
+        72799,
+        86092
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d23cf73b",
+      "sessions": 50,
+      "selectedChars": [
+        13939,
+        29463,
+        42440,
+        56519,
+        72290
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d24813b1",
+      "sessions": 44,
+      "selectedChars": [
+        14117,
+        26916,
+        39852,
+        53413,
+        67235
+      ],
+      "ansRank": 8,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d3ab962e",
+      "sessions": 49,
+      "selectedChars": [
+        2737,
+        12811,
+        29403,
+        44008,
+        60324
+      ],
+      "ansRank": 4,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d52b4f67",
+      "sessions": 52,
+      "selectedChars": [
+        9941,
+        27304,
+        46709,
+        54203,
+        70990
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d596882b",
+      "sessions": 44,
+      "selectedChars": [
+        5257,
+        20126,
+        32648,
+        47131,
+        61058
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d6062bb9",
+      "sessions": 50,
+      "selectedChars": [
+        16446,
+        28026,
+        43267,
+        56169,
+        70493
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d6233ab6",
+      "sessions": 44,
+      "selectedChars": [
+        12876,
+        24984,
+        41748,
+        54993,
+        76699
+      ],
+      "ansRank": 19,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d682f1a2",
+      "sessions": 47,
+      "selectedChars": [
+        12972,
+        25865,
+        33592,
+        47519,
+        56404
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d7c942c3",
+      "sessions": 49,
+      "selectedChars": [
+        9691,
+        21598,
+        28497,
+        38789,
+        41772
+      ],
+      "ansRank": 1,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d851d5ba",
+      "sessions": 46,
+      "selectedChars": [
+        14312,
+        27737,
+        43868,
+        59605,
+        77154
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "d905b33f",
+      "sessions": 48,
+      "selectedChars": [
+        8635,
+        20974,
+        37162,
+        53730,
+        68413
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "dad224aa",
+      "sessions": 48,
+      "selectedChars": [
+        16266,
+        27445,
+        37359,
+        50166,
+        61537
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "db467c8c",
+      "sessions": 48,
+      "selectedChars": [
+        17596,
+        27924,
+        46415,
+        58705,
+        75469
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "dc439ea3",
+      "sessions": 47,
+      "selectedChars": [
+        4699,
+        20429,
+        36613,
+        54047,
+        71269
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "dccbc061",
+      "sessions": 49,
+      "selectedChars": [
+        22836,
+        33039,
+        41501,
+        53529,
+        63759
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "dcfa8644",
+      "sessions": 46,
+      "selectedChars": [
+        12775,
+        25155,
+        39513,
+        53321,
+        69407
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "dd2973ad",
+      "sessions": 49,
+      "selectedChars": [
+        12172,
+        29033,
+        38197,
+        50357,
+        68406
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "dfde3500",
+      "sessions": 47,
+      "selectedChars": [
+        5416,
+        22208,
+        36987,
+        52841,
+        70118
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e01b8e2f",
+      "sessions": 53,
+      "selectedChars": [
+        9347,
+        21244,
+        36806,
+        51071,
+        58808
+      ],
+      "ansRank": 9,
+      "tokRank": 9,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e25c3b8d",
+      "sessions": 48,
+      "selectedChars": [
+        11228,
+        24039,
+        39049,
+        41554,
+        47107
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e3038f8c",
+      "sessions": 45,
+      "selectedChars": [
+        14996,
+        31065,
+        50379,
+        59430,
+        67728
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": "numeric",
+      "recovered": true
+    },
+    {
+      "id": "e3fc4d6e",
+      "sessions": 53,
+      "selectedChars": [
+        4423,
+        21145,
+        32132,
+        40920,
+        49969
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e47becba",
+      "sessions": 53,
+      "selectedChars": [
+        12892,
+        30694,
+        45619,
+        56141,
+        69033
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e48988bc",
+      "sessions": 50,
+      "selectedChars": [
+        3854,
+        21266,
+        36288,
+        46943,
+        62219
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e493bb7c",
+      "sessions": 51,
+      "selectedChars": [
+        15375,
+        30376,
+        47374,
+        62982,
+        63360
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e4e14d04",
+      "sessions": 45,
+      "selectedChars": [
+        14003,
+        28946,
+        44918,
+        58296,
+        77304
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e56a43b9",
+      "sessions": 45,
+      "selectedChars": [
+        12121,
+        21503,
+        38057,
+        53061,
+        68472
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e5ba910e_abs",
+      "sessions": 48,
+      "selectedChars": [
+        9212,
+        23434,
+        30067,
+        41121,
+        56237
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e6041065",
+      "sessions": 45,
+      "selectedChars": [
+        10735,
+        25063,
+        42942,
+        59289,
+        75022
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e61a7584",
+      "sessions": 50,
+      "selectedChars": [
+        12671,
+        26225,
+        30441,
+        34176,
+        38293
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e66b632c",
+      "sessions": 47,
+      "selectedChars": [
+        12905,
+        26810,
+        38962,
+        58268,
+        77255
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e831120c",
+      "sessions": 47,
+      "selectedChars": [
+        10001,
+        20873,
+        38037,
+        49842,
+        61727
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e8a79c70",
+      "sessions": 44,
+      "selectedChars": [
+        10380,
+        24395,
+        33782,
+        46009,
+        64632
+      ],
+      "ansRank": 13,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e9327a54",
+      "sessions": 50,
+      "selectedChars": [
+        12096,
+        21486,
+        32228,
+        48890,
+        66624
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "e982271f",
+      "sessions": 54,
+      "selectedChars": [
+        22516,
+        25391,
+        33313,
+        46542,
+        58227
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "eac54adc",
+      "sessions": 46,
+      "selectedChars": [
+        17592,
+        27883,
+        39303,
+        51504,
+        63592
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "eac54add",
+      "sessions": 43,
+      "selectedChars": [
+        14321,
+        31018,
+        47842,
+        66053,
+        79104
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "eaca4986",
+      "sessions": 47,
+      "selectedChars": [
+        3279,
+        18156,
+        32673,
+        49181,
+        58114
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "eace081b",
+      "sessions": 47,
+      "selectedChars": [
+        15890,
+        28708,
+        42436,
+        58418,
+        70981
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ec81a493",
+      "sessions": 51,
+      "selectedChars": [
+        14656,
+        29667,
+        39546,
+        61705,
+        66845
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ed4ddc30",
+      "sessions": 46,
+      "selectedChars": [
+        16416,
+        31714,
+        45953,
+        59142,
+        72757
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "edced276",
+      "sessions": 46,
+      "selectedChars": [
+        13732,
+        26227,
+        44145,
+        49275,
+        60496
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "edced276_abs",
+      "sessions": 47,
+      "selectedChars": [
+        13732,
+        27141,
+        45256,
+        57243,
+        72031
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "eeda8a6d",
+      "sessions": 49,
+      "selectedChars": [
+        9199,
+        18953,
+        33574,
+        50412,
+        69678
+      ],
+      "ansRank": 7,
+      "tokRank": null,
+      "missClass": "numeric",
+      "recovered": false
+    },
+    {
+      "id": "eeda8a6d_abs",
+      "sessions": 49,
+      "selectedChars": [
+        14406,
+        25315,
+        34338,
+        48715,
+        63039
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ef66a6e5",
+      "sessions": 45,
+      "selectedChars": [
+        6279,
+        22534,
+        31214,
+        44191,
+        60134
+      ],
+      "ansRank": 4,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "ef9cf60a",
+      "sessions": 54,
+      "selectedChars": [
+        13796,
+        26147,
+        34999,
+        51241,
+        67823
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "efc3f7c2",
+      "sessions": 48,
+      "selectedChars": [
+        12460,
+        18828,
+        25049,
+        38243,
+        54485
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f0853d11",
+      "sessions": 46,
+      "selectedChars": [
+        15609,
+        33648,
+        49987,
+        68077,
+        73167
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f0e564bc",
+      "sessions": 50,
+      "selectedChars": [
+        16003,
+        34008,
+        48341,
+        60322,
+        76637
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f35224e0",
+      "sessions": 53,
+      "selectedChars": [
+        10042,
+        25502,
+        38826,
+        54557,
+        69000
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f4f1d8a4",
+      "sessions": 52,
+      "selectedChars": [
+        10837,
+        19965,
+        33591,
+        50565,
+        64560
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f4f1d8a4_abs",
+      "sessions": 50,
+      "selectedChars": [
+        14515,
+        23699,
+        34536,
+        46321,
+        56810
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f523d9fe",
+      "sessions": 50,
+      "selectedChars": [
+        4934,
+        17350,
+        33729,
+        51713,
+        64292
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f685340e",
+      "sessions": 41,
+      "selectedChars": [
+        10152,
+        21761,
+        38934,
+        56209,
+        72658
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f685340e_abs",
+      "sessions": 43,
+      "selectedChars": [
+        10152,
+        21761,
+        33918,
+        43027,
+        61132
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f8c5f88b",
+      "sessions": 46,
+      "selectedChars": [
+        13473,
+        28135,
+        42609,
+        60107,
+        67083
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "f9e8c073",
+      "sessions": 53,
+      "selectedChars": [
+        17321,
+        33433,
+        39658,
+        56052,
+        75710
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "faba32e5",
+      "sessions": 46,
+      "selectedChars": [
+        14251,
+        26295,
+        40581,
+        59678,
+        79518
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "fca70973",
+      "sessions": 45,
+      "selectedChars": [
+        13489,
+        26105,
+        40455,
+        51968,
+        64619
+      ],
+      "ansRank": 12,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "fca762bc",
+      "sessions": 42,
+      "selectedChars": [
+        18500,
+        21464,
+        34980,
+        51177,
+        67828
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "fea54f57",
+      "sessions": 50,
+      "selectedChars": [
+        6820,
+        23946,
+        36634,
+        50401,
+        60937
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_0a05b494",
+      "sessions": 45,
+      "selectedChars": [
+        16415,
+        31951,
+        49753,
+        64552,
+        73924
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_0b2f1d21",
+      "sessions": 53,
+      "selectedChars": [
+        15576,
+        32204,
+        45617,
+        60136,
+        70829
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_15e38248",
+      "sessions": 46,
+      "selectedChars": [
+        17991,
+        27923,
+        40046,
+        53743,
+        63543
+      ],
+      "ansRank": 3,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_18c2b244",
+      "sessions": 44,
+      "selectedChars": [
+        13553,
+        25305,
+        38247,
+        54617,
+        72833
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_1916e0ea",
+      "sessions": 56,
+      "selectedChars": [
+        12329,
+        30131,
+        42844,
+        56405,
+        65681
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_194be4b3",
+      "sessions": 44,
+      "selectedChars": [
+        17057,
+        30330,
+        35993,
+        42346,
+        48765
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": "truncated",
+      "recovered": true
+    },
+    {
+      "id": "gpt4_1a1dc16d",
+      "sessions": 46,
+      "selectedChars": [
+        16075,
+        30685,
+        46090,
+        63371,
+        79127
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_1d4ab0c9",
+      "sessions": 53,
+      "selectedChars": [
+        16547,
+        31924,
+        48666,
+        66312,
+        77305
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_1d80365e",
+      "sessions": 51,
+      "selectedChars": [
+        16476,
+        30915,
+        48856,
+        66680,
+        80750
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_1e4a8aeb",
+      "sessions": 48,
+      "selectedChars": [
+        15259,
+        28517,
+        44959,
+        56305,
+        69063
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_1e4a8aec",
+      "sessions": 50,
+      "selectedChars": [
+        12738,
+        29833,
+        35941,
+        52599,
+        68836
+      ],
+      "ansRank": 19,
+      "tokRank": 1,
+      "missClass": "truncated",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_213fd887",
+      "sessions": 45,
+      "selectedChars": [
+        17401,
+        35514,
+        51358,
+        64248,
+        73398
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_21adecb5",
+      "sessions": 52,
+      "selectedChars": [
+        22621,
+        29497,
+        46170,
+        66724,
+        81854
+      ],
+      "ansRank": 1,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2312f94c",
+      "sessions": 45,
+      "selectedChars": [
+        11767,
+        26090,
+        41822,
+        57857,
+        72974
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2487a7cb",
+      "sessions": 47,
+      "selectedChars": [
+        17208,
+        34077,
+        56733,
+        61628,
+        79470
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2655b836",
+      "sessions": 45,
+      "selectedChars": [
+        10164,
+        26853,
+        45696,
+        59194,
+        76119
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2ba83207",
+      "sessions": 53,
+      "selectedChars": [
+        13332,
+        25370,
+        38588,
+        49940,
+        57744
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2c50253f",
+      "sessions": 56,
+      "selectedChars": [
+        16298,
+        30442,
+        43687,
+        51599,
+        65678
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2d58bcd6",
+      "sessions": 46,
+      "selectedChars": [
+        16748,
+        28854,
+        46432,
+        56702,
+        72221
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2f56ae70",
+      "sessions": 45,
+      "selectedChars": [
+        9689,
+        28558,
+        41319,
+        57128,
+        65105
+      ],
+      "ansRank": 8,
+      "tokRank": 9,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2f584639",
+      "sessions": 45,
+      "selectedChars": [
+        10346,
+        22704,
+        35901,
+        48915,
+        64202
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2f8be40d",
+      "sessions": 46,
+      "selectedChars": [
+        17649,
+        35068,
+        54138,
+        72132,
+        79882
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_2f91af09",
+      "sessions": 53,
+      "selectedChars": [
+        19658,
+        36556,
+        51567,
+        67054,
+        81038
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_31ff4165",
+      "sessions": 42,
+      "selectedChars": [
+        15986,
+        31006,
+        49573,
+        63072,
+        80326
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_372c3eed",
+      "sessions": 45,
+      "selectedChars": [
+        19067,
+        31355,
+        48537,
+        62743,
+        77818
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_372c3eed_abs",
+      "sessions": 44,
+      "selectedChars": [
+        17182,
+        36249,
+        46586,
+        66046,
+        82066
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_385a5000",
+      "sessions": 51,
+      "selectedChars": [
+        12434,
+        24119,
+        32077,
+        42324,
+        56057
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_45189cb4",
+      "sessions": 45,
+      "selectedChars": [
+        18322,
+        29889,
+        38940,
+        53175,
+        59614
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_468eb063",
+      "sessions": 44,
+      "selectedChars": [
+        9768,
+        24831,
+        44276,
+        61103,
+        70627
+      ],
+      "ansRank": 12,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_468eb064",
+      "sessions": 48,
+      "selectedChars": [
+        15186,
+        27337,
+        45443,
+        52396,
+        68238
+      ],
+      "ansRank": 3,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_483dd43c",
+      "sessions": 52,
+      "selectedChars": [
+        15414,
+        28697,
+        43908,
+        50223,
+        64540
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_4929293a",
+      "sessions": 44,
+      "selectedChars": [
+        17121,
+        37634,
+        47676,
+        61031,
+        81415
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_4929293b",
+      "sessions": 48,
+      "selectedChars": [
+        12841,
+        28055,
+        38023,
+        51004,
+        60818
+      ],
+      "ansRank": 16,
+      "tokRank": 16,
+      "missClass": "unretGold",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_4cd9eba1",
+      "sessions": 45,
+      "selectedChars": [
+        17687,
+        35258,
+        55277,
+        69555,
+        76167
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_4edbafa2",
+      "sessions": 41,
+      "selectedChars": [
+        14336,
+        29695,
+        43571,
+        58507,
+        72298
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_4ef30696",
+      "sessions": 49,
+      "selectedChars": [
+        14544,
+        30623,
+        41057,
+        58119,
+        71568
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_4fc4f797",
+      "sessions": 45,
+      "selectedChars": [
+        11999,
+        23223,
+        43197,
+        58160,
+        74233
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_5438fa52",
+      "sessions": 50,
+      "selectedChars": [
+        16865,
+        27516,
+        37080,
+        56149,
+        71656
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_5501fe77",
+      "sessions": 45,
+      "selectedChars": [
+        14329,
+        30479,
+        47681,
+        65568,
+        73951
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_59149c77",
+      "sessions": 48,
+      "selectedChars": [
+        16444,
+        35327,
+        55571,
+        71226,
+        81310
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_59149c78",
+      "sessions": 51,
+      "selectedChars": [
+        15837,
+        32281,
+        48390,
+        60127,
+        75191
+      ],
+      "ansRank": 2,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_59c863d7",
+      "sessions": 47,
+      "selectedChars": [
+        10852,
+        28175,
+        39936,
+        47462,
+        63324
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": "truncated",
+      "recovered": true
+    },
+    {
+      "id": "gpt4_5dcc0aab",
+      "sessions": 50,
+      "selectedChars": [
+        9782,
+        24495,
+        34028,
+        48396,
+        64985
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_61e13b3c",
+      "sessions": 48,
+      "selectedChars": [
+        14675,
+        28690,
+        42675,
+        58231,
+        73516
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_65aabe59",
+      "sessions": 42,
+      "selectedChars": [
+        14019,
+        27040,
+        44313,
+        57319,
+        72471
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_68e94287",
+      "sessions": 50,
+      "selectedChars": [
+        13731,
+        26157,
+        36089,
+        50748,
+        60662
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_68e94288",
+      "sessions": 44,
+      "selectedChars": [
+        20005,
+        34067,
+        48726,
+        66932,
+        82356
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_6dc9b45b",
+      "sessions": 48,
+      "selectedChars": [
+        23745,
+        27604,
+        30962,
+        42537,
+        58483
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_6ed717ea",
+      "sessions": 46,
+      "selectedChars": [
+        14853,
+        30746,
+        47892,
+        60192,
+        72320
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_70e84552",
+      "sessions": 48,
+      "selectedChars": [
+        16058,
+        28241,
+        42938,
+        59632,
+        73601
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_70e84552_abs",
+      "sessions": 50,
+      "selectedChars": [
+        18301,
+        34359,
+        43857,
+        57336,
+        75411
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_731e37d7",
+      "sessions": 48,
+      "selectedChars": [
+        12943,
+        23245,
+        39672,
+        50769,
+        58068
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": "numeric",
+      "recovered": true
+    },
+    {
+      "id": "gpt4_74aed68e",
+      "sessions": 45,
+      "selectedChars": [
+        17524,
+        32264,
+        45641,
+        63126,
+        76076
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_76048e76",
+      "sessions": 43,
+      "selectedChars": [
+        12460,
+        25354,
+        40193,
+        58806,
+        72394
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_78cf46a3",
+      "sessions": 49,
+      "selectedChars": [
+        17943,
+        29281,
+        40475,
+        51609,
+        58854
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_7a0daae1",
+      "sessions": 61,
+      "selectedChars": [
+        16221,
+        31584,
+        47923,
+        64658,
+        68966
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_7abb270c",
+      "sessions": 48,
+      "selectedChars": [
+        9843,
+        19711,
+        31003,
+        47752,
+        63573
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_7bc6cf22",
+      "sessions": 48,
+      "selectedChars": [
+        21537,
+        36051,
+        49445,
+        66340,
+        81127
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_7ca326fa",
+      "sessions": 54,
+      "selectedChars": [
+        10580,
+        21217,
+        34460,
+        46981,
+        62676
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_7ddcf75f",
+      "sessions": 47,
+      "selectedChars": [
+        15425,
+        29131,
+        45403,
+        54045,
+        68229
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_7de946e7",
+      "sessions": 49,
+      "selectedChars": [
+        13588,
+        25590,
+        43955,
+        52438,
+        67697
+      ],
+      "ansRank": 1,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_7f6b06db",
+      "sessions": 52,
+      "selectedChars": [
+        13805,
+        26779,
+        46004,
+        50777,
+        64655
+      ],
+      "ansRank": 7,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_7fce9456",
+      "sessions": 44,
+      "selectedChars": [
+        16203,
+        30208,
+        47524,
+        65365,
+        73165
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": "truncated",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_8279ba02",
+      "sessions": 47,
+      "selectedChars": [
+        16001,
+        27359,
+        40802,
+        55494,
+        70287
+      ],
+      "ansRank": 4,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_8279ba03",
+      "sessions": 43,
+      "selectedChars": [
+        13088,
+        26841,
+        40077,
+        55928,
+        74190
+      ],
+      "ansRank": 33,
+      "tokRank": 33,
+      "missClass": "unretGold",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_85da3956",
+      "sessions": 53,
+      "selectedChars": [
+        10221,
+        16453,
+        28749,
+        38624,
+        51159
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_88806d6e",
+      "sessions": 49,
+      "selectedChars": [
+        6584,
+        19226,
+        30890,
+        42651,
+        58623
+      ],
+      "ansRank": 2,
+      "tokRank": 4,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_8c8961ae",
+      "sessions": 50,
+      "selectedChars": [
+        15118,
+        29533,
+        42162,
+        58918,
+        70512
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_8e165409",
+      "sessions": 47,
+      "selectedChars": [
+        15063,
+        27560,
+        36960,
+        56443,
+        71852
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_93159ced",
+      "sessions": 42,
+      "selectedChars": [
+        17491,
+        33398,
+        47984,
+        56809,
+        73256
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_93159ced_abs",
+      "sessions": 44,
+      "selectedChars": [
+        15975,
+        31554,
+        41272,
+        53383,
+        70421
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_93f6379c",
+      "sessions": 42,
+      "selectedChars": [
+        19425,
+        36639,
+        55796,
+        65037,
+        81653
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_98f46fc6",
+      "sessions": 49,
+      "selectedChars": [
+        15403,
+        28092,
+        37673,
+        54384,
+        64451
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_9a159967",
+      "sessions": 46,
+      "selectedChars": [
+        8004,
+        20824,
+        34910,
+        38085,
+        55746
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_a1b77f9c",
+      "sessions": 49,
+      "selectedChars": [
+        15331,
+        39796,
+        58529,
+        74368,
+        89787
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_a2d1d1f6",
+      "sessions": 44,
+      "selectedChars": [
+        14185,
+        28675,
+        46407,
+        63539,
+        79194
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_a56e767c",
+      "sessions": 48,
+      "selectedChars": [
+        20387,
+        32591,
+        49674,
+        66200,
+        81620
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_ab202e7f",
+      "sessions": 46,
+      "selectedChars": [
+        13545,
+        26512,
+        42810,
+        59319,
+        72656
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": "truncated",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_af6db32f",
+      "sessions": 42,
+      "selectedChars": [
+        15884,
+        28921,
+        37961,
+        52946,
+        66320
+      ],
+      "ansRank": 19,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_b0863698",
+      "sessions": 42,
+      "selectedChars": [
+        17265,
+        33673,
+        47445,
+        65298,
+        71741
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_b4a80587",
+      "sessions": 47,
+      "selectedChars": [
+        14310,
+        32382,
+        45741,
+        57882,
+        74976
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_b5700ca0",
+      "sessions": 50,
+      "selectedChars": [
+        13623,
+        21610,
+        29449,
+        43472,
+        52182
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_b5700ca9",
+      "sessions": 52,
+      "selectedChars": [
+        13629,
+        28447,
+        45516,
+        59049,
+        63634
+      ],
+      "ansRank": 1,
+      "tokRank": 3,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_c27434e8",
+      "sessions": 51,
+      "selectedChars": [
+        16721,
+        31168,
+        45074,
+        49822,
+        59395
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_c27434e8_abs",
+      "sessions": 46,
+      "selectedChars": [
+        14447,
+        31168,
+        44578,
+        55097,
+        69231
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_cd90e484",
+      "sessions": 52,
+      "selectedChars": [
+        12366,
+        28830,
+        42918,
+        55655,
+        69594
+      ],
+      "ansRank": 1,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_d12ceb0e",
+      "sessions": 45,
+      "selectedChars": [
+        6778,
+        22399,
+        35377,
+        51500,
+        63050
+      ],
+      "ansRank": 2,
+      "tokRank": null,
+      "missClass": "numeric",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_d31cdae3",
+      "sessions": 50,
+      "selectedChars": [
+        11138,
+        25241,
+        44728,
+        59762,
+        70476
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_d6585ce8",
+      "sessions": 50,
+      "selectedChars": [
+        14755,
+        28739,
+        40728,
+        57590,
+        69428
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": "truncated",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_d6585ce9",
+      "sessions": 42,
+      "selectedChars": [
+        15906,
+        25304,
+        38815,
+        55677,
+        68843
+      ],
+      "ansRank": 1,
+      "tokRank": 8,
+      "missClass": "truncated",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_d84a3211",
+      "sessions": 48,
+      "selectedChars": [
+        16618,
+        27969,
+        40581,
+        52372,
+        64840
+      ],
+      "ansRank": 1,
+      "tokRank": null,
+      "missClass": "numeric",
+      "recovered": true
+    },
+    {
+      "id": "gpt4_d9af6064",
+      "sessions": 51,
+      "selectedChars": [
+        15449,
+        31617,
+        41006,
+        52628,
+        69884
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_e05b82a6",
+      "sessions": 46,
+      "selectedChars": [
+        13513,
+        25471,
+        40310,
+        57613,
+        69324
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_e061b84f",
+      "sessions": 46,
+      "selectedChars": [
+        17146,
+        26086,
+        36719,
+        49203,
+        61165
+      ],
+      "ansRank": 16,
+      "tokRank": 1,
+      "missClass": "truncated",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_e061b84g",
+      "sessions": 58,
+      "selectedChars": [
+        15452,
+        30463,
+        43215,
+        56183,
+        70784
+      ],
+      "ansRank": 8,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_e072b769",
+      "sessions": 45,
+      "selectedChars": [
+        12768,
+        27449,
+        43748,
+        61208,
+        78985
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_e414231e",
+      "sessions": 46,
+      "selectedChars": [
+        14077,
+        29701,
+        43117,
+        53267,
+        66946
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_e414231f",
+      "sessions": 46,
+      "selectedChars": [
+        14258,
+        28951,
+        38881,
+        46488,
+        62492
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_ec93e27f",
+      "sessions": 47,
+      "selectedChars": [
+        13785,
+        23408,
+        36337,
+        53446,
+        60166
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_f2262a51",
+      "sessions": 45,
+      "selectedChars": [
+        16091,
+        31921,
+        49196,
+        61710,
+        65647
+      ],
+      "ansRank": 31,
+      "tokRank": 1,
+      "missClass": "truncated",
+      "recovered": false
+    },
+    {
+      "id": "gpt4_f420262c",
+      "sessions": 47,
+      "selectedChars": [
+        12587,
+        25946,
+        34013,
+        47511,
+        65076
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_f420262d",
+      "sessions": 43,
+      "selectedChars": [
+        12508,
+        25914,
+        42299,
+        51817,
+        68671
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_f49edff3",
+      "sessions": 47,
+      "selectedChars": [
+        16109,
+        26999,
+        36062,
+        48864,
+        66713
+      ],
+      "ansRank": 2,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_fa19884c",
+      "sessions": 46,
+      "selectedChars": [
+        14339,
+        28302,
+        41846,
+        55779,
+        66676
+      ],
+      "ansRank": 1,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_fa19884d",
+      "sessions": 50,
+      "selectedChars": [
+        13955,
+        25282,
+        39524,
+        56676,
+        75292
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_fe651585",
+      "sessions": 48,
+      "selectedChars": [
+        13993,
+        33955,
+        49420,
+        63510,
+        79057
+      ],
+      "ansRank": 3,
+      "tokRank": 2,
+      "missClass": null,
+      "recovered": false
+    },
+    {
+      "id": "gpt4_fe651585_abs",
+      "sessions": 49,
+      "selectedChars": [
+        18491,
+        20895,
+        36360,
+        45428,
+        55804
+      ],
+      "ansRank": 3,
+      "tokRank": 1,
+      "missClass": null,
+      "recovered": false
+    }
+  ]
+}

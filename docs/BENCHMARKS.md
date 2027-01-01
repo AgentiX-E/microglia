@@ -5200,3 +5200,27 @@ Records `eval/results/poc-longmemeval-extract-pilot-r506.json`,
 `eval/fixtures/longmemeval-replicate-noise-r513.json`; replay
 `pnpm eval:longmemeval-48k-replicate -- --check --record poc-longmemeval-replicate-noise-r513`.
 
+### R514: a selective write-side index cannot both fit the CNY 6 ceiling and cover the 8 recoveries — retire (CNY 0)
+
+`prereg/R514-longmemeval-selective-index.md` fixed the two selectors, the token plan, the ceiling
+and the gate before the fixture was derived. The query-time selector ranks a task's sessions by
+distinct question content tokens present in the session text (ties by haystack order); the
+ingest-side selector keeps sessions over the 1,600-character window.
+
+- **Price.** k = 1: 500 calls, CNY 2.4514 planning / CNY 1.7965 anchor; k = 2: 1,000 calls, CNY
+  4.9241 / 3.5930; k = 3: 1,500 calls, CNY 7.4266 (over the ceiling); k = 4: CNY 9.9149; k = 5: CNY
+  12.3491. The ceiling leaves k = 1 and k = 2 only.
+- **Coverage.** Answer-session recall is 367/500 (73.4%) at k = 1, 409 (81.8%) at k = 2, 428
+  (85.6%) at k = 3, 445 (89.0%) at k = 4, 454 (90.8%) at k = 5. Of the 22 misses the top k covers
+  15, 17, 17, 18, 18; of the 8 R506 recoveries it covers 6, 6, 6, 7, 7. Covering all 8 needs
+  **k = 30** — 15,000 calls, anchor CNY 53.8950 — because one numeric recovery's answer session
+  ranks 30th.
+- **Ingest side.** 22,933 of 23,854 sessions (96.1%) exceed the 1,600-character window: CNY
+  94.2366 planning / CNY 82.3983 anchor (15.7x the ceiling). Length selects nothing.
+- **Verdict.** `outcome` retire, `bestAffordableK` 1 with 6 recoveries (1.20 pp) against the
+  8-recovery (1.6 pp) gate, `dispatchRecommended` false.
+
+Record `eval/results/poc-longmemeval-selective-index-r514.json`, fixture
+`eval/fixtures/longmemeval-selective-index-r514.json`, registration
+`prereg/R514-longmemeval-selective-index.md`, replay
+`pnpm eval:longmemeval-selective-index -- --check --record poc-longmemeval-selective-index-r514`.

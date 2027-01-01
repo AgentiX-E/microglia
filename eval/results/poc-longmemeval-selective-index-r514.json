@@ -1,0 +1,167 @@
+{
+  "schema": "microglia.longmemeval-selective-index/1",
+  "metric": "longmemeval-selective-index@query-time-top-k@zero-call/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-selective-index-r514.json",
+    "sha256": "19156d3fde04fb5224d21d5465824eff79579f041106c8dc2078d600be0f0d89"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "locusPath": "eval/fixtures/longmemeval-fact-locus.json",
+    "locusSha256": "e91275729bf4958ee93b2250858948b5e26483bf3879241f938a3c774b8b2e3c",
+    "pilotPath": "eval/results/poc-longmemeval-extract-pilot-r506.json",
+    "pilotSha256": "f7feca14fc1c49605b5c50111341368540e21b0b9272bc9e09fd465ea1e25e48"
+  },
+  "anchor": {
+    "pilotRecord": "eval/results/poc-longmemeval-extract-pilot-r506.json",
+    "extractionCalls": 1006,
+    "extractionCny": 3.6142,
+    "unitCny": 0.003593,
+    "meanPromptTokens": 2761,
+    "meanCompletionTokens": 141
+  },
+  "ingest": {
+    "selector": "over-window-sessions",
+    "calls": 22933,
+    "chars": 244083004,
+    "promptTokens": 63772711,
+    "outputTokens": 5870848,
+    "planningCny": 94.2366,
+    "anchorCny": 82.3983,
+    "fitsCeiling": false,
+    "shareOfSessions": 0.9614
+  },
+  "topK": [
+    {
+      "k": 1,
+      "calls": 500,
+      "chars": 6791165,
+      "promptTokens": 1757792,
+      "outputTokens": 128000,
+      "planningCny": 2.4514,
+      "anchorCny": 1.7965,
+      "fitsCeiling": true,
+      "ansRecall": 367,
+      "ansRecallPp": 73.4,
+      "tokRecall": 301,
+      "tokRecallPp": 60.2,
+      "missCovered": 15,
+      "recoveredCovered": 6,
+      "projectedPp": 1.2,
+      "meetsGate": false
+    },
+    {
+      "k": 2,
+      "calls": 1000,
+      "chars": 13661299,
+      "promptTokens": 3535325,
+      "outputTokens": 256000,
+      "planningCny": 4.9241,
+      "anchorCny": 3.593,
+      "fitsCeiling": true,
+      "ansRecall": 409,
+      "ansRecallPp": 81.8,
+      "tokRecall": 341,
+      "tokRecallPp": 68.2,
+      "missCovered": 17,
+      "recoveredCovered": 6,
+      "projectedPp": 1.2,
+      "meetsGate": false
+    },
+    {
+      "k": 3,
+      "calls": 1500,
+      "chars": 20641826,
+      "promptTokens": 5340457,
+      "outputTokens": 384000,
+      "planningCny": 7.4266,
+      "anchorCny": 5.3895,
+      "fitsCeiling": false,
+      "ansRecall": 428,
+      "ansRecallPp": 85.6,
+      "tokRecall": 354,
+      "tokRecallPp": 70.8,
+      "missCovered": 17,
+      "recoveredCovered": 6,
+      "projectedPp": 1.2,
+      "meetsGate": false
+    },
+    {
+      "k": 4,
+      "calls": 2000,
+      "chars": 27570021,
+      "promptTokens": 7132506,
+      "outputTokens": 512000,
+      "planningCny": 9.9149,
+      "anchorCny": 7.186,
+      "fitsCeiling": false,
+      "ansRecall": 445,
+      "ansRecallPp": 89,
+      "tokRecall": 360,
+      "tokRecallPp": 72,
+      "missCovered": 18,
+      "recoveredCovered": 7,
+      "projectedPp": 1.4,
+      "meetsGate": false
+    },
+    {
+      "k": 5,
+      "calls": 2500,
+      "chars": 34297298,
+      "promptTokens": 8874325,
+      "outputTokens": 640000,
+      "planningCny": 12.3491,
+      "anchorCny": 8.9825,
+      "fitsCeiling": false,
+      "ansRecall": 454,
+      "ansRecallPp": 90.8,
+      "tokRecall": 362,
+      "tokRecallPp": 72.4,
+      "missCovered": 18,
+      "recoveredCovered": 7,
+      "projectedPp": 1.4,
+      "meetsGate": false
+    }
+  ],
+  "gates": {
+    "armCeilingCny": 6,
+    "recoveryGate": 8,
+    "taskPp": 0.2
+  },
+  "verdict": {
+    "armCeilingCny": 6,
+    "recoveryGate": 8,
+    "gatePp": 1.6,
+    "bestAffordableK": 1,
+    "bestAffordableRecovered": 6,
+    "bestAffordablePp": 1.2,
+    "maxRecoveredInTable": 7,
+    "gateK": 30,
+    "gateKCalls": 15000,
+    "gateKAnchorCny": 53.895,
+    "affordableMeetsGate": false,
+    "ingestFitsCeiling": false,
+    "outcome": "retire",
+    "dispatchRecommended": false,
+    "reason": "best affordable top-k is k=1 at CNY 2.4514 (anchor 1.7965), covering 6 of the 8 recoveries (1.2000000000000002 pp against a 8-task gate); the table reaches 7 recoveries at k=5 and reaches 8 only at k=30 (15000 calls, anchor CNY 53.8950); the ingest over-window selector keeps 96.1% of sessions at CNY 94.2366 (fits false); outset retire"
+  },
+  "limitations": [
+    "No answer is generated, no extractor is called and no accuracy is measured: every figure is a rank, a count, a token planning floor or a rate-card price.",
+    "The query-time selector is a lexical rank over question content tokens and raw session text; a different selector (embeddings, a reranker, recency ties) could rank differently and is not priced here.",
+    "Ties on equal lexical scores are broken by haystack order, which fixes one deterministic rank per task; a tie-break on recency could move a few sessions across the k boundary.",
+    "A covered recovery is an upper bound: it assumes the R506 extractor recovers the task from the kept sessions alone, and it ignores any loss an added note pack could cause on the 440 tasks the claimed arm answers right.",
+    "Session raw text is the message contents joined by newline, without the lane intake date prefix; character counts and prompt tokens are planning floors at four characters per token plus 120 tokens per call and 256 output tokens per call.",
+    "The measured anchor prices every extraction call at the R506 unit cost (CNY 0.003593), which was measured on the 22 coverage misses rather than on 500 tasks, and ignores prefix-cache hits.",
+    "The ingest-side selector keeps every session over the 1,600-character window regardless of content; its price is reported, its coverage is not modelled.",
+    "The ledger never authorises a purchase: dispatchRecommended is always false and no paid arm is registered by it."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}
