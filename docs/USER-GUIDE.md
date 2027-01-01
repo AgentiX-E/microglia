@@ -14359,3 +14359,30 @@ gate, 91.8% if all 19 comprehension misses recovered. `outcome` `proceed`, `reco
 `decompose-then-answer`, `dispatchRecommended` false. Where to look:
 `eval/results/poc-longmemeval-reader-pricing-r516.json`,
 `prereg/R516-longmemeval-reader-pricing.md`.
+
+## 69. Does the priced decompose-then-answer reader pay on the full split? (R517, paid pilot, CNY 5.9033)
+
+R516 priced a two-pass reader at CNY 4.3917 per 500 tasks: a 384-token evidence plan over the pack,
+then an answer from the plan and the question alone in at most 512 tokens. R517 bought it once on
+all 500 tasks, off-peak (dispatched 10:00:35Z, run 53122717549, success 10:28:49Z), under the CNY 6
+and 1,600-call ceilings.
+
+| what | value |
+|---|---|
+| tasks dispatched | **443 of 500** (stopped by the cost ceiling) |
+| calls | 1,304 = 443 plans + 443 answers + 418 judges |
+| spend | **CNY 5.9033** (USD 0.8199), priced 4.3917 |
+| recovered / lost / net | **5 / 36 / -31** (-6.20 pp) |
+| accuracy on the 443 | 73.60% against the baseline's 79.80% |
+| parse failures | **25 of 443** answers empty at the 512-token cap (36 at the cap) |
+| gates | `ceilingRespected` true, `planComplete` false, `judgeComplete` true, `promptsHashed` true, `targetsMatched` false, `parseGuard` false |
+| outcome | `incomplete` (a ceiling cut the run) |
+
+Two findings matter beyond the headline. First, the plan is lossy: even among the 418 answers that
+parsed, the reader net **-11** (5 recovered, 16 lost), so the frontier stays at the 48k arm's 440/500
+= 88.0%. Second, **the pricing model assumed a cache share that a new prompt cannot keep**: the plan
+prompt opens with a new instruction, drew **0 cached tokens** of 4,709,022 prompt tokens while the
+R500 answer prompt drew 64.97% cached, so the measured cost is **0.013326 per task** (6.663 projected
+to 500, 2.22x the CNY 2.9952 baseline) and the plan call alone was 91.8% of the bill. Where to look:
+`eval/results/poc-longmemeval-decompose-r517.json`,
+`prereg/R517-longmemeval-decompose-pilot.md`.

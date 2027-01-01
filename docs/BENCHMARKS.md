@@ -5280,3 +5280,34 @@ Record `eval/results/poc-longmemeval-reader-pricing-r516.json`, fixture
 `eval/fixtures/longmemeval-reader-pricing-r516.json`, registration
 `prereg/R516-longmemeval-reader-pricing.md`, replay
 `pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516`.
+
+### R517: the decompose-then-answer reader is refuted on both cost and accuracy — stopped at 443/500 tasks (CNY 5.9033 spent)
+
+`prereg/R517-longmemeval-decompose-pilot.md` registered the one reader candidate R516 priced inside the
+CNY 6 ceiling: a 384-token evidence plan over the pack, then an answer from the plan and the question
+alone in at most 512 tokens, judged by the official judge prompt. The run was dispatched off-peak at
+10:00:35Z (run 53122717549) and completed `success` at 10:28:49Z.
+
+- **Stopped by the cost ceiling.** 443 of 500 tasks before the CNY 6 ceiling: 1,304 calls (443 plans,
+  443 answers, 418 judges), 4,900,145 prompt tokens of which 640 cached, 141,562 completion tokens,
+  **CNY 5.9033** (USD 0.8199). `planComplete` false, `targetsMatched` false.
+- **The reader lost more than it recovered.** Recovered 5, lost 36, **net -31** (368/443 = 73.60%
+  against the baseline's 399/443 = 79.80%, **-6.20 pp**). Excluding the 25 parse failures, the 418
+  parsed answers still net **-11** (5 recovered, 16 lost).
+- **The answer cap truncated a quarter of the losses.** 25 of 443 answers trimmed to nothing with
+  completionTokens at exactly 512, 36 answers ended at 512 in all; 30 of 443 plans ended at the 384
+  cap; no plan was empty. `parseGuard` false against a tolerance of one.
+- **The cost model was refuted.** R516 priced CNY 4.3917 per 500 tasks (0.008783 per task) assuming
+  the R500 answer call's cache share. The plan prompt opens with a new instruction, so it drew **0
+  cached tokens** across 4,709,022 prompt tokens while the R500 answer prompt drew 64.97% cached; the
+  measured rate is **0.013326 per task**, **6.663** projected to 500 tasks and **2.22x** the CNY
+  2.9952 baseline. The plan call alone cost CNY 5.42 of the 5.90.
+- **Verdict.** `outcome` `incomplete` with `ceilingRespected` true, `judgeComplete` true,
+  `promptsHashed` true; the mechanism is retired at these caps and the frontier stays at the R500 48k
+  arm (440/500 = 88.0%).
+
+Record `eval/results/poc-longmemeval-decompose-r517.json`, targets fixture
+`eval/fixtures/longmemeval-decompose-targets-r517.json`, registration
+`prereg/R517-longmemeval-decompose-pilot.md`, replay
+`pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517`.
+

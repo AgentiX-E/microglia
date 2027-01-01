@@ -2356,6 +2356,22 @@ gate), the only candidate that fits the ceiling, with CNY 1.6083 of headroom. Th
 `prereg/R516-longmemeval-reader-pricing.md`, replay
 `pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516`.
 
+**Does the priced decompose-then-answer reader pay on the full split? (R517, paid pilot, CNY 5.9033 spent).**
+No. The pilot ran off-peak (dispatched 10:00:35Z, success 10:28:49Z) and the CNY 6 ceiling stopped it
+after **443 of 500 tasks** at **CNY 5.9033** (1,304 calls: 443 plans, 443 answers, 418 judges).
+Against the R500 baseline it **recovered 5 and lost 36, net -31** (368/443 = 73.60% against 399/443 =
+79.80%, **-6.20 pp**); even on the 418 answered that parsed, net is **-11** (5 recovered, 16 lost).
+**25 of 443 answers came back empty at the 512-token cap** (36 hit the cap at all, 30 of 443 plans hit
+the 384 cap, no plan was empty), so `parseGuard` is false. Gates: `ceilingRespected` true,
+`planComplete` false, `judgeComplete` true, `promptsHashed` true, `targetsMatched` false; `outcome`
+`incomplete`. The priced CNY 4.3917 for 500 tasks (0.008783 per task) is refuted too: the run spent
+**0.013326 per task**, **6.663 projected to 500** and **2.22x** the CNY 2.9952 baseline, because the
+plan prompt's new instruction prefix drew **0 cached tokens** of 4,709,022 prompt tokens while the R500
+answer prompt drew 64.97% cached; the plan call alone took 91.8% of the bill. Record
+`eval/results/poc-longmemeval-decompose-r517.json`, registration
+`prereg/R517-longmemeval-decompose-pilot.md`, replay
+`pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517`.
+
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,
 lexical search and pack rendering for six configurations over the 500 released tasks, the claimed
