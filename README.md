@@ -2370,7 +2370,7 @@ plan prompt's new instruction prefix drew **0 cached tokens** of 4,709,022 promp
 answer prompt drew 64.97% cached; the plan call alone took 91.8% of the bill. Record
 `eval/results/poc-longmemeval-decompose-r517.json`, registration
 `prereg/R517-longmemeval-decompose-pilot.md`, replay
-`pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517`.
+`pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517 --fixture <dir holding longmemeval-full.json>`.
 
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,

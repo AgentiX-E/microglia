@@ -1763,10 +1763,17 @@ jobs:
           pnpm eval:longmemeval-selective-index -- --check --record poc-longmemeval-selective-index-r514
           pnpm eval:longmemeval-comprehension-anatomy -- --check --record poc-longmemeval-comprehension-anatomy-r515
           pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516
-          pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517
           pnpm eval:longmemeval-residual-ledger -- --check --record poc-longmemeval-residual-ledger-r502
           pnpm eval:longmemeval-rehearsal-pair -- --check --record poc-longmemeval-rehearsal-pair-r503
           pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490
+
+      # R517's replay re-ingests the released sessions to rebuild every pack, so it needs the
+      # full LongMemEval-S fixture; the chain's other readings replay from committed fixtures.
+      - name: Replay the R517 decompose pilot against the released LongMemEval-S fixture
+        run: |
+          set -euo pipefail
+          pnpm eval:lane-full-fixtures -- --lanes longmemeval-s --out-dir "$RUNNER_TEMP/full-fixtures"
+          pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517 --fixture "$RUNNER_TEMP/full-fixtures"
 
       - name: CPU scale and latency
         run: pnpm eval:scale

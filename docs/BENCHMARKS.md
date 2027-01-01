@@ -5309,5 +5309,5 @@ alone in at most 512 tokens, judged by the official judge prompt. The run was di
 Record `eval/results/poc-longmemeval-decompose-r517.json`, targets fixture
 `eval/fixtures/longmemeval-decompose-targets-r517.json`, registration
 `prereg/R517-longmemeval-decompose-pilot.md`, replay
-`pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517`.
+`pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517 --fixture <dir holding longmemeval-full.json>`.
 
