@@ -14243,3 +14243,19 @@ read-form selection over this family cannot reach 95 pp: the remaining levers ch
 (R506) or how a task is decided (R508). Where to look:
 `eval/results/poc-longmemeval-consensus-floor-r509.json`,
 `prereg/R509-longmemeval-consensus-floor.md`.
+
+## 63. Which R502 candidates still have targets above the family floor? (R510, zero-call, CNY 0)
+
+Re-applying the three R502 target predicates to the R509 family fixture splits every candidate's
+ceiling into structural targets (solved by no committed arm) and flippable targets (a sibling read
+form already solves them):
+
+| candidate | side | targets | structural | flippable | ceiling pp | incremental pp |
+|---|---|---:|---:|---:|---:|---:|
+| `read-rehearsal` | read | 29 | 20 | 9 | 5.80 | **4.00** |
+| `write-fact-index` | write | 22 | 20 | 2 | 4.40 | **4.00** |
+| `abstention-policy` | read | 9 | 4 | 5 | 1.80 | **0.80** |
+
+`abstention-policy` fails the 8-structural-target gate: a perfect self-check can add at most 0.80 pp
+over the 91.20 pp family oracle. `dispatchRecommended` is false. Where to look:
+`eval/results/poc-longmemeval-floor-overlap-r510.json`, `prereg/R510-longmemeval-floor-overlap.md`.

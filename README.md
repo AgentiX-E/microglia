@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 352 | 164,155 | 63, each with a written reason |
+| `eval` | 353 | 164,392 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2259,6 +2259,18 @@ unreachable, which is why the next levers must change what is written or how a t
 `eval/fixtures/longmemeval-consensus-floor.json`, registration
 `prereg/R509-longmemeval-consensus-floor.md`, replay
 `pnpm eval:longmemeval-consensus-floor -- --check --record poc-longmemeval-consensus-floor-r509`.
+
+**How much of each R502 candidate still has targets above the family floor? (R510, zero-call ledger, CNY 0).**
+Re-applying the three R502 target predicates to the R509 family fixture splits every candidate's
+ceiling into a structural part (solved by no arm) and a flippable part (a sibling read form already
+solves it). `read-rehearsal` carries 20 structural of 29 targets (4.00 pp incremental over the 91.20
+pp family oracle, 9 flippable); `write-fact-index` 20 structural of 22 (4.00 pp incremental, 2
+flippable); `abstention-policy` only **4 structural of 9** (0.80 pp incremental, 5 flippable) and so
+fails the 8-structural-target gate — even a perfect R508 self-check could add at most 0.80 pp over the
+family oracle. `dispatchRecommended` false. Record
+`eval/results/poc-longmemeval-floor-overlap-r510.json`, registration
+`prereg/R510-longmemeval-floor-overlap.md`, replay
+`pnpm eval:longmemeval-floor-overlap -- --check --record poc-longmemeval-floor-overlap-r510`.
 
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,

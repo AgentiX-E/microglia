@@ -5111,3 +5111,27 @@ Record `eval/results/poc-longmemeval-consensus-floor-r509.json`, fixture
 `eval/fixtures/longmemeval-consensus-floor.json`, registration
 `prereg/R509-longmemeval-consensus-floor.md`, replay
 `pnpm eval:longmemeval-consensus-floor -- --check --record poc-longmemeval-consensus-floor-r509`.
+
+### R510: which R502 candidates still have targets above the family floor? `read-rehearsal` 20 / `write-fact-index` 20 / `abstention-policy` 4 structural (CNY 0)
+
+`prereg/R510-longmemeval-floor-overlap.md` fixed the predicates and the 8-structural-target gate
+before the ledger was built. The record re-applies the three R502 target predicates to the committed
+R509 fixture (500 rows, fourteen-arm correctness vector, R502 class and reason), at zero calls.
+
+- **Structural vs flippable targets.** `read-rehearsal` targets 29 misses: **20 structural** (4.00 pp
+  incremental over the 91.20 pp family oracle) and 9 flippable. `write-fact-index` targets 22: **20
+  structural** (4.00 pp) and 2 flippable. `abstention-policy` targets 9: only **4 structural**
+  (0.80 pp) and 5 flippable.
+- **Verdict.** `segmentGate` 8; `bestIncremental` 20 tasks (4.00 pp) on `read-rehearsal`;
+  `anyIncrementalQualifies` true; `abstention-policy` fails the incremental gate; `dispatchRecommended`
+  false. A perfect read-side self-check (R508) can add at most 0.80 pp over the family oracle, not the
+  1.8 pp its ceiling against the claimed arm suggested.
+- **Reading.** Over half of the refusal candidate's targets are already solved by a sibling read form;
+  the two big candidates keep 4.00 pp each of targets no committed arm solves, so the next levers stay
+  the write-side extraction (R506) and a comprehension-side mechanism.
+- **Caveat.** The ceilings are task-count ceilings at 0.2 pp per task, not modelled recovery rates; a
+  flippable target says a sibling arm solves the task, not that the candidate mechanism can.
+
+Record `eval/results/poc-longmemeval-floor-overlap-r510.json`, registration
+`prereg/R510-longmemeval-floor-overlap.md`, replay
+`pnpm eval:longmemeval-floor-overlap -- --check --record poc-longmemeval-floor-overlap-r510`.

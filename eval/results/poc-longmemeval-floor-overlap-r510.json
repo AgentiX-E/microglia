@@ -1,0 +1,71 @@
+{
+  "schema": "microglia.longmemeval-floor-overlap/1",
+  "metric": "longmemeval-floor-overlap@candidate-incremental-ceiling@zero-call/1",
+  "source": {
+    "consensusFixture": "eval/fixtures/longmemeval-consensus-floor.json",
+    "consensusFixtureSha256": "97d06a136f192013bda256829994be29bc30eff35b21533d5b2d55ed0e03fd53",
+    "consensusRecord": "eval/results/poc-longmemeval-consensus-floor-r509.json",
+    "consensusRecordSha256": "16cd1080d2a04b62a96b758bd6c022bded309b60445e49c76c9fc8d1ef303872"
+  },
+  "dataset": {
+    "tasks": 500,
+    "arms": 14,
+    "claimedCorrect": 440,
+    "misses": 60,
+    "floor": 44,
+    "flippable": 16
+  },
+  "candidates": [
+    {
+      "id": "read-rehearsal",
+      "side": "read",
+      "extraCall": false,
+      "targeted": 29,
+      "structural": 20,
+      "flippable": 9,
+      "ceilingPp": 5.8,
+      "incrementalPp": 4,
+      "qualifies": true,
+      "incrementalQualifies": true
+    },
+    {
+      "id": "write-fact-index",
+      "side": "write",
+      "extraCall": true,
+      "targeted": 22,
+      "structural": 20,
+      "flippable": 2,
+      "ceilingPp": 4.4,
+      "incrementalPp": 4,
+      "qualifies": true,
+      "incrementalQualifies": true
+    },
+    {
+      "id": "abstention-policy",
+      "side": "read",
+      "extraCall": false,
+      "targeted": 9,
+      "structural": 4,
+      "flippable": 5,
+      "ceilingPp": 1.8,
+      "incrementalPp": 0.8,
+      "qualifies": true,
+      "incrementalQualifies": false
+    }
+  ],
+  "verdict": {
+    "segmentGate": 8,
+    "bestIncremental": 20,
+    "bestIncrementalPp": 4,
+    "anyIncrementalQualifies": true,
+    "dispatchRecommended": false,
+    "reason": "read-rehearsal 20 structural (4.00 pp incremental) and 9 flippable of 29 targets; write-fact-index 20 structural (4.00 pp incremental) and 2 flippable of 22 targets; abstention-policy 4 structural (0.80 pp incremental) and 5 flippable of 9 targets; best incremental ceiling is 20 tasks (4.00 pp) on read-rehearsal, abstention-policy fails the 8-structural-target gate"
+  },
+  "limitations": [
+    "the candidate targets are the R502 predicates re-applied to the R509 fixture; no gold text or model output is read here",
+    "structural and flippable are relative to the fourteen committed arms and to the claimed 48k arm misses",
+    "the ceilings are task-count ceilings at 0.2 pp per task, not modelled recovery probabilities",
+    "a flippable target says a sibling read form solves the task, not that the candidate mechanism can",
+    "zero calls are made and the ledger never authorises a dispatch: dispatchRecommended is always false"
+  ]
+}
