@@ -102,6 +102,7 @@
     "eval:longmemeval-write-index-feasibility": "tsx packages/microglia/src/eval/bin/longmemeval-write-index-feasibility.ts",
     "eval:longmemeval-extract-pilot": "tsx packages/microglia/src/eval/bin/longmemeval-extract-pilot.ts",
     "eval:longmemeval-abstention-signals": "tsx packages/microglia/src/eval/bin/longmemeval-abstention-signals.ts",
+    "eval:longmemeval-selfcheck-pilot": "tsx packages/microglia/src/eval/bin/longmemeval-selfcheck-pilot.ts",
     "eval:longmemeval-residual-ledger": "tsx packages/microglia/src/eval/bin/longmemeval-residual-ledger.ts",
     "eval:longmemeval-rehearsal-pair": "tsx packages/microglia/src/eval/bin/longmemeval-rehearsal-pair.ts",
     "eval:longmemeval-error-audit": "tsx packages/microglia/src/eval/bin/longmemeval-error-audit.ts",

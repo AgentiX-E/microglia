@@ -1,0 +1,310 @@
+{
+  "schema": "microglia.longmemeval-selfcheck-targets/1",
+  "source": {
+    "ledger": "eval/fixtures/longmemeval-residual-ledger.json",
+    "ledgerSha256": "c693c0a695c226f288c6ec80df955a524a71ef2ca846271eea1a1f388b9e8b7c",
+    "record": "poc-longmemeval-residual-ledger-r502"
+  },
+  "rows": [
+    {
+      "id": "0862e8bf_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "15745da0_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "bc8a6e93_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "19b5f2b3_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "29f2956b_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "f4f1d8a4_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "88432d0a_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "80ec1f4f_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "eeda8a6d_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "60bf93ed_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "edced276_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "gpt4_372c3eed_abs",
+      "reason": "abstention",
+      "target": true
+    },
+    {
+      "id": "8a2466db",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "06878be2",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "75832dbd",
+      "reason": "preference",
+      "target": true
+    },
+    {
+      "id": "0edc2aef",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "35a27287",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "32260d93",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "195a1a1b",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "afdc33df",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "caf03d32",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "54026fce",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "06f04340",
+      "reason": "preference",
+      "target": true
+    },
+    {
+      "id": "6b7dfb22",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "1a1907b4",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "09d032c9",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "38146c39",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "d24813b1",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "57f827a0",
+      "reason": "preference",
+      "target": true
+    },
+    {
+      "id": "95228167",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "505af2f5",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "75f70248",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "d6233ab6",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "1da05512",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "fca70973",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "b6025781",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "a89d7624",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "b0479f84",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "1d4e3b97",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "07b6f563",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "1c0ddc50",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "0a34ad58",
+      "reason": "preference",
+      "target": false
+    },
+    {
+      "id": "2311e44b_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "6456829e_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "e5ba910e_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "a96c20ee_abs",
+      "reason": "abstention",
+      "target": true
+    },
+    {
+      "id": "ba358f49_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "09ba9854_abs",
+      "reason": "abstention",
+      "target": true
+    },
+    {
+      "id": "gpt4_70e84552_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "gpt4_93159ced_abs",
+      "reason": "abstention",
+      "target": true
+    },
+    {
+      "id": "982b5123_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "c8090214_abs",
+      "reason": "abstention",
+      "target": true
+    },
+    {
+      "id": "gpt4_c27434e8_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "gpt4_fe651585_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "6aeb4375_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "031748ae_abs",
+      "reason": "abstention",
+      "target": true
+    },
+    {
+      "id": "2698e78f_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "2133c1b5_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "0ddfec37_abs",
+      "reason": "abstention",
+      "target": false
+    },
+    {
+      "id": "f685340e_abs",
+      "reason": "abstention",
+      "target": false
+    }
+  ]
+}
