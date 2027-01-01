@@ -262,7 +262,7 @@ describe('the ledger record', () => {
       structural: { byClass: { unscored: 1 }, byReason: { abstention: 1 } },
       flippable: { byClass: { truncated: 1 }, byReason: { answerable: 1 } },
     });
-    expect(record.arms).toEqual([
+    expect(record.family).toEqual([
       { id: 'sibling', arm: ARM_SOURCES[0]!.arm, correct: 2, accuracyPp: 40, missedUnion: 2, uniqueHits: 1 },
       {
         id: LME_CONSENSUS_CLAIMED,

@@ -108,7 +108,7 @@ export type ConsensusRecord = {
     readonly structural: ConsensusSplit;
     readonly flippable: ConsensusSplit;
   };
-  readonly arms: readonly ConsensusArmSummary[];
+  readonly family: readonly ConsensusArmSummary[];
   readonly verdict: {
     readonly floorGate: number;
     readonly flippableGate: number;
@@ -386,7 +386,7 @@ export function buildConsensusFloorRecord(fixture: ConsensusFixture): ConsensusR
       structural: splitOf(structuralRows),
       flippable: splitOf(flippableRows),
     },
-    arms: armsSummaries,
+    family: armsSummaries,
     verdict: {
       floorGate: LME_CONSENSUS_FLOOR_GATE,
       flippableGate: LME_CONSENSUS_FLIPPABLE_GATE,
@@ -435,7 +435,7 @@ export function consensusFloorLines(record: ConsensusRecord): string[] {
     `[longmemeval-consensus-floor] claimed misses=${String(claimed.misses)} structural=${String(claimed.structural)} flippable=${String(claimed.flippable)} (${claimed.flippablePp.toFixed(2)} pp) hitsSolvedByAll=${String(claimed.hitsSolvedByAll)}`,
     `[longmemeval-consensus-floor] structural byClass ${pairs(split.structural.byClass)} byReason ${pairs(split.structural.byReason)}`,
     `[longmemeval-consensus-floor] flippable byClass ${pairs(split.flippable.byClass)} byReason ${pairs(split.flippable.byReason)}`,
-    ...record.arms.map(
+    ...record.family.map(
       (arm) =>
         `[longmemeval-consensus-floor] arm ${arm.id} correct=${String(arm.correct)} accuracyPp=${arm.accuracyPp.toFixed(2)} missedUnion=${String(arm.missedUnion)} uniqueHits=${String(arm.uniqueHits)}`,
     ),

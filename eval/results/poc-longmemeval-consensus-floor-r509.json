@@ -207,7 +207,7 @@
       }
     }
   },
-  "arms": [
+  "family": [
     {
       "id": "polarity-validity-r410",
       "arm": "cortex-notes-window-stem-time-polarity-validity",
