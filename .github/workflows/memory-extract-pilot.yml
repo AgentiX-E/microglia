@@ -1,0 +1,146 @@
+name: memory-extract-pilot
+
+# R506: the write-side fact index pilot on the 22 coverage misses of the claimed 48k arm.
+#
+# The dispatch is bounded twice before it starts: `ceiling_calls` caps HTTP attempts in the client
+# and `ceiling_cny` caps spend with a peak-rate character bound checked before every call. It runs
+# only off-peak: `not_before` (HH:MM UTC) queues the job for the window with `eval:wait-band`, and
+# the deadline check keeps the job inside the job limit including the wait. The record is replayed
+# from its stored replies before upload, so the artefact that leaves this job is one whose notes,
+# pack, hashes, costs and verdict were recomputed.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Model id on the committed rate card (deepseek-flash or deepseek-v4-pro)'
+        required: false
+        default: 'deepseek-flash'
+      ceiling_calls:
+        description: 'Pre-registered HTTP-attempt ceiling (1,006 extractions + 22 answers + 22 judges = 1,050)'
+        required: false
+        default: '1150'
+      ceiling_cny:
+        description: 'Pre-registered CNY ceiling; a call whose peak-rate bound would overshoot it is refused'
+        required: false
+        default: '6'
+      deadline_min:
+        description: 'Wall-clock limit in minutes passed to the client as a deadline'
+        required: false
+        default: '100'
+      not_before:
+        description: 'Off-peak window to wait for, HH:MM UTC; empty runs immediately'
+        required: false
+        default: ''
+      record:
+        description: 'Record name written under eval/results and uploaded'
+        required: false
+        default: 'poc-longmemeval-extract-pilot-r506'
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    name: memory extract pilot - paid dispatch under ceiling
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Require the provider key before the first call
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+            echo "::error::DEEPSEEK_API_KEY is not configured for this repository"
+            exit 10
+          fi
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Say which band the dispatch was sent in
+        run: pnpm --silent eval:band
+
+      - name: Wait for the named off-peak window
+        id: wait
+        if: ${{ github.event.inputs.not_before != '' }}
+        env:
+          NOT_BEFORE: ${{ github.event.inputs.not_before }}
+        run: pnpm --silent eval:wait-band
+
+      - name: Require a deadline the job can honour
+        id: deadline
+        env:
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          WAIT_MIN: ${{ steps.wait.outputs.wait_min || '0' }}
+        run: |
+          set -euo pipefail
+          if [ "$DEADLINE_MIN" -gt 320 ]; then
+            echo "::error::deadline_min ${DEADLINE_MIN} cannot fit the job: the job limit is 350 minutes"
+            exit 1
+          fi
+          total=$((WAIT_MIN + DEADLINE_MIN + 25))
+          if [ "$total" -gt 350 ]; then
+            echo "::error::a wait of ${WAIT_MIN} minutes plus a deadline of ${DEADLINE_MIN} minutes plus 25 minutes of headroom exceeds the 350-minute job limit"
+            exit 1
+          fi
+          echo "timeout=$total" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare the full lane fixture
+        run: |
+          set -euo pipefail
+          pnpm eval:lane-full-fixtures -- --lanes longmemeval-s --out-dir "$RUNNER_TEMP/full-fixtures"
+
+      - name: Dispatch under the pre-registered ceiling
+        timeout-minutes: ${{ fromJSON(steps.deadline.outputs.timeout) }}
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MODEL: ${{ github.event.inputs.model }}
+          CEILING_CALLS: ${{ github.event.inputs.ceiling_calls }}
+          CEILING_CNY: ${{ github.event.inputs.ceiling_cny }}
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          RECORD: ${{ github.event.inputs.record }}
+          # Parsing the 256 MB released fixture and the record in one process needs more than the
+          # 4 GB default old-space limit; the runner has 16 GB.
+          NODE_OPTIONS: --max-old-space-size=10240
+        run: |
+          set -euo pipefail
+          pnpm eval:longmemeval-extract-pilot -- \
+            --write \
+            --record "$RECORD" \
+            --fixture "$RUNNER_TEMP/full-fixtures" \
+            --model "$MODEL" \
+            --ceiling-calls "$CEILING_CALLS" \
+            --ceiling-cny "$CEILING_CNY" \
+            --deadline-min "$DEADLINE_MIN"
+
+      - name: Replay the record from its stored replies
+        env:
+          RECORD: ${{ github.event.inputs.record }}
+          NODE_OPTIONS: --max-old-space-size=10240
+        run: |
+          set -euo pipefail
+          pnpm eval:longmemeval-extract-pilot -- \
+            --check \
+            --record "$RECORD" \
+            --fixture "$RUNNER_TEMP/full-fixtures"
+
+      - name: Upload the pilot record
+        uses: actions/upload-artifact@v4
+        with:
+          name: memory-extract-pilot
+          path: eval/results/${{ github.event.inputs.record }}.json

@@ -1053,7 +1053,7 @@ function hasUsage(usage: TokenUsage): boolean {
   return usage.promptTokens > 0 || usage.cachedTokens > 0 || usage.completionTokens > 0;
 }
 
-function turnOf(
+export function turnOf(
   before: BandedUsage,
   after: BandedUsage,
   reply: ChatReply,
@@ -1075,11 +1075,11 @@ function turnOf(
   };
 }
 
-function spentCny(client: LlmClient, model: string): number {
+export function spentCny(client: LlmClient, model: string): number {
   return billOf(client.usage, model).usd * CNY_PER_USD;
 }
 
-async function budgetedChat(
+export async function budgetedChat(
   client: LlmClient,
   prompt: string,
   maxTokens: number,
