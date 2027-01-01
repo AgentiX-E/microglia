@@ -14316,3 +14316,25 @@ the 8-recovery (1.6 pp) gate. The table reaches 8 only at k = 30 (15,000 calls, 
 over the 1,600-character window) keeps 22,933 of 23,854 sessions (96.1%) for CNY 94.2366. `outcome`
 retire. Where to look: `eval/results/poc-longmemeval-selective-index-r514.json`,
 `prereg/R514-longmemeval-selective-index.md`.
+
+## 67. Are the 19 comprehension misses a position, a size, or a reader failure? (R515, zero-call, CNY 0)
+
+R502 classified 60 misses of the claimed 48k arm into 19 comprehension, 22 coverage and 19 excluded.
+The coverage branch is closed (R506, R514 retire), so R515 asks what kind of failure the 19 are, from
+committed bytes only:
+
+| measure | result | gate |
+|---|---:|---|
+| gold bullet is bullet 1 | 15/19 (78.95%) | >= 70%: position ruled out |
+| minimum pack characters | 46,011 (max 47,909, median 47,429) | >= 32,000: long packs |
+| answer content tokens present | 51/51, 19/19 tasks | all present |
+| official answer occurs verbatim | 10/19 (52.63%) | <= 60%: composition required |
+| replies that refuse although evidence is present | 5/19 (26.32%) | >= 20%: refusals material |
+| still misses in the R512 replicate | 16/19 | >= 12: stable |
+
+Types split multi-session 8, temporal-reasoning 8, single-session-user 2, knowledge-update 1. All six
+gates hold, so `readerCeiling` is true: the evidence is at the head of a long pack, the answer is
+writable and the reader still refuses or reasons to a wrong value. The next lever is a stronger or
+decomposed reader (`reader-reasoning`), not retrieval; `dispatchRecommended` false. Where to look:
+`eval/results/poc-longmemeval-comprehension-anatomy-r515.json`,
+`prereg/R515-longmemeval-comprehension-anatomy.md`.

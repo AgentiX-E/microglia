@@ -1,0 +1,113 @@
+{
+  "schema": "microglia.longmemeval-comprehension-anatomy/1",
+  "metric": "longmemeval-comprehension-anatomy@head-visible-reader/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-comprehension-anatomy-r515.json",
+    "sha256": "a0c2ced028970702e2abc4fae154c295d77720956fc9fbfb22812da2aeadde5a"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "locusPath": "eval/fixtures/longmemeval-fact-locus.json",
+    "locusSha256": "e91275729bf4958ee93b2250858948b5e26483bf3879241f938a3c774b8b2e3c",
+    "treatmentPath": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+    "treatmentSha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729",
+    "replicatePath": "eval/results/poc-memory-lane-full-lme-window-budget48k-r512.json",
+    "replicateSha256": "c4232140efd0f713b211a45cdc8cbd4949052e0db37d8297f8761100bbdc3a59"
+  },
+  "arms": {
+    "treatment": {
+      "arm": "cortex-notes-window-stem-time-budget48k",
+      "record": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+      "sha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729",
+      "tasks": 500,
+      "correct": 440,
+      "accuracyPp": 88
+    },
+    "replicate": {
+      "arm": "cortex-notes-window-stem-time-budget48k",
+      "record": "eval/results/poc-memory-lane-full-lme-window-budget48k-r512.json",
+      "sha256": "c4232140efd0f713b211a45cdc8cbd4949052e0db37d8297f8761100bbdc3a59",
+      "tasks": 500,
+      "correct": 439,
+      "accuracyPp": 87.8
+    }
+  },
+  "population": {
+    "tasks": 500,
+    "misses": 60,
+    "comprehension": 19,
+    "coverage": 22,
+    "excluded": 19
+  },
+  "packs": {
+    "minChars": 46011,
+    "medianChars": 47429,
+    "meanChars": 47341.32,
+    "maxChars": 47909,
+    "minBullets": 16,
+    "medianBullets": 33,
+    "maxBullets": 43
+  },
+  "placement": {
+    "goldAtHead": 15,
+    "goldAtHeadSharePp": 78.95,
+    "goldTopTwo": 15,
+    "goldTail": 1,
+    "goldMissing": 0
+  },
+  "answer": {
+    "literal": 10,
+    "literalSharePp": 52.63,
+    "tokensComplete": 19,
+    "tokenTotal": 51,
+    "tokenPresent": 51
+  },
+  "behaviour": {
+    "refusal": 5,
+    "refusalSharePp": 26.32,
+    "replicateMiss": 16,
+    "replicateResolved": 3
+  },
+  "types": {
+    "single-session-user": 2,
+    "multi-session": 8,
+    "temporal-reasoning": 8,
+    "knowledge-update": 1
+  },
+  "gates": {
+    "headShareGatePp": 70,
+    "packFloorChars": 32000,
+    "literalShareGatePp": 60,
+    "refusalShareGatePp": 20,
+    "replicateMissGate": 12
+  },
+  "verdict": {
+    "headDominant": true,
+    "packsLong": true,
+    "tokensComplete": true,
+    "literalRare": true,
+    "refusalMaterial": true,
+    "replicateStable": true,
+    "readerCeiling": true,
+    "nextLever": "reader-reasoning",
+    "dispatchRecommended": false,
+    "reason": "19 comprehension misses of 60: gold at head 15/19 (78.95%), packs 46011-47909 chars (median 47429), answer tokens present 51/51, answer literal 10/19 (52.63%), refusal 5/19 (26.32%), replicate misses 16/19; readerCeiling true — next lever reader-reasoning; no paid arm dispatched"
+  },
+  "limitations": [
+    "No answer is generated and no accuracy is measured: every figure is re-derived from the two committed 48k records, the R493 locus fixture and the released full fixture, with the pack text never stored.",
+    "The population is the 19 R500 comprehension misses (gold tokens all present, answer wrong); the two coverage branches are priced in R506 and R514 and the excluded population is outside this ledger.",
+    "An answer is called writable when its content tokens are present in the pack; that is a presence test, not evidence that the text states the answer unambiguously.",
+    "The refusal class is a fixed regex over the reply text after stripping markdown asterisks and normalising the apostrophe; it identifies replies that claim the notes are silent, not every reply that hedges.",
+    "The replicate column is the R512 run of the same arm and packs; a flip on a single task is judge or generation noise inside the +/-2.2 pp band R511 measured, not a mechanism effect.",
+    "The ledger authorises no purchase: a reader-reasoning lever would change the answer model or add calls, neither of which is priced here."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

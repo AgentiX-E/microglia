@@ -5224,3 +5224,31 @@ Record `eval/results/poc-longmemeval-selective-index-r514.json`, fixture
 `eval/fixtures/longmemeval-selective-index-r514.json`, registration
 `prereg/R514-longmemeval-selective-index.md`, replay
 `pnpm eval:longmemeval-selective-index -- --check --record poc-longmemeval-selective-index-r514`.
+
+### R515: the 19 comprehension misses are a reader ceiling, not a placement or size failure (CNY 0)
+
+`prereg/R515-longmemeval-comprehension-anatomy.md` fixed the population (the 19 comprehension misses
+of the R500 48k arm), the six measures and the six gates before the fixture was derived. Every
+measure is re-derived from the committed R500 record, its byte-identical R512 replicate, the R493
+locus fixture and the released full fixture; no model or embedder is called and no pack text is
+stored.
+
+- **Pack shape.** Packs run 46,011 to 47,909 characters (mean 47,341.32, median 47,429) and 16 to 43
+  bullets (median 33), so all 19 sit in the long-pack regime with a 1,898-character spread.
+- **Placement.** The gold bullet is bullet 1 for 15 of 19 (78.95%) and in the top two for 15; one
+  sits in the back half and none is missing. `goldHead` clears the 70% gate: position does not
+  explain the misses.
+- **Answer writability.** All 51 answer content tokens (19/19 tasks) are present in their packs,
+  but only 10 of 19 answers (52.63%) occur verbatim — most gold answers require composition.
+- **Replies.** 5 of 19 replies (26.32%) match the fixed refusal pattern although every gold token is
+  present. Types: multi-session 8, temporal-reasoning 8, single-session-user 2, knowledge-update 1.
+- **Replicate.** 16 of 19 miss again in R512; the 3 flips sit inside the +/-2.2 pp replicate band
+  R511 measured.
+- **Verdict.** All six gates hold (`headDominant`, `packsLong`, `tokensComplete`, `literalRare`,
+  `refusalMaterial`, `replicateStable`), `readerCeiling` true, `nextLever` `reader-reasoning`,
+  `dispatchRecommended` false.
+
+Record `eval/results/poc-longmemeval-comprehension-anatomy-r515.json`, fixture
+`eval/fixtures/longmemeval-comprehension-anatomy-r515.json`, registration
+`prereg/R515-longmemeval-comprehension-anatomy.md`, replay
+`pnpm eval:longmemeval-comprehension-anatomy -- --check --record poc-longmemeval-comprehension-anatomy-r515`.

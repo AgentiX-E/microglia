@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 355 | 165,548 | 63, each with a written reason |
+| `eval` | 356 | 166,223 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2323,6 +2323,21 @@ k = 2. The ingest-side selector keeps every session over the 1,600-character win
 fixture `eval/fixtures/longmemeval-selective-index-r514.json`, registration
 `prereg/R514-longmemeval-selective-index.md`, replay
 `pnpm eval:longmemeval-selective-index -- --check --record poc-longmemeval-selective-index-r514`.
+
+**Are the 19 comprehension misses a position, a size, or a reader failure? (R515, zero-call ledger, CNY 0).**
+R502 left 19 of the 60 misses in the comprehension branch — every gold token present, answer still
+wrong — and neither R506 nor R514 can reach them from the write side. R515 measures their packs: the
+gold bullet is **bullet 1 for 15 of 19 (78.95%)** and in the top two for 15, while every pack holds
+**46,011 to 47,909 characters** (median 47,429; 16 to 43 bullets, median 33), so placement and pack
+size do not explain them. All 51 content tokens of the 19 official answers are present in their
+packs, but only **10 of 19 answers (52.63%) occur verbatim**, and **5 replies (26.32%) refuse** even
+though the evidence is present. **16 of 19 remain misses in the R512 replicate.** All six registered
+gates hold (`readerCeiling` true): the next lever is `reader-reasoning` (stronger answer model or
+decomposed arithmetic), not retrieval, and `dispatchRecommended` is false. Record
+`eval/results/poc-longmemeval-comprehension-anatomy-r515.json`, fixture
+`eval/fixtures/longmemeval-comprehension-anatomy-r515.json`, registration
+`prereg/R515-longmemeval-comprehension-anatomy.md`, replay
+`pnpm eval:longmemeval-comprehension-anatomy -- --check --record poc-longmemeval-comprehension-anatomy-r515`.
 
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,
