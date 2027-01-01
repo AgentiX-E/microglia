@@ -1,0 +1,276 @@
+{
+  "schema": "microglia.longmemeval-replicate-noise/1",
+  "metric": "longmemeval-replicate-noise@same-arm-replicate-band@zero-call/1",
+  "source": {
+    "fixture": "eval/fixtures/longmemeval-replicate-noise-r513.json",
+    "fixtureSha256": "f1b3fdc1538ed827459dd41cb53aecd28376b8f4674d9f28eb9e5500b7fe5777"
+  },
+  "dataset": {
+    "records": 8,
+    "tasks": 500,
+    "pairs": 4,
+    "ladderPairs": 2,
+    "minPromptMatched": 486
+  },
+  "replicates": [
+    {
+      "id": "budget32k",
+      "arm": "cortex-notes-window-stem-time-budget32k",
+      "a": "window-budget32k-r496",
+      "b": "window-budget32k-r500",
+      "costCny": {
+        "a": 3.0233,
+        "b": 1.0253
+      },
+      "all": {
+        "tasks": 500,
+        "promptMatched": 500,
+        "promptMismatched": 0,
+        "bothCorrect": 409,
+        "bothWrong": 68,
+        "aOnly": 6,
+        "bOnly": 17,
+        "discordant": 23,
+        "discordancePp": 4.6,
+        "netTasks": 11,
+        "netPp": 2.2,
+        "signTestP": 0.0347
+      },
+      "matched": {
+        "tasks": 500,
+        "promptMatched": 500,
+        "promptMismatched": 0,
+        "bothCorrect": 409,
+        "bothWrong": 68,
+        "aOnly": 6,
+        "bOnly": 17,
+        "discordant": 23,
+        "discordancePp": 4.6,
+        "netTasks": 11,
+        "netPp": 2.2,
+        "signTestP": 0.0347
+      }
+    },
+    {
+      "id": "polarity",
+      "arm": "cortex-notes-window-stem-time-polarity",
+      "a": "window-polarity-r395",
+      "b": "window-polarity-r486",
+      "costCny": {
+        "a": 2.8649,
+        "b": 2.515
+      },
+      "all": {
+        "tasks": 500,
+        "promptMatched": 486,
+        "promptMismatched": 14,
+        "bothCorrect": 386,
+        "bothWrong": 92,
+        "aOnly": 15,
+        "bOnly": 7,
+        "discordant": 22,
+        "discordancePp": 4.4,
+        "netTasks": -8,
+        "netPp": -1.6,
+        "signTestP": 0.1338
+      },
+      "matched": {
+        "tasks": 486,
+        "promptMatched": 486,
+        "promptMismatched": 0,
+        "bothCorrect": 373,
+        "bothWrong": 92,
+        "aOnly": 14,
+        "bOnly": 7,
+        "discordant": 21,
+        "discordancePp": 4.32,
+        "netTasks": -7,
+        "netPp": -1.44,
+        "signTestP": 0.1892
+      }
+    },
+    {
+      "id": "window",
+      "arm": "cortex-notes-window-stem-time",
+      "a": "window-r486",
+      "b": "window-r496",
+      "costCny": {
+        "a": 2.1665,
+        "b": 1.0512
+      },
+      "all": {
+        "tasks": 500,
+        "promptMatched": 500,
+        "promptMismatched": 0,
+        "bothCorrect": 385,
+        "bothWrong": 95,
+        "aOnly": 9,
+        "bOnly": 11,
+        "discordant": 20,
+        "discordancePp": 4,
+        "netTasks": 2,
+        "netPp": 0.4,
+        "signTestP": 0.8238
+      },
+      "matched": {
+        "tasks": 500,
+        "promptMatched": 500,
+        "promptMismatched": 0,
+        "bothCorrect": 385,
+        "bothWrong": 95,
+        "aOnly": 9,
+        "bOnly": 11,
+        "discordant": 20,
+        "discordancePp": 4,
+        "netTasks": 2,
+        "netPp": 0.4,
+        "signTestP": 0.8238
+      }
+    },
+    {
+      "id": "budget48k",
+      "arm": "cortex-notes-window-stem-time-budget48k",
+      "a": "window-budget48k-r500",
+      "b": "window-budget48k-r512",
+      "costCny": {
+        "a": 2.9952,
+        "b": 1.1369
+      },
+      "all": {
+        "tasks": 500,
+        "promptMatched": 500,
+        "promptMismatched": 0,
+        "bothCorrect": 431,
+        "bothWrong": 52,
+        "aOnly": 9,
+        "bOnly": 8,
+        "discordant": 17,
+        "discordancePp": 3.4,
+        "netTasks": -1,
+        "netPp": -0.2,
+        "signTestP": 1
+      },
+      "matched": {
+        "tasks": 500,
+        "promptMatched": 500,
+        "promptMismatched": 0,
+        "bothCorrect": 431,
+        "bothWrong": 52,
+        "aOnly": 9,
+        "bOnly": 8,
+        "discordant": 17,
+        "discordancePp": 3.4,
+        "netTasks": -1,
+        "netPp": -0.2,
+        "signTestP": 1
+      }
+    }
+  ],
+  "ladder": [
+    {
+      "id": "r496-budget32k",
+      "arm": "cortex-notes-window-stem-time -> cortex-notes-window-stem-time-budget32k",
+      "a": "window-r496",
+      "b": "window-budget32k-r496",
+      "costCny": {
+        "a": 1.0512,
+        "b": 3.0233
+      },
+      "all": {
+        "tasks": 500,
+        "promptMatched": 4,
+        "promptMismatched": 496,
+        "bothCorrect": 382,
+        "bothWrong": 71,
+        "aOnly": 14,
+        "bOnly": 33,
+        "discordant": 47,
+        "discordancePp": 9.4,
+        "netTasks": 19,
+        "netPp": 3.8,
+        "signTestP": 0.0079
+      },
+      "matched": {
+        "tasks": 4,
+        "promptMatched": 4,
+        "promptMismatched": 0,
+        "bothCorrect": 4,
+        "bothWrong": 0,
+        "aOnly": 0,
+        "bOnly": 0,
+        "discordant": 0,
+        "discordancePp": 0,
+        "netTasks": 0,
+        "netPp": 0,
+        "signTestP": 1
+      }
+    },
+    {
+      "id": "r500-budget48k",
+      "arm": "cortex-notes-window-stem-time-budget32k -> cortex-notes-window-stem-time-budget48k",
+      "a": "window-budget32k-r500",
+      "b": "window-budget48k-r500",
+      "costCny": {
+        "a": 1.0253,
+        "b": 2.9952
+      },
+      "all": {
+        "tasks": 500,
+        "promptMatched": 6,
+        "promptMismatched": 494,
+        "bothCorrect": 421,
+        "bothWrong": 55,
+        "aOnly": 5,
+        "bOnly": 19,
+        "discordant": 24,
+        "discordancePp": 4.8,
+        "netTasks": 14,
+        "netPp": 2.8,
+        "signTestP": 0.0066
+      },
+      "matched": {
+        "tasks": 6,
+        "promptMatched": 6,
+        "promptMismatched": 0,
+        "bothCorrect": 6,
+        "bothWrong": 0,
+        "aOnly": 0,
+        "bOnly": 0,
+        "discordant": 0,
+        "discordancePp": 0,
+        "netTasks": 0,
+        "netPp": 0,
+        "signTestP": 1
+      }
+    }
+  ],
+  "band": {
+    "tasks": 11,
+    "pp": 2.2,
+    "maxDiscordant": 23,
+    "maxDiscordantPp": 4.6
+  },
+  "references": {
+    "selfCheckGate": {
+      "tasks": 8,
+      "insideBand": true
+    },
+    "flippablePool": {
+      "tasks": 16,
+      "insideDiscordance": true,
+      "aboveBand": true
+    }
+  },
+  "verdict": {
+    "ladderOutsideBand": true,
+    "dispatchRecommended": false,
+    "reason": "two draws of one arm disagree on 17-23 of 500 tasks while their net drift stays within 11 tasks (2.20 pp); the claimed rungs (r496-budget32k 19 tasks, r500-budget48k 14 tasks) all sit outside that band; the 8-task self-check gate sits inside the band and the 16-task flippable pool sits inside the replicate discordance and above the band; a single draw cannot separate a mechanism of this size from provider nondeterminism and dispatchRecommended is false"
+  },
+  "limitations": [
+    "the band is the spread of three replicate pairs on one fixture, one model and one judge; it is an observed range, not a confidence interval",
+    "a prompt hash match proves the context was byte-identical; the answer text is never compared, so a verdict that flips is noise by construction",
+    "the polarity pair was re-run after the pack rendering changed, so its prompt-matched subset is reported beside its full count",
+    "the ladder rungs are single draws: sitting outside the observed band does not by itself prove a mechanism",
+    "zero calls are made and the ledger never authorises a dispatch: dispatchRecommended is always false"
+  ]
+}

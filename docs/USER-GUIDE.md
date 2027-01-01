@@ -14277,3 +14277,21 @@ sits inside it and the 16-task R509 flippable pool sits inside the replicate dis
 prompts cost CNY 3.0233/1.0253 and 2.1665/1.0512 in the two pairs: the prefix cache sets the bill.
 `dispatchRecommended` is false. Where to look:
 `eval/results/poc-longmemeval-replicate-noise-r511.json`, `prereg/R511-longmemeval-replicate-noise.md`.
+
+## 65. What did the three paid runs return? (R513, zero-call readback, CNY 5.5621)
+
+| run | outcome | number | gate | cost |
+|---|---|---|---|---:|
+| R508 self-check, 60 tasks | **retire** | recovered 6, lost 25, net -19 (-3.8 pp) | net >= 8 | CNY 0.7402 |
+| R506 fact index, 22 tasks | **proceed** | recovered 8 (truncated 3/10, numeric 5/10, unretGold 0/2) | >= 8 | CNY 3.6850 |
+| R512 48k arm, 500 tasks | **replicates** | 439/500 (87.8%) vs 440/500; 17 discordant; net -1 | — | CNY 1.1369 |
+
+R508's refusal works on abstention and fails on preference: every `no` on the 30 abstention tasks
+was right (6 targets recovered, 0 controls lost) while 27 `no`s on the 30 preference tasks lost 25
+of 27 controls. R506's session extraction met its gate exactly. R512's second draw is one task from
+the first: the four-pair replicate band stays 11 tasks (2.20 pp).
+
+Where to look: `eval/results/poc-longmemeval-extract-pilot-r506.json`,
+`eval/results/poc-longmemeval-selfcheck-r508.json`,
+`eval/results/poc-longmemeval-replicate-noise-r513.json`, and
+`pnpm eval:longmemeval-48k-replicate -- --check --record poc-longmemeval-replicate-noise-r513`.

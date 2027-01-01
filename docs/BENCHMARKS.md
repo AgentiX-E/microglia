@@ -5164,3 +5164,39 @@ Record `eval/results/poc-longmemeval-replicate-noise-r511.json`, fixture
 `eval/fixtures/longmemeval-replicate-noise.json`, registration
 `prereg/R511-longmemeval-replicate-noise.md`, replay
 `pnpm eval:longmemeval-replicate-noise -- --check --record poc-longmemeval-replicate-noise-r511`.
+
+### R513: the readback of the three paid runs — R506 proceeds at 8/22, R508 retires at net -19, R512 reproduces the 48k arm at 439/500 (CNY 5.5621)
+
+Three pre-registered runs were dispatched in the 04:00 UTC off-peak window on 2027-01-01 and read
+back here at zero further calls. Both pilots replay from their stored replies with
+`--fixture` against the released 256 MB split; the second draw is folded into the four-pair
+replicate ledger.
+
+- **R508, the read-side self-check: retire.** On the 60 `abstention`/`preference` tasks the
+  self-check answered `yes` 3 times and `no` 57 times. Split by question type: on the 30
+  `abstention` tasks every `no` was judged right (6 of 6 abstention targets recovered, 0 of 24
+  controls lost); on the 30 `preference` tasks 27 `no`s lost 25 of 27 controls and left all 3
+  preference targets wrong. Net **6 recovered - 25 lost = -19** (-3.8 pp projected) against the
+  8-task gate, at CNY 0.7402 / 123 calls, 0 parse failures. The refusal is a correct abstention
+  detector and a broken preference answerer: without a question-type classifier it destroys 25
+  right answers to recover 6 wrong ones.
+- **R506, the write-side fact index: proceed.** On the 22 coverage misses of the claimed 48k arm,
+  1,006 session extraction calls produced 5,837 notes and the 48k read side answered 22/22 with 0
+  parse failures: **8 recovered** — `truncated` 3 of 10, `numeric` 5 of 10, `unretGold` 0 of 2 —
+  meeting the 8-recovery gate exactly (+1.6 pp projected), at CNY 3.6850 / 1,050 calls inside the
+  CNY 6 ceiling. The prereg predicted fewer than 8 and is refuted; `proceed` authorises a priced,
+  pre-registered design of an in-budget full-split treatment (the R505 price of an unselective
+  500-task index was CNY 98.65, so the design must be selective or query-time) and claims no split
+  accuracy.
+- **R512, the second draw of the claimed arm: 439/500 = 87.8%.** Against R500's 440/500 the prompt
+  hashes match on 500/500 tasks, 17 are discordant (3.40 pp), net -1 task, exact sign test p 1.0,
+  for CNY 1.1369 (5,202,625 of 5,392,548 prompt tokens served by the prefix cache). The four-pair
+  replicate band stays **11 tasks (2.20 pp)** with max discordance 23; R511's gates and rung
+  placements are unchanged, and the lane's 88.0% default reproduces within one task.
+
+Records `eval/results/poc-longmemeval-extract-pilot-r506.json`,
+`eval/results/poc-longmemeval-selfcheck-r508.json` and
+`eval/results/poc-longmemeval-replicate-noise-r513.json`; fixture
+`eval/fixtures/longmemeval-replicate-noise-r513.json`; replay
+`pnpm eval:longmemeval-48k-replicate -- --check --record poc-longmemeval-replicate-noise-r513`.
+

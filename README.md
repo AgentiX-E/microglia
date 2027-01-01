@@ -2288,6 +2288,27 @@ Record `eval/results/poc-longmemeval-replicate-noise-r511.json`, fixture
 `prereg/R511-longmemeval-replicate-noise.md`, replay
 `pnpm eval:longmemeval-replicate-noise -- --check --record poc-longmemeval-replicate-noise-r511`.
 
+**What did the three paid runs return? (R513, zero-call readback of R506, R508 and R512, CNY 5.5621 spent).**
+`eval/results/poc-longmemeval-extract-pilot-r506.json` and
+`eval/results/poc-longmemeval-selfcheck-r508.json` replay byte for byte from their stored replies
+and the R512 second draw replays through the four-pair replicate ledger. **R508 retires**: on the 60
+`abstention`/`preference` tasks the self-check answered `no` 57 times; on the 30 `abstention` tasks
+that was right on all 30 (the 6 abstention targets recovered, 0 controls lost), on the 30
+`preference` tasks it lost 25 of 27 controls and left all 3 preference targets wrong — recovered 6,
+lost 25, net -19 (-3.8 pp projected), against the 8-task gate, at CNY 0.7402 / 123 calls.
+**R506 proceeds**: on the 22 coverage misses the session-level fact index (1,006 extraction calls,
+5,837 notes) recovered **8 of 22** — `truncated` 3/10, `numeric` 5/10, `unretGold` 0/2 — meeting the
+8-recovery gate exactly (+1.6 pp projected), at CNY 3.6850 / 1,050 calls, with zero parse failures;
+the prereg's own prediction (fewer than 8) is refuted and the outcome is `proceed`, which authorises
+a priced, pre-registered design of an in-budget full-split treatment but claims no split accuracy.
+**R512 replicates the claimed arm**: 439/500 = 87.8% on second draw against 440/500 = 88.0%, prompt
+hashes 500/500, 17 discordant (3.40 pp), net -1, exact sign test p 1.0, for CNY 1.1369 (5,202,625 of
+5,392,548 prompt tokens served by the prefix cache); the four-pair band stays **11 tasks (2.20 pp)**,
+max discordance 23, so the lane default reproduces within one task. Record
+`eval/results/poc-longmemeval-replicate-noise-r513.json`, fixture
+`eval/fixtures/longmemeval-replicate-noise-r513.json`, replay
+`pnpm eval:longmemeval-48k-replicate -- --check --record poc-longmemeval-replicate-noise-r513`.
+
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,
 lexical search and pack rendering for six configurations over the 500 released tasks, the claimed
