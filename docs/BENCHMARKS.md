@@ -5252,3 +5252,31 @@ Record `eval/results/poc-longmemeval-comprehension-anatomy-r515.json`, fixture
 `eval/fixtures/longmemeval-comprehension-anatomy-r515.json`, registration
 `prereg/R515-longmemeval-comprehension-anatomy.md`, replay
 `pnpm eval:longmemeval-comprehension-anatomy -- --check --record poc-longmemeval-comprehension-anatomy-r515`.
+
+### R516: only decompose-then-answer fits the CNY 6 ceiling — CNY 4.3917 against a CNY 2.9955 baseline (CNY 0 spent)
+
+`prereg/R516-longmemeval-reader-pricing.md` fixed three reader-side candidates, the per-task token
+flow to price them from and the CNY 6 ceiling before the fixture was derived. Every number is
+arithmetic over 500 rows of token counts (answer prompt, cached, completion; judge prompt, cached,
+completion) and the committed off-peak rows of `eval/manifests/model-rates.json`; no model, embedder
+or judge is called.
+
+- **Baseline reproduces.** Recomputing the flash answer and judge bills from tokens gives CNY 2.9955
+  (answer CNY 2.8883 + judge CNY 0.1072), 0.0003 above the record's CNY 2.9952, inside the CNY 0.01
+  tolerance; 5,293,185 prompt tokens of which 3,438,848 cached and 187,804 completion tokens.
+- **Stronger reader priced out.** `deepseek-v4-pro` on the same token flow: CNY 12.1411 (4.05x
+  baseline, +9.1456), CNY 27.9377 with no cache. Two ceiling multiples.
+- **Decompose-then-answer fits.** Pass 1 emits a 384-token plan over the pack, pass 2 reads 504
+  tokens (120 instruction + 384 plan) and answers in at most 512 tokens: CNY 4.3917 (1.47x baseline,
+  +1.3962), CNY 8.0314 without cache. Headroom CNY 1.6083, CNY 0.872625 per accuracy point at the
+  gate.
+- **Second read priced out and refuted.** Two full flash reads: CNY 6.1784 (2.06x, +3.1829), CNY
+  13.4577 without cache; `mechanismRefuted` true on R503 (13 of 29 unparsed) and R508 (net -19).
+- **Verdict.** Exactly one affordable unrefuted candidate: `outcome` `proceed`, `recommended`
+  `decompose-then-answer`, `dispatchRecommended` false. Projections: 448/500 = 89.6% at the 8-task
+  gate, 459/500 = 91.8% if all 19 comprehension misses recovered.
+
+Record `eval/results/poc-longmemeval-reader-pricing-r516.json`, fixture
+`eval/fixtures/longmemeval-reader-pricing-r516.json`, registration
+`prereg/R516-longmemeval-reader-pricing.md`, replay
+`pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516`.

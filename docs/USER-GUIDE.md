@@ -14338,3 +14338,24 @@ writable and the reader still refuses or reasons to a wrong value. The next leve
 decomposed reader (`reader-reasoning`), not retrieval; `dispatchRecommended` false. Where to look:
 `eval/results/poc-longmemeval-comprehension-anatomy-r515.json`,
 `prereg/R515-longmemeval-comprehension-anatomy.md`.
+
+## 68. Which reader-side candidate fits the CNY 6 arm ceiling? (R516, zero-call pricing, CNY 0)
+
+R515 left a reader ceiling: 19 comprehension misses whose evidence sits at the head of the pack. R516
+prices three reader-side mechanisms from the measured R500 token flow (500 answer calls, 499 judge
+calls, 5,293,185 prompt tokens of which 3,438,848 cached, 187,804 completion tokens) at the
+committed off-peak rates:
+
+| candidate | what it does | CNY | x baseline | fits CNY 6 | refuted |
+|---|---|---:|---:|---|---|
+| `stronger-reader` | `deepseek-v4-pro` on the same token flow | 12.1411 | 4.05 | no | no |
+| `decompose-then-answer` | 384-token plan, then answer from plan + question in 512 tokens | 4.3917 | 1.47 | **yes** | no |
+| `second-read` | second full flash read of the same pack | 6.1784 | 2.06 | no | yes (R503, R508) |
+
+The recomputed flash baseline is CNY 2.9955 against the recorded CNY 2.9952 (delta 0.0003, inside the
+CNY 0.01 tolerance). `decompose-then-answer` leaves CNY 1.6083 of headroom and costs CNY 0.872625 per
+accuracy point at the 8-recovery gate; its no-cache bound is CNY 8.0314. Projections: 89.6% at the
+gate, 91.8% if all 19 comprehension misses recovered. `outcome` `proceed`, `recommended`
+`decompose-then-answer`, `dispatchRecommended` false. Where to look:
+`eval/results/poc-longmemeval-reader-pricing-r516.json`,
+`prereg/R516-longmemeval-reader-pricing.md`.

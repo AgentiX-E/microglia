@@ -1,0 +1,4517 @@
+{
+  "schema": "microglia.longmemeval-reader-pricing-fixture/1",
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "treatmentPath": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+    "treatmentSha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729",
+    "replicatePath": "eval/results/poc-memory-lane-full-lme-window-budget48k-r512.json",
+    "replicateSha256": "c4232140efd0f713b211a45cdc8cbd4949052e0db37d8297f8761100bbdc3a59"
+  },
+  "replicatePromptMatches": 500,
+  "rows": [
+    {
+      "id": "001be529",
+      "promptTokens": 10710,
+      "cachedTokens": 6656,
+      "completionTokens": 104,
+      "judgePromptTokens": 144,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "00ca467f",
+      "promptTokens": 10701,
+      "cachedTokens": 6784,
+      "completionTokens": 1148,
+      "judgePromptTokens": 210,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0100672e",
+      "promptTokens": 11083,
+      "cachedTokens": 7040,
+      "completionTokens": 146,
+      "judgePromptTokens": 140,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "01493427",
+      "promptTokens": 10606,
+      "cachedTokens": 7040,
+      "completionTokens": 913,
+      "judgePromptTokens": 145,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "031748ae",
+      "promptTokens": 10703,
+      "cachedTokens": 7040,
+      "completionTokens": 194,
+      "judgePromptTokens": 167,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "031748ae_abs",
+      "promptTokens": 9995,
+      "cachedTokens": 6272,
+      "completionTokens": 337,
+      "judgePromptTokens": 167,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "06878be2",
+      "promptTokens": 10814,
+      "cachedTokens": 6784,
+      "completionTokens": 1547,
+      "judgePromptTokens": 455,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "06db6396",
+      "promptTokens": 10638,
+      "cachedTokens": 6656,
+      "completionTokens": 139,
+      "judgePromptTokens": 136,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "06f04340",
+      "promptTokens": 10878,
+      "cachedTokens": 7168,
+      "completionTokens": 816,
+      "judgePromptTokens": 276,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "07741c44",
+      "promptTokens": 11100,
+      "cachedTokens": 7040,
+      "completionTokens": 76,
+      "judgePromptTokens": 114,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "07741c45",
+      "promptTokens": 11613,
+      "cachedTokens": 7168,
+      "completionTokens": 215,
+      "judgePromptTokens": 119,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "078150f1",
+      "promptTokens": 10678,
+      "cachedTokens": 6656,
+      "completionTokens": 106,
+      "judgePromptTokens": 143,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "07b6f563",
+      "promptTokens": 10635,
+      "cachedTokens": 7296,
+      "completionTokens": 780,
+      "judgePromptTokens": 411,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0862e8bf",
+      "promptTokens": 11263,
+      "cachedTokens": 7680,
+      "completionTokens": 36,
+      "judgePromptTokens": 115,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0862e8bf_abs",
+      "promptTokens": 4675,
+      "cachedTokens": 4480,
+      "completionTokens": 106,
+      "judgePromptTokens": 144,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "08e075c7",
+      "promptTokens": 10494,
+      "cachedTokens": 6912,
+      "completionTokens": 217,
+      "judgePromptTokens": 157,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "08f4fc43",
+      "promptTokens": 10581,
+      "cachedTokens": 7168,
+      "completionTokens": 326,
+      "judgePromptTokens": 223,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0977f2af",
+      "promptTokens": 11119,
+      "cachedTokens": 7296,
+      "completionTokens": 1121,
+      "judgePromptTokens": 148,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "099778bb",
+      "promptTokens": 9633,
+      "cachedTokens": 5632,
+      "completionTokens": 236,
+      "judgePromptTokens": 150,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "09ba9854",
+      "promptTokens": 11118,
+      "cachedTokens": 7296,
+      "completionTokens": 1687,
+      "judgePromptTokens": 367,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "09ba9854_abs",
+      "promptTokens": 11512,
+      "cachedTokens": 7168,
+      "completionTokens": 460,
+      "judgePromptTokens": 245,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "09d032c9",
+      "promptTokens": 11323,
+      "cachedTokens": 6912,
+      "completionTokens": 507,
+      "judgePromptTokens": 452,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0a34ad58",
+      "promptTokens": 11384,
+      "cachedTokens": 7424,
+      "completionTokens": 1589,
+      "judgePromptTokens": 803,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0a995998",
+      "promptTokens": 11093,
+      "cachedTokens": 7168,
+      "completionTokens": 430,
+      "judgePromptTokens": 159,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0bb5a684",
+      "promptTokens": 9666,
+      "cachedTokens": 6144,
+      "completionTokens": 178,
+      "judgePromptTokens": 248,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0bc8ad92",
+      "promptTokens": 10108,
+      "cachedTokens": 6400,
+      "completionTokens": 334,
+      "judgePromptTokens": 238,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0bc8ad93",
+      "promptTokens": 10813,
+      "cachedTokens": 7168,
+      "completionTokens": 278,
+      "judgePromptTokens": 232,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0db4c65d",
+      "promptTokens": 9994,
+      "cachedTokens": 6784,
+      "completionTokens": 216,
+      "judgePromptTokens": 269,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0ddfec37",
+      "promptTokens": 10480,
+      "cachedTokens": 6912,
+      "completionTokens": 278,
+      "judgePromptTokens": 150,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0ddfec37_abs",
+      "promptTokens": 10587,
+      "cachedTokens": 7168,
+      "completionTokens": 423,
+      "judgePromptTokens": 196,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0e4e4c46",
+      "promptTokens": 10463,
+      "cachedTokens": 6912,
+      "completionTokens": 76,
+      "judgePromptTokens": 117,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0e5e2d1a",
+      "promptTokens": 10230,
+      "cachedTokens": 6016,
+      "completionTokens": 106,
+      "judgePromptTokens": 174,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0ea62687",
+      "promptTokens": 11032,
+      "cachedTokens": 7296,
+      "completionTokens": 152,
+      "judgePromptTokens": 154,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0edc2aef",
+      "promptTokens": 11034,
+      "cachedTokens": 6656,
+      "completionTokens": 333,
+      "judgePromptTokens": 241,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "0f05491a",
+      "promptTokens": 11228,
+      "cachedTokens": 7168,
+      "completionTokens": 364,
+      "judgePromptTokens": 136,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "10d9b85a",
+      "promptTokens": 10255,
+      "cachedTokens": 6400,
+      "completionTokens": 284,
+      "judgePromptTokens": 178,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "10e09553",
+      "promptTokens": 10813,
+      "cachedTokens": 7296,
+      "completionTokens": 295,
+      "judgePromptTokens": 150,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "118b2229",
+      "promptTokens": 10104,
+      "cachedTokens": 6016,
+      "completionTokens": 85,
+      "judgePromptTokens": 139,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1192316e",
+      "promptTokens": 11046,
+      "cachedTokens": 7168,
+      "completionTokens": 167,
+      "judgePromptTokens": 147,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "129d1232",
+      "promptTokens": 10254,
+      "cachedTokens": 6656,
+      "completionTokens": 277,
+      "judgePromptTokens": 196,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1568498a",
+      "promptTokens": 12627,
+      "cachedTokens": 8704,
+      "completionTokens": 457,
+      "judgePromptTokens": 186,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "15745da0",
+      "promptTokens": 10461,
+      "cachedTokens": 6784,
+      "completionTokens": 188,
+      "judgePromptTokens": 164,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "15745da0_abs",
+      "promptTokens": 10245,
+      "cachedTokens": 6400,
+      "completionTokens": 272,
+      "judgePromptTokens": 154,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "157a136e",
+      "promptTokens": 10040,
+      "cachedTokens": 6656,
+      "completionTokens": 412,
+      "judgePromptTokens": 174,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "16c90bf4",
+      "promptTokens": 11168,
+      "cachedTokens": 7168,
+      "completionTokens": 270,
+      "judgePromptTokens": 217,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "184da446",
+      "promptTokens": 10750,
+      "cachedTokens": 6784,
+      "completionTokens": 180,
+      "judgePromptTokens": 149,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "18bc8abd",
+      "promptTokens": 11588,
+      "cachedTokens": 7808,
+      "completionTokens": 167,
+      "judgePromptTokens": 120,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "18dcd5a5",
+      "promptTokens": 10628,
+      "cachedTokens": 7424,
+      "completionTokens": 82,
+      "judgePromptTokens": 159,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1903aded",
+      "promptTokens": 10076,
+      "cachedTokens": 6400,
+      "completionTokens": 107,
+      "judgePromptTokens": 149,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "195a1a1b",
+      "promptTokens": 10632,
+      "cachedTokens": 6912,
+      "completionTokens": 753,
+      "judgePromptTokens": 393,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "19b5f2b3",
+      "promptTokens": 9734,
+      "cachedTokens": 7040,
+      "completionTokens": 68,
+      "judgePromptTokens": 129,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "19b5f2b3_abs",
+      "promptTokens": 9535,
+      "cachedTokens": 7040,
+      "completionTokens": 137,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1a1907b4",
+      "promptTokens": 11072,
+      "cachedTokens": 7040,
+      "completionTokens": 932,
+      "judgePromptTokens": 351,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1a8a66a6",
+      "promptTokens": 10523,
+      "cachedTokens": 6912,
+      "completionTokens": 426,
+      "judgePromptTokens": 147,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1b9b7252",
+      "promptTokens": 10286,
+      "cachedTokens": 6656,
+      "completionTokens": 104,
+      "judgePromptTokens": 184,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1c0ddc50",
+      "promptTokens": 10719,
+      "cachedTokens": 7168,
+      "completionTokens": 725,
+      "judgePromptTokens": 439,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1c549ce4",
+      "promptTokens": 10506,
+      "cachedTokens": 6912,
+      "completionTokens": 77,
+      "judgePromptTokens": 151,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1cea1afa",
+      "promptTokens": 10540,
+      "cachedTokens": 6784,
+      "completionTokens": 183,
+      "judgePromptTokens": 156,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1d4da289",
+      "promptTokens": 9861,
+      "cachedTokens": 6016,
+      "completionTokens": 159,
+      "judgePromptTokens": 198,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1d4e3b97",
+      "promptTokens": 10236,
+      "cachedTokens": 6784,
+      "completionTokens": 629,
+      "judgePromptTokens": 393,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1da05512",
+      "promptTokens": 11243,
+      "cachedTokens": 7168,
+      "completionTokens": 849,
+      "judgePromptTokens": 484,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1de5cff2",
+      "promptTokens": 10668,
+      "cachedTokens": 6912,
+      "completionTokens": 88,
+      "judgePromptTokens": 164,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1e043500",
+      "promptTokens": 10850,
+      "cachedTokens": 7040,
+      "completionTokens": 58,
+      "judgePromptTokens": 123,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1f2b8d4f",
+      "promptTokens": 10808,
+      "cachedTokens": 7040,
+      "completionTokens": 107,
+      "judgePromptTokens": 154,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "1faac195",
+      "promptTokens": 10808,
+      "cachedTokens": 6656,
+      "completionTokens": 55,
+      "judgePromptTokens": 119,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2133c1b5",
+      "promptTokens": 10633,
+      "cachedTokens": 6912,
+      "completionTokens": 702,
+      "judgePromptTokens": 147,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2133c1b5_abs",
+      "promptTokens": 11043,
+      "cachedTokens": 7168,
+      "completionTokens": 989,
+      "judgePromptTokens": 208,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "21436231",
+      "promptTokens": 11063,
+      "cachedTokens": 6784,
+      "completionTokens": 60,
+      "judgePromptTokens": 141,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "21d02d0d",
+      "promptTokens": 10441,
+      "cachedTokens": 6784,
+      "completionTokens": 544,
+      "judgePromptTokens": 150,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "22d2cb42",
+      "promptTokens": 10612,
+      "cachedTokens": 7040,
+      "completionTokens": 243,
+      "judgePromptTokens": 124,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2311e44b",
+      "promptTokens": 10778,
+      "cachedTokens": 7168,
+      "completionTokens": 83,
+      "judgePromptTokens": 143,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2311e44b_abs",
+      "promptTokens": 11179,
+      "cachedTokens": 7424,
+      "completionTokens": 177,
+      "judgePromptTokens": 191,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2318644b",
+      "promptTokens": 11498,
+      "cachedTokens": 7552,
+      "completionTokens": 177,
+      "judgePromptTokens": 161,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "25e5aa4f",
+      "promptTokens": 10239,
+      "cachedTokens": 6400,
+      "completionTokens": 107,
+      "judgePromptTokens": 127,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2698e78f",
+      "promptTokens": 10526,
+      "cachedTokens": 6656,
+      "completionTokens": 236,
+      "judgePromptTokens": 113,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2698e78f_abs",
+      "promptTokens": 11100,
+      "cachedTokens": 7296,
+      "completionTokens": 252,
+      "judgePromptTokens": 173,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "26bdc477",
+      "promptTokens": 10365,
+      "cachedTokens": 6912,
+      "completionTokens": 133,
+      "judgePromptTokens": 126,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "27016adc",
+      "promptTokens": 10087,
+      "cachedTokens": 6400,
+      "completionTokens": 184,
+      "judgePromptTokens": 190,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2788b940",
+      "promptTokens": 10866,
+      "cachedTokens": 7296,
+      "completionTokens": 238,
+      "judgePromptTokens": 196,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "28bcfaac",
+      "promptTokens": 9841,
+      "cachedTokens": 6400,
+      "completionTokens": 140,
+      "judgePromptTokens": 170,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "28dc39ac",
+      "promptTokens": 10416,
+      "cachedTokens": 7168,
+      "completionTokens": 1221,
+      "judgePromptTokens": 273,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "29f2956b",
+      "promptTokens": 10715,
+      "cachedTokens": 7040,
+      "completionTokens": 76,
+      "judgePromptTokens": 129,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "29f2956b_abs",
+      "promptTokens": 10588,
+      "cachedTokens": 6912,
+      "completionTokens": 148,
+      "judgePromptTokens": 145,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2a1811e2",
+      "promptTokens": 11099,
+      "cachedTokens": 7552,
+      "completionTokens": 294,
+      "judgePromptTokens": 238,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2b8f3739",
+      "promptTokens": 10245,
+      "cachedTokens": 6528,
+      "completionTokens": 283,
+      "judgePromptTokens": 228,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2bf43736",
+      "promptTokens": 10406,
+      "cachedTokens": 6784,
+      "completionTokens": 145,
+      "judgePromptTokens": 222,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2c63a862",
+      "promptTokens": 10647,
+      "cachedTokens": 6912,
+      "completionTokens": 412,
+      "judgePromptTokens": 245,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2ce6a0f2",
+      "promptTokens": 10628,
+      "cachedTokens": 6784,
+      "completionTokens": 457,
+      "judgePromptTokens": 210,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2e6d26dc",
+      "promptTokens": 10870,
+      "cachedTokens": 7296,
+      "completionTokens": 198,
+      "judgePromptTokens": 137,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2ebe6c90",
+      "promptTokens": 11059,
+      "cachedTokens": 7168,
+      "completionTokens": 210,
+      "judgePromptTokens": 258,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "2ebe6c92",
+      "promptTokens": 11265,
+      "cachedTokens": 7296,
+      "completionTokens": 107,
+      "judgePromptTokens": 218,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "311778f1",
+      "promptTokens": 3107,
+      "cachedTokens": 2944,
+      "completionTokens": 196,
+      "judgePromptTokens": 142,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "32260d93",
+      "promptTokens": 11120,
+      "cachedTokens": 6144,
+      "completionTokens": 996,
+      "judgePromptTokens": 210,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3249768e",
+      "promptTokens": 10675,
+      "cachedTokens": 7296,
+      "completionTokens": 80,
+      "judgePromptTokens": 153,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "352ab8bd",
+      "promptTokens": 10684,
+      "cachedTokens": 6528,
+      "completionTokens": 98,
+      "judgePromptTokens": 198,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "35a27287",
+      "promptTokens": 9910,
+      "cachedTokens": 6016,
+      "completionTokens": 575,
+      "judgePromptTokens": 348,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "36580ce8",
+      "promptTokens": 10449,
+      "cachedTokens": 6272,
+      "completionTokens": 39,
+      "judgePromptTokens": 121,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "36b9f61e",
+      "promptTokens": 10590,
+      "cachedTokens": 7040,
+      "completionTokens": 175,
+      "judgePromptTokens": 183,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "370a8ff4",
+      "promptTokens": 10839,
+      "cachedTokens": 6912,
+      "completionTokens": 276,
+      "judgePromptTokens": 247,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "37d43f65",
+      "promptTokens": 10798,
+      "cachedTokens": 7296,
+      "completionTokens": 47,
+      "judgePromptTokens": 129,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "37f165cf",
+      "promptTokens": 10924,
+      "cachedTokens": 7296,
+      "completionTokens": 4096,
+      "judgePromptTokens": 0,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 0
+    },
+    {
+      "id": "38146c39",
+      "promptTokens": 10940,
+      "cachedTokens": 7680,
+      "completionTokens": 1280,
+      "judgePromptTokens": 385,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3a704032",
+      "promptTokens": 10413,
+      "cachedTokens": 6912,
+      "completionTokens": 720,
+      "judgePromptTokens": 154,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3b6f954b",
+      "promptTokens": 9914,
+      "cachedTokens": 5248,
+      "completionTokens": 84,
+      "judgePromptTokens": 132,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3ba21379",
+      "promptTokens": 10432,
+      "cachedTokens": 6656,
+      "completionTokens": 454,
+      "judgePromptTokens": 142,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3c1045c8",
+      "promptTokens": 10567,
+      "cachedTokens": 6400,
+      "completionTokens": 185,
+      "judgePromptTokens": 156,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3d86fd0a",
+      "promptTokens": 11020,
+      "cachedTokens": 7552,
+      "completionTokens": 52,
+      "judgePromptTokens": 127,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3e321797",
+      "promptTokens": 11368,
+      "cachedTokens": 7552,
+      "completionTokens": 77,
+      "judgePromptTokens": 173,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3f1e9474",
+      "promptTokens": 10283,
+      "cachedTokens": 6784,
+      "completionTokens": 84,
+      "judgePromptTokens": 125,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3fdac837",
+      "promptTokens": 10984,
+      "cachedTokens": 7296,
+      "completionTokens": 340,
+      "judgePromptTokens": 173,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "3fe836c9",
+      "promptTokens": 11224,
+      "cachedTokens": 7040,
+      "completionTokens": 113,
+      "judgePromptTokens": 163,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4100d0a0",
+      "promptTokens": 1614,
+      "cachedTokens": 1408,
+      "completionTokens": 64,
+      "judgePromptTokens": 128,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "41275add",
+      "promptTokens": 10725,
+      "cachedTokens": 6784,
+      "completionTokens": 114,
+      "judgePromptTokens": 214,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "41698283",
+      "promptTokens": 10578,
+      "cachedTokens": 6784,
+      "completionTokens": 317,
+      "judgePromptTokens": 146,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "42ec0761",
+      "promptTokens": 10554,
+      "cachedTokens": 6784,
+      "completionTokens": 206,
+      "judgePromptTokens": 141,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4388e9dd",
+      "promptTokens": 11283,
+      "cachedTokens": 7296,
+      "completionTokens": 109,
+      "judgePromptTokens": 152,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "45dc21b6",
+      "promptTokens": 11575,
+      "cachedTokens": 7808,
+      "completionTokens": 159,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "46a3abf7",
+      "promptTokens": 10576,
+      "cachedTokens": 7040,
+      "completionTokens": 769,
+      "judgePromptTokens": 189,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "488d3006",
+      "promptTokens": 10994,
+      "cachedTokens": 7168,
+      "completionTokens": 121,
+      "judgePromptTokens": 203,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4adc0475",
+      "promptTokens": 10764,
+      "cachedTokens": 7296,
+      "completionTokens": 329,
+      "judgePromptTokens": 154,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4b24c848",
+      "promptTokens": 10651,
+      "cachedTokens": 7680,
+      "completionTokens": 98,
+      "judgePromptTokens": 117,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4baee567",
+      "promptTokens": 8537,
+      "cachedTokens": 7552,
+      "completionTokens": 146,
+      "judgePromptTokens": 170,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4bc144e2",
+      "promptTokens": 11249,
+      "cachedTokens": 7424,
+      "completionTokens": 167,
+      "judgePromptTokens": 145,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4c36ccef",
+      "promptTokens": 11277,
+      "cachedTokens": 7296,
+      "completionTokens": 92,
+      "judgePromptTokens": 144,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4d6b87c8",
+      "promptTokens": 10754,
+      "cachedTokens": 7168,
+      "completionTokens": 1884,
+      "judgePromptTokens": 158,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4dfccbf7",
+      "promptTokens": 10938,
+      "cachedTokens": 7168,
+      "completionTokens": 769,
+      "judgePromptTokens": 250,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4dfccbf8",
+      "promptTokens": 10456,
+      "cachedTokens": 7168,
+      "completionTokens": 207,
+      "judgePromptTokens": 215,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4f54b7c9",
+      "promptTokens": 10893,
+      "cachedTokens": 7168,
+      "completionTokens": 948,
+      "judgePromptTokens": 233,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "4fd1909e",
+      "promptTokens": 10297,
+      "cachedTokens": 6656,
+      "completionTokens": 119,
+      "judgePromptTokens": 131,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "5025383b",
+      "promptTokens": 10437,
+      "cachedTokens": 6400,
+      "completionTokens": 79,
+      "judgePromptTokens": 124,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "505af2f5",
+      "promptTokens": 11416,
+      "cachedTokens": 7296,
+      "completionTokens": 1113,
+      "judgePromptTokens": 485,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "50635ada",
+      "promptTokens": 11066,
+      "cachedTokens": 7296,
+      "completionTokens": 112,
+      "judgePromptTokens": 136,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "51a45a95",
+      "promptTokens": 11041,
+      "cachedTokens": 7296,
+      "completionTokens": 252,
+      "judgePromptTokens": 150,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "51b23612",
+      "promptTokens": 10497,
+      "cachedTokens": 6784,
+      "completionTokens": 121,
+      "judgePromptTokens": 183,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "51c32626",
+      "promptTokens": 10189,
+      "cachedTokens": 6400,
+      "completionTokens": 454,
+      "judgePromptTokens": 187,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "54026fce",
+      "promptTokens": 9746,
+      "cachedTokens": 6272,
+      "completionTokens": 520,
+      "judgePromptTokens": 408,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "545bd2b5",
+      "promptTokens": 10592,
+      "cachedTokens": 7040,
+      "completionTokens": 101,
+      "judgePromptTokens": 143,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "55241a1f",
+      "promptTokens": 9967,
+      "cachedTokens": 6400,
+      "completionTokens": 117,
+      "judgePromptTokens": 149,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "561fabcd",
+      "promptTokens": 10967,
+      "cachedTokens": 7168,
+      "completionTokens": 235,
+      "judgePromptTokens": 148,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "577d4d32",
+      "promptTokens": 10457,
+      "cachedTokens": 6528,
+      "completionTokens": 67,
+      "judgePromptTokens": 130,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "57f827a0",
+      "promptTokens": 11426,
+      "cachedTokens": 7040,
+      "completionTokens": 1467,
+      "judgePromptTokens": 535,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "5809eb10",
+      "promptTokens": 10592,
+      "cachedTokens": 6656,
+      "completionTokens": 55,
+      "judgePromptTokens": 151,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "5831f84d",
+      "promptTokens": 10589,
+      "cachedTokens": 7040,
+      "completionTokens": 137,
+      "judgePromptTokens": 122,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "58470ed2",
+      "promptTokens": 10026,
+      "cachedTokens": 6144,
+      "completionTokens": 124,
+      "judgePromptTokens": 191,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "58bf7951",
+      "promptTokens": 9533,
+      "cachedTokens": 6912,
+      "completionTokens": 88,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "58ef2f1c",
+      "promptTokens": 10032,
+      "cachedTokens": 6400,
+      "completionTokens": 278,
+      "judgePromptTokens": 155,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "59524333",
+      "promptTokens": 10868,
+      "cachedTokens": 7040,
+      "completionTokens": 524,
+      "judgePromptTokens": 176,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "5a4f22c0",
+      "promptTokens": 10601,
+      "cachedTokens": 6784,
+      "completionTokens": 138,
+      "judgePromptTokens": 120,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "5a7937c8",
+      "promptTokens": 10146,
+      "cachedTokens": 6656,
+      "completionTokens": 298,
+      "judgePromptTokens": 196,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "5c40ec5b",
+      "promptTokens": 10696,
+      "cachedTokens": 6656,
+      "completionTokens": 387,
+      "judgePromptTokens": 132,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "5d3d2817",
+      "promptTokens": 3919,
+      "cachedTokens": 3712,
+      "completionTokens": 205,
+      "judgePromptTokens": 142,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "5e1b23de",
+      "promptTokens": 10610,
+      "cachedTokens": 6528,
+      "completionTokens": 124,
+      "judgePromptTokens": 211,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "60036106",
+      "promptTokens": 10507,
+      "cachedTokens": 6912,
+      "completionTokens": 171,
+      "judgePromptTokens": 159,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "60159905",
+      "promptTokens": 11007,
+      "cachedTokens": 6784,
+      "completionTokens": 711,
+      "judgePromptTokens": 181,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "603deb26",
+      "promptTokens": 10747,
+      "cachedTokens": 7168,
+      "completionTokens": 257,
+      "judgePromptTokens": 137,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "60472f9c",
+      "promptTokens": 10091,
+      "cachedTokens": 6400,
+      "completionTokens": 165,
+      "judgePromptTokens": 150,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6071bd76",
+      "promptTokens": 11239,
+      "cachedTokens": 7040,
+      "completionTokens": 138,
+      "judgePromptTokens": 158,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "60bf93ed",
+      "promptTokens": 10799,
+      "cachedTokens": 7168,
+      "completionTokens": 100,
+      "judgePromptTokens": 162,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "60bf93ed_abs",
+      "promptTokens": 10578,
+      "cachedTokens": 6528,
+      "completionTokens": 291,
+      "judgePromptTokens": 174,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "60d45044",
+      "promptTokens": 11250,
+      "cachedTokens": 7040,
+      "completionTokens": 81,
+      "judgePromptTokens": 127,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "618f13b2",
+      "promptTokens": 10627,
+      "cachedTokens": 7168,
+      "completionTokens": 785,
+      "judgePromptTokens": 158,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "61f8c8f8",
+      "promptTokens": 11147,
+      "cachedTokens": 7168,
+      "completionTokens": 238,
+      "judgePromptTokens": 160,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6222b6eb",
+      "promptTokens": 9873,
+      "cachedTokens": 5888,
+      "completionTokens": 66,
+      "judgePromptTokens": 192,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6456829e",
+      "promptTokens": 11267,
+      "cachedTokens": 7040,
+      "completionTokens": 100,
+      "judgePromptTokens": 132,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6456829e_abs",
+      "promptTokens": 10740,
+      "cachedTokens": 7296,
+      "completionTokens": 212,
+      "judgePromptTokens": 146,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "65240037",
+      "promptTokens": 9191,
+      "cachedTokens": 7168,
+      "completionTokens": 184,
+      "judgePromptTokens": 204,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6613b389",
+      "promptTokens": 10690,
+      "cachedTokens": 7040,
+      "completionTokens": 360,
+      "judgePromptTokens": 247,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "66f24dbb",
+      "promptTokens": 10114,
+      "cachedTokens": 7424,
+      "completionTokens": 94,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "67e0d0f2",
+      "promptTokens": 10549,
+      "cachedTokens": 6912,
+      "completionTokens": 545,
+      "judgePromptTokens": 181,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "681a1674",
+      "promptTokens": 10860,
+      "cachedTokens": 7040,
+      "completionTokens": 308,
+      "judgePromptTokens": 142,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "69fee5aa",
+      "promptTokens": 11312,
+      "cachedTokens": 6784,
+      "completionTokens": 202,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6a1eabeb",
+      "promptTokens": 10669,
+      "cachedTokens": 6912,
+      "completionTokens": 168,
+      "judgePromptTokens": 134,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6a27ffc2",
+      "promptTokens": 10038,
+      "cachedTokens": 6400,
+      "completionTokens": 118,
+      "judgePromptTokens": 136,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6ade9755",
+      "promptTokens": 10157,
+      "cachedTokens": 6784,
+      "completionTokens": 167,
+      "judgePromptTokens": 137,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6ae235be",
+      "promptTokens": 9984,
+      "cachedTokens": 6272,
+      "completionTokens": 106,
+      "judgePromptTokens": 212,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6aeb4375",
+      "promptTokens": 12271,
+      "cachedTokens": 7936,
+      "completionTokens": 155,
+      "judgePromptTokens": 120,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6aeb4375_abs",
+      "promptTokens": 11032,
+      "cachedTokens": 7168,
+      "completionTokens": 174,
+      "judgePromptTokens": 156,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6b168ec8",
+      "promptTokens": 10662,
+      "cachedTokens": 7040,
+      "completionTokens": 82,
+      "judgePromptTokens": 137,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6b7dfb22",
+      "promptTokens": 10634,
+      "cachedTokens": 6528,
+      "completionTokens": 914,
+      "judgePromptTokens": 612,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6c49646a",
+      "promptTokens": 10421,
+      "cachedTokens": 7168,
+      "completionTokens": 193,
+      "judgePromptTokens": 162,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6cb6f249",
+      "promptTokens": 10607,
+      "cachedTokens": 6912,
+      "completionTokens": 221,
+      "judgePromptTokens": 152,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6d550036",
+      "promptTokens": 10373,
+      "cachedTokens": 7168,
+      "completionTokens": 2677,
+      "judgePromptTokens": 219,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6e984301",
+      "promptTokens": 10259,
+      "cachedTokens": 6912,
+      "completionTokens": 173,
+      "judgePromptTokens": 241,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6e984302",
+      "promptTokens": 10859,
+      "cachedTokens": 6912,
+      "completionTokens": 639,
+      "judgePromptTokens": 256,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "6f9b354f",
+      "promptTokens": 10522,
+      "cachedTokens": 7168,
+      "completionTokens": 39,
+      "judgePromptTokens": 125,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "7024f17c",
+      "promptTokens": 11068,
+      "cachedTokens": 7168,
+      "completionTokens": 590,
+      "judgePromptTokens": 212,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "70b3e69b",
+      "promptTokens": 9638,
+      "cachedTokens": 6656,
+      "completionTokens": 95,
+      "judgePromptTokens": 186,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "71017276",
+      "promptTokens": 11259,
+      "cachedTokens": 7040,
+      "completionTokens": 137,
+      "judgePromptTokens": 226,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "71017277",
+      "promptTokens": 10960,
+      "cachedTokens": 7168,
+      "completionTokens": 632,
+      "judgePromptTokens": 237,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "71315a70",
+      "promptTokens": 10626,
+      "cachedTokens": 7040,
+      "completionTokens": 150,
+      "judgePromptTokens": 130,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "7161e7e2",
+      "promptTokens": 11066,
+      "cachedTokens": 7296,
+      "completionTokens": 165,
+      "judgePromptTokens": 176,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "71a3fd6b",
+      "promptTokens": 10570,
+      "cachedTokens": 7168,
+      "completionTokens": 66,
+      "judgePromptTokens": 184,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "720133ac",
+      "promptTokens": 10778,
+      "cachedTokens": 7296,
+      "completionTokens": 114,
+      "judgePromptTokens": 155,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "726462e0",
+      "promptTokens": 10573,
+      "cachedTokens": 7296,
+      "completionTokens": 136,
+      "judgePromptTokens": 145,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "72e3ee87",
+      "promptTokens": 10206,
+      "cachedTokens": 6784,
+      "completionTokens": 118,
+      "judgePromptTokens": 122,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "73d42213",
+      "promptTokens": 10497,
+      "cachedTokens": 7168,
+      "completionTokens": 675,
+      "judgePromptTokens": 162,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "7401057b",
+      "promptTokens": 10923,
+      "cachedTokens": 6784,
+      "completionTokens": 227,
+      "judgePromptTokens": 137,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "7405e8b1",
+      "promptTokens": 10978,
+      "cachedTokens": 7040,
+      "completionTokens": 802,
+      "judgePromptTokens": 249,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "7527f7e2",
+      "promptTokens": 10263,
+      "cachedTokens": 7040,
+      "completionTokens": 63,
+      "judgePromptTokens": 129,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "75499fd8",
+      "promptTokens": 3270,
+      "cachedTokens": 3072,
+      "completionTokens": 61,
+      "judgePromptTokens": 122,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "75832dbd",
+      "promptTokens": 10032,
+      "cachedTokens": 5632,
+      "completionTokens": 1139,
+      "judgePromptTokens": 431,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "75f70248",
+      "promptTokens": 9330,
+      "cachedTokens": 5888,
+      "completionTokens": 575,
+      "judgePromptTokens": 341,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "76d63226",
+      "promptTokens": 11056,
+      "cachedTokens": 7168,
+      "completionTokens": 70,
+      "judgePromptTokens": 124,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "778164c6",
+      "promptTokens": 11241,
+      "cachedTokens": 5632,
+      "completionTokens": 368,
+      "judgePromptTokens": 219,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "77eafa52",
+      "promptTokens": 10891,
+      "cachedTokens": 7040,
+      "completionTokens": 169,
+      "judgePromptTokens": 158,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "7a87bd0c",
+      "promptTokens": 10213,
+      "cachedTokens": 7040,
+      "completionTokens": 195,
+      "judgePromptTokens": 122,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "7a8d0b71",
+      "promptTokens": 10945,
+      "cachedTokens": 6912,
+      "completionTokens": 109,
+      "judgePromptTokens": 157,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "7e00a6cb",
+      "promptTokens": 10859,
+      "cachedTokens": 7424,
+      "completionTokens": 53,
+      "judgePromptTokens": 144,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "7e974930",
+      "promptTokens": 11182,
+      "cachedTokens": 6784,
+      "completionTokens": 94,
+      "judgePromptTokens": 125,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8077ef71",
+      "promptTokens": 10428,
+      "cachedTokens": 6912,
+      "completionTokens": 301,
+      "judgePromptTokens": 231,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "80ec1f4f",
+      "promptTokens": 10163,
+      "cachedTokens": 7040,
+      "completionTokens": 456,
+      "judgePromptTokens": 202,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "80ec1f4f_abs",
+      "promptTokens": 10931,
+      "cachedTokens": 7296,
+      "completionTokens": 193,
+      "judgePromptTokens": 154,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "81507db6",
+      "promptTokens": 10468,
+      "cachedTokens": 6272,
+      "completionTokens": 718,
+      "judgePromptTokens": 185,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "830ce83f",
+      "promptTokens": 10519,
+      "cachedTokens": 7424,
+      "completionTokens": 373,
+      "judgePromptTokens": 114,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8464fc84",
+      "promptTokens": 10634,
+      "cachedTokens": 6784,
+      "completionTokens": 81,
+      "judgePromptTokens": 167,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "852ce960",
+      "promptTokens": 11165,
+      "cachedTokens": 7168,
+      "completionTokens": 348,
+      "judgePromptTokens": 161,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "853b0a1d",
+      "promptTokens": 11186,
+      "cachedTokens": 7168,
+      "completionTokens": 73,
+      "judgePromptTokens": 141,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8550ddae",
+      "promptTokens": 11462,
+      "cachedTokens": 6912,
+      "completionTokens": 148,
+      "judgePromptTokens": 155,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "85fa3a3f",
+      "promptTokens": 11347,
+      "cachedTokens": 7552,
+      "completionTokens": 182,
+      "judgePromptTokens": 165,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "86b68151",
+      "promptTokens": 10937,
+      "cachedTokens": 7168,
+      "completionTokens": 63,
+      "judgePromptTokens": 128,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "86f00804",
+      "promptTokens": 10307,
+      "cachedTokens": 6912,
+      "completionTokens": 174,
+      "judgePromptTokens": 134,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8752c811",
+      "promptTokens": 11389,
+      "cachedTokens": 7680,
+      "completionTokens": 213,
+      "judgePromptTokens": 194,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "87f22b4a",
+      "promptTokens": 10774,
+      "cachedTokens": 7296,
+      "completionTokens": 276,
+      "judgePromptTokens": 155,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "88432d0a",
+      "promptTokens": 10719,
+      "cachedTokens": 7040,
+      "completionTokens": 2967,
+      "judgePromptTokens": 231,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "88432d0a_abs",
+      "promptTokens": 11226,
+      "cachedTokens": 7552,
+      "completionTokens": 199,
+      "judgePromptTokens": 185,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "89527b6b",
+      "promptTokens": 10988,
+      "cachedTokens": 6912,
+      "completionTokens": 94,
+      "judgePromptTokens": 166,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8979f9ec",
+      "promptTokens": 11287,
+      "cachedTokens": 7168,
+      "completionTokens": 181,
+      "judgePromptTokens": 153,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "89941a93",
+      "promptTokens": 10603,
+      "cachedTokens": 6528,
+      "completionTokens": 125,
+      "judgePromptTokens": 124,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "89941a94",
+      "promptTokens": 10563,
+      "cachedTokens": 7040,
+      "completionTokens": 352,
+      "judgePromptTokens": 192,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8a137a7f",
+      "promptTokens": 10869,
+      "cachedTokens": 7040,
+      "completionTokens": 225,
+      "judgePromptTokens": 129,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8a2466db",
+      "promptTokens": 10124,
+      "cachedTokens": 7040,
+      "completionTokens": 409,
+      "judgePromptTokens": 312,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8aef76bc",
+      "promptTokens": 10298,
+      "cachedTokens": 6400,
+      "completionTokens": 109,
+      "judgePromptTokens": 169,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8b9d4367",
+      "promptTokens": 9857,
+      "cachedTokens": 6784,
+      "completionTokens": 104,
+      "judgePromptTokens": 176,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8c18457d",
+      "promptTokens": 9999,
+      "cachedTokens": 7296,
+      "completionTokens": 147,
+      "judgePromptTokens": 230,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8cf4d046",
+      "promptTokens": 8124,
+      "cachedTokens": 6528,
+      "completionTokens": 191,
+      "judgePromptTokens": 207,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8cf51dda",
+      "promptTokens": 10344,
+      "cachedTokens": 6656,
+      "completionTokens": 154,
+      "judgePromptTokens": 251,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8e91e7d9",
+      "promptTokens": 11923,
+      "cachedTokens": 7808,
+      "completionTokens": 867,
+      "judgePromptTokens": 175,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8e9d538c",
+      "promptTokens": 10988,
+      "cachedTokens": 7296,
+      "completionTokens": 62,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8ebdbe50",
+      "promptTokens": 10129,
+      "cachedTokens": 6912,
+      "completionTokens": 101,
+      "judgePromptTokens": 129,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "8fb83627",
+      "promptTokens": 10864,
+      "cachedTokens": 6784,
+      "completionTokens": 139,
+      "judgePromptTokens": 114,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "91b15a6e",
+      "promptTokens": 10284,
+      "cachedTokens": 6528,
+      "completionTokens": 223,
+      "judgePromptTokens": 172,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "92a0aa75",
+      "promptTokens": 10032,
+      "cachedTokens": 5760,
+      "completionTokens": 178,
+      "judgePromptTokens": 151,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "945e3d21",
+      "promptTokens": 10259,
+      "cachedTokens": 6912,
+      "completionTokens": 932,
+      "judgePromptTokens": 132,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "94f70d80",
+      "promptTokens": 9971,
+      "cachedTokens": 6912,
+      "completionTokens": 63,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "95228167",
+      "promptTokens": 10471,
+      "cachedTokens": 6912,
+      "completionTokens": 837,
+      "judgePromptTokens": 535,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "95bcc1c8",
+      "promptTokens": 11117,
+      "cachedTokens": 7040,
+      "completionTokens": 63,
+      "judgePromptTokens": 136,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "982b5123",
+      "promptTokens": 10994,
+      "cachedTokens": 7424,
+      "completionTokens": 551,
+      "judgePromptTokens": 214,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "982b5123_abs",
+      "promptTokens": 10844,
+      "cachedTokens": 6656,
+      "completionTokens": 116,
+      "judgePromptTokens": 140,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "993da5e2",
+      "promptTokens": 10786,
+      "cachedTokens": 6784,
+      "completionTokens": 402,
+      "judgePromptTokens": 249,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "9a707b81",
+      "promptTokens": 11106,
+      "cachedTokens": 7168,
+      "completionTokens": 1191,
+      "judgePromptTokens": 251,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "9a707b82",
+      "promptTokens": 11494,
+      "cachedTokens": 7296,
+      "completionTokens": 3325,
+      "judgePromptTokens": 221,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "9aaed6a3",
+      "promptTokens": 11647,
+      "cachedTokens": 7936,
+      "completionTokens": 1251,
+      "judgePromptTokens": 193,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "9bbe84a2",
+      "promptTokens": 10099,
+      "cachedTokens": 6912,
+      "completionTokens": 106,
+      "judgePromptTokens": 142,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "9d25d4e0",
+      "promptTokens": 10691,
+      "cachedTokens": 6656,
+      "completionTokens": 368,
+      "judgePromptTokens": 215,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "9ea5eabc",
+      "promptTokens": 10764,
+      "cachedTokens": 7168,
+      "completionTokens": 231,
+      "judgePromptTokens": 123,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "9ee3ecd6",
+      "promptTokens": 10633,
+      "cachedTokens": 6784,
+      "completionTokens": 210,
+      "judgePromptTokens": 150,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a06e4cfe",
+      "promptTokens": 11103,
+      "cachedTokens": 7296,
+      "completionTokens": 98,
+      "judgePromptTokens": 152,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a08a253f",
+      "promptTokens": 10962,
+      "cachedTokens": 7168,
+      "completionTokens": 180,
+      "judgePromptTokens": 156,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a11281a2",
+      "promptTokens": 10655,
+      "cachedTokens": 7040,
+      "completionTokens": 888,
+      "judgePromptTokens": 149,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a1cc6108",
+      "promptTokens": 8406,
+      "cachedTokens": 6912,
+      "completionTokens": 523,
+      "judgePromptTokens": 183,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a1eacc2a",
+      "promptTokens": 10485,
+      "cachedTokens": 6912,
+      "completionTokens": 177,
+      "judgePromptTokens": 129,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a2f3aa27",
+      "promptTokens": 10407,
+      "cachedTokens": 7168,
+      "completionTokens": 201,
+      "judgePromptTokens": 174,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a3045048",
+      "promptTokens": 10708,
+      "cachedTokens": 7040,
+      "completionTokens": 181,
+      "judgePromptTokens": 234,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a3332713",
+      "promptTokens": 11133,
+      "cachedTokens": 7296,
+      "completionTokens": 134,
+      "judgePromptTokens": 165,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a346bb18",
+      "promptTokens": 10404,
+      "cachedTokens": 6528,
+      "completionTokens": 120,
+      "judgePromptTokens": 142,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a3838d2b",
+      "promptTokens": 9847,
+      "cachedTokens": 6528,
+      "completionTokens": 415,
+      "judgePromptTokens": 276,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a40e080f",
+      "promptTokens": 11044,
+      "cachedTokens": 7040,
+      "completionTokens": 77,
+      "judgePromptTokens": 181,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a4996e51",
+      "promptTokens": 11317,
+      "cachedTokens": 6912,
+      "completionTokens": 163,
+      "judgePromptTokens": 150,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a82c026e",
+      "promptTokens": 11084,
+      "cachedTokens": 7424,
+      "completionTokens": 146,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a89d7624",
+      "promptTokens": 10887,
+      "cachedTokens": 6400,
+      "completionTokens": 968,
+      "judgePromptTokens": 507,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a96c20ee",
+      "promptTokens": 9681,
+      "cachedTokens": 6400,
+      "completionTokens": 163,
+      "judgePromptTokens": 122,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a96c20ee_abs",
+      "promptTokens": 9536,
+      "cachedTokens": 6144,
+      "completionTokens": 124,
+      "judgePromptTokens": 128,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "a9f6b44c",
+      "promptTokens": 10993,
+      "cachedTokens": 7296,
+      "completionTokens": 409,
+      "judgePromptTokens": 199,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "aae3761f",
+      "promptTokens": 11324,
+      "cachedTokens": 7424,
+      "completionTokens": 246,
+      "judgePromptTokens": 181,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ac031881",
+      "promptTokens": 11674,
+      "cachedTokens": 7296,
+      "completionTokens": 117,
+      "judgePromptTokens": 171,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ad7109d1",
+      "promptTokens": 10421,
+      "cachedTokens": 6400,
+      "completionTokens": 74,
+      "judgePromptTokens": 124,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "af082822",
+      "promptTokens": 11230,
+      "cachedTokens": 7424,
+      "completionTokens": 142,
+      "judgePromptTokens": 220,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "af8d2e46",
+      "promptTokens": 10449,
+      "cachedTokens": 6784,
+      "completionTokens": 130,
+      "judgePromptTokens": 143,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "afdc33df",
+      "promptTokens": 10772,
+      "cachedTokens": 7424,
+      "completionTokens": 1269,
+      "judgePromptTokens": 496,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "affe2881",
+      "promptTokens": 10289,
+      "cachedTokens": 7040,
+      "completionTokens": 109,
+      "judgePromptTokens": 121,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b01defab",
+      "promptTokens": 11020,
+      "cachedTokens": 6912,
+      "completionTokens": 195,
+      "judgePromptTokens": 155,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b0479f84",
+      "promptTokens": 11386,
+      "cachedTokens": 7808,
+      "completionTokens": 728,
+      "judgePromptTokens": 387,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b29f3365",
+      "promptTokens": 10724,
+      "cachedTokens": 7168,
+      "completionTokens": 313,
+      "judgePromptTokens": 220,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b320f3f8",
+      "promptTokens": 10631,
+      "cachedTokens": 7296,
+      "completionTokens": 55,
+      "judgePromptTokens": 143,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b3c15d39",
+      "promptTokens": 11268,
+      "cachedTokens": 6656,
+      "completionTokens": 105,
+      "judgePromptTokens": 167,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b46e15ed",
+      "promptTokens": 10371,
+      "cachedTokens": 6400,
+      "completionTokens": 414,
+      "judgePromptTokens": 257,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b46e15ee",
+      "promptTokens": 10647,
+      "cachedTokens": 6912,
+      "completionTokens": 147,
+      "judgePromptTokens": 226,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b5ef892d",
+      "promptTokens": 10754,
+      "cachedTokens": 7168,
+      "completionTokens": 178,
+      "judgePromptTokens": 156,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b6019101",
+      "promptTokens": 11463,
+      "cachedTokens": 4096,
+      "completionTokens": 426,
+      "judgePromptTokens": 147,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b6025781",
+      "promptTokens": 11290,
+      "cachedTokens": 7296,
+      "completionTokens": 1606,
+      "judgePromptTokens": 596,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b759caee",
+      "promptTokens": 9820,
+      "cachedTokens": 6144,
+      "completionTokens": 101,
+      "judgePromptTokens": 183,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b86304ba",
+      "promptTokens": 10438,
+      "cachedTokens": 6656,
+      "completionTokens": 313,
+      "judgePromptTokens": 188,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "b9cfe692",
+      "promptTokens": 10994,
+      "cachedTokens": 6912,
+      "completionTokens": 187,
+      "judgePromptTokens": 252,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ba358f49",
+      "promptTokens": 10224,
+      "cachedTokens": 7040,
+      "completionTokens": 547,
+      "judgePromptTokens": 198,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ba358f49_abs",
+      "promptTokens": 11038,
+      "cachedTokens": 7168,
+      "completionTokens": 274,
+      "judgePromptTokens": 174,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ba61f0b9",
+      "promptTokens": 9316,
+      "cachedTokens": 6272,
+      "completionTokens": 958,
+      "judgePromptTokens": 190,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "bb7c3b45",
+      "promptTokens": 11132,
+      "cachedTokens": 7168,
+      "completionTokens": 132,
+      "judgePromptTokens": 148,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "bbf86515",
+      "promptTokens": 10558,
+      "cachedTokens": 6912,
+      "completionTokens": 107,
+      "judgePromptTokens": 234,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "bc149d6b",
+      "promptTokens": 10787,
+      "cachedTokens": 6912,
+      "completionTokens": 266,
+      "judgePromptTokens": 164,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "bc8a6e93",
+      "promptTokens": 10886,
+      "cachedTokens": 7168,
+      "completionTokens": 101,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "bc8a6e93_abs",
+      "promptTokens": 11245,
+      "cachedTokens": 7552,
+      "completionTokens": 164,
+      "judgePromptTokens": 165,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "bcbe585f",
+      "promptTokens": 10692,
+      "cachedTokens": 6784,
+      "completionTokens": 172,
+      "judgePromptTokens": 221,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "bf659f65",
+      "promptTokens": 10589,
+      "cachedTokens": 6784,
+      "completionTokens": 1230,
+      "judgePromptTokens": 223,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c14c00dd",
+      "promptTokens": 10009,
+      "cachedTokens": 6784,
+      "completionTokens": 111,
+      "judgePromptTokens": 143,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c18a7dc8",
+      "promptTokens": 10180,
+      "cachedTokens": 6656,
+      "completionTokens": 428,
+      "judgePromptTokens": 174,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c19f7a0b",
+      "promptTokens": 10748,
+      "cachedTokens": 6912,
+      "completionTokens": 58,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c2ac3c61",
+      "promptTokens": 9910,
+      "cachedTokens": 6272,
+      "completionTokens": 181,
+      "judgePromptTokens": 139,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c4a1ceb8",
+      "promptTokens": 10704,
+      "cachedTokens": 7040,
+      "completionTokens": 1354,
+      "judgePromptTokens": 191,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c4ea545c",
+      "promptTokens": 10609,
+      "cachedTokens": 7168,
+      "completionTokens": 282,
+      "judgePromptTokens": 161,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c4f10528",
+      "promptTokens": 11051,
+      "cachedTokens": 6912,
+      "completionTokens": 94,
+      "judgePromptTokens": 177,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c5e8278d",
+      "promptTokens": 9980,
+      "cachedTokens": 6784,
+      "completionTokens": 46,
+      "judgePromptTokens": 125,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c6853660",
+      "promptTokens": 10979,
+      "cachedTokens": 6912,
+      "completionTokens": 212,
+      "judgePromptTokens": 141,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c7cf7dfd",
+      "promptTokens": 10525,
+      "cachedTokens": 6528,
+      "completionTokens": 87,
+      "judgePromptTokens": 162,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c7dc5443",
+      "promptTokens": 10442,
+      "cachedTokens": 6912,
+      "completionTokens": 187,
+      "judgePromptTokens": 146,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c8090214",
+      "promptTokens": 8245,
+      "cachedTokens": 7296,
+      "completionTokens": 228,
+      "judgePromptTokens": 209,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c8090214_abs",
+      "promptTokens": 10717,
+      "cachedTokens": 6528,
+      "completionTokens": 639,
+      "judgePromptTokens": 135,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c8c3f81d",
+      "promptTokens": 11533,
+      "cachedTokens": 7424,
+      "completionTokens": 91,
+      "judgePromptTokens": 123,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c8f1aeed",
+      "promptTokens": 10214,
+      "cachedTokens": 5504,
+      "completionTokens": 102,
+      "judgePromptTokens": 199,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c960da58",
+      "promptTokens": 10523,
+      "cachedTokens": 7296,
+      "completionTokens": 57,
+      "judgePromptTokens": 125,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "c9f37c46",
+      "promptTokens": 10728,
+      "cachedTokens": 7168,
+      "completionTokens": 417,
+      "judgePromptTokens": 251,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "caf03d32",
+      "promptTokens": 11481,
+      "cachedTokens": 7680,
+      "completionTokens": 929,
+      "judgePromptTokens": 526,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "caf9ead2",
+      "promptTokens": 10388,
+      "cachedTokens": 6912,
+      "completionTokens": 77,
+      "judgePromptTokens": 133,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "cc06de0d",
+      "promptTokens": 10853,
+      "cachedTokens": 7040,
+      "completionTokens": 166,
+      "judgePromptTokens": 153,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "cc539528",
+      "promptTokens": 10008,
+      "cachedTokens": 6144,
+      "completionTokens": 227,
+      "judgePromptTokens": 170,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "cc5ded98",
+      "promptTokens": 11152,
+      "cachedTokens": 7296,
+      "completionTokens": 80,
+      "judgePromptTokens": 118,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "cc6d1ec1",
+      "promptTokens": 10960,
+      "cachedTokens": 7168,
+      "completionTokens": 261,
+      "judgePromptTokens": 231,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ccb36322",
+      "promptTokens": 10682,
+      "cachedTokens": 7040,
+      "completionTokens": 95,
+      "judgePromptTokens": 122,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ce6d2d27",
+      "promptTokens": 11178,
+      "cachedTokens": 7424,
+      "completionTokens": 264,
+      "judgePromptTokens": 132,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ceb54acb",
+      "promptTokens": 10781,
+      "cachedTokens": 6528,
+      "completionTokens": 119,
+      "judgePromptTokens": 199,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "cf22b7bf",
+      "promptTokens": 10964,
+      "cachedTokens": 7168,
+      "completionTokens": 202,
+      "judgePromptTokens": 149,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d01c6aa8",
+      "promptTokens": 10630,
+      "cachedTokens": 6656,
+      "completionTokens": 223,
+      "judgePromptTokens": 222,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d23cf73b",
+      "promptTokens": 11398,
+      "cachedTokens": 6912,
+      "completionTokens": 1537,
+      "judgePromptTokens": 229,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d24813b1",
+      "promptTokens": 11335,
+      "cachedTokens": 7680,
+      "completionTokens": 1026,
+      "judgePromptTokens": 478,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d3ab962e",
+      "promptTokens": 11279,
+      "cachedTokens": 7296,
+      "completionTokens": 224,
+      "judgePromptTokens": 159,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d52b4f67",
+      "promptTokens": 10698,
+      "cachedTokens": 6272,
+      "completionTokens": 67,
+      "judgePromptTokens": 131,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d596882b",
+      "promptTokens": 10617,
+      "cachedTokens": 7424,
+      "completionTokens": 122,
+      "judgePromptTokens": 167,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d6062bb9",
+      "promptTokens": 10410,
+      "cachedTokens": 5888,
+      "completionTokens": 205,
+      "judgePromptTokens": 170,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d6233ab6",
+      "promptTokens": 10807,
+      "cachedTokens": 6272,
+      "completionTokens": 623,
+      "judgePromptTokens": 367,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d682f1a2",
+      "promptTokens": 10447,
+      "cachedTokens": 6912,
+      "completionTokens": 275,
+      "judgePromptTokens": 144,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d7c942c3",
+      "promptTokens": 11189,
+      "cachedTokens": 7680,
+      "completionTokens": 218,
+      "judgePromptTokens": 158,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d851d5ba",
+      "promptTokens": 10048,
+      "cachedTokens": 6528,
+      "completionTokens": 370,
+      "judgePromptTokens": 205,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "d905b33f",
+      "promptTokens": 10786,
+      "cachedTokens": 6784,
+      "completionTokens": 103,
+      "judgePromptTokens": 161,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "dad224aa",
+      "promptTokens": 11464,
+      "cachedTokens": 7424,
+      "completionTokens": 671,
+      "judgePromptTokens": 138,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "db467c8c",
+      "promptTokens": 10338,
+      "cachedTokens": 6528,
+      "completionTokens": 111,
+      "judgePromptTokens": 126,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "dc439ea3",
+      "promptTokens": 10939,
+      "cachedTokens": 6784,
+      "completionTokens": 121,
+      "judgePromptTokens": 172,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "dccbc061",
+      "promptTokens": 7702,
+      "cachedTokens": 6784,
+      "completionTokens": 186,
+      "judgePromptTokens": 141,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "dcfa8644",
+      "promptTokens": 11024,
+      "cachedTokens": 7040,
+      "completionTokens": 168,
+      "judgePromptTokens": 253,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "dd2973ad",
+      "promptTokens": 10758,
+      "cachedTokens": 7040,
+      "completionTokens": 1337,
+      "judgePromptTokens": 221,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "dfde3500",
+      "promptTokens": 11150,
+      "cachedTokens": 7296,
+      "completionTokens": 83,
+      "judgePromptTokens": 122,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e01b8e2f",
+      "promptTokens": 10951,
+      "cachedTokens": 7296,
+      "completionTokens": 240,
+      "judgePromptTokens": 141,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e25c3b8d",
+      "promptTokens": 10764,
+      "cachedTokens": 6912,
+      "completionTokens": 214,
+      "judgePromptTokens": 146,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e3038f8c",
+      "promptTokens": 10041,
+      "cachedTokens": 6656,
+      "completionTokens": 950,
+      "judgePromptTokens": 195,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e3fc4d6e",
+      "promptTokens": 9626,
+      "cachedTokens": 6144,
+      "completionTokens": 82,
+      "judgePromptTokens": 187,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e47becba",
+      "promptTokens": 3128,
+      "cachedTokens": 2944,
+      "completionTokens": 52,
+      "judgePromptTokens": 123,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e48988bc",
+      "promptTokens": 10251,
+      "cachedTokens": 6272,
+      "completionTokens": 71,
+      "judgePromptTokens": 170,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e493bb7c",
+      "promptTokens": 10890,
+      "cachedTokens": 7296,
+      "completionTokens": 238,
+      "judgePromptTokens": 140,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e4e14d04",
+      "promptTokens": 10666,
+      "cachedTokens": 7040,
+      "completionTokens": 545,
+      "judgePromptTokens": 280,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e56a43b9",
+      "promptTokens": 11490,
+      "cachedTokens": 7296,
+      "completionTokens": 261,
+      "judgePromptTokens": 151,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e5ba910e_abs",
+      "promptTokens": 11344,
+      "cachedTokens": 6784,
+      "completionTokens": 253,
+      "judgePromptTokens": 169,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e6041065",
+      "promptTokens": 11168,
+      "cachedTokens": 7424,
+      "completionTokens": 145,
+      "judgePromptTokens": 159,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e61a7584",
+      "promptTokens": 10815,
+      "cachedTokens": 6912,
+      "completionTokens": 167,
+      "judgePromptTokens": 126,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e66b632c",
+      "promptTokens": 11462,
+      "cachedTokens": 7680,
+      "completionTokens": 950,
+      "judgePromptTokens": 147,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e831120c",
+      "promptTokens": 11745,
+      "cachedTokens": 6272,
+      "completionTokens": 436,
+      "judgePromptTokens": 178,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e8a79c70",
+      "promptTokens": 11446,
+      "cachedTokens": 7168,
+      "completionTokens": 73,
+      "judgePromptTokens": 159,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e9327a54",
+      "promptTokens": 11176,
+      "cachedTokens": 7040,
+      "completionTokens": 88,
+      "judgePromptTokens": 170,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "e982271f",
+      "promptTokens": 11504,
+      "cachedTokens": 6912,
+      "completionTokens": 113,
+      "judgePromptTokens": 152,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "eac54adc",
+      "promptTokens": 11064,
+      "cachedTokens": 7680,
+      "completionTokens": 283,
+      "judgePromptTokens": 254,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "eac54add",
+      "promptTokens": 10420,
+      "cachedTokens": 5760,
+      "completionTokens": 220,
+      "judgePromptTokens": 210,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "eaca4986",
+      "promptTokens": 11400,
+      "cachedTokens": 7296,
+      "completionTokens": 150,
+      "judgePromptTokens": 182,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "eace081b",
+      "promptTokens": 11824,
+      "cachedTokens": 7936,
+      "completionTokens": 105,
+      "judgePromptTokens": 123,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ec81a493",
+      "promptTokens": 9738,
+      "cachedTokens": 6528,
+      "completionTokens": 187,
+      "judgePromptTokens": 168,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ed4ddc30",
+      "promptTokens": 11002,
+      "cachedTokens": 7424,
+      "completionTokens": 101,
+      "judgePromptTokens": 120,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "edced276",
+      "promptTokens": 11109,
+      "cachedTokens": 7296,
+      "completionTokens": 168,
+      "judgePromptTokens": 151,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "edced276_abs",
+      "promptTokens": 11091,
+      "cachedTokens": 7296,
+      "completionTokens": 220,
+      "judgePromptTokens": 180,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "eeda8a6d",
+      "promptTokens": 10385,
+      "cachedTokens": 7168,
+      "completionTokens": 3332,
+      "judgePromptTokens": 256,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "eeda8a6d_abs",
+      "promptTokens": 10724,
+      "cachedTokens": 7424,
+      "completionTokens": 496,
+      "judgePromptTokens": 224,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ef66a6e5",
+      "promptTokens": 10535,
+      "cachedTokens": 7040,
+      "completionTokens": 145,
+      "judgePromptTokens": 148,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "ef9cf60a",
+      "promptTokens": 10942,
+      "cachedTokens": 7168,
+      "completionTokens": 452,
+      "judgePromptTokens": 177,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "efc3f7c2",
+      "promptTokens": 11337,
+      "cachedTokens": 7424,
+      "completionTokens": 104,
+      "judgePromptTokens": 156,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f0853d11",
+      "promptTokens": 10294,
+      "cachedTokens": 6144,
+      "completionTokens": 211,
+      "judgePromptTokens": 236,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f0e564bc",
+      "promptTokens": 10330,
+      "cachedTokens": 7040,
+      "completionTokens": 154,
+      "judgePromptTokens": 156,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f35224e0",
+      "promptTokens": 10655,
+      "cachedTokens": 7168,
+      "completionTokens": 240,
+      "judgePromptTokens": 161,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f4f1d8a4",
+      "promptTokens": 10550,
+      "cachedTokens": 7040,
+      "completionTokens": 66,
+      "judgePromptTokens": 136,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f4f1d8a4_abs",
+      "promptTokens": 10696,
+      "cachedTokens": 7168,
+      "completionTokens": 1836,
+      "judgePromptTokens": 188,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f523d9fe",
+      "promptTokens": 10713,
+      "cachedTokens": 6912,
+      "completionTokens": 98,
+      "judgePromptTokens": 183,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f685340e",
+      "promptTokens": 10756,
+      "cachedTokens": 7168,
+      "completionTokens": 211,
+      "judgePromptTokens": 169,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f685340e_abs",
+      "promptTokens": 10819,
+      "cachedTokens": 7040,
+      "completionTokens": 278,
+      "judgePromptTokens": 157,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f8c5f88b",
+      "promptTokens": 10940,
+      "cachedTokens": 7040,
+      "completionTokens": 80,
+      "judgePromptTokens": 132,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "f9e8c073",
+      "promptTokens": 10450,
+      "cachedTokens": 6912,
+      "completionTokens": 404,
+      "judgePromptTokens": 164,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "faba32e5",
+      "promptTokens": 11080,
+      "cachedTokens": 7296,
+      "completionTokens": 57,
+      "judgePromptTokens": 135,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "fca70973",
+      "promptTokens": 11118,
+      "cachedTokens": 7424,
+      "completionTokens": 828,
+      "judgePromptTokens": 527,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "fca762bc",
+      "promptTokens": 10198,
+      "cachedTokens": 6656,
+      "completionTokens": 107,
+      "judgePromptTokens": 181,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "fea54f57",
+      "promptTokens": 9362,
+      "cachedTokens": 6912,
+      "completionTokens": 64,
+      "judgePromptTokens": 164,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_0a05b494",
+      "promptTokens": 10404,
+      "cachedTokens": 6912,
+      "completionTokens": 492,
+      "judgePromptTokens": 251,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_0b2f1d21",
+      "promptTokens": 10914,
+      "cachedTokens": 7424,
+      "completionTokens": 238,
+      "judgePromptTokens": 244,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_15e38248",
+      "promptTokens": 10779,
+      "cachedTokens": 6912,
+      "completionTokens": 387,
+      "judgePromptTokens": 209,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_18c2b244",
+      "promptTokens": 11092,
+      "cachedTokens": 6784,
+      "completionTokens": 214,
+      "judgePromptTokens": 371,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_1916e0ea",
+      "promptTokens": 10719,
+      "cachedTokens": 7040,
+      "completionTokens": 329,
+      "judgePromptTokens": 253,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_194be4b3",
+      "promptTokens": 10714,
+      "cachedTokens": 6784,
+      "completionTokens": 452,
+      "judgePromptTokens": 229,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_1a1dc16d",
+      "promptTokens": 10669,
+      "cachedTokens": 6528,
+      "completionTokens": 131,
+      "judgePromptTokens": 210,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_1d4ab0c9",
+      "promptTokens": 10455,
+      "cachedTokens": 6912,
+      "completionTokens": 247,
+      "judgePromptTokens": 251,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_1d80365e",
+      "promptTokens": 10670,
+      "cachedTokens": 6528,
+      "completionTokens": 297,
+      "judgePromptTokens": 245,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_1e4a8aeb",
+      "promptTokens": 10319,
+      "cachedTokens": 6400,
+      "completionTokens": 117,
+      "judgePromptTokens": 241,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_1e4a8aec",
+      "promptTokens": 10505,
+      "cachedTokens": 7168,
+      "completionTokens": 383,
+      "judgePromptTokens": 219,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_213fd887",
+      "promptTokens": 10705,
+      "cachedTokens": 7296,
+      "completionTokens": 201,
+      "judgePromptTokens": 238,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_21adecb5",
+      "promptTokens": 10017,
+      "cachedTokens": 6656,
+      "completionTokens": 351,
+      "judgePromptTokens": 246,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2312f94c",
+      "promptTokens": 11131,
+      "cachedTokens": 7424,
+      "completionTokens": 209,
+      "judgePromptTokens": 237,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2487a7cb",
+      "promptTokens": 9806,
+      "cachedTokens": 6272,
+      "completionTokens": 194,
+      "judgePromptTokens": 254,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2655b836",
+      "promptTokens": 10171,
+      "cachedTokens": 6784,
+      "completionTokens": 282,
+      "judgePromptTokens": 221,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2ba83207",
+      "promptTokens": 11502,
+      "cachedTokens": 7552,
+      "completionTokens": 433,
+      "judgePromptTokens": 176,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2c50253f",
+      "promptTokens": 11203,
+      "cachedTokens": 7424,
+      "completionTokens": 364,
+      "judgePromptTokens": 223,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2d58bcd6",
+      "promptTokens": 10949,
+      "cachedTokens": 7168,
+      "completionTokens": 171,
+      "judgePromptTokens": 238,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2f56ae70",
+      "promptTokens": 10462,
+      "cachedTokens": 6784,
+      "completionTokens": 421,
+      "judgePromptTokens": 205,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2f584639",
+      "promptTokens": 11190,
+      "cachedTokens": 7424,
+      "completionTokens": 188,
+      "judgePromptTokens": 242,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2f8be40d",
+      "promptTokens": 10676,
+      "cachedTokens": 7168,
+      "completionTokens": 2115,
+      "judgePromptTokens": 209,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_2f91af09",
+      "promptTokens": 10629,
+      "cachedTokens": 6912,
+      "completionTokens": 360,
+      "judgePromptTokens": 197,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_31ff4165",
+      "promptTokens": 10580,
+      "cachedTokens": 6528,
+      "completionTokens": 879,
+      "judgePromptTokens": 241,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_372c3eed",
+      "promptTokens": 10739,
+      "cachedTokens": 6272,
+      "completionTokens": 342,
+      "judgePromptTokens": 231,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_372c3eed_abs",
+      "promptTokens": 10734,
+      "cachedTokens": 6656,
+      "completionTokens": 1059,
+      "judgePromptTokens": 233,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_385a5000",
+      "promptTokens": 10942,
+      "cachedTokens": 7680,
+      "completionTokens": 232,
+      "judgePromptTokens": 217,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_45189cb4",
+      "promptTokens": 10807,
+      "cachedTokens": 7168,
+      "completionTokens": 656,
+      "judgePromptTokens": 314,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_468eb063",
+      "promptTokens": 10904,
+      "cachedTokens": 7296,
+      "completionTokens": 185,
+      "judgePromptTokens": 224,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_468eb064",
+      "promptTokens": 10605,
+      "cachedTokens": 6528,
+      "completionTokens": 130,
+      "judgePromptTokens": 204,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_483dd43c",
+      "promptTokens": 11216,
+      "cachedTokens": 6784,
+      "completionTokens": 273,
+      "judgePromptTokens": 255,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_4929293a",
+      "promptTokens": 9658,
+      "cachedTokens": 6144,
+      "completionTokens": 140,
+      "judgePromptTokens": 222,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_4929293b",
+      "promptTokens": 9882,
+      "cachedTokens": 6016,
+      "completionTokens": 628,
+      "judgePromptTokens": 275,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_4cd9eba1",
+      "promptTokens": 10454,
+      "cachedTokens": 6784,
+      "completionTokens": 257,
+      "judgePromptTokens": 236,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_4edbafa2",
+      "promptTokens": 11324,
+      "cachedTokens": 7168,
+      "completionTokens": 278,
+      "judgePromptTokens": 212,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_4ef30696",
+      "promptTokens": 10678,
+      "cachedTokens": 7040,
+      "completionTokens": 99,
+      "judgePromptTokens": 262,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_4fc4f797",
+      "promptTokens": 10565,
+      "cachedTokens": 7168,
+      "completionTokens": 572,
+      "judgePromptTokens": 262,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_5438fa52",
+      "promptTokens": 10253,
+      "cachedTokens": 6528,
+      "completionTokens": 185,
+      "judgePromptTokens": 249,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_5501fe77",
+      "promptTokens": 10108,
+      "cachedTokens": 5888,
+      "completionTokens": 127,
+      "judgePromptTokens": 150,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_59149c77",
+      "promptTokens": 10153,
+      "cachedTokens": 6784,
+      "completionTokens": 300,
+      "judgePromptTokens": 259,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_59149c78",
+      "promptTokens": 10155,
+      "cachedTokens": 3968,
+      "completionTokens": 467,
+      "judgePromptTokens": 221,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_59c863d7",
+      "promptTokens": 10787,
+      "cachedTokens": 7168,
+      "completionTokens": 587,
+      "judgePromptTokens": 263,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_5dcc0aab",
+      "promptTokens": 11240,
+      "cachedTokens": 7168,
+      "completionTokens": 99,
+      "judgePromptTokens": 192,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_61e13b3c",
+      "promptTokens": 10899,
+      "cachedTokens": 7040,
+      "completionTokens": 388,
+      "judgePromptTokens": 241,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_65aabe59",
+      "promptTokens": 11102,
+      "cachedTokens": 6528,
+      "completionTokens": 752,
+      "judgePromptTokens": 222,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_68e94287",
+      "promptTokens": 10705,
+      "cachedTokens": 7296,
+      "completionTokens": 109,
+      "judgePromptTokens": 247,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_68e94288",
+      "promptTokens": 10549,
+      "cachedTokens": 6528,
+      "completionTokens": 117,
+      "judgePromptTokens": 222,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_6dc9b45b",
+      "promptTokens": 10285,
+      "cachedTokens": 6272,
+      "completionTokens": 163,
+      "judgePromptTokens": 222,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_6ed717ea",
+      "promptTokens": 10430,
+      "cachedTokens": 7168,
+      "completionTokens": 201,
+      "judgePromptTokens": 226,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_70e84552",
+      "promptTokens": 11126,
+      "cachedTokens": 7040,
+      "completionTokens": 118,
+      "judgePromptTokens": 224,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_70e84552_abs",
+      "promptTokens": 11113,
+      "cachedTokens": 6784,
+      "completionTokens": 240,
+      "judgePromptTokens": 178,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_731e37d7",
+      "promptTokens": 10510,
+      "cachedTokens": 6656,
+      "completionTokens": 1174,
+      "judgePromptTokens": 242,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_74aed68e",
+      "promptTokens": 10226,
+      "cachedTokens": 6784,
+      "completionTokens": 278,
+      "judgePromptTokens": 250,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_76048e76",
+      "promptTokens": 10778,
+      "cachedTokens": 7424,
+      "completionTokens": 171,
+      "judgePromptTokens": 218,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_78cf46a3",
+      "promptTokens": 10794,
+      "cachedTokens": 7168,
+      "completionTokens": 220,
+      "judgePromptTokens": 225,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_7a0daae1",
+      "promptTokens": 10821,
+      "cachedTokens": 7296,
+      "completionTokens": 106,
+      "judgePromptTokens": 222,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_7abb270c",
+      "promptTokens": 10775,
+      "cachedTokens": 6912,
+      "completionTokens": 2246,
+      "judgePromptTokens": 388,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_7bc6cf22",
+      "promptTokens": 10686,
+      "cachedTokens": 6784,
+      "completionTokens": 170,
+      "judgePromptTokens": 246,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_7ca326fa",
+      "promptTokens": 10884,
+      "cachedTokens": 7168,
+      "completionTokens": 795,
+      "judgePromptTokens": 236,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_7ddcf75f",
+      "promptTokens": 11280,
+      "cachedTokens": 7552,
+      "completionTokens": 77,
+      "judgePromptTokens": 211,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_7de946e7",
+      "promptTokens": 10580,
+      "cachedTokens": 6912,
+      "completionTokens": 136,
+      "judgePromptTokens": 223,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_7f6b06db",
+      "promptTokens": 11423,
+      "cachedTokens": 6784,
+      "completionTokens": 256,
+      "judgePromptTokens": 303,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_7fce9456",
+      "promptTokens": 10401,
+      "cachedTokens": 6400,
+      "completionTokens": 2713,
+      "judgePromptTokens": 291,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_8279ba02",
+      "promptTokens": 10896,
+      "cachedTokens": 7168,
+      "completionTokens": 134,
+      "judgePromptTokens": 230,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_8279ba03",
+      "promptTokens": 10774,
+      "cachedTokens": 6912,
+      "completionTokens": 1221,
+      "judgePromptTokens": 203,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_85da3956",
+      "promptTokens": 11317,
+      "cachedTokens": 7040,
+      "completionTokens": 630,
+      "judgePromptTokens": 234,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_88806d6e",
+      "promptTokens": 10042,
+      "cachedTokens": 6912,
+      "completionTokens": 178,
+      "judgePromptTokens": 218,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_8c8961ae",
+      "promptTokens": 10864,
+      "cachedTokens": 6784,
+      "completionTokens": 99,
+      "judgePromptTokens": 220,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_8e165409",
+      "promptTokens": 10981,
+      "cachedTokens": 7168,
+      "completionTokens": 99,
+      "judgePromptTokens": 253,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_93159ced",
+      "promptTokens": 9307,
+      "cachedTokens": 5504,
+      "completionTokens": 351,
+      "judgePromptTokens": 238,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_93159ced_abs",
+      "promptTokens": 10591,
+      "cachedTokens": 6784,
+      "completionTokens": 1298,
+      "judgePromptTokens": 174,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_93f6379c",
+      "promptTokens": 9996,
+      "cachedTokens": 6144,
+      "completionTokens": 88,
+      "judgePromptTokens": 231,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_98f46fc6",
+      "promptTokens": 10613,
+      "cachedTokens": 6784,
+      "completionTokens": 185,
+      "judgePromptTokens": 235,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_9a159967",
+      "promptTokens": 10952,
+      "cachedTokens": 6784,
+      "completionTokens": 3417,
+      "judgePromptTokens": 220,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_a1b77f9c",
+      "promptTokens": 10423,
+      "cachedTokens": 6784,
+      "completionTokens": 293,
+      "judgePromptTokens": 321,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_a2d1d1f6",
+      "promptTokens": 9067,
+      "cachedTokens": 6784,
+      "completionTokens": 86,
+      "judgePromptTokens": 211,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_a56e767c",
+      "promptTokens": 10569,
+      "cachedTokens": 6528,
+      "completionTokens": 422,
+      "judgePromptTokens": 164,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_ab202e7f",
+      "promptTokens": 11350,
+      "cachedTokens": 7040,
+      "completionTokens": 595,
+      "judgePromptTokens": 215,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_af6db32f",
+      "promptTokens": 11289,
+      "cachedTokens": 7168,
+      "completionTokens": 288,
+      "judgePromptTokens": 228,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_b0863698",
+      "promptTokens": 10323,
+      "cachedTokens": 6656,
+      "completionTokens": 175,
+      "judgePromptTokens": 235,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_b4a80587",
+      "promptTokens": 10702,
+      "cachedTokens": 7168,
+      "completionTokens": 210,
+      "judgePromptTokens": 257,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_b5700ca0",
+      "promptTokens": 11210,
+      "cachedTokens": 7424,
+      "completionTokens": 125,
+      "judgePromptTokens": 197,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_b5700ca9",
+      "promptTokens": 10215,
+      "cachedTokens": 6656,
+      "completionTokens": 116,
+      "judgePromptTokens": 225,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_c27434e8",
+      "promptTokens": 10852,
+      "cachedTokens": 6784,
+      "completionTokens": 144,
+      "judgePromptTokens": 229,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_c27434e8_abs",
+      "promptTokens": 11085,
+      "cachedTokens": 6912,
+      "completionTokens": 382,
+      "judgePromptTokens": 197,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_cd90e484",
+      "promptTokens": 10099,
+      "cachedTokens": 6912,
+      "completionTokens": 316,
+      "judgePromptTokens": 233,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_d12ceb0e",
+      "promptTokens": 7632,
+      "cachedTokens": 7040,
+      "completionTokens": 391,
+      "judgePromptTokens": 204,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_d31cdae3",
+      "promptTokens": 10783,
+      "cachedTokens": 7424,
+      "completionTokens": 423,
+      "judgePromptTokens": 239,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_d6585ce8",
+      "promptTokens": 11557,
+      "cachedTokens": 7168,
+      "completionTokens": 1256,
+      "judgePromptTokens": 418,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_d6585ce9",
+      "promptTokens": 11193,
+      "cachedTokens": 7296,
+      "completionTokens": 727,
+      "judgePromptTokens": 245,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_d84a3211",
+      "promptTokens": 11202,
+      "cachedTokens": 7296,
+      "completionTokens": 350,
+      "judgePromptTokens": 214,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_d9af6064",
+      "promptTokens": 10584,
+      "cachedTokens": 6656,
+      "completionTokens": 131,
+      "judgePromptTokens": 220,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_e05b82a6",
+      "promptTokens": 11146,
+      "cachedTokens": 6912,
+      "completionTokens": 425,
+      "judgePromptTokens": 223,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_e061b84f",
+      "promptTokens": 10632,
+      "cachedTokens": 6912,
+      "completionTokens": 904,
+      "judgePromptTokens": 273,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_e061b84g",
+      "promptTokens": 10322,
+      "cachedTokens": 6656,
+      "completionTokens": 150,
+      "judgePromptTokens": 214,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_e072b769",
+      "promptTokens": 10683,
+      "cachedTokens": 7296,
+      "completionTokens": 259,
+      "judgePromptTokens": 244,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_e414231e",
+      "promptTokens": 10839,
+      "cachedTokens": 7296,
+      "completionTokens": 111,
+      "judgePromptTokens": 254,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_e414231f",
+      "promptTokens": 10762,
+      "cachedTokens": 6912,
+      "completionTokens": 424,
+      "judgePromptTokens": 233,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_ec93e27f",
+      "promptTokens": 10561,
+      "cachedTokens": 6784,
+      "completionTokens": 645,
+      "judgePromptTokens": 235,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_f2262a51",
+      "promptTokens": 10908,
+      "cachedTokens": 7040,
+      "completionTokens": 1198,
+      "judgePromptTokens": 210,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_f420262c",
+      "promptTokens": 11068,
+      "cachedTokens": 7040,
+      "completionTokens": 1872,
+      "judgePromptTokens": 363,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_f420262d",
+      "promptTokens": 10538,
+      "cachedTokens": 6656,
+      "completionTokens": 107,
+      "judgePromptTokens": 203,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_f49edff3",
+      "promptTokens": 10772,
+      "cachedTokens": 7168,
+      "completionTokens": 281,
+      "judgePromptTokens": 320,
+      "judgeCachedTokens": 128,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_fa19884c",
+      "promptTokens": 11169,
+      "cachedTokens": 7040,
+      "completionTokens": 80,
+      "judgePromptTokens": 236,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_fa19884d",
+      "promptTokens": 11109,
+      "cachedTokens": 7168,
+      "completionTokens": 286,
+      "judgePromptTokens": 255,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_fe651585",
+      "promptTokens": 11267,
+      "cachedTokens": 7040,
+      "completionTokens": 511,
+      "judgePromptTokens": 229,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    },
+    {
+      "id": "gpt4_fe651585_abs",
+      "promptTokens": 10518,
+      "cachedTokens": 4480,
+      "completionTokens": 335,
+      "judgePromptTokens": 167,
+      "judgeCachedTokens": 0,
+      "judgeCompletionTokens": 1
+    }
+  ]
+}

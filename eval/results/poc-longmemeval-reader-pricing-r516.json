@@ -1,0 +1,152 @@
+{
+  "schema": "microglia.longmemeval-reader-pricing/1",
+  "metric": "longmemeval-reader-pricing@zero-call/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-reader-pricing-r516.json",
+    "sha256": "e7941a87137774ba2df0a016fa61727fe80d28bbe1b28952c8c01e4caec4c631"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "treatmentPath": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+    "treatmentSha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729",
+    "replicatePath": "eval/results/poc-memory-lane-full-lme-window-budget48k-r512.json",
+    "replicateSha256": "c4232140efd0f713b211a45cdc8cbd4949052e0db37d8297f8761100bbdc3a59"
+  },
+  "replicatePromptMatches": 500,
+  "rates": {
+    "card": "deepseek-rate-card",
+    "defaultModel": "deepseek-flash",
+    "cnyPerUsd": 7.2,
+    "flash": {
+      "miss": 0.15,
+      "hit": 0.003,
+      "out": 0.6
+    },
+    "pro": {
+      "miss": 0.66,
+      "hit": 0.022,
+      "out": 1.98
+    }
+  },
+  "baseline": {
+    "answerCalls": 500,
+    "judgeCalls": 499,
+    "promptTokens": 5293185,
+    "cachedTokens": 3438848,
+    "completionTokens": 187804,
+    "answerCny": 2.8883,
+    "judgeCny": 0.1072,
+    "totalCny": 2.9955
+  },
+  "candidates": [
+    {
+      "id": "stronger-reader",
+      "model": "deepseek-v4-pro",
+      "answerCalls": 500,
+      "judgeCalls": 499,
+      "promptTokens": 5293185,
+      "cachedTokens": 3438848,
+      "completionTokens": 187804,
+      "answerCny": 12.0339,
+      "judgeCny": 0.1072,
+      "totalCny": 12.1411,
+      "multiplier": 4.0531,
+      "deltaCny": 9.1456,
+      "noCacheTotalCny": 27.9377,
+      "fitsCeiling": false,
+      "mechanismRefuted": false,
+      "targets": 19,
+      "gateTasks": 448,
+      "gateAccuracy": 0.896,
+      "ceilingTasks": 459,
+      "ceilingAccuracy": 0.918
+    },
+    {
+      "id": "decompose-then-answer",
+      "model": "deepseek-flash",
+      "answerCalls": 1000,
+      "judgeCalls": 499,
+      "promptTokens": 5545185,
+      "cachedTokens": 3438848,
+      "completionTokens": 448000,
+      "answerCny": 4.2845,
+      "judgeCny": 0.1072,
+      "totalCny": 4.3917,
+      "multiplier": 1.4661,
+      "deltaCny": 1.3962,
+      "noCacheTotalCny": 8.0314,
+      "fitsCeiling": true,
+      "mechanismRefuted": false,
+      "targets": 19,
+      "gateTasks": 448,
+      "gateAccuracy": 0.896,
+      "ceilingTasks": 459,
+      "ceilingAccuracy": 0.918
+    },
+    {
+      "id": "second-read",
+      "model": "deepseek-flash",
+      "answerCalls": 1000,
+      "judgeCalls": 499,
+      "promptTokens": 10586370,
+      "cachedTokens": 6877696,
+      "completionTokens": 443804,
+      "answerCny": 6.0712,
+      "judgeCny": 0.1072,
+      "totalCny": 6.1784,
+      "multiplier": 2.0626,
+      "deltaCny": 3.1829,
+      "noCacheTotalCny": 13.4577,
+      "fitsCeiling": false,
+      "mechanismRefuted": true,
+      "targets": 19,
+      "gateTasks": 448,
+      "gateAccuracy": 0.896,
+      "ceilingTasks": 459,
+      "ceilingAccuracy": 0.918
+    }
+  ],
+  "verdict": {
+    "armCeilingCny": 6,
+    "recoveryGate": 8,
+    "gatePp": 1.6,
+    "comprehensionMisses": 19,
+    "comprehensionPp": 3.8,
+    "baselineCny": 2.9955,
+    "recordedBaselineCny": 2.9952,
+    "recordDeltaCny": 0.0003,
+    "baselineReproduces": true,
+    "affordableIds": [
+      "decompose-then-answer"
+    ],
+    "recommended": "decompose-then-answer",
+    "recommendedTotalCny": 4.3917,
+    "recommendedDeltaCny": 1.3962,
+    "headroomCny": 1.6083,
+    "deltaPerPpCny": 0.872625,
+    "gateTasks": 448,
+    "gateAccuracy": 0.896,
+    "ceilingTasks": 459,
+    "ceilingAccuracy": 0.918,
+    "outcome": "proceed",
+    "dispatchRecommended": false,
+    "reason": "decompose-then-answer totals CNY 4.3917 (1.47x baseline, +CNY 1.3962), the cheapest of 1 affordable unrefuted candidate"
+  },
+  "limitations": [
+    "No answer is generated, no embedder is called and no accuracy is measured: every figure is a token count or a rate-card price.",
+    "The per-task token flow is the measured R500 flow of the flash arm; a stronger reader or a decomposed reader would emit different completion lengths, so the plan caps (384 and 512 tokens) are planning constants rather than measurements.",
+    "Prefix-cache behaviour is carried over from the flash arm for the stronger-reader candidate; the no-cache total is reported beside it because a different model id is a different cache namespace in practice.",
+    "The two-pass candidates assume pass 1 sees the same prompt and the same cache split as the R500 answer call, and that pass 2 pays no cache because it begins with a different instruction and a plan the provider has never seen.",
+    "Judge calls are held at the 499 measured flash judge calls; a stronger reader changes the replies being judged, which can change judge prompt lengths and with them the judge bill slightly.",
+    "The accuracy projections are arithmetic: 440 baseline tasks plus 8 at the gate and 19 at the R515 comprehension ceiling, assuming recovered tasks cost nothing on the 440 already correct.",
+    "The ledger never authorises a purchase: dispatchRecommended is always false and no paid arm is registered by it."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

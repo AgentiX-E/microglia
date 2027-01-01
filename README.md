@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 356 | 166,223 | 63, each with a written reason |
+| `eval` | 357 | 166,916 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2338,6 +2338,23 @@ decomposed arithmetic), not retrieval, and `dispatchRecommended` is false. Recor
 `eval/fixtures/longmemeval-comprehension-anatomy-r515.json`, registration
 `prereg/R515-longmemeval-comprehension-anatomy.md`, replay
 `pnpm eval:longmemeval-comprehension-anatomy -- --check --record poc-longmemeval-comprehension-anatomy-r515`.
+
+**Which reader-side candidate fits the CNY 6 arm ceiling? (R516, zero-call pricing, CNY 0).**
+Three reader-side candidates are priced from the measured per-task token flow of the 500 answer calls
+and 499 judge calls in the claimed 48k record, against the recomputed baseline of CNY 2.9955 (the
+record reported 2.9952, a 0.0003 rounding difference). A **stronger reader** (`deepseek-v4-pro` on the
+same token flow) totals **CNY 12.1411** (4.05x baseline, CNY 27.9377 without prefix cache) and is
+priced out. A **second full read** on flash totals **CNY 6.1784** (2.06x) and is priced out as well as
+already refuted by R503 and R508. **Decompose-then-answer** — a bounded 384-token plan over the pack,
+then a 504-token prompt (120 instruction + 384 plan) answered in at most 512 tokens without re-reading
+— totals **CNY 4.3917** (1.47x baseline, +CNY 1.3962, CNY 0.8726 per accuracy point at the 8-task
+gate), the only candidate that fits the ceiling, with CNY 1.6083 of headroom. The gate projection is
+448/500 = 89.6% and the full-19 comprehension ceiling 459/500 = 91.8%; `outcome` is `proceed`,
+`recommended` is `decompose-then-answer`, and `dispatchRecommended` is false. Record
+`eval/results/poc-longmemeval-reader-pricing-r516.json`, fixture
+`eval/fixtures/longmemeval-reader-pricing-r516.json`, registration
+`prereg/R516-longmemeval-reader-pricing.md`, replay
+`pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516`.
 
 **Does a smaller write unit at the same 48k budget recover the truncated facts? (R504, zero-call shadow, CNY 0).**
 No: at the unchanged 48,000-character budget the unit-budget family saturates. Replaying ingestion,
