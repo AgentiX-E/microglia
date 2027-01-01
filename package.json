@@ -113,6 +113,7 @@
     "eval:longmemeval-comprehension-anatomy": "tsx packages/microglia/src/eval/bin/longmemeval-comprehension-anatomy.ts",
     "eval:longmemeval-reader-pricing": "tsx packages/microglia/src/eval/bin/longmemeval-reader-pricing.ts",
   "eval:longmemeval-shared-index-ledger": "tsx packages/microglia/src/eval/bin/longmemeval-shared-index-ledger.ts",
+    "eval:longmemeval-selective-probe": "tsx packages/microglia/src/eval/bin/longmemeval-selective-probe.ts",
     "eval:longmemeval-residual-ledger": "tsx packages/microglia/src/eval/bin/longmemeval-residual-ledger.ts",
     "eval:longmemeval-rehearsal-pair": "tsx packages/microglia/src/eval/bin/longmemeval-rehearsal-pair.ts",
     "eval:longmemeval-error-audit": "tsx packages/microglia/src/eval/bin/longmemeval-error-audit.ts",

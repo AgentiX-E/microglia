@@ -545,7 +545,7 @@ function pilotItemsOf(pilot: unknown): readonly PilotItem[] {
 }
 
 /** Rank a task's sessions lexically against its question; ties keep haystack order. */
-function rankSessions(
+export function rankSessions(
   question: string,
   sessions: readonly { readonly id: string; readonly text: string }[],
 ): readonly { readonly id: string; readonly chars: number }[] {
