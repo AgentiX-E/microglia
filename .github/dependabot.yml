@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # The vitest family must move as one unit: a group that bumps `vitest` to a new major while
+    # leaving `@vitest/coverage-v8` behind resolves to a mixed pair whose coverage provider
+    # dereferences a result object the new vitest no longer produces (see PR #3).
+    groups:
+      vitest:
+        patterns:
+          - vitest
+          - "@vitest/*"
