@@ -1,0 +1,111 @@
+{
+  "schema": "microglia.longmemeval-excluded-anatomy/1",
+  "metric": "longmemeval-excluded-anatomy@reply-shape-and-ceiling@zero-call/1",
+  "source": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "treatmentSha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729",
+    "locusSha256": "e91275729bf4958ee93b2250858948b5e26483bf3879241f938a3c774b8b2e3c",
+    "ledgerSha256": "c693c0a695c226f288c6ec80df955a524a71ef2ca846271eea1a1f388b9e8b7c",
+    "r507Sha256": "a7117438b76e74cd4cf1deb2f9dab2cc57c68d3f5b7e3645581eda97b1902b23"
+  },
+  "dataset": {
+    "name": "LongMemEval-S (cleaned release, 500-task official split)",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "population": {
+    "tasks": 500,
+    "correct": 440,
+    "misses": 60,
+    "excluded": 19
+  },
+  "ceilingPp": 3.8,
+  "byReason": {
+    "abstention": {
+      "count": 6,
+      "ceilingPp": 1.2
+    },
+    "preference": {
+      "count": 3,
+      "ceilingPp": 0.6
+    },
+    "tokenless": {
+      "count": 10,
+      "ceilingPp": 2
+    }
+  },
+  "byShape": {
+    "refusal": 1,
+    "hedged": 2,
+    "enumeration": 4,
+    "numeric": 2,
+    "entity": 1,
+    "other": 9
+  },
+  "shapeByReason": {
+    "abstention": {
+      "refusal": 0,
+      "hedged": 2,
+      "enumeration": 0,
+      "numeric": 1,
+      "entity": 1,
+      "other": 2
+    },
+    "preference": {
+      "refusal": 0,
+      "hedged": 0,
+      "enumeration": 0,
+      "numeric": 0,
+      "entity": 0,
+      "other": 3
+    },
+    "tokenless": {
+      "refusal": 1,
+      "hedged": 0,
+      "enumeration": 4,
+      "numeric": 1,
+      "entity": 0,
+      "other": 4
+    }
+  },
+  "tokens": {
+    "completionTotal": 15054,
+    "cachedTotal": 129152,
+    "promptTotal": 202026,
+    "packCharsMin": 45181,
+    "packCharsMax": 47989,
+    "packCharsMean": 46992,
+    "replyCharsMean": 364.94736842105266
+  },
+  "judgeOnlyWrong": 2,
+  "r507": {
+    "bestSignal": "coverage",
+    "bestNet": -1,
+    "cleared": false,
+    "signals": 5
+  },
+  "verdicts": {
+    "censusComplete": true,
+    "populationConsistent": true,
+    "r507Consistent": true,
+    "noFreeSignalPositive": true,
+    "fluencyDominates": true
+  },
+  "outcome": "retire",
+  "dispatchRecommended": false,
+  "reason": "excluded 19 / 500 = 3.8 pp (tokenless 10, abstention 6, preference 3); refusal 1 of 19, judge-only wrong 2; R507 best free signal coverage nets -1; outcome retire",
+  "limitations": [
+    "No model call was made: every field is derived from the committed R500 48k-arm record, the R493 locus fixture, the R502 residual-ledger fixture and the R507 abstention-signals record.",
+    "The 19 tasks are the official unscored population of LongMemEval-S; recovering them would require changing the judge rubric, so the 3.8 pp figure is a ceiling on a different scoring contract, not a projected gain on the official judged accuracy.",
+    "The `abstention` label is a property of the gold answer, not of the model reply: 18 of 19 replies are fluent answers, so the label must not be read as model refusal behaviour.",
+    "Reply-shape markers are fixed lexical strings; a different phrasing changes the shape census without changing the underlying judge verdict.",
+    "Two of the 19 replies are deterministic token-overlap hits that the judge marked wrong; the judge verdict remains authoritative, and the judge itself is stochastic (R507 records 4.71% re-score flips on its own rubric).",
+    "R507 cutoffs were chosen in-sample over the same 500 rows they are scored on, so its best net of -1 is optimistic; an out-of-sample deployment cannot score higher.",
+    "The 48k pack mean of 46,992 characters on these 19 rows sits close to the arm budget, so the unscored population may still be affected by pack truncation; that hypothesis is not tested here.",
+    "The anatomy does not authorise a paid arm: `dispatchRecommended` is always false and any new policy must be registered and measured on a paired 500-task split."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

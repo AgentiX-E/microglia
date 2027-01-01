@@ -5374,3 +5374,17 @@ Outcome **`retire`**: the shared bill is 11.40x the ceiling, and the coverage br
 `prereg/R519-longmemeval-shared-index-ledger.md`, replay
 `pnpm eval:longmemeval-shared-index-ledger -- --check --record poc-longmemeval-shared-index-ledger-r519`.
 
+### R520: 18 of 19 excluded misses are fluent answers, and R514's k=1 probe recovers 0 of 8 for CNY 0.0511
+
+| Measurement | Result |
+|---|---:|
+| Excluded 19 anatomy (zero calls) | 10 tokenless, 6 abstention, 3 preference = 3.8 pp ceiling |
+| Reply shapes | refusal 1, hedged 2, enumeration 4, numeric 2, entity 1, other 9; judge-only wrong 2 |
+| Token / pack usage | 15,054 answer completion tokens; 46,992 mean pack characters |
+| R507 best free signal | `coverage` nets -1 on 500 tasks → `retire`, no paid arm |
+| k=1 probe (22 tasks, off-peak, run 53150464146) | 66 / 80 calls, **CNY 0.0511 / 0.50**, 85,922 prompt tokens, 74,365 cached (86.55%) |
+| Realised recovery | **0 of 8** R506 recoveries vs R514's 6/8 covered upper bound; 6 of 22 rendered packs empty |
+| Decision | `no-go`; no 500-task purchase (R514's CNY 2.4514 k=1) authorised |
+
+Replay: `pnpm eval:longmemeval-excluded-anatomy -- --check --record poc-longmemeval-excluded-anatomy-r520` and
+`pnpm eval:longmemeval-selective-probe -- --check --record poc-longmemeval-selective-probe-r520`.

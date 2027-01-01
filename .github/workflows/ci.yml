@@ -62,6 +62,11 @@ jobs:
         # fake store missing two methods of the port it claimed to implement.
         run: pnpm typecheck:tests
 
+      # R520's bin test derives the 22-task k=1 probe fixture from the released split, exactly as
+      # the paid workflow does; preparing it here keeps the test real in CI rather than skipping it.
+      - name: Prepare the released LongMemEval-S fixture for derivation tests
+        run: pnpm eval:lane-full-fixtures -- --lanes longmemeval-s --out-dir "$RUNNER_TEMP/full-fixtures"
+
       - name: Tests with coverage gates
         run: pnpm test
 
@@ -1764,6 +1769,8 @@ jobs:
           pnpm eval:longmemeval-comprehension-anatomy -- --check --record poc-longmemeval-comprehension-anatomy-r515
           pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516
           pnpm eval:longmemeval-shared-index-ledger -- --check --record poc-longmemeval-shared-index-ledger-r519
+          pnpm eval:longmemeval-excluded-anatomy -- --check --record poc-longmemeval-excluded-anatomy-r520
+          pnpm eval:longmemeval-selective-probe -- --check --record poc-longmemeval-selective-probe-r520
           pnpm eval:longmemeval-residual-ledger -- --check --record poc-longmemeval-residual-ledger-r502
           pnpm eval:longmemeval-rehearsal-pair -- --check --record poc-longmemeval-rehearsal-pair-r503
           pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490
@@ -1774,7 +1781,6 @@ jobs:
       - name: Replay the paid LongMemEval pilots against the released LongMemEval-S fixture
         run: |
           set -euo pipefail
-          pnpm eval:lane-full-fixtures -- --lanes longmemeval-s --out-dir "$RUNNER_TEMP/full-fixtures"
           pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517 --fixture "$RUNNER_TEMP/full-fixtures"
           pnpm eval:longmemeval-strong-reader-pilot -- --check --record poc-longmemeval-strong-reader-r518 --fixture "$RUNNER_TEMP/full-fixtures"
 

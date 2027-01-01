@@ -11,7 +11,9 @@ import { describe, expect, it } from 'vitest';
  */
 
 const BIN = 'packages/microglia/src/eval/bin/longmemeval-selective-probe.ts';
-const FULL = '/tmp/full-fixtures/longmemeval-full.json';
+const FULL = process.env['RUNNER_TEMP']
+  ? join(process.env['RUNNER_TEMP'], 'full-fixtures', 'longmemeval-full.json')
+  : '/tmp/full-fixtures/longmemeval-full.json';
 
 function run(args: readonly string[], env: Record<string, string>): Promise<{ code: number; out: string }> {
   return new Promise((resolve) => {

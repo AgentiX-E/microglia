@@ -14433,3 +14433,22 @@ unmeasured. Outcome `retire`.
 Where to look: `eval/results/poc-longmemeval-shared-index-ledger-r519.json`,
 `prereg/R519-longmemeval-shared-index-ledger.md`.
 
+## 72. What is inside the excluded 19, and does a cheap k=1 selective index work? (R520, CNY 0.0511)
+
+The 60 residual misses of the claimed 48k arm split into 19 comprehension, 22 coverage and 19
+excluded tasks. R520 closes the last two unmeasured levers:
+
+1. **Excluded anatomy (zero calls).** Ten tokenless, six false-premise abstention and three
+   preference questions make a 3.8 pp ceiling on a different scoring contract. Eighteen of the
+   nineteen replies are fluent answers, not refusals, and two are judge-only wrong. That is a
+   calibration and evidence-grounding failure, not a pack-size failure: the mean pack is 46,992
+   characters. Because R507's best free signal nets -1 on the 500-task split, no paid policy is
+   authorised from this arm.
+2. **A 22-task k=1 probe (CNY 0.0511, 66 calls).** R514's registered lexical top-1 selector picks
+   one session per coverage miss. In the paid probe it recovered **0 of 8** of R506's recoveries,
+   even though 6 of those 8 tasks had a gold evidence session ranked first, and 6 of 22 rendered
+   notes packs came out empty. The branch is `no-go`: lexical coverage of a session is not enough
+   to make a write-side fact index work.
+
+Both records replay byte for byte from their stored replies (`pnpm eval:longmemeval-excluded-anatomy
+-- --check` and `pnpm eval:longmemeval-selective-probe -- --check`).

@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 360 | 169,561 | 63, each with a written reason |
+| `eval` | 362 | 170,433 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2355,6 +2355,25 @@ gate), the only candidate that fits the ceiling, with CNY 1.6083 of headroom. Th
 `eval/fixtures/longmemeval-reader-pricing-r516.json`, registration
 `prereg/R516-longmemeval-reader-pricing.md`, replay
 `pnpm eval:longmemeval-reader-pricing -- --check --record poc-longmemeval-reader-pricing-r516`.
+
+**Can the excluded 19 be rescued, and does the affordable k=1 selector work? (R520, two arms, CNY 0.0511 spent).**
+Both answers are no. Arm A anatomises the last unmeasured miss pool with zero calls: the 19
+excluded tasks split into 10 tokenless, 6 false-premise abstention and 3 single-session preference
+questions (3.8 pp ceiling on a different scoring contract), and **18 of 19 replies are fluent
+answers rather than refusals** (1 refusal, 2 judge-only wrong, 15,054 completion tokens, 46,992
+mean pack characters). With R507's best deployable free signal netting -1 on the 500-task split,
+the excluded branch is `retire` with no paid arm. Arm B buys R514's query-time lexical top-1
+selector on the same 22 coverage misses R506 bought (66 calls, off-peak, CNY 0.0511 against a
+CNY 0.5 ceiling): **0 of 8 R506 recoveries realised**, against R514's 6/8 covered upper bound, with
+**6 of 22 rendered notes packs empty** despite 193 extracted notes. Coverage of a gold session is
+therefore not sufficient for a write-side index to recover the answer; the selective branch is
+`no-go` and no 500-task purchase is authorised. Records
+`eval/results/poc-longmemeval-excluded-anatomy-r520.json` and
+`eval/results/poc-longmemeval-selective-probe-r520.json`, fixture
+`eval/fixtures/longmemeval-selective-probe-r520.json`, registration
+`prereg/R520-longmemeval-excluded-and-selective-probe.md`, replays
+`pnpm eval:longmemeval-excluded-anatomy -- --check --record poc-longmemeval-excluded-anatomy-r520`
+and `pnpm eval:longmemeval-selective-probe -- --check --record poc-longmemeval-selective-probe-r520`.
 
 **Can a shared fact index be cheap enough, or reach 94.0%? (R519, zero calls, CNY 0).**
 No to both. The census of all 500 LongMemEval-S haystacks through the lane's own session chunker
