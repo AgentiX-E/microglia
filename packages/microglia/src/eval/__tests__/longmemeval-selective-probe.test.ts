@@ -14,6 +14,7 @@ import {
   checkSelectiveProbeFixture,
   deriveSelectiveProbeFixture,
   probeGoNoGo,
+  emptyPacksOf,
   selectiveProbeLines,
 } from '../longmemeval-selective-probe.js';
 
@@ -369,19 +370,33 @@ describe('R520 selective probe go/no-go and readout', () => {
 
   it('prints the registered readout lines', () => {
     const lines = selectiveProbeLines(validRecord(), validFixture());
-    expect(lines).toHaveLength(5);
+    expect(lines).toHaveLength(6);
     expect(lines[0]).toContain('longmemeval-selective-probe@k1@22-task-paid/1');
     expect(lines[1]).toContain('covered R506 recoveries 6 of 8');
     expect(lines[2]).toContain('66 / 80');
     expect(lines[3]).toContain('0.8 pp');
-    expect(lines[4]).toContain('go:');
+    expect(lines[4]).toContain('empty-packs:');
+    expect(lines[5]).toContain('go:');
   });
 
   it('prints the no-go readout when the probe fails its gate', () => {
     const record = { ...validRecord(), totals: { ...validRecord().totals, recovered: 2 } } as ExtractPilotRecord;
     const lines = selectiveProbeLines(record, validFixture());
-    expect(lines[4]).toContain('no-go:');
+    expect(lines[5]).toContain('no-go:');
     expect(lines[3]).toContain('0.4 pp');
+  });
+
+  it('accounts for rendered packs that retain zero units and the notes they discard', () => {
+    const items = Array.from({ length: 22 }, (_, i) => ({
+      id: `t${String(i).padStart(3, '0')}`,
+      notes: 7,
+      pack: { rendered: i < 7 ? '' : '- fact', ids: i < 7 ? [] : ['x0000.0001'] },
+    }));
+    const record = { ...validRecord(), items } as unknown as ExtractPilotRecord;
+    expect(emptyPacksOf(record)).toEqual({ empty: 7, tasks: 22, pct: 31.8, notes: 49 });
+    const lines = selectiveProbeLines(record, validFixture());
+    expect(lines[4]).toContain('empty-packs: 7 of 22 (31.8%)');
+    expect(lines[4]).toContain('49 extracted notes');
   });
 
   it('commits the registered constants and fixture path', () => {

@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 362 | 170,433 | 63, each with a written reason |
+| `eval` | 362 | 170,456 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2365,7 +2365,7 @@ mean pack characters). With R507's best deployable free signal netting -1 on the
 the excluded branch is `retire` with no paid arm. Arm B buys R514's query-time lexical top-1
 selector on the same 22 coverage misses R506 bought (66 calls, off-peak, CNY 0.0511 against a
 CNY 0.5 ceiling): **0 of 8 R506 recoveries realised**, against R514's 6/8 covered upper bound, with
-**6 of 22 rendered notes packs empty** despite 193 extracted notes. Coverage of a gold session is
+**7 of 22 rendered notes packs empty (31.8%)**, discarding 55 of the 193 extracted notes. Coverage of a gold session is
 therefore not sufficient for a write-side index to recover the answer; the selective branch is
 `no-go` and no 500-task purchase is authorised. Records
 `eval/results/poc-longmemeval-excluded-anatomy-r520.json` and

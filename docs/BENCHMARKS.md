@@ -5383,7 +5383,7 @@ Outcome **`retire`**: the shared bill is 11.40x the ceiling, and the coverage br
 | Token / pack usage | 15,054 answer completion tokens; 46,992 mean pack characters |
 | R507 best free signal | `coverage` nets -1 on 500 tasks → `retire`, no paid arm |
 | k=1 probe (22 tasks, off-peak, run 53150464146) | 66 / 80 calls, **CNY 0.0511 / 0.50**, 85,922 prompt tokens, 74,365 cached (86.55%) |
-| Realised recovery | **0 of 8** R506 recoveries vs R514's 6/8 covered upper bound; 6 of 22 rendered packs empty |
+| Realised recovery | **0 of 8** R506 recoveries vs R514's 6/8 covered upper bound; **7 of 22 rendered packs empty (31.8%)**, 55 of 193 notes discarded |
 | Decision | `no-go`; no 500-task purchase (R514's CNY 2.4514 k=1) authorised |
 
 Replay: `pnpm eval:longmemeval-excluded-anatomy -- --check --record poc-longmemeval-excluded-anatomy-r520` and

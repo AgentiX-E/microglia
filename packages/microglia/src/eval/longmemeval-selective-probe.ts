@@ -339,16 +339,39 @@ export function probeGoNoGo(
   return { recovered, coveredUpper, stop: record.stop, cny: record.totals.cny, go, reason };
 }
 
+export type SelectiveProbeEmptyPacks = {
+  readonly empty: number;
+  readonly tasks: number;
+  readonly pct: number;
+  readonly notes: number;
+};
+
+/**
+ * Tasks whose rendered reader pack retained zero units even though extraction wrote notes.
+ * This is the second, read-side loss between a covered gold session and a recovered answer.
+ */
+export function emptyPacksOf(record: ExtractPilotRecord): SelectiveProbeEmptyPacks {
+  const lost = record.items.filter((item) => item.pack.ids.length === 0);
+  return {
+    empty: lost.length,
+    tasks: record.items.length,
+    pct: Math.round((lost.length / record.items.length) * 1000) / 10,
+    notes: lost.reduce((sum, item) => sum + item.notes, 0),
+  };
+}
+
 export function selectiveProbeLines(
   record: ExtractPilotRecord,
   fixture: SelectiveProbeFixture,
 ): string[] {
   const verdict = probeGoNoGo(record, fixture);
+  const empty = emptyPacksOf(record);
   return [
     `metric: longmemeval-selective-probe@k1@22-task-paid/1`,
     `selector: R514 lexical top-1, ${String(fixture.selected.length)} tasks, covered R506 recoveries ${String(verdict.coveredUpper)} of ${String(LME_SELECTIVE_PROBE_R506_RECOVERIES)} (upper bound)`,
     `calls: ${String(record.totals.calls)} / ${String(LME_SELECTIVE_PROBE_CALLS)}, CNY ${record.totals.cny.toFixed(4)} / ${LME_SELECTIVE_PROBE_CNY.toFixed(2)}, stop ${record.stop}`,
     `recovered: ${String(verdict.recovered)} of ${String(LME_SELECTIVE_PROBE_R506_RECOVERIES)}, projected ${(verdict.recovered * 0.2).toFixed(1)} pp`,
+    `empty-packs: ${String(empty.empty)} of ${String(empty.tasks)} (${empty.pct.toFixed(1)}%) with ${String(empty.notes)} extracted notes discarded by the reader pack`,
     `decision: ${verdict.go ? 'go' : 'no-go'} — ${verdict.reason}`,
   ];
 }

@@ -14446,8 +14446,9 @@ excluded tasks. R520 closes the last two unmeasured levers:
    authorised from this arm.
 2. **A 22-task k=1 probe (CNY 0.0511, 66 calls).** R514's registered lexical top-1 selector picks
    one session per coverage miss. In the paid probe it recovered **0 of 8** of R506's recoveries,
-   even though 6 of those 8 tasks had a gold evidence session ranked first, and 6 of 22 rendered
-   notes packs came out empty. The branch is `no-go`: lexical coverage of a session is not enough
+   even though 6 of those 8 tasks had a gold evidence session ranked first, and 7 of 22 rendered
+   notes packs came out empty (31.8%, discarding 55 of the 193 extracted notes). The branch is
+   `no-go`: lexical coverage of a session is not enough
    to make a write-side fact index work.
 
 Both records replay byte for byte from their stored replies (`pnpm eval:longmemeval-excluded-anatomy
