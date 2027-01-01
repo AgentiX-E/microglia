@@ -103,6 +103,7 @@
     "eval:longmemeval-extract-pilot": "tsx packages/microglia/src/eval/bin/longmemeval-extract-pilot.ts",
     "eval:longmemeval-abstention-signals": "tsx packages/microglia/src/eval/bin/longmemeval-abstention-signals.ts",
     "eval:longmemeval-selfcheck-pilot": "tsx packages/microglia/src/eval/bin/longmemeval-selfcheck-pilot.ts",
+    "eval:longmemeval-decompose-pilot": "tsx packages/microglia/src/eval/bin/longmemeval-decompose-pilot.ts",
     "eval:longmemeval-consensus-floor": "tsx packages/microglia/src/eval/bin/longmemeval-consensus-floor.ts",
     "eval:longmemeval-floor-overlap": "tsx packages/microglia/src/eval/bin/longmemeval-floor-overlap.ts",
     "eval:longmemeval-replicate-noise": "tsx packages/microglia/src/eval/bin/longmemeval-replicate-noise.ts",
