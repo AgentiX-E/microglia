@@ -322,11 +322,11 @@
     "@opentelemetry/sdk-trace-base": "^2.12.2",
     "@opentelemetry/sdk-trace-node": "^2.12.2",
     "@types/node": "^22.10.0",
-    "@vitest/coverage-v8": "^3.2.7",
+    "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
     "fast-check": "^4.11.1",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   }
 }
