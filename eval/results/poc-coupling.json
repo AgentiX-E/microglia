@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 523,
+  "scanned": 527,
   "totals": {
-    "modules": 523,
-    "lines": 218818,
+    "modules": 527,
+    "lines": 220013,
     "adapterLines": 2055,
-    "deferredLines": 44678,
-    "coupledShare": 0.2126
+    "deferredLines": 45422,
+    "coupledShare": 0.2148
   },
   "layers": [
     {
@@ -51,9 +51,9 @@
       "layer": "eval",
       "productionModules": 369,
       "modules": 369,
-      "lines": 175510,
+      "lines": 175512,
       "adapterLines": 0,
-      "deferredLines": 43854,
+      "deferredLines": 43856,
       "coupled": 63
     },
     {
@@ -76,12 +76,12 @@
     },
     {
       "layer": "node",
-      "productionModules": 21,
-      "modules": 21,
-      "lines": 4832,
+      "productionModules": 25,
+      "modules": 25,
+      "lines": 6025,
       "adapterLines": 0,
-      "deferredLines": 824,
-      "coupled": 4
+      "deferredLines": 1566,
+      "coupled": 6
     }
   ],
   "edges": [
@@ -130,13 +130,13 @@
     {
       "from": "node",
       "to": "core",
-      "files": 15,
+      "files": 17,
       "upward": false
     },
     {
       "from": "node",
       "to": "protocol",
-      "files": 5,
+      "files": 6,
       "upward": false
     },
     {
@@ -294,7 +294,7 @@
       "pkg": "eval",
       "module": "coupling",
       "path": "packages/microglia/src/eval/coupling.ts",
-      "lines": 747,
+      "lines": 749,
       "words": [
         "sql",
         "sqlite",
@@ -938,6 +938,29 @@
     },
     {
       "pkg": "node",
+      "module": "server",
+      "path": "packages/server/src/server.ts",
+      "lines": 132,
+      "words": [
+        "sqlite"
+      ],
+      "verdict": "deferred",
+      "reason": "names the default single-node file (`microglia.sqlite`) it hands to the storage adapter when the host supplies a directory instead of an adapter; the handle belongs to that adapter and this module executes nothing"
+    },
+    {
+      "pkg": "node",
+      "module": "sqlite",
+      "path": "packages/server/src/storage/sqlite.ts",
+      "lines": 610,
+      "words": [
+        "sql",
+        "sqlite"
+      ],
+      "verdict": "deferred",
+      "reason": "opens a `node:sqlite` handle for the tables it serves — the control plane's three or the storage contract's `kv`/`log`/`blob` — and closes it; the corpus it could read and the questions it never asks are the whole difference"
+    },
+    {
+      "pkg": "node",
       "module": "pg",
       "path": "packages/server/src/stores/pg.ts",
       "lines": 55,
@@ -969,7 +992,7 @@
         "sqlite"
       ],
       "verdict": "deferred",
-      "reason": "opens a `node:sqlite` handle for those three tables and closes it; the corpus it could read and the questions it never asks are the whole difference"
+      "reason": "opens a `node:sqlite` handle for the tables it serves — the control plane's three or the storage contract's `kv`/`log`/`blob` — and closes it; the corpus it could read and the questions it never asks are the whole difference"
     },
     {
       "pkg": "node",
@@ -1139,6 +1162,13 @@
       ]
     },
     {
+      "pkg": "node",
+      "module": "journal",
+      "words": [
+        "sqlite"
+      ]
+    },
+    {
       "pkg": "protocol",
       "module": "knowledge",
       "words": [
@@ -1236,6 +1266,13 @@
       "module": "render",
       "words": [
         "bird"
+      ]
+    },
+    {
+      "pkg": "node",
+      "module": "stateless",
+      "words": [
+        "sqlite"
       ]
     },
     {
@@ -1338,7 +1375,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "523 modules, 67 deferred with a reason"
+      "detail": "527 modules, 69 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1353,5 +1390,5 @@
       "detail": "88 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 2055 of 218818 production lines across 523 modules: 7 adapter modules in `sql`, 67 deferred with a reason, and `core` at 0 coupled modules of 88; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 2055 of 220013 production lines across 527 modules: 7 adapter modules in `sql`, 69 deferred with a reason, and `core` at 0 coupled modules of 88; 11 package edges, 0 of them upward."
 }

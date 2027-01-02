@@ -21,6 +21,7 @@ import type { Context } from 'hono';
 import { RPC_PARSE_ERROR, createMcpHandler } from './mcp.js';
 import { MODERN_PROTOCOL, createModernMcpHandler, isModernRequest, type ModernReply } from './mcp-modern.js';
 import { recallQueryOf } from '@agentix-e/microglia';
+import { StorageError } from './storage/contract.js';
 import type {
   ErasureSelector,
   FeedbackInput,
@@ -38,6 +39,47 @@ export type AppOptions = {
   /** Largest accepted body, in bytes. Defaults to 256 KiB. */
   readonly maxBodyBytes?: number;
 };
+
+/** What an idempotent `POST /v1/feedback` returns, and what a replay of it returns instead. */
+export type FeedbackReceipt = { readonly runId: string; readonly eventId: string };
+
+/**
+ * The idempotency record for one app.
+ *
+ * The legacy app keeps it in a bounded in-process map, which is the honest guarantee for a single
+ * process. The stateless app keeps it in the injected storage instead, so a retry that lands on
+ * another replica still finds the receipt.
+ */
+export interface IdempotencyStore {
+  get(key: string): Promise<FeedbackReceipt | undefined>;
+  /**
+   * Record `value` unless another request already recorded this key.
+   *
+   * `created` is false when the stored value won a race, and the returned `value` is then the winner:
+   * two concurrent retries must answer with one receipt, not two.
+   */
+  remember(key: string, value: FeedbackReceipt): Promise<{ value: FeedbackReceipt; created: boolean }>;
+}
+
+/** One request's view of the facade. `release` runs after the response is built. */
+export interface FacadeLease {
+  readonly microglia: Microglia;
+  readonly idempotency: IdempotencyStore;
+  release(): Promise<void>;
+}
+
+/** Options shared by every app that resolves a facade per request. */
+export type LeasedAppOptions = {
+  /** Open a lease for one request. The app releases it when the request settles. */
+  readonly lease: () => Promise<FacadeLease>;
+  /** When set, every request must carry `Authorization: Bearer <token>`. */
+  readonly token?: string;
+  /** Largest accepted body, in bytes. Defaults to 256 KiB. */
+  readonly maxBodyBytes?: number;
+};
+
+/** The Hono type every app returns; `lease` is the variable the middleware sets per request. */
+export type MicrogliaHono = Hono<{ Variables: { lease: FacadeLease } }>;
 
 const DEFAULT_MAX_BODY = 256 * 1024;
 
@@ -194,24 +236,35 @@ function respondModern(c: Context, reply: ModernReply): Response {
   return c.json(reply.body as JsonObject, reply.status as 200);
 }
 
-export function createApp(options: AppOptions): Hono {
-  const app = new Hono();
+/**
+ * The in-process idempotency store: one bounded map, evicting the oldest key first.
+ *
+ * Bounded because a long-lived host would otherwise grow the map forever, and 1,000 recent keys is
+ * more than a retry window needs.
+ */
+export function memoryIdempotency(): IdempotencyStore {
+  const seen = new Map<string, FeedbackReceipt>();
+  return {
+    get: (key) => Promise.resolve(seen.get(key)),
+    remember: (key, value) => {
+      const existing = seen.get(key);
+      if (existing !== undefined) return Promise.resolve({ value: existing, created: false });
+      remember(seen, key, value);
+      return Promise.resolve({ value, created: true });
+    },
+  };
+}
+
+/**
+ * The route surface over a per-request lease.
+ *
+ * Everything that used to be closed over at construction — the facade, the MCP handler, the
+ * idempotency map — is taken from the lease this request opened, so two apps in one process share
+ * nothing, and an app over storage holds no state between requests.
+ */
+export function createLeasedApp(options: LeasedAppOptions): MicrogliaHono {
+  const app = new Hono<{ Variables: { lease: FacadeLease } }>();
   const limit = options.maxBodyBytes ?? DEFAULT_MAX_BODY;
-  /**
-   * Idempotency is per process, which is the honest guarantee: a retry that lands
-   * on another replica is a duplicate, and a durable key store belongs to the
-   * deployment (Redis, the host's database), not to this library. What the map does
-   * buy is the common case — a browser retrying after a timeout — without asking
-   * the host to build anything.
-   */
-  const seen = new Map<string, { runId: string; eventId: string }>();
-  /**
-   * The MCP surface is mounted as one route rather than a framework plugin: it is a
-   * JSON-RPC envelope over the same facade, and a second routing layer would only
-   * add a place for the two to disagree about authentication.
-   */
-  const mcp = createMcpHandler({ microglia: options.microglia });
-  const modernMcp = createModernMcpHandler({ microglia: options.microglia });
 
   app.use('*', async (c, next) => {
     if (options.token !== undefined) {
@@ -220,10 +273,24 @@ export function createApp(options: AppOptions): Hono {
         return c.json({ error: 'unauthorized' }, 401);
       }
     }
-    await next();
+    const lease = await options.lease();
+    c.set('lease', lease);
+    try {
+      await next();
+    } finally {
+      await lease.release();
+    }
   });
 
   app.post('/v1/mcp', async (c) => {
+    const { microglia } = c.get('lease');
+    /**
+     * The MCP surface is mounted as one route rather than a framework plugin: it is a
+     * JSON-RPC envelope over the same facade, and a second routing layer would only
+     * add a place for the two to disagree about authentication.
+     */
+    const mcp = createMcpHandler({ microglia });
+    const modernMcp = createModernMcpHandler({ microglia });
     const raw = await c.req.text();
     if (raw.length > limit) return c.json({ error: 'body too large', limit }, 413);
     const accept = c.req.header('accept');
@@ -260,8 +327,9 @@ export function createApp(options: AppOptions): Hono {
   });
 
   app.get('/v1/health', async (c) => {
-    const diagnosis = await options.microglia.doctor();
-    return c.json({ ok: diagnosis.ok, issues: diagnosis.issues, stats: await options.microglia.stats() });
+    const { microglia } = c.get('lease');
+    const diagnosis = await microglia.doctor();
+    return c.json({ ok: diagnosis.ok, issues: diagnosis.issues, stats: await microglia.stats() });
   });
 
   app.get('/v1/recall', async (c) => {
@@ -289,7 +357,8 @@ export function createApp(options: AppOptions): Hono {
     if ('error' in parsed) {
       return c.json({ error: parsed.error }, 400);
     }
-    const pack = await options.microglia.recall(parsed.query);
+    const { microglia } = c.get('lease');
+    const pack = await microglia.recall(parsed.query);
     return c.json({
       ids: pack.ids,
       rendered: pack.rendered,
@@ -321,13 +390,14 @@ export function createApp(options: AppOptions): Hono {
     const parsed = parseIngest(body);
     if ('error' in parsed) return c.json({ error: parsed.error }, 400);
 
+    const { microglia, idempotency } = c.get('lease');
     const key = c.req.header('idempotency-key');
     if (key !== undefined) {
-      const previous = seen.get(key);
+      const previous = await idempotency.get(key);
       if (previous !== undefined) return c.json(previous, 200);
     }
 
-    const run = options.microglia.begin({
+    const run = microglia.begin({
       task: parsed.run.task,
       input: parsed.run.input as JsonObject,
       ...(parsed.run.sessionId === undefined ? {} : { sessionId: parsed.run.sessionId }),
@@ -356,8 +426,11 @@ export function createApp(options: AppOptions): Hono {
         : { actor: { type: 'user' as const, idHash: parsed.run.actorIdHash } }),
     });
     const result = { runId: run.id, eventId: event.id };
-    if (key !== undefined) remember(seen, key, result);
-    return c.json(result, 201);
+    if (key === undefined) return c.json(result, 201);
+    const stored = await idempotency.remember(key, result);
+    // A concurrent retry that lost the race answers with the winner's receipt and the status of a
+    // replay, so two callers holding the same key can never be told two different runs happened.
+    return c.json(stored.value, stored.created ? 201 : 200);
   });
 
   app.post('/v1/distill', async (c) => {
@@ -371,7 +444,8 @@ export function createApp(options: AppOptions): Hono {
         400,
       );
     }
-    const report = await options.microglia.distill({
+    const { microglia } = c.get('lease');
+    const report = await microglia.distill({
       ...(body.generalize === undefined ? {} : { generalize: body.generalize }),
     });
     return c.json(report);
@@ -386,8 +460,9 @@ export function createApp(options: AppOptions): Hono {
     if (!limited.ok) {
       return c.json({ error: 'MG_E_SCHEMA_INVALID', message: limited.reason }, 400);
     }
-    const items = await options.microglia.store.listKnowledge({
-      namespace: options.microglia.namespace,
+    const { microglia } = c.get('lease');
+    const items = await microglia.store.listKnowledge({
+      namespace: microglia.namespace,
       status: parsed.value,
       ...(limited.value === undefined ? {} : { limit: limited.value }),
     });
@@ -423,7 +498,8 @@ export function createApp(options: AppOptions): Hono {
     }
     const parsed = parseForget(body);
     if ('error' in parsed) return c.json({ error: parsed.error }, 400);
-    const report = await options.microglia.forget(parsed.selector);
+    const { microglia } = c.get('lease');
+    const report = await microglia.forget(parsed.selector);
     return c.json(report, 200);
   });
 
@@ -436,10 +512,36 @@ export function createApp(options: AppOptions): Hono {
         statusFor(error.code),
       );
     }
+    // A storage failure is a server-side inability to serve, not a malformed request: it answers 500
+    // with its own code so the client can tell "retry later" from "fix the request".
+    if (error instanceof StorageError) {
+      return c.json({ error: error.code, message: error.message }, 500);
+    }
     return c.json({ error: 'internal', message: 'unexpected failure' }, 500);
   });
 
   return app;
+}
+
+/**
+ * The legacy app: one open facade, one process.
+ *
+ * Kept because every host written before the stateless app depends on it, and because it is the
+ * honest shape for a host that owns a single facade itself. Its idempotency is in-process, and it
+ * holds nothing else between requests.
+ */
+export function createApp(options: AppOptions): MicrogliaHono {
+  const idempotency = memoryIdempotency();
+  const lease: FacadeLease = {
+    microglia: options.microglia,
+    idempotency,
+    release: () => Promise.resolve(),
+  };
+  return createLeasedApp({
+    lease: () => Promise.resolve(lease),
+    ...(options.token === undefined ? {} : { token: options.token }),
+    ...(options.maxBodyBytes === undefined ? {} : { maxBodyBytes: options.maxBodyBytes }),
+  });
 }
 
 type Ingest = {

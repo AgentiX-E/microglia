@@ -64,14 +64,14 @@ describe('client against a real server', () => {
     expect(sent.queued).toBe(false);
     expect(client.pending()).toBe(0);
 
-    const report = await server.microglia.distill();
+    const report = await server.use((microglia) => microglia.distill());
     expect(report.events).toBe(1);
     expect(report.failed).toBe(0);
 
     // Whether one observation is enough to admit a rule is the admission policy's
     // decision, measured in the study. What this test owns is that the correction
     // crossed the wire and became evidence the distiller saw.
-    const stats = await server.microglia.stats();
+    const stats = await server.use((microglia) => microglia.stats());
     expect(stats.events).toBe(1);
     expect(stats.runs).toBe(1);
   });

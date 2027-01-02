@@ -27,10 +27,12 @@ function provider(text: string): LlmProvider {
 describe('server composition', () => {
   it('runs without a model provider, using the rule interpreter', async () => {
     const server = await createServer({ dir: tempDir(), namespace: 'acme' });
-    const run = server.microglia.begin({ task: 'chart.recommend', input: { q: 'x' } });
-    await run.complete({ mark: 'line' });
-    await run.edit({ mark: 'bar' });
-    const report = await server.microglia.distill();
+    const report = await server.use(async (microglia) => {
+      const run = microglia.begin({ task: 'chart.recommend', input: { q: 'x' } });
+      await run.complete({ mark: 'line' });
+      await run.edit({ mark: 'bar' });
+      return microglia.distill();
+    });
     expect(report.events).toBe(1);
     await server.close();
   });
@@ -51,10 +53,12 @@ describe('server composition', () => {
         }),
       ),
     });
-    const run = server.microglia.begin({ task: 'chart.recommend', input: { q: 'x' } });
-    await run.complete({ mark: 'line' });
-    await run.edit({ mark: 'bar' });
-    const report = await server.microglia.distill();
+    const report = await server.use(async (microglia) => {
+      const run = microglia.begin({ task: 'chart.recommend', input: { q: 'x' } });
+      await run.complete({ mark: 'line' });
+      await run.edit({ mark: 'bar' });
+      return microglia.distill();
+    });
     expect(report.candidates).toBe(1);
     await server.close();
   });
@@ -62,13 +66,15 @@ describe('server composition', () => {
   it('persists across a restart of the same directory', async () => {
     const dir = tempDir();
     const first = await createServer({ dir, namespace: 'acme' });
-    const run = first.microglia.begin({ task: 'chart.recommend', input: { q: 'x' } });
-    await run.complete({ mark: 'line' });
-    await run.edit({ mark: 'bar' });
+    await first.use(async (microglia) => {
+      const run = microglia.begin({ task: 'chart.recommend', input: { q: 'x' } });
+      await run.complete({ mark: 'line' });
+      await run.edit({ mark: 'bar' });
+    });
     await first.close();
 
     const second = await createServer({ dir, namespace: 'acme' });
-    expect((await second.microglia.stats()).events).toBe(1);
+    expect((await second.use((microglia) => microglia.stats())).events).toBe(1);
     await second.close();
   });
 });
@@ -79,48 +85,50 @@ describe('the shipping contract', () => {
     // produce the same pack. The assertion is on the hash rather than on the options object because a host's
     // options are private: what a deployment actually serves is the bytes, and those are what is compared.
     const server = await createServer({ dir: tempDir(), namespace: 'acme' });
-    // A store with one confident rule, put directly: this case is about what the server does with the pack,
-    // not about how a rule is learned, and a rule the interpreter failed to distill would make the comparison
-    // two empty packs agreeing with each other.
-    await server.store.putKnowledge(
-      createKnowledgeItem(
-        {
-          namespace: 'acme',
-          kind: 'constraint',
-          scope: { task: 'chart.recommend', domain: 'sales', intent: 'trend' },
-          statement: 'For a trend question over revenue, use a line chart rather than a bar chart.',
-          payload: { when: { intent: 'trend' }, then: { mark: 'line' } },
-          evidence: { feedbackId: 'fb_1', runId: 'run_0', at: 1_700_000_000_000, weight: 0.9 },
-          trust: 0.9,
-          dedupeKey: 'contract',
-        },
-        defaultPolicy,
-        1_700_000_000_000,
-        'k_contract',
-      ),
-    );
+    await server.use(async (microglia) => {
+      // A store with one confident rule, put directly: this case is about what the server does with the
+      // pack, not about how a rule is learned, and a rule the interpreter failed to distill would make
+      // the comparison two empty packs agreeing with each other.
+      await microglia.store.putKnowledge(
+        createKnowledgeItem(
+          {
+            namespace: 'acme',
+            kind: 'constraint',
+            scope: { task: 'chart.recommend', domain: 'sales', intent: 'trend' },
+            statement: 'For a trend question over revenue, use a line chart rather than a bar chart.',
+            payload: { when: { intent: 'trend' }, then: { mark: 'line' } },
+            evidence: { feedbackId: 'fb_1', runId: 'run_0', at: 1_700_000_000_000, weight: 0.9 },
+            trust: 0.9,
+            dedupeKey: 'contract',
+          },
+          defaultPolicy,
+          1_700_000_000_000,
+          'k_contract',
+        ),
+      );
 
-    const product = await server.microglia.recall({
-      task: 'chart.recommend',
-      text: 'monthly revenue trend',
-      scope: { domain: 'sales', intent: 'trend' },
-    });
-    expect(product.ids.length).toBeGreaterThan(0);
+      const product = await microglia.recall({
+        task: 'chart.recommend',
+        text: 'monthly revenue trend',
+        scope: { domain: 'sales', intent: 'trend' },
+      });
+      expect(product.ids.length).toBeGreaterThan(0);
 
-    const twin = await openMicroglia({
-      app: 'microglia',
-      namespace: 'acme',
-      store: server.store,
-      ...serveOptions(),
+      const twin = await openMicroglia({
+        app: 'microglia',
+        namespace: 'acme',
+        store: microglia.store,
+        ...serveOptions(),
+      });
+      const reference = await twin.recall({
+        task: 'chart.recommend',
+        text: 'monthly revenue trend',
+        scope: { domain: 'sales', intent: 'trend' },
+      });
+      expect(reference.hash).toBe(product.hash);
+      expect(product.budget).toBe(serveOptions().budget ?? defaultPolicy.defaultBudget);
+      await twin.close();
     });
-    const reference = await twin.recall({
-      task: 'chart.recommend',
-      text: 'monthly revenue trend',
-      scope: { domain: 'sales', intent: 'trend' },
-    });
-    expect(reference.hash).toBe(product.hash);
-    expect(product.budget).toBe(serveOptions().budget ?? defaultPolicy.defaultBudget);
-    await twin.close();
     await server.close();
   });
 });
@@ -135,6 +143,31 @@ describe('the control-plane face', () => {
   function makePlane() {
     return createControlPlane({ store: new MemoryStore(), clock: () => 1_760_000_000_000 });
   }
+
+  it('serves from a storage adapter it was given and leaves that adapter open on close', async () => {
+    const { memoryStorage } = await import('../storage/index.js');
+    const storage = memoryStorage();
+    const server = await createServer({ storage, namespace: 'acme', tenant: 'acme-co', app: 'charts' });
+    const response = await server.app.fetch(
+      new Request('http://server.test/v1/feedback', {
+        method: 'POST',
+        body: JSON.stringify({
+          run: { task: 'chart.recommend', input: { q: 'x' }, output: { mark: 'line' } },
+          feedback: { type: 'edit', after: { mark: 'bar' } },
+        }),
+      }),
+    );
+    expect(response.status).toBe(201);
+    await server.close();
+    // The adapter belongs to the host: it is still usable and still holds the event after close.
+    const session = await storage.open({ tenant: 'acme-co', app: 'charts', namespace: 'acme' });
+    expect((await session.kv.scan('journal/events/')).rows).toHaveLength(1);
+    await session.close();
+  });
+
+  it('refuses to start without either a storage adapter or a directory', async () => {
+    await expect(createServer({ namespace: 'acme' })).rejects.toThrow(/storage.*dir/);
+  });
 
   it('has no control face when no plane was supplied', async () => {
     const server = await createServer({ dir: tempDir(), namespace: 'acme' });

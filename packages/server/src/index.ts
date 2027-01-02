@@ -1,11 +1,23 @@
 /**
  * `@agentix-e/microglia-server` — the server half of the library.
  *
- * Two ways in: mount `createApp` on an existing Hono deployment, or run
- * `createServer` for the whole process. Both take an open facade, because a
- * server that owns its store should also own its lifecycle.
+ * The stateless app is the entry everything else is built on: `createMicrogliaApp({ storage, scope })`
+ * opens the scope per request, serves, and releases, so two replicas, a restart and a second store are
+ * the same thing to it. `createServer` wraps it with the default SQLite file and the control plane;
+ * `createLeasedApp` is the Hono router it mounts; `createApp` remains the in-process facade form.
  */
-export { createApp, statusFor, type AppOptions } from './app.js';
+export {
+  createApp,
+  createLeasedApp,
+  memoryIdempotency,
+  statusFor,
+  type AppOptions,
+  type FacadeLease,
+  type FeedbackReceipt,
+  type IdempotencyStore,
+  type LeasedAppOptions,
+  type MicrogliaHono,
+} from './app.js';
 export {
   MCP_LATEST_PROTOCOL,
   MCP_PROTOCOL_VERSIONS,
@@ -39,6 +51,14 @@ export {
   type ModernRequest,
 } from './mcp-modern.js';
 export { createServer, listen, type Server, type ServerOptions } from './server.js';
+export { toNodeHandler, type FetchApp, type NodeHandler } from './node-adapter.js';
+export {
+  DEFAULT_APP_SCOPE,
+  createMicrogliaApp,
+  type IdSource,
+  type MicrogliaApp,
+  type MicrogliaAppOptions,
+} from './stateless.js';
 export {
   DEFAULT_TITLE,
   decodeAgUiSse,

@@ -170,7 +170,9 @@ export const DEFERRALS: Readonly<Record<string, string>> = {
   // half. The word they carry is the language they write, not the task they serve — and the distinction
   // is the same one `bird-data` makes above.
   sql: 'the dialect-independent store: three tables for the control plane\'s rows and its log, driven by whatever connection the host passed in; it never sees a question, a schema or a column',
-  sqlite: 'opens a `node:sqlite` handle for those three tables and closes it; the corpus it could read and the questions it never asks are the whole difference',
+  sqlite: 'opens a `node:sqlite` handle for the tables it serves — the control plane\'s three or the storage contract\'s `kv`/`log`/`blob` — and closes it; the corpus it could read and the questions it never asks are the whole difference',
+  // R564: the storage contract's default single-node backend, and the one module that names its file.
+  server: 'names the default single-node file (`microglia.sqlite`) it hands to the storage adapter when the host supplies a directory instead of an adapter; the handle belongs to that adapter and this module executes nothing',
   pg: 'speaks the Postgres wire protocol for the same three tables; it renders placeholders and executes nothing a caller did not hand it',
   surface: 'names the `sqlite` adapter among six this package ships, so a host can find the factory it advertises; the description lists stores, not lanes',
   'bird-rows': 'the corpus row shapes, not a query',

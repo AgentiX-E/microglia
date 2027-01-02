@@ -215,7 +215,11 @@ export type StorageDescriptor = {
 };
 
 /** The failure codes this port raises. `StorageConflict` is the one callers retry on. */
-export type StorageErrorCode = 'MG_STORAGE_CONFLICT' | 'MG_STORAGE_INVALID' | 'MG_STORAGE_CLOSED';
+export type StorageErrorCode =
+  | 'MG_STORAGE_CONFLICT'
+  | 'MG_STORAGE_INVALID'
+  | 'MG_STORAGE_CLOSED'
+  | 'MG_STORAGE_UNAVAILABLE';
 
 /** The base failure of the storage port. */
 export class StorageError extends Error {
@@ -249,5 +253,23 @@ export class StorageConflict extends StorageError {
     this.key = key;
     this.expected = expected;
     this.actual = actual;
+  }
+}
+
+/**
+ * No usable engine could be opened for a storage adapter.
+ *
+ * Distinct from `MG_STORAGE_INVALID`: that code means the caller handed over something malformed,
+ * while this one means the machine has no engine the adapter can drive — the fix is to install one
+ * or to move to a runtime that ships it, and the message names both the attempted engines and the
+ * engine that failed last.
+ */
+export class StorageUnavailable extends StorageError {
+  readonly tried: readonly string[];
+
+  constructor(tried: readonly string[], message: string) {
+    super('MG_STORAGE_UNAVAILABLE', message);
+    this.name = 'StorageUnavailable';
+    this.tried = tried;
   }
 }

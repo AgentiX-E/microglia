@@ -101,9 +101,9 @@ const pack = await mg.recall({ task: 'ticket.classify', text: subject, scope: { 
 | Package | Role | Runtime dependencies |
 |---|---|---|
 | `@agentix-e/microglia` | The library: domain model, store, distillation, pack construction, facade, provider contracts | none |
-| `@agentix-e/microglia-server` | HTTP ingestion and recall on Hono, an MCP tool surface (`POST /v1/mcp`) serving `2025-06-18` and stateless `2026-07-28`, DeepSeek and Zhipu providers | core, `hono` |
+| `@agentix-e/microglia-server` | The stateless app (`createMicrogliaApp`), HTTP ingestion and recall on Hono, an MCP tool surface (`POST /v1/mcp`) serving `2025-06-18` and stateless `2026-07-28`, a Node `http` bridge, DeepSeek and Zhipu providers | core, `hono` |
 | `@agentix-e/microglia-server/stores` | Six store adapters behind one port: SQLite, Postgres, remote, Cortex, plus the file sink | core |
-| `@agentix-e/microglia-server/storage` | One storage contract a host implements and injects: `kv` with compare-and-set, an idempotent append-only `log`, optional transactions, its conformance suite, descriptor schema and an in-memory reference adapter | core |
+| `@agentix-e/microglia-server/storage` | One storage contract a host implements and injects: `kv` with compare-and-set, an idempotent append-only `log`, optional transactions, its conformance suite, descriptor schema, the journal bridge and the default single-node `sqliteStorage` adapter | core |
 | `@agentix-e/microglia-ui` | The presentation half: a component catalogue, the line language, two renderers, the AG-UI decoder, A2UI v0.9 encoding | core |
 | `@agentix-e/microglia/browser` | Client with an offline outbox; talks to the node server | core |
 | `@agentix-e/microglia/protocol` | The measurement apparatus: 45 validity gates, their publication order, and the `LaneAdapter` contract a scenario implements to be scored by it | none |
@@ -210,7 +210,10 @@ only renders installs `ui` alone.
 `npm install` is equivalent (`pnpm add`, `npm install`, `yarn add`); the package has no install scripts.
 
 Node 20.11 or newer (the declared `engines.node` floor), ESM only, no native modules. CI runs the full
-suite on Node 22.x; `/memory/node` is the only entry that imports `node:` builtins.
+suite on Node 22.x; `/memory/node` is the only entry that imports `node:` builtins. The default
+single-node storage adapter (`sqliteStorage`) is the one exception to the floor: it loads `node:sqlite`
+on Node 22.13+, and falls back to an optional `better-sqlite3` peer on older runtimes, failing with
+`MG_STORAGE_UNAVAILABLE` when neither is present.
 
 ## Three ways to run it
 
@@ -221,8 +224,29 @@ suite on Node 22.x; `/memory/node` is the only entry that imports `node:` builti
 your model key or your store.
 
 ```ts
-import { createServer } from '@agentix-e/microglia-server';
-import { deepseekProvider } from '@agentix-e/microglia-server';
+import { createServer as createHttpServer } from 'node:http';
+import { createMicrogliaApp, toNodeHandler } from '@agentix-e/microglia-server';
+import { sqliteStorage } from '@agentix-e/microglia-server/storage';
+
+// One request, one lease: the app opens the scope, serves, and releases. No process state to warm.
+const app = createMicrogliaApp({
+  storage: await sqliteStorage({ file: './.microglia/microglia.sqlite' }),
+  scope: { namespace: 'acme' },
+  token: process.env.MICROGLIA_TOKEN,
+});
+
+// Any of four shapes serves the same bytes: `app.fetch` (a web-standard (Request) => Response),
+// `toNodeHandler(app)` on node:http, `@hono/node-server`'s `serve({ fetch: app.fetch })`, or a
+// route handler that calls `app.fetch` directly.
+createHttpServer(toNodeHandler(app)).listen(8787);
+```
+
+`createServer({ dir, namespace })` is the standalone process on top of the same app: it opens
+`microglia.sqlite` under `dir` through `sqliteStorage`, mounts the control plane when one is supplied,
+and exposes `server.app` and `server.use(fn)` for a one-shot facade call.
+
+```ts
+import { createServer, deepseekProvider } from '@agentix-e/microglia-server';
 
 const server = await createServer({
   dir: './.microglia',
@@ -884,10 +908,10 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **2,055** | 5 |
-| `eval` | 369 | 175,510 | 63, each with a written reason |
+| `eval` | 369 | 175,512 | 63, each with a written reason |
 | `browser` | 2 | 286 | 0 |
 | `ui` | 5 | 1,352 | 0 |
-| `node` | 21 | 4,832 | 4, each with a written reason |
+| `node` | 25 | 6,025 | 6, each with a written reason |
 
 The order of the table is the order dependencies may point in, and it changed in R296: `protocol` is
 now the base — it imports nothing — and `core` sits above it. R356 inserted `evaluator` between them:
@@ -898,19 +922,21 @@ re-exported it.
 **The adapter is 0.9% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
 and the text-to-SQL surface is **2,055 lines in 7 modules** that execute, guard, differ, link and
-render SQL. The 67 modules that keep a scenario word outside the adapter each carry a reason in the
+render SQL. The 69 modules that keep a scenario word outside the adapter each carry a reason in the
 source, from *the dataset loader* to *the lane that has not been split yet*, and the gate fails if a
-68th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
+70th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into
 one: the specifier `../sql/sql-diff.js` names the layer exactly as `@agentix-e/microglia-sql` did, and
 eight modules that had always imported the differ had been missing from a ledger generated before they
 did. It rose again to 38 in R304, from the opposite direction: `node` had been the one layer required to
 hold **zero** coupled modules, and the four that arrived with `server/stores` name a database because
 they are the connection — `sql.ts` is the dialect-independent store driven by whatever handle the host
 passed in, `sqlite.ts` opens a `node:sqlite` handle for it, `pg.ts` renders placeholders at the Postgres
-wire protocol, and `surface.ts` lists the six factories a host may pick from. None of them ever sees a
-question, a schema or a column; that is the line `bird-data` draws too, and it is the line the gate
-checks: a fifth module in `node` that reached for `sqlite` *to answer a question* would have no reason
-to write and would fail the build.
+wire protocol, and `surface.ts` lists the six factories a host may pick from. Two more arrived with the
+storage contract: `storage/sqlite.ts` opens the same `node:sqlite` handle for the contract's `kv`, `log`
+and `blob` tables, and `server.ts` names the `microglia.sqlite` file it hands to that adapter. None of
+the six ever sees a question, a schema or a column; that is the line `bird-data` draws too, and it is
+the line the gate checks: a seventh module in `node` that reached for `sqlite` *to answer a question*
+would have no reason to write and would fail the build.
 
 Three things make this a measurement rather than a claim:
 
@@ -2697,7 +2723,7 @@ packages/microglia   the SDK: one install, fourteen entries, zero runtime depend
   ├─ /store          the control plane's storage port, and in-memory / JSONL adapters
   └─ /control-plane  thirteen commands, one pure transition, and a replayable log
 packages/ui          the presentation half: catalogue, line language, two renderers, AG-UI decoder; depends on the SDK
-packages/server      Hono routes, MCP, the AG-UI producer, storage adapters (`/stores`); depends on `ui` and the SDK
+packages/server      the stateless app, Hono routes, MCP, the AG-UI producer, the storage contract (`/storage`) and its adapters (`/stores`); depends on `ui` and the SDK
 bench/               the ablation study and its gate report
 scripts/             the quality audit that CI runs
 docs/                quickstart, user guide, architecture, glossary, benchmarks

@@ -7,14 +7,16 @@
  * A host that wants a different backend implements `StorageAdapter` from this entry and hands it to
  * the server; the domain stores never see the driver. The descriptor's JSON Schema ships as a value
  * (`STORAGE_CONTRACT_SCHEMA`) so an adapter written in another language can be checked against the
- * same shape the hand-written guards check here. `sqliteStorage` — the single-node default — lands
- * on this contract in a follow-up round; until then `memoryStorage` is the reference every
- * conformance check runs against.
+ * same shape the hand-written guards check here. `memoryStorage` is the reference adapter the
+ * conformance suite runs on, and `sqliteStorage` is the single-node default: `node:sqlite` when the
+ * runtime has it, an optional `better-sqlite3` peer otherwise, and `StorageUnavailable` when neither.
+ * `storageJournal` builds the core journal contract on top of any adapter's `kv` log rows.
  */
 export {
   DEFAULT_SCAN_LIMIT,
   StorageConflict,
   StorageError,
+  StorageUnavailable,
   type LogAppendOptions,
   type LogAppendResult,
   type LogEntry,
@@ -47,3 +49,13 @@ export {
   type StorageConformanceReport,
 } from './conformance.js';
 export { memoryStorage, type MemoryStorageOptions } from './memory.js';
+export { STORAGE_JOURNAL_PREFIXES, storageJournal } from './journal.js';
+export {
+  SQLITE_SCHEMA_VERSION,
+  sqliteStorage,
+  type SqliteDriverLoaders,
+  type SqliteDriverName,
+  type SqliteHandle,
+  type SqliteStorageOptions,
+  type SqliteValue,
+} from './sqlite.js';
