@@ -5403,3 +5403,20 @@ Replay: `pnpm eval:longmemeval-excluded-anatomy -- --check --record poc-longmeme
 | outcome | **`candidacy-bound`**, no paid arm |
 
 Replay: `pnpm eval:longmemeval-read-loss-anatomy -- --check --record poc-longmemeval-read-loss-anatomy-r521`.
+
+### R522: four relaxed read gates render more notes and surface no additional answer
+
+| Stage / policy | candidates | rendered | empty packs | answerInPack |
+|---|---:|---:|---:|---:|
+| stage: answer token in selected session -> in notes -> in pack(all notes) | — | — | — | **9 -> 4 -> 4** |
+| P0-gate (shipped, reproduces R521 22/22) | 49 | 49 | 7 | **4** |
+| P1-all-notes | 193 | 193 | **0** | **4** |
+| P2-fuzzy-gate (3-gram Jaccard >= 0.05) | 47 | 47 | 6 | **4** |
+| P3-question-cue (interrogative cue stems) | 66 | 66 | 4 | **4** |
+
+Outcome **`write-bound`**: rendering every note cannot surface an answer token the notes never
+wrote down. Registered magnitude predictions for P2 and P3 (60-90 and 70-110 candidates) were
+refuted at 47 and 66; the mechanism held.
+
+Replay: `pnpm eval:longmemeval-read-gate-relaxation -- --check --record poc-longmemeval-read-gate-relaxation-r522`.
+

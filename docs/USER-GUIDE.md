@@ -14479,3 +14479,31 @@ Answer-token visibility is **4 of 22 in the notes and 4 of 22 in the pack**, so 
 loses nothing that carries an answer token. Outcome **`candidacy-bound`**; no paid arm.
 Where to look: `eval/results/poc-longmemeval-read-loss-anatomy-r521.json`,
 `prereg/R521-longmemeval-read-loss-anatomy.md`.
+
+## 74. If the read gate is relaxed, does any answer become visible? (R522, zero calls)
+
+R521 put the whole loss at candidacy: 144 of 193 notes never became candidates. The open question
+was whether those notes held anything the reader could use. R522 answers it without a single API
+call by simulating three relaxed candidate policies over the same 193 notes and by measuring one
+stage above the notes — whether the answer token is even present in the selected session statement
+the extraction was fed.
+
+The stage table is the headline: the answer token is present in the selected session on **9 of 22**
+tasks, in the extracted notes on **4 of 22**, and in the pack when every note is rendered on
+**4 of 22**. Every policy ends at the same 4:
+
+| policy | candidates | rendered | empty packs | answerInPack |
+|---|---:|---:|---:|---:|
+| P0-gate (shipped) | 49 | 49 | 7 | 4 |
+| P1-all-notes | 193 | 193 | 0 | 4 |
+| P2-fuzzy-gate (3-gram Jaccard >= 0.05) | 47 | 47 | 6 | 4 |
+| P3-question-cue | 66 | 66 | 4 | 4 |
+
+Rendering **every** note closes all seven empty packs and still surfaces no new answer token: the
+lever is not the read gate. The outcome is **`write-bound`** — five tasks lose the answer between
+the session and the note, and thirteen never had it in the selected session to begin with. The
+next round therefore targets extraction (what a note keeps) and session selection, not retrieval.
+The registered candidate-count predictions for P2 and P3 were 60-90 and 70-110; the measured 47 and
+66 refuted the magnitudes while the mechanism held. Replay:
+`pnpm eval:longmemeval-read-gate-relaxation -- --check --record poc-longmemeval-read-gate-relaxation-r522`.
+

@@ -1,0 +1,80 @@
+{
+  "schema": "microglia.longmemeval-read-gate-relaxation/1",
+  "metric": "longmemeval-read-gate-relaxation@four-policies@zero-call/1",
+  "source": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "probeFixtureSha256": "e6c4b4ce03f557caefa5ee7c71c4324ae2740c8483360614ab5929c983ccb5af",
+    "probeRecordSha256": "68a4b3ed8fdf59a342dddb35500782a015ec5aec240990fb41a0fc3e2de5b748"
+  },
+  "dataset": {
+    "name": "LongMemEval-S read-gate relaxation slice (22 paid k=1 probe tasks)",
+    "tasks": 22,
+    "notes": 193,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "stage": {
+    "answerInSession": 9,
+    "answerInNotes": 4,
+    "answerInPackAllNotes": 4
+  },
+  "policies": {
+    "P0-gate": {
+      "candidates": 49,
+      "hits": 49,
+      "rendered": 49,
+      "emptyPacks": 7,
+      "packChars": 4937,
+      "answerInPack": 4
+    },
+    "P1-all-notes": {
+      "candidates": 193,
+      "hits": 193,
+      "rendered": 193,
+      "emptyPacks": 0,
+      "packChars": 18974,
+      "answerInPack": 4
+    },
+    "P2-fuzzy-gate": {
+      "candidates": 47,
+      "hits": 47,
+      "rendered": 47,
+      "emptyPacks": 6,
+      "packChars": 4571,
+      "answerInPack": 4
+    },
+    "P3-question-cue": {
+      "candidates": 66,
+      "hits": 66,
+      "rendered": 66,
+      "emptyPacks": 4,
+      "packChars": 6802,
+      "answerInPack": 4
+    }
+  },
+  "checks": {
+    "tasks": 22,
+    "p0Reproduced": 22
+  },
+  "verdicts": {
+    "funnelConsistent": true,
+    "p0Reproduced": true,
+    "allNotesRender": true,
+    "sessionCoversNotes": true,
+    "anyPolicyGains": false
+  },
+  "outcome": "write-bound",
+  "reason": "stage: answer token in session 9 -> in notes 4 -> in pack(all notes) 4 of 22; candidates P0 49 / P1 193 / P2 47 / P3 66; rendered P0 49 / P1 193 / P2 47 / P3 66; answerInPack P0 4 / P1 4 / P2 4 / P3 4; outcome write-bound",
+  "limitations": [
+    "No model call was made: every field is derived from the committed R520 probe fixture, the committed R520 paid probe record and the committed R521 read-loss fixture.",
+    "The slice is the 22 coverage-miss tasks R520 bought, not the 500-task split, so every rate here is a mechanism reading at that size and never a leaderboard cell.",
+    "Candidates are chosen by lexical predicates over Porter stems or character 3-grams; a semantic or embedding-assisted candidate set is a different arm and is not simulated here.",
+    "The answer-visibility flags test content-token overlap between the gold answer and the session statement, the notes or the rendered pack; answers that are computed rather than quoted count as absent, so the stage numbers are lower bounds on what a reader could derive.",
+    "`answerInSession` uses the exact `selected[].statement` the R520 probe fed to extraction, so it prices the ceiling of that session choice rather than the best session in the haystack.",
+    "The three simulated policies share one ranking rule (shared-stem count, then note index) and one renderer (`renderPackHits`, 48 hits, 48,000 characters); they isolate candidacy and are not a claim about the ranking quality of the shipped BM25 gate.",
+    "The relaxation authorises no paid arm by itself: `gate-bound` would allow registering one, `write-bound` retires the gate as a lever and points the next round at the extraction note."
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

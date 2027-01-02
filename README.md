@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 363 | 171,019 | 63, each with a written reason |
+| `eval` | 364 | 171,662 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2376,6 +2376,22 @@ through a stemmed `pounds`/`pound` collision on an unrelated price. Outcome
 `eval/fixtures/longmemeval-read-loss-anatomy-r521.json`, registration
 `prereg/R521-longmemeval-read-loss-anatomy.md`, replay
 `pnpm eval:longmemeval-read-loss-anatomy -- --check --record poc-longmemeval-read-loss-anatomy-r521`.
+
+**If the read gate is relaxed, does any answer become visible? (R522, zero calls, CNY 0).**
+All four candidate policies are simulated over the same 193 notes and every one leaves
+answer-token visibility at **4 of 22**. P0 reproduces R521 row for row (49 candidates, 49 hits,
+49 rendered, 7 empty packs); **P1-all-notes renders all 193 notes into 0 empty packs** and still
+reports 4; P2 (content-token 3-gram Jaccard >= 0.05) finds 47 candidates and P3 (question-cue stem
+expansion) finds 66, both still at 4. Above the notes, the answer token is present in the selected
+session statement on **9 of 22** tasks but in the notes on only **4 of 22**, so the stage table
+reads **session 9 -> notes 4 -> pack(all notes) 4**. Outcome **`write-bound`**: the read gate is
+retired as a lever and no paid read-gate arm is authorised; the next lever is what the extraction
+note took from the session. The registered magnitude predictions for P2 and P3 (60-90 and 70-110
+candidates) were refuted at 47 and 66. Record
+`eval/results/poc-longmemeval-read-gate-relaxation-r522.json`, fixture
+`eval/fixtures/longmemeval-read-gate-relaxation-r522.json`, registration
+`prereg/R522-longmemeval-read-gate-relaxation.md`, replay
+`pnpm eval:longmemeval-read-gate-relaxation -- --check --record poc-longmemeval-read-gate-relaxation-r522`.
 
 **Can the excluded 19 be rescued, and does the affordable k=1 selector work? (R520, two arms, CNY 0.0511 spent).**
 Both answers are no. Arm A anatomises the last unmeasured miss pool with zero calls: the 19
