@@ -303,7 +303,8 @@
     "eval:nl2charts-host-lane": "tsx packages/microglia/src/eval/bin/nl2charts-host-lane.ts",
     "pack:local": "pnpm --dir packages/microglia pack --pack-destination ../../dist-packages && pnpm --dir packages/ui pack --pack-destination ../../dist-packages && pnpm --dir packages/server pack --pack-destination ../../dist-packages",
     "eval:longmemeval-read-loss-anatomy": "tsx packages/microglia/src/eval/bin/longmemeval-read-loss-anatomy.ts",
-    "eval:longmemeval-read-gate-relaxation": "tsx packages/microglia/src/eval/bin/longmemeval-read-gate-relaxation.ts"
+    "eval:longmemeval-read-gate-relaxation": "tsx packages/microglia/src/eval/bin/longmemeval-read-gate-relaxation.ts",
+    "eval:longmemeval-oracle-breadth-pilot": "tsx packages/microglia/src/eval/bin/longmemeval-oracle-breadth-pilot.ts"
   },
   "devDependencies": {
     "@agentix-e/microglia": "workspace:*",

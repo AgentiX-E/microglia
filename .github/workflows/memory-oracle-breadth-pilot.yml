@@ -1,0 +1,133 @@
+name: memory-oracle-breadth-pilot
+
+# R523: a 22-task paid probe that feeds every gold evidence session of each of the 22 coverage
+# misses of the claimed 48k arm to R506's extraction contract, with the read side unchanged.
+#
+# The committed fixture eval/fixtures/longmemeval-oracle-breadth-r523.json restricts each target to
+# the sessions its released `answer_session_ids` names (69 sessions over 22 tasks), so no 256 MB
+# release fixture is needed in the runner. Spend is bounded twice before every call: 140 HTTP
+# attempts and CNY 0.6 at peak rates, with off-peak dispatch via `not_before` + `eval:wait-band`.
+# The record is replayed from its stored replies before upload.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Model id on the committed rate card'
+        required: false
+        default: 'deepseek-flash'
+      ceiling_calls:
+        description: 'Pre-registered HTTP-attempt ceiling (69 extractions + 22 answers + 22 judges = 113)'
+        required: false
+        default: '140'
+      ceiling_cny:
+        description: 'Pre-registered CNY ceiling; a call whose peak-rate bound would overshoot it is refused'
+        required: false
+        default: '0.6'
+      deadline_min:
+        description: 'Wall-clock limit in minutes passed to the client as a deadline'
+        required: false
+        default: '30'
+      not_before:
+        description: 'Off-peak window to wait for, HH:MM UTC; empty runs immediately'
+        required: false
+        default: ''
+      record:
+        description: 'Record name written under eval/results and uploaded'
+        required: false
+        default: 'poc-longmemeval-oracle-breadth-r523'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: memory oracle-breadth probe - paid dispatch under ceiling
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Require the provider key before the first call
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+            echo "::error::DEEPSEEK_API_KEY is not configured for this repository"
+            exit 10
+          fi
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Say which band the dispatch was sent in
+        run: pnpm --silent eval:band
+
+      - name: Wait for the named off-peak window
+        id: wait
+        if: ${{ github.event.inputs.not_before != '' }}
+        env:
+          NOT_BEFORE: ${{ github.event.inputs.not_before }}
+        run: pnpm --silent eval:wait-band
+
+      - name: Require a deadline the job can honour
+        id: deadline
+        env:
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          WAIT_MIN: ${{ steps.wait.outputs.wait_min || '0' }}
+        run: |
+          set -euo pipefail
+          if [ "$DEADLINE_MIN" -gt 90 ]; then
+            echo "::error::deadline_min ${DEADLINE_MIN} cannot fit the job: the job limit is 120 minutes"
+            exit 1
+          fi
+          total=$((WAIT_MIN + DEADLINE_MIN + 25))
+          if [ "$total" -gt 120 ]; then
+            echo "::error::a wait of ${WAIT_MIN} minutes plus a deadline of ${DEADLINE_MIN} minutes plus 25 minutes of headroom exceeds the 120-minute job limit"
+            exit 1
+          fi
+          echo "timeout=$total" >> "$GITHUB_OUTPUT"
+
+      - name: Dispatch under the pre-registered ceiling
+        timeout-minutes: ${{ fromJSON(steps.deadline.outputs.timeout) }}
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MODEL: ${{ github.event.inputs.model }}
+          CEILING_CALLS: ${{ github.event.inputs.ceiling_calls }}
+          CEILING_CNY: ${{ github.event.inputs.ceiling_cny }}
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          RECORD: ${{ github.event.inputs.record }}
+        run: |
+          set -euo pipefail
+          pnpm eval:longmemeval-oracle-breadth-pilot -- \
+            --write \
+            --record "$RECORD" \
+            --model "$MODEL" \
+            --ceiling-calls "$CEILING_CALLS" \
+            --ceiling-cny "$CEILING_CNY" \
+            --deadline-min "$DEADLINE_MIN"
+
+      - name: Replay the record from its stored replies
+        env:
+          RECORD: ${{ github.event.inputs.record }}
+        run: |
+          set -euo pipefail
+          pnpm eval:longmemeval-oracle-breadth-pilot -- --check --record "$RECORD"
+
+      - name: Upload the probe record
+        uses: actions/upload-artifact@v4
+        with:
+          name: memory-oracle-breadth-probe
+          path: eval/results/${{ github.event.inputs.record }}.json

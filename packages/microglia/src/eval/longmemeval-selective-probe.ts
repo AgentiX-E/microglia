@@ -105,7 +105,7 @@ function requireInt(value: unknown, name: string): number {
  * Group a validated task's history into sessions in haystack order, the same grouping R514's
  * fixture uses. The first haystack index of each session id is kept to trim the released raw row.
  */
-function rawSessionsOf(
+export function rawSessionsOf(
   raw: Record<string, unknown>,
   history: readonly { readonly sessionId: string; readonly content: string }[],
 ): readonly { readonly id: string; readonly index: number; readonly text: string }[] {
