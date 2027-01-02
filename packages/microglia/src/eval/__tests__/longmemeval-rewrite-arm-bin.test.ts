@@ -108,6 +108,23 @@ describe('the rewrite-arm command', () => {
     });
   }, 600_000);
 
+  it('replays the committed record from its stored replies', async () => {
+    const result = await run(
+      ['--check', '--record', 'poc-longmemeval-rewrite-arm-r526', '--full', FULL],
+      {},
+    );
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('selection k=2 ansRecall=459 tokRecall=349 missCovered=20 recoveredCovered=8');
+    expect(result.out).toContain('terms=10268 notes=8453 packChars=312366 emptyExtractions=22');
+    expect(result.out).toContain('answers parsed=500 parseFailures=0 judged=500 correct=302 accuracy=0.6040');
+    expect(result.out).toContain('spend calls=2500');
+    expect(result.out).toContain('cny=2.5193');
+    expect(result.out).toContain('pair pairs=500 gains=12 losses=150 net=-138 deltaPp=-27.6000');
+    expect(result.out).toContain('gates ceiling=true plan=true judge=true prompts=true band=true parse=true baseline=true deltaGate=false mcnemar=true');
+    expect(result.out).toContain('verdict outcome=retire claim=false');
+    expect(result.out).toContain('byte-for-byte replay: ok');
+  }, 180_000);
+
   it('refuses a missing corpus, a fake corpus, a missing record and bad flags', async () => {
     const missing = await run(['--check'], {});
     expect(missing.code).toBe(1);

@@ -14547,6 +14547,17 @@ calls, CNY 0.0086. Outcome **`expansion-viable`** (gate: 10 tasks and 5 recoveri
 R525 prices the 500-task arm around this selector. Replay:
 `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
 
+## 78. Does extracting the top two rewrite-selected sessions beat the claimed 48k arm on the 500-task split? (R526, paid paired arm)
+
+No: 302/500 = 60.4% against the staged R500 48k record's 440/500 = 88.0% (12 gains, 150 losses,
+net -138, delta -27.6 pp, exact McNemar p 0, 95% CI -29.62..-24.30 pp), 2,500 calls off-peak, CNY
+2.5193 under the CNY 9.00 ceiling. The selector instrument on the same run still covers 20 of 22
+coverage misses and all 8 recoveries (`ansRecall` 459/500, `tokRecall` 349); 500 parsed rewrites
+yield 10,268 terms (mean 20.5), 1,000 extractions write 8,453 notes (22 empty) and packs average
+625 characters. Losses span all six task types (largest single-session-assistant 44, multi-session
+42, temporal-reasoning 34); P3 is refuted low and P5 is refuted. Outcome **`retire`**. Replay:
+`pnpm eval:longmemeval-rewrite-arm -- --check --record poc-longmemeval-rewrite-arm-r526 --full <release>`.
+
 ## 77. Does the rewrite selector fit the CNY 6 arm ceiling on the full split? (R525, paid pricing run)
 
 One rewrite call per released task (500 calls, CNY 0.1973) then the deterministic ranker over the

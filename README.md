@@ -2433,6 +2433,28 @@ Outcome **`expansion-viable`**: R525 prices the 500-task top-k arm around this s
 `prereg/R524-longmemeval-query-expansion-pilot.md`, replay
 `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
 
+**Does extracting the top two rewrite-selected sessions beat the claimed 48k arm on the 500-task split? (R526, paid paired arm, CNY 2.5193 spent).**
+No: compressing the selected sessions into cortex notes loses 27.6 pp. Each of the 500 tasks spends
+one rewrite call (the R524 prompt), the idf ranking's top two sessions, one extraction call per
+session writing dated notes into a fresh cortex store (the R506 prompt), the unchanged claimed 48k
+read side (stemming, 48 hits, 48,000 characters, memory-only pack, plain answer) and the ported
+official judge: 2,500 calls, all off-peak, CNY 2.5193 against the CNY 9.00 ceiling (77.2% of prompt
+tokens cached). Accuracy is **302/500 = 60.4%** against the staged R500 48k record's 440/500 =
+88.0%: 12 gains and 150 losses, net -138, delta **-27.6 pp**, exact McNemar p 0, 95% CI
+-29.62..-24.30 pp; outcome **`retire`**. The selector instrument on the same run reads `ansRecall`
+459/500 and `tokRecall` 349, covering 20 of the 22 R514 coverage misses and all 8 recoveries; all
+500 rewrite term lists parse (10,268 terms, mean 20.5), the 1,000 extractions write 8,453 notes
+(mean 16.9; 22 empty, 2.2%) and the rendered packs average 625 characters. The 12 gains are
+multi-session 7 and temporal-reasoning 5; the 150 losses span all six types (single-session-assistant
+44, multi-session 42, temporal-reasoning 34, knowledge-update 12, single-session-preference 9,
+single-session-user 9). P3 is refuted on the low side (CNY 2.52 below the predicted 3.00) and P5 is
+refuted (single-session-assistant is the largest loss type). A first dispatch's per-call usage
+double-counted concurrent completions in a shared-accumulator difference; the module now bills each
+reply's own usage and the arm was re-dispatched unchanged under an amendment written before the
+re-run. Record `eval/results/poc-longmemeval-rewrite-arm-r526.json`, registration
+`prereg/R526-longmemeval-rewrite-arm.md`, replay
+`pnpm eval:longmemeval-rewrite-arm -- --check --record poc-longmemeval-rewrite-arm-r526 --full <release>`.
+
 **Does the R524 rewrite selector fit the CNY 6 arm ceiling on the 500-task split? (R525, paid pricing run, CNY 0.1973 spent).**
 Yes, and it covers all eight recoveries at top-2. One `deepseek-flash` rewrite call per released
 task (500 calls, CNY 0.1973, USD 0.0274, off-peak; mean 128.2 prompt and 59.3 completion tokens)

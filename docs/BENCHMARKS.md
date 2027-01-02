@@ -5451,6 +5451,32 @@ never guessed (`gpt4_8279ba03`, "a smoker") moves 33 → 20. Outcome **`expansio
 
 Replay: `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
 
+### R526: extracting the top-2 rewrite-selected sessions loses 27.6 pp to the 48k arm
+
+| arm | calls | correct/500 | accuracy | gains | losses | net | delta pp | exact McNemar p | 95% CI (pp) | spend CNY |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| R500 48k (staged baseline) | 999 | 440 | 88.0% | - | - | - | - | - | - | 2.9952 |
+| R526 rewrite top-2 extract | 2,500 | 302 | 60.4% | 12 | 150 | -138 | -27.6 | 0 | -29.62..-24.30 | 2.5193 |
+
+One rewrite call (R524 prompt), idf top-2 sessions, one R506 extraction call per session writing
+dated notes into a fresh cortex store, the unchanged 48k read side (stemming, 48 hits, 48,000
+characters, memory-only pack, plain answer) and the ported official judge; all 2,500 calls off-peak,
+77.2% of 3,801,663 prompt tokens cached, CNY 2.5193 against the CNY 9.00 ceiling. All 500 rewrite
+term lists parse (10,268 terms, mean 20.5); `ansRecall` 459/500, `tokRecall` 349, 20 of 22 R514
+coverage misses and 8 of 8 recoveries covered; the 1,000 extractions write 8,453 notes (mean 16.9,
+22 empty = 2.2%) and the rendered packs average 625 characters, 1.3% of the 48,000-character budget.
+Gains are multi-session 7 and temporal-reasoning 5; losses span all six types
+(single-session-assistant 44, multi-session 42, temporal-reasoning 34, knowledge-update 12,
+single-session-preference 9, single-session-user 9). P1, P2 hold; P3 is refuted low (CNY 2.52 below
+the predicted 3.00); P4 fails (delta -27.6 pp against +1.5 pp, p 0) and P5 is refuted because
+single-session-assistant is the largest loss type. Outcome **`retire`**: the 48k arm stays the
+default and the next round returns to selection without compression. A first dispatch's stored
+per-call usage double-counted concurrent completions in a shared-accumulator difference; the module
+now bills each reply's own usage (concurrency regression test added) and the arm was re-dispatched
+unchanged under an amendment written before the run; the first record is discarded.
+
+Replay: `pnpm eval:longmemeval-rewrite-arm -- --check --record poc-longmemeval-rewrite-arm-r526 --full <release>`.
+
 ### R525: the rewrite selector fits CNY 6 at top-2 and covers all 8 recoveries
 
 | k | rewrite calls | extract calls | plan CNY | anchor CNY | fits CNY 6 | ansRecall (base) | tokRecall (base) | misses covered (/22) | recoveries (/8) |
