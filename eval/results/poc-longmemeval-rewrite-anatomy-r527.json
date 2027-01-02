@@ -1,0 +1,139 @@
+{
+  "schema": "microglia.longmemeval-rewrite-anatomy/1",
+  "metric": "longmemeval-rewrite-anatomy@loss-funnel-verbatim-shadow@zero-call/1",
+  "source": {
+    "path": "eval/fixtures/longmemeval-rewrite-anatomy-r527.json",
+    "sha256": "f4f39c622338014808219217c2e20899805905ad0e5d0f0f7c16b0074ae4c115"
+  },
+  "dataset": {
+    "name": "longmemeval-s-released",
+    "tasks": 500,
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211"
+  },
+  "provenance": {
+    "releaseSha256": "fbad039f9f0d0a80e5661d4cf813ba75df67e4e910aee270d3fe50b955967211",
+    "r526Path": "eval/results/poc-longmemeval-rewrite-arm-r526.json",
+    "r526Sha256": "2f6b767882b4b01f642549c22eebc6eb5df8daa0dc5e8963d98acd48bbd076ec",
+    "r500Path": "eval/results/poc-memory-lane-full-lme-window-budget48k-r500.json",
+    "r500Sha256": "e967aacda8224e0751a224e73930fc7aa59cd34ebf943cd6d3b65cea428a5729",
+    "locusPath": "eval/fixtures/longmemeval-fact-locus.json",
+    "locusSha256": "e91275729bf4958ee93b2250858948b5e26483bf3879241f938a3c774b8b2e3c"
+  },
+  "population": {
+    "tasks": 500,
+    "baseCorrect": 440,
+    "treatCorrect": 302,
+    "gains": 12,
+    "losses": 150,
+    "both": 290,
+    "neither": 48
+  },
+  "losses": {
+    "total": 150,
+    "selectionMiss": 23,
+    "writeDropped": 56,
+    "noRawToken": 29,
+    "readerMiss": 42,
+    "goldSelected": 127,
+    "assistantOnly": 33,
+    "userOnly": 5,
+    "bothRoles": 60,
+    "noRole": 29,
+    "types": {
+      "single-session-preference": 9,
+      "temporal-reasoning": 34,
+      "single-session-assistant": 44,
+      "multi-session": 42,
+      "single-session-user": 9,
+      "knowledge-update": 12
+    }
+  },
+  "compression": {
+    "meanRawChars": 28851.72,
+    "meanPackChars": 624.73,
+    "meanBasePackChars": 46262.65,
+    "meanVerbatimChars": 23643.97,
+    "packSharePct": 2.17,
+    "verbatimSharePct": 81.95
+  },
+  "ceiling": {
+    "branchOracle": 470,
+    "unfixable": 30,
+    "unfixableBaseCorrect": 23,
+    "unfixableBaseWrong": 7
+  },
+  "shadow": {
+    "coverage": {
+      "base": {
+        "full": 282,
+        "partial": 133,
+        "none": 85
+      },
+      "r526": {
+        "full": 146,
+        "partial": 135,
+        "none": 219
+      },
+      "verbatim": {
+        "full": 227,
+        "partial": 163,
+        "none": 110
+      }
+    },
+    "onBaseCorrect": {
+      "better": 4,
+      "equal": 310,
+      "worse": 126,
+      "fullBase": 262,
+      "fullVerb": 213
+    },
+    "onBaseWrong": {
+      "better": 3,
+      "equal": 40,
+      "worse": 17,
+      "fullBase": 20,
+      "fullVerb": 14
+    },
+    "netFull": -55,
+    "meanVerbatimPromptChars": 23923.02,
+    "price": {
+      "calls": 1500,
+      "promptTokens": 3144575,
+      "completionTokens": 150000,
+      "usd": 0.5617,
+      "cny": 4.0441
+    }
+  },
+  "assistant": {
+    "wrongSelected": 168,
+    "withAssistantEvidence": 117,
+    "withAnyEvidence": 123,
+    "bestCaseCorrect": 419,
+    "claimGateCorrect": 448,
+    "gapToGate": 29
+  },
+  "gates": {
+    "lossFunnelComplete": true,
+    "ceilingConsistent": true,
+    "verbatimNetFullOk": false,
+    "verbatimCharsOk": true,
+    "verbatimQualifies": false,
+    "assistantCeilingOk": false,
+    "assistantQualifies": false
+  },
+  "outcome": "retire-both",
+  "reason": "150 paired losses: selection-miss 23, write-dropped 56, no-raw-token 29, reader-miss 42; top-2 branch oracle 470/500 (unfixable 30); verbatim net full coverage -55 against the gate +8 (mean chars 23643.97 vs 46262.65); assistant-preserving ceiling 419 against the claim gate 448; outcome retire-both",
+  "limitations": [
+    "no model call was made: every field is derived from the committed R526 rewrite-arm record, the committed R500 48k record, the R493 locus fixture and the released 500-task fixture",
+    "token presence is a case-insensitive content-token overlap between the gold answer and a text, not a semantic or numeric test; computed or paraphrased answers count as absent, so hits are a lower bound",
+    "the verbatim replay rebuilds cortex ingestion and the claimed 48k read side offline from the selected sessions only; it is not a model run and measures pack coverage, not accuracy",
+    "the role split counts answer tokens present in user turns and in assistant turns of the selected sessions, not whether the needed fact is exclusively stated by that speaker",
+    "the assistant-preserving ceiling assumes a perfect write side over the selected sessions and ignores the reader, the judge and the 23 selection-miss losses and 8 selection-miss common errors, so it is an upper bound",
+    "the planning bill prices the verbatim arm at the R526 per-call rewrite and judge usage, 4 characters per prompt token and no prompt-cache credit, which is an upper bound",
+    "the anatomy recommends no paid arm by itself: it registers the two shadow gates and reports whether either clears them"
+  ],
+  "cost": {
+    "calls": 0,
+    "cny": 0
+  }
+}

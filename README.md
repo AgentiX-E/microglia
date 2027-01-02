@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 368 | 174,420 | 63, each with a written reason |
+| `eval` | 369 | 175,175 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2432,6 +2432,24 @@ Outcome **`expansion-viable`**: R525 prices the 500-task top-k arm around this s
 `eval/results/poc-longmemeval-query-expansion-r524.json`, registration
 `prereg/R524-longmemeval-query-expansion-pilot.md`, replay
 `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
+
+**Is the R526 loss a ranking failure, write-side compression, or can select-only verbatim evidence recover it? (R527, zero-call anatomy, CNY 0).**
+No paid arm: both write-side exits of the top-2 branch fail their registered gates on committed
+data. The 150 paired losses split into selection-miss 23, write-dropped 56 (answer tokens in the
+selected raw sessions and absent from the notes pack), no-raw-token 29 and reader-miss 42; among
+the 127 gold-selected losses, 33 are assistant-only, 5 user-only, 60 both and 29 neither. The
+notes pack keeps 2.17% of the selected raw characters (mean 624.73 against 28,851.72); the
+baseline R500 pack averages 46,262.65 and a real offline verbatim select-only replay (top-2
+sessions through cortex window-1600 ingestion and the claimed 48k read side) averages 23,643.97
+(81.95%) but covers **227** full-token tasks against the baseline's **282** (net -55; on the 440
+baseline-correct tasks 126 lose and 4 gain coverage), failing the registered +8 net gate. The
+top-2 branch oracle is **470/500** (30 tasks unfixable with the gold session unselected) and the
+assistant-preserving extraction ceiling is **419** against the 448 claim gate (gap 29). Outcome
+**`retire-both`**; the shadowed verbatim arm priced 1,500 calls and CNY 4.0441 at the upper
+bound and was not bought. Record `eval/results/poc-longmemeval-rewrite-anatomy-r527.json`,
+fixture `eval/fixtures/longmemeval-rewrite-anatomy-r527.json`, registration
+`prereg/R527-longmemeval-rewrite-anatomy.md`, replay
+`pnpm eval:longmemeval-rewrite-anatomy -- --check --record poc-longmemeval-rewrite-anatomy-r527`.
 
 **Does extracting the top two rewrite-selected sessions beat the claimed 48k arm on the 500-task split? (R526, paid paired arm, CNY 2.5193 spent).**
 No: compressing the selected sessions into cortex notes loses 27.6 pp. Each of the 500 tasks spends

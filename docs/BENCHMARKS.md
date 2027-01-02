@@ -5451,6 +5451,42 @@ never guessed (`gpt4_8279ba03`, "a smoker") moves 33 → 20. Outcome **`expansio
 
 Replay: `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
 
+### R527: the top-2 write side loses on the funnel, and select-only verbatim covers 55 fewer full tasks than the 48k arm (CNY 0)
+
+`prereg/R527-longmemeval-rewrite-anatomy.md` fixed the four loss classes and the two shadow gates
+before the record was built. The anatomy reads the committed R526 record (302/500), the committed
+R500 record (440/500), the R493 locus fixture and the released 500-task split. Zero model calls.
+
+| paired-loss class (150) | count | share |
+|---|---:|---:|
+| selection-miss | 23 | 15.3% |
+| write-dropped | 56 | 37.3% |
+| no-raw-token | 29 | 19.3% |
+| reader-miss | 42 | 28.0% |
+
+Among the 127 gold-selected losses, answer tokens sit in assistant turns only 33, user turns only
+5, both 60 and neither 29. The notes pack keeps 2.17% of the selected raw characters
+(mean 624.73 of 28,851.72). The top-2 branch oracle is 470/500 (30 tasks unfixable because the
+gold session was not selected: 23 baseline-correct, 7 baseline-wrong).
+
+| pack on the same 500 tasks | mean chars | full | partial | none |
+|---|---:|---:|---:|---:|
+| R500 48k baseline | 46,262.65 | 282 | 133 | 85 |
+| R526 notes pack | 624.73 | 146 | 135 | 219 |
+| R527 verbatim select-only replay | 23,643.97 | 227 | 163 | 110 |
+
+The verbatim replay is the real offline cortex pipeline on the top-2 selected sessions (window
+1600, limit 48, 48,000 chars, stemming, time). Its full-token coverage nets **-55** against the
+baseline (+4 better, 126 worse on the 440 baseline-correct tasks; +3 better, 17 worse on the 60
+baseline-wrong tasks), failing the registered +8 gate; its mean pack is smaller (81.95% of the
+selected text). The assistant-preserving extraction ceiling is 419 (treatment 302 plus 117 of 168
+R526-wrong gold-selected tasks with answer tokens in assistant turns) against the 448 claim gate,
+a gap of 29. Outcome **`retire-both`**; the verbatim arm's upper-bound planning bill is 1,500 calls
+and CNY 4.0441 (3,144,575 prompt and 150,000 completion tokens, no cache credit) and no paid arm
+is dispatched. All five predictions hold.
+
+Replay: `pnpm eval:longmemeval-rewrite-anatomy -- --check --record poc-longmemeval-rewrite-anatomy-r527`.
+
 ### R526: extracting the top-2 rewrite-selected sessions loses 27.6 pp to the 48k arm
 
 | arm | calls | correct/500 | accuracy | gains | losses | net | delta pp | exact McNemar p | 95% CI (pp) | spend CNY |

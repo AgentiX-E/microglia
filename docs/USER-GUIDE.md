@@ -14547,6 +14547,18 @@ calls, CNY 0.0086. Outcome **`expansion-viable`** (gate: 10 tasks and 5 recoveri
 R525 prices the 500-task arm around this selector. Replay:
 `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
 
+## 79. Why did the extracted notes lose 27.6 pp, and can select-only verbatim evidence recover it? (R527, zero-call anatomy)
+
+The 150 paired losses split into selection-miss 23, write-dropped 56, no-raw-token 29 and
+reader-miss 42; among the 127 gold-selected losses, 93 carry answer tokens in assistant turns
+(33 assistant-only, 60 both), 5 user-only and 29 neither. The notes pack keeps 2.17% of the
+selected raw characters (mean 625 of 28,852); a real offline verbatim select-only replay of the
+top-2 sessions renders 23,644-char packs (81.95% of the text) and covers 227 full-token tasks
+against the baseline's 282, a net of -55 that fails the registered +8 gate. The top-2 branch
+oracle is 470/500 and an assistant-preserving extraction ceiling reaches 419 against the 448 claim
+gate. Outcome `retire-both`, CNY 0, the shadowed verbatim arm priced at CNY 4.0441 and was not
+bought. Replay: `pnpm eval:longmemeval-rewrite-anatomy -- --check --record poc-longmemeval-rewrite-anatomy-r527`.
+
 ## 78. Does extracting the top two rewrite-selected sessions beat the claimed 48k arm on the 500-task split? (R526, paid paired arm)
 
 No: 302/500 = 60.4% against the staged R500 48k record's 440/500 = 88.0% (12 gains, 150 losses,

@@ -307,7 +307,8 @@
     "eval:longmemeval-oracle-breadth-pilot": "tsx packages/microglia/src/eval/bin/longmemeval-oracle-breadth-pilot.ts",
     "eval:longmemeval-query-expansion": "tsx packages/microglia/src/eval/bin/longmemeval-query-expansion.ts",
     "eval:longmemeval-rewrite-selector": "tsx packages/microglia/src/eval/bin/longmemeval-rewrite-selector.ts",
-    "eval:longmemeval-rewrite-arm": "tsx packages/microglia/src/eval/bin/longmemeval-rewrite-arm.ts"
+    "eval:longmemeval-rewrite-arm": "tsx packages/microglia/src/eval/bin/longmemeval-rewrite-arm.ts",
+    "eval:longmemeval-rewrite-anatomy": "tsx packages/microglia/src/eval/bin/longmemeval-rewrite-anatomy.ts"
   },
   "devDependencies": {
     "@agentix-e/microglia": "workspace:*",

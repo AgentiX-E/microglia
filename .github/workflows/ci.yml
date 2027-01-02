@@ -1791,6 +1791,7 @@ jobs:
           pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full "$RUNNER_TEMP/full-fixtures/longmemeval-full.json"
           pnpm eval:longmemeval-rewrite-selector -- --check --record poc-longmemeval-rewrite-selector-r525 --full "$RUNNER_TEMP/full-fixtures/longmemeval-full.json"
           pnpm eval:longmemeval-rewrite-arm -- --check --record poc-longmemeval-rewrite-arm-r526 --full "$RUNNER_TEMP/full-fixtures/longmemeval-full.json"
+          pnpm eval:longmemeval-rewrite-anatomy -- --check --record poc-longmemeval-rewrite-anatomy-r527
 
       - name: CPU scale and latency
         run: pnpm eval:scale
