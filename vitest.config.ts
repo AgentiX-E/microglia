@@ -29,6 +29,7 @@ export default defineConfig({
       { find: '@agentix-e/microglia-ui/catalog', replacement: here('./packages/ui/src/catalog.ts') },
       { find: '@agentix-e/microglia-ui/openui', replacement: here('./packages/ui/src/openui.ts') },
       { find: '@agentix-e/microglia-ui', replacement: here('./packages/ui/src/index.ts') },
+      { find: '@agentix-e/microglia-server/storage', replacement: here('./packages/server/src/storage/index.ts') },
       { find: '@agentix-e/microglia-server/stores', replacement: here('./packages/server/src/stores/index.ts') },
       { find: '@agentix-e/microglia-server', replacement: here('./packages/server/src/index.ts') },
       { find: '@agentix-e/microglia', replacement: here('./packages/microglia/src/index.ts') },

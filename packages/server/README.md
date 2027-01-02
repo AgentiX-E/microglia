@@ -26,7 +26,23 @@ Five endpoints — `POST /v1/feedback`, `GET /v1/recall`, `POST /v1/distill`, `G
 | Subpath | Contents |
 |---|---|
 | `@agentix-e/microglia-server` | `createServer`, `createApp`, `deepseekProvider`, `zhipuEmbeddings` |
+| `@agentix-e/microglia-server/storage` | the storage contract a host implements and injects: `kv` + `log` + optional `tx`, its conformance suite, descriptor schema and `memoryStorage` |
 | `@agentix-e/microglia-server/stores` | six store adapters behind one port: SQLite, Postgres, remote, Cortex, plus the file sink |
+
+## Storage contract
+
+```ts
+import { checkStorageContract, memoryStorage } from '@agentix-e/microglia-server/storage';
+
+const report = await checkStorageContract(memoryStorage());
+if (!report.ok) throw new Error(JSON.stringify(report.results.filter((r) => !r.ok)));
+```
+
+A host that wants its own backend implements `StorageAdapter` — `open(scope)` returns a session with
+`kv` (`get` / `put` with `ifVersion` / `del` / `scan` with a cursor) and `log` (`append` with an
+idempotency key, `read`), plus `tx` when the adapter advertises transactions — and passes
+`checkStorageContract(adapter)` in its own CI. `STORAGE_CONTRACT_SCHEMA` is the descriptor's JSON
+Schema for validators outside this process.
 
 ## Runtime
 

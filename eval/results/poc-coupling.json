@@ -2,13 +2,13 @@
   "id": "poc-coupling",
   "title": "The scenario's size, recomputed from the tree on every push",
   "source": "worktree",
-  "scanned": 518,
+  "scanned": 523,
   "totals": {
-    "modules": 518,
-    "lines": 217594,
+    "modules": 523,
+    "lines": 218818,
     "adapterLines": 2055,
     "deferredLines": 44678,
-    "coupledShare": 0.2138
+    "coupledShare": 0.2126
   },
   "layers": [
     {
@@ -76,9 +76,9 @@
     },
     {
       "layer": "node",
-      "productionModules": 16,
-      "modules": 16,
-      "lines": 3608,
+      "productionModules": 21,
+      "modules": 21,
+      "lines": 4832,
       "adapterLines": 0,
       "deferredLines": 824,
       "coupled": 4
@@ -130,13 +130,13 @@
     {
       "from": "node",
       "to": "core",
-      "files": 13,
+      "files": 15,
       "upward": false
     },
     {
       "from": "node",
       "to": "protocol",
-      "files": 4,
+      "files": 5,
       "upward": false
     },
     {
@@ -1045,6 +1045,13 @@
     },
     {
       "pkg": "node",
+      "module": "contract",
+      "words": [
+        "sqlite"
+      ]
+    },
+    {
+      "pkg": "node",
       "module": "cortex",
       "words": [
         "sql"
@@ -1331,7 +1338,7 @@
       "id": "V72-every-coupled-module-has-a-verdict",
       "pass": true,
       "blocking": true,
-      "detail": "518 modules, 67 deferred with a reason"
+      "detail": "523 modules, 67 deferred with a reason"
     },
     {
       "id": "V73-no-package-imports-upward",
@@ -1346,5 +1353,5 @@
       "detail": "88 core modules, zero scenario words in code"
     }
   ],
-  "statement": "the scenario is 2055 of 217594 production lines across 518 modules: 7 adapter modules in `sql`, 67 deferred with a reason, and `core` at 0 coupled modules of 88; 11 package edges, 0 of them upward."
+  "statement": "the scenario is 2055 of 218818 production lines across 523 modules: 7 adapter modules in `sql`, 67 deferred with a reason, and `core` at 0 coupled modules of 88; 11 package edges, 0 of them upward."
 }

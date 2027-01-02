@@ -68,6 +68,9 @@
       "@agentix-e/microglia-server": [
         "packages/server/src/index.ts"
       ],
+      "@agentix-e/microglia-server/storage": [
+        "packages/server/src/storage/index.ts"
+      ],
       "@agentix-e/microglia-server/stores": [
         "packages/server/src/stores/index.ts"
       ],

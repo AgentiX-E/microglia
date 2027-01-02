@@ -219,10 +219,10 @@ describe('the SDK subpath surface', () => {
 
   it('names the server entries the same way in all three readers', () => {
     const surfaceOfServer = exportsOf(server);
-    expect(Object.keys(surfaceOfServer)).toEqual(['.', './stores']);
+    expect(Object.keys(surfaceOfServer)).toEqual(['.', './storage', './stores']);
     for (const [name, entry] of Object.entries(surfaceOfServer)) {
       const twin = sourceTwin(SERVER, String(entry.default));
-      const specifier = name === '.' ? '@agentix-e/microglia-server' : '@agentix-e/microglia-server/stores';
+      const specifier = name === '.' ? '@agentix-e/microglia-server' : `@agentix-e/microglia-server${name.slice(1)}`;
       expect(paths[specifier], `tsconfig paths for ${specifier}`).toEqual([twin]);
       const alias = aliases().find((candidate) => candidate.find === specifier);
       expect(alias?.replacement, `vitest alias for ${specifier}`).toBe(`./${twin}`);

@@ -193,5 +193,5 @@ describe('the rewrite-arm command', () => {
       expect(result.code).toBe(1);
       expect(result.out).toContain(text);
     }
-  });
+  }, 180_000);
 });

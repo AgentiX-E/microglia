@@ -103,6 +103,7 @@ const pack = await mg.recall({ task: 'ticket.classify', text: subject, scope: { 
 | `@agentix-e/microglia` | The library: domain model, store, distillation, pack construction, facade, provider contracts | none |
 | `@agentix-e/microglia-server` | HTTP ingestion and recall on Hono, an MCP tool surface (`POST /v1/mcp`) serving `2025-06-18` and stateless `2026-07-28`, DeepSeek and Zhipu providers | core, `hono` |
 | `@agentix-e/microglia-server/stores` | Six store adapters behind one port: SQLite, Postgres, remote, Cortex, plus the file sink | core |
+| `@agentix-e/microglia-server/storage` | One storage contract a host implements and injects: `kv` with compare-and-set, an idempotent append-only `log`, optional transactions, its conformance suite, descriptor schema and an in-memory reference adapter | core |
 | `@agentix-e/microglia-ui` | The presentation half: a component catalogue, the line language, two renderers, the AG-UI decoder, A2UI v0.9 encoding | core |
 | `@agentix-e/microglia/browser` | Client with an offline outbox; talks to the node server | core |
 | `@agentix-e/microglia/protocol` | The measurement apparatus: 45 validity gates, their publication order, and the `LaneAdapter` contract a scenario implements to be scored by it | none |
@@ -886,7 +887,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `eval` | 369 | 175,510 | 63, each with a written reason |
 | `browser` | 2 | 286 | 0 |
 | `ui` | 5 | 1,352 | 0 |
-| `node` | 16 | 3,608 | 4, each with a written reason |
+| `node` | 21 | 4,832 | 4, each with a written reason |
 
 The order of the table is the order dependencies may point in, and it changed in R296: `protocol` is
 now the base — it imports nothing — and `core` sits above it. R356 inserted `evaluator` between them:
