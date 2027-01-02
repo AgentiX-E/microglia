@@ -550,6 +550,7 @@ function successBody(content: string): ProviderReply {
 async function withProvider(
   content: string,
   run: (url: string, prompts: string[]) => Promise<void>,
+  delayMs = 0,
 ): Promise<void> {
   const prompts: string[] = [];
   const server = createServer((req, res) => {
@@ -560,8 +561,10 @@ async function withProvider(
     req.on('end', () => {
       const body = JSON.parse(raw) as { messages: { content: string }[] };
       prompts.push(body.messages[0]?.content ?? '');
-      res.writeHead(200, { 'content-type': 'application/json' });
-      res.end(JSON.stringify(successBody(content).body));
+      setTimeout(() => {
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(JSON.stringify(successBody(content).body));
+      }, delayMs);
     });
   });
   await new Promise<void>((done) => {
@@ -615,6 +618,38 @@ describe('the paid arm over a loopback provider', () => {
       expect(record.items[0]!.correct).toBe(false);
       expect(JSON.stringify(await replayRewriteArmRecord(record, spec))).toBe(JSON.stringify(record));
     });
+  }, 30_000);
+
+  it('bills each concurrent call from its own reply usage, not from a difference of the shared accumulator', async () => {
+    // Three tasks in flight, every reply delayed past the next request: a snapshot difference
+    // around one call sees the other workers' usage land while it waits and counts those tokens
+    // again. The totals must equal the fifteen replies' own 120 prompt and 30 completion tokens.
+    const source = corpus(twos(3), { wrong: twos(3) });
+    const spec = specOf(source);
+    await withProvider(
+      'pet cat',
+      async (url) => {
+        const record = await runRewriteArm({
+          spec,
+          client: clientAt(url),
+          now: () => OFF_PEAK,
+          concurrency: 3,
+        });
+        expect(record.totals).toMatchObject({
+          calls: 15,
+          promptTokens: 15 * 120,
+          cachedTokens: 0,
+          completionTokens: 15 * 30,
+        });
+        for (const item of record.items) {
+          for (const turn of [item.rewrite, ...item.extraction, item.answer, item.judge!]) {
+            expect(turn.usage).toEqual({ promptTokens: 120, cachedTokens: 0, completionTokens: 30 });
+          }
+        }
+        expect(record.gates.ceilingRespected).toBe(true);
+      },
+      20,
+    );
   }, 30_000);
 
   it('marks a peak-band answer and an unparsed answer without a judge turn', async () => {

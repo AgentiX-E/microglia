@@ -47,7 +47,6 @@ import {
   parseJudgeVerdict,
   pricedDispatchModel,
   spentCny,
-  turnOf,
   worstCaseCallCny,
   type DispatchTurnInput,
   type JudgeVerdict,
@@ -886,11 +885,26 @@ export async function runRewriteArm(options: RewriteArmRunOptions): Promise<Rewr
     const worst = worstCaseCallCny(prompt.length, maxTokens, model);
     const refusal = gate.reserve(worst);
     if (refusal !== undefined) return { ok: false, stop: refusal };
-    const before = options.client.usage;
     try {
       const reply = await budgetedChat(options.client, prompt, maxTokens, thinking);
       if (reply === undefined) return { ok: false, stop: 'call-ceiling' };
-      return { ok: true, turn: turnOf(before, options.client.usage, reply, bandOf(options.now())) };
+      // Each turn is billed from the usage the provider reported for that reply, never from a
+      // difference of the shared client accumulator. With workers in flight, a call's `after`
+      // snapshot includes whatever concurrent calls finished while it waited, so differencing counts
+      // those tokens twice and a run that respected its ceiling records a bill above it.
+      return {
+        ok: true,
+        turn: {
+          reply: reply.text,
+          usage: {
+            promptTokens: reply.promptTokens,
+            cachedTokens: reply.cachedTokens,
+            completionTokens: reply.completionTokens,
+          },
+          band: bandOf(options.now()),
+          calls: reply.attempts,
+        },
+      };
     } finally {
       gate.release(worst);
     }

@@ -80,6 +80,22 @@ costs, totals, pair, gains and losses by type, gates and verdict from the stored
   not the mechanism, is the finding.
 - `outcome = incomplete` iff the run stops before the plan (call or cost ceiling, or missing judge).
 
+## Amendment (2027-01-02, written before the re-dispatch)
+
+The first paid dispatch (run `53263072661`) completed all 500 tasks, but its stored per-call usage
+was built by differencing the shared client accumulator around each call. With four tasks in flight
+a call's accumulator difference includes tokens from concurrent calls that finished while it waited,
+so the recorded bill (CNY 21.7483) overcounts the true spend and fails `ceilingRespected` even
+though the gate reserved the worst case from the true accumulator before every call and therefore
+kept true spend inside the CNY 9.00 ceiling. The accuracy board of that run (299/500, net -141, exact
+McNemar p 0, outcome `retire`) is unaffected and remains an observation, but its spend fields and
+verdict are not admissible evidence because the instrument was wrong.
+
+The module now bills each turn from the usage the provider reported on that reply, with a
+concurrency regression test in which every reply is delayed behind the next request. The arm is
+re-dispatched under this same registration, the same ceilings and the same inputs; the first
+record is discarded and never committed. No gate, prediction or threshold changes.
+
 ## Refutation
 
 - **P1-P3 are refuted** if the record shows zero terms, fewer than 2,000 notes, or a bill outside the
