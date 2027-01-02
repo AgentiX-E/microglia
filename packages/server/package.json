@@ -45,6 +45,6 @@
     "@agentix-e/microglia": "workspace:*",
     "@agentix-e/microglia-ui": "workspace:*",
     "@hono/node-server": "^2.1.8",
-    "hono": "^4.13.28"
+    "hono": "^5.0.6"
   }
 }
