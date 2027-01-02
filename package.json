@@ -2,7 +2,7 @@
   "name": "microglia",
   "version": "1.0.0",
   "private": true,
-  "description": "Microglia \u2014 a headless feedback flywheel SDK for agentic workflows",
+  "description": "Microglia — a headless feedback flywheel SDK for agentic workflows",
   "license": "MIT",
   "author": "Lambertyan",
   "type": "module",
@@ -112,7 +112,7 @@
     "eval:longmemeval-selective-index": "tsx packages/microglia/src/eval/bin/longmemeval-selective-index.ts",
     "eval:longmemeval-comprehension-anatomy": "tsx packages/microglia/src/eval/bin/longmemeval-comprehension-anatomy.ts",
     "eval:longmemeval-reader-pricing": "tsx packages/microglia/src/eval/bin/longmemeval-reader-pricing.ts",
-  "eval:longmemeval-shared-index-ledger": "tsx packages/microglia/src/eval/bin/longmemeval-shared-index-ledger.ts",
+    "eval:longmemeval-shared-index-ledger": "tsx packages/microglia/src/eval/bin/longmemeval-shared-index-ledger.ts",
     "eval:longmemeval-selective-probe": "tsx packages/microglia/src/eval/bin/longmemeval-selective-probe.ts",
     "eval:longmemeval-excluded-anatomy": "tsx packages/microglia/src/eval/bin/longmemeval-excluded-anatomy.ts",
     "eval:longmemeval-residual-ledger": "tsx packages/microglia/src/eval/bin/longmemeval-residual-ledger.ts",
@@ -235,7 +235,7 @@
     "eval:ceiling": "tsx packages/microglia/src/eval/bin/ceiling.ts",
     "eval:aggregate-screen": "tsx packages/microglia/src/eval/bin/aggregate-screen.ts",
     "eval:agui": "tsx packages/server/src/bin/agui.ts",
-        "eval:surface-protocols": "tsx packages/server/src/bin/surface-protocols.ts",
+    "eval:surface-protocols": "tsx packages/server/src/bin/surface-protocols.ts",
     "eval:cortex-memory": "tsx packages/microglia/src/eval/bin/cortex-memory.ts",
     "eval:three-arm": "tsx packages/microglia/src/eval/bin/three-arm.ts",
     "eval:revocable-evidence-gate": "tsx packages/microglia/src/eval/bin/revocable-evidence-gate.ts",
@@ -305,7 +305,8 @@
     "eval:longmemeval-read-loss-anatomy": "tsx packages/microglia/src/eval/bin/longmemeval-read-loss-anatomy.ts",
     "eval:longmemeval-read-gate-relaxation": "tsx packages/microglia/src/eval/bin/longmemeval-read-gate-relaxation.ts",
     "eval:longmemeval-oracle-breadth-pilot": "tsx packages/microglia/src/eval/bin/longmemeval-oracle-breadth-pilot.ts",
-    "eval:longmemeval-query-expansion": "tsx packages/microglia/src/eval/bin/longmemeval-query-expansion.ts"
+    "eval:longmemeval-query-expansion": "tsx packages/microglia/src/eval/bin/longmemeval-query-expansion.ts",
+    "eval:longmemeval-rewrite-selector": "tsx packages/microglia/src/eval/bin/longmemeval-rewrite-selector.ts"
   },
   "devDependencies": {
     "@agentix-e/microglia": "workspace:*",

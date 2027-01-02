@@ -395,7 +395,7 @@ export function expansionTasks(
   return tasks;
 }
 
-function bandedTurns(turns: readonly ExpansionRawItem[]): BandedUsage {
+export function bandedTurns(turns: readonly ExpansionRawItem[]): BandedUsage {
   let peakPrompt = 0;
   let peakCached = 0;
   let peakCompletion = 0;
@@ -419,14 +419,14 @@ function bandedTurns(turns: readonly ExpansionRawItem[]): BandedUsage {
   };
 }
 
-function bandedOf(turn: ExpansionRawItem): BandedUsage {
+export function bandedOf(turn: ExpansionRawItem): BandedUsage {
   const empty: ExpansionUsage = { promptTokens: 0, cachedTokens: 0, completionTokens: 0 };
   return turn.band === 'peak'
     ? { peak: turn.usage, off_peak: empty }
     : { peak: empty, off_peak: turn.usage };
 }
 
-function checkRawItem(value: unknown, index: number): ExpansionRawItem {
+export function checkRawItem(value: unknown, index: number): ExpansionRawItem {
   if (!isRecord(value)) throw new RangeError(`expansion raw item ${String(index)} must be an object`);
   const id = value['id'];
   if (typeof id !== 'string' || id.trim() === '') {
