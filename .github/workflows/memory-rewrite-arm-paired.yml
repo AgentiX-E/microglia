@@ -1,0 +1,152 @@
+# R526: the 500-task paired accuracy arm for the rewrite selector. For each released task one
+# deepseek-flash call rewrites the question into search terms (the R524 prompt), the idf-weighted
+# ranker selects the top two sessions (R525), one extraction call per selected session writes dated
+# notes into a fresh cortex store (the R506 extraction prompt), and the claimed 48k read side
+# (stemming, 48 hits, 48,000 characters, memory-only pack, plain answer) answers from those notes
+# before the ported official judge scores the reply. The committed R500 48k record (440/500) is
+# staged as the baseline and the pair is an exact two-sided McNemar test.
+#
+# Spend is bounded twice before every call: 3,000 HTTP attempts and CNY 9.00 at peak rates, with
+# off-peak dispatch via `not_before` + `eval:wait-band`. The replay rebuilds every derived field
+# from the stored replies, the released LongMemEval-S split, the R493 locus fixture, the R514
+# fixture and the staged baseline before the record is uploaded.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Model id on the committed rate card'
+        required: false
+        default: 'deepseek-flash'
+      ceiling_calls:
+        description: 'Pre-registered HTTP-attempt ceiling (500 rewrites + 1,000 extractions + 500 answers + 500 judges = 2,500)'
+        required: false
+        default: '3000'
+      ceiling_cny:
+        description: 'Pre-registered CNY ceiling; a call whose peak-rate bound would overshoot it is refused'
+        required: false
+        default: '9'
+      deadline_min:
+        description: 'Wall-clock limit in minutes passed to the client as a deadline'
+        required: false
+        default: '120'
+      concurrency:
+        description: 'Tasks in flight at once (4 is the registration)'
+        required: false
+        default: '4'
+      not_before:
+        description: 'Off-peak window to wait for, HH:MM UTC; empty runs immediately'
+        required: false
+        default: ''
+      record:
+        description: 'Record name written under eval/results and uploaded'
+        required: false
+        default: 'poc-longmemeval-rewrite-arm-r526'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: memory rewrite-arm paired - paid dispatch under ceiling
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Require the provider key before the first call
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+            echo "::error::DEEPSEEK_API_KEY is not configured for this repository"
+            exit 10
+          fi
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Say which band the dispatch was sent in
+        run: pnpm --silent eval:band
+
+      - name: Wait for the named off-peak window
+        id: wait
+        if: ${{ github.event.inputs.not_before != '' }}
+        env:
+          NOT_BEFORE: ${{ github.event.inputs.not_before }}
+        run: pnpm --silent eval:wait-band
+
+      - name: Require a deadline the job can honour
+        id: deadline
+        env:
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          WAIT_MIN: ${{ steps.wait.outputs.wait_min || '0' }}
+        run: |
+          set -euo pipefail
+          if [ "$DEADLINE_MIN" -gt 240 ]; then
+            echo "::error::deadline_min ${DEADLINE_MIN} cannot fit the job: the job limit is 350 minutes"
+            exit 1
+          fi
+          total=$((WAIT_MIN + DEADLINE_MIN + 45))
+          if [ "$total" -gt 345 ]; then
+            echo "::error::a wait of ${WAIT_MIN} minutes plus a deadline of ${DEADLINE_MIN} minutes plus 45 minutes of headroom exceeds the 350-minute job limit"
+            exit 1
+          fi
+          echo "timeout=$total" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare the released LongMemEval-S fixture
+        run: |
+          set -euo pipefail
+          pnpm eval:lane-full-fixtures -- --lanes longmemeval-s --out-dir "$RUNNER_TEMP/full-fixtures"
+
+      - name: Dispatch under the pre-registered ceiling
+        timeout-minutes: ${{ fromJSON(steps.deadline.outputs.timeout) }}
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MODEL: ${{ github.event.inputs.model }}
+          CEILING_CALLS: ${{ github.event.inputs.ceiling_calls }}
+          CEILING_CNY: ${{ github.event.inputs.ceiling_cny }}
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          RECORD: ${{ github.event.inputs.record }}
+          CONCURRENCY: ${{ github.event.inputs.concurrency }}
+          NODE_OPTIONS: --max-old-space-size=10240
+        run: |
+          set -euo pipefail
+          pnpm eval:longmemeval-rewrite-arm -- \
+            --write \
+            --record "$RECORD" \
+            --full "$RUNNER_TEMP/full-fixtures/longmemeval-full.json" \
+            --model "$MODEL" \
+            --ceiling-calls "$CEILING_CALLS" \
+            --ceiling-cny "$CEILING_CNY" \
+            --deadline-min "$DEADLINE_MIN" \
+            --concurrency "$CONCURRENCY"
+
+      - name: Replay the record from its stored replies
+        env:
+          RECORD: ${{ github.event.inputs.record }}
+          NODE_OPTIONS: --max-old-space-size=10240
+        run: |
+          set -euo pipefail
+          pnpm eval:longmemeval-rewrite-arm -- \
+            --check \
+            --record "$RECORD" \
+            --full "$RUNNER_TEMP/full-fixtures/longmemeval-full.json"
+
+      - name: Upload the probe record
+        uses: actions/upload-artifact@v4
+        with:
+          name: memory-rewrite-arm-record
+          path: eval/results/${{ github.event.inputs.record }}.json
