@@ -2413,6 +2413,26 @@ R524 prices a deployable selector at a registered ceiling. Record
 `prereg/R523-longmemeval-oracle-breadth-pilot.md`, replay
 `pnpm eval:longmemeval-oracle-breadth-pilot -- --check --record poc-longmemeval-oracle-breadth-r523`.
 
+**Can a query-side rewrite lift the gold evidence sessions into an affordable selector? (R524, paid probe, CNY 0.0086 spent).**
+Yes, and it clears the registered gate. One `deepseek-flash` call per target rewrote the question
+into search terms (22 calls, 465 terms, mean 21.1; **210 of them — mean 9.5 per task — literally
+occur in a gold session**), then the same deterministic ranker scored the same haystack under
+three conditions. The control reproduces R523's committed `goldRanks` on all 22 targets
+(`goldAtK` k=1/2/3/5/8/10 = 10/19/22/30/41/43; top-5 fully covers 4 tasks and 1 of the 8 R523
+recoveries). The registered `idf` condition (question tokens union terms, weighted
+`1 + ln((N+1)/(df+1))`) raises `goldAtK` to **19/36/46/61/65/65**, fully covers **15 of 22** tasks
+at top-5 and **6 of 8** recovered tasks (top-10: 18 and 7); the unweighted `count` condition reads
+16 and 6 at top-5, so rarity weighting is not the active ingredient. The gate was 10 tasks and 5
+recoveries; outcome **`expansion-viable`**. Six tasks the lexical selector buried at rank 16–39
+enter the top-5 (`0977f2af` 32,12 → 1,2; `gpt4_1e4a8aec` 19,39 → 2,1; `gpt4_f2262a51` 31,32,34 →
+1,5,2), and the one target whose category answer the model never guessed (`gpt4_8279ba03`, "a
+smoker", 33 → 20) bounds the mechanism: the rewrite guesses vocabulary, it does not know the fact.
+22 calls, CNY 0.0086 against the 30-call / CNY 0.05 ceiling, off-peak, 0 cached prompt tokens.
+Outcome **`expansion-viable`**: R525 prices the 500-task top-k arm around this selector. Record
+`eval/results/poc-longmemeval-query-expansion-r524.json`, registration
+`prereg/R524-longmemeval-query-expansion-pilot.md`, replay
+`pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
+
 **Can the excluded 19 be rescued, and does the affordable k=1 selector work? (R520, two arms, CNY 0.0511 spent).**
 Both answers are no. Arm A anatomises the last unmeasured miss pool with zero calls: the 19
 excluded tasks split into 10 tokenless, 6 false-premise abstention and 3 single-session preference

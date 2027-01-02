@@ -13,6 +13,7 @@ import { describe, expect, it } from 'vitest';
  */
 
 const BIN = 'packages/microglia/src/eval/bin/longmemeval-query-expansion.ts';
+const RECORD = 'poc-longmemeval-query-expansion-r524';
 const FULL = process.env['RUNNER_TEMP']
   ? join(process.env['RUNNER_TEMP'], 'full-fixtures', 'longmemeval-full.json')
   : '/tmp/full-fixtures/longmemeval-full.json';
@@ -96,6 +97,17 @@ describe('the query-expansion command', () => {
       expect(replay.code).toBe(0);
       expect(replay.out).toContain('byte-for-byte replay: ok');
     });
+  });
+
+  it('replays the committed record from its stored replies', async () => {
+    const result = await run(['--check', '--record', RECORD, '--full', FULL], {});
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('metric: longmemeval-query-expansion@query-side-selector@22-task-paid/1');
+    expect(result.out).toContain(
+      'condition: base goldAtK k=1/2/3/5/8/10 10/19/22/30/41/43, full-cover@5 4/22, recovered-cover@5 1/8',
+    );
+    expect(result.out).toContain('decision: expansion-viable');
+    expect(result.out).toContain('byte-for-byte replay: ok');
   });
 
   it('refuses a run without a corpus and a corpus that is not the released split', async () => {

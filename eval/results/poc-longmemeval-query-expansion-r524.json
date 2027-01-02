@@ -1,0 +1,1442 @@
+{
+  "schema": "microglia.longmemeval-query-expansion/1",
+  "metric": "longmemeval-query-expansion@query-side-selector@22-task-paid/1",
+  "lane": "longmemeval-s",
+  "arm": "query-expansion-selector-probe",
+  "baseline": "cortex-notes-window-stem-time-budget48k",
+  "model": "deepseek-flash",
+  "ceiling": {
+    "calls": 30,
+    "cny": 0.05,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "maxTokens": 160,
+    "thinking": "off"
+  },
+  "targets": {
+    "ids": [
+      "0977f2af",
+      "157a136e",
+      "37f165cf",
+      "a1cc6108",
+      "ba358f49",
+      "bc149d6b",
+      "e3038f8c",
+      "eeda8a6d",
+      "gpt4_194be4b3",
+      "gpt4_1e4a8aec",
+      "gpt4_4929293b",
+      "gpt4_59c863d7",
+      "gpt4_731e37d7",
+      "gpt4_7fce9456",
+      "gpt4_8279ba03",
+      "gpt4_ab202e7f",
+      "gpt4_d12ceb0e",
+      "gpt4_d6585ce8",
+      "gpt4_d6585ce9",
+      "gpt4_d84a3211",
+      "gpt4_e061b84f",
+      "gpt4_f2262a51"
+    ],
+    "fixtureSha256": "7b69a3fe55c4ab99daec2b617bf97c2e7e023434660af84d52ac7d894339ba16",
+    "baseRanksSha256": "2c036fedba1943a6d088c89d2fbcf456005828f64db0383f686381bed9d0115a"
+  },
+  "recovered": [
+    "0977f2af",
+    "157a136e",
+    "ba358f49",
+    "e3038f8c",
+    "gpt4_194be4b3",
+    "gpt4_59c863d7",
+    "gpt4_731e37d7",
+    "gpt4_d84a3211"
+  ],
+  "planned": 22,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "0977f2af",
+      "promptSha256": "99481ece5ff46e00f2410995946bc907b7b0a8b4cc0dc704eaa0495bdc4e1f2d",
+      "reply": "bought\npurchased\nacquired\nkitchen appliance\ncooking tool\ncountertop\nblender\nfood processor\nstand mixer\ntoaster\nkettle\nslow cooker\npressure cooker\nimmersion blender\nhand mixer\ncoffee maker\nbread maker\njuicer\ngrill\nkitchen shopping",
+      "usage": {
+        "promptTokens": 125,
+        "cachedTokens": 0,
+        "completionTokens": 65
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "bought",
+        "purchased",
+        "acquired",
+        "appliance",
+        "cooking",
+        "tool",
+        "countertop",
+        "blender",
+        "food",
+        "processor",
+        "stand",
+        "mixer",
+        "toaster",
+        "kettle",
+        "slow",
+        "cooker",
+        "pressure",
+        "immersion",
+        "hand",
+        "coffee",
+        "maker",
+        "bread",
+        "juicer",
+        "grill"
+      ],
+      "sessions": 44,
+      "goldSessions": 2,
+      "ranks": {
+        "base": [
+          32,
+          12
+        ],
+        "idf": [
+          1,
+          2
+        ],
+        "count": [
+          1,
+          5
+        ]
+      },
+      "termsInGold": 10,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "157a136e",
+      "promptSha256": "4c5391cfc154614b5407b0f0f7c6b721d9bc011106cbc7480708161059cffc67",
+      "reply": "grandmother\nnana\ngranny\nbirthday\nborn\nage\ndifference\nyears\nolder\nyounger\nborn in\nbirth year\nfamily\nrelative\ngrandchild\ngranddaughter\ngrandson\ngeneration gap\ndecade\ncalculate",
+      "usage": {
+        "promptTokens": 120,
+        "cachedTokens": 0,
+        "completionTokens": 52
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "grandmother",
+        "nana",
+        "granny",
+        "birthday",
+        "born",
+        "age",
+        "difference",
+        "younger",
+        "birth",
+        "year",
+        "family",
+        "relative",
+        "grandchild",
+        "granddaughter",
+        "grandson",
+        "generation",
+        "gap",
+        "decade",
+        "calculate"
+      ],
+      "sessions": 47,
+      "goldSessions": 2,
+      "ranks": {
+        "base": [
+          30,
+          35
+        ],
+        "idf": [
+          1,
+          2
+        ],
+        "count": [
+          1,
+          4
+        ]
+      },
+      "termsInGold": 7,
+      "usd": 0,
+      "cny": 0
+    },
+    {
+      "id": "37f165cf",
+      "promptSha256": "0d0afcb2e55651933fe4a0efe5a60f473029417e03b13abd198c0b7d7a549592",
+      "reply": "finished\ncompleted\nread\nbooks\nnovels\npages\nlength\ntotal\njanuary\nmarch\nwinter\nspring\nreading log\nbook list\nfinished books\npage total\nnumber of pages\nhardcover\npaperback\nkindle\nlibrary",
+      "usage": {
+        "promptTokens": 126,
+        "cachedTokens": 0,
+        "completionTokens": 54
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "completed",
+        "read",
+        "books",
+        "pages",
+        "length",
+        "total",
+        "winter",
+        "spring",
+        "reading",
+        "log",
+        "book",
+        "list",
+        "number",
+        "hardcover",
+        "paperback",
+        "kindle",
+        "library"
+      ],
+      "sessions": 45,
+      "goldSessions": 2,
+      "ranks": {
+        "base": [
+          1,
+          2
+        ],
+        "idf": [
+          1,
+          2
+        ],
+        "count": [
+          1,
+          2
+        ]
+      },
+      "termsInGold": 5,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "a1cc6108",
+      "promptSha256": "4861d757ab978cfec8badba9e7cc996dc2f143a0bd9c4f8ee0e248a1270f8b65",
+      "reply": "birthday\nage\nyears old\nborn\nbirth date\nnewborn\nbaby\narrival\ndelivery\nhospital\nmaternity ward\nbirth certificate\nyounger brother\nsibling\nmy age then\nhow many years\ndifference in age\ngrowing up\nfamily\ntimeline",
+      "usage": {
+        "promptTokens": 119,
+        "cachedTokens": 0,
+        "completionTokens": 60
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "birthday",
+        "age",
+        "years",
+        "birth",
+        "date",
+        "newborn",
+        "baby",
+        "arrival",
+        "delivery",
+        "hospital",
+        "maternity",
+        "ward",
+        "certificate",
+        "younger",
+        "brother",
+        "sibling",
+        "many",
+        "difference",
+        "growing",
+        "up",
+        "family",
+        "timeline"
+      ],
+      "sessions": 43,
+      "goldSessions": 2,
+      "ranks": {
+        "base": [
+          2,
+          16
+        ],
+        "idf": [
+          1,
+          2
+        ],
+        "count": [
+          1,
+          2
+        ]
+      },
+      "termsInGold": 8,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "ba358f49",
+      "promptSha256": "67791fb085a57d3197f2feec57e775f727b1f6319cb219457dbc9c5630b2405b",
+      "reply": "age\nbirthday\nborn\nyear\ndate\nwedding\nmarriage\nceremony\nbride\nengaged\nfiancé\ncelebration\nreception\nvenue\ninvitation\ncalendar\ncountdown\nmilestone\nturning\nolder",
+      "usage": {
+        "promptTokens": 123,
+        "cachedTokens": 0,
+        "completionTokens": 53
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "age",
+        "birthday",
+        "born",
+        "year",
+        "date",
+        "wedding",
+        "marriage",
+        "ceremony",
+        "bride",
+        "engaged",
+        "fiance",
+        "celebration",
+        "reception",
+        "venue",
+        "invitation",
+        "calendar",
+        "countdown",
+        "milestone",
+        "turning",
+        "older"
+      ],
+      "sessions": 41,
+      "goldSessions": 2,
+      "ranks": {
+        "base": [
+          1,
+          30
+        ],
+        "idf": [
+          1,
+          18
+        ],
+        "count": [
+          1,
+          23
+        ]
+      },
+      "termsInGold": 5,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "bc149d6b",
+      "promptSha256": "bdbfa50f1996c7995d402534631af9d64ced86952049533ca40539412b66a955",
+      "reply": "feed\nsacks\nbags\nkg\npounds\nlbs\ntonnage\nlivestock\ncattle\nchickens\ngoats\nfarm supply\nco-op\npurchase\nbought\norder\ndelivery\nreceipt\ninvoice\ngranary",
+      "usage": {
+        "promptTokens": 127,
+        "cachedTokens": 0,
+        "completionTokens": 54
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "sacks",
+        "bags",
+        "kg",
+        "pounds",
+        "lbs",
+        "tonnage",
+        "livestock",
+        "cattle",
+        "chickens",
+        "goats",
+        "farm",
+        "supply",
+        "co",
+        "op",
+        "purchase",
+        "bought",
+        "order",
+        "delivery",
+        "receipt",
+        "invoice",
+        "granary"
+      ],
+      "sessions": 46,
+      "goldSessions": 2,
+      "ranks": {
+        "base": [
+          1,
+          4
+        ],
+        "idf": [
+          1,
+          2
+        ],
+        "count": [
+          1,
+          2
+        ]
+      },
+      "termsInGold": 8,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "e3038f8c",
+      "promptSha256": "553e19d7f4c1771f7b8736188c7f881cad0b89139987047f11d45770ecbf0ed4",
+      "reply": "collectibles\ninventory\ncount\npossessions\ntreasures\nspecial edition\nlimited\nvaluable\nkeepsakes\nmemorabilia\nshelf\ndisplay\ncollection\ngems\nartifacts\nrelics\nuncommon\nexclusive\nhoard\nstash",
+      "usage": {
+        "promptTokens": 120,
+        "cachedTokens": 0,
+        "completionTokens": 60
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "collectibles",
+        "inventory",
+        "count",
+        "possessions",
+        "treasures",
+        "special",
+        "edition",
+        "limited",
+        "valuable",
+        "keepsakes",
+        "memorabilia",
+        "shelf",
+        "display",
+        "collection",
+        "gems",
+        "artifacts",
+        "relics",
+        "uncommon",
+        "exclusive",
+        "hoard",
+        "stash"
+      ],
+      "sessions": 45,
+      "goldSessions": 4,
+      "ranks": {
+        "base": [
+          1,
+          6,
+          2,
+          7
+        ],
+        "idf": [
+          3,
+          4,
+          2,
+          5
+        ],
+        "count": [
+          2,
+          4,
+          3,
+          5
+        ]
+      },
+      "termsInGold": 11,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "eeda8a6d",
+      "promptSha256": "5fdafc34cbc13897d3e973d5819b34c6733f646e37c245192d7648280bc43051",
+      "reply": "tank\naquarium\nfish tank\ncount\nnumber\ntotal\naltogether\ncombined\nboth tanks\nstocking\nlivestock\nspecies\nguppies\ntetras\ngoldfish\nbetta\npleco\ncorydoras\nwater change\nfeeding",
+      "usage": {
+        "promptTokens": 125,
+        "cachedTokens": 0,
+        "completionTokens": 56
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "tank",
+        "aquarium",
+        "count",
+        "number",
+        "altogether",
+        "combined",
+        "tanks",
+        "stocking",
+        "livestock",
+        "species",
+        "guppies",
+        "tetras",
+        "goldfish",
+        "betta",
+        "pleco",
+        "corydoras",
+        "water",
+        "change",
+        "feeding"
+      ],
+      "sessions": 49,
+      "goldSessions": 2,
+      "ranks": {
+        "base": [
+          14,
+          7
+        ],
+        "idf": [
+          2,
+          1
+        ],
+        "count": [
+          2,
+          1
+        ]
+      },
+      "termsInGold": 9,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_194be4b3",
+      "promptSha256": "e4a86a3c82e5ea86e929d1ef4e301c1d80e3ddabc5a24c3c236623860ddb8e33",
+      "reply": "piano\nguitar\nviolin\nukulele\nkeyboard\ndrums\nflute\nsaxophone\ntrumpet\ncello\nbass\nsynth\ninstrument collection\nmusic room\npractice\nband\njam session\nbought\npurchased\ngear",
+      "usage": {
+        "promptTokens": 119,
+        "cachedTokens": 0,
+        "completionTokens": 61
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "piano",
+        "guitar",
+        "violin",
+        "ukulele",
+        "keyboard",
+        "drums",
+        "flute",
+        "saxophone",
+        "trumpet",
+        "cello",
+        "bass",
+        "synth",
+        "instrument",
+        "collection",
+        "music",
+        "room",
+        "practice",
+        "band",
+        "jam",
+        "session",
+        "bought",
+        "purchased",
+        "gear"
+      ],
+      "sessions": 44,
+      "goldSessions": 5,
+      "ranks": {
+        "base": [
+          16,
+          6,
+          2,
+          18,
+          13
+        ],
+        "idf": [
+          5,
+          1,
+          3,
+          4,
+          2
+        ],
+        "count": [
+          5,
+          1,
+          2,
+          4,
+          3
+        ]
+      },
+      "termsInGold": 16,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_1e4a8aec",
+      "promptSha256": "55f97801c7d950a82cee5148dae5500547447a49b37ca5d37119984a71bc2ccf",
+      "reply": "planted\nsowed\nseeds\nseedlings\nweeded\nweeding\npruned\npruning\nwatered\nwatering\ncompost\nmulch\nmulching\ntransplanted\nrepotted\ngreenhouse\ngarden bed\nallotment\nvegetable patch\nflower bed",
+      "usage": {
+        "promptTokens": 121,
+        "cachedTokens": 0,
+        "completionTokens": 62
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "planted",
+        "sowed",
+        "seeds",
+        "seedlings",
+        "weeded",
+        "weeding",
+        "pruned",
+        "pruning",
+        "watered",
+        "watering",
+        "compost",
+        "mulch",
+        "mulching",
+        "transplanted",
+        "repotted",
+        "greenhouse",
+        "garden",
+        "bed",
+        "allotment",
+        "vegetable",
+        "patch",
+        "flower"
+      ],
+      "sessions": 50,
+      "goldSessions": 2,
+      "ranks": {
+        "base": [
+          19,
+          39
+        ],
+        "idf": [
+          2,
+          1
+        ],
+        "count": [
+          1,
+          2
+        ]
+      },
+      "termsInGold": 9,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_4929293b",
+      "promptSha256": "b1a757ffe2a7a496ffda79e682cc8f145ad6b387f9dd8dbb22c0db83cc2eac9a",
+      "reply": "wedding\nceremony\ngraduation\nbirthday party\nanniversary\nfuneral\nbaby shower\nfamily gathering\ncelebration\nreunion\nmilestone\ncousin\naunt\nuncle\nsibling\nparents\nchurch\nvenue\ntoast\nphotos",
+      "usage": {
+        "promptTokens": 129,
+        "cachedTokens": 0,
+        "completionTokens": 57
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "wedding",
+        "ceremony",
+        "graduation",
+        "birthday",
+        "party",
+        "anniversary",
+        "funeral",
+        "baby",
+        "shower",
+        "family",
+        "gathering",
+        "celebration",
+        "reunion",
+        "milestone",
+        "cousin",
+        "aunt",
+        "uncle",
+        "sibling",
+        "parents",
+        "church",
+        "venue",
+        "toast",
+        "photos"
+      ],
+      "sessions": 48,
+      "goldSessions": 2,
+      "ranks": {
+        "base": [
+          16,
+          22
+        ],
+        "idf": [
+          1,
+          3
+        ],
+        "count": [
+          2,
+          3
+        ]
+      },
+      "termsInGold": 8,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_59c863d7",
+      "promptSha256": "f6c291db5dbd509d983522715d699e39a3d53e5102aa0c57ce97cbf369f678b0",
+      "reply": "purchased\nassembled\nbuilt\ngundam\ngunpla\nscale model\nplastic model\nminiature\nairfix\ntamiya\nrevell\nbandai\nhobby shop\nmodel store\nkit collection\nsprues\ndecals\npaint\nglue\nworkbench",
+      "usage": {
+        "promptTokens": 121,
+        "cachedTokens": 0,
+        "completionTokens": 63
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "purchased",
+        "assembled",
+        "built",
+        "gundam",
+        "gunpla",
+        "scale",
+        "plastic",
+        "miniature",
+        "airfix",
+        "tamiya",
+        "revell",
+        "bandai",
+        "hobby",
+        "shop",
+        "store",
+        "kit",
+        "collection",
+        "sprues",
+        "decals",
+        "paint",
+        "glue",
+        "workbench"
+      ],
+      "sessions": 47,
+      "goldSessions": 4,
+      "ranks": {
+        "base": [
+          2,
+          8,
+          31,
+          38
+        ],
+        "idf": [
+          2,
+          1,
+          3,
+          4
+        ],
+        "count": [
+          2,
+          1,
+          3,
+          4
+        ]
+      },
+      "termsInGold": 10,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_731e37d7",
+      "promptSha256": "38e457bdd1a1437bb79928c8f439ed153fb087d18e3391e7c430c9bb06e9afaf",
+      "reply": "workshop\nclass\ncourse\ntraining\nseminar\nsession\nfee\ncost\nprice\npayment\nreceipt\nexpense\nspent\npaid\nbudget\ntotal\nsum\nattended\nenrolled\nregistration",
+      "usage": {
+        "promptTokens": 126,
+        "cachedTokens": 0,
+        "completionTokens": 47
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "workshop",
+        "class",
+        "course",
+        "training",
+        "seminar",
+        "session",
+        "fee",
+        "cost",
+        "price",
+        "payment",
+        "receipt",
+        "expense",
+        "spent",
+        "paid",
+        "budget",
+        "sum",
+        "attended",
+        "enrolled",
+        "registration"
+      ],
+      "sessions": 48,
+      "goldSessions": 4,
+      "ranks": {
+        "base": [
+          7,
+          10,
+          22,
+          1
+        ],
+        "idf": [
+          6,
+          2,
+          4,
+          1
+        ],
+        "count": [
+          6,
+          2,
+          4,
+          1
+        ]
+      },
+      "termsInGold": 10,
+      "usd": 0,
+      "cny": 0
+    },
+    {
+      "id": "gpt4_7fce9456",
+      "promptSha256": "670ee079b9935190277d45e0a39bcee7e79024b6b80560b69ecc3156c96d1b6e",
+      "reply": "house hunting\nhome tours\nopen houses\nreal estate agent\nrealtor\nlistings\nvisited\nwalked through\nlooked at\nsaw\nchecked out\ninspected\nbrookside\ntownhome\ncondo\noffer\nbid\npurchase\nhouse\nproperty",
+      "usage": {
+        "promptTokens": 130,
+        "cachedTokens": 0,
+        "completionTokens": 58
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "house",
+        "hunting",
+        "home",
+        "tours",
+        "open",
+        "houses",
+        "real",
+        "estate",
+        "agent",
+        "realtor",
+        "listings",
+        "visited",
+        "walked",
+        "through",
+        "looked",
+        "saw",
+        "checked",
+        "out",
+        "inspected",
+        "townhome",
+        "condo",
+        "bid",
+        "purchase",
+        "property"
+      ],
+      "sessions": 44,
+      "goldSessions": 5,
+      "ranks": {
+        "base": [
+          2,
+          3,
+          9,
+          4,
+          1
+        ],
+        "idf": [
+          4,
+          1,
+          6,
+          2,
+          3
+        ],
+        "count": [
+          3,
+          1,
+          5,
+          2,
+          4
+        ]
+      },
+      "termsInGold": 14,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_8279ba03",
+      "promptSha256": "1c63fca41535cc9a8f38a71b40640b82c8fb986e394e160efc8f6a78a4f4e645",
+      "reply": "purchase\nbought\nordered\ngot\nnew\nrecently\nlast week\nkitchen\ncooking\nappliance\ndevice\ngadget\nmachine\nblender\nmixer\ntoaster\nkettle\nair fryer\ncoffee maker\nmicrowave",
+      "usage": {
+        "promptTokens": 121,
+        "cachedTokens": 0,
+        "completionTokens": 58
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "purchase",
+        "bought",
+        "ordered",
+        "got",
+        "new",
+        "recently",
+        "last",
+        "week",
+        "cooking",
+        "device",
+        "gadget",
+        "machine",
+        "blender",
+        "mixer",
+        "toaster",
+        "kettle",
+        "air",
+        "fryer",
+        "coffee",
+        "maker",
+        "microwave"
+      ],
+      "sessions": 43,
+      "goldSessions": 1,
+      "ranks": {
+        "base": [
+          33
+        ],
+        "idf": [
+          20
+        ],
+        "count": [
+          20
+        ]
+      },
+      "termsInGold": 4,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_ab202e7f",
+      "promptSha256": "11b87f571ca473230658fcfb0384073e52dc02e61ab50bf651580103f0f06e11",
+      "reply": "kitchenware\nappliances\nutensils\ncookware\nrepair\nreplacement\nbroken\nmended\nfixed\nreplaced\nbought new\nupgraded\nstove\noven\nfridge\nblender\nkettle\ntoaster\nsink\ncabinets",
+      "usage": {
+        "promptTokens": 120,
+        "cachedTokens": 0,
+        "completionTokens": 63
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "kitchenware",
+        "appliances",
+        "utensils",
+        "cookware",
+        "repair",
+        "replacement",
+        "broken",
+        "mended",
+        "fixed",
+        "replaced",
+        "bought",
+        "new",
+        "upgraded",
+        "stove",
+        "oven",
+        "fridge",
+        "blender",
+        "kettle",
+        "toaster",
+        "sink",
+        "cabinets"
+      ],
+      "sessions": 46,
+      "goldSessions": 5,
+      "ranks": {
+        "base": [
+          1,
+          2,
+          6,
+          28,
+          8
+        ],
+        "idf": [
+          3,
+          1,
+          4,
+          5,
+          2
+        ],
+        "count": [
+          3,
+          1,
+          4,
+          5,
+          2
+        ]
+      },
+      "termsInGold": 13,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_d12ceb0e",
+      "promptSha256": "5fad7f9d5c607da7e06f82d8718eec4ddead08e7e77e95eeca99491fe4a62955",
+      "reply": "family\nrelatives\nancestors\ngrandmother\ngrandfather\nmom\ndad\nmother\nfather\nbirthday\nborn\nyears old\nage gap\ngeneration\nhousehold\nkin\nsiblings\nchildhood\nhometown\ngathering",
+      "usage": {
+        "promptTokens": 125,
+        "cachedTokens": 0,
+        "completionTokens": 53
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "family",
+        "relatives",
+        "ancestors",
+        "grandmother",
+        "grandfather",
+        "mom",
+        "dad",
+        "mother",
+        "father",
+        "birthday",
+        "born",
+        "years",
+        "old",
+        "gap",
+        "generation",
+        "household",
+        "kin",
+        "siblings",
+        "childhood",
+        "hometown",
+        "gathering"
+      ],
+      "sessions": 45,
+      "goldSessions": 3,
+      "ranks": {
+        "base": [
+          2,
+          3,
+          4
+        ],
+        "idf": [
+          11,
+          3,
+          4
+        ],
+        "count": [
+          10,
+          3,
+          4
+        ]
+      },
+      "termsInGold": 5,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_d6585ce8",
+      "promptSha256": "ad5706ec0a3f7961d73f34775144c825e79ca94587312ad76361299205715db5",
+      "reply": "concert\ngig\nlive music\nshow\nperformance\nfestival\nvenue\narena\ntheater\nsetlist\nticket\nadmission\ndate\nchronological\ntimeline\nfebruary\nmarch\napril\nweekend\nevening",
+      "usage": {
+        "promptTokens": 133,
+        "cachedTokens": 0,
+        "completionTokens": 54
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "concert",
+        "gig",
+        "live",
+        "music",
+        "show",
+        "performance",
+        "festival",
+        "venue",
+        "arena",
+        "theater",
+        "setlist",
+        "ticket",
+        "admission",
+        "date",
+        "chronological",
+        "timeline",
+        "february",
+        "march",
+        "april",
+        "weekend",
+        "evening"
+      ],
+      "sessions": 50,
+      "goldSessions": 5,
+      "ranks": {
+        "base": [
+          32,
+          3,
+          6,
+          4,
+          1
+        ],
+        "idf": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "count": [
+          5,
+          4,
+          2,
+          3,
+          1
+        ]
+      },
+      "termsInGold": 13,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_d6585ce9",
+      "promptSha256": "57e7c0f6c5039d244b82185c4677dd3de17a2f11328c6071a58d15d02675c8c5",
+      "reply": "concert\ngig\nfestival\nshow\nlive music\nfriend\ncompanion\nbuddy\npartner\ndate\nwith\nattended\nwent\nsaw\nband\nvenue\ntickets\napril 15\nsaturday night\nouting",
+      "usage": {
+        "promptTokens": 123,
+        "cachedTokens": 0,
+        "completionTokens": 52
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "concert",
+        "gig",
+        "festival",
+        "show",
+        "live",
+        "friend",
+        "companion",
+        "buddy",
+        "partner",
+        "date",
+        "attended",
+        "went",
+        "saw",
+        "band",
+        "venue",
+        "tickets",
+        "april",
+        "15",
+        "night",
+        "outing"
+      ],
+      "sessions": 42,
+      "goldSessions": 5,
+      "ranks": {
+        "base": [
+          1,
+          5,
+          6,
+          4,
+          8
+        ],
+        "idf": [
+          6,
+          1,
+          2,
+          5,
+          3
+        ],
+        "count": [
+          5,
+          1,
+          3,
+          6,
+          4
+        ]
+      },
+      "termsInGold": 14,
+      "usd": 0,
+      "cny": 0
+    },
+    {
+      "id": "gpt4_d84a3211",
+      "promptSha256": "2dfeb1c2844f71b0ce6250e1869c4a55a8be9d8ff9ea7dce0e8fa56283944472",
+      "reply": "bicycle\ncycling\nbike shop\nrepair\nmaintenance\ntune-up\ntires\nchain\nhelmet\ngear\naccessories\ncommute\nride\npurchase\nreceipt\ninvoice\nspending\ncost\nbudget\njanuary",
+      "usage": {
+        "promptTokens": 128,
+        "cachedTokens": 0,
+        "completionTokens": 55
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "bicycle",
+        "cycling",
+        "shop",
+        "repair",
+        "maintenance",
+        "tune",
+        "up",
+        "tires",
+        "chain",
+        "helmet",
+        "gear",
+        "accessories",
+        "commute",
+        "ride",
+        "purchase",
+        "receipt",
+        "invoice",
+        "spending",
+        "cost",
+        "budget",
+        "january"
+      ],
+      "sessions": 48,
+      "goldSessions": 4,
+      "ranks": {
+        "base": [
+          2,
+          1,
+          4,
+          5
+        ],
+        "idf": [
+          2,
+          1,
+          4,
+          3
+        ],
+        "count": [
+          2,
+          1,
+          4,
+          3
+        ]
+      },
+      "termsInGold": 14,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_e061b84f",
+      "promptSha256": "8cd0f40725180caf259bf78355453a9507940aca94050a9c0b963f70a71e5fb4",
+      "reply": "chronological\nsequence\ntimeline\nfirst\nsecond\nthird\nbefore\nafter\nearlier\nlater\nrecent\nlast month\njune\njuly\ncompetition\nmatch\ngame\ntournament\nrace\nmarathon\ntriathlon\nswimming\nrunning\ncycling\ntennis\nfootball\nbasketball\ngym\nstadium\ntrack\nfield\ncourt\npool\nmedal\nscore\nresult\nparticipated\nattended\njoined\nplayed\ncompeted\nweekend\nsaturday\nsunday\nmorning\nafternoon\nevening\nevent\nsport\nactivity\nhobby\ntraining\npractice\nteam\nclub\nleague\ncup\nchampionship\nfinish\nstart\norder\nlist\nrecap\n",
+      "usage": {
+        "promptTokens": 132,
+        "cachedTokens": 0,
+        "completionTokens": 160
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "chronological",
+        "sequence",
+        "timeline",
+        "first",
+        "second",
+        "third",
+        "before",
+        "after",
+        "earlier",
+        "later",
+        "recent",
+        "last",
+        "june",
+        "july",
+        "competition",
+        "match",
+        "game",
+        "tournament",
+        "race",
+        "marathon",
+        "triathlon",
+        "swimming",
+        "running",
+        "cycling"
+      ],
+      "sessions": 46,
+      "goldSessions": 3,
+      "ranks": {
+        "base": [
+          26,
+          27,
+          16
+        ],
+        "idf": [
+          8,
+          34,
+          1
+        ],
+        "count": [
+          12,
+          34,
+          2
+        ]
+      },
+      "termsInGold": 9,
+      "usd": 0.0001,
+      "cny": 0.0007
+    },
+    {
+      "id": "gpt4_f2262a51",
+      "promptSha256": "ce2576801f2ef28476482ba5468c8520112b5142f983d5ab69b1a608c9071b22",
+      "reply": "appointment\nclinic\nhospital\nphysician\nspecialist\nconsultation\ncheckup\nmedical\nhealthcare\npractice\noffice\ndentist\ntherapist\nsurgeon\npediatrician\ndermatologist\ncardiologist\northopedist\npsychiatrist\nrecords",
+      "usage": {
+        "promptTokens": 118,
+        "cachedTokens": 0,
+        "completionTokens": 57
+      },
+      "band": "off_peak",
+      "calls": 1,
+      "terms": [
+        "appointment",
+        "clinic",
+        "hospital",
+        "physician",
+        "specialist",
+        "consultation",
+        "checkup",
+        "medical",
+        "healthcare",
+        "practice",
+        "office",
+        "dentist",
+        "therapist",
+        "surgeon",
+        "pediatrician",
+        "dermatologist",
+        "cardiologist",
+        "orthopedist",
+        "psychiatrist",
+        "records"
+      ],
+      "sessions": 45,
+      "goldSessions": 3,
+      "ranks": {
+        "base": [
+          31,
+          32,
+          34
+        ],
+        "idf": [
+          1,
+          5,
+          2
+        ],
+        "count": [
+          2,
+          4,
+          3
+        ]
+      },
+      "termsInGold": 8,
+      "usd": 0.0001,
+      "cny": 0.0007
+    }
+  ],
+  "totals": {
+    "tasks": 22,
+    "calls": 22,
+    "promptTokens": 2731,
+    "cachedTokens": 0,
+    "completionTokens": 1354,
+    "usd": 0.0012,
+    "cny": 0.0086,
+    "terms": 465,
+    "termsInGold": 210
+  },
+  "grid": {
+    "base": {
+      "goldAtK": {
+        "1": 10,
+        "2": 19,
+        "3": 22,
+        "5": 30,
+        "8": 41,
+        "10": 43
+      },
+      "fullCoverAtK": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "5": 4,
+        "8": 6,
+        "10": 7
+      },
+      "recoveredCoverAtK": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "5": 1,
+        "8": 2,
+        "10": 2
+      }
+    },
+    "idf": {
+      "goldAtK": {
+        "1": 19,
+        "2": 36,
+        "3": 46,
+        "5": 61,
+        "8": 65,
+        "10": 65
+      },
+      "fullCoverAtK": {
+        "1": 0,
+        "2": 7,
+        "3": 8,
+        "5": 15,
+        "8": 18,
+        "10": 18
+      },
+      "recoveredCoverAtK": {
+        "1": 0,
+        "2": 2,
+        "3": 2,
+        "5": 6,
+        "8": 7,
+        "10": 7
+      }
+    },
+    "count": {
+      "goldAtK": {
+        "1": 16,
+        "2": 32,
+        "3": 43,
+        "5": 62,
+        "8": 64,
+        "10": 65
+      },
+      "fullCoverAtK": {
+        "1": 0,
+        "2": 5,
+        "3": 6,
+        "5": 16,
+        "8": 18,
+        "10": 19
+      },
+      "recoveredCoverAtK": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "5": 6,
+        "8": 7,
+        "10": 7
+      }
+    }
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "targetsMatched": true,
+    "promptsHashed": true,
+    "baseReproduces": true
+  },
+  "verdict": {
+    "outcome": "expansion-viable",
+    "fullCoverAt5": 15,
+    "recoveredCoverAt5": 6,
+    "fullCoverAt10": 18,
+    "recoveredCoverAt10": 7,
+    "gate": {
+      "fullAt5": 10,
+      "recoveredAt5": 5
+    },
+    "reason": "15 of 22 tasks fully covered at top-5 (gate 10) and 6 of 8 recovered tasks covered at top-5 (gate 5); top-10: 18 tasks and 7 recovered; R525 prices the 500-task top-k arm around the rewrite selector"
+  },
+  "limitations": [
+    "one model draw per task: the reply is not resampled, so a term list is one sample of the model vocabulary",
+    "the instrument is selection coverage of gold sessions, not answer accuracy; a covered task still needs extraction, pack and reader calls",
+    "the 22 targets are the coverage misses of the claimed 48k arm, not a random sample of the 500-task split",
+    "expansion terms are matched by the evaluator tokenizer (lowercased NFKD content tokens), so a model answer in another morphology is only counted when its stem coincides",
+    "base and count rank ties by haystack order, as R514 does; idf inherits the same tie rule"
+  ]
+}

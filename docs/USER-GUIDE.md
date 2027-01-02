@@ -14527,3 +14527,22 @@ of just 1 of the 8 recovered tasks, so a top-five feed would not reproduce it. O
 **`breadth-confirmed`** — the write contract and the reader work when the evidence is present, and
 R524 prices the deployable selector. Replay:
 `pnpm eval:longmemeval-oracle-breadth-pilot -- --check --record poc-longmemeval-oracle-breadth-r523`.
+
+## 76. Can a query-side rewrite lift the gold evidence sessions into an affordable selector? (R524, paid probe)
+
+R523 showed the write contract works when the evidence is present, and that R514's lexical selector
+buries 39 of the 69 gold sessions outside its top-5 (top-5 fully covers 4 of 22 tasks). R524 tests
+the vocabulary reading with one `deepseek-flash` call per target — question plus question date in,
+up to 20 search terms out — and the same deterministic ranker over the same haystack.
+
+| condition | gold in top-5 (/69) | full @5 (/22) | recoveries @5 (/8) |
+|---|---:|---:|---:|
+| base (R514 lexical) | 30 | 4 | 1 |
+| idf (question tokens + terms, idf-weighted) | 61 | 15 | 6 |
+| count (question tokens + terms, unweighted) | 62 | 16 | 6 |
+
+The base condition reproduces the committed R523 ranks on all 22 targets, so the comparison is
+like for like. 465 terms, 210 of them literally present in a gold session (mean 9.5 per task), 22
+calls, CNY 0.0086. Outcome **`expansion-viable`** (gate: 10 tasks and 5 recoveries at top-5):
+R525 prices the 500-task arm around this selector. Replay:
+`pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.

@@ -5435,3 +5435,19 @@ top-5. Five recoveries show no answer token in the pack (the reader sums the not
 
 Replay: `pnpm eval:longmemeval-oracle-breadth-pilot -- --check --record poc-longmemeval-oracle-breadth-r523`.
 
+### R524: a query rewrite lifts top-5 full coverage from 4 to 15 of 22
+
+| Condition | gold in top-5 (/69) | tasks full @5 (/22) | recoveries @5 (/8) | gold in top-10 (/69) | tasks full @10 | recoveries @10 |
+|---|---:|---:|---:|---:|---:|---:|
+| `base` (R514 lexical control) | 30 | 4 | 1 | 43 | 7 | 2 |
+| `idf` (registered primary) | 61 | 15 | 6 | 65 | 18 | 7 |
+| `count` (unweighted expansion) | 62 | 16 | 6 | 65 | 19 | 7 |
+
+22 calls, 465 terms (mean 21.1 per task, 210 occurring in a gold session), CNY 0.0086 against the
+30-call / CNY 0.05 ceiling, off-peak, 0 cached prompt tokens. The `base` control reproduces all 22
+committed R523 `goldRanks`. Two of the 8 recoveries stay outside top-5: `ba358f49` (second gold
+session at rank 18) and `gpt4_731e37d7` (rank 6); the one target whose category answer the model
+never guessed (`gpt4_8279ba03`, "a smoker") moves 33 → 20. Outcome **`expansion-viable`**.
+
+Replay: `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
+

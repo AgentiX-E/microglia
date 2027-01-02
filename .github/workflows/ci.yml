@@ -1782,10 +1782,13 @@ jobs:
       # R500 record's packs against the released task rows, so both need the full LongMemEval-S
       # fixture; the chain's other readings replay from committed fixtures.
       - name: Replay the paid LongMemEval pilots against the released LongMemEval-S fixture
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: |
           set -euo pipefail
           pnpm eval:longmemeval-decompose-pilot -- --check --record poc-longmemeval-decompose-r517 --fixture "$RUNNER_TEMP/full-fixtures"
           pnpm eval:longmemeval-strong-reader-pilot -- --check --record poc-longmemeval-strong-reader-r518 --fixture "$RUNNER_TEMP/full-fixtures"
+          pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full "$RUNNER_TEMP/full-fixtures/longmemeval-full.json"
 
       - name: CPU scale and latency
         run: pnpm eval:scale
