@@ -2393,6 +2393,26 @@ candidates) were refuted at 47 and 66. Record
 `prereg/R522-longmemeval-read-gate-relaxation.md`, replay
 `pnpm eval:longmemeval-read-gate-relaxation -- --check --record poc-longmemeval-read-gate-relaxation-r522`.
 
+**If every gold evidence session is fed, does the 22-task miss survive? (R523, paid probe, CNY 0.1303 spent).**
+Yes: **8 of 22 recovered** (truncated 3/10, numeric 5/10, unretGold 0/2), the registered gate. The
+22 targets name **69 gold sessions** (21 of 22 need two or more; histogram 1/9/3/4/5 over 1..5
+sessions), so R520's single-session harness could cover one task at most. Given all of them, the
+unchanged extraction contract writes 579 notes, the answer token reaches the notes on **13 of 22**
+(the exact ceiling of the released split), the shipped read gate renders 191 of 579 notes (33.0%),
+keeps tokens in 8 of 22 packs and empties 2 (both `unretGold`). Five of the eight recoveries carry
+no answer token at all (`43`, `33`, `99`, `$720`, `$185` are sums the reader computes from the
+notes), so the surface instrument and the recovery disagree. `answerInNotes = 13` and
+`answerInPack = 8` refute the registered 6-10 notes and notes-minus-one pack predictions upward,
+while the registered ceiling of 13 is reached. R514's lexical rank covers 10 of 69 gold sessions
+at top-1 and 30 at top-5, and only 1 of the 8 recovered tasks has all its gold sessions inside
+top-5, so oracle breadth is not buyable by feeding the top-5 of the current selector. Outcome
+**`breadth-confirmed`**: the write contract, pack and judge work when the evidence is present;
+R524 prices a deployable selector at a registered ceiling. Record
+`eval/results/poc-longmemeval-oracle-breadth-r523.json`, fixture
+`eval/fixtures/longmemeval-oracle-breadth-r523.json`, registration
+`prereg/R523-longmemeval-oracle-breadth-pilot.md`, replay
+`pnpm eval:longmemeval-oracle-breadth-pilot -- --check --record poc-longmemeval-oracle-breadth-r523`.
+
 **Can the excluded 19 be rescued, and does the affordable k=1 selector work? (R520, two arms, CNY 0.0511 spent).**
 Both answers are no. Arm A anatomises the last unmeasured miss pool with zero calls: the 19
 excluded tasks split into 10 tokenless, 6 false-premise abstention and 3 single-session preference

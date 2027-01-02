@@ -5420,3 +5420,18 @@ refuted at 47 and 66; the mechanism held.
 
 Replay: `pnpm eval:longmemeval-read-gate-relaxation -- --check --record poc-longmemeval-read-gate-relaxation-r522`.
 
+### R523: oracle breadth recovers 8 of 22 where k=1 recovered 0
+
+| Condition | sessions fed | notes | rendered | empty packs | tokens in notes | tokens in pack | recovered |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R520 k=1 (R514 top-1) | 22 | 193 | 49 | 7 | 4 | 4 | 0 |
+| R523 oracle breadth (gold `answer_session_ids`) | 69 | 579 | 191 | 2 | 13 | 8 | **8** |
+
+Recovered by class: truncated 3/10, numeric 5/10, unretGold 0/2. 113 calls, CNY 0.1303 against the
+140-call / CNY 0.6 ceiling, all off-peak. R514's lexical rank places 10 / 19 / 22 / 28 / 30 of the
+69 gold sessions at top-1..top-5; only 1 of the 8 recovered tasks has all its gold sessions inside
+top-5. Five recoveries show no answer token in the pack (the reader sums the notes). Outcome
+**`breadth-confirmed`**.
+
+Replay: `pnpm eval:longmemeval-oracle-breadth-pilot -- --check --record poc-longmemeval-oracle-breadth-r523`.
+

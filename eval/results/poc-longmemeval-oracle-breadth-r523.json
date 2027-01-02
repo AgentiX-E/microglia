@@ -1,0 +1,1914 @@
+{
+  "schema": "microglia.longmemeval-extract-pilot/1",
+  "metric": "longmemeval-extract-pilot@write-side-fact-index@session-pilot/1",
+  "lane": "longmemeval-s",
+  "arm": "cortex-notes-extract-session-stem-time-budget48k-pilot",
+  "baseline": {
+    "arm": "cortex-notes-window-stem-time-budget48k",
+    "correct": 0,
+    "total": 22
+  },
+  "model": "deepseek-flash",
+  "ceiling": {
+    "calls": 140,
+    "cny": 0.6,
+    "cnyPerUsd": 7.2
+  },
+  "generation": {
+    "extractionMaxTokens": 320,
+    "answerMaxTokens": 4096,
+    "judgeMaxTokens": 512,
+    "extractionThinking": "off",
+    "judgeThinking": "off"
+  },
+  "targets": {
+    "sha256": "409ba53a5cacc3054a817a9d5440876220f079de2495bf4f49c91ba73cc34409",
+    "ids": 22,
+    "ledgerSha256": "c693c0a695c226f288c6ec80df955a524a71ef2ca846271eea1a1f388b9e8b7c"
+  },
+  "fixture": {
+    "sha256": "0c69b565ecba1a87ff81d307c3250be2f78656dd8bb066097e006ede5c5a4c3a",
+    "tasks": 22
+  },
+  "planned": 22,
+  "dispatched": 22,
+  "stop": "completed",
+  "items": [
+    {
+      "id": "0977f2af",
+      "coverageClass": "truncated",
+      "sessions": 2,
+      "extraction": [
+        {
+          "promptSha256": "6fcf9bc5d57eaf1461b8622bc037477a8bd6c68393253e44fd5d33d40cbfc2a1",
+          "reply": "2023-05-21: The user is planning their meals for the week and wants healthy lunch ideas that can be reheated.\n2023-05-21: The user has a new Instant Pot and plans to use it to make soups and stews.\n2023-05-21: The user is particularly interested in the Korean Chicken Stew (Jjimdak) recipe.\n2023-05-21: The user has not cooked with gochujang before.\n2023-05-21: The user plans to reduce the chili flakes in the Korean Chicken Stew to 1 tablespoon to start with, then adjust to taste.\n2023-05-21: The user plans to use chicken breast instead of thighs or drumsticks in the Korean Chicken Stew.\n2023-05-21: The user plans to start preparing the ingredients for the Korean Chicken Stew.",
+          "usage": {
+            "promptTokens": 3635,
+            "cachedTokens": 3456,
+            "completionTokens": 182
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "3b2cb15680c96c96db3ea751cbf93cfe0f3845d4f404dcab7e268ca1b9882e98",
+          "reply": "2023-05-21: The user is looking for healthy meal ideas for the week that use beans and lentils.\n2023-05-21: The user recently made a delicious chili con carne.\n2023-05-21: The user got an Air Fryer on 20 May 2023.\n2023-05-21: The user plans to use the Air Fryer to make crispy sweet potato fries to go with the meals.\n2023-05-21: The user plans to try the Cuban Black Bean and Rice Bowl recipe.\n2023-05-21: The user plans to serve sweet potato fries with the Cuban Black Bean and Rice Bowl.\n2023-05-21: The user chose a fruit salad as the dessert to round out the meal.\n2023-05-21: The user plans to make a Cuban Black Bean and Rice Bowl, sweet potato fries, and fruit salad.",
+          "usage": {
+            "promptTokens": 3217,
+            "cachedTokens": 3072,
+            "completionTokens": 186
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 15,
+      "pack": {
+        "rendered": "- 2023-05-21: The user got an Air Fryer on 20 May 2023.\n- 2023-05-21: The user plans to use the Air Fryer to make crispy sweet potato fries to go with the meals.\n- 2023-05-21: The user has not cooked with gochujang before.\n- 2023-05-21: The user has a new Instant Pot and plans to use it to make soups and stews.",
+        "ids": [
+          "0977f2af#x0001.0002",
+          "0977f2af#x0001.0003",
+          "0977f2af#x0000.0003",
+          "0977f2af#x0000.0001"
+        ]
+      },
+      "answer": {
+        "promptSha256": "d04f66a1655a8ed273ffbbb898ed77bfcbcbe1cbe29a599466d0f2dbc1b8d385",
+        "reply": "You invested in a new **Instant Pot** before getting the Air Fryer.",
+        "usage": {
+          "promptTokens": 195,
+          "cachedTokens": 0,
+          "completionTokens": 111
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "a5c81acf18b1ee0faab3c2f435f181321cad084df39224a1b31511776c2e572a",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 123,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "157a136e",
+      "coverageClass": "numeric",
+      "sessions": 2,
+      "extraction": [
+        {
+          "promptSha256": "3d2aeec4f35b41492d69c48e887c545030a4caf9aaa8ce502feca0b95d39737c",
+          "reply": "2024-02-05: The user is planning a family gathering.\n2024-02-05: The user's grandma had a 75th birthday celebration at the user's aunt's house.\n2024-02-05: The user's mom made a chocolate mocha cake for the user's birthday.\n2024-02-05: The user's birthday was a week after the user's grandma's 75th birthday celebration.\n2024-02-05: The user plans to try the chocolate mocha cake recipe for the family gathering.\n2024-02-05: The user plans to include an outdoor obstacle course and a scavenger hunt at the family gathering.\n2024-02-05: The user's grandma is 75 years old and is energetic and sharp.\n2024-02-05: The user's grandma would appreciate fresh fruit kabobs and veggie sticks with hummus.",
+          "usage": {
+            "promptTokens": 3614,
+            "cachedTokens": 3456,
+            "completionTokens": 186
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "e8068ecbebc578b0d62ce35a81ff7f1e8e047a900717da08753fa3c31a1c2399",
+          "reply": "2024-02-05: The user is planning a trip to Europe.\n2024-02-05: The user is in their 30s and was in their 20s on 4 February 2024.\n2024-02-05: The user is 32 years old.\n2024-02-05: The user is interested in visiting Barcelona and Amsterdam.\n2024-02-05: The user plans to visit Barcelona for 4-5 days and then Amsterdam for another 4-5 days.\n2024-02-05: The user plans to prioritize exploring neighborhoods and getting a local feel while still visiting famous landmarks.\n2024-02-05: The user wants to wander the Gothic Quarter in Barcelona and explore the Jordaan neighborhood in Amsterdam, including local boutiques and cafes.\n2024-02-05: The user might consider a day trip to Montserrat from Barcelona but decided to skip it for now and focus on the city itself.",
+          "usage": {
+            "promptTokens": 4454,
+            "cachedTokens": 4224,
+            "completionTokens": 200
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 16,
+      "pack": {
+        "rendered": "- 2024-02-05: The user's grandma is 75 years old and is energetic and sharp.\n- 2024-02-05: The user is 32 years old.\n- 2024-02-05: The user's grandma had a 75th birthday celebration at the user's aunt's house.\n- 2024-02-05: The user's birthday was a week after the user's grandma's 75th birthday celebration.\n- 2024-02-05: The user's grandma would appreciate fresh fruit kabobs and veggie sticks with hummus.",
+        "ids": [
+          "157a136e#x0000.0006",
+          "157a136e#x0001.0002",
+          "157a136e#x0000.0001",
+          "157a136e#x0000.0003",
+          "157a136e#x0000.0007"
+        ]
+      },
+      "answer": {
+        "promptSha256": "3f7b06ae1031c1bb1b66d20376a8d3db6677950cfa43999287370a6314a98e02",
+        "reply": "Your grandma is **43 years older** than you.",
+        "usage": {
+          "promptTokens": 211,
+          "cachedTokens": 0,
+          "completionTokens": 62
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "dbc9dae3f463cd4e404c415a68e868a7cba49621cfb08873e29f0b614203789c",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 127,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "37f165cf",
+      "coverageClass": "numeric",
+      "sessions": 2,
+      "extraction": [
+        {
+          "promptSha256": "114fbe702800b8a7f3b22a40713afb6513f7505f978a7e85554b7edd20fa4420",
+          "reply": "2023-05-22: The user finished the historical fiction novel \"The Nightingale\" by Kristin Hannah.\n2023-05-22: \"The Nightingale\" has 440 pages.\n2023-05-22: The user took around 3 weeks to complete \"The Nightingale\".\n2023-05-22: The user took around 5 weeks to complete \"The Nightingale\".\n2023-05-22: The user is interested in \"The Alice Network\" by Kate Quinn.\n2023-05-22: The user is interested in the historical fiction aspect of \"The Alice Network\".\n2023-05-22: The user is interested in reading more about women's roles during wartime.\n2023-05-22: The user is interested in reading \"The Women in the Castle\" by Jessica Shattuck.\n2023-05-22: The user thinks they will enjoy \"The Women in the Castle\" because it has a similar tone and themes to \"The Nightingale\".",
+          "usage": {
+            "promptTokens": 3433,
+            "cachedTokens": 3200,
+            "completionTokens": 207
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "b86fe0c5ee8055c1dde1e37fb6fc6a32bf070679d6d9478270f8acc545b483a7",
+          "reply": "2023-05-27: The user has been into fiction lately, especially novels that explore complex themes.\n2023-05-27: The user just finished a 416-page novel.\n2023-05-27: The user read \"The Power\" by Naomi Alderman in December; it had 341 pages and took the user around 5 weeks to finish.\n2023-05-27: The user is interested in books with similar page lengths and depth to \"The Power\".\n2023-05-27: The user usually reads around 20-30 pages a day before bed.\n2023-05-27: The user is interested in books that delve into complex social commentary and relationships.\n2023-05-27: The user is currently listening to \"Ready Player One\" by Ernest Cline and is about halfway through it.\n2023-05-27: The user enjoys the blend of sci-fi and fantasy elements in \"Ready Player One\".",
+          "usage": {
+            "promptTokens": 3583,
+            "cachedTokens": 3328,
+            "completionTokens": 197
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 17,
+      "pack": {
+        "rendered": "- 2023-05-27: The user just finished a 416-page novel.\n- 2023-05-22: The user finished the historical fiction novel \"The Nightingale\" by Kristin Hannah.\n- 2023-05-27: The user read \"The Power\" by Naomi Alderman in December; it had 341 pages and took the user around 5 weeks to finish.\n- 2023-05-27: The user has been into fiction lately, especially novels that explore complex themes.\n- 2023-05-22: \"The Nightingale\" has 440 pages.\n- 2023-05-27: The user is interested in books with similar page lengths and depth to \"The Power\".\n- 2023-05-27: The user usually reads around 20-30 pages a day before bed.",
+        "ids": [
+          "37f165cf#x0001.0001",
+          "37f165cf#x0000.0000",
+          "37f165cf#x0001.0002",
+          "37f165cf#x0001.0000",
+          "37f165cf#x0000.0001",
+          "37f165cf#x0001.0003",
+          "37f165cf#x0001.0004"
+        ]
+      },
+      "answer": {
+        "promptSha256": "bc46af3e96b81e9a1be8f815df8d0d353f635ab6286766d8e291f8242b3b0e3b",
+        "reply": "The remembered notes don’t identify the novels you finished in January and March, so their page counts can’t be determined. The notes only mention page counts for other books: 440, 416, and 341 pages.",
+        "usage": {
+          "promptTokens": 270,
+          "cachedTokens": 0,
+          "completionTokens": 1279
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "9b6a139799b72c4ac7129ae90415a9d29178018879c2b80d729f4b516e1eefa0",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 169,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0012,
+      "cny": 0.0086
+    },
+    {
+      "id": "a1cc6108",
+      "coverageClass": "numeric",
+      "sessions": 2,
+      "extraction": [
+        {
+          "promptSha256": "27c23f40da30ae63f9a167c83af629d5e7cf4387f67ca0fc6f21ed8de4166301",
+          "reply": "2023-05-21: The user is mentoring a new intern named Alex.\n2023-05-21: Alex is 21 years old.\n2023-05-21: The user has been contributing more to their 401(k).\n2023-05-21: The user aims to retire by 60.\n2023-05-21: The user's grandma turned 75 recently.",
+          "usage": {
+            "promptTokens": 3045,
+            "cachedTokens": 2816,
+            "completionTokens": 82
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "5a3292803df6024722e3e57a077646bbb88d877d8b4e90cb9066e574f992a76b",
+          "reply": "2023-05-24: The user turned 32 in April 2023.\n2023-05-24: The user is considering a career change and has been in their current field for a while.\n2023-05-24: The user is interested in Data Science and Analytics and is good with numbers.\n2023-05-24: The user wants to retire early, by the time they are 60.\n2023-05-24: The user plans to start by taking online courses in data science and analytics, beginning with Python.\n2023-05-24: The user's grandma is 75 and is proud of the user for learning something new.\n2023-05-24: The user plans to set aside a few hours each week to learn Python.\n2023-05-24: The user plans to apply Python to personal projects like analyzing their own finances and tracking their fitness progress.\n2023-05-24: The user's current income is around $80,000 per year.\n2023-05-24: The user has about $50,000 saved up for retirement so far.\n2023-05-24: The user wants to travel, pursue hobbies, and spend time with family and friends in retirement.\n2023-05-24: The user thinks they will need around $60,000 per year in retirement to maintain a comfortable lifestyle.\n2023-05-24: The user hopes to get around 5% annual returns on investments.\n2023-05-24: The user assumes an inflation rate of ",
+          "usage": {
+            "promptTokens": 3838,
+            "cachedTokens": 3584,
+            "completionTokens": 320
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 19,
+      "pack": {
+        "rendered": "- 2023-05-21: Alex is 21 years old.\n- 2023-05-21: The user is mentoring a new intern named Alex.",
+        "ids": [
+          "a1cc6108#x0000.0001",
+          "a1cc6108#x0000.0000"
+        ]
+      },
+      "answer": {
+        "promptSha256": "2c16518fa30788aaefc69aae955188b34aa298b74b43745630bf6195ded2396b",
+        "reply": "I don’t know — the notes don’t include your age or birth date. They only say Alex was 21 on 2023-05-21, so Alex was born around 2001–2002, but your age at that time can’t be determined.",
+        "usage": {
+          "promptTokens": 121,
+          "cachedTokens": 0,
+          "completionTokens": 260
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "ca73f6ac04fecdc037594de587479bced77a5681d0c874578deedf68896b063f",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 173,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "ba358f49",
+      "coverageClass": "numeric",
+      "sessions": 2,
+      "extraction": [
+        {
+          "promptSha256": "8f6ec60f24c24880cd4df21f02c836aa614706e30cf36081c8a7cf30dd811a91",
+          "reply": "2022-09-01: The user has been noticing fine lines and wrinkles and wants to start a skincare routine.\n2022-09-01: The user's friend Rachel is getting married in 2023.\n2022-09-01: The user has been working in the marketing industry for five years.\n2022-09-01: The user is considering going back to school to pursue a master's degree in marketing.\n2022-09-01: The user is considering a part-time program so they can continue working while studying.\n2022-09-01: The user plans to ask programs about their career services and job placement rates for graduates.\n2022-09-01: The user plans to ask programs about their alumni network and how active they are in supporting current students and fellow alumni.\n2022-09-01: The user plans to ask programs about their approach to lifelong learning and professional development.\n2022-09-01: The user plans to stay in the marketing industry for a long time.",
+          "usage": {
+            "promptTokens": 3774,
+            "cachedTokens": 3584,
+            "completionTokens": 209
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "7af78523fdbb801a0677c542940794d0af64a1e3ab26f6ff18e6a5ced0532754",
+          "reply": "2022-09-01: The user is 32 years old and in their 30s.\n2022-09-01: The user has normal skin type that has been looking a bit dull lately.\n2022-09-01: The user's main skin concerns are fine lines and wrinkles, especially around their eyes.\n2022-09-01: The user prefers skincare products that are not too expensive.\n2022-09-01: The user plans to start with the YouTube channels and websites recommended for skincare, including Dr. Dray and Caroline Hirons.\n2022-09-01: The user has been thinking about going back to school to pursue a master's degree.\n2022-09-01: The user wants to stay competitive in their industry.\n2022-09-01: The user plans to start with the Coursera digital marketing specialization.\n2022-09-01: The user is interested in learning more about productivity and time management.\n2022-09-01: The user plans to dedicate a few hours each week to learning, about 2-3 hours on the weekends and 1 hour during the week.\n2022-09-01: The user plans to set aside time to reflect on what they learn and how to apply it to work and daily life.\n2022-09-01: The user might check out RescueTime and Todoist for time management.\n2022-09-01: The user might try the Pomodoro Technique.",
+          "usage": {
+            "promptTokens": 3604,
+            "cachedTokens": 3456,
+            "completionTokens": 304
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 22,
+      "pack": {
+        "rendered": "- 2022-09-01: The user's friend Rachel is getting married in 2023.\n- 2022-09-01: The user is 32 years old and in their 30s.\n- 2022-09-01: The user has been working in the marketing industry for five years.",
+        "ids": [
+          "ba358f49#x0000.0001",
+          "ba358f49#x0001.0000",
+          "ba358f49#x0000.0002"
+        ]
+      },
+      "answer": {
+        "promptSha256": "a139c2bf66372321e4d1074d125d956bc042b725ddfaaea425b87f0e1188669d",
+        "reply": "You’ll be **32 or 33**, depending on whether your birthday falls before Rachel’s wedding in 2023. The notes don’t include your birthday or her exact wedding date.",
+        "usage": {
+          "promptTokens": 157,
+          "cachedTokens": 0,
+          "completionTokens": 241
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "3383b57ab54c6afd6f01d7abfd9d6838e9c40e3d30b4f86d3982c9b0b991b718",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 159,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "bc149d6b",
+      "coverageClass": "numeric",
+      "sessions": 2,
+      "extraction": [
+        {
+          "promptSha256": "3431b85c5c853bfb85b4e4eacf1be9f31eacd6931c9aabee08befe7d50f0f9c9",
+          "reply": "2023-05-22: The user purchased a 50-pound batch of layer feed.\n2023-05-22: The user spent around $120 on the layer feed purchase.\n2023-05-22: The user got a 10% discount from the local farm supply store on the layer feed.\n2023-05-22: The user has chickens (laying hens) and tracks farm expenses.\n2023-05-22: The user recently added two new hens to the flock.\n2023-05-22: The user is thinking of adjusting the feeding schedule for the chickens.\n2023-05-22: The user is transitioning the chickens to the new layer feed.\n2023-05-22: The user noticed an improvement in egg quality since adding the new layer feed.\n2023-05-22: The user wants to provide the best possible nutrition for the hens to further improve egg quality.\n2023-05-22: The user is thinking of adding homemade jam to their product line at the farmer's market.",
+          "usage": {
+            "promptTokens": 3077,
+            "cachedTokens": 2943,
+            "completionTokens": 214
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "0aaf2072908adc70217a83fca8a44e4b064bcfaa2e11882b4291d646e1249475",
+          "reply": "2023-05-22: The user is thinking of expanding their farm's product line to include homemade jam and honey.\n2023-05-22: The user plans to sell homemade jam and honey at the local farmer's market.\n2023-05-22: The user bought 20 pounds of organic scratch grains for their chickens recently.\n2023-05-22: The user noticed an improvement in the quality of eggs after buying the organic scratch grains.\n2023-05-22: The user has an old plow found in the barn that they are thinking of repurposing for use in the garden.\n2023-05-22: The user plans to try repurposing the old plow and see how it works out.\n2023-05-22: The user has the materials ready to fix the fencing around the north pasture.\n2023-05-22: The user is not sure where to start fixing the fencing around the north pasture.",
+          "usage": {
+            "promptTokens": 3397,
+            "cachedTokens": 3200,
+            "completionTokens": 197
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 18,
+      "pack": {
+        "rendered": "- 2023-05-22: The user recently added two new hens to the flock.\n- 2023-05-22: The user purchased a 50-pound batch of layer feed.\n- 2023-05-22: The user spent around $120 on the layer feed purchase.\n- 2023-05-22: The user is transitioning the chickens to the new layer feed.\n- 2023-05-22: The user noticed an improvement in egg quality since adding the new layer feed.\n- 2023-05-22: The user is thinking of adjusting the feeding schedule for the chickens.\n- 2023-05-22: The user got a 10% discount from the local farm supply store on the layer feed.",
+        "ids": [
+          "bc149d6b#x0000.0004",
+          "bc149d6b#x0000.0000",
+          "bc149d6b#x0000.0001",
+          "bc149d6b#x0000.0006",
+          "bc149d6b#x0000.0007",
+          "bc149d6b#x0000.0005",
+          "bc149d6b#x0000.0002"
+        ]
+      },
+      "answer": {
+        "promptSha256": "a55bdcb206ded145bbb5f4aa92c732b8c4c26500a501d39cd25316c999ff47a5",
+        "reply": "50 pounds.",
+        "usage": {
+          "promptTokens": 251,
+          "cachedTokens": 0,
+          "completionTokens": 90
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "cef0b05669bc38a307c903b0ad67e02cb60589193bffa82b5e8708bdeddac8a0",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 128,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "e3038f8c",
+      "coverageClass": "numeric",
+      "sessions": 4,
+      "extraction": [
+        {
+          "promptSha256": "4e39988e8e9103d553feef46c8c026783802273bb3a96f18b9fa090a5eb41cec",
+          "reply": "2023-05-22: The user is looking for a professional appraiser to evaluate a friend's antique vase.\n2023-05-22: The user has 12 rare figurines in their collection.\n2023-05-22: The user wants a better display case or secure storage solution to protect their rare figurines from damage.\n2023-05-22: The user is worried about storing their rare coins safely.\n2023-05-22: The user just got a new vinyl record to add to their collection.\n2023-05-22: The user has a collection of 57 rare records.\n2023-05-22: The user has been meaning to update their inventory list but has been putting it off.",
+          "usage": {
+            "promptTokens": 3460,
+            "cachedTokens": 3326,
+            "completionTokens": 151
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "6522a562fe85b774abaacc8d8097eb211fff3b72c1aacb3d30a30f8b90916e1f",
+          "reply": "2023-05-22: The user is looking for a professional book conservator to sign their recently acquired first edition of \"To Kill a Mockingbird\".\n2023-05-22: The user has been collecting rare books for a while.\n2023-05-22: The user has a small but valuable collection of 5 rare books.\n2023-05-22: The user owns a grandmother's antique vase.\n2023-05-22: The user owns rare coins.\n2023-05-22: The user is thinking of starting a rare book club with some friends who share their interest.\n2023-05-22: The user is thinking of organizing a meeting for their rare book club and would like to discuss rare book-related topics.",
+          "usage": {
+            "promptTokens": 3946,
+            "cachedTokens": 3712,
+            "completionTokens": 156
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "bc2ceaea184308acbbcf9171036d0bb78ff30d777a6dcd2352c6baf1cb600031",
+          "reply": "2023-05-22: The user has 57 rare records.\n2023-05-22: The user plans to create a catalog system for their rare records.\n2023-05-22: The user plans to start with a spreadsheet for cataloging their records.\n2023-05-22: The user plans to research the value of their grandmother's antique vase.\n2023-05-22: The user plans to research online resources for antique vases similar to their grandmother's.\n2023-05-22: The user plans to post on online forums and communities to find more information about their grandmother's vase.\n2023-05-22: The user plans to look into display cases and storage solutions to showcase and protect their rare records.",
+          "usage": {
+            "promptTokens": 3882,
+            "cachedTokens": 3712,
+            "completionTokens": 154
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "389de79c531317229d855a61a452de93e547dd4f5b5928ebc114e1008b88ab16",
+          "reply": "2023-05-23: The user has a friend with an antique vase that needs appraisal.\n2023-05-23: The user has 25 rare coins.\n2023-05-23: The user is considering a fireproof safe or a safety deposit box to store the rare coins.\n2023-05-23: The user has a rare book collection and is considering getting it appraised.\n2023-05-23: The user has a collection of rare records and plans to update the inventory list.",
+          "usage": {
+            "promptTokens": 4154,
+            "cachedTokens": 3968,
+            "completionTokens": 106
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 26,
+      "pack": {
+        "rendered": "- 2023-05-22: The user is thinking of organizing a meeting for their rare book club and would like to discuss rare book-related topics.\n- 2023-05-22: The user owns rare coins.\n- 2023-05-22: The user has 57 rare records.\n- 2023-05-23: The user has 25 rare coins.\n- 2023-05-22: The user has 12 rare figurines in their collection.\n- 2023-05-22: The user has a collection of 57 rare records.\n- 2023-05-22: The user has been collecting rare books for a while.\n- 2023-05-22: The user is worried about storing their rare coins safely.\n- 2023-05-22: The user plans to create a catalog system for their rare records.\n- 2023-05-23: The user has a rare book collection and is considering getting it appraised.\n- 2023-05-22: The user has a small but valuable collection of 5 rare books.\n- 2023-05-23: The user has a collection of rare records and plans to update the inventory list.\n- 2023-05-23: The user is considering a fireproof safe or a safety deposit box to store the rare coins.\n- 2023-05-22: The user is thinking of starting a rare book club with some friends who share their interest.\n- 2023-05-22: The user wants a better display case or secure storage solution to protect their rare figurines from damage.\n- 2023-05-22: The user plans to look into display cases and storage solutions to showcase and protect their rare records.",
+        "ids": [
+          "e3038f8c#x0001.0006",
+          "e3038f8c#x0001.0004",
+          "e3038f8c#x0002.0000",
+          "e3038f8c#x0003.0001",
+          "e3038f8c#x0000.0001",
+          "e3038f8c#x0000.0005",
+          "e3038f8c#x0001.0001",
+          "e3038f8c#x0000.0003",
+          "e3038f8c#x0002.0001",
+          "e3038f8c#x0003.0003",
+          "e3038f8c#x0001.0002",
+          "e3038f8c#x0003.0004",
+          "e3038f8c#x0003.0002",
+          "e3038f8c#x0001.0005",
+          "e3038f8c#x0000.0002",
+          "e3038f8c#x0002.0006"
+        ]
+      },
+      "answer": {
+        "promptSha256": "d2218810f091bc6cca698bbbea30eb574bf8c725e381766b17ab91e374e95dff",
+        "reply": "You have **99 rare items in total**: 25 rare coins + 57 rare records + 12 rare figurines + 5 rare books = **99**.",
+        "usage": {
+          "promptTokens": 455,
+          "cachedTokens": 0,
+          "completionTokens": 190
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "07064da2b8d245496c571f0b368f614705d9bbb4a173cdabb9893cc472d0dba5",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 149,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "usd": 0.0007,
+      "cny": 0.005
+    },
+    {
+      "id": "eeda8a6d",
+      "coverageClass": "numeric",
+      "sessions": 2,
+      "extraction": [
+        {
+          "promptSha256": "ad28b8eb2f4ab03dbf0abb6e8676e99c97cf9a3877c2de0aad4bdb7e9af653ec",
+          "reply": "2023-05-22: The user has a new 20-gallon tank.\n2023-05-22: The user's tank currently has 10 neon tetras, 5 golden honey gouramis, and a small pleco catfish.\n2023-05-22: The user is thinking of adding live plants to the tank.\n2023-05-22: The user is particularly interested in Java Moss and Anacharis.\n2023-05-22: The user is thinking of getting schooling fish such as lemon tetras or zebra danios.\n2023-05-22: The user already has some artificial coral and rocks in the tank.\n2023-05-22: The user wants to add a treasure chest decoration to the tank.\n2023-05-22: The user plans to place the treasure chest near the artificial coral and rocks to create a \"city\" area for the fish.",
+          "usage": {
+            "promptTokens": 3715,
+            "cachedTokens": 3581,
+            "completionTokens": 190
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "22c90b245edc24a209c6406dd6c01667641f66359aad7580a7e14c8427c5ace9",
+          "reply": "2023-05-27: The user has a freshwater tank.\n2023-05-27: The user upgraded their old 10-gallon tank to a 20-gallon tank.\n2023-05-27: The user has a betta fish named Bubbles in the 10-gallon tank.\n2023-05-27: The user is considering adding live aquatic plants to their 20-gallon tank.\n2023-05-27: The user plans to add schooling fish such as lemon tetras or zebra danios to their 20-gallon tank.\n2023-05-27: The user has gouramis in their 20-gallon tank.\n2023-05-27: The user has noticed aggression among their gouramis during feeding times.\n2023-05-27: The user has been trying to distract their gouramis with extra food or tank decorations during feeding times.\n2023-05-27: The user is considering adding schooling fish in a group and providing plenty of hiding places to reduce gourami aggression.\n2023-05-27: The user is thinking of upgrading their tank decorations with new artificial coral and rocks to create more hiding places for their fish.",
+          "usage": {
+            "promptTokens": 3690,
+            "cachedTokens": 3456,
+            "completionTokens": 250
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 18,
+      "pack": {
+        "rendered": "- 2023-05-27: The user has a betta fish named Bubbles in the 10-gallon tank.\n- 2023-05-22: The user is thinking of getting schooling fish such as lemon tetras or zebra danios.\n- 2023-05-22: The user plans to place the treasure chest near the artificial coral and rocks to create a \"city\" area for the fish.\n- 2023-05-27: The user plans to add schooling fish such as lemon tetras or zebra danios to their 20-gallon tank.\n- 2023-05-27: The user is considering adding schooling fish in a group and providing plenty of hiding places to reduce gourami aggression.\n- 2023-05-27: The user is thinking of upgrading their tank decorations with new artificial coral and rocks to create more hiding places for their fish.",
+        "ids": [
+          "eeda8a6d#x0001.0002",
+          "eeda8a6d#x0000.0004",
+          "eeda8a6d#x0000.0007",
+          "eeda8a6d#x0001.0004",
+          "eeda8a6d#x0001.0008",
+          "eeda8a6d#x0001.0009"
+        ]
+      },
+      "answer": {
+        "promptSha256": "6fc3caaeb603fa5938accd158076b1b876e8c8cea2961c40270b1c7a9c33b30b",
+        "reply": "The notes don’t give enough to determine an exact total. They confirm **Bubbles the betta** is in the 10-gallon tank, but only mention **plans/consideration** for schooling fish in the 20-gallon tank and don’t confirm how many fish are actually there. So the total is **unknown; at least 1 fish is confirmed**.",
+        "usage": {
+          "promptTokens": 280,
+          "cachedTokens": 0,
+          "completionTokens": 318
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "eb76d31accbc486b8159579f7cfdc71fbafdf9dfa107f8d06565836e323dcb40",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 200,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "gpt4_194be4b3",
+      "coverageClass": "truncated",
+      "sessions": 5,
+      "extraction": [
+        {
+          "promptSha256": "a1b8597dbc6c9f1eeda0efdf7f3c4bd839fa50dba9b55ca5d8a7d47ef2975818",
+          "reply": "2023-05-20: The user owns a black Fender Stratocaster electric guitar.\n2023-05-20: The user has had their black Fender Stratocaster electric guitar for about 5 years.\n2023-05-20: The user's black Fender Stratocaster is their go-to instrument for playing blues and rock music.\n2023-05-20: The user changed the strings on their black Fender Stratocaster about 3 weeks before 2023-05-20.\n2023-05-20: The user is thinking of trying out different amp settings to get a better sound.\n2023-05-20: The user is thinking of trying out new effects pedals to complement their playing style.\n2023-05-20: The user is thinking of getting a delay pedal to add depth to their sound.\n2023-05-20: The user owns an acoustic guitar.\n2023-05-20: The user is thinking about getting a new guitar humidifier to keep their acoustic guitar in good condition.\n2023-05-20: The user is taking lessons with a new instructor.",
+          "usage": {
+            "promptTokens": 3551,
+            "cachedTokens": 3328,
+            "completionTokens": 235
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "47014fa2c49b2ed42c0ccbe431cf3150f26cbc7395745d22d58a8f12eab255d4",
+          "reply": "2023-05-22: The user owns an old 5-piece Pearl Export drum set that they haven't played in years.\n2023-05-22: The user is thinking of selling their old Pearl Export drum set.\n2023-05-22: The user owns a Korg B1 piano that they've had for about 3 years.\n2023-05-22: Some of the keys on the user's Korg B1 piano have started to stick.\n2023-05-22: The user is thinking of buying a new ukulele and has been eyeing a Cordoba ukulele.\n2023-05-22: The user plans to start cleaning and preparing their drum set for a photo shoot.\n2023-05-22: The user plans to start crafting a description for their drum set listing.",
+          "usage": {
+            "promptTokens": 4592,
+            "cachedTokens": 4352,
+            "completionTokens": 172
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "0276d4776d120728cd99e3386607d05f74a29c0447c2b2a8b7a7f150f57feffb",
+          "reply": "2023-05-22: The user has a niece who got a new student-level violin from a store in Pasadena about a month ago.\n2023-05-22: The user's niece loves Disney movies.\n2023-05-22: The user has been playing guitar for a while.\n2023-05-22: The user has been thinking about getting a new ukulele.\n2023-05-22: The user plans to check out the Kala KA-15S and the Fender CP-60S ukulele models.",
+          "usage": {
+            "promptTokens": 3516,
+            "cachedTokens": 3328,
+            "completionTokens": 116
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "388ea3e108aa7e63d37dc8553ba170681a037b10872ae7b70c7a69a876924f1f",
+          "reply": "2023-05-22: The user is learning new techniques to improve their guitar playing.\n2023-05-22: The user has been focusing on blues and rock music lately.\n2023-05-22: The user is particularly interested in improving their string bending technique.\n2023-05-22: The user bought a new overdrive pedal from Guitar Center on 20 May 2023.\n2023-05-22: The user has had their acoustic guitar, a Yamaha FG800, for about 8 years.\n2023-05-22: The user uses their Yamaha FG800 for songwriting and camping trips.\n2023-05-22: The user is thinking of experimenting with pedals to add texture to their acoustic sound.\n2023-05-22: The user plans to check out the LR Baggs Venue DI and the Pedaltrain Nano Acoustic pedalboard.",
+          "usage": {
+            "promptTokens": 4654,
+            "cachedTokens": 4480,
+            "completionTokens": 187
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "cae7c67466876cc46f7ce2a8ca2d17ccc558682fb121627518826c6637d57697",
+          "reply": "2023-05-29: The user owns a Korg B1 digital piano.\n2023-05-29: The user has had the Korg B1 for about 3 years.\n2023-05-29: The user is looking for a piano technician to service the Korg B1 in the LA area.\n2023-05-29: The user has been playing the Korg B1 a lot lately.\n2023-05-29: The user started taking guitar lessons.\n2023-05-29: The user has been experimenting with different sounds on the Korg B1.\n2023-05-29: The user is considering getting a professional to look at the Korg B1 for a routine maintenance check.\n2023-05-29: The user is thinking about getting a new ukulele.\n2023-05-29: The user has been listening to a lot of ukulele-based music lately.\n2023-05-29: The user loves the portability and ease of playing the ukulele.\n2023-05-29: The user is considering Cordoba ukuleles.\n2023-05-29: Some keys on the user's Korg B1 have started to stick.\n2023-05-29: The user is worried the Korg B1 might need serious maintenance.",
+          "usage": {
+            "promptTokens": 2451,
+            "cachedTokens": 2304,
+            "completionTokens": 276
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 43,
+      "pack": {
+        "rendered": "- 2023-05-20: The user's black Fender Stratocaster is their go-to instrument for playing blues and rock music.\n- 2023-05-22: The user has been focusing on blues and rock music lately.\n- 2023-05-29: The user has been listening to a lot of ukulele-based music lately.\n- 2023-05-20: The user owns an acoustic guitar.\n- 2023-05-29: The user owns a Korg B1 digital piano.\n- 2023-05-20: The user owns a black Fender Stratocaster electric guitar.\n- 2023-05-22: The user owns a Korg B1 piano that they've had for about 3 years.\n- 2023-05-22: The user owns an old 5-piece Pearl Export drum set that they haven't played in years.",
+        "ids": [
+          "gpt4_194be4b3#x0000.0002",
+          "gpt4_194be4b3#x0003.0001",
+          "gpt4_194be4b3#x0004.0008",
+          "gpt4_194be4b3#x0000.0007",
+          "gpt4_194be4b3#x0004.0000",
+          "gpt4_194be4b3#x0000.0000",
+          "gpt4_194be4b3#x0001.0002",
+          "gpt4_194be4b3#x0001.0000"
+        ]
+      },
+      "answer": {
+        "promptSha256": "c6f537164649a42e566a0bf3c901a98882970ac1e9912e2560fd1307a28486d0",
+        "reply": "You currently own **4 musical instruments**:\n\n1. Black Fender Stratocaster electric guitar\n2. Acoustic guitar\n3. Korg B1 digital piano\n4. Old 5-piece Pearl Export drum set\n\n(Counting the drum set as one instrument.)",
+        "usage": {
+          "promptTokens": 277,
+          "cachedTokens": 0,
+          "completionTokens": 192
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "20d2a3cbe94bf674d3e96cd14aabe2f0ee55ad3a8e7c9a23fb3e92dda1c93be4",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 230,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "gpt4_1e4a8aec",
+      "coverageClass": "truncated",
+      "sessions": 2,
+      "extraction": [
+        {
+          "promptSha256": "1f3e5eb2d7720a91adee32f4ef162f8d68ae1e723ecd5a9f12e33768e0442a6a",
+          "reply": "2023-04-15: The user is experimenting with different types of plants in their garden, including basil, mint, and parsley.\n2023-04-15: The user attended a gardening workshop in their neighborhood recently where they learned about companion planting and crop rotation.\n2023-04-15: The user was thinking of using compost as a fertilizer for their herbs.\n2023-04-15: The user has been using a gardening app to track the weather and soil moisture levels.\n2023-04-15: The user has been struggling with pests like aphids and whiteflies on their plants.\n2023-04-15: The user has been using neem oil and insecticidal soap to control the aphid and whitefly population.\n2023-04-15: The user has been having issues with fungal diseases on their tomato plants lately.\n2023-04-15: The user has had some success using copper oxychloride to treat fungal infections on their tomato plants.\n2023-04-15: The user has been removing infected leaves and stems to prevent fungal disease from spreading.\n2023-04-15: The user is considering using a drip irrigation system to deliver water directly to the roots of the plants.",
+          "usage": {
+            "promptTokens": 3844,
+            "cachedTokens": 3710,
+            "completionTokens": 253
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "6b678e289f7c22f222e9dd683fa8ce49cc4389ec468c1a5e5a58f5a867788d93",
+          "reply": "2023-04-21: The user planted 12 new tomato saplings on 21 April 2023.\n2023-04-21: The user plans to use neem oil and insecticidal soap to control aphids and whiteflies on their tomato plants.\n2023-04-21: The user uses a gardening app to track weather and soil moisture levels.\n2023-04-21: The user's cucumber plants have started to climb up rapidly, and the user plans to build a small trellis for them.\n2023-04-21: The user plans to use neem oil and insecticidal soap to control aphids and whiteflies on their cucumber plants.\n2023-04-21: The user was thinking of using a mulch layer to conserve water and reduce evaporation.",
+          "usage": {
+            "promptTokens": 3833,
+            "cachedTokens": 3584,
+            "completionTokens": 163
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 16,
+      "pack": {
+        "rendered": "- 2023-04-21: The user uses a gardening app to track weather and soil moisture levels.\n- 2023-04-15: The user is experimenting with different types of plants in their garden, including basil, mint, and parsley.\n- 2023-04-15: The user has been using a gardening app to track the weather and soil moisture levels.\n- 2023-04-15: The user attended a gardening workshop in their neighborhood recently where they learned about companion planting and crop rotation.",
+        "ids": [
+          "gpt4_1e4a8aec#x0001.0002",
+          "gpt4_1e4a8aec#x0000.0000",
+          "gpt4_1e4a8aec#x0000.0003",
+          "gpt4_1e4a8aec#x0000.0001"
+        ]
+      },
+      "answer": {
+        "promptSha256": "5d28258db85a630ae03fc4047cafde5e757687f4e8e748a780e0c543318192db",
+        "reply": "Two weeks ago, you used your gardening app to track the weather and soil moisture levels.",
+        "usage": {
+          "promptTokens": 196,
+          "cachedTokens": 0,
+          "completionTokens": 141
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "a8293cdee4725ee5754d9cebda28ce5199a43842eb7230d150169aaa7d9320c3",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 206,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0005,
+      "cny": 0.0036
+    },
+    {
+      "id": "gpt4_4929293b",
+      "coverageClass": "unretGold",
+      "sessions": 2,
+      "extraction": [
+        {
+          "promptSha256": "1ccd7ac8e850b3edd659a4270c73e3340e7ed1bda0c05d3f60f8103ef39784a5",
+          "reply": "2023-05-06: The user is planning a small wedding ceremony in 2024.\n2023-05-06: The user attended Michael's engagement party at a trendy rooftop bar on 6 May 2023.\n2023-05-06: The user is considering two wedding venue options: a cozy bed and breakfast in the countryside or a beautiful art museum in the city.\n2023-05-06: The user is thinking of hiring a wedding planner to help with logistics.\n2023-05-06: The user plans to schedule a consultation with a wedding planner.",
+          "usage": {
+            "promptTokens": 3997,
+            "cachedTokens": 3840,
+            "completionTokens": 120
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "a0fbee1d3b15ada7a3d22efaa4d29ccf0b06a067858f7a4f0ef9b509a92de03a",
+          "reply": "2023-06-15: The user is planning their own wedding.\n2023-06-15: The user is considering a small, intimate ceremony, possibly at a cozy bed and breakfast in the countryside or a beautiful art museum in the city.\n2023-06-15: The user is planning a fall wedding.\n2023-06-15: The user has already started looking at venues and has a pretty clear idea of what they want.\n2023-06-15: The user recently walked down the aisle as a bridesmaid at their cousin's wedding.\n2023-06-15: The user wants to incorporate a special song into their own wedding ceremony, inspired by their cousin's wedding.\n2023-06-15: The user is thinking about having a special reading or poem during the ceremony that speaks to their love story.\n2023-06-15: The user and their partner have been talking about doing a unity candle or sand ceremony to symbolize their commitment to each other.\n2023-06-15: The user wants their vows to be personal and meaningful to them.",
+          "usage": {
+            "promptTokens": 3153,
+            "cachedTokens": 2944,
+            "completionTokens": 225
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 14,
+      "pack": {
+        "rendered": "",
+        "ids": []
+      },
+      "answer": {
+        "promptSha256": "d27106ed4645797c967885331a8ebeb3080f438fbc213c5b13bf936f26bb14f9",
+        "reply": "I don’t have enough remembered information to identify that event. Could you remind me which relative or what kind of event it was?",
+        "usage": {
+          "promptTokens": 102,
+          "cachedTokens": 0,
+          "completionTokens": 100
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "e18e68710e8783859c62e922b40db7ac17c4befc423678413a4e3daabf63f139",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 220,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0004,
+      "cny": 0.0029
+    },
+    {
+      "id": "gpt4_59c863d7",
+      "coverageClass": "truncated",
+      "sessions": 4,
+      "extraction": [
+        {
+          "promptSha256": "3c106afa10ef48d600da36dfbb69e47cc1c70e9e0319932ad5cd805ec3271325",
+          "reply": "2023-05-20: The user has a new 1/72 scale B-29 bomber model kit.\n2023-05-20: The user has a 1/24 scale '69 Camaro model kit.\n2023-05-20: The user got the B-29 kit and the '69 Camaro kit at a model show during the week of 2023-05-14.\n2023-05-20: The user has never tried photo-etching before.\n2023-05-20: The user plans to use Vallejo acrylics for painting the B-29.\n2023-05-20: The user has had issues with super glue in the past.\n2023-05-20: The user plans to add wire details to the B-29 model.\n2023-05-20: The user plans to add wire details to the 1/24 scale '69 Camaro model.\n2023-05-20: The user plans to start working on the engine wiring and fuel lines for the '69 Camaro model.",
+          "usage": {
+            "promptTokens": 4519,
+            "cachedTokens": 4352,
+            "completionTokens": 221
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "fcd7e7b0f6a3edeec79082c8e44fe927176505f4c8740c8e52f1ad24c8024385",
+          "reply": "2023-05-27: The user is getting back into model building.\n2023-05-27: The user finished a simple Revell F-15 Eagle kit.\n2023-05-27: The user picked up the Revell F-15 Eagle kit on a whim during a trip to the hobby store in late April 2023.\n2023-05-27: The user experiments with Vallejo acrylics and AK Interactive weathering products.\n2023-05-27: The user plans to work on a 1/72 scale B-29 bomber next.\n2023-05-27: The user wants to try photo-etching and wire details on the 1/72 scale B-29 bomber.\n2023-05-27: The user plans to add antennas and aerials to the B-29 bomber.",
+          "usage": {
+            "promptTokens": 4614,
+            "cachedTokens": 4480,
+            "completionTokens": 172
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "f3599934cef9561fb16af11326da3705e63798cace72110faf68eecce2a99520",
+          "reply": "2023-05-29: The user uses AK Interactive products for weathering model tanks.\n2023-05-29: The user is interested in trying new weathering methods.\n2023-05-29: The user started working on a diorama featuring a 1/16 scale German Tiger I tank.\n2023-05-29: The user wants the diorama terrain to look as realistic as possible.\n2023-05-29: The user plans to create a forested area in the diorama.\n2023-05-29: The user plans to incorporate a small stream or river into the diorama.\n2023-05-29: The user is thinking of adding vegetation to the riverbank, like water plants or reeds.\n2023-05-29: The user is thinking of adding rocks and gravel to the riverbed.\n2023-05-29: The user is thinking of adding fallen trees or branches to the riverbank.",
+          "usage": {
+            "promptTokens": 4978,
+            "cachedTokens": 4736,
+            "completionTokens": 199
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "e6a22c9c06a347f97084d1cefb31a3f18f8b10b7340a61309bcf834e9abd0e07",
+          "reply": "2023-05-30: The user finished a Tamiya 1/48 scale Spitfire Mk.V model kit.\n2023-05-30: The user was not entirely happy with the results of painting metal surfaces on the Spitfire.\n2023-05-30: The user has been using a clear coat to apply a metallic sheen to models.\n2023-05-30: The user has been using a cheap airbrush and is thinking of upgrading.\n2023-05-30: The user has been experimenting with Vallejo acrylics and AK Interactive weathering products on recent projects.\n2023-05-30: The user is thinking of trying out enamel washes on their next project, a 1/72 scale B-29 bomber.",
+          "usage": {
+            "promptTokens": 3975,
+            "cachedTokens": 3840,
+            "completionTokens": 157
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 31,
+      "pack": {
+        "rendered": "- 2023-05-20: The user plans to start working on the engine wiring and fuel lines for the '69 Camaro model.\n- 2023-05-20: The user got the B-29 kit and the '69 Camaro kit at a model show during the week of 2023-05-14.\n- 2023-05-20: The user has a 1/24 scale '69 Camaro model kit.\n- 2023-05-20: The user has a new 1/72 scale B-29 bomber model kit.\n- 2023-05-30: The user finished a Tamiya 1/48 scale Spitfire Mk.V model kit.\n- 2023-05-27: The user plans to work on a 1/72 scale B-29 bomber next.\n- 2023-05-29: The user started working on a diorama featuring a 1/16 scale German Tiger I tank.\n- 2023-05-27: The user finished a simple Revell F-15 Eagle kit.\n- 2023-05-27: The user picked up the Revell F-15 Eagle kit on a whim during a trip to the hobby store in late April 2023.\n- 2023-05-27: The user is getting back into model building.\n- 2023-05-20: The user plans to add wire details to the B-29 model.\n- 2023-05-29: The user uses AK Interactive products for weathering model tanks.\n- 2023-05-30: The user has been using a clear coat to apply a metallic sheen to models.\n- 2023-05-20: The user plans to add wire details to the 1/24 scale '69 Camaro model.",
+        "ids": [
+          "gpt4_59c863d7#x0000.0008",
+          "gpt4_59c863d7#x0000.0002",
+          "gpt4_59c863d7#x0000.0001",
+          "gpt4_59c863d7#x0000.0000",
+          "gpt4_59c863d7#x0003.0000",
+          "gpt4_59c863d7#x0001.0004",
+          "gpt4_59c863d7#x0002.0002",
+          "gpt4_59c863d7#x0001.0001",
+          "gpt4_59c863d7#x0001.0002",
+          "gpt4_59c863d7#x0001.0000",
+          "gpt4_59c863d7#x0000.0006",
+          "gpt4_59c863d7#x0002.0000",
+          "gpt4_59c863d7#x0003.0002",
+          "gpt4_59c863d7#x0000.0007"
+        ]
+      },
+      "answer": {
+        "promptSha256": "4e4de617637f68c7871659d661ea3deea7fc4b7766c3ea9f91791c36738331b4",
+        "reply": "You have worked on or bought **5 model kits**:\n\n1. 1/24 scale ’69 Camaro\n2. 1/72 scale B-29 bomber\n3. 1/48 scale Tamiya Spitfire Mk.V\n4. 1/16 scale German Tiger I tank diorama\n5. Revell F-15 Eagle",
+        "usage": {
+          "promptTokens": 471,
+          "cachedTokens": 0,
+          "completionTokens": 385
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "14065f9552d1774b38c588a592c5332f798830455ccecccf6e78faebda4a8cf7",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 263,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "gpt4_731e37d7",
+      "coverageClass": "numeric",
+      "sessions": 4,
+      "extraction": [
+        {
+          "promptSha256": "669acedf9c7aab31414fc9306aebaa864e37b2e72c467e12cfe4e6381cf6a570",
+          "reply": "2023-02-26: The user attended a one-day photography workshop on February 22 at a local studio; it was free but required online registration in advance.\n2023-02-26: The user attended a two-day digital marketing workshop at the city convention center on March 15-16.\n2023-02-26: The user is implementing social media advertising and SEO strategies from the digital marketing workshop in their own business.\n2023-02-26: The user attended a three-day entrepreneurship workshop at a coworking space downtown in January, organized by a startup accelerator program, as one of 20 selected participants.\n2023-02-26: The user pitched their business idea to a panel of judges at the entrepreneurship workshop and received valuable feedback and connections.\n2023-02-26: The user is considering applying to other startup accelerator programs or incubators in the future.\n2023-02-26: The user attended a half-day mindfulness workshop at a yoga studio near their home on December 12, paid $20, and received a take-home workbook with exercises and tips.\n2023-02-26: The user is interested in improving their portrait photography skills and plans to attend more photography workshops.\n2023-02-26: The user plans to attend more workshops related to business and entrepreneurship.",
+          "usage": {
+            "promptTokens": 3013,
+            "cachedTokens": 2816,
+            "completionTokens": 268
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "79e44b2fc2160e9336f0c0cd333d4782260fa2007da6e9e4b84fb282d0e9440a",
+          "reply": "2023-02-26: The user has been working on a short story since a writing workshop they attended in November 2022.\n2023-02-26: The user attended a two-day writing workshop at a literary festival in November 2022.\n2023-02-26: The user paid $200 to attend the two-day writing workshop at the literary festival.\n2023-02-26: The user received feedback on their work from a published author who instructed the writing workshop.\n2023-02-26: The user wants to attend more writing workshops and events like the one in November 2022.\n2023-02-26: The user wants to find writing workshops and events searchable by price range or duration.\n2023-02-26: The user attended a two-day digital marketing workshop at the city convention center.\n2023-02-26: The instructor of the digital marketing workshop was a well-known industry expert.\n2023-02-26: The user learned about social media advertising and SEO at the digital marketing workshop.\n2023-02-26: The user has been trying to implement social media advertising and SEO in their own business.\n2023-02-26: The user is particularly interested in SEO and social media advertising.\n2023-02-26: The user wants to connect with other digital marketers and get feedback on their marketing strategies.",
+          "usage": {
+            "promptTokens": 3298,
+            "cachedTokens": 3072,
+            "completionTokens": 283
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "3fa387b7989678cff84f22decb4000d11a17fb95610fd9cecede02409455fadf",
+          "reply": "2023-02-26: The user wants to improve their business's online presence.\n2023-02-26: The user attended a digital marketing workshop at the city convention center on March 15-16.\n2023-02-26: The user paid $500 to attend the digital marketing workshop.\n2023-02-26: The user is looking for social media analytics tools.\n2023-02-26: The user is looking for SEO tools.\n2023-02-26: The user plans to start with Google Keyword Planner and Google Search Console.\n2023-02-26: The user wants to create high-quality, relevant content that answers users' questions and resonates with their target audience.\n2023-02-26: The user wants to create a content calendar to plan and schedule content in advance.\n2023-02-26: The user wants to measure the success of their content using key performance indicators (KPIs).",
+          "usage": {
+            "promptTokens": 4461,
+            "cachedTokens": 4224,
+            "completionTokens": 193
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "12bc0eeb424dcf2d0e57d1876d2200013c960203b99fe09dc60c636f936f3686",
+          "reply": "2023-02-26: The user is looking to improve their marketing strategy for their business.\n2023-02-26: The user attended a digital marketing workshop recently.\n2023-02-26: The user has attended five workshops in the last three months.\n2023-02-26: The user's most recent workshop was a digital marketing workshop.\n2023-02-26: The user has been trying to attend at least one workshop a month to learn new skills and network with people in different industries.\n2023-02-26: The user wants to focus on social media advertising, especially Facebook Ads.\n2023-02-26: The user is running a Facebook Ads campaign targeting people interested in photography and entrepreneurship.\n2023-02-26: The user set a daily budget of $20 for their Facebook Ads campaign.\n2023-02-26: The user is using a cost per click bidding strategy for their Facebook Ads.\n2023-02-26: The user's business has photography and entrepreneurship as its main themes.\n2023-02-26: The user has been trying to implement SEO techniques learned from the digital marketing workshop to improve their website's visibility.\n2023-02-26: The user plans to narrow down their target audience and add more specific interests and behaviors to their Facebook Ads targeting.\n2023-02-26: The user plans to experiment with different ad creatives to see what resonates best with their audience.\n2023-02-26: The user plans to work on keyword research and on-page optimization for SEO.\n",
+          "usage": {
+            "promptTokens": 3193,
+            "cachedTokens": 2944,
+            "completionTokens": 320
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 44,
+      "pack": {
+        "rendered": "- 2023-02-26: The user has attended five workshops in the last three months.\n- 2023-02-26: The user has been trying to attend at least one workshop a month to learn new skills and network with people in different industries.\n- 2023-02-26: The user attended a digital marketing workshop recently.\n- 2023-02-26: The user paid $500 to attend the digital marketing workshop.\n- 2023-02-26: The user plans to attend more workshops related to business and entrepreneurship.\n- 2023-02-26: The user attended a two-day writing workshop at a literary festival in November 2022.\n- 2023-02-26: The user paid $200 to attend the two-day writing workshop at the literary festival.\n- 2023-02-26: The user attended a two-day digital marketing workshop at the city convention center.\n- 2023-02-26: The user is interested in improving their portrait photography skills and plans to attend more photography workshops.\n- 2023-02-26: The user wants to attend more writing workshops and events like the one in November 2022.\n- 2023-02-26: The user attended a digital marketing workshop at the city convention center on March 15-16.\n- 2023-02-26: The user has been working on a short story since a writing workshop they attended in November 2022.\n- 2023-02-26: The user attended a two-day digital marketing workshop at the city convention center on March 15-16.\n- 2023-02-26: The user attended a one-day photography workshop on February 22 at a local studio; it was free but required online registration in advance.\n- 2023-02-26: The user attended a three-day entrepreneurship workshop at a coworking space downtown in January, organized by a startup accelerator program, as one of 20 selected participants.\n- 2023-02-26: The user attended a half-day mindfulness workshop at a yoga studio near their home on December 12, paid $20, and received a take-home workbook with exercises and tips.\n- 2023-02-26: The user's most recent workshop was a digital marketing workshop.\n- 2023-02-26: The instructor of the digital marketing workshop was a well-known industry expert.\n- 2023-02-26: The user received feedback on their work from a published author who instructed the writing workshop.\n- 2023-02-26: The user wants to find writing workshops and events searchable by price range or duration.\n- 2023-02-26: The user learned about social media advertising and SEO at the digital marketing workshop.\n- 2023-02-26: The user is implementing social media advertising and SEO strategies from the digital marketing workshop in their own business.\n- 2023-02-26: The user pitched their business idea to a panel of judges at the entrepreneurship workshop and received valuable feedback and connections.\n- 2023-02-26: The user has been trying to implement SEO techniques learned from the digital marketing workshop to improve their website's visibility.",
+        "ids": [
+          "gpt4_731e37d7#x0003.0002",
+          "gpt4_731e37d7#x0003.0004",
+          "gpt4_731e37d7#x0003.0001",
+          "gpt4_731e37d7#x0002.0002",
+          "gpt4_731e37d7#x0000.0008",
+          "gpt4_731e37d7#x0001.0001",
+          "gpt4_731e37d7#x0001.0002",
+          "gpt4_731e37d7#x0001.0006",
+          "gpt4_731e37d7#x0000.0007",
+          "gpt4_731e37d7#x0001.0004",
+          "gpt4_731e37d7#x0002.0001",
+          "gpt4_731e37d7#x0001.0000",
+          "gpt4_731e37d7#x0000.0001",
+          "gpt4_731e37d7#x0000.0000",
+          "gpt4_731e37d7#x0000.0003",
+          "gpt4_731e37d7#x0000.0006",
+          "gpt4_731e37d7#x0003.0003",
+          "gpt4_731e37d7#x0001.0007",
+          "gpt4_731e37d7#x0001.0003",
+          "gpt4_731e37d7#x0001.0005",
+          "gpt4_731e37d7#x0001.0008",
+          "gpt4_731e37d7#x0000.0002",
+          "gpt4_731e37d7#x0000.0004",
+          "gpt4_731e37d7#x0003.0010"
+        ]
+      },
+      "answer": {
+        "promptSha256": "370b0a2070abb67ff2ba3813e28a199c86876f2e6c3af6a1028b1bbcc83d3274",
+        "reply": "You spent **$720 total** on workshops in the last four months:\n\n- Digital marketing workshop: **$500**\n- Two-day writing workshop in November 2022: **$200**\n- Half-day mindfulness workshop in December 2022: **$20**\n\nThe photography workshop was free, and no fee was noted for the entrepreneurship workshop.",
+        "usage": {
+          "promptTokens": 761,
+          "cachedTokens": 0,
+          "completionTokens": 655
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "d4be9f359c90a2257edee09cd4f71cba229495a35eb1a36bf09a986e6b6eea06",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 192,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "usd": 0.0014,
+      "cny": 0.0101
+    },
+    {
+      "id": "gpt4_7fce9456",
+      "coverageClass": "truncated",
+      "sessions": 5,
+      "extraction": [
+        {
+          "promptSha256": "71a90ff5053f70661d85d21e1de422500171e40a1aa8961f0f39302e61977535",
+          "reply": "2023-03-08: The user is in the process of buying a house.\n2023-03-08: The user saw a 3-bedroom townhouse in the Brookside neighborhood on February 22nd.\n2023-03-08: The user put in an offer on the 3-bedroom townhouse in the Brookside neighborhood on February 25th.\n2023-03-08: The user agreed on a price of $340,000 for the townhouse after negotiations.\n2023-03-08: The user is planning to put 20% down, which is $68,000.\n2023-03-08: The user is looking at a 30-year mortgage.\n2023-03-08: The user's interest rate is around 4%.\n2023-03-08: The user is considering improving their credit score to qualify for a lower interest rate.",
+          "usage": {
+            "promptTokens": 3572,
+            "cachedTokens": 3328,
+            "completionTokens": 186
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "f3322ef5270d486b45b666b3c9a46996bb4163d57e6202308f21d9b94128d80c",
+          "reply": "2023-03-08: The user is in the process of buying a new home.\n2023-03-08: The user fell in love with a 2-bedroom condo on February 15th that had modern appliances and a community pool.\n2023-03-08: The user's offer on the 2-bedroom condo was rejected on February 17th due to a higher bid.\n2023-03-08: The user is buying a 3-bedroom townhouse in the Brookside neighborhood.\n2023-03-08: The user had a home inspection done on the 3-bedroom townhouse, and the inspector found minor issues with the plumbing and electrical systems.\n2023-03-08: The user negotiated with the seller to fix the plumbing and electrical issues, and they came to an agreement.\n2023-03-08: The user plans to schedule a final walk-through inspection before closing to verify everything is in order.\n2023-03-08: The user plans to ask her real estate agent for recommendations for a third-party contractor.\n2023-03-08: The user is looking for a contractor with expertise in plumbing and electrical systems.\n2023-03-08: The user's real estate agent has been very helpful throughout the process, and the user trusts her judgment.",
+          "usage": {
+            "promptTokens": 4037,
+            "cachedTokens": 3840,
+            "completionTokens": 271
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "92ff9599bc33e9075bd38b077cabb3c7b0a7b9b325e963919c1c3431e6fb1f85",
+          "reply": "2023-03-08: The user is looking for a home warranty to protect their new place from unexpected repairs.\n2023-03-08: The user has been searching for a home for a while.\n2023-03-08: The user saw a property in Cedar Creek on February 1st that was out of their budget.\n2023-03-08: The user is concerned about exclusions and limitations in home warranties, especially maintenance-related issues.\n2023-03-08: The user plans to prioritize regular maintenance tasks to avoid voiding their warranty.\n2023-03-08: The user chose American Home Shield (AHS) as their home warranty provider.\n2023-03-08: The user wants to know more about AHS's plans and pricing.",
+          "usage": {
+            "promptTokens": 3922,
+            "cachedTokens": 3712,
+            "completionTokens": 161
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "aaf1933448f6f74e55926bc9f1205496e645b58a30c42c5a97ba22394204aec1",
+          "reply": "2023-03-08: The user is looking for a condo in the downtown area.\n2023-03-08: The user viewed a 1-bedroom condo on February 10th.\n2023-03-08: The user found the noise from the highway at the 1-bedroom condo to be a deal-breaker.\n2023-03-08: The user is looking for a condo with modern appliances and a community pool.\n2023-03-08: The user is considering a condo in a building with a community pool and modern appliances.",
+          "usage": {
+            "promptTokens": 4317,
+            "cachedTokens": 4096,
+            "completionTokens": 116
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "546e4098729895611ab350d1d6e19f89438c6b49e9f82b68363094d262591b63",
+          "reply": "2023-03-08: The user saw a 3-bedroom bungalow in the Oakwood neighborhood on January 22nd.\n2023-03-08: The user is in the process of finalizing the purchase of a townhouse in Brookside.\n2023-03-08: The user is planning a kitchen renovation.\n2023-03-08: The user has a rough idea of how much they want to spend on the renovation.\n2023-03-08: The user is considering granite, quartz, and marble for kitchen countertops.\n2023-03-08: The user is thinking of going with quartz for their countertops.\n2023-03-08: The user likes the low maintenance aspect and consistent patterns of quartz.\n2023-03-08: The user is looking for a quartz color or pattern that will complement their cabinets and flooring.",
+          "usage": {
+            "promptTokens": 3906,
+            "cachedTokens": 3712,
+            "completionTokens": 181
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 38,
+      "pack": {
+        "rendered": "- 2023-03-08: The user put in an offer on the 3-bedroom townhouse in the Brookside neighborhood on February 25th.\n- 2023-03-08: The user is buying a 3-bedroom townhouse in the Brookside neighborhood.\n- 2023-03-08: The user saw a 3-bedroom townhouse in the Brookside neighborhood on February 22nd.\n- 2023-03-08: The user is in the process of finalizing the purchase of a townhouse in Brookside.\n- 2023-03-08: The user viewed a 1-bedroom condo on February 10th.\n- 2023-03-08: The user saw a property in Cedar Creek on February 1st that was out of their budget.\n- 2023-03-08: The user plans to schedule a final walk-through inspection before closing to verify everything is in order.\n- 2023-03-08: The user's offer on the 2-bedroom condo was rejected on February 17th due to a higher bid.\n- 2023-03-08: The user saw a 3-bedroom bungalow in the Oakwood neighborhood on January 22nd.\n- 2023-03-08: The user agreed on a price of $340,000 for the townhouse after negotiations.\n- 2023-03-08: The user had a home inspection done on the 3-bedroom townhouse, and the inspector found minor issues with the plumbing and electrical systems.",
+        "ids": [
+          "gpt4_7fce9456#x0000.0002",
+          "gpt4_7fce9456#x0001.0003",
+          "gpt4_7fce9456#x0000.0001",
+          "gpt4_7fce9456#x0004.0001",
+          "gpt4_7fce9456#x0003.0001",
+          "gpt4_7fce9456#x0002.0002",
+          "gpt4_7fce9456#x0001.0006",
+          "gpt4_7fce9456#x0001.0002",
+          "gpt4_7fce9456#x0004.0000",
+          "gpt4_7fce9456#x0000.0003",
+          "gpt4_7fce9456#x0001.0004"
+        ]
+      },
+      "answer": {
+        "promptSha256": "8499e4571e4931b0494a0e1d5ad5226d3e215f90f1126aefad4c8304037d60dc",
+        "reply": "You viewed **5 properties** before making the offer, counting the Brookside townhouse viewing and the 2-bedroom condo implied by the rejected offer: Oakwood bungalow, Cedar Creek property, 1-bed condo, 2-bed condo, and the Brookside townhouse. If the 2-bed condo isn’t counted because no explicit viewing is noted, then it’s **4 explicit viewings**.",
+        "usage": {
+          "promptTokens": 425,
+          "cachedTokens": 0,
+          "completionTokens": 2227
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "c2f2af30068388c349c5e5cf19f275b0312e51fad02a2822e6e445be6fb401c9",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 296,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0022,
+      "cny": 0.0158
+    },
+    {
+      "id": "gpt4_8279ba03",
+      "coverageClass": "unretGold",
+      "sessions": 1,
+      "extraction": [
+        {
+          "promptSha256": "4ab8a297b9ea60b511880b59adbbee9d77a7189aa976722a28a41cc0df52b92a",
+          "reply": "2023-03-15: The user got a smoker on 15 March 2023.\n2023-03-15: The user is experimenting with making BBQ sauce from scratch and is looking for new BBQ sauce recipes to improve.\n2023-03-15: The user plans to experiment with different types of wood and meats on 15 March 2023.\n2023-03-15: The user is thinking of trying a mix of hickory and apple wood on 15 March 2023.\n2023-03-15: The user is considering trying out wood pellets for their smoker.\n2023-03-15: The user is thinking of trying a mix of hickory and apple wood pellets for their next smoke.",
+          "usage": {
+            "promptTokens": 4024,
+            "cachedTokens": 3840,
+            "completionTokens": 154
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 6,
+      "pack": {
+        "rendered": "",
+        "ids": []
+      },
+      "answer": {
+        "promptSha256": "b90b27530bc861089721d484127af3050df5aee6d3536e3caa19aed7ca733e57",
+        "reply": "I don’t have any recorded information about a kitchen appliance you bought 10 days ago.",
+        "usage": {
+          "promptTokens": 94,
+          "cachedTokens": 0,
+          "completionTokens": 126
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "9c652a39ad6a897829d9dd26e736dcd44ba1ce58ecd57a77dd9606c51307e143",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 203,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0003,
+      "cny": 0.0022
+    },
+    {
+      "id": "gpt4_ab202e7f",
+      "coverageClass": "truncated",
+      "sessions": 5,
+      "extraction": [
+        {
+          "promptSha256": "8ad5825638f51a88f061318e54441524fe9e9ae9e7f6a7571af63dea75c2376d",
+          "reply": "2023-05-20: The user fixed the kitchen shelves last weekend.\n2023-05-20: The user has most of the classic stir-fry vegetables (broccoli, bell peppers, carrots, onions, and mushrooms) in their fridge.\n2023-05-20: The user plans to try the classic stir-fry combination of broccoli, bell peppers, carrots, onions, and mushrooms.\n2023-05-20: The user plans to add garlic and ginger to their stir-fry for extra flavor.\n2023-05-20: The user has been using soy sauce and hoisin sauce for stir-fry.\n2023-05-20: The user plans to make their own peanut sauce with peanuts, soy sauce, garlic, and chili peppers.\n2023-05-20: The user plans to make steamed dumplings to go along with their stir-fry.",
+          "usage": {
+            "promptTokens": 3683,
+            "cachedTokens": 3456,
+            "completionTokens": 182
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "48936cec216e66b29d5890fd5b0af1fc6877e6a6f3637523c51d3c6d418671a3",
+          "reply": "2023-05-21: The user has a new kitchen mat in front of the sink from IKEA with a nice grip that is easy to clean.\n2023-05-21: The user replaced the worn-out kitchen mat in front of the sink with a new one from IKEA with a nice grip that is easy to clean.\n2023-05-21: The user has a new faucet that has been a game-changer for washing veggies.\n2023-05-21: The user cleaned their kitchen counters.\n2023-05-21: The user has a new toaster oven that is convenient for reheating leftovers.\n2023-05-21: The user plans to try the Korean-Style Beef and Kimchi Stir-Fry first.\n2023-05-21: The user is interested in trying out different variations of kimchi.\n2023-05-21: The user is interested in trying out the Radish Kimchi (Danmuji Kimchi) recipe.\n2023-05-21: The user is excited to try out the Radish Kimchi recipe.",
+          "usage": {
+            "promptTokens": 3654,
+            "cachedTokens": 3456,
+            "completionTokens": 226
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "cda1423bdb3955dcdcd1628ca571ced774f2ae873ff403d163ac374e96175799",
+          "reply": "2023-05-26: The user got rid of their old toaster and replaced it with a toaster oven.\n2023-05-26: The user is interested in trying a breakfast quesadilla and roasted veggies.\n2023-05-26: The user plans to try roasting kale and butternut squash together.\n2023-05-26: The user has kale in their fridge.\n2023-05-26: The user has been reducing food waste by using up all the produce they buy.\n2023-05-26: The user has been saving money by buying in bulk and freezing items like beans, rice, and pasta.\n2023-05-26: The user's pantry is organized and they can see everything they have.\n2023-05-26: The user has been experimenting with different seasonings and spices to add more flavor to their dishes.",
+          "usage": {
+            "promptTokens": 4057,
+            "cachedTokens": 3840,
+            "completionTokens": 181
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "279ea1961e8d4c31797ec9d142c4fc8949e3d358a2418d6a526d85faac0205e8",
+          "reply": "2023-05-28: The user replaced their old kitchen faucet with a new Moen touchless sensor faucet on 21 May 2023.\n2023-05-28: The user has been cooking more at home lately.\n2023-05-28: The user got a bunch of fresh tomatoes from the farmer's market.\n2023-05-28: The user plans to serve tomato and mozzarella salad as a side dish at their next dinner party.\n2023-05-28: The user wants to try out new wine pairings.\n2023-05-28: The user is trying to reduce food waste by using up all the produce they buy.\n2023-05-28: The user is trying to get better at meal planning and grocery shopping to reduce waste.\n2023-05-28: The user started a compost bin in the backyard.\n2023-05-28: The user wants to try out new cooking techniques.\n2023-05-28: The user is thinking of trying a new recipe for homemade pasta sauce using fresh tomatoes from their garden.\n2023-05-28: The user has been experimenting with different recipes and techniques and wants to perfect their own pasta sauce.",
+          "usage": {
+            "promptTokens": 3778,
+            "cachedTokens": 3584,
+            "completionTokens": 252
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "8f786ddb3339da7dc40780f0455d0c411f27619e630f6ed5047cba4972e765b7",
+          "reply": "2023-05-30: The user received a fancy espresso machine from their sister as a gift.\n2023-05-30: The user donated their old coffee maker to Goodwill.\n2023-05-30: The user is looking for new breakfast recipes to incorporate espresso into their morning routine.\n2023-05-30: The user likes the Espresso Granola Parfait and Cappuccino Crepes recipes.\n2023-05-30: The user plans to try some of the recommended espresso roasts.\n2023-05-30: The user made a big batch of homemade granola in the week of 22 May 2023 to 28 May 2023.\n2023-05-30: The user has been experimenting with new recipes and cooking techniques in their kitchen.\n2023-05-30: The user has been learning to use their espresso machine to make lattes and cappuccinos at home.\n2023-05-30: The user has been experimenting with different flavor combinations and ratios of espresso to milk.\n2023-05-30: The user has been trying to perfect their latte art.\n2023-05-30: The user is thinking of trying espresso-based desserts like tiramisu or espresso brownies.\n2023-05-30: The user loves the combination of espresso and mascarpone cheese.\n2023-05-30: The user has been decluttering their kitchen countertops.\n2023-05-30: The user got rid of their old toaster and replaced it with a toaster",
+          "usage": {
+            "promptTokens": 3553,
+            "cachedTokens": 3328,
+            "completionTokens": 320
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 49,
+      "pack": {
+        "rendered": "- 2023-05-20: The user fixed the kitchen shelves last weekend.\n- 2023-05-28: The user replaced their old kitchen faucet with a new Moen touchless sensor faucet on 21 May 2023.\n- 2023-05-21: The user replaced the worn-out kitchen mat in front of the sink with a new one from IKEA with a nice grip that is easy to clean.\n- 2023-05-26: The user has been saving money by buying in bulk and freezing items like beans, rice, and pasta.\n- 2023-05-30: The user got rid of their old toaster and replaced it with a toaster\n- 2023-05-26: The user got rid of their old toaster and replaced it with a toaster oven.\n- 2023-05-21: The user cleaned their kitchen counters.\n- 2023-05-30: The user has been decluttering their kitchen countertops.\n- 2023-05-30: The user has been experimenting with new recipes and cooking techniques in their kitchen.\n- 2023-05-21: The user has a new kitchen mat in front of the sink from IKEA with a nice grip that is easy to clean.",
+        "ids": [
+          "gpt4_ab202e7f#x0000.0000",
+          "gpt4_ab202e7f#x0003.0000",
+          "gpt4_ab202e7f#x0001.0001",
+          "gpt4_ab202e7f#x0002.0005",
+          "gpt4_ab202e7f#x0004.0013",
+          "gpt4_ab202e7f#x0002.0000",
+          "gpt4_ab202e7f#x0001.0003",
+          "gpt4_ab202e7f#x0004.0012",
+          "gpt4_ab202e7f#x0004.0006",
+          "gpt4_ab202e7f#x0001.0000"
+        ]
+      },
+      "answer": {
+        "promptSha256": "fce91a562587d15d0da570cdb3ef87ea6f253c551ba95ccf15c6aaa418b54695",
+        "reply": "You replaced or fixed **4 kitchen items**: the shelves, faucet, kitchen mat, and toaster.",
+        "usage": {
+          "promptTokens": 358,
+          "cachedTokens": 0,
+          "completionTokens": 487
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "592fa8215ba37846f42b2b27d2fe9f3ffb397c73ae4fc5dfb3d3148b0dea9cd3",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 164,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "gpt4_d12ceb0e",
+      "coverageClass": "numeric",
+      "sessions": 3,
+      "extraction": [
+        {
+          "promptSha256": "1aa0018facd2048cfa19189539377bdaa8d1e2780322e8c6b7ce10673c0cfec9",
+          "reply": "2023-05-22: The user is considering going back to school to get a master's degree.\n2023-05-22: The user is in their early thirties.\n2023-05-22: The user's grandma is 75.\n2023-05-22: The user's grandpa is 78.\n2023-05-22: The user is interested in a Data Science master's program.\n2023-05-22: The user does not have a strong background in math or statistics.\n2023-05-22: The user plans to start with the basics and practice consistently to brush up on math skills.\n2023-05-22: The user is considering taking online courses to help transition into a data science career.\n2023-05-22: The user is considering taking a course on data visualization.\n2023-05-22: The user plans to focus on learning Python and Tableau for data visualization.\n2023-05-22: The user plans to practice creating visualizations with different tools and datasets.",
+          "usage": {
+            "promptTokens": 3591,
+            "cachedTokens": 3456,
+            "completionTokens": 217
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "1ad688caa4f5eefeef47624ac3386dbf3a0d9611136410e9c58f9067131b806b",
+          "reply": "2023-05-23: The user's mom is 55.\n2023-05-23: The user's dad is 58.\n2023-05-23: The user is trying to get healthier and set a good example for their parents.\n2023-05-23: The user plans to start with a simple routine of 3 times a week, with 10-15 minutes per session.\n2023-05-23: The user plans to focus on bodyweight exercises like push-ups, squats, and lunges.\n2023-05-23: The user plans to incorporate stretching exercises to improve flexibility.\n2023-05-23: The user plans to schedule workouts for Monday, Wednesday, and Friday mornings.",
+          "usage": {
+            "promptTokens": 3331,
+            "cachedTokens": 3197,
+            "completionTokens": 152
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "69e8a2b394509b55677c93ce4292181327aeee6981b365bd3a98685eab2dca62",
+          "reply": "2023-05-26: The user turned 32 on February 12th.\n2023-05-26: The user is getting back into a regular exercise routine.\n2023-05-26: The user's fitness goal is weight loss.\n2023-05-26: The user has been going to the gym three times a week.\n2023-05-26: The user plans to create a meal plan that is high in protein and fiber and low in processed foods and added sugars.\n2023-05-26: The user plans to increase protein intake to support muscle growth and recovery.\n2023-05-26: The user plans to cook at home most nights instead of ordering takeout.\n2023-05-26: The user plans to prep meals for the week on Sundays.\n2023-05-26: The user plans to try grilled chicken breast with quinoa and veggies for lunch.\n2023-05-26: The user plans to try baked salmon with sweet potatoes and green beans for dinner.\n2023-05-26: The user plans to prep hard-boiled eggs and Greek yogurt with berries and nuts for snacks.\n2023-05-26: The user plans to start cooking and meal prepping in the week of 22 May 2023 to 28 May 2023.\n2023-05-26: The user plans to track progress and adjust the plan as needed.",
+          "usage": {
+            "promptTokens": 4408,
+            "cachedTokens": 4224,
+            "completionTokens": 291
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 31,
+      "pack": {
+        "rendered": "- 2023-05-23: The user is trying to get healthier and set a good example for their parents.",
+        "ids": [
+          "gpt4_d12ceb0e#x0001.0002"
+        ]
+      },
+      "answer": {
+        "promptSha256": "e6ae35651aba9b99e3681faf01aa966ebd46d4c7802f52d9a160336e7ba2bc50",
+        "reply": "I don’t have enough information from the remembered notes to calculate that average—no ages for you, your parents, or your grandparents were included.",
+        "usage": {
+          "promptTokens": 117,
+          "cachedTokens": 0,
+          "completionTokens": 153
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "193148241277b8b4f29b2286dccda639d6b931826455004fa5ca7afe60bdd8ad",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 153,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    },
+    {
+      "id": "gpt4_d6585ce8",
+      "coverageClass": "truncated",
+      "sessions": 5,
+      "extraction": [
+        {
+          "promptSha256": "f0cf04d52e67409a0f5093a01eeede077cb22ae00cd7529bbae115a4b0b98077",
+          "reply": "2023-03-18: The user attended a Billie Eilish concert at the Wells Fargo Center in Philly with their sister on 18 March 2023.\n2023-03-18: The user plans to buy new concert merchandise online.\n2023-03-18: The user plans to frame the concert ticket stub from the 18 March 2023 show.\n2023-03-18: The user plans to frame the ticket stub along with a photo of their sister and them from the concert.\n2023-03-18: The user chose a photo of their sister and them taking a selfie in front of the Wells Fargo Center before the concert.\n2023-03-18: The user plans to try Shutterfly or Snapfish for printing the photo.",
+          "usage": {
+            "promptTokens": 4002,
+            "cachedTokens": 3840,
+            "completionTokens": 162
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "ed2441944738a97b3b039aaa84dfda5402fcaa62375f704562f5b56935f4d97b",
+          "reply": "2023-03-25: The user attended a free outdoor concert series in the park on 25 March 2023.\n2023-03-25: The user has been to a few concerts recently.\n2023-03-25: The user is looking for new music recommendations.\n2023-03-25: The user is interested in indie or alternative bands.\n2023-03-25: The user is interested in checking out newer artists, including Mt. Joy.\n2023-03-25: The user loves the outdoor concert series in the park.\n2023-03-25: The user is thinking of attending a jazz night at a local bar soon.\n2023-03-25: The user is thinking about attending a music festival in the future.",
+          "usage": {
+            "promptTokens": 3249,
+            "cachedTokens": 3072,
+            "completionTokens": 158
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "95b8d6f469410c0e9fbdbad03d119eb5a18729e25a09756f4e06a0de473a8b62",
+          "reply": "2023-04-01: The user has been listening to a lot of indie music lately.\n2023-04-01: The user got back from a music festival in Brooklyn with a group of friends, featuring a lineup of the user's favorite indie bands.\n2023-04-01: The user saw Glass Animals live at the music festival in Brooklyn and found them amazing.\n2023-04-01: The user is interested in exploring more psychedelic indie-rock.\n2023-04-01: The user is particularly interested in bands with a strong live presence.\n2023-04-01: The user is thinking of checking out local music events in the user's neighborhood, such as a free outdoor concert series in the park or a jazz night at a local bar.\n2023-04-01: The user is looking forward to discovering new artists and enjoying live music in a more low-key setting.",
+          "usage": {
+            "promptTokens": 3718,
+            "cachedTokens": 3584,
+            "completionTokens": 186
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "71f2762e3c21ff59a31e44a422ef0027ae604c15e36dd029dfb54f8de07a2f6e",
+          "reply": "2023-04-08: The user attended a Billie Eilish show in Philly.\n2023-04-08: The user attended a jazz night at a local bar on 8 April 2023.\n2023-04-08: The user is interested in checking out the jazz recommendations.\n2023-04-08: The user plans to search for jazz clubs and live music venues in their area.\n2023-04-08: The user plans to search for jazz festivals and outdoor jazz events in their area this summer.\n2023-04-08: The user is thinking about learning to play the saxophone.\n2023-04-08: The user plans to start learning the saxophone with online lessons and YouTube tutorials.\n2023-04-08: The user plans to consider investing in a good quality saxophone and factor in additional costs.\n2023-04-08: The user plans to look into renting or buying options for a saxophone.\n2023-04-08: The user plans to find a good teacher or instructor to guide their saxophone learning.",
+          "usage": {
+            "promptTokens": 4205,
+            "cachedTokens": 3968,
+            "completionTokens": 225
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "b0674bb3d01e0a4f5b72522d74bb06479aa536cf6a593404c3d5146b5e541ba7",
+          "reply": "2023-04-15: The user saw Queen live with Adam Lambert at the Prudential Center in Newark, NJ with their parents.\n2023-04-15: The user has been listening to a lot of Queen lately.\n2023-04-15: The user is craving more of the classic rock sound.\n2023-04-15: The user is looking for rock music playlist recommendations on streaming services.\n2023-04-15: The user is interested in discovering new artists and bands.\n2023-04-15: The user is interested in indie rock or alternative bands.\n2023-04-15: The user recently attended a music festival in Brooklyn that featured some of their favorite indie bands.\n2023-04-15: The user is always on the lookout for new sounds.\n2023-04-15: The user wants to know more about the current indie rock scene.\n2023-04-15: The user is interested in popular indie rock festivals or concerts happening in the coming months.\n2023-04-15: The user is really interested in the Panorama Music Festival in NYC.\n2023-04-15: The user has heard great things about the Panorama Music Festival and thinks the lineup looks amazing.\n2023-04-15: The user wants to know more about the Panorama Music Festival's atmosphere and what to expect from the event.\n2023-04-15: The user wants tips on how to make the most out of the festival experience.",
+          "usage": {
+            "promptTokens": 3874,
+            "cachedTokens": 3712,
+            "completionTokens": 308
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 45,
+      "pack": {
+        "rendered": "- 2023-04-15: The user is interested in popular indie rock festivals or concerts happening in the coming months.\n- 2023-04-01: The user is thinking of checking out local music events in the user's neighborhood, such as a free outdoor concert series in the park or a jazz night at a local bar.\n- 2023-04-15: The user wants to know more about the Panorama Music Festival's atmosphere and what to expect from the event.\n- 2023-04-08: The user plans to start learning the saxophone with online lessons and YouTube tutorials.\n- 2023-03-25: The user is thinking about attending a music festival in the future.\n- 2023-03-25: The user attended a free outdoor concert series in the park on 25 March 2023.\n- 2023-03-18: The user attended a Billie Eilish concert at the Wells Fargo Center in Philly with their sister on 18 March 2023.\n- 2023-04-15: The user recently attended a music festival in Brooklyn that featured some of their favorite indie bands.\n- 2023-04-08: The user plans to search for jazz festivals and outdoor jazz events in their area this summer.\n- 2023-04-08: The user attended a Billie Eilish show in Philly.\n- 2023-03-25: The user is thinking of attending a jazz night at a local bar soon.\n- 2023-04-08: The user attended a jazz night at a local bar on 8 April 2023.\n- 2023-03-25: The user has been to a few concerts recently.\n- 2023-03-25: The user loves the outdoor concert series in the park.\n- 2023-03-18: The user plans to buy new concert merchandise online.\n- 2023-03-18: The user plans to frame the concert ticket stub from the 18 March 2023 show.\n- 2023-03-18: The user plans to frame the ticket stub along with a photo of their sister and them from the concert.\n- 2023-03-25: The user is looking for new music recommendations.\n- 2023-03-18: The user chose a photo of their sister and them taking a selfie in front of the Wells Fargo Center before the concert.\n- 2023-04-01: The user has been listening to a lot of indie music lately.\n- 2023-04-15: The user is really interested in the Panorama Music Festival in NYC.\n- 2023-04-15: The user is looking for rock music playlist recommendations on streaming services.\n- 2023-04-08: The user plans to search for jazz clubs and live music venues in their area.\n- 2023-04-01: The user saw Glass Animals live at the music festival in Brooklyn and found them amazing.\n- 2023-04-15: The user has heard great things about the Panorama Music Festival and thinks the lineup looks amazing.\n- 2023-04-01: The user is looking forward to discovering new artists and enjoying live music in a more low-key setting.\n- 2023-04-01: The user got back from a music festival in Brooklyn with a group of friends, featuring a lineup of the user's favorite indie bands.",
+        "ids": [
+          "gpt4_d6585ce8#x0004.0009",
+          "gpt4_d6585ce8#x0002.0005",
+          "gpt4_d6585ce8#x0004.0012",
+          "gpt4_d6585ce8#x0003.0006",
+          "gpt4_d6585ce8#x0001.0007",
+          "gpt4_d6585ce8#x0001.0000",
+          "gpt4_d6585ce8#x0000.0000",
+          "gpt4_d6585ce8#x0004.0006",
+          "gpt4_d6585ce8#x0003.0004",
+          "gpt4_d6585ce8#x0003.0000",
+          "gpt4_d6585ce8#x0001.0006",
+          "gpt4_d6585ce8#x0003.0001",
+          "gpt4_d6585ce8#x0001.0001",
+          "gpt4_d6585ce8#x0001.0005",
+          "gpt4_d6585ce8#x0000.0001",
+          "gpt4_d6585ce8#x0000.0002",
+          "gpt4_d6585ce8#x0000.0003",
+          "gpt4_d6585ce8#x0001.0002",
+          "gpt4_d6585ce8#x0000.0004",
+          "gpt4_d6585ce8#x0002.0000",
+          "gpt4_d6585ce8#x0004.0010",
+          "gpt4_d6585ce8#x0004.0003",
+          "gpt4_d6585ce8#x0003.0003",
+          "gpt4_d6585ce8#x0002.0002",
+          "gpt4_d6585ce8#x0004.0011",
+          "gpt4_d6585ce8#x0002.0006",
+          "gpt4_d6585ce8#x0002.0001"
+        ]
+      },
+      "answer": {
+        "promptSha256": "aabdd90be789064ea5bae28517a0f17e1cd4e5ad6895aed4267f961e3f1c9ac0",
+        "reply": "In chronological order, the events you attended in the past two months were:\n\n1. **Billie Eilish concert at Wells Fargo Center in Philly** — March 18, 2023, with your sister.\n2. **Free outdoor concert series in the park** — March 25, 2023.\n3. **Music festival in Brooklyn** featuring your favorite indie bands — you had returned from it by April 1, 2023, so it falls after the park concert and before the jazz night; the exact festival date isn’t specified.\n4. **Jazz night at a local bar** — April 8, 2023.",
+        "usage": {
+          "promptTokens": 821,
+          "cachedTokens": 0,
+          "completionTokens": 587
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "ffc4af50bb46b9c2998d4dc39508942439cbbc79c4eb1188d301248503543d36",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 402,
+          "cachedTokens": 128,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0013,
+      "cny": 0.0094
+    },
+    {
+      "id": "gpt4_d6585ce9",
+      "coverageClass": "truncated",
+      "sessions": 5,
+      "extraction": [
+        {
+          "promptSha256": "968e5a942dff42650e279aaea6793669ecb39a49146496fdb9ce3bfbe78aec8c",
+          "reply": "2023-03-18: The user attended a Billie Eilish concert at the Wells Fargo Center in Philly with their sister on 18 March 2023.\n2023-03-18: The user plans to buy new concert merchandise online.\n2023-03-18: The user plans to frame the concert ticket stub from the 18 March 2023 show.\n2023-03-18: The user plans to frame the ticket stub along with a photo of their sister and them from the concert.\n2023-03-18: The user chose a photo of their sister and them taking a selfie in front of the Wells Fargo Center before the concert.\n2023-03-18: The user plans to try Shutterfly or Snapfish for printing the photo.",
+          "usage": {
+            "promptTokens": 4002,
+            "cachedTokens": 3840,
+            "completionTokens": 162
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "08c9c2c696982c6708808f917e3c8378e5bba6193450ad2f2620b02f52ef3ecb",
+          "reply": "2023-03-25: The user attended a free outdoor concert series in the park on 25 March 2023.\n2023-03-25: The user is looking for new music recommendations and new artists to listen to.\n2023-03-25: The user is interested in indie and alternative bands.\n2023-03-25: The user is interested in checking out newer artists, including Mt. Joy.\n2023-03-25: The user plans to check out Mt. Joy's music.\n2023-03-25: The user is loving the outdoor concert series in the park.\n2023-03-25: The user is thinking of attending a jazz night at a local bar soon.\n2023-03-25: The user has been thinking about attending a music festival in the future.\n2023-03-25: The user would like specific recommendations for festivals featuring a mix of indie, folk, and alternative music with a laid-back atmosphere.",
+          "usage": {
+            "promptTokens": 3537,
+            "cachedTokens": 3328,
+            "completionTokens": 200
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "628d23c55153684f6cd4d20e85778081c2cdeb09866f36cfd30d9811e274d21e",
+          "reply": "2023-04-01: The user has been listening to a lot of indie music lately.\n2023-04-01: The user got back from a music festival in Brooklyn with a group of friends, featuring a lineup of the user's favorite indie bands.\n2023-04-01: The user saw Glass Animals live at the music festival in Brooklyn and found them amazing.\n2023-04-01: The user is interested in exploring more psychedelic indie-rock.\n2023-04-01: The user is particularly interested in bands with a strong live presence.\n2023-04-01: The user is thinking of checking out local music events in the user's neighborhood, such as a free outdoor concert series in the park or a jazz night at a local bar.\n2023-04-01: The user is looking forward to discovering new artists and enjoying live music in a more low-key setting.",
+          "usage": {
+            "promptTokens": 3718,
+            "cachedTokens": 3584,
+            "completionTokens": 186
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "eccffc4aa739ed65bc2c0b28c0996e66cdb5b6ce463ec0e13d843bae63687dc9",
+          "reply": "2023-04-08: The user attended a Billie Eilish show in Philly.\n2023-04-08: The user attended a jazz night at a local bar on 8 April 2023.\n2023-04-08: The user is interested in checking out the jazz recommendations.\n2023-04-08: The user wants to find jazz clubs or live music venues in their area.\n2023-04-08: The user wants to check out outdoor jazz festivals and events this summer.\n2023-04-08: The user is thinking about learning to play the saxophone.\n2023-04-08: The user plans to start learning the saxophone with online lessons and YouTube tutorials.\n2023-04-08: The user will consider investing in a good quality saxophone and factor in additional costs.\n2023-04-08: The user will look into renting or buying options for a saxophone.",
+          "usage": {
+            "promptTokens": 4205,
+            "cachedTokens": 3968,
+            "completionTokens": 194
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "99f2f59114e0786d5b702e92ef5099b19054f719cf05a771776aeb157200c8f3",
+          "reply": "2023-04-15: The user has been listening to a lot of Queen lately.\n2023-04-15: The user saw Queen live with Adam Lambert at the Prudential Center in Newark, NJ with their parents.\n2023-04-15: The user is craving more of the classic rock sound.\n2023-04-15: The user is interested in discovering new artists and bands.\n2023-04-15: The user recently attended a music festival in Brooklyn that featured some of their favorite indie bands.\n2023-04-15: The user is always on the lookout for new sounds.\n2023-04-15: The user is interested in the current indie rock scene.\n2023-04-15: The user is really interested in the Panorama Music Festival in NYC.\n2023-04-15: The user wants to know more about the Panorama Music Festival's atmosphere and what to expect from the event.\n2023-04-15: The user wants tips on how to make the most out of the festival experience.",
+          "usage": {
+            "promptTokens": 3874,
+            "cachedTokens": 3712,
+            "completionTokens": 218
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 41,
+      "pack": {
+        "rendered": "- 2023-04-15: The user wants to know more about the Panorama Music Festival's atmosphere and what to expect from the event.\n- 2023-04-01: The user is thinking of checking out local music events in the user's neighborhood, such as a free outdoor concert series in the park or a jazz night at a local bar.\n- 2023-04-08: The user wants to check out outdoor jazz festivals and events this summer.\n- 2023-03-25: The user plans to check out Mt. Joy's music.\n- 2023-04-01: The user has been listening to a lot of indie music lately.\n- 2023-04-15: The user is really interested in the Panorama Music Festival in NYC.\n- 2023-03-25: The user is looking for new music recommendations and new artists to listen to.\n- 2023-03-25: The user has been thinking about attending a music festival in the future.\n- 2023-04-08: The user wants to find jazz clubs or live music venues in their area.\n- 2023-04-01: The user saw Glass Animals live at the music festival in Brooklyn and found them amazing.\n- 2023-04-15: The user recently attended a music festival in Brooklyn that featured some of their favorite indie bands.\n- 2023-04-01: The user is looking forward to discovering new artists and enjoying live music in a more low-key setting.\n- 2023-04-01: The user got back from a music festival in Brooklyn with a group of friends, featuring a lineup of the user's favorite indie bands.\n- 2023-03-25: The user would like specific recommendations for festivals featuring a mix of indie, folk, and alternative music with a laid-back atmosphere.",
+        "ids": [
+          "gpt4_d6585ce9#x0004.0008",
+          "gpt4_d6585ce9#x0002.0005",
+          "gpt4_d6585ce9#x0003.0004",
+          "gpt4_d6585ce9#x0001.0004",
+          "gpt4_d6585ce9#x0002.0000",
+          "gpt4_d6585ce9#x0004.0007",
+          "gpt4_d6585ce9#x0001.0001",
+          "gpt4_d6585ce9#x0001.0007",
+          "gpt4_d6585ce9#x0003.0003",
+          "gpt4_d6585ce9#x0002.0002",
+          "gpt4_d6585ce9#x0004.0004",
+          "gpt4_d6585ce9#x0002.0006",
+          "gpt4_d6585ce9#x0002.0001",
+          "gpt4_d6585ce9#x0001.0008"
+        ]
+      },
+      "answer": {
+        "promptSha256": "876a8981b574c99d4254917f0bc72c502817ebd59a21c040eea93ff96359e149",
+        "reply": "You went with a group of friends.",
+        "usage": {
+          "promptTokens": 476,
+          "cachedTokens": 0,
+          "completionTokens": 231
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "375d5c354d5d1622d0f04fa9f4c67c3d296d677af93c7f316e841bed2e90662d",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 192,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.001,
+      "cny": 0.0072
+    },
+    {
+      "id": "gpt4_d84a3211",
+      "coverageClass": "numeric",
+      "sessions": 4,
+      "extraction": [
+        {
+          "promptSha256": "1347ede6f67d5ac6a1fc671437fd7a443602963c6b35cc44b3d473a73aa61afe",
+          "reply": "2023-05-05: The user is planning a road trip to the mountains in June and wants their bike in good condition.\n2023-05-05: The user had their bike serviced for a tune-up on April 20th because the gears were getting stuck.\n2023-05-05: The user replaced the bike chain during the April 20th service, which cost $25.\n2023-05-05: The user had a new set of bike lights installed during the April 20th service, which cost $40.\n2023-05-05: The user has clocked 347 miles on their bike since the start of the year.\n2023-05-05: The user's goal is to reach 1000 miles by the end of summer.\n2023-05-05: The user commutes to work by bike, about 10 miles round trip daily.\n2023-05-05: The user uses a Bell Zephyr helmet for daily commutes, purchased from the local bike shop downtown on April 10th.\n2023-05-05: The user is planning a longer bike ride this weekend.",
+          "usage": {
+            "promptTokens": 3059,
+            "cachedTokens": 2816,
+            "completionTokens": 238
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "3e3699f47930392fa97c2a5ccf73d1d89c4b4877b895b153b153522fc7295af2",
+          "reply": "2023-05-05: The user is planning a road trip to the mountains in June.\n2023-05-05: The user plans to order a Saris Bones 2-Bike Trunk Rack in the week of 8 May 2023 to 14 May 2023.\n2023-05-05: The user had clocked 347 miles since the start of the year as of the week of 24 April 2023 to 30 April 2023.\n2023-05-05: The user's goal is to reach 1000 miles by the end of summer.\n2023-05-05: The user uses their bike for daily commutes to work of about 10 miles round trip.\n2023-05-05: The user recently got a new set of bike lights installed for $40.\n2023-05-05: The user is due to lubricate their bike chain on May 15th.",
+          "usage": {
+            "promptTokens": 4161,
+            "cachedTokens": 3968,
+            "completionTokens": 197
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "ebbf22de27d2ef5eab3e71df52356c478705b3ececd5ef2c26412e196c941090",
+          "reply": "2023-05-05: The user uses a specialized bike cleaner.\n2023-05-05: The user has clocked 347 miles since the start of the year, as of the week of 24 April 2023 to 30 April 2023.\n2023-05-05: The user's goal is to reach 1000 miles by the end of summer.\n2023-05-05: The user's last bike tune-up was one month before 2023-05-05.\n2023-05-05: The user bought a Bell Zephyr helmet for $120 at the local bike shop downtown.\n2023-05-05: The user had a good tune-up experience at the local bike shop downtown, with a knowledgeable and friendly mechanic.\n2023-05-05: The user plans to schedule an appointment with the local bike shop downtown for a tune-up.\n2023-05-05: The user is considering buying a Saris Bones 2-Bike Trunk Rack for their car.\n2023-05-05: The user is planning a road trip to the mountains in June.",
+          "usage": {
+            "promptTokens": 3156,
+            "cachedTokens": 2944,
+            "completionTokens": 234
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "b6ef22de2747b72c14b0160783841bd49190981ee9695317ab295732c0b54412",
+          "reply": "2023-05-05: The user is planning a road trip to the mountains in June.\n2023-05-05: The user has kept track of their bike mileage and is currently at 347 miles since the start of the year.\n2023-05-05: The user plans to order a Saris Bones 2-Bike Trunk Rack in the week of 8 May 2023 to 14 May 2023.\n2023-05-05: The user recently got a new set of bike lights installed, which were $40.\n2023-05-05: The user rides in early morning and low-light conditions.",
+          "usage": {
+            "promptTokens": 3207,
+            "cachedTokens": 3072,
+            "completionTokens": 134
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 30,
+      "pack": {
+        "rendered": "- 2023-05-05: The user has clocked 347 miles on their bike since the start of the year.\n- 2023-05-05: The user has kept track of their bike mileage and is currently at 347 miles since the start of the year.\n- 2023-05-05: The user has clocked 347 miles since the start of the year, as of the week of 24 April 2023 to 30 April 2023.\n- 2023-05-05: The user had clocked 347 miles since the start of the year as of the week of 24 April 2023 to 30 April 2023.\n- 2023-05-05: The user uses a specialized bike cleaner.\n- 2023-05-05: The user is planning a longer bike ride this weekend.\n- 2023-05-05: The user is due to lubricate their bike chain on May 15th.\n- 2023-05-05: The user recently got a new set of bike lights installed for $40.\n- 2023-05-05: The user recently got a new set of bike lights installed, which were $40.\n- 2023-05-05: The user is planning a road trip to the mountains in June and wants their bike in good condition.\n- 2023-05-05: The user replaced the bike chain during the April 20th service, which cost $25.\n- 2023-05-05: The user commutes to work by bike, about 10 miles round trip daily.\n- 2023-05-05: The user bought a Bell Zephyr helmet for $120 at the local bike shop downtown.\n- 2023-05-05: The user plans to schedule an appointment with the local bike shop downtown for a tune-up.\n- 2023-05-05: The user is considering buying a Saris Bones 2-Bike Trunk Rack for their car.\n- 2023-05-05: The user uses their bike for daily commutes to work of about 10 miles round trip.\n- 2023-05-05: The user's last bike tune-up was one month before 2023-05-05.\n- 2023-05-05: The user had their bike serviced for a tune-up on April 20th because the gears were getting stuck.\n- 2023-05-05: The user had a new set of bike lights installed during the April 20th service, which cost $40.\n- 2023-05-05: The user had a good tune-up experience at the local bike shop downtown, with a knowledgeable and friendly mechanic.\n- 2023-05-05: The user uses a Bell Zephyr helmet for daily commutes, purchased from the local bike shop downtown on April 10th.\n- 2023-05-05: The user plans to order a Saris Bones 2-Bike Trunk Rack in the week of 8 May 2023 to 14 May 2023.\n- 2023-05-05: The user plans to order a Saris Bones 2-Bike Trunk Rack in the week of 8 May 2023 to 14 May 2023.",
+        "ids": [
+          "gpt4_d84a3211#x0000.0004",
+          "gpt4_d84a3211#x0003.0001",
+          "gpt4_d84a3211#x0002.0001",
+          "gpt4_d84a3211#x0001.0002",
+          "gpt4_d84a3211#x0002.0000",
+          "gpt4_d84a3211#x0000.0008",
+          "gpt4_d84a3211#x0001.0006",
+          "gpt4_d84a3211#x0001.0005",
+          "gpt4_d84a3211#x0003.0003",
+          "gpt4_d84a3211#x0000.0000",
+          "gpt4_d84a3211#x0000.0002",
+          "gpt4_d84a3211#x0000.0006",
+          "gpt4_d84a3211#x0002.0004",
+          "gpt4_d84a3211#x0002.0006",
+          "gpt4_d84a3211#x0002.0007",
+          "gpt4_d84a3211#x0001.0004",
+          "gpt4_d84a3211#x0002.0003",
+          "gpt4_d84a3211#x0000.0001",
+          "gpt4_d84a3211#x0000.0003",
+          "gpt4_d84a3211#x0002.0005",
+          "gpt4_d84a3211#x0000.0007",
+          "gpt4_d84a3211#x0001.0001",
+          "gpt4_d84a3211#x0003.0002"
+        ]
+      },
+      "answer": {
+        "promptSha256": "1d6b86165d44bfd271868e6367a2c3079123337bb4620b4db51d7d59b7ae2b09",
+        "reply": "Based on the remembered expenses, you’ve spent **$185** on bike-related items since the start of the year:\n\n- Bell Zephyr helmet: **$120**\n- New bike lights: **$40**\n- Replacement bike chain during the April 20 service: **$25**\n\nThis excludes the planned Saris rack, which you had not yet ordered as of May 5, and any unpriced tune-up labor or bike cleaner.",
+        "usage": {
+          "promptTokens": 794,
+          "cachedTokens": 0,
+          "completionTokens": 456
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "916dc30ef2bbed398d7365130991ba73558ba910d8bb7a101f6dbf7b84a4567a",
+        "reply": "yes",
+        "usage": {
+          "promptTokens": 215,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "yes",
+      "correct": true,
+      "usd": 0.0011,
+      "cny": 0.0079
+    },
+    {
+      "id": "gpt4_e061b84f",
+      "coverageClass": "truncated",
+      "sessions": 3,
+      "extraction": [
+        {
+          "promptSha256": "e150ebde14820617e9538f6c27431a952c16ef13e04e849ef7a669b6686bbc28",
+          "reply": "2023-06-02: The user completed the Spring Sprint Triathlon on 2 June 2023, which included a 20K bike ride.\n2023-06-02: The user is looking for new bike routes and trails around the city.\n2023-06-02: The user is considering exploring the waterfront path.\n2023-06-02: The user plans to explore the waterfront path on Thursday evening, after their volleyball league game.\n2023-06-02: The user participates in a volleyball league.\n2023-06-02: The user is considering stopping by a cafe or restaurant along the waterfront to eat after their ride.\n2023-06-02: The user is thinking of trying a seafood restaurant they saw along the waterfront.\n2023-06-02: The user has been craving fish and chips after the bike ride.\n2023-06-02: The user might ask the restaurant if they have outdoor seating available so they can keep an eye on their bike while eating.",
+          "usage": {
+            "promptTokens": 2442,
+            "cachedTokens": 2304,
+            "completionTokens": 208
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "3204615d35db052a4684347de56497b8a35f7f26f89f8f3c856c537e81e4d838",
+          "reply": "2023-06-10: The user finished a 5K run with a personal best time of 27 minutes and 42 seconds at the Midsummer 5K Run.\n2023-06-10: The user is looking for new running shoes for racing.\n2023-06-10: The user tends to land midfoot when running.\n2023-06-10: The user plans to use the Nike Vaporfly Next% for speed workouts and shorter races.\n2023-06-10: The user needs a more durable shoe for regular training runs.\n2023-06-10: The user's weekly mileage is around 60-70 miles.\n2023-06-10: The user is thinking of getting the Brooks Ghost.",
+          "usage": {
+            "promptTokens": 4059,
+            "cachedTokens": 3840,
+            "completionTokens": 155
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "edfded6eb3f20515456b9269b0b3ff2c1ad2fa399d5dce18050794ae2a09b028",
+          "reply": "2023-06-17: The user participates in the company's annual charity soccer tournament on 17 June 2023.\n2023-06-17: The user is a recreational soccer player.\n2023-06-17: The user wants to improve their soccer shooting and dribbling skills.\n2023-06-17: The user is interested in nutrition for injury prevention and recovery, including foods for muscle recovery and inflammation.\n2023-06-17: The user is interested in hydration for athletes and how to stay properly hydrated during the charity soccer tournament.\n2023-06-17: The user wants to incorporate electrolytes into their hydration plan.\n2023-06-17: The user wants advice on staying focused and motivated and maintaining mental toughness during the charity soccer tournament.",
+          "usage": {
+            "promptTokens": 4701,
+            "cachedTokens": 4480,
+            "completionTokens": 159
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 23,
+      "pack": {
+        "rendered": "- 2023-06-02: The user participates in a volleyball league.\n- 2023-06-17: The user participates in the company's annual charity soccer tournament on 17 June 2023.\n- 2023-06-17: The user is interested in hydration for athletes and how to stay properly hydrated during the charity soccer tournament.\n- 2023-06-17: The user wants advice on staying focused and motivated and maintaining mental toughness during the charity soccer tournament.",
+        "ids": [
+          "gpt4_e061b84f#x0000.0004",
+          "gpt4_e061b84f#x0002.0000",
+          "gpt4_e061b84f#x0002.0004",
+          "gpt4_e061b84f#x0002.0006"
+        ]
+      },
+      "answer": {
+        "promptSha256": "3906173fc585113e8a63ac89aded36aaf38f33cef25e666cadcbcc9e87378606",
+        "reply": "From the remembered notes, I can only place two of the events: the **volleyball league on 2 June 2023** came first, followed by the **company charity soccer tournament on 17 June 2023**. The notes do not identify a third sports event, so I can’t reliably give the full three-event order.",
+        "usage": {
+          "promptTokens": 201,
+          "cachedTokens": 0,
+          "completionTokens": 604
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "616d4a16c23788a85415188a2bf234b8311334d1d8d4da87a48d9f653a060b87",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 294,
+          "cachedTokens": 128,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0009,
+      "cny": 0.0065
+    },
+    {
+      "id": "gpt4_f2262a51",
+      "coverageClass": "truncated",
+      "sessions": 3,
+      "extraction": [
+        {
+          "promptSha256": "25145f832b63f6599376ebc2a0251609c08b26e61788b73077e56de1593c49d2",
+          "reply": "2023-05-20: The user has a nasal spray prescription from Dr. Patel.\n2023-05-20: The user had a follow-up appointment with dermatologist Dr. Lee to get a biopsy on a suspicious mole on their back.\n2023-05-20: The biopsy on the user's suspicious mole was benign.\n2023-05-20: The user has chronic sinusitis and has been experiencing congestion and fatigue.\n2023-05-20: The user has been putting off getting a colonoscopy.\n2023-05-20: The user plans to ask their doctor about dietary restrictions and exercises or activities to avoid after the colonoscopy.",
+          "usage": {
+            "promptTokens": 3561,
+            "cachedTokens": 3328,
+            "completionTokens": 136
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "70468d2a9d42f92b534ef540c6845812347b51c95f2d74b0eedbd2ffa72c5fda",
+          "reply": "2023-05-21: The user has been feeling really exhausted lately.\n2023-05-21: The user recently had a UTI and was prescribed antibiotics by their primary care physician, Dr. Smith.\n2023-05-21: The user has been trying to stay hydrated and get enough sleep but is still feeling really sluggish.\n2023-05-21: The user was recently diagnosed with chronic sinusitis by an ENT specialist.\n2023-05-21: The user is still recovering from the UTI diagnosed and treated by Dr. Smith a few weeks earlier.",
+          "usage": {
+            "promptTokens": 4023,
+            "cachedTokens": 3840,
+            "completionTokens": 119
+          },
+          "band": "off_peak",
+          "calls": 1
+        },
+        {
+          "promptSha256": "dc4009bdb7c7b9fe2f935dd32cbec1e4f7df272c8c41e3cd08a957de25766950",
+          "reply": "2023-05-22: The user was diagnosed with chronic sinusitis by ENT specialist Dr. Patel.\n2023-05-22: Dr. Patel prescribed the user a nasal spray.\n2023-05-22: The user recently had a urinary tract infection and was prescribed antibiotics.\n2023-05-22: The user has been experiencing fatigue and joint pain.\n2023-05-22: The user plans to schedule a follow-up appointment with Dr. Patel to discuss how the UTI and antibiotic use might be impacting their chronic sinusitis.\n2023-05-22: The user plans to schedule a follow-up appointment with their primary care physician to discuss their fatigue and joint pain symptoms and rule out other underlying conditions.",
+          "usage": {
+            "promptTokens": 3677,
+            "cachedTokens": 3456,
+            "completionTokens": 149
+          },
+          "band": "off_peak",
+          "calls": 1
+        }
+      ],
+      "notes": 17,
+      "pack": {
+        "rendered": "- 2023-05-20: The user plans to ask their doctor about dietary restrictions and exercises or activities to avoid after the colonoscopy.",
+        "ids": [
+          "gpt4_f2262a51#x0000.0005"
+        ]
+      },
+      "answer": {
+        "promptSha256": "35d278a86d0559934abb81fe8b60c14d2344a494cab1b023b0d08fefe84468e3",
+        "reply": "I don’t have enough information from the notes to determine how many different doctors you visited. The notes only mention planning to ask “their doctor” about post-colonoscopy restrictions; they do not record a count of doctors visited.",
+        "usage": {
+          "promptTokens": 115,
+          "cachedTokens": 0,
+          "completionTokens": 241
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "judge": {
+        "promptSha256": "97a9651243687822a106a6f5e372c82b3b9b40a6686c1c21d81cb07448c6ac24",
+        "reply": "no",
+        "usage": {
+          "promptTokens": 178,
+          "cachedTokens": 0,
+          "completionTokens": 1
+        },
+        "band": "off_peak",
+        "calls": 1
+      },
+      "parsed": true,
+      "judgeVerdict": "no",
+      "correct": false,
+      "usd": 0.0006,
+      "cny": 0.0043
+    }
+  ],
+  "totals": {
+    "tasks": 22,
+    "sessions": 69,
+    "extractionCalls": 69,
+    "emptyExtractions": 0,
+    "notes": 579,
+    "packChars": 18495,
+    "calls": 113,
+    "promptTokens": 271007,
+    "cachedTokens": 246389,
+    "completionTokens": 22827,
+    "usd": 0.0181,
+    "cny": 0.1303,
+    "parsed": 22,
+    "parseFailures": 0,
+    "judged": 22,
+    "recovered": 8,
+    "recoveredByClass": {
+      "truncated": 3,
+      "unretGold": 0,
+      "unretOther": 0,
+      "numeric": 5
+    }
+  },
+  "verdicts": {
+    "ceilingRespected": true,
+    "planComplete": true,
+    "judgeComplete": true,
+    "promptsHashed": true,
+    "targetsMatched": true,
+    "parseGuard": true
+  },
+  "verdict": {
+    "outcome": "proceed",
+    "recovered": 8,
+    "gate": 8,
+    "projectedDeltaPp": 1.6
+  },
+  "limitations": [
+    "the pilot covers the 22 coverage misses of the claimed 48k arm, not the 500-task split: each recovered task projects to 0.2 pp on the split and the pilot is not an accuracy cell of its own",
+    "the treatment adds a model-extracted fact index at session granularity (one extraction call per session, notes stored as cortex memories); the read side is the claimed 48k arm unchanged: stemming, 48 hits, 48,000 characters, memory-only pack, plain answer, judge on",
+    "the projection assumes recovered tasks are net gains and no other task moves; only a full-split paired record can measure the arm",
+    "sessions whose extraction reply names no durable fact contribute no note; a task whose sessions all return none stores an empty pack",
+    "pilot stores are cortex EmbeddedMemory over CortexJournal on the in-memory storage, created fresh per build; the claimed 48k record was produced on cortex SqliteStorage",
+    "the judge is the ported official LongMemEval prompt sent to the dispatch model with thinking off at 512 tokens, not the official gpt-4o judge",
+    "cost is priced from the stored token usage at the band each reply was answered in on the committed deepseek-flash rate card with CNY at 7.2",
+    "a task dropped after a refused call is not in the ledger; extraction calls it already made are spent but not counted in the totals"
+  ]
+}

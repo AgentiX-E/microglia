@@ -14507,3 +14507,23 @@ The registered candidate-count predictions for P2 and P3 were 60-90 and 70-110; 
 66 refuted the magnitudes while the mechanism held. Replay:
 `pnpm eval:longmemeval-read-gate-relaxation -- --check --record poc-longmemeval-read-gate-relaxation-r522`.
 
+## 75. If every gold evidence session is fed, does the 22-task miss survive? (R523, paid probe)
+
+R520 fed one session per task and recovered none; R522 showed the notes never carried the answer
+token. R523 separates the two remaining explanations by feeding, for each of the 22 targets, the
+sessions its gold `answer_session_ids` names — 69 sessions over 22 tasks, 21 of which need two or
+more — and changing nothing else: same extraction prompt, same 48-hit / 48,000-character pack, same
+plain answer and judge.
+
+| condition | sessions | notes | rendered | empty packs | recovered |
+|---|---:|---:|---:|---:|---:|
+| k=1 (R520) | 22 | 193 | 49 | 7 | 0 |
+| oracle breadth (R523) | 69 | 579 | 191 | 2 | **8** |
+
+The eight recoveries are truncated 3/10 and numeric 5/10 (unretGold 0/2), paid at 113 calls and
+CNY 0.1303 against a CNY 0.6 ceiling. The condition is gold information and not a deployable arm:
+R514's selector places only 30 of the 69 gold sessions inside top-5 and covers every gold session
+of just 1 of the 8 recovered tasks, so a top-five feed would not reproduce it. Outcome
+**`breadth-confirmed`** — the write contract and the reader work when the evidence is present, and
+R524 prices the deployable selector. Replay:
+`pnpm eval:longmemeval-oracle-breadth-pilot -- --check --record poc-longmemeval-oracle-breadth-r523`.

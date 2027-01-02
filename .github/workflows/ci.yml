@@ -1773,6 +1773,7 @@ jobs:
           pnpm eval:longmemeval-selective-probe -- --check --record poc-longmemeval-selective-probe-r520
           pnpm eval:longmemeval-read-loss-anatomy -- --check --record poc-longmemeval-read-loss-anatomy-r521
           pnpm eval:longmemeval-read-gate-relaxation -- --check --record poc-longmemeval-read-gate-relaxation-r522
+          pnpm eval:longmemeval-oracle-breadth-pilot -- --check --record poc-longmemeval-oracle-breadth-r523
           pnpm eval:longmemeval-residual-ledger -- --check --record poc-longmemeval-residual-ledger-r502
           pnpm eval:longmemeval-rehearsal-pair -- --check --record poc-longmemeval-rehearsal-pair-r503
           pnpm eval:longmemeval-submission -- --check --record poc-longmemeval-submission-r490
