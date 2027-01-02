@@ -1,0 +1,144 @@
+name: memory-query-expansion-pilot
+
+# R524: a 22-task paid selection probe. One model call per coverage miss rewrites the question into
+# search terms; the same deterministic ranker then scores the same haystack under three conditions
+# (base lexical, idf-weighted expansion, unweighted expansion). No extraction, pack or judge call
+# is made: the instrument is the rank of each gold evidence session.
+#
+# Spend is bounded twice before every call: 30 HTTP attempts and CNY 0.05 at peak rates, with
+# off-peak dispatch via `not_before` + `eval:wait-band`. The replay rebuilds every derived field
+# from the stored replies and the released LongMemEval-S split before the record is uploaded.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Model id on the committed rate card'
+        required: false
+        default: 'deepseek-flash'
+      ceiling_calls:
+        description: 'Pre-registered HTTP-attempt ceiling (one expansion call per target = 22)'
+        required: false
+        default: '30'
+      ceiling_cny:
+        description: 'Pre-registered CNY ceiling; a call whose peak-rate bound would overshoot it is refused'
+        required: false
+        default: '0.05'
+      deadline_min:
+        description: 'Wall-clock limit in minutes passed to the client as a deadline'
+        required: false
+        default: '30'
+      not_before:
+        description: 'Off-peak window to wait for, HH:MM UTC; empty runs immediately'
+        required: false
+        default: ''
+      record:
+        description: 'Record name written under eval/results and uploaded'
+        required: false
+        default: 'poc-longmemeval-query-expansion-r524'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: memory query-expansion probe - paid dispatch under ceiling
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Require the provider key before the first call
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
+            echo "::error::DEEPSEEK_API_KEY is not configured for this repository"
+            exit 10
+          fi
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Say which band the dispatch was sent in
+        run: pnpm --silent eval:band
+
+      - name: Wait for the named off-peak window
+        id: wait
+        if: ${{ github.event.inputs.not_before != '' }}
+        env:
+          NOT_BEFORE: ${{ github.event.inputs.not_before }}
+        run: pnpm --silent eval:wait-band
+
+      - name: Require a deadline the job can honour
+        id: deadline
+        env:
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          WAIT_MIN: ${{ steps.wait.outputs.wait_min || '0' }}
+        run: |
+          set -euo pipefail
+          if [ "$DEADLINE_MIN" -gt 90 ]; then
+            echo "::error::deadline_min ${DEADLINE_MIN} cannot fit the job: the job limit is 120 minutes"
+            exit 1
+          fi
+          total=$((WAIT_MIN + DEADLINE_MIN + 25))
+          if [ "$total" -gt 120 ]; then
+            echo "::error::a wait of ${WAIT_MIN} minutes plus a deadline of ${DEADLINE_MIN} minutes plus 25 minutes of headroom exceeds the 120-minute job limit"
+            exit 1
+          fi
+          echo "timeout=$total" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare the released LongMemEval-S fixture
+        run: |
+          set -euo pipefail
+          pnpm eval:lane-full-fixtures -- --lanes longmemeval-s --out-dir "$RUNNER_TEMP/full-fixtures"
+
+      - name: Dispatch under the pre-registered ceiling
+        timeout-minutes: ${{ fromJSON(steps.deadline.outputs.timeout) }}
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          MODEL: ${{ github.event.inputs.model }}
+          CEILING_CALLS: ${{ github.event.inputs.ceiling_calls }}
+          CEILING_CNY: ${{ github.event.inputs.ceiling_cny }}
+          DEADLINE_MIN: ${{ github.event.inputs.deadline_min }}
+          RECORD: ${{ github.event.inputs.record }}
+          NODE_OPTIONS: --max-old-space-size=10240
+        run: |
+          set -euo pipefail
+          pnpm eval:longmemeval-query-expansion -- \
+            --write \
+            --record "$RECORD" \
+            --full "$RUNNER_TEMP/full-fixtures/longmemeval-full.json" \
+            --model "$MODEL" \
+            --ceiling-calls "$CEILING_CALLS" \
+            --ceiling-cny "$CEILING_CNY" \
+            --deadline-min "$DEADLINE_MIN"
+
+      - name: Replay the record from its stored replies
+        env:
+          RECORD: ${{ github.event.inputs.record }}
+          NODE_OPTIONS: --max-old-space-size=10240
+        run: |
+          set -euo pipefail
+          pnpm eval:longmemeval-query-expansion -- \
+            --check \
+            --record "$RECORD" \
+            --full "$RUNNER_TEMP/full-fixtures/longmemeval-full.json"
+
+      - name: Upload the probe record
+        uses: actions/upload-artifact@v4
+        with:
+          name: memory-query-expansion-probe
+          path: eval/results/${{ github.event.inputs.record }}.json
