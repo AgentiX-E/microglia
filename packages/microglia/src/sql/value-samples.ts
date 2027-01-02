@@ -56,6 +56,108 @@ export function renderValue(value: unknown): string {
   return `'${cut.replaceAll("'", "''")}'`;
 }
 
+function isSpaceChar(char: string | undefined): boolean {
+  return char !== undefined && char.trim() === '';
+}
+
+function isIdentifierStart(char: string): boolean {
+  return (char >= 'A' && char <= 'Z') || (char >= 'a' && char <= 'z') || char === '_';
+}
+
+function isIdentifierPart(char: string): boolean {
+  return isIdentifierStart(char) || (char >= '0' && char <= '9');
+}
+
+function splitCreateTables(ddl: string): readonly string[] {
+  const lower = ddl.toLowerCase();
+  const parts: string[] = [];
+  let from = 0;
+  let cursor = 0;
+  while (cursor < ddl.length) {
+    const hit = lower.indexOf('create', cursor);
+    if (hit < 0) break;
+    let j = hit + 6;
+    if (!isSpaceChar(ddl[j])) {
+      cursor = hit + 1;
+      continue;
+    }
+    while (isSpaceChar(ddl[j])) j += 1;
+    if (lower.slice(j, j + 5) !== 'table') {
+      cursor = hit + 1;
+      continue;
+    }
+    if (hit > from) parts.push(ddl.slice(from, hit));
+    from = hit;
+    cursor = hit + 1;
+  }
+  parts.push(ddl.slice(from));
+  return parts.filter((part) => part.trim() !== '');
+}
+
+function consumeKeyword(text: string, at: number, word: string): number | undefined {
+  if (text.slice(at, at + word.length).toLowerCase() !== word) return undefined;
+  let j = at + word.length;
+  if (!isSpaceChar(text[j])) return undefined;
+  while (isSpaceChar(text[j])) j += 1;
+  return j;
+}
+
+function tableNameAt(text: string, at: number): string | undefined {
+  const first = text[at];
+  if (first === undefined) return undefined;
+  if (first === '"' || first === "'" || first === '`' || first === '[') {
+    const close = first === '[' ? ']' : first;
+    let j = at + 1;
+    const start = j;
+    while (j < text.length) {
+      const char = text[j]!;
+      if (char === '"' || char === "'" || char === '`' || char === ']') break;
+      j += 1;
+    }
+    return j > start && j < text.length && text[j] === close ? text.slice(start, j) : undefined;
+  }
+  if (!isIdentifierStart(first)) return undefined;
+  let j = at + 1;
+  while (j < text.length && isIdentifierPart(text[j]!)) j += 1;
+  return text.slice(at, j);
+}
+
+function tableNameOf(part: string): string | undefined {
+  const lower = part.toLowerCase();
+  let cursor = 0;
+  for (;;) {
+    const hit = lower.indexOf('create', cursor);
+    if (hit < 0) return undefined;
+    let j = hit + 6;
+    if (!isSpaceChar(part[j])) {
+      cursor = hit + 1;
+      continue;
+    }
+    while (isSpaceChar(part[j])) j += 1;
+    if (lower.slice(j, j + 5) !== 'table') {
+      cursor = hit + 1;
+      continue;
+    }
+    j += 5;
+    if (!isSpaceChar(part[j])) {
+      cursor = hit + 1;
+      continue;
+    }
+    while (isSpaceChar(part[j])) j += 1;
+    const afterIf = consumeKeyword(part, j, 'if');
+    if (afterIf !== undefined) {
+      const afterNot = consumeKeyword(part, afterIf, 'not');
+      if (afterNot !== undefined) {
+        const afterExists = consumeKeyword(part, afterNot, 'exists');
+        if (afterExists !== undefined) j = afterExists;
+      }
+    }
+    const name = tableNameAt(part, j);
+    if (name !== undefined) return name;
+    cursor = hit + 1;
+  }
+}
+
 /**
  * The same schema, with each table's columns annotated with a few values.
  *
@@ -64,17 +166,13 @@ export function renderValue(value: unknown): string {
  * database would accept. A table whose columns could not be sampled is left exactly as it was.
  */
 export function schemaWithValues(ddl: string, tableValues: TableValues): string {
-  const parts = ddl.split(/(?=CREATE\s+TABLE)/i).filter((part) => part.trim() !== '');
+  const parts = splitCreateTables(ddl);
   if (parts.length === 0) return ddl;
   const annotated = parts.map((part) => {
-    const match =
-      /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:(["'`[])([^"'`\]]+)\1|([A-Za-z_][A-Za-z_0-9]*))/i.exec(
-        part,
-      );
+    const table = tableNameOf(part);
     // Quoted first, because SQLite writes `CREATE TABLE "my table"` for any name that needs quoting
     // and the unquoted pattern would read that table as `my` — silently sampling a table that does
     // not exist and leaving the real one unannotated.
-    const table = match?.[2] ?? match?.[3];
     if (table === undefined) return part;
     const samples = tableValues(table)
       .filter((sample) => sample.values.length > 0)
@@ -84,8 +182,6 @@ export function schemaWithValues(ddl: string, tableValues: TableValues): string 
     // The trailing whitespace is put back where it was, so a table that gained an annotation is the
     // only table whose text changed. Joining with a newline instead would add a blank line between
     // every pair of tables and make the arm differ from `none` everywhere.
-    // `trimEnd` rather than a trailing-whitespace regex: the regex always matches, so its result
-    // would either need a fallback that can never run or an assertion the compiler cannot check.
     const body = part.trimEnd();
     return `${body}\n-- values: ${hint}${part.slice(body.length)}`;
   });

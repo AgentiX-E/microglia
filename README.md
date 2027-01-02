@@ -870,7 +870,7 @@ format is. What the round did produce is the best level this lane has read — *
 that runs 80 to 93, so the effect is quoted as +14 to +28 pp. R182 puts the format operation into the 197-character
 slot R180 measured dead, at the same 551 characters, and predicts `refused_actions` below 5 per `put` game.
 
-### Where the scenario actually is: 1,956 lines, 7 modules, and a gate for the rest
+### Where the scenario actually is: 2,055 lines, 7 modules, and a gate for the rest
 
 The library claims it is scenario-agnostic. That claim has been made in a paragraph since its first
 iteration, measured once by hand, and never recomputed — which is the shape of every number that quietly
@@ -879,12 +879,12 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 
 | layer | production modules | lines | modules that name a scenario |
 |---|---|---|---|
-| `protocol` | 25 | 7,938 | **0** |
+| `protocol` | 25 | 8,027 | **0** |
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
-| `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 369 | 175,175 | 63, each with a written reason |
-| `browser` | 2 | 280 | 0 |
+| `sql` (the adapter) | 7 | **2,055** | 5 |
+| `eval` | 369 | 175,510 | 63, each with a written reason |
+| `browser` | 2 | 286 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
 
@@ -896,7 +896,7 @@ re-exported it.
 
 **The adapter is 0.9% of the production tree and none of it is in the core.** `core` names no
 database in code — every occurrence of `sql` in it is inside a test, where a scope string is free text —
-and the text-to-SQL surface is **1,956 lines in 7 modules** that execute, guard, differ, link and
+and the text-to-SQL surface is **2,055 lines in 7 modules** that execute, guard, differ, link and
 render SQL. The 67 modules that keep a scenario word outside the adapter each carry a reason in the
 source, from *the dataset loader* to *the lane that has not been split yet*, and the gate fails if a
 68th arrives without one. That count rose from 25 to 34 in the merge that collapsed six packages into

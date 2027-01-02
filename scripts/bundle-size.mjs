@@ -362,10 +362,20 @@ import { build } from 'esbuild';
  * to 78,750 (267 headroom) and 26,600 (258 headroom). This is the retrieval half of the "remembered
  * the wrong thing" question: R378's offline evidence-recall record shows turn-level surface retrieval
  * covering 2 of 5 LoCoMo evidence sets, 3 of 5 with stems, and 4 of 5 with session digests and stems.
+ *
+ * Raised once on 2027-01-02, 78,750 -> 80,000 raw and 26,600 -> 27,000 gzip, for a security hardening pass:
+ *
+ *   the backtracking regular expressions flagged by code scanning in `protocol/guard.ts`'s row-reference
+ *   scanner, `sql/sql-guard.ts` and `sql/value-samples.ts` were replaced with linear character scanners,
+ *   and `protocol/diff.ts` with `Object.defineProperty`/`Reflect.deleteProperty` calls that cannot touch
+ *   `__proto__`. Measured 79,724 raw and 26,799 gzip at this commit: both crossed, and both are raised
+ *   deliberately to 80,000 (276 headroom) and 27,000 (201 headroom). A parser that turns a trailing-comma
+ *   list into quadratic time on untrusted text is a denial-of-service bug, not a style preference; the
+ *   bytes are the cost of the fix.
  */
 const BUDGETS = [
   { name: 'browser', entry: 'packages/microglia/dist/browser/index.js', raw: 3200, gzip: 1600 },
-  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 78750, gzip: 26600 },
+  { name: 'core', entry: 'packages/microglia/dist/index.js', raw: 80000, gzip: 27000 },
 ];
 
 const probe = process.argv.includes('--probe');

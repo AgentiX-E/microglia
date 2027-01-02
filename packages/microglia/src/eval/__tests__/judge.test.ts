@@ -91,6 +91,10 @@ describe('parseJudgeReply', () => {
     expect(parseJudgeReply('I think it is fine.').stated).toBe('unparsed');
   });
 
+  it('skips a labelled line without a colon or without a value', () => {
+    expect(parseJudgeReply('VERDICT CORRECT\nVERDICT:\nVERDICT: CORRECT').stated).toBe('correct');
+  });
+
   it('tolerates case and surrounding whitespace', () => {
     expect(parseJudgeReply('  verdict :  correct  \n  reason :  ok ').correct).toBe(true);
     expect(parseJudgeReply('Reason: ok\nVERDICT: incorrect').correct).toBe(false);

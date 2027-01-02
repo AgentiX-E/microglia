@@ -75,6 +75,12 @@ describe('the grammar a writer is held to', () => {
     expect(parseAssertions('- column:`County`\n* value: "CA"\n+ rows: 1')).toEqual(ASSERTIONS);
   });
 
+  it('strips list markers that the body itself carries', () => {
+    expect(parseAssertions('column:- `County`\nvalue: * CA\nrows: + 1')).toEqual(ASSERTIONS);
+    expect(parseAssertions('column-x:County')).toEqual(NO_ASSERTIONS);
+    expect(parseAssertions('column :  County')).toEqual({ ...NO_ASSERTIONS, columns: ['County'] });
+  });
+
   it('is case-insensitive about the kind and keeps the value as written', () => {
     expect(parseAssertions('COLUMN:County')).toEqual({ ...NO_ASSERTIONS, columns: ['County'] });
   });

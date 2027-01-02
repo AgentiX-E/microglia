@@ -417,6 +417,18 @@ describe('memory-locomo-premise-gate module', () => {
       { speaker: 'Melanie', text: 'unrelated' },
     ]);
     expect(locomoPackTurns('no turns here')).toEqual([]);
+    expect(
+      locomoPackTurns(
+        '[D @ 1:00 pm on 8 May, 2023] A: x [D1 @ 1:00 pm on 8 May, 2023] B: x ' +
+          '[D1: @ 1:00 pm on 8 May, 2023] C: x [D1:1 @ ] D: x ' +
+          '[D1:2 @ 1:00 pm on 8 May, 2023]: empty speaker [D1:3 @ 1:00 pm on 8 May, 2023]   : ' +
+          'whitespace speaker [D1:4 @ 1:00 pm on 8 May, 2023] Caroline: ok ' +
+          '[D1:5 @ 1:00 pm on 8 May, 2023]',
+      ),
+    ).toEqual([
+      { speaker: '', text: 'whitespace speaker ' },
+      { speaker: 'Caroline', text: 'ok [D1:5 @ 1:00 pm on 8 May, 2023]' },
+    ]);
   });
 
   it('measures support, grounding, attribution and abstention features on one pack', () => {

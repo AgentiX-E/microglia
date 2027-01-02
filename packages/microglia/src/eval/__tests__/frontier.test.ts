@@ -40,6 +40,10 @@ describe('the shape of an annotation', () => {
     ]);
   });
 
+  it('ignores near-miss shapes instead of inventing a mapping', () => {
+    expect(bridgesOf('alpha refers beyond; beta refers toX; gamma meansy; delta meane value')).toEqual([]);
+  });
+
   it('reads `refers to` before `=`, because one block mixes the two', () => {
     expect(bridgesOf('alpha and beta refers to X = Y')).toEqual([{ key: 'alpha and beta', value: 'X = Y' }]);
   });

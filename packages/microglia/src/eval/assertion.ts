@@ -75,11 +75,22 @@ export function assertAnything(assertions: Assertions): boolean {
  * match assertions the writer did not make, and every match it invented would be counted as
  * agreement.
  */
+function isWhitespace(char: string | undefined): boolean {
+  return char !== undefined && char.trim() === '';
+}
+
 function bare(value: string): string {
   let text = value.trim();
-  text = text.replace(/^[-*+]\s+/, '');
-  text = text.replace(/^`+|`+$/g, '');
-  text = text.trim();
+  if (text.length > 0 && (text[0] === '-' || text[0] === '*' || text[0] === '+') && isWhitespace(text[1])) {
+    let start = 1;
+    while (isWhitespace(text[start])) start += 1;
+    text = text.slice(start);
+  }
+  let start = 0;
+  while (start < text.length && text.charCodeAt(start) === 96) start += 1;
+  let end = text.length;
+  while (end > start && text.charCodeAt(end - 1) === 96) end -= 1;
+  text = text.slice(start, end).trim();
   if (text.length >= 2) {
     const first = text[0];
     const last = text[text.length - 1];
@@ -88,6 +99,26 @@ function bare(value: string): string {
     }
   }
   return text;
+}
+
+type AssertionLine = { readonly kind: 'column' | 'value' | 'rows'; readonly body: string };
+
+function parseAssertionLine(line: string): AssertionLine | undefined {
+  let text = line.trimStart();
+  if (text.length > 0 && (text[0] === '-' || text[0] === '*' || text[0] === '+') && isWhitespace(text[1])) {
+    let start = 1;
+    while (isWhitespace(text[start])) start += 1;
+    text = text.slice(start);
+  }
+  for (const kind of ['column', 'value', 'rows'] as const) {
+    if (text.slice(0, kind.length).toLowerCase() !== kind) continue;
+    let index = kind.length;
+    while (isWhitespace(text[index])) index += 1;
+    if (text[index] !== ':') continue;
+    const body = text.slice(index + 1).trim();
+    return { kind, body };
+  }
+  return undefined;
 }
 
 /**
@@ -104,10 +135,10 @@ export function parseAssertions(raw: string): Assertions {
   const values: string[] = [];
   const rows: number[] = [];
   for (const line of raw.split(/\r?\n/)) {
-    const match = /^\s*(?:[-*+]\s+)?(column|value|rows)\s*:\s*(.+?)\s*$/i.exec(line);
-    if (match === null) continue;
-    const kind = (match[1] as string).toLowerCase() as AssertionKind;
-    const text = bare(match[2] as string);
+    const parsed = parseAssertionLine(line);
+    if (parsed === undefined) continue;
+    const kind: AssertionKind = parsed.kind;
+    const text = bare(parsed.body);
     if (text === '') continue;
     if (kind === 'column') {
       if (columns.length < MAX_ASSERTIONS_PER_KIND && !columns.includes(text)) columns.push(text);

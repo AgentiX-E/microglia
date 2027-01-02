@@ -155,6 +155,18 @@ describe('memory-validity-interval-gate module', () => {
     expect(turns[0]!.text).toContain('my favourite colour is blue');
     expect(turns[0]!.timestamp).toBeLessThan(turns[1]!.timestamp);
     expect(validityNotes('no markers', 'locomo10')).toEqual([]);
+    const malformed = locomoPack([
+      '[D @ 1:56 pm on 8 May, 2023] A: x',
+      '[D1 @ 1:56 pm on 8 May, 2023] B: x',
+      '[D1: @ 1:56 pm on 8 May, 2023] C: x',
+      '[D1:1 @ ] D: x',
+      '[D1:2 @ 1:56 pm on 8 May, 2023] Caroline: my favourite colour is blue',
+      '[D1:3 @ 1:56 pm on 8 May, 2023]',
+    ]);
+    const malformedTurns = validityNotes(malformed, 'locomo10');
+    expect(malformedTurns).toHaveLength(2);
+    expect(malformedTurns[0]!.text).toContain('my favourite colour is blue');
+    expect(validityNotes('[D1:4 @ 1:56 pm on 8 May, 2023 no close', 'locomo10')).toEqual([]);
   });
 
   it('removes participant names from question terms and keeps one term for short questions', () => {

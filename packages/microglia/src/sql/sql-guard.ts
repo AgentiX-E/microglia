@@ -149,7 +149,10 @@ export class BoundedSql {
   async run(dbPath: string, sql: string): Promise<StatementResult> {
     if (this.#closed) throw new Error('BoundedSql is closed');
     const started = performance.now();
-    const body = sql.trim().replace(/;+\s*$/, '');
+    const trimmed = sql.trim();
+    let end = trimmed.length;
+    while (end > 0 && trimmed.charCodeAt(end - 1) === 59) end -= 1;
+    const body = trimmed.slice(0, end);
     if (body === '') {
       // An empty statement never reaches a child: it is a parse failure the lane counts, and paying
       // a process spawn to learn that would make every refused prediction cost 20 ms.

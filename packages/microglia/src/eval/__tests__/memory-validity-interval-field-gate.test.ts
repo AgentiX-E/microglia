@@ -139,6 +139,27 @@ describe('memory-validity-interval-field-gate module', () => {
     expect(stripValidityAnnotations(result.annotated)).toBe(rendered);
   });
 
+  it('ignores malformed LoCoMo markers while annotating valid slices', () => {
+    const rendered =
+      '[D @ 1:14 pm on 8 May, 2023] A: x\n' +
+      '[D1 @ 1:14 pm on 8 May, 2023] B: x\n' +
+      '[D1: @ 1:14 pm on 8 May, 2023] C: x\n' +
+      '[D1:1 @ ] D: x\n' +
+      '[D1:2 @ 1:14 pm on 8 May, 2023] Caroline: charity race was blue\n' +
+      '[D1:3 @ 1:14 pm on 8 May, 2023]\n' +
+      '[D1:4 @ 1:14 pm on 8 May, 2023 no close';
+    const result = validityFieldAnnotatedPack(
+      rendered,
+      'locomo10',
+      'What did Caroline say about her charity race?',
+      ['Caroline', 'Melanie'],
+      VALIDITY_FIELD_CONFIG,
+    );
+    expect(result.matchingNotes).toBe(1);
+    expect(result.annotated).toContain('[valid_from=2023-05-08T13:14Z,valid_to=open]');
+    expect(stripValidityAnnotations(result.annotated)).toBe(rendered);
+  });
+
   it('annotates LoCoMo note slices, supports the one-term fallback and skips bad markers', () => {
     const rendered =
       '- [D1:1 @ 1:14 pm on 8 May, 2023] Caroline: I ran a charity race\n' +

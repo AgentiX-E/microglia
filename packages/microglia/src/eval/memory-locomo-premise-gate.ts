@@ -509,17 +509,66 @@ export type LocomoPackTurn = {
   readonly text: string;
 };
 
-const TURN_MARKER = /\[D\d+:\d+ @ [^\]]+\]\s*([^:]+):\s*/g;
+const WHITESPACE = /\s/;
+
+function digitEnd(text: string, from: number): number {
+  let index = from;
+  while (text.charCodeAt(index) >= 48 && text.charCodeAt(index) <= 57) index += 1;
+  return index;
+}
+
+/** End of one `[D<session>:<turn> @ <timestamp>]` marker opening at `open`, or -1. */
+function markerEndAt(text: string, open: number): number {
+  const colon = digitEnd(text, open + 2);
+  if (colon === open + 2 || text.charCodeAt(colon) !== 58) return -1;
+  const turnEnd = digitEnd(text, colon + 1);
+  if (turnEnd === colon + 1 || !text.startsWith(' @ ', turnEnd)) return -1;
+  const contentStart = turnEnd + 3;
+  const close = text.indexOf(']', contentStart);
+  if (close <= contentStart) return -1;
+  return close + 1;
+}
 
 /** Split a rendered LoCoMo pack into its `[D#:# @ ...] speaker: text` turns. */
 export function locomoPackTurns(rendered: string): readonly LocomoPackTurn[] {
-  const markers = [...rendered.matchAll(TURN_MARKER)];
+  const entries: Array<{ readonly start: number; readonly turnStart: number; readonly speaker: string }> = [];
+  let cursor = 0;
+  while (cursor < rendered.length) {
+    const open = rendered.indexOf('[D', cursor);
+    if (open < 0) break;
+    const markerEnd = markerEndAt(rendered, open);
+    if (markerEnd < 0) {
+      cursor = open + 1;
+      continue;
+    }
+    let index = markerEnd;
+    while (WHITESPACE.test(rendered.charAt(index))) index += 1;
+    const speakerStart = index;
+    while (index < rendered.length && rendered.charCodeAt(index) !== 58) index += 1;
+    if (index >= rendered.length) {
+      cursor = open + 1;
+      continue;
+    }
+    let speaker: string;
+    if (index === speakerStart) {
+      if (speakerStart === markerEnd) {
+        cursor = open + 1;
+        continue;
+      }
+      speaker = '';
+    } else {
+      speaker = rendered.slice(speakerStart, index).trim();
+    }
+    index += 1;
+    while (WHITESPACE.test(rendered.charAt(index))) index += 1;
+    entries.push({ start: open, turnStart: index, speaker });
+    cursor = index;
+  }
   const turns: LocomoPackTurn[] = [];
-  for (const [index, marker] of markers.entries()) {
-    const start = marker.index! + marker[0].length;
-    const next = markers[index + 1];
-    const end = next === undefined ? rendered.length : next.index!;
-    turns.push({ speaker: marker[1]!.trim(), text: rendered.slice(start, end) });
+  for (const [index, entry] of entries.entries()) {
+    const next = entries[index + 1];
+    const end = next === undefined ? rendered.length : next.start;
+    turns.push({ speaker: entry.speaker, text: rendered.slice(entry.turnStart, end) });
   }
   return turns;
 }

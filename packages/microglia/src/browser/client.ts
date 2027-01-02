@@ -40,13 +40,19 @@ export type SendResult = {
 
 let counter = 0;
 
+function trimTrailingSlashes(text: string): string {
+  let end = text.length;
+  while (end > 0 && text.charCodeAt(end - 1) === 47) end -= 1;
+  return text.slice(0, end);
+}
+
 export class MicrogliaClient {
   private readonly base: string;
   private readonly call: typeof fetch;
   private readonly outbox: Outbox;
 
   public constructor(private readonly options: ClientOptions) {
-    this.base = options.endpoint.replace(/\/+$/, '');
+    this.base = trimTrailingSlashes(options.endpoint);
     this.call = options.fetch ?? fetch;
     this.outbox = options.outbox ?? memoryOutbox();
   }

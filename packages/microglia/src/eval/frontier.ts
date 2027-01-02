@@ -64,11 +64,49 @@ export type Bridge = {
  * `means` because the annotations mix them within one block, and the first shape a segment matches
  * is the one that segment is read as.
  */
-const SHAPES: readonly RegExp[] = [
-  /^(.*?)\s+refers?\s+to\s+(.*)$/i,
-  /^(.*?)\s*=\s*(.*)$/i,
-  /^(.*?)\s+means?\s+(.*)$/i,
-];
+function isSpaceChar(char: string | undefined): boolean {
+  return char !== undefined && char.trim() === '';
+}
+
+function splitRefersTo(text: string): Bridge | undefined {
+  const lower = text.toLowerCase();
+  for (let index = 1; index < text.length; index += 1) {
+    if (!lower.startsWith('refer', index) || !isSpaceChar(text[index - 1])) continue;
+    let cursor = index + 5;
+    if (text[cursor] === 's' || text[cursor] === 'S') cursor += 1;
+    if (!isSpaceChar(text[cursor])) continue;
+    while (isSpaceChar(text[cursor])) cursor += 1;
+    if (!lower.startsWith('to', cursor)) continue;
+    cursor += 2;
+    if (!isSpaceChar(text[cursor])) continue;
+    while (isSpaceChar(text[cursor])) cursor += 1;
+    return { key: text.slice(0, index).trim(), value: text.slice(cursor).trim() };
+  }
+  return undefined;
+}
+
+function splitEquals(text: string): Bridge | undefined {
+  const at = text.indexOf('=');
+  if (at < 0) return undefined;
+  return { key: text.slice(0, at).trim(), value: text.slice(at + 1).trim() };
+}
+
+function splitMeans(text: string): Bridge | undefined {
+  const lower = text.toLowerCase();
+  for (let index = 1; index < text.length; index += 1) {
+    if (!lower.startsWith('mean', index) || !isSpaceChar(text[index - 1])) continue;
+    let cursor = index + 4;
+    if (text[cursor] === 's' || text[cursor] === 'S') cursor += 1;
+    if (!isSpaceChar(text[cursor])) continue;
+    while (isSpaceChar(text[cursor])) cursor += 1;
+    return { key: text.slice(0, index).trim(), value: text.slice(cursor).trim() };
+  }
+  return undefined;
+}
+
+function bridgeShapeOf(text: string): Bridge | undefined {
+  return splitRefersTo(text) ?? splitEquals(text) ?? splitMeans(text);
+}
 
 /** A key shorter than this is a word fragment rather than a phrase a question could contain. */
 const MIN_KEY = 3;
@@ -90,15 +128,10 @@ export function bridgesOf(evidence: string | undefined): readonly Bridge[] {
   for (const segment of evidence.split(/[;\n]/)) {
     const text = segment.trim();
     if (text === '') continue;
-    for (const shape of SHAPES) {
-      const match = shape.exec(text);
-      if (match === null) continue;
-      const key = (match[1] as string).trim();
-      const value = (match[2] as string).trim();
-      if (key.length < MIN_KEY || value.length < MIN_VALUE) break;
-      bridges.push({ key, value });
-      break;
-    }
+    const shape = bridgeShapeOf(text);
+    if (shape === undefined) continue;
+    if (shape.key.length < MIN_KEY || shape.value.length < MIN_VALUE) continue;
+    bridges.push(shape);
   }
   return bridges;
 }

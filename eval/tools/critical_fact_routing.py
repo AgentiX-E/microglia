@@ -611,7 +611,7 @@ def main(argv: list[str] | None = None) -> int:
             manifest = build(load_json(args.fixture, "fixture"))
             if args.write:
                 args.manifest.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
-            print(json.dumps(manifest, indent=2, ensure_ascii=False))
+            print(f"built {len(manifest['cases'])} cases (use --write to emit the manifest)")
             return 0
         if args.check:
             check(load_json(args.manifest, "manifest"))

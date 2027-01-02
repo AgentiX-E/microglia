@@ -109,6 +109,29 @@ describe('what the guard still redacts', () => {
     expect(result.text).toContain('[phone]');
     expect(result.count).toBe(1);
   });
+
+  it('keeps reference values at every delimiter and after newline-bearing whitespace', () => {
+    for (const suffix of [';', ')', ']', '}', '\n', ' \n']) {
+      const statement = `f(product_id=${PRODUCT_ID}${suffix}`;
+      expect(redact(statement).text).toBe(statement);
+    }
+    expect(redact(`product_id='${PRODUCT_ID}'`).text).toBe(`product_id='${PRODUCT_ID}'`);
+    expect(redact(`item_ids=["${PRODUCT_ID}",]`).text).toBe(`item_ids=["${PRODUCT_ID}",]`);
+    expect(redact(`item_ids=[ "${PRODUCT_ID}" , "${OTHER_ID}" ]`).text).toBe(
+      `item_ids=[ "${PRODUCT_ID}" , "${OTHER_ID}" ]`,
+    );
+  });
+
+  it('falls back to the ordinary rules when a reference shape is malformed', () => {
+    expect(redact(`product_id=["${PRODUCT_ID}"`).text).toBe(`product_id=["[phone]"`);
+    expect(redact(`product_id=["abc"]`).text).toBe('product_id=["abc"]');
+    expect(redact(`product_id=['${PRODUCT_ID}']`).text).toBe(`product_id=['[phone]']`);
+    expect(redact(`product_id 7363354090`).text).toBe('product_id [phone]');
+    expect(redact(`product_id=abc`).text).toBe('product_id=abc');
+    expect(redact(`1product_id=${PRODUCT_ID}`).text).toBe('1product_id=[phone]');
+    expect(redact(`product_id=${PRODUCT_ID} \nx`).text).toBe(`product_id=${PRODUCT_ID} \nx`);
+    expect(redact(`product_id=${PRODUCT_ID} x`).text).toBe('product_id=[phone] x');
+  });
 });
 
 describe('redactJson carries the key', () => {

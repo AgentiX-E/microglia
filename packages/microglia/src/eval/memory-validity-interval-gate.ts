@@ -57,7 +57,43 @@ export const VALIDITY_INTERVAL_LIMITATIONS: readonly string[] = [
 ];
 
 const SHA256 = /^[0-9a-f]{64}$/;
-const LOCOMO_MARKER = /\[D\d+:\d+ @ [^\]]+\]/g;
+function digitEnd(text: string, from: number): number {
+  let index = from;
+  while (text.charCodeAt(index) >= 48 && text.charCodeAt(index) <= 57) index += 1;
+  return index;
+}
+
+type LocomoMarkerSpan = { readonly start: number; readonly end: number };
+
+/** `[D<session>:<turn> @ <timestamp>]` spans, scanned linearly to avoid nested-quantifier backtracking. */
+function locomoMarkerSpans(text: string): readonly LocomoMarkerSpan[] {
+  const spans: LocomoMarkerSpan[] = [];
+  let cursor = 0;
+  while (cursor < text.length) {
+    const open = text.indexOf('[D', cursor);
+    if (open < 0) break;
+    const colon = digitEnd(text, open + 2);
+    if (colon === open + 2 || text.charCodeAt(colon) !== 58) {
+      cursor = open + 1;
+      continue;
+    }
+    const turnEnd = digitEnd(text, colon + 1);
+    if (turnEnd === colon + 1 || !text.startsWith(' @ ', turnEnd)) {
+      cursor = open + 1;
+      continue;
+    }
+    const contentStart = turnEnd + 3;
+    const close = text.indexOf(']', contentStart);
+    if (close < 0) break;
+    if (close === contentStart) {
+      cursor = open + 1;
+      continue;
+    }
+    spans.push({ start: open, end: close + 1 });
+    cursor = close + 1;
+  }
+  return spans;
+}
 
 function round4(value: number): number {
   return Math.round(value * 10000) / 10000;
@@ -105,14 +141,14 @@ export function validityNotes(rendered: string, lane: ValidityIntervalLane): rea
     }
     return notes;
   }
-  const markers = [...rendered.matchAll(LOCOMO_MARKER)];
+  const markers = locomoMarkerSpans(rendered);
   const notes: ValidityNote[] = [];
   for (const [index, marker] of markers.entries()) {
-    const timestamp = lineTimestamp(`- ${marker[0]}`);
+    const timestamp = lineTimestamp(`- ${rendered.slice(marker.start, marker.end)}`);
     if (timestamp === null) continue;
-    const start = marker.index! + marker[0].length;
+    const start = marker.end;
     const next = markers[index + 1];
-    const end = next === undefined ? rendered.length : next.index!;
+    const end = next === undefined ? rendered.length : next.start;
     notes.push({ timestamp, text: rendered.slice(start, end) });
   }
   return notes;

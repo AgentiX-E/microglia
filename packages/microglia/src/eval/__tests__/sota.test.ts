@@ -143,6 +143,16 @@ describe('extractSql', () => {
     expect(extractSql('-- only a comment\n')).toBeUndefined();
   });
 
+  it('handles unclosed fences and block comments, and uppercase or underscored prefixes', () => {
+    expect(extractSql('`````')).toBeUndefined();
+    expect(extractSql('/* unclosed\nSELECT 8')).toBe('SELECT 8');
+    expect(extractSql('select')).toBe('select');
+    expect(extractSql('select1 from t')).toBeUndefined();
+    expect(extractSql('with_x')).toBeUndefined();
+    expect(extractSql('SELECT_FROM t')).toBeUndefined();
+    expect(extractSql('here\n   SELECT 9')).toBe('SELECT 9');
+  });
+
   it('keeps a statement that spans lines, and trims trailing newlines', () => {
     expect(extractSql('```sql\nSELECT a,\n  b\nFROM t;\n```\n')).toBe('SELECT a,\n  b\nFROM t');
   });

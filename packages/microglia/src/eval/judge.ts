@@ -96,8 +96,48 @@ function truncate(text: string, limit: number): string {
   return text.length <= limit ? text : `${text.slice(0, limit)}...`;
 }
 
-const VERDICT = /^\s*VERDICT\s*:\s*(CORRECT|INCORRECT|UNKNOWN)\s*$/im;
-const REASON = /^\s*REASON\s*:\s*(.+)$/im;
+function isSpaceCharacter(char: string | undefined): boolean {
+  return char !== undefined && char.trim() === '';
+}
+
+/**
+ * The remainder of the first line shaped `<label> : <value>` whose value passes `accept`.
+ *
+ * A line scanner rather than a regular expression for the reason CodeQL reported: the optional
+ * whitespace around the colon and the anchored value allowed a quadratic scan on tab-heavy input,
+ * and a scanner is also easier to read against the reply grammar the prompt states.
+ */
+function labeledValue(
+  text: string,
+  label: string,
+  accept: (value: string) => boolean,
+): string | undefined {
+  const folded = label.toLowerCase();
+  for (const line of text.split('\n')) {
+    let index = 0;
+    while (index < line.length && isSpaceCharacter(line[index])) index += 1;
+    if (line.slice(index, index + label.length).toLowerCase() !== folded) continue;
+    index += label.length;
+    while (index < line.length && isSpaceCharacter(line[index])) index += 1;
+    if (line[index] !== ':') continue;
+    const raw = line.slice(index + 1);
+    if (raw.length === 0) continue;
+    const value = raw.trim();
+    if (accept(value)) return value;
+  }
+  return undefined;
+}
+
+function verdictWord(text: string, label: string, allowed: readonly string[]): string | undefined {
+  const value = labeledValue(text, label, (candidate) =>
+    allowed.includes(candidate.toUpperCase()),
+  );
+  return value === undefined ? undefined : value.toUpperCase();
+}
+
+function reasonLine(text: string): string | undefined {
+  return labeledValue(text, 'REASON', () => true);
+}
 
 /**
  * Read the reply, and refuse to invent one.
@@ -107,8 +147,8 @@ const REASON = /^\s*REASON\s*:\s*(.+)$/im;
  * hide the failure mode behind the number the lane reports.
  */
 export function parseJudgeReply(text: string): JudgeVerdict {
-  const stated = VERDICT.exec(text)?.[1]?.toUpperCase();
-  const rationale = REASON.exec(text)?.[1]?.trim() ?? '';
+  const stated = verdictWord(text, 'VERDICT', ['CORRECT', 'INCORRECT', 'UNKNOWN']);
+  const rationale = reasonLine(text) ?? '';
   if (stated === 'CORRECT') return { correct: true, rationale, stated: 'correct' };
   if (stated === 'INCORRECT') return { correct: false, rationale, stated: 'incorrect' };
   if (stated === 'UNKNOWN') return { correct: undefined, rationale, stated: 'unknown' };
@@ -231,8 +271,6 @@ export function buildRefuterPrompt(input: RefuterInput): string {
   ].join('\n');
 }
 
-const REFUTER_VERDICT = /^\s*VERDICT\s*:\s*(UPHOLD|OVERTURN)\s*$/im;
-const DIAGNOSIS = /^\s*DIAGNOSIS\s*:\s*(NONE|GOLD_ERROR|AMBIGUOUS|COINCIDENTAL)\s*$/im;
 
 /**
  * Read the refuter's reply.
@@ -242,9 +280,10 @@ const DIAGNOSIS = /^\s*DIAGNOSIS\s*:\s*(NONE|GOLD_ERROR|AMBIGUOUS|COINCIDENTAL)\
  * parsing failure change a verdict would make the prompt's wording a scoring parameter.
  */
 export function parseRefuterReply(text: string): RefuterVerdict {
-  const stated = REFUTER_VERDICT.exec(text)?.[1]?.toUpperCase();
-  const diagnosis = (DIAGNOSIS.exec(text)?.[1]?.toUpperCase() ?? 'NONE').toLowerCase().replace('_', '-') as RefuterDiagnosis;
-  const rationale = REASON.exec(text)?.[1]?.trim() ?? text.trim().slice(0, 200);
+  const stated = verdictWord(text, 'VERDICT', ['UPHOLD', 'OVERTURN']);
+  const diagnosisWord = verdictWord(text, 'DIAGNOSIS', ['NONE', 'GOLD_ERROR', 'AMBIGUOUS', 'COINCIDENTAL']);
+  const diagnosis = (diagnosisWord ?? 'NONE').toLowerCase().replace('_', '-') as RefuterDiagnosis;
+  const rationale = reasonLine(text) ?? text.trim().slice(0, 200);
   if (stated === 'UPHOLD') return { overturned: false, diagnosis, rationale, stated: 'uphold' };
   if (stated === 'OVERTURN') return { overturned: true, diagnosis, rationale, stated: 'overturn' };
   return { overturned: undefined, diagnosis, rationale, stated: 'unparsed' };

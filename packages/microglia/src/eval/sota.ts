@@ -105,15 +105,83 @@ export function reportedSql(sql: string, spec: ConventionSpec | undefined): stri
  * that prefixes a comment has still answered, and treating that as a parse failure
  * would understate the arm.
  */
+function isSpaceCharacter(char: string | undefined): boolean {
+  return char !== undefined && char.trim() === '';
+}
+
+function isWordCharacter(char: string | undefined): boolean {
+  return (
+    char !== undefined &&
+    ((char >= 'A' && char <= 'Z') ||
+      (char >= 'a' && char <= 'z') ||
+      (char >= '0' && char <= '9') ||
+      char === '_')
+  );
+}
+
+function fencedBody(raw: string): string | undefined {
+  let start = raw.indexOf('```');
+  while (start >= 0) {
+    let cursor = start + 3;
+    if (raw.slice(cursor, cursor + 3).toLowerCase() === 'sql') cursor += 3;
+    while (isSpaceCharacter(raw[cursor])) cursor += 1;
+    const close = raw.indexOf('```', cursor);
+    if (close >= 0) return raw.slice(cursor, close);
+    start = raw.indexOf('```', start + 1);
+  }
+  return undefined;
+}
+
+function stripLeadingComments(text: string): string {
+  let cursor = 0;
+  for (;;) {
+    while (isSpaceCharacter(text[cursor])) cursor += 1;
+    if (text.startsWith('--', cursor)) {
+      const newline = text.indexOf('\n', cursor + 2);
+      if (newline < 0) break;
+      cursor = newline + 1;
+      continue;
+    }
+    if (text.startsWith('/*', cursor)) {
+      const close = text.indexOf('*/', cursor + 2);
+      if (close < 0) break;
+      cursor = close + 2;
+      continue;
+    }
+    break;
+  }
+  return text.slice(cursor);
+}
+
+function startsStatement(text: string): boolean {
+  if (text.slice(0, 6).toLowerCase() === 'select' && !isWordCharacter(text[6])) return true;
+  return text.slice(0, 4).toLowerCase() === 'with' && !isWordCharacter(text[4]);
+}
+
+function statementFromLine(text: string): string | undefined {
+  let offset = 0;
+  for (const line of text.split('\n')) {
+    let index = 0;
+    while (index < line.length && isSpaceCharacter(line[index])) index += 1;
+    if (startsStatement(line.slice(index))) return text.slice(offset + index);
+    offset += line.length + 1;
+  }
+  return undefined;
+}
+
+function trimTrailingSemicolon(text: string): string {
+  let end = text.length;
+  while (end > 0 && isSpaceCharacter(text[end - 1])) end -= 1;
+  if (end > 0 && text[end - 1] === ';') end -= 1;
+  return text.slice(0, end).trim();
+}
+
 export function extractSql(raw: string): string | undefined {
-  const fenced = /```(?:sql)?\s*([\s\S]*?)```/i.exec(raw);
-  const body = (fenced?.[1] ?? raw).trim();
+  const body = (fencedBody(raw) ?? raw).trim();
   if (body === '') return undefined;
-  const stripped = body.replace(/^(?:\s*(?:--[^\n]*\n|\/\*[\s\S]*?\*\/))*\s*/, '');
-  const fromStart = /^(select|with)\b[\s\S]*/i.exec(stripped)?.[0];
-  const fromLine = /(?:^|\n)\s*((?:select|with)\b[\s\S]*)/i.exec(stripped)?.[1];
-  const statement = fromStart ?? fromLine;
-  return statement?.replace(/;[\s\n]*$/, '').trim();
+  const stripped = stripLeadingComments(body);
+  const statement = startsStatement(stripped) ? stripped : statementFromLine(stripped);
+  return statement === undefined ? undefined : trimTrailingSemicolon(statement);
 }
 
 /**

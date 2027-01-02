@@ -94,6 +94,32 @@ describe('schemaWithValues', () => {
     expect(out).not.toContain('c16');
   });
 
+  it('ignores malformed create statements and unterminated quoted names', () => {
+    const samples = (table: string): readonly ValueSample[] =>
+      table === 'ok' ? [{ column: 'a', values: ['1'] }] : [];
+    expect(schemaWithValues('createdx', none)).toBe('createdx');
+    expect(schemaWithValues('create view v as select 1', none)).toBe('create view v as select 1');
+    expect(schemaWithValues('create tableX (a INTEGER)', none)).toBe('create tableX (a INTEGER)');
+    expect(schemaWithValues('CREATE TABLE(a INTEGER)', none)).toBe('CREATE TABLE(a INTEGER)');
+    expect(schemaWithValues('CREATE TABLE 1bad (a INTEGER)', none)).toBe('CREATE TABLE 1bad (a INTEGER)');
+    expect(schemaWithValues('CREATE TABLE iffy (a INTEGER)', none)).toBe('CREATE TABLE iffy (a INTEGER)');
+    expect(schemaWithValues('CREATE TABLE if notx (a INTEGER)', none)).toBe('CREATE TABLE if notx (a INTEGER)');
+    expect(schemaWithValues('CREATE TABLE if not existsx (a INTEGER)', none)).toBe(
+      'CREATE TABLE if not existsx (a INTEGER)',
+    );
+    expect(schemaWithValues('CREATE TABLE "unterminated (a INTEGER)', none)).toBe(
+      'CREATE TABLE "unterminated (a INTEGER)',
+    );
+    expect(schemaWithValues('CREATE TABLE ', none)).toBe('CREATE TABLE ');
+    expect(schemaWithValues('-- create view\nCREATE TABLE ok (a INTEGER)', samples)).toContain('-- values: a: 1');
+    expect(schemaWithValues('-- created\nCREATE TABLE ok (a INTEGER)', samples)).toContain('-- values: a: 1');
+    for (const quoted of ["'my table'", '`my table`', '[my table]']) {
+      expect(schemaWithValues(`CREATE TABLE ${quoted} (a INTEGER)`, (name) => (name === 'my table' ? [{ column: 'a', values: ['1'] }] : []))).toContain(
+        '-- values: a: 1',
+      );
+    }
+  });
+
   it('does not annotate a column with no sample', () => {
     const out = schemaWithValues(ddl, (table) =>
       table === 'singer' ? [{ column: 'Name', values: [] }] : [],

@@ -385,6 +385,13 @@ describe('memory-locomo-completion-gate module', () => {
       '- [D1:1 @ 1:00 pm on 8 May, 2023] Caroline: alpha [D2:1 @ 2:00 pm on 9 June, 2023] Melanie: iota\n- [D1:1 @ 1:00 pm on 8 May, 2023] Caroline: repeat';
     expect(locomoPackDias(rendered)).toEqual(['D1:1', 'D2:1']);
     expect(locomoPackDias('plain text')).toEqual([]);
+    expect(
+      locomoPackDias(
+        '[D @ 1:00 pm on 8 May, 2023] A: x [D1 @ 1:00 pm on 8 May, 2023] B: x ' +
+          '[D1: @ 1:00 pm on 8 May, 2023] C: x [D1:1 @ ] D: x ' +
+          '[D1:2 @ 1:00 pm on 8 May, 2023] E: ok [D1:3 @ 1:00 pm on 8 May, 2023',
+      ),
+    ).toEqual(['D1:2']);
   });
 
   it('measures neighbour, adjacent-session and lexical expansion on one pack', () => {

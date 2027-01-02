@@ -110,6 +110,22 @@ describe('the client ingest path', () => {
   });
 });
 
+describe('endpoint normalisation', () => {
+  it('strips every trailing slash before building a path', async () => {
+    const calls: { url: string; init: RequestInit | undefined }[] = [];
+    const client = createClient({
+      endpoint: `${ENDPOINT}///`,
+      attempts: 1,
+      fetch: async (url, init) => {
+        calls.push({ url: String(url), init });
+        return new Response(JSON.stringify({ ok: true, stats: {} }), { status: 200 });
+      },
+    });
+    await client.health();
+    expect(calls[0]?.url).toBe(`${ENDPOINT}/v1/health`);
+  });
+});
+
 describe('a host that throws something that is not an Error', () => {
   it('reports it as an Error rather than rethrowing a bare string', async () => {
     // A wrapped fetch (tracing, a proxy shim) can throw anything. Rethrowing the

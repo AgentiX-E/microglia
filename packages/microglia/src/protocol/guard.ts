@@ -167,25 +167,106 @@ function redactReference(value: string): RedactionResult {
  * The literal is per-call so that `lastIndex` cannot outlive the scan: a module-level global regex is
  * state, and state shared between calls is how a redaction quietly stops redacting.
  */
+const WHITESPACE = /\s/;
+
+function skipWhitespace(text: string, from: number): number {
+  let index = from;
+  while (WHITESPACE.test(text.charAt(index))) index += 1;
+  return index;
+}
+
+function isDigitCode(code: number): boolean {
+  return code >= 48 && code <= 57;
+}
+
+function isIdentifierStartCode(code: number): boolean {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code === 95;
+}
+
+function isIdentifierPartCode(code: number): boolean {
+  return isIdentifierStartCode(code) || isDigitCode(code);
+}
+
+/** End of a `"<digits>"` (or `'<digits>'`) token starting at the opening quote, or -1. */
+function quotedDigitsEnd(text: string, start: number, quoteCode: number): number {
+  let index = start + 1;
+  const digitsStart = index;
+  while (isDigitCode(text.charCodeAt(index))) index += 1;
+  if (index === digitsStart || text.charCodeAt(index) !== quoteCode) return -1;
+  return index + 1;
+}
+
+/** End of a bracketed list of double-quoted digit runs starting at `[`, or -1. */
+function listedDigitsEnd(text: string, start: number): number {
+  let index = skipWhitespace(text, start + 1);
+  while (text.charCodeAt(index) === 34) {
+    const close = quotedDigitsEnd(text, index, 34);
+    if (close < 0) return -1;
+    index = skipWhitespace(text, close);
+    if (text.charCodeAt(index) === 44) index = skipWhitespace(text, index + 1);
+  }
+  if (text.charCodeAt(index) !== 93) return -1;
+  return index + 1;
+}
+
+/** Whether a bare digit run at `[start, end)` is followed by a token boundary. */
+function bareDigitsEnd(text: string, start: number): number {
+  let index = start;
+  while (isDigitCode(text.charCodeAt(index))) index += 1;
+  const boundary = skipWhitespace(text, index);
+  if (boundary === text.length) return index;
+  const code = text.charCodeAt(boundary);
+  if (code === 44 || code === 41 || code === 93 || code === 125 || code === 59 || code === 10) return index;
+  for (let probe = index; probe < boundary; probe += 1) {
+    if (text.charCodeAt(probe) === 10) return index;
+  }
+  return -1;
+}
+
 function referenceSpans(text: string): Array<{ start: number; end: number }> {
   const spans: Array<{ start: number; end: number }> = [];
-  const pattern =
-    /\b[A-Za-z_][A-Za-z0-9_]*\s*=\s*(?:\[\s*(?:"\d+"\s*,?\s*)*\]|"\d+"|'\d+'|\d+(?=\s*[,)\]};\n]|$))/g;
-  for (let match = pattern.exec(text); match !== null; match = pattern.exec(text)) {
-    const argument = match[0];
-    const equals = argument.indexOf('=');
-    if (!REFERENCE_KEY.test(argument.slice(0, equals).trim())) continue;
-    // The value is digit runs and punctuation, so walking its pieces attributes an offset to each run
-    // exactly, with no arithmetic that could drift by the width of a quote.
-    const value = argument.slice(equals + 1);
-    let offset = 0;
-    for (const piece of value.split(/(\d+)/)) {
-      if (DIGITS.test(piece)) {
-        const start = match.index + equals + 1 + offset;
-        spans.push({ start, end: start + piece.length });
-      }
-      offset += piece.length;
+  let cursor = 0;
+  while (cursor < text.length) {
+    if (!isIdentifierStartCode(text.charCodeAt(cursor))) {
+      cursor += 1;
+      continue;
     }
+    if (cursor > 0 && isIdentifierPartCode(text.charCodeAt(cursor - 1))) {
+      cursor += 1;
+      continue;
+    }
+    let keyEnd = cursor + 1;
+    while (isIdentifierPartCode(text.charCodeAt(keyEnd))) keyEnd += 1;
+    let equals = skipWhitespace(text, keyEnd);
+    if (text.charCodeAt(equals) !== 61) {
+      cursor = keyEnd;
+      continue;
+    }
+    const equalsIndex = equals;
+    equals += 1;
+    const valueStart = skipWhitespace(text, equals);
+    const code = text.charCodeAt(valueStart);
+    let end = -1;
+    if (code === 34 || code === 39) end = quotedDigitsEnd(text, valueStart, code);
+    else if (code === 91) end = listedDigitsEnd(text, valueStart);
+    else if (isDigitCode(code)) end = bareDigitsEnd(text, valueStart);
+    if (end < 0) {
+      cursor = keyEnd;
+      continue;
+    }
+    if (REFERENCE_KEY.test(text.slice(cursor, keyEnd))) {
+      let probe = equalsIndex + 1;
+      while (probe < end) {
+        if (!isDigitCode(text.charCodeAt(probe))) {
+          probe += 1;
+          continue;
+        }
+        const digitsStart = probe;
+        while (probe < end && isDigitCode(text.charCodeAt(probe))) probe += 1;
+        spans.push({ start: digitsStart, end: probe });
+      }
+    }
+    cursor = end;
   }
   return spans;
 }

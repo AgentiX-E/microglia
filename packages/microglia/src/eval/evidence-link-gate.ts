@@ -1195,12 +1195,20 @@ function degradationReadingOf(input: DegradationInput): DegradationReading {
   };
 }
 
+function defineOwn<T>(target: Record<string, T>, key: string, value: T): void {
+  Object.defineProperty(target, key, { value, writable: true, enumerable: true, configurable: true });
+}
+
+function ownValue<T>(target: Record<string, T>, key: string): T | undefined {
+  return Object.hasOwn(target, key) ? target[key] : undefined;
+}
+
 function subsetsReadingOf(input: SubsetsInput): SubsetsReading {
   const failureOnlyRegressionPct: Record<string, Record<string, number>> = {};
   for (const row of input.rows) {
-    const block = failureOnlyRegressionPct[row.benchmark] ?? {};
-    block[row.method] = row.failureOnlyRegressionPct;
-    failureOnlyRegressionPct[row.benchmark] = block;
+    const block = ownValue(failureOnlyRegressionPct, row.benchmark) ?? {};
+    defineOwn(block, row.method, row.failureOnlyRegressionPct);
+    defineOwn(failureOnlyRegressionPct, row.benchmark, block);
   }
   const ranks: Record<
     string,
@@ -1208,13 +1216,13 @@ function subsetsReadingOf(input: SubsetsInput): SubsetsReading {
   > = {};
   let orderingHolds = true;
   for (const row of input.ranks) {
-    const block = ranks[row.benchmark] ?? {};
-    block[row.method] = {
+    const block = ownValue(ranks, row.benchmark) ?? {};
+    defineOwn(block, row.method, {
       successOnly: row.successOnly,
       failureOnly: row.failureOnly,
       mixed: row.mixed,
-    };
-    ranks[row.benchmark] = block;
+    });
+    defineOwn(ranks, row.benchmark, block);
     if (!(row.mixed < row.failureOnly && row.failureOnly < row.successOnly)) {
       orderingHolds = false;
     }

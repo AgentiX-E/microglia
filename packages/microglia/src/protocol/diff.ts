@@ -138,8 +138,16 @@ export function applyOps(before: Json, ops: readonly CorrectionOp[]): Json {
       else parent[key] = structuredClone(change.after);
     } else {
       const name = typeof key === 'string' ? key : String(key);
-      if (change.op === 'remove') delete parent[name];
-      else parent[name] = structuredClone(change.after);
+      if (change.op === 'remove') {
+        Reflect.deleteProperty(parent, name);
+      } else {
+        Object.defineProperty(parent, name, {
+          value: structuredClone(change.after),
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      }
     }
   }
   return root;

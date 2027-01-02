@@ -59,7 +59,43 @@ export const COMPLETION_LOCOMO_CATEGORIES = [1, 2, 3, 4, 5] as const;
 export type CompletionLocomoCategory = (typeof COMPLETION_LOCOMO_CATEGORIES)[number];
 
 const SHA256 = /^[0-9a-f]{64}$/;
-const DIA = /\[(D\d+:\d+) @ [^\]]+\]/g;
+function digitEnd(text: string, from: number): number {
+  let index = from;
+  while (text.charCodeAt(index) >= 48 && text.charCodeAt(index) <= 57) index += 1;
+  return index;
+}
+
+type LocomoMarkerSpan = { readonly start: number; readonly end: number; readonly dia: string };
+
+/** `[D<session>:<turn> @ <timestamp>]` spans, scanned linearly to avoid nested-quantifier backtracking. */
+function locomoMarkerSpans(text: string): readonly LocomoMarkerSpan[] {
+  const spans: LocomoMarkerSpan[] = [];
+  let cursor = 0;
+  while (cursor < text.length) {
+    const open = text.indexOf('[D', cursor);
+    if (open < 0) break;
+    const colon = digitEnd(text, open + 2);
+    if (colon === open + 2 || text.charCodeAt(colon) !== 58) {
+      cursor = open + 1;
+      continue;
+    }
+    const turnEnd = digitEnd(text, colon + 1);
+    if (turnEnd === colon + 1 || !text.startsWith(' @ ', turnEnd)) {
+      cursor = open + 1;
+      continue;
+    }
+    const contentStart = turnEnd + 3;
+    const close = text.indexOf(']', contentStart);
+    if (close < 0) break;
+    if (close === contentStart) {
+      cursor = open + 1;
+      continue;
+    }
+    spans.push({ start: open, end: close + 1, dia: text.slice(open + 1, turnEnd) });
+    cursor = close + 1;
+  }
+  return spans;
+}
 const DIA_TOKEN = /^D(\d+):(\d+)$/;
 
 /** One item's expansion counts: recovered / added turns / added chars / gold added per offset. */
@@ -547,9 +583,8 @@ export function parseLocomoEvidence(evidence: readonly string[]): {
 /** The unique dialogue ids a rendered LoCoMo pack displays, in pack order. */
 export function locomoPackDias(rendered: string): readonly string[] {
   const dias: string[] = [];
-  for (const match of rendered.matchAll(DIA)) {
-    const dia = match[1]!;
-    if (!dias.includes(dia)) dias.push(dia);
+  for (const marker of locomoMarkerSpans(rendered)) {
+    if (!dias.includes(marker.dia)) dias.push(marker.dia);
   }
   return dias;
 }
