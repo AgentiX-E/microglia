@@ -97,6 +97,20 @@ describe('the rewrite-selector command', () => {
     });
   }, 240_000);
 
+  it('replays the committed record from its stored replies', async () => {
+    const result = await run(
+      ['--check', '--record', 'poc-longmemeval-rewrite-selector-r525', '--full', FULL],
+      {},
+    );
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('top-2: calls 1500 (500 rewrite + 1000 extract), plan CNY 5.1727');
+    expect(result.out).toContain('ansRecall 471 (94.2%) vs base 409');
+    expect(result.out).toContain('recoveredCovered 8 (1.60 pp), meetsGate true');
+    expect(result.out).toContain('rewrites: calls 500 / 550, CNY 0.1973 / 1.00, terms 10268, stop completed');
+    expect(result.out).toContain('decision: selector-dispatch');
+    expect(result.out).toContain('byte-for-byte replay: ok');
+  }, 180_000);
+
   it('refuses a missing corpus, a fake corpus, a missing record and a bad ceiling flag', async () => {
     const missing = await run(['--check'], {});
     expect(missing.code).toBe(1);
@@ -131,4 +145,19 @@ describe('the rewrite-selector command', () => {
     expect(result.code).toBe(1);
     expect(result.out).toContain('selective-index fixture');
   });
+
+  it('refuses a record whose stored reply was tampered with', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'mg-r525-tamper-'));
+    const record = JSON.parse(
+      readFileSync('eval/results/poc-longmemeval-rewrite-selector-r525.json', 'utf8'),
+    ) as { items: { reply: string }[] };
+    record.items[0]!.reply = 'Terms: \n- tampered';
+    writeFileSync(join(dir, 'poc-longmemeval-rewrite-selector-r525.json'), JSON.stringify(record), 'utf8');
+    const result = await run(
+      ['--check', '--record', 'poc-longmemeval-rewrite-selector-r525', '--full', FULL],
+      { POC_RESULT_DIR: dir },
+    );
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('drifted from its replay');
+  }, 180_000);
 });

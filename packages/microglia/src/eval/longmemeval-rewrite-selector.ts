@@ -508,7 +508,16 @@ export function buildRewriteRecord(
     return row.ansRank === item.ranks.ansBase && row.tokRank === item.ranks.tokBase;
   });
   const complete = planComplete && ceilingRespected && baseReproduces;
-  const affordable = grid.find((row) => row.fitsCeiling);
+  // The registered rule is existential over k: dispatch iff *some* k priced at most CNY 6 covers
+  // all 8 recoveries. The reported best row is the affordable row that covers the most recoveries,
+  // ties resolved to the smaller k, so the reading names the cheapest k that does the work.
+  const affordableRows = grid.filter((row) => row.fitsCeiling);
+  const affordable =
+    affordableRows.length === 0
+      ? undefined
+      : affordableRows.reduce((best, row) =>
+          row.recoveredCovered > best.recoveredCovered ? row : best,
+        );
   const outcome: RewriteOutcome = !complete
     ? 'incomplete'
     : affordable === undefined

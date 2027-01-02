@@ -232,6 +232,35 @@ describe('the record builder', () => {
     expect(replayRewriteRecord(record, spec)).toEqual(record);
   });
 
+  it('dispatches on the cheapest affordable k that covers all eight recoveries', () => {
+    const names = ids(8);
+    const special = row('t00', 1, { sessions: 3, answerText: 'smoker' });
+    special['haystack_sessions'] = [
+      [{ role: 'user', content: 'smoker grill' }],
+      [{ role: 'user', content: 'smoker' }],
+      [{ role: 'user', content: 'nothing' }],
+    ];
+    const full = [
+      special,
+      ...names.slice(1).map((id) => row(id, 0)),
+    ];
+    const locus = names.map((id) => locusRow(id, [`answer_${id}`], [`answer_${id}`]));
+    const spec = specOf(full, locus, { recovered: names, miss: [] });
+    const raw = names.map((id) => rawItem(id, 'smoker grill'));
+    const record = buildRewriteRecord(spec, raw as never, 'completed');
+    expect(record.grid[0]!.recoveredCovered).toBe(7);
+    expect(record.grid[1]!.recoveredCovered).toBe(8);
+    expect(record.grid[2]!.recoveredCovered).toBe(8);
+    expect(record.grid[0]!.meetsGate).toBe(false);
+    expect(record.grid[1]!.meetsGate).toBe(true);
+    expect(record.verdict.outcome).toBe('selector-dispatch');
+    expect(record.verdict.bestAffordableK).toBe(2);
+    expect(record.verdict.bestAffordableRecovered).toBe(8);
+    expect(record.verdict.bestAffordablePp).toBe(1.6);
+    expect(record.verdict.gateK).toBe(2);
+    expect(record.verdict.dispatchRecommended).toBe(true);
+  });
+
   it('revises when the recoveries stay outside every affordable top-k', () => {
     const names = ids(8);
     const full = names.map((id) => row(id, 7, { sessions: 8, noiseText: 'what see', answerText: 'zzz' }));

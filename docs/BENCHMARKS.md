@@ -5451,3 +5451,21 @@ never guessed (`gpt4_8279ba03`, "a smoker") moves 33 → 20. Outcome **`expansio
 
 Replay: `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
 
+### R525: the rewrite selector fits CNY 6 at top-2 and covers all 8 recoveries
+
+| k | rewrite calls | extract calls | plan CNY | anchor CNY | fits CNY 6 | ansRecall (base) | tokRecall (base) | misses covered (/22) | recoveries (/8) |
+|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
+| 1 | 500 | 500 | 2.6628 | 1.9938 | yes | 422 (367) | 323 (301) | 19 | 7 |
+| 2 | 500 | 1,000 | 5.1727 | 3.7903 | yes | 471 (409) | 352 (341) | 21 | 8 |
+| 3 | 500 | 1,500 | 7.7265 | 5.5868 | no | 481 (428) | 363 (354) | 21 | 8 |
+| 5 | 500 | 2,500 | 12.7616 | 9.1798 | no | 492 (454) | 365 (362) | 21 | 8 |
+
+500 rewrite calls, CNY 0.1973 (USD 0.0274; mean 128.2 prompt and 59.3 completion tokens), 10,268
+terms (mean 20.5 per task, min 9, max 24; 499 of 500 tasks at 10 or more), all off-peak. Base
+reproduces all 500 committed R514 rows. The single recovery outside top-1 is `e3038f8c` (answer
+session at rank 2); the 22 coverage misses go from 14 answered inside the lexical top-5 to 19
+inside the rewrite top-1. Outcome **`selector-dispatch`**: R526 buys the 500-task paired accuracy
+arm at top-2.
+
+Replay: `pnpm eval:longmemeval-rewrite-selector -- --check --record poc-longmemeval-rewrite-selector-r525 --full <release>`.
+

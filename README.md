@@ -883,7 +883,7 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **1,956** | 5 |
-| `eval` | 367 | 173,433 | 63, each with a written reason |
+| `eval` | 367 | 173,442 | 63, each with a written reason |
 | `browser` | 2 | 280 | 0 |
 | `ui` | 5 | 1,352 | 0 |
 | `node` | 16 | 3,608 | 4, each with a written reason |
@@ -2432,6 +2432,26 @@ Outcome **`expansion-viable`**: R525 prices the 500-task top-k arm around this s
 `eval/results/poc-longmemeval-query-expansion-r524.json`, registration
 `prereg/R524-longmemeval-query-expansion-pilot.md`, replay
 `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
+
+**Does the R524 rewrite selector fit the CNY 6 arm ceiling on the 500-task split? (R525, paid pricing run, CNY 0.1973 spent).**
+Yes, and it covers all eight recoveries at top-2. One `deepseek-flash` rewrite call per released
+task (500 calls, CNY 0.1973, USD 0.0274, off-peak; mean 128.2 prompt and 59.3 completion tokens)
+produced 10,268 search terms (mean 20.5 per task, min 9, max 24; 500 of 500 tasks at 8 or more,
+499 at 10 or more). The R514 lexical control reproduces all 500 committed fixture rows (base
+`ansRecall` 367/409/428/454 at top-1/2/3/5); the idf-weighted ranking lifts `ansRecall` to
+**422/471/481/492** and covers **7 of 8** recoveries at top-1 and **8 of 8** at top-2 and beyond
+(`gateK` = 2; the one straggler is `e3038f8c`, answer session at rank 2). The 22 coverage misses
+move from 14 answered inside the lexical top-5 to **19 inside the rewrite top-1** and 21 inside
+top-2. Priced at the R505 planning constants, top-1 totals **CNY 2.6628** and top-2 **CNY 5.1727**
+against the CNY 6 arm ceiling (top-3 7.7265 and top-5 12.7616 do not fit); the anchor price at the
+R506 unit is 1.9938/3.7903/5.5868/9.1798. Outcome **`selector-dispatch`**: R526 buys the 500-task
+paired accuracy arm at top-2. The first build checked only the first affordable row against the
+gate and read `selector-revise`; the registered rule is existential over k, so the module was
+corrected to pick the affordable row that covers the most recoveries and the record was rebuilt
+from its stored replies with zero new calls (every item, grid cell and total byte-identical).
+Record `eval/results/poc-longmemeval-rewrite-selector-r525.json`, registration
+`prereg/R525-longmemeval-rewrite-selector.md`, replay
+`pnpm eval:longmemeval-rewrite-selector -- --check --record poc-longmemeval-rewrite-selector-r525 --full <release>`.
 
 **Can the excluded 19 be rescued, and does the affordable k=1 selector work? (R520, two arms, CNY 0.0511 spent).**
 Both answers are no. Arm A anatomises the last unmeasured miss pool with zero calls: the 19

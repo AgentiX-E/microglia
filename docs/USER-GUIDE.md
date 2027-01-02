@@ -14546,3 +14546,21 @@ like for like. 465 terms, 210 of them literally present in a gold session (mean 
 calls, CNY 0.0086. Outcome **`expansion-viable`** (gate: 10 tasks and 5 recoveries at top-5):
 R525 prices the 500-task arm around this selector. Replay:
 `pnpm eval:longmemeval-query-expansion -- --check --record poc-longmemeval-query-expansion-r524 --full <release>`.
+
+## 77. Does the rewrite selector fit the CNY 6 arm ceiling on the full split? (R525, paid pricing run)
+
+One rewrite call per released task (500 calls, CNY 0.1973) then the deterministic ranker over the
+same 500 haystacks. Base reproduces all 500 R514 rows; the idf ranking lifts answer recall from
+367/409/428/454 to 422/471/481/492 at top-1/2/3/5 and covers 7 of 8 recoveries at top-1 and all 8
+at top-2.
+
+| k | plan CNY | fits CNY 6 | ansRecall (base) | recoveries (/8) |
+|---:|---:|:---:|---:|---:|
+| 1 | 2.6628 | yes | 422 (367) | 7 |
+| 2 | 5.1727 | yes | 471 (409) | 8 |
+| 3 | 7.7265 | no | 481 (428) | 8 |
+| 5 | 12.7616 | no | 492 (454) | 8 |
+
+10,268 terms (mean 20.5), 499 of 500 tasks at 10 or more terms, all off-peak. Outcome
+**`selector-dispatch`**: the next round buys the 500-task paired accuracy arm at top-2. Replay:
+`pnpm eval:longmemeval-rewrite-selector -- --check --record poc-longmemeval-rewrite-selector-r525 --full <release>`.

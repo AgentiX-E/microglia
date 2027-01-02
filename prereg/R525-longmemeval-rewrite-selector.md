@@ -90,3 +90,13 @@ fixture.
 - **Bounds.** The projection `0.2 pp` per recovered task is a gate, not a result; this round buys
   selection coverage only. No accuracy claim is made from it, and no extraction, pack, reader or
   judge call is bought.
+
+## Amendment (2027-01-02, after the run, zero new calls)
+
+The registered rule is existential over k: `selector-dispatch` iff *some* k priced at most CNY 6
+covers all 8 recoveries. The first committed build checked only the first affordable row (top-1,
+which covers 7) and therefore read `selector-revise` on a record whose top-2 row fits CNY 6 and
+covers 8 of 8. The module was corrected to pick the affordable row with the highest
+`recoveredCovered` (ties to the smaller k); every item, grid cell, total and provenance field of
+the paid record was verified byte-identical to the artifact, and the record was rebuilt from its
+stored replies with zero new model calls. The run cost, replies, ceilings and grid are unchanged.
