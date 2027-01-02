@@ -1,0 +1,72 @@
+{
+  "schema": "microglia.model-responses/1",
+  "note": "Recorded judge response shapes. Each case is stored verbatim with the verdict a strict parser must reach; no provider, endpoint or credential is involved.",
+  "cases": [
+    {
+      "id": "valid-plain-json",
+      "category": "valid",
+      "response": "{\"score\": 0.82, \"pass\": true, \"rationale\": \"The answer names the expected value.\"}",
+      "expect": { "kind": "accept" }
+    },
+    {
+      "id": "valid-fenced-json",
+      "category": "valid",
+      "response": "```json\n{\"score\": 0.6, \"pass\": false, \"rationale\": \"Partially correct: the unit is missing.\"}\n```",
+      "expect": { "kind": "accept" }
+    },
+    {
+      "id": "valid-padded-json",
+      "category": "valid",
+      "response": "\n  {\"score\": 0.0, \"pass\": false, \"rationale\": \"The answer contradicts the reference.\"}  \n",
+      "expect": { "kind": "accept" }
+    },
+    {
+      "id": "malformed-prose",
+      "category": "malformed",
+      "response": "The answer looks mostly right to me.",
+      "expect": { "kind": "reject", "reason": "not-json" }
+    },
+    {
+      "id": "malformed-wrong-types",
+      "category": "malformed",
+      "response": "{\"score\": \"high\", \"pass\": \"yes\", \"rationale\": 12}",
+      "expect": { "kind": "reject", "reason": "wrong-type" }
+    },
+    {
+      "id": "malformed-missing-field",
+      "category": "malformed",
+      "response": "{\"score\": 0.5}",
+      "expect": { "kind": "reject", "reason": "missing-field" }
+    },
+    {
+      "id": "truncated-mid-string",
+      "category": "truncated",
+      "response": "{\"score\": 0.75, \"pass\": true, \"rationale\": \"The answer mentions the corre",
+      "expect": { "kind": "reject", "reason": "unterminated" }
+    },
+    {
+      "id": "truncated-no-brace",
+      "category": "truncated",
+      "response": "{\"score\": 0.75, \"pass\": true",
+      "expect": { "kind": "reject", "reason": "unterminated" }
+    },
+    {
+      "id": "out-of-bounds-score-high",
+      "category": "out-of-bounds",
+      "response": "{\"score\": 1.4, \"pass\": true, \"rationale\": \"The answer names the expected value.\"}",
+      "expect": { "kind": "reject", "reason": "score-range" }
+    },
+    {
+      "id": "out-of-bounds-score-low",
+      "category": "out-of-bounds",
+      "response": "{\"score\": -0.2, \"pass\": false, \"rationale\": \"The answer contradicts the reference.\"}",
+      "expect": { "kind": "reject", "reason": "score-range" }
+    },
+    {
+      "id": "out-of-bounds-non-finite",
+      "category": "out-of-bounds",
+      "response": "{\"score\": 1e309, \"pass\": true, \"rationale\": \"The answer names the expected value.\"}",
+      "expect": { "kind": "reject", "reason": "score-range" }
+    }
+  ]
+}

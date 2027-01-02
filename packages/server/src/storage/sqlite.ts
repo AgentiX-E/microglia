@@ -258,8 +258,24 @@ async function openHandle(
   }
 }
 
+/** How many times a busy bootstrap is retried, and how long the n-th wait is. */
+const BOOTSTRAP_ATTEMPTS = 8;
+const BOOTSTRAP_DELAY_MS = 25;
+
+/** SQLite reports a held lock in more than one shape depending on the driver. */
+function isBusy(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null) return false;
+  const record = error as { code?: unknown; errcode?: unknown; message?: unknown };
+  if (record.errcode === 5 || record.code === 'SQLITE_BUSY') return true;
+  return typeof record.message === 'string' && /database is locked|SQLITE_BUSY/i.test(record.message);
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 /** Apply pragmas, verify the schema version and create the schema. */
-function initialise(handle: SqliteHandle): void {
+function initialiseOnce(handle: SqliteHandle): void {
   // `busy_timeout` first: a second process opening the same file at the same moment must wait for
   // the first one's schema transactions instead of failing the very first pragma with SQLITE_BUSY.
   handle.exec('PRAGMA busy_timeout = 5000');
@@ -288,6 +304,30 @@ function initialise(handle: SqliteHandle): void {
     handle.exec('ROLLBACK');
     throw error;
   }
+}
+
+/**
+ * Initialise a handle, retrying a busy bootstrap.
+ *
+ * `PRAGMA busy_timeout` makes ordinary statements wait on a lock, but changing `journal_mode` to WAL
+ * takes an exclusive lock and can still surface `SQLITE_BUSY` immediately when two processes open a
+ * fresh file at the same instant. The window is tiny and the losing process only has to try again;
+ * every other failure — a wrong schema version, a corrupt file, a missing table — is thrown on the
+ * first attempt because retrying it would never succeed.
+ */
+async function initialise(handle: SqliteHandle): Promise<void> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= BOOTSTRAP_ATTEMPTS; attempt += 1) {
+    try {
+      initialiseOnce(handle);
+      return;
+    } catch (error) {
+      lastError = error;
+      if (!isBusy(error)) throw error;
+      if (attempt < BOOTSTRAP_ATTEMPTS) await sleep(BOOTSTRAP_DELAY_MS * attempt);
+    }
+  }
+  throw lastError;
 }
 
 /** Serialises transactions on one connection; the holder releases exactly once. */
@@ -326,7 +366,7 @@ export async function sqliteStorage(options: SqliteStorageOptions = {}): Promise
   const owns = options.handle === undefined;
   const handle = options.handle ?? (await openHandle(options.file ?? ':memory:', options));
   try {
-    initialise(handle);
+    await initialise(handle);
   } catch (error) {
     if (owns) handle.close();
     throw error;

@@ -908,10 +908,10 @@ stops being true. `pnpm eval:coupling` recomputes it from the source tree on eve
 | `evaluator` | 6 | 2,557 | **0** |
 | `core` | 88 | 24,199 | **0** |
 | `sql` (the adapter) | 7 | **2,055** | 5 |
-| `eval` | 369 | 175,512 | 63, each with a written reason |
+| `eval` | 371 | 176,024 | 63, each with a written reason |
 | `browser` | 2 | 286 | 0 |
 | `ui` | 5 | 1,352 | 0 |
-| `node` | 25 | 6,025 | 6, each with a written reason |
+| `node` | 25 | 6,065 | 6, each with a written reason |
 
 The order of the table is the order dependencies may point in, and it changed in R296: `protocol` is
 now the base — it imports nothing — and `core` sits above it. R356 inserted `evaluator` between them:

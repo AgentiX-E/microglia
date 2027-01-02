@@ -732,6 +732,17 @@ jobs:
       - name: Generic vocabulary gate (evaluator layer names no host domain)
         run: pnpm audit:vocabulary
 
+      # The roadmap's product boundary: new subpath coupling, zero runtime dependency and product
+      # words. The script self-tests its injected violations on every run, so a guard that stopped
+      # rejecting fails here rather than reporting a clean tree.
+      - name: Product boundary guard (coupling, zero runtime dependency, product words)
+        run: pnpm audit:boundary
+
+      # Spans recorded with the official OpenTelemetry SDK must regenerate offline, byte for byte,
+      # with no credential and no network call.
+      - name: OTel span fixtures regenerate offline, byte for byte
+        run: pnpm fixtures:otel
+
       - name: Ablation study and gates
         run: pnpm bench
 

@@ -23,6 +23,7 @@ import {
   sqliteStorage,
   type SqliteHandle,
   type SqliteStorageOptions,
+  type SqliteValue,
   type StorageScope,
 } from '../index.js';
 
@@ -594,3 +595,78 @@ function runUntilKilled(file: string): Promise<boolean> {
     });
   });
 }
+
+describe('sqliteStorage: bootstrap under a journal_mode race', () => {
+  /** A real in-memory handle whose first `exec` calls can fail with the supplied factory. */
+  function racingHandle(failures: (() => unknown)[]): { handle: SqliteHandle; execs: string[] } {
+    const inner = new DatabaseSync(':memory:');
+    const execs: string[] = [];
+    const handle: SqliteHandle = {
+      exec: (sql) => {
+        if (sql.startsWith('PRAGMA journal_mode')) {
+          execs.push(sql);
+          const failure = failures.shift();
+          if (failure !== undefined) throw failure();
+        }
+        inner.exec(sql);
+      },
+      run: (sql, params) => Number(inner.prepare(sql).run(...params).changes),
+      all: (sql, params) =>
+        inner
+          .prepare(sql)
+          .all(...params)
+          .map((row) => {
+            const out: Record<string, SqliteValue> = {};
+            for (const [key, value] of Object.entries(row)) out[key] = value as SqliteValue;
+            return out;
+          }),
+      close: () => {
+        inner.close();
+      },
+    };
+    return { handle, execs };
+  }
+
+  it('retries a busy WAL pragma reported through errcode 5 and succeeds', async () => {
+    const { handle, execs } = racingHandle([() => Object.assign(new Error('failed'), { errcode: 5 })]);
+    const adapter = await sqliteStorage({ handle });
+    const session = await adapter.open({ tenant: 't', app: 'a', namespace: 'n' });
+    await session.kv.put('k', new Uint8Array([1]));
+    expect((await session.kv.get('k'))?.value).toEqual(new Uint8Array([1]));
+    expect(execs).toHaveLength(2);
+    await session.close();
+  });
+
+  it('retries a busy WAL pragma reported through the better-sqlite3 code and a message', async () => {
+    const coded = racingHandle([() => ({ code: 'SQLITE_BUSY' })]);
+    const codedAdapter = await sqliteStorage({ handle: coded.handle });
+    await (await codedAdapter.open({ tenant: 't', app: 'a', namespace: 'n' })).close();
+    expect(coded.execs).toHaveLength(2);
+
+    const messaged = racingHandle([() => new Error('database is locked')]);
+    const messagedAdapter = await sqliteStorage({ handle: messaged.handle });
+    await (await messagedAdapter.open({ tenant: 't', app: 'a', namespace: 'n' })).close();
+    expect(messaged.execs).toHaveLength(2);
+  });
+
+  it('rethrows a non-busy failure without retrying', async () => {
+    const { handle, execs } = racingHandle([() => new Error('disk I/O error')]);
+    await expect(sqliteStorage({ handle })).rejects.toThrow('disk I/O error');
+    expect(execs).toHaveLength(1);
+
+    const odd = racingHandle([() => ({ errcode: 6 })]);
+    await expect(sqliteStorage({ handle: odd.handle })).rejects.toEqual({ errcode: 6 });
+    expect(odd.execs).toHaveLength(1);
+
+    const primitive = racingHandle([() => 'raw busy']);
+    await expect(sqliteStorage({ handle: primitive.handle })).rejects.toBe('raw busy');
+    expect(primitive.execs).toHaveLength(1);
+  });
+
+  it('gives up after the bounded number of busy attempts', async () => {
+    const busy = (): unknown => Object.assign(new Error('still locked'), { errcode: 5 });
+    const { handle, execs } = racingHandle(Array.from({ length: 12 }, () => busy));
+    await expect(sqliteStorage({ handle })).rejects.toThrow('still locked');
+    expect(execs).toHaveLength(8);
+  });
+});
